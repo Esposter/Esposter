@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const GOLDEN_WOLFLORD_ENEMY_KIND = EnemyKindId.GoldenWolflord;
 // The Golden Wolflord's attacks from its wiki page, in the order the page lists them. Corrosion deals no damage, so
 // It is not a move. Tornado and Ramming Attack are not used while the shield its Elemental Devourer phase raises
 // Stands, and Earthshaking Dive is used only in that phase, which begins at the health share exported below. The

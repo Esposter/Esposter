@@ -45,9 +45,10 @@ export const PACKAGE_REWRITTEN_PATTERNS: string[] = [
   PARITY_BUILD_PATTERN,
 ];
 // The generated sources a package's own build hook rewrites: db-schema's registry and genshin-world's kit map.
-// Only the package build excludes them, since the parity page reads the kit map and the committed lock.
+// Its enemy kind map too. Only the package build excludes them, since the parity page reads the kit map and the lock.
 export const BUILD_HOOK_GENERATED_PATTERNS: string[] = [
   "src/generated/characterKitMap/**",
+  "src/generated/enemyKindMovesLoaderMap/**",
   "src/generated/relations.ts",
   "src/generated/schema.ts",
 ];

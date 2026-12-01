@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const HYDRO_TULPA_ENEMY_KIND = EnemyKindId.HydroTulpa;
 // The Hydro Tulpa's attacks from its wiki page, in the order the page lists them, at their base forms. Absorb
 // Half-Tulpa is not an attack, so it is not a move: it sets the enhanced state that the enhanced forms of Spear Toss,
 // Hammer Whirl and Sword Combo wait on, a phase not yet run. The Stygian Onslaught variants are not modelled. Each

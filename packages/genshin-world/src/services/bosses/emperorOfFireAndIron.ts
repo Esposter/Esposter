@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const EMPEROR_OF_FIRE_AND_IRON_ENEMY_KIND = EnemyKindId.EmperorOfFireAndIron;
 // The Emperor of Fire and Iron's attacks from its wiki page, in the order the page lists them. Twin Molten Horns is a
 // Shield and a phase, and Regeneration deals no damage, so neither is a move. Charging Strike to Searing Coronation are
 // Used only while the Molten Horns are intact, a phase not yet run. The Stygian Onslaught variants are not modelled.

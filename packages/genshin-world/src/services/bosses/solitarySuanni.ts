@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const SOLITARY_SUANNI_ENEMY_KIND = EnemyKindId.SolitarySuanni;
 // The Solitary Suanni's attacks from its wiki page, in the order the page lists them. Lunge deals no damage, so it is
 // Not a move. Spirittide Deluge and Spiritwind Storm are used at once on falling below the health shares exported
 // Below, and the paralysis that freezing it during a charge brings is not run. Circling Winds, Crashing Waves takes

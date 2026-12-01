@@ -1,7 +1,7 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 import type { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 
-import { EnemyKindMovesLoaderMap } from "#src/services/bosses/EnemyKindMovesLoaderMap";
+import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { checkIsEnemyKindId } from "#src/services/enemy/checkIsEnemyKindId";
 import { getResultAsync } from "@esposter/shared";
 import { defineStore } from "pinia";

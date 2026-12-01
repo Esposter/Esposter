@@ -1,7 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const ALGORITHM_OF_SEMI_INTRANSIENT_MATRIX_ENEMY_KIND =
+  EnemyKindId.AlgorithmOfSemiIntransientMatrixOfOverseerNetwork;
 // The Algorithm of Semi-Intransient Matrix of Overseer Network's attacks from its wiki page, in the order the page
 // Lists Them, all Physical DMG. Laser Zone is used once, at the fight's start. Repulse, Reshape and Prospect follow its
 // Recovery From paralysis, Tracking Laser, Laser Barrage and Missile Blast follow a destroyed part that Electro does

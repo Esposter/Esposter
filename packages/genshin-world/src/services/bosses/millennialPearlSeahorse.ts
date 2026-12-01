@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const MILLENNIAL_PEARL_SEAHORSE_ENEMY_KIND = EnemyKindId.MillennialPearlSeahorse;
 // The Millennial Pearl Seahorse's attacks from its wiki page, in the order the page lists them. Xenomare Pearl is the
 // Pearl's shield and RES, not an attack, so it is not a move. Earthshock Descent to Tail Swipe are used only while the
 // Pearl is intact, and Single Swipe to Charge only once it is destroyed, both phases not yet run. Each move's windup

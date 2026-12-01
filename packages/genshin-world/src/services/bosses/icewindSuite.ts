@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const ICEWIND_SUITE_ENEMY_KIND = EnemyKindId.IcewindSuite;
 // The Icewind Suite's attacks from its wiki page, in the order the page lists them. The page gives two challenges,
 // Dirge of Coppelia and Nemesis of Coppelius, chosen in dialogue with Maillardet, and lists each one's attacks in turn,
 // So both sets sit here until a fight is given its challenge. Double Spin is the same in both and is listed once. Each

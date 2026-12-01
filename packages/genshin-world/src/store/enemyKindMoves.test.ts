@@ -1,7 +1,7 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
-import { EnemyKindMovesLoaderMap } from "#src/services/bosses/EnemyKindMovesLoaderMap";
 import { useWorldEnemyKindMovesStore } from "#src/store/enemyKindMoves";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";

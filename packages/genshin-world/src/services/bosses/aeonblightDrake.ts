@@ -1,7 +1,9 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const AEONBLIGHT_DRAKE_ENEMY_KIND = EnemyKindId.AeonblightDrake;
 // The Aeonblight Drake's attacks from its wiki page, in the order the page lists them. Energy Surge deals Physical DMG
 // Or the element the drake has absorbed, which is not run yet, so it is listed without an element. The 30% ATK hit it
 // Deals where it lands as it turns from Airborne to Grounded is a state change the wiki names no attack for, so it is

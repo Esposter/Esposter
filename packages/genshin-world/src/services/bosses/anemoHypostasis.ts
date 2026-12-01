@@ -1,7 +1,9 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const ANEMO_HYPOSTASIS_ENEMY_KIND = EnemyKindId.AnemoHypostasis;
 // The Anemo Hypostasis's moves from its wiki page. The wiki gives no timings, so each move's windup and recovery are
 // The common enemies' until measured, the provisional timings the change names
 export const ANEMO_HYPOSTASIS_MOVES: BossMove[] = [

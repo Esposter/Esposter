@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const THUNDER_MANIFESTATION_ENEMY_KIND = EnemyKindId.ThunderManifestation;
 // The Thunder Manifestation's attacks from its wiki page, in the order the page lists them: the five it uses while it
 // Is not enraged, then the seven it uses once it is. Blink deals no damage, so it is not a move. Enraged is
 // Reached when its Fury bar fills at the health share exported below, or when a Close-Range Detection or Shockwave hit

@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const GLUTTONOUS_YUMKASAUR_MOUNTAIN_KING_ENEMY_KIND = EnemyKindId.GluttonousYumkasaurMountainKing;
 // The Gluttonous Yumkasaur Mountain King's attacks from its wiki page, in the order the page lists them
 // The wiki gives no timings, so each move's windup and recovery are the common enemies', PROVISIONAL until measured
 export const GLUTTONOUS_YUMKASAUR_MOUNTAIN_KING_MOVES: BossMove[] = [

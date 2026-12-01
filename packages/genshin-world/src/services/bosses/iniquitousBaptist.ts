@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const INIQUITOUS_BAPTIST_ENEMY_KIND = EnemyKindId.IniquitousBaptist;
 // The Iniquitous Baptist's attacks from its wiki page, in the order the page lists them. Teleport deals no share of
 // ATK, so It is left out. Elemental Rings is used in the overworld only and its nodes each deal their own element, and
 // Phase Cycle's Orbs match the current and next shields, so neither is listed with one element. Each Phase block is

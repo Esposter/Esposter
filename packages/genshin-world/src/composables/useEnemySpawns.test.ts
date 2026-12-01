@@ -4,9 +4,9 @@ import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
+import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { EnemyKindIds } from "#src/models/enemy/EnemyKindId";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
-import { EnemyKindMovesLoaderMap } from "#src/services/bosses/EnemyKindMovesLoaderMap";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { flushReads } from "#src/services/shared/flushReads.test";

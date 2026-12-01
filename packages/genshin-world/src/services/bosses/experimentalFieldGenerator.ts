@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const EXPERIMENTAL_FIELD_GENERATOR_ENEMY_KIND = EnemyKindId.ExperimentalFieldGenerator;
 // The Experimental Field Generator's attacks from its wiki page, in the order the page lists them. The Gravity
 // Reduction field is not given a move, as it covers the arena in a gravity field that waits on the scene export.
 // Gravity Ripple and the three Enhanced Attacks are used only while that field is active, a phase not yet run. The

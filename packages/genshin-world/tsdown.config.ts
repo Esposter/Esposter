@@ -1,5 +1,6 @@
 import type { UserConfig } from "tsdown";
 
+import { generateEnemyKindMovesLoaderMap } from "#scripts/bosses/generateEnemyKindMovesLoaderMap";
 import { KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { generateCharacterKitMap } from "#scripts/kit/generateCharacterKitMap";
 import { tresCustomElements } from "#scripts/tres/tresCustomElements";
@@ -85,6 +86,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ 
   hooks: {
     "build:prepare": async ({ options: { cwd } }) => {
       await generateCharacterKitMap(cwd);
+      await generateEnemyKindMovesLoaderMap(cwd);
       generateBarrels(cwd, [
         KIT_MODULE_DIRECTORY,
         AVATAR_MODULE_DIRECTORY,

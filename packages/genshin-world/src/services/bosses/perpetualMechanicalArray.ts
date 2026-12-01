@@ -1,7 +1,9 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const PERPETUAL_MECHANICAL_ARRAY_ENEMY_KIND = EnemyKindId.PerpetualMechanicalArray;
 // The Perpetual Mechanical Array's attacks from its wiki page, in the order the page lists them. Defensive Mode is
 // Not an attack: it summons four Ruin Sentinels, and `stepPerpetualMechanicalArrayFight` steps it. The wiki's range and
 // Priority rules are not yet run, so the moves go in turn. Each move's windup and recovery are the common enemies'

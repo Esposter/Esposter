@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const LEGATUS_GOLEM_ENEMY_KIND = EnemyKindId.LegatusGolem;
 // The Legatus Golem's attacks from its wiki page, in the order the page lists them. Geo Shield is the golem's shield
 // And the paralysis its break leaves, not an attack, so it is not a move, and its numbers are constants below. Most
 // Attack names are unofficial, as the wiki gives them. The World Quest version of Resonant Detonation is not modelled.

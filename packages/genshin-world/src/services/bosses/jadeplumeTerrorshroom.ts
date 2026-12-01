@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const JADEPLUME_TERRORSHROOM_ENEMY_KIND = EnemyKindId.JadeplumeTerrorshroom;
 // The Jadeplume Terrorshroom's attacks from its wiki page, in the order the page lists them. Majestic Dance, Barrage
 // And Volatile Spore Cloud are its normal attacks, Feather Spreading, Furious Charge and Rapid Pecks follow a full Fury
 // Bar, and Proliferating Spores follows Burning landing on it while it is not activated, the Scorched state. The Fury

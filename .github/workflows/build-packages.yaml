@@ -42,9 +42,10 @@ jobs:
       # reads one — so an uncommitted manifest is green everywhere else
       - name: 🔍 Check generated manifest fields are committed
         run: git diff --exit-code -- "packages/*/package.json"
-      # The kit map is committed beside its sources, so a build that writes a different copy means the commit is stale
-      - name: 🔍 Check generated kit map is committed
-        run: git diff --exit-code -- "packages/genshin-world/src/generated/characterKitMap"
+      # The kit and enemy kind maps are committed beside their sources, so a build that writes a different copy
+      # means the commit is stale
+      - name: 🔍 Check generated kit and enemy kind maps are committed
+        run: git diff --exit-code -- "packages/genshin-world/src/generated/characterKitMap" "packages/genshin-world/src/generated/enemyKindMovesLoaderMap"
       # A replay restores what the recorded run wrote, so an incomplete tree fails here, where the cause is
       # readable, rather than as a missing barrel in `typecheck`
       - name: 🔍 Verify the build is complete

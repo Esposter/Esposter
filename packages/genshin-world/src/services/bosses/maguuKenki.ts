@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const MAGUU_KENKI_ENEMY_KIND = EnemyKindId.MaguuKenki;
 // The Maguu Kenki's attacks from its wiki page, in the order the page lists them: the unconditional ones, then those
 // Used above 71% health, then those used at 71% health or lower. Oushi no Omote, Dash and Taunt deal no damage, so
 // They are not moves. The Warrior's Spirit block is the event boss Maguu Kengou, a separate enemy, so it is not here.

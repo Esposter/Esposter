@@ -1,8 +1,10 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
+export const SETEKH_WENUT_ENEMY_KIND = EnemyKindId.SetekhWenut;
 // The Setekh Wenut's attacks from its wiki page, in the order the page lists them. Transition to Phase 2 and Dig deal
 // No Share of ATK, so they are left out. Sweep and Spit are used in Phase 1 only, which the Spiral Abyss skips, the
 // Phase 2 Attacks in Phase 2 and again in Phase 3, and Floating State in Phase 3, the phases not yet run. Each move's
