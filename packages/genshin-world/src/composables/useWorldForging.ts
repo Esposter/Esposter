@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-floating-promises -- limit: match() handles both branches, so the promise it returns
-   cannot reject and nothing waits on it */
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 import type { Ref } from "vue";
@@ -12,7 +10,7 @@ import { readMondstadtBlacksmithPlace } from "#src/services/forging/readMondstad
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useIntervalFn } from "@vueuse/core";
 import { ForgeTab } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -31,14 +29,16 @@ export const useWorldForging = ({
   const { getWorldNow } = worldSessionStore;
   const forgeRecipes = computed(() => forgeRecipeRecord.value ?? []);
   const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
-  getResultAsync(() => readMondstadtBlacksmithPlace(worldSessionStore.gameDataBaseUrl)).match(
-    (place) => {
-      blacksmithPlace.value = place;
-    },
-    (error) => {
-      console.error(error);
-    },
-  );
+  getSynchronizedFunction(() =>
+    getResultAsync(() => readMondstadtBlacksmithPlace(worldSessionStore.gameDataBaseUrl)).match(
+      (place) => {
+        blacksmithPlace.value = place;
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
   // The forge's state for this session: the save holds the recipes learned, not the queues, so a reload empties them,
   // And its clock is read again each Interval while the forge screen is open so its queues' time left moves
   const forgeAmount = ref(1);

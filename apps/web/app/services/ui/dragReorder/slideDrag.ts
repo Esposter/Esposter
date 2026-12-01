@@ -6,7 +6,7 @@ import { REORDER_SLIDE_TRANSITION } from "#src/services/ui/constants";
 import { clearRowMotion } from "#src/services/ui/dragReorder/clearRowMotion";
 import { getDragSlides } from "#src/services/ui/dragReorder/getDragSlides";
 import { releaseRowTransition } from "#src/services/ui/dragReorder/releaseRowTransition";
-import { takeOne } from "@esposter/shared";
+import { getSynchronizedFunction, takeOne } from "@esposter/shared";
 
 // Every row slides from where it was let go to where it now sits, and the styles the drag set come off again once
 // Each has arrived
@@ -28,8 +28,6 @@ export const slideDrag = (context: DragReorderContext, currentPress: Press, drag
     }
     item.style.transition = REORDER_SLIDE_TRANSITION;
     item.style.translate = "";
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: releaseRowTransition clears the row once its
-       animations settle, and a drag's slide has nothing to await it */
-    releaseRowTransition(context, item);
+    getSynchronizedFunction(() => releaseRowTransition(context, item))();
   }
 };

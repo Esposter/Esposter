@@ -1,6 +1,3 @@
-/* oxlint-disable typescript/no-floating-promises -- limit: loadAccountSave settles every failure itself, so nothing
-   waits on the run it returns, and persist settles every failure itself, so the promise it returns cannot reject and
-   nothing waits on it */
 import type { GenshinSave } from "genshin-world/save";
 
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
@@ -17,7 +14,7 @@ import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { checkIsTRPCConflict } from "#src/services/trpc/checkIsTRPCConflict";
 import { useAlertStore } from "#src/store/alert";
 import { useConnectionStore } from "#src/store/realtime/connection";
-import { checkIsServer, getResult, InvalidOperationError, Operation } from "@esposter/shared";
+import { checkIsServer, getResult, getSynchronizedFunction, InvalidOperationError, Operation } from "@esposter/shared";
 import { StorageSerializers } from "@vueuse/core";
 import {
   createStartingGenshinSave,
@@ -199,6 +196,7 @@ export const useGenshinSave = async () => {
     syncJournal();
   };
   const persist = createSingleFlight(sendSave);
+  const persistInBackground = getSynchronizedFunction(persist);
   // Signed out, the page plays the browser's save. Signed in, the account's save is loaded, and a guest save the
   // Browser Holds is uploaded when the account has none, or merged into the account's when it has one A guest with no
   // Save of their own starts as a new player, whose Original Resin is the game's cap as its record gives it
@@ -208,7 +206,6 @@ export const useGenshinSave = async () => {
     persistedJson = JSON.stringify(latestSave);
     isSaveLoaded.value = true;
   };
-  // The load settles every failure itself, so the run it starts cannot reject and nothing waits on it
   const loadAccountSave = (accountUserId: string) => {
     const guestSave = readGuestSave();
     return runScope.run(
@@ -252,7 +249,7 @@ export const useGenshinSave = async () => {
     if (checkIsServer() || journalUserId.value) return;
 
     journalUserId.value = accountUserId;
-    loadAccountSave(accountUserId);
+    getSynchronizedFunction(loadAccountSave)(accountUserId);
   };
   if (!checkIsServer()) {
     // A session another sign-in replaced hears it on the person's user socket, which carries the replacing
@@ -267,13 +264,13 @@ export const useGenshinSave = async () => {
     // Survives a page closed before the send lands
     const leave = () => {
       syncJournal();
-      persist();
+      persistInBackground();
     };
     onScopeDispose(() => {
       leave();
     });
     useWorkerInterval(() => {
-      persist();
+      persistInBackground();
     }, AUTOSAVE_INTERVAL_MS);
     useEventListener(
       () => window.document,

@@ -56,29 +56,28 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   );
   const advanceAchievementsWith = (achievementEvents: AchievementEvent[]) => {
     if (achievementEvents.length === 0) return;
-    // `match()` handles both branches, so the promise
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits on
-       it */
-    getResultAsync(() => readAchievements(worldSessionStore.gameDataBaseUrl)).match(
-      ({ achievements }) => {
-        const now = getWorldNow();
-        let primogems = 0;
-        let nextProgressMap = achievementProgressMap.value;
-        for (const achievementEvent of achievementEvents) {
-          const advance = advanceAchievements(achievements, nextProgressMap, achievementEvent, now);
-          primogems += advance.primogems;
-          nextProgressMap = advance.progressMap;
-        }
-        achievementProgressMap.value = nextProgressMap;
-        setWallet({
-          ...worldSessionStore.wallet,
-          [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + primogems,
-        });
-      },
-      (error) => {
-        console.error(error);
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readAchievements(worldSessionStore.gameDataBaseUrl)).match(
+        ({ achievements }) => {
+          const now = getWorldNow();
+          let primogems = 0;
+          let nextProgressMap = achievementProgressMap.value;
+          for (const achievementEvent of achievementEvents) {
+            const advance = advanceAchievements(achievements, nextProgressMap, achievementEvent, now);
+            primogems += advance.primogems;
+            nextProgressMap = advance.progressMap;
+          }
+          achievementProgressMap.value = nextProgressMap;
+          setWallet({
+            ...worldSessionStore.wallet,
+            [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + primogems,
+          });
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
   };
   const start = (savedAchievementProgressMap: ReadonlyMap<number, AchievementProgress>) => {
     achievementProgressMap.value = savedAchievementProgressMap;

@@ -209,16 +209,16 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     ({ characterBody, getMapCamera, regionCityIds } = saved);
     foundOculusIds.value = saved.foundOculusIds;
     regionStatueProgressMap.value = saved.regionStatueProgressMap;
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: match() handles both branches, so the promise
-       it returns cannot reject and nothing waits on it */
-    getResultAsync(() => readOculusPlaces(worldSessionStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`)).match(
-      (places) => {
-        oculusPlaces.value = places;
-      },
-      (error) => {
-        console.error(error);
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readOculusPlaces(worldSessionStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`)).match(
+        (places) => {
+          oculusPlaces.value = places;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
     // A region the save has started reads its levels on load, so the maximum stamina it raised holds from the start,
     // Not From the region's next read
     for (const [regionId, { level }] of saved.regionStatueProgressMap)

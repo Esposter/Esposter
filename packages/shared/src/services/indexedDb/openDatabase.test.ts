@@ -1,11 +1,9 @@
-/* oxlint-disable typescript/no-floating-promises -- limit: the first put succeeds before the second aborts the
-   transaction, so its promise cannot reject; match() handles both branches, so the promise it returns cannot reject and
-   the upgrade has nothing to await it */
 import type { DatabaseOpenOptions } from "#src/models/indexedDb/DatabaseOpenOptions";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
 
 import { getResultAsync } from "#src/services/error/getResultAsync";
 import { openDatabase } from "#src/services/indexedDb/openDatabase";
+import { getSynchronizedFunction } from "#src/util/function/getSynchronizedFunction";
 import { noop } from "#src/util/function/noop";
 import { IDBVersionChangeEvent } from "fake-indexeddb";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -132,9 +130,12 @@ describe(openDatabase, () => {
         const store = upgradeDatabase.createObjectStore("users", { keyPath: "id" });
         store.createIndex("name", "name", { unique: true });
         upgradeTransactions.push(transaction);
-        store.put({ id: 1, name: "a" });
+        // The first put succeeds before the second aborts the transaction, so its promise cannot reject
+        getSynchronizedFunction(() => store.put({ id: 1, name: "a" }))();
         // The second name fails its request, which aborts the transaction, so its rejection is handled as it is made
-        getResultAsync(() => store.put({ id: 2, name: "a" })).match(noop, console.error);
+        getSynchronizedFunction(() =>
+          getResultAsync(() => store.put({ id: 2, name: "a" })).match(noop, console.error),
+        )();
       },
     });
 

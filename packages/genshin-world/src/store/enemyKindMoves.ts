@@ -3,7 +3,7 @@ import type { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 
 import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { checkIsEnemyKindId } from "#src/services/enemy/checkIsEnemyKindId";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -28,20 +28,19 @@ export const useWorldEnemyKindMovesStore = defineStore("world/enemyKindMoves", (
       isLoading = true;
       if (requestedEnemyKindIds.has(enemyKindId)) continue;
       requestedEnemyKindIds.add(enemyKindId);
-      // `match()` handles both branches, so the promise
-      /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits
-         on it */
-      getResultAsync(loadMoves).match(
-        (moves) => {
-          enemyKindMovesMap.value = { ...enemyKindMovesMap.value, [enemyKindId]: moves };
-        },
-        (error) => {
-          console.error(error);
-          const failures = (enemyKindMovesFailureMap.value[enemyKindId] ?? 0) + 1;
-          enemyKindMovesFailureMap.value = { ...enemyKindMovesFailureMap.value, [enemyKindId]: failures };
-          if (failures < ENEMY_KIND_MOVES_ATTEMPTS) requestedEnemyKindIds.delete(enemyKindId);
-        },
-      );
+      getSynchronizedFunction(() =>
+        getResultAsync(loadMoves).match(
+          (moves) => {
+            enemyKindMovesMap.value = { ...enemyKindMovesMap.value, [enemyKindId]: moves };
+          },
+          (error) => {
+            console.error(error);
+            const failures = (enemyKindMovesFailureMap.value[enemyKindId] ?? 0) + 1;
+            enemyKindMovesFailureMap.value = { ...enemyKindMovesFailureMap.value, [enemyKindId]: failures };
+            if (failures < ENEMY_KIND_MOVES_ATTEMPTS) requestedEnemyKindIds.delete(enemyKindId);
+          },
+        ),
+      )();
     }
     return isLoading;
   };

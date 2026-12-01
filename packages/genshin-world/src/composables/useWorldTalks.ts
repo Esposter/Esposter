@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-floating-promises -- limit: match() handles both branches, so the promise it returns
-   cannot reject and nothing waits on it */
 import type { Talk } from "#src/models/dialogue/Talk";
 import type { GcgLevels } from "#src/models/gcg/GcgLevels";
 import type { Interactable } from "#src/models/interaction/Interactable";
@@ -17,7 +15,7 @@ import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -56,37 +54,45 @@ export const useWorldTalks = ({
   // Screen's static Graph. Until they arrive, or if they cannot be read, no duel is offered
   const gcgLevels = shallowRef<GcgLevels>();
   const gcgDuelRule = shallowRef<typeof findGcgTalkDuelGameId>();
-  getResultAsync(async () => {
-    const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
-      import("#src/services/gcg/findGcgTalkDuelGameId"),
-      import("#src/services/gcg/readGcgLevels"),
-    ]);
-    gcgDuelRule.value = findDuelGameId;
-    return readGcgLevels(worldSessionStore.gameDataBaseUrl);
-  }).match(
-    (newGcgLevels) => {
-      gcgLevels.value = newGcgLevels;
-    },
-    (error) => {
-      console.error(error);
-    },
-  );
-  getResultAsync(() => readStandingTalks(worldSessionStore.gameDataBaseUrl)).match(
-    (newStandingTalks) => {
-      standingTalks.value = newStandingTalks;
-    },
-    (error) => {
-      console.error(error);
-    },
-  );
-  getResultAsync(() => StandingTalkTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl)).match(
-    (newStandingTalkTextMap) => {
-      standingTalkTextMap.value = newStandingTalkTextMap;
-    },
-    (error) => {
-      console.error(error);
-    },
-  );
+  getSynchronizedFunction(() =>
+    getResultAsync(async () => {
+      const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
+        import("#src/services/gcg/findGcgTalkDuelGameId"),
+        import("#src/services/gcg/readGcgLevels"),
+      ]);
+      gcgDuelRule.value = findDuelGameId;
+      return readGcgLevels(worldSessionStore.gameDataBaseUrl);
+    }).match(
+      (newGcgLevels) => {
+        gcgLevels.value = newGcgLevels;
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
+  getSynchronizedFunction(() =>
+    getResultAsync(() => readStandingTalks(worldSessionStore.gameDataBaseUrl)).match(
+      (newStandingTalks) => {
+        standingTalks.value = newStandingTalks;
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
+  getSynchronizedFunction(() =>
+    getResultAsync(() =>
+      StandingTalkTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
+    ).match(
+      (newStandingTalkTextMap) => {
+        standingTalkTextMap.value = newStandingTalkTextMap;
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
   const talkMap = computed(() =>
     mergeTalks(
       [

@@ -31,7 +31,7 @@ import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
 import { stepAbyssArena } from "#src/services/spiralAbyss/stepAbyssArena";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -105,18 +105,18 @@ export const useWorldSpiralAbyss = ({
     }
     if (isReadingAbyssTables) return;
     isReadingAbyssTables = true;
-    // `match()` handles both branches, so the promise it returns
-    // oxlint-disable-next-line typescript/no-floating-promises -- limit: cannot reject, and nothing waits on it
-    getResultAsync(() => readAbyssTables(worldSessionStore.gameDataBaseUrl)).match(
-      (tables) => {
-        abyssTables.value = tables;
-        abyssEntrancePeriod.value = findAbyssPeriodAt(tables.periods, openedAt);
-      },
-      (error) => {
-        isReadingAbyssTables = false;
-        console.error(error);
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readAbyssTables(worldSessionStore.gameDataBaseUrl)).match(
+        (tables) => {
+          abyssTables.value = tables;
+          abyssEntrancePeriod.value = findAbyssPeriodAt(tables.periods, openedAt);
+        },
+        (error) => {
+          isReadingAbyssTables = false;
+          console.error(error);
+        },
+      ),
+    )();
   };
   // A chamber's arena starts on the party set, and a Benediction's lines hold for the chamber alone, so a refused arena
   // Keeps none. The carry of the last clear lands on the members still in the party as the chamber starts, and is spent

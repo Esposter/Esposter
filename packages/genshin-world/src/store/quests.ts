@@ -15,7 +15,7 @@ import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
 import { readQuestChaptersOrEmpty } from "#src/store/readQuestChaptersOrEmpty";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -95,32 +95,33 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const start = (savedQuestProgressMap: ReadonlyMap<string, QuestProgress>) => {
     questProgressMap.value = savedQuestProgressMap;
     events.on("questEvent", doQuestEvent);
-    /* oxlint-disable typescript/no-floating-promises -- limit: match() handles both branches, so the promise it returns
-       cannot reject and nothing waits on it */
-    getResultAsync(() =>
-      Promise.all([
-        readQuests(worldSessionStore.gameDataBaseUrl),
-        readQuestChaptersOrEmpty(worldSessionStore.gameDataBaseUrl),
-      ]),
-    ).match(
-      ([newQuests, newQuestChapters]) => {
-        quests.value = newQuests;
-        questChapters.value = newQuestChapters;
-        questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
-      },
-      (error) => {
-        console.error(error);
-      },
-    );
-    getResultAsync(() => QuestTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl)).match(
-      (newQuestTextMap) => {
-        questTextMap.value = newQuestTextMap;
-      },
-      (error) => {
-        console.error(error);
-      },
-    );
-    // oxlint-enable typescript/no-floating-promises
+    getSynchronizedFunction(() =>
+      getResultAsync(() =>
+        Promise.all([
+          readQuests(worldSessionStore.gameDataBaseUrl),
+          readQuestChaptersOrEmpty(worldSessionStore.gameDataBaseUrl),
+        ]),
+      ).match(
+        ([newQuests, newQuestChapters]) => {
+          quests.value = newQuests;
+          questChapters.value = newQuestChapters;
+          questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+    getSynchronizedFunction(() =>
+      getResultAsync(() => QuestTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl)).match(
+        (newQuestTextMap) => {
+          questTextMap.value = newQuestTextMap;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
   };
   const stop = () => {
     quests.value = [];

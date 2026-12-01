@@ -25,7 +25,7 @@ import { toHandbookDayCommissions } from "#src/services/handbook/toHandbookDayCo
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -63,26 +63,26 @@ export const useWorldCommissions = ({
       tasks: commissionSlices.value.flatMap(({ tasks }) => tasks),
     };
   });
-  // `match()` handles both branches, so the promise it returns
-  // oxlint-disable-next-line typescript/no-floating-promises -- limit: cannot reject, and nothing waits on it
-  getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
-    (slices) => {
-      commissionSlices.value = slices;
-      const now = getWorldNow();
-      const heldPlaces = new Set(questTargetIds.value);
-      commissionDay.value = computeCommissionDay(
-        savedCommissionDay,
-        now,
-        joinCommissionPool(slices, finishedMainQuestIds.value),
-        heldPlaces,
-        rank.value,
-        Math.random,
-      );
-    },
-    (error) => {
-      console.error(error);
-    },
-  );
+  getSynchronizedFunction(() =>
+    getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
+      (slices) => {
+        commissionSlices.value = slices;
+        const now = getWorldNow();
+        const heldPlaces = new Set(questTargetIds.value);
+        commissionDay.value = computeCommissionDay(
+          savedCommissionDay,
+          now,
+          joinCommissionPool(slices, finishedMainQuestIds.value),
+          heldPlaces,
+          rank.value,
+          Math.random,
+        );
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
   // Earns half points, held up to the storage the day's finished commissions leave, which is read here so a commission
   // Finished by The same event counts, and the points past the storage are kept as Long-Term Encounter Points in the
   // Major version the game is in now

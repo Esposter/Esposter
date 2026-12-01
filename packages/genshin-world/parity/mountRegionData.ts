@@ -1,6 +1,6 @@
 import type { ViteDevServer } from "vite";
 
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { readFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 
@@ -16,16 +16,16 @@ export const mountRegionData = ({ middlewares }: Pick<ViteDevServer, "middleware
       next();
       return;
     }
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: match() handles both branches, so the promise
-       it returns cannot reject and nothing waits on it */
-    getResultAsync(() => readFile(join(REGION_DATA_DIRECTORY, basename(url)))).match(
-      (json) => {
-        response.setHeader("Content-Type", "application/json");
-        response.end(json);
-      },
-      () => {
-        next();
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readFile(join(REGION_DATA_DIRECTORY, basename(url)))).match(
+        (json) => {
+          response.setHeader("Content-Type", "application/json");
+          response.end(json);
+        },
+        () => {
+          next();
+        },
+      ),
+    )();
   });
 };

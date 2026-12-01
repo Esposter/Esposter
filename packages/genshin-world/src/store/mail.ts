@@ -17,7 +17,7 @@ import { readMailText } from "#src/services/mail/readMailText";
 import { removeExpiredMails } from "#src/services/mail/removeExpiredMails";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync, noop } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
@@ -47,26 +47,25 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     const { gameDataBaseUrl, language } = worldSessionStore;
     const load = Symbol("mail load");
     loading = load;
-    // `match()` handles both branches, so the promise
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits on
-       it */
-    getResultAsync(async () => {
-      const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
-      const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
-      const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
-      const [mailRows, maxMailCount, textMap] = await Promise.all([
-        readMailRows(gameDataBaseUrl, [...mailIds]),
-        readMailMaxCount(gameDataBaseUrl),
-        readMailText(gameDataBaseUrl, language),
-      ]);
-      if (loading !== load) return;
-      const now = getWorldNow();
-      const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
-      mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
-      mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
-    }).match(noop, (error) => {
-      if (loading === load) console.error(error);
-    });
+    getSynchronizedFunction(() =>
+      getResultAsync(async () => {
+        const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
+        const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
+        const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
+        const [mailRows, maxMailCount, textMap] = await Promise.all([
+          readMailRows(gameDataBaseUrl, [...mailIds]),
+          readMailMaxCount(gameDataBaseUrl),
+          readMailText(gameDataBaseUrl, language),
+        ]);
+        if (loading !== load) return;
+        const now = getWorldNow();
+        const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
+        mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
+        mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
+      }).match(noop, (error) => {
+        if (loading === load) console.error(error);
+      }),
+    )();
   };
   const stop = () => {
     loading = undefined;

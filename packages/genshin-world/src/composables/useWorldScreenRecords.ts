@@ -6,7 +6,7 @@ import { holdRecord } from "#src/services/screen/holdRecord";
 import { ScreenKindRecordKeysMap } from "#src/services/screen/ScreenKindRecordKeysMap";
 import { ScreenRecordLoaderMap } from "#src/services/screen/ScreenRecordLoaderMap";
 import { useWorldScreenStore } from "#src/store/screen";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { shallowReactive, watch } from "vue";
 
@@ -22,18 +22,18 @@ export const useWorldScreenRecords = ({ gameDataBaseUrl }: { gameDataBaseUrl: st
   const readRecord = (screen: ScreenKind, key: ScreenRecordKey) => {
     if (records[key] !== undefined || readingKeys.has(key)) return;
     readingKeys.add(key);
-    // `match()` handles both branches, so the promise it returns
-    // oxlint-disable-next-line typescript/no-floating-promises -- limit: cannot reject, and nothing waits on it
-    getResultAsync((): Promise<ScreenRecords[ScreenRecordKey]> => ScreenRecordLoaderMap[key](gameDataBaseUrl)).match(
-      (record) => {
-        holdRecord(records, key, record);
-      },
-      (error) => {
-        readingKeys.delete(key);
-        console.error(error);
-        if (screenKind.value === screen) closeScreen();
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync((): Promise<ScreenRecords[ScreenRecordKey]> => ScreenRecordLoaderMap[key](gameDataBaseUrl)).match(
+        (record) => {
+          holdRecord(records, key, record);
+        },
+        (error) => {
+          readingKeys.delete(key);
+          console.error(error);
+          if (screenKind.value === screen) closeScreen();
+        },
+      ),
+    )();
   };
   watch(screenKind, (kind) => {
     for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(kind, key);

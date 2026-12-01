@@ -17,7 +17,7 @@ import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useLoop, useTres } from "@tresjs/core";
 
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
@@ -62,20 +62,20 @@ export const useRegionData = (
     onLoaded: (loaded: TLoaded) => void,
   ) => {
     pendingIds.add(id);
-    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: match() handles both branches, so the promise
-       it returns cannot reject and a frame has nothing to await it */
-    getResultAsync(() => measureLoadStep("regions", load())).match(
-      (loaded) => {
-        pendingIds.delete(id);
-        onLoaded(loaded);
-        settle();
-      },
-      (error) => {
-        pendingIds.delete(id);
-        console.error(error);
-        settle();
-      },
-    );
+    getSynchronizedFunction(() =>
+      getResultAsync(() => measureLoadStep("regions", load())).match(
+        (loaded) => {
+          pendingIds.delete(id);
+          onLoaded(loaded);
+          settle();
+        },
+        (error) => {
+          pendingIds.delete(id);
+          console.error(error);
+          settle();
+        },
+      ),
+    )();
   };
   const checkIsRecheckDue = createRecheckDueCheck();
 

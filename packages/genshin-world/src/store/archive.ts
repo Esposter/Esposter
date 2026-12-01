@@ -141,21 +141,20 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // The Travel Log entries of the main quests finished are opened as each one finishes, read off the Archive's table
     // When first needed, since the Archive's own screen may not have been opened
     events.on("parentQuestFinish", () => {
-      // `match()` handles both branches, so the promise
-      /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits
-         on it */
-      getResultAsync(() => readTravelLogEntries(worldSessionStore.gameDataBaseUrl)).match(
-        (entries) => {
-          archiveProgressMap.value = openTravelLogEntries(
-            archiveProgressMap.value,
-            entries,
-            worldQuestsStore.finishedMainQuestIds,
-          );
-        },
-        (error) => {
-          console.error(error);
-        },
-      );
+      getSynchronizedFunction(() =>
+        getResultAsync(() => readTravelLogEntries(worldSessionStore.gameDataBaseUrl)).match(
+          (entries) => {
+            archiveProgressMap.value = openTravelLogEntries(
+              archiveProgressMap.value,
+              entries,
+              worldQuestsStore.finishedMainQuestIds,
+            );
+          },
+          (error) => {
+            console.error(error);
+          },
+        ),
+      )();
     });
     // Every change to the bag opens the entries of what the bag takes in, and the Equipment entry of each artifact set
     // The bag now holds every piece of
