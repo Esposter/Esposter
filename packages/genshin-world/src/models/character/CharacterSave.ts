@@ -5,7 +5,7 @@ import type { Weapon } from "#src/models/weapon/Weapon";
 import { artifactSchema } from "#src/models/artifact/Artifact";
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { CombatTalent } from "#src/models/character/CombatTalent";
-import { MAX_WEAPON_REFINEMENT } from "#src/services/weapon/constants";
+import { weaponSchema } from "#src/models/weapon/Weapon";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 import { createUniqueArraySchema } from "@esposter/shared";
 import { z } from "zod";
@@ -34,11 +34,5 @@ export const characterSaveSchema = z.object({
   level: z.int().positive(),
   stellaFortunaCount: z.int().nonnegative(),
   talentLevels: z.record(z.enum(CombatTalent), z.int().positive()),
-  weapon: z.object({
-    ascension: z.int().nonnegative(),
-    experience: z.int().nonnegative(),
-    id: z.int().positive(),
-    level: z.int().positive(),
-    refinement: z.int().positive().max(MAX_WEAPON_REFINEMENT),
-  }),
+  weapon: weaponSchema,
 }) satisfies z.ZodType<CharacterSave>;

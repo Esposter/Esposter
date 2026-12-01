@@ -8,7 +8,6 @@ export interface CharacterScale {
   modelHeightMetres: number;
   pmxHeightUnits: number;
 }
-
 // One record of the game data, under the key `characterModels/scale`: each measured character's scale by its id
 export type CharacterScaleRecord = Record<string, CharacterScale>;
 

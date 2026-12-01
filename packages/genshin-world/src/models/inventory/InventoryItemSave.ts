@@ -2,8 +2,8 @@ import type { Artifact } from "#src/models/artifact/Artifact";
 
 import { artifactSchema } from "#src/models/artifact/Artifact";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { weaponSchema } from "#src/models/weapon/Weapon";
 import { MAX_ITEM_QUANTITY } from "#src/services/inventory/constants";
-import { MAX_WEAPON_REFINEMENT } from "#src/services/weapon/constants";
 import { z } from "zod";
 
 export type InventoryItemSave = ArtifactInventoryItemSave | StackInventoryItemSave | WeaponInventoryItemSave;
@@ -45,11 +45,8 @@ export const inventoryItemSaveSchema = z.discriminatedUnion("kind", [
     quantity: z.int().positive().max(MAX_ITEM_QUANTITY),
   }),
   inventoryItemSaveBaseSchema.extend({
-    ascension: z.int().nonnegative(),
-    experience: z.int().nonnegative(),
+    ...weaponSchema.omit({ id: true }).shape,
     kind: z.literal(InventoryItemKind.Weapon),
-    level: z.int().positive(),
     quantity: z.literal(1),
-    refinement: z.int().min(1).max(MAX_WEAPON_REFINEMENT),
   }),
 ]) satisfies z.ZodType<InventoryItemSave>;

@@ -10,7 +10,6 @@ export interface ConstellationDepot {
   depotId: number;
   stellaFortuna: StellaFortuna;
 }
-
 // The Stella Fortuna a set's constellations spend, one each.
 // It holds the game's id for its item, and the text id of its name, which the names are read by.
 // Every constellation of a set spends the one item.
