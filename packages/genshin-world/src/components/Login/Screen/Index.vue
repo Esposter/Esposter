@@ -20,7 +20,7 @@ import {
   LOGIN_TRAVELER_GENDER,
 } from "#src/services/login/constants";
 import { createTresRenderer } from "#src/services/scene/createTresRenderer";
-import { checkIsNestedInteraction } from "@esposter/shared";
+import { checkIsBlankText, checkIsNestedInteraction } from "@esposter/shared";
 import { TresCanvas } from "@tresjs/core";
 import { useRafFn, useTimeoutFn, watchImmediate } from "@vueuse/core";
 import { GENSHIN_TONE_MAPPING, QualityTier } from "genshin-engine";
@@ -77,8 +77,10 @@ const {
 } = defineProps<Props>();
 const emit = defineEmits<{ begin: []; ready: []; retry: [] }>();
 // The name the screen welcomes the player by, the game's own word for the Traveler until they have chosen one
-const shownPlayerName = computed(
-  () => playerName || fillLinePlaceholders(gameText[GameTextKey.Traveler], "", LOGIN_TRAVELER_GENDER),
+const shownPlayerName = computed(() =>
+  checkIsBlankText(playerName)
+    ? fillLinePlaceholders(gameText[GameTextKey.Traveler], "", LOGIN_TRAVELER_GENDER)
+    : playerName,
 );
 const isSpinnerShown = ref(false);
 // How much of its lead is left when the door begins to form, which starts its low layer, and whether it has risen into

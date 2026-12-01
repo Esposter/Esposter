@@ -2,6 +2,7 @@
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
 import type { GameText } from "genshin-text";
 
+import { ID_SEPARATOR } from "@esposter/shared";
 import { GameButton, GameButtonKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
@@ -32,7 +33,7 @@ const emit = defineEmits<{
   <div class="offer-choice">
     <GameButton
       v-for="offer of offers"
-      :key="`${offer.claimCount}-${offer.condensedResinCount}-${offer.resin}`"
+      :key="`${offer.claimCount}${ID_SEPARATOR}${offer.condensedResinCount}${ID_SEPARATOR}${offer.resin}`"
       class="offer"
       :kind="GameButtonKind.Row"
       tip=""

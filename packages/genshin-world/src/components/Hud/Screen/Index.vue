@@ -173,7 +173,7 @@ const emit = defineEmits<{
     </GameRect>
     <HudQuickSwap v-if="isQuickSwapOpen" :game-text />
     <!-- The stamina meter stands on the screen itself rather than in its rect of the tree, which sits at the screen's
-         Middle, since the recordings show it beside the character wherever the character stands -->
+         middle, since the recordings show it beside the character wherever the character stands -->
     <HudStamina :frame :game-text :max-stamina />
     <HudSheerCold :frame :game-text />
     <!-- The prompts beside the centre, a row each, under the popups the slot holds -->

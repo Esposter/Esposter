@@ -10,7 +10,7 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { checkIsNextMemberAsked } from "#src/services/party/checkIsNextMemberAsked";
 import { PARTY_MEMBER_INPUT_ACTIONS, PARTY_SWITCH_COOLDOWN_SECONDS } from "#src/services/party/constants";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
-import { takeOne } from "@esposter/shared";
+import { checkIsBlankText, takeOne } from "@esposter/shared";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
@@ -38,7 +38,7 @@ const switchCooldownShare = computed(() =>
   Math.max(0, 1 - (frame.seconds - party.switchedSeconds) / PARTY_SWITCH_COOLDOWN_SECONDS),
 );
 const getName = (characterId: number): string => {
-  if (characterId === TRAVELER_CHARACTER_ID && travelerName) return travelerName;
+  if (characterId === TRAVELER_CHARACTER_ID && !checkIsBlankText(travelerName)) return travelerName;
   const nameTextId = characterDataMap.get(characterId)?.nameTextId ?? "";
   return nameTextMap?.[nameTextId] || "";
 };
@@ -53,10 +53,10 @@ const rows = computed(() =>
 
 <template>
   <!-- The deployed team down the right, a row a member in slot order, centred about a fixed point of the game's
-       Container for it: the member's name over its HP bar before a round portrait and, for the keys, its slot's key.
+       container for it: the member's name over its HP bar before a round portrait and, for the keys, its slot's key.
        For the keys the member on the field has its name and portrait stand forward on a band, a pointer after the name
-       And no bar, its health being the HUD's own; a member who is down is greyed, and after a switch every other row
-       Darkens by the share of the cooldown left. A press on a row taps its slot's key, as the number keys do -->
+       and no bar, its health being the HUD's own; a member who is down is greyed, and after a switch every other row
+       darkens by the share of the cooldown left. A press on a row taps its slot's key, as the number keys do -->
   <ol class="party" :class="{ touch: isTouch }">
     <li v-for="{ action, characterId, index } of rows" :key="characterId">
       <HudPartyRow
@@ -78,13 +78,13 @@ const rows = computed(() =>
 <style scoped>
 /* Measured by script off five recordings of the English PC client's keys at 1080 high and four of the mobile client:
    The PC client's rows of one, two and four members centre within a quarter pixel of one another, 71.25 canvas units
-   Above `TeamBtnContainer`'s middle, on an 80 unit pitch; the mobile client's centre on its middle, on a 76 unit pitch.
-   For the keys, a name 22 units high over a bar 69 by 5, 19 before the portrait, 56 across, and the slot's cap 21
-   Past it and 33 in from the container's right edge; on touch, no cap, the row's right padding 50 canvas units. A padding of 32
-   set each portrait and name about 18 pixels right of `hud-world-pickup` at 934 high, so 50 is fitted to that still.
-   The bar 58 wide 9 before the portrait, its left end 173 in. The field member's name and portrait stand 20 units forward.
-   Provisional: the band and the pointer that mark it, the grey of a member who is down and the darkening after a
-   Switch */
+   above `TeamBtnContainer`'s middle, on an 80 unit pitch; the mobile client's centre on its middle, on a 76 unit pitch.
+   For the keys, a name 22 units high over a bar 69 by 5, 19 before the portrait, 56 across, and the slot's cap 21 past
+   it and 33 in from the container's right edge; on touch, no cap, the row's right padding 50 canvas units. A padding of
+   32 set each portrait and name about 18 pixels right of `hud-world-pickup` at 934 high, so 50 is fitted to that still.
+   The bar 58 wide 9 before the portrait, its left end 173 in. The field member's name and portrait stand 20 units
+   forward. Provisional: the band and the pointer that mark it, the grey of a member who is down and the darkening after
+   a switch */
 .party {
   display: flex;
   height: 100%;
@@ -103,7 +103,8 @@ const rows = computed(() =>
   align-items: center;
 }
 
-/* Provisional: the prompt's place under the team and its look wait on the party prompt clip in the roadmap's References sought list, of the English client at 1080 high */
+/* Provisional: the prompt's place under the team and its look wait on the party prompt clip in the roadmap's References
+   sought list, of the English client at 1080 high */
 .prompt {
   position: absolute;
   top: 100%;

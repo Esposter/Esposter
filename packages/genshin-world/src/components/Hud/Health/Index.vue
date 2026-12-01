@@ -34,10 +34,10 @@ defineProps<Props>();
 </template>
 
 <style scoped>
-/* The bar fills its container, the 512 by 20 canvas units the game draws at half scale, so every length here is in
-   Its units. Measured off the English PC client's world HUD at 1080 high and the mobile client's at 934:
-   The bar's ends come to a point 7.5 units long, its fill is a flat lime over a black at two fifths, its HP is set 28
-   Units high on its middle, and its level 25 high stands 24 units before its point */
+/* The bar fills its container, the 512 by 20 canvas units the game draws at half scale, so every length here is in its
+   units. Measured off the English PC client's world HUD at 1080 high and the mobile client's at 934: The bar's ends
+   come to a point 7.5 units long, its fill is a flat lime over a black at two fifths, its HP is set 28 units high on
+   its middle, and its level 25 high stands 24 units before its point */
 .health {
   position: relative;
   height: 100%;

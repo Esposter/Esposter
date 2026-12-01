@@ -42,7 +42,7 @@ const stepCounter = computed(() =>
 
 <template>
   <!-- The HUD's quest tracker: the quest's title, the navigated objective's distance under it, named higher or lower
-       With an arrow where it stands well above or below the character, and its step's line with how far its counted
+       with an arrow where it stands well above or below the character, and its step's line with how far its counted
        objective has come. Pressing it navigates to the quest, as V does -->
   <button class="quest-tracker" type="button" @click="tapActionKey(input, InputAction.QuestNavigation)">
     <span class="title">
@@ -68,7 +68,7 @@ const stepCounter = computed(() =>
 
 <style scoped>
 /* Provisional: the tracker's width and type, measured off a recording of the English PC client's world HUD with a quest
-   Navigated */
+   navigated */
 .quest-tracker {
   position: relative;
   display: flex;
@@ -88,7 +88,8 @@ const stepCounter = computed(() =>
 }
 
 /* Lit as a Row is, a tint laid over the tracker's own box and behind its words: hovered or focused, and a stronger one
-   pressed. Provisional, as the tracker is no list row and the HUD hover clip in the roadmap's References sought list has yet to show it lit */
+   pressed. Provisional, as the tracker is no list row and the HUD hover clip in the roadmap's References sought list
+   has yet to show it lit */
 .quest-tracker::before {
   content: "";
   position: absolute;
@@ -119,7 +120,8 @@ const stepCounter = computed(() =>
   transition-duration: 0s;
 }
 
-/* The title is white over a muted yellow underline the width of its words, its cap height 1.23 of the stand-in's at 22 */
+/* The title is white over a muted yellow underline the width of its words, its cap height 1.23 of the stand-in's at
+   22 */
 .title {
   position: relative;
   width: fit-content;
@@ -130,10 +132,10 @@ const stepCounter = computed(() =>
   letter-spacing: calc(var(--unit) * 1.2);
 }
 
-/* The world quest's mark: a gold diamond outline with a yellow exclamation mark, its centre 25 units left of the title and
-   level with its capitals, measured off `hud-world-pickup` at 934 high. Only a world quest carries this mark: the other
-   kinds' marks are not measured. Provisional: the tracker's left is not a rect of the tree, so at a 16:9 window the mark
-   reaches past the screen's left edge */
+/* The world quest's mark: a gold diamond outline with a yellow exclamation mark, its centre 25 units left of the title
+   and level with its capitals, measured off `hud-world-pickup` at 934 high. Only a world quest carries this mark: the
+   other kinds' marks are not measured. Provisional: the tracker's left is not a rect of the tree, so at a 16:9 window
+   the mark reaches past the screen's left edge */
 .kind {
   position: absolute;
   top: 0;
@@ -147,10 +149,10 @@ const stepCounter = computed(() =>
 }
 
 /* The navigated objective's line as the PC part of `world-pickup.mkv` shows it at 20 seconds and 1080 high, "Higher
-   1523m": its letters 12 high to their capitals, so a size of 17.6 in the stand-in font, whose capitals are 0.683 of its
-   size, in the brightest yellow of their pixels, after a white arrowhead 14 wide and 9 high, notched at its foot, 6 before
-   the word and level with the title's start. The phone's frame at 70 seconds reads the same. Provisional: its place under
-   the title, with the tracker's */
+   1523m": its letters 12 high to their capitals, so a size of 17.6 in the stand-in font, whose capitals are 0.683 of
+   its size, in the brightest yellow of their pixels, after a white arrowhead 14 wide and 9 high, notched at its foot, 6
+   before the word and level with the title's start. The phone's frame at 70 seconds reads the same. Provisional: its
+   place under the title, with the tracker's */
 .mark {
   display: flex;
   margin-top: calc(var(--unit) * -13);

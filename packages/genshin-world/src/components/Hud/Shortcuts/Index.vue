@@ -25,7 +25,7 @@ const shortcuts = HUD_SHORTCUTS.map(({ icon, inputAction, labelKey }) => ({
 <template>
   <!-- The top right's shortcuts the world backs, a row against the right of the game's panel for them: each the Paimon
        Menu's icon for its screen, which a press opens as its key does, named for a screen reader since it shows an icon
-       Alone -->
+       alone -->
   <ul class="shortcuts">
     <li v-for="{ glyph, inputAction, labelKey } of shortcuts" :key="inputAction">
       <GameButton
@@ -50,7 +50,7 @@ const shortcuts = HUD_SHORTCUTS.map(({ icon, inputAction, labelKey }) => ({
 
 <style scoped>
 /* Measured off `hud-world-keys` at 1080 high and `hud-world-pickup` at 934, which agree in canvas units: a shortcut
-   Every 76, the last centred 59 in from the panel's right and each 40 down, the middle of the panel's 80 */
+   every 76, the last centred 59 in from the panel's right and each 40 down, the middle of the panel's 80 */
 .shortcuts {
   display: flex;
   height: 100%;
@@ -72,7 +72,8 @@ const shortcuts = HUD_SHORTCUTS.map(({ icon, inputAction, labelKey }) => ({
 }
 
 /* Each icon the menu's trace at 0.585 of a pixel of the 1920 by 1080 screen to a pixel of the menu's 2560 wide
-   Reference, as the two stills' icons measure against the traces. Provisional: the faint shadow round it is estimated, and waits on the shortcut glyph shadow clip in the roadmap's References sought list */
+   reference, as the two stills' icons measure against the traces. Provisional: the faint shadow round it is estimated,
+   and waits on the shortcut glyph shadow clip in the roadmap's References sought list */
 .glyph {
   width: calc(var(--unit) * 0.585 * var(--glyph-width));
   height: calc(var(--unit) * 0.585 * var(--glyph-height));

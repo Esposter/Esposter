@@ -6,6 +6,25 @@ import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { cdp, page } from "vitest/browser";
 
+// Presses or lifts the left mouse button at a point of the window
+const dispatchLeftButton = async (isPressed: boolean, x: number, y: number) => {
+  await cdp().send("Input.dispatchMouseEvent", {
+    button: "left",
+    buttons: isPressed ? 1 : 0,
+    clickCount: 1,
+    type: isPressed ? "mousePressed" : "mouseReleased",
+    x,
+    y,
+  });
+};
+// Renders the screen and returns the group the touch stick moves
+const renderStickGroup = async () => {
+  await render(HudScreen, { props });
+  const stickGroup = document.querySelector(".area > .group");
+  assert.exists(stickGroup);
+  return stickGroup;
+};
+
 describe("hudScreen", () => {
   test("a character trial's countdown shows the seconds its clock has left", async () => {
     expect.hasAssertions();
@@ -26,20 +45,10 @@ describe("hudScreen", () => {
   test("a finger landing on the left half shows the stick there until it lifts", async () => {
     expect.hasAssertions();
 
-    await render(HudScreen, { props });
-    const stickGroup = document.querySelector(".area > .group");
-    assert.exists(stickGroup);
-
+    const stickGroup = await renderStickGroup();
     const landingX = window.innerWidth / 4;
     const landingY = window.innerHeight * 0.6;
-    await cdp().send("Input.dispatchMouseEvent", {
-      button: "left",
-      buttons: 1,
-      clickCount: 1,
-      type: "mousePressed",
-      x: landingX,
-      y: landingY,
-    });
+    await dispatchLeftButton(true, landingX, landingY);
 
     await expect.element(page.elementLocator(stickGroup)).toHaveStyle({ opacity: "1" });
 
@@ -47,14 +56,7 @@ describe("hudScreen", () => {
 
     expect(x + width / 2).toBeCloseTo(landingX, 0);
 
-    await cdp().send("Input.dispatchMouseEvent", {
-      button: "left",
-      buttons: 0,
-      clickCount: 1,
-      type: "mouseReleased",
-      x: landingX,
-      y: landingY,
-    });
+    await dispatchLeftButton(false, landingX, landingY);
 
     await expect.element(page.elementLocator(stickGroup)).toHaveStyle({ opacity: "0" });
   });
@@ -62,18 +64,8 @@ describe("hudScreen", () => {
   test("a finger landing at the screen's left edge stands the stick clear of the edge", async () => {
     expect.hasAssertions();
 
-    await render(HudScreen, { props });
-    const stickGroup = document.querySelector(".area > .group");
-    assert.exists(stickGroup);
-
-    await cdp().send("Input.dispatchMouseEvent", {
-      button: "left",
-      buttons: 1,
-      clickCount: 1,
-      type: "mousePressed",
-      x: 0,
-      y: window.innerHeight * 0.6,
-    });
+    const stickGroup = await renderStickGroup();
+    await dispatchLeftButton(true, 0, window.innerHeight * 0.6);
 
     await expect.element(page.elementLocator(stickGroup)).toHaveStyle({ opacity: "1" });
 
@@ -82,13 +74,6 @@ describe("hudScreen", () => {
 
     expect(x + width / 2).toBeCloseTo(TOUCH_STICK_CLEARANCE_X * (width / backSize), 0);
 
-    await cdp().send("Input.dispatchMouseEvent", {
-      button: "left",
-      buttons: 0,
-      clickCount: 1,
-      type: "mouseReleased",
-      x: 0,
-      y: window.innerHeight * 0.6,
-    });
+    await dispatchLeftButton(false, 0, window.innerHeight * 0.6);
   });
 });

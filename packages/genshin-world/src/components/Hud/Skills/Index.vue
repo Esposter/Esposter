@@ -202,7 +202,7 @@ onUnmounted(() => {
 }
 
 /* The gadget's disc and its key cap stand above the burst's, measured from the same edge as the burst's cap, in the
-   Keys' recording: the disc about 72 across centred 250 up, its cap 30 by 25 at 190 up. The 2026 PC clip's countdown
+   keys' recording: the disc about 72 across centred 250 up, its cap 30 by 25 at 190 up. The 2026 PC clip's countdown
    centres 3 up from that centre, and its medallion sits 5.5 left and 6 up of it, which the disc's icon will take */
 .gadget-key {
   bottom: calc(var(--unit) * 190);
@@ -227,11 +227,11 @@ onUnmounted(() => {
 }
 
 /* The touch layout's skill and burst as `hud-world-pickup` shows them, each a disc as the action buttons' are, measured
-   In that recording's pixels from the right edge and the foot of `GrpActionBtn` at 864 / 934 units a pixel, as the
+   in that recording's pixels from the right edge and the foot of `GrpActionBtn` at 864 / 934 units a pixel, as the
    action buttons are: the skill's of radius 61 centred 466.9 in and 129 up, and the burst's of radius 44.5 at 613.4 in
-   and 93.5 up. Each icon's
-   square is 1.355 of the skill's disc and 1.048 of the burst's, Skyward Sonnet's 84 by 90 pixel mark being 65 by 70 of
-   its icon's 128 and Wind's Grand Ode's inner circle 37.5 pixels across against its icon's 51.5 */
+   and 93.5 up. Each icon's square is 1.355 of the skill's disc and 1.048 of the burst's, Skyward Sonnet's 84 by 90
+   pixel mark being 65 by 70 of its icon's 128 and Wind's Grand Ode's inner circle 37.5 pixels across against its icon's
+   51.5 */
 .touch .skill {
   --glyph-size: calc(var(--unit) * 112.9 * 1.355);
 

@@ -62,9 +62,9 @@ const sectionAngles = computed(() =>
 
 <style scoped>
 /* The arc as `hud-stamina-climb` shows it on the English PC client at 1080 high, its centreline fitted to a circle of
-   Radius 104.5 from 27.1 degrees above its centre to 27.1 below, 7 wide, its view's origin that circle's centre, which
-   Falls on the character. It fades in over 100 ms and out over 200 ms, as the same recording shows it appear at 1.9
-   Seconds and fade, evenly, at 7.7. Provisional: that centre being the pivot */
+   radius 104.5 from 27.1 degrees above its centre to 27.1 below, 7 wide, its view's origin that circle's centre, which
+   falls on the character. It fades in over 100 ms and out over 200 ms, as the same recording shows it appear at 1.9
+   seconds and fade, evenly, at 7.7. Provisional: that centre being the pivot */
 .stamina-meter {
   position: absolute;
   top: 0;
@@ -89,15 +89,15 @@ const sectionAngles = computed(() =>
   stroke-width: 7;
 }
 
-/* The drained part a dark red at 0.38, solved on `hud-stamina-climb`'s sky: the reference's track under our track's mask
-   reads (141, 119, 119) where ours reads (125, 89, 91) at 0.55 over the sky's (174, 186, 198). The fill the yellow of its
-   core's 144 pixels on the same frame */
+/* The drained part a dark red at 0.38, solved on `hud-stamina-climb`'s sky: the reference's track under our track's
+   mask reads (141, 119, 119) where ours reads (125, 89, 91) at 0.55 over the sky's (174, 186, 198). The fill the yellow
+   of its core's 144 pixels on the same frame */
 .track {
   stroke: rgb(86 8 0 / 0.38);
 }
 
 /* The cuts between the sections a white at a quarter across the track, under the fill, as the climb shows them on the
-   Track at 0.464 and 0.936 of a pool of about 214 at 30 seconds and the fill unbroken across the first at 22 */
+   track at 0.464 and 0.936 of a pool of about 214 at 30 seconds and the fill unbroken across the first at 22 */
 .section {
   stroke: rgb(255 255 255 / 0.25);
   stroke-width: 1.5;
@@ -108,9 +108,9 @@ const sectionAngles = computed(() =>
 }
 
 /* Run low, the fill refills red and the track pulses a red #a8362a, glowing toward the character, every two thirds of a
-   Second, as the same recording shows the meter from the pool running out at 33 seconds: the pulse at its height at
+   second, as the same recording shows the meter from the pool running out at 33 seconds: the pulse at its height at
    33.27 and 33.93 and at its trough at 33.6. Provisional: the share it starts pulsing under, the glow's spread and the
-   Fill's red, the frames showing it only from empty */
+   fill's red, the frames showing it only from empty */
 .low .fill {
   stroke: #ff5a4f;
 }

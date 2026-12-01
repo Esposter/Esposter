@@ -29,7 +29,8 @@ const emit = defineEmits<{ press: [] }>();
 </template>
 
 <style scoped>
-/* The corner button is a lit disc, pressed into a deeper navy with its emblem drawn in a little, provisionally, as the HUD hover clip in the roadmap's References sought list has yet to show the emblem lit */
+/* The corner button is a lit disc, pressed into a deeper navy with its emblem drawn in a little, provisionally, as the
+   HUD hover clip in the roadmap's References sought list has yet to show the emblem lit */
 .paimon-button {
   --lit-hover-duration: v-bind(INTERACTION_HOVER_DURATION);
   --lit-press-color: rgb(30 49 63 / 0.85);

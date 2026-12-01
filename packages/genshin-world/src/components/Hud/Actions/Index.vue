@@ -96,10 +96,10 @@ onUnmounted(() => {
 
 <style scoped>
 /* Each disc and glyph as `hud-world-pickup` shows the touch layout, measured in that recording's pixels from the right
-   Edge and the foot of `GrpActionBtn`, the rect the buttons hang in, which the canvas's inset stands 76.8 pixels in, at
+   edge and the foot of `GrpActionBtn`, the rect the buttons hang in, which the canvas's inset stands 76.8 pixels in, at
    864 / 934 units a pixel: the attack's disc of radius 82 centred 308.9 in and 218 up, the jump's and the sprint's of
-   Radius 61 at 150.9 in and 321 and 129 up, and the aim's of radius 37 at 523.9 in and 235 up. Each glyph's square is
-   Centred on its disc, its side read off the glyph's box against its icon's: the attack's the disc's own, the jump's
+   radius 61 at 150.9 in and 321 and 129 up, and the aim's of radius 37 at 523.9 in and 235 up. Each glyph's square is
+   centred on its disc, its side read off the glyph's box against its icon's: the attack's the disc's own, the jump's
    1.26 and the sprint's 0.985 of its icon's 128 pixels, and the aim's the 54 pixels it was measured in */
 .action {
   --lit-hover-duration: v-bind(INTERACTION_HOVER_DURATION);

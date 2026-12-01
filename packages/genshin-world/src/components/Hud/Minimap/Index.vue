@@ -69,7 +69,7 @@ watch(
     </button>
   </GameRect>
   <!-- The marks over it in `GrpMap`'s rect, as the tree places them: the N at the top of the rim, which never turns,
-       The view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it faces,
+       the view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it faces,
        each turned the other way about the vertical than three turns it, since the map looks down on the ground -->
   <GameRect #default="{ rect: marksRect }" :parent :rect="interfaceRects[HudInterfaceRectName.MapMarks]">
     <GameRect #default="{ rect: southRect }" :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.SouthMark]">
@@ -86,7 +86,7 @@ watch(
     </GameRect>
     <GameRect :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.LocalAvatarMark]">
       <!-- Provisional: the arrow's notched head, written from its measures at 1080 high, where its image's 50 by 52
-           Units are 36 by 37.44 pixels -->
+           units are 36 by 37.44 pixels -->
       <svg
         class="arrow"
         viewBox="-18 -18.72 36 37.44"
@@ -101,9 +101,9 @@ watch(
 
 <style scoped>
 /* Provisional: the back's ring and fade, measured at 1080 high on the English PC client's world HUD and on the Chinese
-   Client's over open sea. The disc is the game's terrain, a texture not drawn here, so it stands on that terrain's mean
-   colour over the reference's disc, not on the open map's MAP_GROUND. It fades out over the rim's outer sixth to a
-   thin light ring */
+   client's over open sea. The disc is the game's terrain, a texture not drawn here, so it stands on that terrain's mean
+   colour over the reference's disc, not on the open map's MAP_GROUND. It fades out over the rim's outer sixth to a thin
+   light ring */
 .minimap {
   position: relative;
   width: 100%;
@@ -118,7 +118,9 @@ watch(
   pointer-events: auto;
 }
 
-/* The rim lit over the drawing when hovered or focused, white at half, and cream when pressed. Provisional: the HUD hover clip in the roadmap's References sought list has yet to show the back lit, so the rest rim is the only measured one */
+/* The rim lit over the drawing when hovered or focused, white at half, and cream when pressed. Provisional: the HUD
+   hover clip in the roadmap's References sought list has yet to show the back lit, so the rest rim is the only measured
+   one */
 .minimap::after {
   content: "";
   position: absolute;
@@ -163,8 +165,8 @@ watch(
   fill: rgb(255 255 255 / 0.6);
 }
 
-/* Provisional: the fan's white, measured over open sea, strongest at the centre and gone by 80 of its image's 97
-   Units, across the quarter turn its image spans */
+/* Provisional: the fan's white, measured over open sea, strongest at the centre and gone by 80 of its image's 97 units,
+   across the quarter turn its image spans */
 .fan {
   width: 100%;
   height: 100%;
@@ -177,7 +179,8 @@ watch(
   transform-origin: 50% 100%;
 }
 
-/* Provisional: the near Oculus's mark is a pale gold dot until the minimap clip in the roadmap's References sought list shows the game's icon */
+/* Provisional: the near Oculus's mark is a pale gold dot until the minimap clip in the roadmap's References sought list
+   shows the game's icon */
 .oculus {
   fill: rgb(255 210 127);
 }

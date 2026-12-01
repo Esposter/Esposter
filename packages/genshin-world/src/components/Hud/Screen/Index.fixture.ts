@@ -10,6 +10,7 @@ import { readStatTables } from "#src/services/character/readStatTables";
 import { readHudInterfaceRects } from "#src/services/hud/readHudInterfaceRects";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { CHONGYUN_CHARACTER_ID } from "#src/services/kit/characters/chongyunKit";
+import { KLEE_CHARACTER_ID } from "#src/services/kit/characters/kleeKit";
 import { MONA_CHARACTER_ID } from "#src/services/kit/characters/monaKit";
 import { VENTI_CHARACTER_ID } from "#src/services/kit/characters/ventiKit";
 import { createParty } from "#src/services/party/createParty";
@@ -25,7 +26,7 @@ import { ENGLISH_GAME_TEXT } from "genshin-text";
 // Rows it shows, and Venti, a bow's wielder, is on the field at Lv. 90 with 17286 of 17400 HP. Its stamina stands full,
 // So no meter shows, and the quest tracked is the one the recording shows: its title, and its objective 1540m off and
 // Higher, at the least height the line names, its own height unread
-const PARTY_CHARACTER_IDS = [MONA_CHARACTER_ID, 10000029, VENTI_CHARACTER_ID, TRAVELER_CHARACTER_ID];
+const PARTY_CHARACTER_IDS = [MONA_CHARACTER_ID, KLEE_CHARACTER_ID, VENTI_CHARACTER_ID, TRAVELER_CHARACTER_ID];
 const FIELD_MEMBER_INDEX = 2;
 const characterDataMap = new Map(
   [...(await readStatTables(GAME_DATA_LOCAL_BASE_URL)).characterDataMap].filter(([id]) =>

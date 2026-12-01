@@ -11,7 +11,7 @@ defineProps<Props>();
 
 <template>
   <!-- A key's cap as the PC client's HUD draws it by a piece its key presses: the key's letter or digit dark on a white
-       Rounded box, 30 by 25 units, measured off the English client's world HUD at 1080 high -->
+       rounded box, 30 by 25 units, measured off the English client's world HUD at 1080 high -->
   <kbd class="key-cap">{{ code.replace(/^(?:Key|Digit)/u, "") }}</kbd>
 </template>
 
