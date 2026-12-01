@@ -11,6 +11,8 @@ import { join } from "node:path";
 // The folder a package installs its dependencies into, beside its realpath under pnpm's store layout, and the one a
 // Worktree or a dependency walk skips
 export const NODE_MODULES_FOLDER = "node_modules";
+// A markdown page's level-two heading, which opens a section and ends the one before it
+export const SECTION_SPLIT_REGEX = /^## /mu;
 export const MAIN_BRANCH = "main";
 // The queue every change lands on, and the branch `main` is the reviewed prefix of
 export const QUEUE_BRANCH = "ai/queue";

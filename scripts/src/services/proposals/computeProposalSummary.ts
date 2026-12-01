@@ -3,7 +3,8 @@ import type { Except } from "type-fest";
 
 import { ProposalSignal, ProposalSignals } from "#src/models/proposals/ProposalSignal";
 import { checkIsProgramOf } from "#src/services/proposals/checkIsProgramOf";
-import { parseKeyFilePaths, SECTION_SPLIT_REGEX } from "#src/services/shared/parseKeyFilePaths";
+import { SECTION_SPLIT_REGEX } from "#src/services/shared/constants";
+import { parseKeyFilePaths } from "#src/services/shared/parseKeyFilePaths";
 
 // A sibling change's design, or its folder: `](../<id>/design.md)` or `](../<id>/)`
 const PROPOSAL_LINK_REGEX = /\]\(\.\.\/(?<id>[\w-]+)\/(?:design\.md)?(?:#[^)]*)?\)/gu;

@@ -19,7 +19,3 @@ export const getRoomDisplayNameMap = async (db: Context["db"], roomId: string, u
   for (const { displayName, id } of rows) userIdDisplayNameMap.set(id, displayName);
   return userIdDisplayNameMap;
 };
-
-// The room display name of an acting user, as a system message names them, falling back to the account name.
-export const getRoomActorName = async (db: Context["db"], roomId: string, actorUser: { id: string; name: string }) =>
-  (await getRoomDisplayNameMap(db, roomId, [actorUser.id])).get(actorUser.id) ?? actorUser.name;

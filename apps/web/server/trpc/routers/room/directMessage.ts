@@ -4,7 +4,7 @@ import type { Page, PublicUser, RoomInMessage, UserToRoomInMessage } from "@espo
 
 import { getInsertSelectMetadata } from "#server/services/db/getInsertSelectMetadata";
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
-import { getRoomActorName } from "#server/services/message/getRoomDisplayNameMap";
+import { getRoomActorName } from "#server/services/message/getRoomActorName";
 import { announceRoomMemberDeparture } from "#server/services/room/announceRoomMemberDeparture";
 import { announceRoomMembersJoined } from "#server/services/room/announceRoomMembersJoined";
 import { assertIsMember } from "#server/services/room/assertIsMember";

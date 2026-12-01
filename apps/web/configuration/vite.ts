@@ -11,7 +11,6 @@ interface BuildLog {
 type OnLog = NonNullable<
   NonNullable<NonNullable<NonNullable<NuxtConfig["vite"]>["build"]>["rolldownOptions"]>["onLog"]
 >;
-
 // The call backgrounds' folder, whose files stay urls: the call rasterises only a `.svg` url, and the picker names one
 // Unquoted inside `url()`, which an inlined data url's quotes break
 const CALL_BACKGROUNDS_REGEX = /(?:^|[/\\])message[/\\]room[/\\]call[/\\]backgrounds[/\\]/u;
