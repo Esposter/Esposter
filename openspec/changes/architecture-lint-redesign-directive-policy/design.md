@@ -4,28 +4,7 @@ This last part of the [lint redesign](../architecture-lint-redesign-program/desi
 
 ## How it works
 
-The reason check in the `comments` plugin already reports a directive with no reason. It gains one more requirement: the reason opens with a kind and a colon. The kinds are a closed set the plugin owns, in the same way the loop plugin owns its set of shape names.
-
-| Kind        | What forces the code                                | Lifetime                  |
-| :---------- | :-------------------------------------------------- | :------------------------ |
-| `runtime`   | the host or environment the code runs in            | as long as the host       |
-| `upstream`  | a defect in a tool or a library, named by its issue | until a release fixes it  |
-| `exception` | a ban's designed way out, one of its named forms    | as long as the ban        |
-| `limit`     | what the compiler cannot express                    | until the type system can |
-
-```mermaid
-flowchart TD
-  DIRECTIVE["a directive"] --> RULE{"the rule is the loop rule?"}
-  RULE -->|yes| SHAPE{"reason opens with a shape the sequential-loops page names?"}
-  SHAPE -->|yes| OK["accepted as an exception"]
-  SHAPE -->|no| REPORT["reported"]
-  RULE -->|no| KIND{"reason opens with one of the four kinds?"}
-  KIND -->|no| REPORT
-  KIND -->|upstream| ISSUE{"names its tracker reference?"}
-  ISSUE -->|no| REPORT
-  ISSUE -->|yes| OK2["accepted"]
-  KIND -->|other kinds| OK2
-```
+The reason check in the `comments` plugin already reports a directive with no reason. It gains one more requirement: the reason opens with a kind and a colon. The kinds are a closed set the plugin owns, in the same way the loop plugin owns its set of shape names. The set, its lifetimes and the flow the check follows are the capability's design of record, `openspec/specs/architecture/lint-directives/design.md`.
 
 The check holds the kind's form only. It cannot tell a true `runtime` reason from a false one, so the admission test stays a reading a reviewer does, and the census's ranked reasons are where a repeated one is noticed. What the check does is make every directive state a kind, so the one kind that is never legitimate, "the rule is wrong", has no spelling and can only be written as one of the four, where review reads it against its claim.
 
@@ -40,6 +19,8 @@ The rewrite of the existing reasons is mechanical once classified. The census's 
 **The loop rule's shape names stay as they are.** They are the exception kind's vocabulary for that rule and a reader scanning loops expects them. Rejected: renaming every loop reason to open with the exception kind and then the shape, which rewrites the largest set of directives to repeat what the shape name already says.
 
 **An upstream reason names its tracker reference.** An upstream directive is the one kind that is meant to expire, and an expiry with no reference cannot be checked against a release. Rejected: a free-text note, which is how a stale workaround outlives its defect.
+
+**A whole file or a whole class of files takes an override, not a directive per line.** Three shapes were found by the rewrite, and each is one `oxlint.config.ts` override with the rule off beside a one-line comment: the one definition a rule protects (the route table, the site-name constant, the result wrappers and the build-mode constant), a fixture class (test suites whose subject is the text a rule reads), and a vendored declaration kept verbatim against its upstream. Rejected: a directive in each of those files, which repeats one reason per line and leaves the excuse beside the code it excuses rather than at the one place that names the file. A single excused line is still a directive with its kind.
 
 **The check lands on the whole tree in the change that adds it.** The plugin page forbids a rollout stage nobody widens, so every existing reason is rewritten in this change. Rejected: scoping the check to new directives, which leaves the old set unclassified and reads as covered.
 

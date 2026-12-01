@@ -26,10 +26,10 @@ The root `lint` task depends on the four checks above. `lint:fix` runs the two t
 
 ## Directives and reasons
 
-Each pass has its own spelling, and both require a reason.
+Each pass has its own spelling, and both require a reason. The kinds a reason opens with and the test a directive passes before it is written are owned by [lint directives](../lint-directives/design.md).
 
-- A script directive is `// oxlint-disable-next-line <rule> -- <reason>`, or `/* oxlint-disable <rule> -- <reason> */` on a file's first line. A local plugin's rule is named by its `meta.name`, as `selector-ban/no-restricted-syntax`. `comments/require-directive-reason` reports a directive without a reason.
-- A template directive is the HTML comment `<!-- oxlint-disable-next-line <rule> -- <reason> -->`, the same spelling as a script's. Vize's tree carries no comment for a linter to read, so `scripts/src/workspace/templates/templateDirectiveReasons.test.ts` checks the reason.
+- A script directive is `// oxlint-disable-next-line <rule> -- <reason>`, or `/* oxlint-disable <rule> -- <reason> */` on a file's first line. A local plugin's rule is named by its `meta.name`, as `selector-ban/no-restricted-syntax`. `comments/require-directive-reason` reports a directive without a reason, and `comments/require-directive-kind` one whose reason opens with no kind.
+- A template directive is the HTML comment `<!-- oxlint-disable-next-line <rule> -- <reason> -->`, the same spelling as a script's. Vize's tree carries no comment for a linter to read, so `scripts/src/workspace/templates/templateDirectiveReasons.test.ts` checks the reason and its kind.
 
 ## Where a ban is written
 
