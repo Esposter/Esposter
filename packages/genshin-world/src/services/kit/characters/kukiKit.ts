@@ -40,7 +40,6 @@ const BURST_HALF_HEALTH_SHARE = 0.5;
 
 export const KUKI_CHARACTER_ID = 10_000_065;
 // Breaking Free, Kuki's Ascension 1 passive as its text gives it: Healing Bonus +15% while her HP is at or under 50%
-// Breaking Free raises her Healing Bonus at Ascension 1 while her HP is at or under half
 const getPassiveBonuses = (combatant: Combatant, healthShare: number): { amount: number; attribute: Attribute }[] =>
   combatant.ascension < ASCENSION_1 || healthShare > BREAKING_FREE_HEALTH_SHARE
     ? []

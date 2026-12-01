@@ -57,7 +57,6 @@ export const createKaeyaKitBehaviour = ({ kit, readHits, readSeconds }: KitRecor
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         // Constellation 6's Energy on the cast, as gcsim v2.47.2 (MIT) kaeya/burst.go gives it: 15
         // Energy 52 frames after the Burst
-        // Constellation 6 regenerates 15 Energy 52 frames after the cast, as gcsim's burst.go gives it
         if (combatant.constellationCount >= CONSTELLATION_6)
           scheduleKitTask(
             kitEffectState,
@@ -87,7 +86,6 @@ export const createKaeyaKitBehaviour = ({ kit, readHits, readSeconds }: KitRecor
     // Waltz extends it by 2.5 Seconds, up to 15 seconds in all. Constellation 4: a drain that takes him under 20%
     // HP shields him for 30% of his Max HP as Cryo, for 20 seconds, once every 60 seconds
     // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kaeya/cons.go
-    // Constellation 1: his normal and charged attacks crit more often against Cryo-affected enemies
     getStrikeCriticalRateBonus: ({ attackTag, combatant }, enemy) =>
       combatant.constellationCount >= CONSTELLATION_1 &&
       (attackTag === AttackTag.NormalAttack || attackTag === AttackTag.ChargedAttack) &&

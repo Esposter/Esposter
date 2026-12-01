@@ -34,7 +34,6 @@ export const createKavehKitBehaviour = ({ readSeconds, readStance }: KitRecordRe
         : 0,
     // Constellation 4 raises each Bloom its character triggers by 60%, as gcsim (MIT) kaveh/cons.go's c4 does on
     // AttackTagBloom
-    // Constellation 4: the Bloom reactions Kaveh makes deal 60% more DMG, as the reaction is his own
     getPartyReactionBonus: (member, { combatant, reactionType }) =>
       member.characterId === combatant.characterId &&
       member.constellationCount >= CONSTELLATION_4 &&
