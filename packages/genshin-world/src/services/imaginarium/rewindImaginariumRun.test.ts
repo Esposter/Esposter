@@ -1,21 +1,13 @@
-import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
 import type { ImaginariumRun } from "#src/models/imaginarium/ImaginariumRun";
 
-import { IMAGINARIUM_REWIND_COST, IMAGINARIUM_VIGOR } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_REWIND_COST } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_MEMBER } from "#src/services/imaginarium/constants.test";
 import { rewindImaginariumRun } from "#src/services/imaginarium/rewindImaginariumRun";
 import { describe, expect, test } from "vitest";
 
 describe(rewindImaginariumRun, () => {
-  const member: ImaginariumMember = {
-    burstEnergyCost: 40,
-    energy: 0,
-    healthShare: 1,
-    isSpecialGuest: false,
-    maxHealth: 1000,
-    vigor: IMAGINARIUM_VIGOR,
-  };
-  const checkpoint = [member];
-  const principalCast = [{ ...member, vigor: 0 }];
+  const checkpoint = [IMAGINARIUM_MEMBER];
+  const principalCast = [{ ...IMAGINARIUM_MEMBER, vigor: 0 }];
 
   test("a run rewinds to its last boss stage", () => {
     expect.hasAssertions();

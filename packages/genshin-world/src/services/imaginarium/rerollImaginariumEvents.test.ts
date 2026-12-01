@@ -5,18 +5,12 @@ describe(rerollImaginariumEvents, () => {
   test("an act's events are rerolled", () => {
     expect.hasAssertions();
 
-    expect(rerollImaginariumEvents(["battle"], 1, () => ["companion", "blessing"])).toStrictEqual({
-      events: ["companion", "blessing"],
-      rerolls: 0,
-    });
+    expect(rerollImaginariumEvents(["a"], 1, () => ["b"])).toStrictEqual({ events: ["b"], rerolls: 0 });
   });
 
   test("a reroll is refused with no rerolls left", () => {
     expect.hasAssertions();
 
-    expect(rerollImaginariumEvents(["battle"], 0, () => ["companion", "blessing"])).toStrictEqual({
-      events: ["battle"],
-      rerolls: 0,
-    });
+    expect(rerollImaginariumEvents(["a"], 0, () => ["b"])).toStrictEqual({ events: ["a"], rerolls: 0 });
   });
 });

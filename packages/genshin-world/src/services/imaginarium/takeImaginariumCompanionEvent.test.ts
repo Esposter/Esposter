@@ -4,23 +4,13 @@ import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeaso
 
 import { Element } from "#src/models/shared/Element";
 import { IMAGINARIUM_INVITE_COMPANION_EVENT } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
 import { takeImaginariumCompanionEvent } from "#src/services/imaginarium/takeImaginariumCompanionEvent";
 import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe(takeImaginariumCompanionEvent, () => {
-  const EPOCH = new Date(0).toISOString().slice(0, 19);
-  const season: ImaginariumSeason = {
-    beginsAt: EPOCH,
-    difficultyIds: [1],
-    elements: [Element.Pyro, Element.Hydro, Element.Cryo],
-    endsAt: EPOCH,
-    id: 1,
-    openingCharacterIds: [1],
-    openingTrials: [],
-    rewardGroup: 1,
-    specialGuestIds: [],
-  };
+  const season: ImaginariumSeason = IMAGINARIUM_SEASON;
   const difficulty: ImaginariumDifficulty = { actCount: 3, alternateCastMinimum: 2, id: 1, level: 1, levelFloor: 60 };
   const candidates: ImaginariumCastCandidate[] = [
     { characterId: 10000001, element: Element.Pyro, level: 80 },

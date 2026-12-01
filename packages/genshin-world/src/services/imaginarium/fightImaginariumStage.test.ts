@@ -1,20 +1,11 @@
-import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
-
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
 import { IMAGINARIUM_PERFORMER_COUNT, IMAGINARIUM_VIGOR } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_MEMBER } from "#src/services/imaginarium/constants.test";
 import { fightImaginariumStage } from "#src/services/imaginarium/fightImaginariumStage";
 import { describe, expect, test } from "vitest";
 
 describe(fightImaginariumStage, () => {
-  const member: ImaginariumMember = {
-    burstEnergyCost: 40,
-    energy: 0,
-    healthShare: 1,
-    isSpecialGuest: false,
-    maxHealth: 1000,
-    vigor: IMAGINARIUM_VIGOR,
-  };
-  const cast = Array.from({ length: IMAGINARIUM_PERFORMER_COUNT }, () => member);
+  const cast = Array.from({ length: IMAGINARIUM_PERFORMER_COUNT }, () => IMAGINARIUM_MEMBER);
   const progress = { defeats: 3, defeatTarget: 3, elapsedMilliseconds: 0, timeLimitMilliseconds: 1000 };
   const fought = cast.map(() => ({
     burstEnergyCost: 40,

@@ -3,19 +3,13 @@ import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeaso
 
 import { Element } from "#src/models/shared/Element";
 import { checkIsImaginariumCastEligible } from "#src/services/imaginarium/checkIsImaginariumCastEligible";
+import { IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsImaginariumCastEligible, () => {
-  const EPOCH = new Date(0).toISOString().slice(0, 19);
   const season: ImaginariumSeason = {
-    beginsAt: EPOCH,
-    difficultyIds: [1],
+    ...IMAGINARIUM_SEASON,
     elements: [Element.Pyro, Element.Electro, Element.Cryo],
-    endsAt: EPOCH,
-    id: 1,
-    openingCharacterIds: [1],
-    openingTrials: [],
-    rewardGroup: 1,
     specialGuestIds: [2],
   };
   const difficulty: ImaginariumDifficulty = {

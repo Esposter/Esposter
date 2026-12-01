@@ -26,7 +26,7 @@ import { stepPartyCooldowns } from "#src/services/party/stepPartyCooldowns";
 import { stepPartyElementalStates } from "#src/services/party/stepPartyElementalStates";
 import { stepPartyFall } from "#src/services/party/stepPartyFall";
 import { switchPartyMember } from "#src/services/party/switchPartyMember";
-import { MILLISECONDS_PER_SECOND, takeOne } from "@esposter/shared";
+import { MILLISECONDS_PER_SECOND, noop, takeOne } from "@esposter/shared";
 import {
   createCharacterController,
   createGroundQuery,
@@ -42,8 +42,6 @@ import { Vector3 } from "three";
 // Second at the world's step, so each press follows the last action's end
 const ATTACK_PRESS_STEPS = 30;
 const SKILL_PRESS_STEPS = 60;
-
-const noop = (): void => undefined;
 // A stage's fight, played on the world's fixed step by the performers' kits and the enemies, through the same steps the
 // World's frame runs them with. The performer on the field attacks, casts its skill on a cadence and bursts once its
 // Energy is full, and a performer who falls hands the field to the next one standing. Each enemy steps toward the body
@@ -57,7 +55,7 @@ export const runImaginariumKitFight = (
 ): ImaginariumKitFight => {
   const party = createParty(performers.map(({ characterId }) => characterId));
   const characterIdCombatantMap = new Map(performers.map((combatant) => [combatant.characterId, combatant]));
-  const kitStates = new Map(performers.map(({ characterId }) => [characterId, createKitState()]));
+  const characterIdKitStateMap = new Map(performers.map(({ characterId }) => [characterId, createKitState()]));
   // Each performer starts the stage at full health and energy, its energy at its Burst's cost
   for (const { characterId, kit } of performers) {
     const partyMember = getPartyMember(party, characterId);
@@ -113,7 +111,7 @@ export const runImaginariumKitFight = (
     stepPartyFall(party, FIXED_STEP_SECONDS);
     const characterId = getActiveCharacterId(party);
     const combatant = characterIdCombatantMap.get(characterId);
-    const kitState = kitStates.get(characterId);
+    const kitState = characterIdKitStateMap.get(characterId);
     if (combatant && kitState) {
       const input: KitInput = {
         height: 0,
@@ -142,7 +140,7 @@ export const runImaginariumKitFight = (
     // A performer who falls hands the field to the next one standing, so the team fights on while any of it stands
     const standingIndex = getDeployedCharacterIds(party).findIndex((id) => !checkIsCharacterDown(party, id));
     if (checkIsCharacterDown(party, characterId) && standingIndex !== -1)
-      switchPartyMember(party, standingIndex, FIXED_STEP_SECONDS, context.kitEffectState.effects);
+      switchPartyMember(party, standingIndex, elapsedSeconds, context.kitEffectState.effects);
     // The fight has no screen to emit its events to, and the party's and the enemies' health are already changed, so
     // Each step's events are dropped once they are raised
     context.outbox.length = 0;

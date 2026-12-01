@@ -1,14 +1,15 @@
 import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
 
 import { IMAGINARIUM_BATTLE_CHOICE_COUNT, IMAGINARIUM_BATTLE_FLOWERS } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_MEMBER } from "#src/services/imaginarium/constants.test";
 import { winImaginariumBattle } from "#src/services/imaginarium/winImaginariumBattle";
 import { describe, expect, test } from "vitest";
 
 describe(winImaginariumBattle, () => {
   const alternateCast: ImaginariumMember[] = [
-    { burstEnergyCost: 40, energy: 0, healthShare: 1, isSpecialGuest: false, maxHealth: 1000, vigor: 2 },
-    { burstEnergyCost: 40, energy: 0, healthShare: 1, isSpecialGuest: true, maxHealth: 1000, vigor: 2 },
-    { burstEnergyCost: 40, energy: 0, healthShare: 1, isSpecialGuest: false, maxHealth: 1000, vigor: 2 },
+    { ...IMAGINARIUM_MEMBER, vigor: 2 },
+    { ...IMAGINARIUM_MEMBER, isSpecialGuest: true, vigor: 2 },
+    { ...IMAGINARIUM_MEMBER, vigor: 2 },
   ];
 
   test("a Battle Event offers a choice of two Alternate Cast members", () => {

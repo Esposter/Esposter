@@ -2,6 +2,7 @@ import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumD
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
 import { Element } from "#src/models/shared/Element";
+import { IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
 import { getImaginariumSeasonDifficulties } from "#src/services/imaginarium/getImaginariumSeasonDifficulties";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { describe, expect, test } from "vitest";
@@ -13,14 +14,11 @@ describe(getImaginariumSeasonDifficulties, () => {
     .toString();
   // The season names its third and first difficulties, and the table holds one the season does not run
   const season: ImaginariumSeason = {
+    ...IMAGINARIUM_SEASON,
     beginsAt: SEASON_START,
     difficultyIds: [3, 1],
     elements: [Element.Pyro, Element.Electro, Element.Cryo],
     endsAt: SEASON_START,
-    id: 1,
-    openingCharacterIds: [1],
-    openingTrials: [],
-    rewardGroup: 1,
     specialGuestIds: [2],
   };
   const difficulties: ImaginariumDifficulty[] = [

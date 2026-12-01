@@ -1,20 +1,11 @@
-import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
-
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
 import { IMAGINARIUM_PERFORMER_COUNT, IMAGINARIUM_VIGOR } from "#src/services/imaginarium/constants";
+import { IMAGINARIUM_MEMBER } from "#src/services/imaginarium/constants.test";
 import { startImaginariumStage } from "#src/services/imaginarium/startImaginariumStage";
 import { describe, expect, test } from "vitest";
 
 describe(startImaginariumStage, () => {
-  const member: ImaginariumMember = {
-    burstEnergyCost: 40,
-    energy: 0,
-    healthShare: 1,
-    isSpecialGuest: false,
-    maxHealth: 1000,
-    vigor: IMAGINARIUM_VIGOR,
-  };
-  const checkpoint = Array.from({ length: IMAGINARIUM_PERFORMER_COUNT }, () => member);
+  const checkpoint = Array.from({ length: IMAGINARIUM_PERFORMER_COUNT }, () => IMAGINARIUM_MEMBER);
   const progress = { defeats: 3, defeatTarget: 3, elapsedMilliseconds: 0, timeLimitMilliseconds: 1000 };
 
   test("fewer than four performers with Vigor leads to a rewind", () => {
