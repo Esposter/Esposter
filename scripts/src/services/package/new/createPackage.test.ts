@@ -133,7 +133,7 @@ export default tsdownConfiguration;
 import { MODULE_NAME } from "#src/runtime/constants";
 import { defineNuxtModule } from "@nuxt/kit";
 
-// oxlint-disable-next-line typescript/no-empty-object-type -- empty until the module declares its options
+// oxlint-disable-next-line typescript/no-empty-object-type -- limit: NuxtModule needs an options type, and none exists until the module declares one
 export interface ModuleOptions {}
 
 const demoNuxtModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
