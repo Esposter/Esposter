@@ -14,7 +14,7 @@ describe(computeDetectorTarget, () => {
   test("a compass points to the nearest box in its city", () => {
     expect.hasAssertions();
 
-    const compass = createGadgetRow({ region: " " });
+    const compass = createGadgetRow({ region: "mondstadt" });
 
     expect(computeDetectorTarget(compass, CHEST_PLACES, new Set([OPENED_CHEST.id]), PLAYER_POSITION)).toBe(
       INSIDE_CHEST,
