@@ -1,5 +1,5 @@
 import { RESIDENT_DUEL_GAME_ID_MAP, RESIDENT_WEEK_GAME_MAP } from "#src/services/genshinAssets/residents/constants";
-import { Element, GcgWeaponKind } from "genshin-world/definitions";
+import { Element } from "genshin-world/definitions";
 
 // The rule the duels against the game's own residents run. Its clocks are all zero, since a duel against a resident
 // Has no round to run out; its reactions and hand limit are the matchmaking rule's
@@ -77,15 +77,6 @@ export const GcgCostTableElementMap: Map<string, Element> = new Map<string, Elem
   ["GCG_COST_DICE_GEO", Element.Geo],
   ["GCG_COST_DICE_HYDRO", Element.Hydro],
   ["GCG_COST_DICE_PYRO", Element.Pyro],
-]);
-// The weapon tags the dump names after their prefix, each mapped to the weapon kind it names
-export const GcgWeaponTagKindMap: Map<string, GcgWeaponKind> = new Map<string, GcgWeaponKind>([
-  ["BOW", GcgWeaponKind.Bow],
-  ["CATALYST", GcgWeaponKind.Catalyst],
-  ["CLAYMORE", GcgWeaponKind.Claymore],
-  ["NONE", GcgWeaponKind.None],
-  ["POLE", GcgWeaponKind.Polearm],
-  ["SWORD", GcgWeaponKind.Sword],
 ]);
 // The invalid cost type, which the dump's empty cost slots hold at its default: the table's first value, so the dump
 // Leaves the field out of each such slot
