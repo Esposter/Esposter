@@ -10,7 +10,6 @@ const STONEHIDE_USAGES = 3;
 export const stonehide: GcgCardModule = {
   initialUsages: STONEHIDE_USAGES,
   modifyDamageReceived: (_context, value, zoneCard, damageType) => {
-    if (value <= 0) return value;
     zoneCard.usages -= damageType === Element.Geo ? 2 : 1;
     return Math.max(0, value - STONEHIDE_DAMAGE_REDUCTION);
   },

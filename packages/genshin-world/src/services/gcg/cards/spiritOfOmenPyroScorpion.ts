@@ -54,7 +54,7 @@ export const pyroScorpion: GcgCardModule = {
   modifyDamageReceived: ({ duel, sideIndex }, value, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
     const holder = side.characters.at(side.activeIndex);
-    if (!holder || holder.energy < PYRO_SCORPION_ENERGY_COST || value <= 0) return value;
+    if (!holder || holder.energy < PYRO_SCORPION_ENERGY_COST) return value;
     holder.energy -= PYRO_SCORPION_ENERGY_COST;
     zoneCard.usages -= 1;
     addScorpionBlessingStack(side);
