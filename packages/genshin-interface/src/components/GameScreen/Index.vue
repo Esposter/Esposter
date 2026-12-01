@@ -63,6 +63,9 @@ defineProps<Props>();
   --backdrop-blur: v-bind(GAME_BACKDROP_BLUR);
   --backdrop-keep: v-bind(GAME_BACKDROP_KEEP);
   --backdrop-wash: v-bind(GAME_BACKDROP_WASH);
+  /* The cream pill's white ring, lit over a pill's edge on hover and focus: 1 unit outside it and 2 within. Both pill
+     sheets read it (`creamPillButton.css`, `creamPillLit.css`), so the ring is written once */
+  --cream-pill-ring: 0 0 0 calc(var(--unit) * 1) #fff, inset 0 0 0 calc(var(--unit) * 2) #fff;
   position: absolute;
   inset: 0;
   overflow: hidden;
