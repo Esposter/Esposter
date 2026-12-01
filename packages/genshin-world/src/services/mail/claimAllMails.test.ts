@@ -22,6 +22,7 @@ describe(claimAllMails, () => {
   });
   const mailRows = new Map([row(1), row(2), row(3)].map((mail) => [mail.id, mail]));
   const STATE: MailboxState = {
+    gainedAdventureExp: 0,
     inventory: EMPTY_INVENTORY,
     mails: [
       { deliveredAt, id: 1, isClaimed: false, isPinned: false, isRead: false },
@@ -36,6 +37,7 @@ describe(claimAllMails, () => {
     expect.hasAssertions();
 
     expect(claimAllMails(STATE, mailRows, {}, new Map(), itemRooms)).toStrictEqual({
+      gainedAdventureExp: 0,
       inventory: EMPTY_INVENTORY,
       mails: [
         { deliveredAt, id: 1, isClaimed: true, isPinned: false, isRead: true },
@@ -55,6 +57,7 @@ describe(claimAllMails, () => {
     expect(
       claimAllMails({ ...STATE, mails: [takeOne(STATE.mails), later] }, mailRows, {}, new Map(), itemRooms),
     ).toStrictEqual({
+      gainedAdventureExp: 0,
       inventory: EMPTY_INVENTORY,
       mails: [
         { deliveredAt, id: 1, isClaimed: true, isPinned: false, isRead: true },

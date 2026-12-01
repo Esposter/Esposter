@@ -3,6 +3,7 @@ import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";
 
 import { Currency } from "#src/models/inventory/Currency";
+import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { claimMail } from "#src/services/mail/claimMail";
 import { itemRooms } from "#src/store/itemRooms.fixture";
@@ -26,7 +27,12 @@ describe(claimMail, () => {
     isPinned: false,
     isRead: false,
   };
-  const STATE: MailboxState = { inventory: EMPTY_INVENTORY, mails: [HELD], wallet: EMPTY_WALLET };
+  const STATE: MailboxState = {
+    gainedAdventureExp: 0,
+    inventory: EMPTY_INVENTORY,
+    mails: [HELD],
+    wallet: EMPTY_WALLET,
+  };
   const NAMES = {};
   const MATERIAL_DATA_MAP = new Map();
 
@@ -35,6 +41,7 @@ describe(claimMail, () => {
     expect.hasAssertions();
 
     expect(claimMail(STATE, HELD, ROW, NAMES, MATERIAL_DATA_MAP, itemRooms)).toStrictEqual({
+      gainedAdventureExp: 0,
       inventory: EMPTY_INVENTORY,
       mails: [{ ...HELD, isClaimed: true, isRead: true }],
       wallet: { ...EMPTY_WALLET, [Currency.Mora]: MORA_COUNT },
@@ -59,10 +66,29 @@ describe(claimMail, () => {
 
     expect(claimMail({ ...STATE, mails: [HELD, LATER] }, HELD, ROW, NAMES, MATERIAL_DATA_MAP, itemRooms)).toStrictEqual(
       {
+        gainedAdventureExp: 0,
         inventory: EMPTY_INVENTORY,
         mails: [{ ...HELD, isClaimed: true, isRead: true }, LATER],
         wallet: { ...EMPTY_WALLET, [Currency.Mora]: MORA_COUNT },
       },
     );
+  });
+
+  // A mail's Adventure EXP is counted for the rank rather than paid into the wallet, so its claim still succeeds
+  test("claiming a mail with Adventure EXP counts its EXP for the rank", () => {
+    expect.hasAssertions();
+
+    const ADVENTURE_EXP_COUNT = 300;
+    const row: Mail = {
+      ...ROW,
+      items: [...ROW.items, { itemId: ADVENTURE_EXP_ITEM_ID, quantity: ADVENTURE_EXP_COUNT }],
+    };
+
+    expect(claimMail(STATE, HELD, row, NAMES, MATERIAL_DATA_MAP, itemRooms)).toStrictEqual({
+      gainedAdventureExp: ADVENTURE_EXP_COUNT,
+      inventory: EMPTY_INVENTORY,
+      mails: [{ ...HELD, isClaimed: true, isRead: true }],
+      wallet: { ...EMPTY_WALLET, [Currency.Mora]: MORA_COUNT },
+    });
   });
 });

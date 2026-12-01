@@ -15,6 +15,7 @@ import { readMailMaxCount } from "#src/services/mail/readMailMaxCount";
 import { readMailRows } from "#src/services/mail/readMailRows";
 import { readMailText } from "#src/services/mail/readMailText";
 import { removeExpiredMails } from "#src/services/mail/removeExpiredMails";
+import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -26,6 +27,7 @@ import { ref, shallowRef } from "vue";
 // It unmounts
 export const useWorldMailStore = defineStore("world/mail", () => {
   const worldSessionStore = useWorldSessionStore();
+  const worldAdventureRankStore = useWorldAdventureRankStore();
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
   const mailData = shallowRef<{
@@ -75,12 +77,18 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     setInventory(nextState.inventory);
     setWallet(nextState.wallet);
     mails.value = nextState.mails;
+    if (nextState.gainedAdventureExp > 0) worldAdventureRankStore.gainWorldAdventureExp(nextState.gainedAdventureExp);
   };
   const claim = (held: MailSave) => {
     const mailRow = mailData.value?.mailRows.get(held.id);
     if (!mailRow) return;
     const nextState = claimMail(
-      { inventory: worldSessionStore.inventory, mails: mails.value, wallet: worldSessionStore.wallet },
+      {
+        gainedAdventureExp: 0,
+        inventory: worldSessionStore.inventory,
+        mails: mails.value,
+        wallet: worldSessionStore.wallet,
+      },
       held,
       mailRow,
       worldSessionStore.nameText,
@@ -98,7 +106,12 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     const mailRows = mailData.value?.mailRows;
     if (!mailRows) return;
     const nextState = claimAllMails(
-      { inventory: worldSessionStore.inventory, mails: mails.value, wallet: worldSessionStore.wallet },
+      {
+        gainedAdventureExp: 0,
+        inventory: worldSessionStore.inventory,
+        mails: mails.value,
+        wallet: worldSessionStore.wallet,
+      },
       mailRows,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
