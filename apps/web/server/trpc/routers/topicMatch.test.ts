@@ -32,8 +32,7 @@ import { SQLiteDialect } from "drizzle-orm/sqlite-core";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
-// A direct message the viewer and one other member share, which the viewer's sidebar lists unless the viewer has hidden
-// It
+// A direct message the viewer and one other member share, which their sidebar lists unless they have hidden it
 const createSharedDirectMessage = async (
   context: Awaited<ReturnType<typeof createMockContext>>,
   { isHidden = false }: { isHidden?: boolean } = {},

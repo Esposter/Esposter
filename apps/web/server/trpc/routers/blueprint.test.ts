@@ -5,6 +5,7 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { blueprintRouter } from "#server/trpc/routers/blueprint";
+import { createSavedResource } from "#server/trpc/routers/createSavedResource.test";
 import { programRouter } from "#server/trpc/routers/program";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { webpageRouter } from "#server/trpc/routers/webpage";
@@ -59,11 +60,7 @@ describe("blueprintRouter", () => {
     userObjectCalls.length = 0;
   });
 
-  const createBlueprint = async (manifest: BlueprintResource) => {
-    const blueprint = await caller.createResource({ name });
-    await caller.saveResourceContent({ content: manifest, contentVersion: blueprint.contentVersion, id: blueprint.id });
-    return blueprint;
-  };
+  const createBlueprint = (manifest: BlueprintResource) => createSavedResource(caller, name, manifest);
   const createBoundPrograms = async () => {
     const audience = await programCaller.createResource({ name: "a" });
     const funnel = await programCaller.createResource({ name: "b" });

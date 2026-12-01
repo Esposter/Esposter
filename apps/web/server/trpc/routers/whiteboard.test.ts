@@ -2,6 +2,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 import type { ArrowElement, ShapeElement } from "vue-block-editor-headless";
 
+import { createSavedResource } from "#server/trpc/routers/createSavedResource.test";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { whiteboardRouter } from "#server/trpc/routers/whiteboard";
 import { v7 } from "uuid";
@@ -60,14 +61,8 @@ describe("whiteboardRouter", () => {
   });
 
   // A new whiteboard saved with the elements given, as its draft content
-  const createSavedWhiteboard = async (...elements: (ArrowElement | ShapeElement)[]) => {
-    const newResource = await caller.createResource({ name });
-    return caller.saveResourceContent({
-      content: { elements },
-      contentVersion: newResource.contentVersion,
-      id: newResource.id,
-    });
-  };
+  const createSavedWhiteboard = (...elements: (ArrowElement | ShapeElement)[]) =>
+    createSavedResource(caller, name, { elements });
 
   test("an agent moves a bound shape through the typed move", async () => {
     expect.hasAssertions();

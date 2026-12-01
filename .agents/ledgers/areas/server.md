@@ -13,7 +13,7 @@
 - `apps/web/server/trpc/routers` — `blueprint.test.ts`, `blueprint.ts`, `bookmark.test.ts`, `bookmark.ts`, `clicker.test.ts`, `clicker.ts`, `createAudienceSheet.test.ts`, `createBoundProgram.test.ts`, `createFriends.test.ts`, `createFriendship.test.ts`, `createMentionMessage.test.ts`, `createRoomMember.test.ts`, `createSurvey.test.ts`, `dashboard.test.ts`, `dashboard.ts`, `dataset.test.ts`, `dataset.ts`, `dungeons.test.ts`, `dungeons.ts`, `email.test.ts`, `email.ts`, `genshin.test.ts`, `genshin.ts`, `index.test.ts`, `index.ts`
 - `apps/web/server/trpc/routers` — `invite.test.ts`, `invite.ts`, `note.test.ts`, `note.ts`, `program.test.ts`, `program.ts`, `readRoomMembershipRows.test.ts`, `readSets.test.ts`
 - `apps/web/server/trpc/routers` — `resourceDispatch.test.ts`, `resourceDispatch.ts`, `setupResourceSuite.test.ts`, `setupRoomSuite.test.ts`
-- `apps/web/server/trpc/routers` — `sheet.test.ts`, `sheet.ts`, `todoList.test.ts`, `todoList.ts`, `topicMatch.test.ts`
+- `apps/web/server/trpc/routers` — `createSavedResource.test.ts`, `sheet.test.ts`, `sheet.ts`, `todoList.test.ts`, `todoList.ts`, `topicMatch.test.ts`
 - `apps/web/server/trpc/routers` — `webpage.test.ts`, `webpage.ts`, `whiteboard.test.ts`, `whiteboard.ts`
 - `apps/web/server/trpc` — `guards`, `middleware`, `plugins`
 - `apps/web/server/trpc/procedure` — the rest

@@ -4,6 +4,7 @@ import type { SheetResource } from "#shared/models/resource/sheet/SheetResource"
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { CSV_SHEET_SETTINGS } from "#server/trpc/routers/constants.test";
+import { createSavedResource } from "#server/trpc/routers/createSavedResource.test";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { sheetRouter } from "#server/trpc/routers/sheet";
 import { DateColumn } from "#shared/models/resource/sheet/column/DateColumn";
@@ -72,14 +73,8 @@ describe("sheetRouter", () => {
   });
 
   // A Sheet saved as the first content of a new resource, for a command to run on; answers the saved resource
-  const createSheet = async (columns: Column[], rows: Row[]) => {
-    const newResource = await caller.createResource({ name });
-    return caller.saveResourceContent({
-      content: createSheetResource(columns, rows),
-      contentVersion: newResource.contentVersion,
-      id: newResource.id,
-    });
-  };
+  const createSheet = (columns: Column[], rows: Row[]) =>
+    createSavedResource(caller, name, createSheetResource(columns, rows));
 
   test("column rename re-keys every row", async () => {
     expect.hasAssertions();
@@ -141,7 +136,7 @@ describe("sheetRouter", () => {
 
     const { id } = await createSheet(
       [new DateColumn({ format: DateFormat["YYYY/MM/DD"], name: "day" })],
-      [new Row({ data: { day: "2026/10/25" } })],
+      [new Row({ data: { day: "1970/01/02" } })],
     );
 
     await caller.runSheetCommand({
@@ -154,7 +149,7 @@ describe("sheetRouter", () => {
     });
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.data.rows.map(({ data }) => data.day)).toStrictEqual(["25-10-2026"]);
+    expect(content?.data.rows.map(({ data }) => data.day)).toStrictEqual(["02-01-1970"]);
   });
 
   test("a command lands on its row after a row is inserted above it", async () => {

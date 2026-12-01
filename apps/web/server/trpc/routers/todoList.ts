@@ -19,6 +19,7 @@ import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinit
 import { checkRollsOnTick } from "#shared/services/resource/todoList/checkRollsOnTick";
 import { rollRecurringItem } from "#shared/services/resource/todoList/rollRecurringItem";
 import { McpScope, ResourceType } from "@esposter/db-schema";
+import { checkIsBlankText } from "@esposter/shared";
 
 // The follow-up procedures an agent reaches through the MCP endpoint with a follow-ups key
 // (openspec/specs/resource/todolist-agent-follow-ups/design.md).
@@ -42,7 +43,7 @@ export const todoListRouter = router({
           name,
           origin: { repository, sessionId },
         });
-        if (notes) appendNotesParagraph(followUp, notes);
+        if (!checkIsBlankText(notes)) appendNotesParagraph(followUp, notes);
         // At the foot of the list, as quick add puts a todo
         todoList.items.push(followUp);
         return followUp.id;

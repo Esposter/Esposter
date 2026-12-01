@@ -3,6 +3,7 @@ import type { TodoListResource } from "#shared/models/resource/todoList/TodoList
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { createMcpServer } from "#server/services/mcp/createMcpServer";
+import { createSavedResource } from "#server/trpc/routers/createSavedResource.test";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { todoListRouter } from "#server/trpc/routers/todoList";
 import { RecurrenceUnit } from "#shared/models/resource/todoList/RecurrenceUnit";
@@ -80,6 +81,17 @@ describe("todoListRouter", () => {
     await expect(caller.readFollowUps({ id, repository: otherRepository })).resolves.toStrictEqual([]);
   });
 
+  test("a follow-up whose notes are only spaces adds no paragraph", async () => {
+    expect.hasAssertions();
+
+    const { id } = await createOwnerTodo(new TodoListItem({ name }));
+
+    await caller.addFollowUp({ id, name, notes: " ", repository, sessionId });
+    const content = await caller.readResourceContent({ id });
+
+    expect(content?.items[1]?.notes).toBe("");
+  });
+
   test("completes a follow-up with its summary, and refuses a todo the owner wrote", async () => {
     expect.hasAssertions();
 
@@ -122,8 +134,7 @@ describe("todoListRouter", () => {
 
   // A todo the owner wrote as the resource's only item
   const createOwnerTodo = async (item: TodoListItem) => {
-    const { contentVersion, id } = await caller.createResource({ name });
-    await caller.saveResourceContent({ content: { items: [item] }, contentVersion, id });
+    const { id } = await createSavedResource(caller, name, { items: [item] });
     return { id, item };
   };
   // A repeating todo the owner wrote, due on the epoch and repeating daily, for a tick to roll
