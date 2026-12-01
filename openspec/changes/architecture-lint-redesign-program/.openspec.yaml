@@ -1,0 +1,5 @@
+schema: spec-driven
+affected_areas: [architecture]
+skip_specs: true
+x-model: claude-sonnet-5-5
+x-touches: ["apps/**", "packages/**", "scripts/**", ".agents/skills/**"]

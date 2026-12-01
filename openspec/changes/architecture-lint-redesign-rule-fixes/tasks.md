@@ -1,0 +1,20 @@
+# Tasks
+
+## 1. The annotation rule
+
+- [ ] 1.1 Compile a fixture of initializer kinds in a package built with isolated declarations and record which the compiler demands an annotation for. Verify: the compiler's diagnostics for the fixture list the exempt kinds, run once and the set recorded in the rule's header.
+- [ ] 1.2 Write the replacement rule with a planted violation and a passing twin per initializer kind, turn the stock rule off, and delete its directives with the fix script. Verify: tests named after the scenarios "An annotation isolated declarations requires" and "An annotation nothing requires", written first and seen failing, and `pnpm ai:sweep:directives` lists no directive for the stock annotation rule.
+
+## 2. Hooks modules and worker messages
+
+- [ ] 2.1 Share one constant for the hooks trees between the strict-void-return override and a new function-style override, and delete the function-style directives. Verify: tests named after the scenarios "A function declaration in a hooks module" and "A function declaration outside a hooks module", written first and seen failing.
+- [ ] 2.2 Write the window-receiver message rule, turn the stock one off and delete its directives. Verify: tests named after the scenarios "A worker posting a message" and "A window posting without a target origin", written first and seen failing.
+
+## 3. The graphics library defect
+
+- [ ] 3.1 Re-test the defect against the current type-aware backend. If it is fixed, delete every directive for it. If not, replace them with one scoped entry carrying the upstream issue in an `@TODO`. Verify: a probe run, not a suite, holds "A site of an upstream typing defect" with the entry in place and "An upstream defect that is fixed" with it removed. No suite is written for them: both are facts about the upstream release, which a test of ours would only restate. The census then lists no directive for the rule.
+
+## 4. The long tail
+
+- [ ] 4.1 Read the census's ranked reasons and the mock-import cluster, and fix each cluster of two or more directives sharing a reason by the design's ladder. Verify: the census lists no reason repeated across a rule that says the rule misreads the code.
+- [ ] 4.2 Record each new rule's gate result in its header and the rule notes. Verify: the oxlint skill's rule notes name each replacement, and the citation tests pass.
