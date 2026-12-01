@@ -1,7 +1,8 @@
-// @TODO: no upstream issue — vitejs/vite: the dev server's Nitro environment loads Vue's `esm-bundler` build as an
-// External, which neither the root `define` nor the optimizer's own reaches, so Vue warns that its feature flags are
-// Undefined. The values are the ones Nuxt's builder defines for the client. Drop this file once the flags are replaced
-// In an external, and its entry in `nitro.polyfills`
+// @TODO: no upstream issue — nitrojs/nitro or nuxt/nuxt: the dev server runs the app in the Workers runtime, where Vue
+// Resolves to its `esm-bundler` build as an external. Vite does not transform an external, so the `define` that sets
+// Vue's feature flags never reaches it and Vue warns that they are undefined, then enables the Options API. The values
+// Are the ones Nuxt's builder defines for the client. Drop this file, and its entry in `nitro.polyfills`, once the dev
+// Server defines the flags for Vue under the Workers runtime
 Object.assign(globalThis, {
   __VUE_OPTIONS_API__: false,
   __VUE_PROD_DEVTOOLS__: false,
