@@ -13,7 +13,6 @@ const publishedLevelSchema = z.object({
   level: z.int().positive(),
   reward: z.object({ kind: z.literal("fixed"), rewards: z.array(offeringRewardSchema) }),
 });
-
 // An offering's levels, as `pnpm -C scripts genshin:assets offerings` publishes them under its kind.
 // They are fetched by their key from the hosted game data and checked against their shape as they arrive.
 // Then they are read as the rule's levels.

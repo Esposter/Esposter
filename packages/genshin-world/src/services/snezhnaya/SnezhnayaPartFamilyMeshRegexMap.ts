@@ -1,6 +1,7 @@
 import { SnezhnayaPartFamily } from "#src/models/snezhnaya/SnezhnayaPartFamily";
+import { GROUND_MESH_REGEX } from "#src/services/constants";
 
 // The game's meshes each family of Everfrozen Earth's parts stands in for, by name: its terrain tiles
 export const SnezhnayaPartFamilyMeshRegexMap: Record<SnezhnayaPartFamily, RegExp> = {
-  [SnezhnayaPartFamily.Ground]: /^BigWorldTerrain_/u,
+  [SnezhnayaPartFamily.Ground]: GROUND_MESH_REGEX,
 };

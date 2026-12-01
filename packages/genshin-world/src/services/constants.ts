@@ -70,6 +70,8 @@ export const CASTER_REDRAW_ANGLE = 0.1;
 // Code
 export const UNDRAWN_EFFECTS_MESH_REGEX = /^Eff_/u;
 export const UNDRAWN_STAGE_PLANES_MESH_REGEX = /^Stages_(?:DecalCube|Plane)_/u;
+// The game's terrain meshes, which each family of a region's parts stands in for as its ground
+export const GROUND_MESH_REGEX = /^BigWorldTerrain_/u;
 // The ceilings of the records holding a model's or a scene's materials, and of those holding a material's colours,
 // Floats or textures, well past what the exports hold
 export const MAX_MATERIAL_COUNT = 1024;
