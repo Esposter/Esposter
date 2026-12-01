@@ -75,3 +75,19 @@ A script's request goes through `fetchOk` (`scripts/src/services/shared/fetchOk.
 Every capturing group `(...)` must be named `(?<name>...)` — including plain groups inside lookaheads (`(?=...)`, `(?!...)`). `(?:...)` is already non-capturing and needs no name.
 
 **Named groups retain positional indices**, so all existing usages keep working and only `match.groups.name` is new: replacement strings (`"$1"`), callback positional args, `exec(str)?.[1]`, and back-references (`\1`, also `\k<name>`).
+
+## `post-message/require-window-target-origin` replaces `unicorn/require-post-message-target-origin`
+
+The stock rule asks every `postMessage` call for a target origin, and a worker's call and a message port's call take none, so the stock rule is off and the local `post-message` plugin (`scripts/src/oxlint/postMessage.ts`) runs in its place. It reports only a call whose receiver the DOM names as a window (`window`, `parent`, `top`, `opener`, a `contentWindow` property) and that passes no second argument, so a worker's `postMessage`, a port's, and `self` in a worker are never reported. The receiver test is syntactic, and its names are the DOM's own, so the rule keeps no list of the repository's names.
+
+A `no-restricted-syntax` selector spells the same receiver and argument-count test. It misses one shape, a spread inside an argument (`window.postMessage(Math.max(...values))`), because a selector can exempt a spread only with a descendant `:has`, which also matches the nested spread. The plugin reads the argument list itself, and the `windowNestedSpreadArgument` fixture holds that case.
+
+## `func-style` is off in hooks modules
+
+A hooks module is bundled so that an imported helper taking the engine's `$` enters only as a function declaration, so `func-style`'s preference for an arrow is off in the trees `HOOKS_MODULE_FILES` lists (`oxlint/hooksModules.ts`). The same constant scopes `typescript/strict-void-return` off there, so the two overrides cannot drift apart. `func-style` stays on everywhere else: a function declaration outside those trees is reported, and the `lintToolchain` suite checks both sides.
+
+## `typescript/no-unsafe-class-instance-assignment` is off for the graphics trees
+
+The rule reads an assignment of a three.js node instance as a class of our own being assigned without its constructor. three's node classes are declared on a base whose instance is an intersection, which the rule does not read as a subclass, so every site that assigns one reports. The defect is typescript-eslint#13214, closed upstream as not planned, and it still reproduces on the current type-aware backend: with the directives removed, the rule reports the sites that carried them.
+
+The sites are held by one scoped entry in `oxlint.config.ts`, which turns the rule off for `packages/genshin-engine/**`, `packages/genshin-world/**` and the fluid simulator composable, and carries the upstream link in an `@TODO`. The rule stays on everywhere else, so a class of our own assigned in those trees is not checked there. The Workers RPC site in `apps/web/server/trpc/routers/message/index.ts` is a different cause, a class instance the RPC serializer refuses, and keeps its own directive.

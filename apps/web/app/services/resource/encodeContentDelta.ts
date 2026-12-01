@@ -25,7 +25,6 @@ export const encodeContentDelta = (content: Uint8Array, baseline: Uint8Array): P
     reject(new InvalidOperationError(Operation.Create, encodeContentDelta.name, event.message));
   });
   const request: ContentDeltaRequest = { baseline, content };
-  // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker's postMessage takes no origin
   worker.postMessage(request);
   return withFinalizerAsync(
     () => promise,

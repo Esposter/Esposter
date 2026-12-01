@@ -29,7 +29,6 @@ self.addEventListener(
       },
       ({ message }) => {
         const response: ContentDeltaResponse = { errorMessage: message };
-        // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker's postMessage takes no origin
         self.postMessage(response);
       },
     );

@@ -21,7 +21,6 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
   });
 
   const postRequest = (request: ImageStudioRequest): void => {
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker's postMessage takes no origin
     worker.postMessage(request);
   };
 

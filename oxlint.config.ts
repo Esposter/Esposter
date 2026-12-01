@@ -8,6 +8,7 @@ import {
   USE_ROUTE_GLOBAL,
   USE_UI_STYLE_GLOBAL,
 } from "#oxlint/globals";
+import { HOOKS_MODULE_FILES } from "#oxlint/hooksModules";
 import {
   APP_RESTRICTED_IMPORT_PATHS,
   MOD_IMPORT_PATTERN,
@@ -112,6 +113,18 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     },
     // A test's double stands in for a class instance without its constructor, which is what the rule reports
     { files: ["**/*.test.ts", "**/*.fixture.ts"], rules: { "typescript/no-unsafe-class-instance-assignment": "off" } },
+    // Three's node classes are declared on a base whose instance is an intersection, which the rule does not read as
+    // A subclass, so each site carried its own directive. The defect is one upstream one, so the rule is off for the
+    // Trees that build on three instead, and the entry goes with the defect, which upstream closed as not planned
+    // @TODO: https://github.com/typescript-eslint/typescript-eslint/issues/13214
+    {
+      files: [
+        "apps/web/app/composables/visual/useFluidSimulator.ts",
+        "packages/genshin-engine/**/*.ts",
+        "packages/genshin-world/**/*.ts",
+      ],
+      rules: { "typescript/no-unsafe-class-instance-assignment": "off" },
+    },
     { files: ["**/*.test.ts"], rules: { "testing/fake-clock-only": "error", "testing/require-suite": "error" } },
     {
       // Nuxt auto-imports Vue into the app tree alone: a package, the Nuxt configuration and `shared/` reach it by
@@ -267,7 +280,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       // A Claude Code hooks module imports only its own files by relative path, plus `claude-code`: the engine refuses
       // A subpath import at load, so the mod trees keep every other import restriction and lose the
       // Relative-specifier ban
-      files: ["packages/genshin-mods/**/*.ts", "packages/genshin-persona/mod/**/*.ts"],
+      files: HOOKS_MODULE_FILES,
       rules: {
         "no-restricted-imports": ["error", { paths: RESTRICTED_IMPORT_PATHS, patterns: [MOD_IMPORT_PATTERN] }],
         // Asking whether an async hook fits the engine's `On` overloads costs this rule tens of seconds over these
@@ -275,6 +288,12 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         // `openspec/specs/architecture/lint-toolchain/design.md`
         "typescript/strict-void-return": "off",
       },
+    },
+    {
+      // The bundle follows an imported helper that takes `$` only as a function declaration, so the rule that prefers
+      // An arrow reports the one form the bundler requires. The trees are listed once in `oxlint/hooksModules.ts`
+      files: HOOKS_MODULE_FILES,
+      rules: { "func-style": "off" },
     },
   ],
   plugins: ["import", "oxc", "promise", "typescript", "unicorn", "vitest", "vue"],
@@ -413,6 +432,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "pinia/no-return-global-properties": "error",
     "pinia/no-store-to-refs-in-store": "error",
     "pinia/prefer-use-store-naming-convention": "error",
+    "post-message/require-window-target-origin": "error",
     "prefer-destructuring": "off",
     "promise/avoid-new": "off",
     "promise/no-return-wrap": "off",
@@ -526,6 +546,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "unicorn/prefer-global-this": "off",
     "unicorn/prefer-query-selector": "off",
     "unicorn/prefer-ternary": "off",
+    // Its message is the same for a worker's call as for a window's, and it reads only the argument count, so
+    // `post-message/require-window-target-origin` runs in its place
+    "unicorn/require-post-message-target-origin": "off",
     "unicorn/switch-case-braces": "off",
     "value-set-map/no-literal-map-key": "error",
     "vitest/consistent-test-it": ["error", { fn: "test" }],

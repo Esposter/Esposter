@@ -122,7 +122,6 @@ self.addEventListener("push", (event) => {
     (async () => {
       const clients = await self.clients.matchAll({ includeUncontrolled: true });
       // A client takes no target.
-      // oxlint-disable-next-line unicorn/require-post-message-target-origin -- its origin is the matched window
       for (const client of clients) client.postMessage(payload);
       await self.registration.showNotification(title ?? "", { body, data, ...(icon ? { icon } : {}) });
     })(),

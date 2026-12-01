@@ -20,7 +20,6 @@ const sinStatusAtom = atom({ key: "sinStatus", plugin: "genshin-mods" } as const
 // The sins are scored beside the prompt's turn, never in front of it: the call and the evidence log run in the plugin's
 // Node script, and a run that fails, or a machine that cannot open the log, records nothing and says why in the band
 // A declaration, not an arrow: the hooks module's bundle
-// oxlint-disable-next-line func-style -- follows an imported helper that takes `$` only into a function declaration
 export async function scoreSins($: EngineInterface, text: string, typeSafeKey: string): Promise<void> {
   if (!(await read($, enabledModsAtom)).sins) return;
 

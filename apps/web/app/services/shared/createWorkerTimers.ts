@@ -19,8 +19,6 @@ export const createWorkerTimers = (worker: Pick<Worker, "addEventListener" | "po
   });
 
   const post = (request: TimerRequest) => {
-    /* oxlint-disable-next-line unicorn/require-post-message-target-origin -- a dedicated worker's postMessage takes a
-       transfer list, not a target origin */
     worker.postMessage(request);
   };
 

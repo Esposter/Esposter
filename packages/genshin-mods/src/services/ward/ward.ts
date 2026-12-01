@@ -12,8 +12,6 @@ import { resolveRecordsPath } from "./resolveRecordsPath";
 const enabledModsAtom = atom({ key: "enabledMods", plugin: "genshin-mods" } as const, InitialState.enabledMods);
 const AGE_FORMATTER = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 // Before the edit: the question, when another session's record calls for one. After it: the edit recorded
-/* oxlint-disable-next-line func-style -- A declaration, not an arrow: the hooks module's bundle follows an imported
-   helper that takes `$` only into a function declaration */
 export async function ward(
   $: EngineInterface,
   path: string,

@@ -7,12 +7,12 @@
 
 ## 2. Hooks modules and worker messages
 
-- [ ] 2.1 Share one constant for the hooks trees between the strict-void-return override and a new function-style override, and delete the function-style directives. Verify: tests named after the scenarios "A function declaration in a hooks module" and "A function declaration outside a hooks module", written first and seen failing.
-- [ ] 2.2 Write the window-receiver message rule, turn the stock one off and delete its directives. Verify: tests named after the scenarios "A worker posting a message" and "A window posting without a target origin", written first and seen failing.
+- [x] 2.1 Share one constant for the hooks trees between the strict-void-return override and a new function-style override, and delete the function-style directives. Verify: tests named after the scenarios "A function declaration in a hooks module" and "A function declaration outside a hooks module", written first and seen failing.
+- [x] 2.2 Write the window-receiver message rule, turn the stock one off and delete its directives. Verify: tests named after the scenarios "A worker posting a message" and "A window posting without a target origin", written first and seen failing.
 
 ## 3. The graphics library defect
 
-- [ ] 3.1 Re-test the defect against the current type-aware backend. If it is fixed, delete every directive for it. If not, replace them with one scoped entry carrying the upstream issue in an `@TODO`. Verify: a probe run, not a suite, holds "A site of an upstream typing defect" with the entry in place and "An upstream defect that is fixed" with it removed. No suite is written for them: both are facts about the upstream release, which a test of ours would only restate. The census then lists no directive for the rule.
+- [x] 3.1 Re-test the defect against the current type-aware backend. If it is fixed, delete every directive for it. If not, replace them with one scoped entry carrying the upstream issue in an `@TODO`. Verify: a probe run, not a suite, holds "A site of an upstream typing defect" with the entry in place and "An upstream defect that is fixed" with it removed. No suite is written for them: both are facts about the upstream release, which a test of ours would only restate. The census then lists no directive for the rule.
 
 ## 4. The long tail
 

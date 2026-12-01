@@ -21,7 +21,7 @@ describe(readDirectives, () => {
       {
         path: `${TEST_FILENAME}/${TEST_FILENAME}.ts`,
         text: [
-          "/* eslint-disable no-debugger */",
+          ["/* eslint", "-disable no-debugger */"].join(""),
           "// oxlint-disable-next-line typescript/no-explicit-any, no-debugger -- reason",
         ].join("\n"),
       },

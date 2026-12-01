@@ -1,13 +1,16 @@
 import type { DependencyField } from "#src/models/shared/DependencyField";
 
 import { DEPENDENCY_FIELDS } from "#src/models/shared/DependencyField";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { describe, expect, test } from "vitest";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 type Manifest = Partial<Record<DependencyField, Record<string, string>>>;
 
@@ -15,6 +18,36 @@ describe("lintToolchain", () => {
   const CODE_PATHSPECS = ["*.cjs", "*.cts", "*.js", "*.mjs", "*.mts", "*.ts", "*.tsx", "*.vue"];
   const ESLINT_DIRECTIVE_REGEX = /(?:\/\/|\/\*|<!--)\s*eslint-(?:disable|enable)/u;
   const CLASSIC_COMPILER = "typescript";
+  const FUNCTION_STYLE_CODE = "eslint(func-style)";
+  const HOOKS_MODULE_PATH = join(REPOSITORY_ROOT, "packages", "genshin-mods", "src", "services", "readHome.ts");
+  let outsideDirectory = "";
+
+  // One pass of the repository's own config over one file, reporting the function-style messages it makes there
+  const readFunctionStyleMessages = (path: string): string[] => {
+    const { stdout } = spawnSync(
+      process.execPath,
+      [
+        OXLINT_BINARY_PATH,
+        "--config",
+        join(REPOSITORY_ROOT, "oxlint.config.ts"),
+        "--disable-nested-config",
+        "--format=json",
+        path,
+      ],
+      { cwd: REPOSITORY_ROOT, encoding: "utf8" },
+    );
+    const { diagnostics } = parseMachineJson<{ diagnostics: { code: string; message: string }[] }>(stdout);
+    return diagnostics.filter(({ code }) => code === FUNCTION_STYLE_CODE).map(({ message }) => message);
+  };
+
+  beforeAll(() => {
+    outsideDirectory = mkdtempSync(join(tmpdir(), "oxlint-function-style-"));
+    writeFileSync(join(outsideDirectory, "declaration.ts"), "export function declared(): number {\n  return 1;\n}\n");
+  });
+
+  afterAll(() => {
+    rmSync(outsideDirectory, { force: true, recursive: true });
+  });
 
   test("linting the whole repository", { timeout: TREE_READ_TIMEOUT_MS }, () => {
     expect.hasAssertions();
@@ -52,5 +85,19 @@ describe("lintToolchain", () => {
 
     expect(probe.status).not.toBe(0);
     expect(probe.stderr).toContain(`'${CLASSIC_COMPILER}'`);
+  });
+
+  test("a function declaration in a hooks module", { timeout: TREE_READ_TIMEOUT_MS }, () => {
+    expect.hasAssertions();
+
+    expect(readFunctionStyleMessages(HOOKS_MODULE_PATH)).toStrictEqual([]);
+  });
+
+  test("a function declaration outside a hooks module", { timeout: TREE_READ_TIMEOUT_MS }, () => {
+    expect.hasAssertions();
+
+    expect(readFunctionStyleMessages(join(outsideDirectory, "declaration.ts"))).toStrictEqual([
+      "Expected a function expression.",
+    ]);
   });
 });
