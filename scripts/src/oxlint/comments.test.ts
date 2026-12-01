@@ -244,7 +244,14 @@ export const a = 0;`,
     },
     { name: "attachedComment", source: "export const a = 0;\n// A\nexport const b = 0;", violations: 0 },
     { name: "gapUnderImports", source: 'import { a } from "a";\n\n// A\nexport const b = a;', violations: 0 },
-    { name: "gapUnderBlockComment", source: "/* oxlint-disable no-void -- a */\n\n// A\nvoid 0;", violations: 0 },
+    { name: "gapUnderBlockDirective", source: "/* oxlint-disable no-void -- a */\n\n// A\nvoid 0;", violations: 0 },
+    // Only a file-level directive's gap is allowed, not any block comment's
+    {
+      fixed: "/** A */\n// B\nexport const a = 0;",
+      name: "gapUnderDocComment",
+      source: "/** A */\n\n// B\nexport const a = 0;",
+      violations: 1,
+    },
     // The vitest padding rules own the blank lines of any file that imports vitest
     {
       name: "gapInVitestFile",
@@ -259,11 +266,16 @@ export const a = 0;`,
         "export const a = 0;\n\n// A\nwatch(a, () => {});\ndeclare const watch: (a: number, b: () => void) => void;",
       violations: 0,
     },
+    { name: "gapBeforeEffectWatcher", source: "export const a = 0;\n\n// A\nwatchEffect(() => {});", violations: 0 },
+    { name: "gapBeforeLifecycleHook", source: "export const a = 0;\n\n// A\nonMounted(() => {});", violations: 0 },
     // A watcher is `watch` or a `watch…Effect`, not any name beginning `watch`, so a blank under a comment is reported
     { name: "gapBeforeWatchNamedStatement", source: "export const a = 0;\n\n// A\nwatchers.push(a);", violations: 1 },
     // A comment over a blank line describes nothing, so it is reported and left for a reader to place
     { name: "gapAfterComment", source: "// A\n\nexport const a = 0;", violations: 1 },
     { name: "gapAfterPragma", source: "// @unocss-include\n\nexport const a = 0;", violations: 0 },
+    { name: "gapAfterReference", source: '/// <reference types="a" />\n\nexport const a = 0;', violations: 0 },
+    // A next-line directive over a blank line governs nothing
+    { name: "gapAfterNextLineDirective", source: "// @ts-expect-error A\n\nexport const a = 0;", violations: 1 },
     // Two runs apart are one gap, reported once as the line after the first run
     { name: "gapBetweenRuns", source: "export const a = 0;\n// A\n\n// B\nexport const b = 0;", violations: 1 },
   ];

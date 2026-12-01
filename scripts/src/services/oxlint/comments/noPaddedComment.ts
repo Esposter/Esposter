@@ -1,6 +1,7 @@
 import type { Rule } from "@oxlint/plugins";
 
 import {
+  BLOCK_DIRECTIVE_REGEX,
   HOOK_OR_WATCHER_REGEX,
   PADDED_AFTER_COMMENT_MESSAGE,
   PADDED_BEFORE_COMMENT_MESSAGE,
@@ -23,9 +24,15 @@ export const noPaddedComment: Rule = defineRule({
         // In whatever file imports vitest: a suite, a setup file or a visual run
         if (imports.some(({ source }) => VITEST_MODULE_REGEX.test(source.value))) return;
         const importEnds = new Set(imports.map(({ range }) => range[1]));
+        const comments = sourceCode.getAllComments();
+        const blockDirectiveEnds = new Set(
+          comments.flatMap(({ range, type, value }) =>
+            type === "Block" && BLOCK_DIRECTIVE_REGEX.test(value) ? [range[1]] : [],
+          ),
+        );
         // The `//` comments on lines of their own, gathered into runs of consecutive lines, each run one comment
-        const runs: ReturnType<typeof sourceCode.getAllComments>[] = [];
-        for (const comment of sourceCode.getAllComments()) {
+        const runs: (typeof comments)[] = [];
+        for (const comment of comments) {
           if (comment.type !== "Line" || text.slice(getLineStart(comment.range[0]), comment.range[0]).trim()) continue;
           const run = runs.at(-1);
           if (run?.at(-1)?.loc.end.line === comment.loc.start.line - 1) run.push(comment);
@@ -40,11 +47,11 @@ export const noPaddedComment: Rule = defineRule({
           const lastLineBefore = text.slice(getLineStart(codeEnd), codeEnd).trim();
           const tokenBefore = sourceCode.getTokenBefore(first);
           const tokenAfter = sourceCode.getTokenAfter(last);
-          // The blank lines a comment may sit under: the import block's, a block comment's, and the one before a
-          // Lifecycle hook or watcher. A blank under another `//` run is that run's to report, as the line after it
+          // The blank lines a comment may sit under: the import block's, a file-level block directive's, and the one
+          // Before a lifecycle hook or watcher. A blank under another `//` run is that run's to report
           const isAllowedGap =
             lastLineBefore.startsWith("//") ||
-            lastLineBefore.endsWith("*/") ||
+            blockDirectiveEnds.has(codeEnd) ||
             (tokenBefore !== null && importEnds.has(tokenBefore.range[1])) ||
             (tokenAfter !== null && HOOK_OR_WATCHER_REGEX.test(tokenAfter.value));
           if (codeEnd > 0 && text.slice(codeEnd, lineStart).split("\n").length > 2 && !isAllowedGap)

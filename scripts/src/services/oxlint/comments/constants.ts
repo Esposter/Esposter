@@ -55,10 +55,13 @@ export const REASON_CLAUSE_SEPARATOR = "; ";
 // Skill sets off from the setup above them
 export const HOOK_OR_WATCHER_REGEX: RegExp = /^(?:on[A-Z]\w*|watch(?:Effect|PostEffect|SyncEffect)?)$/u;
 // A comment that heads a file or a region rather than describing the line under it: a pragma (`@unocss-include`), a
-// Triple-slash reference or a lint directive
-export const PRAGMA_COMMENT_REGEX: RegExp = /^(?:\/|\s*(?:@|oxlint-|eslint-))/u;
+// Triple-slash reference or a region's lint directive. A `@ts-` or `-next-line` directive governs the line under it, so
+// A blank line there leaves it governing nothing
+export const PRAGMA_COMMENT_REGEX: RegExp = /^(?:\/|\s*(?:@(?!ts-)|(?:oxlint|eslint)-(?!disable-next-line)))/u;
+// A block comment a `//` comment may sit a blank line under: a file-level lint directive
+export const BLOCK_DIRECTIVE_REGEX: RegExp = /^\s*(?:oxlint|eslint)-(?:disable|enable)\b/u;
 export const PADDED_BEFORE_COMMENT_MESSAGE =
-  "A `//` comment is the separator above the code it describes, so no blank line goes before it — module scope, class bodies and object literals included. The only gaps a comment sits under are the import block's, a block comment's and the one before a lifecycle hook or watcher. See the formatting skill.";
+  "A `//` comment is the separator above the code it describes, so no blank line goes before it — module scope, class bodies and object literals included. The only gaps a comment sits under are the import block's, a file-level `/* … */` directive's and the one before a lifecycle hook or watcher. See the formatting skill.";
 export const PADDED_AFTER_COMMENT_MESSAGE =
   "A `//` comment attaches to the code it describes, so no blank line goes after it. A comment left above a blank line describes nothing: move it onto its code, or delete it. See the formatting skill.";
 // The modules a file imports vitest through, which put it under the vitest padding rules
