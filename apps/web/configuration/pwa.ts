@@ -1,6 +1,6 @@
 import type { NuxtConfig } from "nuxt/schema";
 
-import { DEFAULT_UI_STYLE, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
+import { BUILD_ASSETS_DIRECTORY, DEFAULT_UI_STYLE, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
 import { PWA_PUBLIC_FOLDER_PATH } from "#shared/services/app/constants";
 import { ThemeMode } from "#src/models/ui/ThemeMode";
@@ -17,7 +17,7 @@ export const pwa: NonNullable<NuxtConfig["pwa"]> = {
   // The service worker is TypeScript in `service-worker/`, built by the module with its precache list injected. A 3D
   // Engine loads its files by URL when it opens, so they are left out of the list (`vite.ts` names them there)
   buildSW: {
-    globIgnores: [`_nuxt/${ENGINE_ASSETS_DIRECTORY}/**`],
+    globIgnores: [`${BUILD_ASSETS_DIRECTORY}/${ENGINE_ASSETS_DIRECTORY}/**`],
     // The worker bundles the shared clock and the permission bitfield, whose BigInt literals Vite PWA's classic default
     // Target (chrome56, safari11, firefox60) cannot hold, so ES2020 is the lowest target for it
     swSrc: fileURLToPath(new URL("../service-worker/sw.ts", import.meta.url)),

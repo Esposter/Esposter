@@ -1,9 +1,10 @@
 import type { NuxtConfig } from "nuxt/schema";
 
-import { TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
+import { BUILD_ASSETS_DIRECTORY, TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
 import { PWA_PUBLIC_FOLDER_PATH } from "#shared/services/app/constants";
 
 export const app: NonNullable<NuxtConfig["app"]> = {
+  buildAssetsDir: `/${BUILD_ASSETS_DIRECTORY}/`,
   head: {
     htmlAttrs: { lang: "en" },
     link: [

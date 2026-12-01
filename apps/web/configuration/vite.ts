@@ -88,6 +88,10 @@ const ENGINE_ASSET_REGEX = /(?:^|[/\\])assets[/\\]visual[/\\]/u;
 export const viteHooks: NuxtConfig["hooks"] = {
   "vite:extend": ({ config, nuxt }) => {
     const buildAssetsDirectory = `${nuxt.options.app.buildAssetsDir.replaceAll(/^\/|\/$/gu, "")}/`;
+    // Nuxt defines the helper in its entry only, so a worker, which never loads the entry, would call an undefined
+    // Function the moment its chunk reads an asset: the build folder is root-relative, which is what the helper
+    // Answers where there is no base or CDN, so a worker takes that path
+    const buildAssetsUrl = `(globalThis.__buildAssetsURL ?? ((file) => ${JSON.stringify(`/${buildAssetsDirectory}`)} + file))`;
     // The service worker's precache leaves the engine folder out, so an engine's file is named under it. A dev build
     // Names its assets by Vite's own rule and has no `assetFileNames` function here, so it is left as it is
     const output = config.build?.rolldownOptions?.output;
@@ -106,7 +110,7 @@ export const viteHooks: NuxtConfig["hooks"] = {
       ...config.experimental,
       renderBuiltUrl: (filename, context) =>
         !context.ssr && context.hostType === "js" && context.type === "asset"
-          ? { runtime: `globalThis.__buildAssetsURL(${JSON.stringify(filename.replace(buildAssetsDirectory, ""))})` }
+          ? { runtime: `${buildAssetsUrl}(${JSON.stringify(filename.replace(buildAssetsDirectory, ""))})` }
           : renderBuiltUrl(filename, context),
     };
   },

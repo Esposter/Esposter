@@ -6,6 +6,9 @@ export const TEMPORAL_POLYFILL_BASE_URL = "polyfills/temporal";
 // How much of the accent standard's tonal button mixes over whatever it sits on. The palette test composes the same
 // Mix over every surface to hold its label at AA
 export const STANDARD_TONAL_MIX_PERCENTAGE = 12;
+// The build folder under the site's root. `app.buildAssetsDir` names it (`app.ts`), and the route rules, the service
+// Worker's precache and the asset helper a worker falls back on read the same name
+export const BUILD_ASSETS_DIRECTORY = "_nuxt";
 // The folder under the build assets where a 3D engine's bundled files are named, since the engine loads them by URL at
 // Runtime. `vite.ts` names the app's `visual` (three.js) assets there, and the service worker's precache leaves the
 // Folder out (`pwa.ts`)

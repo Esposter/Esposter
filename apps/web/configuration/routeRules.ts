@@ -2,6 +2,7 @@
  */
 import type { NuxtConfig } from "nuxt/schema";
 
+import { BUILD_ASSETS_DIRECTORY, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 import { BUILD_FILE_EMBEDDER_POLICY } from "#shared/services/app/constants";
 
 export const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
@@ -15,6 +16,7 @@ const buildFileRule = (cacheControl: string) => ({
     "X-Robots-Tag": "noindex",
   },
 });
+const BUILD_ROUTE = `/${BUILD_ASSETS_DIRECTORY}`;
 // Client-only pages that touch window/localStorage during setup stay out of SSR and indexing.
 // Defined globally because inline defineRouteRules (experimental.inlineRouteRules) is not
 // Reliably applied, leaving "window is not defined" SSR crashes.
@@ -24,13 +26,13 @@ export const routeRules: NonNullable<NuxtConfig["routeRules"]> = {
   // Matches one path segment, so `builds/:file` is the list alone and the hashed files are the rules beside it. A
   // Placeholder beside a `**` rule is what h3's rule compiler cannot pre-merge, so it prints that it falls back to
   // Matching these at request time: the accepted cost of headers that do not join, and no defect
-  "/_nuxt/:file": buildFileRule(IMMUTABLE_CACHE_CONTROL),
-  "/_nuxt/**": { headers: false },
-  "/_nuxt/builds/:file": buildFileRule("public, max-age=0, must-revalidate"),
-  "/_nuxt/builds/**": { headers: false },
-  "/_nuxt/builds/meta/**": buildFileRule(IMMUTABLE_CACHE_CONTROL),
-  "/_nuxt/engine/**": buildFileRule(IMMUTABLE_CACHE_CONTROL),
-  "/_nuxt/fonts/**": buildFileRule(IMMUTABLE_CACHE_CONTROL),
+  [`${BUILD_ROUTE}/:file`]: buildFileRule(IMMUTABLE_CACHE_CONTROL),
+  [`${BUILD_ROUTE}/**`]: { headers: false },
+  [`${BUILD_ROUTE}/builds/:file`]: buildFileRule("public, max-age=0, must-revalidate"),
+  [`${BUILD_ROUTE}/builds/**`]: { headers: false },
+  [`${BUILD_ROUTE}/builds/meta/**`]: buildFileRule(IMMUTABLE_CACHE_CONTROL),
+  [`${BUILD_ROUTE}/${ENGINE_ASSETS_DIRECTORY}/**`]: buildFileRule(IMMUTABLE_CACHE_CONTROL),
+  [`${BUILD_ROUTE}/fonts/**`]: buildFileRule(IMMUTABLE_CACHE_CONTROL),
   // A public bucket's objects are read by every page and by other sites — an image in an email, a shared link — so they
   // Are served to any origin: the app's default resource policy is same-origin, which would block them on the app's own
   // Host

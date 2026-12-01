@@ -1,15 +1,19 @@
 import type { Nuxt, ViteConfig } from "nuxt/schema";
 
+import { BUILD_ASSETS_DIRECTORY } from "#configuration/constants";
 import { TOLERATED_BUILD_WARNINGS, vite, viteHooks } from "#configuration/vite";
+import { runInNewContext } from "node:vm";
 import { assert, describe, expect, test, vi } from "vitest";
 
 // Runs the hook's `vite:extend` over a config, as Nuxt does for the app's build folder
 const runViteExtend = async (config: ViteConfig) => {
   const extend = viteHooks?.["vite:extend"];
   assert.exists(extend);
-  await extend({ config, entry: "", nuxt: { options: { app: { buildAssetsDir: "/_nuxt/" } } } as Nuxt } as Parameters<
-    typeof extend
-  >[0]);
+  await extend({
+    config,
+    entry: "",
+    nuxt: { options: { app: { buildAssetsDir: `/${BUILD_ASSETS_DIRECTORY}/` } } } as Nuxt,
+  } as Parameters<typeof extend>[0]);
 };
 
 describe("vite", () => {
@@ -71,9 +75,28 @@ describe("viteHooks", () => {
   test("resolves a client chunk's imported asset through the build assets helper, as the server does", async () => {
     expect.hasAssertions();
 
-    expect((await extendConfig())(filename, baseContext)).toStrictEqual({
-      runtime: 'globalThis.__buildAssetsURL("Cursor.DfOkTuEE.png")',
-    });
+    const renderBuiltUrl = await extendConfig();
+    const rendered = renderBuiltUrl(filename, baseContext);
+    assert.isObject(rendered);
+    assert.property(rendered, "runtime");
+    const resolveAsset = (scope: { __buildAssetsURL?: (file: string) => string }) =>
+      runInNewContext((rendered as { runtime: string }).runtime, { globalThis: scope });
+
+    expect(resolveAsset({ __buildAssetsURL: (file) => `https://cdn.test/${file}` })).toBe(
+      "https://cdn.test/Cursor.DfOkTuEE.png",
+    );
+  });
+
+  // A worker never loads Nuxt's entry, so the helper is not defined there and its chunk's asset still resolves
+  test("resolves a worker chunk's imported asset to the build folder, where the helper is not defined", async () => {
+    expect.hasAssertions();
+
+    const rendered = (await extendConfig())(filename, baseContext);
+    assert.property(rendered, "runtime");
+
+    expect(runInNewContext((rendered as { runtime: string }).runtime, { globalThis: {} })).toBe(
+      `/${BUILD_ASSETS_DIRECTORY}/Cursor.DfOkTuEE.png`,
+    );
   });
 
   test.each([
