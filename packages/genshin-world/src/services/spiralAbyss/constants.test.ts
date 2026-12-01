@@ -1,5 +1,7 @@
 import type { AbyssChamber } from "#src/models/spiralAbyss/AbyssChamber";
 import type { AbyssFloor } from "#src/models/spiralAbyss/AbyssFloor";
+import type { AbyssFloorReward } from "#src/models/spiralAbyss/AbyssFloorReward";
+import type { AbyssProgress } from "#src/models/spiralAbyss/AbyssProgress";
 
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { describe } from "vitest";
@@ -19,6 +21,15 @@ export const CHAMBER: AbyssChamber = {
   monsterLevel: MONSTER_LEVEL,
 };
 export const FLOOR: AbyssFloor = { chambers: [CHAMBER], id: 1001, index: 1, teamCount: 2, unlockStarCount: 0 };
+export const REWARD: AbyssFloorReward = {
+  chamberRewardIds: [],
+  floorIndex: 1,
+  nineStarRewardId: 203,
+  rewardGroup: 1,
+  sixStarRewardId: 202,
+  threeStarRewardId: 201,
+};
+export const EMPTY_PROGRESS: AbyssProgress = { chamberIdProgressMap: new Map(), claimedRewardIds: new Set() };
 export const TEAMS = [
   { characterIds: [1], name: "a" },
   { characterIds: [2], name: "b" },

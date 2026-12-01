@@ -7,9 +7,9 @@ import { describe, expect, test } from "vitest";
 
 describe(getAbyssCycleKey, () => {
   const CORRIDOR_FLOOR: AbyssFloor = { chambers: [], id: 1, index: 1, teamCount: 1, unlockStarCount: 6 };
-  const MOON_SPIRE_FLOOR: AbyssFloor = { chambers: [], id: 9, index: 9, teamCount: 1, unlockStarCount: 6 };
+  const MOON_SPIRE_FLOOR: AbyssFloor = { ...CORRIDOR_FLOOR, id: 9, index: 9 };
   const PERIOD: AbyssPeriod = {
-    blessing: { descriptionTextHash: 0, icon: "UI_TowerBlessing_107", nameTextHash: 0 },
+    blessing: { descriptionTextHash: 0, icon: "", nameTextHash: 0 },
     closesAt: new Date(0).toISOString(),
     floorIds: [9],
     id: 124,

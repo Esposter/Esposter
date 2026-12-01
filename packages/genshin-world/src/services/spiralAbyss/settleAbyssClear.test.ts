@@ -3,7 +3,6 @@ import type { AbyssChallenge } from "#src/models/spiralAbyss/AbyssChallenge";
 import type { AbyssChamber } from "#src/models/spiralAbyss/AbyssChamber";
 import type { AbyssFloor } from "#src/models/spiralAbyss/AbyssFloor";
 import type { AbyssFloorReward } from "#src/models/spiralAbyss/AbyssFloorReward";
-import type { AbyssProgress } from "#src/models/spiralAbyss/AbyssProgress";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
@@ -11,6 +10,7 @@ import { AbyssStarConditionKind } from "#src/models/spiralAbyss/AbyssStarConditi
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
+import { EMPTY_PROGRESS, REWARD } from "#src/services/spiralAbyss/constants.test";
 import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
@@ -23,7 +23,7 @@ describe(settleAbyssClear, () => {
   const MATERIAL_STACK_LIMIT = 2;
   const PRIMOGEM_COUNT = 5;
   const PRIMOGEM_ITEM_ID = CurrencyItemIdMap[Currency.Primogem];
-  const names = { [MATERIAL_NAME_TEXT_ID]: "Made-up Ore" };
+  const names = { [MATERIAL_NAME_TEXT_ID]: "" };
   const materialDataMap = new Map<number, MaterialData>([
     [
       MATERIAL_ID,
@@ -46,16 +46,8 @@ describe(settleAbyssClear, () => {
     monsterLevel: 1,
   };
   const floor: AbyssFloor = { chambers: [chamber], id: 1, index: 1, teamCount: 1, unlockStarCount: 6 };
-  const reward: AbyssFloorReward = {
-    chamberRewardIds: [REWARD_ID],
-    floorIndex: 1,
-    nineStarRewardId: 203,
-    rewardGroup: 1,
-    sixStarRewardId: 202,
-    threeStarRewardId: 201,
-  };
+  const reward: AbyssFloorReward = { ...REWARD, chamberRewardIds: [REWARD_ID] };
   const challenge: AbyssChallenge = { defeatedHalfCount: 1, halfCount: 1, monolithPercent: undefined, secondsLeft: 0 };
-  const emptyProgress: AbyssProgress = { chamberIdProgressMap: new Map(), claimedRewardIds: new Set() };
 
   test("a clear pays the rewards it gives for the first time and records the chamber's progress", () => {
     expect.hasAssertions();
@@ -70,7 +62,7 @@ describe(settleAbyssClear, () => {
         itemRooms,
         materialDataMap,
         names,
-        progress: emptyProgress,
+        progress: EMPTY_PROGRESS,
         reward,
         rewardItems: { [REWARD_ID]: [{ count: PRIMOGEM_COUNT, itemId: PRIMOGEM_ITEM_ID }] },
         wallet: EMPTY_WALLET,
@@ -101,7 +93,7 @@ describe(settleAbyssClear, () => {
         itemRooms,
         materialDataMap,
         names,
-        progress: emptyProgress,
+        progress: EMPTY_PROGRESS,
         reward,
         rewardItems: { [REWARD_ID]: [{ count: 1, itemId: MATERIAL_ID }] },
         wallet: EMPTY_WALLET,

@@ -3,7 +3,7 @@ import type { AbyssChamberBlessing } from "#src/models/spiralAbyss/AbyssChamberB
 import type { AbyssFloor } from "#src/models/spiralAbyss/AbyssFloor";
 import type { AbyssPeriod } from "#src/models/spiralAbyss/AbyssPeriod";
 
-import { ABYSS_CORRIDOR_LAST_FLOOR_INDEX } from "#src/services/spiralAbyss/constants";
+import { checkIsAbyssCorridorFloor } from "#src/services/spiralAbyss/checkIsAbyssCorridorFloor";
 import { findAbyssPeriodAt } from "#src/services/spiralAbyss/findAbyssPeriodAt";
 import { pickAbyssBenedictionList } from "#src/services/spiralAbyss/pickAbyssBenedictionList";
 
@@ -16,7 +16,7 @@ export const getAbyssChamberBlessing = (
   benedictionLists: readonly (readonly AbyssBenedictionChoice[])[],
   now: Temporal.Instant,
 ): AbyssChamberBlessing | undefined => {
-  if (floor.index <= ABYSS_CORRIDOR_LAST_FLOOR_INDEX) {
+  if (checkIsAbyssCorridorFloor(floor)) {
     const choices = pickAbyssBenedictionList(benedictionLists, now);
     return choices && { choices: [...choices], kind: "choices" };
   }

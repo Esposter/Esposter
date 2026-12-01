@@ -55,5 +55,5 @@ export const settleAbyssClear = ({
     itemRooms,
   );
   if (claim === undefined) return undefined;
-  return { carry: recorded.carry, inventory: claim.inventory, progress: recorded.progress, wallet: claim.wallet };
+  else return { carry: recorded.carry, inventory: claim.inventory, progress: recorded.progress, wallet: claim.wallet };
 };

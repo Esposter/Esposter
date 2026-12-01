@@ -15,11 +15,8 @@ import { applyAbyssBlessingReaction } from "#src/services/spiralAbyss/applyAbyss
 import { applyAbyssCarry } from "#src/services/spiralAbyss/applyAbyssCarry";
 import { checkIsAbyssChallengeCleared } from "#src/services/spiralAbyss/checkIsAbyssChallengeCleared";
 import { checkIsAbyssChallengeFailed } from "#src/services/spiralAbyss/checkIsAbyssChallengeFailed";
-import {
-  ABYSS_CORRIDOR_LAST_FLOOR_INDEX,
-  ABYSS_CORRIDOR_REWARD_GROUP,
-  ABYSS_ENTRANCE_POSITION,
-} from "#src/services/spiralAbyss/constants";
+import { checkIsAbyssCorridorFloor } from "#src/services/spiralAbyss/checkIsAbyssCorridorFloor";
+import { ABYSS_CORRIDOR_REWARD_GROUP, ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
 import { createAbyssArena } from "#src/services/spiralAbyss/createAbyssArena";
 import { createInitialAbyssBlessingState } from "#src/services/spiralAbyss/createInitialAbyssBlessingState";
 import { defeatAbyssArenaEnemy } from "#src/services/spiralAbyss/defeatAbyssArenaEnemy";
@@ -137,7 +134,7 @@ export const useWorldSpiralAbyss = ({
     );
     if (arena === undefined) return;
     abyssArena.value = arena;
-    abyssChamberPeriod.value = floor.index > ABYSS_CORRIDOR_LAST_FLOOR_INDEX ? abyssEntrancePeriod.value : undefined;
+    abyssChamberPeriod.value = checkIsAbyssCorridorFloor(floor) ? undefined : abyssEntrancePeriod.value;
     abyssBlessingState.value = createInitialAbyssBlessingState();
     const carried = abyssCarry.value.filter(({ characterId }) => party.characterIdMemberMap.has(characterId));
     if (carried.length > 0) party.characterIdMemberMap = applyAbyssCarry(party.characterIdMemberMap, carried);
@@ -187,8 +184,7 @@ export const useWorldSpiralAbyss = ({
     const rewards = abyssRewards.value;
     // A Moon Spire floor's rewards are the group its period names, and the Corridor's its one fixed group, since the
     // Record holds every group of a floor
-    const rewardGroup =
-      arena.floor.index <= ABYSS_CORRIDOR_LAST_FLOOR_INDEX ? ABYSS_CORRIDOR_REWARD_GROUP : period?.rewardGroup;
+    const rewardGroup = checkIsAbyssCorridorFloor(arena.floor) ? ABYSS_CORRIDOR_REWARD_GROUP : period?.rewardGroup;
     const reward = rewards?.floorRewards.find(
       (floorReward) => floorReward.floorIndex === arena.floor.index && floorReward.rewardGroup === rewardGroup,
     );

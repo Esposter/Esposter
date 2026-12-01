@@ -3,10 +3,10 @@ import type { AbyssChallenge } from "#src/models/spiralAbyss/AbyssChallenge";
 import type { AbyssChamber } from "#src/models/spiralAbyss/AbyssChamber";
 import type { AbyssFloor } from "#src/models/spiralAbyss/AbyssFloor";
 import type { AbyssFloorReward } from "#src/models/spiralAbyss/AbyssFloorReward";
-import type { AbyssProgress } from "#src/models/spiralAbyss/AbyssProgress";
 
 import { AbyssStarConditionKind } from "#src/models/spiralAbyss/AbyssStarConditionKind";
 import { createPartyMember } from "#src/services/party/createPartyMember";
+import { EMPTY_PROGRESS, REWARD } from "#src/services/spiralAbyss/constants.test";
 import { recordAbyssChamberClear } from "#src/services/spiralAbyss/recordAbyssChamberClear";
 import { describe, expect, test } from "vitest";
 
@@ -26,20 +26,8 @@ describe(recordAbyssChamberClear, () => {
     index: 1,
     monsterLevel: 1,
   };
-  const secondChamber: AbyssChamber = {
-    conditions: CONDITIONS,
-    halfMonsterDescribeIds: [],
-    id: SECOND_CHAMBER_ID,
-    index: 2,
-    monsterLevel: 1,
-  };
-  const thirdChamber: AbyssChamber = {
-    conditions: CONDITIONS,
-    halfMonsterDescribeIds: [],
-    id: THIRD_CHAMBER_ID,
-    index: 3,
-    monsterLevel: 1,
-  };
+  const secondChamber: AbyssChamber = { ...firstChamber, id: SECOND_CHAMBER_ID, index: 2 };
+  const thirdChamber: AbyssChamber = { ...firstChamber, id: THIRD_CHAMBER_ID, index: 3 };
   const floor: AbyssFloor = {
     chambers: [firstChamber, secondChamber, thirdChamber],
     id: 1,
@@ -47,14 +35,7 @@ describe(recordAbyssChamberClear, () => {
     teamCount: 1,
     unlockStarCount: 6,
   };
-  const reward: AbyssFloorReward = {
-    chamberRewardIds: [101, 102, 103],
-    floorIndex: 1,
-    nineStarRewardId: 203,
-    rewardGroup: 1,
-    sixStarRewardId: 202,
-    threeStarRewardId: 201,
-  };
+  const reward: AbyssFloorReward = { ...REWARD, chamberRewardIds: [101, 102, 103] };
   // A challenge that clears with every condition met, and one that clears with none
   const threeStarChallenge: AbyssChallenge = {
     defeatedHalfCount: 1,
@@ -63,14 +44,13 @@ describe(recordAbyssChamberClear, () => {
     secondsLeft: 300,
   };
   const noStarChallenge: AbyssChallenge = { ...threeStarChallenge, secondsLeft: 0 };
-  const emptyProgress: AbyssProgress = { chamberIdProgressMap: new Map(), claimedRewardIds: new Set() };
   const EMPTY_PARTY = new Map<number, PartyMember>();
 
   test("should give a chamber's own reward on its first clear", () => {
     expect.hasAssertions();
 
     expect(
-      recordAbyssChamberClear(emptyProgress, floor, firstChamber, noStarChallenge, reward, EMPTY_PARTY),
+      recordAbyssChamberClear(EMPTY_PROGRESS, floor, firstChamber, noStarChallenge, reward, EMPTY_PARTY),
     ).toStrictEqual({
       carry: [],
       givenRewardIds: [101],
@@ -85,7 +65,7 @@ describe(recordAbyssChamberClear, () => {
     expect.hasAssertions();
 
     const firstClear = recordAbyssChamberClear(
-      emptyProgress,
+      EMPTY_PROGRESS,
       floor,
       firstChamber,
       threeStarChallenge,
@@ -124,7 +104,7 @@ describe(recordAbyssChamberClear, () => {
     const oneStarChallenge: AbyssChallenge = { ...threeStarChallenge, secondsLeft: 120 };
 
     const { progress } = recordAbyssChamberClear(
-      emptyProgress,
+      EMPTY_PROGRESS,
       floor,
       firstChamber,
       oneStarChallenge,
@@ -139,7 +119,7 @@ describe(recordAbyssChamberClear, () => {
     expect.hasAssertions();
 
     const threeStarClear = recordAbyssChamberClear(
-      emptyProgress,
+      EMPTY_PROGRESS,
       floor,
       firstChamber,
       threeStarChallenge,
@@ -170,7 +150,7 @@ describe(recordAbyssChamberClear, () => {
     ]);
 
     expect(
-      recordAbyssChamberClear(emptyProgress, floor, firstChamber, noStarChallenge, reward, party).carry,
+      recordAbyssChamberClear(EMPTY_PROGRESS, floor, firstChamber, noStarChallenge, reward, party).carry,
     ).toStrictEqual([
       { characterId: 1, energy: 40, healthShare: 0.5 },
       { characterId: 2, energy: 0, healthShare: 0.25 },
