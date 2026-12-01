@@ -88,7 +88,7 @@ watch(publication, async (newPublication) => {
               <span text-muted>v{{ publication.publishVersion }}</span>
               <!-- The Azure-portal question this row exists to answer: is what I am looking at what the world
                    sees. A published resource whose draft has moved says so rather than leaving it to be worked
-                   out from the two dates above. The publication records the `contentVersion` it was published
+                   out from the two dates above. The publication records the `publishedContentVersion` it was published
                    from, so whether the draft has moved since is a comparison rather than a guess off two
                    timestamps — `updatedAt` moves for a rename and a tag edit too, and the publish itself writes
                    nothing to the resource row for it to be compared against -->

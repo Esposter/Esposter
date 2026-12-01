@@ -22,6 +22,17 @@ describe("resourceShareDialog", () => {
   const room = createRoom("General");
   const userId = getMockSession().user.id;
   const resource = { id: v7(), name: "Survey", resourceType: ResourceType.Survey } as ResourceInResource;
+  // Mounts the dialog, picks the room and submits, and hands back the notification spy the share is judged by
+  const shareTo = async (roomId: string) => {
+    const notificationStore = useNotificationStore();
+    const createNotification = vi.spyOn(notificationStore, "createNotification");
+    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
+    await flushPromises();
+    component.findComponent(UiSelect).vm.$emit("update:modelValue", roomId);
+    component.findComponent(UiForm).vm.$emit("submit");
+    await flushPromises();
+    return createNotification;
+  };
 
   // The Shared notice says the room has the message, so it shows once the server accepts the message rather than when
   // The share is sent
@@ -34,13 +45,7 @@ describe("resourceShareDialog", () => {
       await isAccepted.promise;
       return createOptimisticMessage({ message: "", roomId: room.id, type: MessageType.Message }, userId);
     });
-    const notificationStore = useNotificationStore();
-    const createNotification = vi.spyOn(notificationStore, "createNotification");
-    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
-    await flushPromises();
-    component.findComponent(UiSelect).vm.$emit("update:modelValue", room.id);
-    component.findComponent(UiForm).vm.$emit("submit");
-    await flushPromises();
+    const createNotification = await shareTo(room.id);
     const noticeCountWhileSending = createNotification.mock.calls.length;
     isAccepted.resolve();
     await flushPromises();
@@ -69,13 +74,7 @@ describe("resourceShareDialog", () => {
     trpcMsw.message.createMessage.mutation(() =>
       createOptimisticMessage({ message: "", roomId: laterRoom.id, type: MessageType.Message }, userId),
     );
-    const notificationStore = useNotificationStore();
-    const createNotification = vi.spyOn(notificationStore, "createNotification");
-    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
-    await flushPromises();
-    component.findComponent(UiSelect).vm.$emit("update:modelValue", laterRoom.id);
-    component.findComponent(UiForm).vm.$emit("submit");
-    await flushPromises();
+    const createNotification = await shareTo(laterRoom.id);
 
     expect(createNotification).toHaveBeenCalledExactlyOnceWith({
       action: { title: "Open room", to: RoutePath.Messages(laterRoom.id) },

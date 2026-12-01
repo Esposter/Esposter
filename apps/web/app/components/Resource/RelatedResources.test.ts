@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
+import { createFailOnceThenReturn } from "#src/components/Resource/createFailOnceThenReturn.test";
 import ResourceRelatedResources from "#src/components/Resource/RelatedResources.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe("resourceRelatedResources", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -34,12 +34,7 @@ describe("resourceRelatedResources", () => {
   test("a failed read draws the error state, and its retry reads the references again", async () => {
     expect.hasAssertions();
 
-    const readResourceReferences = vi
-      .fn<() => typeof references>()
-      .mockImplementationOnce(() => {
-        throw TEST_TRPC_ERROR;
-      })
-      .mockReturnValue(references);
+    const readResourceReferences = createFailOnceThenReturn(references);
     trpcMsw.resource.readResourceReferences.query(readResourceReferences);
     const component = await mountRelatedResources();
     await flushPromises();

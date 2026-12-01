@@ -13,16 +13,16 @@ const { resourceId } = defineProps<Props>();
 const { readActivities, readMoreActivities } = useReadActivities(resourceId);
 const activityStore = useActivityStore();
 const { hasMore, items } = storeToRefs(activityStore);
-const isLoading = ref(true);
+const isPending = ref(true);
 const error = ref("");
 // A failed read clears the skeleton for the error state and its retry, never for an empty state it has not earned
 const readFirstActivities = async () => {
-  isLoading.value = true;
+  isPending.value = true;
   error.value = "";
   await getResultAsync(readActivities).match(noop, (readError) => {
     error.value = readError.message;
   });
-  isLoading.value = false;
+  isPending.value = false;
 };
 
 onMounted(async () => {
@@ -35,7 +35,7 @@ onMounted(async () => {
   <div flex flex-col ui-body>
     <!-- Loading only while there is nothing to show: the blade reopened keeps the rows its last read put in the
       store -->
-    <div v-if="isLoading && items.length === 0" flex flex-col gap-1 aria-busy="true">
+    <div v-if="isPending && items.length === 0" flex flex-col gap-1 aria-busy="true">
       <UiSkeleton v-for="index of 5" :key="index" h-8 shrink-0 />
     </div>
     <UiErrorState v-else-if="error" :error @retry="readFirstActivities()" />

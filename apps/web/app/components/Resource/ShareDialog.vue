@@ -89,7 +89,6 @@ const noteRules = computed(() => [
           answer(() => {
             const room = roomItems.find(({ value }) => value === roomId);
             if (!room) return;
-
             return getResultAsync(() =>
               $trpc.message.createMessage.mutate({ message: shareMessage, roomId, timeZone: getTimeZone() }),
             ).match(() => {

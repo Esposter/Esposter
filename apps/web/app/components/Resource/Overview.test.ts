@@ -5,11 +5,19 @@ import ResourceOverview from "#src/components/Resource/Overview.vue";
 import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { SnapshotChannel } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("resourceOverview", () => {
   // The related resources read the link index on mount, and nothing here is about them
   const global = { stubs: { ResourceRelatedResources: true } };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   // The blade mounts only over a resource already read, so a Refresh re-reads with its essentials in hand — a
   // Skeleton over them hides what the reader was just looking at for the length of a round trip
@@ -33,7 +41,7 @@ describe("resourceOverview", () => {
     expect.hasAssertions();
 
     const { maxAgeMs } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
-    const revisionTakenAt = new Date(Date.now() - maxAgeMs + direction * maxAgeMs * 0.5);
+    const revisionTakenAt = new Date(-maxAgeMs + direction * maxAgeMs * 0.5);
     const wrapper = await mountSuspended(ResourceOverview, {
       global,
       props: { isPending: false, resource: createResourceListItem({ revisionTakenAt, revisionVersion: 1 }) },

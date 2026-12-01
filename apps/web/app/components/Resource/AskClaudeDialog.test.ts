@@ -9,6 +9,8 @@ import { flushPromises } from "@vue/test-utils";
 import { afterEach, assert, describe, expect, test } from "vitest";
 
 describe("resourceAskClaudeDialog", () => {
+  const resourcesKeyList = { data: { apiKeys: [{ permissions: { mcp: [McpScope.Resources] } }] }, error: null };
+
   afterEach(() => {
     document.body.innerHTML = "";
   });
@@ -32,7 +34,7 @@ describe("resourceAskClaudeDialog", () => {
   test("the prompt naming the resource is offered for copying once a line is typed", async () => {
     expect.hasAssertions();
 
-    apiKeyList.mockResolvedValue({ data: { apiKeys: [{ permissions: { mcp: [McpScope.Resources] } }] }, error: null });
+    apiKeyList.mockResolvedValue(resourcesKeyList);
     const resource = createResourceListItem();
     await mountSuspended(ResourceAskClaudeDialog, { attachTo: document.body, props: { modelValue: true, resource } });
     await flushPromises();
@@ -51,7 +53,7 @@ describe("resourceAskClaudeDialog", () => {
   test("the close control is drawn in the footer, outside the body", async () => {
     expect.hasAssertions();
 
-    apiKeyList.mockResolvedValue({ data: { apiKeys: [{ permissions: { mcp: [McpScope.Resources] } }] }, error: null });
+    apiKeyList.mockResolvedValue(resourcesKeyList);
     await mountSuspended(ResourceAskClaudeDialog, {
       attachTo: document.body,
       props: { modelValue: true, resource: createResourceListItem() },
