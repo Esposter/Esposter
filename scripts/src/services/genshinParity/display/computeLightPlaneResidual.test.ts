@@ -1,22 +1,13 @@
 import type { DisplaySample } from "#src/models/genshinParity/display/DisplaySample";
 
 import { computeLightPlaneResidual } from "#src/services/genshinParity/display/computeLightPlaneResidual";
-import { ALBEDOS, SHARES, SKY, SUN } from "#src/services/genshinParity/display/constants.test";
+import { mixSamples } from "#src/services/genshinParity/display/constants.test";
 import { GENSHIN_TONE_CONTRAST, toneMapGenshin } from "genshin-engine";
 import { Matrix3 } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(computeLightPlaneResidual, () => {
-  const samples: DisplaySample[] = ALBEDOS.flatMap((albedo) =>
-    SHARES.map(([sunShare, skyShare]) => ({
-      albedo,
-      display: toneMapGenshin([
-        albedo[0] * (sunShare * SUN[0] + skyShare * SKY[0]),
-        albedo[1] * (sunShare * SUN[1] + skyShare * SKY[1]),
-        albedo[2] * (sunShare * SUN[2] + skyShare * SKY[2]),
-      ]),
-    })),
-  );
+  const samples = mixSamples();
 
   test("reads a light off any plane as off it through a balance that would flatten it by itself", () => {
     expect.hasAssertions();

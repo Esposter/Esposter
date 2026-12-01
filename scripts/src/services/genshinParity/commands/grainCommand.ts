@@ -1,6 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { fitSurfaceGrain } from "#src/services/genshinParity/passes/fitSurfaceGrain";
 import { defineCommand } from "citty";
@@ -8,7 +8,7 @@ import { defineCommand } from "citty";
 export const grainCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose family's grain to fit: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose family's grain to fit: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

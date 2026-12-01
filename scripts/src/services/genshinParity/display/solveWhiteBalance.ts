@@ -16,14 +16,14 @@ const BALANCE_ITERATION_COUNT = 80;
 export const solveWhiteBalance = async (
   samples: readonly DisplaySample[],
 ): Promise<{ residual: number; whiteBalance: WhiteBalance }> => {
-  const whiteBalance = new Matrix3();
+  const balanceMatrix = new Matrix3();
   const { cost, point } = await minimizeNelderMead(
     (candidate) =>
       Promise.resolve(
         computeLightPlaneResidual(
           samples,
           GENSHIN_TONE_CONTRAST,
-          computeWhiteBalance(clampWhiteBalance(candidate), whiteBalance),
+          computeWhiteBalance(clampWhiteBalance(candidate), balanceMatrix),
         ),
       ),
     [0, 0],
