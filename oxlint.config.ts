@@ -219,6 +219,12 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       rules: { "error-alert/no-raw-error-alert": "off" },
     },
     {
+      // Splitting a string into code points is this folder's job, so the rule's `allow` option names that spread here
+      // Alone; a string spread anywhere else still reports
+      files: ["apps/web/app/services/message/emoji/**"],
+      rules: { "typescript/no-misused-spread": ["error", { allow: ["string"] }] },
+    },
+    {
       // Every source file of a package or the scripts, not only its `src`: a harness beside it (a parity page, a root
       // Config) reaches its own files through a subpath import too, such as `#parity/*`. The root config's own folders
       // Do the same through the root manifest's `#oxlint/*` and `#vite/*`
