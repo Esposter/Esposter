@@ -1,7 +1,7 @@
 import type { ESTree } from "@oxlint/plugins";
 
 import { checkIsGlobalCall } from "#src/services/oxlint/annotations/checkIsGlobalCall";
-import { NUMBER_VALUE_NAMES, SIGN_OPERATORS } from "#src/services/oxlint/annotations/constants";
+import { NUMBER_VALUE_NAMES, REGEXP_TYPE_NAME, SIGN_OPERATORS } from "#src/services/oxlint/annotations/constants";
 
 // Whether an annotation naming `typeName` repeats what the initializer's own form already says, which is the table
 // The stock rule reads: a literal, or the global that makes one value of the type, with a sign in front of a number
@@ -32,8 +32,11 @@ export const checkIsInferrableInitializer = (typeName: string, initializer: ESTr
       (initializer.type === "Identifier" && NUMBER_VALUE_NAMES.has(initializer.name)) ||
       checkIsGlobalCall(initializer, "Number")
     );
-  if (typeName === "RegExp")
-    return (initializer.type === "Literal" && "regex" in initializer) || checkIsGlobalCall(initializer, "RegExp", true);
+  if (typeName === REGEXP_TYPE_NAME)
+    return (
+      (initializer.type === "Literal" && "regex" in initializer) ||
+      checkIsGlobalCall(initializer, REGEXP_TYPE_NAME, true)
+    );
   if (typeName === "string")
     return (
       (initializer.type === "Literal" && typeof initializer.value === "string") ||
