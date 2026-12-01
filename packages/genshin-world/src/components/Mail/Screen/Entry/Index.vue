@@ -37,7 +37,7 @@ const statusText = computed(() => {
 </script>
 
 <template>
-  <button class="entry" role="tab" type="button" :aria-selected="isSelected" @click="emit('select', mail)">
+  <button class="entry row-tint" role="tab" type="button" :aria-selected="isSelected" @click="emit('select', mail)">
     <span class="thumb" aria-hidden="true" />
     <svg class="mark mark-sender" viewBox="0 0 18 22" aria-hidden="true">
       <path :d="MailMarkPathMap[MailMark.Sender]" />
@@ -67,6 +67,10 @@ const statusText = computed(() => {
   cursor: inherit;
   font: inherit;
   text-align: start;
+  /* An entry's tint does not fade, so its state takes no duration */
+  --state-duration: 0s;
+  --row-press: v-bind(GAME_ROW_PRESS);
+  --row-tint: v-bind(GAME_ROW_HOVER);
 }
 
 .entry[aria-selected="true"] {
@@ -78,23 +82,6 @@ const statusText = computed(() => {
 .entry:not([aria-selected="true"]) {
   width: calc(var(--unit) * 733);
   margin-left: calc(var(--unit) * 10);
-}
-
-/* Lit as a row is, a tint over its own box behind its words, the selected cream too: on a pointer's hover only, so a
-   tap leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the
-   roadmap's References sought list has yet to show an entry under the pointer */
-@media (hover: hover) {
-  .entry:enabled:hover {
-    background-image: linear-gradient(v-bind(GAME_ROW_HOVER), v-bind(GAME_ROW_HOVER));
-  }
-}
-
-.entry:enabled:is(:focus-visible, [data-interaction-state="Hover"] *) {
-  background-image: linear-gradient(v-bind(GAME_ROW_HOVER), v-bind(GAME_ROW_HOVER));
-}
-
-.entry:enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
-  background-image: linear-gradient(v-bind(GAME_ROW_PRESS), v-bind(GAME_ROW_PRESS));
 }
 
 .thumb {
@@ -194,3 +181,5 @@ const statusText = computed(() => {
 </style>
 
 <style scoped src="../../../../styles/tracedMark.css"></style>
+
+<style scoped src="genshin-interface/styles/rowTint.css"></style>

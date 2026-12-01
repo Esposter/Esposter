@@ -29,8 +29,13 @@ const lines = computed(() => [
 <template>
   <!-- The level's rewards as the game lists them: a light strip per reward with its icon and its name, a padlock
     over each until the level is reached. The strips are one button, which a claim takes once the level is claimable -->
-  <button class="reward-list" type="button" :disabled="state !== WorshipLevelState.Claimable" @click="emit('claim')">
-    <span v-for="line of lines" :key="line" class="reward">
+  <button
+    class="reward-list row-group"
+    type="button"
+    :disabled="state !== WorshipLevelState.Claimable"
+    @click="emit('claim')"
+  >
+    <span v-for="line of lines" :key="line" class="reward row-tint">
       <span class="icon" aria-hidden="true" />
       <span class="name">{{ line }}</span>
       <svg v-if="state === WorshipLevelState.Locked" class="lock" viewBox="0 0 24 24" aria-hidden="true">
@@ -74,7 +79,6 @@ const lines = computed(() => [
 
 .reward {
   position: relative;
-  isolation: isolate;
   display: flex;
   height: calc(var(--unit) * 75);
   align-items: center;
@@ -84,32 +88,8 @@ const lines = computed(() => [
   font-size: calc(var(--unit) * 26);
   font-weight: 600;
   line-height: calc(var(--unit) * 30);
-}
-
-.reward::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-color: v-bind(GAME_ROW_HOVER);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--state-duration);
-}
-
-.reward-list:enabled:is(:focus-visible, [data-interaction-state="Hover"] *) .reward::after {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .reward-list:enabled:hover .reward::after {
-    opacity: 1;
-  }
-}
-
-.reward-list:enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) .reward::after {
-  background-color: v-bind(GAME_ROW_PRESS);
-  opacity: 1;
+  --row-press: v-bind(GAME_ROW_PRESS);
+  --row-tint: v-bind(GAME_ROW_HOVER);
 }
 
 /* The item's own art ships nowhere, so its icon is a plain tile until the game's icon is extracted, as the roadmap's
@@ -141,3 +121,5 @@ const lines = computed(() => [
   stroke-width: 2.5;
 }
 </style>
+
+<style scoped src="../../../styles/rowTint.css"></style>

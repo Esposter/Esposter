@@ -30,3 +30,21 @@
   background-color: var(--row-press);
   opacity: 1;
 }
+
+/* A group of rows lit by its own button's state, as a claimable reward list lights each strip: the button wears the
+   `row-group` class and each `row-tint` row inside it takes the group's hover, focus and press in place of its own.
+   A disabled group lights none */
+.row-group:enabled:is(:focus-visible, [data-interaction-state="Hover"] *) .row-tint::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .row-group:enabled:hover .row-tint::before {
+    opacity: 1;
+  }
+}
+
+.row-group:enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) .row-tint::before {
+  background-color: var(--row-press);
+  opacity: 1;
+}

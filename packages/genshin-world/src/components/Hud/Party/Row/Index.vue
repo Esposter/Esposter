@@ -40,7 +40,7 @@ defineProps<Props>();
     being the HUD's own; a member who is down is greyed, and every other row darkens by the share of the switch's
     cooldown left. A press taps its slot's key, as the number keys do -->
   <button
-    class="member"
+    class="member hud-row-tint"
     :class="{ active: index === party.activeIndex, down: checkIsCharacterDown(party, characterId) }"
     :style="{
       '--health': getPartyMember(party, characterId).healthShare,
@@ -75,6 +75,10 @@ defineProps<Props>();
   filter: grayscale(var(--grey, 0)) brightness(calc(1 - var(--shade, 0) * 0.6));
   text-align: end;
   text-shadow: 0 0 calc(var(--unit) * 4) rgb(0 0 0 / 0.6);
+  --hover-duration: v-bind(INTERACTION_HOVER_DURATION);
+  --rest-duration: v-bind(INTERACTION_REST_DURATION);
+  --row-press: v-bind(GAME_ROW_PRESS);
+  --row-tint: v-bind(GAME_ROW_HOVER);
 }
 
 .touch .member {
@@ -99,38 +103,6 @@ defineProps<Props>();
   background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.18) 40%);
   content: "";
   translate: 0 -50%;
-}
-
-/* A row lit as the game's Row is, a tint laid over its own box and behind its words: hovered or focused, and a stronger
-   one pressed. Provisional, as the HUD hover clip in the roadmap's References sought list has yet to show a party row
-   lit. The member on the field's band is its ::before */
-.member::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: v-bind(GAME_ROW_HOVER);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity v-bind(INTERACTION_REST_DURATION);
-}
-
-.member:is(:focus-visible, [data-interaction-state="Hover"] *)::after {
-  opacity: 1;
-  transition-duration: v-bind(INTERACTION_HOVER_DURATION);
-}
-
-@media (hover: hover) {
-  .member:hover::after {
-    opacity: 1;
-    transition-duration: v-bind(INTERACTION_HOVER_DURATION);
-  }
-}
-
-.member:is(:active, [data-pressed], [data-interaction-state="Pressed"] *)::after {
-  background-color: v-bind(GAME_ROW_PRESS);
-  opacity: 1;
-  transition-duration: 0s;
 }
 
 .down {
@@ -202,3 +174,5 @@ defineProps<Props>();
   opacity: 0.45;
 }
 </style>
+
+<style scoped src="../../../../styles/hudRowTint.css"></style>

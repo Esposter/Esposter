@@ -44,7 +44,7 @@ const stepCounter = computed(() =>
   <!-- The HUD's quest tracker: the quest's title, the navigated objective's distance under it, named higher or lower
        with an arrow where it stands well above or below the character, and its step's line with how far its counted
        objective has come. Pressing it navigates to the quest, as V does -->
-  <button class="quest-tracker" type="button" @click="tapActionKey(input, InputAction.QuestNavigation)">
+  <button class="quest-tracker hud-row-tint" type="button" @click="tapActionKey(input, InputAction.QuestNavigation)">
     <span class="title">
       <svg v-if="quest.kind === QuestKind.World" class="kind" viewBox="0 0 22 27" aria-hidden="true">
         <path d="M11 0.5 L21.5 13.5 L11 26.5 L0.5 13.5 Z" fill="none" stroke="#d9b933" stroke-width="1" />
@@ -85,39 +85,12 @@ const stepCounter = computed(() =>
   pointer-events: auto;
   text-align: start;
   text-shadow: 0 0 calc(var(--unit) * 4) rgb(0 0 0 / 0.6);
-}
-
-/* Lit as a Row is, a tint laid over the tracker's own box and behind its words: hovered or focused, and a stronger one
-   pressed. Provisional, as the tracker is no list row and the HUD hover clip in the roadmap's References sought list
-   has yet to show it lit */
-.quest-tracker::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: calc(var(--unit) * 4);
-  background-color: v-bind(GAME_ROW_HOVER);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity v-bind(INTERACTION_REST_DURATION);
-}
-
-.quest-tracker:is(:focus-visible, [data-interaction-state="Hover"] *)::before {
-  opacity: 1;
-  transition-duration: v-bind(INTERACTION_HOVER_DURATION);
-}
-
-@media (hover: hover) {
-  .quest-tracker:hover::before {
-    opacity: 1;
-    transition-duration: v-bind(INTERACTION_HOVER_DURATION);
-  }
-}
-
-.quest-tracker:is(:active, [data-pressed], [data-interaction-state="Pressed"] *)::before {
-  background-color: v-bind(GAME_ROW_PRESS);
-  opacity: 1;
-  transition-duration: 0s;
+  /* The tracker's tint is the HUD's rounded row tint, lit as a row is (`hudRowTint.css`) */
+  --hover-duration: v-bind(INTERACTION_HOVER_DURATION);
+  --rest-duration: v-bind(INTERACTION_REST_DURATION);
+  --row-press: v-bind(GAME_ROW_PRESS);
+  --row-radius: calc(var(--unit) * 4);
+  --row-tint: v-bind(GAME_ROW_HOVER);
 }
 
 /* The title is white over a muted yellow underline the width of its words, its cap height 1.23 of the stand-in's at
@@ -173,3 +146,5 @@ const stepCounter = computed(() =>
   scale: 1 -1;
 }
 </style>
+
+<style scoped src="../../../styles/hudRowTint.css"></style>

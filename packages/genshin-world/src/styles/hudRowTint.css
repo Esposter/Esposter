@@ -1,0 +1,47 @@
+/* A HUD row's tint: a box laid over the row behind its words, lit as a list row is, on focus, on a pointer's hover and
+   pressed at once. It is the row's ::after, since a party row's active band is its ::before and the tint paints over
+   it. The row wears the `hud-row-tint` class and sets `--row-tint`, `--row-press`, `--hover-duration` and
+   `--rest-duration` on its own base rule, and `--row-radius` where its box is rounded. Provisional, as the HUD hover
+   clip in the roadmap's References sought list has yet to show either row lit */
+.hud-row-tint {
+  --state-duration: var(--rest-duration);
+}
+
+.hud-row-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--row-radius, 0);
+  background-color: var(--row-tint);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--state-duration);
+}
+
+.hud-row-tint:is(:focus-visible, [data-interaction-state="Hover"] *) {
+  --state-duration: var(--hover-duration);
+}
+
+.hud-row-tint:is(:focus-visible, [data-interaction-state="Hover"] *)::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .hud-row-tint:hover {
+    --state-duration: var(--hover-duration);
+  }
+
+  .hud-row-tint:hover::after {
+    opacity: 1;
+  }
+}
+
+.hud-row-tint:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
+  --state-duration: 0s;
+}
+
+.hud-row-tint:is(:active, [data-pressed], [data-interaction-state="Pressed"] *)::after {
+  background-color: var(--row-press);
+  opacity: 1;
+}
