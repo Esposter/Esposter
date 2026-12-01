@@ -8,6 +8,7 @@ import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
 import { applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgStandbyPiercing";
@@ -75,7 +76,7 @@ const defenderOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.si
 const attackerOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.sides, 0).characters, 0);
 
 describe("inuzakaAllRoundDefense", () => {
-  const BOW = "BOW";
+  const BOW = GcgWeaponKind.Bow;
 
   test("should deal 2 Geo DMG and create a General's War Banner once the damage lands", () => {
     expect.hasAssertions();
@@ -503,7 +504,7 @@ describe("scorpocalypse", () => {
 });
 
 describe("kingsSquire", () => {
-  const BOW = "BOW";
+  const BOW = GcgWeaponKind.Bow;
 
   test("should spend 2 fewer Elemental Dice on the next Elemental Skill of the Round, once", () => {
     expect.hasAssertions();
@@ -540,7 +541,7 @@ describe("kingsSquire", () => {
 
 describe("beaconOfTheReedSea", () => {
   const ELECTRO_SKILL = createSkill(12_001, "Effect_Damage_Elec_3", GcgSkillKind.ElementalSkill);
-  const CLAYMORE = "CLAYMORE";
+  const CLAYMORE = GcgWeaponKind.Claymore;
 
   test("should add 1 DMG to the next hit after an Elemental Skill, once per Round", () => {
     expect.hasAssertions();

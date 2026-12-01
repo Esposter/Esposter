@@ -3,6 +3,7 @@ import type { GcgDeck } from "#src/models/gcg/GcgDeck";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { Element } from "#src/models/shared/Element";
 import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
@@ -29,7 +30,7 @@ describe(prepareGcgSide, () => {
         maxEnergy: 3,
         nameTextId: 1,
         skills: [],
-        weapon: "",
+        weapon: GcgWeaponKind.None,
       },
       {
         descriptionTextId: 2,
@@ -39,7 +40,7 @@ describe(prepareGcgSide, () => {
         maxEnergy: 3,
         nameTextId: 1,
         skills: [],
-        weapon: "",
+        weapon: GcgWeaponKind.None,
       },
     ],
   };

@@ -1,6 +1,7 @@
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
@@ -26,7 +27,7 @@ export const gcgDeckSchema = z.object({
       isLocation: z.boolean(),
       kind: z.enum(GcgCardKind),
       nameTextId: z.int().positive(),
-      weapon: z.string().optional(),
+      weapon: z.enum(GcgWeaponKind).optional(),
     }),
   ),
   characterIds: z.array(z.int().positive()),
@@ -48,7 +49,7 @@ export const gcgDeckSchema = z.object({
           kind: z.enum(GcgSkillKind),
         }),
       ),
-      weapon: z.string(),
+      weapon: z.enum(GcgWeaponKind),
     }),
   ),
 });

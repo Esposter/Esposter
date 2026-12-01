@@ -3,6 +3,7 @@ import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { SetFieldType } from "type-fest";
 
 import { GcgAura } from "#src/models/gcg/GcgAura";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { Element } from "#src/models/shared/Element";
 import { describe } from "vitest";
 
@@ -23,7 +24,7 @@ export const createGcgCharacterState = (
       maxEnergy: 3,
       nameTextId: 1,
       skills: [],
-      weapon: "",
+      weapon: GcgWeaponKind.None,
       ...character,
     },
     energy: 0,

@@ -1,6 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { BEACON_DAMAGE_TRIGGER_ID, BEACON_SKILL_TRIGGER_ID } from "#src/services/gcg/cards/constants";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
 import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
@@ -9,7 +10,7 @@ import { takeOne } from "@esposter/shared";
 const BEACON_DAMAGE = 1;
 // Beacon of the Reed Sea, a Claymore: its character deals +1 DMG. After she uses an Elemental Skill, or takes DMG, the
 // Next DMG she deals is +1 more, each trigger once per Round. The pending bonus is the card's counter
-const beaconWeapon = createGcgWeaponCard("CLAYMORE");
+const beaconWeapon = createGcgWeaponCard(GcgWeaponKind.Claymore);
 export const beaconOfTheReedSea: GcgCardModule = {
   ...beaconWeapon,
   modifyDamageDealt: (context, damage, zoneCard) => {

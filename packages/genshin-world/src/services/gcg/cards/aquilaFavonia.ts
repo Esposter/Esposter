@@ -1,5 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { AQUILA_FAVONIA_ID } from "#src/services/gcg/cards/constants";
 import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
@@ -12,7 +13,7 @@ const AQUILA_FAVONIA_HEALS_PER_ROUND = 2;
 // Opposing character uses a Skill, if this character is the active one, it heals 1 HP, up to twice per Round (the
 // Wiki's Aquila Favonia (Equipment Card))
 export const aquilaFavonia: GcgCardModule = {
-  ...createGcgWeaponCard("SWORD"),
+  ...createGcgWeaponCard(GcgWeaponKind.Sword),
   onAnySkillUsed: ({ characterIndex, duel, sideIndex }) => {
     // A Skill resolves before its turn passes, so the acting side is the one that used it
     if (duel.actingSideIndex === sideIndex) return;

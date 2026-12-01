@@ -10,6 +10,7 @@ import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { Element } from "#src/models/shared/Element";
 import { adventurersBandana } from "#src/services/gcg/cards/adventurersBandana";
 import { aquilaFavonia } from "#src/services/gcg/cards/aquilaFavonia";
@@ -60,7 +61,7 @@ const findSkillEffectName = (skillModule: GcgSkillModule): string =>
   takeOne([...GcgEffectNameSkillModuleMap].filter(([, mapped]) => mapped === skillModule))[0];
 
 // A character of the given id, who wields the weapon kind named
-const createWielder = (id: number, weapon: string): GcgCharacterState =>
+const createWielder = (id: number, weapon: GcgWeaponKind): GcgCharacterState =>
   createGcgCharacterState({ character: { element: Element.Cryo, id, weapon } });
 
 // Ayaka holds Senho from the battle's start, so she is the second character of the side
@@ -99,7 +100,7 @@ const createSwitchDuel = (): GcgDuel => {
 };
 
 // A weapon card that costs two Unaligned dice, which its Billets stand in for when they cover it
-const createWeaponCard = (id: number, weapon: string): GcgCard => ({
+const createWeaponCard = (id: number, weapon: GcgWeaponKind): GcgCard => ({
   costs: [{ count: 2, kind: GcgCostKind.Unaligned }],
   descriptionTextId: 1,
   effects: [],
@@ -372,14 +373,14 @@ describe("aquilaFavonia", () => {
     isLocation: false,
     kind: GcgCardKind.Weapon,
     nameTextId: 1,
-    weapon: "SWORD",
+    weapon: GcgWeaponKind.Sword,
   };
 
   test("it is equipped on a character who wields a sword", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
-      createSideState([createWielder(1, "SWORD")]),
+      createSideState([createWielder(1, GcgWeaponKind.Sword)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
     ]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID];
@@ -395,7 +396,7 @@ describe("aquilaFavonia", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
-      createSideState([createWielder(YOIMIYA_ID, "BOW")]),
+      createSideState([createWielder(YOIMIYA_ID, GcgWeaponKind.Bow)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
     ]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID];
@@ -631,7 +632,7 @@ describe("wagner", () => {
   };
   const createWagnerDuel = (billets: number, deckWeapons: GcgCard[]): GcgDuel => {
     const duel = createDuel([
-      createSideState([createWielder(1, "SWORD"), createWielder(2, "SWORD")]),
+      createSideState([createWielder(1, GcgWeaponKind.Sword), createWielder(2, GcgWeaponKind.Sword)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
     ]);
     const side = takeOne(duel.sides, 0);
@@ -662,7 +663,7 @@ describe("wagner", () => {
   test("a Weapon card is played free for its cost in Billets, once per Round", () => {
     expect.hasAssertions();
 
-    const duel = createWagnerDuel(3, [createWeaponCard(AQUILA_FAVONIA_ID, "SWORD")]);
+    const duel = createWagnerDuel(3, [createWeaponCard(AQUILA_FAVONIA_ID, GcgWeaponKind.Sword)]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID, AQUILA_FAVONIA_ID];
 
     expect(playGcgCard(duel, 0, 0, 0, [])).toBe(GcgActionResult.Done);
@@ -677,7 +678,7 @@ describe("wagner", () => {
   test("a Weapon card its Billets do not cover is paid in dice", () => {
     expect.hasAssertions();
 
-    const duel = createWagnerDuel(1, [createWeaponCard(AQUILA_FAVONIA_ID, "SWORD")]);
+    const duel = createWagnerDuel(1, [createWeaponCard(AQUILA_FAVONIA_ID, GcgWeaponKind.Sword)]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID];
     takeOne(duel.sides, 0).dice = [Element.Cryo, Element.Cryo];
 
@@ -690,9 +691,9 @@ describe("wagner", () => {
     expect.hasAssertions();
 
     const duel = createWagnerDuel(2, [
-      createWeaponCard(AQUILA_FAVONIA_ID, "SWORD"),
-      createWeaponCard(CLAYMORE_ID, "CLAYMORE"),
-      createWeaponCard(BOW_ID, "BOW"),
+      createWeaponCard(AQUILA_FAVONIA_ID, GcgWeaponKind.Sword),
+      createWeaponCard(CLAYMORE_ID, GcgWeaponKind.Claymore),
+      createWeaponCard(BOW_ID, GcgWeaponKind.Bow),
     ]);
     takeOne(duel.sides, 0).supports = [];
     takeOne(duel.sides, 0).hand = [WAGNER_ID];
@@ -707,8 +708,8 @@ describe("wagner", () => {
     expect.hasAssertions();
 
     const duel = createWagnerDuel(2, [
-      createWeaponCard(AQUILA_FAVONIA_ID, "SWORD"),
-      createWeaponCard(CLAYMORE_ID, "CLAYMORE"),
+      createWeaponCard(AQUILA_FAVONIA_ID, GcgWeaponKind.Sword),
+      createWeaponCard(CLAYMORE_ID, GcgWeaponKind.Claymore),
     ]);
     takeOne(duel.sides, 0).supports = [];
     takeOne(duel.sides, 0).hand = [WAGNER_ID];
