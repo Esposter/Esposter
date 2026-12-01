@@ -1,7 +1,8 @@
 import { ResourceType } from "@esposter/db-schema";
 
-// Explorer-creatable types: those backed by createResourceProcedures on the resources table, so a create
-// Immediately shows up in resource.readResources.
+// Explorer-creatable types: the ones the create gallery offers, each backed by createResourceProcedures on the
+// Resources table, so a create immediately shows up in resource.readResources. Program is backed that way too and is
+// Not offered here, so this list is not every backed type
 export const CreatableResourceTypes = [
   ResourceType.Sheet,
   ResourceType.TodoList,
