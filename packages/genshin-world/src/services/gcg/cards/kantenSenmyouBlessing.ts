@@ -3,7 +3,9 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { Element } from "#src/models/shared/Element";
 import { CRYO_ELEMENTAL_INFUSION_ID, KANTEN_SENMYOU_BLESSING_ID } from "#src/services/gcg/cards/constants";
+import { checkIsGcgRoundUseLeft } from "#src/services/gcg/effects/checkIsGcgRoundUseLeft";
 import { checkIsGcgSwitchCost } from "#src/services/gcg/effects/checkIsGcgSwitchCost";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const KANTEN_SENMYOU_BLESSING_DAMAGE_BONUS = 1;
@@ -22,12 +24,12 @@ export const kantenSenmyouBlessing: GcgCardModule = {
     return { ...damage, value: damage.value + KANTEN_SENMYOU_BLESSING_DAMAGE_BONUS };
   },
   onCostPaid: ({ duel, sideIndex }, subject) => {
-    if (checkIsGcgSwitchCost(subject)) takeOne(duel.sides, sideIndex).usedCardIds.push(KANTEN_SENMYOU_BLESSING_ID);
+    if (checkIsGcgSwitchCost(subject)) recordGcgRoundUse(takeOne(duel.sides, sideIndex), KANTEN_SENMYOU_BLESSING_ID);
   },
   reduceCost: ({ characterIndex, duel, sideIndex }, subject) =>
     checkIsGcgSwitchCost(subject) &&
     subject.switchTo === characterIndex &&
-    !takeOne(duel.sides, sideIndex).usedCardIds.includes(KANTEN_SENMYOU_BLESSING_ID)
+    checkIsGcgRoundUseLeft(takeOne(duel.sides, sideIndex), KANTEN_SENMYOU_BLESSING_ID)
       ? { count: 1, element: undefined }
       : undefined,
 };

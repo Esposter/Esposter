@@ -2,8 +2,10 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { FRIED_EGG_ID } from "#src/services/gcg/cards/constants";
 import { GCG_FOOD_STATUS_CARD_IDS } from "#src/services/gcg/constants";
+import { checkIsGcgRoundUseLeft } from "#src/services/gcg/effects/checkIsGcgRoundUseLeft";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { reviveGcgCharacter } from "#src/services/gcg/effects/reviveGcgCharacter";
 import { takeOne } from "@esposter/shared";
 
@@ -15,7 +17,7 @@ export const friedEgg: GcgCardModule = {
     const character = targetIndex === undefined ? undefined : side.characters.at(targetIndex);
     return (
       character?.hp === 0 &&
-      !side.usedCardIds.includes(FRIED_EGG_ID) &&
+      checkIsGcgRoundUseLeft(side, FRIED_EGG_ID) &&
       !character.statuses.some(({ cardId }) => GCG_FOOD_STATUS_CARD_IDS.includes(cardId))
     );
   },
@@ -24,7 +26,7 @@ export const friedEgg: GcgCardModule = {
     const side = takeOne(duel.sides, sideIndex);
     const character = targetIndex === undefined ? undefined : side.characters.at(targetIndex);
     if (!character) return;
-    side.usedCardIds.push(FRIED_EGG_ID);
+    recordGcgRoundUse(side, FRIED_EGG_ID);
     reviveGcgCharacter(character, 1);
     healGcgCharacter(character, 1);
     character.statuses.push(createGcgZoneCard(FRIED_EGG_ID, friedEgg));

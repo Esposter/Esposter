@@ -3,6 +3,8 @@ import type { GcgCostReduction } from "#src/models/gcg/GcgCostReduction";
 import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 
+import { checkIsGcgRoundUseLeft } from "#src/services/gcg/effects/checkIsGcgRoundUseLeft";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 // A once-per-round reduction of a cost, which the given check sets for a subject.
@@ -12,10 +14,10 @@ export const createGcgOncePerRoundCostReduction = (
   getReduction: (context: GcgEffectContext, subject: GcgCostSubject) => GcgCostReduction | undefined,
 ): Pick<GcgCardModule, "onCostPaid" | "reduceCost"> => ({
   onCostPaid: (context) => {
-    takeOne(context.duel.sides, context.sideIndex).usedCardIds.push(cardId);
+    recordGcgRoundUse(takeOne(context.duel.sides, context.sideIndex), cardId);
   },
-  reduceCost: (context, subject) => {
-    if (takeOne(context.duel.sides, context.sideIndex).usedCardIds.includes(cardId)) return undefined;
-    else return getReduction(context, subject);
-  },
+  reduceCost: (context, subject) =>
+    checkIsGcgRoundUseLeft(takeOne(context.duel.sides, context.sideIndex), cardId)
+      ? getReduction(context, subject)
+      : undefined,
 });

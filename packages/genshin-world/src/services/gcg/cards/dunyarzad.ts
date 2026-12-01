@@ -2,7 +2,9 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { DUNYARZAD_ID } from "#src/services/gcg/cards/constants";
+import { checkIsGcgRoundUseLeft } from "#src/services/gcg/effects/checkIsGcgRoundUseLeft";
 import { drawRandomGcgCard } from "#src/services/gcg/effects/drawRandomGcgCard";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 // Dunyarzad, a companion: a companion costs one die less to play, once per Round.
@@ -31,10 +33,10 @@ export const dunyarzad: GcgCardModule = {
     );
   },
   onCostPaid: ({ duel, sideIndex }) => {
-    takeOne(duel.sides, sideIndex).usedCardIds.push(DUNYARZAD_ID);
+    recordGcgRoundUse(takeOne(duel.sides, sideIndex), DUNYARZAD_ID);
   },
   reduceCost: ({ duel, sideIndex }, subject) =>
-    subject.card?.isCompanion === true && !takeOne(duel.sides, sideIndex).usedCardIds.includes(DUNYARZAD_ID)
+    subject.card?.isCompanion === true && checkIsGcgRoundUseLeft(takeOne(duel.sides, sideIndex), DUNYARZAD_ID)
       ? { count: 1 }
       : undefined,
 };

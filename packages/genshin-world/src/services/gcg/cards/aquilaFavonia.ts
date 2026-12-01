@@ -2,9 +2,9 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { AQUILA_FAVONIA_ID } from "#src/services/gcg/cards/constants";
-import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const AQUILA_FAVONIA_HEAL = 1;
@@ -19,8 +19,7 @@ export const aquilaFavonia: GcgCardModule = {
     if (duel.actingSideIndex === sideIndex) return;
     const side = takeOne(duel.sides, sideIndex);
     if (characterIndex === undefined || characterIndex !== side.activeIndex) return;
-    if (countGcgCardUses(side, AQUILA_FAVONIA_ID) >= AQUILA_FAVONIA_HEALS_PER_ROUND) return;
-    side.usedCardIds.push(AQUILA_FAVONIA_ID);
+    if (!recordGcgRoundUse(side, AQUILA_FAVONIA_ID, AQUILA_FAVONIA_HEALS_PER_ROUND)) return;
     healGcgCharacter(takeOne(side.characters, characterIndex), AQUILA_FAVONIA_HEAL);
   },
 };

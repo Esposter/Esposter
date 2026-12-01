@@ -2,8 +2,8 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { ADVENTURERS_BANDANA_ID } from "#src/services/gcg/cards/constants";
-import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const ADVENTURERS_BANDANA_HEAL = 1;
@@ -14,8 +14,7 @@ export const adventurersBandana: GcgCardModule = {
   onSkillUsed: ({ characterIndex, duel, sideIndex }, skill) => {
     if (skill.kind !== GcgSkillKind.NormalAttack || characterIndex === undefined) return;
     const side = takeOne(duel.sides, sideIndex);
-    if (countGcgCardUses(side, ADVENTURERS_BANDANA_ID) >= ADVENTURERS_BANDANA_HEALS_PER_ROUND) return;
-    side.usedCardIds.push(ADVENTURERS_BANDANA_ID);
+    if (!recordGcgRoundUse(side, ADVENTURERS_BANDANA_ID, ADVENTURERS_BANDANA_HEALS_PER_ROUND)) return;
     healGcgCharacter(takeOne(side.characters, characterIndex), ADVENTURERS_BANDANA_HEAL);
   },
 };

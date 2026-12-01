@@ -2,6 +2,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { INSTRUCTORS_CAP_ID } from "#src/services/gcg/cards/constants";
 import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const INSTRUCTORS_CAP_LIMIT = 3;
@@ -12,9 +13,7 @@ export const instructorsCap: GcgCardModule = {
     const side = takeOne(duel.sides, sideIndex);
     const character = characterIndex === undefined ? undefined : side.characters.at(characterIndex);
     if (!character || !dealt.some(({ reaction }) => reaction !== undefined)) return;
-    const usedCount = side.usedCardIds.filter((cardId) => cardId === INSTRUCTORS_CAP_ID).length;
-    if (usedCount >= INSTRUCTORS_CAP_LIMIT) return;
-    side.usedCardIds.push(INSTRUCTORS_CAP_ID);
+    if (!recordGcgRoundUse(side, INSTRUCTORS_CAP_ID, INSTRUCTORS_CAP_LIMIT)) return;
     createGcgDice(side, character.character.element, 1);
   },
 };

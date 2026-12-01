@@ -3,8 +3,8 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { CRYO_ELEMENTAL_INFUSION_ID, SENHO_STATUS_ID } from "#src/services/gcg/cards/constants";
 import { cryoElementalInfusion } from "#src/services/gcg/cards/cryoElementalInfusion";
-import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const SENHO_TRIGGERS_PER_ROUND = 2;
@@ -21,8 +21,7 @@ export const kamisatoArtSenho: GcgCardModule = {
   onSwitch: ({ characterIndex, duel, sideIndex }, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
     if (characterIndex === undefined || characterIndex !== side.activeIndex) return;
-    if (countGcgCardUses(side, SENHO_STATUS_ID) >= SENHO_TRIGGERS_PER_ROUND) return;
-    side.usedCardIds.push(SENHO_STATUS_ID);
+    if (!recordGcgRoundUse(side, SENHO_STATUS_ID, SENHO_TRIGGERS_PER_ROUND)) return;
     zoneCard.usages = 1;
     const character = takeOne(side.characters, characterIndex);
     placeGcgZoneCard(character.statuses, CRYO_ELEMENTAL_INFUSION_ID, cryoElementalInfusion);

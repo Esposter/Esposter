@@ -5,7 +5,9 @@ import { WAGNER_ID } from "#src/services/gcg/cards/constants";
 import { countDeckWeaponKinds } from "#src/services/gcg/cards/countDeckWeaponKinds";
 import { countGcgDiceCost } from "#src/services/gcg/countGcgDiceCost";
 import { checkIsGcgPlayCost } from "#src/services/gcg/effects/checkIsGcgPlayCost";
+import { checkIsGcgRoundUseLeft } from "#src/services/gcg/effects/checkIsGcgRoundUseLeft";
 import { drawRandomGcgCard } from "#src/services/gcg/effects/drawRandomGcgCard";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const WAGNER_INITIAL_BILLETS = 2;
@@ -18,7 +20,7 @@ export const wagner: GcgCardModule = {
   onCostPaid: ({ duel, sideIndex }, subject, zoneCard) => {
     if (!checkIsGcgPlayCost(subject)) return;
     zoneCard.counter -= countGcgDiceCost(subject.card.costs);
-    takeOne(duel.sides, sideIndex).usedCardIds.push(WAGNER_ID);
+    recordGcgRoundUse(takeOne(duel.sides, sideIndex), WAGNER_ID);
   },
   onEndPhase: (_context, zoneCard) => {
     zoneCard.counter += 1;
@@ -32,7 +34,7 @@ export const wagner: GcgCardModule = {
   reduceCost: ({ duel, sideIndex }, subject, zoneCard) => {
     if (!checkIsGcgPlayCost(subject) || subject.card.kind !== GcgCardKind.Weapon) return undefined;
     const cost = countGcgDiceCost(subject.card.costs);
-    return zoneCard.counter >= cost && !takeOne(duel.sides, sideIndex).usedCardIds.includes(WAGNER_ID)
+    return zoneCard.counter >= cost && checkIsGcgRoundUseLeft(takeOne(duel.sides, sideIndex), WAGNER_ID)
       ? { count: cost, element: undefined }
       : undefined;
   },
