@@ -115,14 +115,18 @@ const lineParts = computed(() => ({
 
 /* A speaker with no role has the gold rule under the name instead, 645 units wide and centred, its middle 5 units under
    the name's foot, read off the English client's recording of Paimon's line (`dialogue-paimon-line`) */
-.speaker.no-role::after {
+.speaker.no-role::after,
+.role::before {
   position: absolute;
-  top: calc(100% + var(--unit) * 3.5);
-  left: 50%;
-  width: calc(var(--unit) * 645);
   height: calc(var(--unit) * 3);
   background: color-mix(in srgb, v-bind(GAME_DIALOGUE_GOLD) 28%, transparent);
   content: "";
+}
+
+.speaker.no-role::after {
+  top: calc(100% + var(--unit) * 3.5);
+  left: 50%;
+  width: calc(var(--unit) * 645);
   translate: -50% 0;
 }
 
@@ -140,14 +144,10 @@ const lineParts = computed(() => ({
 }
 
 .role::before {
-  position: absolute;
   top: 50%;
   left: 50%;
   z-index: -1;
   width: calc(var(--unit) * 1263);
-  height: calc(var(--unit) * 3);
-  background: color-mix(in srgb, v-bind(GAME_DIALOGUE_GOLD) 28%, transparent);
-  content: "";
   translate: -50% -50%;
 }
 
