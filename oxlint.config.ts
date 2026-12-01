@@ -39,6 +39,7 @@ process.env.TSRS_FAST = "1";
 process.env.TSRS_LINT_RUN_EXTERNAL_CODE = "1";
 // The Tiled tileset `.tsx` files are XML, not code, so oxlint skips them.
 const TILESET_IGNORE_PATTERN = "**/assets/dungeons/tilesets/**/*.tsx";
+const ID_DENYLIST = ["acc", "created", "curr", "dir", "existing", "idx", "me", "myId", "parsed", "updated"];
 
 const oxlintConfiguration: OxlintConfig = defineConfig({
   categories: {
@@ -225,6 +226,12 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       rules: { "typescript/no-misused-spread": ["error", { allow: ["string"] }] },
     },
     {
+      // The HTML standard's element `dir` is a key of this table, so the denylist lifts that one name here and keeps
+      // The rest of the list
+      files: ["vite/services/htmlElementAttributes.ts"],
+      rules: { "id-denylist": ["error", ...ID_DENYLIST.filter((name) => name !== "dir")] },
+    },
+    {
       // Every source file of a package or the scripts, not only its `src`: a harness beside it (a parity page, a root
       // Config) reaches its own files through a subpath import too, such as `#parity/*`. The root config's own folders
       // Do the same through the root manifest's `#oxlint/*` and `#vite/*`
@@ -319,7 +326,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "error-handling/no-uncommented-fallback": "error",
     "error-handling/no-unfinalized-resource": "error",
     "func-names": "off",
-    "id-denylist": ["error", "acc", "created", "curr", "dir", "existing", "idx", "me", "myId", "parsed", "updated"],
+    "id-denylist": ["error", ...ID_DENYLIST],
     "id-length": "off",
     "immutability/no-map-mutation": "error",
     // Vite's `?url` and `?worker` imports have a default export the bundler makes and the resolver
