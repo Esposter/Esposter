@@ -65,12 +65,6 @@ A profile card field SHALL appear once the system behind it is built, and SHALL 
 - **WHEN** the Paimon menu opens
 - **THEN** the profile card shows that field
 
-#### Scenario: A profile field stays out until its system is built
-
-- **GIVEN** a profile field's system is not yet built
-- **WHEN** the Paimon menu opens
-- **THEN** the profile card does not show that field
-
 ### Requirement: The Traveler's birthday is set once from the profile card
 
 The profile card SHALL offer the Traveler's birthday to be set once, and SHALL show it with no setter once it is set.
