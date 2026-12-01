@@ -1,6 +1,6 @@
 // What is open over the world: the world itself, in play with nothing over it, or one of the screens the game opens
-// From it, by a shortcut, the Paimon menu's entries, or an interaction with the world (ScreenKindOpenerMap names each
-// One's way in)
+// From it, by a shortcut, the Paimon menu's entries, or an interaction with the world. Each one's way in is declared
+// Where the game opens it, and the claim check names a kind that has none
 export const ScreenKind = {
   Achievements: "Achievements",
   AdventurerHandbook: "AdventurerHandbook",

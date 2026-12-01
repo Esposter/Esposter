@@ -90,9 +90,9 @@ The progress report's done column SHALL count a unit once its own source has not
 - **WHEN** the harness plays the quest from a script with a save and a load in the middle
 - **THEN** the quest reaches its end and what it changed in the world persists across the load
 
-#### Scenario: A screen kind whose claimed opener does not hold is unreachable
+#### Scenario: A screen kind no table or map opens is unopened
 
-- **GIVEN** a screen kind whose table entry says the Paimon menu opens it and a menu that does not list it
+- **GIVEN** a screen kind that no Paimon menu entry, input action, wheel entry or interaction map line opens
 - **WHEN** the reachability check runs
 - **THEN** the check fails and names the screen kind
 
