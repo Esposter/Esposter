@@ -9,6 +9,8 @@ import { join } from "node:path";
 // The folder a package installs its dependencies into, beside its realpath under pnpm's store layout, and the one a
 // Worktree or a dependency walk skips
 export const NODE_MODULES_FOLDER = "node_modules";
+// The git folder of a checkout, which a dependency walk or a worktree walk skips
+export const GIT_FOLDER = ".git";
 // A markdown page's level-two heading, which opens a section and ends the one before it
 export const SECTION_SPLIT_REGEX = /^## /mu;
 export const MAIN_BRANCH = "main";

@@ -1,10 +1,10 @@
 import { checkIsLinkedWorktree } from "#src/services/queue/checkIsLinkedWorktree";
 import { readMainCheckoutRoot } from "#src/services/queue/readMainCheckoutRoot";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { GIT_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { runGit } from "#src/services/shared/runGit";
 import { checkIsOrphanPath } from "#src/services/worktree/remove/checkIsOrphanPath";
 import { checkWorktreePath } from "#src/services/worktree/remove/checkWorktreePath";
-import { GIT_FOLDER, WORKTREE_TRASH_FOLDER } from "#src/services/worktree/remove/constants";
+import { WORKTREE_TRASH_FOLDER } from "#src/services/worktree/remove/constants";
 import { deleteBranch } from "#src/services/worktree/remove/deleteBranch";
 import { emptyTrash } from "#src/services/worktree/remove/emptyTrash";
 import { removeInstalls } from "#src/services/worktree/remove/removeInstalls";
