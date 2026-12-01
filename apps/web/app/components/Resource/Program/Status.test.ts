@@ -69,6 +69,12 @@ describe("resourceProgramStatus", () => {
   const statusRow: ProgramStatusRow = { addedAt: new Date(0), isResponded: true, keyValue };
   const keyColumn = "keyColumn";
   const surveyId = v7();
+  const programContent = {
+    audience: { id: v7(), type: DatasetProviderType.Sheet },
+    emailId: v7(),
+    keyColumn,
+    surveyId,
+  };
   const setSurveyMode = (responseMode: SurveyResponseMode) => {
     trpcMsw.survey.readResourceContent.query(() => ({
       document: createSurveyDocument(),
@@ -168,8 +174,7 @@ describe("resourceProgramStatus", () => {
     setStatus(false);
     trpcMsw.program.generateProgramParticipants.mutation(() => ({ participants }));
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
-    const generateButton = component.findAll("button").find((button) => button.text() === "Generate participants");
-    assert.exists(generateButton);
+    const generateButton = findButton(component, "Generate participants");
     // The click's last call is the status re-read after the download, so the test holds until it lands — a test
     // Ending at the download leaves that read in flight past msw's close, and its log races the worker's teardown
     const { promise: isStatusReread, resolve: onStatusReread } = Promise.withResolvers<void>();
@@ -188,45 +193,6 @@ describe("resourceProgramStatus", () => {
     );
   });
 
-  // The invites are read server-side, since only the server holds each participant's token and audience row, and the
-  // Zip is the file the owner sends each person, so it names the invites rather than an empty set
-  test("exports each invited participant's personalized email as one zip", async () => {
-    expect.hasAssertions();
-
-    const token = generateSecretToken();
-    const surveyPath = RoutePath.View(ResourceType.Survey, surveyId);
-    const emailHtml = `<a href="${surveyPath}">Take it</a>`;
-    const invite = { keyValue, row: { [keyColumn]: keyValue }, token };
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
-    // The click's last call is the invite read, so the test holds until it lands rather than ending with it in flight
-    const { promise: isInviteRead, resolve: onInviteRead } = Promise.withResolvers<void>();
-    trpcMsw.program.issueProgramInvites.mutation(() => {
-      onInviteRead();
-      return { emailHtml, invites: [invite], unmatchedCount: 0 };
-    });
-    setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
-    const inviteButton = component.findAll("button").find((button) => button.text() === "Export invites");
-    assert.exists(inviteButton);
-    await inviteButton.trigger("click");
-    await confirmExport(component);
-    await isInviteRead;
-    await flushPromises();
-
-    const [fileName, invitesZip, mimeType] = takeOne(vi.mocked(downloadFile).mock.calls);
-    assert.instanceOf(invitesZip, Uint8Array);
-
-    expect([fileName, mimeType]).toStrictEqual([`${resource.name}-invites.zip`, "application/zip"]);
-    expect(unzipSync(invitesZip)).toStrictEqual({
-      [`${keyValue}.html`]: strToU8(createProgramInviteHtml(emailHtml, surveyPath, invite)),
-    });
-  });
-
   // The click's last call is the invite read, so the test holds until it lands rather than ending with it in flight
   const clickExportWithInvites = async (component: VueWrapper, label: string, invites: IssueProgramInvitesResult) => {
     const { promise: isInviteRead, resolve: onInviteRead } = Promise.withResolvers<void>();
@@ -239,6 +205,29 @@ describe("resourceProgramStatus", () => {
     await isInviteRead;
     await flushPromises();
   };
+
+  // The invites are read server-side, since only the server holds each participant's token and audience row, and the
+  // Zip is the file the owner sends each person, so it names the invites rather than an empty set
+  test("exports each invited participant's personalized email as one zip", async () => {
+    expect.hasAssertions();
+
+    const token = generateSecretToken();
+    const surveyPath = RoutePath.View(ResourceType.Survey, surveyId);
+    const emailHtml = `<a href="${surveyPath}"></a>`;
+    const invite = { keyValue, row: { [keyColumn]: keyValue }, token };
+    trpcMsw.program.readResourceContent.query(() => programContent);
+    setStatus(false);
+    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    await clickExportWithInvites(component, "Export invites", { emailHtml, invites: [invite], unmatchedCount: 0 });
+
+    const [fileName, invitesZip, mimeType] = takeOne(vi.mocked(downloadFile).mock.calls);
+    assert.instanceOf(invitesZip, Uint8Array);
+
+    expect([fileName, mimeType]).toStrictEqual([`${resource.name}-invites.zip`, "application/zip"]);
+    expect(unzipSync(invitesZip)).toStrictEqual({
+      [`${keyValue}.html`]: strToU8(createProgramInviteHtml(emailHtml, surveyPath, invite)),
+    });
+  });
 
   test("names the bindings still missing and exports nothing", async () => {
     expect.hasAssertions();
@@ -258,12 +247,7 @@ describe("resourceProgramStatus", () => {
   test("asks for participants to be generated before exporting invites", async () => {
     expect.hasAssertions();
 
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
+    trpcMsw.program.readResourceContent.query(() => programContent);
     trpcMsw.program.readProgramStatus.query(() => createStatusResponse([], false));
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await findButton(component, "Export invites").trigger("click");
@@ -277,12 +261,7 @@ describe("resourceProgramStatus", () => {
   test("says no participant has an audience row when the invite read finds none", async () => {
     expect.hasAssertions();
 
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
+    trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export invites", { emailHtml: "", invites: [], unmatchedCount: 0 });
@@ -294,12 +273,7 @@ describe("resourceProgramStatus", () => {
   test("says every participant has responded when there are no reminders to export", async () => {
     expect.hasAssertions();
 
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
+    trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export reminders", { emailHtml: "", invites: [], unmatchedCount: 0 });
@@ -316,19 +290,10 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     const invite = { keyValue, row: { [keyColumn]: keyValue }, token: generateSecretToken() };
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
+    trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
-    await clickExportWithInvites(component, "Export invites", {
-      emailHtml: "<p>Hello</p>",
-      invites: [invite],
-      unmatchedCount: 2,
-    });
+    await clickExportWithInvites(component, "Export invites", { emailHtml: "", invites: [invite], unmatchedCount: 2 });
 
     expect(downloadFile).toHaveBeenCalledTimes(1);
     expect(getNotificationTitles()).toStrictEqual([
@@ -341,16 +306,11 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     const invite = { keyValue, row: { [keyColumn]: keyValue }, token: generateSecretToken() };
-    trpcMsw.program.readResourceContent.query(() => ({
-      audience: { id: v7(), type: DatasetProviderType.Sheet },
-      emailId: v7(),
-      keyColumn,
-      surveyId,
-    }));
+    trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export reminders", {
-      emailHtml: "<p>Hello</p>",
+      emailHtml: "",
       invites: [invite],
       unmatchedCount: 0,
     });

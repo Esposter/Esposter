@@ -59,6 +59,7 @@ const respondedCount = computed(() => statusRows.value.filter(({ isResponded }) 
 const respondedPercentage = computed(() =>
   statusRows.value.length > 0 ? Math.round((respondedCount.value / statusRows.value.length) * 100) : 0,
 );
+const respondedPrefix = computed(() => (isRespondedPartial.value ? "at least " : ""));
 
 await loadContent();
 await Promise.all([readStatus(), programResource.value.surveyId ? refreshSurveyContent() : Promise.resolve()]);
@@ -71,7 +72,7 @@ await Promise.all([readStatus(), programResource.value.surveyId ? refreshSurveyC
     <div flex flex-wrap gap-4 items-center>
       <h2 ui-heading>Status</h2>
       <p v-if="!isReadStatusError" text-muted flex-1 min-w-0 truncate>
-        {{ isRespondedPartial ? "at least " : "" }}{{ respondedCount }} of {{ statusRows.length }} responded
+        {{ respondedPrefix }}{{ respondedCount }} of {{ statusRows.length }} responded
       </p>
       <UiButton @click="askExportInvites(ProgramInviteScope.All)">Export invites</UiButton>
       <UiButton @click="askExportInvites(ProgramInviteScope.Awaiting)">Export reminders</UiButton>
@@ -85,7 +86,7 @@ await Promise.all([readStatus(), programResource.value.surveyId ? refreshSurveyC
       v-if="statusRows.length > 0"
       label="Response rate"
       :value="respondedPercentage"
-      :value-text="`${isRespondedPartial ? 'at least ' : ''}${respondedPercentage}% responded`"
+      :value-text="`${respondedPrefix}${respondedPercentage}% responded`"
     />
     <ResourceProgramSurveyModeWarning
       v-if="surveyContent?.settings.responseMode === SurveyResponseMode.Anonymous && respondedCount === 0"
