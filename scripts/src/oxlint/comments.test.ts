@@ -16,6 +16,7 @@ describe("comments", () => {
   const OVER_WIDTH_RULE = "comments/no-over-width-comment";
   const REPEATED_DIRECTIVE_RULE = "comments/no-repeated-disable-next-line";
   const TRAILING_RULE = "comments/no-trailing-comment";
+  const PADDED_RULE = "comments/no-padded-comment";
   const FIXTURES = [
     {
       name: "opensOnCapitalisedDeclaration",
@@ -49,10 +50,11 @@ describe("comments", () => {
       violations: 0,
     },
     { name: "opensFirstLineOnName", source: `// ${CAPITALISED} b\nexport const ${IDENTIFIER} = 0;`, violations: 0 },
+    // The gap between the two runs is no-padded-comment's one report; the sentence it breaks is not reported
     {
       name: "opensAfterGapOnName",
       source: `// A\n\n// ${CAPITALISED} b\nexport const ${IDENTIFIER} = 0;`,
-      violations: 0,
+      violations: 1,
     },
     // A name the file never spells is the ledger grep's, since nothing in the file says it was ever lowercase
     { name: "opensOnForeignName", source: `// A\n// ${CAPITALISED} b\nexport const b = 0;`, violations: 0 },
@@ -227,6 +229,34 @@ export const a = 0;`,
     // Since a trailing `//` is no-trailing-comment's to report
     { name: "trailingCommentNotReported", source: `export const a = 0; /* ${OVER_WIDTH} */`, violations: 0 },
     { name: "stringNotReported", source: `export const a = "// ${OVER_WIDTH}";`, violations: 0 },
+    {
+      fixed: "export const a = 0;\n// A\nexport const b = 0;",
+      name: "gapBeforeModuleComment",
+      source: "export const a = 0;\n\n// A\nexport const b = 0;",
+      violations: 1,
+    },
+    {
+      fixed: "export const a = {\n  b: 0,\n  // A\n  c: 0,\n};",
+      name: "gapBeforeMemberComment",
+      source: "export const a = {\n  b: 0,\n\n  // A\n  c: 0,\n};",
+      violations: 1,
+    },
+    { name: "attachedComment", source: "export const a = 0;\n// A\nexport const b = 0;", violations: 0 },
+    { name: "gapUnderImports", source: 'import { a } from "a";\n\n// A\nexport const b = a;', violations: 0 },
+    { name: "gapUnderBlockComment", source: "/* oxlint-disable no-void -- a */\n\n// A\nvoid 0;", violations: 0 },
+    { name: "firstLineComment", source: "// A\nexport const a = 0;", violations: 0 },
+    // The vue skill sets a lifecycle hook or a watcher off from the setup above it
+    {
+      name: "gapBeforeWatcher",
+      source:
+        "export const a = 0;\n\n// A\nwatch(a, () => {});\ndeclare const watch: (a: number, b: () => void) => void;",
+      violations: 0,
+    },
+    // A comment over a blank line describes nothing, so it is reported and left for a reader to place
+    { name: "gapAfterComment", source: "// A\n\nexport const a = 0;", violations: 1 },
+    { name: "gapAfterPragma", source: "// @unocss-include\n\nexport const a = 0;", violations: 0 },
+    // Two runs apart are one gap, reported once as the line after the first run
+    { name: "gapBetweenRuns", source: "export const a = 0;\n// A\n\n// B\nexport const b = 0;", violations: 1 },
   ];
   setupPluginSuite({
     fixtures: FIXTURES,
@@ -237,6 +267,7 @@ export const a = 0;`,
       TRAILING_RULE,
       REPEATED_DIRECTIVE_RULE,
       OVER_WIDTH_RULE,
+      PADDED_RULE,
     ],
   });
 });

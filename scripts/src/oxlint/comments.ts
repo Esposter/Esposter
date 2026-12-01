@@ -2,6 +2,7 @@ import type { Plugin } from "@oxlint/plugins";
 
 import { noCapitalizedIdentifier } from "#src/services/oxlint/comments/noCapitalizedIdentifier";
 import { noOverWidthComment } from "#src/services/oxlint/comments/noOverWidthComment";
+import { noPaddedComment } from "#src/services/oxlint/comments/noPaddedComment";
 import { noRepeatedDisableNextLine } from "#src/services/oxlint/comments/noRepeatedDisableNextLine";
 import { noTrailingComment } from "#src/services/oxlint/comments/noTrailingComment";
 import { requireDirectiveReason } from "#src/services/oxlint/comments/requireDirectiveReason";
@@ -38,6 +39,12 @@ import { definePlugin } from "@oxlint/plugins";
  * which oxfmt does not wrap for a comment. It reads the width from the shared oxfmt configuration, so the two
  * never differ.
  *
+ * `no-padded-comment` enforces the formatting skill's rule that a `//` comment is the separator above its code, with no
+ * blank line before or after it. A gap above is joined by its fix; one below is reported only, since a comment left
+ * above a blank line describes nothing and where it belongs is a reader's call. It allows the gaps the skill names —
+ * under the import block or a block comment, and before a lifecycle hook or watcher — and the test files, whose vitest
+ * padding rules require the blank line a comment on a test or a hook sits under, are switched off in the config.
+ *
  * `no-trailing-comment` enforces the formatting skill's rule that a `//` comment sits on its own line above its
  * code. Stock `no-inline-comments` reads block comments too, and so fires on the `@vue-ignore` block a props
  * interface needs inline; this reads `//` lines only, and passes the same-line disable directive, which names the
@@ -48,6 +55,7 @@ const plugin: Plugin = definePlugin({
   rules: {
     "no-capitalized-identifier": noCapitalizedIdentifier,
     "no-over-width-comment": noOverWidthComment,
+    "no-padded-comment": noPaddedComment,
     "no-repeated-disable-next-line": noRepeatedDisableNextLine,
     "no-trailing-comment": noTrailingComment,
     "require-directive-reason": requireDirectiveReason,

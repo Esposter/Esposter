@@ -21,7 +21,8 @@
 - `scripts/src/services/outdatedDependencies/pnpm`, `scripts/src/services/outdatedDependencies/print`, `scripts/src/services/outdatedDependencies/reference`
 - `scripts/src/services/outdatedDependencies/registry`, `scripts/src/services/outdatedDependencies/renovate`, `scripts/src/services/outdatedDependencies/tag`, `scripts/src/services/outdatedDependencies/workspace`
 - `scripts/src/services/outdatedDependencies` — the rest
-- `scripts/src/services/oxlint/comments`, `scripts/src/services/oxlint/errorAlert`, `scripts/src/services/oxlint/errorHandling`, `scripts/src/services/oxlint/immutability`, `scripts/src/services/oxlint/literalUnion`, `scripts/src/services/oxlint/naming`, `scripts/src/services/oxlint/passThroughHelper`, `scripts/src/services/oxlint/piniaStore`
+- `scripts/src/services/oxlint/comments`
+- `scripts/src/services/oxlint/errorAlert`, `scripts/src/services/oxlint/errorHandling`, `scripts/src/services/oxlint/immutability`, `scripts/src/services/oxlint/literalUnion`, `scripts/src/services/oxlint/naming`, `scripts/src/services/oxlint/passThroughHelper`, `scripts/src/services/oxlint/piniaStore`
 - `scripts/src/services/oxlint/propsInterface`, `scripts/src/services/oxlint/routing`, `scripts/src/services/oxlint/sequentialLoops`, `scripts/src/services/oxlint/setupScope`, `scripts/src/services/oxlint/shared`, `scripts/src/services/oxlint/templateRef`, `scripts/src/services/oxlint/testValues`, `scripts/src/services/oxlint/testing`
 - `scripts/src/services/oxlint/trpcProcedure`, `scripts/src/services/oxlint/valueSetMap`
 - `scripts/src/services/citations`

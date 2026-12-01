@@ -1,0 +1,62 @@
+import type { Rule } from "@oxlint/plugins";
+
+import {
+  HOOK_OR_WATCHER_REGEX,
+  PADDED_AFTER_COMMENT_MESSAGE,
+  PADDED_BEFORE_COMMENT_MESSAGE,
+  PRAGMA_COMMENT_REGEX,
+} from "#src/services/oxlint/comments/constants";
+import { defineRule } from "@oxlint/plugins";
+
+export const noPaddedComment: Rule = defineRule({
+  create(context) {
+    return {
+      "Program:exit"(program) {
+        const { sourceCode } = context;
+        const { text } = sourceCode;
+        const getLineStart = (index: number) => text.lastIndexOf("\n", index - 1) + 1;
+        const importEnds = new Set(
+          program.body.flatMap((statement) => (statement.type === "ImportDeclaration" ? [statement.range[1]] : [])),
+        );
+        // The `//` comments on lines of their own, gathered into runs of consecutive lines, each run one comment
+        const runs: ReturnType<typeof sourceCode.getAllComments>[] = [];
+        for (const comment of sourceCode.getAllComments()) {
+          if (comment.type !== "Line" || text.slice(getLineStart(comment.range[0]), comment.range[0]).trim()) continue;
+          const run = runs.at(-1);
+          if (run?.at(-1)?.loc.end.line === comment.loc.start.line - 1) run.push(comment);
+          else runs.push([comment]);
+        }
+        for (const run of runs) {
+          const [first] = run;
+          const last = run.at(-1);
+          if (!first || !last) continue;
+          const lineStart = getLineStart(first.range[0]);
+          const codeEnd = text.slice(0, lineStart).trimEnd().length;
+          const lastLineBefore = text.slice(getLineStart(codeEnd), codeEnd).trim();
+          const tokenBefore = sourceCode.getTokenBefore(first);
+          const tokenAfter = sourceCode.getTokenAfter(last);
+          // The blank lines a comment may sit under: the import block's, a block comment's, and the one before a
+          // Lifecycle hook or watcher. A blank under another `//` run is that run's to report, as the line after it
+          const isAllowedGap =
+            lastLineBefore.startsWith("//") ||
+            lastLineBefore.endsWith("*/") ||
+            (tokenBefore !== null && importEnds.has(tokenBefore.range[1])) ||
+            (tokenAfter !== null && HOOK_OR_WATCHER_REGEX.test(tokenAfter.value));
+          if (codeEnd > 0 && text.slice(codeEnd, lineStart).split("\n").length > 2 && !isAllowedGap)
+            context.report({
+              fix: (fixer) => fixer.replaceTextRange([codeEnd, lineStart], "\n"),
+              loc: first.loc,
+              message: PADDED_BEFORE_COMMENT_MESSAGE,
+            });
+          // A blank line under the run leaves it describing nothing, and where it belongs is a reader's call, not a
+          // Fix's. A pragma (`@unocss-include`) or a lint directive heads the file or region and describes no one line
+          const lineEnd = text.indexOf("\n", last.range[1]);
+          const after = lineEnd === -1 ? "" : text.slice(lineEnd + 1);
+          if (after.startsWith("\n") && after.trim() && !PRAGMA_COMMENT_REGEX.test(last.value))
+            context.report({ loc: last.loc, message: PADDED_AFTER_COMMENT_MESSAGE });
+        }
+      },
+    };
+  },
+  meta: { fixable: "whitespace", type: "layout" },
+});

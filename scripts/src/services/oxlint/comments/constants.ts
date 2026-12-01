@@ -41,3 +41,13 @@ export const buildRepeatedDisableMessage = (prefix: string, rule: string): strin
 // The separator between the reasons a file-level directive collects from the next-line ones it replaces, each of which
 // A rule reading a reason may check on its own
 export const REASON_CLAUSE_SEPARATOR = "; ";
+// The statements a blank line may stand before even under a comment: a lifecycle hook and a watcher, which the vue
+// Skill sets off from the setup above them
+export const HOOK_OR_WATCHER_REGEX: RegExp = /^(?:on[A-Z]\w*|watch\w*)$/u;
+// A comment that heads a file or a region rather than describing the line under it: a pragma (`@unocss-include`), a
+// Triple-slash reference or a lint directive
+export const PRAGMA_COMMENT_REGEX: RegExp = /^(?:\/|\s*(?:@|oxlint-|eslint-))/u;
+export const PADDED_BEFORE_COMMENT_MESSAGE =
+  "A `//` comment is the separator above the code it describes, so no blank line goes before it — module scope, class bodies and object literals included. The only gaps a comment sits under are the import block's, a block comment's and the one before a lifecycle hook or watcher. See the formatting skill.";
+export const PADDED_AFTER_COMMENT_MESSAGE =
+  "A `//` comment attaches to the code it describes, so no blank line goes after it. A comment left above a blank line describes nothing: move it onto its code, or delete it. See the formatting skill.";
