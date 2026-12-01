@@ -145,8 +145,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "unicorn/no-hex-escape": "off",
       },
     },
-    // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion, and so are
-    // The fixtures, the `test/` folders' setup and the mock package that stands in for the platform
+    // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion.
+    // The fixtures, the `test/` folders' setup and the mock package that stands in for the platform are shaped alike
     {
       files: [
         "**/*.test.ts",
