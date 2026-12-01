@@ -32,9 +32,10 @@ describe(getDamage, () => {
   test("lets more of a hit through an enemy whose defence is reduced and ignored", () => {
     expect.hasAssertions();
 
+    const defense = 5 * 90 + 500;
     const damage = getDamage({
       attackerLevel: 90,
-      defense: 5 * 90 + 500,
+      defense,
       defenseIgnored: 0.5,
       defenseReduction: 0.5,
       resistance: 0,
@@ -42,6 +43,6 @@ describe(getDamage, () => {
       talentMultiplier: 1,
     });
 
-    expect(damage).toBeCloseTo(190 / (0.25 * 190 + 190));
+    expect(damage).toBeCloseTo(defense / ((1 - 0.5) * (1 - 0.5) * defense + defense));
   });
 });

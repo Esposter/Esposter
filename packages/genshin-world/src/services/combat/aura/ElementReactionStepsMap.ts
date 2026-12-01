@@ -6,7 +6,7 @@ import { Element } from "#src/models/shared/Element";
 
 // The reactions each element tries on a target, in the game's priority, what is left of the trigger after one going on
 // To the next. Electro-Charged is no step but Electro and Hydro left beside each other, and Burgeon and Hyperbloom are
-// A Dendro Core's own (`DendroCoreReactionTypeMap`)
+// A Dendro Core's own (`DendroCoreElementReactionTypeMap`)
 export const ElementReactionStepsMap: Record<Element, ReactionStep[]> = {
   [Element.Anemo]: [
     { auraTypes: [AuraType.Electro], coefficient: 0.5, element: Element.Electro, reactionType: ReactionType.Swirl },

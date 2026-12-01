@@ -1,8 +1,8 @@
 import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
+import { SHARED_LEVEL_LIMIT } from "#src/services/combat/damage/constants";
 
 // The level multiplier of an enemy's or the environment's reactions, by level. It agrees with the characters' table
 // Up to level 57 and parts from it at 58, so a reaction takes the table of the side that triggered it
-const SHARED_LEVEL_LIMIT = 57;
 // Levels up to the limit are the characters' rows, read from their table rather than copied
 export const EnemyLevelMultiplierMap: Record<number, number> = {
   ...Object.fromEntries(

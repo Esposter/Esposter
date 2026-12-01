@@ -3,9 +3,11 @@ import { getCatalyzeBonus } from "#src/services/combat/damage/getCatalyzeBonus";
 import { describe, expect, test } from "vitest";
 
 describe(getCatalyzeBonus, () => {
+  const spreadBonus = 1808.57;
+
   test.each([
     [CatalyzeReactionType.Aggravate, 1663.88],
-    [CatalyzeReactionType.Spread, 1808.57],
+    [CatalyzeReactionType.Spread, spreadBonus],
   ])("adds %s's %f to a level 90 character's hit with no mastery", (catalyzeReactionType, bonus) => {
     expect.hasAssertions();
 
@@ -15,6 +17,6 @@ describe(getCatalyzeBonus, () => {
   test("raises the bonus by 5 × EM / (EM + 1200)", () => {
     expect.hasAssertions();
 
-    expect(getCatalyzeBonus(CatalyzeReactionType.Spread, 90, 300)).toBeCloseTo(1808.57 * (1 + (5 * 300) / 1500), 1);
+    expect(getCatalyzeBonus(CatalyzeReactionType.Spread, 90, 300)).toBeCloseTo(spreadBonus * (1 + (5 * 300) / 1500), 1);
   });
 });

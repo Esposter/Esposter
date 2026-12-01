@@ -11,8 +11,7 @@ import {
 } from "#src/services/combat/energy/constants";
 
 // The energy a party member gains from a particle or an orb of an element, or of none: by whether it matches theirs,
-// Cut for a member off the field by the party's size, and multiplied by their energy recharge. What it adds to their
-// Energy stops at their burst's cost, and the burst spends it all
+// Cut for a member off the field by the party's size, and multiplied by their energy recharge
 export const getEnergyGain = (
   energyDropKind: EnergyDropKind,
   { element, energyRecharge, isActive, partySize }: EnergyRecipient,

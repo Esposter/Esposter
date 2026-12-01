@@ -4,13 +4,15 @@ import { getTransformativeDamage } from "#src/services/combat/damage/getTransfor
 import { describe, expect, test } from "vitest";
 
 describe(getTransformativeDamage, () => {
+  const overloadedDamage = 3978.85;
+
   test.each([
     [TransformativeReactionType.Burning, 361.71],
     [TransformativeReactionType.Swirl, 868.11],
     [TransformativeReactionType.Superconduct, 2170.28],
     [TransformativeReactionType.ElectroCharged, 2893.71],
     [TransformativeReactionType.Bloom, 2893.71],
-    [TransformativeReactionType.Overloaded, 3978.85],
+    [TransformativeReactionType.Overloaded, overloadedDamage],
     [TransformativeReactionType.Shattered, 4340.56],
     [TransformativeReactionType.Burgeon, 4340.56],
     [TransformativeReactionType.Hyperbloom, 4340.56],
@@ -25,7 +27,7 @@ describe(getTransformativeDamage, () => {
 
     expect(
       getTransformativeDamage(TransformativeReactionType.Overloaded, 90, 0, 0, 0, EnemyLevelMultiplierMap),
-    ).toBeCloseTo(3978.85 * (1202.813736 / 1446.853458), 2);
+    ).toBeCloseTo(overloadedDamage * (1202.813736 / 1446.853458), 2);
   });
 
   test("agrees with the characters' table at level 57, where the two tables last match", () => {
@@ -41,6 +43,6 @@ describe(getTransformativeDamage, () => {
 
     const damage = getTransformativeDamage(TransformativeReactionType.Overloaded, 90, 100, 0.1, 0.4);
 
-    expect(damage).toBeCloseTo(3978.85 * (1 + (16 * 100) / 2100 + 0.4) * 0.9, 1);
+    expect(damage).toBeCloseTo(overloadedDamage * (1 + (16 * 100) / 2100 + 0.4) * 0.9, 1);
   });
 });

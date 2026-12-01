@@ -34,7 +34,6 @@ export const LUNAR_ELEMENTAL_MASTERY_CURVE: ElementalMasteryCurve = Object.freez
 // A CRIT hit where the largest was, as gcsim (MIT) pkg/reactable/lunarcharged.go weighs them
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/pkg/reactable/lunarcharged.go
 export const LUNAR_CONTRIBUTION_WEIGHTS: readonly number[] = [0.6, 0.3, 0.05, 0.05];
-
 // The Stellar-Conduct's Starlight Prism, from the wiki's Stellar-Conduct page: its Base Reaction Coefficient starts at
 // 1 and rises by 40%, plus 5% for each Cryo or Electro hit recorded up to 12. Its field's Cryo and Electro DMG Bonus is
 // 20%, or 28% plus 1% for each hit recorded up to 12 once one is recorded
@@ -52,3 +51,5 @@ export const STELLAR_VORTEX_LEVEL_TWO_COEFFICIENT = 3;
 // The Base Reaction Coefficient of a Stellar Swirl's Anemo instance, the wiki's Damage page for the indirect Stellar
 // Glimmer
 export const STELLAR_SWIRL_ANEMO_COEFFICIENT = 0.75;
+// The highest level an enemy's reaction multiplier shares with the characters' table, which it parts from at the next
+export const SHARED_LEVEL_LIMIT = 57;
