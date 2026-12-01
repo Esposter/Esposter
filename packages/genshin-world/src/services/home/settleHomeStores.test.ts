@@ -1,6 +1,5 @@
-import type { HomeProgress } from "#src/models/home/HomeProgress";
-
 import { HOME_RATE_PERIOD_SECONDS } from "#src/services/home/constants";
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { settleHomeStores } from "#src/services/home/settleHomeStores";
 import { describe, expect, test } from "vitest";
 
@@ -10,18 +9,7 @@ describe(settleHomeStores, () => {
   const LIMIT = 10;
   const COMFORT = 0;
   const trustLevels = [{ bountyStoreLimit: LIMIT, coinStoreLimit: LIMIT, exp: 0, level: 1, npcCount: 2 }];
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [],
-    learnedBlueprintIds: [],
-    madeBlueprintIds: [],
-    orders: [],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
+  const progress = createHomeProgress();
 
   test("a store keeps the time its whole units did not use for its next settle", () => {
     expect.hasAssertions();

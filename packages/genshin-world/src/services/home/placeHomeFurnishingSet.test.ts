@@ -1,7 +1,7 @@
 import type { HomeArea } from "#src/models/home/HomeArea";
 import type { HomeFurnishing } from "#src/models/home/HomeFurnishing";
-import type { HomePlacement } from "#src/models/home/HomePlacement";
 
+import { createHomePlacement } from "#src/services/home/createHomePlacement.test";
 import { placeHomeFurnishingSet } from "#src/services/home/placeHomeFurnishingSet";
 import { describe, expect, test } from "vitest";
 
@@ -20,18 +20,11 @@ describe(placeHomeFurnishingSet, () => {
     { discountLoad: 60, itemId: SECOND_FURNISHING_ID, load: 60 },
     { discountLoad: 41, itemId: HEAVY_FURNISHING_ID, load: 41 },
   ];
-  const createPlacement = (furnishingItemId: number): HomePlacement => ({
-    areaId: AREA_ID,
-    furnishingItemId,
-    position: { x: 0, y: 0, z: 0 },
-    rotation: 0,
-    sceneId: SCENE_ID,
-  });
 
   test("a set is placed whole when every furnishing fits", () => {
     expect.hasAssertions();
 
-    const set = [createPlacement(FIRST_FURNISHING_ID), createPlacement(SECOND_FURNISHING_ID)];
+    const set = [createHomePlacement(FIRST_FURNISHING_ID), createHomePlacement(SECOND_FURNISHING_ID)];
 
     expect(placeHomeFurnishingSet([], set, { areas, furnishings })).toStrictEqual(set);
   });
@@ -39,10 +32,10 @@ describe(placeHomeFurnishingSet, () => {
   test("a set is refused whole when one of its furnishings would pass the area's load", () => {
     expect.hasAssertions();
 
-    const placements = [createPlacement(FIRST_FURNISHING_ID)];
-    const set = [createPlacement(SECOND_FURNISHING_ID), createPlacement(HEAVY_FURNISHING_ID)];
+    const placements = [createHomePlacement(FIRST_FURNISHING_ID)];
+    const set = [createHomePlacement(SECOND_FURNISHING_ID), createHomePlacement(HEAVY_FURNISHING_ID)];
 
     expect(placeHomeFurnishingSet(placements, set, { areas, furnishings })).toBeUndefined();
-    expect(placements).toStrictEqual([createPlacement(FIRST_FURNISHING_ID)]);
+    expect(placements).toStrictEqual([createHomePlacement(FIRST_FURNISHING_ID)]);
   });
 });

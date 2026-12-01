@@ -1,11 +1,11 @@
 import type { HomePlant } from "#src/models/home/HomePlant";
 import type { HomePlanting } from "#src/models/home/HomePlanting";
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
+import { createHomeInventory } from "#src/services/home/createHomeInventory.test";
 import { plantHomeSeed } from "#src/services/home/plantHomeSeed";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { ItemCategory } from "genshin-interface";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { assert, describe, expect, test } from "vitest";
 
 describe(plantHomeSeed, () => {
@@ -15,19 +15,7 @@ describe(plantHomeSeed, () => {
   const PLOT_ID = 4;
   const OTHER_PLOT_ID = 5;
   const plant: HomePlant = { fieldItemId: 102_001, seconds: 90, seedItemId: SEED_ID };
-  const definition: ItemDefinition = {
-    category: ItemCategory.Material,
-    id: SEED_ID,
-    name: "",
-    rank: 0,
-    rarity: 0,
-    stackLimit: 99,
-  };
-  const bag = (quantity: number): Inventory => ({
-    items: [{ definition, id: 1, quantity }],
-    nextId: 2,
-    quickSwapItemIds: [],
-  });
+  const bag = (quantity: number): Inventory => createHomeInventory(createMaterialDefinition(SEED_ID), quantity);
 
   test("a seed planted on a free plot is taken from the bag and held on that plot", () => {
     expect.hasAssertions();

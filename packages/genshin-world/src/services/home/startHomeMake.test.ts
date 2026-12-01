@@ -1,11 +1,11 @@
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
-import type { HomeProgress } from "#src/models/home/HomeProgress";
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
+import { createHomeInventory } from "#src/services/home/createHomeInventory.test";
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { startHomeMake } from "#src/services/home/startHomeMake";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { ItemCategory } from "genshin-interface";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { assert, describe, expect, test } from "vitest";
 
 describe(startHomeMake, () => {
@@ -20,31 +20,8 @@ describe(startHomeMake, () => {
     trustExp: 60,
     unlockItemIds: [DIAGRAM_ID],
   };
-  const definition: ItemDefinition = {
-    category: ItemCategory.Material,
-    id: MATERIAL_ID,
-    name: "",
-    rank: 0,
-    rarity: 0,
-    stackLimit: 99,
-  };
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [],
-    learnedBlueprintIds: [blueprint.id],
-    madeBlueprintIds: [],
-    orders: [],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
-  const bag = (quantity: number): Inventory => ({
-    items: [{ definition, id: 1, quantity }],
-    nextId: 2,
-    quickSwapItemIds: [],
-  });
+  const progress = createHomeProgress({ learnedBlueprintIds: [blueprint.id] });
+  const bag = (quantity: number): Inventory => createHomeInventory(createMaterialDefinition(MATERIAL_ID), quantity);
 
   test("should take the materials and queue the furnishing from now", () => {
     expect.hasAssertions();
