@@ -6,7 +6,7 @@ import {
   WIND_GUST_STRENGTH,
   WIND_GUST_WIDTH,
   WIND_STRENGTH,
-} from "#src/services/windrise/constants";
+} from "#src/services/mondstadt/constants";
 import { createWindUniforms } from "genshin-engine";
 
 // The meadows' wind is Mondstadt's own breeze, the one Windrise's scene is set with

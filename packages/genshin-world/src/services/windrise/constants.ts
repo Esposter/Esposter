@@ -1,6 +1,6 @@
 import type { GradeOptions, GrassRing, GroundPoint, RampOptions, SkyKeyframe } from "genshin-engine";
 
-import { Color, Vector2, Vector3 } from "three";
+import { Color, Vector3 } from "three";
 
 export const WINDRISE_SEED = 0;
 // The folder Windrise's exports are extracted into, which the world reads them from under a host that serves them
@@ -52,12 +52,6 @@ export const WINDRISE_START_MINUTES = 900;
 export const SUN_TILT = 0.45;
 // A fair-weather sky of scattered cumulus
 export const CLOUD_COVERAGE = 0.42;
-// Mondstadt's wind: a steady breeze out of the west with gusts rolling across the meadows every half minute
-export const WIND_DIRECTION = new Vector2(0.94, 0.34).normalize();
-export const WIND_STRENGTH = 0.3;
-export const WIND_GUST_STRENGTH = 0.45;
-export const WIND_GUST_WIDTH = 30;
-export const WIND_GUST_SPEED = 7;
 // Windrise's grass: knee-high blades in a dense ring under the eye, and taller, sparser blades out to where the
 // Ground's own green carries the field
 export const GRASS_BLADE_HEIGHT = 0.5;

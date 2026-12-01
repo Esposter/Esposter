@@ -1,3 +1,5 @@
+import { Vector2 } from "three";
+
 export const MONDSTADT_EAVE_OVERHANG = 0.4;
 export const MONDSTADT_TIMBER_THICKNESS = 0.2;
 // How far a timber member stands proud of the plaster behind it
@@ -17,3 +19,9 @@ export const MONDSTADT_TIMBER_COLOR = 0x5a3f2c;
 // Game's atlases and the extraction holds no roof
 export const MONDSTADT_PLASTER_COLOR = 0xf0e6d2;
 export const MONDSTADT_ROOF_COLOR = 0xa8543a;
+// Mondstadt's wind: a steady breeze out of the west with gusts rolling across the meadows every half minute
+export const WIND_DIRECTION = new Vector2(0.94, 0.34).normalize();
+export const WIND_STRENGTH = 0.3;
+export const WIND_GUST_STRENGTH = 0.45;
+export const WIND_GUST_WIDTH = 30;
+export const WIND_GUST_SPEED = 7;
