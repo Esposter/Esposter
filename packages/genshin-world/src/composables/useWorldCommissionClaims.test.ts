@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { Character } from "#src/models/character/Character";
 import type { Commission } from "#src/models/commission/Commission";
 import type { CommissionDay } from "#src/models/commission/CommissionDay";
@@ -28,9 +27,6 @@ import { describe, expect, test } from "vitest";
 import { computed, shallowRef } from "vue";
 
 describe(useWorldCommissionClaims, () => {
-  // No Adventure EXP is routed by these claims, so the rank's tables are left empty rather than read from the game data
-  const adventureRankTables: AdventureRankTables = { levels: [], locks: [], worldLevelRows: [] };
-
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   // Two days past the epoch, so the latest daily reset falls after the epoch
   const NOW = EPOCH.add({ hours: 48 });
@@ -135,7 +131,6 @@ describe(useWorldCommissionClaims, () => {
       { exp: 100, level: 2 },
     ]);
     const claims = useWorldCommissionClaims({
-      adventureRankTables,
       commissionDay,
       commissionSlice: computed(() => slice),
       encounterPoints,

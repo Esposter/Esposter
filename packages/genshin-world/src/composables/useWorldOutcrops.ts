@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
 import type { Inventory } from "#src/models/inventory/Inventory";
@@ -51,12 +50,10 @@ import { computed, shallowRef } from "vue";
 // The bag and the wallet, gives the deployed team the claim's Companionship EXP, and moves the outcrop on within
 // Its region. A claim the holdings or the bag cannot pay whole is refused, and the blossom stays
 export const useWorldOutcrops = ({
-  adventureRankTables,
   enemyMap,
   placesMap,
   regionCityIds,
 }: {
-  adventureRankTables: AdventureRankTables;
   enemyMap: ReadonlyMap<string, Enemy>;
   placesMap: Readonly<Ref<ReadonlyMap<string, OutcropPlacement[]>>>;
   regionCityIds: RegionCityIds;
@@ -71,7 +68,8 @@ export const useWorldOutcrops = ({
   const worldStatuesStore = useWorldStatuesStore();
   const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { adventureExp, completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
+  const { rank } = storeToRefs(worldAdventureRankStore);
+  const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { events, setInventory, setWallet } = worldSessionStore;
@@ -241,13 +239,10 @@ export const useWorldOutcrops = ({
       drawRewardItems(computeOutcropClaimRewards(kindRule, worldLevel), random),
     ).flat();
     const claim = claimResinReward(
-      adventureRankTables,
       wallet.value,
       inventory.value,
       offer,
       rewards,
-      adventureExp.value,
-      completedMainQuestIds.value,
       now,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
@@ -257,7 +252,7 @@ export const useWorldOutcrops = ({
     if (!claim) return;
     setWallet(claim.wallet);
     setInventory(claim.inventory);
-    adventureExp.value = claim.adventureExp;
+    if (claim.adventureExp > 0) gainWorldAdventureExp(claim.adventureExp);
     // A claim gives its Companionship EXP once for each claim it holds, to the deployed team
     characters.value = gainCompanionshipExp(
       characters.value,

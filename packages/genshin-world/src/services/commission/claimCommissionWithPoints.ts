@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { Character } from "#src/models/character/Character";
 import type { CommissionClaimOutcome } from "#src/models/commission/CommissionClaimOutcome";
 import type { CommissionDay } from "#src/models/commission/CommissionDay";
@@ -21,12 +20,9 @@ import { routeCommissionClaim } from "#src/services/commission/routeCommissionCl
 // Takes spent from the half points held. Undefined where either refuses the claim, so nothing is spent, routed or
 // Recorded
 export const claimCommissionWithPoints = ({
-  adventureExp,
-  adventureRankTables,
   characters,
   commissionDay,
   commissionId,
-  completedMainQuestIds,
   encounterPoints,
   friendshipLevels,
   inventory,
@@ -39,12 +35,9 @@ export const claimCommissionWithPoints = ({
   slice,
   wallet,
 }: {
-  adventureExp: number;
-  adventureRankTables: AdventureRankTables;
   characters: readonly Character[];
   commissionDay: CommissionDay;
   commissionId: number;
-  completedMainQuestIds: ReadonlySet<string>;
   encounterPoints: EncounterPoints;
   friendshipLevels: FriendshipLevels;
   inventory: Inventory;
@@ -62,11 +55,8 @@ export const claimCommissionWithPoints = ({
   const claim = claimCommissionReward(commissionDay, wholePoints, commissionId, slice, random);
   if (!claim) return undefined;
   const routing = routeCommissionClaim(
-    adventureRankTables,
-    adventureExp,
     characters,
     claim.rewards,
-    completedMainQuestIds,
     friendshipLevels,
     inventory,
     materialDataMap,

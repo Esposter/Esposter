@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { DomainArena } from "#src/models/domains/DomainArena";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
 import type { DomainChallengeRun } from "#src/models/domains/DomainChallengeRun";
@@ -60,13 +59,11 @@ import { computed, shallowRef } from "vue";
 // And the challenge ends as the rule says. A clear raises the Petrified Tree the player claims before leaving the
 // Domain
 export const useWorldDomains = ({
-  adventureRankTables,
   clearedDomainIds,
   domainChallengeLevels,
   kitEffectState,
   random,
 }: {
-  adventureRankTables: AdventureRankTables;
   clearedDomainIds: Ref<ReadonlySet<string>>;
   domainChallengeLevels: Readonly<Ref<DomainChallengeLevelMap>>;
   kitEffectState: KitEffectState;
@@ -83,7 +80,8 @@ export const useWorldDomains = ({
   const { jumpLandmarks, unlockedLandmarks } = storeToRefs(worldMapStore);
   const { jumpTo } = worldMapStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { adventureExp, completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
+  const { completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
+  const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
@@ -323,7 +321,7 @@ export const useWorldDomains = ({
       worldSessionStore.materialDataMap,
       worldSessionStore.itemRooms,
     );
-    if (!granted) return;
+    if (granted.overflow.length > 0) return;
     setWallet(granted.wallet);
     setInventory(granted.inventory);
     clearedDomainIds.value = claim.clearedDomainIds;
@@ -405,7 +403,6 @@ export const useWorldDomains = ({
       }),
     ).flat();
     const claim = claimPetrifiedTree(
-      adventureRankTables,
       characters.value,
       friendshipLevels.value,
       party,
@@ -414,8 +411,6 @@ export const useWorldDomains = ({
       offer,
       arena.treeRewards,
       random,
-      adventureExp.value,
-      completedMainQuestIds.value,
       now,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
@@ -442,8 +437,8 @@ export const useWorldDomains = ({
     );
     setWallet(claim.wallet);
     setInventory(nextInventory);
-    adventureExp.value = claim.adventureExp;
     characters.value = claim.characters;
+    if (claim.adventureExp > 0) gainWorldAdventureExp(claim.adventureExp);
     isDomainTreeRaised.value = false;
   };
 

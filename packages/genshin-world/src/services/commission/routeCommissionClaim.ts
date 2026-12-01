@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { Character } from "#src/models/character/Character";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { Inventory } from "#src/models/inventory/Inventory";
@@ -9,20 +8,15 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import type { Party } from "#src/models/party/Party";
 import type { RewardRouting } from "#src/models/reward/RewardRouting";
 
-import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
-import { sumItemCount } from "#src/services/inventory/sumItemCount";
 import { gainDeployedCompanionshipExp } from "#src/services/reward/gainDeployedCompanionshipExp";
-import { routeRewardItems } from "#src/services/reward/routeRewardItems";
+import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 
-// The state after a commission claim's rewards are routed: the Adventure EXP its items hold through the rank, the
-// Companionship EXP its items hold to the deployed team, and the rest of its items through the routing every
-// Claim shares. Undefined where the bag cannot take an item whole, so nothing is routed or recorded
+// The state after a commission claim's rewards are granted: the Adventure EXP its items hold, for the rank to gain, the
+// Companionship EXP its items hold given to the deployed team, and the rest of its items taken in through the one grant
+// Every reward goes through. Undefined where the bag cannot take an item whole, so nothing is granted or recorded
 export const routeCommissionClaim = (
-  adventureRankTables: AdventureRankTables,
-  adventureExp: number,
   characters: readonly Character[],
   items: readonly ItemCount[],
-  completedMainQuestIds: ReadonlySet<string>,
   friendshipLevels: FriendshipLevels,
   inventory: Inventory,
   materialDataMap: ReadonlyMap<number, MaterialData>,
@@ -31,23 +25,12 @@ export const routeCommissionClaim = (
   wallet: Wallet,
   itemRooms: ItemCategoryRoomMap,
 ): RewardRouting | undefined => {
-  const routed = routeRewardItems(
-    adventureRankTables,
-    adventureExp,
-    sumItemCount(items, ADVENTURE_EXP_ITEM_ID),
-    completedMainQuestIds,
-    wallet,
-    inventory,
-    items,
-    names,
-    materialDataMap,
-    itemRooms,
-  );
-  if (!routed) return undefined;
+  const granted = grantRewardItems(wallet, inventory, items, names, materialDataMap, itemRooms);
+  if (granted.overflow.length > 0) return undefined;
   return {
-    adventureExp: routed.adventureExp,
+    adventureExp: granted.adventureExp,
     characters: gainDeployedCompanionshipExp(characters, items, party, friendshipLevels),
-    inventory: routed.inventory,
-    wallet: routed.wallet,
+    inventory: granted.inventory,
+    wallet: granted.wallet,
   };
 };

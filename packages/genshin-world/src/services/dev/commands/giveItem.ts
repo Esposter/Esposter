@@ -45,7 +45,7 @@ export const giveItem = (
     tables.materialDataMap,
     tables.itemRooms,
   );
-  if (!reward) return { error: `the bag cannot take ${count} ${name} whole`, ok: false };
+  if (reward.overflow > 0) return { error: `the bag cannot take ${count} ${name} whole`, ok: false };
 
   return {
     ok: true,

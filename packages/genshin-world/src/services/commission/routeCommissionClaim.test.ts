@@ -3,11 +3,9 @@ import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
-import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { routeCommissionClaim } from "#src/services/commission/routeCommissionClaim";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
@@ -18,10 +16,7 @@ import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
-const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(routeCommissionClaim, () => {
-  const noQuest = new Set<string>();
   const FIRST_CHARACTER_ID = 1;
   const ITEM_ID = 2000;
   const ITEM_COUNT = 3;
@@ -80,11 +75,8 @@ describe(routeCommissionClaim, () => {
 
     expect(
       routeCommissionClaim(
-        adventureRankTables,
-        0,
         characters,
         items,
-        noQuest,
         FRIENDSHIP_LEVELS,
         EMPTY_INVENTORY,
         materialDataMap,
@@ -125,11 +117,8 @@ describe(routeCommissionClaim, () => {
 
     expect(
       routeCommissionClaim(
-        adventureRankTables,
-        0,
         [CHARACTER],
         items,
-        noQuest,
         FRIENDSHIP_LEVELS,
         fullInventory,
         materialDataMap,

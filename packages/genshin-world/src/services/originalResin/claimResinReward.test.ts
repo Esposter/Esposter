@@ -1,10 +1,8 @@
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
-import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { CONDENSED_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
@@ -15,11 +13,8 @@ import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
-const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(claimResinReward, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const noQuest = new Set<string>();
   const names: Readonly<Record<string, string>> = {};
   const MORA_COUNT = 12_000;
   const REWARD_COUNT = 3;
@@ -60,7 +55,6 @@ describe(claimResinReward, () => {
 
     expect(
       claimResinReward(
-        adventureRankTables,
         wallet,
         EMPTY_INVENTORY,
         { condensedResinCount: 0, resin: RESIN },
@@ -68,8 +62,6 @@ describe(claimResinReward, () => {
           { count: MORA_COUNT, id: MORA_ITEM_ID },
           { count: 100, id: ADVENTURE_EXP_ITEM_ID },
         ],
-        0,
-        noQuest,
         epoch,
         names,
         new Map(),
@@ -88,7 +80,6 @@ describe(claimResinReward, () => {
 
     expect(
       claimResinReward(
-        adventureRankTables,
         wallet,
         EMPTY_INVENTORY,
         { condensedResinCount: 0, resin: RESIN },
@@ -96,8 +87,6 @@ describe(claimResinReward, () => {
           { count: MORA_COUNT, id: MORA_ITEM_ID },
           { count: REWARD_COUNT, id: REWARD_ITEM_ID },
         ],
-        0,
-        noQuest,
         epoch,
         { [REWARD_NAME_TEXT_ID]: REWARD_NAME },
         materialDataMap,
@@ -133,13 +122,10 @@ describe(claimResinReward, () => {
 
     expect(
       claimResinReward(
-        adventureRankTables,
         wallet,
         { items: [condensedResinItem], nextId: 1, quickSwapItemIds: [] },
         { condensedResinCount: 1, resin: 0 },
         [{ count: MORA_COUNT, id: MORA_ITEM_ID }],
-        0,
-        noQuest,
         epoch,
         names,
         new Map(),
@@ -158,13 +144,10 @@ describe(claimResinReward, () => {
 
     expect(
       claimResinReward(
-        adventureRankTables,
         wallet,
         EMPTY_INVENTORY,
         { condensedResinCount: 0, resin: 101 },
         [{ count: MORA_COUNT, id: MORA_ITEM_ID }],
-        0,
-        noQuest,
         epoch,
         names,
         new Map(),
@@ -179,13 +162,10 @@ describe(claimResinReward, () => {
 
     expect(
       claimResinReward(
-        adventureRankTables,
         wallet,
         { items: [condensedResinItem], nextId: 1, quickSwapItemIds: [] },
         { condensedResinCount: 2, resin: 0 },
         [{ count: MORA_COUNT, id: MORA_ITEM_ID }],
-        0,
-        noQuest,
         epoch,
         names,
         new Map(),

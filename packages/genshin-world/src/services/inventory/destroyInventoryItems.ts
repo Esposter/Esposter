@@ -24,7 +24,11 @@ export const destroyInventoryItems = (
   const destroyedItems = Array.from(new Set(ids), (id) => getDestroyableItem(items, id));
   const remainingInventory: Inventory = { ...inventory, items: items.filter((item) => !destroyedItems.includes(item)) };
   return getDestroyReturns(destroyedItems).reduce<InventoryDestruction | undefined>(
-    (destruction, itemCount) => destruction && addRewardItem(destruction, itemCount, names, materialDataMap, itemRooms),
+    (destruction, itemCount) => {
+      if (!destruction) return undefined;
+      const added = addRewardItem(destruction, itemCount, names, materialDataMap, itemRooms);
+      return added.overflow > 0 ? undefined : { inventory: added.inventory, wallet: added.wallet };
+    },
     { inventory: remainingInventory, wallet },
   );
 };

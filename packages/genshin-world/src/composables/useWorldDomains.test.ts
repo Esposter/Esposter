@@ -77,7 +77,6 @@ const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMillis
   const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
   startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
   const domains = useWorldDomains({
-    adventureRankTables: { levels: [], locks: [], worldLevelRows: [] },
     clearedDomainIds: shallowRef(new Set<string>()),
     domainChallengeLevels: shallowRef(domainChallengeLevels),
     kitEffectState: { effects: [] },

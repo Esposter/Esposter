@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { Character } from "#src/models/character/Character";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { Inventory } from "#src/models/inventory/Inventory";
@@ -21,7 +20,6 @@ import { gainDeployedCompanionshipExp } from "#src/services/reward/gainDeployedC
 // The one Resin claim every reward goes through takes the offer's price.
 // The tree's Companionship EXP is the count its drawn items hold, given to the deployed team as a commission's is.
 export const claimPetrifiedTree = (
-  adventureRankTables: AdventureRankTables,
   characters: readonly Character[],
   friendshipLevels: FriendshipLevels,
   party: Party,
@@ -30,8 +28,6 @@ export const claimPetrifiedTree = (
   offer: BlossomClaimOffer,
   treeRewards: RewardItem[],
   random: () => number,
-  adventureExp: number,
-  completedMainQuestIds: ReadonlySet<string>,
   now: Temporal.Instant,
   names: Readonly<Record<string, string>>,
   materialDataMap: ReadonlyMap<number, MaterialData>,
@@ -39,20 +35,7 @@ export const claimPetrifiedTree = (
   itemRooms: ItemCategoryRoomMap,
 ): RewardRouting | undefined => {
   const rewards = Array.from({ length: offer.claimCount }, () => drawRewardItems(treeRewards, random)).flat();
-  const claim = claimResinReward(
-    adventureRankTables,
-    wallet,
-    inventory,
-    offer,
-    rewards,
-    adventureExp,
-    completedMainQuestIds,
-    now,
-    names,
-    materialDataMap,
-    resinParam,
-    itemRooms,
-  );
+  const claim = claimResinReward(wallet, inventory, offer, rewards, now, names, materialDataMap, resinParam, itemRooms);
   if (!claim) return undefined;
   return { ...claim, characters: gainDeployedCompanionshipExp(characters, rewards, party, friendshipLevels) };
 };

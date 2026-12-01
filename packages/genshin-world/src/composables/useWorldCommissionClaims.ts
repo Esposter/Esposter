@@ -1,4 +1,3 @@
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { CommissionDay } from "#src/models/commission/CommissionDay";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 import type { EncounterPoints } from "#src/models/commission/EncounterPoints";
@@ -24,13 +23,11 @@ import { computed } from "vue";
 // Resin. What A claim leaves is written back to the session's state, the day and the points held here and the rest
 // Where it is kept
 export const useWorldCommissionClaims = ({
-  adventureRankTables,
   commissionDay,
   commissionSlice,
   encounterPoints,
   longTermEncounterPoints,
 }: {
-  adventureRankTables: AdventureRankTables;
   commissionDay: Ref<CommissionDay>;
   commissionSlice: ComputedRef<CommissionSlice | undefined>;
   encounterPoints: Ref<EncounterPoints>;
@@ -42,16 +39,18 @@ export const useWorldCommissionClaims = ({
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { adventureExp, completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
+  const { rank } = storeToRefs(worldAdventureRankStore);
+  const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
-  // Where a routing's items land: the Adventure EXP, the characters, the bag and the wallet
+  // Where a routing's items land: the characters, the bag and the wallet, then the Adventure EXP at the rank, which
+  // Reads the wallet the Mora past rank 60 goes into
   const writeRouting = (routing: RewardRouting) => {
-    adventureExp.value = routing.adventureExp;
     characters.value = routing.characters;
     setInventory(routing.inventory);
     setWallet(routing.wallet);
+    if (routing.adventureExp > 0) gainWorldAdventureExp(routing.adventureExp);
   };
   // A dealt commission claimed: nothing changes where the claim is refused, and the rewards are routed where they are
   // Kept
@@ -59,12 +58,9 @@ export const useWorldCommissionClaims = ({
     const slice = commissionSlice.value;
     if (!slice || !friendshipLevels.value) return;
     const outcome = claimCommissionWithPoints({
-      adventureExp: adventureExp.value,
-      adventureRankTables,
       characters: characters.value,
       commissionDay: commissionDay.value,
       commissionId,
-      completedMainQuestIds: completedMainQuestIds.value,
       encounterPoints: encounterPoints.value,
       friendshipLevels: friendshipLevels.value,
       inventory: inventory.value,
@@ -90,11 +86,8 @@ export const useWorldCommissionClaims = ({
     const bonusClaim = takeKatheryneBonus(commissionDay.value, slice, rank.value, Math.random);
     if (!bonusClaim) return;
     const routing = routeCommissionClaim(
-      adventureRankTables,
-      adventureExp.value,
       characters.value,
       bonusClaim.bonus,
-      completedMainQuestIds.value,
       friendshipLevels.value,
       inventory.value,
       worldSessionStore.materialDataMap,

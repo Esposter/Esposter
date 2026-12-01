@@ -602,13 +602,7 @@ startFriendship();
 onUnmounted(stopFriendship);
 // The claims a commission makes with the points held, from the handbook's Commissions tab
 const { claimCommission, claimKatheryneBonus, convertLongTermPoint, isLongTermPointConvertible } =
-  useWorldCommissionClaims({
-    adventureRankTables,
-    commissionDay,
-    commissionSlice,
-    encounterPoints,
-    longTermEncounterPoints,
-  });
+  useWorldCommissionClaims({ commissionDay, commissionSlice, encounterPoints, longTermEncounterPoints });
 // The namecards the profile holds, which the profile's screen lists
 const { profileNamecards } = useWorldProfileNamecards();
 // The recipes and blueprints a diagram or an instruction opens, by the item's Id, and the progress each is learned in
@@ -771,12 +765,7 @@ const {
   outcropInteractables,
   restoreOutcropClaim,
   touchOutcropsNear,
-} = useWorldOutcrops({
-  adventureRankTables,
-  enemyMap: kitContext.enemyMap,
-  placesMap: outcropPlacesMap,
-  regionCityIds,
-});
+} = useWorldOutcrops({ enemyMap: kitContext.enemyMap, placesMap: outcropPlacesMap, regionCityIds });
 // The Trounce Blossoms a defeated normal boss leaves, claimed at its place by F for the Original Resin its claim costs
 const {
   chooseTrounceBlossomClaim,
@@ -811,7 +800,6 @@ const {
   stepDomainChallenge,
   unlockedDomainEntrances,
 } = useWorldDomains({
-  adventureRankTables,
   clearedDomainIds,
   domainChallengeLevels: computed(() => records.domainChallengeLevels ?? {}),
   kitEffectState: kitContext.kitEffectState,

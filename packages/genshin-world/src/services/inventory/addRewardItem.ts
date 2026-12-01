@@ -10,21 +10,22 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { getWalletCurrency } from "#src/services/inventory/getWalletCurrency";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// The bag and the wallet after one item is taken in as the game gives it, a destroy's return or a quest's reward: a
-// Wallet currency into the wallet, any other item into the bag through its add path. Undefined where the bag cannot
-// Take the item whole, which refuses it
+// The bag and the wallet after one item is taken in as the game gives it, a destroy's return or a reward's item: a
+// Wallet currency into the wallet, any other item into the bag through its add path, which takes as many of it as the
+// Bag has room for. What the bag has no room for is returned as `overflow`, so a caller that takes an item only whole
+// Refuses it when that is not zero
 export const addRewardItem = (
   { inventory, wallet }: { inventory: Inventory; wallet: Wallet },
   { count, id }: ItemCount,
   names: Readonly<Record<string, string>>,
   materialDataMap: ReadonlyMap<number, MaterialData>,
   itemRooms: ItemCategoryRoomMap,
-): { inventory: Inventory; wallet: Wallet } | undefined => {
+): { inventory: Inventory; overflow: number; wallet: Wallet } => {
   if (!WALLET_ITEM_IDS.includes(id)) {
     const addition = addInventoryItem(inventory, getItemDefinition(id, names, materialDataMap), count, itemRooms);
-    return addition.overflow > 0 ? undefined : { inventory: addition.inventory, wallet };
+    return { inventory: addition.inventory, overflow: addition.overflow, wallet };
   }
   const currency = getWalletCurrency(id);
   if (currency === undefined) throw new InvalidOperationError(Operation.Update, addRewardItem.name, String(id));
-  return { inventory, wallet: { ...wallet, [currency]: wallet[currency] + count } };
+  return { inventory, overflow: 0, wallet: { ...wallet, [currency]: wallet[currency] + count } };
 };

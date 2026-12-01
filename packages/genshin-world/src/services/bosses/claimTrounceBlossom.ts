@@ -25,5 +25,6 @@ export const claimTrounceBlossom = (
 ): Pick<ResinClaim, "inventory" | "wallet"> | undefined => {
   const spentWallet = spendOriginalResin(wallet, resin, now, resinParam);
   if (!spentWallet) return undefined;
-  return grantRewardItems(spentWallet, inventory, rewards, names, materialDataMap, itemRooms);
+  const granted = grantRewardItems(spentWallet, inventory, rewards, names, materialDataMap, itemRooms);
+  return granted.overflow.length > 0 ? undefined : { inventory: granted.inventory, wallet: granted.wallet };
 };

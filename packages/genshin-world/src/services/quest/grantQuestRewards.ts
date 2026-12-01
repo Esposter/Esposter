@@ -4,14 +4,13 @@ import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { QuestRewardItem } from "#src/models/quest/QuestRewardItem";
 
-import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
-import { addRewardItem } from "#src/services/inventory/addRewardItem";
 import { CHARACTER_EXP_ITEM_ID } from "#src/services/inventory/constants";
+import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 
-// The bag and the wallet after a quest's finish pays its rewards in order.
-// The Adventure EXP they pay goes to the rank, which takes it rather than the bag or the wallet.
-// The Character EXP goes to the party's characters, which take it through their levels.
-// An item the bag cannot take whole is left out, as a catch leaves its overflow out, since no mail carries it.
+// The bag and the wallet after a quest's finish pays its rewards in order, each one granted whole or not at all.
+// The Adventure EXP they pay is returned for the rank to gain, and the Character EXP for the party's characters to
+// Take through their levels. An item the bag cannot take whole is left out, as a catch leaves its overflow out, since
+// No mail carries it.
 export const grantQuestRewards = (
   rewards: QuestRewardItem[],
   inventory: Inventory,
@@ -22,28 +21,23 @@ export const grantQuestRewards = (
 ): { adventureExp: number; characterExp: number; inventory: Inventory; wallet: Wallet } => {
   let adventureExp = 0;
   let characterExp = 0;
-  let grantedInventory = inventory;
-  let grantedWallet = wallet;
+  let granted = { inventory, wallet };
   for (const { count, itemId } of rewards) {
     if (itemId === CHARACTER_EXP_ITEM_ID) {
       characterExp += count;
       continue;
     }
-    if (itemId === ADVENTURE_EXP_ITEM_ID) {
-      adventureExp += count;
-      continue;
-    }
-    const taken = addRewardItem(
-      { inventory: grantedInventory, wallet: grantedWallet },
-      { count, id: itemId },
+    const taken = grantRewardItems(
+      granted.wallet,
+      granted.inventory,
+      [{ count, id: itemId }],
       names,
       materialDataMap,
       itemRooms,
     );
-    if (taken) {
-      grantedInventory = taken.inventory;
-      grantedWallet = taken.wallet;
-    }
+    if (taken.overflow.length > 0) continue;
+    adventureExp += taken.adventureExp;
+    granted = { inventory: taken.inventory, wallet: taken.wallet };
   }
-  return { adventureExp, characterExp, inventory: grantedInventory, wallet: grantedWallet };
+  return { adventureExp, characterExp, ...granted };
 };

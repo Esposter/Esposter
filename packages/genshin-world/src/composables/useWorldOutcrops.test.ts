@@ -97,7 +97,7 @@ describe(useWorldOutcrops, () => {
     );
     startTestWorldGround();
     const enemyMap = new Map<string, Enemy>();
-    const outcrops = useWorldOutcrops({ adventureRankTables, enemyMap, placesMap, regionCityIds });
+    const outcrops = useWorldOutcrops({ enemyMap, placesMap, regionCityIds });
     useEnemySpawns({
       bossDefeatMap: new Map(),
       enemyMap,

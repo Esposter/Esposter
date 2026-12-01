@@ -4,8 +4,6 @@ import type { Mail } from "#src/models/mail/Mail";
 import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";
 
-import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
-import { sumItemCount } from "#src/services/inventory/sumItemCount";
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 
@@ -24,9 +22,9 @@ export const claimMail = (
   if (heldMail === undefined || heldMail.isClaimed) return undefined;
   const items = mailRow.items.map(({ itemId, quantity }) => ({ count: quantity, id: itemId }));
   const granted = grantRewardItems(state.wallet, state.inventory, items, names, materialDataMap, itemRooms);
-  if (granted === undefined) return undefined;
+  if (granted.overflow.length > 0) return undefined;
   return {
-    gainedAdventureExp: state.gainedAdventureExp + sumItemCount(items, ADVENTURE_EXP_ITEM_ID),
+    gainedAdventureExp: state.gainedAdventureExp + granted.adventureExp,
     inventory: granted.inventory,
     mails: state.mails.map((mail) =>
       checkIsSameHeldMail(mail, held) ? { ...mail, isClaimed: true, isRead: true } : mail,

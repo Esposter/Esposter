@@ -2,11 +2,9 @@ import type { Character } from "#src/models/character/Character";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
-import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { claimPetrifiedTree } from "#src/services/domains/claimPetrifiedTree";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
@@ -17,11 +15,8 @@ import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
-const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(claimPetrifiedTree, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const noQuest = new Set<string>();
   const DOMAIN_RESIN = 20;
   const MORA_COUNT = 12_000;
   const REWARD_COUNT = 1;
@@ -72,7 +67,6 @@ describe(claimPetrifiedTree, () => {
 
     expect(
       claimPetrifiedTree(
-        adventureRankTables,
         characters,
         FRIENDSHIP_LEVELS,
         party,
@@ -84,8 +78,6 @@ describe(claimPetrifiedTree, () => {
           { itemId: REWARD_ITEM_ID, maxCount: REWARD_COUNT, minCount: REWARD_COUNT },
         ],
         () => 0,
-        0,
-        noQuest,
         epoch,
         { [REWARD_NAME_TEXT_ID]: REWARD_NAME },
         materialDataMap,
@@ -122,7 +114,6 @@ describe(claimPetrifiedTree, () => {
 
     expect(
       claimPetrifiedTree(
-        adventureRankTables,
         characters,
         FRIENDSHIP_LEVELS,
         party,
@@ -134,8 +125,6 @@ describe(claimPetrifiedTree, () => {
           { itemId: COMPANIONSHIP_EXP_ITEM_ID, maxCount: COMPANIONSHIP_EXP, minCount: COMPANIONSHIP_EXP },
         ],
         () => 0,
-        0,
-        noQuest,
         epoch,
         {},
         materialDataMap,
@@ -158,7 +147,6 @@ describe(claimPetrifiedTree, () => {
 
     expect(
       claimPetrifiedTree(
-        adventureRankTables,
         characters,
         FRIENDSHIP_LEVELS,
         party,
@@ -170,8 +158,6 @@ describe(claimPetrifiedTree, () => {
           { itemId: REWARD_ITEM_ID, maxCount: REWARD_COUNT, minCount: REWARD_COUNT },
         ],
         () => 0,
-        0,
-        noQuest,
         epoch,
         { [REWARD_NAME_TEXT_ID]: REWARD_NAME },
         materialDataMap,
@@ -211,7 +197,6 @@ describe(claimPetrifiedTree, () => {
 
     expect(
       claimPetrifiedTree(
-        adventureRankTables,
         characters,
         FRIENDSHIP_LEVELS,
         party,
@@ -220,8 +205,6 @@ describe(claimPetrifiedTree, () => {
         { claimCount: 2, condensedResinCount: 0, resin: 2 * DOMAIN_RESIN },
         [{ itemId: REWARD_ITEM_ID, maxCount: 3, minCount: 1 }],
         () => rolls.shift() ?? 0,
-        0,
-        noQuest,
         epoch,
         { [REWARD_NAME_TEXT_ID]: REWARD_NAME },
         materialDataMap,
@@ -249,7 +232,6 @@ describe(claimPetrifiedTree, () => {
 
     expect(
       claimPetrifiedTree(
-        adventureRankTables,
         characters,
         FRIENDSHIP_LEVELS,
         party,
@@ -258,8 +240,6 @@ describe(claimPetrifiedTree, () => {
         { claimCount: 1, condensedResinCount: 0, resin: DOMAIN_RESIN },
         [{ itemId: MORA_ITEM_ID, maxCount: MORA_COUNT, minCount: MORA_COUNT }],
         () => 0,
-        0,
-        noQuest,
         epoch,
         {},
         new Map(),

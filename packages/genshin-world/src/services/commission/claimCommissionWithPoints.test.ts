@@ -6,11 +6,9 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { RewardItem } from "#src/models/reward/RewardItem";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
-import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { claimCommissionWithPoints } from "#src/services/commission/claimCommissionWithPoints";
 import { createCommission } from "#src/services/commission/createCommission.test";
@@ -21,8 +19,6 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { createParty } from "#src/services/party/createParty";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
-
-const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(claimCommissionWithPoints, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
@@ -82,11 +78,8 @@ describe(claimCommissionWithPoints, () => {
   });
   const createPoints = (halfPoints: number) => ({ earnedOn: NOW, halfPoints });
   const base = {
-    adventureExp: 0,
-    adventureRankTables,
     characters: [{ ...CHARACTER, id: TRAVELER_CHARACTER_ID }, CHARACTER],
     commissionId: 1,
-    completedMainQuestIds: new Set<string>(),
     friendshipLevels: FRIENDSHIP_LEVELS,
     inventory: EMPTY_INVENTORY,
     itemRooms,

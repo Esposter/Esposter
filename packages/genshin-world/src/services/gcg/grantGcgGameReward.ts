@@ -26,7 +26,7 @@ export const grantGcgGameReward = (
     materialDataMap,
     itemRooms,
   );
-  if (!granted) return state;
+  if (granted.overflow.length > 0) return state;
   const playerExp = rewards
     .filter(({ id }) => id === GCG_PLAYER_EXP_ITEM_ID)
     .reduce((total, { count }) => total + count, 0);
