@@ -1,11 +1,11 @@
 import { computeLastMonthlyReset } from "#src/services/time/computeLastMonthlyReset";
 import { GAME_DAY_START_HOUR, GAME_TIME_ZONE } from "#src/services/time/constants";
+import { EPOCH } from "#src/services/time/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeLastMonthlyReset, () => {
   // The epoch is eight in the morning on the first of January in the server's zone, four hours past that day's 04:00
   // Reset
-  const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const MONTHLY_RESET = EPOCH.subtract({ hours: GAME_DAY_START_HOUR });
 
   test("the monthly reset falls on the first at 04:00", () => {

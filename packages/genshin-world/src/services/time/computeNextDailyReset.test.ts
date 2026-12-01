@@ -1,12 +1,8 @@
 import { computeNextDailyReset } from "#src/services/time/computeNextDailyReset";
-import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
+import { DAILY_RESET, EPOCH } from "#src/services/time/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeNextDailyReset, () => {
-  // The epoch is eight in the morning in the server's zone, four hours past that day's 04:00 reset
-  const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  const DAILY_RESET = EPOCH.subtract({ hours: GAME_DAY_START_HOUR });
-
   test("the next daily reset is the 04:00 a day after the last one", () => {
     expect.hasAssertions();
 
