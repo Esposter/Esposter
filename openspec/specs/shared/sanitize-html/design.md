@@ -38,6 +38,8 @@ The render depth is capped: an element nested more than `MAX_NESTING_DEPTH` leve
 
 The upstream parses with htmlparser2, which does not parse the way a browser does, and the gap between the two is where most of the bypasses in the upstream's history came from: the parser read a `<` or a quote differently from the browser that would render the output. parse5 implements the WHATWG tokenizer and tree construction and runs the html5lib conformance suite, so the tree the filter reads is the tree a standard browser builds. It is already installed beneath other packages, and it is a direct dependency of `@esposter/shared` in the catalog, kept as the engine of the filter rather than absorbed, because a tokenizer that follows the standard is a large algorithm with its own feed of spec changes.
 
+**Shown text.** `readHtmlText` returns the text the markup shows, read from the same parse the filter reads (`parseHtmlFragment`) and dropping the non-text tags. A caller that refuses a blank value reads it with `checkIsBlankText`, so markup that shows nothing, an empty paragraph, a lone space, a rule or a checkbox, is blank. A comment's description refuses a blank value, and its allowance adds no image or embed, so a description holding only one is blank too.
+
 ## Upstream issues
 
 The upstream repository holds several hundred issues and pull requests, read in full with their comments through the issues API, all of them, open and closed. Each issue gets one verdict from the [dependency admission triage](../../architecture/dependency-admission/design.md#triage). A pull request is read as the issue it closes, so a fix counts against its issue and not again.

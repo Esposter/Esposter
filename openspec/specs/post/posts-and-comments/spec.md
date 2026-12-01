@@ -20,6 +20,12 @@ A post SHALL require a title, and a comment SHALL require a description and SHAL
 - **WHEN** the user submits the comment without a description
 - **THEN** the comment is refused and nothing is saved
 
+#### Scenario: A comment whose description shows no text is refused
+
+- **GIVEN** a signed-in user writing a comment on a post
+- **WHEN** the comment is sent with a description that shows no text, such as a single space or an empty paragraph
+- **THEN** the comment is refused and nothing is saved
+
 #### Scenario: A comment has no title field
 
 - **GIVEN** a signed-in user writing a comment on a post
