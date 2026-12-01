@@ -4,19 +4,19 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4302292 | 4201.5 |
-| genshin-world              | **/*.d.ts                     | 2841645 | 2775.0 |
+| genshin-world              | **/*.js                       | 4302495 | 4201.7 |
+| genshin-world              | **/*.d.ts                     | 2841847 | 2775.2 |
 | @esposter/db               | **/*.js                       |  833726 |  814.2 |
 | genshin-text               | **/*.js                       |  642550 |  627.5 |
 | genshin-engine             | **/*.js                       |  358871 |  350.5 |
 | genshin-interface          | **/*.d.ts                     |  343811 |  335.8 |
-| genshin-world              | index.d.ts                    |  291058 |  284.2 |
-| genshin-world              | style.css                     |  275772 |  269.3 |
-| genshin-interface          | **/*.js                       |  270244 |  263.9 |
+| genshin-world              | index.d.ts                    |  291212 |  284.4 |
+| genshin-world              | style.css                     |  275770 |  269.3 |
+| genshin-interface          | **/*.js                       |  270246 |  263.9 |
 | @esposter/db-schema        | **/*.js                       |  251887 |  246.0 |
 | vue-phaserjs               | **/*.d.ts                     |  242350 |  236.7 |
-| genshin-world              | index.js                      |  239057 |  233.5 |
-| genshin-interface          | style.css                     |  195800 |  191.2 |
+| genshin-world              | index.js                      |  239211 |  233.6 |
+| genshin-interface          | style.css                     |  195798 |  191.2 |
 | genshin-engine             | **/*.d.ts                     |  134363 |  131.2 |
 | @esposter/shared           | **/*.js                       |  133198 |  130.1 |
 | math-expression-compiler   | **/*.js                       |  111976 |  109.4 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13421042 bytes, 13106.5 KiB, 12.80 MiB
+**Total:** 183 files, 13421753 bytes, 13107.2 KiB, 12.80 MiB
