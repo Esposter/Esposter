@@ -1,4 +1,5 @@
 import { DomainKind } from "#src/models/domains/DomainKind";
+import { ALL_DAYS_OF_WEEK } from "#src/services/domains/constants";
 import { toWeeklyBossSchedule } from "#src/services/domains/toWeeklyBossSchedule";
 import { describe, expect, test } from "vitest";
 
@@ -16,7 +17,7 @@ describe(toWeeklyBossSchedule, () => {
           enemyLevel: 2,
           recommendedRank: 3,
           resinCost: 0,
-          scheduledDaysOfWeek: [1, 2, 3, 4, 5, 6, 7],
+          scheduledDaysOfWeek: ALL_DAYS_OF_WEEK,
           treeArtifacts: [],
           treeRewards: [],
         },

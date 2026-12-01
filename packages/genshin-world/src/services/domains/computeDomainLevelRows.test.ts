@@ -6,6 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(computeDomainLevelRows, () => {
   const CHALLENGE_LEVEL = { defeatTarget: 1, timeLimitSeconds: 360, waves: [[{ count: 1, name: "" }]] };
+  const baseLevel = { disorder: "", resinCost: 20, treeArtifacts: [], treeRewards: [] };
 
   // The epoch fell on a Thursday in the server's zone, so the reset four days after it opens a Monday
   const DAILY_RESET = Temporal.Instant.fromEpochMilliseconds(0).subtract({ hours: GAME_DAY_START_HOUR });
@@ -21,36 +22,9 @@ describe(computeDomainLevelRows, () => {
           artifactSetIds: [],
           kind: DomainKind.Forgery,
           levels: [
-            {
-              disorder: "",
-              dungeonId: 1,
-              enemyLevel: 60,
-              recommendedRank: 20,
-              resinCost: 20,
-              scheduledDaysOfWeek: [1, 4],
-              treeArtifacts: [],
-              treeRewards: [],
-            },
-            {
-              disorder: "",
-              dungeonId: 2,
-              enemyLevel: 70,
-              recommendedRank: 35,
-              resinCost: 20,
-              scheduledDaysOfWeek: [1, 4],
-              treeArtifacts: [],
-              treeRewards: [],
-            },
-            {
-              disorder: "",
-              dungeonId: 3,
-              enemyLevel: 60,
-              recommendedRank: 20,
-              resinCost: 20,
-              scheduledDaysOfWeek: [2, 5],
-              treeArtifacts: [],
-              treeRewards: [],
-            },
+            { ...baseLevel, dungeonId: 1, enemyLevel: 60, recommendedRank: 20, scheduledDaysOfWeek: [1, 4] },
+            { ...baseLevel, dungeonId: 2, enemyLevel: 70, recommendedRank: 35, scheduledDaysOfWeek: [1, 4] },
+            { ...baseLevel, dungeonId: 3, enemyLevel: 60, recommendedRank: 20, scheduledDaysOfWeek: [2, 5] },
           ],
         },
         { 20: CHALLENGE_LEVEL, 35: CHALLENGE_LEVEL },
@@ -72,18 +46,7 @@ describe(computeDomainLevelRows, () => {
         {
           artifactSetIds: [],
           kind: DomainKind.Blessing,
-          levels: [
-            {
-              disorder: "",
-              dungeonId: 4,
-              enemyLevel: 60,
-              recommendedRank: 45,
-              resinCost: 20,
-              scheduledDaysOfWeek: [],
-              treeArtifacts: [],
-              treeRewards: [],
-            },
-          ],
+          levels: [{ ...baseLevel, dungeonId: 4, enemyLevel: 60, recommendedRank: 45, scheduledDaysOfWeek: [] }],
         },
         {},
         ADVENTURE_RANK,

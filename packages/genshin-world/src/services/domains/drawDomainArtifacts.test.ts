@@ -15,7 +15,7 @@ describe(drawDomainArtifacts, () => {
   const SLOTS = Object.values(ArtifactSlot);
   const SET: ReliquarySetData = {
     id: SET_ID,
-    nameTextId: "TEST_SET",
+    nameTextId: "nameTextId",
     needCounts: [2, 4],
     pieces: [
       { rarity: 3, startingMinorCounts: [0, 1, 2] },
@@ -25,7 +25,7 @@ describe(drawDomainArtifacts, () => {
       SLOTS.flatMap((slot, slotIndex) =>
         startingMinorCounts.map((startingMinorCount) => ({
           itemId: SET_ID * 1000 + rarity * 100 + slotIndex * 10 + startingMinorCount,
-          nameTextId: "TEST_PIECE",
+          nameTextId: "nameTextId",
           rank: 1,
           rarity,
           slot,

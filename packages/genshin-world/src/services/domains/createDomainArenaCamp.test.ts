@@ -1,6 +1,7 @@
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { createDomainArenaCamp } from "#src/services/domains/createDomainArenaCamp";
 import { OUTCROP_CAMP_ENEMY_KIND_IDS } from "#src/services/leyLine/constants";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(createDomainArenaCamp, () => {
@@ -11,13 +12,13 @@ describe(createDomainArenaCamp, () => {
       { count: 2, name: "" },
       { count: 1, name: "" },
     ];
-    const camp = createDomainArenaCamp("starfell-valley", "domain-13-1-0", { x: 0, z: 0 }, wave, 60, () => 0);
+    const camp = createDomainArenaCamp("-1", "-1", { x: 0, z: 0 }, wave, 60, () => 0);
 
     expect(
       camp.members.map(({ enemyKindId, id, level: memberLevel }) => ({ enemyKindId, id, level: memberLevel })),
     ).toStrictEqual(
       Array.from({ length: 3 }, (_value, index) => ({
-        enemyKindId: OUTCROP_CAMP_ENEMY_KIND_IDS[0],
+        enemyKindId: takeOne(OUTCROP_CAMP_ENEMY_KIND_IDS, 0),
         id: String(index),
         level: 60,
       })),
@@ -28,8 +29,8 @@ describe(createDomainArenaCamp, () => {
     expect.hasAssertions();
 
     const camp = createDomainArenaCamp(
-      "starfell-valley",
-      "domain-1006-1-0",
+      "-1",
+      "-1",
       { x: 0, z: 0 },
       [{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin }],
       60,
