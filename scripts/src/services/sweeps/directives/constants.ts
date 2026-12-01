@@ -28,8 +28,9 @@ export const ARCHIVE_FILENAME = "tree.tar";
 export const CENSUS_LINT_NAME = "directive census lint";
 export const CENSUS_EXPORT_NAME = "directive census export";
 export const CENSUS_COPY_NAME = "directive census copy";
+// One pattern both the git grep (POSIX extended) and the neutralising regex read, so the two cannot disagree
 export const DIRECTIVE_KEYWORD_PATTERN = "(oxlint|eslint)-(disable|enable)";
-export const DIRECTIVE_KEYWORD_REGEX = /(?:oxlint|eslint)-(?:disable|enable)/gu;
+export const DIRECTIVE_KEYWORD_REGEX = new RegExp(DIRECTIVE_KEYWORD_PATTERN, "gu");
 // A disable or enable directive opening a comment, after the gutter of a block comment is stripped
 export const DIRECTIVE_REGEX =
   /^(?<tool>oxlint|eslint)-(?<action>disable|enable)(?<suffix>-next-line|-line)?(?=\s|$)(?<rest>[\s\S]*)$/u;
