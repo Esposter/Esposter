@@ -1,14 +1,14 @@
-import type { TrounceBlossomSaveBase } from "#src/models/bosses/TrounceBlossomSaveBase";
+import type { BaseTrounceBlossomSave } from "#src/models/bosses/BaseTrounceBlossomSave";
 
-import { trounceBlossomSaveBaseSchema } from "#src/models/bosses/TrounceBlossomSaveBase";
+import { baseTrounceBlossomSaveSchema } from "#src/models/bosses/BaseTrounceBlossomSave";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { z } from "zod";
 
-export interface WeeklyTrounceBlossomSave extends TrounceBlossomSaveBase {
+export interface WeeklyTrounceBlossomSave extends BaseTrounceBlossomSave {
   kind: typeof BlossomKind.WeeklyBoss;
 }
 
 export const weeklyTrounceBlossomSaveSchema = z.object({
-  ...trounceBlossomSaveBaseSchema.shape,
+  ...baseTrounceBlossomSaveSchema.shape,
   kind: z.literal(BlossomKind.WeeklyBoss),
 }) satisfies z.ZodType<WeeklyTrounceBlossomSave>;

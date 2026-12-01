@@ -7,6 +7,7 @@ import { growAttributeSchema } from "#src/models/character/GrowAttribute";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { weaponAscensionPhaseSchema } from "#src/models/weapon/WeaponAscensionPhase";
 import { WeaponType } from "#src/models/weapon/WeaponType";
+import { MAX_RARITY } from "#src/services/shared/constants";
 import { z } from "zod";
 
 // A weapon of the game's as its tables hold it, by the game's own id: its name by text id, its kind, its rarity in
@@ -49,7 +50,7 @@ export const weaponDataSchema = z
     passiveRankAttributeLines: z.array(z.array(attributeLineSchema)),
     passiveRankDescriptionTextIds: z.array(z.string()),
     passiveRankParams: z.array(z.array(z.number())),
-    rarity: z.int().min(1).max(5),
+    rarity: z.int().min(1).max(MAX_RARITY),
     refinementCosts: z.array(z.int().positive()),
     refinementMaterialId: z.int().nonnegative(),
     weaponType: z.enum(WeaponType),

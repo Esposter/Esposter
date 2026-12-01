@@ -23,7 +23,6 @@ export interface Artifact {
   setId: number;
   slot: ArtifactSlot;
 }
-
 // An artifact as a save holds it, the same shape a character's worn artifacts are saved in
 export const artifactSchema = z.object({
   experience: z.int().nonnegative(),

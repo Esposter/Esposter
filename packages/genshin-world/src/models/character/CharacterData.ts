@@ -8,6 +8,7 @@ import { characterAscensionPhaseSchema } from "#src/models/character/CharacterAs
 import { growAttributeSchema } from "#src/models/character/GrowAttribute";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
+import { MAX_RARITY } from "#src/services/shared/constants";
 import { z } from "zod";
 
 // A character of the game's roster as its tables hold it, by the game's own id: its name by text id; its element, which
@@ -37,7 +38,7 @@ export const characterDataSchema = z.object({
   id: z.int().positive(),
   initialWeaponId: z.int().positive(),
   nameTextId: z.string().min(1),
-  rarity: z.int().min(1).max(5),
+  rarity: z.int().min(1).max(MAX_RARITY),
   regionId: z.string().min(1).optional(),
   weaponType: z.enum(WeaponType),
 }) satisfies z.ZodType<CharacterData>;
