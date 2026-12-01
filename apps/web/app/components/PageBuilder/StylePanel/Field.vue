@@ -80,7 +80,7 @@ watch(draft, (value) => {
     @update:model-value="(amount) => setAmount(amount)"
   >
     <template #trailing>
-      <!-- oxlint-disable vue/no-restricted-syntax -- a number input's amount is never whitespace -->
+      <!-- oxlint-disable vue/no-restricted-syntax -- runtime: a number input's amount is never whitespace -->
       <UiSelect
         :is-disabled="lengthParts.amount === ''"
         :items="unitItems"

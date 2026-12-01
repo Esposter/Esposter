@@ -73,7 +73,7 @@ defineExpose({ element });
     flex-col
     gap-1
   >
-    <!-- oxlint-disable a11y/label-has-for -- the control is the primitive's, which takes the id this
+    <!-- oxlint-disable a11y/label-has-for -- limit: the control is the primitive's, which takes the id this
       label names -->
     <label :for="String(id)" :class="{ 'sr-only': isLabelHidden || isSearch }" text-sm text-muted>{{ label }} <UiRequiredMark
         v-if="isRequired"
@@ -93,8 +93,8 @@ defineExpose({ element });
           translate-y="-1/2"
         />
         <Input.Control #default="{ attrs }" renderless>
-          <!-- oxlint-disable vue/no-restricted-syntax -- the library's own control renders the browser's autofocus
-            for its dialog, which call sites ask for with is-autofocus -->
+          <!-- oxlint-disable vue/no-restricted-syntax -- runtime: the library's own control renders the browser's
+               autofocus for its dialog, which call sites ask for with is-autofocus -->
           <!-- An email, a telephone number or a URL offers the browser's autofill for it -->
           <component
             :is="rows ? 'textarea' : 'input'"

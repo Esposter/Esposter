@@ -62,7 +62,7 @@ const deleteLastParameter = () => {
         @blur="blur(COMMAND_INPUT_INDEX)"
       />
       <template v-for="({ isRequired, name }, index) of activeParameters" :key="name">
-        <!-- oxlint-disable vue/no-restricted-syntax -- removes a parameter from the unsent command draft -->
+        <!-- oxlint-disable vue/no-restricted-syntax -- exception: removes a parameter from the unsent command draft -->
         <MessageModelMessageInputSlashCommandParametersChip
           :is-required
           :name
@@ -78,7 +78,7 @@ const deleteLastParameter = () => {
         />
         <!-- oxlint-enable vue/no-restricted-syntax -->
       </template>
-      <!-- oxlint-disable vue/no-restricted-syntax -- removes a parameter from the unsent command draft -->
+      <!-- oxlint-disable vue/no-restricted-syntax -- exception: removes a parameter from the unsent command draft -->
       <MessageModelMessageInputSlashCommandParametersTrailingInput
         :is-focused="focusedIndex === activeParameters.length || undefined"
         @create-parameter="(name) => createParameter(name)"

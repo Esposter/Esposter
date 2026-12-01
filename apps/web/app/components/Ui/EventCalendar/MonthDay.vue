@@ -39,7 +39,8 @@ const create = () => {
 </script>
 
 <template>
-  <!-- oxlint-disable-next-line a11y/interactive-supports-focus -- the grid's roving focus sets the cell's tabindex -->
+  <!-- oxlint-disable-next-line a11y/interactive-supports-focus -- runtime: the grid's roving focus sets the cell's
+       tabindex -->
   <div
     class="day"
     :aria-selected="isSelected"

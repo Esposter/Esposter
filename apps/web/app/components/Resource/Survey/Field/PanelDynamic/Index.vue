@@ -85,8 +85,8 @@ const addPanel = () => {
       controls would each repeat it -->
     <template #default="{ describedBy, labelledBy }">
       <div role="group" :aria-describedby="describedBy" :aria-labelledby="labelledBy" flex flex-col gap-4>
-        <!-- oxlint-disable vue/no-restricted-syntax -- removes a panel from the unsaved answer draft, which nothing
-          persists until the survey is submitted -->
+        <!-- oxlint-disable vue/no-restricted-syntax -- exception: removes a panel from the unsaved answer draft, which
+             nothing persists until the survey is submitted -->
         <ResourceSurveyFieldPanelDynamicRow
           v-for="(row, panelIndex) of rows"
           :key="row.key"

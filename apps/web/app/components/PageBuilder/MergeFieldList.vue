@@ -28,7 +28,7 @@ defineExpose({ onKeyDown });
     :selected-index
     :title="getSuggestionListTitle('MERGE FIELDS', SuggestionTrigger.MergeField, query)"
   >
-    <!-- oxlint-disable a11y/interactive-supports-focus -- focus stays in the editor, which walks the
+    <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: focus stays in the editor, which walks the
       options -->
     <div
       v-for="(column, index) of items"

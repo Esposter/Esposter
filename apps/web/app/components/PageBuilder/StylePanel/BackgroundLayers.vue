@@ -56,8 +56,8 @@ const addLayer = () => {
       @update:model-value="(value) => setLayer(layer.id, value)"
     >
       <template #trailing>
-        <!-- oxlint-disable vue/no-restricted-syntax -- removes a layer from the unsaved page draft, which the page
-          builder's undo history restores -->
+        <!-- oxlint-disable vue/no-restricted-syntax -- exception: removes a layer from the unsaved page draft, which
+             the page builder's undo history restores -->
         <UiButton @click="removeLayer(layer.id)">Remove</UiButton>
         <!-- oxlint-enable vue/no-restricted-syntax -->
       </template>

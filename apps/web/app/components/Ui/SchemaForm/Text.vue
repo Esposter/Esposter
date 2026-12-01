@@ -14,7 +14,7 @@ const isNumber = computed(() => control.value.schema.type === "number" || contro
 <template>
   <!-- A schema's length limit is counted under the field, so the reader sees what the schema allows before a save
     is refused -->
-  <!-- oxlint-disable vue/no-restricted-syntax -- a number input's value is never whitespace -->
+  <!-- oxlint-disable vue/no-restricted-syntax -- runtime: a number input's value is never whitespace -->
   <UiTextField
     :counter="control.schema.maxLength"
     :error="issue"

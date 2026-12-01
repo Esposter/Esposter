@@ -93,7 +93,7 @@ onUnmounted(() => {
   scene.events.off(Scenes.Events.SHUTDOWN, shutdownListener);
   game.scene.remove(sceneKey);
 });
-// oxlint-disable-next-line no-restricted-globals -- a game object under a Scene belongs to it
+// oxlint-disable-next-line no-restricted-globals -- exception: a game object under a Scene belongs to it
 provide(InjectionKeyMap.SceneKey, sceneKey);
 </script>
 

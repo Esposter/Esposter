@@ -23,7 +23,7 @@ defineExpose({ onKeyDown });
     :selected-index
     :title="getSuggestionListTitle('BLOCKS', SuggestionTrigger.Slash, query)"
   >
-    <!-- oxlint-disable a11y/interactive-supports-focus -- focus stays in the editor, which walks the
+    <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: focus stays in the editor, which walks the
       options -->
     <div
       v-for="({ icon, title }, index) of items"

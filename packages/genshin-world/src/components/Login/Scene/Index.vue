@@ -219,8 +219,8 @@ const doorLightNode = color(LOGIN_DOOR_GLOW_COLOR).mul(
 );
 // The witness render's parts, drawn in place of the fitted ones of each family it names when the parity page provides
 // Them, alone when it asks
-/* oxlint-disable-next-line no-restricted-globals -- the parity page reaches a published scene's own parts with no prop
-   for a host to see */
+/* oxlint-disable-next-line no-restricted-globals -- exception: the parity page reaches a published scene's own parts
+   with no prop for a host to see */
 const witness = inject(SceneWitnessKey, null);
 // The login's own exports where the host serves them, lit as our stone is, by the game's deferred pass from the scene's
 // Stone light, and riding the glide as a witness render's parts do, which are drawn instead where the page provides

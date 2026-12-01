@@ -23,7 +23,7 @@ const emit = defineEmits<{
 <template>
   <UiFrame title="LoRAs">
     <div flex flex-col gap-3>
-      <!-- oxlint-disable-next-line vue/no-restricted-syntax -- a picked LoRA is read in the browser -->
+      <!-- oxlint-disable-next-line vue/no-restricted-syntax -- runtime: a picked LoRA is read in the browser -->
       <UiFileField
         :model-value="[]"
         accept=".safetensors"

@@ -15,7 +15,8 @@ const { column, isInline } = defineProps<Props>();
 const date = computed({
   get: () => (modelValue.value ? parseDate(modelValue.value, column.format) : undefined),
   set: (newDate) => {
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- writes the cell's value in the column's own format
+    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: writes the cell's value in the column's
+       own format */
     modelValue.value = newDate ? formatDate(newDate, column.format) : null;
   },
 });

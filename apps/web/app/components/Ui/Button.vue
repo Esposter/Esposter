@@ -29,7 +29,8 @@ defineExpose({ element });
 
 <template>
   <Button.Root #default="{ attrs }" :disabled="disabled || isPending" renderless>
-    <!-- oxlint-disable vue/no-restricted-syntax -- the library's control renders autofocus, as call sites request -->
+    <!-- oxlint-disable vue/no-restricted-syntax -- runtime: the library's control renders autofocus, as call sites
+         request -->
     <button
       ref="element"
       :="{ ...attrs, ...$attrs }"

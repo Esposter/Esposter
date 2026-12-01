@@ -27,7 +27,7 @@ const NuxtInvisibleLink = resolveComponent("NuxtInvisibleLink");
 </script>
 
 <template>
-  <!-- oxlint-disable a11y/interactive-supports-focus -- the list's roving focus sets the option's
+  <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: the list's roving focus sets the option's
     tabindex -->
   <div
     v-if="isSelected !== undefined"

@@ -67,7 +67,7 @@ const nowSlotOffset = computed(() => getSlotOffset(now.toPlainTime()));
     ui-guide
     relative
   >
-    <!-- oxlint-disable a11y/interactive-supports-focus -- the grid's roving focus sets the cell's
+    <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: the grid's roving focus sets the cell's
       tabindex -->
     <div
       v-for="({ slotName, slotStart }, index) of slots"
