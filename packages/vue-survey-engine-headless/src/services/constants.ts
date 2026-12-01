@@ -1,5 +1,8 @@
 // The most characters a question's name may hold, so a name stays short enough to read inside an expression
 export const MAX_SURVEY_QUESTION_NAME_LENGTH = 256;
+// The name no question, column or calculated value may take, since an answer is keyed by its name
+// Under `__proto__` an assignment sets the record's prototype instead of writing a key, so the name schema refuses it
+export const RESERVED_SURVEY_NAME = "__proto__";
 // The most questions a survey may hold, counted across every page and panel
 export const MAX_SURVEY_QUESTION_COUNT = 1000;
 // The most nodes a survey may hold, its pages and panels with its questions, so a document cannot grow past what a save
