@@ -33,8 +33,10 @@ describe(selectDrawnEnemies, () => {
 
   test.for(BENCH_ENEMY_COUNTS)("%i enemies", async (count, { bench }) => {
     const enemies = createEnemyPopulation(count);
+    const drawn: Enemy[] = [];
+    const distances: number[] = [];
     await bench("draw", () => {
-      selectDrawnEnemies(enemies, CHARACTER_POINT, ENEMY_CAPACITY);
+      selectDrawnEnemies(enemies, CHARACTER_POINT, ENEMY_CAPACITY, drawn, distances);
     }).run(BENCHMARK_RUN_OPTIONS);
   });
 });

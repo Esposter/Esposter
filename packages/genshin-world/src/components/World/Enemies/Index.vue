@@ -30,6 +30,7 @@ import {
 import { EnemyStateColorMap } from "#src/services/enemy/EnemyStateColorMap";
 import { selectDrawnEnemies } from "#src/services/enemy/selectDrawnEnemies";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
+import { takeOne } from "@esposter/shared";
 import { useLoop } from "@tresjs/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
@@ -176,6 +177,9 @@ const color = new Color();
 const sightColor = new Color();
 const matrix = new Matrix4();
 const point = new Vector3();
+// The draw's enemies and their distances, overwritten each frame rather than allocated
+const drawnEnemies: Enemy[] = [];
+const drawnDistances: number[] = [];
 // The tint is written for every instance up front, so the material is built reading it
 for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
   enemyMesh.setColorAt(index, color);
@@ -184,25 +188,24 @@ for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
 
 onBeforeRender(({ delta }) => {
   if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
-  let count = 0;
   let flashCount = 0;
-  const drawnEnemies = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY);
-  for (const { elementalState, heading, hitSeconds, position, state, traits } of drawnEnemies) {
+  const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
+  for (let index = 0; index < drawnCount; index += 1) {
+    const { elementalState, heading, hitSeconds, position, state, traits } = takeOne(drawnEnemies, index);
     point.set(position.x, getGroundHeight(position.x, position.z) + ENEMY_CAPSULE_HEIGHT / 2, position.z);
-    enemyMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, heading));
+    enemyMesh.setMatrixAt(index, composeHeadingMatrix(matrix, point, heading));
     enemyMesh.setColorAt(
-      count,
+      index,
       color.setHex(hitSeconds < ENEMY_HIT_TINT_SECONDS ? HIT_TINT_COLOR : EnemyStateColorMap[state]),
     );
-    sightProxy.setColorAt(count, sightColor.set(computeEnemySightColor(elementalState, traits.element)));
+    sightProxy.setColorAt(index, sightColor.set(computeEnemySightColor(elementalState, traits.element)));
     if (hitSeconds < ENEMY_HIT_FLASH_SECONDS) {
       hitFlashMesh.setMatrixAt(flashCount, matrix.makeTranslation(point.x, point.y, point.z));
       flashCount += 1;
     }
-    count += 1;
   }
-  enemyMesh.count = count;
-  sightProxy.count = count;
+  enemyMesh.count = drawnCount;
+  sightProxy.count = drawnCount;
   hitFlashMesh.count = flashCount;
   enemyMesh.instanceMatrix.needsUpdate = true;
   if (enemyMesh.instanceColor) enemyMesh.instanceColor.needsUpdate = true;
