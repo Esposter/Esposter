@@ -3,6 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { Element } from "#src/models/shared/Element";
 import { STONE_FORCE_ID, STONEHIDE_ID } from "#src/services/gcg/cards/constants";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const STONE_FORCE_BONUS = 1;
@@ -18,8 +19,7 @@ export const stoneForce: GcgCardModule = {
   modifyDamageDealt: (context, damage) => {
     const converted = damage.damageType === GcgDamageKind.Physical ? { ...damage, damageType: Element.Geo } : damage;
     const side = takeOne(context.duel.sides, context.sideIndex);
-    if (side.usedCardIds.includes(STONE_FORCE_ID)) return converted;
-    side.usedCardIds.push(STONE_FORCE_ID);
+    if (!recordGcgRoundUse(side, STONE_FORCE_ID)) return converted;
     return { ...converted, value: converted.value + STONE_FORCE_BONUS };
   },
 };

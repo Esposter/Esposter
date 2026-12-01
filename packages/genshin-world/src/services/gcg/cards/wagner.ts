@@ -1,8 +1,8 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { WAGNER_ID } from "#src/services/gcg/cards/constants";
+import { countDeckWeaponKinds } from "#src/services/gcg/cards/countDeckWeaponKinds";
 import { countGcgDiceCost } from "#src/services/gcg/countGcgDiceCost";
 import { checkIsGcgPlayCost } from "#src/services/gcg/effects/checkIsGcgPlayCost";
 import { drawRandomGcgCard } from "#src/services/gcg/effects/drawRandomGcgCard";
@@ -10,15 +10,6 @@ import { takeOne } from "@esposter/shared";
 
 const WAGNER_INITIAL_BILLETS = 2;
 const WAGNER_WEAPON_KINDS_FOR_DRAW = 3;
-
-// The number of different weapon kinds the side's deck originally includes, read from its cards' weapon kinds
-const countDeckWeaponKinds = (side: GcgSideState): number =>
-  new Set(
-    side.deckCardIds.flatMap((cardId) => {
-      const card = side.cards.find(({ id }) => id === cardId);
-      return card?.kind === GcgCardKind.Weapon && card.weapon !== undefined ? [card.weapon] : [];
-    }),
-  ).size;
 
 // Wagner, a support companion: comes with 2 Forging Billets and gains 1 at each End Phase. When played, if the deck
 // Originally includes at least 3 different weapon kinds, a random Weapon card is drawn from the deck. Playing a Weapon

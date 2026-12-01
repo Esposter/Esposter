@@ -3,6 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { VOURUKASHAS_GLOW_TRIGGER_ID } from "#src/services/gcg/cards/constants";
 import { drawGcgCards } from "#src/services/gcg/drawGcgCards";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const VOURUKASHAS_GLOW_HEAL = 1;
@@ -13,8 +14,7 @@ export const vourukashasGlow: GcgCardModule = {
   onDamageTaken: ({ characterIndex, duel, sideIndex }, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
     // Its once-per-Round effect, keyed by the id of the skill that gives it
-    if (side.usedCardIds.includes(VOURUKASHAS_GLOW_TRIGGER_ID)) return;
-    side.usedCardIds.push(VOURUKASHAS_GLOW_TRIGGER_ID);
+    if (!recordGcgRoundUse(side, VOURUKASHAS_GLOW_TRIGGER_ID)) return;
     if (characterIndex === side.activeIndex) drawGcgCards(side, 1, duel.rule.handCardLimit);
     zoneCard.counter = 1;
   },

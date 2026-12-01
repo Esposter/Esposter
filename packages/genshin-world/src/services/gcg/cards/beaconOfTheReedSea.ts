@@ -3,6 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { BEACON_DAMAGE_TRIGGER_ID, BEACON_SKILL_TRIGGER_ID } from "#src/services/gcg/cards/constants";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const BEACON_DAMAGE = 1;
@@ -21,8 +22,7 @@ export const beaconOfTheReedSea: GcgCardModule = {
   },
   onDamageTaken: ({ duel, sideIndex }, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
-    if (side.usedCardIds.includes(BEACON_DAMAGE_TRIGGER_ID)) return;
-    side.usedCardIds.push(BEACON_DAMAGE_TRIGGER_ID);
+    if (!recordGcgRoundUse(side, BEACON_DAMAGE_TRIGGER_ID)) return;
     zoneCard.counter += 1;
   },
   onSkillUsed: ({ duel, sideIndex }, skill, zoneCard) => {

@@ -13,6 +13,7 @@ import { GcgAura } from "#src/models/gcg/GcgAura";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
+import { GcgNation } from "#src/models/gcg/GcgNation";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
@@ -146,14 +147,16 @@ describe("capriciousVisage", () => {
 
 describe("thunderAndEternity", () => {
   const KOKOMI_ID = 1205;
-  const INAZUMA = "INAZUMA";
-  const LIYUE = "LIYUE";
 
   test("it converts every Elemental Die of its side to an Omni die", () => {
     expect.hasAssertions();
 
     const side = createSideState(
-      [createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } })],
+      [
+        createGcgCharacterState({
+          character: { element: Element.Electro, id: YAE_MIKO_ID, nation: GcgNation.Inazuma },
+        }),
+      ],
       [Element.Electro, GcgDieFace.Omni, Element.Pyro],
     );
     const duel = createDuel([side, createSideState([])]);
@@ -167,8 +170,10 @@ describe("thunderAndEternity", () => {
 
     const inazuma = createDuel([
       createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } }),
-        createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID, nation: INAZUMA } }),
+        createGcgCharacterState({
+          character: { element: Element.Electro, id: YAE_MIKO_ID, nation: GcgNation.Inazuma },
+        }),
+        createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID, nation: GcgNation.Inazuma } }),
       ]),
       createSideState([]),
     ]);
@@ -177,8 +182,10 @@ describe("thunderAndEternity", () => {
 
     const mixed = createDuel([
       createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } }),
-        createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID, nation: LIYUE } }),
+        createGcgCharacterState({
+          character: { element: Element.Electro, id: YAE_MIKO_ID, nation: GcgNation.Inazuma },
+        }),
+        createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID, nation: GcgNation.Liyue } }),
       ]),
       createSideState([]),
     ]);

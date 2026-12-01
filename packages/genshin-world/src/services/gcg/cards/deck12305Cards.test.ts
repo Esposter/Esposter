@@ -9,6 +9,7 @@ import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
+import { GcgNation } from "#src/models/gcg/GcgNation";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
@@ -535,7 +536,7 @@ describe("lithicSpear", () => {
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
-          character: { element: Element.Cryo, id: SHENHE_ID, nation: "LIYUE", weapon: "POLE" },
+          character: { element: Element.Cryo, id: SHENHE_ID, nation: GcgNation.Liyue, weapon: "POLE" },
         }),
       ]),
       createSideState([]),
@@ -557,10 +558,10 @@ describe("lithicSpear", () => {
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
-          character: { element: Element.Cryo, id: SHENHE_ID, nation: "LIYUE", weapon: "POLE" },
+          character: { element: Element.Cryo, id: SHENHE_ID, nation: GcgNation.Liyue, weapon: "POLE" },
         }),
         createGcgCharacterState({
-          character: { element: Element.Cryo, id: 1104, nation: "LIYUE", weapon: "CLAYMORE" },
+          character: { element: Element.Cryo, id: 1104, nation: GcgNation.Liyue, weapon: "CLAYMORE" },
         }),
         createGcgCharacterState({ character: { element: Element.Cryo, id: 1202 } }),
       ]),

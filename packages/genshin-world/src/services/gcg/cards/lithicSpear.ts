@@ -1,10 +1,10 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
+import { GcgNation } from "#src/models/gcg/GcgNation";
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
 import { takeOne } from "@esposter/shared";
 
-const LIYUE = "LIYUE";
 const LITHIC_SPEAR_MAX_SHIELD_POINTS = 3;
 
 // Lithic Spear, a pole: the character deals 1 more DMG, and when it is played, she gains a Shield point for each party
@@ -14,7 +14,7 @@ export const lithicSpear: GcgCardModule = {
   play: ({ duel, sideIndex }, targetIndex) => {
     if (targetIndex === undefined) return;
     const side = takeOne(duel.sides, sideIndex);
-    const liyueCount = side.characters.filter(({ character }) => character.nation === LIYUE).length;
+    const liyueCount = side.characters.filter(({ character }) => character.nation === GcgNation.Liyue).length;
     const character = takeOne(side.characters, targetIndex);
     const granted = Math.min(liyueCount, LITHIC_SPEAR_MAX_SHIELD_POINTS);
     addGcgShield(character, granted);

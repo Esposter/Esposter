@@ -1,20 +1,11 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { Element } from "#src/models/shared/Element";
-import { ARATAKI_ITTO_ID } from "#src/services/gcg/cards/constants";
-import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/superlativeSuperstrength";
-import { takeOne } from "@esposter/shared";
+import { attachSuperlativeToItto } from "#src/services/gcg/cards/attachSuperlativeToItto";
 
 const USHI_DAMAGE = 1;
 const USHI_REDUCTION = 1;
 const USHI_USAGES = 1;
-
-// Attaches Superlative Superstrength to Arataki Itto on the side, when she is on it
-const attachSuperlativeToItto = (duel: GcgDuel, sideIndex: number): void => {
-  const itto = takeOne(duel.sides, sideIndex).characters.find(({ character }) => character.id === ARATAKI_ITTO_ID);
-  if (itto) attachSuperlativeSuperstrength(itto);
-};
 
 // Ushi, a summon that lasts the round: while its usage is unspent, the active character takes 1 less DMG. The first DMG
 // That reduction applies to attaches Superlative Superstrength to Arataki Itto, once while Ushi is present. At the End

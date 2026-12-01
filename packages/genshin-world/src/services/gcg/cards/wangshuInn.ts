@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 
+import { getMissingHp } from "#src/services/gcg/cards/getMissingHp";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
 import { takeOne } from "@esposter/shared";
 
@@ -21,5 +21,3 @@ export const wangshuInn: GcgCardModule = {
     zoneCard.usages -= 1;
   },
 };
-
-const getMissingHp = (character: GcgCharacterState): number => character.character.hp - character.hp;
