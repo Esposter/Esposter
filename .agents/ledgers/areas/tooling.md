@@ -26,7 +26,8 @@
 - `scripts/src/services/outdatedDependencies` — the rest
 - `scripts/src/services/oxlint/comments`
 - `scripts/src/services/oxlint/errorAlert`, `scripts/src/services/oxlint/errorHandling`, `scripts/src/services/oxlint/immutability`, `scripts/src/services/oxlint/literalUnion`, `scripts/src/services/oxlint/naming`, `scripts/src/services/oxlint/passThroughHelper`, `scripts/src/services/oxlint/piniaStore`
-- `scripts/src/services/oxlint/propsInterface`, `scripts/src/services/oxlint/routing`, `scripts/src/services/oxlint/sequentialLoops`, `scripts/src/services/oxlint/setupScope`, `scripts/src/services/oxlint/shared`, `scripts/src/services/oxlint/templateRef`, `scripts/src/services/oxlint/testValues`, `scripts/src/services/oxlint/testing`
+- `scripts/src/services/oxlint/propsInterface`, `scripts/src/services/oxlint/routing`, `scripts/src/services/oxlint/setupScope`, `scripts/src/services/oxlint/shared`, `scripts/src/services/oxlint/templateRef`, `scripts/src/services/oxlint/testValues`, `scripts/src/services/oxlint/testing`
+- `scripts/src/services/oxlint/sequentialLoops`
 - `scripts/src/services/oxlint/trpcProcedure`, `scripts/src/services/oxlint/valueSetMap`
 - `scripts/src/services/citations`
 - `scripts/src/services/shared` — `at.ts`, `blurMasked.ts`, `checkIsSyntaxNode.ts`, `checkIsTimedOut.ts`, `clearOwnedFolder.test.ts`, `clearOwnedFolder.ts`, `compareNaturally.ts`, `compareVersionBase.test.ts`, `compareVersionBase.ts`, `computeDetailStatistics.ts`, `computeSymmetricEigen.ts`, `constants.test.ts`, `constants.ts`, `fetchGitHubTree.test.ts`, `fetchGitHubTree.ts`, `fetchJson.ts`, `fetchOk.ts`, `fetchRegistry.ts`, `fetchResponse.ts`, `findExecutable.ts`, `fixtureConstants.test.ts`, `forEachConcurrently.test.ts`, `forEachConcurrently.ts`, `formatAge.test.ts`, `formatAge.ts`, `formatGeneratedSource.ts`, `formatJsonFile.ts`, `formatText.ts`, `getChildren.ts`, `getGitEnv.ts`, `getGitRecords.ts`, `getNonEmptyLines.ts`, `getPackageJsonPaths.ts`, `getPercentile.test.ts`, `getPercentile.ts`
@@ -62,7 +63,8 @@
 - `scripts/src/models/genshinParity` — the rest
 - `scripts/src/models/genshinProgress`, `scripts/src/models/genshinText`, `scripts/src/models/globeLandMask`, `scripts/src/models/identifiers`
 - `scripts/src/models/machine`, `scripts/src/models/openspec`
-- `scripts/src/models/outdatedDependencies`, `scripts/src/models/oxlint`, `scripts/src/models/package`, `scripts/src/models/precheck`
+- `scripts/src/models/outdatedDependencies`, `scripts/src/models/package`, `scripts/src/models/precheck`
+- `scripts/src/models/oxlint`
 - `scripts/src/models/producerStamp`, `scripts/src/models/proposals`, `scripts/src/models/provenance`, `scripts/src/models/queue`, `scripts/src/models/realtimeKit`
 - `scripts/src/models/recreation`, `scripts/src/models/resume`
 - `scripts/src/models/review`, `scripts/src/models/semver`, `scripts/src/models/serverBundle`
