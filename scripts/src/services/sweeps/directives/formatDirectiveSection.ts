@@ -1,8 +1,8 @@
 import type { CensusReport } from "#src/models/sweeps/directives/CensusReport";
 import type { DirectiveScopeCount } from "#src/models/sweeps/directives/DirectiveScopeCount";
 
+import { formatTable } from "#src/services/shared/formatTable";
 import { NO_RULE_LABEL } from "#src/services/sweeps/directives/constants";
-import { formatTable } from "#src/services/sweeps/directives/formatTable";
 
 // One row of the directive table: the rule's name, then its counts by scope and in all
 const formatCountRow = (rule: string, { block, file, line, total }: DirectiveScopeCount): string[] => [

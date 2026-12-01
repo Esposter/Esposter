@@ -1,10 +1,10 @@
 import type { ResumeRow } from "#src/models/resume/ResumeRow";
 
-import { formatFleetTable } from "#src/services/fleet/formatFleetTable";
+import { formatTable } from "#src/services/shared/formatTable";
 
 // One line per leftover under its check, which is named once. An action is written once for a run of items sharing it
 export const formatResumeRows = (rows: readonly ResumeRow[]): string[] =>
-  formatFleetTable(
+  formatTable(
     ["check", "state", "action"],
     rows.flatMap(({ error, items, name }) => {
       if (error) return [[name, `error: ${error}`, ""]];

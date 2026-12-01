@@ -1,6 +1,5 @@
 import { ClaimStatus } from "#src/models/shared/ClaimStatus";
 import { formatClaimHolder } from "#src/services/fleet/formatClaimHolder";
-import { formatFleetTable } from "#src/services/fleet/formatFleetTable";
 import { formatMachineLoad } from "#src/services/fleet/formatMachineLoad";
 import { formatPushed } from "#src/services/fleet/formatPushed";
 import { getClaimStatus } from "#src/services/fleet/getClaimStatus";
@@ -8,6 +7,7 @@ import { readClaimedRefs } from "#src/services/fleet/readClaimedRefs";
 import { readFleetEntries } from "#src/services/fleet/readFleetEntries";
 import { readMachineHeartbeats } from "#src/services/fleet/readMachineHeartbeats";
 import { formatAge } from "#src/services/shared/formatAge";
+import { formatTable } from "#src/services/shared/formatTable";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 
@@ -41,11 +41,11 @@ await runCommand(
         .entries.filter(({ waiting: blocker }) => blocker)
         .map(({ id, waiting: blocker }) => [id, blocker]);
       console.info("machines");
-      for (const line of formatFleetTable(["id", "last sample", "age", "pushed"], machines)) console.info(line);
+      for (const line of formatTable(["id", "last sample", "age", "pushed"], machines)) console.info(line);
       console.info("\nclaims");
-      for (const line of formatFleetTable(["entry", "holder", "age", "state"], claims)) console.info(line);
+      for (const line of formatTable(["entry", "holder", "age", "state"], claims)) console.info(line);
       console.info("\nwaiting");
-      for (const line of formatFleetTable(["unit", "waiting on"], waiting)) console.info(line);
+      for (const line of formatTable(["unit", "waiting on"], waiting)) console.info(line);
     },
   }),
 );

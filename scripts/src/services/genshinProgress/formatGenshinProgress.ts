@@ -1,7 +1,7 @@
 import type { GenshinProgress } from "#src/models/genshinProgress/GenshinProgress";
 
-import { formatFleetTable } from "#src/services/fleet/formatFleetTable";
 import { GENSHIN_BLOCKER_WIDTH, GENSHIN_PHASE_HEADER } from "#src/services/genshinProgress/constants";
+import { formatTable } from "#src/services/shared/formatTable";
 import { truncate } from "@esposter/shared";
 
 // The report as lines: each phase's heading over its table by kind, a phase with no units saying so, its exit checks
@@ -12,7 +12,7 @@ export const formatGenshinProgress = ({ phases, unphased }: GenshinProgress): st
     `phase ${phase}: ${name}`,
     ...(rows.length === 0
       ? ["no units"]
-      : formatFleetTable(
+      : formatTable(
           GENSHIN_PHASE_HEADER,
           rows.map(({ blocked, done, firstBlocker, kind, notMeasurable, runnable, scripted, units, waiting }) => [
             kind,
