@@ -3,7 +3,7 @@ import type { ESTree, Rule } from "@oxlint/plugins";
 import { checkIsDemandedInitializer } from "#src/services/oxlint/annotations/checkIsDemandedInitializer";
 import { checkIsExportedFunction } from "#src/services/oxlint/annotations/checkIsExportedFunction";
 import { checkIsInferrableInitializer } from "#src/services/oxlint/annotations/checkIsInferrableInitializer";
-import { MESSAGE } from "#src/services/oxlint/annotations/constants";
+import { MESSAGE, SIGN_OPERATORS } from "#src/services/oxlint/annotations/constants";
 import { getKeywordTypeName } from "#src/services/oxlint/annotations/getKeywordTypeName";
 import { defineRule } from "@oxlint/plugins";
 
@@ -12,6 +12,21 @@ const FUNCTION_TYPES: ReadonlySet<string> = new Set([
   "FunctionDeclaration",
   "FunctionExpression",
 ]);
+// The keywords a literal's own type is narrower than: `number` for `1`, `string` for `"a"`, and so on
+const WIDENING_KEYWORD_TYPES: ReadonlySet<string> = new Set([
+  "TSBigIntKeyword",
+  "TSBooleanKeyword",
+  "TSNumberKeyword",
+  "TSStringKeyword",
+]);
+// A literal a `const` takes as its own type, so a widening annotation over it is not redundant: removing it narrows
+// The declaration from `number` to `1`
+const checkIsLiteralTyped = (initializer: ESTree.Expression): boolean => {
+  if (initializer.type === "TemplateLiteral") return initializer.expressions.length === 0;
+  if (initializer.type === "UnaryExpression")
+    return SIGN_OPERATORS.has(initializer.operator) && initializer.argument.type === "Literal";
+  return initializer.type === "Literal" && !("regex" in initializer);
+};
 
 export const noInferrableTypes: Rule = defineRule({
   create(context) {
@@ -58,11 +73,15 @@ export const noInferrableTypes: Rule = defineRule({
         const { id, init, parent } = node;
         if (id.type !== "Identifier" || !id.typeAnnotation || !init || parent.type !== "VariableDeclaration") return;
         const isExported = parent.parent?.type === "ExportNamedDeclaration";
+        const isConstant = parent.kind === "const";
+        const isWidening = WIDENING_KEYWORD_TYPES.has(id.typeAnnotation.typeAnnotation.type);
         reportIfRedundant(
           id.typeAnnotation,
           init,
-          (initializer) => isExported && checkIsDemandedInitializer(initializer, parent.kind === "const"),
-          parent.kind === "const",
+          (initializer) =>
+            (isExported && checkIsDemandedInitializer(initializer, isConstant)) ||
+            (isConstant && isWidening && checkIsLiteralTyped(initializer)),
+          isConstant,
         );
       },
     };

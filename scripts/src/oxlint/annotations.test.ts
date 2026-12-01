@@ -7,14 +7,22 @@ describe("annotations", () => {
   const INTERPOLATED = ["`a$", "{outer}`"].join("");
   const FIXTURES = [
     // An annotation the compiler infers on its own is redundant, wherever the declaration sits.
-    { fixed: "export const x = 1;", name: "redundantNumber", source: "export const x: number = 1;", violations: 1 },
-    { fixed: `export const x = "a";`, name: "redundantString", source: `export const x: string = "a";`, violations: 1 },
-    { name: "redundantPlainTemplate", source: "export const x: string = `a`;", violations: 1 },
-    { name: "redundantBoolean", source: "export const x: boolean = true;", violations: 1 },
+    { fixed: "export let x = 1;", name: "redundantLetNumber", source: "export let x: number = 1;", violations: 1 },
     { name: "redundantNull", source: "export const x: null = null;", violations: 1 },
     { name: "redundantUndefined", source: "export const x: undefined = undefined;", violations: 1 },
-    { name: "redundantSignedNumber", source: "export const x: number = -1;", violations: 1 },
-    { name: "redundantBigint", source: "export const x: bigint = 1n;", violations: 1 },
+    // A `const` takes the literal type its initializer spells, so removing a widening keyword over a literal narrows
+    // The declaration from `number` to `1`, and the annotation stays.
+    { name: "constNumberLiteral", source: "export const x: number = 1;", violations: 0 },
+    { name: "constStringLiteral", source: `export const x: string = "a";`, violations: 0 },
+    { name: "constPlainTemplate", source: "export const x: string = `a`;", violations: 0 },
+    { name: "constBooleanLiteral", source: "export const x: boolean = true;", violations: 0 },
+    { name: "constSignedNumber", source: "export const x: number = -1;", violations: 0 },
+    { name: "constBigintLiteral", source: "export const x: bigint = 1n;", violations: 0 },
+    {
+      name: "unexportedConstNumberLiteral",
+      source: "const n: number = 1;\nif (n === 2) {}\nexport {};",
+      violations: 0,
+    },
     // The compiler asks for an annotation only on an export, so a file's own declaration keeps the stock rule's reach.
     { name: "unexportedRegex", source: "const pattern: RegExp = /a/u;\nexport { pattern };", violations: 1 },
     {

@@ -10,8 +10,9 @@ import { definePlugin } from "@oxlint/plugins";
 // Built with `isolatedDeclarations` must annotate an exported declaration whose initializer it cannot type alone: a
 // Regular expression, a call, `!x`, `Infinity`, an operator's result, and an interpolated template in a `const`. The
 // Stock rule reports every one of those as redundant, so each carried a directive naming the compiler setting. The
-// Exempt set is the compiler's own, measured by compiling a fixture of every initializer the stock rule reads, and a
-// Literal or a signed literal stays reported because the compiler infers it: the annotation there changes nothing.
+// Exempt set is the compiler's own, measured by compiling a fixture of every initializer the stock rule reads. A
+// Literal or a signed literal stays reported where the declaration widens it, a `let` or a parameter; on a `const` a
+// Widening keyword over a literal stays, since the `const` takes the literal type and removing the keyword narrows it.
 //
 // The scope is every file: the exemption reads the position, an exported declaration, a parameter of an exported
 // Function or a class property, so a file with no export keeps the stock rule's whole reach.
