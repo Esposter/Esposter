@@ -1,4 +1,3 @@
-import type { Commission } from "#src/models/commission/Commission";
 import type { CommissionDay } from "#src/models/commission/CommissionDay";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 
@@ -6,28 +5,22 @@ import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKin
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { advanceCommissionForQuest } from "#src/services/commission/advanceCommissionForQuest";
 import { checkIsCommissionFinished } from "#src/services/commission/checkIsCommissionFinished";
+import { createCommission } from "#src/services/commission/createCommission.test";
 import { describe, expect, test } from "vitest";
 
 describe(advanceCommissionForQuest, () => {
   const DEALT_RANK = 12;
   const QUEST_ID = "2000101";
   const OTHER_QUEST_ID = "2001101";
-  const questTask: Commission = {
+  const questTask = createCommission(20_500, {
     centerPosition: "",
-    enterDistance: 40,
     exitDistance: 50,
     finishKind: CommissionFinishKind.None,
     finishProgress: 1,
-    id: 20_500,
     kind: CommissionKind.Quest,
-    nameTextId: "1",
-    newGroupIds: [],
-    oldGroupIds: [],
     poolId: 2003,
-    preferredRegion: "mondstadt",
     questId: QUEST_ID,
-    rewardTier: 2,
-  };
+  });
   const slice: CommissionSlice = { bonuses: [], rewardTiers: [], tasks: [questTask] };
   const day: CommissionDay = {
     claimedCommissionIds: [],

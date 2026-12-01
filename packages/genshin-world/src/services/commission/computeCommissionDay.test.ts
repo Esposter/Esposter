@@ -1,8 +1,7 @@
 import type { Commission } from "#src/models/commission/Commission";
 
-import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
-import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { computeCommissionDay } from "#src/services/commission/computeCommissionDay";
+import { createCommission } from "#src/services/commission/createCommission.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { describe, expect, test } from "vitest";
 
@@ -12,22 +11,9 @@ describe(computeCommissionDay, () => {
   const dailyReset = epoch.subtract({ hours: GAME_DAY_START_HOUR });
   const now = dailyReset.add({ hours: 12 });
   const RANK = 12;
-  const commissions: Commission[] = [2, 3, 4, 5].map((id) => ({
-    centerPosition: `Event_${id}`,
-    enterDistance: 40,
-    exitDistance: 60,
-    finishKind: CommissionFinishKind.Monster,
-    finishProgress: 8,
-    id,
-    kind: CommissionKind.Scene,
-    nameTextId: String(id),
-    newGroupIds: [],
-    oldGroupIds: [],
-    poolId: 3001,
-    preferredRegion: "liyue",
-    questId: "",
-    rewardTier: 2,
-  }));
+  const commissions: Commission[] = [2, 3, 4, 5].map((id) =>
+    createCommission(id, { nameTextId: String(id), poolId: 3001, preferredRegion: "liyue" }),
+  );
 
   test("a day dealt before the daily reset is dealt again", () => {
     expect.hasAssertions();

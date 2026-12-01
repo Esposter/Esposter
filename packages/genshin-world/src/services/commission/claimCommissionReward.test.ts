@@ -1,4 +1,5 @@
 import type { CommissionDay } from "#src/models/commission/CommissionDay";
+import type { CommissionProgress } from "#src/models/commission/CommissionProgress";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 
 import { claimCommissionReward } from "#src/services/commission/claimCommissionReward";
@@ -24,16 +25,17 @@ describe(claimCommissionReward, () => {
     tasks: [1, 2, 3, 4].map((id) => createCommission(id, { finishProgress: FINISH_PROGRESS, rewardTier: REWARD_TIER })),
   };
   const createProgress = (commissionId: number, count: number) => ({ commissionId, count, dealtRank: DEALT_RANK });
+  const createDay = (dealtCommissions: CommissionProgress[], claimedCommissionIds: number[] = []): CommissionDay => ({
+    claimedCommissionIds,
+    dealtAt: DEALT_AT,
+    dealtCommissions,
+    isBonusClaimed: false,
+  });
 
   test("should refuse an unfinished commission with no Encounter Point held", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS - 1)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS - 1)]);
 
     expect(claimCommissionReward(day, 0, 1, slice, minimumRoll)).toBeUndefined();
   });
@@ -41,20 +43,10 @@ describe(claimCommissionReward, () => {
   test("should claim an unfinished commission's reward for one point, which it spends", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS - 1)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS - 1)]);
 
     expect(claimCommissionReward(day, 2, 1, slice, minimumRoll)).toStrictEqual({
-      day: {
-        claimedCommissionIds: [1],
-        dealtAt: DEALT_AT,
-        dealtCommissions: [createProgress(1, FINISH_PROGRESS - 1)],
-        isBonusClaimed: false,
-      },
+      day: createDay([createProgress(1, FINISH_PROGRESS - 1)], [1]),
       encounterPoints: 1,
       rewards: [{ count: 10, id: MORA_ID }],
     });
@@ -63,12 +55,7 @@ describe(claimCommissionReward, () => {
   test("should claim a finished commission free, keeping the points held", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS)]);
 
     expect(claimCommissionReward(day, 2, 1, slice, minimumRoll)?.encounterPoints).toBe(2);
   });
@@ -76,12 +63,7 @@ describe(claimCommissionReward, () => {
   test("should refuse a commission that is not dealt today", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS)]);
 
     expect(claimCommissionReward(day, 0, 2, slice, minimumRoll)).toBeUndefined();
   });
@@ -89,20 +71,10 @@ describe(claimCommissionReward, () => {
   test("should pay the reward of the rank it was dealt at", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS)]);
 
     expect(claimCommissionReward(day, 0, 1, slice, maximumRoll)).toStrictEqual({
-      day: {
-        claimedCommissionIds: [1],
-        dealtAt: DEALT_AT,
-        dealtCommissions: [createProgress(1, FINISH_PROGRESS)],
-        isBonusClaimed: false,
-      },
+      day: createDay([createProgress(1, FINISH_PROGRESS)], [1]),
       encounterPoints: 0,
       rewards: [{ count: 20, id: MORA_ID }],
     });
@@ -112,17 +84,10 @@ describe(claimCommissionReward, () => {
   test("should leave Katheryne's bonus unclaimed on the day's fourth claim", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [2, 3, 4],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [
-        createProgress(1, FINISH_PROGRESS),
-        createProgress(2, 0),
-        createProgress(3, 0),
-        createProgress(4, 0),
-      ],
-      isBonusClaimed: false,
-    };
+    const day = createDay(
+      [createProgress(1, FINISH_PROGRESS), createProgress(2, 0), createProgress(3, 0), createProgress(4, 0)],
+      [2, 3, 4],
+    );
     const claim = claimCommissionReward(day, 0, 1, slice, minimumRoll);
 
     expect(claim?.rewards).toStrictEqual([{ count: 10, id: MORA_ID }]);
@@ -133,12 +98,7 @@ describe(claimCommissionReward, () => {
   test("should refuse a commission claimed already", () => {
     expect.hasAssertions();
 
-    const day: CommissionDay = {
-      claimedCommissionIds: [1],
-      dealtAt: DEALT_AT,
-      dealtCommissions: [createProgress(1, FINISH_PROGRESS)],
-      isBonusClaimed: false,
-    };
+    const day = createDay([createProgress(1, FINISH_PROGRESS)], [1]);
 
     expect(claimCommissionReward(day, 0, 1, slice, minimumRoll)).toBeUndefined();
   });

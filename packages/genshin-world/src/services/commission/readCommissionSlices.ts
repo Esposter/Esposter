@@ -1,12 +1,8 @@
-import type { GameDataKey } from "#src/generated/gameDataKeys";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 
+import { checkIsCommissionKey } from "#src/services/commission/checkIsCommissionKey";
 import { readCommissions } from "#src/services/commission/readCommissions";
 import { gameDataLock } from "#src/services/data/gameDataLock";
-
-// Whether a lock key is one region's daily tasks
-const checkIsCommissionKey = (key: string): key is Extract<GameDataKey, `commissions/${string}`> =>
-  key.startsWith("commissions/");
 
 // Every region's daily tasks the game data lock names, each read by its key
 export const readCommissionSlices = (gameDataBaseUrl: string): Promise<CommissionSlice[]> =>
