@@ -1,4 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitField } from "#src/models/kit/KitField";
@@ -11,6 +12,7 @@ import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { applyElement } from "#src/services/combat/aura/applyElement";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -67,6 +69,28 @@ const createChargedAttackLandedEvent = (): KitEvent => ({
   action: SUCROSE_KIT.chargedAttack,
   kind: KitEventKind.ChargedAttackLanded,
 });
+
+// The absorbed element's bonus, in seconds, when the field has run for the given seconds and then absorbs
+// An enemy's Pyro
+const readAbsorbedBonusSeconds = (secondsElapsed: number): number => {
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  // The absorb check reads the enemies four metres ahead of a body that stands at the origin and faces none
+  enemy.position = { x: 0, z: -4 };
+  applyElement(enemy.elementalState, Element.Pyro, 1, { auraDecayRateScale: 1 });
+  const context = createKitTestContext(createSucroseCombatant(0, 6), { enemyMap: new Map([["", enemy]]), enemyTables });
+  SUCROSE_KIT.elementalBurst.onStart?.(context);
+  const [anemoField, absorbField] = context.kitEffectState.effects.filter(
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field,
+  );
+  if (!anemoField || !absorbField) throw new Error("The burst casts no absorb field");
+  anemoField.secondsRemaining -= secondsElapsed;
+  absorbField.onTick(context, 0);
+  const bonus = context.kitEffectState.effects.find(
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === "sucrose-absorbed-element",
+  );
+  if (!bonus) throw new Error("The absorb grants no bonus");
+  return bonus.secondsRemaining;
+};
 
 describe(createSucroseKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -165,6 +189,12 @@ describe(createSucroseKitBehaviour, () => {
         source: "sucrose-skill-burst",
       },
     ]);
+  });
+
+  test("constellation 6's absorbed element bonus runs the seconds Forbidden Creation has left when it absorbs one", () => {
+    expect.hasAssertions();
+
+    expect(readAbsorbedBonusSeconds(3)).toBeCloseTo(readAbsorbedBonusSeconds(0) - 3);
   });
 
   test("a Constellation 1 switch adds one Astable Anemohypostasis Creation charge", () => {

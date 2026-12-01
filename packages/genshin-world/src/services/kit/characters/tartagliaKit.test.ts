@@ -234,7 +234,7 @@ describe(createTartagliaKitBehaviour, () => {
     expect(getPartyMember(context.party, TARTAGLIA_CHARACTER_ID).energy).toBe(4);
   });
 
-  test("four constellations tick Riptide every 3.9 seconds, each tick a Riptide Flash out of the Melee Stance", () => {
+  test("four constellations tick Riptide every 4 seconds, each tick a Riptide Flash out of the Melee Stance", () => {
     expect.hasAssertions();
 
     const combatant = createTartagliaCombatant(0, 4);
@@ -248,7 +248,7 @@ describe(createTartagliaKitBehaviour, () => {
       (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     );
 
-    expect(riptide?.tickIntervalSeconds).toBe(3.9);
+    expect(riptide?.tickIntervalSeconds).toBe(4);
     expect(flash?.hits.map(({ poiseDamage }) => poiseDamage)).toStrictEqual([20, 20, 20]);
     expect(flash?.attackTag).toBe(AttackTag.NormalAttack);
   });

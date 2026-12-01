@@ -31,7 +31,8 @@ const ABSORB_CHECK_OFFSET_METRES = 4;
 // Sucrose's passives and constellations, as gcsim v2.47.2 (MIT) gives them. A1 raises the Elemental Mastery of the
 // Members of the swirled element by 50 for 8 seconds on a Swirl she triggers, and A4 gives the rest of the team 20% of
 // Her Elemental Mastery for 8 seconds on each skill and burst hit. Constellation 2 lengthens the burst by 2 seconds,
-// And Constellation 6 gives the team 20% DMG Bonus of the absorbed element for 10 seconds when the field absorbs one
+// And Constellation 6 gives the team 20% DMG Bonus of the absorbed element for the seconds the field has left when it
+// Absorbs one, as talent 436's text gives it during Forbidden Creation's duration
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sucrose/asc.go
 const SWIRL_ASCENSION = 1;
 const SWIRL_ELEMENTAL_MASTERY_BONUS = 50;
@@ -45,7 +46,6 @@ const FORBIDDEN_CREATION_CONSTELLATION = 2;
 const FORBIDDEN_CREATION_EXTRA_SECONDS = 2;
 const ABSORBED_ELEMENT_CONSTELLATION = 6;
 const ABSORBED_ELEMENT_DAMAGE_BONUS = 0.2;
-const ABSORBED_ELEMENT_SECONDS = 10;
 const ABSORBED_ELEMENT_SOURCE = "sucrose-absorbed-element";
 
 export const SUCROSE_CHARACTER_ID = 10_000_043;
@@ -89,7 +89,7 @@ export const createSucroseKitBehaviour = ({
         const secondsRemaining = durationSeconds + burstLastTickMarginSeconds + LINGER_SECONDS;
         let absorbedElement: Element | undefined;
         const centre = { x: centreBody.position.x, z: centreBody.position.z };
-        castKitField(kitEffectState, combatant.characterId, centre, {
+        const anemoTickField = castKitField(kitEffectState, combatant.characterId, centre, {
           nextTickSeconds: burstFirstTickSeconds,
           onTick: ({ kitEffectState: tickState }) => {
             castKitSummon(tickState, centreBody, combatant, [burstTickHit], { attackTag: AttackTag.ElementalBurst });
@@ -116,7 +116,9 @@ export const createSucroseKitBehaviour = ({
             buffKitTeam(tickState, party, {
               amount: ABSORBED_ELEMENT_DAMAGE_BONUS,
               attribute: ElementDamageBonusAttributeMap[absorbedElement],
-              secondsRemaining: ABSORBED_ELEMENT_SECONDS,
+              // The bonus runs during Forbidden Creation's duration, so the seconds the field has left, less the margin
+              // And linger its schedule adds past that duration
+              secondsRemaining: anemoTickField.secondsRemaining - burstLastTickMarginSeconds - LINGER_SECONDS,
               source: ABSORBED_ELEMENT_SOURCE,
             });
           },

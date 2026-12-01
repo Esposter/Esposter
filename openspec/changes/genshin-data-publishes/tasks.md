@@ -18,7 +18,7 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 
 ## 3. A value the dump settles
 
-- [ ] 3.1 Settle Sucrose's absorbed-element field duration (talent 436's data against gcsim's 10 seconds) and Tartaglia's Hydrospout interval (gcsim's 3.9 seconds against the game's 4) from the dump, in each kit's design, as the roadmap's "Kit values a source contradicts" item does. Verify: the two kit suites.
+- [x] 3.1 Settle Sucrose's absorbed-element field duration (talent 436's data against gcsim's 10 seconds) and Tartaglia's Hydrospout interval (gcsim's 3.9 seconds against the game's 4) from the dump, in each kit's design, as the roadmap's "Kit values a source contradicts" item does. Verify: the two kit suites.
 
 ## 4. Waiting on something off the repository
 

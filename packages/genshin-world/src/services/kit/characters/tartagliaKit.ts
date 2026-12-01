@@ -45,11 +45,11 @@ const TIDE_WITHHOLDER_COOLDOWN_MULTIPLIER = 0.8;
 const UNDERSTREAM_CONSTELLATION = 2;
 const UNDERSTREAM_ENERGY = 4;
 // Abyssal Mayhem: Hydrospout, from four constellations: each enemy holding Riptide takes a Riptide Slash in the Melee
-// Stance, or a Riptide Flash out of it, every 3.9 seconds as gcsim v2.47.2 (MIT) tartaglia/riptide.go measures the
-// Game's 4, outside the intervals the two keep
+// Stance, or a Riptide Flash out of it, every 4 seconds as the game's text gives it (talent 334: "every 4s"), outside
+// The intervals the two keep
 // https://genshin-impact.fandom.com/wiki/Abyssal_Mayhem:_Hydrospout
 const HYDROSPOUT_CONSTELLATION = 4;
-const HYDROSPOUT_INTERVAL_SECONDS = 3.9;
+const HYDROSPOUT_INTERVAL_SECONDS = 4;
 // Havoc: Annihilation, from six constellations: the burst cast in the Melee Stance ends the stance's cooldown as it
 // Ends
 const HAVOC_ANNIHILATION_CONSTELLATION = 6;
