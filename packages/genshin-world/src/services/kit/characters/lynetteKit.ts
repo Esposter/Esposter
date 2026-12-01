@@ -38,8 +38,8 @@ export const createLynetteKitBehaviour = ({ readHit, readParameter, readSeconds 
       // Each tick strikes from the box's place, which holds as the burst starts
       onStart: ({ activeCombatant: combatant, body, characterIdCombatantMap, kitEffectState, party }) => {
         // Sophisticated Synergy, Lynette's Ascension 1 passive as gcsim v2.47.2 (MIT) lynette/asc.go gives it: Magic
-        // Trick Gives the team 8% ATK for one Elemental
-        // Type in the party, 4% more for each further type, for 10 seconds, counted as It is cast
+        // Trick gives the team 8% ATK for one Elemental Type in the party, 4% more for each further type.
+        // The buff lasts 10 seconds from the cast.
         // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lynette
         if (combatant.ascension >= ASCENSION_1) {
           const elementTypeCount = new Set(
