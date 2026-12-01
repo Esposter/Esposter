@@ -96,8 +96,8 @@ defineExpose({ focus: () => button.value?.focus() });
 
 /* The side bar's icon, gold at rest. Hovered, a translucent navy disc 65 units across lights behind it, centred on its
    Ink, and the icon turns cream and grows by 1.12, its ink's area fitted at rest and hovered: the current English PC
-   Client's settings gear at 1080 high (`yt-5EmJX_RyuY8-menu-settings` at 9.8 and 10.5 seconds). Pressed, the disc
-   Turns cream and the icon ink, falling back to its resting size, the press's smaller click: the same gear held at 10.65
+   Client's settings gear at 1080 high (`yt-5EmJX_RyuY8-menu-settings` at 9.8 and 10.5 seconds). Pressed, the disc turns
+   cream and the icon ink, falling back to its resting size, the press's smaller click: the same gear held at 10.65
    Seconds, its ink's area 1.01 of its rest's. The disc's colour is fitted over two side bars' greens, the same
    Recording's and a 2024 one's (`yt-kIDee7nyD0w-menu-quit-prompt`) */
 .game-button[data-kind="Disc"] {
@@ -205,8 +205,8 @@ defineExpose({ focus: () => button.value?.focus() });
 }
 
 /* A row, the game's rectangle, lit by a tint laid over its own box and behind its words (`rowTint.css`), as a disc is:
-   Hovered or focused, pressed at once, or held selected by its parent's aria-selected at the hover's strength. Provisional,
-   See the colours */
+   Hovered or focused, pressed at once, or held selected by its parent's aria-selected at the hover's strength.
+   Provisional, see the colours */
 .game-button[data-kind="Row"] {
   --row-press: v-bind(GAME_ROW_PRESS);
   --row-tint: v-bind(GAME_ROW_HOVER);
@@ -299,9 +299,10 @@ defineExpose({ focus: () => button.value?.focus() });
   }
 }
 
-/* The quit prompt's choice: a slate pill whose dark disc sits at its left and holds the choice's mark, its label set past the
-   disc. Lit by the pointer or focus, or by its screen's state on the choice itself, with a gold rim 2 units in and a faint gold
-   glow out; pressed, a pale fill with a grey rim, its disc gold and its label gold. Its place and its words are its screen's */
+/* The quit prompt's choice: a slate pill whose dark disc sits at its left and holds the choice's mark, its label set
+   past the disc. Lit by the pointer or focus, or by its screen's state on the choice itself, with a gold rim 2 units in
+   and a faint gold glow out; pressed, a pale fill with a grey rim, its disc gold and its label gold. Its place and its
+   words are its screen's */
 .game-button[data-kind="Choice"] {
   --lit-shadow: inset 0 0 0 calc(var(--unit) * 2) #e6cf86, 0 0 calc(var(--unit) * 3) rgb(255 236 170 / 80%);
   padding: 0 0 0 calc(var(--unit) * 30);
@@ -311,8 +312,8 @@ defineExpose({ focus: () => button.value?.focus() });
   transition: none;
 }
 
-/* The dark disc at a pill's left, where the game's icon sits: a Choice draws it under its words, and a pill a screen marks
-   With `pill-disc` draws it over its own light, its icon left bare */
+/* The dark disc at a pill's left, where the game's icon sits: a Choice draws it under its words, and a pill a screen
+   marks with `pill-disc` draws it over its own light, its icon left bare */
 .game-button[data-kind="Choice"]::before,
 .game-button.pill-disc::after {
   content: "";
@@ -358,9 +359,9 @@ defineExpose({ focus: () => button.value?.focus() });
   color: v-bind(GAME_LIT_GOLD_LABEL);
 }
 
-/* The dialogue reply's pill: the black GAME_REPLY_REST lays over the scene at rest, its words white, and lit as a cream-white pill with slate
-   Words when hovered, focused or selected by its screen. Its press holds that lit look at once. Provisional past the rest, see
-   The constants */
+/* The dialogue reply's pill: the black GAME_REPLY_REST lays over the scene at rest, its words white, and lit as a
+   cream-white pill with slate words when hovered, focused or selected by its screen. Its press holds that lit look at
+   once. Provisional past the rest, see the constants */
 .game-button[data-kind="Reply"] {
   --state-duration: v-bind(INTERACTION_REST_DURATION);
   border-radius: calc(var(--unit) * 23);

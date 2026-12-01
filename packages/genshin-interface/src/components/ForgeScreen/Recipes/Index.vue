@@ -212,7 +212,8 @@ const emit = defineEmits<{ "update:recipeId": [recipeId: number] }>();
 .queue[data-state="Locked"] .queue-time {
   top: calc(var(--unit) * 46);
 }
-/* The Materials tab's sort control: a cream pill of the list's width with its toggle beside it, its word undrawn for want of a key */
+/* The Materials tab's sort control: a cream pill of the list's width with its toggle beside it, its word undrawn for
+   want of a key */
 .sort,
 .sort-toggle {
   position: absolute;
