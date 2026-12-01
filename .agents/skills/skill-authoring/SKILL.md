@@ -37,6 +37,7 @@ How to write and maintain a `.agents/skills/*/SKILL.md`. Which skill owns what i
 - **The `description` opens `Apply when …`**, names the domain in a sentence, and never indexes the body (`references/frontmatter.md`).
 - **Nothing a script derives is written by hand** — a roster, a count, a date, a citation's path after a move (`references/derived-surfaces.md`).
 - **A skill or page states its present shape and carries no date** — history is git's; `scripts/src/services/openspec/readDatedProse.test.ts` fails a date in any Markdown doc's prose (`openspec` skill, Rules).
+- **Text true only until an open change ships carries `[pending: <change> task <n>]`**, naming the task that ends it; `scripts/src/workspace/docs/openspecPendingMarkers.test.ts` fails the marker once the task is ticked or the change is gone, so the text is deleted or restated as the shape in the same change.
 - **A rejected direction goes in `## Settled — do not re-propose`, the first section of `SKILL.md`** — never a reworded heading or a list on a reference page, which `pnpm ai:sweep:skill-docs` reports (`references/settled-lists.md`).
 - **An exception names the forcing agent outside our control**, or it is not one (`references/exceptions.md`).
 - **A line prescribes as tightly as its subject is fragile**: a goal and its bar for judged work, a shape where one is wanted, a script where a wrong move is expensive, and nothing at all where nothing breaks if the reader does it differently (`references/degrees-of-freedom.md`).
