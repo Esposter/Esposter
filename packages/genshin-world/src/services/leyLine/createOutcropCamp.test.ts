@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(createOutcropCamp, () => {
   const AREA_ID = "mondstadt";
-  const PLACEMENT: OutcropPlacement = { id: 97_307, position: { x: 1345.45, z: -942.26 } };
+  const PLACEMENT: OutcropPlacement = { id: 1, position: { x: 0, z: 0 } };
   const camp = createOutcropCamp(AREA_ID, PLACEMENT, () => 0);
 
   test("an outcrop's camp is placed in the area it is given", () => {

@@ -9,7 +9,7 @@ import { computeOutcropCampId } from "#src/services/leyLine/computeOutcropCampId
 import { describe, expect, test } from "vitest";
 
 describe(advanceOutcropFight, () => {
-  const PLACE_ID = 97_307;
+  const PLACE_ID = 1;
   const placements = [{ id: PLACE_ID, position: { x: 0, z: 0 } }];
   const campId = computeOutcropCampId(PLACE_ID);
   const fighting: Outcrop = { kind: OutcropKind.Revelation, placeId: PLACE_ID, stage: OutcropStage.Fighting };
