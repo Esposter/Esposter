@@ -5,9 +5,7 @@ import { CloseButtonMark } from "#src/models/CloseButtonMark";
 interface Props {
   // The words of the Close button in the reader's language
   backLabel: string;
-  // The words of the Elemental Resonance button at the top right, in the reader's language
   resonanceLabel: string;
-  // The screen's title, the game's own words for Party Setup
   title: string;
 }
 
