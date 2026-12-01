@@ -43,7 +43,7 @@ export const buildRepeatedDisableMessage = (prefix: string, rule: string): strin
 export const REASON_CLAUSE_SEPARATOR = "; ";
 // The statements a blank line may stand before even under a comment: a lifecycle hook and a watcher, which the vue
 // Skill sets off from the setup above them
-export const HOOK_OR_WATCHER_REGEX: RegExp = /^(?:on[A-Z]\w*|watch\w*)$/u;
+export const HOOK_OR_WATCHER_REGEX: RegExp = /^(?:on[A-Z]\w*|watch(?:Effect|PostEffect|SyncEffect)?)$/u;
 // A comment that heads a file or a region rather than describing the line under it: a pragma (`@unocss-include`), a
 // Triple-slash reference or a lint directive
 export const PRAGMA_COMMENT_REGEX: RegExp = /^(?:\/|\s*(?:@|oxlint-|eslint-))/u;

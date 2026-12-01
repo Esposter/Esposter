@@ -252,6 +252,8 @@ export const a = 0;`,
         "export const a = 0;\n\n// A\nwatch(a, () => {});\ndeclare const watch: (a: number, b: () => void) => void;",
       violations: 0,
     },
+    // A watcher is `watch` or a `watch…Effect`, not any name beginning `watch`, so a blank under a comment is reported
+    { name: "gapBeforeWatchNamedStatement", source: "export const a = 0;\n\n// A\nwatchers.push(a);", violations: 1 },
     // A comment over a blank line describes nothing, so it is reported and left for a reader to place
     { name: "gapAfterComment", source: "// A\n\nexport const a = 0;", violations: 1 },
     { name: "gapAfterPragma", source: "// @unocss-include\n\nexport const a = 0;", violations: 0 },
