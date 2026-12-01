@@ -1,5 +1,3 @@
-import type { useDungeonsStore as useRealDungeonsStore } from "#src/store/dungeons/index";
-
 import { Dungeons } from "#shared/models/dungeons/data/Dungeons";
 import { Save } from "#shared/models/dungeons/data/Save";
 import { describe, vi } from "vitest";
@@ -15,5 +13,7 @@ const dungeonsStore = reactive({
   save: ref(new Save()),
   saveDungeons: vi.fn<() => void>(),
 });
+
+export const useDungeonsStore = () => dungeonsStore;
 
 describe.todo("useDungeonsStore");

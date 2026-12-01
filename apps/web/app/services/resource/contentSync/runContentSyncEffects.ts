@@ -13,6 +13,7 @@ export const runContentSyncEffects = async (
 ) => {
   const runnableEffects =
     syncOpening === currentOpening ? effects : effects.filter(({ type }) => type === ContentSyncEffectType.Send);
-  // oxlint-disable-next-line no-await-in-loop -- Order is the contract: an effect acts on what the one before it left
+  /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Order is the contract: an effect acts on what the
+     one before it left */
   for (const effect of runnableEffects) await runContentSyncEffect(syncOpening, effect, runner);
 };
