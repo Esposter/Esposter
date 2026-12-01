@@ -13,6 +13,6 @@ export const getImaginariumBlessingStats = (blessingLevel: number, isSpecialGues
     attack: IMAGINARIUM_BLESSING_LEVEL_STATS.attack * multiplier,
     defense: IMAGINARIUM_BLESSING_LEVEL_STATS.defense * multiplier,
     elementalMastery: IMAGINARIUM_BLESSING_LEVEL_STATS.elementalMastery * multiplier,
-    maxHp: IMAGINARIUM_BLESSING_LEVEL_STATS.maxHp * multiplier,
+    maxHealth: IMAGINARIUM_BLESSING_LEVEL_STATS.maxHealth * multiplier,
   };
 };

@@ -3,5 +3,5 @@ export interface ImaginariumStats {
   attack: number;
   defense: number;
   elementalMastery: number;
-  maxHp: number;
+  maxHealth: number;
 }

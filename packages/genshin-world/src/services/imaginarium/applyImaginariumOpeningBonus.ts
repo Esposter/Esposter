@@ -13,6 +13,6 @@ export const applyImaginariumOpeningBonus = (stats: ImaginariumStats): Imaginari
     attack: Math.floor((stats.attack * scale) / IMAGINARIUM_PERCENT_BASE),
     defense: Math.floor((stats.defense * scale) / IMAGINARIUM_PERCENT_BASE),
     elementalMastery: stats.elementalMastery,
-    maxHp: Math.floor((stats.maxHp * scale) / IMAGINARIUM_PERCENT_BASE),
+    maxHealth: Math.floor((stats.maxHealth * scale) / IMAGINARIUM_PERCENT_BASE),
   };
 };

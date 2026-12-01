@@ -12,7 +12,7 @@ export const IMAGINARIUM_BLESSING_LEVEL_STATS: Readonly<ImaginariumStats> = {
   attack: 50,
   defense: 50,
   elementalMastery: 20,
-  maxHp: 800,
+  maxHealth: 800,
 };
 // The multiple a special guest's Blessing Level stats are given at, twice a cast member's
 export const IMAGINARIUM_SPECIAL_GUEST_BLESSING_MULTIPLIER = 2;

@@ -11,7 +11,7 @@ describe(getImaginariumBlessingStats, () => {
       attack: 100,
       defense: 100,
       elementalMastery: 40,
-      maxHp: 1600,
+      maxHealth: 1600,
     });
   });
 
@@ -22,7 +22,7 @@ describe(getImaginariumBlessingStats, () => {
       attack: 200,
       defense: 200,
       elementalMastery: 80,
-      maxHp: 3200,
+      maxHealth: 3200,
     });
   });
 });
