@@ -7,7 +7,7 @@
 ## 2. The families in `apps/web`
 
 - [ ] 2.1 Apply `CompleteOrder` to `SKIN_TONE_NAMES`, `UserSettingsTypes`, `UserSettingsPageSections`, `CallVirtualBackgrounds`, `AccountSettingsSections`, `SocialProviders` and `DateFormats`. Verify: the app's typecheck fails on a member removed from each list, then passes as written.
-- [ ] 2.2 Apply it to `profileCardRowTitles` and to `BREAKPOINT_ORDER`, and make the breakpoint regex in `templates.test.ts` read the same list. Verify: the typecheck and the templates test pass; a breakpoint added to `BREAKPOINTS` alone fails the typecheck.
+- [ ] 2.2 Apply it to `profileCardRowTitles` and to `BREAKPOINT_ORDER`. The breakpoint regex in `templates.test.ts` already reads that list (line 185), so it needs no change. Verify: the typecheck and the templates test pass; a breakpoint added to `BREAKPOINTS` alone fails the typecheck.
 - [ ] 2.3 Apply it to `BUILDING_ORDER`, `CURSOR_UPGRADE_ORDER` and `GRANDMA_UPGRADE_ORDER` against their maps. Verify: a map key removed from the order fails the typecheck, and the clicker's price-sort test still passes.
 
 ## 3. The families in `packages` and `apps/web` services

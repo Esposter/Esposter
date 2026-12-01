@@ -13,7 +13,7 @@ Lint's `sort-objects` rule keeps the keys of an `as const` set alphabetical. Whe
 | `AccountSettingsSections` (`apps/web/app/models/message/user/settings/AccountSettingsSection.ts`) | `AccountSettingsSection`, the Account page                   |
 | `profileCardRowTitles` (`apps/web/app/components/User/ProfileCard/Index.vue`)                     | `profileCardRows`, the card's rows                           |
 | `RoomPermissionNames` (`packages/db-schema/src/models/message/RoomPermission.ts`)                 | `RoomPermission`, the role permission list                   |
-| `BREAKPOINT_ORDER` (`apps/web/configuration/breakpoints.ts`)                                      | `BREAKPOINTS`, `UNOCSS_BREAKPOINTS` and the template regex   |
+| `BREAKPOINT_ORDER` (`apps/web/configuration/breakpoints.ts`)                                      | `BREAKPOINTS`, `UNOCSS_BREAKPOINTS`                          |
 | `BUILDING_ORDER` (`apps/web/shared/assets/clicker/data/BuildingMap.ts`)                           | `BuildingMap`, `Buildings`                                   |
 | `CURSOR_UPGRADE_ORDER` (`apps/web/shared/assets/clicker/data/upgrades/CursorUpgradeMap.ts`)       | `CursorUpgradeMap`, `UPGRADE_ORDER`                          |
 | `GRANDMA_UPGRADE_ORDER` (`apps/web/shared/assets/clicker/data/upgrades/GrandmaUpgradeMap.ts`)     | `GrandmaUpgradeMap`, `UPGRADE_ORDER`                         |
