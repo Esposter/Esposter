@@ -1,5 +1,5 @@
+import type { TrailMeasure } from "#src/models/genshinParity/trail/TrailMeasure";
 import type { ImageRegion } from "#src/models/recreation/image/ImageRegion";
-import type { TrailMeasure } from "#src/services/genshinParity/trail/measureTrail";
 
 import { writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";

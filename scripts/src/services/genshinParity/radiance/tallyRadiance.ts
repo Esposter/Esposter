@@ -3,29 +3,14 @@ import type { RadianceTally } from "#src/models/genshinParity/radiance/RadianceT
 
 import { RadianceLight } from "#src/models/genshinParity/radiance/RadianceLight";
 import { addRadianceTriples } from "#src/services/genshinParity/radiance/addRadianceTriples";
+import { getFamilyName } from "#src/services/genshinParity/radiance/getFamilyName";
 import { getRadianceTally } from "#src/services/genshinParity/radiance/getRadianceTally";
-import { toRadianceByte } from "#src/services/genshinParity/radiance/toRadianceByte";
+import { readBytes } from "#src/services/genshinParity/radiance/readBytes";
+import { toRadianceTriple } from "#src/services/genshinParity/radiance/toRadianceTriple";
 import { BYTE } from "#src/services/shared/constants";
 
-// The family a pixel no part stands at is tallied under: the sky, and whatever the exports do not draw
-export const OUTSIDE_PARTS = "outside the parts";
 // The share of the sun our render lets reach a pixel from which the pixel is lit, and under which it is shaded
 const SUN_REACHES = 0.5;
-// The family a pixel's part index names, or the outside family where no part stands
-const getFamilyName = (families: readonly string[], index: number): string =>
-  index < 0 ? OUTSIDE_PARTS : (families[Math.round(index)] ?? OUTSIDE_PARTS);
-// A frame's three channel bytes at a pixel
-const readBytes = (frame: Buffer, pixel: number): [number, number, number] => [
-  frame[pixel * 3] ?? 0,
-  frame[pixel * 3 + 1] ?? 0,
-  frame[pixel * 3 + 2] ?? 0,
-];
-// The scene radiance of a pixel's three channel bytes
-const toRadianceTriple = ([red, green, blue]: [number, number, number]): [number, number, number] => [
-  toRadianceByte(red),
-  toRadianceByte(green),
-  toRadianceByte(blue),
-];
 // Sorts each scored pixel into its family and its light, and sums both frames' radiance there, so each family's
 // Radiance is ours beside the reference's over the same pixels. A pixel with a saturated channel on either frame is
 // Counted as clipped in its family and light, and summed nowhere

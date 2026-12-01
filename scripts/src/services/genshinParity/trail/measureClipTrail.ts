@@ -1,6 +1,6 @@
+import type { TrailFrameStats } from "#src/models/genshinParity/trail/TrailFrameStats";
+import type { TrailMeasure } from "#src/models/genshinParity/trail/TrailMeasure";
 import type { ImageRegion } from "#src/models/recreation/image/ImageRegion";
-import type { TrailFrameStats } from "#src/services/genshinParity/trail/computeTrailFrameStats";
-import type { TrailMeasure } from "#src/services/genshinParity/trail/measureTrail";
 
 import { readClipPixels } from "#src/services/genshinParity/frames/readClipPixels";
 import { computeTrailFrameStats } from "#src/services/genshinParity/trail/computeTrailFrameStats";

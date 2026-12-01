@@ -13,24 +13,20 @@ describe(openWitnessPage, () => {
     expect.hasAssertions();
 
     // The page is stopped once it is asked for, since only the arguments it was opened with are read here
-    openParityPage.mockRejectedValue(new Error("stop after the page is requested"));
+    openParityPage.mockRejectedValue(new Error(" "));
 
     await expect(
       openWitnessPage("login-screen-dusk", DerivedAssetComponent.Login, 640),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: stop after the page is requested]`);
-    expect(openParityPage.mock.calls).toStrictEqual([
-      [
-        {
-          height: 360,
-          pageRoot: undefined,
-          props: {},
-          screen: "LoginScreen",
-          variant: "dusk",
-          width: 640,
-          witness: DerivedAssetComponent.Login,
-          witnessMeshes: undefined,
-        },
-      ],
-    ]);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
+    expect(openParityPage).toHaveBeenCalledExactlyOnceWith({
+      height: 360,
+      pageRoot: undefined,
+      props: {},
+      screen: "LoginScreen",
+      variant: "dusk",
+      width: 640,
+      witness: DerivedAssetComponent.Login,
+      witnessMeshes: undefined,
+    });
   });
 });

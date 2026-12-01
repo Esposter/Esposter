@@ -1,4 +1,5 @@
 import { computeRectangleSide } from "#src/services/genshinParity/probe/computeRectangleSide";
+import { RGB_CHANNEL_COUNT } from "#src/services/genshinParity/probe/constants";
 import { describe, expect, test } from "vitest";
 
 describe(computeRectangleSide, () => {
@@ -9,12 +10,11 @@ describe(computeRectangleSide, () => {
     const HEIGHT = 8;
     const BLACK = 0;
     const WHITE = 255;
-    const CHANNELS = 3;
     // Left half black, right half white, so the one step is vertical, at the middle of the rectangle
-    const pixels = new Uint8Array(WIDTH * HEIGHT * CHANNELS);
+    const pixels = new Uint8Array(WIDTH * HEIGHT * RGB_CHANNEL_COUNT);
     for (let index = 0; index < WIDTH * HEIGHT; index++) {
       const value = index % WIDTH < WIDTH / 2 ? BLACK : WHITE;
-      pixels.fill(value, index * CHANNELS, index * CHANNELS + CHANNELS);
+      pixels.fill(value, index * RGB_CHANNEL_COUNT, index * RGB_CHANNEL_COUNT + RGB_CHANNEL_COUNT);
     }
 
     expect(computeRectangleSide(pixels, WIDTH, HEIGHT)).toStrictEqual({

@@ -9,16 +9,9 @@ import { mergeRadianceTallies } from "#src/services/genshinParity/radiance/merge
 import { readRadianceFrames } from "#src/services/genshinParity/radiance/readRadianceFrames";
 import { tallyRadiance } from "#src/services/genshinParity/radiance/tallyRadiance";
 import { toRadianceRows } from "#src/services/genshinParity/radiance/toRadianceRows";
+import { withEveryPixel } from "#src/services/genshinParity/radiance/withEveryPixel";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 
-// The family a frame's every scored pixel is tallied under as well, so one row reads the whole frame's ratio. A uniform
-// Exposure error shows in that row and in no single family
-const EVERY_PIXEL = "every pixel";
-// The tallies of a frame with every family also summed under the whole frame's name
-const withEveryPixel = (tallies: readonly RadianceTally[]): RadianceTally[] => [
-  ...tallies,
-  ...mergeRadianceTallies([tallies.map((tally) => ({ ...tally, family: EVERY_PIXEL }))]),
-];
 // The references the table cannot read, each with the reason it is named and left out: the phone's door is framed at
 // 4:3, which the scene's camera does not frame
 const UNREADABLE_REFERENCES = new Map([["login-door", "the phone build's 4:3 framing is not the scene camera's"]]);
