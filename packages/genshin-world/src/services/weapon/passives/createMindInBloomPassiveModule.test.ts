@@ -31,11 +31,12 @@ describe(createMindInBloomPassiveModule, () => {
   });
   // Mind in Bloom at its first rank: 12 Energy and 60 Elemental Mastery for 15 seconds, at most once every 15 seconds
   const passiveModule = createMindInBloomPassiveModule([12, 60, 15, 15]);
+  const createContext = () => ({ ...createKitTestContext(wielder), party: structuredClone(party) });
 
   test("a Bloom reaction triggered by anyone restores the rank's Energy and raises Elemental Mastery for the rank's seconds", () => {
     expect.hasAssertions();
 
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext();
     passiveModule.onKitEvent?.(createReactionTriggered(ReactionType.Bloom, other), context, wielder);
 
     expect(getPartyMember(context.party, wielder.characterId).energy).toBe(12);
@@ -49,7 +50,7 @@ describe(createMindInBloomPassiveModule, () => {
   test("a reaction outside the named set raises nothing", () => {
     expect.hasAssertions();
 
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext();
     passiveModule.onKitEvent?.(createReactionTriggered(ReactionType.Swirl, wielder), context, wielder);
 
     expect(getPartyMember(context.party, wielder.characterId).energy).toBe(0);
@@ -59,7 +60,7 @@ describe(createMindInBloomPassiveModule, () => {
   test("a second named reaction inside the rank's cooldown restores nothing", () => {
     expect.hasAssertions();
 
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext();
     passiveModule.onKitEvent?.(createReactionTriggered(ReactionType.LunarCharged, wielder), context, wielder);
     stepKitSeconds(context, 5);
     passiveModule.onKitEvent?.(createReactionTriggered(ReactionType.Crystallize, wielder), context, wielder);

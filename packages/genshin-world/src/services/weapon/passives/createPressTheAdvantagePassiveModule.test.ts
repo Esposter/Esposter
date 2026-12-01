@@ -9,6 +9,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { PRESS_THE_ADVANTAGE_SOURCE } from "#src/services/weapon/passives/constants";
 import { createPressTheAdvantagePassiveModule } from "#src/services/weapon/passives/createPressTheAdvantagePassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
@@ -16,7 +17,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const getStackSeconds = (context: KitContext) =>
   context.kitEffectState.effects
-    .filter((effect) => effect.kind === "buff" && effect.source?.startsWith("pressTheAdvantage"))
+    .filter((effect) => effect.kind === "buff" && effect.source?.startsWith(PRESS_THE_ADVANTAGE_SOURCE))
     .map(({ secondsRemaining }) => Math.round(secondsRemaining))
     .toSorted((firstSeconds, secondSeconds) => firstSeconds - secondSeconds);
 

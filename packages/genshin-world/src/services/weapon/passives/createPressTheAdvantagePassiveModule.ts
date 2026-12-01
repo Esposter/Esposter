@@ -3,11 +3,11 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
+import { PRESS_THE_ADVANTAGE_SOURCE } from "#src/services/weapon/passives/constants";
 import { getFreeStackSource } from "#src/services/weapon/passives/getFreeStackSource";
 import { takeOne } from "@esposter/shared";
 
 const PRESS_THE_ADVANTAGE_MAXIMUM_STACKS = 3;
-const PRESS_THE_ADVANTAGE_SOURCE = "pressTheAdvantage";
 // Press the Advantage at its rank: defeating an opponent its wielder struck raises the wielder's
 // ATK by the rank's percentage for the rank's seconds, up to three stacks.
 // Each stack runs on its own timer, so each holds a source of its own, and a defeat at the cap adds none

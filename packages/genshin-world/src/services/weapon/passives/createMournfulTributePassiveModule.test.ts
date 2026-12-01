@@ -12,12 +12,12 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createMournfulTributePassiveModule } from "#src/services/weapon/passives/createMournfulTributePassiveModule";
+import { createTeamContext } from "#src/services/weapon/passives/createTeamContext.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
@@ -32,14 +32,6 @@ describe(createMournfulTributePassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const wielder = createKitCombatant(TRAVELER_CHARACTER_ID, getPassiveKit(TRAVELER_KIT, [passiveModule]));
   const other = createKitCombatant(OTHER_CHARACTER_ID, TRAVELER_KIT);
-  const createContext = (): KitContext =>
-    createKitTestContext(wielder, {
-      characterIdCombatantMap: new Map([
-        [OTHER_CHARACTER_ID, other],
-        [TRAVELER_CHARACTER_ID, wielder],
-      ]),
-      party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
   const useBurst = (context: KitContext) =>
     passiveModule.onKitEvent?.(
       { characterId: TRAVELER_CHARACTER_ID, energyCost: 60, kind: KitEventKind.BurstUsed },
@@ -73,7 +65,7 @@ describe(createMournfulTributePassiveModule, () => {
   test("for 3.5 seconds after the wielder's burst, its Lunar-Charged DMG rises 36%", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     useBurst(context);
     const damageBonuses = [
       priceReaction(context, LunarReactionType.LunarCharged),
@@ -89,7 +81,7 @@ describe(createMournfulTributePassiveModule, () => {
   test("a Lunar-Charged the wielder triggers gives Requiem of Ruin, 28% CRIT DMG for 6 seconds", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     triggerReaction(context, LunarReactionType.LunarCharged);
     const bonuses = readBonuses(context);
     stepKitSeconds(context, 6);
@@ -105,7 +97,7 @@ describe(createMournfulTributePassiveModule, () => {
   ])("%s gives nothing", (_title, reactionType, striker, activeIndex) => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     context.party.activeIndex = activeIndex;
     triggerReaction(context, reactionType, striker);
 
@@ -116,7 +108,7 @@ describe(createMournfulTributePassiveModule, () => {
   test("a Lunar-Charged the wielder triggers restores 12 Energy, once every 14 seconds", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     triggerReaction(context, LunarReactionType.LunarCharged);
     stepKitSeconds(context, 13.9);
     triggerReaction(context, LunarReactionType.LunarCharged);

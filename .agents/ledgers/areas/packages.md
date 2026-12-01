@@ -632,7 +632,7 @@
 - `packages/genshin-world/src/services/weapon/passives` — `addRiseUnits.ts`, `checkHasPathfindersLight.ts`, `checkIsStackingHit.ts`, `countRiseUnits.ts`, `createHealthChanged.test.ts`, `createSkillUsed.test.ts`, `createWeaponEnemy.test.ts`, `getBuffs.test.ts`, `getExtendedStatus.ts`
 - `packages/genshin-world/src/services/weapon/passives` — `checkIsWanderingStrikerAttack.ts`, `countWavesplitterStacks.ts`, `readAttributeTotal.test.ts`
 - `packages/genshin-world/src/services/weapon/passives` — `clearBoundlessBlessing.ts`
-- `packages/genshin-world/src/services/weapon/passives` — `checkHasJadeBuffs.ts`, `checkIsJadeBuff.ts`
+- `packages/genshin-world/src/services/weapon/passives` — `checkHasJadeBuffs.ts`, `checkIsJadeBuff.ts`, `checkIsOppidanBuff.ts`, `checkIsOppidanStatus.ts`, `createTeamContext.test.ts`, `findOppidanBuff.ts`, `setOppidanBuff.ts`
 - `packages/genshin-world/src/services/weapon` — `readWeaponLevelRequiredExps.ts`, `refineWeapon.test.ts`, `refineWeapon.ts`, `setBagWeapon.test.ts`, `setBagWeapon.ts`
 - `packages/genshin-world/src/services/weapon` — `reportRefusal.ts`
 - `packages/genshin-world/src/services` — `weekly`, `wildlife`

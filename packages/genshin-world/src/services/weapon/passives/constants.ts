@@ -47,3 +47,9 @@ export const DOLOROUS_STROKE_SKILL_TAGS = new Set<AttackTag | undefined>([
 // The buff sources the Purifying Crown and Repentance suites assert by value, imported rather than mirrored
 export const PURIFYING_CROWN_SOURCE = "purifyingCrown";
 export const REPENTANCE_AND_REDEMPTION_SOURCE = "repentanceAndRedemption";
+// The status ids and buff source of Oppidan Ambush, which the passive and its helpers share
+export const OPPIDAN_AMBUSH_DECAY_ID = "oppidanAmbushDecay";
+export const OPPIDAN_AMBUSH_HOLD_ID = "oppidanAmbushHold";
+export const OPPIDAN_AMBUSH_SOURCE = "oppidanAmbush";
+// The buff source Press the Advantage names its stacks from, which its suite asserts by prefix
+export const PRESS_THE_ADVANTAGE_SOURCE = "pressTheAdvantage";

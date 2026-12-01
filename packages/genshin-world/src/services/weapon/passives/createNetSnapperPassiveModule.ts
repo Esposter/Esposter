@@ -1,6 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
@@ -41,8 +42,7 @@ export const createNetSnapperPassiveModule = (params: number[]): PassiveModule =
         return;
       }
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         event.attackTag === undefined ||
         !checkIsKitStatusActive(effects, characterId, FLOWRIDER_ID) ||
         !queueCooldownHit(

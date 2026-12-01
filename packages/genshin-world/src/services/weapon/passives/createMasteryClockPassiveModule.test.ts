@@ -6,9 +6,9 @@ import { Attribute } from "#src/models/character/Attribute";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { createParty } from "#src/services/party/createParty";
+import { stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { createMasteryClockPassiveModule } from "#src/services/weapon/passives/createMasteryClockPassiveModule";
+import { createTeamContext } from "#src/services/weapon/passives/createTeamContext.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -21,15 +21,6 @@ const findBuff = (context: KitContext, characterId: number): KitBuff | undefined
 describe(createMasteryClockPassiveModule, () => {
   const wielder = createWielderCombatant([{ attribute: Attribute.ElementalMastery, value: 100 }]);
   const other = { ...wielder, characterId: OTHER_CHARACTER_ID };
-  const createContext = (activeCombatant = wielder): KitContext =>
-    createKitTestContext(wielder, {
-      activeCombatant,
-      characterIdCombatantMap: new Map([
-        [OTHER_CHARACTER_ID, other],
-        [TRAVELER_CHARACTER_ID, wielder],
-      ]),
-      party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
   // The given seconds stepped through the team's effects and then the passive's own clock, as the world steps them
   const stepSeconds = (context: KitContext, passiveModule: PassiveModule, seconds: number) => {
     for (let stepIndex = 0; stepIndex < Math.round(seconds / FIXED_STEP_SECONDS); stepIndex++) {
@@ -49,7 +40,7 @@ describe(createMasteryClockPassiveModule, () => {
   test("each tick gives the wielder its Elemental Mastery's share as Energy Recharge, and a nearby member the rank's share of it", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     stepSeconds(context, jinnisWhisper, 10.5);
 
     expect(findBuff(context, TRAVELER_CHARACTER_ID)?.amount).toBeCloseTo(0.036);
@@ -59,7 +50,7 @@ describe(createMasteryClockPassiveModule, () => {
   test("a tick refreshes the buff rather than stacking it, restarting the rank's seconds", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     stepSeconds(context, jinnisWhisper, 20.5);
 
     expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(2);
@@ -75,7 +66,7 @@ describe(createMasteryClockPassiveModule, () => {
       attribute: Attribute.EnergyRecharge,
       valueScale: 0.01,
     });
-    const context = createContext(other);
+    const context = createTeamContext(wielder, other, other);
     stepSeconds(context, jinnisWhisperFifthRank, 10.5);
 
     expect(findBuff(context, TRAVELER_CHARACTER_ID)?.amount).toBeCloseTo(0.072);
@@ -89,7 +80,7 @@ describe(createMasteryClockPassiveModule, () => {
       attribute: Attribute.Attack,
       valueScale: 1,
     });
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     stepSeconds(context, desertPavilion, 10.5);
 
     expect(findBuff(context, TRAVELER_CHARACTER_ID)?.attribute).toBe(Attribute.Attack);

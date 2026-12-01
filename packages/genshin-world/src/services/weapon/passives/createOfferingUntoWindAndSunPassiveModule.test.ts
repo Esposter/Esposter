@@ -1,5 +1,3 @@
-import type { KitContext } from "#src/models/kit/KitContext";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -7,12 +5,12 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { createParty } from "#src/services/party/createParty";
 import { createOfferingUntoWindAndSunPassiveModule } from "#src/services/weapon/passives/createOfferingUntoWindAndSunPassiveModule";
+import { createTeamContext } from "#src/services/weapon/passives/createTeamContext.test";
 import { priceWielderStrike } from "#src/services/weapon/passives/priceWielderStrike.test";
 import { describe, expect, test } from "vitest";
 
@@ -26,14 +24,6 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const wielder = createKitCombatant(TRAVELER_CHARACTER_ID, getPassiveKit(TRAVELER_KIT, [passiveModule]));
   const other = createKitCombatant(OTHER_CHARACTER_ID, TRAVELER_KIT);
-  const createContext = (): KitContext =>
-    createKitTestContext(wielder, {
-      characterIdCombatantMap: new Map([
-        [OTHER_CHARACTER_ID, other],
-        [TRAVELER_CHARACTER_ID, wielder],
-      ]),
-      party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
 
   test.each([
     ["the wielder on the field", 0, wielder, 0.28],
@@ -42,7 +32,7 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
   ])("a shield the wielder casts on the field raises the DMG of %s", (_title, activeIndex, striker, damageBonus) => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
     context.party.activeIndex = activeIndex;
 
@@ -55,7 +45,7 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
   ])("a shield %s gives nothing", (_title, casterCharacterId, activeIndex) => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     context.party.activeIndex = activeIndex;
     castKitShield(context, casterCharacterId, { health: 1, secondsRemaining: 10 });
     context.party.activeIndex = 0;
@@ -66,7 +56,7 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
   test("its Mirror of Night ends after 15 seconds, and a shield within 14 seconds of its start does not renew it", () => {
     expect.hasAssertions();
 
-    const context = createContext();
+    const context = createTeamContext(wielder, other);
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
     stepKitSeconds(context, 10);
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });

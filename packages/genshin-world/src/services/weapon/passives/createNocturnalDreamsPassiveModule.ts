@@ -2,7 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
 
@@ -17,7 +17,7 @@ export const createNocturnalDreamsPassiveModule = (params: number[]): PassiveMod
   const skillSeconds = takeOne(params, 3);
   return {
     onKitEvent: (event, { kitEffectState }, combatant) => {
-      if (event.kind !== KitEventKind.DamageTaken || event.striker.characterId !== combatant.characterId) return;
+      if (!checkIsOwnDamageTaken(event, combatant)) return;
       if (event.attackTag === AttackTag.ChargedAttack)
         buffKitMember(kitEffectState, combatant.characterId, {
           amount: chargedAttackMastery,
