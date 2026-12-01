@@ -11,6 +11,7 @@ import {
   UP,
 } from "#src/services/windrise/constants";
 import { getSlope } from "#src/services/windrise/getSlope";
+import { takeOne } from "@esposter/shared";
 import {
   computeScatterPoints,
   createSeededRandom,
@@ -55,8 +56,8 @@ export const computeWindrisePlants = (
   const plantColors = new Float32Array(plantCount * 3);
   const random = createSeededRandom(key + 1);
   for (let plantIndex = 0; plantIndex < plantCount; plantIndex++) {
-    const x = points[plantIndex * 2] ?? 0;
-    const z = points[plantIndex * 2 + 1] ?? 0;
+    const x = takeOne(points, plantIndex * 2);
+    const z = takeOne(points, plantIndex * 2 + 1);
     translation.set(x, getHeight(left + x, back + z), z);
     rotation.setFromAxisAngle(UP, random() * Math.PI * 2);
     scale.setScalar(MathUtils.lerp(FLOWER_MIN_SIZE, FLOWER_MAX_SIZE, random()));
