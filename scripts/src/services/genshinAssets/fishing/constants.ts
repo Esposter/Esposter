@@ -14,3 +14,6 @@ export const FISHING_PROP_COMPONENTS: readonly DerivedAssetComponent[] = [
   DerivedAssetComponent.Inazuma,
   DerivedAssetComponent.Natlan,
 ];
+// The main quest the wiki names beside the Serenitea Pot for fishing's unlock, Exploding Population. Its progress is
+// Saved under this id
+export const FISHING_UNLOCK_QUEST_ID = 70_661;

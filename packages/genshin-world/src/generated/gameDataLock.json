@@ -794,6 +794,12 @@
       "scope": "fishing/skills",
       "sha256": "c8bc79e78a7457f75eae849d8be60a06d0e689b0562d091421848c99432a6d66"
     },
+    "fishing/unlock": {
+      "bytes": 36,
+      "extension": ".json",
+      "scope": "fishing/unlock",
+      "sha256": "96060a3d32294c8ad247520b04f6efb397d48dcdff9e517127125b2ef267d6b9"
+    },
     "forging/dailyPointCap": {
       "bytes": 6,
       "extension": ".json",

@@ -120,6 +120,7 @@ export const GameDataKeys = {
     rewards: "fishing/rewards",
     rods: "fishing/rods",
     skills: "fishing/skills",
+    unlock: "fishing/unlock",
   },
   forging: { dailyPointCap: "forging/dailyPointCap", recipes: "forging/recipes", talents: "forging/talents" },
   friendship: { friendship: "friendship/friendship" },

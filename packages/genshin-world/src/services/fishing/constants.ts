@@ -18,10 +18,6 @@ export const FISH_RESPAWN_DURATION: Temporal.Duration = Temporal.Duration.from({
 export const REEL_BAR_MAX = 100;
 // Provisional: the same recording sets how many seconds the line may lie out of its zone before it breaks
 export const REEL_LOST_OUT_OF_ZONE_SECONDS = 3;
-// The main quest the wiki names beside the Pot for the unlock, Exploding Population.
-// It is keyed by the id its progress is saved under.
-// The save carries a quest only once it is in the carried quests, which holds it out for now.
-export const SERENITEA_POT_QUEST_ID = "70661";
 // Provisional: how long a strike's splash shows, in seconds, from the moment the strike hooks the fish
 export const FISHING_SPLASH_SECONDS = 1;
 // The body a hooked fish is drawn as until a fit gives it one, in metres.

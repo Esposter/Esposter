@@ -4,6 +4,7 @@ import type { FishingCast } from "#src/models/fishing/FishingCast";
 import type { FishingPointPlace } from "#src/models/fishing/FishingPointPlace";
 import type { FishingPool } from "#src/models/fishing/FishingPool";
 import type { FishingPropPlace } from "#src/models/fishing/FishingPropPlace";
+import type { FishingUnlock } from "#src/models/fishing/FishingUnlock";
 import type { FishProficient } from "#src/models/fishing/FishProficient";
 import type { FishReward } from "#src/models/fishing/FishReward";
 import type { FishRod } from "#src/models/fishing/FishRod";
@@ -18,7 +19,6 @@ import { computeFishingPointPlaces } from "#src/services/fishing/computeFishingP
 import { computeFishingSplash } from "#src/services/fishing/computeFishingSplash";
 import { computeFishingZone } from "#src/services/fishing/computeFishingZone";
 import { computeStandingFishingStocks } from "#src/services/fishing/computeStandingFishingStocks";
-import { SERENITEA_POT_QUEST_ID } from "#src/services/fishing/constants";
 import { drawFishingPointFish } from "#src/services/fishing/drawFishingPointFish";
 import { drawFishingRange } from "#src/services/fishing/drawFishingRange";
 import { drawFishingZoneTravel } from "#src/services/fishing/drawFishingZoneTravel";
@@ -28,12 +28,12 @@ import { readFishBaits } from "#src/services/fishing/readFishBaits";
 import { readFishingPoints } from "#src/services/fishing/readFishingPoints";
 import { readFishingPools } from "#src/services/fishing/readFishingPools";
 import { readFishingProps } from "#src/services/fishing/readFishingProps";
+import { readFishingUnlock } from "#src/services/fishing/readFishingUnlock";
 import { readFishProficiencies } from "#src/services/fishing/readFishProficiencies";
 import { readFishRewards } from "#src/services/fishing/readFishRewards";
 import { readFishRods } from "#src/services/fishing/readFishRods";
 import { startFishingCast } from "#src/services/fishing/startFishingCast";
 import { stepFishingCast } from "#src/services/fishing/stepFishingCast";
-import { HOME_POT_GADGET_ID } from "#src/services/home/constants";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { computeGameHour } from "#src/services/time/computeGameHour";
 import { useWorldQuestsStore } from "#src/store/quests";
@@ -67,6 +67,7 @@ export const useWorldFishing = ({
   const rods = shallowRef<FishRod[]>([]);
   const proficiencyMap = shallowRef<ReadonlyMap<number, FishProficient>>(new Map());
   const rewardMap = shallowRef<ReadonlyMap<number, FishReward>>(new Map());
+  const fishingUnlock = shallowRef<FishingUnlock | undefined>();
   // The catches each stock holds that are not yet back, by the stock's key
   const caughtAtMap = shallowRef<ReadonlyMap<string, readonly Temporal.Instant[]>>(savedFishingCatchAts);
   getSynchronizedFunction(() =>
@@ -80,11 +81,13 @@ export const useWorldFishing = ({
         readFishProficiencies(worldSessionStore.gameDataBaseUrl),
         readFishRewards(worldSessionStore.gameDataBaseUrl),
         readFishingProps(worldSessionStore.gameDataBaseUrl),
+        readFishingUnlock(worldSessionStore.gameDataBaseUrl),
       ]),
     ).match(
-      ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, props]) => {
+      ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, props, unlock]) => {
         fishingPoints.value = points;
         fishingProps.value = props;
+        fishingUnlock.value = unlock;
         pools.value = regionPools;
         fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
         baits.value = fishBaits;
@@ -100,9 +103,10 @@ export const useWorldFishing = ({
   // The Serenitea Pot is held in the bag, and the quest that unlocks fishing is finished once it is carried. A quest
   // Not carried leaves the gate to the Pot alone
   const isFishingOpen = computed(() => {
-    const quest = quests.value.find(({ id }) => id === SERENITEA_POT_QUEST_ID);
+    const unlock = fishingUnlock.value;
+    const quest = unlock && quests.value.find(({ id }) => id === String(unlock.questId));
     return checkIsFishingOpen({
-      isSereniteaPotOwned: inventory.value.items.some(({ definition }) => definition.id === HOME_POT_GADGET_ID),
+      isSereniteaPotOwned: inventory.value.items.some(({ definition }) => definition.id === unlock?.potItemId),
       isSereniteaPotQuestFinished:
         quest === undefined ? undefined : checkIsQuestFinished(quest, questProgressMap.value.get(quest.id)),
     });
