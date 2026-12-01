@@ -19,8 +19,6 @@ export const addProfanityFilterMiddleware = <
   procedure.use(({ input, next }) => {
     for (const key of keys) {
       const value = input[key];
-      /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- 0 and false are real inputs, only the empty
-         string is absent */
       if (value === null || value === undefined || value === "") continue;
       else if (typeof value !== "string")
         throw new TRPCError({ code: "BAD_REQUEST", message: `${key} must be a string.` });

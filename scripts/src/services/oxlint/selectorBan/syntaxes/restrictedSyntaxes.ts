@@ -198,16 +198,6 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       selector:
         "CallExpression[callee.name='computed'] :matches(CallExpression[callee.object.name='Date'][callee.property.name='now'], NewExpression[callee.name='Date'][arguments.length=0])",
     },
-    {
-      // The empty string is the one empty value of an app-owned string, so every test for it is one shape, its
-      // Truthiness, and a comparison with it gives that shape up. A field holding spaces is not blank, so text a
-      // Person typed reads through `checkIsBlankText`, which a component may call where it may not trim. A
-      // Comparison survives only where falsy values diverge (a union holding `0` or `false`), and the
-      // Directive names that on its line
-      message:
-        'Check the empty string by truthiness — `if (value)`, `!value`, `.filter(Boolean)` — never compare it with `""`. Text a person typed reads through `checkIsBlankText(value)` from `@esposter/shared`, since a field holding spaces is not blank. Where falsy values diverge (a union holding `0` or `false`), disable this on the line with that reason. See the absent-values skill.',
-      selector: "BinaryExpression[operator=/^[!=]==?$/]:matches([right.value=''], [left.value=''])",
-    },
   ],
   files: SCRIPT_FILES,
   isTemplate: true,

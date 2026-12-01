@@ -25,8 +25,6 @@ export const mapBlockToken = (token: Token, mapBlockTokens: TokensMapper): JSONC
     return [
       {
         attrs: { language: token.lang || null },
-        /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- undefined is no text, so only the empty
-           string leaves the content out */
         ...(token.text === "" ? {} : { content: [{ text: token.text, type: "text" }] }),
         type: "codeBlock",
       },

@@ -11,6 +11,8 @@ description: Apply when fixing lint errors, editing oxlint.config.ts, configurin
 - **A plugin for the file-organization skill's models rule** (an `interface` or `type` outside `models/`). Every one of its exceptions is a roster — path globs for the trees whose files are the type, name suffixes for hook maps and a composable's own options, a directory test for composables — and a roster is the maintenance the decision tree in `references/custom-js-plugins.md` rejects. The rule stays a review and sweep rule.
 - **The tool names in `comments/no-capitalized-identifier`** (`Pnpm`, `Oxlint`, `Tinybench` — the tool-name alternation in `.agents/ledgers/comments.md`'s find recipe). The list grows with every tool the repo adopts, and nothing in one file says a word was ever lowercase, so the rule decides only the names a function prefix or the file's own bindings prove; the rest stays the ledger's grep.
 
+- **A selector ban on comparing with `""`.** Whether the other side is free text a person typed, an id, a cursor, a token or content where whitespace is the point is a fact of its meaning, and a selector reads only syntax, so nearly every hit was a directive naming what the value was. The convention (truthiness for the sentinel, `checkIsBlankText` for typed text) is a review rule, found by the `string-utils` ledger's recipe.
+
 ## Deep Dives
 
 - `references/lint-configuration.md` — when editing `oxlint.config.ts` (a category, a rule entry, an `overrides` scope), probing a rule check-only, deleting a disable directive, or bumping oxlint.

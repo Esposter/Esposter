@@ -23,8 +23,6 @@ export const readMjmlNode = <TContext, TContent extends MjmlRichText>(
   const definition = getBlockTypeDefinition(registry, type);
   const { alt, id: idAttribute, ...attributes } = element.attributes;
   // An alt attribute as the document holds it, where empty marks an image decorative.
-  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- undefined is no alt, not an empty one, so only the
-     written empty alt marks it decorative */
   const isDecorative = definition?.hasAlternativeText === true && alt === "";
   const slotNames = Object.keys(definition?.slots ?? {});
   // A source attribute named after a prop the node writes itself is refused under its name.

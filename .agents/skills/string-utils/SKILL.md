@@ -44,7 +44,7 @@ The default trim in app code — reach for it over a bare `.trim()`:
 
 ## Blank tests — `checkIsBlankText`
 
-A field holding spaces is not blank, so a blank test on text a person or an input supplies reads the trimmed value: `checkIsBlankText(value)` (`@esposter/shared`), and `checkIsBlankText(value) ? fallback : value` in place of a `||` fallback. A component calls the predicate, since it may not trim. A comparison with `""` is the `restrictedSyntaxes.ts` error on any operand: an id, a server-issued value, a sentinel or an untrimmed line is checked by truthiness (the `absent-values` skill), and the comparison survives only where falsy values diverge, with a directive naming the value. A fallback to `""` is not a hit, since an empty fallback renders the same as a blank value.
+A field holding spaces is not blank, so a blank test on text a person or an input supplies reads the trimmed value: `checkIsBlankText(value)` (`@esposter/shared`), and `checkIsBlankText(value) ? fallback : value` in place of a `||` fallback. A component calls the predicate, since it may not trim. A comparison with `""` is a review finding, not a lint error, since whether the other side is free text is a fact of its meaning that no selector reads: an id, a server-issued value, a sentinel or an untrimmed line is checked by truthiness (the `absent-values` skill), and the comparison survives only where falsy values diverge or the whitespace is the content (rich text, markdown, a diff). A fallback to `""` is not a hit, since an empty fallback renders the same as a blank value.
 
 ## Zod Schema Alignment
 
