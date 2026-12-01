@@ -70,6 +70,7 @@ export { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 export { gcgDeckSchema } from "#src/models/gcg/gcgDeckSchema";
 export { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 export { gcgStandardRuleSchema } from "#src/models/gcg/gcgStandardRuleSchema";
+export { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 export { skillGlyphsSchema } from "#src/models/hud/SkillGlyphs";
 export { SkillGlyphTones } from "#src/models/hud/SkillGlyphTones";
 export { DestroyRule } from "#src/models/inventory/DestroyRule";

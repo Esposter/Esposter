@@ -4,7 +4,7 @@ import type { ExcelGcgDeckRow } from "#src/models/genshinAssets/gcg/ExcelGcgDeck
 import type { ExcelGcgSkillRow } from "#src/models/genshinAssets/gcg/ExcelGcgSkillRow";
 
 import { toGcgDeck } from "#src/services/genshinAssets/gcg/toGcgDeck";
-import { Element, GcgCardKind, GcgSkillKind } from "genshin-world/definitions";
+import { Element, GcgCardKind, GcgSkillKind, GcgWeaponKind } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(toGcgDeck, () => {
@@ -28,7 +28,7 @@ describe(toGcgDeck, () => {
       maxEnergy: 3,
       nameTextMapHash: CHARACTER_NAME_TEXT_ID,
       skillList: [SKILL_ID],
-      tagList: ["GCG_TAG_ELEMENT_PYRO", "GCG_TAG_WEAPON_ALPHA"],
+      tagList: ["GCG_TAG_ELEMENT_PYRO", "GCG_TAG_WEAPON_SWORD"],
     };
     const skillRow: ExcelGcgSkillRow = {
       costList: [],
@@ -70,7 +70,7 @@ describe(toGcgDeck, () => {
           maxEnergy: 3,
           nameTextId: CHARACTER_NAME_TEXT_ID,
           skills: [{ costs: [], effect: "Effect_Alpha", energyGain: 1, id: SKILL_ID, kind: GcgSkillKind.NormalAttack }],
-          weapon: "ALPHA",
+          weapon: GcgWeaponKind.Sword,
         },
       ],
     });
@@ -88,7 +88,7 @@ describe(toGcgDeck, () => {
       id: WEAPON_CARD_ID,
       nameTextMapHash: CARD_NAME_TEXT_ID,
       skillList: [],
-      tagList: ["GCG_TAG_WEAPON", "GCG_TAG_WEAPON_ALPHA"],
+      tagList: ["GCG_TAG_WEAPON", "GCG_TAG_WEAPON_POLE"],
     };
 
     expect(toGcgDeck(deckRow, [], [], [weaponRow], [], []).cards).toStrictEqual([
@@ -100,7 +100,7 @@ describe(toGcgDeck, () => {
         isLocation: false,
         kind: GcgCardKind.Weapon,
         nameTextId: CARD_NAME_TEXT_ID,
-        weapon: "ALPHA",
+        weapon: GcgWeaponKind.Polearm,
       },
     ]);
   });
@@ -117,7 +117,7 @@ describe(toGcgDeck, () => {
       maxEnergy: 3,
       nameTextMapHash: CHARACTER_NAME_TEXT_ID,
       skillList: [],
-      tagList: ["GCG_TAG_ELEMENT_CRYO", "GCG_TAG_WEAPON_BETA", "GCG_TAG_NATION_GAMMA"],
+      tagList: ["GCG_TAG_ELEMENT_CRYO", "GCG_TAG_WEAPON_CATALYST", "GCG_TAG_NATION_GAMMA"],
     };
 
     expect(toGcgDeck(deckRow, [characterRow], [], [], [], []).characters).toStrictEqual([
@@ -130,7 +130,7 @@ describe(toGcgDeck, () => {
         nameTextId: CHARACTER_NAME_TEXT_ID,
         nation: "GAMMA",
         skills: [],
-        weapon: "BETA",
+        weapon: GcgWeaponKind.Catalyst,
       },
     ]);
   });
@@ -175,7 +175,7 @@ describe(toGcgDeck, () => {
       maxEnergy: 3,
       nameTextMapHash: CHARACTER_NAME_TEXT_ID,
       skillList: [SKILL_ID],
-      tagList: ["GCG_TAG_ELEMENT_PYRO"],
+      tagList: ["GCG_TAG_ELEMENT_PYRO", "GCG_TAG_WEAPON_NONE"],
     };
     const skillRow: ExcelGcgSkillRow = {
       costList: [{ count: 0 }],
@@ -198,9 +198,47 @@ describe(toGcgDeck, () => {
           maxEnergy: 3,
           nameTextId: CHARACTER_NAME_TEXT_ID,
           skills: [{ costs: [], effect: "Effect_Alpha", energyGain: 1, id: SKILL_ID, kind: GcgSkillKind.NormalAttack }],
-          weapon: "",
+          weapon: GcgWeaponKind.None,
         },
       ],
     });
+  });
+
+  test("should refuse a character whose weapon tag names no weapon kind", () => {
+    expect.hasAssertions();
+
+    const deckRow: ExcelGcgDeckRow = { cardList: [], characterList: [CHARACTER_ID], id: DECK_ID };
+    const characterRow: ExcelGcgCharRow = {
+      descTextMapHash: CHARACTER_DESCRIPTION_TEXT_ID,
+      hp: 10,
+      id: CHARACTER_ID,
+      maxEnergy: 3,
+      nameTextMapHash: CHARACTER_NAME_TEXT_ID,
+      skillList: [],
+      tagList: ["GCG_TAG_ELEMENT_PYRO", "GCG_TAG_WEAPON_SPEAR"],
+    };
+
+    expect(() => toGcgDeck(deckRow, [characterRow], [], [], [], [])).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: deck, row 3 names no weapon kind SPEAR]`,
+    );
+  });
+
+  test("should refuse a character that names no weapon tag", () => {
+    expect.hasAssertions();
+
+    const deckRow: ExcelGcgDeckRow = { cardList: [], characterList: [CHARACTER_ID], id: DECK_ID };
+    const characterRow: ExcelGcgCharRow = {
+      descTextMapHash: CHARACTER_DESCRIPTION_TEXT_ID,
+      hp: 10,
+      id: CHARACTER_ID,
+      maxEnergy: 3,
+      nameTextMapHash: CHARACTER_NAME_TEXT_ID,
+      skillList: [],
+      tagList: ["GCG_TAG_ELEMENT_PYRO"],
+    };
+
+    expect(() => toGcgDeck(deckRow, [characterRow], [], [], [], [])).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: deck, character 3 names no weapon]`,
+    );
   });
 });

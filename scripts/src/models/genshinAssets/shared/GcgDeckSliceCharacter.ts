@@ -1,5 +1,5 @@
 import type { GcgDeckSliceSkill } from "#src/models/genshinAssets/shared/GcgDeckSliceSkill";
-import type { Element } from "genshin-world";
+import type { Element, GcgWeaponKind } from "genshin-world";
 
 // A character of a deck as the slice writes it: its id, its name and description text ids, its element, HP and energy,
 // Its weapon's kind and its skills
@@ -12,5 +12,5 @@ export interface GcgDeckSliceCharacter {
   nameTextId: number;
   nation?: string | undefined;
   skills: GcgDeckSliceSkill[];
-  weapon: string;
+  weapon: GcgWeaponKind;
 }
