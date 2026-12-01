@@ -9,7 +9,7 @@ import { addPyroScorpionToHand } from "#src/services/gcg/cards/addPyroScorpionTo
 import { addScorpionBlessingStack } from "#src/services/gcg/cards/addScorpionBlessingStack";
 import { BURNING_ASSAULT_ID } from "#src/services/gcg/cards/constants";
 import { findActiveScorpocalypse } from "#src/services/gcg/cards/findActiveScorpocalypse";
-import { readScorpionBlessingStacks } from "#src/services/gcg/cards/readScorpionBlessingStacks";
+import { getScorpionBlessingStacks } from "#src/services/gcg/cards/getScorpionBlessingStacks";
 import { spendScorpionBlessingStacks } from "#src/services/gcg/cards/spendScorpionBlessingStacks";
 import { takeOne } from "@esposter/shared";
 
@@ -43,7 +43,7 @@ export const burningAssault: GcgSkillModule = {
     const side = takeOne(duel.sides, sideIndex);
     const scorpocalypse = findActiveScorpocalypse(side);
     if (scorpocalypse) scorpocalypse.counter = 0;
-    return { damageType: Element.Pyro, value: BURNING_ASSAULT_DAMAGE + readScorpionBlessingStacks(side) };
+    return { damageType: Element.Pyro, value: BURNING_ASSAULT_DAMAGE + getScorpionBlessingStacks(side) };
   },
 };
 

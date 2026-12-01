@@ -1,10 +1,13 @@
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
-import { GcgPhase } from "#src/models/gcg/GcgPhase";
-import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
+import {
+  LOTUS_FLOWER_CRISP_ID,
+  MUSHROOM_PIZZA_ID,
+  MUSHROOM_PIZZA_IN_EFFECT_ID,
+} from "#src/services/gcg/cards/constants";
+import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { mushroomPizza } from "#src/services/gcg/cards/mushroomPizza";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { runGcgEndPhase } from "#src/services/gcg/runGcgEndPhase";
@@ -14,47 +17,17 @@ describe("mushroomPizza", () => {
   const MAX_HP = 10;
   const WOUNDED_HP = 5;
   const TARGET_INDEX = 1;
-  const LOTUS_FLOWER_CRISP_STATUS_ID = 333_003;
 
-  const createSide = (): GcgSideState => ({
-    activeIndex: 0,
-    cards: [],
-    characters: [0, 1].map((id) =>
-      createGcgCharacterState({ character: { id }, hp: id === TARGET_INDEX ? WOUNDED_HP : MAX_HP }),
-    ),
-    deckCardIds: [],
-    dice: [],
-    drawPile: [],
-    hand: [],
-    hasDeclaredEnd: false,
-    hasPrepared: true,
-    hasRolled: true,
-    isReplacementPending: false,
-    onstages: [],
-    summons: [],
-    supports: [],
-    usedCardIds: [],
-    usedSkillIds: [],
-  });
-
-  const createDuel = (side: GcgSideState): GcgDuel => ({
-    actingSideIndex: 0,
-    cardModules: GcgCardIdModuleMap,
-    firstSideIndex: 0,
-    nextFirstSideIndex: 0,
-    phase: GcgPhase.Action,
-    random: () => 0,
-    round: 1,
-    rule: { drawCount: 2, handCardLimit: 10, reactions: [] },
-    sides: [side, createSide()],
-    skillModules: GcgEffectNameSkillModuleMap,
-  });
+  const createSide = (): GcgSideState =>
+    createSideState(
+      [0, 1].map((id) => createGcgCharacterState({ character: { id }, hp: id === TARGET_INDEX ? WOUNDED_HP : MAX_HP })),
+    );
 
   test("should heal the target character for one HP on play", () => {
     expect.hasAssertions();
 
     const side = createSide();
-    const context: GcgEffectContext = { duel: createDuel(side), sideIndex: 0 };
+    const context: GcgEffectContext = { duel: createDuel([side, createSide()]), sideIndex: 0 };
     mushroomPizza.play?.(context, TARGET_INDEX);
 
     expect(side.characters.map(({ hp }) => hp)).toStrictEqual([MAX_HP, WOUNDED_HP + 1]);
@@ -64,12 +37,12 @@ describe("mushroomPizza", () => {
     expect.hasAssertions();
 
     const side = createSide();
-    const context: GcgEffectContext = { duel: createDuel(side), sideIndex: 0 };
+    const context: GcgEffectContext = { duel: createDuel([side, createSide()]), sideIndex: 0 };
     mushroomPizza.play?.(context, TARGET_INDEX);
 
     expect(side.characters[TARGET_INDEX]?.statuses).toStrictEqual([
-      { cardId: 333_007, counter: 0, rounds: 1, usages: 0 },
-      { cardId: 303_305, counter: 0, rounds: 0, usages: 2 },
+      { cardId: MUSHROOM_PIZZA_ID, counter: 0, rounds: 1, usages: 0 },
+      { cardId: MUSHROOM_PIZZA_IN_EFFECT_ID, counter: 0, rounds: 0, usages: 2 },
     ]);
   });
 
@@ -77,7 +50,7 @@ describe("mushroomPizza", () => {
     expect.hasAssertions();
 
     const side = createSide();
-    const duel = createDuel(side);
+    const duel = createDuel([side, createSide()]);
     mushroomPizza.play?.({ duel, sideIndex: 0 }, TARGET_INDEX);
     runGcgEndPhase(duel);
 
@@ -86,7 +59,7 @@ describe("mushroomPizza", () => {
       statuses: side.characters[TARGET_INDEX]?.statuses,
     }).toStrictEqual({
       hp: [MAX_HP, WOUNDED_HP + 2],
-      statuses: [{ cardId: 303_305, counter: 0, rounds: 0, usages: 1 }],
+      statuses: [{ cardId: MUSHROOM_PIZZA_IN_EFFECT_ID, counter: 0, rounds: 0, usages: 1 }],
     });
 
     runGcgEndPhase(duel);
@@ -101,14 +74,9 @@ describe("mushroomPizza", () => {
     expect.hasAssertions();
 
     const side = createSide();
-    side.characters[TARGET_INDEX]?.statuses.push({
-      cardId: LOTUS_FLOWER_CRISP_STATUS_ID,
-      counter: 0,
-      rounds: 1,
-      usages: 1,
-    });
+    side.characters[TARGET_INDEX]?.statuses.push({ cardId: LOTUS_FLOWER_CRISP_ID, counter: 0, rounds: 1, usages: 1 });
 
-    expect(mushroomPizza.canPlay?.({ duel: createDuel(side), sideIndex: 0 }, TARGET_INDEX)).toBe(false);
+    expect(mushroomPizza.canPlay?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX)).toBe(false);
   });
 
   test("should be played on a character that holds no food this Round", () => {
@@ -116,6 +84,6 @@ describe("mushroomPizza", () => {
 
     const side = createSide();
 
-    expect(mushroomPizza.canPlay?.({ duel: createDuel(side), sideIndex: 0 }, TARGET_INDEX)).toBe(true);
+    expect(mushroomPizza.canPlay?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX)).toBe(true);
   });
 });

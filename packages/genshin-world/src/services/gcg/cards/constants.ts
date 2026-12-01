@@ -1,5 +1,5 @@
-// The card ids in one leaf module with no imports, so a card reads a sibling's id at load without the import cycle that
-// A sibling module would close
+// The card ids, and the heal that two modules of one card share, in one leaf module with no imports, so a card reads
+// A sibling's id at load without the import cycle that a sibling module would close
 export const ABSORBING_PRISM_ID = 224_011;
 export const ABYSSAL_SUMMONS_ID = 332_015;
 export const ADVENTURERS_BANDANA_ID = 312_001;
@@ -84,6 +84,7 @@ export const LUCKY_DOGS_SILVER_CIRCLET_ID = 312_002;
 export const MAGUU_KENKI_ID = 2501;
 export const MINTY_MEAT_ROLLS_ID = 333_008;
 export const MONDSTADT_HASH_BROWN_ID = 333_006;
+export const MUSHROOM_PIZZA_HEAL_VALUE = 1;
 export const MUSHROOM_PIZZA_ID = 333_007;
 export const MUSHROOM_PIZZA_IN_EFFECT_ID = 303_305;
 export const MYSTICAL_ABANDON_ID = 211_071;
