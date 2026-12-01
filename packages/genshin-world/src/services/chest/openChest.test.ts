@@ -11,6 +11,14 @@ describe(openChest, () => {
   const CHEST_ID = v7();
   const commonChest = { id: CHEST_ID, kind: ChestKind.Common, position: { x: 0, z: 0 } };
   const NO_OPENED_CHESTS: ReadonlySet<string> = new Set();
+  // The outcome of a chest that pays nothing and stays unopened
+  const NO_REWARD = {
+    adventureExp: 0,
+    bagDrops: [],
+    drops: [],
+    openedChestIds: NO_OPENED_CHESTS,
+    wallet: EMPTY_WALLET,
+  };
 
   test("rolls each reward within its range and keeps the chest as opened", () => {
     expect.hasAssertions();
@@ -161,22 +169,31 @@ describe(openChest, () => {
     ).toStrictEqual({ adventureExp: 0, bagDrops: [], drops: [], openedChestIds: opened, wallet: EMPTY_WALLET });
   });
 
-  test.each([
-    ["a dug chest pays no reward until its tier is measured", ChestKind.Buried],
-    ["leaves a chest of a kind with no reward yet unopened", ChestKind.Sealed],
-  ])("%s", (_title, kind) => {
+  test("a dug chest pays no reward until its tier is measured", () => {
     expect.hasAssertions();
 
-    const chest = { ...commonChest, kind };
+    const dugChest = { ...commonChest, kind: ChestKind.Buried };
 
     expect(
-      openChest(chest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
-    ).toStrictEqual({
-      adventureExp: 0,
-      bagDrops: [],
-      drops: [],
-      openedChestIds: NO_OPENED_CHESTS,
-      wallet: EMPTY_WALLET,
-    });
+      openChest(dugChest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
+    ).toStrictEqual(NO_REWARD);
+  });
+
+  test("leaves a chest of a kind with no reward yet unopened", () => {
+    expect.hasAssertions();
+
+    const sealedChest = { ...commonChest, kind: ChestKind.Sealed };
+
+    expect(
+      openChest(
+        sealedChest,
+        NO_OPENED_CHESTS,
+        EMPTY_WALLET,
+        () => 0,
+        Currency.AnemoSigil,
+        false,
+        NO_ARTIFACT_DROP_TABLES,
+      ),
+    ).toStrictEqual(NO_REWARD);
   });
 });
