@@ -53,9 +53,21 @@ describe(addFishingCatch, () => {
         materialDataMap,
         itemRooms,
       ),
-    ).toStrictEqual({
-      inventory: { items: [{ definition, id: 0, quantity: 1 }], nextId: 1, quickSwapItemIds: [] },
-      overflow: 0,
-    });
+    ).toStrictEqual({ items: [{ definition, id: 0, quantity: 1 }], nextId: 1, quickSwapItemIds: [] });
+  });
+
+  test("a catch the bag has no room for is refused, so the fish stays in its stock", () => {
+    expect.hasAssertions();
+
+    expect(
+      addFishingCatch(
+        { items: [], nextId: 0, quickSwapItemIds: [] },
+        { rewardId: SHARED_REWARD_ID },
+        rewards,
+        names,
+        materialDataMap,
+        { ...itemRooms, [ItemCategory.Material]: 0 },
+      ),
+    ).toBeUndefined();
   });
 });

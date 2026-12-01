@@ -168,12 +168,12 @@ export const useWorldInteractables = ({
         worldSessionStore.gameText[GameTextKey.ForgeTitle],
         getGroundHeight,
       ),
-      ...computeFishingInteractables(
-        fishingPointPlaces.value,
-        isFishingOpen.value,
-        worldSessionStore.gameText,
-        getGroundHeight,
-      ),
+      ...computeFishingInteractables({
+        fishingPoints: fishingPointPlaces.value,
+        gameText: worldSessionStore.gameText,
+        getHeight: getGroundHeight,
+        isFishingOpen: isFishingOpen.value,
+      }),
       ...(homePotPoint.value
         ? [computeHomePotInteractable(worldSessionStore.gameText, homePotPoint.value, getGroundHeight)]
         : []),

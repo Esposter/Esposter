@@ -18,8 +18,6 @@ export const FISH_RESPAWN_DURATION: Temporal.Duration = Temporal.Duration.from({
 export const REEL_BAR_MAX = 100;
 // Provisional: the same recording sets how many seconds the line may lie out of its zone before it breaks
 export const REEL_LOST_OUT_OF_ZONE_SECONDS = 3;
-// The Serenitea Pot as the bag holds it: the widget material the game names by its own text. Fishing needs one owned
-export const SERENITEA_POT_ITEM_ID = 220026;
 // The main quest the wiki names beside the Pot for the unlock, Exploding Population.
 // It is keyed by the id its progress is saved under.
 // The save carries a quest only once it is in the carried quests, which holds it out for now.

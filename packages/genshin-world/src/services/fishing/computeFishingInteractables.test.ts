@@ -14,14 +14,16 @@ describe(computeFishingInteractables, () => {
   test("fishing opens at a point once the Serenitea Pot is owned", () => {
     expect.hasAssertions();
 
-    expect(computeFishingInteractables([fishingPoint], true, gameText, getHeight)).toStrictEqual([
-      { id: "1", kind: InteractionKind.Use, name: "Fishing", position: { x: 1, y: HEIGHT, z: 2 } },
-    ]);
+    expect(
+      computeFishingInteractables({ fishingPoints: [fishingPoint], gameText, getHeight, isFishingOpen: true }),
+    ).toStrictEqual([{ id: "1", kind: InteractionKind.Use, name: "Fishing", position: { x: 1, y: HEIGHT, z: 2 } }]);
   });
 
   test("fishing stays closed before the Serenitea Pot is owned", () => {
     expect.hasAssertions();
 
-    expect(computeFishingInteractables([fishingPoint], false, gameText, getHeight)).toStrictEqual([]);
+    expect(
+      computeFishingInteractables({ fishingPoints: [fishingPoint], gameText, getHeight, isFishingOpen: false }),
+    ).toStrictEqual([]);
   });
 });

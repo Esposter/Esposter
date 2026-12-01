@@ -18,7 +18,7 @@ import { computeFishingPointPlaces } from "#src/services/fishing/computeFishingP
 import { computeFishingSplash } from "#src/services/fishing/computeFishingSplash";
 import { computeFishingZone } from "#src/services/fishing/computeFishingZone";
 import { computeStandingFishingStocks } from "#src/services/fishing/computeStandingFishingStocks";
-import { SERENITEA_POT_ITEM_ID, SERENITEA_POT_QUEST_ID } from "#src/services/fishing/constants";
+import { SERENITEA_POT_QUEST_ID } from "#src/services/fishing/constants";
 import { drawFishingPointFish } from "#src/services/fishing/drawFishingPointFish";
 import { drawFishingRange } from "#src/services/fishing/drawFishingRange";
 import { drawFishingZoneTravel } from "#src/services/fishing/drawFishingZoneTravel";
@@ -33,6 +33,7 @@ import { readFishRewards } from "#src/services/fishing/readFishRewards";
 import { readFishRods } from "#src/services/fishing/readFishRods";
 import { startFishingCast } from "#src/services/fishing/startFishingCast";
 import { stepFishingCast } from "#src/services/fishing/stepFishingCast";
+import { HOME_POT_GADGET_ID } from "#src/services/home/constants";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { computeGameHour } from "#src/services/time/computeGameHour";
 import { useWorldQuestsStore } from "#src/store/quests";
@@ -101,7 +102,7 @@ export const useWorldFishing = ({
   const isFishingOpen = computed(() => {
     const quest = quests.value.find(({ id }) => id === SERENITEA_POT_QUEST_ID);
     return checkIsFishingOpen({
-      isSereniteaPotOwned: inventory.value.items.some(({ definition }) => definition.id === SERENITEA_POT_ITEM_ID),
+      isSereniteaPotOwned: inventory.value.items.some(({ definition }) => definition.id === HOME_POT_GADGET_ID),
       isSereniteaPotQuestFinished:
         quest === undefined ? undefined : checkIsQuestFinished(quest, questProgressMap.value.get(quest.id)),
     });
@@ -177,17 +178,19 @@ export const useWorldFishing = ({
     }
     const next = stepFishingCast(cast.value, { isReeling, isStruck, seconds });
     if (next.phase === FishingPhase.Caught) {
-      setInventory(
-        addFishingCatch(
-          inventory.value,
-          next.fish,
-          rewardMap.value,
-          worldSessionStore.nameText,
-          worldSessionStore.materialDataMap,
-          worldSessionStore.itemRooms,
-        ).inventory,
+      const caughtInventory = addFishingCatch(
+        inventory.value,
+        next.fish,
+        rewardMap.value,
+        worldSessionStore.nameText,
+        worldSessionStore.materialDataMap,
+        worldSessionStore.itemRooms,
       );
-      caughtAtMap.value = computeFishingCatchAts(caughtAtMap.value, next.stockKey, getWorldNow());
+      // A catch the bag has no room for is refused, and the fish stays in its stock
+      if (caughtInventory) {
+        setInventory(caughtInventory);
+        caughtAtMap.value = computeFishingCatchAts(caughtAtMap.value, next.stockKey, getWorldNow());
+      }
       cast.value = undefined;
     } else cast.value = next.phase === FishingPhase.Aiming || next.phase === FishingPhase.Lost ? undefined : next;
   };

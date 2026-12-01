@@ -11,15 +11,15 @@ describe(computeFishReaction, () => {
   test("a lure within the flee range scares the fish whatever the bait", () => {
     expect.hasAssertions();
 
-    expect(computeFishReaction(fish, NEAR, true)).toBe(FishReaction.Flees);
-    expect(computeFishReaction(fish, NEAR, false)).toBe(FishReaction.Flees);
+    expect(computeFishReaction({ distance: NEAR, fish, isBaitTaken: true })).toBe(FishReaction.Flees);
+    expect(computeFishReaction({ distance: NEAR, fish, isBaitTaken: false })).toBe(FishReaction.Flees);
   });
 
   test("a lure of the bait the fish takes within its attract range turns it, and any other is ignored", () => {
     expect.hasAssertions();
 
-    expect(computeFishReaction(fish, REACH, true)).toBe(FishReaction.Turns);
-    expect(computeFishReaction(fish, REACH, false)).toBe(FishReaction.Ignores);
-    expect(computeFishReaction(fish, FAR, true)).toBe(FishReaction.Ignores);
+    expect(computeFishReaction({ distance: REACH, fish, isBaitTaken: true })).toBe(FishReaction.Turns);
+    expect(computeFishReaction({ distance: REACH, fish, isBaitTaken: false })).toBe(FishReaction.Ignores);
+    expect(computeFishReaction({ distance: FAR, fish, isBaitTaken: true })).toBe(FishReaction.Ignores);
   });
 });
