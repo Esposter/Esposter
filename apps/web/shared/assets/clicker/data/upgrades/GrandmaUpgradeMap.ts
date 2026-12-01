@@ -11,7 +11,7 @@ const getGrandmaMultiplier = (): Pick<Upgrade<GrandmaUpgradeId>, "description" |
   description: `${pluralize(Target.Grandma)} are **twice** as efficient.`,
   effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Grandma], value: 2 }],
 });
-// The order the grandma upgrades unlock in, which the store lists them in; the map's own keys are not in that order
+// The order the grandma upgrades unlock in, which the store lists them in; the map is declared in the same order
 export const GRANDMA_UPGRADE_ORDER = [
   GrandmaUpgradeId.ForwardsFromGrandma,
   GrandmaUpgradeId.SteelPlatedRollingPins,

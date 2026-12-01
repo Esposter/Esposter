@@ -4,7 +4,7 @@ import type { Except } from "type-fest";
 import { BuildingId } from "#shared/models/clicker/data/building/BuildingId";
 import { compileVariable } from "#shared/services/compiler/compileVariable";
 
-// The order the buildings unlock in, which the store lists them in; the map's own keys are not in that order
+// The order the buildings unlock in, which the store lists them in; the map is declared in the same order
 export const BUILDING_ORDER = [
   BuildingId.Cursor,
   BuildingId.Grandma,

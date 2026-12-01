@@ -18,7 +18,7 @@ const getFingersMultiplier = (value: number): Pick<Upgrade<CursorUpgradeId>, "de
     },
   ],
 });
-// The order the cursor upgrades unlock in, which the store lists them in; the map's own keys are not in that order
+// The order the cursor upgrades unlock in, which the store lists them in; the map is declared in the same order
 export const CURSOR_UPGRADE_ORDER = [
   CursorUpgradeId.ReinforcedIndexFinger,
   CursorUpgradeId.CarpalTunnelPreventionCream,
