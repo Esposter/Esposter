@@ -38,7 +38,9 @@ export const checkPage = async (
   });
   await page.addInitScript(observeHydration, HYDRATED_BINDING);
   const timeout = new AbortController();
-  await page.goto(location);
+  // Hydration is the event awaited below, so the navigation resolves on its first response: waiting for `load` lets one
+  // Stalled subresource throw a 30s navigation timeout that skips the diagnostics, where the hydration timeout names it
+  await page.goto(location, { waitUntil: "commit" });
   const isHydrated = await Promise.race([promise, setTimeout(HYDRATION_TIMEOUT_MS, false, { signal: timeout.signal })]);
   timeout.abort();
   await context.close();
