@@ -2,13 +2,20 @@ import { BUILD_PREFIX, COPY_PREFIX, REMOVE_PREFIX, TEMPLATE_ROOT } from "#src/se
 import { removeAbandonedEntries } from "#src/services/removeAbandonedEntries";
 import { takeOne } from "@esposter/shared";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, rmSync, utimesSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, utimesSync } from "node:fs";
 import { basename, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("node:fs"), async (importOriginal) => {
   const nodeFs = await importOriginal();
   return { ...nodeFs, rmSync: vi.fn<typeof nodeFs.rmSync>(nodeFs.rmSync) };
+});
+
+// Every suite that makes a mock database reaps the one shared folder, so a root of this file's own keeps another
+// Process's reaper from taking an entry the test has just made, and another's leftover from being counted as its own
+vi.mock(import("#src/services/constants"), async (importOriginal) => {
+  const constants = await importOriginal();
+  return { ...constants, TEMPLATE_ROOT: `${constants.TEMPLATE_ROOT}-${crypto.randomUUID()}` };
 });
 
 describe(removeAbandonedEntries, () => {
@@ -18,17 +25,14 @@ describe(removeAbandonedEntries, () => {
   const removingPrefix = `${REMOVE_PREFIX}-${process.pid}-`;
   // The clock the suite pins, sixty days past the epoch, so a stamp at the epoch is past the template's age
   const PINNED_NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1440 });
-  let createdNames: string[];
 
   const createEntry = (name: string, modified: Date) => {
     const path = join(TEMPLATE_ROOT, name);
     mkdirSync(path, { recursive: true });
     utimesSync(path, modified, modified);
-    createdNames.push(name);
   };
 
   beforeEach(() => {
-    createdNames = [];
     vi.useFakeTimers({ now: PINNED_NOW, toFake: ["Date"] });
   });
 
@@ -36,7 +40,7 @@ describe(removeAbandonedEntries, () => {
     vi.mocked(rmSync).mockReset();
     vi.restoreAllMocks();
     vi.useRealTimers();
-    for (const name of createdNames) rmSync(join(TEMPLATE_ROOT, name), { force: true, recursive: true });
+    rmSync(TEMPLATE_ROOT, { force: true, recursive: true });
   });
 
   // A copy or a build of a process that has exited is nothing a run reads. A template is reaped only once no run has
@@ -84,8 +88,12 @@ describe(removeAbandonedEntries, () => {
     const path = join(TEMPLATE_ROOT, name);
     createEntry(name, new Date(0));
     const removeEntry = vi.mocked(rmSync).getMockImplementation();
+    const removalTargets: string[] = [];
     vi.mocked(rmSync).mockImplementation((target, options) => {
-      if (basename(String(target)).startsWith(removingPrefix)) throw new Error(" ");
+      if (basename(String(target)).startsWith(removingPrefix)) {
+        removalTargets.push(String(target));
+        throw new Error(" ");
+      }
       removeEntry?.(target, options);
     });
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
@@ -95,15 +103,10 @@ describe(removeAbandonedEntries, () => {
     }).not.toThrow();
 
     // The entry left its name when it was renamed aside, and the aside is what a later run removes
-    const asides = readdirSync(TEMPLATE_ROOT).filter((entry) => entry.startsWith(removingPrefix));
-    createdNames.push(...asides);
-
-    expect([existsSync(path), asides.length]).toStrictEqual([false, 1]);
-
+    const aside = takeOne(removalTargets, 0);
     const [logged] = takeOne(consoleError.mock.calls, 0);
 
-    expect(logged).toBe(
-      `Kept ${join(TEMPLATE_ROOT, takeOne(asides, 0))}, which a later run removes once nothing holds it open`,
-    );
+    expect([existsSync(path), existsSync(aside), removalTargets.length]).toStrictEqual([false, true, 1]);
+    expect(logged).toBe(`Kept ${aside}, which a later run removes once nothing holds it open`);
   });
 });
