@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   const roomId = readSocketValue(selectRoomInMessageSchema.shape.id, event.context.params?.roomId);
   const { deviceId } = readSocketValue(deviceIdSchema, getQuery(event));
   await getResultAsync(() => assertIsMember({ db, user: authSession.user }, roomId)).match(noop, (error) => {
-    throw createError({ cause: error, message: "Forbidden", statusCode: 403 });
+    throw createError({ cause: error, message: "Forbidden", status: 403 });
   });
   return forwardSocket(event, useRoomObject(roomId), {
     deviceId,

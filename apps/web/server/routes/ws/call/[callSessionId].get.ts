@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
   const { deviceId } = readSocketValue(deviceIdSchema, getQuery(event));
   const { session, user } = authSession;
   const isAdmitted = await checkIsCallConnectionAdmitted(db, callSessionId, user.id);
-  if (!isAdmitted) throw createError({ statusCode: 403 });
+  if (!isAdmitted) throw createError({ status: 403 });
 
   return forwardSocket(event, useCallObject(callSessionId), {
     deviceId,

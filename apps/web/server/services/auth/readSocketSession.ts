@@ -8,9 +8,9 @@ import { createError } from "nuxt/server";
 // Cookie is read. An upgrade with no Origin is not a browser's cross-site handshake, and is read as any request is
 export const readSocketSession = async (event: RequestEvent) => {
   const origin = event.req.headers.get("origin");
-  if (origin !== null && origin !== event.url.origin) throw createError({ statusCode: 403 });
+  if (origin !== null && origin !== event.url.origin) throw createError({ status: 403 });
 
   const authSession = await readSession(event.req.headers);
-  if (!authSession) throw createError({ statusCode: 401 });
+  if (!authSession) throw createError({ status: 401 });
   return authSession;
 };

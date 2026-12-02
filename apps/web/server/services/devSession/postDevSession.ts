@@ -7,7 +7,7 @@ import { createError, defineEventHandler, setCookie, setResponseStatus } from "n
 // Way better-auth's own signed cookies are encoded, and a pre-encoded value would be encoded twice
 export default defineEventHandler(async (event) => {
   const devSessionCookie = await openDevSession(await auth.$context);
-  if (!devSessionCookie) throw createError({ statusCode: 404 });
+  if (!devSessionCookie) throw createError({ status: 404 });
   setCookie(event, devSessionCookie.name, devSessionCookie.value, devSessionCookie.attributes);
   setResponseStatus(event, 204);
 });

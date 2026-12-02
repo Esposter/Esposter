@@ -10,7 +10,8 @@ export const createSingleFlight = (run: () => Promise<void>) => {
   const flush = async (): Promise<void> => {
     if (isInFlight) {
       owed ??= Promise.withResolvers<void>();
-      return owed.promise;
+      await owed.promise;
+      return;
     }
 
     isInFlight = true;

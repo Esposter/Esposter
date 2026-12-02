@@ -14,7 +14,10 @@ export const setReferenceView = async (
   referenceId: string,
   witness: DerivedAssetComponent,
 ): Promise<void> => {
-  if (!ParityReferenceMap[referenceId]?.isOtherBuild) return setPageWitnessView(page, {});
+  if (!ParityReferenceMap[referenceId]?.isOtherBuild) {
+    await setPageWitnessView(page, {});
+    return;
+  }
 
   const { correspondences, height, width } = await readReferenceLandmarks(page, referenceId, witness);
   const { pose } = solveCameraPose(correspondences, width, height);

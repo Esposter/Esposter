@@ -21,8 +21,14 @@ export default defineConfig({
       output: {
         // Every component is one chunk, not a chunk each: a lazy component is a dynamic entry of its own, so each one
         // Would be a request on every screen that renders it
-        manualChunks: (id) =>
-          id.includes("/src/components/") && !PARITY_ONLY_MODULE_REGEX.test(id) ? "components" : undefined,
+        codeSplitting: {
+          groups: [
+            {
+              name: (id) =>
+                id.includes("/src/components/") && !PARITY_ONLY_MODULE_REGEX.test(id) ? "components" : undefined,
+            },
+          ],
+        },
       },
     },
   },
