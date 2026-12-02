@@ -203,7 +203,7 @@ catalogs:
       specifier: ^0.0.3
       version: 0.0.3
     '@cloudflare/workers-types':
-      specifier: ^5.20261129.1
+      specifier: ^5.20261201.1
       version: 5.20261201.1
     '@codemirror/lang-vue':
       specifier: ^0.1.3
