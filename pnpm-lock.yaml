@@ -485,8 +485,8 @@ catalogs:
       specifier: ^6.50.0
       version: 6.50.0
     link-preview-js:
-      specifier: ^6.0.0
-      version: 6.0.0
+      specifier: ^6.0.1
+      version: 6.0.1
     linkifyjs:
       specifier: ^4.4.0
       version: 4.4.0
@@ -1311,7 +1311,7 @@ importers:
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261201.1)(@opentelemetry/api@1.9.1)(valibot@1.5.0(typescript@6.0.3))(zod@4.6.7)
       link-preview-js:
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       linkifyjs:
         specifier: 'catalog:'
         version: 4.4.0
@@ -8297,8 +8297,8 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  link-preview-js@6.0.0:
-    resolution: {integrity: sha512-B179CCQFcpQUiK9boL00geYdaIKxv7uSi5JoVJvbD6jPHzPLjtLVqnntH/Gmngux8d2Row+fkNoxvEXEYfJPBA==}
+  link-preview-js@6.0.1:
+    resolution: {integrity: sha512-9NChKRQz2spKgtKlkYkW1VsGzp66EPetAmCebE7uRlTOQagbus69gzwNSK21FOYFOt25cpjVGgpNSnL5xpdwTQ==}
     engines: {node: '>=22'}
 
   linkifyjs@4.4.0:
@@ -17615,7 +17615,7 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  link-preview-js@6.0.0:
+  link-preview-js@6.0.1:
     dependencies:
       cheerio: 1.0.0-rc.11
       undici: 8.14.0
