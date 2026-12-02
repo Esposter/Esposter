@@ -15,8 +15,15 @@ vi.mock(import("node:fs"), async (importOriginal) => {
 // Process's reaper from taking an entry the test has just made, and another's leftover from being counted as its own
 vi.mock(import("#src/services/constants"), async (importOriginal) => {
   const constants = await importOriginal();
-  return { ...constants, TEMPLATE_ROOT: `${constants.TEMPLATE_ROOT}-${crypto.randomUUID()}` };
+  const { v7 } = await import("uuid");
+  return { ...constants, TEMPLATE_ROOT: `${constants.TEMPLATE_ROOT}-${v7()}` };
 });
+
+const createEntry = (name: string, modified: Date) => {
+  const path = join(TEMPLATE_ROOT, name);
+  mkdirSync(path, { recursive: true });
+  utimesSync(path, modified, modified);
+};
 
 describe(removeAbandonedEntries, () => {
   // A process id no process holds, which the process check reads as gone
@@ -25,12 +32,6 @@ describe(removeAbandonedEntries, () => {
   const removingPrefix = `${REMOVE_PREFIX}-${process.pid}-`;
   // The clock the suite pins, sixty days past the epoch, so a stamp at the epoch is past the template's age
   const PINNED_NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1440 });
-
-  const createEntry = (name: string, modified: Date) => {
-    const path = join(TEMPLATE_ROOT, name);
-    mkdirSync(path, { recursive: true });
-    utimesSync(path, modified, modified);
-  };
 
   beforeEach(() => {
     vi.useFakeTimers({ now: PINNED_NOW, toFake: ["Date"] });
