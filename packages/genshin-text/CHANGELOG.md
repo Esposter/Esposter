@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **genshin-world:** an early expedition recall asks first, as the game does ([cfbad2e](https://github.com/Esposter/Esposter/commit/cfbad2e2efb026b67798452ad9ef93a1ef9617bd))
+* **genshin-world:** the Key Bindings caps read the game's own words, and the menu and Mondstadt helpers take a file each ([f14e914](https://github.com/Esposter/Esposter/commit/f14e914ba348fac0d495728b56c8a64a37046575))
+
+### Features
+
+* **genshin-world:** the duel board says why it refused an action, and names its dice and skill coins ([b3549fa](https://github.com/Esposter/Esposter/commit/b3549fa910c72ce446a6d5808811c209f19bdb20))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package genshin-text

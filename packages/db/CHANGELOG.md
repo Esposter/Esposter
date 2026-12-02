@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **db-mock:** one shared setup for the suites' mock database, and the abandoned-entry functions each in their own file ([3e04008](https://github.com/Esposter/Esposter/commit/3e04008be203c9a055ef9c1aa394c728319dd3e5))
+* **message:** the mention recount's final write skips tombstoned members, and the broadcast ids have one owner ([251c835](https://github.com/Esposter/Esposter/commit/251c8358d7d0378b736a7a17f8a66fc6e2feb127))
+* **realtime:** a reconcile reads only the messages a member could still count, so its cost follows the unread history ([5360389](https://github.com/Esposter/Esposter/commit/5360389fb0069b2f1b6f50d76b35d6c608c79316))
+* **realtime:** the blob key test reaches the key limit it names, and the tests take their topics and bucket name from the topic helpers ([02f8d42](https://github.com/Esposter/Esposter/commit/02f8d429dc6354ea64ef3b42e597831b5e0da24d))
+* **test:** the posts fixtures leave the ranking to the database ([92ab797](https://github.com/Esposter/Esposter/commit/92ab7974e6c0f63899dbcb78aa93f73cc5a3314e))
+
+### Features
+
+* **derived:** a failed mention write queues a room recount from its messages ([0adb7a7](https://github.com/Esposter/Esposter/commit/0adb7a7cf4b41a1119838d30f328d48834cb398c))
+* **derived:** every counter step and assigned value goes through one helper ([f267409](https://github.com/Esposter/Esposter/commit/f267409d61997e7d8210b343977bfd95467c7b5a))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/db

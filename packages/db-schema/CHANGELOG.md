@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **db-schema:** a column typed any is no derived column, so DerivedKeys leaves it out of the readonly and draft keys ([deb71f3](https://github.com/Esposter/Esposter/commit/deb71f39f4dec5fbdc97aafae2b6d6700399e615))
+* **db-schema:** a comment whose markup shows no text is refused ([305615a](https://github.com/Esposter/Esposter/commit/305615a9993feb3edc6016140a5505f85c84d84a))
+* **db-schema:** a derived value is readonly in its row type, and a patch omits the derived keys ([4c7fbbc](https://github.com/Esposter/Esposter/commit/4c7fbbc8006d4620e9c8da2e65575520e6fde5ad))
+* **db-schema:** a page cursor carries any sort value, and a message body needs text or a file ([adb87ca](https://github.com/Esposter/Esposter/commit/adb87cae5f7f12979cd9624c436bd5c8f1bdf9ba))
+* **db-schema:** a poll is created with no votes, and a vote that would carry a poll past the message bound is refused ([6f81338](https://github.com/Esposter/Esposter/commit/6f8133897b610e4a67568cb5b42e40c2f74cb14a))
+* **db-schema:** a program participant's key is normalised, and the export index names its status values ([fdc8b5f](https://github.com/Esposter/Esposter/commit/fdc8b5f6a875df9cc5cb3c8f31a0edea65f18c5d))
+* **db-schema:** a version's hash and base are checked as content addresses, and a publication's content version has no default ([e6e7c39](https://github.com/Esposter/Esposter/commit/e6e7c394b2d708f606893992479753b5ecadbd56))
+* **db-schema:** moderation records outlive a deleted member, with the member cleared ([3ecf132](https://github.com/Esposter/Esposter/commit/3ecf1320c92cee25985f8d72e90a31afad4b3d01))
+* **db-schema:** the answer-only counters share one declaration, which the duplicate-code scan passes ([ed6240a](https://github.com/Esposter/Esposter/commit/ed6240a088b9c0da26c4a8dac42ffb1cfbcedbc3))
+* **db-schema:** the non-empty message schema states its length bound on its output, and the invite test sends a link ([f0f8011](https://github.com/Esposter/Esposter/commit/f0f8011098a45ff174fa743beba9c485a5dbfb10))
+* **db-schema:** the notification channel map is annotated with its record type again, so a reader's includes of a channel typechecks ([1f30c00](https://github.com/Esposter/Esposter/commit/1f30c001acecad8da9a96814871a83519b8d7650))
+* **db-schema:** the realtime frames refuse a repeated entry, and one envelope factory builds the event schemas ([86bc9bf](https://github.com/Esposter/Esposter/commit/86bc9bfc98de4e5055a93d1279b88dfe6045f34f))
+* **db-schema:** the room emoji unique index names its partial predicate's column ([77bf270](https://github.com/Esposter/Esposter/commit/77bf270d4a97a9a1b4756eb165fbd5cc92c17ced))
+* **db-schema:** the tombstone registry lists the D1 tables under schema/, and a commented-out call is no call ([b43c17a](https://github.com/Esposter/Esposter/commit/b43c17a9834ebf87c212410690cc718f35d6fc93))
+* **derived:** the derived-key lint imports the derived set from db-schema, so the root config loads on a fresh checkout ([4f64e54](https://github.com/Esposter/Esposter/commit/4f64e54e6eb25492842427822211db7ff569bf37))
+* **message:** a refused participant add keeps the picked friend in the picker, and the notification levels come from one values array ([8f45812](https://github.com/Esposter/Esposter/commit/8f45812d26f8fe1b9ad011dd5028915cb5cc4dfc))
+* **realtime:** a recount the queue never delivers no longer pins its room's pending mark ([09b07b5](https://github.com/Esposter/Esposter/commit/09b07b551dac23de1b48039db363a96ac29fa2f6))
+
+### Features
+
+* **db-schema:** a count or sum over a relation has a trigger template ([0faa016](https://github.com/Esposter/Esposter/commit/0faa0166d30947d38bb4d005798c2bda96cd94e5))
+* **db-schema:** derived columns declare their kind, inputs and prediction beside the column ([731aa34](https://github.com/Esposter/Esposter/commit/731aa34324a8006b656f8ded480881876c802f96))
+* **db-schema:** derived values are branded, so their rows are readonly and their drafts omit them ([09c6da7](https://github.com/Esposter/Esposter/commit/09c6da7f56f2c4a9f1a36ff1a9ba9746100743df))
+* **derived:** a failed mention write queues a room recount from its messages ([0adb7a7](https://github.com/Esposter/Esposter/commit/0adb7a7cf4b41a1119838d30f328d48834cb398c))
+* **derived:** the post counts and ranking are kept by the database ([c462bbc](https://github.com/Esposter/Esposter/commit/c462bbccdf5c73cb9d924ac760c4387c90e192fe))
+* **scripts:** the derived set is generated from the declarations and checked against them ([0614d90](https://github.com/Esposter/Esposter/commit/0614d904c1fc9e4c434617d506bee0cb64b5ae2c))
+* **web:** the dev server proxies each served public bucket's path onto the assets route, so the assets base is the origin in every environment ([2db82fd](https://github.com/Esposter/Esposter/commit/2db82fd2d43f1eb3c9c1c381cf8cd24bca5c524f))
+
+### Reverts
+
+* **web:** local dev reads the dev environment's hosted assets, so the dev server has no route to proxy onto ([db31082](https://github.com/Esposter/Esposter/commit/db31082b8257ee1e15d457ca77b39551bfba57fa))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/db-schema

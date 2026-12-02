@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **build:** every package warning fails the build, and the tsrs notice is the one it suppresses ([e064e41](https://github.com/Esposter/Esposter/commit/e064e41c4378afc6ffab94202353cb6076ebccfb))
+* **configuration,db-mock,realtime:** the new helpers declare their return types and the comments open on capitals ([280ea98](https://github.com/Esposter/Esposter/commit/280ea98766b8ee04f83b8cc29e72c963d9b92950))
+* **configuration:** the auto-import declarations are lint clean, so oxlint reads them ([59627eb](https://github.com/Esposter/Esposter/commit/59627eb5ac7e3d28233aaf2eb1c9ba0cc4d6de15))
+* **configuration:** the constants subpath is raw TypeScript, so a stale build cannot break the root config ([fcd8d77](https://github.com/Esposter/Esposter/commit/fcd8d771e5e12b8083cad1114484c3785337bb6f))
+* **configuration:** the declarations writer's comments say what oxlint and tsrs read, and a test holds the ignored names out ([f6bdebe](https://github.com/Esposter/Esposter/commit/f6bdebe731a482a058c50ccca9517775f920a1ec))
+* **configuration:** the services share one auto-import option set and one temporary-directory fixture, and their comments hold each claim once ([bd290f8](https://github.com/Esposter/Esposter/commit/bd290f8c5fb4174196869b30ba1f87d714058a07))
+* **db-mock:** a failed template removal logs as an error, and each mock definition has one home ([72e0574](https://github.com/Esposter/Esposter/commit/72e05742b1f7e77708d04423c8851ea478805f58))
+* **lint:** the lockfile comment opens its continuation on a capital, the invite store returns its members sorted, and the Vize marker fits the print width ([53a17f1](https://github.com/Esposter/Esposter/commit/53a17f1e73c943bd5bb084199286516ba671b217))
+* **test:** drain shared work before teardown ([fd2b563](https://github.com/Esposter/Esposter/commit/fd2b5635145cc7f66f8c5e690b1fbc72786a5246))
+* **test:** expose db-mock setup subpath use ([e1cc91a](https://github.com/Esposter/Esposter/commit/e1cc91a5d3694f652bc27df97fe815d4e6021265))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/configuration

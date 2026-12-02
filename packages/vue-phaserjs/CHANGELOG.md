@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **configuration:** the auto-import declarations are lint clean, so oxlint reads them ([59627eb](https://github.com/Esposter/Esposter/commit/59627eb5ac7e3d28233aaf2eb1c9ba0cc4d6de15))
+* **deps:** the vize family is held at 0.815.0, since 0.816 breaks the app's build (vize[#14148](https://github.com/Esposter/Esposter/issues/14148)) ([001df7f](https://github.com/Esposter/Esposter/commit/001df7f91b9d969790667682e1e6b37a2f7ef1c4)), closes [vize#14056](https://github.com/vize/issues/14056) [vize#14147](https://github.com/vize/issues/14147)
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 ### Features

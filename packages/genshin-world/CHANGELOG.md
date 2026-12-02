@@ -3,6 +3,89 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **ci:** the coverage shards' reds from the review round and a sweep ([06a226e](https://github.com/Esposter/Esposter/commit/06a226e6204664bba9ebc85ea7e4d0afeb1dd62b))
+* **configuration:** the auto-import declarations are lint clean, so oxlint reads them ([59627eb](https://github.com/Esposter/Esposter/commit/59627eb5ac7e3d28233aaf2eb1c9ba0cc4d6de15))
+* **deps:** the vize family is held at 0.815.0, since 0.816 breaks the app's build (vize[#14148](https://github.com/Esposter/Esposter/issues/14148)) ([001df7f](https://github.com/Esposter/Esposter/commit/001df7f91b9d969790667682e1e6b37a2f7ef1c4)), closes [vize#14056](https://github.com/vize/issues/14056) [vize#14147](https://github.com/vize/issues/14147)
+* **genshin-parity:** a provisional value that waits on a recording names its References sought item, and a find recipe holds the wording ([e882069](https://github.com/Esposter/Esposter/commit/e88206994663f479aec0ccc09f9ea62b43f22d5b))
+* **genshin-parity:** a provisional wait on a recording names its References sought item, and the find recipe reports the wait wordings the first pattern missed ([e0f13a5](https://github.com/Esposter/Esposter/commit/e0f13a5b1f4618138b83bc8d4785dcf0aee97ca8))
+* **genshin-world:** a catch the bag has no room for is refused, so the fish stays in its stock, and the fishing functions take one named options object ([f08ea41](https://github.com/Esposter/Esposter/commit/f08ea411daeb65c24ff1b49934a793e7a95851db))
+* **genshin-world:** a hit of no DMG spends no card usage, and the gcg cards share their ids and helpers ([3cd9fd1](https://github.com/Esposter/Esposter/commit/3cd9fd149a1fb13f0b932a5b301ac266bbe7e997))
+* **genshin-world:** a mail's Adventure EXP goes to the rank, so claiming a mail that carries it no longer throws ([d1fd6d1](https://github.com/Esposter/Esposter/commit/d1fd6d1ffcd0e44addeb846c45f275ee92a2e1e1))
+* **genshin-world:** a mail's gift warning closes once the detail moves off its mail ([585da7a](https://github.com/Esposter/Esposter/commit/585da7af1940b392fcb63ea506d667125d3397c1))
+* **genshin-world:** an early expedition recall asks first, as the game does ([cfbad2e](https://github.com/Esposter/Esposter/commit/cfbad2e2efb026b67798452ad9ef93a1ef9617bd))
+* **genshin-world:** ayato's constellation 6 arms once per step, and the kit characters' helpers get their own files ([87a2e8d](https://github.com/Esposter/Esposter/commit/87a2e8de464dbe1a0404d9daea22d64b7b2d02aa))
+* **genshin-world:** blank names fall back by checkIsBlankText, the offer key joins by ID_SEPARATOR, and the HUD comments fit the print width ([89cb3fe](https://github.com/Esposter/Esposter/commit/89cb3fe44910794a2fe5f0c9edc55e5bfe58f33f))
+* **genshin-world:** Columbina's Lunacy comment names the Gravity Ripple, and her suites share their fixtures ([0c96add](https://github.com/Esposter/Esposter/commit/0c96addf136f947b665b3cc5eee7fdf35c43f1ef))
+* **genshin-world:** Disenchantment in Deep Shadow's Stellar-Conduct DMG reaches its wearer's direct Stellar hits, and the artifact set suites share their helpers ([b34dd4c](https://github.com/Esposter/Esposter/commit/b34dd4c2bb5971fbefb063445f0a87d14e9c209f))
+* **genshin-world:** Gaming's kit comment returns to the export it describes, and Ayaka's ascension note keeps gcsim's Extra attack tag capitalised ([503d6d7](https://github.com/Esposter/Esposter/commit/503d6d73755d64da366e91a631beb00d032e2109))
+* **genshin-world:** Lauma's waiting Dew adds up, and each kit's private helpers take a folder of their own ([e8dc642](https://github.com/Esposter/Esposter/commit/e8dc64206185e66f6d038bddd9e50bea9b7cffe4))
+* **genshin-world:** Menu comments follow the formatting rules, and a blank name or signature falls back ([74f1f56](https://github.com/Esposter/Esposter/commit/74f1f566e45dcc2a276034e0d3c5343606541bbf))
+* **genshin-world:** the abyss half advance reads its cleared check and drops the enemies-left argument, and two guards take their else ([a974b2c](https://github.com/Esposter/Esposter/commit/a974b2c51eeaa584f4b0c94708b8b0e44b9fe570))
+* **genshin-world:** the auto-play hold's comment names a revealed line with no replies ([80eb4df](https://github.com/Esposter/Esposter/commit/80eb4dfd31e4d92655789b308599a3ecf53338d0))
+* **genshin-world:** the bag's fixture supplies the rooms and quick-swap ids its screen takes, and its list is displayCells ([527f2c7](https://github.com/Esposter/Esposter/commit/527f2c7dd677aedd2fa659675e42be7f07c90303))
+* **genshin-world:** the boss timings cite their wiki page, and the unsourced respawn is marked provisional ([70fae70](https://github.com/Esposter/Esposter/commit/70fae70642d4f3d019fc9ca6e07dac9d27b25413))
+* **genshin-world:** the character suites build their fixtures from createTestCharacter ([14c3c4b](https://github.com/Esposter/Esposter/commit/14c3c4bcefd9dda9f04aac5052cfede9a3ff82d9))
+* **genshin-world:** the cooking comments state what the code does, Auto Cook's guard calls checkCanAutoCook, and the suites share their fixtures ([f3329a0](https://github.com/Esposter/Esposter/commit/f3329a0faa274ff27e2ab37bc5ed1f953a861d1b))
+* **genshin-world:** the Diluc phoenix test asserts its frames, and the Cyno, Dahlia and Dehya kits drop blank lines above comments ([102daf4](https://github.com/Esposter/Esposter/commit/102daf4a11cb7c8cdc5fbea6feff8d95bc0657ec))
+* **genshin-world:** the domain arena offset is marked PROVISIONAL again, where the scene export replaces it ([524db35](https://github.com/Esposter/Esposter/commit/524db35375b7cda8c047bb61ccaf94dd08b69eba))
+* **genshin-world:** the duel's roll and end phases run the round's first side first, and the end phase stops at a win ([7546712](https://github.com/Esposter/Esposter/commit/7546712e2d2d8a2d4af5d4c6a7e123fc161b296d))
+* **genshin-world:** the Element binding is aliased where vize 0.816 emits a syntax error for it ([d581305](https://github.com/Esposter/Esposter/commit/d581305c224d56bcc4273655f6be6bf48c8f7bcb))
+* **genshin-world:** the enhance button's comment names only its place, and the weapon screen's suite writes through one pair of spies ([a4b798c](https://github.com/Esposter/Esposter/commit/a4b798c3a3119c3152cae6ecc153c5f0916e2f7c))
+* **genshin-world:** the entry headers say what their modules reach ([29f5837](https://github.com/Esposter/Esposter/commit/29f5837f6bc6ef8f5194aced5e0936e75f7484fe))
+* **genshin-world:** the EXP track's comment names the purple the reference reads ([627397d](https://github.com/Esposter/Esposter/commit/627397da0324d81b2467b99cf811e7667b496f72))
+* **genshin-world:** the fishing challenge's four keys are inlined in its v-for, since the module-scope list was read once ([9e349a1](https://github.com/Esposter/Esposter/commit/9e349a1aa1c003aaccdbdb9f158a2fa1abe13a1c))
+* **genshin-world:** the forge and expedition screens drop the props their script never reads ([f14eee2](https://github.com/Esposter/Esposter/commit/f14eee22036df7fd4f01a74e2251a970117cb11a))
+* **genshin-world:** the forging comments and names state what the code does, the day's forge points are read in one function, and the suites share their fixtures ([edb4b99](https://github.com/Esposter/Esposter/commit/edb4b99b2365b3bb9040bedebb9ce442efeeb5d4))
+* **genshin-world:** the game data index refuses an id the object prototype holds, and createTextLoaderMap's comment attaches to its code ([4141b8c](https://github.com/Esposter/Esposter/commit/4141b8c2d21d0c8dcd3841dc81064325c25eb286))
+* **genshin-world:** the gcg effects' comment, reaction dispatch and cost reduction match their rules, and their suites take the values the code reads ([f5d9029](https://github.com/Esposter/Esposter/commit/f5d9029da8c1fbef26501ecfbd08583f4ddca0a7))
+* **genshin-world:** the Key Bindings caps read the game's own words, and the menu and Mondstadt helpers take a file each ([f14e914](https://github.com/Esposter/Esposter/commit/f14e914ba348fac0d495728b56c8a64a37046575))
+* **genshin-world:** the kit comments attach to their code, the Skirk press is Havoc: Warp's Tap, and the suites share fixtures ([e0ff1ed](https://github.com/Esposter/Esposter/commit/e0ff1ed4c47c825b16cc7d333513dc81f05d22e9))
+* **genshin-world:** the kit suites build combatants through createKitCombatant, and their titles claim only what they assert ([e72f8dc](https://github.com/Esposter/Esposter/commit/e72f8dc39e7c8ca7c1cced5d0dbfd4da5c337cf1))
+* **genshin-world:** the mail claim drops the bag and wallet types it no longer names, and the draw's comment and suite helper pass lint ([57a4def](https://github.com/Esposter/Esposter/commit/57a4defa067b69007c0a94883e06d59f73742d58))
+* **genshin-world:** the map overlay's fixture passes the Original Resin constants its component reads ([e0dfab5](https://github.com/Esposter/Esposter/commit/e0dfab518b5a49bbde6b39c043312599629d586c))
+* **genshin-world:** the niwabi fire-dance refreshes its held status, and the cards' summons, heal and scorpion count follow the shared shapes ([2f2a436](https://github.com/Esposter/Esposter/commit/2f2a4369628eef34cc13207ff19ee4f3ec2986e1))
+* **genshin-world:** the opening's browser test awaits the pack index request the click starts, rather than reading the calls one tick later ([f17f0c3](https://github.com/Esposter/Esposter/commit/f17f0c3ae740299b862aa66f0e97cb03f256cdca))
+* **genshin-world:** the outcrop camp id joins its prefix and place with ID_SEPARATOR, and its suites use the least place values ([7189f0a](https://github.com/Esposter/Esposter/commit/7189f0a65ed90d2776b2f8dd7632da6a8e5dd213))
+* **genshin-world:** the passives' misprinted cooldowns, own-hit checks and shared suite helpers ([867fbf2](https://github.com/Esposter/Esposter/commit/867fbf2bd56f84192089cff65a7c26a8a81693d1))
+* **genshin-world:** the README names every peer and prop its example needs ([da9dbed](https://github.com/Esposter/Esposter/commit/da9dbed02aa75b3705401905aad7296872173d7e))
+* **genshin-world:** the residual's grid is checked at its parse, and the world's names follow the naming rules ([efcdf18](https://github.com/Esposter/Esposter/commit/efcdf18e1c33894112d3d2db8d71aaf4b153314a))
+* **genshin-world:** the Screen comment names the /regions middleware, and its suite shares its options ([776e589](https://github.com/Esposter/Esposter/commit/776e589b378c3d69c164f5416fab52f60d13dbad))
+* **genshin-world:** the sight trail bench rebuilds its ribbon per iteration ([6f305db](https://github.com/Esposter/Esposter/commit/6f305db946f9c41bc52dc6062a1d965651e1a976))
+* **genshin-world:** the Stormterror phase carries the seconds past its time limit ([813cac8](https://github.com/Esposter/Esposter/commit/813cac867584b2dcb2af0daff7baba2095bfdd93))
+* **genshin-world:** the stylesheets' block comments fit the print width, so no comment line runs past 120 columns ([fe35a1a](https://github.com/Esposter/Esposter/commit/fe35a1a8902361d96618894244a93a3fbe05cb7a))
+* **genshin-world:** the swim share's comment states the present share, not the replaced depth ([e99ed26](https://github.com/Esposter/Esposter/commit/e99ed262da6b22c988e19a99c68f0effc101cf3d))
+* **genshin-world:** the terrain worker reads its scatter points through the engine's takeOne, so @esposter/shared leaves its graph ([1298182](https://github.com/Esposter/Esposter/commit/129818264fbbc97fe6c634eecf20abe877d16dab))
+* **genshin-world:** the two map generators write through one writeGeneratedModule, and the forge's data map binds by shorthand ([1504e1f](https://github.com/Esposter/Esposter/commit/1504e1fd6261ce772d23de98a81803775a4c112c))
+* **genshin-world:** the wildlife drop map's comment says a boar has no drop, as its entry gives ([5555a8c](https://github.com/Esposter/Esposter/commit/5555a8c0523b029cd283c9932c1b8b53ee2331f6))
+* **genshin-world:** the world level prompt's layout comment names the recording it owes, and the dialog inlines its confirm ([92755b0](https://github.com/Esposter/Esposter/commit/92755b07eefebdb0379a3f39d45154fed4ae180d))
+* **genshin:** five template comments fit the print width ([03768c5](https://github.com/Esposter/Esposter/commit/03768c5bd4faa8ec1cf1fd40a68dcd609074bf8e))
+* **lint:** an await leaves each Promise.all argument, Except replaces Omit, the Baizhu duplicate title is told apart and Escoffier's capture-free helper leaves the describe ([0496d7f](https://github.com/Esposter/Esposter/commit/0496d7f9b95b58be65b311f6c3e755b84dd2d802))
+* **lint:** the comments oxlint flags are rewrapped at sentence starts within the print width ([eea8592](https://github.com/Esposter/Esposter/commit/eea85928d32b3cebff8a3b9ce20251dadcee2ac9))
+* **openspec:** a change's phase is its lowest open task's, and a ticked task quotes only the scenarios a test is titled for ([fae2331](https://github.com/Esposter/Esposter/commit/fae23313c8ace74949998cfcecedb1b6250adc74))
+* **shared:** takeOne types a typed array's read as its element, so the Windrise plants read their scatter points without a fallback ([76e3408](https://github.com/Esposter/Esposter/commit/76e3408aac6d7fb249148175bba6c67699096d5a))
+* **sweeps:** four claims the sitting's fixes left half-true are made whole ([c92b19b](https://github.com/Esposter/Esposter/commit/c92b19be3be890ed76bbe6f96a2dfb4e44a9cf4f))
+
+### Features
+
+* **genshin-world:** the duel board says why it refused an action, and names its dice and skill coins ([b3549fa](https://github.com/Esposter/Esposter/commit/b3549fa910c72ce446a6d5808811c209f19bdb20))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
+### Performance Improvements
+
+* **genshin-world:** the enemy draw shifts the farther enemies up as its scan passes them, rather than by copyWithin ([84b1fe5](https://github.com/Esposter/Esposter/commit/84b1fe59b6682ef424e569ac202514e611df57de))
+* **genshin-world:** the enemy draw writes into buffers the render loop owns, so a frame's draw allocates nothing ([0600e38](https://github.com/Esposter/Esposter/commit/0600e38acb3385fadf1cf4a3367d6aec46c5ea55))
+* **genshin-world:** the enemy step builds no camp list, set or locks on a frame that changes nothing ([7466f8f](https://github.com/Esposter/Esposter/commit/7466f8f7148aff3d04a442c48685bebdf3473560))
+* **genshin-world:** the sheer cold gauge reads max HP only when an interval's damage is due ([78f09ed](https://github.com/Esposter/Esposter/commit/78f09ed7189a6dd3e90488dc6e384c56ec813299))
+* **genshin-world:** the sheer cold gauge reads the character without building an object each frame ([006ff20](https://github.com/Esposter/Esposter/commit/006ff20bb84faa20f1f42c3382d0acbd90bd46d0))
+
+### Reverts
+
+* **genshin-world:** Layla's character id is declared in laylaKit.ts again, where the kit map's generator and its test read it ([ef7b259](https://github.com/Esposter/Esposter/commit/ef7b2595d5a44a13ae23dd781c91b1596d0e086a))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 ### Features

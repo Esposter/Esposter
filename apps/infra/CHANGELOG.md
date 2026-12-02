@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **infra:** CI.yaml is found by walking up to the repository root, since the bundled dist sits at a different depth from src ([a22adce](https://github.com/Esposter/Esposter/commit/a22adcea866f1b5c3fc711a1c29022840bb6fe49))
+* **infra:** the repository keeps its own description until the owner picks the sentence ([25ea224](https://github.com/Esposter/Esposter/commit/25ea2241aebce868d3ae377cdc1e9469b54eb705))
+* **realtime:** a recount the queue never delivers no longer pins its room's pending mark ([09b07b5](https://github.com/Esposter/Esposter/commit/09b07b551dac23de1b48039db363a96ac29fa2f6))
+
+### Features
+
+* **derived:** a failed mention write queues a room recount from its messages ([0adb7a7](https://github.com/Esposter/Esposter/commit/0adb7a7cf4b41a1119838d30f328d48834cb398c))
+* **infra:** the GitHub repository describes itself with the site's own sentence ([1d9546d](https://github.com/Esposter/Esposter/commit/1d9546d2f67f7799017270694f66f11552494b58))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/infra

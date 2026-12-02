@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **configuration,db-mock,realtime:** the new helpers declare their return types and the comments open on capitals ([280ea98](https://github.com/Esposter/Esposter/commit/280ea98766b8ee04f83b8cc29e72c963d9b92950))
+* **db-mock:** a failed template removal logs as an error, and each mock definition has one home ([72e0574](https://github.com/Esposter/Esposter/commit/72e05742b1f7e77708d04423c8851ea478805f58))
+* **db-mock:** a kept entry is named where it now is, and the migrated-database suite builds its fixture once ([ac6fd95](https://github.com/Esposter/Esposter/commit/ac6fd950520b0a1b69d06b607ab441507d2d75e0))
+* **db-schema:** a poll is created with no votes, and a vote that would carry a poll past the message bound is refused ([6f81338](https://github.com/Esposter/Esposter/commit/6f8133897b610e4a67568cb5b42e40c2f74cb14a))
+* **db-schema:** the realtime frames refuse a repeated entry, and one envelope factory builds the event schemas ([86bc9bf](https://github.com/Esposter/Esposter/commit/86bc9bfc98de4e5055a93d1279b88dfe6045f34f))
+* **realtime:** a reconcile reads only the messages a member could still count, so its cost follows the unread history ([5360389](https://github.com/Esposter/Esposter/commit/5360389fb0069b2f1b6f50d76b35d6c608c79316))
+* **realtime:** a recount the queue never delivers no longer pins its room's pending mark ([09b07b5](https://github.com/Esposter/Esposter/commit/09b07b551dac23de1b48039db363a96ac29fa2f6))
+* **realtime:** the bench reads its device id through takeOne ([ec68c97](https://github.com/Esposter/Esposter/commit/ec68c973df6a5b7608e7cc6132b3bcf94a69f3ae))
+* **realtime:** the room object's tests share one stub constructor, one poll body and one hook message ([e312467](https://github.com/Esposter/Esposter/commit/e312467bb6d94bbf57a4948362f45c5b747971c3))
+* **realtime:** the todo reminder filters on the resource's renamed type column, as the dev seed and four suites now name it ([7c31bb2](https://github.com/Esposter/Esposter/commit/7c31bb2f3d967cf3150cebfbbc31c11601d1c5c3))
+
+### Features
+
+* **derived:** a failed mention write queues a room recount from its messages ([0adb7a7](https://github.com/Esposter/Esposter/commit/0adb7a7cf4b41a1119838d30f328d48834cb398c))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
+### Reverts
+
+* **lint:** an allSettled task is wrapped only where it runs a callback the code does not own ([e11f98d](https://github.com/Esposter/Esposter/commit/e11f98d2a43b2c84bb0c9fd0e4a4aa1841464024))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/realtime

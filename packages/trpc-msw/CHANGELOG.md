@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **trpc:** the tests pass the router's type as router: routerType<...>(), since createTRPCClient's type argument is deprecated ([fcde4f4](https://github.com/Esposter/Esposter/commit/fcde4f4a592097d373cf2867e634330a830a8998))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package trpc-msw

@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **db-mock,hosted-assets,scripts:** the lint findings in three packages' sources and one matcher, from 6c61ef8760, 002616931f, 21efba7bb9 and 269834abb1 ([277fd7c](https://github.com/Esposter/Esposter/commit/277fd7cc0026e356a3d77700fa4af450fff9988d))
+* **hosted-assets:** a joined store is cancelled by its own signal only ([279816e](https://github.com/Esposter/Esposter/commit/279816efdf6e460f193c3501e5a88387829844f9))
+* **hosted-assets:** an older preload cannot reset the status a newer one owns ([974c5d3](https://github.com/Esposter/Esposter/commit/974c5d31d413402ff8e1bbedbed4d82b77f61a1c))
+* **hosted-assets:** the keys renderer and the new-package template emit the directive policy's kind prefix, so the tests that pin them match the committed output ([b18d2a2](https://github.com/Esposter/Esposter/commit/b18d2a2148fe00e33f4db653de80b0af02479e91))
+* **web,packages:** the sort and padding lint findings in a test file ([51c409f](https://github.com/Esposter/Esposter/commit/51c409f8635236d3a800ab274bd9a6783ff76553))
+
+### Features
+
+* **hosted-assets:** a preload takes an abort signal, so a cancelled download stops fetching and keeps what it finished ([2658f4f](https://github.com/Esposter/Esposter/commit/2658f4f020d38aa191713e64174da93fa427fe7f))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+* **scripts:** the image studio's wasm parts are a hosted files product, its lock committed ([7d6de1e](https://github.com/Esposter/Esposter/commit/7d6de1e79c1df244c5a59087acedc4993eff37e9))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package hosted-assets

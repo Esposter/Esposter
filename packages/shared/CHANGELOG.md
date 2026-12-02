@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **bench:** a type bench case reads its mapped type to a leaf, and each result names the installed compiler ([5574d66](https://github.com/Esposter/Esposter/commit/5574d667024ac856eedf06320c0d9529921a8b43))
+* **infra:** the repository keeps its own description until the owner picks the sentence ([25ea224](https://github.com/Esposter/Esposter/commit/25ea2241aebce868d3ae377cdc1e9469b54eb705))
+* **shared:** takeOne types a typed array's read as its element, so the Windrise plants read their scatter points without a fallback ([76e3408](https://github.com/Esposter/Esposter/commit/76e3408aac6d7fb249148175bba6c67699096d5a))
+* **shared:** takeOne's array signature takes an array-like, so a typed array reads as its element with no third, banned signature ([cf505fa](https://github.com/Esposter/Esposter/commit/cf505faa9669bf41ef2fc219f7752383d0137acc))
+* **shared:** the panzoom types derive from their sources, and the sanitize allowance comments match the merge ([bcfa4fa](https://github.com/Esposter/Esposter/commit/bcfa4fa2cc59fb6d4266581496b22cbc30d88afb))
+* **shared:** the sanitize allowance comment rewraps inside the print width ([c0a9974](https://github.com/Esposter/Esposter/commit/c0a9974a34d97039a9a5c7ebe0c0bbfae9b91838))
+
+### Features
+
+* **hosted-assets:** a preload takes an abort signal, so a cancelled download stops fetching and keeps what it finished ([2658f4f](https://github.com/Esposter/Esposter/commit/2658f4f020d38aa191713e64174da93fa427fe7f))
+* **image-studio:** the route, its Labs entry and a worker that runs generateImage on three sessions ([65fb4e0](https://github.com/Esposter/Esposter/commit/65fb4e068abc180031b01ba30011b8804650ed6d))
+* **infra:** the GitHub repository describes itself with the site's own sentence ([1d9546d](https://github.com/Esposter/Esposter/commit/1d9546d2f67f7799017270694f66f11552494b58))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+* **shared:** readHtmlText returns the text rich-text markup shows ([354b0f3](https://github.com/Esposter/Esposter/commit/354b0f3d52a23f1630f7f8cdf140b803e57b331c))
+
+### Performance Improvements
+
+* **shared:** the escape regex compiles once per entity table, not on every escaped value ([a66b4a1](https://github.com/Esposter/Esposter/commit/a66b4a1667e98d3b9e395827e8dbb86887fe6acb))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/shared

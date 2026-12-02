@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **genshin-mods:** a refused engine check still arms the machine watcher's retry ([3ad59e7](https://github.com/Esposter/Esposter/commit/3ad59e76a3b9ffa426cd0b2b26282d0843a33d0f))
+* **genshin-mods:** a subagent's turn start does not mark the main conversation as running ([d3e7ad0](https://github.com/Esposter/Esposter/commit/d3e7ad0f3c23eff18aaa499b4a80912b868c1998))
+* **genshin-mods:** the band press settles through allSettled, and its union and test parameter follow the lint rules ([883a6db](https://github.com/Esposter/Esposter/commit/883a6dbd52baa7b65242051251034691b1e774c5))
+* **genshin-mods:** the ward answers' order is keyed by every answer, so a missing answer fails the typecheck ([15209a1](https://github.com/Esposter/Esposter/commit/15209a159378f1ceb335b3c90f5892b3a7f6ed66))
+
+### Features
+
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
+### Reverts
+
+* **lint:** an allSettled task is wrapped only where it runs a callback the code does not own ([e11f98d](https://github.com/Esposter/Esposter/commit/e11f98d2a43b2c84bb0c9fd0e4a4aa1841464024))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package genshin-mods

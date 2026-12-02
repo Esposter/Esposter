@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **genshin-engine:** the cloud band reads its places and scales by takeOne, so the dead ?? fallbacks go ([6005aff](https://github.com/Esposter/Esposter/commit/6005aff34da21bcfc8ee0b97bc4b43c2291dceaa))
+* **genshin-world:** the terrain worker reads its scatter points through the engine's takeOne, so @esposter/shared leaves its graph ([1298182](https://github.com/Esposter/Esposter/commit/129818264fbbc97fe6c634eecf20abe877d16dab))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package genshin-engine

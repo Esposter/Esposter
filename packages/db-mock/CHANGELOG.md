@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **configuration,db-mock,realtime:** the new helpers declare their return types and the comments open on capitals ([280ea98](https://github.com/Esposter/Esposter/commit/280ea98766b8ee04f83b8cc29e72c963d9b92950))
+* **db-mock,hosted-assets,scripts:** the lint findings in three packages' sources and one matcher, from 6c61ef8760, 002616931f, 21efba7bb9 and 269834abb1 ([277fd7c](https://github.com/Esposter/Esposter/commit/277fd7cc0026e356a3d77700fa4af450fff9988d))
+* **db-mock:** a copy whose template the reaper removed builds it again ([251db47](https://github.com/Esposter/Esposter/commit/251db4738934db9debc675a4e8ab72e8c18cf188))
+* **db-mock:** a failed template removal logs as an error, and each mock definition has one home ([72e0574](https://github.com/Esposter/Esposter/commit/72e05742b1f7e77708d04423c8851ea478805f58))
+* **db-mock:** a kept entry is named where it now is, and the migrated-database suite builds its fixture once ([ac6fd95](https://github.com/Esposter/Esposter/commit/ac6fd950520b0a1b69d06b607ab441507d2d75e0))
+* **db-mock:** one shared setup for the suites' mock database, and the abandoned-entry functions each in their own file ([3e04008](https://github.com/Esposter/Esposter/commit/3e04008be203c9a055ef9c1aa394c728319dd3e5))
+* **db-mock:** the abandoned-entry test mints its root with v7 and declares its entry helper at module scope ([2a6e528](https://github.com/Esposter/Esposter/commit/2a6e528f24e544bab46e66130e8a3353e5b5ed0c))
+* **db-mock:** the abandoned-entry test reaps a root of its own and asserts on the path the removal ran on ([e3b4c83](https://github.com/Esposter/Esposter/commit/e3b4c837d8159e8b283fe979be2c918ff0885e46))
+* **db-mock:** the reaper renames a template aside before removing it, so a read never finds it half removed ([f7c87ec](https://github.com/Esposter/Esposter/commit/f7c87eca610e43732cf786176592de9afda21b04))
+* **db-mock:** the reaper's aside takes a random hex suffix, so the mock database bundles no uuid ([c9ca6e1](https://github.com/Esposter/Esposter/commit/c9ca6e10c5a9d628d91206bc2506d668ad7093a2))
+* **db-mock:** the remove-abandoned test reads the mocked removal target as a string ([f484e79](https://github.com/Esposter/Esposter/commit/f484e797bac7d7f3b7c9ec8ac5dba582f11586e1))
+* **derived:** the derived triggers are created once, and the ranking migration no longer aborts on a drifted count ([cc2f8c1](https://github.com/Esposter/Esposter/commit/cc2f8c1665b8535a419ce532b671fc93174e6f77))
+* **sweeps:** four claims the sitting's fixes left half-true are made whole ([c92b19b](https://github.com/Esposter/Esposter/commit/c92b19be3be890ed76bbe6f96a2dfb4e44a9cf4f))
+* **test:** drain shared work before teardown ([fd2b563](https://github.com/Esposter/Esposter/commit/fd2b5635145cc7f66f8c5e690b1fbc72786a5246))
+
+### Features
+
+* **db-schema:** a count or sum over a relation has a trigger template ([0faa016](https://github.com/Esposter/Esposter/commit/0faa0166d30947d38bb4d005798c2bda96cd94e5))
+* **derived:** the post counts and ranking are kept by the database ([c462bbc](https://github.com/Esposter/Esposter/commit/c462bbccdf5c73cb9d924ac760c4387c90e192fe))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/db-mock

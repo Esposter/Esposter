@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **survey:** no question, column or calculated value is named __proto__, since an answer keyed by it sets the record's prototype ([41bd79d](https://github.com/Esposter/Esposter/commit/41bd79d0bc17b4b5e3f42a52bbfb87d140694565))
+* **vue-survey-engine-headless:** a computed record answer keeps a field named __proto__, built from entries rather than by assignment ([423b074](https://github.com/Esposter/Esposter/commit/423b07402dff1efb2a9697e11975b7aee9fd9425))
+* **vue-survey-engine-headless:** the __proto__ answer test narrows to an object before Object.hasOwn ([6dc39ba](https://github.com/Esposter/Esposter/commit/6dc39ba288e84cb503f30418c5e7ab96d82bba13))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package vue-survey-engine-headless

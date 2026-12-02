@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **configuration:** the auto-import declarations are lint clean, so oxlint reads them ([59627eb](https://github.com/Esposter/Esposter/commit/59627eb5ac7e3d28233aaf2eb1c9ba0cc4d6de15))
+* **deps:** the vize family is held at 0.815.0, since 0.816 breaks the app's build (vize[#14148](https://github.com/Esposter/Esposter/issues/14148)) ([001df7f](https://github.com/Esposter/Esposter/commit/001df7f91b9d969790667682e1e6b37a2f7ef1c4)), closes [vize#14056](https://github.com/vize/issues/14056) [vize#14147](https://github.com/vize/issues/14147)
+* **genshin-interface:** the speaker's and the role's gold rules share one declaration block, and the picker reads Boolean in place of a double negation ([8d52ccb](https://github.com/Esposter/Esposter/commit/8d52ccbce5f5159c70dd9733b89afcee1f7812e5))
+* **genshin-interface:** the style sheets' comments fit 120 columns and name the references they wait on ([d60de47](https://github.com/Esposter/Esposter/commit/d60de47f179978dedefff48df6d1c8e9106e2e8d))
+* **genshin-parity:** a provisional value that waits on a recording names its References sought item, and a find recipe holds the wording ([e882069](https://github.com/Esposter/Esposter/commit/e88206994663f479aec0ccc09f9ea62b43f22d5b))
+* **genshin-parity:** a provisional wait on a recording names its References sought item, and the find recipe reports the wait wordings the first pattern missed ([e0f13a5](https://github.com/Esposter/Esposter/commit/e0f13a5b1f4618138b83bc8d4785dcf0aee97ca8))
+* **genshin-parity:** the bag's provisional placements name their References sought clips, and the Confirm's blank line above its comment goes ([616ea52](https://github.com/Esposter/Esposter/commit/616ea52d378be18ef79864a73490abdd5d108582))
+* **genshin:** five template comments fit the print width ([03768c5](https://github.com/Esposter/Esposter/commit/03768c5bd4faa8ec1cf1fd40a68dcd609074bf8e))
+* **web:** an activator's attributes reach a native button through omitUndefined, and a possibly absent key takes the sentinel, as vize 0.826.0 now checks them ([b166c5f](https://github.com/Esposter/Esposter/commit/b166c5f8a167a21bbb021850c1f8b89187fa8da7))
+
+### Features
+
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 ### Features

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **shared-node:** the wake-check flags are an as const tuple and checkIsSubsetFlag declares its boolean, for isolatedDeclarations ([c9c62b1](https://github.com/Esposter/Esposter/commit/c9c62b1ac887a932fb073f1bdde1f07edb345143))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/shared-node

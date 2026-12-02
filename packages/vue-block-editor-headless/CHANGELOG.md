@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **bench:** a type bench case reads its mapped type to a leaf, and each result names the installed compiler ([5574d66](https://github.com/Esposter/Esposter/commit/5574d667024ac856eedf06320c0d9529921a8b43))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package vue-block-editor-headless

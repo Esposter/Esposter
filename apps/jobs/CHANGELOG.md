@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
+
+### Bug Fixes
+
+* **db-mock:** a failed template removal logs as an error, and each mock definition has one home ([72e0574](https://github.com/Esposter/Esposter/commit/72e05742b1f7e77708d04423c8851ea478805f58))
+* **db-schema:** a version's hash and base are checked as content addresses, and a publication's content version has no default ([e6e7c39](https://github.com/Esposter/Esposter/commit/e6e7c394b2d708f606893992479753b5ecadbd56))
+* **db-schema:** moderation records outlive a deleted member, with the member cleared ([3ecf132](https://github.com/Esposter/Esposter/commit/3ecf1320c92cee25985f8d72e90a31afad4b3d01))
+* **jobs:** quarantine keys come from their prefix, and a test asserts only on the mock calls it made ([b0a93ef](https://github.com/Esposter/Esposter/commit/b0a93ef619e9f064ebf6ec43bef698d37785866d))
+* **jobs:** the account seed lives in one helper, the call background prefix comes from its owner, and the mock calls reset between tests ([a5eb93d](https://github.com/Esposter/Esposter/commit/a5eb93dd564df11a884d19e72f509c7399a9c3fb))
+* **jobs:** the archive's uploads, writers and test state say what they do ([60280b3](https://github.com/Esposter/Esposter/commit/60280b3ab29b9c9c404330327e1563e978a7274f))
+* **jobs:** the storage release comment names the one caller, the no-await reason names its pagination shape, and the error fixture is canonical ([25d7f35](https://github.com/Esposter/Esposter/commit/25d7f35ce6ba99df76f9c08b048ecf233e6fc224))
+* **test:** the posts fixtures leave the ranking to the database ([92ab797](https://github.com/Esposter/Esposter/commit/92ab7974e6c0f63899dbcb78aa93f73cc5a3314e))
+
+### Features
+
+* **derived:** a failed mention write queues a room recount from its messages ([0adb7a7](https://github.com/Esposter/Esposter/commit/0adb7a7cf4b41a1119838d30f328d48834cb398c))
+* **derived:** the post counts and ranking are kept by the database ([c462bbc](https://github.com/Esposter/Esposter/commit/c462bbccdf5c73cb9d924ac760c4387c90e192fe))
+* **lint:** sequential-loops/no-await-in-loop replaces the stock rule and reads a carried binding, a guarded exit and a retry try, so the directives for loops whose text shows their dependency are gone ([3a2f94f](https://github.com/Esposter/Esposter/commit/3a2f94f4eef8ecc4917239daf0f6b7259f1bb93b))
+
 # [4.19.0](https://github.com/Esposter/Esposter/compare/v4.18.0...v4.19.0) (2026-11-27)
 
 **Note:** Version bump only for package @esposter/jobs
