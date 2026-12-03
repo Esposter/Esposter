@@ -48,21 +48,25 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
       // The experience bar is what fires the level-up event, once its fill reaches 100%
       subscribe(
         "levelUp",
-        getSynchronizedFunction(({ key, statistics }, onLevelUpComplete) =>
-          // Nothing awaits the listener, so it terminates itself, and the bar's gate opens even when the message fails
-          getResultAsync(async () => {
+        getSynchronizedFunction(({ key, statistics }, onLevelUpComplete) => {
+          // The bar's gate opens and the gain completes the same way, whether the message succeeds or fails
+          const completeLevelUp = () => {
+            onLevelUpComplete();
+            if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
+          };
+          // Nothing awaits the listener, so it terminates itself
+          return getResultAsync(async () => {
             if (isSkipAnimations.value || isSettingsSkipAnimations.value)
               while (experienceToNextLevel.value <= 0) levelUp(activeMonster.value);
             else levelUp(activeMonster.value);
 
             await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
-            onLevelUpComplete();
-            if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
+            completeLevelUp();
           }).match(noop, (error) => {
             console.error(error);
-            onLevelUpComplete();
-          }),
-        ),
+            completeLevelUp();
+          });
+        }),
       );
       subscribe(
         "levelUpComplete",

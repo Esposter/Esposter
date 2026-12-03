@@ -81,7 +81,7 @@ describe("gainExperience", () => {
     expect(setState).toHaveBeenCalledExactlyOnceWith(StateName.Finished);
   });
 
-  test("a level-up message that fails to show still opens the bar's gate and logs the failure", async () => {
+  test("a level-up message that fails to show still opens the bar's gate, logs the failure and finishes the battle", async () => {
     expect.hasAssertions();
 
     playerMonster.status.experience = getLevelExperience(playerMonster.statistics.level) - 1;
@@ -94,6 +94,7 @@ describe("gainExperience", () => {
 
     expect(onLevelUpComplete).toHaveBeenCalledTimes(1);
     expect(consoleError).toHaveBeenCalledTimes(1);
+    expect(setState).toHaveBeenCalledExactlyOnceWith(StateName.Finished);
 
     await GainExperience.onExit?.(scene);
   });
