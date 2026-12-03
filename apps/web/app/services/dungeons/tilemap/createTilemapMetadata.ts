@@ -22,7 +22,7 @@ export const createTilemapMetadata = (layerNameEnum: Record<string, string>) => 
     // A layer draws over the ones before it in the tilemap's own order, which the depth of a character is counted from
     layer.setDepth(tilemap.value.layers.findIndex(({ name }) => name === layerName));
     // A data layer holds what the game reads, so it is created hidden and drawn by whatever shows it
-    if (DATA_LAYER_NAMES.has(layerName)) layer.setVisible(false);
+    if (DATA_LAYER_NAMES.some((dataLayerName) => dataLayerName === layerName)) layer.setVisible(false);
     // A layer holds its scene, so it enters the store raw like the tilemap it belongs to
     rawLayerMap.set(layerName, markRaw(layer));
   }

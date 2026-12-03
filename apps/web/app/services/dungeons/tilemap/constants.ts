@@ -7,4 +7,6 @@ export const BASE_TILESET_KEYS = Object.values(BaseTilesetKey);
 
 export const OBJECTGROUP_NAMES = Object.values(ObjectgroupName);
 // The tilemap layers that hold gameplay data and are created hidden, each shown by whatever draws it
-export const DATA_LAYER_NAMES = new Set<string>([LayerName.Collision, LayerName.Encounter]);
+export const DATA_LAYER_NAMES = [LayerName.Collision, LayerName.Encounter] as const;
+
+export type DataLayerName = (typeof DATA_LAYER_NAMES)[number];
