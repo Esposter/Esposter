@@ -140,4 +140,4 @@ export const MAX_NESTING_DEPTH = 256;
 export const SRCSET_DESCRIPTOR_REGEX: RegExp = /^(?:\d+w|\d*\.?\d+x|\d+h)$/u;
 // The day the sanitiser last read its packages' advisories. Its advisory watch test fails on any advisory for
 // `sanitize-html` Or dompurify published after it, so a new one starts a session through the next CI run
-export const SANITIZER_ADVISORY_WATCH_SINCE = "2026-10-23";
+export const SANITIZER_ADVISORY_WATCH_SINCE = "2026-12-04";

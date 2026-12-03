@@ -75,8 +75,8 @@ describe("ciCaches", () => {
 
     const action = readCompositeAction("run-cached-task");
 
-    expect(action).toContain(
-      "VP_REMOTE_CACHE: ${{ inputs.save == 'true' && github.ref_name == github.event.repository.default_branch && 'read-write' || 'read' }}",
+    expect(action).toMatch(
+      /VP_REMOTE_CACHE: \$\{\{ inputs\.save == 'true' && github\.ref_name == github\.event\.repository\.default_branch && 'read-write' \|\| 'read' \}\}/u,
     );
   });
 
