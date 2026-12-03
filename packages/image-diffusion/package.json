@@ -1,6 +1,6 @@
 {
   "name": "image-diffusion",
-  "version": "4.20.0",
+  "version": "4.21.0",
   "description": "The image pipeline for Image Studio: a safetensors reader, LoRA slots combined per layer, a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.",
   "keywords": [
     "diffusion",

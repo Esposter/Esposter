@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
+
+### Bug Fixes
+
+* **dungeons:** a tilemap switch sends its own teleport, the experience gain listens through removable subscriptions that report their failures, a later dialog message that fails resolves the queue, and a raw bus listener is refused ([3114366](https://github.com/Esposter/Esposter/commit/311436612aa8fd1e0f750b0b14a46697c0ea3d10))
+
+### Features
+
+* **debug:** debug drawing is switched by named channels read through one store, and a visualiser draws each layer channel ([7566213](https://github.com/Esposter/Esposter/commit/75662137f29534e995bcfa585dd9db7bbc821b92))
+
 # [4.20.0](https://github.com/Esposter/Esposter/compare/v4.19.0...v4.20.0) (2026-12-02)
 
 ### Bug Fixes
