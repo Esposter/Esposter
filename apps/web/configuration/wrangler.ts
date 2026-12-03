@@ -56,6 +56,8 @@ export const getEnvironmentWrangler = (environment: CloudflareEnvironment) => {
       ],
     },
     name: getCloudflareResourceName(environment, CloudflareAssetType.Worker, CloudflareWorkerPurpose.Web),
+    // The Worker is named by its custom domains alone, so its `workers.dev` address and preview urls stay off
+    preview_urls: false,
     queues: {
       producers: QueueJobs.map((job) => ({
         binding: QueueJobBindingNameMap[job],
@@ -84,5 +86,6 @@ export const getEnvironmentWrangler = (environment: CloudflareEnvironment) => {
         PUBLIC_ASSETS_BASE_URL: process.env.PUBLIC_ASSETS_BASE_URL,
       }).flatMap(([name, value]) => (value === undefined ? [] : [[name, value] as const])),
     ),
+    workers_dev: false,
   };
 };

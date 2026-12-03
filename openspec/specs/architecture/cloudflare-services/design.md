@@ -169,6 +169,7 @@ A call session is a RealtimeKit meeting. The web Worker creates the meeting thro
 - Live state that belongs to one call or one person goes in that object's storage.
 - A file goes in an R2 bucket, public only when its content is public by design.
 - A delay is an alarm on the owner's object. A queue is for work that can wait without a clock.
+- A Worker is reached through its bindings, queues and cron, or through a custom domain that names it. None is served on `workers.dev` or a preview url, which every `wrangler.jsonc` switches off and `scripts/src/workspace/ci/workersDev.test.ts` holds.
 
 The decisions behind this split, and the alternatives they beat, are recorded in the [Cloudflare program](../../../changes/archive/2026-11-15-infra-cloudflare-program/design.md).
 
