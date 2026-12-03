@@ -38,3 +38,28 @@ A listener on the Phaser event bus SHALL only command a game object that no stor
 - **GIVEN** a listener that places a game object inside a next-tick callback
 - **WHEN** the lint pass runs
 - **THEN** it reports nothing
+
+### Requirement: An emit says whether it may go unheard
+
+An event on the Phaser bus SHALL be either a command, sent so that one nothing handles is thrown, or a notification, declared as one that may go unheard, and application code SHALL NOT emit on the bus directly.
+
+#### Scenario: A command nothing handles is thrown
+
+- **GIVEN** a command whose receiving game object is not mounted
+- **WHEN** the command is sent
+- **THEN** the send throws
+- **AND** no state changes as if the command had been heard
+
+#### Scenario: A notification nothing is waiting for is not an error
+
+- **GIVEN** a notification and no state waiting for it
+- **WHEN** the notification is sent
+- **THEN** nothing throws
+- **AND** a waiting state, when there is one, is told
+
+#### Scenario: A raw emit is refused
+
+- **GIVEN** a call to `phaserEventEmitter.emit` in application code
+- **WHEN** the lint pass runs
+- **THEN** it reports the call
+- **AND** the message names the command and notification helpers

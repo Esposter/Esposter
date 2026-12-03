@@ -25,7 +25,7 @@ Singleton-dialog targets live in a per-service dialog store beside the business 
 
 ## A Screen's State Is Set By The Action That Causes It
 
-The store action that opens a dialog, a panel or a list sets the state that shows it, and a bus listener never does (`openspec/specs/architecture/store-owned-ui-state/design.md`) — a listener that is not mounted when the event is emitted leaves the state unset and nothing reports it. `selector-ban/no-restricted-syntax` refuses a `usePhaserListener` or `phaserEventEmitter.on` callback that assigns a ref in its own body.
+The store action that opens a dialog, a panel or a list sets the state that shows it, and a bus listener never does (`openspec/specs/architecture/store-owned-ui-state/design.md`) — a listener that is not mounted when the event is emitted leaves the state unset and nothing reports it. `selector-ban/no-restricted-syntax` refuses a `usePhaserListener` or `phaserEventEmitter.on` callback that assigns a ref in its own body, and a raw `phaserEventEmitter.emit`: an event is sent with `sendPhaserCommand`, which throws when nothing handles it, or `notifyPhaser`, which may go unheard.
 
 ## Blade-Scoped Store State — `references/blade-scoped-state.md`
 

@@ -5,7 +5,7 @@ import type { SceneWithPlugins } from "vue-phaserjs";
 import { EffectType } from "#src/models/dungeons/npc/effect/EffectType";
 import { DialogMessage } from "#src/models/dungeons/UI/dialog/DialogMessage";
 import { getEffectCompleteEventKey } from "#src/services/dungeons/scene/world/getEffectCompleteEventKey";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useWorldDialogStore } from "#src/store/dungeons/world/dialog";
 import { useWorldPlayerStore } from "#src/store/dungeons/world/player";
 import { exhaustiveGuard, getResultAsync, noop } from "@esposter/shared";
@@ -16,7 +16,7 @@ export const applyNpcEffect = async (scene: SceneWithPlugins, npc: Npc, effect: 
   if (!effect) return;
 
   const onComplete = () => {
-    phaserEventEmitter.emit(getEffectCompleteEventKey(npc.name));
+    notifyPhaser(getEffectCompleteEventKey(npc.name));
   };
 
   switch (effect.type) {

@@ -1,7 +1,7 @@
 import type { GameObjects } from "phaser";
 
 import { directionSchema } from "#shared/models/dungeons/data/player/directionSchema";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
 import { usePlayerStore } from "#src/store/dungeons/player";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
@@ -15,7 +15,7 @@ export const useWorldPlayerStore = defineStore("dungeons/world/player", () => {
   const respawn = async () => {
     const { direction, position, tilemapKey } = structuredClone(toRawDeep(playerStore.player.respawnLocation));
     await switchToTilemap(tilemapKey, position);
-    phaserEventEmitter.emit("playerTeleport", position, directionSchema.parse(direction));
+    sendPhaserCommand("playerTeleport", position, directionSchema.parse(direction));
   };
   const healParty = () => {
     for (const monster of monsterPartySceneStore.monsters) monster.status.health = monster.statistics.maxHealth;

@@ -8,7 +8,7 @@ import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { AItemResolver } from "#src/models/resolvers/dungeons/AItemResolver";
 import { CaptureItemFileKeyMap } from "#src/services/dungeons/item/CaptureItemFileKeyMap";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useBallStore } from "#src/store/dungeons/battle/ball";
 import { useInventoryInfoPanelStore } from "#src/store/dungeons/inventory/infoPanel";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
@@ -41,7 +41,7 @@ export class CaptureItemResolver extends AItemResolver {
     const ballStore = useBallStore();
     const { texture } = storeToRefs(ballStore);
     texture.value = fileKey;
-    phaserEventEmitter.emit("useItem", scene, item.value, monster.value, () =>
+    notifyPhaser("useItem", scene, item.value, monster.value, () =>
       battleStateMachine.setState(StateName.CatchMonster),
     );
   }

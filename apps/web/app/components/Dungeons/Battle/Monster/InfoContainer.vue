@@ -5,7 +5,7 @@ import { HealthLabelTextStyle } from "#src/assets/dungeons/styles/HealthLabelTex
 import { useBattleMonsterStore } from "#src/composables/dungeons/scene/battle/monster/useBattleMonsterStore";
 import { BarType } from "#src/models/dungeons/UI/bar/BarType";
 import { getHealthBarPercentage } from "#src/services/dungeons/monster/getHealthBarPercentage";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { prettify } from "#src/util/text/prettify";
 import { NotFoundError } from "@esposter/shared";
 import { Container, Image, Text } from "vue-phaserjs";
@@ -71,7 +71,7 @@ const { barPercentage: experienceBarPercentage } = useExperience(monster);
       <DungeonsUIExperienceBar
         :position="{ x: 34, y: 54 }"
         :bar-percentage="experienceBarPercentage"
-        @level-up="phaserEventEmitter.emit('levelUp', monster, $event)"
+        @level-up="sendPhaserCommand('levelUp', monster, $event)"
       />
     </template>
   </Container>

@@ -7,7 +7,7 @@ import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { AItemResolver } from "#src/models/resolvers/dungeons/AItemResolver";
 import { checkIsMonsterFainted } from "#src/services/dungeons/monster/checkIsMonsterFainted";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useMonsterPartyInfoPanelStore } from "#src/store/dungeons/monsterParty/infoPanel";
 
 export class HealItemResolver extends AItemResolver {
@@ -36,8 +36,6 @@ export class HealItemResolver extends AItemResolver {
 
     monster.value.status.health = newHealth;
     await showMessages(scene, [`Healed ${monster.value.key} by ${newHealth - oldHealth} HP.`]);
-    phaserEventEmitter.emit("useItem", scene, item.value, monster.value, () =>
-      battleStateMachine.setState(StateName.EnemyInput),
-    );
+    notifyPhaser("useItem", scene, item.value, monster.value, () => battleStateMachine.setState(StateName.EnemyInput));
   }
 }

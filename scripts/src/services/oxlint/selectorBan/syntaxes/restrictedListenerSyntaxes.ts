@@ -16,7 +16,17 @@ export const RESTRICTED_LISTENER_SYNTAXES: SelectorBanList = {
         "Set the ref in the store action that causes the event, not in a bus listener: a listener that is not mounted when the event is emitted leaves the state unset and nothing reports it. See the store-owned-ui-state page.",
       selector: `${BUS_LISTENER_CALL} > ${LISTENER_FUNCTION} > BlockStatement > ExpressionStatement > ${REF_ASSIGNMENT}, ${BUS_LISTENER_CALL} > ${LISTENER_FUNCTION} > ${REF_ASSIGNMENT}`,
     },
+    {
+      message:
+        "Send a command with `sendPhaserCommand`, which refuses to lose one, or tell a waiter with `notifyPhaser`, which says it may be no one: a raw `emit` returns false when nothing hears it and says nothing. See the store-owned-ui-state page.",
+      selector: "CallExpression[callee.object.name='phaserEventEmitter'][callee.property.name='emit']",
+    },
   ],
-  excludeFiles: [...TEST_FILE_PATTERNS, "**/*.d.ts"],
+  excludeFiles: [
+    ...TEST_FILE_PATTERNS,
+    "**/*.d.ts",
+    "**/app/services/phaser/notifyPhaser.ts",
+    "**/app/services/phaser/sendPhaserCommand.ts",
+  ],
   files: [`${VUE_PACKAGES}/**/app/**/*.vue`, `${VUE_PACKAGES}/**/app/**/*.ts`],
 };

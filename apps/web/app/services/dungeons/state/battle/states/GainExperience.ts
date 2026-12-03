@@ -10,6 +10,7 @@ import { getLevelExperience } from "#src/services/dungeons/monster/getLevelExper
 import { levelUp } from "#src/services/dungeons/monster/levelUp";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
 import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { usePlayerStore } from "#src/store/dungeons/player";
@@ -49,7 +50,7 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
           const showLevelUpMessage = async () => {
             await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
             onLevelUpComplete();
-            if (experienceToNextLevel.value > 0) phaserEventEmitter.emit("levelUpComplete");
+            if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
           };
 
           if (isSkipAnimations.value || isSettingsSkipAnimations.value)

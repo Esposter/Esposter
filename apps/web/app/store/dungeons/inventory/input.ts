@@ -9,7 +9,7 @@ import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialI
 import { activateItem } from "#src/services/dungeons/item/activateItem";
 import { transitionFrom } from "#src/services/dungeons/scene/transitionFrom";
 import { checkIsPlayerSpecialInput } from "#src/services/dungeons/UI/input/checkIsPlayerSpecialInput";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useInventorySceneStore } from "#src/store/dungeons/inventory/scene";
 import { exhaustiveGuard, getResultAsync, noop } from "@esposter/shared";
 
@@ -60,7 +60,7 @@ export const useInventoryInputStore = defineStore("dungeons/inventory/input", ()
 
   const onCancel = (scene: SceneWithPlugins) => {
     switchToPreviousScene(scene);
-    phaserEventEmitter.emit("unuseItem");
+    notifyPhaser("unuseItem");
   };
 
   return { onPlayerInput };

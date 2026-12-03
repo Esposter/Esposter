@@ -44,6 +44,18 @@ describe("restrictedListenerSyntaxes", () => {
         source: '<script setup lang="ts">\nwatch(source, () => {\n  isVisible.value = true;\n});\n</script>',
         violations: 0,
       },
+      {
+        filePath: "app/services/dungeons/rawEmit.ts",
+        name: "rawEmit",
+        source: 'phaserEventEmitter.emit("levelUpComplete");',
+        violations: 1,
+      },
+      {
+        filePath: "app/services/phaser/sendPhaserCommand.ts",
+        name: "commandHelper",
+        source: 'phaserEventEmitter.emit("levelUpComplete");',
+        violations: 0,
+      },
     ],
   });
 });

@@ -9,7 +9,7 @@ import { activateItem } from "#src/services/dungeons/item/activateItem";
 import { checkIsMonsterFainted } from "#src/services/dungeons/monster/checkIsMonsterFainted";
 import { transitionFrom } from "#src/services/dungeons/scene/transitionFrom";
 import { checkIsPlayerSpecialInput } from "#src/services/dungeons/UI/input/checkIsPlayerSpecialInput";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { useDialogStore } from "#src/store/dungeons/dialog";
 import { useInventorySceneStore } from "#src/store/dungeons/inventory/scene";
@@ -66,7 +66,7 @@ export const useMonsterPartyInputStore = defineStore("dungeons/monsterParty/inpu
           monsterPartyInfoPanelStore.infoDialogMessage.text = "Selected monster is already battling.";
         else {
           switchToPreviousScene(scene);
-          phaserEventEmitter.emit("switchMonster", value);
+          notifyPhaser("switchMonster", value);
         }
         return;
       case SceneKey.Inventory: {
@@ -93,7 +93,7 @@ export const useMonsterPartyInputStore = defineStore("dungeons/monsterParty/inpu
     }
 
     switchToPreviousScene(scene);
-    phaserEventEmitter.emit("unswitchMonster");
+    notifyPhaser("unswitchMonster");
   };
 
   return { onPlayerInput };
