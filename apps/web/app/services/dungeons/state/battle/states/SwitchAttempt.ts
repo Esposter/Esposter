@@ -11,7 +11,6 @@ import { createPhaserSubscriptions } from "#src/services/phaser/createPhaserSubs
 import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { usePlayerStore } from "#src/store/dungeons/player";
-import { getSynchronizedFunction } from "@esposter/shared";
 
 const { subscribe, unsubscribeAll } = createPhaserSubscriptions();
 
@@ -32,24 +31,18 @@ export const SwitchAttempt: State<typeof StateName.SwitchAttempt> = {
       return;
     }
 
-    subscribe(
-      "switchMonster",
-      getSynchronizedFunction(async (monster) => {
-        // A fainted active monster has already played its death tween, so don't replay it.
-        if (checkIsMonsterFainted(activeMonster.value)) {
-          switchActiveMonster(monster.id);
-          await battleStateMachine.setState(StateName.BringOutMonster);
-        } else {
-          await animateMonsterDeath(false);
-          switchActiveMonster(monster.id);
-          await battleStateMachine.setState(StateName.SwitchMonster);
-        }
-      }),
-    );
-    subscribe(
-      "unswitchMonster",
-      getSynchronizedFunction(() => battleStateMachine.setState(StateName.PlayerInput)),
-    );
+    subscribe("switchMonster", async (monster) => {
+      // A fainted active monster has already played its death tween, so don't replay it.
+      if (checkIsMonsterFainted(activeMonster.value)) {
+        switchActiveMonster(monster.id);
+        await battleStateMachine.setState(StateName.BringOutMonster);
+      } else {
+        await animateMonsterDeath(false);
+        switchActiveMonster(monster.id);
+        await battleStateMachine.setState(StateName.SwitchMonster);
+      }
+    });
+    subscribe("unswitchMonster", () => battleStateMachine.setState(StateName.PlayerInput));
 
     const { launchScene } = transitionFrom(scene.scene.key);
     launchScene(scene, SceneKey.MonsterParty);

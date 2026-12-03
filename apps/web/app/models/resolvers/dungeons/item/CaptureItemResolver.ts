@@ -7,8 +7,6 @@ import { MONSTER_PARTY_MAX_LENGTH } from "#shared/services/dungeons/constants";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { AItemResolver } from "#src/models/resolvers/dungeons/AItemResolver";
 import { CaptureItemFileKeyMap } from "#src/services/dungeons/item/CaptureItemFileKeyMap";
-import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
-import { notifyPhaser } from "#src/services/phaser/notifyPhaser";
 import { useBallStore } from "#src/store/dungeons/battle/ball";
 import { useInventoryInfoPanelStore } from "#src/store/dungeons/inventory/infoPanel";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
@@ -34,15 +32,13 @@ export class CaptureItemResolver extends AItemResolver {
     return true;
   }
 
-  override handleItem(scene: SceneWithPlugins, item: Ref<Item>, monster: Ref<Monster>) {
+  override handleItem(_scene: SceneWithPlugins, item: Ref<Item>, _monster: Ref<Monster>) {
     const fileKey = CaptureItemFileKeyMap[item.value.id];
     if (!fileKey) throw new NotFoundError(this.handleItem.name, item.value.id);
 
     const ballStore = useBallStore();
     const { texture } = storeToRefs(ballStore);
     texture.value = fileKey;
-    notifyPhaser("useItem", scene, item.value, monster.value, () =>
-      battleStateMachine.setState(StateName.CatchMonster),
-    );
+    return StateName.CatchMonster;
   }
 }

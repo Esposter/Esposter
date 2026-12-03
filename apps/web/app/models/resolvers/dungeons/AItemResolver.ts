@@ -1,6 +1,7 @@
 import type { Item } from "#shared/models/dungeons/item/Item";
 import type { ItemEffectType } from "#shared/models/dungeons/item/ItemEffectType";
 import type { Monster } from "#shared/models/dungeons/monster/Monster";
+import type { StateName } from "#src/models/dungeons/state/battle/StateName";
 import type { ItemEntityType } from "@esposter/shared";
 import type { Promisable } from "type-fest";
 import type { SceneWithPlugins } from "vue-phaserjs";
@@ -31,6 +32,6 @@ export abstract class AItemResolver implements ItemEntityType<ItemEffectType> {
 
     return true;
   }
-
-  handleItem(_scene: SceneWithPlugins, _item: Ref<Item>, _monster: Ref<Monster>): Promisable<void> {}
+  // Applies the item and answers the battle state that follows it
+  abstract handleItem(scene: SceneWithPlugins, item: Ref<Item>, monster: Ref<Monster>): Promisable<StateName>;
 }

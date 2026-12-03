@@ -5,8 +5,8 @@ import type { SceneWithPlugins } from "vue-phaserjs";
 import { useEnemyActiveMonster } from "#src/composables/dungeons/scene/battle/monster/useEnemyActiveMonster";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { getExperienceGain } from "#src/services/dungeons/monster/getExperienceGain";
-import { getLevelExperience } from "#src/services/dungeons/monster/getLevelExperience";
 import { levelUp } from "#src/services/dungeons/monster/levelUp";
+import { levelUpWhileReady } from "#src/services/dungeons/monster/levelUpWhileReady";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
 import { createPhaserSubscriptions } from "#src/services/phaser/createPhaserSubscriptions";
 import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
@@ -15,7 +15,7 @@ import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { usePlayerStore } from "#src/store/dungeons/player";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useExperienceBarStore } from "#src/store/dungeons/UI/experienceBar";
-import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import { getResultAsync, noop } from "@esposter/shared";
 
 const { subscribe, unsubscribeAll } = createPhaserSubscriptions();
 
@@ -46,36 +46,29 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
     activeMonster.value.status.experience += experienceGain;
     if (experienceToNextLevel.value <= 0) {
       // The experience bar is what fires the level-up event, once its fill reaches 100%
-      subscribe(
-        "levelUp",
-        getSynchronizedFunction(({ key, statistics }, onLevelUpComplete) => {
-          // The bar's gate opens and the gain completes the same way, whether the message succeeds or fails
-          const completeLevelUp = () => {
-            onLevelUpComplete();
-            if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
-          };
-          // Nothing awaits the listener, so it terminates itself
-          return getResultAsync(async () => {
-            if (isSkipAnimations.value || isSettingsSkipAnimations.value)
-              while (experienceToNextLevel.value <= 0) levelUp(activeMonster.value);
-            else levelUp(activeMonster.value);
+      subscribe("levelUp", ({ key, statistics }, onLevelUpComplete) => {
+        // The bar's gate opens and the gain completes the same way, whether the message succeeds or fails
+        const completeLevelUp = () => {
+          onLevelUpComplete();
+          if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
+        };
+        // The subscription logs a failure, and the level-up still completes when the message fails
+        return getResultAsync(async () => {
+          if (isSkipAnimations.value || isSettingsSkipAnimations.value) levelUpWhileReady(activeMonster.value);
+          else levelUp(activeMonster.value);
 
-            await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
-            completeLevelUp();
-          }).match(noop, (error) => {
-            console.error(error);
-            completeLevelUp();
-          });
-        }),
-      );
-      subscribe(
-        "levelUpComplete",
-        getSynchronizedFunction(() => {
-          // The level-up is over, so neither listener has anything left to hear
-          unsubscribeAll();
-          return getResultAsync(onComplete).match(noop, console.error);
-        }),
-      );
+          await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
+          completeLevelUp();
+        }).match(noop, (error) => {
+          console.error(error);
+          completeLevelUp();
+        });
+      });
+      subscribe("levelUpComplete", () => {
+        // The level-up is over, so neither listener has anything left to hear
+        unsubscribeAll();
+        return onComplete();
+      });
     } else await onComplete();
   },
   // A state left before its level-up finished would otherwise leave both listeners for the next battle's level-up
@@ -95,14 +88,7 @@ const gainExperienceForNonActiveMonsters = async (scene: SceneWithPlugins, exper
 
   for (const nonActiveMonster of player.value.monsters.filter(({ id }) => id !== activeMonster.value.id)) {
     nonActiveMonster.status.experience += experienceGain;
-    let isLeveledUp = false;
-
-    while (nonActiveMonster.status.experience >= getLevelExperience(nonActiveMonster.statistics.level)) {
-      isLeveledUp = true;
-      levelUp(nonActiveMonster);
-    }
-
-    if (isLeveledUp) leveledUpNonActiveMonsters.push(nonActiveMonster);
+    if (levelUpWhileReady(nonActiveMonster)) leveledUpNonActiveMonsters.push(nonActiveMonster);
   }
 
   if (leveledUpNonActiveMonsters.length > 0)
