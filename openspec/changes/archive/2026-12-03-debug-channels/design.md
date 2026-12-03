@@ -53,8 +53,8 @@ The map is the one declaration: a channel is added as one entry, and the store, 
 
 ## Key files
 
-| File                                                              | Role                                          |
-| :---------------------------------------------------------------- | :-------------------------------------------- |
-| `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | the debug branch this change removes          |
-| `apps/web/shared/util/environment/constants.ts`                   | `IS_NUXT_DEVELOPMENT`, read only by the store |
-| `openspec/specs/architecture/store-owned-ui-state/design.md`      | the rule the store and its visualisers follow |
+| File                                                              | Role                                                         |
+| :---------------------------------------------------------------- | :----------------------------------------------------------- |
+| `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | the debug branch this change removes                         |
+| `apps/web/shared/util/environment/constants.ts`                   | `IS_NUXT_DEVELOPMENT`, read by the store and Genshin's world |
+| `openspec/specs/architecture/store-owned-ui-state/design.md`      | the rule the store and its visualisers follow                |
