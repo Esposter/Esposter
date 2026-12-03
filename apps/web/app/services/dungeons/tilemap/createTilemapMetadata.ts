@@ -11,13 +11,13 @@ export const createTilemapMetadata = (layerNameEnum: Record<string, string>) => 
   const { layerMap, objectLayerMap, tilemap } = storeToRefs(worldSceneStore);
   // Both maps belong to the tilemap being created, so each is built fresh rather than kept from the tilemap before
   const rawLayerMap = new Map<string, ReturnType<typeof createLayer>>();
+  const tilesets: Tilemaps.Tileset[] = [];
+  for (const tilesetKey of BASE_TILESET_KEYS) {
+    const tileset = addTilesetImage(tilemap.value, tilesetKey);
+    if (!tileset) continue;
+    tilesets.push(tileset);
+  }
   for (const layerName of Object.values(layerNameEnum)) {
-    const tilesets: Tilemaps.Tileset[] = [];
-    for (const tilesetKey of BASE_TILESET_KEYS) {
-      const tileset = addTilesetImage(tilemap.value, tilesetKey);
-      if (!tileset) continue;
-      tilesets.push(tileset);
-    }
     const layer = createLayer(tilemap.value, layerName, tilesets);
     // A layer draws over the ones before it in the tilemap's own order, which the depth of a character is counted from
     layer.setDepth(tilemap.value.layers.findIndex(({ name }) => name === layerName));
@@ -26,6 +26,7 @@ export const createTilemapMetadata = (layerNameEnum: Record<string, string>) => 
     // A layer holds its scene, so it enters the store raw like the tilemap it belongs to
     rawLayerMap.set(layerName, markRaw(layer));
   }
+
   layerMap.value = rawLayerMap;
 
   const newObjectLayerMap = new Map<ObjectgroupName, Tilemaps.ObjectLayer>();
@@ -34,5 +35,6 @@ export const createTilemapMetadata = (layerNameEnum: Record<string, string>) => 
     if (!objectLayer) continue;
     newObjectLayerMap.set(objectgroupName, objectLayer);
   }
+
   objectLayerMap.value = newObjectLayerMap;
 };

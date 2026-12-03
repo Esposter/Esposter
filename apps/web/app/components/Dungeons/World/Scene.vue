@@ -18,7 +18,7 @@ const { updateGridEngine } = worldSceneStore;
 
 const create = (scene: SceneWithPlugins) => {
   playDungeonsBackgroundMusic(scene, DungeonsKeys.ThirdPartyXDeviruchiAndTheJourneyBegins);
-  fadeIn(scene, Temporal.Duration.from({ seconds: 1 }).total("milliseconds"));
+  fadeIn(scene);
 };
 </script>
 

@@ -10,7 +10,7 @@ import { useWorldDialogStore } from "#src/store/dungeons/world/dialog";
 import { useWorldPlayerStore } from "#src/store/dungeons/world/player";
 import { exhaustiveGuard, getResultAsync, noop } from "@esposter/shared";
 import { Cameras } from "phaser";
-import { sleepScene } from "vue-phaserjs";
+import { sleepScene, useCameraStore } from "vue-phaserjs";
 
 export const applyNpcEffect = async (scene: SceneWithPlugins, npc: Npc, effect: Effect | undefined) => {
   if (!effect) return;
@@ -37,12 +37,14 @@ export const applyNpcEffect = async (scene: SceneWithPlugins, npc: Npc, effect: 
       return;
     }
     case EffectType.SceneFade: {
+      const cameraStore = useCameraStore();
+      const { fadeIn, fadeOut } = cameraStore;
       const fadeDurationMs = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");
-      scene.cameras.main.fadeOut(fadeDurationMs);
+      fadeOut(scene, fadeDurationMs);
       scene.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
         getResultAsync(async () => {
           await sleepScene(scene, fadeDurationMs);
-          scene.cameras.main.fadeIn(fadeDurationMs);
+          fadeIn(scene, fadeDurationMs);
           scene.cameras.main.once(Cameras.Scene2D.Events.FADE_IN_COMPLETE, () => {
             onComplete();
           });

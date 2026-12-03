@@ -31,13 +31,14 @@ describe(useWorldPlayerStore, () => {
   test("a respawn into a smaller tilemap places the player at the respawn location on that tilemap", async () => {
     expect.hasAssertions();
 
+    const respawnPosition = { x: 5, y: 7 };
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
     // The player was left outside the respawn tilemap's grid, on Home
     save.value.player.position = { x: 6, y: 21 };
     save.value.player.respawnLocation = {
       direction: Direction.Up,
-      position: { x: 5, y: 7 },
+      position: respawnPosition,
       tilemapKey: TilemapKey.HomeBuilding1,
     };
     const worldPlayerStore = useWorldPlayerStore();
@@ -45,7 +46,7 @@ describe(useWorldPlayerStore, () => {
     await respawn();
 
     expect(save.value.tilemapKey).toBe(TilemapKey.HomeBuilding1);
-    expect(save.value.player.position).toStrictEqual({ x: 5, y: 7 });
-    expect(teleport).toHaveBeenCalledExactlyOnceWith({ x: 5, y: 7 }, Direction.Up);
+    expect(save.value.player.position).toStrictEqual(respawnPosition);
+    expect(teleport).toHaveBeenCalledExactlyOnceWith(respawnPosition, Direction.Up);
   });
 });

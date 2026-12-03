@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { DebugChannel } from "#src/models/debug/DebugChannel";
 
-import { DEBUG_LAYER_ALPHA } from "#src/services/dungeons/debug/constants";
 import { useDebugStore } from "#src/store/debug";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 
@@ -19,7 +18,7 @@ const { layerMap } = storeToRefs(worldSceneStore);
 watchImmediate(
   [() => layerMap.value?.get(layerName), () => enabledChannels.value.includes(channel)],
   ([layer, isEnabled]) => {
-    layer?.setVisible(isEnabled).setAlpha(DEBUG_LAYER_ALPHA);
+    layer?.setVisible(isEnabled).setAlpha(0.7);
   },
 );
 </script>

@@ -83,12 +83,11 @@ const gainExperienceForNonActiveMonsters = async (scene: SceneWithPlugins, exper
 
   for (const nonActiveMonster of player.value.monsters.filter(({ id }) => id !== activeMonster.value.id)) {
     nonActiveMonster.status.experience += experienceGain;
-    let levelExperience = getLevelExperience(nonActiveMonster.statistics.level);
-    const isLeveledUp = nonActiveMonster.status.experience - levelExperience >= 0;
+    let isLeveledUp = false;
 
-    while (nonActiveMonster.status.experience - levelExperience >= 0) {
+    while (nonActiveMonster.status.experience >= getLevelExperience(nonActiveMonster.statistics.level)) {
+      isLeveledUp = true;
       levelUp(nonActiveMonster);
-      levelExperience = getLevelExperience(nonActiveMonster.statistics.level);
     }
 
     if (isLeveledUp) leveledUpNonActiveMonsters.push(nonActiveMonster);

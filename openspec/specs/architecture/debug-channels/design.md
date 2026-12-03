@@ -18,7 +18,7 @@ flowchart LR
 
 The set is the declaration: a channel is a member of `DebugChannel`, and the parser keeps only names that are members, whether they come from the address or from storage. A client plugin reads `?debug=` once at start and replaces the enabled channels with the names it holds, so an empty value switches everything off and an absent one leaves what is stored. The store keeps the enabled names in localStorage and answers an empty list in any build that is not Nuxt's development, whatever is stored, and `setChannels` does nothing there.
 
-The collision and encounter layers hold gameplay data, so the tilemap creates them hidden. `DEBUG_LAYERS` pairs each channel with its layer, and one visualiser per pair sits at the world scene root. It watches its layer and its channel and shows the layer at a fixed alpha while the channel is on, which also covers a tilemap rebuilt after a door. Nothing in the tilemap code mentions debugging.
+The collision and encounter layers hold gameplay data, so the tilemap creates them hidden. `DEBUG_LAYERS` pairs each channel with its layer, and one visualiser per pair sits at the world scene root. It watches its layer and its channel and shows the layer while the channel is on, which also covers a tilemap rebuilt after a door. Nothing in the tilemap code mentions debugging.
 
 ## Decisions
 
@@ -48,6 +48,6 @@ The shared data models under `apps/web/shared` are outside the lint scope, which
 | `apps/web/app/services/debug/parseDebugChannels.ts`               | keeps the declared names among some names        |
 | `apps/web/app/store/debug.ts`                                     | enabled channels, persistence and the build gate |
 | `apps/web/app/plugins/08.debug.client.ts`                         | reads `?debug=` once at start                    |
-| `apps/web/app/services/dungeons/debug/constants.ts`               | the layer channels and their alpha               |
+| `apps/web/app/services/dungeons/debug/constants.ts`               | the layer channels and their layers              |
 | `apps/web/app/components/Dungeons/World/Debug/Layer.vue`          | the visualiser of one layer channel              |
 | `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | creates the data layers hidden                   |
