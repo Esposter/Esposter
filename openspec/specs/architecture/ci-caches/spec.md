@@ -96,7 +96,7 @@ A CI run SHALL upload task outputs to the remote cache only on a push to the def
 
 #### Scenario: a push to the default branch uploads on a miss
 
-- **GIVEN** a push to the default branch whose task fingerprint the remote cache lacks
+- **GIVEN** a push to `ai/queue` whose task fingerprint the remote cache lacks
 - **WHEN** the task has executed
 - **THEN** its outputs and log are uploaded under the run's OIDC token
 
