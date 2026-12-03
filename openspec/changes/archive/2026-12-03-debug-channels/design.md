@@ -31,7 +31,7 @@ flowchart LR
   V --> W["Layers, overlays, labels"]
 ```
 
-The map is the one declaration: a channel is added as one entry, and the store, the query parser and the panel read it, so none of them is edited. The store reads the production constant in one place and answers an empty set in a production build, whatever a stored choice says. A visualiser is mounted once at the scene root and reads its channel reactively; the collision and encounter layers are created as data layers that are never drawn, and their visualiser is what draws them.
+The map is the one declaration: a channel is added as one entry, and the store, the query parser and the panel read it, so none of them is edited. The store reads `IS_NUXT_DEVELOPMENT` in one place and answers an empty set in a build that Nuxt does not run in development, whatever a stored choice says. A visualiser is mounted once at the scene root and reads its channel reactively; the collision and encounter layers are created as data layers that are never drawn, and their visualiser is what draws them.
 
 ## Decisions
 
@@ -39,7 +39,7 @@ The map is the one declaration: a channel is added as one entry, and the store, 
 - **The store is the toggle, not the environment.** Alternative: keep reading `IS_PRODUCTION` where a debug draw lives. Rejected: that is the scatter this change removes, and it cannot be switched without a rebuild.
 - **Visualisers are components, not branches.** Alternative: an `if (debug)` inside the code that owns the thing. Rejected: gameplay code then knows about drawing, and each new overlay edits it.
 - **The build gate stays as a second gate.** Alternative: runtime state alone. Rejected: a stored `on` must not light a production build, and the gate is what lets the bundler drop the panel.
-- **The debug store lives outside the game's folders.** It is `apps/web/app/store/debug/`, not under `store/dungeons`, so the one read of `IS_PRODUCTION` is the store's own and the selector ban over the game's components, services and stores does not flag it. Alternative: put the store in the game's stores and exempt it by path. Rejected: an exemption is a second place to keep in step with the ban, and a store that reads the environment is shared infrastructure, not game code.
+- **The debug store lives outside the game's folders.** It is `apps/web/app/store/debug.ts`, not under `store/dungeons`, so the one read of `IS_NUXT_DEVELOPMENT` is the store's own and the selector ban over the game's components, services and stores does not flag it. Alternative: put the store in the game's stores and exempt it by path. Rejected: an exemption is a second place to keep in step with the ban, and a store that reads the environment is shared infrastructure, not game code.
 - **Settings and logging are not channels.** Skipping animations is a player's choice and lives in `Settings`; a log level is a sink's concern.
 
 ## Enforcement by rung
@@ -47,7 +47,7 @@ The map is the one declaration: a channel is added as one entry, and the store, 
 | Rung         | What holds                                                                                          | Where                                         |
 | :----------- | :-------------------------------------------------------------------------------------------------- | :-------------------------------------------- |
 | Construction | a channel is a key of the map, so a call naming an undeclared channel is a type error               | the channel map and the store's argument type |
-| Structural   | the store is the only reader of the production constant for debugging                               | the debug store                               |
+| Structural   | the store is the only reader of `IS_NUXT_DEVELOPMENT` for debugging                                 | the debug store                               |
 | Lint         | the production constant is refused in the game's components, services and stores                    | a selector ban over the game's folders        |
 | Test         | every channel defaults off, and a production build answers no channel whatever the stored choice is | the store's test                              |
 
@@ -56,5 +56,5 @@ The map is the one declaration: a channel is added as one entry, and the store, 
 | File                                                              | Role                                          |
 | :---------------------------------------------------------------- | :-------------------------------------------- |
 | `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | the debug branch this change removes          |
-| `apps/web/shared/util/environment/constants.ts`                   | the production constant the store alone reads |
+| `apps/web/shared/util/environment/constants.ts`                   | `IS_NUXT_DEVELOPMENT`, read only by the store |
 | `openspec/specs/architecture/store-owned-ui-state/design.md`      | the rule the store and its visualisers follow |
