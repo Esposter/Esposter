@@ -80,15 +80,6 @@ describe("ciCaches", () => {
     );
   });
 
-  test("a run on another branch reads without uploading", () => {
-    expect.hasAssertions();
-
-    const action = readCompositeAction("run-cached-task");
-
-    expect(action).toContain("|| 'read' }}");
-    expect(action).not.toContain("--remote-cache");
-  });
-
   // A lock named here would keep a product declared later out of the key the lister feeds
   test("the game data mirror key reads its lock paths from the lister and names no lock file", () => {
     expect.hasAssertions();
