@@ -57,7 +57,7 @@ Every TypeScript script runs under plain `node`: every source file is erasable (
 
 - **`vp test` as the runner** — [deferred](../../../deferred/architecture/vite-plus-test-runner/design.md) behind three blockers.
 - **`vp dev`, `vp build` and `vp migrate` for the app** — [deferred](../../../deferred/architecture/vite-plus-app-commands/design.md) while Nuxt owns the module graph.
-- **A remote cache** — [deferred](../../../deferred/architecture/vite-plus-remote-cache/design.md) until a release carries the client and there is a server to point it at.
+- **A remote cache for developer machines** — upstream marks sharing with them work in progress; CI shares its task cache through a [remote cache](../../../changes/architecture-vite-plus-remote-cache/design.md) of its own.
 
 ## Key files
 
