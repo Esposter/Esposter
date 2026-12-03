@@ -2,7 +2,7 @@
 
 ## 1. The registry and the store
 
-- [ ] 1.1 Declare `DebugChannel` and its `DebugChannelMap` (title and default per channel, starting with the collision and encounter layers), and the debug store: channels on, the one read of the production constant, persistence. Verify: the store's test, written first and seen failing, named after "A new channel is one entry" and "A stored choice does not light a production build".
+- [ ] 1.1 Declare `DebugChannel` and its `DebugChannelMap` (title and default per channel, starting with the collision and encounter layers), and the debug store at `apps/web/app/store/debug/` (outside the game's folders, see design Decisions): channels on, the one read of the production constant, persistence. Verify: the store's test, written first and seen failing, named after "A new channel is one entry" and "A stored choice does not light a production build".
 - [ ] 1.2 Parse `?debug=` once at start, ignoring undeclared names. Verify: a test named after "An undeclared channel is refused", written first and seen failing.
 
 ## 2. The visualisers

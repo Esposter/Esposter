@@ -39,6 +39,7 @@ The map is the one declaration: a channel is added as one entry, and the store, 
 - **The store is the toggle, not the environment.** Alternative: keep reading `IS_PRODUCTION` where a debug draw lives. Rejected: that is the scatter this change removes, and it cannot be switched without a rebuild.
 - **Visualisers are components, not branches.** Alternative: an `if (debug)` inside the code that owns the thing. Rejected: gameplay code then knows about drawing, and each new overlay edits it.
 - **The build gate stays as a second gate.** Alternative: runtime state alone. Rejected: a stored `on` must not light a production build, and the gate is what lets the bundler drop the panel.
+- **The debug store lives outside the game's folders.** It is `apps/web/app/store/debug/`, not under `store/dungeons`, so the one read of `IS_PRODUCTION` is the store's own and the selector ban over the game's components, services and stores does not flag it. Alternative: put the store in the game's stores and exempt it by path. Rejected: an exemption is a second place to keep in step with the ban, and a store that reads the environment is shared infrastructure, not game code.
 - **Settings and logging are not channels.** Skipping animations is a player's choice and lives in `Settings`; a log level is a sink's concern.
 
 ## Enforcement by rung
