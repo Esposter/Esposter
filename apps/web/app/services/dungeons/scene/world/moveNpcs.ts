@@ -3,7 +3,7 @@ import type { GridEngine } from "grid-engine-headless";
 import { MovementPattern } from "#src/models/dungeons/npc/MovementPattern";
 import { getNextDirection } from "#src/services/dungeons/UI/input/getNextDirection";
 import { useNpcStore } from "#src/store/dungeons/world/npc";
-import { exhaustiveGuard, noop, takeOne } from "@esposter/shared";
+import { exhaustiveGuard, takeOne } from "@esposter/shared";
 
 export const moveNpcs = (gridEngine: GridEngine) => {
   const npcStore = useNpcStore();
@@ -21,9 +21,11 @@ export const moveNpcs = (gridEngine: GridEngine) => {
         const currentPosition = takeOne(npc.path, npc.pathIndex);
         const nextPosition = takeOne(npc.path, newPathIndex);
         if (gridEngine.checkIsBlocked(nextPosition)) continue;
-
-        gridEngine.move(npc.id, getNextDirection(currentPosition, nextPosition)).match(noop, console.error);
-        npc.pathIndex = newPathIndex;
+        // The patrol advances only once the engine has taken the step, so a step it refuses is tried again rather than
+        // Skipped, and the index never names a tile the NPC did not head for
+        gridEngine.move(npc.id, getNextDirection(currentPosition, nextPosition)).match(() => {
+          npc.pathIndex = newPathIndex;
+        }, console.error);
         continue;
       }
       default:

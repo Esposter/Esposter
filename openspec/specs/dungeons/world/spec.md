@@ -34,6 +34,13 @@ The player SHALL move across the map one tile at a time, and each NPC SHALL eith
 - **WHEN** the NPC moves
 - **THEN** it walks its route clockwise
 
+#### Scenario: A refused step is tried again
+
+- **GIVEN** a patrolling NPC whose next step the engine refuses
+- **WHEN** the next frame runs
+- **THEN** the refusal is logged
+- **AND** the NPC tries the same step again rather than skipping its tile
+
 #### Scenario: An idle NPC stays put
 
 - **GIVEN** an NPC whose movement is idle
@@ -48,6 +55,12 @@ Pressing Confirm while standing next to and facing an interactive object SHALL t
 
 - **WHEN** the player presses Confirm facing an NPC
 - **THEN** the NPC's messages play, or its effect such as healing or a scene fade takes place
+
+#### Scenario: A walking NPC can be talked to wherever it is mid-step
+
+- **GIVEN** a patrolling NPC part-way through a step
+- **WHEN** the player presses Confirm facing the tile it is leaving or the tile it is entering
+- **THEN** the NPC's messages play
 
 #### Scenario: Reading a sign shows its message
 

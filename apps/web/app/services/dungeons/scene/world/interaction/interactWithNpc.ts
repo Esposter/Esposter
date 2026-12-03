@@ -15,9 +15,17 @@ export const interactWithNpc = async (scene: SceneWithPlugins) => {
   const { items } = storeToRefs(npcStore);
   const worldSceneStore = useWorldSceneStore();
   const { gridEngine } = storeToRefs(worldSceneStore);
-  // An NPC stands where its patrol has it, read off its path rather than written onto it — its path and index are
-  // The only position an NPC holds
-  const npc = items.value.find((npcItem) => getInteractiveObject([takeOne(npcItem.path, npcItem.pathIndex)]));
+  // An NPC stands on the tile the engine holds it on, and during a step that is the one it is leaving, while its patrol
+  // Index already names the one it is entering. Both are tiles it occupies, so a player facing either one reaches it
+  const npc = items.value.find((npcItem) =>
+    getInteractiveObject(
+      gridEngine.value?.readCharacter(npcItem.id).match(
+        ({ position }) => [position, takeOne(npcItem.path, npcItem.pathIndex)],
+        // A character the engine does not hold yet is on no tile, so there is nothing to reach and nothing to report
+        () => [],
+      ) ?? [],
+    ),
+  );
   if (!npc) return false;
 
   gridEngine.value?.turnTowards(npc.id, getOppositeDirection(player.value.direction)).match(noop, console.error);
