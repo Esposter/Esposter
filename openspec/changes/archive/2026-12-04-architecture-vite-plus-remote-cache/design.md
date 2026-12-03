@@ -1,6 +1,6 @@
 # Vite+ remote cache
 
-Built on the [CI caches](../../specs/architecture/ci-caches/design.md) rules and the [monorepo tooling](../../specs/architecture/monorepo-tooling/design.md) job shape. The task cache crosses CI runs through an endpoint instead of the Actions cache, so a task fingerprinted by an earlier run is replayed on any runner.
+Built on the [CI caches](../../../specs/architecture/ci-caches/design.md) rules and the [monorepo tooling](../../../specs/architecture/monorepo-tooling/design.md) job shape. The task cache crosses CI runs through an endpoint instead of the Actions cache, so a task fingerprinted by an earlier run is replayed on any runner.
 
 Today the composite action `run-cached-task` restores `node_modules/.vite/task-cache` from the Actions cache, runs the task, and saves the directory back when the run executed rather than replayed. Upstream has since shipped the client in a release and a reference server that implements its protocol, which meets the revisit trigger the idea waited on, a client in a release and a server to point it at, so the idea moves here from `deferred/`.
 
