@@ -39,7 +39,7 @@ catalog:
   "@codemirror/state": ^6.7.6
   "@dxup/nuxt": ^0.5.11
   "@dxup/unimport": ^0.1.2
-  "@fission-ai/openspec": ^2.2.0
+  "@fission-ai/openspec": ^2.3.0
   "@fontsource/signika": ^5.3.0
   "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
