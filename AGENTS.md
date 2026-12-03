@@ -119,6 +119,7 @@ Every feature is described under `openspec/`, and where its folder lives says wh
 | Lint directives — the four kinds a reason opens with, and the admission test       | `openspec/specs/architecture/lint-directives/design.md`      |
 | Architecture compass — infer or derive from the code, never declare beside it      | `openspec/specs/architecture/write-once/design.md`           |
 | Screen state — the store action sets it, a bus listener never does                 | `openspec/specs/architecture/store-owned-ui-state/design.md` |
+| Debug drawing — named channels through one store, never a build check              | `openspec/specs/architecture/debug-channels/design.md`       |
 | Where an artifact lives — the repo or R2, never one disk                           | `openspec/specs/architecture/recoverability/design.md`       |
 
 Deciding without asking — the recommended option is taken, and only the user-only list is asked about — is the `throughput` skill's "Decide, don't ask" section. Everything else is a skill: read the skill listing and load the ones the files at hand hit. The `code-review` skill's routing table is the same map, keyed by file glob.

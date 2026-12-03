@@ -40,6 +40,10 @@ A new component's configuration `Pick`s from the Phaser game object type, and a 
 
 A Phaser object assigned to reactive store state is `markRaw`ed — the rule is the `pinia` skill's (`references/class-instances-in-state.md`), and which Phaser classes it bites is `references/phaser-objects-in-stores.md`.
 
+## Debug Drawing Is A Channel
+
+What a debug build draws is a member of `DebugChannel`, read from `useDebugStore()` by a visualiser component, and never a build check beside the thing drawn — the `selector-ban` rule refuses the build constants in the game's folders (`openspec/specs/architecture/debug-channels/design.md`). A layer that holds gameplay data is created hidden, and its channel's visualiser shows it.
+
 ## SSR / "Phaser is not defined"
 
 `phaser` must stay externalized. It reads `window` at import (its device detection runs in `init()` at module evaluation), so a page that imports it stays `ssr: false`: `import("phaser")` throws `window is not defined` in plain Node, and the route rule's comment names that import.

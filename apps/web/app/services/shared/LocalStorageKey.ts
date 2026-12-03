@@ -5,6 +5,8 @@ import { LOCAL_STORAGE_KEY_SEPARATOR } from "#src/services/shared/constants";
 export const LocalStorageKey = {
   // The clicker's save, kept with the browser and read back when the clicker opens
   ClickerStore: "clicker-store",
+  // The debug channels switched on, kept with the browser so a reload keeps what a `?debug=` turned on
+  DebugChannels: "debug-channels",
   // Every composer's draft in one entry, keyed by composer inside it: the store holds them as a single Map and
   // That Map is the storage, rather than a key per composer the store has to enumerate to find
   Drafts: "drafts",
