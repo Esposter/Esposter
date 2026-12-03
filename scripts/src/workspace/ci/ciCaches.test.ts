@@ -85,7 +85,7 @@ describe("ciCaches", () => {
 
     const action = readCompositeAction("run-cached-task");
 
-    expect(action).not.toMatch(/VP_REMOTE_CACHE: .*'read-write'(?! \|\| 'read')/u);
+    expect(action).toContain("|| 'read' }}");
     expect(action).not.toContain("--remote-cache");
   });
 

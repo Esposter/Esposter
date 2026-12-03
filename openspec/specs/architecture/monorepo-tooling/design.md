@@ -190,7 +190,7 @@ Set `persist-credentials: false` on every `actions/checkout` step, with no excep
 Declare job permissions explicitly and narrowly:
 
 - Read-only jobs: `contents: read`. Downloading an artifact produced by the **same** run needs nothing further — `actions: read` is for reading another run's artifacts or logs.
-- OIDC deployment jobs: `id-token: write`, `contents: read` — and on **both ends** when the job is a call into a
+- OIDC jobs, which are the deployment jobs and the jobs that run a cached task: `id-token: write`, `contents: read`. A cached task's job holds it for the remote cache's upload, which `vp` authorises with the run's token only in `read-write` mode, on a push to the default branch ([CI caches](../ci-caches/design.md) → The task cache). They hold it **on both ends** when the job is a call into a
   reusable workflow. A called workflow's token can only be as permissive as its caller's, and `id-token: write`
   is never a repository default, so declaring it only on the called workflow leaves the cloud login action with no token
   to exchange. Secrets do not cross that boundary either: a call that needs them is `secrets: inherit`, and the

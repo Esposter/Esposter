@@ -48,6 +48,10 @@ The server is the upstream reference implementation on Cloudflare: a Worker over
 
 A fetch needs no credentials, so what a task writes and prints is readable by anyone. No cached task produces anything private: a package build writes code that npm publishes, and the hosted game data is read by its url at run time and never enters a build's output. A task that came to write a credential or game data would set `cache: { remote: false }` and stay in the local cache.
 
+## Operating the server
+
+The server's operator CLI lives in the upstream repository, cloned to a scratch directory and installed there, and is run from it with the operator token in that command's environment and nothing else. The token is the stack output `remoteCacheApiToken`, read with `pulumi stack output remoteCacheApiToken --show-secrets` inside the command that needs it, and the account id is `CLOUDFLARE_ACCOUNT_ID` from `@esposter/db-schema`. `operator status` reports the namespace's policy and usage, `operator upgrade` applies the checked-out release's migrations and deploys its Worker, and `operator setup` with the same name, namespace, repository and origin creates or reuses the resources it finds, which is all the recovery the cache needs since an entry expires after a week. Upstream advises backing up the generated operator file; this deployment keeps none, since the file holds resource ids and no secret and setup rebuilds it.
+
 ## What the regression test checks
 
 `scripts/src/workspace/ci/ciCaches.test.ts` scans every workflow and composite action. It fails if a file uses the combined cache action, which saves on every run, if a cache save step lacks the default-branch-and-`ai/queue` condition, or if a step moves the `vp` task cache directory through the Actions cache. It also reads the action's mode, which must be `read-write` only for a caller that saves on the default branch. It names the file, so a new save added without the condition fails the workspace suite. It also fails if the game-data mirror key's action names a lock file instead of reading the paths `pnpm hosted-assets lock-paths` prints.
