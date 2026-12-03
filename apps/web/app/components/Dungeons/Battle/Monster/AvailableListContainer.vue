@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { DungeonsKeys } from "#shared/generated/hostedAssetKeys/dungeonsKeys";
 import { checkIsMonsterFainted } from "#src/services/dungeons/monster/checkIsMonsterFainted";
+import { useBattleSceneStore } from "#src/store/dungeons/battle/scene";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
 import { Container, Image, onCreate } from "vue-phaserjs";
 
 const monsterPartySceneStore = useMonsterPartySceneStore();
 const { monsters } = storeToRefs(monsterPartySceneStore);
+const battleSceneStore = useBattleSceneStore();
+const { isAvailableMonsterListVisible } = storeToRefs(battleSceneStore);
 const x = ref<number>();
-const isVisible = ref(false);
 
 onCreate((scene) => {
   x.value = scene.scale.width - 24;
 });
 
-usePhaserListener("playerMonsterInfoContainerAppear", () => {
-  isVisible.value = true;
-});
-
 onUnmounted(() => {
-  isVisible.value = false;
+  isAvailableMonsterListVisible.value = false;
 });
 </script>
 
@@ -28,7 +26,7 @@ onUnmounted(() => {
       v-for="(monster, index) of monsters"
       :key="monster.id"
       :configuration="{
-        visible: isVisible,
+        visible: isAvailableMonsterListVisible,
         x: -30 * index,
         texture: DungeonsKeys.UIBallsCosmoBall,
         scale: 0.8,

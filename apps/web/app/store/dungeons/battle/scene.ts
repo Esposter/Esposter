@@ -44,6 +44,8 @@ export const useBattleSceneStore = defineStore("dungeons/battle/scene", () => {
     }),
   );
   const activePanel = ref<ActivePanel>(ActivePanel.Info);
+  // The party's available monsters show once the player's monster info has slid into place
+  const isAvailableMonsterListVisible = ref(false);
   const experienceBarStore = useExperienceBarStore();
   // The scene's update event is the frame loop, which drops whatever its listener returns — so the input this
   // Entry point runs reports its own failure rather than leaving one rejection per frame with no handler
@@ -98,5 +100,5 @@ export const useBattleSceneStore = defineStore("dungeons/battle/scene", () => {
     }
   };
 
-  return { activePanel, attackOptionGrid, onPlayerInput, playerBattleMenuOptionGrid };
+  return { activePanel, attackOptionGrid, isAvailableMonsterListVisible, onPlayerInput, playerBattleMenuOptionGrid };
 });

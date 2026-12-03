@@ -108,6 +108,7 @@ When a menu or dialog is open, input SHALL go to the topmost open layer first, a
 - **WHEN** the player presses Confirm
 - **THEN** the dialog advances
 - **AND** the character in the world does not respond
+- **AND** patrolling NPCs start no new step until the dialog closes
 
 #### Scenario: A menu takes direction input before the world
 

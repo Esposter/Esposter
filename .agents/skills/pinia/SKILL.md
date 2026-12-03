@@ -23,6 +23,10 @@ Everywhere a store is consumed, tests included (`references/consuming-a-store.md
 
 Singleton-dialog targets live in a per-service dialog store beside the business store, as strings defaulting to `""` (`references/dialog-stores.md`).
 
+## A Screen's State Is Set By The Action That Causes It
+
+The store action that opens a dialog, a panel or a list sets the state that shows it, and a bus listener never does (`openspec/specs/architecture/store-owned-ui-state/design.md`) — a listener that is not mounted when the event is emitted leaves the state unset and nothing reports it. `selector-ban/no-restricted-syntax` refuses a `usePhaserListener` or `phaserEventEmitter.on` callback that assigns a ref in its own body.
+
 ## Blade-Scoped Store State — `references/blade-scoped-state.md`
 
 A store is app-lifetime; a ref a component populates for code outside its subtree is not. **Whatever a component bridges onto a store in setup, its `onUnmounted` un-bridges** — and on a keyed route the teardown takes the id it owned and is a no-op when the store has moved on. Bridging or tearing one down: that page.
