@@ -21,10 +21,17 @@ export const RESTRICTED_LISTENER_SYNTAXES: SelectorBanList = {
         "Send a command with `sendPhaserCommand`, which refuses to lose one, or tell a waiter with `notifyPhaser`, which says it may be no one: a raw `emit` returns false when nothing hears it and says nothing. See the store-owned-ui-state page.",
       selector: "CallExpression[callee.object.name='phaserEventEmitter'][callee.property.name='emit']",
     },
+    {
+      message:
+        "Listen with `createPhaserSubscriptions` in a state or `usePhaserListener` in a component: a raw `on` is a listener nothing removes when its owner goes, and the next battle or scene hears it. See the store-owned-ui-state page.",
+      selector: "CallExpression[callee.object.name='phaserEventEmitter'][callee.property.name=/^(on|off)$/]",
+    },
   ],
   excludeFiles: [
     ...TEST_FILE_PATTERNS,
     "**/*.d.ts",
+    "**/app/composables/phaser/usePhaserListener.ts",
+    "**/app/services/phaser/createPhaserSubscriptions.ts",
     "**/app/services/phaser/notifyPhaser.ts",
     "**/app/services/phaser/sendPhaserCommand.ts",
   ],

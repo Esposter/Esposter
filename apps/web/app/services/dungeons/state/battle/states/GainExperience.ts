@@ -1,6 +1,5 @@
 import type { Monster } from "#shared/models/dungeons/monster/Monster";
 import type { State } from "#src/models/dungeons/state/State";
-import type { PhaserEvents } from "#src/models/phaser/PhaserEvents";
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { useEnemyActiveMonster } from "#src/composables/dungeons/scene/battle/monster/useEnemyActiveMonster";
@@ -9,14 +8,16 @@ import { getExperienceGain } from "#src/services/dungeons/monster/getExperienceG
 import { getLevelExperience } from "#src/services/dungeons/monster/getLevelExperience";
 import { levelUp } from "#src/services/dungeons/monster/levelUp";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
-import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
+import { createPhaserSubscriptions } from "#src/services/phaser/createPhaserSubscriptions";
 import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { usePlayerStore } from "#src/store/dungeons/player";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useExperienceBarStore } from "#src/store/dungeons/UI/experienceBar";
-import { getSynchronizedFunction } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+
+const { subscribe, unsubscribeAll } = createPhaserSubscriptions();
 
 export const GainExperience: State<typeof StateName.GainExperience> = {
   name: StateName.GainExperience,
@@ -45,30 +46,37 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
     activeMonster.value.status.experience += experienceGain;
     if (experienceToNextLevel.value <= 0) {
       // The experience bar is what fires the level-up event, once its fill reaches 100%
-      const levelUpListener: PhaserEvents["levelUp"] = getSynchronizedFunction(
-        async ({ key, statistics }, onLevelUpComplete) => {
-          const showLevelUpMessage = async () => {
+      subscribe(
+        "levelUp",
+        getSynchronizedFunction(({ key, statistics }, onLevelUpComplete) =>
+          // Nothing awaits the listener, so it terminates itself, and the bar's gate opens even when the message fails
+          getResultAsync(async () => {
+            if (isSkipAnimations.value || isSettingsSkipAnimations.value)
+              while (experienceToNextLevel.value <= 0) levelUp(activeMonster.value);
+            else levelUp(activeMonster.value);
+
             await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
             onLevelUpComplete();
             if (experienceToNextLevel.value > 0) sendPhaserCommand("levelUpComplete");
-          };
-
-          if (isSkipAnimations.value || isSettingsSkipAnimations.value)
-            while (experienceToNextLevel.value <= 0) levelUp(activeMonster.value);
-          else levelUp(activeMonster.value);
-
-          await showLevelUpMessage();
-        },
+          }).match(noop, (error) => {
+            console.error(error);
+            onLevelUpComplete();
+          }),
+        ),
       );
-      phaserEventEmitter.on("levelUp", levelUpListener);
-      phaserEventEmitter.once(
+      subscribe(
         "levelUpComplete",
-        getSynchronizedFunction(async () => {
-          phaserEventEmitter.off("levelUp", levelUpListener);
-          await onComplete();
+        getSynchronizedFunction(() => {
+          // The level-up is over, so neither listener has anything left to hear
+          unsubscribeAll();
+          return getResultAsync(onComplete).match(noop, console.error);
         }),
       );
     } else await onComplete();
+  },
+  // A state left before its level-up finished would otherwise leave both listeners for the next battle's level-up
+  onExit: () => {
+    unsubscribeAll();
   },
 };
 

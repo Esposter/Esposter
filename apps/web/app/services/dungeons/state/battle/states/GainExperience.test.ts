@@ -80,4 +80,31 @@ describe("gainExperience", () => {
 
     expect(setState).toHaveBeenCalledExactlyOnceWith(StateName.Finished);
   });
+
+  test("a level-up message that fails to show still opens the bar's gate and logs the failure", async () => {
+    expect.hasAssertions();
+
+    playerMonster.status.experience = getLevelExperience(playerMonster.statistics.level) - 1;
+    showMessages.mockRejectedValueOnce(new Error("the message could not be shown"));
+    const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
+    const onLevelUpComplete = vi.fn<() => void>();
+    await GainExperience.onEnter?.(scene);
+    phaserEventEmitter.emit("levelUp", playerMonster, onLevelUpComplete);
+    await waitForSynchronizedFunctions();
+
+    expect(onLevelUpComplete).toHaveBeenCalledTimes(1);
+    expect(consoleError).toHaveBeenCalledTimes(1);
+
+    await GainExperience.onExit?.(scene);
+  });
+
+  test("a state left before its level-up finishes stops hearing the bar", async () => {
+    expect.hasAssertions();
+
+    playerMonster.status.experience = getLevelExperience(playerMonster.statistics.level) - 1;
+    await GainExperience.onEnter?.(scene);
+    await GainExperience.onExit?.(scene);
+
+    expect(phaserEventEmitter.emit("levelUp", playerMonster, vi.fn<() => void>())).toBe(false);
+  });
 });

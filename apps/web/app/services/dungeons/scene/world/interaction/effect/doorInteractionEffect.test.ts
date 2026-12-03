@@ -1,6 +1,7 @@
 /* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
    full store type, and the typed store and sound have members this test never reads */
 import type { TeleportTarget } from "#shared/generated/tiled/propertyTypes/class/TeleportTarget";
+import type { PhaserEvents } from "#src/models/phaser/PhaserEvents";
 
 import { TeleportObjectProperty } from "#shared/generated/tiled/propertyTypes/class/TeleportObjectProperty";
 import { TilemapKey } from "#shared/generated/tiled/propertyTypes/enum/TilemapKey";
@@ -12,12 +13,13 @@ import { CharacterId } from "#src/models/dungeons/scene/world/CharacterId";
 import { createTiledObject } from "#src/services/dungeons/scene/world/interaction/effect/createTiledObject.test";
 import { doorInteractionEffect } from "#src/services/dungeons/scene/world/interaction/effect/doorInteractionEffect";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
+import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
 import { useDungeonsStore } from "#src/store/dungeons/index";
 import { takeOne } from "@esposter/shared";
 import { createGridEngine, Direction } from "grid-engine-headless";
 import { ok } from "neverthrow";
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
@@ -37,6 +39,8 @@ const getDoorObject = (x: number, y: number, teleportTarget: TeleportTarget) =>
 
 describe(doorInteractionEffect, () => {
   const once = vi.fn<(event: unknown, listener: () => Promise<void>) => void>();
+  // The player component is not mounted here, so a handler stands in for it and records the command it is sent
+  const teleport = vi.fn<PhaserEvents["playerTeleport"]>();
   // Each map's Tiled JSON is read by its own key, so a door reads the map it names and no other
   const tilemaps = {
     [TilemapKey.Home]: home,
@@ -54,6 +58,11 @@ describe(doorInteractionEffect, () => {
     const { save } = storeToRefs(dungeonsStore);
     save.value = new Save();
     once.mockClear();
+    phaserEventEmitter.on("playerTeleport", teleport);
+  });
+
+  afterEach(() => {
+    phaserEventEmitter.off("playerTeleport", teleport);
   });
 
   test("a door into a smaller tilemap leaves the player on that tilemap's grid, where the character joins and moves", async () => {
@@ -73,6 +82,7 @@ describe(doorInteractionEffect, () => {
     expect(isHandled).toBe(true);
     expect(save.value.tilemapKey).toBe(TilemapKey.HomeBuilding1);
     expect(save.value.player.position).toStrictEqual({ x: 5, y: 7 });
+    expect(teleport).toHaveBeenCalledExactlyOnceWith({ x: 5, y: 7 }, undefined);
 
     // The remounted character joins the target tilemap's engine at that position, and can step from it
     const { height, width } = homeBuilding1;

@@ -23,7 +23,25 @@ describe("restrictedListenerSyntaxes", () => {
         filePath: "app/services/busOn.ts",
         name: "busOn",
         source: 'phaserEventEmitter.on("levelUp", () => {\n  isVisible.value = true;\n});',
-        violations: 1,
+        violations: 2,
+      },
+      {
+        filePath: "app/services/dungeons/rawOn.ts",
+        name: "rawOn",
+        source: 'phaserEventEmitter.on("levelUp", listener);\nphaserEventEmitter.off("levelUp", listener);',
+        violations: 2,
+      },
+      {
+        filePath: "app/services/dungeons/rawOnce.ts",
+        name: "rawOnce",
+        source: 'phaserEventEmitter.once("levelUpComplete", listener);',
+        violations: 0,
+      },
+      {
+        filePath: "app/services/phaser/createPhaserSubscriptions.ts",
+        name: "subscriptionHelper",
+        source: 'phaserEventEmitter.on("levelUp", listener);\nphaserEventEmitter.off("levelUp", listener);',
+        violations: 0,
       },
       {
         filePath: "app/components/commandListener.vue",

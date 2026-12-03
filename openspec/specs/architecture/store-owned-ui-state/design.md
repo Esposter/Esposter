@@ -35,16 +35,18 @@ A notification is a reply to whoever launched a scene: the monster party scene t
 - **The rule starts clean.** The listeners that broke it were fixed in the change that added the rule, so no directive stands for one.
 - **A command that finds no handler throws, and a notification may not.** Alternative: make every unheard emit throw. Rejected: the monster party and the inventory scene emit their replies from the world menu too, where no state waits, so a blanket throw would be noise at the sites that are right.
 - **The two kinds are two interfaces, and each helper is typed to its own.** Alternative: one helper with a flag. Rejected: a flag is a call-site choice nothing checks, where an event in the wrong interface is a type error.
+- **Listening goes through the helper that removes what it adds.** A battle state listens with `createPhaserSubscriptions` and drops every listener in its `onExit`, and a component listens with `usePhaserListener`. The experience gain listened with raw `on` and `once` and removed them on its success path alone, so a state left mid-level-up left both for the next battle. Alternative: keep raw listeners and remember the `off`. Rejected: the pairing is held by memory, and a lint error on `on` and `off` holds it for every state. A raw `once` stays allowed, since it removes itself on the event it waits for.
+- **A listener nothing awaits terminates itself.** Its work runs in a result chain whose failure is logged, and when a game object waits for its reply the failure also releases it, so the experience bar's gate opens even when the level-up message fails. The dialog store does the same for the message queue, in one function that the first message and every later one go through.
 - **A raw `emit` is a lint error.** The bus's only emit sites are the two helpers, so the kind is a declaration at every send. A test that emits to stand in for the receiver registers a handler first, which is how the respawn test found a teleport nothing heard.
 
 ## Enforcement by rung
 
-| Rung         | What holds                                                                                  | Where                                                                                         |
-| :----------- | :------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------- |
-| Structural   | the store action sets the state, and the screen only reads it                               | `apps/web/app/store/dungeons/world/dialog.ts`, `apps/web/app/store/dungeons/battle/dialog.ts` |
-| Lint         | a bus listener that assigns a ref in its body, and a raw `emit`, are refused                | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedListenerSyntaxes.ts`              |
-| Construction | an event is a command or a notification, and each helper takes only its own                 | `apps/web/app/models/phaser/PhaserCommands.ts`                                                |
-| Test         | an interaction makes the dialog visible with no component mounted, and closes it on confirm | `apps/web/app/services/dungeons/scene/world/interaction/interactWithNpc.test.ts`              |
+| Rung         | What holds                                                                                        | Where                                                                                         |
+| :----------- | :------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------- |
+| Structural   | the store action sets the state, and the screen only reads it                                     | `apps/web/app/store/dungeons/world/dialog.ts`, `apps/web/app/store/dungeons/battle/dialog.ts` |
+| Lint         | a bus listener that assigns a ref in its body, a raw `emit`, and a raw `on` or `off`, are refused | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedListenerSyntaxes.ts`              |
+| Construction | an event is a command or a notification, and each helper takes only its own                       | `apps/web/app/models/phaser/PhaserCommands.ts`                                                |
+| Test         | an interaction makes the dialog visible with no component mounted, and closes it on confirm       | `apps/web/app/services/dungeons/scene/world/interaction/interactWithNpc.test.ts`              |
 
 ## Key files
 

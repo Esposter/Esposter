@@ -17,9 +17,10 @@ A store action that opens a dialog, a panel or a list SHALL set the state that s
 
 #### Scenario: A failed message does not leave the dialog up
 
-- **GIVEN** a message that fails while it is being shown
+- **GIVEN** a message that fails while it is being shown, the first or one after the player confirms the one before
 - **WHEN** the show settles
 - **THEN** the dialog's visible state is false
+- **AND** the flow waiting on the dialog continues
 - **AND** the failure is logged
 
 ### Requirement: A bus listener commands a game object and never holds screen state
@@ -63,3 +64,27 @@ An event on the Phaser bus SHALL be either a command, sent so that one nothing h
 - **WHEN** the lint pass runs
 - **THEN** it reports the call
 - **AND** the message names the command and notification helpers
+
+### Requirement: A listener on the bus is removed with its owner
+
+A state or a component that listens on the Phaser bus SHALL do so through the helper that removes what it adds when the state is left or the component unmounts, and application code SHALL NOT add or remove a listener on the bus directly.
+
+#### Scenario: A state left early stops hearing the bus
+
+- **GIVEN** a battle state that listens for an event and is left before the event arrives
+- **WHEN** the event is emitted afterwards
+- **THEN** nothing handles it
+
+#### Scenario: A raw listener is refused
+
+- **GIVEN** a call to `phaserEventEmitter.on` or `phaserEventEmitter.off` in application code
+- **WHEN** the lint pass runs
+- **THEN** it reports the call
+- **AND** the message names the helpers that remove what they add
+
+#### Scenario: A listener that fails does not stall what waits on it
+
+- **GIVEN** a listener whose work rejects while a game object waits for its reply
+- **WHEN** the rejection settles
+- **THEN** the failure is logged
+- **AND** the waiting game object is released

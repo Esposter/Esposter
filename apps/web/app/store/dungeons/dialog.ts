@@ -22,7 +22,7 @@ export const useDialogStore = defineStore("dungeons/dialog", () => {
   const onPlayerInput = async (scene: SceneWithPlugins, input: PlayerInput) => {
     if (isQueuedMessagesAnimationPlaying.value) return true;
     else if (isWaitingForPlayerSpecialInput.value) {
-      if (input === PlayerSpecialInput.Confirm) await showMessage(scene);
+      if (input === PlayerSpecialInput.Confirm) await showMessageOrResolve(scene);
       return true;
     } else return false;
   };
@@ -37,15 +37,17 @@ export const useDialogStore = defineStore("dungeons/dialog", () => {
     return new Promise<void>(
       getSynchronizedFunction(async (resolve) => {
         queuedOnComplete = resolve;
-        // The gate the dialog flow waits on, so a message that fails to show resolves it rather than stalling
-        // The flow behind a dialog that is never going to appear
-        await getResultAsync(() => showMessage(scene)).match(noop, (error) => {
-          console.error(error);
-          resolve();
-        });
+        await showMessageOrResolve(scene);
       }),
     );
   };
+  // The gate the dialog flow waits on, so a message that fails to show, the first or a later one, resolves it rather
+  // Than stalling the flow behind a dialog that is never going to advance
+  const showMessageOrResolve = (scene: SceneWithPlugins) =>
+    getResultAsync(() => showMessage(scene)).match(noop, (error) => {
+      console.error(error);
+      queuedOnComplete?.();
+    });
   // Called after updateQueuedMessagesAndShowMessage
   const showMessage = async (scene: SceneWithPlugins) => {
     isWaitingForPlayerSpecialInput.value = false;

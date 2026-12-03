@@ -8,7 +8,6 @@ import { getDoorPosition } from "#src/services/dungeons/scene/world/interaction/
 import { getInteractiveObject } from "#src/services/dungeons/scene/world/interaction/getInteractiveObject";
 import { getDungeonsSoundEffect } from "#src/services/dungeons/sound/getDungeonsSoundEffect";
 import { getTiledObjectProperty } from "#src/services/dungeons/tilemap/getTiledObjectProperty";
-import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { usePlayerStore } from "#src/store/dungeons/player";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 import { getResultAsync, noop, withFinalizerAsync } from "@esposter/shared";
@@ -40,8 +39,6 @@ export const doorInteractionEffect: Effect = (scene, teleportObjects) => {
           const doorPosition = getDoorPosition(scene, tilemapKey, id);
           const playerPosition = getPositionAfterDirectionMovement(doorPosition, player.value.direction);
           await switchToTilemap(tilemapKey, playerPosition);
-          // The position events a teleport emits are what the player's encounter check listens to
-          sendPhaserCommand("playerTeleport", playerPosition);
         },
         () => {
           fadeIn(scene);
