@@ -29,6 +29,7 @@ because a model every group shares belongs to none of their rows.
 - `apps/web/app/services/dungeons` — `dungeonsLocalSave.ts`, `toLocalDungeons.test.ts`, `toLocalDungeons.ts`
 - `apps/web/app/composables/dungeons` — the rest
 - `apps/web/app/composables/phaser`, `apps/web/app/services/phaser`
+- `apps/web/app/models/debug`, `apps/web/app/services/debug`, `apps/web/app/services/dungeons/debug`
 - `apps/web/app/models/dungeons/UI`, `apps/web/app/models/dungeons/area`, `apps/web/app/models/dungeons/attack`, `apps/web/app/models/dungeons/camera`, `apps/web/app/models/dungeons/direction`, `apps/web/app/models/dungeons/input`, `apps/web/app/models/dungeons/item`, `apps/web/app/models/dungeons/keys`, `apps/web/app/models/dungeons/npc`
 - `apps/web/app/models/dungeons/scene`, `apps/web/app/models/dungeons/state`, `apps/web/app/models/dungeons/theme`, `apps/web/app/models/dungeons/tilemap`
 - `apps/web/app/models/dungeons` — the rest
