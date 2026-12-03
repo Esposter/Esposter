@@ -3,8 +3,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-// A Worker's `workers.dev` address is public and carries the account's subdomain. A Worker that serves HTTP is named by
-// A custom domain, and one that does not needs no address, so every Worker config switches both addresses off
+// A Worker's `workers.dev` address is public and carries the account's subdomain.
+// A Worker that serves HTTP is named by a custom domain, and one that does not needs no address.
+// So every Worker config switches both addresses off
 describe("workersDev", () => {
   test("every Worker's config turns off its workers.dev address and its preview urls", () => {
     expect.hasAssertions();
