@@ -1,9 +1,8 @@
 import type { ObjectgroupName } from "#shared/generated/tiled/layers/ObjectgroupName";
 import type { Tilemaps } from "phaser";
 
-import { DATA_LAYER_NAMES } from "#src/services/dungeons/debug/constants";
 import { addTilesetImage } from "#src/services/dungeons/tilemap/addTilesetImage";
-import { BASE_TILESET_KEYS, OBJECTGROUP_NAMES } from "#src/services/dungeons/tilemap/constants";
+import { BASE_TILESET_KEYS, DATA_LAYER_NAMES, OBJECTGROUP_NAMES } from "#src/services/dungeons/tilemap/constants";
 import { createLayer } from "#src/services/dungeons/tilemap/createLayer";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 
@@ -22,7 +21,7 @@ export const createTilemapMetadata = (layerNameEnum: Record<string, string>) => 
     const layer = createLayer(tilemap.value, layerName, tilesets);
     // A layer draws over the ones before it in the tilemap's own order, which the depth of a character is counted from
     layer.setDepth(tilemap.value.layers.findIndex(({ name }) => name === layerName));
-    // A data layer holds what the game reads and is drawn only by the visualiser of its debug channel
+    // A data layer holds what the game reads, so it is created hidden and drawn by whatever shows it
     if (DATA_LAYER_NAMES.has(layerName)) layer.setVisible(false);
     // A layer holds its scene, so it enters the store raw like the tilemap it belongs to
     rawLayerMap.set(layerName, markRaw(layer));

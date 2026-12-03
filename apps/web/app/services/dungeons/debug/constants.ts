@@ -8,4 +8,3 @@ export const DEBUG_LAYERS = [
   { channel: DebugChannel.CollisionLayer, layerName: LayerName.Collision },
   { channel: DebugChannel.EncounterLayer, layerName: LayerName.Encounter },
 ] as const;
-export const DATA_LAYER_NAMES = new Set<string>(DEBUG_LAYERS.map(({ layerName }) => layerName));

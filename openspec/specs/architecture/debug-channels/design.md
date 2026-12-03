@@ -42,12 +42,12 @@ The shared data models under `apps/web/shared` are outside the lint scope, which
 
 ## Key files
 
-| File                                                              | Role                                                |
-| :---------------------------------------------------------------- | :-------------------------------------------------- |
-| `apps/web/app/models/debug/DebugChannel.ts`                       | the set of channels and its schema                  |
-| `apps/web/app/services/debug/parseDebugChannels.ts`               | keeps the declared names among some names           |
-| `apps/web/app/store/debug.ts`                                     | enabled channels, persistence and the build gate    |
-| `apps/web/app/plugins/08.debug.client.ts`                         | reads `?debug=` once at start                       |
-| `apps/web/app/services/dungeons/debug/constants.ts`               | the layer channels, their alpha and the data layers |
-| `apps/web/app/components/Dungeons/World/Debug/Layer.vue`          | the visualiser of one layer channel                 |
-| `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | creates the data layers hidden                      |
+| File                                                              | Role                                             |
+| :---------------------------------------------------------------- | :----------------------------------------------- |
+| `apps/web/app/models/debug/DebugChannel.ts`                       | the set of channels and its schema               |
+| `apps/web/app/services/debug/parseDebugChannels.ts`               | keeps the declared names among some names        |
+| `apps/web/app/store/debug.ts`                                     | enabled channels, persistence and the build gate |
+| `apps/web/app/plugins/08.debug.client.ts`                         | reads `?debug=` once at start                    |
+| `apps/web/app/services/dungeons/debug/constants.ts`               | the layer channels and their alpha               |
+| `apps/web/app/components/Dungeons/World/Debug/Layer.vue`          | the visualiser of one layer channel              |
+| `apps/web/app/services/dungeons/tilemap/createTilemapMetadata.ts` | creates the data layers hidden                   |

@@ -1,3 +1,4 @@
+import { LayerName } from "#shared/generated/tiled/layers/Home/LayerName";
 import { ObjectgroupName } from "#shared/generated/tiled/layers/ObjectgroupName";
 import { BaseTilesetKey } from "#shared/generated/tiled/propertyTypes/enum/BaseTilesetKey";
 
@@ -5,3 +6,5 @@ import { BaseTilesetKey } from "#shared/generated/tiled/propertyTypes/enum/BaseT
 export const BASE_TILESET_KEYS = Object.values(BaseTilesetKey);
 
 export const OBJECTGROUP_NAMES = Object.values(ObjectgroupName);
+// The tilemap layers that hold gameplay data and are created hidden, each shown by whatever draws it
+export const DATA_LAYER_NAMES = new Set<string>([LayerName.Collision, LayerName.Encounter]);
