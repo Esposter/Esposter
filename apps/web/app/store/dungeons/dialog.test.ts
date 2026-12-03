@@ -14,9 +14,9 @@ const { animateDialogMessage } = vi.hoisted(() => ({ animateDialogMessage: vi.fn
 
 vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({ animateDialogMessage }));
 
-const scene = {} as unknown as SceneWithPlugins;
-
 describe(useDialogStore, () => {
+  const scene = {} as unknown as SceneWithPlugins;
+
   beforeEach(() => {
     setActivePinia(createPinia());
   });

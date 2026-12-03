@@ -34,13 +34,13 @@ vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({
 vi.mock("phaser", () => ({ Cameras: { Scene2D: { Events: {} } } }));
 vi.mock("vue-phaserjs", () => ({ sleepScene: () => Promise.resolve() }));
 
-// An NPC patrolling from (2, 2) to (3, 2), mid-step: the engine still holds it on the tile it left, and its patrol
-// Index already names the tile it is entering
-const leavingPosition = { x: 2, y: 2 };
-const enteringPosition = { x: 3, y: 2 };
-const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
-
 describe(interactWithNpc, () => {
+  // An NPC patrolling from (2, 2) to (3, 2), mid-step: the engine still holds it on the tile it left, and its patrol
+  // Index already names the tile it is entering
+  const leavingPosition = { x: 2, y: 2 };
+  const enteringPosition = { x: 3, y: 2 };
+  const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
+
   beforeEach(() => {
     setActivePinia(createPinia());
     const npcStore = useNpcStore();

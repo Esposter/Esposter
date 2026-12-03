@@ -11,9 +11,9 @@ vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({
   animateDialogMessage: () => Promise.reject(new Error("the text could not be typed")),
 }));
 
-const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
-
 describe(useWorldDialogStore, () => {
+  const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
+
   beforeEach(() => {
     setActivePinia(createPinia());
   });
