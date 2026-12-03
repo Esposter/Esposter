@@ -150,7 +150,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.7
+  node-html-parser: ^9.0.10
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`
   nuxt: npm:nuxt-nightly@5x
   ohash: ^2.0.12
