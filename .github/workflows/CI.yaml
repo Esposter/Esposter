@@ -20,6 +20,9 @@ concurrency:
 jobs:
   # Shared with 🏎️ Bench; the job id stays `build-packages` so every `needs:` below reads unchanged
   build-packages:
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/build-packages.yaml
 
   build:
@@ -235,6 +238,9 @@ jobs:
   # No `needs`: oxfmt and vize are standalone binaries over source files, so it waits on no build
   format:
     name: Format
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -261,6 +267,9 @@ jobs:
   check:
     name: ${{ matrix.name }}
     needs: build-packages
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:

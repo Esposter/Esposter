@@ -49,15 +49,15 @@ Asset type (`CloudflareAssetType`):
 
 ## Examples
 
-| Resource          | Production                                                                                                                    | Development                                           |
-| :---------------- | :---------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------- |
-| R2 bucket         | `prod-r2-esposter-message-assets`                                                                                             | `dev-r2-esposter-message-assets`                      |
-| D1 database       | `prod-d1-esposter-core`                                                                                                       | `dev-d1-esposter-core`                                |
-| Queue             | `prod-q-esposter-delete-account`                                                                                              | `dev-q-esposter-process-webhook`                      |
-| Dead-letter queue | `prod-dlq-esposter-delete-account`                                                                                            | `dev-dlq-esposter-process-webhook`                    |
-| Worker            | `prod-wkr-esposter-web`                                                                                                       | `dev-wkr-esposter-jobs`                               |
-| RealtimeKit app   | `prod-rtk-esposter-calls`                                                                                                     | `dev-rtk-esposter-calls`                              |
-| API token         | `prod-tok-esposter-r2`, `prod-tok-esposter-realtimekit`, `tok-esposter-infra`, `tok-esposter-deploy`, `tok-esposter-backfill` | `dev-tok-esposter-r2`, `dev-tok-esposter-realtimekit` |
+| Resource          | Production                                                                                                                                                 | Development                                           |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------- |
+| R2 bucket         | `prod-r2-esposter-message-assets`                                                                                                                          | `dev-r2-esposter-message-assets`                      |
+| D1 database       | `prod-d1-esposter-core`                                                                                                                                    | `dev-d1-esposter-core`                                |
+| Queue             | `prod-q-esposter-delete-account`                                                                                                                           | `dev-q-esposter-process-webhook`                      |
+| Dead-letter queue | `prod-dlq-esposter-delete-account`                                                                                                                         | `dev-dlq-esposter-process-webhook`                    |
+| Worker            | `prod-wkr-esposter-web`                                                                                                                                    | `dev-wkr-esposter-jobs`                               |
+| RealtimeKit app   | `prod-rtk-esposter-calls`                                                                                                                                  | `dev-rtk-esposter-calls`                              |
+| API token         | `prod-tok-esposter-r2`, `prod-tok-esposter-realtimekit`, `tok-esposter-infra`, `tok-esposter-deploy`, `tok-esposter-backfill`, `tok-esposter-remote-cache` | `dev-tok-esposter-r2`, `dev-tok-esposter-realtimekit` |
 
 The longest name, `prod-dlq-esposter-reconcile-storage-ledger-entry`, is well inside the 63-character limit buckets and queues share.
 

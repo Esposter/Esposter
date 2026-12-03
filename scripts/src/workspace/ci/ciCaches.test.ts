@@ -42,7 +42,7 @@ describe("ciCaches", () => {
     expect(offenders).toStrictEqual([]);
   });
 
-  test("every cache save runs only on the default branch and ai/queue", () => {
+  test("a cache save outside the saving branches fails the test", () => {
     expect.hasAssertions();
 
     const offenders = readWorkflowFiles().flatMap(({ content, path }) =>
@@ -54,19 +54,39 @@ describe("ciCaches", () => {
     expect(offenders).toStrictEqual([]);
   });
 
-  // A task run that replayed only some of its sub-tasks still produced a new result, so it saves; only a summary that
-  // Reads every task hit is a replay
-  test("a cached task run counts as replayed only when its summary reads every task hit", () => {
+  // The task cache crosses runs through the remote cache, so a step that moves its directory through the Actions cache
+  // Is the hand-written copy the remote cache replaced
+  test("the task cache directory in the Actions cache fails the test", () => {
+    expect.hasAssertions();
+
+    const offenders = readWorkflowFiles()
+      .filter(({ content }) =>
+        getListItems(content).some((item) => /uses: actions\/cache/u.test(item) && item.includes("task-cache")),
+      )
+      .map(({ path }) => path);
+
+    expect(offenders).toStrictEqual([]);
+  });
+
+  // Reads of the remote cache are public and its uploads are authorised for the default branch alone, so the action
+  // Asks for `read-write` only on a push there, and only for a caller that saves
+  test("a push to the default branch uploads on a miss", () => {
     expect.hasAssertions();
 
     const action = readCompositeAction("run-cached-task");
-    const pattern = /grep -qE '(?<pattern>[^']+)' "\$RUNNER_TEMP\/vp-run\.log"/u.exec(action)?.groups?.pattern ?? "";
-    const replayedRegex = new RegExp(pattern, "u");
 
-    expect(replayedRegex.test("vp run: 30/30 cache hit (100%), 31/31 successful")).toBe(true);
-    expect(replayedRegex.test("vp run: 29/30 cache hit (97%), 31/31 successful")).toBe(false);
-    expect(replayedRegex.test("vp run: 0/30 cache hit (0%), 31/31 successful")).toBe(false);
-    expect(replayedRegex.test("~/packages/db$ pnpm run build ◉ cache hit, replaying")).toBe(false);
+    expect(action).toContain(
+      "VP_REMOTE_CACHE: ${{ inputs.save == 'true' && github.ref_name == github.event.repository.default_branch && 'read-write' || 'read' }}",
+    );
+  });
+
+  test("a run on another branch reads without uploading", () => {
+    expect.hasAssertions();
+
+    const action = readCompositeAction("run-cached-task");
+
+    expect(action).not.toMatch(/VP_REMOTE_CACHE: .*'read-write'(?! \|\| 'read')/u);
+    expect(action).not.toContain("--remote-cache");
   });
 
   // A lock named here would keep a product declared later out of the key the lister feeds

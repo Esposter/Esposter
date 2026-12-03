@@ -1,42 +1,23 @@
 name: Run Cached Task
-description: Run one task of the root vite.config.ts under vp's traced cache — the cache directory a previous run saved restored first, and saved back when the task executed rather than replayed
+description: Run one task of the root vite.config.ts under vp's traced cache, replayed from the remote cache that pushes to the default branch fill
 inputs:
   task:
     description: The task's name in the root vite.config.ts, e.g. `build:packages`
     required: true
   save:
-    description: Save the cache directory after an executed run. Off for a consumer that only reads what 🏗️ CI saves
+    description: Upload the task's outputs after an executed run on the default branch. Off for a consumer that only reads what 🏗️ CI uploads
     required: false
     default: "true"
 runs:
   using: composite
   steps:
-    # After the install, since the directory sits under `node_modules`.
-    - name: ♻️ Restore the task cache
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: |
-          node_modules/.vite/task-cache
-        key: vp-${{ inputs.task }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: vp-${{ inputs.task }}-
-
+    # The endpoint is the reference server's namespace (`openspec/specs/architecture/ci-caches/design.md`). A read
+    # needs no credentials. An upload is authorised by the run's OIDC token, which `vp` requests only in `read-write`
+    # mode, so the calling job holds `id-token: write`. A remote failure never fails the task: `vp` runs it locally.
     - name: ⚡ Run ${{ inputs.task }}
-      id: run
       shell: bash
       env:
         TASK: ${{ inputs.task }}
-      run: |
-        set -o pipefail
-        pnpm exec vp run "$TASK" 2>&1 | tee "$RUNNER_TEMP/vp-run.log"
-        if grep -qE 'vp run: ([1-9][0-9]*)/\1 cache hit' "$RUNNER_TEMP/vp-run.log"; then echo "replayed=true" >> "$GITHUB_OUTPUT"; fi
-    # A replay of every task changed nothing worth a new entry, so the summary line must read all of them hit: a
-    # sub-task's own "cache hit, replaying" line stays out of it, or a run that replayed 29 of 30 would never advance
-    # its entry. A missed match only costs a redundant save. Saved only from the default branch and `ai/queue`, as every
-    # cache is (`openspec/specs/architecture/ci-caches/design.md`)
-    - name: 💾 Save the task cache
-      if: inputs.save == 'true' && steps.run.outputs.replayed != 'true' && (github.ref_name == 'main' || github.ref_name == 'ai/queue')
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: |
-          node_modules/.vite/task-cache
-        key: vp-${{ inputs.task }}-${{ github.run_id }}-${{ github.run_attempt }}
+        VP_REMOTE_CACHE: ${{ inputs.save == 'true' && github.ref_name == github.event.repository.default_branch && 'read-write' || 'read' }}
+        VP_REMOTE_CACHE_URL: https://vp-cache.esposter.com/projects/cache
+      run: pnpm exec vp run "$TASK"

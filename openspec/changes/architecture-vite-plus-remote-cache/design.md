@@ -20,9 +20,11 @@ flowchart TD
   Mode -->|"any other run"| Done["nothing is uploaded"]
 ```
 
-The server is the upstream reference implementation, a Cloudflare Worker over D1 (the index) and a private R2 bucket (the blobs), with a Cron Trigger that retires entries. A remote failure never fails a task: the client runs it locally and records the warning in `vp run --last-details`.
+The server is the upstream reference implementation, a Cloudflare Worker over D1 (the index) and a private R2 bucket (the blobs), with a Cron Trigger that retires entries. It is served from a custom domain of the main domain under a generic name, never from `workers.dev`. A remote failure never fails a task: the client runs it locally and records the warning in `vp run --last-details`.
 
 ## Decisions
+
+**The server has a generic name on a custom domain, and `workers.dev` serves nothing.** A `workers.dev` address carries the account's subdomain and is public, and a Worker that serves no HTTP needs no address. The cache is named for what it is and sits on the main domain, so it moves with the domain and not with the account. The jobs and realtime Workers, which served HTTP nowhere, had the address on by default and now switch it off. Rejected: renaming the account subdomain, which the API refuses to an API token and which every other `workers.dev` address would follow.
 
 **The endpoint is a committed constant in the composite action, not an Actions variable and not `run.cache.remote.url`.** The URL is public and carries no secret, so a Pulumi-managed variable would add an infrastructure resource and an apply for one string. `vite.config.ts` would turn remote reads on for every developer machine, which upstream does not support yet. The composite action is the one place CI runs `vp run`, so the constant is written once. Rejected: an Actions variable through `apps/infra`, and the config key.
 
@@ -30,7 +32,9 @@ The server is the upstream reference implementation, a Cloudflare Worker over D1
 
 **The reference server is deployed with its own operator CLI, and no Pulumi program owns it.** `pnpm operator setup` creates or reuses the Worker, the database and the bucket by name, applies the schema, registers the repository and deploys. Rejected: the Deploy to Cloudflare button, which creates a second repository wired to Workers Builds and cannot take a custom domain; and porting it into `apps/infra`, since upstream documents no such path, so the Worker, its migrations, the bucket's lifecycle rules, the Cron Trigger and the policy rows would be ours to keep in step with a server whose API its maintainers mark as changeable. The cache is disposable, since an entry expires after a week and a lost server costs one cold run, so its operator state needs no backup beyond rerunning setup with the same names.
 
-**Reads are public, so a task that produces anything not for the public opts out.** A fetch needs no credentials, and a cached log is replayed to whoever asks. The repository is public, so source, lint output and package builds expose nothing new, but a task whose output could carry the hosted game data, a token or a private path sets `cache: { remote: false }` and stays cached locally only. Rejected: a private namespace behind a header secret, which the reference server does not offer and which would put a secret in every job.
+**Reads are public, and no cached task produces anything private.** A fetch needs no credentials, and a cached log is replayed to whoever asks. A package build writes code, which npm publishes, and the hosted game data is read by its url at run time and never enters a build's output, so no task opts out and `genshin-world`, the largest build, is shared like the rest. A task that comes to write a credential or hosted game data sets `cache: { remote: false }` and stays cached locally only. Rejected: opting `genshin-world` out, which gives up its build to guard output that holds no game data; and a private namespace behind a header secret, which the reference server does not offer and which would put a secret in every job.
+
+**The operator's credential is an account token of its own, made in the Pulumi program.** `tok-esposter-remote-cache` holds the Workers Scripts, D1 and R2 write groups and Account Settings Read, and its value reaches ESC as one key, as every consumer's token does. Rejected: the infra token, whose value stays in the provider's state where no session reads it, and the Deploy token, which has no R2 group and reaches only the GitHub secret.
 
 **What stays on the Actions cache is what is not a `vp` task.** The game data mirror, Vitest's module cache and the test timings are restored and saved as before, under the save rule. The test shards are not moved onto the task cache either: no shard replayed in a measured run, since a test's inputs are the whole app.
 
@@ -42,15 +46,15 @@ The server is the upstream reference implementation, a Cloudflare Worker over D1
 
 ## Key files
 
-| File                                              | Role                                                                                       |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `.github/actions/run-cached-task/action.yaml`     | runs the task; names the endpoint and the mode instead of restoring and saving a directory |
-| `.github/workflows/build-packages.yaml`           | the job that uploads on the default branch gets `id-token: write`                          |
-| `.github/workflows/CI.yaml`                       | callers of the action; comments that describe the old cache                                |
-| `scripts/src/workspace/ci/ciCaches.test.ts`       | the guard that also refuses the task cache directory in the Actions cache                  |
-| `vite/buildTasks.ts`                              | the tasks that audit `cache.remote` for output that is not public                          |
-| `openspec/specs/architecture/ci-caches/design.md` | rewritten as built when this ships                                                         |
-| `openspec/specs/architecture/vite-plus/design.md` | the "A remote cache" bullet moves out of what `vp` does not own                            |
+| File                                                                          | Role                                                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `.github/actions/run-cached-task/action.yaml`                                 | runs the task; names the endpoint and the mode instead of restoring and saving a directory |
+| `.github/workflows/build-packages.yaml`                                       | the job that uploads on the default branch gets `id-token: write`                          |
+| `.github/workflows/CI.yaml`                                                   | callers of the action; comments that describe the old cache                                |
+| `scripts/src/workspace/ci/ciCaches.test.ts`                                   | the guard that also refuses the task cache directory in the Actions cache                  |
+| `apps/infra/src/cloudflare/resources/accountTokens/tokEsposterRemoteCache.ts` | the operator's account token                                                               |
+| `openspec/specs/architecture/ci-caches/design.md`                             | rewritten as built when this ships                                                         |
+| `openspec/specs/architecture/vite-plus/design.md`                             | the "A remote cache" bullet moves out of what `vp` does not own                            |
 
 ## Notes
 

@@ -11,6 +11,9 @@ permissions:
 jobs:
   build-packages:
     name: Build Packages
+    permissions:
+      contents: read
+      id-token: write
     # The two callers' copies queue on the commit (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job
     # shape)
     concurrency:

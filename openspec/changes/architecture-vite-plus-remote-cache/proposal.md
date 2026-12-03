@@ -14,7 +14,7 @@ Vite+ now ships the standard answer: `vp run` reads and writes task outputs and 
 
 ## Capabilities
 
-- `architecture/ci-caches` — where a task's cache lives, who may upload to it, and what must never enter it.
+- `architecture/ci-caches` — where a task's cache lives and who may upload to it.
 
 ## Not in scope
 
