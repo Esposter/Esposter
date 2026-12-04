@@ -239,8 +239,8 @@ catalogs:
       specifier: ^4.3.2
       version: 4.3.2
     '@iconify-json/lucide':
-      specifier: ^1.2.163
-      version: 1.2.163
+      specifier: ^1.2.164
+      version: 1.2.164
     '@iconify-json/mdi':
       specifier: ^1.2.3
       version: 1.2.3
@@ -1128,7 +1128,7 @@ importers:
         version: link:../../packages/shared-node
       '@iconify-json/lucide':
         specifier: 'catalog:'
-        version: 1.2.163
+        version: 1.2.164
       '@iconify-json/mdi':
         specifier: 'catalog:'
         version: 1.2.3
@@ -2962,8 +2962,8 @@ packages:
     peerDependencies:
       onnxruntime-common: '*'
 
-  '@iconify-json/lucide@1.2.163':
-    resolution: {integrity: sha512-IWq7TAZTCWF5W7h4ijLCJVAiZhGyYovQoRLjIwmUYPbrwb1NLtf0N938YkVLeqvm/+EgNEj/z0RBGrMzA+ZvCw==}
+  '@iconify-json/lucide@1.2.164':
+    resolution: {integrity: sha512-tbG4UZDVWl0pSHlp1ot+i8WpKeYLerBFj/I3UFlD9QeTtOvUwaI0o/2GwbR0F2muZOrQyVrMI+kceioRBt0hmQ==}
 
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
@@ -11900,7 +11900,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@iconify-json/lucide@1.2.163':
+  '@iconify-json/lucide@1.2.164':
     dependencies:
       '@iconify/types': 2.0.0
 
