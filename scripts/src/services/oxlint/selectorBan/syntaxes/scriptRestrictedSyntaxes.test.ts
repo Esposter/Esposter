@@ -6,6 +6,19 @@ describe("scriptRestrictedSyntaxes", () => {
   setupSelectorBanSuite({
     entries: SCRIPT_RESTRICTED_SYNTAXES.bans,
     fixtures: [
+      {
+        filePath: "valueSetKey.ts",
+        name: "valueSetKey",
+        source: `export const Theme = { dark: "dark" } as const;`,
+        violations: 1,
+      },
+      // A relational read's `with` is keyed by relation names and holds booleans, so it is no value set
+      {
+        filePath: "relationsWith.ts",
+        name: "relationsWith",
+        source: "export const RoomRelations = { creator: true } as const;",
+        violations: 0,
+      },
       { filePath: "stringRef.ts", name: "stringRef", source: "export const a = ref<string>();", violations: 1 },
       { filePath: "sentinelRef.ts", name: "sentinelRef", source: `export const a = ref("");`, violations: 0 },
       // An optional ref of anything but a string omits its initial value on purpose

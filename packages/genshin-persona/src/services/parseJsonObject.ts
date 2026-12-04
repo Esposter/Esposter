@@ -4,8 +4,8 @@
 // All still throws: a reader that swallowed it would answer with an empty object, and the writer behind it would
 // Overwrite the settings it had failed to read
 export const parseJsonObject = (text: string): Record<string, unknown> => {
-  /* oxlint-disable-next-line no-restricted-properties -- runtime: this JSON holds no dates, so the reviver has nothing
-     to revive */
+  /* oxlint-disable-next-line no-restricted-properties -- runtime: an installed plugin carries no `@esposter/shared`,
+     so `jsonDateParse` is not there to call */
   const json: unknown = JSON.parse(text);
   return typeof json === "object" && json !== null && !Array.isArray(json)
     ? Object.fromEntries(Object.entries(json))
