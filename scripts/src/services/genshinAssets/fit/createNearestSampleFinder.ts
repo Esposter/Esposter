@@ -14,7 +14,12 @@ export const createNearestSampleFinder = (
   const build = (start: number, end: number, depth: number): void => {
     if (end - start < 2) return;
     const axis = depth % 3;
-    indices.subarray(start, end).sort((first, second) => getCoordinate(first, axis) - getCoordinate(second, axis));
+    indices.set(
+      indices
+        .subarray(start, end)
+        .toSorted((firstIndex, secondIndex) => getCoordinate(firstIndex, axis) - getCoordinate(secondIndex, axis)),
+      start,
+    );
     const middle = (start + end) >> 1;
     build(start, middle, depth + 1);
     build(middle + 1, end, depth + 1);

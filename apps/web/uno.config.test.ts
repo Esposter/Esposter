@@ -350,6 +350,7 @@ describe("unoConfig", () => {
     const uno = await getGenerator();
     const missingIcons: string[] = [];
     const iconPathsMap = new Map<string, string[]>();
+    const iconFiles: { code: string; icons: string[]; path: string }[] = [];
 
     for (const path of globSync("{app,shared}/**/*.{ts,vue}", { cwd: import.meta.dirname })) {
       if (path.endsWith(".test.ts")) continue;
@@ -362,11 +363,21 @@ describe("unoConfig", () => {
         continue;
       }
 
-      const extractedTokens = await uno.applyExtractors(code, path);
+      iconFiles.push({ code, icons, path });
+    }
+
+    // Every file's extraction is independent, so they are awaited together
+    const extractions = await Promise.all(
+      iconFiles.map(async ({ code, icons, path }) => ({
+        extractedTokens: await uno.applyExtractors(code, path),
+        icons,
+        path,
+      })),
+    );
+    for (const { extractedTokens, icons, path } of extractions)
       for (const icon of icons)
         if (extractedTokens?.has(icon)) iconPathsMap.set(icon, [...(iconPathsMap.get(icon) ?? []), path]);
         else missingIcons.push(`${path}: ${icon}`);
-    }
 
     const { matched } = await uno.generate([...iconPathsMap.keys()].join(" "), { preflights: false, safelist: false });
     for (const [icon, paths] of iconPathsMap)

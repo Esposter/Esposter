@@ -7,7 +7,7 @@ import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlug
 import { useControlsStore } from "#src/store/dungeons/controls";
 import { noop } from "@esposter/shared";
 import { Direction } from "grid-engine-headless";
-import { createPinia, setActivePinia } from "pinia";
+import { createPinia, setActivePinia, storeToRefs } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { isInputActive } = await vi.hoisted(async () => {
@@ -29,7 +29,8 @@ describe(useResolveInput, () => {
     expect.hasAssertions();
 
     const controlsStore = useControlsStore();
-    controlsStore.controls = { getInput: () => Direction.Down, resetInput: noop, setInput: noop };
+    const { controls } = storeToRefs(controlsStore);
+    controls.value = { getInput: () => Direction.Down, resetInput: noop, setInput: noop };
     const pausingResolver: AInputResolver = {
       handleInput: () => {
         isInputActive.value = false;
@@ -47,7 +48,8 @@ describe(useResolveInput, () => {
     expect.hasAssertions();
 
     const controlsStore = useControlsStore();
-    controlsStore.controls = { getInput: () => Direction.None, resetInput: noop, setInput: noop };
+    const { controls } = storeToRefs(controlsStore);
+    controls.value = { getInput: () => Direction.None, resetInput: noop, setInput: noop };
     isInputActive.value = false;
     const firstHandleInput = vi.fn<AInputResolver["handleInput"]>(() => false);
     const lastHandleInput = vi.fn<AInputResolver["handleInput"]>(() => false);
