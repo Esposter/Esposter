@@ -41,6 +41,10 @@ A composite index or unique constraint answers a prefix of its own column order 
 
 Order the columns by the hottest lookup and let the constraint ride along, rather than adding a second index that duplicates it. Where a read is always `WHERE key = ? ORDER BY time DESC LIMIT n`, put the ordering column in the index too so a page is a range scan instead of a scan plus a sort.
 
+## Search a fixed set through an index, not a scan per query
+
+A loop that scans a whole set for each point of another, such as the distance from every sample to the nearest of a second surface's, is O(n × m), and a smaller n only hides it. The set is fixed for the loop, so its index is built once and each point is read from it: a k-d tree for nearest points, a cell hash where the reach is bounded (`createNearestSampleFinder`, `createNearestColourReader`). The index keeps the scan's tie order, the first of two equally near, so the output stays byte-identical, and a test crossing exact ties against the plain scan proves it. Profile first: the scan was a fraction of the statue fit it sat in, and the rest, the clustering and the stacks, was inherent.
+
 ## One statement per set, never one per element
 
 A fan-out that writes a row per recipient is one `INSERT … VALUES (…), (…)`, not a loop. The same holds for the delete that trims it and the update that flips a flag across a set. A round trip per element is the cost that grows with the thing you are least in control of.
