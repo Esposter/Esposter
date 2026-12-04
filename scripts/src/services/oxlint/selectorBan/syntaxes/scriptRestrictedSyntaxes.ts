@@ -62,7 +62,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       // SCREAMING_CASE
       message: 'A value set\'s key is PascalCase; its value keeps the outside spelling (`Dark: "dark"`).',
       selector:
-        "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=/^[A-Z][a-z]/] > TSAsExpression > ObjectExpression > Property[key.type='Identifier'][key.name=/^[a-z]|_|^[A-Z][A-Z0-9]+$/][value.type='Literal']:not([value.raw=/^(true|false)$/])",
+        "ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=/^[A-Z][a-z]/] > TSAsExpression > ObjectExpression > Property[key.type='Identifier'][key.name=/^[a-z]|_|^[A-Z][A-Z0-9]+$/][value.type='Literal'][value.raw=/^[\"'.0-9]/]",
     },
     {
       // The `InMessage` suffix names the schema a message table sits in, and the table's own name is

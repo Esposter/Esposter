@@ -19,6 +19,13 @@ describe("scriptRestrictedSyntaxes", () => {
         source: "export const RoomRelations = { creator: true } as const;",
         violations: 0,
       },
+      // A value set's values are string or number literals, so a `null` is no value set
+      {
+        filePath: "nullValueSet.ts",
+        name: "nullValueSet",
+        source: "export const Defaults = { limit: null } as const;",
+        violations: 0,
+      },
       { filePath: "stringRef.ts", name: "stringRef", source: "export const a = ref<string>();", violations: 1 },
       { filePath: "sentinelRef.ts", name: "sentinelRef", source: `export const a = ref("");`, violations: 0 },
       // An optional ref of anything but a string omits its initial value on purpose
