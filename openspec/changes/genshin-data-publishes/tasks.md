@@ -20,3 +20,8 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 ## 3. A value the dump settles
 
 - [x] 3.1 Settle Sucrose's absorbed-element field duration (talent 436's data against gcsim's 10 seconds) and Tartaglia's Hydrospout interval (gcsim's 3.9 seconds against the game's 4) from the dump, in each kit's design, as the roadmap's "Kit values a source contradicts" item does. Verify: the two kit suites.
+
+## 4. The level coefficient records' boundary
+
+- [ ] 4.1 Decide where `levelCoefficientTables` is validated: in `readStatTables.ts`, as now, with `RawStatTables.levelCoefficientTables` kept as `unknown` like its siblings and `parseStatTables` validating it too, or with the typed field left as is and the type's comment saying the field is validated before the record is built. Verify: the decision is written into `openspec/specs/genshin/character-attributes/design.md` before the code moves.
+- [ ] 4.2 Apply the decision, so the type and the parse agree and `RawStatTables` is uniform. Verify: the `genshin-world` tests for `readStatTables` pass, and a test feeding an invalid coefficient table through `parseStatTables` fails with the schema's error.

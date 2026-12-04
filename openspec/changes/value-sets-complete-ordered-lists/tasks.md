@@ -1,24 +1,23 @@
 # Tasks
 
-## 1. The completeness type
+## 1. The primitives
 
-- [ ] 1.1 Declare `CompleteOrder<Members, Order>` in `packages/shared/src/util/types/`, resolving to the order's type when it covers every key and to a named error otherwise. Verify: a type test in the package, written first and seen failing, shows an order missing one member is an error and a full order is not.
+- [ ] 1.1 Declare `OrderedValueSet` in `packages/shared/src/util/types/`: a record of string or number values that refuses an integer-like key, written as records so `typescript/consistent-indexed-object-style` holds. Verify: a type test written first and seen failing shows an integer-like key is an error, and a marked set keeps its literal member types.
+- [ ] 1.2 Declare `getKeys` in `packages/shared/src/util/object/`, the set's keys in their own order and typed as its keys. Verify: a unit test reads a marked set's keys in declaration order.
+- [ ] 1.3 Exempt an object held `as const satisfies OrderedValueSet` in `checkIsUnsortedObject`, and make `checkIsNumericValueSet` and the value-set key-casing selector read through the `satisfies`. Verify: `sortObjects.test.ts` gains a marked set written out of order with no report and an unmarked one that still reports, and the casing selector's suite gains a marked set with a lowercase key that reports.
 
-## 2. The families in `apps/web`
+## 2. The authored orders
 
-- [ ] 2.1 Apply `CompleteOrder` to `SKIN_TONE_NAMES`, `UserSettingsTypes`, `UserSettingsPageSections`, `CallVirtualBackgrounds`, `AccountSettingsSections`, `SocialProviders` and `DateFormats`. Verify: the app's typecheck fails on a member removed from each list, then passes as written.
-- [ ] 2.2 Apply it to `profileCardRowTitles` and to `BREAKPOINT_ORDER`. The breakpoint regex in `templates.test.ts` already reads that list (line 185), so it needs no change. Verify: the typecheck and the templates test pass; a breakpoint added to `BREAKPOINTS` alone fails the typecheck.
-- [ ] 2.3 Apply it to `BUILDING_ORDER`, `CURSOR_UPGRADE_ORDER` and `GRANDMA_UPGRADE_ORDER` against their maps. Verify: a map key removed from the order fails the typecheck, and the clicker's price-sort test still passes.
+- [ ] 2.1 Mark and reorder `SkinTone`, `UserSettingsType`, `UserSettingsPageSection`, `AccountSettingsSection`, `CallVirtualBackground`, `UiCalendarView`, `SocialProvider`, `DateFormat` and `StyleBreakpoint` in `apps/web`. Each list becomes `Object.values` (or `getKeys` for the skin tone names), and `dateFormatSchema` reads `DateFormat` itself. Verify: every list reads in the order it had before, compared by the app's typecheck and the touched suites.
+- [ ] 2.2 Mark and reorder `FilterType` and `FilterTypeHas` in `packages/db-schema`, and derive `FilterTypes` and `FilterTypeHases`. Verify: the search menu's filter order is unchanged and the package's suites pass.
+- [ ] 2.3 Mark and reorder `BannerKind`, `CharacterMenuTab` and `ItemCategory` in `packages/genshin-interface`, `Element` and `LunarReactionType` in `packages/genshin-world`, and `ComputeKind` in `scripts`, deriving each list; the gravity tie-break reads `LunarReactionType` in gcsim's order. Verify: the packages' suites pass, the Columbina kit's gravity suite included.
 
-## 3. The families in `packages` and `apps/web` services
+## 3. The computed orders and the rows
 
-- [ ] 3.1 Apply it to `RoomPermissionNames` in `packages/db-schema`, replacing its `satisfies`, and to `FilterTypes` and `FilterTypeHases`. Verify: `packages/db-schema` typecheck fails on a bit or member omitted from each list; `RoomPermissionCategoryItems.ts` still lists every permission.
+- [ ] 3.1 Derive `BREAKPOINT_ORDER` by width and `RoomPermissionNames` by bit. Verify: `templates.test.ts` reads the derived breakpoint order unchanged, and `RoomPermissionCategoryItems.ts` still lists every permission in bit order.
+- [ ] 3.2 Derive `BUILDING_ORDER`, `CURSOR_UPGRADE_ORDER` and `GRANDMA_UPGRADE_ORDER` by price, and delete the price-order suites the derivation makes vacuous. Verify: the clicker store lists the buildings and upgrades in the order it did before.
+- [ ] 3.3 Make the profile card's rows an array in display order and delete `profileCardRowTitles`. Verify: the card's suite reads the rows in order.
 
 ## 4. Documentation
 
-- [ ] 4.1 Update `openspec/specs/architecture/value-sets/design.md` with the decision in this change's design, the rejected alternatives and the key file, in the change that ships it. Verify: the design names `CompleteOrder` and the rejected alternatives.
-
-## 5. The genshin-world raw tables boundary
-
-- [ ] 5.1 Decide where `levelCoefficientTables` is validated: in `readStatTables.ts`, as now, with `RawStatTables.levelCoefficientTables` kept as `unknown` like its siblings and `parseStatTables` validating it too, or with the typed field left as is and the type's comment saying the field is validated before the record is built. Verify: the decision is written into `openspec/specs/genshin` (the owning design for the stat tables) before the code moves.
-- [ ] 5.2 Apply the decision: the type and the parse agree, so `RawStatTables` is uniform. Verify: the `genshin-world` tests for `readStatTables` pass, and a test feeding an invalid coefficient table through `parseStatTables` fails with the schema's error.
+- [ ] 4.1 Write the ordered set and the derived order into `openspec/specs/architecture/value-sets/design.md` with the rejected alternatives and key files, and into `.agents/skills/typescript/references/value-sets.md`, in the change that ships them. Verify: both name `OrderedValueSet` and refuse a hand-written list of a whole set.

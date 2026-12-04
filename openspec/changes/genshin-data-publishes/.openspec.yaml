@@ -15,4 +15,6 @@ x-touches:
     "packages/genshin-world/src/services/friendship/constants.ts",
     "packages/genshin-world/src/models/gcg/gcgDeckSchema.ts",
     "packages/genshin-world/src/services/reputation/**",
+    "packages/genshin-world/src/services/character/**",
+    "packages/genshin-world/src/models/character/RawStatTables.ts",
   ]
