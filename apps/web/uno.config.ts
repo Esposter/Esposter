@@ -169,8 +169,8 @@ export default defineConfig({
   // Applies, so a `.ts` file contributes only when it opts in with `@unocss-include` — which is decided by reading it,
   // So test files, which never opt in, are left out of the glob rather than opened and discarded. UnoCSS globs from the
   // Process's directory as well as the Vite root, and from there `node_modules` reaches every workspace package and its
-  // Dependencies through their links: read at startup and each watched, they ran the dev server out of file descriptors,
-  // So UnoCSS's own content glob ignores `node_modules` by default
+  // Dependencies through their links: read at startup and each watched, they ran the dev server out of file
+  // Descriptors, so UnoCSS's own content glob ignores `node_modules` by default
   content: { filesystem: ["**/*.{ts,vue}", "!**/*.{bench,test,test-d}.ts"] },
   outputToCssLayers: { cssLayerName: (layer) => (layer === "properties" ? null : `uno-${layer}`) },
   // Each design style's tokens as one rule on its `data-ui-style` value, written here so they are static CSS rather
