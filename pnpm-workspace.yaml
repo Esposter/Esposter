@@ -127,7 +127,7 @@ catalog:
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
   emojilib: ^4.0.3
-  fake-indexeddb: ^6.2.8
+  fake-indexeddb: ^6.2.9
   fflate: ^0.8.3
   h3: ^2.0.8
   happy-dom: ^21.0.4
