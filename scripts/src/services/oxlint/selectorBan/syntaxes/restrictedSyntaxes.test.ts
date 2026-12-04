@@ -6,6 +6,14 @@ describe("restrictedSyntaxes", () => {
   setupSelectorBanSuite({
     entries: RESTRICTED_SYNTAXES.bans,
     fixtures: [
+      { filePath: "promiseCatch.ts", name: "promiseCatch", source: "a.catch(b);", violations: 1 },
+      // The mods engine's `on(...)` returns a registration whose `.catch` takes the handler run when the hook rejects
+      {
+        filePath: "hookRegistrationCatch.ts",
+        name: "hookRegistrationCatch",
+        source: `on("tool.call", { tool: "Bash" }, (a, b, next) => next(b)).catch(c);`,
+        violations: 0,
+      },
       {
         filePath: "arrayMethodReference.ts",
         name: "arrayMethodReference",

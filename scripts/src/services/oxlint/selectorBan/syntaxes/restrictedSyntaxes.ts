@@ -40,9 +40,11 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       // Route a failure past the Result the caller is supposed to read. The promise-queue exception the
       // Error-handling skill names, and the two primitives that wrap a synchronously-throwing callback, disable
       // This rule on the line with their reason — there is nowhere else the shape is correct.
+      // The mods engine's `on(...)` returns a registration, not a promise, and its `.catch` takes the handler run when
+      // The hook rejects, so a receiver that is an `on` call is left alone
       message:
         "Use `getResult`/`getResultAsync` + `.match` instead of `.then`/`.catch`/`.finally` (`withFinalizer`/`withFinalizerAsync` for cleanup) — see the error-handling skill.",
-      selector: "CallExpression[callee.property.name=/^(catch|finally|then)$/]",
+      selector: "CallExpression[callee.property.name=/^(catch|finally|then)$/]:not([callee.object.callee.name='on'])",
     },
     {
       // A server-derived count is re-read, never moved by the client: a step (`count++`) or a compound assignment

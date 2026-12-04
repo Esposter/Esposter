@@ -1,7 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type; A partial fake: the typed store has members this test never reads; Phaser cannot initialise under
-   the test environment, and no test reads its values; vue-phaserjs loads Phaser, and only the fade effect sleeps the
-   scene */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { Effect } from "#src/models/dungeons/npc/effect/Effect";
 import type { SceneWithPlugins } from "vue-phaserjs";
 

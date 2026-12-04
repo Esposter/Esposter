@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type, and the typed store and sound have members this test never reads */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { TeleportTarget } from "#shared/generated/tiled/propertyTypes/class/TeleportTarget";
 import type { PhaserEvents } from "#src/models/phaser/PhaserEvents";
 

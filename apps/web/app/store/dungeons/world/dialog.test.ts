@@ -1,5 +1,3 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type; Phaser cannot initialise under the test environment, and no test reads its values */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { DialogMessage } from "#src/models/dungeons/UI/dialog/DialogMessage";
@@ -7,7 +5,7 @@ import { useWorldDialogStore } from "#src/store/dungeons/world/dialog";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({
+vi.mock(import("#src/services/dungeons/dialog/animateDialogMessage"), () => ({
   animateDialogMessage: () => Promise.reject(new Error("the text could not be typed")),
 }));
 

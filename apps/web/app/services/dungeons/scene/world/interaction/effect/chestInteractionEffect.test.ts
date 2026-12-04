@@ -1,6 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type; A partial fake: the typed store has members this test never reads; A partial fake: the typed sound
-   has members this test never reads */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import { ChestObjectProperty } from "#shared/generated/tiled/propertyTypes/class/ChestObjectProperty";
 import { ItemId } from "#shared/generated/tiled/propertyTypes/enum/ItemId";
 import { TilemapKey } from "#shared/generated/tiled/propertyTypes/enum/TilemapKey";

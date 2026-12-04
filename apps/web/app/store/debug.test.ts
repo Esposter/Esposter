@@ -1,6 +1,4 @@
 // @vitest-environment nuxt
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module holds constants this test
-   never reads */
 import { DebugChannel } from "#src/models/debug/DebugChannel";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { useDebugStore } from "#src/store/debug";
@@ -9,7 +7,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const environment = vi.hoisted(() => ({ isNuxtDevelopment: true }));
 
-vi.mock("#shared/util/environment/constants", async (importOriginal) => ({
+vi.mock(import("#shared/util/environment/constants"), async (importOriginal) => ({
   ...(await importOriginal<typeof import("#shared/util/environment/constants")>()),
   get IS_NUXT_DEVELOPMENT() {
     return environment.isNuxtDevelopment;

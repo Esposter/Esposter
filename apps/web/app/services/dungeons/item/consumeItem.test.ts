@@ -9,8 +9,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The player store reads the dungeons store, which imports Phaser.
 // Only its inventory is read here, so the fake holds one Player for every reader.
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: the typed module would load Phaser and its full
-   store type */
+/* oxlint-disable-next-line vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory
+   against the module's own types, which the narrower double does not meet */
 vi.mock("#src/store/dungeons/player", async () => {
   const { reactive } = await import("vue");
   const player = reactive({ inventory: [] as Item[] });

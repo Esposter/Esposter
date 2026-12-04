@@ -126,6 +126,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "trpc-procedure/no-prototype-key": "error",
         "trpc-procedure/require-query-verb": "error",
         "trpc-procedure/require-return-type": "error",
+        // A procedure builder merges a plugin with `.concat`, which the rule reads as an array's and takes no option
+        // To tell apart. The tree holds no array `.concat`, and its other spread reports go unchecked here, the cost
+        "unicorn/prefer-spread": "off",
       },
     },
     { files: ["apps/web/server/trpc/**/*.test.ts"], rules: { "trpc-procedure/require-query-verb": "off" } },

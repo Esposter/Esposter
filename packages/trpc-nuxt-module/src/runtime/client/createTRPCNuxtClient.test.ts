@@ -15,7 +15,7 @@ describe(createTRPCNuxtClient, () => {
   const release = Promise.withResolvers<void>();
   const router = t.router({
     // A subscription is an AsyncIterable, which only an async generator yields.
-    // oxlint-disable-next-line require-await -- runtime: the generator yields without awaiting
+    // oxlint-disable-next-line typescript/require-await -- limit: a subscription takes an AsyncIterable
     count: t.procedure.subscription(async function* () {
       yield 0;
     }),

@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the state machine and the notification load
-   Phaser, and the resolver is a stand-in whose only job is to answer the next state */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { Item } from "#shared/models/dungeons/item/Item";
 import type { Monster } from "#shared/models/dungeons/monster/Monster";
 import type { SceneWithPlugins } from "vue-phaserjs";

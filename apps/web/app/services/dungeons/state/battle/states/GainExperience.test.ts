@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the typed state machine, dialog and dungeons
-   store have members this test never reads, and the dungeons store would load Phaser */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { Save } from "#shared/models/dungeons/data/Save";

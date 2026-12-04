@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load Phaser and
-   its full store type */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 // @vitest-environment nuxt
 import type { Item } from "#shared/models/dungeons/item/Item";
 

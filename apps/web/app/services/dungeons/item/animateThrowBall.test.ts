@@ -1,5 +1,3 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: partial fakes: the typed modules would load Phaser, which
-   cannot initialise under the test environment, and the skip path reads none of their values */
 import type { GameObjects } from "phaser";
 
 import { AnimationsSetting } from "#shared/models/dungeons/data/settings/AnimationsSetting";
@@ -16,8 +14,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // The throw's easing and tweens are Phaser's, and the skip path plays none of them
-vi.mock("phaser", () => ({}));
-vi.mock("vue-phaserjs", () => ({}));
+vi.mock(import("phaser"), () => ({}));
+vi.mock(import("vue-phaserjs"), () => ({}));
 
 describe(animateThrowBall, () => {
   const scene = createSceneWithPlugins();

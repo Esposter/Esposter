@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the camera store and Phaser's events cannot
-   initialise under the test environment, and only the fade call and the completion listener are read */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { fadeOutThen } from "#src/services/dungeons/scene/fadeOutThen";

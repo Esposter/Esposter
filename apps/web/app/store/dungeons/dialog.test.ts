@@ -1,5 +1,3 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type; Phaser cannot initialise under the test environment, and no test reads its values */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { DialogMessage } from "#src/models/dungeons/UI/dialog/DialogMessage";
@@ -12,7 +10,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { animateDialogMessage } = vi.hoisted(() => ({ animateDialogMessage: vi.fn<() => Promise<void>>() }));
 
-vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({ animateDialogMessage }));
+vi.mock(import("#src/services/dungeons/dialog/animateDialogMessage"), () => ({ animateDialogMessage }));
 
 describe(useDialogStore, () => {
   const scene = {} as unknown as SceneWithPlugins;

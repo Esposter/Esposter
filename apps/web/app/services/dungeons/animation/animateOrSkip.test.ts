@@ -7,8 +7,8 @@ const { isSkipAnimations } = await vi.hoisted(async () => {
   const { ref } = await import("vue");
   return { isSkipAnimations: ref(false) };
 });
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: store loads Phaser, which the test environment
-   cannot start */
+/* oxlint-disable-next-line vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory
+   against the module's own types, which the narrower double does not meet */
 vi.mock("#src/store/dungeons/settings/index", () => ({ useSettingsStore: () => ({ isSkipAnimations }) }));
 
 describe(animateOrSkip, () => {

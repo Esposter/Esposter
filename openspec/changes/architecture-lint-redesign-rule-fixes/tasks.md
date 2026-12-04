@@ -16,5 +16,5 @@
 
 ## 4. The long tail
 
-- [ ] 4.1 Read the census's ranked reasons and the mock-import cluster, and fix each cluster of two or more directives sharing a reason by the design's ladder. Verify: the census lists no reason repeated across a rule that says the rule misreads the code.
-- [ ] 4.2 Record each new rule's gate result in its header and the rule notes. Verify: the oxlint skill's rule notes name each replacement, and the citation tests pass.
+- [x] 4.1 Read the census's ranked reasons and the mock-import cluster, and fix each cluster of two or more directives sharing a reason by the design's ladder. Verify: the census lists no reason repeated across a rule that says the rule misreads the code.
+- [x] 4.2 Record each new rule's gate result in its header and the rule notes. Verify: the oxlint skill's rule notes name each replacement, and the citation tests pass.

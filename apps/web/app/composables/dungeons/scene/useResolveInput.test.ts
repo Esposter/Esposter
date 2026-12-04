@@ -1,5 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the input store lives in a package that loads
-   Phaser, which cannot initialise under the test environment, and only its active flag is read */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the import form checks the factory against the
+   module's own types, which the narrower double does not meet */
 import type { AInputResolver } from "#src/models/resolvers/dungeons/AInputResolver";
 
 import { useResolveInput } from "#src/composables/dungeons/scene/useResolveInput";

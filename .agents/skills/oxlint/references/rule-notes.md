@@ -37,6 +37,12 @@ reason.
 
 A mock that resolves to the instance it ran on, `mockImplementation(function (this: Chart) { return Promise.resolve(this); })`, is reported, and `--fix` writes `mockResolvedValue(this)`, whose `this` is the test's rather than the instance's. The rule reads only an inline function, so name the implementation at module scope and pass it (`resolveToChart` in `apps/web/app/components/Styled/ApexChart.test.ts`). A test asserting which instance a call ran on reads it from `mock.contexts`.
 
+`unicorn/prefer-spread` is off under `apps/web/server/trpc/`: a procedure builder merges a plugin with `.concat`, which the rule reads as an array's and has no option to tell apart. The tree holds no array `.concat`, and the scope gives up the rule's other reports there.
+
+## `unicorn/prefer-number-coercion` and a computed style
+
+A computed style is a string with its unit (`"8px"`), and `Number()` reads it as `NaN`, so the `Number.parseFloat` that reads one keeps a `runtime:` directive naming the unit. The rule is right that `parseFloat` ignores trailing text; here that is the point.
+
 ## `typescript/no-useless-default-assignment` (oxlint)
 
 The rule proves a default can never fire from the signature it is written on — and for an overloaded function that
@@ -55,7 +61,9 @@ Interface method signatures must be property signatures (`bar: (x: string) => vo
 
 **Overloads in your own code** are banned, and so are a call signature inside an object type (`bar: { (x: string): void; (x: number): string }`) and a class method's overload signatures: write one function per call shape with its own exact type (`.agents/skills/typescript/references/function-signatures.md`). The `no-restricted-syntax` ban (`scripts/src/services/oxlint/selectorBan/syntaxes/restrictedOverloadSyntaxes.ts`) exempts a `.d.ts` file, a `declare module` block and a `declare function`. Two shapes carry one directive each with its reason: `takeOne`'s `TakeOne` and `UseSubscriptionOptions` in `packages/trpc-nuxt-module`, which reads an overloaded third-party type.
 
-## `no-restricted-properties` bans (oxlint, `oxlint.config.ts`)
+## `no-restricted-properties` bans (oxlint, `oxlint/restrictedProperties.ts`)
+
+A ban on one property name is an entry here rather than a selector, since the native rule also catches a bare read, a destructuring and a computed access, which a `CallExpression` selector never sees. The Durable Object name bans, Nuxt's `process` flags, `z.uuid`, `.nonempty`, `.nullable` and `.isOk`/`.isErr` live here with their messages.
 
 **`expect.any(...)`** is banned in tests — it asserts only the type, not the value. The reasoning covers every `expect.<asymmetric>` matcher, but only `expect.any` and `expect.objectContaining` are in `no-restricted-properties`: `stringContaining`, `arrayContaining` and `anything` still have sites, and switching a rule on over them buys disables rather than coverage (the `sweeps` skill, "Shrinking beats re-running"). Capture the real argument from the mock's `mock.calls` and assert it exactly (`const [upperDirectory] = takeOne(vi.mocked(fn).mock.calls);`). When the captured arg is a known shared reference, assert it directly (`toHaveBeenCalledExactlyOnceWith("error", noop)`); when only its type is knowable, use `toBeTypeOf`. `takeOne` and `noop` come from `@esposter/shared`.
 
