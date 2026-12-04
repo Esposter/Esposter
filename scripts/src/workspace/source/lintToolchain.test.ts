@@ -9,7 +9,7 @@ import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 type Manifest = Partial<Record<DependencyField, Record<string, string>>>;
@@ -21,23 +21,33 @@ describe("lintToolchain", () => {
   const FUNCTION_STYLE_CODE = "eslint(func-style)";
   const HOOKS_MODULE_PATH = join(REPOSITORY_ROOT, "packages", "genshin-mods", "src", "services", "readHome.ts");
   let outsideDirectory = "";
+  let functionStyleDiagnostics: { filename: string; message: string }[] | undefined;
 
-  // One pass of the repository's own config over one file, reporting the function-style messages it makes there
+  // One pass of the repository's own config over both files the function-style tests read, since each pass starts
+  // Oxlint and loads the whole config. A file's messages are the function-style ones it makes there
   const readFunctionStyleMessages = (path: string): string[] => {
-    const { stdout } = spawnSync(
-      process.execPath,
-      [
-        OXLINT_BINARY_PATH,
-        "--config",
-        join(REPOSITORY_ROOT, "oxlint.config.ts"),
-        "--disable-nested-config",
-        "--format=json",
-        path,
-      ],
-      { cwd: REPOSITORY_ROOT, encoding: "utf8" },
-    );
-    const { diagnostics } = parseMachineJson<{ diagnostics: { code: string; message: string }[] }>(stdout);
-    return diagnostics.filter(({ code }) => code === FUNCTION_STYLE_CODE).map(({ message }) => message);
+    functionStyleDiagnostics ??= (() => {
+      const { stdout } = spawnSync(
+        process.execPath,
+        [
+          OXLINT_BINARY_PATH,
+          "--config",
+          join(REPOSITORY_ROOT, "oxlint.config.ts"),
+          "--disable-nested-config",
+          "--format=json",
+          HOOKS_MODULE_PATH,
+          join(outsideDirectory, "declaration.ts"),
+        ],
+        { cwd: REPOSITORY_ROOT, encoding: "utf8" },
+      );
+      const { diagnostics } = parseMachineJson<{ diagnostics: { code: string; filename: string; message: string }[] }>(
+        stdout,
+      );
+      return diagnostics.filter(({ code }) => code === FUNCTION_STYLE_CODE);
+    })();
+    return functionStyleDiagnostics
+      .filter(({ filename }) => resolve(filename) === resolve(path))
+      .map(({ message }) => message);
   };
 
   beforeAll(() => {

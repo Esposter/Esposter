@@ -124,7 +124,7 @@ describe(createDerivedTriggerSql, () => {
     await expect(readCounts(rootId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
   });
 
-  test("a change to the key column of a relation is refused", async () => {
+  test("a change to the key column of a relation or to the ancestor list of a post is refused", async () => {
     expect.hasAssertions();
 
     const userId = await insertUser();
@@ -143,15 +143,6 @@ describe(createDerivedTriggerSql, () => {
     );
     await expect(readCounts(postId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 1 });
     await expect(readCounts(otherPostId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
-  });
-
-  test("a change to the ancestor list of a post is refused", async () => {
-    expect.hasAssertions();
-
-    const userId = await insertUser();
-    const postId = await insertPost(userId);
-    const otherPostId = await insertPost(userId);
-
     await expect(
       mockDatabase.coreDatabase
         .prepare(`UPDATE "post_posts" SET "ancestorIds" = ? WHERE "id" = ?`)

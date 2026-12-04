@@ -45,7 +45,7 @@ describe(createPackage, () => {
     return root;
   };
 
-  test("writes a library at lerna's version with the scripts it needs and no bench", () => {
+  test("writes a library at lerna's version with the scripts it needs and no bench, and lists it in the agent guide and the root README", () => {
     expect.hasAssertions();
 
     const root = createFixtureRoot();
@@ -81,17 +81,7 @@ describe(createPackage, () => {
     assert.exists(manifest.scripts);
 
     expect(Object.keys(manifest.scripts)).toStrictEqual(["build", "test", "typecheck"]);
-  });
-
-  test("lists the library in the agent guide and the root README, cell by cell", () => {
-    expect.hasAssertions();
-
-    const root = createFixtureRoot();
-    createPackage(
-      { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
-      root,
-    );
-
+    // Listed cell by cell
     expect(readRowCells(root, AGENTS_FILE, "packages/demo-library")).toStrictEqual([
       ["`packages/demo-library`", "`demo-library`", "A demo library."],
     ]);
@@ -104,12 +94,12 @@ describe(createPackage, () => {
     ]);
   });
 
-  test("builds a nuxt-module through the Nuxt factory, typed by annotation, with the Nuxt dependencies it imports", () => {
+  test("builds a nuxt-module through the Nuxt factory, typed by annotation, with the Nuxt dependencies it imports, the shared Nuxt module tsconfig and its registration in the app's module list", () => {
     expect.hasAssertions();
 
     const root = createFixtureRoot();
     createPackage(
-      { description: "A demo module.", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: false },
+      { description: "A demo module.", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: true },
       root,
     );
     const packageDirectory = "packages/demo-nuxt-module";
@@ -147,16 +137,7 @@ export default demoNuxtModule;
       .toBe(`// The package's name, which is also the module's \`meta.name\`
 export const MODULE_NAME = "demo-nuxt-module";
 `);
-  });
 
-  test("gives a nuxt-module the shared Nuxt module tsconfig, a module entry and its registration in the app's module list", () => {
-    expect.hasAssertions();
-
-    const root = createFixtureRoot();
-    createPackage(
-      { description: "A demo module.", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: true },
-      root,
-    );
     const modules = readRepositoryLines(root, APP_MODULES_FILE);
     const originalModules = readRepositoryLines(REPOSITORY_ROOT, APP_MODULES_FILE);
 
@@ -197,10 +178,8 @@ export const MODULE_NAME = "demo-nuxt-module";
     expect.hasAssertions();
 
     const root = createFixtureRoot();
-    createPackage(
-      { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
-      root,
-    );
+    // A directory the name's is already in, which is all the refusal reads, so no package is generated to hold it
+    mkdirSync(join(root, "packages/demo-library"), { recursive: true });
 
     expect(() =>
       createPackage(
