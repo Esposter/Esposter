@@ -25,7 +25,8 @@ import {
   WORKER_SECRETS_IMPORT_PATTERNS,
 } from "#oxlint/importRestrictions";
 import { JS_PLUGINS } from "#oxlint/jsPlugins";
-import { POLLING_MESSAGE, USE_ROUTER_PAGE_MESSAGE } from "#oxlint/messages";
+import { USE_ROUTER_PAGE_MESSAGE } from "#oxlint/messages";
+import { OBJECT_STUB_RESTRICTED_PROPERTIES, RESTRICTED_PROPERTIES } from "#oxlint/restrictedProperties";
 import { defineConfig } from "oxlint";
 
 import { AGENT_ALIAS_DIRECTORY, AGENT_WORKTREES_DIRECTORY } from "./packages/configuration/src/services/constants.ts";
@@ -90,6 +91,10 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "apps/web/shared/util/environment/constants.ts",
       ],
       rules: { "selector-ban/no-restricted-syntax": "off" },
+    },
+    {
+      files: ["packages/db/src/services/realtime/getObjectStub.ts"],
+      rules: { "no-restricted-properties": ["error", ...OBJECT_STUB_RESTRICTED_PROPERTIES] },
     },
     {
       files: ["**/*.vue"],
@@ -444,42 +449,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         patterns: [VUETIFY_IMPORT_PATTERN, ...WEB_ALIAS_IMPORT_PATTERNS],
       },
     ],
-    "no-restricted-properties": [
-      "error",
-      // Property alone, so `crypto.randomUUID()`, `globalThis.crypto.randomUUID()` and `window.crypto` all match
-      {
-        message:
-          "Mint an id with `v7` from `uuid`, never `randomUUID`: a version 4 is refused by the id validators. See openspec/specs/architecture/id-validation/design.md.",
-        property: "randomUUID",
-      },
-      {
-        message:
-          "Avoid `expect.any` — capture the real value from the mock call and assert it exactly (or toBeTypeOf).",
-        object: "expect",
-        property: "any",
-      },
-      {
-        message:
-          "`toStrictEqual(expect.objectContaining(…))` is `toMatchObject` under a longer name — assert the whole value, or each field the test is about.",
-        object: "expect",
-        property: "objectContaining",
-      },
-      { message: POLLING_MESSAGE, object: "expect", property: "poll" },
-      {
-        message:
-          "Use `jsonDateParse` from `@esposter/shared` — plain `JSON.parse` leaves every Date as an ISO string. Disable this rule with a reason where blanket revival is wrong (see openspec/specs/architecture/serialization/README.md).",
-        object: "JSON",
-        property: "parse",
-      },
-      {
-        message:
-          "A command line is a citty command, which reads the arguments itself — declare them in its `args`. See the cli skill.",
-        object: "process",
-        property: "argv",
-      },
-      { message: POLLING_MESSAGE, object: "vi", property: "waitFor" },
-      { message: POLLING_MESSAGE, object: "vi", property: "waitUntil" },
-    ],
+    "no-restricted-properties": ["error", ...RESTRICTED_PROPERTIES],
     "no-ternary": "off",
     "no-undefined": "off",
     "no-underscore-dangle": ["error", { allow: ["_def"] }],

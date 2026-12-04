@@ -36,7 +36,7 @@ export const selectUserStatusInMessageSchema = createSelectSchema(userStatusesIn
   // The wire carries ISO dates, so the expiry is read back into a date
   expiresAt: () => z.coerce.date(),
   message: (schema) => createNormalizedStringSchema(STATUS_MESSAGE_MAX_LENGTH, schema),
-  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: drizzle takes an object refinement as it is,
+  /* oxlint-disable-next-line no-restricted-properties -- limit: drizzle takes an object refinement as it is,
      so the status column's own nullable is written here */
   status: userStatusSchema.nullable(),
 });

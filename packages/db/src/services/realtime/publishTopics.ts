@@ -11,7 +11,7 @@ export const publishTopics = async <TId>(
 ): Promise<void> => {
   await Promise.all(
     mergeColumnTopics(topics).map(({ columns, topic }) =>
-      /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: a topic is named to its Topic object,
+      /* oxlint-disable-next-line no-restricted-properties -- runtime: a topic is named to its Topic object,
          which takes publishes; no object's invoke answers one */
       topicNamespace.get(topicNamespace.idFromName(topic)).publish(columns),
     ),

@@ -15,6 +15,29 @@ export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "crypto" },
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "node:crypto" },
   { importNames: ["v4"], message: createIdMintMessage("v4"), name: "uuid" },
+  // `@tiptap/html` resolves its browser build in a Worker, whose `generateHTML` throws wherever `window` is absent, so
+  // A render reached from the server fails in production while a Node test, which resolves the happy-dom build, passes
+  {
+    importNames: ["generateHTML", "getHTMLFromFragment"],
+    message:
+      "Render a document to HTML with `renderToHTMLString` from `@tiptap/static-renderer/pm/html-string`, never `@tiptap/html`'s `generateHTML` or `getHTMLFromFragment`, which throw in the web Worker. See the tiptap skill.",
+    name: "@tiptap/html",
+  },
+  // `drizzle-zod` is the v1 package; the v2 relations API the repo is on ships its own schema builders, and the two
+  // Generate from different table metadata
+  {
+    message:
+      "Import `createSelectSchema` from `drizzle-orm/zod`, never the v1 `drizzle-zod` package. See the drizzle skill.",
+    name: "drizzle-zod",
+  },
+  // The repo is on the v2 relations API, which v1's `relations()` is incompatible with — a part written with it is not
+  // One `defineRelations` can compose
+  {
+    importNames: ["relations"],
+    message:
+      "Write a relations part with v2's `defineRelationsPart`, never the v1 `relations()` from `drizzle-orm`. See the drizzle skill.",
+    name: "drizzle-orm",
+  },
   {
     importNames: ["parseArgs"],
     message:

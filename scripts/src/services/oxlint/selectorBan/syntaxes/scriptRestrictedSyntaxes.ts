@@ -46,16 +46,6 @@ const CALLABLE_MEMBER_SELECTOR = `:matches(Property, PropertyDefinition, MethodD
 export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
   bans: [
     {
-      // A Durable Object is named by its namespace only inside `getObjectStub`, so every stub a Worker holds runs its
-      // RPC methods Through the object's invoke, which records the reads of each call and publishes its writes. A stub
-      // Named any other way Records nothing and publishes nothing. A topic's Topic object is the one exception, named
-      // Behind a disable by `publishTopics` and by a socket's subscriptions in UserObject, since it takes publishes and
-      // Subscriptions, not invocations
-      message:
-        "Name a Durable Object through `getObjectStub` (`@esposter/db`), so its invoke records each call's reads and publishes its writes. See openspec/changes/archive/2026-11-20-architecture-inferred-live-topics/design.md (Object invocations).",
-      selector: "MemberExpression[property.name=/^(idFromName|idFromString|newUniqueId|getByName)$/]",
-    },
-    {
       // A `catch` swallows the failure into a control-flow branch the type system cannot see, which is what
       // Neverthrow's Result exists to replace; `try`/`finally` is `withFinalizer`/`withFinalizerAsync`. There is
       // No standing exception — the repo holds none — so this rule has no disable convention to learn.
@@ -213,14 +203,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
         "MemberExpression[object.type='MetaProperty'][property.name='dev'], MemberExpression[object.object.type='MetaProperty'][object.property.name='env'][property.name=/^(DEV|MODE|PROD)$/]",
     },
     {
-      // Nuxt's build flags on `process` are the old spelling of the ones on `import.meta`, and both are read through
-      // The repository's own names: the side through `checkIsServer`, the build through the environment constants
-      message:
-        "Don't read Nuxt's flags off `process`. Use `checkIsServer()` from `@esposter/shared` for the side, and `IS_PRODUCTION`/`IS_DEVELOPMENT` from `#shared/util/environment/constants` for the build.",
-      selector:
-        "MemberExpression[object.name='process'][property.name=/^(browser|client|dev|prerender|server|static|test)$/]",
-    },
-    {
       // An export list names a binding a second time, away from its declaration, so a reader finds what a module
       // Exports in two places. A re-export carries `from` and an empty `export {}` in a `.d.ts` carries no
       // Specifier, so neither is matched — the generated barrels stay as they are
@@ -257,13 +239,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
         "MemberExpression[object.name='z'][property.name='nativeEnum'], CallExpression[callee.property.name=/^(base64|base64url|cidr|cuid|cuid2|date|datetime|duration|email|emoji|guid|ip|ipv4|ipv6|nanoid|time|ulid|url|uuid)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='string'], CallExpression[callee.property.name='int'] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='number'], CallExpression[callee.property.name=/^(passthrough|strict)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='object']",
     },
     {
-      // `z.uuid()` accepts versions 1 to 8 and the nil UUID while every id the repo holds is a v7, so a field written
-      // With it Would validate more than the data is, and nothing else would fail. The drizzle-zod mapping of an id
-      // Column is A plain string, which no selector sees, and `id-validation`'s design names it
-      message: "Validate an id with `z.uuidv7()`, never `z.uuid()`. See the zod skill.",
-      selector: "CallExpression[callee.object.name='z'][callee.property.name='uuid']",
-    },
-    {
       // `z.int().min(1)` and `z.int().positive()` parse alike, so a count could be written either way and the tree
       // Would hold two spellings of one constraint. A bound paired with a `.max()` is a range, which only `.min()` can
       // Say, so that pair is left alone — the Node reported is the `.min()` call
@@ -271,11 +246,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
         "An unpaired lower bound of zero or one is `.nonnegative()` or `.positive()` — `z.int().positive()`, never `z.int().min(1)`. Pair `.min(n)` with a `.max()` only for a real range. See the zod skill.",
       selector:
         "CallExpression[callee.property.name='min']:matches([arguments.0.value=0], [arguments.0.value=1])[callee.object.callee.object.name='z'][callee.object.callee.property.name=/^(int|number)$/]:not(MemberExpression[property.name='max'] > CallExpression.object)",
-    },
-    {
-      // `.nonempty()` parses like `.min(1)`, which every other non-empty string and array in the tree is written with
-      message: "A non-empty string or array is `.min(1)`, never `.nonempty()`. See the zod skill.",
-      selector: "CallExpression[callee.property.name='nonempty']",
     },
     {
       // Zod 3's `message` still parses under Zod 4, so a refinement written either way works and the tree would hold
@@ -301,13 +271,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "Never add `aliases` to a Pulumi resource — the logical name is the resource name, so an alias cannot spare the replacement a rename causes. See the pulumi-infra skill.",
       selector: "NewExpression > ObjectExpression.arguments:nth-child(3) > Property[key.name='aliases']",
-    },
-    {
-      // Branching on a `Result` by asking which it is leaves one arm to be forgotten and the value unwrapped by hand;
-      // `.match` takes both arms at once and hands each its own value
-      message:
-        "`.isOk()`/`.isErr()` are banned — branch with `.match(onOk, onErr)`, throw inside the err handler to rethrow, or fall back with `.unwrapOr(value)`. See the error-handling skill.",
-      selector: "CallExpression[callee.property.name=/^(isErr|isOk)$/][arguments.length=0]",
     },
     {
       // A branch is best-effort because the next run repairs it, which is exactly what makes its failure invisible:
@@ -412,14 +375,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
         "Cap a relational read with `MAX_READ_LIMIT` or `DEFAULT_PAGE_LIMIT`, never a number literal. See the drizzle skill.",
       selector:
         "CallExpression[callee.property.name=/^(findFirst|findMany)$/] > ObjectExpression.arguments > Property[key.name='limit'][value.type='Literal']",
-    },
-    {
-      // An absent value is `?:` and `.optional()`; null is a shape a boundary hands us — Drizzle's nullable column, an
-      // SDK's payload — and never one a schema this repo authors picks. A schema refining a boundary's own nullable
-      // Value disables this, naming the boundary
-      message:
-        "Model an absent value with `.optional()`, never `.nullable()` — null belongs to an external boundary. See the absent-values skill.",
-      selector: "CallExpression[callee.property.name='nullable']",
     },
     {
       // A missing key and an explicit `undefined` mean the same thing everywhere, so no schema of ours tells them

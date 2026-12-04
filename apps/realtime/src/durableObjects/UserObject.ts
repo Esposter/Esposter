@@ -404,7 +404,7 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   }
   // A topic is named to its Topic object, which takes subscriptions, not invocations, so no object's invoke answers it
   #getTopicObject(topic: Topic) {
-    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the one place a Topic object is named in
+    /* oxlint-disable-next-line no-restricted-properties -- runtime: the one place a Topic object is named in
        this object; its subscriptions are not invocations */
     return this.env.TOPIC.get(this.env.TOPIC.idFromName(topic));
   }

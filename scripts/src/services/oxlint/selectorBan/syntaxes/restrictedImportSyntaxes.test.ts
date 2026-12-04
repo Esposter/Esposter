@@ -13,18 +13,6 @@ describe("restrictedImportSyntaxes", () => {
         violations: 0,
       },
       {
-        filePath: "tiptapGenerateHtml.ts",
-        name: "tiptapGenerateHtml",
-        source: `import { generateHTML } from "@tiptap/html";\ngenerateHTML(a, b);`,
-        violations: 1,
-      },
-      {
-        filePath: "tiptapGenerateJson.ts",
-        name: "tiptapGenerateJson",
-        source: `import { generateJSON } from "@tiptap/html";\ngenerateJSON(a, b);`,
-        violations: 0,
-      },
-      {
         filePath: "zodNamedImport.ts",
         name: "zodNamedImport",
         source: `import { z, ZodError } from "zod";\nz.string();\nZodError.name;`,
@@ -52,30 +40,6 @@ describe("restrictedImportSyntaxes", () => {
         filePath: "tiptapProsemirror.ts",
         name: "tiptapProsemirror",
         source: `import { Plugin } from "@tiptap/pm/state";\nexport const a = new Plugin({});`,
-        violations: 0,
-      },
-      {
-        filePath: "drizzleZod.ts",
-        name: "drizzleZod",
-        source: `import { createSelectSchema } from "drizzle-zod";\nexport const a = createSelectSchema(b);`,
-        violations: 1,
-      },
-      {
-        filePath: "drizzleOrmZod.ts",
-        name: "drizzleOrmZod",
-        source: `import { createSelectSchema } from "drizzle-orm/zod";\nexport const a = createSelectSchema(b);`,
-        violations: 0,
-      },
-      {
-        filePath: "relationsV1.ts",
-        name: "relationsV1",
-        source: `import { relations } from "drizzle-orm";\nexport const a = relations(b, c);`,
-        violations: 1,
-      },
-      {
-        filePath: "relationsV2.ts",
-        name: "relationsV2",
-        source: `import { defineRelationsPart } from "drizzle-orm";\nexport const a = defineRelationsPart(b, c);`,
         violations: 0,
       },
       {

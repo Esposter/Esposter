@@ -8,12 +8,12 @@
 
 ## 2. Native rules
 
-- [ ] 2.1 Read the pinned oxlint's rule list against the selector entries, plant the same cases in each pair and compare. Verify: the planted cases hold "A native rule now expresses a ban" and "A native rule that disagrees with the ban". No suite is written for them: the audit is a one-time comparison whose result is the deletion itself, and the selector-ban suites already keep the entries that stay. The agreeing pairs are replaced and the rest stay with the difference recorded in the configuration reference.
+- [x] 2.1 Read the pinned oxlint's rule list against the selector entries, plant the same cases in each pair and compare. Verify: the planted cases hold "A native rule now expresses a ban" and "A native rule that disagrees with the ban". No suite is written for them: the audit is a one-time comparison whose result is the deletion itself, and the selector-ban suites already keep the entries that stay. The agreeing pairs are replaced and the rest stay with the difference recorded in the configuration reference.
 
 ## 3. Selectors
 
 - [x] 3.1 Add the subject-type check to the selector-ban suites and anchor each entry it fails. Verify: tests named after the scenarios "A selector with no subject type" and "A selector anchored on a node type", written first and seen failing, then every list suite passes.
-- [ ] 3.2 Read the timings table and fix the rules with the most calls, by the cost page's cheap text gate and name-before-scope rules. Verify: the calls column falls or the alternating A/B time wins on one machine, for each change kept.
+- [x] 3.2 Read the timings table and fix the rules with the most calls, by the cost page's cheap text gate and name-before-scope rules. Verify: the calls column falls or the alternating A/B time wins on one machine, for each change kept.
 
 ## 4. Plugins
 

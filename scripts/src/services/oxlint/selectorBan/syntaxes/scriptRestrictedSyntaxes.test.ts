@@ -11,18 +11,6 @@ describe("scriptRestrictedSyntaxes", () => {
       // An optional ref of anything but a string omits its initial value on purpose
       { filePath: "optionalRef.ts", name: "optionalRef", source: "export const a = ref<A>();", violations: 0 },
       {
-        filePath: "processClient.ts",
-        name: "processClient",
-        source: "export const a = process.client;",
-        violations: 1,
-      },
-      {
-        filePath: "processEnvironment.ts",
-        name: "processEnvironment",
-        source: "export const a = process.env.A;",
-        violations: 0,
-      },
-      {
         filePath: "undefinedRef.ts",
         name: "undefinedRef",
         source: "export const a = ref<A | undefined>(undefined);",
@@ -136,12 +124,6 @@ describe("scriptRestrictedSyntaxes", () => {
         source: "export const a = z.string().min(1);",
         violations: 0,
       },
-      {
-        filePath: "nonemptyString.ts",
-        name: "nonemptyString",
-        source: "export const a = z.string().nonempty();",
-        violations: 1,
-      },
       // The validator names are ordinary methods anywhere a Zod chain does not lead to them
       { filePath: "otherDate.ts", name: "otherDate", source: "export const a = b.date();", violations: 0 },
       {
@@ -205,8 +187,6 @@ describe("scriptRestrictedSyntaxes", () => {
         source: "export const a = new B({ aliases: [] });",
         violations: 0,
       },
-      { filePath: "isOk.ts", name: "isOk", source: "export const a = b.isOk();", violations: 1 },
-      { filePath: "isErrInTest.test.ts", name: "isErrInTest", source: "a.isErr();", violations: 1 },
       { filePath: "resultMatch.ts", name: "resultMatch", source: "export const a = b.match(c, d);", violations: 0 },
       {
         filePath: "swallowingMatch.ts",
@@ -545,26 +525,6 @@ describe("scriptRestrictedSyntaxes", () => {
         filePath: "convertedDuration.ts",
         name: "convertedDuration",
         source: `export const a = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");`,
-        violations: 0,
-      },
-      // A Durable Object is named through getObjectStub, whether its id is made from a name or its name is given
-      // Directly
-      {
-        filePath: "durableObjectIdFromName.ts",
-        name: "durableObjectIdFromName",
-        source: `export const a = (b: DurableObjectNamespace) => b.get(b.idFromName("a"));`,
-        violations: 1,
-      },
-      {
-        filePath: "durableObjectGetByName.ts",
-        name: "durableObjectGetByName",
-        source: `export const a = (b: DurableObjectNamespace) => b.getByName("a");`,
-        violations: 1,
-      },
-      {
-        filePath: "durableObjectGet.ts",
-        name: "durableObjectGet",
-        source: `export const a = (b: DurableObjectNamespace, id: DurableObjectId) => b.get(id);`,
         violations: 0,
       },
       { filePath: "typeAlias.ts", name: "typeAlias", source: "export type A = B;", violations: 1 },
