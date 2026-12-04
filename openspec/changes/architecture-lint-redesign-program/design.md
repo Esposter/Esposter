@@ -64,7 +64,7 @@ The census comes first because every later part reads its output: which clusters
 - [Census](../architecture-lint-redesign-census/design.md)
 - [Rule fixes](../architecture-lint-redesign-rule-fixes/design.md)
 - [Loop dependency](../archive/2026-12-05-architecture-lint-redesign-loop-dependency/design.md)
-- [Configuration trim](../architecture-lint-redesign-config-trim/design.md)
+- [Configuration trim](../archive/2026-12-05-architecture-lint-redesign-config-trim/design.md)
 - [Directive policy](../archive/2026-12-01-architecture-lint-redesign-directive-policy/design.md)
 
 ## Key files
@@ -84,3 +84,4 @@ The census comes first because every later part reads its output: which clusters
 
 - The census output is working evidence for the parts, so each part records its verdict as a decision in its own design, in magnitudes, and the figures themselves stay out of every page.
 - A part archived before the next starts leaves the lint no worse than it found it, so the program can stop between parts without a half-state.
+- **Open: the type-assertion override contradicts the program's settled decision.** `oxlint.config.ts` turns `typescript/no-unsafe-type-assertion` off for `**/test/**/*.ts` and `packages/db-mock/src/**/*.ts`, added in 6de1e1b57a. The decision above keeps that rule on, because switching it off lets casts go unexplained. Either the rule is restored for those globs and their casts carry reasons, or the program decision is amended with the reason the test doubles and the mock package cannot be reasoned. This is the owner's call and is not decided here. Until it is, the override stays as it is.

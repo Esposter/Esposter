@@ -82,16 +82,16 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     // The upstream names, which the type-alias ban would rename
     { files: ["apps/web/app/types/desmos.d.ts"], rules: { "selector-ban/no-restricted-syntax": "off" } },
     // The one definition each wrapper protects: `getResult` and `getResultAsync` wrap every other Result.
-    // The object stub names every object, and the build mode is read once for every other file to import.
+    // The build mode is read once for every other file to import.
     {
       files: [
         "packages/shared/src/services/error/getResult.ts",
         "packages/shared/src/services/error/getResultAsync.ts",
-        "packages/db/src/services/realtime/getObjectStub.ts",
         "apps/web/shared/util/environment/constants.ts",
       ],
       rules: { "selector-ban/no-restricted-syntax": "off" },
     },
+    // The object stub names every object, so its scope lifts the Durable Object name bans
     {
       files: ["packages/db/src/services/realtime/getObjectStub.ts"],
       rules: { "no-restricted-properties": ["error", ...OBJECT_STUB_RESTRICTED_PROPERTIES] },

@@ -71,6 +71,12 @@ The type-aware rules read the `.ts` files of the program and never a component's
 
 **A type-aware rule the backend lacks is `"off"` until the backend ships it.** Categories are on wholesale, so an oxlint release can enable a type-aware rule `tsrs-lint` does not implement, and the backend then fails the whole type-aware pass on "unknown rule" rather than skipping that rule. The rule is set `"off"` with the upstream request as its `@TODO`, and it is turned on again once the backend ships it. Rejected: holding oxlint at the release before, which freezes every other rule with it.
 
+**The configuration states only what departs from the default.** A rule the enabled categories switch on takes no `"error"` entry, and an `"off"` entry stays only when a planted violation shows the rule would fire, so no entry is dead and none restates a category. Each `"off"` that keeps a firing rule quiet names the twin that reports the same site. Rejected: listing every rule so the file reads as the whole policy, which buries the decisions among the defaults. The method is the `oxlint` skill's `references/lint-configuration.md`.
+
+**Every selector names its subject's node type.** A selector runs once per node of its subject's type, so an untyped subject runs on every node of every file its list covers; `checkIsSelectorTyped.test.ts` holds every list to a typed subject. Rejected: a lint rule over the lists' source, which would parse each selector a second time.
+
+**Each local plugin passes the plugin gates by the names it reads.** None carries a list of the repository's own names, and none reports a finding another rule reports; where one stands in for a stock rule, the stock rule is off. The verdict per plugin is the `oxlint` skill's `references/custom-js-plugins.md`.
+
 **An unused disable directive fails the lint.** `reportUnusedDisableDirectives` is `"error"` in `oxlint.config.ts`, so a directive a change leaves with nothing to suppress is reported where it sits, and `lint:fix` deletes it. Rejected: the hunt by hand, which let stale directives collect between runs; and the CLI flag, which would add a switch to every lint script.
 
 **`typescript/no-unsafe-enum-assignment` is off.** The repository declares no `enum`, since `erasableSyntaxOnly` refuses one, so the rule asks the checker for types it cannot report on, and it was the costliest rule of the type-aware pass.

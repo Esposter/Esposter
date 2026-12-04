@@ -30,6 +30,28 @@ The gates, in the order the tree asks them:
 
 A plugin that passes every gate is still re-read against them when its scope is next touched: an exemption added to make a new site pass is the roster gate failing after the fact, and the answer is the same as it would have been on day one.
 
+## Each plugin against the gates
+
+Every local plugin passes the roster gate on the names it reads. The list column says which of the three permitted lists each plugin's names come from, so a new exemption that fits none of them is a roster arriving. Where a plugin rule stands in for a stock rule, the stock rule is `"off"` in `oxlint.config.ts` and no two rules report one finding: `sorting` replaces `sort-keys` and `sort-imports`, `annotations` replaces `typescript/no-inferrable-types`, `post-message` replaces `unicorn/require-post-message-target-origin`, and `sequential-loops` replaces `no-await-in-loop`.
+
+| Plugin                                                            | The names it reads                                                                                                                           |
+| :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `annotations`                                                     | the compiler's: the initializers `isolatedDeclarations` cannot type alone                                                                    |
+| `comments`                                                        | the convention's own: the four directive kinds and the formatter's print width                                                               |
+| `error-alert`                                                     | the mechanism's sites: `createErrorAlert.ts` and `errorLink.ts`, off by override                                                             |
+| `error-handling`                                                  | the mechanism's own primitives (`withFinalizer`, `withFinalizerAsync`) and the release words the libraries use (`close`, `end`, `terminate`) |
+| `immutability`, `literal-union`, `pass-through-helper`, `sorting` | none: each reads the shape alone                                                                                                             |
+| `naming`                                                          | the convention's function prefixes, and `SITE_NAME`'s one definition site                                                                    |
+| `pinia`, `pinia-store`, `setup-scope`, `template-ref`             | the libraries': Pinia's, Vue's and Nuxt's own API names                                                                                      |
+| `post-message`                                                    | the DOM's window receivers                                                                                                                   |
+| `props-interface`                                                 | the construct's domain, `**/*.vue`                                                                                                           |
+| `routing`                                                         | `RoutePath`'s values, read off it rather than listed                                                                                         |
+| `selector-ban`                                                    | none of its own: each list under `selectorBan/syntaxes/` is configuration with its own scope                                                 |
+| `sequential-loops`                                                | the sequential-loops page's shapes                                                                                                           |
+| `testing`, `test-values`                                          | Vitest's suite callees and the language's clocks and `Temporal` types                                                                        |
+| `trpc-procedure`                                                  | the convention's query verbs and the language's prototype keys                                                                               |
+| `value-set-map`                                                   | TypeScript's own utility types                                                                                                               |
+
 ## A third-party plugin loads only without ESLint's runtime
 
 Pinia's rules run in the local `pinia` plugin (`scripts/src/oxlint/pinia.ts`), not a package: `eslint-plugin-pinia` imports `@typescript-eslint/utils`, which requires `eslint` at load. A third-party plugin is listed in `oxlint/jsPlugins.ts` by package name, as a root `devDependency`, only when its rules read a script's syntax and it loads without ESLint's runtime. Its rules are named `<meta.name>/<rule>` like ours, and each is enabled in `oxlint.config.ts` with its severity, since no preset supplies them. A rule that listens on a template's nodes has no oxlint form, because oxlint hands a plugin no template: it belongs to vize's template pass (`vite/vueOptions.ts`). A rule over a non-JS language such as JSON is a workspace test instead (`references/json-linting.md`).

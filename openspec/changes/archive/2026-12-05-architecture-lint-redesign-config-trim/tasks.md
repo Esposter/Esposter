@@ -17,5 +17,5 @@
 
 ## 4. Plugins
 
-- [ ] 4.1 Re-read each local plugin against the plugin gates, retire any that fails the roster gate to a review rule and merge any pair covering one convention. Verify: the audit holds "A plugin whose exceptions are a list" and "Two plugin rules enforcing one convention". No suite is written for them: a retirement or a merge is a deletion, so each retired or merged plugin's suite and directives are gone, the loader's plugin list is shorter by the same, and the root lint passes.
-- [ ] 4.2 Record each verdict in the configuration reference and the plugin page. Verify: the citation tests pass and `pnpm ai:sweep:directives` lists no directive for a retired rule.
+- [x] 4.1 Re-read each local plugin against the plugin gates, retire any that fails the roster gate to a review rule and merge any pair covering one convention. Verify: the audit holds "A plugin whose exceptions are a list" and "Two plugin rules enforcing one convention". No suite is written for them: a retirement or a merge is a deletion, so each retired or merged plugin's suite and directives are gone, the loader's plugin list is shorter by the same, and the root lint passes.
+- [x] 4.2 Record each verdict in the configuration reference and the plugin page. Verify: the citation tests pass and `pnpm ai:sweep:directives` lists no directive for a retired rule.
