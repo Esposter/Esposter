@@ -2,7 +2,7 @@
 
 ## Why
 
-The loop rule is the single largest source of directives. It reports every await inside a loop, and a loop is allowed to await in sequence only when the next iteration depends on the last. The [sequential-loops page](../../../.agents/skills/runtime-efficiency/references/sequential-loops.md) names the shapes that qualify, and several are dependencies the code itself shows: a cursor read from the previous page, a retry that runs again only when the last attempt threw, a probe loop that stops at the first answer. For those the directive repeats what the loop's own text already proves, and the reason is written once per site.
+The loop rule is the single largest source of directives. It reports every await inside a loop, and a loop is allowed to await in sequence only when the next iteration depends on the last. The [sequential-loops page](../../../../.agents/skills/runtime-efficiency/references/sequential-loops.md) names the shapes that qualify, and several are dependencies the code itself shows: a cursor read from the previous page, a retry that runs again only when the last attempt threw, a probe loop that stops at the first answer. For those the directive repeats what the loop's own text already proves, and the reason is written once per site.
 
 ## What Changes
 
