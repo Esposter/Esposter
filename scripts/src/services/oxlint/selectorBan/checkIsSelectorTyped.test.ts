@@ -2,24 +2,24 @@ import { checkIsSelectorTyped } from "#src/services/oxlint/selectorBan/checkIsSe
 import { SELECTOR_BAN_LISTS } from "#src/services/oxlint/selectorBan/selectorBanLists";
 import { describe, expect, test } from "vitest";
 
-const UNTYPED_SELECTORS = [
-  "[callee.name='ref']",
-  "*",
-  ":not(Program)",
-  "CallExpression > Identifier, ExpressionStatement > [name='a']",
-  ":matches(CallExpression, [type='Literal'])",
-  "[name='a'][type='Identifier']",
-];
-const TYPED_SELECTORS = [
-  "CallExpression[callee.name='ref']",
-  "Program > VariableDeclaration > CallExpression",
-  ":matches(CallExpression, NewExpression)[callee.name='Foo']",
-  ":function:matches([params.0.name='a'], [params.1.name='a'])",
-  "[type='Program'] CallExpression",
-  "CallExpression, NewExpression",
-];
-
 describe(checkIsSelectorTyped, () => {
+  const UNTYPED_SELECTORS = [
+    "[callee.name='ref']",
+    "*",
+    ":not(Program)",
+    "CallExpression > Identifier, ExpressionStatement > [name='a']",
+    ":matches(CallExpression, [type='Literal'])",
+    "[name='a'][type='Identifier']",
+  ];
+  const TYPED_SELECTORS = [
+    "CallExpression[callee.name='ref']",
+    "Program > VariableDeclaration > CallExpression",
+    ":matches(CallExpression, NewExpression)[callee.name='Foo']",
+    ":function:matches([params.0.name='a'], [params.1.name='a'])",
+    "[type='Program'] CallExpression",
+    "CallExpression, NewExpression",
+  ];
+
   test("a selector with no subject type", () => {
     expect.hasAssertions();
 
