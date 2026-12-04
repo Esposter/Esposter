@@ -94,7 +94,7 @@ catalog:
   "@types/web-push": ^3.6.4
   "@typesafe-ai/sdk": ^0.7.0
   "@unocss/nuxt": ^66.13.0
-  "@unplugin-pwa/core": ^0.0.12
+  "@unplugin-pwa/core": ^0.0.13
   "@unplugin-pwa/vite": ^0.0.12
   "@vite-pwa/workbox-build": ^8.0.15
   "@vite-pwa/workbox-swkit": ^8.0.15
