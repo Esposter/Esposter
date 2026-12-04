@@ -364,6 +364,9 @@ catalogs:
     '@tsdown/css':
       specifier: ^0.23.8
       version: 0.23.8
+    '@types/esquery':
+      specifier: ^1.5.4
+      version: 1.5.4
     '@types/mjml':
       specifier: ^5.4.2
       version: 5.4.2
@@ -460,6 +463,9 @@ catalogs:
     emojilib:
       specifier: ^4.0.3
       version: 4.0.3
+    esquery:
+      specifier: ^1.7.0
+      version: 1.7.0
     fake-indexeddb:
       specifier: ^6.2.9
       version: 6.2.9
@@ -2307,6 +2313,9 @@ importers:
       '@oxlint/plugins':
         specifier: 'catalog:'
         version: 1.96.0
+      '@types/esquery':
+        specifier: 'catalog:'
+        version: 1.5.4
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2319,6 +2328,9 @@ importers:
       '@vizejs/native':
         specifier: 'catalog:'
         version: 0.840.0
+      esquery:
+        specifier: 'catalog:'
+        version: 1.7.0
       genshin-engine:
         specifier: workspace:*
         version: link:../packages/genshin-engine
@@ -5730,6 +5742,9 @@ packages:
   '@types/draco3d@1.4.10':
     resolution: {integrity: sha512-AX22jp8Y7wwaBgAixaSvkoG4M/+PlAcm3Qs4OW8yT9DM4xUpWKeFhLueTAyZF39pviAdcDdeJoACapiAceqNcw==}
 
+  '@types/esquery@1.5.4':
+    resolution: {integrity: sha512-yYO4Q8H+KJHKW1rEeSzHxcZi90durqYgWVfnh5K6ZADVBjBv2e1NEveYX5yT2bffgN7RqzH3k9930m+i2yBoMA==}
+
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
@@ -7569,6 +7584,14 @@ packages:
   escape-string-regexp@5.0.0:
     resolution: {integrity: sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==}
     engines: {node: '>=12'}
+
+  esquery@1.7.0:
+    resolution: {integrity: sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==}
+    engines: {node: '>=0.10'}
+
+  estraverse@5.3.0:
+    resolution: {integrity: sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==}
+    engines: {node: '>=4.0'}
 
   estree-walker@2.0.2:
     resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
@@ -15074,6 +15097,10 @@ snapshots:
 
   '@types/draco3d@1.4.10': {}
 
+  '@types/esquery@1.5.4':
+    dependencies:
+      '@types/estree': 1.0.11
+
   '@types/estree@1.0.11': {}
 
   '@types/google-protobuf@3.15.12': {}
@@ -17050,6 +17077,12 @@ snapshots:
   escape-string-regexp@4.0.0: {}
 
   escape-string-regexp@5.0.0: {}
+
+  esquery@1.7.0:
+    dependencies:
+      estraverse: 5.3.0
+
+  estraverse@5.3.0: {}
 
   estree-walker@2.0.2: {}
 

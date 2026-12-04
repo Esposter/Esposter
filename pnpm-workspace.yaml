@@ -88,6 +88,7 @@ catalog:
   "@trpc/client": ^11.36.3
   "@trpc/server": ^11.36.3
   "@tsdown/css": ^0.23.8
+  "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.11
   "@types/three": ^0.187.0
@@ -127,6 +128,7 @@ catalog:
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
   emojilib: ^4.0.3
+  esquery: ^1.7.0
   fake-indexeddb: ^6.2.9
   fflate: ^0.8.3
   h3: ^2.0.8

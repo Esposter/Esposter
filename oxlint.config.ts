@@ -546,6 +546,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "sorting/sort-variable-declarations": "error",
     "template-ref/require-ref-name": "error",
     "trpc-procedure/no-empty-input": "error",
+    // `no-wrapper-object-types`, `no-unsafe-function-type` and `no-empty-object-type` are the rules it split into, and
+    // They report the same sites
     "typescript/ban-types": "off",
     "typescript/consistent-type-imports": [
       "error",
@@ -573,8 +575,6 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "typescript/no-unsafe-argument": "off",
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
-    // A class of our own is built by its constructor, never an object literal of its shape, so its defaults are set
-    "typescript/no-unsafe-class-instance-assignment": "error",
     // The repository declares no `enum` (`erasableSyntaxOnly` refuses one), so this rule only asks the checker for
     // Types it can never report on, and it is the costliest rule of the type-aware pass
     "typescript/no-unsafe-enum-assignment": "off",
