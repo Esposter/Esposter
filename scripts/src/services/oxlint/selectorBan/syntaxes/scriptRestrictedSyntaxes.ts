@@ -61,7 +61,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       // Is its meaning, the date format tokens, and a mirror of a library's own keys, each behind a disable. A lone
       // Capital is PascalCase; two or more with nothing lowercase is SCREAMING_CASE
       message: 'A value set\'s key is PascalCase; its value keeps the outside spelling (`Dark: "dark"`).',
-      selector: ["", " > TSSatisfiesExpression"]
+      selector: ["", " > TSSatisfiesExpression[typeAnnotation.typeName.name='OrderedValueSet']"]
         .map(
           (satisfies) =>
             `ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[id.name=/^[A-Z][a-z]/]${satisfies} > TSAsExpression > ObjectExpression > Property[key.type='Identifier'][key.name=/^[a-z]|_|^[A-Z][A-Z0-9]+$/][value.type='Literal'][value.raw=/^["'.0-9]/]`,

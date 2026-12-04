@@ -18,6 +18,13 @@ describe("scriptRestrictedSyntaxes", () => {
         source: `export const Theme = { dark: "dark" } as const satisfies OrderedValueSet;`,
         violations: 1,
       },
+      // A `satisfies` naming another type marks a typed configuration object, which is no value set
+      {
+        filePath: "satisfiedConfiguration.ts",
+        name: "satisfiedConfiguration",
+        source: `export const DialogStyle = { fontFamily: "Arial" } as const satisfies TextStyle;`,
+        violations: 0,
+      },
       // A relational read's `with` is keyed by relation names and holds booleans, so it is no value set
       {
         filePath: "relationsWith.ts",

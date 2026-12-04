@@ -86,9 +86,9 @@ describe("sortObjects", () => {
         violations: 1,
       },
       {
-        name: "numericSetThroughSatisfies",
-        source: `export const Bits = { A: 2, B: 1 } as const satisfies Bar;`,
-        violations: 1,
+        name: "orderedNumericSetKeepsOrder",
+        source: `export const Bits = { B: 2, A: 1, C: 3 } as const satisfies OrderedValueSet;`,
+        violations: 0,
       },
       {
         fixed: `export const { a, b } = source;`,
