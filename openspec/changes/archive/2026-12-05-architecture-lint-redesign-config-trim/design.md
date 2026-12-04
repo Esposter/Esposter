@@ -1,6 +1,6 @@
 # Configuration trim
 
-This part of the [lint redesign](../architecture-lint-redesign-program/design.md) removes what the lint configuration carries without needing it, and makes the costliest rules cheaper. It changes no behaviour a contributor sees except lint getting faster.
+This part of the [lint redesign](../2026-12-05-architecture-lint-redesign-program/design.md) removes what the lint configuration carries without needing it, and makes the costliest rules cheaper. It changes no behaviour a contributor sees except lint getting faster.
 
 ## How it works
 
@@ -68,4 +68,4 @@ Each local plugin is re-read against the plugin gates: has a review or sweep wri
 
 - Zero hits under the probe also describes a rule the backend has not shipped. That is the `off` the configuration keeps on purpose with an `@TODO`, so the part leaves every entry carrying one.
 - A template rule in vize is out of this pass. Its entries are in the vize options, not the oxlint configuration.
-- **Open: the type-assertion override contradicts the program's settled decision.** `oxlint.config.ts` turns `typescript/no-unsafe-type-assertion` off for `**/test/**/*.ts` and `packages/db-mock/src/**/*.ts`, added in 6de1e1b57a. The [program design](../architecture-lint-redesign-program/design.md) keeps that rule on, because switching it off lets casts go unexplained. Either the rule is restored for those globs and their casts carry reasons, or the program decision is amended with the reason the test doubles and the mock package cannot be reasoned. This is the owner's call and is not decided here. Until it is, the override stays as it is.
+- **Open: the type-assertion override contradicts the program's settled decision.** `oxlint.config.ts` turns `typescript/no-unsafe-type-assertion` off for `**/test/**/*.ts` and `packages/db-mock/src/**/*.ts`, added in 6de1e1b57a. The [program design](../2026-12-05-architecture-lint-redesign-program/design.md) keeps that rule on, because switching it off lets casts go unexplained. Either the rule is restored for those globs and their casts carry reasons, or the program decision is amended with the reason the test doubles and the mock package cannot be reasoned. This is the owner's call and is not decided here. Until it is, the override stays as it is.

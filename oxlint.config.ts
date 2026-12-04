@@ -150,8 +150,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "unicorn/no-hex-escape": "off",
       },
     },
-    // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion.
-    // The fixtures, the `test/` folders' setup and the mock package that stands in for the platform are shaped alike
+    // A test double is a cast by construction, a fake shaped for the one consumer it stands in for, so the
+    // Type-assertion rule stays on wherever code ships and is off here: tests, benches, fixtures, the `test/` setup
+    // Folders and the mock package standing in for the platform (the lint-toolchain design)
     {
       files: [
         "**/*.test.ts",

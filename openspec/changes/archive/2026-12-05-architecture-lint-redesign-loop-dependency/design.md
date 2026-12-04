@@ -1,6 +1,6 @@
 # Loop dependency rule
 
-This part of the [lint redesign](../../architecture-lint-redesign-program/design.md) gives the loop rule the understanding the shape page already has. A loop may await in sequence when its next iteration depends on the last one. The rule today cannot see that, so every such loop carries a directive saying so.
+This part of the [lint redesign](../2026-12-05-architecture-lint-redesign-program/design.md) gives the loop rule the understanding the shape page already has. A loop may await in sequence when its next iteration depends on the last one. The rule today cannot see that, so every such loop carries a directive saying so.
 
 ## How it works
 

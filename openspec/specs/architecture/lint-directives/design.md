@@ -59,7 +59,9 @@ A shape is an override, not a directive, and a file that needs a single line exc
 
 **The check holds the whole tree.** A rollout stage nobody widens is a stage that never ends, so the check covers every script and template at once, and every existing reason was rewritten in the change that turned it on.
 
-**No count is checked.** A ceiling per kind or per rule would be a committed number the program rejects. The census reports the figures on demand.
+**No count is checked.** A ceiling per kind or per rule would be a committed number that goes stale on the first deleted directive and fails a change for improving things, so the census reports the figures on demand and they stay in the session that ran it. Rejected: a committed ceiling that only ratchets down, and a CI gate on the total.
+
+**The census lints a disposable copy.** Oxlint has no flag that ignores inline directives, so the census copies the committed tree with its directive keywords neutralised, and every suppressed finding surfaces with its rule and message, attributed to the selector entry it hit. Rejected: editing the working tree and restoring it, which collides with the other sessions committing in the same checkout. When oxlint ships such a flag, the copy goes and the flag is the census.
 
 **Order is data, not a directive.** A declaration whose order a consumer depends on keeps that order in an explicit ordered list, and its object keys are alphabetised so the sorting rule applies to them. A directive is not the way to keep a declared order.
 

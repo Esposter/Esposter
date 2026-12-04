@@ -1,6 +1,6 @@
 # Lint redesign
 
-The [lint toolchain](../../specs/architecture/lint-toolchain/design.md) says which pass runs which rule and where a ban is written. It says nothing about what a disable directive is for, so directives accumulated without a test of whether the rule or the code was at fault. This program decides what a directive may be, then makes the rule set match.
+The [lint toolchain](../../../specs/architecture/lint-toolchain/design.md) says which pass runs which rule and where a ban is written. It says nothing about what a disable directive is for, so directives accumulated without a test of whether the rule or the code was at fault. This program decides what a directive may be, then makes the rule set match.
 
 ## What works today and what changes
 
@@ -43,7 +43,7 @@ A site that fails the first question never gets a directive: the second site of 
 
 **The categories stay wholesale.** An oxlint bump that enables a rule is read as an improvement and adopted, as the lint-toolchain design and the configuration reference already decide. Rejected: an explicit rule allowlist, which would stop new rules arriving and trade the bump surprise for a rule set that quietly ages.
 
-**The settled lint decisions stand.** No type-aware rule of our own, no roster in a rule, `oxc/no-map-spread` off and `typescript/no-unsafe-type-assertion` kept. That last rule is the one that makes an irreducible cast visible and reasoned; switching it off would let casts go unexplained, which is the cost it exists to prevent.
+**The settled lint decisions stand.** No type-aware rule of our own, no roster in a rule, `oxc/no-map-spread` off and `typescript/no-unsafe-type-assertion` kept wherever code ships. That rule makes an irreducible cast visible and reasoned; switching it off in shipped code would let casts go unexplained. A test double is a cast by construction, so the rule is off for the test-double trees, the scope the repair ladder gives a construct every site of which would give the same reason.
 
 **Each part lands whole and no part adds a noticeable share to the lint.** A rule lands on the whole tree with every site it reports fixed in the same change, as the plugin page requires, and a part that touches a rule's cost reads the `Calls` column of the timings table and the rule's milliseconds against the whole pass, since a rule is judged by what it adds in absolute time and not by its ratio to a native rule it replaces.
 
@@ -61,11 +61,11 @@ flowchart LR
 
 The census comes first because every later part reads its output: which clusters are rule bugs, what share of the loop directives are dependency shapes, which `off` entries are dead. The three middle parts touch different rules and can land in any order. The policy comes last because its check can only land on a tree whose rule bugs are already fixed, so the kinds it enforces describe what remains.
 
-- [Census](../archive/2026-12-05-architecture-lint-redesign-census/design.md)
-- [Rule fixes](../archive/2026-12-05-architecture-lint-redesign-rule-fixes/design.md)
-- [Loop dependency](../archive/2026-12-05-architecture-lint-redesign-loop-dependency/design.md)
-- [Configuration trim](../archive/2026-12-05-architecture-lint-redesign-config-trim/design.md)
-- [Directive policy](../archive/2026-12-01-architecture-lint-redesign-directive-policy/design.md)
+- [Census](../2026-12-05-architecture-lint-redesign-census/design.md)
+- [Rule fixes](../2026-12-05-architecture-lint-redesign-rule-fixes/design.md)
+- [Loop dependency](../2026-12-05-architecture-lint-redesign-loop-dependency/design.md)
+- [Configuration trim](../2026-12-05-architecture-lint-redesign-config-trim/design.md)
+- [Directive policy](../2026-12-01-architecture-lint-redesign-directive-policy/design.md)
 
 ## Key files
 
@@ -84,4 +84,3 @@ The census comes first because every later part reads its output: which clusters
 
 - The census output is working evidence for the parts, so each part records its verdict as a decision in its own design, in magnitudes, and the figures themselves stay out of every page.
 - A part archived before the next starts leaves the lint no worse than it found it, so the program can stop between parts without a half-state.
-- **Open: the type-assertion override contradicts the program's settled decision.** `oxlint.config.ts` turns `typescript/no-unsafe-type-assertion` off for `**/test/**/*.ts` and `packages/db-mock/src/**/*.ts`, added in 6de1e1b57a. The decision above keeps that rule on, because switching it off lets casts go unexplained. Either the rule is restored for those globs and their casts carry reasons, or the program decision is amended with the reason the test doubles and the mock package cannot be reasoned. This is the owner's call and is not decided here. Until it is, the override stays as it is. The same paragraph also sits in the archived config-trim design's Notes; the archive is not rewritten, so this copy is the living one, and the amendment is made here.
