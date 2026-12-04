@@ -18,6 +18,7 @@ The root `lint` task depends on the four checks above. `lint:fix` runs the two t
 
 - **Oxlint** runs once over the repository from `oxlint.config.ts`. Every category is listed explicitly at `error`, and `typeAware` runs the type-aware rules natively (see [The type-aware pass](#the-type-aware-pass)). Its rules are the native ones, the `selector-ban/no-restricted-syntax` lists, the local JS plugins, the Pinia rules among them in the `pinia` plugin. The local plugins are one entrypoint each under `scripts/src/oxlint/` (`selector-ban`, `sorting`, `props-interface`, `pinia` and the rest), and `oxlint/jsPlugins.ts` loads them by file, so a new one needs no entry.
 - **Vize** runs each component's whole template from `vite/vueOptions.ts`. Its `incremental` preset runs only the rules that file names. Entries scope a rule set by path: the packages styled by scoped CSS alone take the template bans and the scoped-style bans, and the app takes its UnoCSS blocklist. The template ban lists are in `vite/services/`.
+- **The loop rules** are one local plugin, `sequential-loops`, that replaces the stock `no-await-in-loop`. Its `no-await-in-loop` reports an await in a loop body unless the loop's own text shows the next iteration reading what the await produced or being decided by it: a carried binding the loop's test or an awaited call reads, a guarded exit that leaves the loop on the awaited result, or a retry `try` that leaves it on success. An accumulator is not a dependency, so a loop that only collects results is still reported. A sequence the text cannot show, such as a one-device queue or a lock order, keeps a directive whose reason opens with a shape the [sequential loops](../../../../.agents/skills/runtime-efficiency/references/sequential-loops.md) page names, which `require-loop-shape` checks. `no-async-self-call` reports the same loop written as a function calling itself.
 - **Knip** reads `knip.config.ts`. Its entries include the oxlint plugins, since oxlint loads them by path, and the sorting plugin's rules, which it imports from their folder at load.
 - **Actionlint** checks the workflows, with its shellcheck and pyflakes passes off.
 - **Workspace tests** are Vitest suites under `scripts/src/workspace/`, for what no linter reads: JSON and JSONC files (`jsonFiles.test.ts`), banned dependencies (`bannedDependencies.test.ts`) and the reasons on template directives (`templateDirectiveReasons.test.ts`).
@@ -97,20 +98,21 @@ Each names the root `vite.config.ts` as its configuration. Otherwise `format()` 
 
 ## Key files
 
-| File                                                | Role                                                                                  |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `oxlint.config.ts`                                  | Categories, rules, `overrides`, `ignorePatterns` and the type-aware switches          |
-| `oxlint/`                                           | The lists `oxlint.config.ts` reads, and `jsPlugins.ts`, which loads the local plugins |
-| `scripts/src/oxlint/`                               | The local JS plugins, one entrypoint each                                             |
-| `scripts/src/oxlint/pinia.ts`                       | The Pinia rules enabled under `pinia/<rule>`                                          |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/` | The selector-ban lists behind `selector-ban/no-restricted-syntax`                     |
-| `vite/vueOptions.ts`                                | Vize's rules, its per-path entries and its formatter options                          |
-| `vite/services/`                                    | Vize's template ban lists, and the HTML data behind the scoped-styles ban             |
-| `vite/checkTasks.ts`                                | The `lint`, `lint:fix` and per-pass tasks                                             |
-| `knip.config.ts`                                    | Knip's entries, which include the oxlint plugins                                      |
-| `scripts/src/workspace/`                            | The tests for what no linter reads                                                    |
-| `oxfmt.config.ts`, `packages/configuration/oxfmt/`  | The formatters' shared settings, import order and ignore list                         |
-| `.githooks/formatComponent.ts`                      | A partly staged component's staged copy through vize's `format()`                     |
+| File                                                | Role                                                                                   |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `oxlint.config.ts`                                  | Categories, rules, `overrides`, `ignorePatterns` and the type-aware switches           |
+| `oxlint/`                                           | The lists `oxlint.config.ts` reads, and `jsPlugins.ts`, which loads the local plugins  |
+| `scripts/src/oxlint/`                               | The local JS plugins, one entrypoint each                                              |
+| `scripts/src/oxlint/sequentialLoops.ts`             | The loop rules, with their checks under `scripts/src/services/oxlint/sequentialLoops/` |
+| `scripts/src/oxlint/pinia.ts`                       | The Pinia rules enabled under `pinia/<rule>`                                           |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/` | The selector-ban lists behind `selector-ban/no-restricted-syntax`                      |
+| `vite/vueOptions.ts`                                | Vize's rules, its per-path entries and its formatter options                           |
+| `vite/services/`                                    | Vize's template ban lists, and the HTML data behind the scoped-styles ban              |
+| `vite/checkTasks.ts`                                | The `lint`, `lint:fix` and per-pass tasks                                              |
+| `knip.config.ts`                                    | Knip's entries, which include the oxlint plugins                                       |
+| `scripts/src/workspace/`                            | The tests for what no linter reads                                                     |
+| `oxfmt.config.ts`, `packages/configuration/oxfmt/`  | The formatters' shared settings, import order and ignore list                          |
+| `.githooks/formatComponent.ts`                      | A partly staged component's staged copy through vize's `format()`                      |
 
 ## The HTML data behind the scoped-styles ban
 

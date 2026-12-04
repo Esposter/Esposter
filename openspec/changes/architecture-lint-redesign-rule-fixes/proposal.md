@@ -14,5 +14,5 @@ Each cluster takes the cheapest of an option, a scope for the construct, or a ru
 
 ## Out of scope
 
-- The loop rule and the selector bans, which the [loop dependency](../architecture-lint-redesign-loop-dependency/design.md) and [configuration trim](../architecture-lint-redesign-config-trim/design.md) parts own.
+- The loop rule and the selector bans, which the [loop dependency](../archive/2026-12-05-architecture-lint-redesign-loop-dependency/design.md) and [configuration trim](../architecture-lint-redesign-config-trim/design.md) parts own.
 - Any rule that needs types to be right. A cluster only a type-aware plugin could remove is a `limit` directive.

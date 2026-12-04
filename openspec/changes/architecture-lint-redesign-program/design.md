@@ -63,7 +63,7 @@ The census comes first because every later part reads its output: which clusters
 
 - [Census](../architecture-lint-redesign-census/design.md)
 - [Rule fixes](../architecture-lint-redesign-rule-fixes/design.md)
-- [Loop dependency](../architecture-lint-redesign-loop-dependency/design.md)
+- [Loop dependency](../archive/2026-12-05-architecture-lint-redesign-loop-dependency/design.md)
 - [Configuration trim](../architecture-lint-redesign-config-trim/design.md)
 - [Directive policy](../archive/2026-12-01-architecture-lint-redesign-directive-policy/design.md)
 
