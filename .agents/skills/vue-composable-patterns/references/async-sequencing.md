@@ -31,6 +31,8 @@ A run is ordered **per target**, so a run of one target never aborts another's. 
 
 The re-check for a write to the open resource's own state (a board's elements, a webpage's picture, a survey's file set) is `captureOpeningCheck()` from the resource store, called where the operation is issued and its check run before the write, as the sheet paste does. A delete names the resource it was issued for, since a file can outlive the resource that was open when it was uploaded (`useDeleteResourceFile(type)` takes the type, and the delete it returns takes the resource id, then the url).
 
+A value read before an `await` is not trusted after it, and the check lives in the one loop or primitive that awaits, never in each step it runs. The worked case is a game frame's input, which `useResolveInput` guards for every resolver (`openspec/specs/architecture/async-operations/design.md`).
+
 ## `useSave` options and snapshot semantics
 
 Two silent offenders the dirty check kills: a `watch` on saveable state firing when the load assigns the just-loaded value (save-on-mount), and an interval that saves every tick even when nothing changed. A load goes through `setState` so the snapshot resets rather than the state ref being assigned directly.

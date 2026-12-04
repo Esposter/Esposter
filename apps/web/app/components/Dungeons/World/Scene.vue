@@ -28,7 +28,8 @@ const create = (scene: SceneWithPlugins) => {
     @create="(scene) => create(scene)"
     @update="(scene, _time, delta) => {
       update(scene);
-      // The grid engine steps its characters with the frame's delta, once the frame's input has resolved
+      // The grid engine steps its characters with the frame's delta. Nothing awaits the input chain, so a move it asks
+      // Lands after this update and is taken by the next one
       updateGridEngine(delta);
     }"
   >

@@ -117,6 +117,16 @@ When a menu or dialog is open, input SHALL go to the topmost open layer first, a
 - **THEN** the menu's highlight moves
 - **AND** the character in the world does not move
 
+### Requirement: A screen that starts to fade takes no more input
+
+Once a screen starts to fade out, input SHALL not carry on into the screen's own movement, whatever was held when the fade began.
+
+#### Scenario: A step that starts an encounter does not carry on to the next tile
+
+- **GIVEN** the player holds a direction and walks onto grass
+- **WHEN** that step triggers a wild encounter and the world starts to fade out
+- **THEN** the character stops on the tile that triggered it
+
 ### Requirement: Menus are navigated by direction across a grid
 
 Every menu SHALL be navigated with direction input across a grid of options.

@@ -24,6 +24,20 @@ flowchart LR
 
 **Input resolvers** — scenes with layered UI (world menu vs movement vs dialog; monster party menu vs move mode) route input through ordered `AInputResolver` chains: each scene exposes `getActiveInputResolvers`, and the first resolver whose `handleInput` returns `true` consumes the input. Adding a UI layer means adding a resolver class, not another `if` ladder.
 
+**Frame order** — the scene's update event runs `useResolveInput`'s chain and then the world's engine update, and nothing awaits the chain. It reads the frame's input once, and every resolver after the first runs after an `await`, so after the engine update of the same frame. A step that commits in that update can start a fade (a wild encounter's) which pauses input, and a resolver that then acted on the input read before it would ask the move that carries the player one tile past the encounter. The chain is the one place that guards this: it ends when input paused after it was read, so no resolver checks for itself. A frame that read input already paused, such as a fade-in's, still runs the whole chain, because the world resolver ticks its NPCs on every frame.
+
+```mermaid
+sequenceDiagram
+  participant F as Frame
+  participant C as Input chain
+  participant E as Engine update
+  F->>C: read input once, offer it to the first resolver
+  C-->>F: await, so the frame goes on
+  F->>E: step commits, the encounter starts a fade, input pauses
+  C->>C: the next resolver would act on the old read
+  Note over C: input paused after the read, so the chain ends
+```
+
 **Menus** — every menu (title options, battle actions, settings rows, party panels) is an option **grid** model (`Grid`) navigated by direction inputs, with per-scene option-grid services defining the cells and wrap behavior.
 
 ## Key files
@@ -36,6 +50,7 @@ Paths relative to `apps/web/app`.
 | `services/dungeons/scene/SceneComponentMap.ts`    | scene key → async Vue component                   |
 | `services/dungeons/scene/initializeControls.ts`   | keyboard vs joystick selection                    |
 | `models/dungeons/input/`                          | `Controls` implementations                        |
+| `composables/dungeons/scene/useResolveInput.ts`   | reads the frame's input once and runs the chain   |
 | `models/resolvers/dungeons/AInputResolver.ts`     | resolver base; scene folders hold concrete chains |
 | `models/dungeons/Grid.ts`                         | menu option grid                                  |
 | `store/dungeons/index.ts`                         | `fadeSwitchToScene`, save root                    |
