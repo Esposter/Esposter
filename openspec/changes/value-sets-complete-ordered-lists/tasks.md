@@ -2,9 +2,9 @@
 
 ## 1. The primitives
 
-- [ ] 1.1 Declare `OrderedValueSet` in `packages/shared/src/util/types/`: a record of string or number values that refuses an integer-like key, written as records so `typescript/consistent-indexed-object-style` holds. Verify: a type test written first and seen failing shows an integer-like key is an error, and a marked set keeps its literal member types.
-- [ ] 1.2 Declare `getKeys` in `packages/shared/src/util/object/`, the set's keys in their own order and typed as its keys. Verify: a unit test reads a marked set's keys in declaration order.
-- [ ] 1.3 Exempt an object held `as const satisfies OrderedValueSet` in `checkIsUnsortedObject`, and make `checkIsNumericValueSet` and the value-set key-casing selector read through the `satisfies`. Verify: `sortObjects.test.ts` gains a marked set written out of order with no report and an unmarked one that still reports, and the casing selector's suite gains a marked set with a lowercase key that reports.
+- [x] 1.1 Declare `OrderedValueSet` in `packages/shared/src/util/types/`: a record of string or number values that refuses an integer-like key, written as records so `typescript/consistent-indexed-object-style` holds. Verify: a type test written first and seen failing shows an integer-like key is an error, and a marked set keeps its literal member types.
+- [x] 1.2 Declare `getKeys` in `packages/shared/src/util/object/`, the set's keys in their own order and typed as its keys. Verify: a unit test reads a marked set's keys in declaration order.
+- [x] 1.3 Exempt an object held `as const satisfies OrderedValueSet` in `checkIsUnsortedObject`, and make `checkIsNumericValueSet` and the value-set key-casing selector read through the `satisfies`. Verify: `sortObjects.test.ts` gains a marked set written out of order with no report and an unmarked one that still reports, and the casing selector's suite gains a marked set with a lowercase key that reports.
 
 ## 2. The authored orders
 

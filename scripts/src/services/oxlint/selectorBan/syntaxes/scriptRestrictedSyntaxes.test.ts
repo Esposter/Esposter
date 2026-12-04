@@ -12,6 +12,12 @@ describe("scriptRestrictedSyntaxes", () => {
         source: `export const Theme = { dark: "dark" } as const;`,
         violations: 1,
       },
+      {
+        filePath: "orderedValueSetKey.ts",
+        name: "orderedValueSetKey",
+        source: `export const Theme = { dark: "dark" } as const satisfies OrderedValueSet;`,
+        violations: 1,
+      },
       // A relational read's `with` is keyed by relation names and holds booleans, so it is no value set
       {
         filePath: "relationsWith.ts",

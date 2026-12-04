@@ -76,6 +76,21 @@ describe("sortObjects", () => {
       { name: "argsKeepsOrder", source: `export const fooArgs = { b: 1, a: 2 };`, violations: 0 },
       { name: "argsInCallSorts", source: `export const fooArgs = makeArgs({ b: 1, a: 2 });`, violations: 1 },
       {
+        name: "orderedValueSetKeepsOrder",
+        source: `export const Foo = { B: "b", A: "a" } as const satisfies OrderedValueSet;`,
+        violations: 0,
+      },
+      {
+        name: "otherSatisfiesSorts",
+        source: `export const Foo = { B: "b", A: "a" } as const satisfies Bar;`,
+        violations: 1,
+      },
+      {
+        name: "numericSetThroughSatisfies",
+        source: `export const Bits = { A: 2, B: 1 } as const satisfies Bar;`,
+        violations: 1,
+      },
+      {
         fixed: `export const { a, b } = source;`,
         name: "unsortedPattern",
         source: `export const { b, a } = source;`,
