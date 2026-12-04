@@ -1,6 +1,6 @@
 # Rule fixes
 
-This part of the [lint redesign](../architecture-lint-redesign-program/design.md) fixes the rules that are wrong about the repository's own code. Each cluster of directives is traced to one cause, and the cause is repaired where the rule lives.
+This part of the [lint redesign](../../architecture-lint-redesign-program/design.md) fixes the rules that are wrong about the repository's own code. Each cluster of directives is traced to one cause, and the cause is repaired where the rule lives.
 
 ## How it works
 

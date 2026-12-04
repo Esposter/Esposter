@@ -1,6 +1,6 @@
 # Directive census
 
-The census is the measuring half of the [lint redesign program](../architecture-lint-redesign-program/design.md): one command that turns the tree's directives and the configuration's entries into the lists the later parts decide from.
+The census is the measuring half of the [lint redesign program](../../architecture-lint-redesign-program/design.md): one command that turns the tree's directives and the configuration's entries into the lists the later parts decide from.
 
 ## How it works
 

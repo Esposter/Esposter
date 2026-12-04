@@ -2,7 +2,7 @@
 
 ## Why
 
-The lint redesign [program](../architecture-lint-redesign-program/design.md) argues from what the directives say, and today nothing reads them as one set. A text search counts comment lines, which miscounts quoted fixtures and cannot say which selector entry a directive silences, since every entry shares one plugin rule name. A directive is also only evidence about one site, while the question the redesign asks is which rule keeps being wrong, which a repeated reason answers and a count does not.
+The lint redesign [program](../../architecture-lint-redesign-program/design.md) argues from what the directives say, and today nothing reads them as one set. A text search counts comment lines, which miscounts quoted fixtures and cannot say which selector entry a directive silences, since every entry shares one plugin rule name. A directive is also only evidence about one site, while the question the redesign asks is which rule keeps being wrong, which a repeated reason answers and a count does not.
 
 ## What Changes
 

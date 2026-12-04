@@ -12,7 +12,7 @@
 
 ## 3. The graphics library defect
 
-- [x] 3.1 Re-test the defect against the current type-aware backend. If it is fixed, delete every directive for it. If not, replace them with one scoped entry carrying the upstream issue in an `@TODO`. Verify: a probe run, not a suite, holds "A site of an upstream typing defect" with the entry in place and "An upstream defect that is fixed" with it removed. No suite is written for them: both are facts about the upstream release, which a test of ours would only restate. The census then lists no directive for the rule.
+- [x] 3.1 Re-test the defect against the current type-aware backend. If it is fixed, delete every directive for it. If not, replace them with one scoped entry citing the upstream issue in a plain comment, with no `@TODO`, since upstream closed it as not planned. Verify: a probe run, not a suite, holds "A site of an upstream typing defect" with the entry in place and "An upstream defect that is fixed" with it removed. No suite is written for them: both are facts about the upstream release, which a test of ours would only restate. The census then lists no directive for the rule.
 
 ## 4. The long tail
 
