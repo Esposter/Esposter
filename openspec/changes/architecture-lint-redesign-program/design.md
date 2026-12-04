@@ -61,8 +61,8 @@ flowchart LR
 
 The census comes first because every later part reads its output: which clusters are rule bugs, what share of the loop directives are dependency shapes, which `off` entries are dead. The three middle parts touch different rules and can land in any order. The policy comes last because its check can only land on a tree whose rule bugs are already fixed, so the kinds it enforces describe what remains.
 
-- [Census](../architecture-lint-redesign-census/design.md)
-- [Rule fixes](../architecture-lint-redesign-rule-fixes/design.md)
+- [Census](../archive/2026-12-05-architecture-lint-redesign-census/design.md)
+- [Rule fixes](../archive/2026-12-05-architecture-lint-redesign-rule-fixes/design.md)
 - [Loop dependency](../archive/2026-12-05-architecture-lint-redesign-loop-dependency/design.md)
 - [Configuration trim](../archive/2026-12-05-architecture-lint-redesign-config-trim/design.md)
 - [Directive policy](../archive/2026-12-01-architecture-lint-redesign-directive-policy/design.md)

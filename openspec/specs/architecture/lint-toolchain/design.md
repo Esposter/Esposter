@@ -77,6 +77,8 @@ The type-aware rules read the `.ts` files of the program and never a component's
 
 **Each local plugin passes the plugin gates by the names it reads.** None carries a list of the repository's own names, and none reports a finding another rule reports; where one stands in for a stock rule, the stock rule is off. The verdict per plugin is the `oxlint` skill's `references/custom-js-plugins.md`.
 
+**A rule that misreads the code is repaired, not disabled site by site.** The repair is the cheapest of an option the rule already has, a scope that is the misread construct's own domain, or a rule of our own, in that order, and the cue is a second directive with the same reason. Built that way: `annotations/no-inferrable-types` stands in for the stock rule minus the annotations `isolatedDeclarations` demands; `post-message/require-window-target-origin` stands in for the stock origin rule, reading only a receiver the DOM names as a window; `func-style` is off in the hooks modules, the trees `oxlint/hooksModules.ts` names for the strict-void-return override too; `typescript/no-unsafe-class-instance-assignment` is off for the graphics trees, where one upstream typing defect is its whole cause; `unicorn/prefer-spread` is off under `apps/web/server/trpc/`, where `.concat` is a procedure builder's; and two selectors are narrowed, the promise-chain ban past a mod's `on(...)` registration and the value-set casing ban past a boolean `with`. Rejected: a directive per site, which leaves the rule wrong and the next site to find it out.
+
 **An unused disable directive fails the lint.** `reportUnusedDisableDirectives` is `"error"` in `oxlint.config.ts`, so a directive a change leaves with nothing to suppress is reported where it sits, and `lint:fix` deletes it. Rejected: the hunt by hand, which let stale directives collect between runs; and the CLI flag, which would add a switch to every lint script.
 
 **`typescript/no-unsafe-enum-assignment` is off.** The repository declares no `enum`, since `erasableSyntaxOnly` refuses one, so the rule asks the checker for types it cannot report on, and it was the costliest rule of the type-aware pass.
@@ -112,6 +114,9 @@ Each names the root `vite.config.ts` as its configuration. Otherwise `format()` 
 | `scripts/src/services/oxlint/selectorBan/checkIsSelectorTyped.ts` | The subject-type check the selector-ban suites hold every list to                      |
 | `scripts/src/oxlint/`                                             | The local JS plugins, one entrypoint each                                              |
 | `scripts/src/oxlint/sequentialLoops.ts`                           | The loop rules, with their checks under `scripts/src/services/oxlint/sequentialLoops/` |
+| `scripts/src/oxlint/annotations.ts`                               | The annotation rule that stands in for the stock one under `isolatedDeclarations`      |
+| `scripts/src/oxlint/postMessage.ts`                               | The target-origin rule for a window receiver                                           |
+| `oxlint/hooksModules.ts`                                          | The hooks-module trees two overrides scope by                                          |
 | `scripts/src/oxlint/pinia.ts`                                     | The Pinia rules enabled under `pinia/<rule>`                                           |
 | `scripts/src/services/oxlint/selectorBan/syntaxes/`               | The selector-ban lists behind `selector-ban/no-restricted-syntax`                      |
 | `vite/vueOptions.ts`                                              | Vize's rules, its per-path entries and its formatter options                           |
