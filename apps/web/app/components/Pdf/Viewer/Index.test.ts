@@ -133,14 +133,6 @@ describe("pdfViewer", () => {
       expect(component.findComponent(UiSpinner).exists()).toBe(true);
     });
 
-    test("a password request shows the prompt in place of the spinner", async () => {
-      expect.hasAssertions();
-
-      const component = await mountViewer({ isPasswordRequested: true });
-
-      expect(component.findComponent(UiSpinner).exists()).toBe(false);
-    });
-
     test("a wrong password says so", async () => {
       expect.hasAssertions();
 
@@ -168,10 +160,14 @@ describe("pdfViewer", () => {
       expect(toValue(vi.mocked(usePdfViewer).mock.lastCall?.[0].highlightTerms)).toStrictEqual([]);
     });
 
-    test("the password is handed back to the document", async () => {
+    test("a password request shows the prompt in place of the spinner and hands the password back to the document", async () => {
       expect.hasAssertions();
 
       const component = await mountViewer({ isPasswordRequested: true });
+
+      expect(component.findComponent(UiSpinner).exists()).toBe(false);
+      expect(component.find('input[type="password"]').exists()).toBe(true);
+
       await component.find('input[type="password"]').setValue("secret");
       await component
         .findAll("form")
@@ -182,21 +178,17 @@ describe("pdfViewer", () => {
       expect(component.emitted("submitPassword")).toStrictEqual([["secret"]]);
     });
 
-    test("a wide screen starts with the sidebar open", async () => {
+    test("a wide screen starts with the sidebar open and keeps it open on choosing a page", async () => {
       expect.hasAssertions();
 
       const component = await mountViewer({});
 
       expect(component.find('[role="tablist"]').exists()).toBe(true);
-    });
 
-    test("a phone starts with the sidebar closed", async () => {
-      expect.hasAssertions();
+      component.findComponent(PdfViewerSidebar).vm.$emit("choosePage");
+      await flushPromises();
 
-      device.isPhone = true;
-      const component = await mountViewer({});
-
-      expect(component.find('[role="tablist"]').exists()).toBe(false);
+      expect(component.find('[role="tablist"]').exists()).toBe(true);
     });
 
     test("the reader's sidebar choice is remembered", async () => {
@@ -239,27 +231,20 @@ describe("pdfViewer", () => {
       expect(component.get(".pdfViewer").element.parentElement?.parentElement?.hasAttribute("flex-1")).toBe(true);
     });
 
-    test("choosing a page closes the sidebar on a phone", async () => {
+    test("a phone starts with the sidebar closed and closes it on choosing a page", async () => {
       expect.hasAssertions();
 
       device.isPhone = true;
       const component = await mountViewer({});
+
+      expect(component.find('[role="tablist"]').exists()).toBe(false);
+
       await component.get('[aria-label="Sidebar"]').trigger("click");
       // The outline and the thumbnails report a page chosen through the sidebar, which the dialog answers by closing it
       component.findComponent(PdfViewerSidebar).vm.$emit("choosePage");
       await flushPromises();
 
       expect(component.find('[role="tablist"]').exists()).toBe(false);
-    });
-
-    test("choosing a page keeps the sidebar open on a wide screen", async () => {
-      expect.hasAssertions();
-
-      const component = await mountViewer({});
-      component.findComponent(PdfViewerSidebar).vm.$emit("choosePage");
-      await flushPromises();
-
-      expect(component.find('[role="tablist"]').exists()).toBe(true);
     });
 
     test("the comments are read only once the Comments tab is opened", async () => {

@@ -124,19 +124,6 @@ describe("pageBuilderEditor", () => {
     expect(component.find("iframe").exists()).toBe(true);
   });
 
-  test("nothing selected offers Page and Theme", async () => {
-    expect.hasAssertions();
-
-    const resourceId = v7();
-    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { setDocument } = pageBuilderDocumentStore;
-    setDocument(resourceId, webpageKind, { content: [], root: TEST_ROOT });
-
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
-
-    expect(component.findAll(settingsTabs).map((tab) => tab.text())).toStrictEqual(["Page", "Theme"]);
-  });
-
   test("a node selection offers Content and Style only", async () => {
     expect.hasAssertions();
 
@@ -159,7 +146,7 @@ describe("pageBuilderEditor", () => {
     expect(component.findAll(settingsTabs).map((tab) => tab.text())).toStrictEqual(["Content", "Style"]);
   });
 
-  test("the Check tab is gone", async () => {
+  test("nothing selected offers Page and Theme, and the Check tab is gone", async () => {
     expect.hasAssertions();
 
     const resourceId = v7();
@@ -169,6 +156,7 @@ describe("pageBuilderEditor", () => {
 
     const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
+    expect(component.findAll(settingsTabs).map((tab) => tab.text())).toStrictEqual(["Page", "Theme"]);
     expect(component.findAll('[role="tab"]').map((tab) => tab.text())).toStrictEqual([
       "Blocks",
       "Layers",

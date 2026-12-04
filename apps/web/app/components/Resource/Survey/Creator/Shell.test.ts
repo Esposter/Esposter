@@ -161,7 +161,7 @@ describe("resourceSurveyCreatorShell", () => {
     component.unmount();
   });
 
-  test("the structure region has two tabs", async () => {
+  test("the structure region has two tabs, and with nothing selected the inspector offers the Theme tab", async () => {
     expect.hasAssertions();
 
     loadSurvey();
@@ -171,16 +171,6 @@ describe("resourceSurveyCreatorShell", () => {
       "Outline",
       "Add",
     ]);
-
-    component.unmount();
-  });
-
-  test("nothing selected offers the Theme tab", async () => {
-    expect.hasAssertions();
-
-    loadSurvey();
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
-
     expect(component.findAll(`${inspectorSelector} [role="tab"]`).map((tab) => tab.text())).toStrictEqual([
       "Survey",
       "Logic",

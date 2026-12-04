@@ -540,23 +540,7 @@ describe("resourceWhiteboardEditor", () => {
     expect(uploadResourceFileMock).toHaveBeenCalledExactlyOnceWith(file, fileId);
   });
 
-  test("undo and redo are buttons beside zoom", async () => {
-    expect.hasAssertions();
-
-    const component = await mountEditor([]);
-    const whiteboardStore = useWhiteboardStore();
-    const { insertElement } = whiteboardStore;
-    await flushPromises();
-    insertElement(WHITEBOARD_PROCESS);
-    await flushPromises();
-    const view = component.get('[aria-label="View"]');
-
-    expect(view.find('[aria-label="Zoom in"]').exists()).toBe(true);
-    expect(view.get('[aria-label="Undo"]').attributes("disabled")).toBeUndefined();
-    expect(view.get('[aria-label="Redo"]').attributes("disabled")).toBe("");
-  });
-
-  test("a redo restores the undone edit", async () => {
+  test("undo and redo are buttons beside zoom, and a redo restores the undone edit", async () => {
     expect.hasAssertions();
 
     const component = await mountEditor([]);
@@ -566,34 +550,34 @@ describe("resourceWhiteboardEditor", () => {
     await flushPromises();
     insertElement(WHITEBOARD_PROCESS);
     await flushPromises();
+    const view = component.get('[aria-label="View"]');
+
+    expect(view.find('[aria-label="Zoom in"]').exists()).toBe(true);
+    expect(view.get('[aria-label="Undo"]').attributes("disabled")).toBeUndefined();
+    expect(view.get('[aria-label="Redo"]').attributes("disabled")).toBe("");
+
     await component.get('[aria-label="Undo"]').trigger("click");
     await component.get('[aria-label="Redo"]').trigger("click");
 
     expect(whiteboard.value.elements).toStrictEqual([WHITEBOARD_PROCESS]);
   });
 
-  test("the panel shows an arrow's route", async () => {
+  test("the properties panel is absent with nothing selected, and shows an arrow's route once it is", async () => {
     expect.hasAssertions();
 
     const component = await mountEditor([WHITEBOARD_PROCESS, WHITEBOARD_ARROW]);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectElement } = whiteboardEditorStore;
     await flushPromises();
+
+    expect(component.find('[aria-label="Properties"]').exists()).toBe(false);
+
     selectElement(WHITEBOARD_ARROW.id);
     await flushPromises();
 
     expect(component.findComponent(ResourceWhiteboardEditorPropertiesArrow).props("arrow")).toStrictEqual(
       WHITEBOARD_ARROW,
     );
-  });
-
-  test("the properties panel is absent with nothing selected", async () => {
-    expect.hasAssertions();
-
-    const component = await mountEditor([WHITEBOARD_PROCESS]);
-    await flushPromises();
-
-    expect(component.find('[aria-label="Properties"]').exists()).toBe(false);
   });
 
   test("a compact window moves the toolbar to the bottom", async () => {

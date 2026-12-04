@@ -52,22 +52,19 @@ describe("styledEmojiPickerPanel", () => {
 
   // The grid is our own buttons rendering native unicode rather than a dependency's, so the first assertion
   // Worth having is that a category's emoji are on the page at all
-  test("opens on the first category with its emoji rendered", async () => {
+  test("opens on the first category with its emoji rendered, a rail button per category and one tab stop", async () => {
     expect.hasAssertions();
 
     const component = await mountSuspended(StyledEmojiPickerPanel);
 
     expect(getGridEmojis(component)).toStrictEqual(getCategoryCharacters(EmojiGroup.SmileysAndEmotion));
-  });
-
-  test("renders one rail button per category", async () => {
-    expect.hasAssertions();
-
-    const component = await mountSuspended(StyledEmojiPickerPanel);
-
     expect(component.findAll(RAIL_BUTTON_SELECTOR).map((button) => button.attributes("aria-label"))).toStrictEqual(
       EmojiGroups,
     );
+    // The grid is one tab stop, so Tab crosses it once rather than once per emoji, and the arrows walk from it
+    expect(
+      component.findAll('button[data-index][tabindex="0"]').map((button) => button.attributes("data-index")),
+    ).toStrictEqual(["0"]);
   });
 
   test("replaces the grid with results while a query is running", async () => {
@@ -148,17 +145,6 @@ describe("styledEmojiPickerPanel", () => {
 
     expect((component.find("input").element as HTMLInputElement).value).toBe("");
     expect(getGridEmojis(component)).toStrictEqual(getCategoryCharacters(EmojiGroup.AnimalsAndNature));
-  });
-
-  // The grid is one tab stop, so Tab crosses it once rather than once per emoji, and the arrows walk from it
-  test("#258 the grid has one tab stop, on its first emoji", async () => {
-    expect.hasAssertions();
-
-    const component = await mountSuspended(StyledEmojiPickerPanel);
-
-    expect(
-      component.findAll('button[data-index][tabindex="0"]').map((button) => button.attributes("data-index")),
-    ).toStrictEqual(["0"]);
   });
 
   // The arrows walk a cell and a row, Home and End go to a row's ends, and the focused button is named by its emoji,
