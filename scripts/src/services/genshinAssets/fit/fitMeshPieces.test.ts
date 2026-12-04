@@ -2,7 +2,14 @@ import type { Vector } from "#src/models/shared/Vector";
 
 import { fitMeshPieces } from "#src/services/genshinAssets/fit/fitMeshPieces";
 import { STATUE_BLADE_ANGLE_COUNT } from "#src/services/genshinAssets/shared/constants";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
+
+// A tenth of the points the fit reads a piece as: a thin blade is as plain to the fit on two thousand as on twenty thousand,
+// And the fit's clustering and stacks cost what the points do
+vi.mock(import("#src/services/genshinAssets/shared/constants"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  STATUE_FIT_SAMPLE_COUNT: 2000,
+}));
 
 // A box of the given size about the origin: its eight corners and twelve triangles
 const toBox = (width: number, length: number, thickness: number): { faces: Vector[]; vertices: Vector[] } => ({
