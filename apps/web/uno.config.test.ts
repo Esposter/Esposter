@@ -5,6 +5,11 @@ import { assert, describe, expect, test } from "vitest";
 
 describe("unoConfig", () => {
   const { rules, safelist, shortcuts, theme } = unoConfig;
+  // One generator for the suite: building it loads the config's presets, and a rule it has generated once is cached for
+  // The tests after. It is built by the first test that generates, since building resolves the config in place and the
+  // First test snapshots it as written
+  let generator: ReturnType<typeof createGenerator> | undefined;
+  const getGenerator = () => (generator ??= createGenerator(unoConfig));
 
   test("rules, safelist, shortcuts, and theme", () => {
     expect.hasAssertions();
@@ -244,7 +249,7 @@ describe("unoConfig", () => {
   test("each design style's tokens", async () => {
     expect.hasAssertions();
 
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const { getLayer } = await uno.generate("", { preflights: true, safelist: false });
 
     expect(getLayer("theme")).toMatchInlineSnapshot(`
@@ -261,7 +266,7 @@ describe("unoConfig", () => {
   test("generates a shape after every surface it lays its corner over", async () => {
     expect.hasAssertions();
 
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const { css } = await uno.generate("<div ui-field ui-frame ui-lifted ui-pill ui-raised />", {
       preflights: false,
       safelist: false,
@@ -279,7 +284,7 @@ describe("unoConfig", () => {
   test("reads the attributes after a template comment with an apostrophe", async () => {
     expect.hasAssertions();
 
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const { matched } = await uno.generate(
       `<!-- a's -->\n<div\n  :class="a ? 'b' : 'c'"\n  pb="[var(--a)]"\n  :class="{ '[d:e]': f }"\n/>`,
       { preflights: false, safelist: false },
@@ -291,7 +296,7 @@ describe("unoConfig", () => {
   test("generates a transition that names its properties beside a motion token", async () => {
     expect.hasAssertions();
 
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const { css } = await uno.generate(`<div transition="[opacity_var(--a),transform_var(--a)]" />`, {
       preflights: false,
       safelist: false,
@@ -326,7 +331,7 @@ describe("unoConfig", () => {
         ? [name]
         : [],
     );
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const { css } = await uno.generate(`<div ${surfaceNames.join(" ")} />`, { preflights: false, safelist: false });
     const forcedColorsBlock = css.slice(css.indexOf("@media (forced-colors: active)"));
 
@@ -336,13 +341,15 @@ describe("unoConfig", () => {
   });
 
   // The pipeline scans components but not plain TypeScript, so a .ts file naming an icon opts in with the magic
-  // Comment, and an icon the extractor cannot read out of its file draws nothing
+  // Comment, and an icon the extractor cannot read out of its file draws nothing. The extractors read each file for the
+  // Icons it names, and the rules are read once for every icon the files name between them, since generating a whole
+  // File would match every other class in it as well, which this check never reads
   test("every icon named in source generates its rule", async () => {
     expect.hasAssertions();
 
-    const uno = await createGenerator(unoConfig);
+    const uno = await getGenerator();
     const missingIcons: string[] = [];
-    const iconChecks: Promise<string[]>[] = [];
+    const iconPathsMap = new Map<string, string[]>();
 
     for (const path of globSync("{app,shared}/**/*.{ts,vue}", { cwd: import.meta.dirname })) {
       if (path.endsWith(".test.ts")) continue;
@@ -355,16 +362,15 @@ describe("unoConfig", () => {
         continue;
       }
 
-      // Every file's generate is independent, so they are collected and awaited together
-      iconChecks.push(
-        (async () => {
-          const { matched } = await uno.generate(code, { id: path, preflights: false, safelist: false });
-          return icons.filter((icon) => !matched.has(icon)).map((icon) => `${path}: ${icon}`);
-        })(),
-      );
+      const extractedTokens = await uno.applyExtractors(code, path);
+      for (const icon of icons)
+        if (extractedTokens?.has(icon)) iconPathsMap.set(icon, [...(iconPathsMap.get(icon) ?? []), path]);
+        else missingIcons.push(`${path}: ${icon}`);
     }
 
-    missingIcons.push(...(await Promise.all(iconChecks)).flat());
+    const { matched } = await uno.generate([...iconPathsMap.keys()].join(" "), { preflights: false, safelist: false });
+    for (const [icon, paths] of iconPathsMap)
+      if (!matched.has(icon)) missingIcons.push(...paths.map((path) => `${path}: ${icon}`));
 
     expect(missingIcons).toStrictEqual([]);
   });

@@ -99,18 +99,37 @@ describe("typeOnlyDependencies", () => {
           collectUsage(statement, valueNames, typeNames);
   };
 
-  // The source files of each package's directory, declarations left out
-  const readSourcePaths = (packages: { packagePath: string }[]) =>
-    readSweepFilePaths(...packages.map(({ packagePath }) => packagePath)).filter(
-      (path) => isSourcePath(path) && !DECLARATION_PATH_REGEX.test(path),
-    );
+  // The source files of every package's directory, declarations among them, listed once for the suite: git walks its
+  // Index once, where a listing for each test pays the process start and the directory reads again
+  let packageSourcePaths: string[] | undefined;
+  const readSourcePaths = (): string[] =>
+    (packageSourcePaths ??= readSweepFilePaths(
+      ...readPackages(() => true).map(({ packagePath }) => packagePath),
+    ).filter((path) => isSourcePath(path)));
 
-  // The names the sources under `directory` load, as values and as types alone
-  const collectPackageUsage = (directory: string, sourcePaths: readonly string[]) => {
+  // The names one source file loads, as values and as types alone, parsed once for the suite since the packages the
+  // Tests read overlap: a package's `src` is read by two of them and its whole directory by a third
+  const fileUsageMap = new Map<string, { typeNames: Set<string>; valueNames: Set<string> }>();
+  const readFileUsage = (path: string) => {
+    const cached = fileUsageMap.get(path);
+    if (cached) return cached;
+    const usage = { typeNames: new Set<string>(), valueNames: new Set<string>() };
+    for (const script of readScripts(path)) collectScriptUsage(script, usage.valueNames, usage.typeNames);
+    fileUsageMap.set(path, usage);
+    return usage;
+  };
+
+  // The names the sources under `directory` load, as values and as types alone, declarations left out
+  const collectPackageUsage = (directory: string) => {
     const valueNames = new Set<string>();
     const typeNames = new Set<string>();
-    for (const path of sourcePaths.filter((sourcePath) => sourcePath.startsWith(`${directory}/`)))
-      for (const script of readScripts(path)) collectScriptUsage(script, valueNames, typeNames);
+    for (const path of readSourcePaths().filter(
+      (sourcePath) => sourcePath.startsWith(`${directory}/`) && !DECLARATION_PATH_REGEX.test(sourcePath),
+    )) {
+      const usage = readFileUsage(path);
+      for (const name of usage.valueNames) valueNames.add(name);
+      for (const name of usage.typeNames) typeNames.add(name);
+    }
     return { typeNames, valueNames };
   };
 
@@ -134,11 +153,8 @@ describe("typeOnlyDependencies", () => {
     expect.hasAssertions();
 
     const packages = readPackages((manifest) => manifest.private === true && manifest.dependencies !== undefined);
-    // One listing for every package: git walks its index once, where a spawn for each package pays the process start
-    // Again
-    const sourcePaths = readSourcePaths(packages);
     const misplaced = packages.flatMap(({ manifest, packagePath }) => {
-      const { typeNames, valueNames } = collectPackageUsage(packagePath, sourcePaths);
+      const { typeNames, valueNames } = collectPackageUsage(packagePath);
       return Object.keys(manifest.dependencies ?? {})
         .filter((name) => typeNames.has(name) && !valueNames.has(name))
         .map((name) => `${manifest.name} -> ${name}`);
@@ -154,12 +170,9 @@ describe("typeOnlyDependencies", () => {
       expect.hasAssertions();
 
       const packages = readPackages((manifest) => manifest.private !== true);
-      const sourcePaths = readSweepFilePaths(...packages.map(({ packagePath }) => packagePath)).filter((path) =>
-        isSourcePath(path),
-      );
       const unheld = packages.flatMap(({ manifest, packagePath }) => {
         const augmentedNames = new Set<string>();
-        for (const path of sourcePaths.filter((sourcePath) => sourcePath.startsWith(`${packagePath}/`)))
+        for (const path of readSourcePaths().filter((sourcePath) => sourcePath.startsWith(`${packagePath}/`)))
           for (const script of readScripts(path)) collectAugmentedNames(script, augmentedNames);
         const held = readHeldNames(manifest);
         return [...augmentedNames].filter((name) => !held.has(name)).map((name) => `${manifest.name} -> ${name}`);
@@ -181,9 +194,8 @@ describe("typeOnlyDependencies", () => {
       const builtPackagePaths = new Set(readTsdownPackagePaths());
       const siblingNames = new Set(readWorkspacePackages(REPOSITORY_ROOT).map(({ manifest }) => manifest.name));
       const packages = readPackages(() => true).filter(({ packagePath }) => builtPackagePaths.has(packagePath));
-      const sourcePaths = readSourcePaths(packages);
       const unexternal = packages.flatMap(({ manifest, packagePath }) => {
-        const { typeNames, valueNames } = collectPackageUsage(`${packagePath}/src`, sourcePaths);
+        const { typeNames, valueNames } = collectPackageUsage(`${packagePath}/src`);
         const loadedNames = manifest.private === true ? valueNames : new Set([...valueNames, ...typeNames]);
         const externalNames = readHeldNames(manifest);
         return [...loadedNames]
@@ -204,9 +216,8 @@ describe("typeOnlyDependencies", () => {
       expect.hasAssertions();
 
       const packages = readPackages((manifest) => manifest.private !== true);
-      const sourcePaths = readSourcePaths(packages);
       const misplaced = packages.flatMap(({ manifest, packagePath }) => {
-        const { typeNames, valueNames } = collectPackageUsage(`${packagePath}/src`, sourcePaths);
+        const { typeNames, valueNames } = collectPackageUsage(`${packagePath}/src`);
         const heldNames = readHeldNames(manifest);
         return Object.keys(manifest.devDependencies ?? {})
           .filter((name) => typeNames.has(name) && !valueNames.has(name) && !heldNames.has(name))

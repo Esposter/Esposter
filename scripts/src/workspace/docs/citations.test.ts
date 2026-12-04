@@ -60,6 +60,14 @@ describe("citations", () => {
       if (existsSync(join(cwd, token)) || (await checkHasGlobMatch([token, `${token}.*`], cwd))) return true;
     return false;
   };
+  // A token is resolved once for the suite: the pages and the source comments cite the same paths over and over, and
+  // Every resolution is a stat or a glob on the disk
+  const isResolvedMap = new Map<string, Promise<boolean>>();
+  const checkIsResolvedOnce = (token: string): Promise<boolean> => {
+    const isResolved = isResolvedMap.get(token) ?? checkIsResolved(token);
+    isResolvedMap.set(token, isResolved);
+    return isResolved;
+  };
   const pages = readCitingPages();
   // A source comment cites a path the way a page does, and is judged the same way
   const checkCitesResolve = async (citingPages: CitingPage[]) => {
@@ -69,7 +77,7 @@ describe("citations", () => {
         .map((token) => ({ page: path, token })),
     );
     const resolutions = await Promise.all(
-      citations.map(async ({ page, token }) => ({ isResolved: await checkIsResolved(token), page, token })),
+      citations.map(async ({ page, token }) => ({ isResolved: await checkIsResolvedOnce(token), page, token })),
     );
 
     return resolutions.filter(({ isResolved }) => !isResolved).map(({ page, token }) => `${page} → ${token}`);
