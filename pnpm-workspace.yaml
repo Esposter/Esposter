@@ -85,8 +85,8 @@ catalog:
   "@tiptap/vue-3": ^3.35.1
   "@tresjs/cientos": ^5.13.0
   "@tresjs/core": ^5.12.0
-  "@trpc/client": ^11.36.3
-  "@trpc/server": ^11.36.3
+  "@trpc/client": ^11.36.4
+  "@trpc/server": ^11.36.4
   "@tsdown/css": ^0.23.8
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
