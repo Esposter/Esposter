@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Performance Improvements
+
+* the package generator, lint toolchain and trigger suites read each state once ([7a66a44](https://github.com/Esposter/Esposter/commit/7a66a441405acb4bc50f1ff0d600a96ded50787e))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 **Note:** Version bump only for package @esposter/db-mock

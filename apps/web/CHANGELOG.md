@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Bug Fixes
+
+* **ci:** the finder sorts a copy, the icon extractions run together, the mesh fit test keeps its production budget and the fit unit is under its cap ([36db6d7](https://github.com/Esposter/Esposter/commit/36db6d756e473d7c4b72802a26a59848081d9c76))
+* **dungeons:** the input chain ends when input paused after it was read ([b09c0fd](https://github.com/Esposter/Esposter/commit/b09c0fd82af305dcd4db7438c8ecbe9b16f190d9))
+* **lint:** the tRPC procedure builders' two concat calls take a one-line directive, not a glob-wide off ([c10e71d](https://github.com/Esposter/Esposter/commit/c10e71d412b535019df02a76816e0c13dbe0841b))
+* **lint:** the unocss config's content comment fits the print width ([ae89fa5](https://github.com/Esposter/Esposter/commit/ae89fa5cc2a1d67847ed7485a64b09b984036e16))
+
+### Performance Improvements
+
+* the scanner suites resolve each fact once ([8b6eef8](https://github.com/Esposter/Esposter/commit/8b6eef81103633b5bff56f7614d50e8ebac75767))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 ### Bug Fixes

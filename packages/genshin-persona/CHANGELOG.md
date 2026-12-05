@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Bug Fixes
+
+* **lint:** the value-set casing ban leaves a relational read's boolean `with` alone ([44e7625](https://github.com/Esposter/Esposter/commit/44e7625edb190909b3a835100c395d1a7397bd14))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 **Note:** Version bump only for package genshin-persona

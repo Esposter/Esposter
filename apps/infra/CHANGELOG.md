@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Features
+
+* **ci:** share the vp task cache through a remote cache at vp-cache.esposter.com ([883f6a0](https://github.com/Esposter/Esposter/commit/883f6a01bc28f9dcbe208190f08fae4c4bf768b5))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 **Note:** Version bump only for package @esposter/infra
