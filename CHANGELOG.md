@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Bug Fixes
+
+* **ci:** pin the DOMPurify template-scrub advisory, move the watch day, and write the guard's mode check without a template placeholder ([2f08350](https://github.com/Esposter/Esposter/commit/2f08350da402c19628187cd6328ff95063edde6a))
+* **ci:** the finder sorts a copy, the icon extractions run together, the mesh fit test keeps its production budget and the fit unit is under its cap ([36db6d7](https://github.com/Esposter/Esposter/commit/36db6d756e473d7c4b72802a26a59848081d9c76))
+* **dungeons:** the input chain ends when input paused after it was read ([b09c0fd](https://github.com/Esposter/Esposter/commit/b09c0fd82af305dcd4db7438c8ecbe9b16f190d9))
+* **lint:** a value set holds only string or number literals, so a null value is not one ([9249f19](https://github.com/Esposter/Esposter/commit/9249f198b3e5ddf05fb30478c1c10b34f1c3051e))
+* **lint:** only the OrderedValueSet marker is read through, since `as const satisfies` with another type is a typed configuration object ([5027a3b](https://github.com/Esposter/Esposter/commit/5027a3b6f1442e9299e5286f595edd4c76fd7813))
+* **lint:** the promise-chain ban exempts only an on(...) receiver's .catch, not its .then or .finally ([ce225d3](https://github.com/Esposter/Esposter/commit/ce225d3e5d2adc50c172fbd7d8fee81121179608))
+* **lint:** the tRPC procedure builders' two concat calls take a one-line directive, not a glob-wide off ([c10e71d](https://github.com/Esposter/Esposter/commit/c10e71d412b535019df02a76816e0c13dbe0841b))
+* **lint:** the unocss config's content comment fits the print width ([ae89fa5](https://github.com/Esposter/Esposter/commit/ae89fa5cc2a1d67847ed7485a64b09b984036e16))
+* **lint:** the value-set casing ban leaves a relational read's boolean `with` alone ([44e7625](https://github.com/Esposter/Esposter/commit/44e7625edb190909b3a835100c395d1a7397bd14))
+* **openspec:** the archived Vite+ remote-cache links reach the specs with three ../ ([d00213b](https://github.com/Esposter/Esposter/commit/d00213b97f1df75b2927028e84fd37063913c9c2))
+* **test:** the selector-type suite's two fixture lists live in its describe, as the constant-scope check requires ([bc637b8](https://github.com/Esposter/Esposter/commit/bc637b8b29c41c1ef4be19f76fba265cf1fcc800))
+
+### Features
+
+* **ci:** share the vp task cache through a remote cache at vp-cache.esposter.com ([883f6a0](https://github.com/Esposter/Esposter/commit/883f6a01bc28f9dcbe208190f08fae4c4bf768b5))
+* **shared:** an ordered value set is marked OrderedValueSet, the sorting rule keeps its order, and getKeys reads it ([4f86beb](https://github.com/Esposter/Esposter/commit/4f86bebe5a8f4f5c7ae6f82a88be41b0b2110ed1))
+
+### Performance Improvements
+
+* the package generator, lint toolchain and trigger suites read each state once ([7a66a44](https://github.com/Esposter/Esposter/commit/7a66a441405acb4bc50f1ff0d600a96ded50787e))
+* the scanner suites resolve each fact once ([8b6eef8](https://github.com/Esposter/Esposter/commit/8b6eef81103633b5bff56f7614d50e8ebac75767))
+* the surface error reads its nearest sample from a k-d tree, and the fit tests read one fit each ([949c29d](https://github.com/Esposter/Esposter/commit/949c29d50e9ffbd6729d92a6861699f17d725748))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 ### Bug Fixes

@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
+
+### Bug Fixes
+
+* **ci:** pin the DOMPurify template-scrub advisory, move the watch day, and write the guard's mode check without a template placeholder ([2f08350](https://github.com/Esposter/Esposter/commit/2f08350da402c19628187cd6328ff95063edde6a))
+
+### Features
+
+* **shared:** an ordered value set is marked OrderedValueSet, the sorting rule keeps its order, and getKeys reads it ([4f86beb](https://github.com/Esposter/Esposter/commit/4f86bebe5a8f4f5c7ae6f82a88be41b0b2110ed1))
+
 # [4.21.0](https://github.com/Esposter/Esposter/compare/v4.20.0...v4.21.0) (2026-12-03)
 
 **Note:** Version bump only for package @esposter/shared
