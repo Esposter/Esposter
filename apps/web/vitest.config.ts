@@ -42,10 +42,8 @@ vitestConfig.test.globalSetup = [
   ...[vitestConfig.test.globalSetup ?? []].flat(),
   "./server/trpc/liveTopicWakeCheckGlobal.ts",
 ];
-// The server environment alone resolves a sibling's source, which is what lets a `--changed` run reach the app's tests
-// Through a package. The client environment, the Nuxt tests', stays on the built output: compiling the game packages'
-// Components from source there fails on some runs with vize finding no file for a `<style src>`
-// @TODO: no upstream issue — the client condition waits on ubugeeei/vize, filed once a small project reproduces it
+// The server environment resolves a sibling source, which is what lets a `--changed` run reach the tests through it
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14547 — name the source condition on `resolve` below too
 vitestConfig.ssr = {
   ...vitestConfig.ssr,
   resolve: {

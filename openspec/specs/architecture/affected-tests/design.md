@@ -40,8 +40,6 @@ With no match the base is empty and the shards run without `--changed`. The job 
 
 Vite keeps a set of resolve conditions per environment, and `resolve.conditions` reaches only the client one. A test in the node environment, which is nearly every test, would resolve a sibling through its `dist`, which git does not track, so a change to that sibling would select nothing. The shared Vitest configuration and the app's therefore name the source condition in `ssr.resolve.conditions`.
 
-**The app's client environment stays on built output.** Compiling the game packages' components from source there fails on some runs with the compiler finding no file for a `<style src>`. So a package change does not select the app's Nuxt tests, under a tenth of its files; a change to the app's own files does, and the nightly run covers the rest.
-
 The selection is package-granular for the foundations, because every package exports one barrel and every test imports it. A change in the shared package selects most test files, and one in the database package or the engine selects the app's node tests, since its setup files import them. That is correct: those tests do load the changed code. Replaying recent commits through the selection put the median at under a tenth of the test files.
 
 ### What the selection cannot see
@@ -76,6 +74,10 @@ The clone holds the whole history without file contents: the diff needs both tre
 - Vitest counts a module it cannot transform as changed, so its importers run and report the error. One in a setup file selects every test of its project: it fails toward running more.
 - A red queue stops the base advancing, so selections widen until a run goes green again.
 
+## Not built
+
+- **The app's Nuxt tests following a sibling's source.** Their environment reads built output while [a vize bug](https://github.com/ubugeeei-prod/vize/issues/14547) fails a package `<style src>` compiled from source. So a package change does not select them, a change to the app's own files does, and the nightly run covers the rest. Naming the source condition there, once the fix is released, closes it.
+
 ## Key files
 
 | File                                                            | Role                                                                                      |
@@ -83,7 +85,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 | `.github/workflows/CI.yaml`                                     | The `Test Base` job, `--changed` on the shards and the merge, and the empty-base fallback |
 | `vitest.config.ts`                                              | The root run `--changed` selects over, and `forceRerunTriggers`                           |
 | `packages/configuration/src/services/getVitestConfiguration.ts` | The source condition in both environments of every package                                |
-| `apps/web/vitest.config.ts`                                     | The source condition in the app's server environment alone                                |
+| `apps/web/vitest.config.ts`                                     | The source condition in the app's server environment, and the marker for the other        |
 | `packages/configuration/src/services/DurationSequencer.ts`      | Splits the selected files over the shards by recorded duration                            |
 
 ## Sources
