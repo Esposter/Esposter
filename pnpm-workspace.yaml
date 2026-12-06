@@ -40,7 +40,7 @@ catalog:
   "@dxup/nuxt": ^0.5.11
   "@dxup/unimport": ^0.1.2
   "@fission-ai/openspec": ^2.3.0
-  "@fontsource/signika": ^5.3.0
+  "@fontsource/signika": ^5.3.1
   "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
@@ -88,8 +88,8 @@ catalog:
   "@tiptap/vue-3": ^3.35.1
   "@tresjs/cientos": ^5.13.0
   "@tresjs/core": ^5.12.0
-  "@trpc/client": ^11.36.5
-  "@trpc/server": ^11.36.5
+  "@trpc/client": ^11.36.6
+  "@trpc/server": ^11.36.6
   "@tsdown/css": ^0.23.8
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.851.0
-  "@vizejs/nuxt": ^0.851.0
-  "@vizejs/unplugin": ^0.851.0
-  "@vizejs/vite-plugin": ^0.851.0
+  "@vizejs/native": ^0.856.0
+  "@vizejs/nuxt": ^0.856.0
+  "@vizejs/unplugin": ^0.856.0
+  "@vizejs/vite-plugin": ^0.856.0
   "@vue/compiler-core": ^3.5.47
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -139,7 +139,7 @@ catalog:
   imagetracerjs: ^1.2.6
   jscpd: ^5.4.3
   jsonc-parser: ^3.3.1
-  knip: ^6.52.0
+  knip: ^6.53.0
   link-preview-js: ^6.0.1
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
@@ -173,7 +173,7 @@ catalog:
   playwright: ^1.65.2
   publint: ^0.3.25
   re2js: ^2.10.0
-  read-excel-file: ^9.3.23
+  read-excel-file: ^9.3.24
   rolldown: ^1.4.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -194,12 +194,12 @@ catalog:
   vite-plus: ^1.9.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.851.0
+  vize: ^0.856.0
   vue: ^3.5.47
   vue-router: ^5.6.1
   web-push: ^4.0.0
   wrangler: ^4.171.0
-  write-excel-file: ^4.1.4
+  write-excel-file: ^4.1.7
   zod: ^4.6.7
 
 catalogMode: strict
