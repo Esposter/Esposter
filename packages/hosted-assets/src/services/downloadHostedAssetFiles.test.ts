@@ -15,7 +15,7 @@ describe(downloadHostedAssetFiles, () => {
   const termsUrl = TEST_TERMS_URL;
   const modelText = "model";
   const termsText = "terms";
-  const failedMessage = "Invalid operation: Read, name: terms.txt, failed after its attempts";
+  const failedMessage = `Invalid operation: Read, name: terms.txt, failed after its attempts, the first with: Invalid operation: Read, name: ${termsUrl}, HTTP 500 `;
   const files: HostedAssetDownloadFile[] = [
     { bytes: 5, path: "model.pmx", url: modelUrl },
     { bytes: 5, path: "terms.txt", url: termsUrl },
