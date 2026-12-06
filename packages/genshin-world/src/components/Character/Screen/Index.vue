@@ -74,7 +74,7 @@ interface Props {
 // Outside the game's own screen
 defineSlots<{
   default?: (props: { characterId: number }) => unknown;
-  scene?: (props: { element?: Element; tab: CharacterMenuTab }) => unknown;
+  scene?: (props: { element?: Element | undefined; tab: CharacterMenuTab }) => unknown;
 }>();
 // The player's characters, across the screen's top in the order given, a character's activated constellation and a
 // Talent's raised level written back into them

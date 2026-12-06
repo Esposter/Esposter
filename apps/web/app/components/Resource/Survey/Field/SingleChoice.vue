@@ -14,10 +14,10 @@ interface Props {
 // It takes the title the shell draws.
 defineSlots<{
   default: (props: {
-    describedBy?: string;
+    describedBy?: string | undefined;
     items: UiMenuItem<string>[];
     pick: (key: string | undefined) => void;
-    selectedKey?: string;
+    selectedKey?: string | undefined;
     title: string;
   }) => VNode;
 }>();

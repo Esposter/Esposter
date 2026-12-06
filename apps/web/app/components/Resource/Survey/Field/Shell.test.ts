@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 import { surveyTextNodePropsSchema } from "vue-survey-engine-headless";
 
 // A control that takes the shell's description and error as its own, as a field's control does
-const slot = ({ describedBy }: { describedBy?: string }) => h("input", { "aria-describedby": describedBy });
+const slot = ({ describedBy }: { describedBy?: string | undefined }) => h("input", { "aria-describedby": describedBy });
 
 describe("resourceSurveyFieldShell", () => {
   const description = "Pick one";

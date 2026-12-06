@@ -16,7 +16,7 @@ interface Props {
 defineSlots<{
   add: () => VNode;
   below?: (props: { index: number; row: SurveyListRow<TItem> }) => VNode;
-  default: (props: { error?: string; index: number; row: SurveyListRow<TItem> }) => VNode;
+  default: (props: { error?: string | undefined; index: number; row: SurveyListRow<TItem> }) => VNode;
 }>();
 const { editor } = defineProps<Props>();
 const rows = computed(() => editor.rows.value);

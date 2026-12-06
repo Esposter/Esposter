@@ -11,7 +11,7 @@ interface Props {
   question: SurveyQuestionBaseProps;
 }
 
-defineSlots<{ default: (props: { describedBy?: string; labelledBy: string; title: string }) => VNode }>();
+defineSlots<{ default: (props: { describedBy?: string | undefined; labelledBy: string; title: string }) => VNode }>();
 const { error, question } = defineProps<Props>();
 const titleId = useId();
 // The description and the error a control is described by, so a reader of speech hears both with it
