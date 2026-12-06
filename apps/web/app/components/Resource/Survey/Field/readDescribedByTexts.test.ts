@@ -1,6 +1,6 @@
 import type { VueWrapper } from "@vue/test-utils";
 
-import { assert } from "vitest";
+import { assert, describe } from "vitest";
 
 export const readDescribedByTexts = (component: VueWrapper): string[] => {
   const describedBy = component.get('[role="combobox"]').attributes("aria-describedby");
@@ -8,3 +8,5 @@ export const readDescribedByTexts = (component: VueWrapper): string[] => {
 
   return describedBy.split(" ").map((id) => component.get(`[id="${id}"]`).text());
 };
+
+describe.todo("readDescribedByTexts");
