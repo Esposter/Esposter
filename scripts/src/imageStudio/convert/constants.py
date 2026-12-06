@@ -22,7 +22,7 @@ TIMESTEP = CONTRACT["tensorNames"]["Timestep"]
 VELOCITY = CONTRACT["tensorNames"]["Velocity"]
 IMAGE = CONTRACT["tensorNames"]["Image"]
 
-# The rank every denoiser LoRA slot is exported with (design.md, "LoRAs")
+# The rank every denoiser LoRA slot is exported with
 LORA_SLOT_RANK = CONTRACT["loraSlotRank"]
 # The three inputs of a slot, named <slot>.<suffix>: the down matrix (rank by input), the up matrix (output by rank)
 # and the scale the LoRA's strength gives

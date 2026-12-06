@@ -21,6 +21,8 @@ export const TEXT_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "text-referen
 export const REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "reference.npz");
 // The Python scripts a conversion runs under uv, each a single-file script with its own dependency block
 export const CONVERT_DIRECTORY: string = join(REPOSITORY_ROOT, "scripts", "src", "imageStudio", "convert");
+export const MEASURE_SCRIPT: string = "measure.py";
+export const QUANTIZE_SCRIPT: string = "quantize.py";
 export const UV_COMMAND = "uv";
 // The weight widths a conversion builds; the smallest one that measures under the bar below is the one publishing takes
 export const BUILD_BITS: readonly number[] = [4, 8];
@@ -39,7 +41,7 @@ export const CONVERT_CAP_BYTES: number = HOSTED_OBJECT_MAX_BYTES;
 // In the folder beside it, which git ignores, so the lock is the only committed record of them
 export const IMAGE_STUDIO_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/imageStudioLock.json";
 // The image studio's files as one files product under its one scope: the ONNX Runtime Web wasm the runtime is joined
-// From, and the model's files once task 3.2 publishes them
+// From, and the model's files once they are published under the same scope
 export const IMAGE_STUDIO_PRODUCT: HostedAssetProduct = {
   bucket: StorageBucket.PublicHostedAssets,
   lockRepositoryPath: IMAGE_STUDIO_LOCK_REPOSITORY_PATH,

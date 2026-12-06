@@ -132,14 +132,15 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
             {INPUT_IDS: input_ids, ATTENTION_MASK: np.ones_like(input_ids)},
         )[0]
         text_differences.append(relative_difference(embeds[0], reference[f"prompt_embeds_{prompt_index}"]))
-        candidate_embeds = reference[f"prompt_embeds_{prompt_index}"][np.newaxis]
+        # The denoiser is measured on the reference text embeddings, so its difference is its own
+        reference_embeds = reference[f"prompt_embeds_{prompt_index}"][np.newaxis]
 
         latent = measured_latent(MEASURE_SEEDS[prompt_index], side)
         for step_index, timestep in enumerate(timesteps):
             feeds = {
                 LATENT: latent,
                 TIMESTEP: np.array([timestep], dtype=np.float32),
-                PROMPT_EMBEDS: candidate_embeds,
+                PROMPT_EMBEDS: reference_embeds,
                 **slot_feeds,
             }
             velocity = denoiser_session.run(None, feeds)[0]

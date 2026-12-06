@@ -9,6 +9,7 @@ import {
   DECODER_DIRECTORY,
   DENOISER_DIRECTORY,
   MEASURE_DIRECTORY,
+  MEASURE_SCRIPT,
   REFERENCE_PATH,
   TEXT_ENCODER_DIRECTORY,
   TEXT_REFERENCE_PATH,
@@ -49,10 +50,10 @@ export const convertImageStudioModel = async (snapshot: string, isFresh: boolean
   );
 
   await runUnfinishedStep(TEXT_REFERENCE_PATH, isFresh, () =>
-    runConvertStep("measure.py", ["text-reference", "--snapshot", snapshot, "--out", TEXT_REFERENCE_PATH]),
+    runConvertStep(MEASURE_SCRIPT, ["text-reference", "--snapshot", snapshot, "--out", TEXT_REFERENCE_PATH]),
   );
   await runUnfinishedStep(REFERENCE_PATH, isFresh, () =>
-    runConvertStep("measure.py", [
+    runConvertStep(MEASURE_SCRIPT, [
       "denoiser-reference",
       "--snapshot",
       snapshot,

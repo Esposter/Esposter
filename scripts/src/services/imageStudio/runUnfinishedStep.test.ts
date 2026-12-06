@@ -1,4 +1,5 @@
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -7,7 +8,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(runUnfinishedStep, () => {
   let directory = "";
-  const getOutput = () => join(directory, "denoiser");
+  const getOutput = () => join(directory, TEST_FILENAME);
+  const getMarker = () => `${getOutput()}.complete`;
 
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "run-unfinished-step-"));
@@ -24,7 +26,7 @@ describe(runUnfinishedStep, () => {
     await runUnfinishedStep(getOutput(), false, run);
 
     expect(run).toHaveBeenCalledTimes(1);
-    expect(existsSync(`${getOutput()}.complete`)).toBe(true);
+    expect(existsSync(getMarker())).toBe(true);
   });
 
   test("a finished step is not run again", async () => {
@@ -50,11 +52,9 @@ describe(runUnfinishedStep, () => {
   test("a step that fails leaves no marker", async () => {
     expect.hasAssertions();
 
-    const run = vi.fn<() => Promise<void>>().mockRejectedValue(new Error("killed"));
+    const run = vi.fn<() => Promise<void>>().mockRejectedValue(new Error(" "));
 
-    await expect(runUnfinishedStep(getOutput(), false, run)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[Error: killed]`,
-    );
-    expect(existsSync(`${getOutput()}.complete`)).toBe(false);
+    await expect(runUnfinishedStep(getOutput(), false, run)).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
+    expect(existsSync(getMarker())).toBe(false);
   });
 });

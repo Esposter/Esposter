@@ -63,6 +63,7 @@ TOLERANCE_TEXT_CHUNKS = 1e-2
 TOLERANCE_QUANTIZED = 0.03
 # The int4 builds round far more than int8, and on the tiny model's random weights an int4 build measures about 0.12
 # from rounding alone. This bound is a sanity check that catches a packing or unpacking error, which shows as far larger
+# than the rounding alone.
 TOLERANCE_INT4_PACKING = 0.25
 
 
@@ -122,9 +123,8 @@ def denoiser_feeds(latent: torch.Tensor, timestep: torch.Tensor, embeds: torch.T
     }
 
 
-def main() -> None:
+def self_test(work: str) -> None:
     torch.manual_seed(0)
-    work = tempfile.mkdtemp(prefix="image-studio-convert-selftest-")
     transformer = tiny_transformer().eval()
     text_model = tiny_text_model().eval()
     vae = tiny_vae().eval()
@@ -219,6 +219,11 @@ def main() -> None:
 
     report["ok"] = True
     print(json.dumps(report))
+
+
+def main() -> None:
+    with tempfile.TemporaryDirectory(prefix="image-studio-convert-selftest-") as work:
+        self_test(work)
 
 
 if __name__ == "__main__":
