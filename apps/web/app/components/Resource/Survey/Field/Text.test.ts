@@ -19,13 +19,13 @@ describe("resourceSurveyFieldText", () => {
       props: { ...surveyTextNodePropsSchema.parse({ inputType, name: "a", title }), id: v7() },
       type: SurveyNodeType.Text,
     });
+    const mountText = () =>
+      mountSuspended(SurveyFieldText, { props: { error: "", isDisabled: false, node: createNode() } });
 
     test("is named by the question's title", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(SurveyFieldText, {
-        props: { error: "", isDisabled: false, node: createNode() },
-      });
+      const component = await mountText();
       const control = component.get("input");
 
       expect(component.get(`label[for="${control.attributes("id")}"]`).text()).toBe(title);
@@ -34,9 +34,7 @@ describe("resourceSurveyFieldText", () => {
     test("shows an empty field while the question has no answer", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(SurveyFieldText, {
-        props: { error: "", isDisabled: false, node: createNode() },
-      });
+      const component = await mountText();
 
       expect(component.get<HTMLInputElement>("input").element.value).toBe("");
     });
@@ -44,9 +42,7 @@ describe("resourceSurveyFieldText", () => {
     test("answers with the text typed, and no answer once it is emptied", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(SurveyFieldText, {
-        props: { error: "", isDisabled: false, node: createNode() },
-      });
+      const component = await mountText();
       const control = component.get("input");
       await control.setValue("a");
       await control.setValue("");

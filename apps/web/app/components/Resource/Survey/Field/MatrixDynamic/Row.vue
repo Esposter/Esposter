@@ -18,8 +18,7 @@ import {
 } from "vue-survey-engine-headless";
 
 interface Props {
-  // Each column's choices as the options its select and toggle group list, built by the matrix once for every row
-  choiceItemsMap: Record<string, UiMenuItem<string>[]>;
+  columnNameChoiceItemsMap: Record<string, UiMenuItem<string>[]>;
   columns: SurveyMatrixColumn[];
   getHeaderId: (columnIndex: number) => string;
   invalid?: true | undefined;
@@ -29,7 +28,7 @@ interface Props {
   row: SurveyAnswers;
 }
 
-const { choiceItemsMap, invalid, isDisabled, row } = defineProps<Props>();
+const { columnNameChoiceItemsMap, invalid, isDisabled, row } = defineProps<Props>();
 const emit = defineEmits<{ remove: []; update: [row: SurveyAnswers] }>();
 // A rating cell's steps are the numbers of its scale, since its column carries no choices to draw them from
 const ratingItems = getSurveyRatingItems(MATRIX_CELL_RATING_MIN, MATRIX_CELL_RATING_COUNT);
@@ -50,7 +49,7 @@ const getChoiceCellAttributes = (column: SurveyMatrixColumn) => ({
   "aria-invalid": invalid,
   "aria-required": column.isRequired ? true : undefined,
   isDisabled: isDisabled || undefined,
-  items: takeOne(choiceItemsMap, column.name),
+  items: takeOne(columnNameChoiceItemsMap, column.name),
   label: getSurveyQuestionTitle(column),
   modelValue: getChoiceKey(row[column.name]),
   "onUpdate:modelValue": (key: string) =>

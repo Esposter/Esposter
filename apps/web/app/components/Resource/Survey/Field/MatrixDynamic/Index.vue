@@ -31,7 +31,7 @@ const rows = computed(() => getSurveyAnswerRows(answer.value, node.props.rowCoun
 const getChoiceItems = (choices: SurveyChoice[]): UiMenuItem<string>[] =>
   choices.map((choice) => ({ title: getSurveyChoiceText(choice), value: String(choice.value) }));
 // Each column's choices as the options its select and toggle group list, built once rather than for every row
-const choiceItemsMap = computed(() =>
+const columnNameChoiceItemsMap = computed(() =>
   Object.fromEntries(
     node.props.columns.map<[string, UiMenuItem<string>[]]>((column) => [column.name, getChoiceItems(column.choices)]),
   ),
@@ -78,7 +78,7 @@ const removeRow = (rowIndex: number) => {
           <ResourceSurveyFieldMatrixDynamicRow
             v-for="(row, rowIndex) of rows"
             :key="rowIndex"
-            :choice-items-map
+            :column-name-choice-items-map
             :columns="node.props.columns"
             :get-header-id
             :invalid

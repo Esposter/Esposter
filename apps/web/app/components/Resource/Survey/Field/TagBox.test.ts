@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import type { SurveyTagBoxNode, SurveyTagBoxNodeProps } from "vue-survey-engine-headless";
 
+import { readDescribedByTexts } from "#src/components/Resource/Survey/Field/readDescribedByTexts.test";
 import ResourceSurveyFieldTagBox from "#src/components/Resource/Survey/Field/TagBox.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { flushPromises, mount } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { SurveyNodeType, surveyTagBoxNodePropsSchema } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldTagBox", () => {
@@ -20,7 +21,7 @@ describe("resourceSurveyFieldTagBox", () => {
     const description = "a";
     const error = "error";
     const seed = v7();
-    const title = "Favourite colour";
+    const title = "title";
     const createNode = (props: Partial<SurveyTagBoxNodeProps>): SurveyTagBoxNode => ({
       props: { ...surveyTagBoxNodePropsSchema.parse({ choices, name: "question", title, ...props }), id: v7() },
       type: SurveyNodeType.TagBox,
@@ -29,7 +30,7 @@ describe("resourceSurveyFieldTagBox", () => {
     test("shows its placeholder while nothing is picked", () => {
       expect.hasAssertions();
 
-      const placeholder = "Pick colours";
+      const placeholder = "a";
       const component = mount(ResourceSurveyFieldTagBox, {
         props: { error: "", isDisabled: false, node: createNode({ placeholder }), seed },
       });
@@ -126,13 +127,7 @@ describe("resourceSurveyFieldTagBox", () => {
       const component = mount(ResourceSurveyFieldTagBox, {
         props: { error, isDisabled: false, modelValue: [], node: createNode({ description }), seed },
       });
-      const describedBy = component.get('[role="combobox"]').attributes("aria-describedby");
-      assert.exists(describedBy);
-
-      expect(describedBy.split(" ").map((id) => component.get(`[id="${id}"]`).text())).toStrictEqual([
-        description,
-        error,
-      ]);
+      expect(readDescribedByTexts(component)).toStrictEqual([description, error]);
     });
   });
 });

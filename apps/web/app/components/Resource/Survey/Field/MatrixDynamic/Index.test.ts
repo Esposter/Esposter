@@ -47,39 +47,40 @@ const findButton = (component: ReturnType<typeof mountMatrixDynamic>, text: stri
 };
 
 describe("resourceSurveyFieldMatrixDynamic", () => {
+  const columnName = "a";
+  const label = "label";
+  const createColumn = (cellType: SurveyMatrixCellType): SurveyMatrixColumn => ({
+    cellType,
+    choices: [],
+    isRequired: false,
+    name: columnName,
+    title: columnName,
+  });
+  const createNode = (
+    rowCount: number,
+    minRowCount: number,
+    maxRowCount: number,
+    columns = [createColumn(SurveyMatrixCellType.Text)],
+  ): SurveyMatrixDynamicNode => ({
+    props: {
+      ...surveyMatrixDynamicNodePropsSchema.parse({
+        columns,
+        maxRowCount,
+        minRowCount,
+        name: "b",
+        rowCount,
+        title: label,
+      }),
+      id: v7(),
+    },
+    type: SurveyNodeType.MatrixDynamic,
+  });
+
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const columnName = "a";
-    const label = "label";
     const message = "message";
     const value = "b";
-    const createColumn = (cellType: SurveyMatrixCellType): SurveyMatrixColumn => ({
-      cellType,
-      choices: [],
-      isRequired: false,
-      name: columnName,
-      title: columnName,
-    });
-    const createNode = (
-      rowCount: number,
-      minRowCount: number,
-      maxRowCount: number,
-      columns = [createColumn(SurveyMatrixCellType.Text)],
-    ): SurveyMatrixDynamicNode => ({
-      props: {
-        ...surveyMatrixDynamicNodePropsSchema.parse({
-          columns,
-          maxRowCount,
-          minRowCount,
-          name: "b",
-          rowCount,
-          title: label,
-        }),
-        id: v7(),
-      },
-      type: SurveyNodeType.MatrixDynamic,
-    });
 
     test("is a table captioned by its title, with one row of cells per answer row", () => {
       expect.hasAssertions();
@@ -241,29 +242,8 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
       props: {
         error: "",
         isDisabled: true,
-        modelValue: [{ a: 1 }],
-        node: {
-          props: {
-            ...surveyMatrixDynamicNodePropsSchema.parse({
-              columns: [
-                {
-                  cellType: SurveyMatrixCellType.Rating,
-                  choices: [
-                    { text: "", value: "1" },
-                    { text: "", value: "2" },
-                  ],
-                  name: "a",
-                  title: "a",
-                },
-              ],
-              name: "b",
-              rowCount: 1,
-              title: "label",
-            }),
-            id: v7(),
-          },
-          type: SurveyNodeType.MatrixDynamic,
-        },
+        modelValue: [{ [columnName]: 1 }],
+        node: createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]),
       },
     });
     await flushPromises();
@@ -271,7 +251,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     assert.exists(step);
     await step.trigger("click");
 
-    expect(component.props("modelValue")).toStrictEqual([{ a: 1 }]);
+    expect(component.props("modelValue")).toStrictEqual([{ [columnName]: 1 }]);
     expect(component.emitted("update:modelValue")).toBeUndefined();
   });
 });

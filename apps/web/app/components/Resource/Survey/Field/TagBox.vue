@@ -10,7 +10,6 @@ interface Props {
   error: string;
   isDisabled: boolean;
   node: SurveyTagBoxNode;
-  // What the shuffled choices are ordered by, the session's seed, so a respondent sees one order throughout
   seed: string;
 }
 // A list of choices picked from a multi-select, whose options are keyed by this field's own id: the select writes each
@@ -35,17 +34,13 @@ const { isOtherChosen, otherText, pickedValues } = useSurveyPickedAnswer(
   node.props.hasOther,
   checkIsOtherEntry,
 );
+const otherTitle = computed(() => (checkIsBlankText(node.props.otherText) ? SURVEY_OTHER_TITLE : node.props.otherText));
 const items = computed<UiMenuItem<string>[]>(() => {
   const choices = orderedChoices.value.map((choice, index) => ({
     title: getSurveyChoiceText(choice),
     value: choiceKey(index),
   }));
-  return node.props.hasOther
-    ? [
-        ...choices,
-        { title: checkIsBlankText(node.props.otherText) ? SURVEY_OTHER_TITLE : node.props.otherText, value: otherKey },
-      ]
-    : choices;
+  return node.props.hasOther ? [...choices, { title: otherTitle.value, value: otherKey }] : choices;
 });
 const selectedKeys = computed(() => {
   const keys = orderedChoices.value.flatMap(({ value }, index) =>
@@ -90,7 +85,7 @@ const setOtherText = (text: string) => {
         v-if="isOtherChosen"
         :is-disabled="isDisabled ? true : undefined"
         is-label-hidden
-        :label="checkIsBlankText(node.props.otherText) ? SURVEY_OTHER_TITLE : node.props.otherText"
+        :label="otherTitle"
         :model-value="otherText"
         @update:model-value="(text) => setOtherText(text)"
       />

@@ -2,11 +2,12 @@
 import type { SurveyDropdownNode, SurveyDropdownNodeProps } from "vue-survey-engine-headless";
 
 import SurveyFieldDropdown from "#src/components/Resource/Survey/Field/Dropdown.vue";
+import { readDescribedByTexts } from "#src/components/Resource/Survey/Field/readDescribedByTexts.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { flushPromises, mount } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { surveyDropdownNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldDropdown", () => {
@@ -79,13 +80,7 @@ describe("resourceSurveyFieldDropdown", () => {
       const component = mount(SurveyFieldDropdown, {
         props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
-      const describedBy = component.get('[role="combobox"]').attributes("aria-describedby");
-      assert.exists(describedBy);
-
-      expect(describedBy.split(" ").map((id) => component.get(`[id="${id}"]`).text())).toStrictEqual([
-        description,
-        error,
-      ]);
+      expect(readDescribedByTexts(component)).toStrictEqual([description, error]);
     });
   });
 });
