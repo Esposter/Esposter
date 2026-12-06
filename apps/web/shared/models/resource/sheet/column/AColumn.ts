@@ -16,11 +16,6 @@ export abstract class AColumn<TColumnType extends ColumnType = ColumnType>
   size = 0;
   readonly sourceName: string = "";
   abstract readonly type: TColumnType;
-
-  constructor(init?: Partial<AColumn<TColumnType>>) {
-    super();
-    Object.assign(this, init);
-  }
 }
 
 export const createAColumnSchema = <T extends z.ZodType<ColumnType>>(typeSchema: T) =>

@@ -19,6 +19,7 @@ export const DateFormat = {
   "YYYY-MM-DDTHH:mm:ssZ": "YYYY-MM-DDTHH:mm:ssZ",
 } as const satisfies OrderedValueSet;
 export type DateFormat = (typeof DateFormat)[keyof typeof DateFormat];
-export const DateFormats = Object.values(DateFormat);
 
 export const dateFormatSchema = z.enum(DateFormat) satisfies z.ZodType<DateFormat>;
+
+export const DateFormats = Object.values(DateFormat);
