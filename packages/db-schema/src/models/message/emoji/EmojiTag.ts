@@ -9,6 +9,9 @@ export const emojiTagSchema = z.union([
   z
     .emoji()
     .max(UNICODE_EMOJI_TAG_MAX_LENGTH)
-    .refine((emojiTag) => [...EN_US_GRAPHEME_SEGMENTER.segment(emojiTag)].length === 1),
+    .refine((emojiTag) => {
+      const segments = EN_US_GRAPHEME_SEGMENTER.segment(emojiTag)[Symbol.iterator]();
+      return segments.next().done === false && segments.next().done === true;
+    }),
   z.templateLiteral([CUSTOM_EMOJI_TAG_PREFIX, z.uuidv7()]),
 ]);

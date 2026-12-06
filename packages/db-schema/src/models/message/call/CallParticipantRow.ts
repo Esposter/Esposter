@@ -11,7 +11,8 @@ export interface CallParticipantRow extends CallParticipant {
   version: number;
 }
 
-export const callParticipantRowSchema = callParticipantSchema.extend({
+export const callParticipantRowSchema = z.object({
+  ...callParticipantSchema.shape,
   deletedAt: z.union([z.null(), z.coerce.date()]),
   version: z.int().nonnegative(),
 }) satisfies z.ZodType<CallParticipantRow>;

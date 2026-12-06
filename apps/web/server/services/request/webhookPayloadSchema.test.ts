@@ -22,4 +22,11 @@ describe("webhookPayloadSchema", () => {
       true,
     );
   });
+
+  // A username is a user's name, so one of only spaces is refused as a user's own name is, rather than stored as a blank
+  test("refuses a username of only spaces, as a user's own name is refused", () => {
+    expect.hasAssertions();
+
+    expect(webhookPayloadSchema.safeParse({ content: "a", username: " " }).success).toBe(false);
+  });
 });
