@@ -170,8 +170,10 @@ apps/web/app/
   components/ImageStudio/   ModelCard, DownloadConfirmDialog, DownloadProgress, PromptForm, LoraPanel, ImageResult
   workers/imageStudio.ts    the sessions and the pipeline, off the main thread
 scripts/src/imageStudio/
-  convertModel.ts           the conversion command: export, quantize, measure, name the smaller build
-  convert/                  the uv scripts it runs: exports, LoRA slots, quantize, shard, measure
+  convertModel.ts           the conversion command: export, quantize, measure, name the smaller build, skipping a step a
+                            finished run marked and making all over with --fresh
+  writeLoraSlots.ts         the slot command: the web app's LoRA slot list, written from a build's denoiser graph
+  convert/                  the uv scripts it runs: exports, LoRA slots, their listing, quantize, shard, measure
 scripts/src/services/imageStudio/   the command's steps: licence check, uv runs, measurement, the bar
 scripts/src/models/imageStudio/     the shapes of a measured build and of the report
 ```
