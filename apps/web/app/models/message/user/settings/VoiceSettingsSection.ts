@@ -6,7 +6,7 @@ export const VoiceSettingsSection = {
   JoinSettings: "Join Settings",
 } as const;
 export type VoiceSettingsSection = (typeof VoiceSettingsSection)[keyof typeof VoiceSettingsSection];
-// The sections in the order the settings render them, which the enum's own order no longer carries
+// The sections in the order the settings render them, which the enum's own declaration order does not carry
 // Keyed by section so a new section fails the typecheck until it names its place rather than being left out of the nav
 const VoiceSettingsSectionOrder: Record<VoiceSettingsSection, number> = {
   [VoiceSettingsSection.Devices]: 0,
