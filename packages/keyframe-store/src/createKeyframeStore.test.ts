@@ -1,24 +1,15 @@
 import type { KeyframeStore } from "#src/models/KeyframeStore";
 import type { ObjectStore } from "#src/models/ObjectStore";
 import type { WrittenVersion } from "#src/models/WrittenVersion";
-import type { ResultAsync } from "neverthrow";
 
 import { createKeyframeStore } from "#src/createKeyframeStore";
 import { DELTA_FLAG, OBJECT_FLAGS_OFFSET, OBJECT_MAGIC } from "#src/services/constants";
 import { EMPTY_ANCHOR } from "#src/services/constants.test";
 import { createDocumentVersions } from "#src/services/createDocumentVersions.test";
 import { createMemoryObjectStore } from "#src/services/createMemoryObjectStore.test";
+import { unwrap } from "#src/services/unwrap.test";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
-
-// The value a call resolves to, or the error it failed with thrown, so a test reads a result in one call
-const unwrap = <T>(result: ResultAsync<T, Error>): Promise<T> =>
-  result.match(
-    (value) => value,
-    (error) => {
-      throw error;
-    },
-  );
 
 const countKeyframes = (writtenVersions: WrittenVersion[]) =>
   writtenVersions.filter(({ baseHash }) => !baseHash).length;

@@ -1,23 +1,14 @@
 import type { VersionAnchor } from "#src/models/VersionAnchor";
-import type { ResultAsync } from "neverthrow";
 
 import { createKeyframeStore } from "#src/createKeyframeStore";
 import { EMPTY_ANCHOR } from "#src/services/constants.test";
 import { createDocumentVersions } from "#src/services/createDocumentVersions.test";
 import { createMemoryObjectStore } from "#src/services/createMemoryObjectStore.test";
+import { unwrap } from "#src/services/unwrap.test";
 import { takeOne } from "@esposter/shared";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { randomBytes } from "node:crypto";
 import { describe, test } from "vitest";
-
-// The value a call resolves to, or the error it failed with thrown, so a bench reads a result in one call
-const unwrap = <T>(result: ResultAsync<T, Error>): Promise<T> =>
-  result.match(
-    (value) => value,
-    (error) => {
-      throw error;
-    },
-  );
 
 // Roughly 60 KB, 600 KB and 6 MB of tabular JSON — the shape the store exists for, at the sizes a document here
 // Actually reaches
