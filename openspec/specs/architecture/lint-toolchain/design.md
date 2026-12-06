@@ -81,6 +81,8 @@ The type-aware rules read the `.ts` files of the program and never a component's
 
 **`typescript/no-unsafe-type-assertion` is on wherever code ships, and off for test doubles.** The rule is what makes an irreducible cast visible and reasoned, so it holds every file that runs in production. A test double is a cast by construction, a partial fake standing in for the type its consumer takes, so the rule is off by one override over the trees whose construct that is: test, bench and fixture files, the `test/` setup folders, and `packages/db-mock`, which exists only to stand in for the platform in tests. Every site there gives the same reason, and a reason repeated at every site is the cue that the rule misreads the construct, which the repair ladder answers with a scope. Rejected: the rule on in those trees with a directive per cast, which would carry one reason hundreds of times and make it a reason nobody reads.
 
+**A plugin's gate is stated once, in the spec.** The requirement "A local plugin passes the plugin gates" carries the three lists a plugin may keep — a construct's own domain as a scope, a mechanism's own definition sites, a library's vocabulary — and retires a plugin whose exceptions are the repository's own names. The oxlint skill asks the gates and keeps no table of plugins, since each plugin's header says what it reads. Rejected: the exemption stated in the skill alone, which left the spec retiring a plugin the skill kept.
+
 **An unused disable directive fails the lint.** `reportUnusedDisableDirectives` is `"error"` in `oxlint.config.ts`, so a directive a change leaves with nothing to suppress is reported where it sits, and `lint:fix` deletes it. Rejected: the hunt by hand, which let stale directives collect between runs; and the CLI flag, which would add a switch to every lint script.
 
 **`typescript/no-unsafe-enum-assignment` is off.** The repository declares no `enum`, since `erasableSyntaxOnly` refuses one, so the rule asks the checker for types it cannot report on, and it was the costliest rule of the type-aware pass.
@@ -133,4 +135,4 @@ Each names the root `vite.config.ts` as its configuration. Otherwise `format()` 
 
 `scopedStyleSyntaxes.ts` reads two static tables of the HTML standard: the tag names in `htmlTagNames.ts` and each element's attributes in `htmlElementAttributes.ts`. Both are typed constants copied from the upstream `html-tag-names` and `html-element-attributes` packages under their MIT notice, and each file's header names the upstream release it came from. A refresh re-crawls the standard and re-checks those headers.
 
-The tag names do not yet include `selectedcontent`, which the standard defines, so the ban does not check it until a refresh adds it.
+`htmlTagNames.ts` adds `selectedcontent` to the release's list, which the standard defines and the release predates, and its header says so; a refresh that finds it in the crawl drops the addition.

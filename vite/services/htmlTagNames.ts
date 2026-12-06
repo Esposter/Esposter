@@ -1,7 +1,8 @@
 /**
  * The tag names of the HTML standard, as `html-tag-names` 2.1.0 (https://github.com/wooorm/html-tag-names) lists
  * them. The upstream's build script crawls the WHATWG HTML living standard, and this data is that crawl as it stood
- * when the release was cut. It predates the `selectedcontent` element, so a refresh adds it.
+ * when the release was cut, plus `selectedcontent`, which the standard defines and the release predates; a refresh
+ * finds it in the crawl and the addition goes.
  *
  * (The MIT License)
  *
@@ -144,6 +145,7 @@ export const htmlTagNames: readonly string[] = [
   "search",
   "section",
   "select",
+  "selectedcontent",
   "shadow",
   "slot",
   "small",
