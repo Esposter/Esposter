@@ -227,8 +227,8 @@ catalogs:
       specifier: ^2.3.0
       version: 2.3.0
     '@fontsource/signika':
-      specifier: ^5.3.0
-      version: 5.3.0
+      specifier: ^5.3.1
+      version: 5.3.1
     '@hpcc-js/wasm-graphviz':
       specifier: ^1.32.0
       version: 1.32.0
@@ -1438,7 +1438,7 @@ importers:
         version: link:../configuration
       '@fontsource/signika':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@tsdown/css':
         specifier: 'catalog:'
         version: 0.23.8(jiti@2.7.0)(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
@@ -1541,7 +1541,7 @@ importers:
         version: link:../shared-node
       '@fontsource/signika':
         specifier: 'catalog:'
-        version: 5.3.0
+        version: 5.3.1
       '@tsdown/css':
         specifier: 'catalog:'
         version: 0.23.8(jiti@2.7.0)(postcss@8.5.34)(tsdown@0.23.8)(yaml@2.9.1)
@@ -2931,8 +2931,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource/signika@5.3.0':
-    resolution: {integrity: sha512-X2AwuFR6sqGeO9zwjsZjnAkv2NSvDbflhyolpATZBHo465xZGGCJmEsTfQUoooCaCBKdW43sD36ueQIu7/2p7Q==}
+  '@fontsource/signika@5.3.1':
+    resolution: {integrity: sha512-JTFtDNL/p8PgjXdmX8g7rNzR7M8yqzpXmM5p7OCZ1F1FNYyYvjf3XPbwRSC2KgFjaPMhcXCDq4b2MV8NGolDKw==}
 
   '@gar/promise-retry@1.0.3':
     resolution: {integrity: sha512-GmzA9ckNokPypTg10pgpeHNQe7ph+iIKKmhKu3Ob9ANkswreCx7R3cKmY781K8QK3AqVL3xVh9A42JvIAbkkSA==}
@@ -11995,7 +11995,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource/signika@5.3.0': {}
+  '@fontsource/signika@5.3.1': {}
 
   '@gar/promise-retry@1.0.3': {}
 
