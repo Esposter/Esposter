@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import type { SurveyRadioGroupNode } from "vue-survey-engine-headless";
+import type { SurveyRadioGroupNode, SurveyRadioGroupNodeProps } from "vue-survey-engine-headless";
 
 import SurveyFieldRadioGroup from "#src/components/Resource/Survey/Field/RadioGroup.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -20,13 +20,10 @@ describe("resourceSurveyFieldRadioGroup", () => {
     ];
     const description = "a";
     const error = "message";
-    const title = "Favourite colour";
+    const title = "title";
     const seed = v7();
-    const createNode = (hasOther?: boolean, choicesOrder?: SurveyChoicesOrder): SurveyRadioGroupNode => ({
-      props: {
-        ...surveyRadioGroupNodePropsSchema.parse({ choices, choicesOrder, hasOther, name: "a", title }),
-        id: v7(),
-      },
+    const createNode = (props: Partial<SurveyRadioGroupNodeProps> = {}): SurveyRadioGroupNode => ({
+      props: { ...surveyRadioGroupNodePropsSchema.parse({ choices, name: "a", title, ...props }), id: v7() },
       type: SurveyNodeType.RadioGroup,
     });
 
@@ -56,7 +53,12 @@ describe("resourceSurveyFieldRadioGroup", () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldRadioGroup, {
-        props: { error: "", isDisabled: false, node: createNode(undefined, SurveyChoicesOrder.Descending), seed },
+        props: {
+          error: "",
+          isDisabled: false,
+          node: createNode({ choicesOrder: SurveyChoicesOrder.Descending }),
+          seed,
+        },
       });
       const texts = component.findAll('[role="radio"]').map((radio) => radio.text());
 
@@ -80,7 +82,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldRadioGroup, {
-        props: { error: "", isDisabled: false, node: createNode(true), seed },
+        props: { error: "", isDisabled: false, node: createNode({ hasOther: true }), seed },
       });
       const other = component.findAll('[role="radio"]')[choices.length];
       await other?.trigger("click");
@@ -102,15 +104,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldRadioGroup, {
-        props: {
-          error,
-          isDisabled: false,
-          node: {
-            props: { ...surveyRadioGroupNodePropsSchema.parse({ choices, description, name: "a", title }), id: v7() },
-            type: SurveyNodeType.RadioGroup,
-          },
-          seed,
-        },
+        props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
       const describedBy = component.get('[role="radiogroup"]').attributes("aria-describedby");
       assert.exists(describedBy);

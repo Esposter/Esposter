@@ -34,7 +34,7 @@ const updateItem = (name: string, text: string) => {
           :label="getSurveyQuestionTitle(item)"
           :model-value="getSurveyAnswerText(answers[item.name])"
           :type="SURVEY_TEXT_FIELD_TYPES[item.inputType]"
-          @update:model-value="(text) => updateItem(item.name, text)"
+          @update:model-value="(newModelValue) => updateItem(item.name, newModelValue)"
         />
       </div>
     </template>

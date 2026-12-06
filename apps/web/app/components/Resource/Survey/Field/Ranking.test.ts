@@ -52,8 +52,6 @@ describe("resourceSurveyFieldRanking", () => {
       expect(component.emitted<[SurveyAnswerValue[]]>("update:modelValue")?.map(([answer]) => answer)).toStrictEqual([
         [0, -1, 0.1],
       ]);
-
-      component.unmount();
     });
 
     test("shows its error beside the list, which is described by it, and marks no list invalid", async () => {

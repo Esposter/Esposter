@@ -4,6 +4,7 @@ import type { SurveyCheckboxNode, SurveyCheckboxNodeProps } from "vue-survey-eng
 import ResourceSurveyFieldCheckbox from "#src/components/Resource/Survey/Field/Checkbox.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
+import { SURVEY_NONE_TITLE, SURVEY_OTHER_TITLE } from "#src/services/resource/survey/constants";
 import { flushPromises, mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -26,7 +27,7 @@ describe("resourceSurveyFieldCheckbox", () => {
     const error = "error";
     const otherText = "a";
     const seed = v7();
-    const title = "Favourite colour";
+    const title = "title";
     const createNode = (props: Partial<SurveyCheckboxNodeProps>): SurveyCheckboxNode => ({
       props: { ...surveyCheckboxNodePropsSchema.parse({ choices, name: "question", title, ...props }), id: v7() },
       type: SurveyNodeType.Checkbox,
@@ -112,7 +113,7 @@ describe("resourceSurveyFieldCheckbox", () => {
       const component = mount(ResourceSurveyFieldCheckbox, {
         props: { error: "", isDisabled: false, modelValue: [1], node: createNode({ hasNone: true }), seed },
       });
-      await component.get('[aria-label="None"]').trigger("click");
+      await component.get(`[aria-label="${SURVEY_NONE_TITLE}"]`).trigger("click");
 
       expect(component.emitted("update:modelValue")).toStrictEqual([[["none"]]]);
 
@@ -133,7 +134,7 @@ describe("resourceSurveyFieldCheckbox", () => {
 
       expect(component.find("input").exists()).toBe(false);
 
-      await component.get('[aria-label="Other"]').trigger("click");
+      await component.get(`[aria-label="${SURVEY_OTHER_TITLE}"]`).trigger("click");
 
       expect(component.emitted("update:modelValue")).toStrictEqual([[[1, ""]]]);
     });
@@ -168,7 +169,7 @@ describe("resourceSurveyFieldCheckbox", () => {
           seed,
         },
       });
-      await component.get('[aria-label="Other"]').trigger("click");
+      await component.get(`[aria-label="${SURVEY_OTHER_TITLE}"]`).trigger("click");
       await component.setProps({ modelValue: [""] });
       await component.get("input").setValue("a");
       await component.setProps({ modelValue: ["a"] });

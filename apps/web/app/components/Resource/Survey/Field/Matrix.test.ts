@@ -6,7 +6,7 @@ import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 import { surveyMatrixNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldMatrix", () => {
@@ -81,7 +81,8 @@ describe("resourceSurveyFieldMatrix", () => {
         props: { error: "", isDisabled: false, node },
       });
       const [firstGroup] = component.findAll('[role="radiogroup"]');
-      const [first] = firstGroup?.findAll('[role="radio"]') ?? [];
+      assert.exists(firstGroup);
+      const [first] = firstGroup.findAll('[role="radio"]');
       await first?.trigger("click");
 
       expect(

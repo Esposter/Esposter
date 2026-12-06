@@ -80,8 +80,6 @@ describe("resourceSurveyFieldImagePicker", () => {
       expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")?.map(([answer]) => answer)).toStrictEqual([
         0.1,
       ]);
-
-      component.unmount();
     });
 
     test("answers a list of the pictures picked when several may be picked", async () => {

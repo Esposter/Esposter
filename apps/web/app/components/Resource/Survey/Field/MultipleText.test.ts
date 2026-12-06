@@ -18,19 +18,15 @@ describe("resourceSurveyFieldMultipleText", () => {
     const itemTitles = ["A", "B"];
     const text = "text";
     const title = "title";
-    const createNode = (isRequired = false, isFirstItemRequired = false): SurveyMultipleTextNode => ({
-      props: {
-        ...surveyMultipleTextNodePropsSchema.parse({
-          isRequired,
-          items: [
-            { inputType: "text", isRequired: isFirstItemRequired, name: "a", title: "A" },
-            { inputType: "text", name: "b", title: "B" },
-          ],
-          name: "a",
-          title,
-        }),
-        id,
-      },
+    const createNode = (
+      isRequired = false,
+      isFirstItemRequired = false,
+      items = [
+        { inputType: "text", isRequired: isFirstItemRequired, name: "a", title: "A" },
+        { inputType: "text", name: "b", title: "B" },
+      ],
+    ): SurveyMultipleTextNode => ({
+      props: { ...surveyMultipleTextNodePropsSchema.parse({ isRequired, items, name: "a", title }), id },
       type: SurveyNodeType.MultipleText,
     });
     const node = createNode();
@@ -83,17 +79,7 @@ describe("resourceSurveyFieldMultipleText", () => {
         props: {
           error: "",
           isDisabled: false,
-          node: {
-            props: {
-              ...surveyMultipleTextNodePropsSchema.parse({
-                items: [{ inputType: "email", name: "a", title: "A" }],
-                name: "a",
-                title,
-              }),
-              id,
-            },
-            type: SurveyNodeType.MultipleText,
-          },
+          node: createNode(false, false, [{ inputType: "email", name: "a", title: "A" }]),
         },
       });
 

@@ -2,7 +2,7 @@
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { SurveyAnswerValue, SurveyBooleanNode } from "vue-survey-engine-headless";
 
-import { SURVEY_NO_TITLE, SURVEY_YES_TITLE } from "#src/services/resource/survey/constants";
+import { SURVEY_BOOLEAN_VALUE_ITEMS } from "#src/services/resource/survey/constants";
 import { checkIsBlankText } from "@esposter/shared";
 import { SurveyBooleanDisplayStyle } from "vue-survey-engine-headless";
 
@@ -25,10 +25,12 @@ const isChecked = computed({
 // The label beside a switch or a box is the one the question gives its state, and empty until it gives one
 const stateLabel = computed(() => (isChecked.value ? node.props.labelTrue : node.props.labelFalse));
 // A radio group holds its answer as text, so each of its two options is read back as the boolean it stands for
-const items = computed<UiMenuItem<string>[]>(() => [
-  { title: checkIsBlankText(node.props.labelTrue) ? SURVEY_YES_TITLE : node.props.labelTrue, value: "true" },
-  { title: checkIsBlankText(node.props.labelFalse) ? SURVEY_NO_TITLE : node.props.labelFalse, value: "false" },
-]);
+const items = computed<UiMenuItem<string>[]>(() =>
+  SURVEY_BOOLEAN_VALUE_ITEMS.map(({ title, value }) => {
+    const label = value === "true" ? node.props.labelTrue : node.props.labelFalse;
+    return { title: checkIsBlankText(label) ? title : label, value };
+  }),
+);
 const choice = computed({
   get: () => (answer.value === undefined ? undefined : String(answer.value)),
   set: (value) => {

@@ -81,7 +81,7 @@ const setOtherText = (text: string) => {
           :is-mixed="isSomeChosen && !isAllChosen ? true : undefined"
           :label="checkIsBlankText(node.props.selectAllText) ? 'Select all' : node.props.selectAllText"
           :model-value="isAllChosen"
-          @update:model-value="(isPicked) => toggleAll(isPicked)"
+          @update:model-value="(newModelValue) => toggleAll(newModelValue)"
         />
         <UiCheckbox
           v-for="choice of orderedChoices"
@@ -91,7 +91,7 @@ const setOtherText = (text: string) => {
           :disabled="isDisabled"
           :label="getSurveyChoiceText(choice)"
           :model-value="checkIsChosen(choice.value)"
-          @update:model-value="(isPicked: boolean) => toggleChoice(choice.value, isPicked)"
+          @update:model-value="(newModelValue: boolean) => toggleChoice(choice.value, newModelValue)"
         />
         <UiCheckbox
           v-if="node.props.hasNone"
@@ -100,7 +100,7 @@ const setOtherText = (text: string) => {
           :disabled="isDisabled"
           :label="checkIsBlankText(node.props.noneText) ? SURVEY_NONE_TITLE : node.props.noneText"
           :model-value="isNoneChosen"
-          @update:model-value="(isPicked) => toggleNone(isPicked)"
+          @update:model-value="(newModelValue) => toggleNone(newModelValue)"
         />
         <template v-if="node.props.hasOther">
           <UiCheckbox
@@ -109,7 +109,7 @@ const setOtherText = (text: string) => {
             :disabled="isDisabled"
             :label="checkIsBlankText(node.props.otherText) ? SURVEY_OTHER_TITLE : node.props.otherText"
             :model-value="isOtherChosen"
-            @update:model-value="(isPicked) => toggleOther(isPicked)"
+            @update:model-value="(newModelValue) => toggleOther(newModelValue)"
           />
           <UiTextField
             v-if="isOtherChosen"
@@ -117,7 +117,7 @@ const setOtherText = (text: string) => {
             is-label-hidden
             :label="checkIsBlankText(node.props.otherText) ? SURVEY_OTHER_TITLE : node.props.otherText"
             :model-value="otherText"
-            @update:model-value="(text) => setOtherText(text)"
+            @update:model-value="(newModelValue) => setOtherText(newModelValue)"
           />
         </template>
       </div>

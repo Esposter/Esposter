@@ -51,7 +51,7 @@ const updateRow = (row: SurveyChoice, columnKey: string | undefined) => {
                     :items="columnItems"
                     :label="getSurveyChoiceText(row)"
                     :model-value="getColumnKey(row)"
-                    @update:model-value="(columnKey) => updateRow(row, columnKey)"
+                    @update:model-value="(newModelValue) => updateRow(row, newModelValue)"
                   />
                 </td>
               </tr>

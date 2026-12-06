@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import type { SurveyDropdownNode } from "vue-survey-engine-headless";
+import type { SurveyDropdownNode, SurveyDropdownNodeProps } from "vue-survey-engine-headless";
 
 import SurveyFieldDropdown from "#src/components/Resource/Survey/Field/Dropdown.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -20,10 +20,10 @@ describe("resourceSurveyFieldDropdown", () => {
     ];
     const description = "a";
     const error = "message";
-    const title = "Favourite colour";
+    const title = "title";
     const seed = v7();
-    const createNode = (): SurveyDropdownNode => ({
-      props: { ...surveyDropdownNodePropsSchema.parse({ choices, name: "a", title }), id: v7() },
+    const createNode = (props: Partial<SurveyDropdownNodeProps> = {}): SurveyDropdownNode => ({
+      props: { ...surveyDropdownNodePropsSchema.parse({ choices, name: "a", title, ...props }), id: v7() },
       type: SurveyNodeType.Dropdown,
     });
 
@@ -40,17 +40,9 @@ describe("resourceSurveyFieldDropdown", () => {
     test("shows its placeholder while nothing is picked", () => {
       expect.hasAssertions();
 
-      const placeholder = "Pick a colour";
+      const placeholder = "a";
       const component = mount(SurveyFieldDropdown, {
-        props: {
-          error: "",
-          isDisabled: false,
-          node: {
-            props: { ...surveyDropdownNodePropsSchema.parse({ choices, name: "a", placeholder, title }), id: v7() },
-            type: SurveyNodeType.Dropdown,
-          },
-          seed,
-        },
+        props: { error: "", isDisabled: false, node: createNode({ placeholder }), seed },
       });
 
       expect(component.get('[role="combobox"]').text()).toBe(placeholder);
@@ -85,15 +77,7 @@ describe("resourceSurveyFieldDropdown", () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldDropdown, {
-        props: {
-          error,
-          isDisabled: false,
-          node: {
-            props: { ...surveyDropdownNodePropsSchema.parse({ choices, description, name: "a", title }), id: v7() },
-            type: SurveyNodeType.Dropdown,
-          },
-          seed,
-        },
+        props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
       const describedBy = component.get('[role="combobox"]').attributes("aria-describedby");
       assert.exists(describedBy);

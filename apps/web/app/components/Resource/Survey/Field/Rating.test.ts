@@ -18,7 +18,7 @@ describe("resourceSurveyFieldRating", () => {
 
     const error = "error";
     const rateCount = 3;
-    const title = "Favourite colour";
+    const title = "title";
     const createNode = (rateType: SurveyRatingType, count: number, rateMin: 0 | 1 = 1): SurveyRatingNode => ({
       props: {
         ...surveyRatingNodePropsSchema.parse({ name: "question", rateCount: count, rateMin, rateType, title }),

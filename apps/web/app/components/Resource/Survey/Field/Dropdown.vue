@@ -26,7 +26,7 @@ defineProps<Props>();
         :label="title"
         :model-value="selectedKey ?? ''"
         :placeholder="node.props.placeholder"
-        @update:model-value="(key) => pick(key)"
+        @update:model-value="(newModelValue) => pick(newModelValue)"
       />
     </template>
   </ResourceSurveyFieldSingleChoice>

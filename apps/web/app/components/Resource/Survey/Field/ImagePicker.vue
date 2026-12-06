@@ -60,7 +60,7 @@ const onSelect = (keys: string[] | undefined = []) => {
         :items
         :label="title"
         :model-value="selectedKeys"
-        @update:model-value="(keys) => onSelect(keys)"
+        @update:model-value="(newModelValue) => onSelect(newModelValue)"
       >
         <template #mark="{ item }">
           <NuxtImg

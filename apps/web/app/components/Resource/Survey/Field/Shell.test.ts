@@ -9,7 +9,7 @@ import { surveyTextNodePropsSchema } from "vue-survey-engine-headless";
 const slot = ({ describedBy }: { describedBy?: string | undefined }) => h("input", { "aria-describedby": describedBy });
 
 describe("resourceSurveyFieldShell", () => {
-  const description = "Pick one";
+  const description = "a";
   const error = "message";
   const title = "title";
   const mountShell = (props: { description?: string; error?: string; isRequired?: boolean } = {}) =>

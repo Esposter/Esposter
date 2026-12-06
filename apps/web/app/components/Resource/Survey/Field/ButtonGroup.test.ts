@@ -18,7 +18,7 @@ describe("resourceSurveyFieldButtonGroup", () => {
       { text: "", value: 2 },
     ];
     const error = "error";
-    const title = "Favourite colour";
+    const title = "title";
     const node: SurveyButtonGroupNode = {
       props: { ...surveyButtonGroupNodePropsSchema.parse({ choices, name: "question", title }), id: v7() },
       type: SurveyNodeType.ButtonGroup,
