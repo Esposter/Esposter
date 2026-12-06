@@ -137,7 +137,7 @@ The repository declares no certificate. Each hosted hostname is one label under 
 | `packages/hosted-assets/src/services/dropHostedAssetFile.ts`                              | a product's drop of one object from the cache by its url, so its next read fetches it again     |
 | `scripts/src/models/hostedAssets/HostedAssetProduct.ts`                                   | the product declaration: bucket, lock, name, scopes and source                                  |
 | `scripts/src/services/hostedAssets/getHostedAssetProducts.ts`                             | the list of every product the tools cover                                                       |
-| `scripts/src/services/hostedAssets/getHostedAssetLockPaths.ts`                            | the repository path of every product's lock, which the mirror's key hashes                      |
+| `scripts/src/services/hostedAssets/getHostedAssetLockPaths.ts`                            | the repository path of every records product's lock, which the mirror's key hashes              |
 | `scripts/src/services/hostedAssets/constants.ts`                                          | the object cap, the audio refusals, the reuse and retention windows, and the concurrency bounds |
 | `scripts/src/services/hostedAssets/assertHostedAssetSource.ts`                            | refuses an uncompressed, oversized or untyped source file, naming it                            |
 | `scripts/src/services/hostedAssets/readHostedAssetSourceFolder.ts`                        | walks a files product's folder, refusing symbolic links and skipping unhosted extensions        |
