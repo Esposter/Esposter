@@ -659,8 +659,8 @@ catalogs:
       specifier: ^4.171.0
       version: 4.171.0
     write-excel-file:
-      specifier: ^4.1.3
-      version: 4.1.3
+      specifier: ^4.1.4
+      version: 4.1.4
     zod:
       specifier: ^4.6.7
       version: 4.6.7
@@ -1115,7 +1115,7 @@ importers:
         version: link:../../packages/vue-survey-engine-headless
       write-excel-file:
         specifier: 'catalog:'
-        version: 4.1.3(bare-buffer@3.7.4)
+        version: 4.1.4(bare-buffer@3.7.4)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -11220,8 +11220,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  write-excel-file@4.1.3:
-    resolution: {integrity: sha512-7w6aqUnkEYCHAfBX3zFewjvOnalsy4rkSNkyoYNSYn0mY565ZYyxJu/4/t370CUe8CvPuIRmU18FuVjvH67HfQ==}
+  write-excel-file@4.1.4:
+    resolution: {integrity: sha512-4EgyV43/X9YPIetgmrA268v2re0ZFm7L/lpS9whPbO4PTF+wet/UdXDulb+Aj7XPx5TXEStNbqOPnOR0ym9oHg==}
     engines: {node: '>=18'}
 
   write-file-atomic@6.0.0:
@@ -21818,7 +21818,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  write-excel-file@4.1.3(bare-buffer@3.7.4):
+  write-excel-file@4.1.4(bare-buffer@3.7.4):
     dependencies:
       archiver-node: 8.0.9(bare-buffer@3.7.4)
       fflate: 0.8.3
