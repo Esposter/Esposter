@@ -16,8 +16,8 @@ const vitestConfiguration: ViteUserConfig = defineConfig({
     // Its own project, so nothing here knows what any of them contains.
     projects: [...parseWorkspacePackageGlobs(readFileSync(resolve(import.meta.dirname, WORKSPACE_FILE), "utf8"))],
     // A `--changed` run selects every file when a changed path matches one of these. Vitest's own default names the
-    // Manifests and the Vite and Vitest configs; the lockfile, the workspace file and the node version change what every
-    // Test runs on and no test imports them
+    // Manifests and the Vite and Vitest configs; the lockfile, the workspace file and the node version change what
+    // Every test runs on and no test imports them
     forceRerunTriggers: [
       ...configDefaults.forceRerunTriggers,
       `**/${LOCKFILE}`,
