@@ -18,15 +18,16 @@ export const getVitestConfiguration = (
   projectTestConfiguration: NonNullable<ViteUserConfig["test"]> = {},
 ): SetRequired<ViteUserConfig, "test"> => {
   const vueTestConfiguration = getVueTestConfiguration();
+  const sourceConditions = [SOURCE_CONDITION, ...defaultServerConditions];
   return {
     resolve: {
       // Opts into the arm a workspace package exports its own TypeScript under, so a test runs against a
       // Sibling's source rather than whatever its `dist` happened to hold when it was last built. Vite's own
       // Defaults are spread back in because this field replaces them rather than adding to it — dropping
       // `module` and `node` silently re-resolves half the dependency tree.
-      conditions: [SOURCE_CONDITION, ...defaultServerConditions],
+      conditions: sourceConditions,
     },
-    ssr: { resolve: { conditions: [SOURCE_CONDITION, ...defaultServerConditions] } },
+    ssr: { resolve: { conditions: sourceConditions } },
     test: {
       exclude: [...configDefaults.exclude, BROWSER_TEST_GLOB],
       ...(projectDirectory ? { globalSetup: getMockDatabaseGlobalSetup(projectDirectory) } : {}),

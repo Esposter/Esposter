@@ -8,8 +8,8 @@ import { defaultServerConditions, mergeAlias } from "vite";
 // Are handed in and only the app's own are written here: the project name every member is addressed by, the
 // Vue worker flags, the env stub reset and a bench run's timeouts all arrive with it. The app's options go
 // Through the factory rather than over its result, which lays them over the shared ones and under a bench run's.
-// Its `resolve` is not taken: how the app reaches its siblings is the Nuxt wiring's, which `defineVitestProject`
-// Resolves
+// Its `resolve` is not taken, since `defineVitestProject` resolves the Nuxt wiring's own. The sibling-source
+// Conditions and the `cloudflare:workers` alias are set on that result below
 const nuxtEnvironmentOptions = getNuxtEnvironmentOptions(import.meta.dirname);
 const { test } = getVitestConfiguration(import.meta.dirname, {
   environmentOptions: nuxtEnvironmentOptions,
@@ -42,8 +42,7 @@ vitestConfig.test.globalSetup = [
   ...[vitestConfig.test.globalSetup ?? []].flat(),
   "./server/trpc/liveTopicWakeCheckGlobal.ts",
 ];
-// `cloudflare:workers` exists only in the Workers runtime, so the server's imports of it resolve to the package whose
-// `env` `createMockDb` fills with the file's Miniflare bindings
+const sourceConditions = [SOURCE_CONDITION, ...defaultServerConditions];
 vitestConfig.ssr = {
   ...vitestConfig.ssr,
   resolve: {
@@ -53,7 +52,9 @@ vitestConfig.ssr = {
 };
 vitestConfig.resolve = {
   ...vitestConfig.resolve,
-  conditions: [SOURCE_CONDITION, ...defaultServerConditions],
+  conditions: sourceConditions,
+  // `cloudflare:workers` exists only in the Workers runtime, so the server's imports of it resolve to the
+  // Package whose `env` `createMockDb` fills with the file's Miniflare bindings
   alias:
     mergeAlias(vitestConfig.resolve?.alias, { "cloudflare:workers": "@esposter/db-mock/cloudflare-workers" }) ?? {},
 };
