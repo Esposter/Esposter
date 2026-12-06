@@ -2,7 +2,7 @@
 
 ## Why
 
-Review 032cb39a9a86..c13b0b5c50d1 (issue #3644) found that when lint forced the `as const` objects into alphabetical key order (`sorting/sort-objects`), the display order of many sets moved into a second, hand-written array beside the object. Nothing ties such an array to its object. A member added to the object but not to the array typechecks, lints and tests green, then silently disappears from the screen, the schema or the store that reads the array. The [value-sets](../../specs/architecture/value-sets/design.md) design already refuses a second declaration of a set. An ordered list is one more, and the design does not cover it.
+Review 032cb39a9a86..c13b0b5c50d1 (issue #3644) found that when lint forced the `as const` objects into alphabetical key order (`sorting/sort-objects`), the display order of many sets moved into a second, hand-written array beside the object. Nothing ties such an array to its object. A member added to the object but not to the array typechecks, lints and tests green, then silently disappears from the screen, the schema or the store that reads the array. The [value-sets](../../../specs/architecture/value-sets/design.md) design already refuses a second declaration of a set. An ordered list is one more, and the design does not cover it.
 
 ## What Changes
 
@@ -19,4 +19,4 @@ No spec delta: this is a refactor of how existing lists are declared, and no beh
 
 - Changing any display order. The order each list encodes stays as it is.
 - A subset of a set's members chosen for one purpose, which stays a list.
-- The `genshin-world` boundary question the same review raised, which is task 4.1 of the [genshin data publishes](../genshin-data-publishes/tasks.md) change, beside the level coefficient records it concerns.
+- The `genshin-world` boundary question the same review raised, which is task 4.1 of the [genshin data publishes](../../genshin-data-publishes/tasks.md) change, beside the level coefficient records it concerns.
