@@ -6,14 +6,14 @@ import { computed, onMounted, onScopeDispose, shallowRef, toValue, watch } from 
 
 export const useCanvasFrame = ({
   css,
-  fill,
   frame,
+  isFill,
   pane,
   width,
 }: {
   css: MaybeRefOrGetter<string>;
-  fill?: MaybeRefOrGetter<boolean>;
   frame: Ref<HTMLIFrameElement | null | undefined>;
+  isFill?: MaybeRefOrGetter<boolean>;
   pane: Ref<HTMLElement | null | undefined>;
   width: MaybeRefOrGetter<number>;
 }): {
@@ -27,7 +27,9 @@ export const useCanvasFrame = ({
   const paneHeight = shallowRef(0);
   const paneWidth = shallowRef(0);
   const frameBody = computed(() => frameDocument.value?.body);
-  const frameWidth = computed(() => getFrameWidth(toValue(width), toValue(fill ?? false), paneWidth.value));
+  const frameWidth = computed(() =>
+    getFrameWidth({ isFill: toValue(isFill ?? false), paneWidth: paneWidth.value, width: toValue(width) }),
+  );
   const frameScale = computed(() => getFrameScale(paneWidth.value, frameWidth.value));
   const frameStyle = computed(() => ({
     height: `${paneHeight.value / frameScale.value}px`,
@@ -52,7 +54,7 @@ export const useCanvasFrame = ({
   });
   onScopeDispose(() => resizeObserver?.disconnect());
 
-  const handleLoad = (): void => {
+  const onLoad = (): void => {
     const contentWindow = frame.value?.contentWindow;
     const contentDocument = frame.value?.contentDocument;
     if (!contentWindow || !contentDocument) return;
@@ -71,14 +73,13 @@ export const useCanvasFrame = ({
   watch(
     frame,
     (frameElement, _previousFrameElement, onCleanup) => {
-      frameElement?.addEventListener("load", handleLoad);
+      frameElement?.addEventListener("load", onLoad);
       onCleanup(() => {
-        frameElement?.removeEventListener("load", handleLoad);
+        frameElement?.removeEventListener("load", onLoad);
       });
     },
     { flush: "sync", immediate: true },
   );
-
   // The page's css is replaced at most once per animation frame, so a burst of style patches writes the sheet once
   watch([frameStyleSheet, () => toValue(css)], ([styleSheet, cssText], _previous, onCleanup) => {
     const styleFrame = requestAnimationFrame(() => styleSheet?.replaceSync(cssText));

@@ -12,7 +12,7 @@ describe(useCanvasFrame, () => {
   const CanvasFrameTest = defineComponent({
     props: {
       css: { default: "", type: String },
-      fill: { default: false, type: Boolean },
+      isFill: { default: false, type: Boolean },
       paneWidth: { required: true, type: Number },
       width: { required: true, type: Number },
     },
@@ -34,8 +34,8 @@ describe(useCanvasFrame, () => {
       const pane = shallowRef<HTMLElement>();
       const { frameBody, frameStyle, loaded } = useCanvasFrame({
         css: () => props.css,
-        fill: () => props.fill,
         frame,
+        isFill: () => props.isFill,
         pane,
         width: () => props.width,
       });
@@ -45,9 +45,11 @@ describe(useCanvasFrame, () => {
 
   // The desktop frame in a narrower pane, which most tests spread and override
   const baseFrameProps = { paneWidth: 600, width: 992 };
+  const frameColor = "rgb(255, 0, 0)";
+  const tabletWidth = 768;
 
   const mountCanvasFrame = (
-    props: { css?: string; fill?: boolean; paneWidth: number; width: number },
+    props: { css?: string; isFill?: boolean; paneWidth: number; width: number },
     slotContent?: () => VNodeChild,
   ): VueWrapper<InstanceType<typeof CanvasFrameTest>> => {
     const wrapper = mount(CanvasFrameTest, {
@@ -75,31 +77,29 @@ describe(useCanvasFrame, () => {
   test("a desktop frame is never narrower than its least width", async () => {
     expect.hasAssertions();
 
-    const frame = await settleFrame(mountCanvasFrame({ ...baseFrameProps, fill: true }));
+    const frame = await settleFrame(mountCanvasFrame({ ...baseFrameProps, isFill: true }));
 
-    expect(frame.contentWindow?.innerWidth).toBe(992);
-    expect(frame.getBoundingClientRect().width).toBeCloseTo(600, 0);
+    expect(frame.contentWindow?.innerWidth).toBe(baseFrameProps.width);
+    expect(frame.getBoundingClientRect().width).toBeCloseTo(baseFrameProps.paneWidth, 0);
   });
 
   test("a tablet frame draws at its fixed width", async () => {
     expect.hasAssertions();
 
-    const frame = await settleFrame(mountCanvasFrame({ fill: false, paneWidth: 1024, width: 768 }));
+    const frame = await settleFrame(mountCanvasFrame({ isFill: false, paneWidth: 1024, width: tabletWidth }));
 
-    expect(frame.contentWindow?.innerWidth).toBe(768);
+    expect(frame.contentWindow?.innerWidth).toBe(tabletWidth);
   });
 
   test("a page's body style does not restyle the editor", async () => {
     expect.hasAssertions();
 
     const frame = await settleFrame(
-      mountCanvasFrame({ ...baseFrameProps, css: "body { background-color: rgb(255, 0, 0) }" }),
+      mountCanvasFrame({ ...baseFrameProps, css: `body { background-color: ${frameColor} }` }),
     );
 
-    expect(frame.contentDocument && getComputedStyle(frame.contentDocument.body).backgroundColor).toBe(
-      "rgb(255, 0, 0)",
-    );
-    expect(getComputedStyle(document.body).backgroundColor).not.toBe("rgb(255, 0, 0)");
+    expect(frame.contentDocument && getComputedStyle(frame.contentDocument.body).backgroundColor).toBe(frameColor);
+    expect(getComputedStyle(document.body).backgroundColor).not.toBe(frameColor);
   });
 
   test("a script inside a custom HTML block does not run in the canvas", async () => {
@@ -115,11 +115,23 @@ describe(useCanvasFrame, () => {
     expect(frame.contentDocument?.body.querySelector("p")?.textContent).toBe("kept");
   });
 
+  // The sandbox is what keeps an event handler from running, since a script is blocked whichever way it is written
+  test("an event handler inside a custom HTML block does not run in the canvas", async () => {
+    expect.hasAssertions();
+
+    const frame = await settleFrame(
+      mountCanvasFrame(baseFrameProps, () => h("div", { innerHTML: `<img alt="" onerror="document.title = 'ran'">` })),
+    );
+    frame.contentDocument?.querySelector("img")?.dispatchEvent(new Event("error"));
+
+    expect(frame.contentDocument?.title).toBe("");
+  });
+
   test("listeners from the host still fire inside the frame", async () => {
     expect.hasAssertions();
 
     const onClick = vi.fn<() => void>();
-    const frame = await settleFrame(mountCanvasFrame(baseFrameProps, () => h("button", { onClick }, "press")));
+    const frame = await settleFrame(mountCanvasFrame(baseFrameProps, () => h("button", { onClick })));
     frame.contentDocument?.querySelector("button")?.click();
 
     expect(onClick).toHaveBeenCalledTimes(1);

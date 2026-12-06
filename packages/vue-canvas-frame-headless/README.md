@@ -36,8 +36,8 @@ const frame = useTemplateRef<HTMLIFrameElement>("frame");
 const pane = useTemplateRef<HTMLElement>("pane");
 const { frameBody, frameStyle } = useCanvasFrame({
   css: "body { margin: 0; font-family: sans-serif; }",
-  fill: true,
   frame,
+  isFill: true,
   pane,
   width: 992,
 });
