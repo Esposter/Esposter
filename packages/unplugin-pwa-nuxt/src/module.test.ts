@@ -34,7 +34,7 @@ describe(pwaModule, () => {
     expect.hasAssertions();
 
     const { nuxt } = createNuxt("/app/");
-    await pwaModule({ manifest: { name: "Fixture" } }, nuxt);
+    await pwaModule({ manifest: { name: "" } }, nuxt);
 
     expect(nuxt.options.app.head).toStrictEqual({ link: [{ href: "/app/manifest.webmanifest", rel: "manifest" }] });
   });

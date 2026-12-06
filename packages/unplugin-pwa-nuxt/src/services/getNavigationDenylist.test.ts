@@ -2,6 +2,8 @@ import { getNavigationDenylist } from "#src/services/getNavigationDenylist";
 import { describe, expect, test } from "vitest";
 
 describe(getNavigationDenylist, () => {
+  const apiRoute = "/api/**";
+
   test("a catch-all route never denies the shell", () => {
     expect.hasAssertions();
 
@@ -11,7 +13,7 @@ describe(getNavigationDenylist, () => {
   test("a prefix route denies the prefix and everything below it", () => {
     expect.hasAssertions();
 
-    const [denylist] = getNavigationDenylist(["/api/**"], "/");
+    const [denylist] = getNavigationDenylist([apiRoute], "/");
 
     expect(denylist?.test("/api")).toBe(true);
     expect(denylist?.test("/api/messages/1")).toBe(true);
@@ -43,7 +45,7 @@ describe(getNavigationDenylist, () => {
   test("the base URL prefixes every route", () => {
     expect.hasAssertions();
 
-    const [denylist] = getNavigationDenylist(["/api/**"], "/app/");
+    const [denylist] = getNavigationDenylist([apiRoute], "/app/");
 
     expect(denylist?.test("/app/api/messages")).toBe(true);
     expect(denylist?.test("/api/messages")).toBe(false);

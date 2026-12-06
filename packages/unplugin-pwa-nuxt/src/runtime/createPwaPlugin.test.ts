@@ -8,11 +8,11 @@ import { ref } from "vue";
 vi.mock(import("nuxt/app"), () => ({ defineNuxtPlugin: (plugin: unknown) => plugin }) as never);
 
 describe(createPwaPlugin, () => {
-  const PERIOD_SECONDS = 3600;
+  const PERIOD_SECONDS = 0.1;
 
   const registerWorker = (registration: Partial<ServiceWorkerRegistration>): void => {
     const useRegisterSW = vi.fn<UseRegisterSW>(({ onRegisteredSW }) => {
-      onRegisteredSW("/sw.js", registration as ServiceWorkerRegistration);
+      onRegisteredSW("", registration as ServiceWorkerRegistration);
       return { needRefresh: ref(false), offlineReady: ref(false), updateServiceWorker: () => Promise.resolve() };
     });
     const plugin = createPwaPlugin(useRegisterSW, PERIOD_SECONDS) as unknown as { setup: () => unknown };
@@ -34,7 +34,7 @@ describe(createPwaPlugin, () => {
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
     vi.stubGlobal("window", { navigator: { onLine: true } });
-    const update = vi.fn<ServiceWorkerRegistration["update"]>(() => Promise.reject(new TypeError("Failed to fetch")));
+    const update = vi.fn<ServiceWorkerRegistration["update"]>(() => Promise.reject(new Error(" ")));
     registerWorker({ update });
     await vi.advanceTimersByTimeAsync(PERIOD_SECONDS * 1000);
     await waitForSynchronizedFunctions();
