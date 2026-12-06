@@ -20,13 +20,13 @@ flowchart TD
 
 Every part is a tool's own option or command. The repository writes the `Test Base` job, the flags that read its output and the conditions beside them, and no selector.
 
-| Need                               | Taken from                                                                                                                                    |
-| :--------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| The base commit of a diff          | `git rev-list` over the push intersected with the successful push runs `gh run list` gives                                                    |
-| Which tests a diff can affect      | Vitest `--changed <base>`: the import graph from each changed file to the test files, across every project of the root run                    |
-| Files that make every test suspect | Vitest `forceRerunTriggers`: its default names every `package.json` and every Vite or Vitest config, and the repository adds three root files |
-| An empty selection passing         | Vitest `--passWithNoTests`                                                                                                                    |
-| Coverage of a diff                 | Vitest `coverage.changed`, which inherits `--changed`                                                                                         |
+| Need                               | Taken from                                                                                                                                                                                                    |
+| :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The base commit of a diff          | `git rev-list` over the push intersected with the successful push runs `gh run list` gives                                                                                                                    |
+| Which tests a diff can affect      | Vitest `--changed <base>`: the import graph from each changed file to the test files, across every project of the root run                                                                                    |
+| Files that make every test suspect | Vitest `forceRerunTriggers`: its default names every `package.json` and every Vite or Vitest config, and the repository adds the lockfile, the workspace file, the node version and every tsdown build config |
+| An empty selection passing         | Vitest `--passWithNoTests`                                                                                                                                                                                    |
+| Coverage of a diff                 | Vitest `coverage.changed`, which inherits `--changed`                                                                                                                                                         |
 
 ### The base is the last tested commit
 
@@ -48,7 +48,7 @@ The selection is package-granular for the foundations, because every package exp
 
 `--changed` follows imports. A test that reads a file at run time without importing it, such as the `scripts` tests that scan the specs, the agent tree and the workflows, is selected only when its own file or something it imports changed.
 
-- **The lockfile, the workspace file and the node version** join `forceRerunTriggers`, since a change to any of them can move any test and none is imported. A workflow does not: listing the workflows would run every file on each edit of `CI.yaml`.
+- **The lockfile, the workspace file, the node version and the tsdown build configs** join `forceRerunTriggers`, since a change to any of them can move any test and none is imported. A tsdown config is not a Vite config, so Vitest's default does not name it; a build-config-only push would otherwise select nothing while the app's client tests consume the `dist` it rebuilds. A workflow does not: listing the workflows would run every file on each edit of `CI.yaml`.
 - **The specs and the agent tree** do not join it. A docs commit is frequent and would run the whole suite for a markdown edit, so it selects nothing, and the tests reading those files run in the nightly. A session already runs the tests of what it touched before it pushes.
 
 **`scripts` is not run whole on every push.** It holds about a seventh of the recorded test time, and running it whole would take an average push from about a fifth of the suite's time to about a third. Of the failing test files across forty recent red runs, under one in a hundred was one the selection would have skipped. The decision reopens if the nightly keeps naming `scripts` tests that a push broke.
