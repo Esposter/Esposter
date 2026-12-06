@@ -20,10 +20,10 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 ## <a name="getting-started">🚀 Getting Started</a>
 
 ```bash
-pnpm i mjml-blocks mjml zod
+pnpm i mjml-blocks mjml uuid zod
 ```
 
-The consumer runs the compile. Install `mjml` and `zod` beside the package. `zod` is the peer that the schemas are written in. The example below does the following:
+The consumer runs the compile. Install `mjml`, `uuid` and `zod` beside the package. `zod` is the peer that the schemas are written in, and `uuid` mints the ids the example's nodes carry. The example below does the following:
 
 1. Declares one leaf type, which a node schema needs.
 2. Registers MJML's components beside that leaf type.
@@ -40,6 +40,7 @@ import {
   renderMjmlDocument,
 } from "mjml-blocks";
 import type { MjmlRichTextDefinition } from "mjml-blocks";
+import { v7 } from "uuid";
 import { z } from "zod";
 
 // The document holds this leaf beside MJML's own nodes. Declare it by merging its type tag into MjmlLeafNodes.
