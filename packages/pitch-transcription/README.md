@@ -35,7 +35,8 @@ import {
   writeMidi,
 } from "pitch-transcription";
 
-// Under Node, the session reads the shipped model file; in a browser, `InferenceSession.create(servedModelUrl)` from `onnxruntime-web` instead
+// Under Node, the session reads the shipped model file.
+// In a browser, `InferenceSession.create(servedModelUrl)` from `onnxruntime-web` is used instead
 const session = await InferenceSession.create(fileURLToPath(MODEL_URL));
 // One channel at 22050 Hz as a Float32Array, or an AudioBuffer at 22050 Hz with any number of channels
 const readings = await readModel(session, samples, (_windowReadings, progress) => console.log(progress));
