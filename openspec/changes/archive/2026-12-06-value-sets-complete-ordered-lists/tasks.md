@@ -20,4 +20,4 @@
 
 ## 4. Documentation
 
-- [ ] 4.1 Write the ordered set and the derived order into `openspec/specs/architecture/value-sets/design.md` with the rejected alternatives and key files, and into `.agents/skills/typescript/references/value-sets.md`, in the change that ships them. Verify: both name `OrderedValueSet` and refuse a hand-written list of a whole set.
+- [x] 4.1 Write the ordered set and the derived order into `openspec/specs/architecture/value-sets/design.md` with the rejected alternatives and key files, and into `.agents/skills/typescript/references/value-sets.md`, in the change that ships them. Verify: both name `OrderedValueSet` and refuse a hand-written list of a whole set.

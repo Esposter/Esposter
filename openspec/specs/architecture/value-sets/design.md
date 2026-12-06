@@ -54,6 +54,14 @@ flowchart LR
   N --> Z["z.enum(namespace) at the boundary"]
 ```
 
+### An ordered set declares its order once
+
+`sorting/sort-objects` keeps a set's keys alphabetical, the right default for a set with no order, since a new member has one place to go. A set whose members have an authored order — a nav, a picker, the order a game lays a screen out in — is declared in that order and held `as const satisfies OrderedValueSet`, and its list is `Object.values` of the set, or `getKeys` where the list is of names. The sorting rule leaves a marked object as written, through the same scope that keeps a `defineCommand` call's arguments in order, and the key-casing selector reads through the marker. `OrderedValueSet` refuses an integer-like key, because JavaScript enumerates those first whatever order they were written in.
+
+An order the values already imply — permission bits, breakpoint widths, prices — is sorted from the values and never listed. A subset chosen for one purpose (`ResolvedThemeModes`, `JOIN_PUBLISH_SOURCES`) is a different construct and stays a list, since a new member of its set is not owed a place in it.
+
+**Rejected — a hand-written list beside the sorted set, checked for completeness by a type:** two declarations write every member twice, and a `satisfies` clause cannot name the type of the list it checks, so each check would need a generic function. **Rejected — a runtime test per list:** it pins the members it was written against. **Rejected — a sort key on each member:** inserting one renumbers the rest. **Rejected — turning sorting off for every set:** the marker keeps the default and names each exception where it is declared. **Rejected — an enforcer against a new hand-written list:** seeing that an array lists every member of a set declared in another file needs type information, and the lint keeps no type-aware rule of its own, so the convention is the typescript skill's and the review's.
+
 ### A set mirroring outside data is generated, not merged
 
 The dungeons' texture and sound keys are one generated set, `DungeonsKeys`, which the generator writes from the dungeons' committed lock (`apps/web/shared/generated/hostedAssets/dungeonsLock.json`, read by the Nuxt module in `packages/hosted-assets/src/internal/module.ts`), so no hand-written list restates the names of the files in the hosted bucket. Where a set mirrors data the repository does not author, the generator that reads the data writes the one set, and the Tiled property types come from the Tiled project. The generators write the `as const` form (`createValueSetString`).
@@ -75,6 +83,9 @@ The dungeons' texture and sound keys are one generated set, `DungeonsKeys`, whic
 | `scripts/src/workspace/packages/packageScripts.test.ts`                        | strips every module a `node` script reaches                       |
 | `packages/shared/src/util/object/mergeObjectsStrict.ts`                        | the one merge, throwing on a repeated key                         |
 | `packages/shared/src/util/types/MergeObjectsStrict.ts`                         | its type, comparing every pair                                    |
+| `packages/shared/src/util/types/OrderedValueSet.ts`                            | the marker of a set whose declaration order is its meaning        |
+| `packages/shared/src/util/object/getKeys.ts`                                   | a set's keys in their declared order, typed as its keys           |
+| `scripts/src/services/oxlint/sorting/checkIsUnsortedObject.ts`                 | the sorting rule's scope for objects whose order is their meaning |
 | `apps/web/scripts/util/createValueSetString.ts`                                | the set generator                                                 |
 | `scripts/src/services/oxlint/selectorBan/syntaxes/scriptRestrictedSyntaxes.ts` | the member-naming selector, on the object's keys                  |
 | `scripts/src/oxlint/valueSetMap.ts`                                            | a constant map keyed by a set's members                           |

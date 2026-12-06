@@ -74,7 +74,7 @@ A lint rule cannot tell that an array lists every member of a set declared in an
 | `UiCalendarView` (`apps/web/app/models/ui/UiCalendarView.ts`)               | authored | marked set; `UiCalendarViews` is `Object.values`                                            |
 | `SocialProvider` (`apps/web/shared/models/auth/SocialProvider.ts`)          | authored | marked set; `SocialProviders` is `Object.values`                                            |
 | `DateFormat`                                                                | authored | marked set, its group comments kept on the keys; `dateFormatSchema` reads the set itself    |
-| `StyleBreakpoint` (`apps/web/shared/models/pageBuilder/StyleBreakpoint.ts`) | authored | marked set; `STYLE_BREAKPOINT_ORDER` is `Object.values`                                     |
+| `StyleBreakpoint` (`apps/web/shared/models/pageBuilder/StyleBreakpoint.ts`) | authored | marked set; `StyleBreakpoints` (which replaces `STYLE_BREAKPOINT_ORDER`) is `Object.values` |
 | `FilterType`, `FilterTypeHas` (`packages/db-schema`)                        | authored | marked sets; `FilterTypes` and `FilterTypeHases` are `Object.values`                        |
 | `BannerKind`, `CharacterMenuTab`, `ItemCategory` (`genshin-interface`)      | authored | marked sets; their plural lists are `Object.values`                                         |
 | `Element`, `LunarReactionType` (`genshin-world`)                            | authored | marked sets in the game's and gcsim's order; `Elements` and the gravity tie-break read them |
