@@ -1,4 +1,6 @@
 import { ColumnTransformationType } from "#shared/models/resource/sheet/column/transformation/ColumnTransformationType";
+import { MAX_NODE_TEXT_LENGTH } from "#shared/services/pageBuilder/constants";
+import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { RESOURCE_LINK_TYPE_KEYWORD } from "#shared/services/resource/link/constants";
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { ColumnFormContextPropertyNames } from "#src/models/resource/sheet/column/ColumnFormContext";
@@ -15,6 +17,20 @@ describe(zodToJsonSchema, () => {
     const result = zodToJsonSchema(schema);
 
     expect(result.properties?.firstName).toStrictEqual({ title: "First Name", type: "string" });
+  });
+
+  // The form's counter reads maxLength from the JSON schema, so a node text keeps its limit and its minimum there
+  test("keeps a node text's length limit and minimum in its JSON schema", () => {
+    expect.hasAssertions();
+
+    const result = zodToJsonSchema(z.object({ label: nodeTextSchema }));
+
+    expect(result.properties?.label).toStrictEqual({
+      maxLength: MAX_NODE_TEXT_LENGTH,
+      minLength: 1,
+      title: "Label",
+      type: "string",
+    });
   });
 
   test("preserves meta title over generated title", () => {
