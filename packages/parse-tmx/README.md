@@ -44,10 +44,8 @@ import { parseTmx } from "parse-tmx";
 
 // The *.tmx file is read as text, here from a URL
 const xmlString = await (await fetch("/maps/dungeon.tmx")).text();
-
 // Translates the tile flips in the layer data (default: false)
 const isTranslateFlips = true;
-
 // parseTmx resolves to a neverthrow Result, so the parsed map is taken from its Ok branch and an error is rethrown
 const { map } = (await parseTmx(xmlString, { isTranslateFlips })).match(
   (tmxParsed) => tmxParsed,
