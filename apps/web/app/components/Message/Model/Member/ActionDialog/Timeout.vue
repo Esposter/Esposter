@@ -12,7 +12,7 @@ const isOpen = defineModel<boolean>({ default: false });
 defineProps<Props>();
 // A radio group's values are strings, so each duration is carried as its milliseconds written out
 const durationItems = TimeoutDurationSelectItems.map(({ title, value }) => ({ title, value: String(value) }));
-const selectedDurationMs = ref(String(TimeoutDurationMap["1 minute"]));
+const selectedDurationMs = ref<string | undefined>(String(TimeoutDurationMap["1 minute"]));
 </script>
 
 <template>

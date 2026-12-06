@@ -4,6 +4,7 @@ import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { TEST_SECTION_ID } from "#src/services/pageBuilder/constants.test";
+import { describe } from "vitest";
 
 export const createColumnsDocument = (columnIds: string[]): WebpageDocument => ({
   content: [
@@ -31,3 +32,5 @@ export const createColumnsDocument = (columnIds: string[]): WebpageDocument => (
   ],
   root: TEST_ROOT,
 });
+
+describe.todo("createColumnsDocument");

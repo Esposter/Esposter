@@ -1,4 +1,6 @@
+import type { ResourceListItem } from "#shared/models/resource/ResourceListItem";
 import type { ResourceListSource } from "#src/models/resource/list/ResourceListSource";
+import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 
 import { ResourceListItemPropertyNames } from "#shared/models/resource/ResourceListItem";
 import { ResourceSortName } from "#shared/models/resource/ResourceSortName";
@@ -20,7 +22,7 @@ export const useResourceListColumns = (source: ResourceListSource) => {
   const checkIsPinned = (key: string) => key === ResourceListItemPropertyNames.name || key === pinnedColumnKey;
   // The column sorts by its last-accessed orders, so its header is offered as a sort only where they are available
   const isLastAccessedSortable = checkIsSortNameAvailable(ResourceSortName.LastAccessedAtDesc, filter.isAccessed);
-  const visibleHeaders = computed(() =>
+  const visibleHeaders = computed((): UiDataTableColumn<ResourceListItem, keyof ResourceListItem>[] =>
     ResourceHeaders.filter(({ key }) => checkIsPinned(key) || !hiddenColumnKeys.value.includes(key)).map((header) =>
       header.key === ResourceListItemPropertyNames.lastAccessedAt && !isLastAccessedSortable
         ? { ...header, isSortable: false }

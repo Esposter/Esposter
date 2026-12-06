@@ -13,17 +13,17 @@ const createInputComponent = (isEnabled: Ref<boolean>) =>
     },
   });
 
+const mountInput = async (isEnabled: Ref<boolean>) => {
+  const component = mount(createInputComponent(isEnabled), { attachTo: window.document.body });
+  await flushPromises();
+
+  return component;
+};
+
 describe(useAutofocus, () => {
   afterEach(() => {
     window.document.body.innerHTML = "";
   });
-
-  const mountInput = async (isEnabled: Ref<boolean>) => {
-    const component = mount(createInputComponent(isEnabled), { attachTo: window.document.body });
-    await flushPromises();
-
-    return component;
-  };
 
   test("focuses the element when it mounts", async () => {
     expect.hasAssertions();

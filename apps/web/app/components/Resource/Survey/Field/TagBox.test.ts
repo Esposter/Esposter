@@ -127,6 +127,7 @@ describe("resourceSurveyFieldTagBox", () => {
       const component = mount(ResourceSurveyFieldTagBox, {
         props: { error, isDisabled: false, modelValue: [], node: createNode({ description }), seed },
       });
+
       expect(readDescribedByTexts(component)).toStrictEqual([description, error]);
     });
   });

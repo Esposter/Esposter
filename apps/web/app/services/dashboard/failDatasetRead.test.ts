@@ -1,6 +1,7 @@
 import type { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
+import { describe } from "vitest";
 
 // The read is answered with the error, and the promise returned settles once that answer has been sent
 export const failDatasetRead = (trpcMsw: ReturnType<typeof setupMswTrpc>["trpcMsw"]) => {
@@ -11,3 +12,5 @@ export const failDatasetRead = (trpcMsw: ReturnType<typeof setupMswTrpc>["trpcMs
   });
   return readAnswered;
 };
+
+describe.todo("failDatasetRead");

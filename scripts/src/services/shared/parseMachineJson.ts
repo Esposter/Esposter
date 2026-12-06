@@ -15,6 +15,6 @@ export const parseMachineJson = <TValue = unknown>(
   reviver?: (key: string, value: unknown, context: { source?: string }) => unknown,
 ): TValue =>
   // The one sanctioned plain parse for this tree; the lib's JSON.parse reviver omits the source-text argument
-  /* oxlint-disable-next-line no-restricted-properties, typescript/no-unsafe-type-assertion -- runtime: the runtime
+  /* oxlint-disable-next-line no-restricted-properties -- runtime: the runtime
      passes third */
   JSON.parse(json, reviver as Parameters<typeof JSON.parse>[1]);

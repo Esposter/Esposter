@@ -10,14 +10,15 @@ const createHandlers = () => ({
   onStart: vi.fn<() => void>(),
 });
 
+const expectClickIsSwallowed = () => {
+  const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+  window.dispatchEvent(click);
+
+  expect(click.defaultPrevented).toBe(true);
+};
+
 describe(usePressDrag, () => {
   const POINTER_ID = 1;
-  const expectClickIsSwallowed = () => {
-    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-    window.dispatchEvent(click);
-
-    expect(click.defaultPrevented).toBe(true);
-  };
   // A press a test leaves open, and the swallow of the click a drag's release leaves waiting, keep their window
   // Listeners until the environment's scope stops them, and by then the window is gone, so each test's presses are
   // Cancelled behind it and a press of the pointer ends every swallow still waiting

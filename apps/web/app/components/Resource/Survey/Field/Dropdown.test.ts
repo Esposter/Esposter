@@ -80,6 +80,7 @@ describe("resourceSurveyFieldDropdown", () => {
       const component = mount(SurveyFieldDropdown, {
         props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
+
       expect(readDescribedByTexts(component)).toStrictEqual([description, error]);
     });
   });

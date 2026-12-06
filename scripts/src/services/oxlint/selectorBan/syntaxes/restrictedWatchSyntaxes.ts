@@ -3,9 +3,9 @@ import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBan
 import { VUE_PACKAGES } from "#src/services/oxlint/selectorBan/constants";
 
 // `watchDeep(source, cb)` and `watchImmediate(source, cb)` say in the call what the option object says in a
-// Trailing argument the reader must scroll past, and the aliases compose (`watchDeep(source, cb, { immediate: true })`
-// is the both-flags form), so the option is only ever an alias that was not reached for. The callee is
-// Pinned to `watch` so those alias calls keep their own option objects.
+// Trailing argument the reader must scroll past, and the aliases compose
+// (`watchDeep(source, cb, { immediate: true })` is the both-flags form), so the option is only ever an alias that was
+// Not reached for. The callee is pinned to `watch` so those alias calls keep their own option objects.
 // It runs over both modules and components: a `watch` lives in a store or a composable as often
 // As in a component.
 // The aliases are VueUse via Nuxt auto-imports, so `packages/vue-phaserjs` — the other consumer of the Vue

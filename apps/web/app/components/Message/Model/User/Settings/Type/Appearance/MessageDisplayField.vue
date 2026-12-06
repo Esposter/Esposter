@@ -7,5 +7,12 @@ const { messageDisplayMode } = storeToRefs(appearanceStore);
 </script>
 
 <template>
-  <UiRadioGroup v-model="messageDisplayMode" :items="MessageDisplayModeItems" label="Message display" />
+  <UiRadioGroup
+    :items="MessageDisplayModeItems"
+    label="Message display"
+    :model-value="messageDisplayMode"
+    @update:model-value="(mode) => {
+      if (mode !== undefined) messageDisplayMode = mode;
+    }"
+  />
 </template>
