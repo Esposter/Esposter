@@ -32,7 +32,7 @@ describe(registerLifecycle, () => {
     const next = vi.fn<(e: { agentId?: string }) => unknown>();
 
     // A subagent's turn start leaves the flag alone, since the flag tracks the main conversation
-    await turnStart(undefined, { agentId: "agent" }, next);
+    await turnStart(undefined, { agentId: "a" }, next);
 
     expect(turnState.isTurnRunning).toBe(false);
 
