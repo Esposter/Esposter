@@ -11,8 +11,8 @@ let input = "";
 process.stdin.setEncoding("utf8");
 for await (const chunk of process.stdin) input += chunk;
 const listId = process.env.CLAUDE_PLUGIN_OPTION_LIST_ID ?? "";
-// The hook input is the tool's to shape.
-// oxlint-disable-next-line no-restricted-properties -- runtime: each field read is checked for its type
+// The hook input is the tool's to shape, so each field read below is checked for its type.
+// oxlint-disable-next-line no-restricted-properties -- runtime: a standalone plugin cannot import jsonDateParse
 const hookInput: unknown = input.trim() ? JSON.parse(input) : {};
 const checkIsRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
 const { cwd, session_id: sessionId }: Record<string, unknown> = checkIsRecord(hookInput) ? hookInput : {};
