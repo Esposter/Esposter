@@ -12,6 +12,12 @@ const createHandlers = () => ({
 
 describe(usePressDrag, () => {
   const POINTER_ID = 1;
+  const expectClickIsSwallowed = () => {
+    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
+    window.dispatchEvent(click);
+
+    expect(click.defaultPrevented).toBe(true);
+  };
   // A press a test leaves open, and the swallow of the click a drag's release leaves waiting, keep their window
   // Listeners until the environment's scope stops them, and by then the window is gone, so each test's presses are
   // Cancelled behind it and a press of the pointer ends every swallow still waiting
@@ -117,10 +123,7 @@ describe(usePressDrag, () => {
     trackPress(createPress("mouse"), handlers);
     dispatch("pointermove", { clientX: 100 + DRAG_START_DISTANCE, clientY: 100 });
     dispatch("pointerup", { clientX: 120, clientY: 100 });
-    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-    window.dispatchEvent(click);
-
-    expect(click.defaultPrevented).toBe(true);
+    expectClickIsSwallowed();
   });
 
   test("the click that follows the release of a finger that rested without moving is swallowed", () => {
@@ -131,10 +134,7 @@ describe(usePressDrag, () => {
     trackPress(createPress("touch"), handlers);
     vi.advanceTimersByTime(TOUCH_DRAG_DELAY_MS);
     dispatch("pointerup", { clientX: 100, clientY: 100 });
-    const click = new MouseEvent("click", { bubbles: true, cancelable: true });
-    window.dispatchEvent(click);
-
-    expect(click.defaultPrevented).toBe(true);
+    expectClickIsSwallowed();
   });
 
   test("the returned cancel ends a press with nothing landed", () => {

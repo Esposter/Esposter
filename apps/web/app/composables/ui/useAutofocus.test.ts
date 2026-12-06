@@ -18,11 +18,17 @@ describe(useAutofocus, () => {
     window.document.body.innerHTML = "";
   });
 
+  const mountInput = async (isEnabled: Ref<boolean>) => {
+    const component = mount(createInputComponent(isEnabled), { attachTo: window.document.body });
+    await flushPromises();
+
+    return component;
+  };
+
   test("focuses the element when it mounts", async () => {
     expect.hasAssertions();
 
-    const component = mount(createInputComponent(ref(true)), { attachTo: window.document.body });
-    await flushPromises();
+    const component = await mountInput(ref(true));
 
     expect(window.document.activeElement).toBe(component.element);
   });
@@ -71,8 +77,7 @@ describe(useAutofocus, () => {
     expect.hasAssertions();
 
     const isEnabled = ref(true);
-    const component = mount(createInputComponent(isEnabled), { attachTo: window.document.body });
-    await flushPromises();
+    const component = await mountInput(isEnabled);
     const other = window.document.createElement("input");
     window.document.body.append(other);
     other.focus();

@@ -11,11 +11,13 @@ const press = (key: string) => {
 };
 
 describe(useCommands, () => {
+  const baseCommand = { group: "", icon: "", id: "", title: "" };
+
   test("registers the commands and binds their shortcuts only while the surface is mounted", async () => {
     expect.hasAssertions();
 
     const run = vi.fn<() => void>();
-    const command = { group: "group", icon: "", id: "id", run, shortcut: "x", title: "title" };
+    const command = { ...baseCommand, run, shortcut: "x" };
     const component = await mountSuspended(
       defineComponent({
         setup: () => {
@@ -46,7 +48,7 @@ describe(useCommands, () => {
     await mountSuspended(
       defineComponent({
         setup: () => {
-          useCommands([{ group: "group", icon: "", id: "id", run, shortcut: "cmd+alt+c", title: "title" }]);
+          useCommands([{ ...baseCommand, run, shortcut: "cmd+alt+c" }]);
           return () => h("div");
         },
       }),

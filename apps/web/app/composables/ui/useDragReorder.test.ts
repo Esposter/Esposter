@@ -57,26 +57,31 @@ describe(useDragReorder, () => {
   const rowHeight = 40;
   const scrollerHeight = 200;
   const values = ["a", "b", "c"];
+  const mockScroller = (scroller: HTMLElement) => {
+    vi.spyOn(scroller, "clientHeight", "get").mockReturnValue(scrollerHeight);
+    vi.spyOn(scroller, "scrollHeight", "get").mockReturnValue(scrollerHeight * 10);
+    return vi.spyOn(scroller, "scrollBy");
+  };
   const pointerId = 1;
   const getRowHeight = (element: HTMLElement) => Number(element.dataset.height ?? rowHeight);
   // A layout for happy-dom, which lays nothing out: rows stack down from the container's top at their own heights,
   // Each moved by its translate, scaled by the container's scale and scrolled by the scroller and the page
   const getRect = (element: HTMLElement) => {
     const scroller = element.closest<HTMLElement>("[data-scroller]");
-    if (element === scroller) return new DOMRect(0, 0, 100, scrollerHeight);
+    if (element === scroller) return new DOMRect(0, 0, 0, scrollerHeight);
     const container = element.closest<HTMLElement>("[data-container]");
     const scroll = (scroller?.scrollTop ?? 0) + window.document.documentElement.scrollTop;
     const scale = Number(container?.dataset.scale ?? 1);
     if (!container) return new DOMRect();
     const rows = [...container.children].filter((child) => child instanceof HTMLElement);
     if (element === container)
-      return new DOMRect(0, containerTop - scroll, 100, rows.reduce((sum, row) => sum + getRowHeight(row), 0) * scale);
+      return new DOMRect(0, containerTop - scroll, 0, rows.reduce((sum, row) => sum + getRowHeight(row), 0) * scale);
     if (element.parentElement !== container) return new DOMRect();
     const above = rows.slice(0, rows.indexOf(element)).reduce((sum, row) => sum + getRowHeight(row), 0);
     return new DOMRect(
       0,
       containerTop + (above + getTranslate(element)) * scale - scroll,
-      100,
+      0,
       getRowHeight(element) * scale,
     );
   };
@@ -373,9 +378,7 @@ describe(useDragReorder, () => {
 
     const { component, getRow, getRowCenter } = mountRows(values);
     const scroller = component.get<HTMLElement>("[data-scroller]").element;
-    vi.spyOn(scroller, "clientHeight", "get").mockReturnValue(scrollerHeight);
-    vi.spyOn(scroller, "scrollHeight", "get").mockReturnValue(scrollerHeight * 10);
-    const scrollBy = vi.spyOn(scroller, "scrollBy");
+    const scrollBy = mockScroller(scroller);
     startDrag(getRow("a"), getRowCenter("a"));
     // Halfway into the edge, then at it
     movePointer(scrollerHeight - DRAG_AUTOSCROLL_EDGE / 2);
@@ -395,9 +398,7 @@ describe(useDragReorder, () => {
 
     const { component, getRow, getRowCenter } = mountRows(values);
     const scroller = component.get<HTMLElement>("[data-scroller]").element;
-    vi.spyOn(scroller, "clientHeight", "get").mockReturnValue(scrollerHeight);
-    vi.spyOn(scroller, "scrollHeight", "get").mockReturnValue(scrollerHeight * 10);
-    const scrollBy = vi.spyOn(scroller, "scrollBy");
+    const scrollBy = mockScroller(scroller);
     const row = getRow("a");
     startDrag(row, getRowCenter("a"));
     movePointer(scrollerHeight * 2);
