@@ -1,21 +1,26 @@
 import type { LoraSlot, LoraSlotFill } from "image-diffusion";
 
 import { getLoraFeedNames } from "#src/services/imageStudio/getLoraFeedNames";
+import { getOrCreate } from "@esposter/shared";
 import { LORA_SLOT_RANK } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 
-// Every slot's fill as the denoiser's feeds, each matrix at the slot's dimensions and at the rank every slot
-// Is exported.
+// Every slot of the denoiser as its feeds, each matrix at the slot's dimensions and at the rank every slot is exported.
+// The graph requires the inputs of every slot, so one no LoRA fills is fed zeros at a scale of zero. Slots of one size
+// Share their zeros, since the runtime copies a feed and never writes it
 export const createLoraFeeds = (fills: readonly LoraSlotFill[], slots: readonly LoraSlot[]): Record<string, Tensor> => {
+  const slotNameFillMap = new Map(fills.map((fill) => [fill.slotName, fill]));
+  const lengthZerosMap = new Map<number, Float32Array>();
+  const getZeros = (length: number) => getOrCreate(lengthZerosMap, length, () => new Float32Array(length));
   const feeds: Record<string, Tensor> = {};
-  for (const fill of fills) {
-    const slot = slots.find(({ slotName }) => slotName === fill.slotName);
-    if (!slot) continue;
-
-    const names = getLoraFeedNames(fill.slotName);
-    feeds[names.down] = new Tensor("float32", fill.down, [LORA_SLOT_RANK, slot.inputDimension]);
-    feeds[names.up] = new Tensor("float32", fill.up, [slot.outputDimension, LORA_SLOT_RANK]);
-    feeds[names.scale] = new Tensor("float32", [fill.scale], [1]);
+  for (const { inputDimension, outputDimension, slotName } of slots) {
+    const fill = slotNameFillMap.get(slotName);
+    const names = getLoraFeedNames(slotName);
+    const down = fill?.down ?? getZeros(LORA_SLOT_RANK * inputDimension);
+    const up = fill?.up ?? getZeros(outputDimension * LORA_SLOT_RANK);
+    feeds[names.down] = new Tensor("float32", down, [LORA_SLOT_RANK, inputDimension]);
+    feeds[names.up] = new Tensor("float32", up, [outputDimension, LORA_SLOT_RANK]);
+    feeds[names.scale] = new Tensor("float32", [fill?.scale ?? 0], [1]);
   }
   return feeds;
 };
