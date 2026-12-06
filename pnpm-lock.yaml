@@ -488,7 +488,7 @@ catalogs:
       specifier: ^3.3.1
       version: 3.3.1
     knip:
-      specifier: ^6.51.1
+      specifier: ^6.52.0
       version: 6.52.0
     link-preview-js:
       specifier: ^6.0.1
