@@ -2,13 +2,13 @@
 import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageBytes";
 import { afterEach, describe, expect, test } from "vitest";
 
-describe(readFreeStorageBytes, () => {
-  const stubEstimate = (quota: number) =>
-    Object.defineProperty(window.navigator, "storage", {
-      configurable: true,
-      value: { estimate: () => Promise.resolve({ quota, usage: 0 }) },
-    });
+const stubEstimate = (quota: number) =>
+  Object.defineProperty(window.navigator, "storage", {
+    configurable: true,
+    value: { estimate: () => Promise.resolve({ quota, usage: 0 }) },
+  });
 
+describe(readFreeStorageBytes, () => {
   afterEach(() => {
     Reflect.deleteProperty(window.navigator, "storage");
   });
