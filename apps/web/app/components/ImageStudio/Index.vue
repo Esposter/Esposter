@@ -4,6 +4,7 @@ import { checkWebGpuSupport } from "#src/services/imageStudio/checkWebGpuSupport
 import { estimateDownloadMinutes } from "#src/services/imageStudio/estimateDownloadMinutes";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
+import { persistStorage } from "#src/services/imageStudio/persistStorage";
 import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageBytes";
 import { readImageStudioPlan } from "#src/services/imageStudio/readImageStudioPlan";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
@@ -14,6 +15,7 @@ import { getHostedAssetPreloadSet, HostedAssetPreloadStatus, useHostedAssetsPrel
 const origin = useRuntimeConfig().public.hostedAssets.baseUrl;
 const preloadSet = getHostedAssetPreloadSet(origin, Object.values(imageStudioLock.objects));
 const sessionFiles = readImageStudioSessionFiles(origin, imageStudioLock);
+const totalBytes = preloadSet.files.reduce((total, { bytes }) => total + bytes, 0);
 // Read on the client, since the browser's GPU is not there to read on the server
 const isWebGpuSupported = ref<boolean>();
 // Undefined until the plan is read, so a plan that cannot be read is never taken for a model with nothing to download
@@ -46,6 +48,7 @@ const refreshPlan = () =>
 const download = async () => {
   isConfirmOpen.value = false;
   downloadController = new AbortController();
+  await persistStorage();
   await preload(downloadController.signal);
   await refreshPlan();
 };
@@ -94,7 +97,9 @@ onMounted(async () => {
         @set-strength="(index, strength) => setStrength(index, strength)"
       />
       <ImageStudioDownloadProgress
-        v-if="status === HostedAssetPreloadStatus.Downloading"
+        v-if="status === HostedAssetPreloadStatus.Downloading && pendingBytes"
+        :pending-bytes
+        :total-bytes
         :value="downloadProgress"
         @cancel="cancelDownload()"
       />

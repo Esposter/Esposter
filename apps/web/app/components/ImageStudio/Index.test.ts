@@ -261,10 +261,26 @@ describe("imageStudio", () => {
     const component = await mountImageStudio();
     await startDownload(component);
 
-    expect(component.text()).toContain("33%");
-    expect(component.text()).toContain("Image model");
+    expect(component.text()).toContain("1.0 MB of 3.0 MB");
+    expect(component.text()).toContain("1 minute left");
 
     // Cancelled once its progress is seen, so the two files it still waits on are not left in flight for later tests
+    await findButton(component, "Cancel download").trigger("click");
+  });
+
+  test("confirming asks the browser to keep the model through storage pressure", async () => {
+    expect.hasAssertions();
+
+    const persist = vi.fn<() => Promise<boolean>>(() => Promise.resolve(true));
+    Object.defineProperty(window.navigator, "storage", {
+      configurable: true,
+      value: { estimate: () => Promise.resolve({ quota: 1_000_000_000, usage: 0 }), persist },
+    });
+    const component = await mountImageStudio();
+    await startDownload(component);
+
+    expect(persist).toHaveBeenCalledExactlyOnceWith();
+
     await findButton(component, "Cancel download").trigger("click");
   });
 
