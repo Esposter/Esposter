@@ -533,8 +533,8 @@ catalogs:
       specifier: npm:nitro-nightly@latest
       version: 3.0.1-20261205-155947-1d521dba
     node-html-parser:
-      specifier: ^9.0.12
-      version: 9.0.12
+      specifier: ^9.0.14
+      version: 9.0.14
     nuxt:
       specifier: npm:nuxt-nightly@5.0.0-2612051138-bac53c1
       version: 5.0.0-2612051138-bac53c1
@@ -795,7 +795,7 @@ importers:
         version: 0.8.3
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.12
+        version: 9.0.14
       temporal-polyfill:
         specifier: 'catalog:'
         version: 1.0.9
@@ -1046,7 +1046,7 @@ importers:
         version: link:../../packages/mjml-blocks
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.12
+        version: 9.0.14
       onnxruntime-common:
         specifier: 'catalog:'
         version: 1.31.1
@@ -1323,7 +1323,7 @@ importers:
         version: 4.4.0
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.12
+        version: 9.0.14
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1687,7 +1687,7 @@ importers:
         version: link:../shared
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.12
+        version: 9.0.14
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1814,7 +1814,7 @@ importers:
         version: 8.2.0
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.12
+        version: 9.0.14
       parse5:
         specifier: 'catalog:'
         version: 8.1.1
@@ -8998,8 +8998,8 @@ packages:
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
-  node-html-parser@9.0.12:
-    resolution: {integrity: sha512-y1L4or/Bp+FPl6xHavTEz5+abePPU/74V6lO6xH2JBBj/x9UY2zQ5bxajczeyDuXdT4A60LBQ/LLMqVbng/fug==}
+  node-html-parser@9.0.14:
+    resolution: {integrity: sha512-nkPm5km+NNUHiLU04EELU2/W2fFnFLewdDvCknstsqCXlt+2wEXEBLmYZvRBWNLeOGR8K6wur+7HJ+2WgTaHlw==}
 
   node-int64@0.4.0:
     resolution: {integrity: sha512-O5lz91xSOeoXP6DulyHfllpq+Eg00MWitZIbtPfoSEvqIHdl5gfcY6hYzDWnj0qD5tz52PI08u9qUvSVeUBeHw==}
@@ -18969,7 +18969,7 @@ snapshots:
       undici: 6.29.2
       which: 6.0.1
 
-  node-html-parser@9.0.12:
+  node-html-parser@9.0.14:
     dependencies:
       css-select: 5.2.2
       entities: 8.1.0

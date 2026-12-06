@@ -155,7 +155,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.12
+  node-html-parser: ^9.0.14
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`, and to the
   # `5x` tag before that once @nuxt/test-utils loads the server modules again (the comment above `@nuxt/kit`)
   nuxt: npm:nuxt-nightly@5.0.0-2612051138-bac53c1
