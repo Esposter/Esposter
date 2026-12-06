@@ -242,7 +242,19 @@
 - `scripts/src/services/oxlint/sorting/computeExpressionNumberValue`
 - `scripts/src/services/oxlint/sorting/getItemRange`
 - `scripts/src/services/oxlint/sorting` — `checkIsNodeInsideDeferredFunction.test.ts`, `reportUnsorted.ts`, `reportUnsortedByGroup.ts`, `sortNodesByDependencies.ts`, `sortPartitions.ts`, `splitAtImpureItems.ts`, `splitRuns.ts`, `withEvaluated.ts`
-- `scripts/src/services/oxlint/sorting/rules`
+- `scripts/src/services/oxlint/sorting/rules` — `sortArrayIncludes.test.ts`, `sortArrayIncludes.ts`, `sortClasses.test.ts`, `sortClasses.ts`, `sortEnums.test.ts`, `sortEnums.ts`, `sortExportAttributes.test.ts`, `sortExportAttributes.ts`, `sortExports.test.ts`, `sortExports.ts`, `sortHeritageClauses.test.ts`, `sortHeritageClauses.ts`, `sortImportAttributes.test.ts`, `sortImportAttributes.ts`, `sortInterfaces.test.ts`, `sortInterfaces.ts`, `sortIntersectionTypes.test.ts`, `sortIntersectionTypes.ts`, `sortJsxProps.test.ts`, `sortJsxProps.ts`, `sortMaps.test.ts`, `sortMaps.ts`, `sortModules.test.ts`, `sortModules.ts`, `sortNamedExports.test.ts`, `sortNamedExports.ts`, `sortNamedImports.test.ts`, `sortNamedImports.ts`, `sortObjectTypes.test.ts`, `sortObjectTypes.ts`, `sortObjects.test.ts`, `sortObjects.ts`, `sortSets.test.ts`, `sortSets.ts`, `sortSwitchCase.test.ts`, `sortSwitchCase.ts`, `sortUnionTypes.ts`, `sortVariableDeclarations.test.ts`, `sortVariableDeclarations.ts`
+- `scripts/src/services/oxlint/sorting/rules/sortArrayIncludes`
+- `scripts/src/services/oxlint/sorting/rules/sortClasses`
+- `scripts/src/services/oxlint/sorting/rules/sortEnums`
+- `scripts/src/services/oxlint/sorting/rules/sortExports`
+- `scripts/src/services/oxlint/sorting/rules/sortHeritageClauses`
+- `scripts/src/services/oxlint/sorting/rules/sortIntersectionTypes`
+- `scripts/src/services/oxlint/sorting/rules/sortJsxProps`
+- `scripts/src/services/oxlint/sorting/rules/sortMaps`
+- `scripts/src/services/oxlint/sorting/rules/sortModules`
+- `scripts/src/services/oxlint/sorting/rules/sortObjects`
+- `scripts/src/services/oxlint/sorting/rules/sortSets`
+- `scripts/src/services/oxlint/sorting/rules/sortSwitchCase`
 - `scripts/src/services/vize`
 - `scripts/src/services/cloudflare`
 - `scripts/src/services/dependencies/score` — `checkHasEntrypoint.ts`, `checkIsCountedModule.ts`, `checkIsFile.ts`, `checkIsLatestDeprecated.ts`, `collectConditions.ts`, `constants.ts`, `countDependencyLines.ts`, `countModuleGraphLines.test.ts`, `countModuleGraphLines.ts`, `countRecentReleases.test.ts`, `countRecentReleases.ts`, `countSourceLines.ts`, `findInstalledPackage.ts`, `formatBytes.ts`, `getBandPoints.ts`, `getBindingNames.ts`, `getCalledPackageNames.ts`, `getClientBundleBytes.test.ts`, `getClientBundleBytes.ts`, `getDirectoryBytes.ts`, `getDisagreements.test.ts`, `getDisagreements.ts`, `getFileTypeShims.test.ts`, `getFileTypeShims.ts`, `getFormatPoints.test.ts`, `getFormatPoints.ts`, `getImportedPackageName.ts`, `getInstalledClosure.ts`, `getModuleOwner.ts`, `getNearbyPackageNames.ts`, `getPackageFormat.test.ts`, `getPackageFormat.ts`, `getSelfContainmentPoints.test.ts`, `getSelfContainmentPoints.ts`, `getSizePoints.test.ts`, `getSizePoints.ts`, `getStabilityPoints.test.ts`, `getStabilityPoints.ts`, `getWorkspacePackages.ts`, `parseImportLines.test.ts`
