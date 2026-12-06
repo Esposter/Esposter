@@ -58,6 +58,7 @@ A wave of agents multiplies every habit by the number of agents. A typecheck eac
 
 ## Regenerable space on the Windows PC
 
+- **A step deletes its downloads when it ends, not at the end of the session.** A model release, its intermediate exports, a browser profile holding a cached model and a run worktree are each tens of gigabytes. Each goes once the step that needed it has passed and its result is committed or published, and the free space is read before the next large download starts.
 - A plugin's superseded install (one copy per update under `{home}/.claude/plugins/cache/`) and the scratch folders of dead sessions under `%TEMP%\claude` are regenerable. An orphaned install is deleted only when it is older than the oldest live `claude` process and no `installed_plugins.json` entry names its path; a scratch folder only when it is older than the oldest live `claude` process, as an orphaned install is, and its session's transcript has not been written for hours.
 - `pnpm store prune` fails with os error 32 while a process holds a store file; retry it once that process exits. Old pnpm store majors, the npm and pnpm caches, and Pulumi providers older than the lockfile's pins are regenerable too.
 - "Windows.edb", Windows Search's index, never shrinks. Resetting it is a system change the owner runs, never an agent: the owner stops the WSearch service and sets the "SetupCompletedSuccessfully" value under `HKLM\SOFTWARE\Microsoft\Windows Search` to `0`, and an agent reports that command without running it.
