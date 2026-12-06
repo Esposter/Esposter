@@ -4,9 +4,10 @@ import { BUILDS_DIRECTORY, IMAGE_STUDIO_LORA_SLOTS_PATH } from "#src/services/im
 import { readLastLine } from "#src/services/imageStudio/readLastLine";
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { jsonDateParse } from "@esposter/shared";
 import { writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { z } from "zod";
 
 // The web app's list of LoRA slots, read off a build's denoiser graph and written as the module the app imports, so the
@@ -24,7 +25,7 @@ export const imageStudioLoraSlots: readonly LoraSlot[] = [
 ];
 `;
   // The module is committed as the formatter writes it, so it goes through the formatter under its repository path
-  const relativePath = relative(REPOSITORY_ROOT, IMAGE_STUDIO_LORA_SLOTS_PATH).replaceAll("\\", "/");
+  const relativePath = toRepositoryPath(IMAGE_STUDIO_LORA_SLOTS_PATH);
   await writeFile(
     IMAGE_STUDIO_LORA_SLOTS_PATH,
     formatSource(source, relativePath, REPOSITORY_ROOT, REPOSITORY_ROOT) ?? source,
