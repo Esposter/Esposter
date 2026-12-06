@@ -1,11 +1,11 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
-import { readLoadedModel } from "#src/services/imageStudio/readLoadedModel";
-import { readLoraFeeds } from "#src/services/imageStudio/readLoraFeeds";
-import { releaseLoadedModel } from "#src/services/imageStudio/releaseLoadedModel";
-import { respond } from "#src/services/imageStudio/respond";
+import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
+import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
+import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
+import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
+import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
 import { generateImage } from "image-diffusion";
 

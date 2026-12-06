@@ -2,11 +2,11 @@ import type { ImageStudioLoadedModel } from "#src/models/imageStudio/ImageStudio
 import type { ImageStudioSession } from "#src/models/imageStudio/ImageStudioSession";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 
-import { configureOrtRuntime } from "#src/services/imageStudio/configureOrtRuntime";
-import { createPromptTokenizer } from "#src/services/imageStudio/createPromptTokenizer";
-import { createSession } from "#src/services/imageStudio/createSession";
-import { readHeldBlob } from "#src/services/imageStudio/readHeldBlob";
-import { releaseSessions } from "#src/services/imageStudio/releaseSessions";
+import { configureOrtRuntime } from "#src/services/imageStudio/worker/configureOrtRuntime";
+import { createPromptTokenizer } from "#src/services/imageStudio/worker/createPromptTokenizer";
+import { createSession } from "#src/services/imageStudio/worker/createSession";
+import { readHeldBlob } from "#src/services/imageStudio/worker/readHeldBlob";
+import { releaseSessions } from "#src/services/imageStudio/worker/releaseSessions";
 import { getResultAsync, noop } from "@esposter/shared";
 
 export const loadModel = async (files: ImageStudioSessionFiles): Promise<ImageStudioLoadedModel> => {

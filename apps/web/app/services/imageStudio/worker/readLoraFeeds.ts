@@ -1,9 +1,9 @@
 import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudioAppliedLora";
 import type { Tensor } from "onnxruntime-web/webgpu";
 
-import { createLoraFeeds } from "#src/services/imageStudio/createLoraFeeds";
 import { imageStudioLoraSlots } from "#src/services/imageStudio/imageStudioLoraSlots";
-import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
+import { createLoraFeeds } from "#src/services/imageStudio/worker/createLoraFeeds";
+import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { fillLoraSlots } from "image-diffusion";
 
 // The denoiser's LoRA feeds, kept from the last generation while the same files are applied at the same strengths:

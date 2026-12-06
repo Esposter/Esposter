@@ -1,6 +1,6 @@
 import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudioAppliedLora";
 
-import { readLoraFeeds } from "#src/services/imageStudio/readLoraFeeds";
+import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
 import { describe, expect, test } from "vitest";
 
 describe(readLoraFeeds, () => {

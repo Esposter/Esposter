@@ -153,8 +153,8 @@ The converter found these facts, which differ from the plan above:
 | `packages/hosted-assets/src/composables/useHostedAssetsPreload.ts` | the preload takes an abort signal, so a download can be cancelled |
 | `scripts/package.json`                                             | the conversion command's script                                   |
 | `apps/web/configuration/vite.ts`                                   | resolves `onnxruntime-web` through its extern-wasm condition      |
-| `apps/web/app/services/imageStudio/configureOrtRuntime.ts`         | sets the runtime's wasm and glue before the first session         |
-| `apps/web/app/services/imageStudio/readOrtWasmBinary.ts`           | joins the cached parts into the wasm                              |
+| `apps/web/app/services/imageStudio/worker/configureOrtRuntime.ts`  | sets the runtime's wasm and glue before the first session         |
+| `apps/web/app/services/imageStudio/worker/readOrtWasmBinary.ts`    | joins the cached parts into the wasm                              |
 | `scripts/src/services/imageStudio/constants.ts`                    | the `image-studio` files product, its lock and its folder         |
 | `apps/web/shared/generated/hostedAssets/imageStudioLock.json`      | the committed lock of the hosted runtime parts                    |
 

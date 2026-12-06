@@ -1,6 +1,6 @@
 import type { LoraSlot, LoraSlotFill } from "image-diffusion";
 
-import { getLoraFeedNames } from "#src/services/imageStudio/getLoraFeedNames";
+import { getLoraFeedNames } from "#src/services/imageStudio/worker/getLoraFeedNames";
 import { getOrCreate } from "@esposter/shared";
 import { LORA_SLOT_RANK } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";

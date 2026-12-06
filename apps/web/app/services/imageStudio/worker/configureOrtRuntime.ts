@@ -1,6 +1,6 @@
 import type { ImageStudioFile } from "#src/models/imageStudio/ImageStudioFile";
 
-import { readOrtWasmBinary } from "#src/services/imageStudio/readOrtWasmBinary";
+import { readOrtWasmBinary } from "#src/services/imageStudio/worker/readOrtWasmBinary";
 import glueUrl from "onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url";
 import { env } from "onnxruntime-web/webgpu";
 

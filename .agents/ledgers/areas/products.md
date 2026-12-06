@@ -34,5 +34,6 @@
 - `apps/web/app/services/login`
 - `apps/web/app/components/ImageStudio`, `apps/web/app/models/imageStudio`
 - `apps/web/app/services/imageStudio`
+- `apps/web/app/services/imageStudio/worker`
 - `apps/web/app/composables/imageStudio`
 - `apps/web/app/assets/about`, `apps/web/app/assets/clicker`, `apps/web/app/assets/visual`

@@ -1,4 +1,4 @@
-import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
+import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 
 export const releaseLoadedModel = async (): Promise<void> => {
   const model = imageStudioWorkerState.loadedModel;

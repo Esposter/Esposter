@@ -12,8 +12,12 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 // The sessions are fakes chosen by the graph's own bytes, which a suite writes as the graph's name
 const { create } = vi.hoisted(() => ({ create: vi.fn<(graph: Uint8Array) => Promise<ImageStudioSession>>() }));
 
-vi.mock(import("#src/services/imageStudio/createImageStudioSession"), () => ({ createImageStudioSession: create }));
-vi.mock(import("#src/services/imageStudio/createPromptTokenizer"), () => ({ createPromptTokenizer: () => () => [0] }));
+vi.mock(import("#src/services/imageStudio/worker/createImageStudioSession"), () => ({
+  createImageStudioSession: create,
+}));
+vi.mock(import("#src/services/imageStudio/worker/createPromptTokenizer"), () => ({
+  createPromptTokenizer: () => () => [0],
+}));
 
 // Holds every file of the model in a cache, as a visit that downloaded it leaves the device
 const holdFiles = async () => {

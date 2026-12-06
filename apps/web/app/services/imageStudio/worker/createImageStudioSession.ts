@@ -1,6 +1,6 @@
 import type { ImageStudioSession } from "#src/models/imageStudio/ImageStudioSession";
 
-import { toTensors } from "#src/services/imageStudio/toTensors";
+import { toTensors } from "#src/services/imageStudio/worker/toTensors";
 import { InferenceSession } from "onnxruntime-web/webgpu";
 
 // A graph created from its bytes on the WebGPU execution provider, with the weight files it reads by path

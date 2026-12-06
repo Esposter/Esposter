@@ -1,4 +1,4 @@
-import { createLoraFeeds } from "#src/services/imageStudio/createLoraFeeds";
+import { createLoraFeeds } from "#src/services/imageStudio/worker/createLoraFeeds";
 import { takeOne } from "@esposter/shared";
 import { LORA_SLOT_RANK } from "image-diffusion";
 import { describe, expect, test } from "vitest";

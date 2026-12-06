@@ -1,4 +1,4 @@
-import { createPromptTurn } from "#src/services/imageStudio/createPromptTurn";
+import { createPromptTurn } from "#src/services/imageStudio/worker/createPromptTurn";
 import { Tokenizer } from "@huggingface/tokenizers";
 
 // The prompt's token ids, from the tokenizer.json the model's files hold

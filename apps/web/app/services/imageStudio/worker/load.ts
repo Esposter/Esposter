@@ -1,10 +1,10 @@
 import type { ImageStudioLoadRequest } from "#src/models/imageStudio/ImageStudioLoadRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
-import { loadModel } from "#src/services/imageStudio/loadModel";
-import { releaseLoadedModel } from "#src/services/imageStudio/releaseLoadedModel";
-import { respond } from "#src/services/imageStudio/respond";
+import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
+import { loadModel } from "#src/services/imageStudio/worker/loadModel";
+import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
+import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync } from "@esposter/shared";
 
 export const load = async ({ files, id }: ImageStudioLoadRequest): Promise<void> => {

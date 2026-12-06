@@ -1,6 +1,6 @@
 import type { ImageStudioFile } from "#src/models/imageStudio/ImageStudioFile";
 
-import { readHeldBlob } from "#src/services/imageStudio/readHeldBlob";
+import { readHeldBlob } from "#src/services/imageStudio/worker/readHeldBlob";
 
 // The runtime's wasm, joined from its parts in the order they are given. Each part is read from the cache, so a part
 // The cache lacks fails the load rather than downloading it here
