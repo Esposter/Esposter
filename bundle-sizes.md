@@ -45,9 +45,9 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-survey-engine-headless | index.d.ts                    |   25209 |   24.6 |
 | @esposter/shared           | index.js                      |   24672 |   24.1 |
 | @esposter/db-mock          | **/*.js                       |   24639 |   24.1 |
+| image-diffusion            | **/*.js                       |   23984 |   23.4 |
 | @esposter/db               | index.js                      |   23776 |   23.2 |
 | vue-grid-layout-headless   | **/*.js                       |   23626 |   23.1 |
-| image-diffusion            | **/*.js                       |   23227 |   22.7 |
 | math-expression-compiler   | index.d.ts                    |   21212 |   20.7 |
 | vue-survey-engine-headless | index.js                      |   19999 |   19.5 |
 | math-expression-compiler   | index.js                      |   19163 |   18.7 |
@@ -82,7 +82,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-grid-layout-headless   | **/*.d.ts                     |    5571 |    5.4 |
 | trpc-msw                   | **/*.d.ts                     |    5223 |    5.1 |
 | pitch-transcription        | **/*.d.ts                     |    5174 |    5.1 |
-| image-diffusion            | index.d.ts                    |    4475 |    4.4 |
+| image-diffusion            | index.d.ts                    |    4567 |    4.5 |
 | nuxt-security-module       | index.js                      |    4292 |    4.2 |
 | keyframe-store             | createKeyframeStore.js        |    4212 |    4.1 |
 | pitch-transcription        | index.d.ts                    |    4159 |    4.1 |
@@ -94,7 +94,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-pdfjs-headless         | index.d.ts                    |    3577 |    3.5 |
 | trpc-msw                   | createTRPCMsw.js              |    3575 |    3.5 |
 | vue-editor-layout-headless | index.d.ts                    |    3477 |    3.4 |
-| image-diffusion            | index.js                      |    3361 |    3.3 |
+| image-diffusion            | index.js                      |    3453 |    3.4 |
 | hosted-assets              | index.js                      |    3284 |    3.2 |
 | tresjs-nuxt                | **/*.js                       |    3281 |    3.2 |
 | trpc-msw                   | **/*.js                       |    3181 |    3.1 |
@@ -127,14 +127,14 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | save.js                       |    1120 |    1.1 |
 | genshin-world              | sceneExport.d.ts              |    1100 |    1.1 |
 | keyframe-store             | index.js                      |    1060 |    1.0 |
+| image-diffusion            | constants.js                  |    1004 |    1.0 |
 | grid-engine-headless       | index.d.ts                    |     888 |    0.9 |
 | parse-tmx                  | parseTmx.js                   |     877 |    0.9 |
-| image-diffusion            | constants.js                  |     855 |    0.8 |
 | @esposter/db-schema        | sqliteTable.js                |     846 |    0.8 |
+| image-diffusion            | constants.d.ts                |     824 |    0.8 |
 | trpc-msw                   | index.js                      |     805 |    0.8 |
 | vue-canvas-frame-headless  | **/*.d.ts                     |     800 |    0.8 |
 | @esposter/shared-node      | cache.js                      |     727 |    0.7 |
-| image-diffusion            | constants.d.ts                |     727 |    0.7 |
 | @esposter/shared-node      | cache.d.ts                    |     726 |    0.7 |
 | @esposter/db-mock          | createMockBuckets.js          |     696 |    0.7 |
 | genshin-world              | sceneExport.js                |     606 |    0.6 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13498709 bytes, 13182.3 KiB, 12.87 MiB
+**Total:** 183 files, 13499896 bytes, 13183.5 KiB, 12.87 MiB
