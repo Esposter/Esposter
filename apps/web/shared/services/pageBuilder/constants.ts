@@ -88,7 +88,7 @@ export const STYLE_PROPERTY_NAMES = [
   "cursor",
 ] as const;
 // The elements a serialiser writes without a closing tag
-export const WEBPAGE_VOID_TAGS: string[] = ["br", "hr", "img", "input", "meta", "source"];
+export const WEBPAGE_VOID_TAGS: string[] = ["br", "hr", HtmlTag.Img, "input", "meta", "source"];
 // The widest pixel width the tablet override applies at, after Webflow's breakpoints
 export const TABLET_BREAKPOINT_WIDTH = 991;
 // The widest pixel width the mobile override applies at, the narrowest of the three breakpoints

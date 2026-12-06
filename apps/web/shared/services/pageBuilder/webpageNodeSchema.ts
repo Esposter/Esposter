@@ -27,7 +27,8 @@ import {
 } from "#shared/services/pageBuilder/constants";
 import { countdownNodeType } from "#shared/services/pageBuilder/countdownNodeType";
 import { customHtmlNodeType } from "#shared/services/pageBuilder/customHtmlNodeType";
-import { imageNodeType, refineImageAlternative } from "#shared/services/pageBuilder/imageNodeType";
+import { imageNodeType } from "#shared/services/pageBuilder/imageNodeType";
+import { refineImageAlternative } from "#shared/services/pageBuilder/refineImageAlternative";
 import { sectionNodeType } from "#shared/services/pageBuilder/sectionNodeType";
 import { surveyInviteNodeType } from "#shared/services/pageBuilder/surveyInviteNodeType";
 import { tabNodeType } from "#shared/services/pageBuilder/tabNodeType";

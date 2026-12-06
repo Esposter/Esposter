@@ -6,7 +6,7 @@ import { TEST_ID, TEST_LABEL } from "#shared/services/pageBuilder/constants.test
 import { countdownNodeType } from "#shared/services/pageBuilder/countdownNodeType";
 import { serializeHtml } from "#shared/services/pageBuilder/serializeHtml";
 import { runInThisContext } from "node:vm";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // Local midnight a number of days after the epoch, so every test date is computed and never typed
 const localDayFromEpoch = (days: number) =>
@@ -42,6 +42,16 @@ const readDigits = () =>
   );
 
 describe("countdownNodeType", () => {
+  // Dates the calendar lacks, and the last minute of a real month, which the schema reads by their shape
+  const impossibleDay = "1970-02-31";
+  const impossibleMonth = "1970-13-01";
+  const impossibleTime = "1970-02-28T24:00";
+  const lastMinute = "1970-02-28T23:59";
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: 0, toFake: ["Date", "setInterval", "clearInterval"] });
+  });
+
   afterEach(() => {
     vi.useRealTimers();
     document.body.innerHTML = "";
@@ -65,7 +75,6 @@ describe("countdownNodeType", () => {
   test("the page runs the script with no module scope, so it fills in the digits", () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers();
     vi.setSystemTime(localDayFromEpoch(0));
     document.body.innerHTML = serializeHtml([
       countdownNodeType.render(createCountdown(toDateInput(localDayFromEpoch(1)))),
@@ -79,12 +88,12 @@ describe("countdownNodeType", () => {
   test("a countdown refuses a date and time that is not on the calendar", () => {
     expect.hasAssertions();
 
-    expect(["1970-02-31", "1970-13-01", "1970-02-28T24:00"].map((endsAt) => isAcceptedEndsAt(endsAt))).toStrictEqual([
+    expect([impossibleDay, impossibleMonth, impossibleTime].map((endsAt) => isAcceptedEndsAt(endsAt))).toStrictEqual([
       false,
       false,
       false,
     ]);
-    expect(isAcceptedEndsAt("1970-02-28T23:59")).toBe(true);
+    expect(isAcceptedEndsAt(lastMinute)).toBe(true);
   });
 
   test("a countdown accepts a real date in a year before 100", () => {
@@ -99,7 +108,6 @@ describe("countdownNodeType", () => {
   test("a countdown reads a date-only value as local midnight", () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers();
     vi.setSystemTime(localDayFromEpoch(0));
     mountCountdown(toDateInput(localDayFromEpoch(1)));
 
@@ -110,7 +118,6 @@ describe("countdownNodeType", () => {
     expect.hasAssertions();
 
     const endText = "<b>Closed</b>";
-    vi.useFakeTimers();
     vi.setSystemTime(localDayFromEpoch(2));
     mountCountdown(toDateInput(localDayFromEpoch(1)), endText);
 
@@ -123,7 +130,6 @@ describe("countdownNodeType", () => {
   test("a countdown whose element left the page stops its own timer", () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers();
     vi.setSystemTime(localDayFromEpoch(0));
     mountCountdown(toDateInput(localDayFromEpoch(1)));
     document.body.innerHTML = "";

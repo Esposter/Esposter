@@ -9,6 +9,12 @@ import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocum
 import { describe, expect, test } from "vitest";
 
 describe("buttonNodeType", () => {
+  // A same-tab button with the test's id and label, which the links test and the new-tab test both read
+  const sameTabButton: ButtonNode = {
+    props: { elementId: "", href: TEST_URL, id: TEST_ID, label: TEST_LABEL, target: ButtonTarget.SameTab },
+    type: WebpageNodeType.Button,
+  };
+
   test("a button with a javascript link cannot be saved", () => {
     expect.hasAssertions();
 
@@ -36,10 +42,7 @@ describe("buttonNodeType", () => {
 
     // The label is written as text and the link as an attribute, so each keeps the characters its own escape owns
     const buttons: ButtonNode[] = [
-      {
-        props: { elementId: "", href: TEST_URL, id: TEST_ID, label: TEST_LABEL, target: ButtonTarget.SameTab },
-        type: WebpageNodeType.Button,
-      },
+      sameTabButton,
       {
         props: {
           elementId: "",
@@ -66,12 +69,7 @@ describe("buttonNodeType", () => {
   test("a same-tab button publishes no new-tab attribute", () => {
     expect.hasAssertions();
 
-    const button: ButtonNode = {
-      props: { elementId: "", href: TEST_URL, id: TEST_ID, label: TEST_LABEL, target: ButtonTarget.SameTab },
-      type: WebpageNodeType.Button,
-    };
-
-    expect(serializeHtml([buttonNodeType.render(button)])).toBe(
+    expect(serializeHtml([buttonNodeType.render(sameTabButton)])).toBe(
       `<a class="button" href="${TEST_URL}">${TEST_LABEL}</a>`,
     );
   });

@@ -1,8 +1,7 @@
 import { MAX_WEBPAGE_NODES } from "#shared/services/pageBuilder/constants";
-import { TEST_EDIT_CONTENT, TEST_EDIT_POINTER } from "#shared/services/pageBuilder/constants.test";
+import { TEST_EDIT_CONTENT, TEST_EDIT_OPERATION } from "#shared/services/pageBuilder/constants.test";
 import { createTestTextDocument } from "#shared/services/pageBuilder/createTestTextDocument.test";
 import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
-import { JsonPatchOperationType } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 import { applyBlockEdit } from "vue-block-editor-headless";
 
@@ -11,9 +10,7 @@ describe(applyBlockEdit, () => {
     expect.hasAssertions();
 
     const document = createTestTextDocument(MAX_WEBPAGE_NODES);
-    applyBlockEdit(webpageDocumentSchema, document, [
-      { op: JsonPatchOperationType.Replace, path: TEST_EDIT_POINTER, value: TEST_EDIT_CONTENT },
-    ]).match(
+    applyBlockEdit(webpageDocumentSchema, document, [TEST_EDIT_OPERATION]).match(
       ({ document: edited, inverses }) => {
         applyBlockEdit(webpageDocumentSchema, edited, inverses).match(
           ({ document: restored }) => {
@@ -35,9 +32,7 @@ describe(applyBlockEdit, () => {
 
     const document = createTestTextDocument(MAX_WEBPAGE_NODES);
     const editedIndex = MAX_WEBPAGE_NODES / 2;
-    applyBlockEdit(webpageDocumentSchema, document, [
-      { op: JsonPatchOperationType.Replace, path: TEST_EDIT_POINTER, value: TEST_EDIT_CONTENT },
-    ]).match(
+    applyBlockEdit(webpageDocumentSchema, document, [TEST_EDIT_OPERATION]).match(
       ({ document: edited }) => {
         const expected = createTestTextDocument(MAX_WEBPAGE_NODES);
 

@@ -14,20 +14,16 @@ import { describe, expect, test } from "vitest";
 import { insertBlockNode } from "vue-block-editor-headless";
 
 describe("columnsNodeType", () => {
+  const column: ColumnNode = {
+    props: { children: [], elementId: "", id: TEST_OTHER_ID },
+    type: WebpageNodeType.Column,
+  };
+
   test("a columns node holds only columns", () => {
     expect.hasAssertions();
 
     const document: WebpageDocument = {
-      content: [
-        {
-          props: {
-            children: [{ props: { children: [], elementId: "", id: TEST_OTHER_ID }, type: WebpageNodeType.Column }],
-            elementId: "",
-            id: TEST_ID,
-          },
-          type: WebpageNodeType.Columns,
-        },
-      ],
+      content: [{ props: { children: [column], elementId: "", id: TEST_ID }, type: WebpageNodeType.Columns }],
       root: TEST_ROOT,
     };
     const columnsSlot = "/content/0/props/children";
@@ -49,11 +45,6 @@ describe("columnsNodeType", () => {
 
   test("a type's output matches for every edge value", () => {
     expect.hasAssertions();
-
-    const column: ColumnNode = {
-      props: { children: [], elementId: "", id: TEST_OTHER_ID },
-      type: WebpageNodeType.Column,
-    };
 
     expect([
       serializeHtml([

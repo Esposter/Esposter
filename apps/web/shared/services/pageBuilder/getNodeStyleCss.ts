@@ -2,7 +2,7 @@ import type { WebpageNode } from "#shared/models/pageBuilder/WebpageNode";
 import type { WebpageNodeDefinition } from "#shared/models/pageBuilder/WebpageNodeDefinition";
 
 import { StyleBreakpoint, StyleBreakpoints } from "#shared/models/pageBuilder/StyleBreakpoint";
-import { StyleState } from "#shared/models/pageBuilder/StyleState";
+import { StyleState, StyleStates } from "#shared/models/pageBuilder/StyleState";
 import {
   MOBILE_BREAKPOINT_WIDTH,
   STYLE_PROPERTY_NAMES,
@@ -30,7 +30,7 @@ export const getNodeStyleCss = (node: WebpageNode, definition: WebpageNodeDefini
 
   return StyleBreakpoints.flatMap((breakpoint) => {
     const mediaQuery = BREAKPOINT_MEDIA_QUERIES[breakpoint];
-    return Object.values(StyleState).flatMap((state) => {
+    return StyleStates.flatMap((state) => {
       const declarations = STYLE_PROPERTY_NAMES.flatMap((property) => {
         const value = style[breakpoint]?.[state]?.[property];
         return value ? [`  ${property}: ${value};`] : [];
