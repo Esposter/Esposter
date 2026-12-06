@@ -15,7 +15,8 @@ import { mergeConfig } from "tsdown";
 // Through vite would do the same two jobs behind a second build path, free to drift from this one.
 //
 // The program is the tsconfig's, and that is why this build alone names one: the package's `tsconfig.build.json` adds
-// `tsconfig.build.base.json`'s excludes, so the tests stay out of the program. `runExternalCode` lets `tsrs` run the mapper.
+// `tsconfig.build.base.json`'s excludes, so the tests stay out of the program. `runExternalCode` lets `tsrs` run the
+// Mapper.
 // A private package keeps the base's `dts: false`, for the reason the base gives: nothing types against its `dist`.
 export const getTsdownConfigurationVue = (vizeOptions: VizeUnpluginOptions = {}): UserConfig =>
   mergeConfig(getTsdownConfiguration(), {

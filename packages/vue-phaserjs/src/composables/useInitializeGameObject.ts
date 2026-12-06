@@ -10,6 +10,8 @@ import { getInitializeGameObjectLifecycleHook } from "#src/services/hooks/getIni
 import { getScene } from "#src/services/shared/getScene";
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
 import { pushGameObject } from "#src/services/shared/pushGameObject";
+
+// oxlint-disable-next-line no-restricted-imports -- exception: a Container's game objects are the subtree it renders
 import { inject, onUnmounted, toValue } from "vue";
 
 export const useInitializeGameObject = <
@@ -42,7 +44,6 @@ export const useInitializeGameObject = <
   // Use provide/inject so the context is scoped to the current rendering tree, not every component;
   // This works because phaser containers only hold gameObjects one level deep.
   // The default is passed explicitly because a gameObject outside any container is the normal case.
-  // oxlint-disable-next-line no-restricted-globals -- exception: a Container's game objects are the subtree it renders
   const parentContainer = inject(InjectionKeyMap.ParentContainer, undefined);
   const sceneKey = useInjectSceneKey();
   const lifecycleHook = getInitializeGameObjectLifecycleHook(sceneKey);

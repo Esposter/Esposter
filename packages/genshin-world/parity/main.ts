@@ -1,4 +1,7 @@
+/* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
+   with no prop for a host to see */
 import { createApp, h, nextTick, provide, reactive, ref, shallowRef } from "vue";
+
 /* oxlint-disable selector-ban/no-restricted-syntax -- runtime: the parity page's entry runs only in a browser, never
    under server rendering */
 import type { WitnessView } from "#parity/models/witness/WitnessView";
@@ -156,11 +159,8 @@ if (screen && root) {
     : undefined;
   const app = createApp({
     setup: () => {
-      /* oxlint-disable no-restricted-globals -- exception: the parity page reaches a published scene's own parts with
-         no prop for a host to see */
       provide(SceneContextKey, sceneContext);
       if (witness) provide(SceneWitnessKey, witness);
-      /* oxlint-enable no-restricted-globals */
       return () => {
         const screenNode = h(component, { ...props, ...readyProps });
         return windowLeft === null

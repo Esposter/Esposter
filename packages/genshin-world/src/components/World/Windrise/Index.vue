@@ -122,6 +122,9 @@ import {
   QualityTierSettingsMap,
 } from "genshin-engine";
 import { HemisphereLight, Scene } from "three";
+
+/* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
+   with no prop for a host to see */
 import { computed, inject, onUnmounted, reactive, shallowRef, watch } from "vue";
 
 interface Props {
@@ -268,8 +271,6 @@ const emit = defineEmits<{
 // The witness render's parts, drawn in place of ours of each family it names when the parity page provides them, beside
 // Ours rather than in the floating origin's group, since the page's tools find the camera among their siblings and stay
 // Within reach of the origin
-/* oxlint-disable-next-line no-restricted-globals -- exception: the parity page reaches a published scene's own parts
-   with no prop for a host to see */
 const witness = inject(SceneWitnessKey, null);
 const checkIsWitnessed = (family: WindrisePartFamily): boolean => witness?.families.value.includes(family) ?? false;
 const hiddenLandmarkKinds = computed(() => [

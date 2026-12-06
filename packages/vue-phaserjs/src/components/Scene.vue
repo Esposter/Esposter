@@ -16,6 +16,8 @@ import { useInputStore } from "#src/store/input";
 import { getResult } from "@esposter/shared";
 import { Cameras, Scenes } from "phaser";
 import { storeToRefs } from "pinia";
+
+// oxlint-disable-next-line no-restricted-imports -- exception: a game object under a Scene belongs to it
 import { computed, onMounted, onUnmounted, provide } from "vue";
 
 defineSlots<{ default: () => VNode }>();
@@ -95,7 +97,6 @@ onUnmounted(() => {
   scene.events.off(Scenes.Events.SHUTDOWN, shutdownListener);
   game.scene.remove(sceneKey);
 });
-// oxlint-disable-next-line no-restricted-globals -- exception: a game object under a Scene belongs to it
 provide(InjectionKeyMap.SceneKey, sceneKey);
 </script>
 

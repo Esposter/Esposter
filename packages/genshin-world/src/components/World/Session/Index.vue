@@ -145,6 +145,9 @@ import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface
 import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
 import { Group, PCFShadowMap, Vector3 } from "three";
+
+/* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
+   with no prop for a host to see */
 import { computed, defineAsyncComponent, inject, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
 
 interface Props extends WorldScreenProps, WorldTables {}
@@ -209,8 +212,6 @@ const windrise = useTemplateRef<InstanceType<typeof WorldWindrise>>("windrise");
 // The bends the character leaves as it walks through the grass, written by the character and read by the grass
 const grassTrail = createGrassTrail();
 // A witness render's tools set the camera themselves, which the controls would move off the pose they set
-/* oxlint-disable-next-line no-restricted-globals -- exception: the parity page reaches a published scene's own parts
-   with no prop for a host to see */
 const witness = inject(SceneWitnessKey, null);
 // The keys, pointer and gamepad, read once a frame ahead of everything the frame moves, which reads the same state
 const input = createInput(createWindowInputTarget(window));

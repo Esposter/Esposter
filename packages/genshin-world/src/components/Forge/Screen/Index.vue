@@ -155,7 +155,7 @@ const queuesLabel = computed(() =>
 const queueDetail = computed(() => {
   const slot = queueSlots.value.find((queueSlot) => isQueueOccupied(queueSlot));
   const order = progress.value.orders.find(({ queueId }) => queueId === slot?.id);
-  if (!slot || !order) return;
+  if (!slot || !order) return undefined;
   const isComplete = slot.state === ForgeQueueState.Complete;
   const elapsedSeconds = now.since(order.startedAt).total({ unit: "second" });
   return {

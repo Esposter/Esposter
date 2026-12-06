@@ -6,6 +6,9 @@ import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
 import { AntialiasingMode, createPostPipeline, QualityTierSettingsMap } from "genshin-engine";
+
+/* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
+   with no prop for a host to see */
 import { inject, onUnmounted, shallowRef, toValue } from "vue";
 
 // The engine's post chain draws each frame in place of TresJS's plain render of the scene. The camera registers after
@@ -35,11 +38,8 @@ export const usePostPipeline = (
   isTemporalAntialiasingOn: MaybeRefOrGetter<boolean> = true,
 ) => {
   const { camera, renderer, scene } = useTres();
-  /* oxlint-disable no-restricted-globals -- exception: the parity page reaches a published scene's own parts with no
-     prop for a host to see */
   const witness = inject(SceneWitnessKey, null);
   const sceneContext = inject(SceneContextKey, null);
-  /* oxlint-enable no-restricted-globals */
   const { render } = useLoop();
   const postPipeline = shallowRef<PostPipeline>();
 

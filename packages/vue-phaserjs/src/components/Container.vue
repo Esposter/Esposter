@@ -9,6 +9,8 @@ import type { VNode } from "vue";
 import { useInitializeGameObject } from "#src/composables/useInitializeGameObject";
 import { ContainerSetterMap } from "#src/services/setterMap/ContainerSetterMap";
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
+
+// oxlint-disable-next-line no-restricted-imports -- exception: a Container's game objects are the subtree it renders
 import { provide, shallowRef } from "vue";
 
 interface ContainerEmits extends /** @vue-ignore */ ContainerEventEmitsOptions {}
@@ -34,7 +36,6 @@ useInitializeGameObject(
   emit,
   ContainerSetterMap,
 );
-// oxlint-disable-next-line no-restricted-globals -- exception: a Container's game objects are the subtree it renders
 provide(InjectionKeyMap.ParentContainer, container);
 </script>
 
