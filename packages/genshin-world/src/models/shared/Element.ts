@@ -1,7 +1,7 @@
 import type { OrderedValueSet } from "@esposter/shared";
 
-// The seven elements, each spelt as the game's own tables spell it, so a table read from the game parses into them, in
-// The order the game lays the elements out, as its loading row does
+// The seven elements, each spelt as the game's own tables spell it, so a table read from the game parses into them.
+// Their order is the order the game lays the elements out, as its loading row does
 export const Element = {
   Pyro: "Fire",
   Hydro: "Water",
