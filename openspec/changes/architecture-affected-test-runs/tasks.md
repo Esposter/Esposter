@@ -40,7 +40,7 @@ Everything here is an existing Vitest option, an official action, a workflow con
 
 ## 4. The way back
 
-- [ ] 4.1 Add the nightly row to `pnpm ai:resume`: the newest scheduled or dispatched run on `ai/queue`, red with its failed jobs and test files from the log, `ok` when green or still running. Verify: tests named after the scenarios 'A red nightly run is listed on resume', 'A green nightly run clears the row' and 'A nightly run still running is not a leftover' written first and seen failing.
+- [x] 4.1 Add the nightly row to `pnpm ai:resume`: the newest scheduled or dispatched run on `ai/queue`, red with its failed jobs and test files from the log, `ok` when green or still running. Verify: tests named after the scenarios 'A red nightly run is listed on resume', 'A green nightly run clears the row' and 'A nightly run still running is not a leftover' written first and seen failing.
 
 ## 5. Ship
 

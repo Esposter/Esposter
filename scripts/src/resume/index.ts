@@ -2,6 +2,7 @@ import { readClaimedRefs } from "#src/services/fleet/readClaimedRefs";
 import { formatResumeRows } from "#src/services/resume/formatResumeRows";
 import { getHoldItems } from "#src/services/resume/getHoldItems";
 import { readClaimItems } from "#src/services/resume/readClaimItems";
+import { readFullSuiteItems } from "#src/services/resume/readFullSuiteItems";
 import { readHoldFiles } from "#src/services/resume/readHoldFiles";
 import { readPluginItems } from "#src/services/resume/readPluginItems";
 import { readQueueItems } from "#src/services/resume/readQueueItems";
@@ -41,6 +42,7 @@ await runCommand(
         readResumeRow("holds", () => getHoldItems(readHoldFiles(), requireClaimedRefs())),
         readResumeRow("plugins", readPluginItems),
         readResumeRow("watcher", readWatcherItems),
+        readResumeRow("full suite", readFullSuiteItems),
       ]);
       for (const line of formatResumeRows(rows)) console.info(line);
       if (rows.some(({ error, items }) => Boolean(error || items.some(({ action }) => Boolean(action)))))

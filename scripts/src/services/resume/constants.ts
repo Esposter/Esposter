@@ -8,3 +8,8 @@ export const DELETE_PID_FILE_ACTION = "delete the pid file";
 export const WATCHER_ACTION =
   "pnpm ai:machine:watch, or start a session with the genshin-mods plugin, whose pulse mod starts it";
 export const WATCHER_MISSING_TEXT = "machine watcher not running";
+export const FULL_SUITE_ACTION =
+  "fix the failed files on ai/queue, then gh workflow run CI.yaml --ref ai/queue and watch it pass";
+// The events of a run that tests every file: the nightly schedule and a dispatch
+export const FULL_SUITE_EVENTS: readonly string[] = ["schedule", "workflow_dispatch"];
+export const FULL_SUITE_RUN_FIELDS = "conclusion,createdAt,databaseId,status,url";
