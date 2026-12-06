@@ -12,7 +12,7 @@ import { computeRelatedNames } from "#src/services/oxlint/sorting/computeModuleD
 export const computeModuleDependencies = (context: Context, items: SortingGroupItem[]): SortingGroupItem[] => {
   if (!items.some((item) => checkIsClassOrEnumItem(item))) return items;
   const itemNames = new Set(items.map((item) => item.name));
-  const namesByItem = collectReadNames(context, items, (referencingItem, reference, referencedItem) => {
+  const itemNamesMap = collectReadNames(context, items, (referencingItem, reference, referencedItem) => {
     if (!checkIsClassOrEnumItem(referencingItem)) return [];
     const { identifier } = reference;
     return [
@@ -25,5 +25,5 @@ export const computeModuleDependencies = (context: Context, items: SortingGroupI
       ...computeRelatedNames(referencingItem.node, identifier).filter((name) => itemNames.has(name)),
     ];
   });
-  return items.map((item) => ({ ...item, dependencies: namesByItem.get(item) ?? [] }));
+  return items.map((item) => ({ ...item, dependencies: itemNamesMap.get(item) ?? [] }));
 };

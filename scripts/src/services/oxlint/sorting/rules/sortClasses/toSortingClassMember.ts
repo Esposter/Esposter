@@ -2,8 +2,8 @@ import type { SortingClassMember } from "#src/models/oxlint/sorting/SortingClass
 import type { ESTree } from "@oxlint/plugins";
 
 import { buildSortingNode } from "#src/services/oxlint/sorting/buildSortingNode";
-import { CLASS_MEMBER_GROUPS } from "#src/services/oxlint/sorting/classMemberGroups";
 import { computeClassMemberGroup } from "#src/services/oxlint/sorting/computeClassMemberGroup";
+import { CLASS_MEMBER_GROUPS } from "#src/services/oxlint/sorting/constants";
 
 export const toSortingClassMember = ({
   dependencyNames,

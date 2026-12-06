@@ -24,5 +24,7 @@ export const reportTypeMembers = (
         isOxlintDisabled: disabledLines.has(member.loc.start.line),
       }),
   );
-  reportSortingPartitions(context, partitions, (left, right) => compareNames(left.name, right.name), true);
+  reportSortingPartitions(context, partitions, (left, right) => compareNames(left.name, right.name), {
+    isSafetySemicolonNeeded: true,
+  });
 };

@@ -4,28 +4,27 @@ import type { Context } from "@oxlint/plugins";
 import { buildOrderFixes } from "#src/services/oxlint/sorting/buildOrderFixes";
 import { checkIsNodeDependentOnOtherNode } from "#src/services/oxlint/sorting/checkIsNodeDependentOnOtherNode";
 import { computeNodesInCircularDependencies } from "#src/services/oxlint/sorting/computeNodesInCircularDependencies";
+import { computeIndexMap } from "#src/services/oxlint/sorting/reportSortingPartitions/computeIndexMap";
+import { toSingleLine } from "#src/services/oxlint/sorting/reportSortingPartitions/toSingleLine";
 import { sortPartitions } from "#src/services/oxlint/sorting/sortPartitions";
 import { splitAtImpureItems } from "#src/services/oxlint/sorting/splitAtImpureItems";
 
-const toSingleLine = (text: string): string => text.replaceAll(/\s{2,}/gu, " ").trim();
 // Reports each node that sorts before the one ahead of it, at the node, and each node that reads a name bound after it.
 // A node disabled for the rule keeps its place, and the fix moves every other node into the order the sort gives
 export const reportSortingPartitions = (
   context: Context,
   unsplitPartitions: SortingNode[][],
   compare: (left: SortingNode, right: SortingNode) => number,
-  isSafetySemicolonNeeded: boolean,
+  options: { isSafetySemicolonNeeded: boolean },
 ): void => {
   const partitions = unsplitPartitions.flatMap((partition) => splitAtImpureItems(partition));
   const nodes = partitions.flat();
   const nodesInCycles = computeNodesInCircularDependencies(nodes);
   const sortedNodes = sortPartitions(partitions, compare, false, nodesInCycles);
   const sortedNodesExcludingOxlintDisabled = sortPartitions(partitions, compare, true, nodesInCycles);
-  const nodeIndexMap = new Map<SortingNode, number>(sortedNodes.map((node, index) => [node, index] as const));
-  const nodeIndexExcludingOxlintDisabledMap = new Map<SortingNode, number>(
-    sortedNodesExcludingOxlintDisabled.map((node, index) => [node, index] as const),
-  );
-  const nodeOrderMap = new Map<SortingNode, number>(nodes.map((node, index) => [node, index] as const));
+  const nodeIndexMap = computeIndexMap(sortedNodes);
+  const nodeIndexExcludingOxlintDisabledMap = computeIndexMap(sortedNodesExcludingOxlintDisabled);
+  const nodeOrderMap = computeIndexMap(nodes);
   const getFirstUnorderedNodeDependentOn = (node: SortingNode): SortingNode | undefined =>
     nodes.find(
       (otherNode) =>
@@ -49,7 +48,7 @@ export const reportSortingPartitions = (
         : `Expected dependency "${toSingleLine(right.name)}" to come before "${toSingleLine(dependentNode.name)}".`;
     context.report({
       fix: (fixer) =>
-        buildOrderFixes(context, fixer, nodes, sortedNodesExcludingOxlintDisabled, isSafetySemicolonNeeded),
+        buildOrderFixes(context, fixer, nodes, sortedNodesExcludingOxlintDisabled, options.isSafetySemicolonNeeded),
       message,
       node: right.node,
     });

@@ -4,8 +4,8 @@ import { getItemRange } from "#src/services/oxlint/sorting/getItemRange";
 import { getItemTrailer } from "#src/services/oxlint/sorting/getItemRange/getItemTrailer";
 import { takeOne } from "@esposter/shared";
 
-// Each slot takes the item sorted into its place: the item's text replaces the slot's text, and its trailing comment
-// Replaces the slot's trailing comment. A separator stays in its slot, so the list keeps the commas it had
+// Each slot takes the item sorted into its place, so the item's text and its trailing comment replace the slot's.
+// A separator stays in its slot, so the list keeps the commas it had
 export const buildOrderFixes = (
   context: Context,
   fixer: Fixer,

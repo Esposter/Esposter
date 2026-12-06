@@ -15,7 +15,7 @@ export const computeSortingDependencies = (
   },
 ): SortingNode[][] => {
   const nodes = partitions.flat();
-  const namesByNode = collectReadNames(context, nodes, (referencingNode, reference, referencedNode) => {
+  const nodeNamesMap = collectReadNames(context, nodes, (referencingNode, reference, referencedNode) => {
     const { identifier } = reference;
     const isDeferred =
       options.ignoreDeferredFunctions && checkIsNodeInsideDeferredFunction(identifier, referencingNode.node);
@@ -27,6 +27,6 @@ export const computeSortingDependencies = (
     ];
   });
   return partitions.map((partition) =>
-    partition.map((sortingNode) => ({ ...sortingNode, dependencies: namesByNode.get(sortingNode) ?? [] })),
+    partition.map((sortingNode) => ({ ...sortingNode, dependencies: nodeNamesMap.get(sortingNode) ?? [] })),
   );
 };

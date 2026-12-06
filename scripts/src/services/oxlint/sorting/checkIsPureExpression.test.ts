@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 // The expression a source reads as, taken from the initialiser of a declaration so an object or a class parses as one
 const parseExpression = (source: string): ESTree.Node => {
-  const { program } = parseSync("expression.ts", `const expression = ${source};`);
+  const { program } = parseSync("a.ts", `const a = ${source};`);
   const [statement] = program.body;
   if (statement?.type !== "VariableDeclaration") throw new Error(`"${source}" is not an expression`);
   const [declarator] = statement.declarations;

@@ -22,12 +22,9 @@ const sortObjects: Rule = defineRule({
         node.type === "ObjectPattern" && checkHasPropertyDependencies(node)
           ? computeSortingDependencies(context, partitions, { ignoreDeferredFunctions: true })
           : partitions;
-      reportSortingPartitions(
-        context,
-        partitionsWithDependencies,
-        computeComparator(node, sourceCode, isNumericSet),
-        false,
-      );
+      reportSortingPartitions(context, partitionsWithDependencies, computeComparator(node, sourceCode, isNumericSet), {
+        isSafetySemicolonNeeded: false,
+      });
     };
     return { ObjectExpression: checkObject, ObjectPattern: checkObject };
   },

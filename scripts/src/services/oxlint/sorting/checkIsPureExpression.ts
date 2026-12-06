@@ -4,6 +4,7 @@ import { checkHasPureMembers } from "#src/services/oxlint/sorting/checkIsPureExp
 
 // Whether evaluating an expression runs no code of its own. A call, `new`, an assignment or update, an `await`, a
 // `yield`, a tagged template, a `delete` and an `import()` can run code; every other form is pure when its parts are.
+// A computed member read is impure too, since its key may run code, and so is an optional chain.
 // A function body runs only when called, so a function is pure whatever it holds
 export const checkIsPureExpression = (node: ESTree.Node): boolean => {
   switch (node.type) {

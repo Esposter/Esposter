@@ -40,7 +40,9 @@ const sortEnums: Rule = defineRule({
               identifier.name === enumName ? computeMemberAccessNames(identifier, referencingNode) : [],
           }),
         );
-        reportSortingPartitions(context, [partition], compareNumericOrName(isNumericEnum), false);
+        reportSortingPartitions(context, [partition], compareNumericOrName(isNumericEnum), {
+          isSafetySemicolonNeeded: false,
+        });
       },
     };
   },

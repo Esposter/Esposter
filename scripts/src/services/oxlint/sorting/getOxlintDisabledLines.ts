@@ -1,7 +1,9 @@
 import type { Context } from "@oxlint/plugins";
 
+import { OxlintDirective } from "#src/models/oxlint/sorting/OxlintDirective";
 import { checkIsRuleCovered } from "#src/services/oxlint/sorting/getOxlintDisabledLines/checkIsRuleCovered";
 import { parseOxlintDirective } from "#src/services/oxlint/sorting/parseOxlintDirective";
+import { exhaustiveGuard } from "@esposter/shared";
 
 // The lines a directive for the rule disables: its own line, or the line below it for a next-line one.
 // A block disables the lines after it up to its enable, or to the end of the file when it is never enabled.
@@ -17,23 +19,23 @@ export const getOxlintDisabledLines = (context: Context): Set<number> => {
     const directive = parseOxlintDirective(comment.value);
     if (directive === undefined || !checkIsRuleCovered(directive.rules, ruleName)) continue;
     switch (directive.directive) {
-      case "oxlint-disable":
+      case OxlintDirective.Disable:
         disabledFromLine ??= comment.loc.start.line;
         break;
-      case "oxlint-disable-line":
+      case OxlintDirective.DisableLine:
         disabledLines.add(comment.loc.start.line);
         break;
-      case "oxlint-disable-next-line":
+      case OxlintDirective.DisableNextLine:
         disabledLines.add(comment.loc.end.line + 1);
         break;
-      case "oxlint-enable":
+      case OxlintDirective.Enable:
         if (disabledFromLine !== undefined) {
           addBlockLines(disabledFromLine, comment.loc.start.line);
           disabledFromLine = undefined;
         }
         break;
       default:
-        break;
+        exhaustiveGuard(directive.directive);
     }
   }
   if (disabledFromLine !== undefined) addBlockLines(disabledFromLine, context.sourceCode.lines.length);

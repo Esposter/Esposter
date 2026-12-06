@@ -1,4 +1,4 @@
-import { SELECTORS_LONGEST_FIRST } from "#src/services/oxlint/sorting/classMemberGroups";
+import { SELECTORS_LONGEST_FIRST } from "#src/services/oxlint/sorting/constants";
 
 // A group's name is its modifiers and then its selector, so the selector is the longest one the name ends with.
 // A name ending with none, like `unknown`, is not a predefined group.
