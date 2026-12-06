@@ -1,4 +1,4 @@
-// The classes a card in the carousel's stack takes, each one an animation in the component's stylesheet
+// The classes a card in the carousel's stack takes, each one styled by the component's stylesheet
 export const CardStackClass = {
   Active: "active-card",
   Inactive: "inactive-card",
