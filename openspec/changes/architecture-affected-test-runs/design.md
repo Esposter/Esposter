@@ -94,7 +94,7 @@ The merge job emits the report the shards' blobs carry. On a push that report co
 Two steps assume a whole run and change:
 
 - **The timings record** is merged from the shards' durations, which on a push hold the selected files only. The merge step lists the restored record first, so the files a push did not run keep their last duration and the sequencer's split stays balanced.
-- **The wake check's gap gate** needs the records of every suite, since a procedure no selected suite calls is not a gap. It runs on the nightly and the dispatch only, and the web project's own run-level check, which already fails only a full run, is held to that by the same test.
+- **The wake check's gap gate** needs the records of every suite, since a procedure no selected suite calls is not a gap. It runs only when the base is empty: on the nightly, on a dispatch, and on a push with no tested ancestor, which runs every file so the records it reads are whole. The web project's own run-level check, which already fails only a full run, is held to that by the same test.
 
 ### The nightly run
 
