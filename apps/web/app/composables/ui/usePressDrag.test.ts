@@ -12,8 +12,9 @@ const createHandlers = () => ({
 
 describe(usePressDrag, () => {
   const POINTER_ID = 1;
-  // A press a test leaves open keeps its window listeners until the environment's scope stops them, and by then the
-  // Window is gone, so each test's presses are cancelled behind it
+  // A press a test leaves open, and the swallow of the click a drag's release leaves waiting, keep their window
+  // Listeners until the environment's scope stops them, and by then the window is gone, so each test's presses are
+  // Cancelled behind it and a press of the pointer ends every swallow still waiting
   const trackedCancels: (() => void)[] = [];
   const trackPress = (event: PointerEvent, handlers: ReturnType<typeof createHandlers>) => {
     const { cancel, startPress } = usePressDrag();
@@ -29,6 +30,7 @@ describe(usePressDrag, () => {
   afterEach(() => {
     for (const cancel of trackedCancels) cancel();
     trackedCancels.length = 0;
+    dispatch("pointerdown");
     vi.useRealTimers();
   });
 
