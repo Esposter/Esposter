@@ -9,6 +9,7 @@ import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSectio
 import { listAccounts, unlinkAccount } from "#src/services/auth/authClient.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 const mountCard = () =>
@@ -18,6 +19,8 @@ const findRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: Soc
   component.findAllComponents(UserLinkedAccountsCardRow).find((row) => row.props("provider") === provider);
 
 describe("userLinkedAccountsCard", () => {
+  const accountId = v7();
+
   test("draws the loading rows while the accounts are out", async () => {
     expect.hasAssertions();
 
@@ -60,7 +63,7 @@ describe("userLinkedAccountsCard", () => {
     const provider = SocialProvider.Github;
     const { promise: heldUnlink, reject: refuseUnlink } = Promise.withResolvers<unknown>();
     const { promise: unlinkReceived, resolve: onUnlinkReceived } = Promise.withResolvers<void>();
-    listAccounts.mockResolvedValue({ data: [{ id: "account", providerId: provider }], error: null });
+    listAccounts.mockResolvedValue({ data: [{ id: accountId, providerId: provider }], error: null });
     unlinkAccount.mockImplementationOnce(async () => {
       onUnlinkReceived();
       return heldUnlink;

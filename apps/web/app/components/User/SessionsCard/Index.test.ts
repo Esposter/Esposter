@@ -18,7 +18,7 @@ const mountCard = () => mountSuspended(UserSessionsCard, { props: { section: Use
 
 describe("userSessionsCard", () => {
   const { trpcMsw } = setupMswTrpc();
-  const session: SessionSummary = { deviceLabel: "a", id: v7(), isCurrent: false, updatedAt: new Date(0) };
+  const session: SessionSummary = { deviceLabel: "deviceLabel", id: v7(), isCurrent: false, updatedAt: new Date(0) };
 
   test("draws the loading rows while the sessions are out", async () => {
     expect.hasAssertions();

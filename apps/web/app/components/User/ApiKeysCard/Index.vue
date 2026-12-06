@@ -29,11 +29,9 @@ const emptyState = {
   meaning: UiIconMeaning.Terminal,
   title: "No API keys",
 };
-// Resolved through the primitive, so a key another device deleted is dropped with its row rather than re-opening
 const { item: deletingApiKey } = useSingletonDialog(deletingId, () =>
   apiKeyList.value?.apiKeys.find(({ id }) => id === deletingId.value),
 );
-// The key stays listed until the server has deleted it, and a refused delete leaves it listed
 const deleteKey = async () => {
   const apiKey = deletingApiKey.value;
   if (!apiKey) return false;

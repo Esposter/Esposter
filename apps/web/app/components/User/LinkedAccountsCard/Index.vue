@@ -25,8 +25,6 @@ const { executeMutation } = useMutation();
 const { data: accounts, error, refresh } = useQuery(() => requireAuthData(listAccounts()), { isInlineError: true });
 const userLinkedAccountDialogStore = useUserLinkedAccountDialogStore();
 const { unlinkingProvider } = storeToRefs(userLinkedAccountDialogStore);
-// Resolved through the primitive rather than a computed of our own, so a target whose account has left the listing
-// — a refresh after another device unlinked it — is dropped with it instead of re-opening this dialog
 const { item: unlinkingAccount } = useSingletonDialog(unlinkingProvider, () =>
   accounts.value?.find(({ providerId }) => providerId === unlinkingProvider.value),
 );
@@ -35,7 +33,7 @@ const { item: unlinkingAccount } = useSingletonDialog(unlinkingProvider, () =>
 // Would have to carry the same verified address as the first — which no provider issues twice
 const linkedProviders = computed(() => new Set(accounts.value?.map(({ providerId }) => providerId)));
 // Read as the confirm is answered rather than as the button was pressed, so the account it unlinks is the one
-// Listed then. The account stays listed until the server has unlinked it, and a refused unlink leaves it listed
+// Listed then.
 const unlinkSelectedAccount = async () => {
   const account = unlinkingAccount.value;
   if (!account) return false;

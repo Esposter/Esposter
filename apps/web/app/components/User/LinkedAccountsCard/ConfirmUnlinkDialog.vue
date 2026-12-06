@@ -13,7 +13,6 @@ interface Props {
 defineProps<Props>();
 const userLinkedAccountDialogStore = useUserLinkedAccountDialogStore();
 const { unlinkingProvider } = storeToRefs(userLinkedAccountDialogStore);
-// The card owns the lookup and hands the account down, so only the open state is read from the primitive here
 const { isOpen } = useSingletonDialog(unlinkingProvider);
 </script>
 

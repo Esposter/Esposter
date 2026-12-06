@@ -15,7 +15,7 @@ import { describe, expect, test } from "vitest";
 const mountCard = () => mountSuspended(UserApiKeysCard, { props: { section: UserSettingsPageSection.ApiKeys } });
 
 describe("userApiKeysCard", () => {
-  const apiKey = { createdAt: new Date(0), id: v7(), name: "a", permissions: null, start: "a" };
+  const apiKey = { createdAt: new Date(0), id: v7(), name: "name", permissions: null, start: "start" };
 
   test("draws the loading rows while the keys are out", async () => {
     expect.hasAssertions();

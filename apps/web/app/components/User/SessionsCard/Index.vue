@@ -18,14 +18,11 @@ const { executeMutation } = useMutation();
 const userSessionDialogStore = useUserSessionDialogStore();
 const { revokingId } = storeToRefs(userSessionDialogStore);
 const { data: sessions, error, refresh } = useQuery(() => $trpc.session.readSessions.query(), { isInlineError: true });
-// Resolved through the primitive rather than a computed of our own, so a target whose session has left the
-// Listing — a refresh after another device signed it out — is dropped with it instead of re-opening this dialog
 const { item: revokingSession } = useSingletonDialog(revokingId, () =>
   sessions.value?.find(({ id }) => id === revokingId.value),
 );
 const otherSessionCount = computed(() => sessions.value?.filter(({ isCurrent }) => !isCurrent).length ?? 0);
 const sessionRows = computed(() => sessions.value ?? []);
-// The sessions stay listed until the server has revoked them, and a refused sign out leaves them listed
 const signOutOtherSessions = async () => {
   const outcome = await executeMutation(() => $trpc.session.deleteOtherSessions.mutate(), {
     awaitedBecause: AwaitedReason.ServerDecidedOutcome,

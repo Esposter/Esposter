@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import UserDeleteAccountCard from "#src/components/User/DeleteAccountCard/Index.vue";
+import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { useSession } from "#src/services/auth/authClient.test";
 import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
@@ -19,7 +20,7 @@ const getDialog = () => {
   return dialog;
 };
 const getConfirmButton = () => {
-  const button = getDialog().querySelector<HTMLButtonElement>('button[data-variant="Danger"]');
+  const button = getDialog().querySelector<HTMLButtonElement>(`button[data-variant="${UiButtonVariant.Danger}"]`);
   assert.exists(button);
   return button;
 };
