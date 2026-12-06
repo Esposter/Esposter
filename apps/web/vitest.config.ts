@@ -46,7 +46,7 @@ const sourceConditions = [SOURCE_CONDITION, ...defaultServerConditions];
 // The game packages stay inlined: externalised, the `<style src>` of their components resolves to no file
 vitestConfig.ssr = {
   ...vitestConfig.ssr,
-  noExternal: [/^genshin-/],
+  noExternal: [/^genshin-/u],
   resolve: {
     ...vitestConfig.ssr?.resolve,
     conditions: [SOURCE_CONDITION, ...(vitestConfig.ssr?.resolve?.conditions ?? defaultServerConditions)],
