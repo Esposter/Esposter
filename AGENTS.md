@@ -61,7 +61,7 @@ pnpm test path/to/file.test.ts --run    # the suites a change touched; never a b
 
 **A session starts with `pnpm ai:resume`** from the repo root, and takes up new work only once it reports clean: whatever an earlier session, agent or machine left half-done is finished, recorded or released first (the `resuming` skill).
 
-**The checks are CI's**, all of them on every push; locally a session runs only the tests of what it touched, and the pre-commit hook only formats what is staged (the `running-checks` skill).
+**The checks are CI's**, on every push, its tests narrowed to those the push's changes reach and run whole every night; locally a session runs only the tests of what it touched, and the pre-commit hook only formats what is staged (the `running-checks` skill).
 
 From the repo root: `pnpm i` after a manifest change, `pnpm update:node [version]` to bump node everywhere, `pnpm graph:gen` for `dependency-graph.svg`. In a package that gained, renamed or lost a module file: `pnpm build` regenerates its barrel, which is all a sibling typechecking against its source needs. Migrations are generated from `packages/db-schema/`; `pnpm dev` applies them to the local D1 and seeds it through the dev seed, and the deploy applies them to the environment's D1 with `pnpm --filter @esposter/db-schema db:migrate` before it deploys the Workers — the `drizzle` skill owns all of it.
 

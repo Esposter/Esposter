@@ -29,6 +29,7 @@ flowchart TD
     REVIEW -->|"fixer fixes the findings on ai/queue"| QUEUE
     REVIEW -->|"a passed window's findings"| REVIEWISSUE["a review issue per chunk of findings"]
     REVIEWISSUE -->|"the settle job: fixed, refuted or recorded"| REVIEW
+    NIGHT["every test, nightly"] -->|"red: an ai:resume row"| QUEUE
   end
 
   subgraph health ["Code-health loop"]

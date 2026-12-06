@@ -7,7 +7,8 @@ on:
   push:
     branches:
       - "**"
-  # Nightly, ahead of the release, so a break a push's selection could not see is red before anything ships
+  # Nightly, so a break a push's selection could not see is red within a day. Due ahead of the release, though GitHub
+  # can start a schedule hours late, so the release's own gate never relies on it
   schedule:
     - cron: "16 13 * * *"
   workflow_dispatch:

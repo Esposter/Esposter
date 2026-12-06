@@ -50,13 +50,13 @@ Independent checks SHALL run concurrently across packages, and a package build S
 
 ### Requirement: Tests run as one suite over every project
 
-The test and coverage commands SHALL run every test file in a single run, so that a sharded run covers each test file exactly once.
+The test and coverage commands SHALL run the test files they select in a single run over every project, so that a sharded run covers each selected test file exactly once.
 
 #### Scenario: Coverage runs in shards
 
 - **GIVEN** coverage is split into several shards
 - **WHEN** the coverage shards run
-- **THEN** each test file runs in exactly one shard
+- **THEN** each selected test file runs in exactly one shard
 - **AND** a merge step produces one coverage report from every shard without rerunning any test
 
 #### Scenario: A shard fails on a test

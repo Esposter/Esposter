@@ -6,7 +6,8 @@ description: Apply when about to run pnpm typecheck, lint, lint:fix, test, build
 # Running Checks
 
 **CI runs the checks; a session runs only the tests of what it touched.** Every push to `ai/queue` runs typecheck,
-lint, format and the whole suite. The session does not watch its push's run unless the user asks for verification;
+lint, format and the tests its changes reach; every test runs nightly and on dispatch, and a red run of those is a row of
+`pnpm ai:resume` (`openspec/specs/architecture/full-suite/design.md`). The session does not watch its push's run unless the user asks for verification;
 then it fixes a red typecheck or lint job itself, in a commit behind the push (`AGENTS.md`, "Finishing a change", step 6). The pre-commit hook only formats what is staged and
 runs no check (`.githooks/pre-commit`); a staged file with no unstaged change is formatted in place and restaged, and a partly staged one is formatted from its
 staged blob alone, so a partial stage commits only its staged hunks and the rest stays in the working copy. The command and its directory are the `package-scripts` skill's; this page is
