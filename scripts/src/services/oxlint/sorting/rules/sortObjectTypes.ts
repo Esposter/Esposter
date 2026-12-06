@@ -7,7 +7,7 @@ import { defineRule } from "@oxlint/plugins";
 // The members of a type literal, sorted by name
 const sortObjectTypes: Rule = defineRule({
   create(context) {
-    const disabledLines = getOxlintDisabledLines(context, "sort-object-types");
+    const disabledLines = getOxlintDisabledLines(context);
     return {
       TSTypeLiteral(node) {
         reportTypeMembers(context, node.members, disabledLines);

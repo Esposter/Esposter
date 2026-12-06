@@ -1,6 +1,7 @@
-import type { Context, ESTree, Rule } from "@oxlint/plugins";
+import type { ESTree, Rule } from "@oxlint/plugins";
 
 import { reportUnsorted } from "#src/services/oxlint/sorting/reportUnsorted";
+import { computeHeritageName } from "#src/services/oxlint/sorting/rules/sortHeritageClauses/computeHeritageName";
 import { defineRule } from "@oxlint/plugins";
 
 // A class's implemented interfaces and an interface's extended interfaces, by the name each one ends in (`ns.Base`
@@ -26,10 +27,5 @@ const sortHeritageClauses: Rule = defineRule({
   },
   meta: { fixable: "code", type: "suggestion" },
 });
-
-const computeHeritageName = (context: Context, expression: ESTree.Node): string => {
-  if ("property" in expression) return computeHeritageName(context, expression.property);
-  return expression.type === "Identifier" ? expression.name : context.sourceCode.getText(expression);
-};
 
 export default sortHeritageClauses;

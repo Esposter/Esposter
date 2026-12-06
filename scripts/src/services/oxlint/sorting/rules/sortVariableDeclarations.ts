@@ -14,14 +14,14 @@ import { defineRule } from "@oxlint/plugins";
 // Initialiser or a default the pattern reads that runs code keeps its place
 const sortVariableDeclarations: Rule = defineRule({
   create(context) {
-    const oxlintDisabledLines = getOxlintDisabledLines(context, "sort-variable-declarations");
+    const disabledLines = getOxlintDisabledLines(context);
     return {
       VariableDeclaration(node) {
         if (node.declarations.length < 2) return;
         const declarators = node.declarations.map((declaration) =>
           buildSortingNode(computeDeclarationName(declaration, context.sourceCode), declaration, {
             evaluated: [declaration.init, ...computePatternEvaluated(declaration.id)],
-            isOxlintDisabled: oxlintDisabledLines.has(declaration.loc.start.line),
+            isOxlintDisabled: disabledLines.has(declaration.loc.start.line),
           }),
         );
         const sortingNodes = takeOne(

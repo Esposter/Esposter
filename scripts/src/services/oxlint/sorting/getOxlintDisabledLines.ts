@@ -5,7 +5,9 @@ import { parseOxlintDirective } from "#src/services/oxlint/sorting/parseOxlintDi
 
 // The lines a directive for the rule disables: its own line, or the line below it for a next-line one.
 // A block disables the lines after it up to its enable, or to the end of the file when it is never enabled.
-export const getOxlintDisabledLines = (context: Context, ruleName: string): Set<number> => {
+export const getOxlintDisabledLines = (context: Context): Set<number> => {
+  // The rule's bare name, off its `<plugin>/<rule>` id, which a directive names with or without the plugin
+  const ruleName = context.id.slice(context.id.indexOf("/") + 1);
   const disabledLines = new Set<number>();
   const addBlockLines = (disabledFromLine: number, lastLine: number): void => {
     for (let line = disabledFromLine + 1; line <= lastLine; line++) disabledLines.add(line);

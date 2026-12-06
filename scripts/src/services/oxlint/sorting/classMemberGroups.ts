@@ -1,3 +1,5 @@
+import { ClassMemberSelector } from "#src/models/oxlint/sorting/ClassMemberSelector";
+
 // Perfectionist's default `groups` for a class's members, in the order the groups sort: a member sorts in the first
 // Entry naming its group, and a nested array is several groups that sort their members together
 export const CLASS_MEMBER_GROUPS: (string | string[])[] = [
@@ -27,15 +29,15 @@ export const CLASS_MEMBER_GROUPS: (string | string[])[] = [
 // Every selector a class member can carry, most specific first, as perfectionist ranks them.
 // A function property also carries `property`, and a constructor also carries `method`.
 export const SELECTORS = [
-  "function-property",
-  "accessor-property",
-  "property",
-  "constructor",
-  "get-method",
-  "set-method",
-  "method",
-  "index-signature",
-  "static-block",
+  ClassMemberSelector.FunctionProperty,
+  ClassMemberSelector.AccessorProperty,
+  ClassMemberSelector.Property,
+  ClassMemberSelector.Constructor,
+  ClassMemberSelector.GetMethod,
+  ClassMemberSelector.SetMethod,
+  ClassMemberSelector.Method,
+  ClassMemberSelector.IndexSignature,
+  ClassMemberSelector.StaticBlock,
 ];
 // Longest first, so `get-method` is read as a selector before `method` is, and `function-property` before `property`
 export const SELECTORS_LONGEST_FIRST = SELECTORS.toSorted((left, right) => right.length - left.length);

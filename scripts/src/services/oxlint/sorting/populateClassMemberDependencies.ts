@@ -4,6 +4,7 @@ import type { ESTree } from "@oxlint/plugins";
 import { collectNodes } from "#src/services/oxlint/errorHandling/collectNodes";
 import { checkIsNestedClassThis } from "#src/services/oxlint/sorting/checkIsNestedClassThis";
 import { checkIsNodeInsideDeferredFunction } from "#src/services/oxlint/sorting/checkIsNodeInsideDeferredFunction";
+import { computePrivateName } from "#src/services/oxlint/sorting/names/computePrivateName";
 
 // A static block reads everything it names, and any other member reads only outside the deferred functions in it
 const checkIsDeferredRead = (reference: ESTree.Node, member: SortingClassMember): boolean =>
@@ -12,7 +13,7 @@ const checkIsDeferredRead = (reference: ESTree.Node, member: SortingClassMember)
 // A computed identifier is a variable, not a member, and any other property names none.
 const computeReadName = (member: ESTree.MemberExpression): string | undefined => {
   const { property } = member;
-  if (property.type === "PrivateIdentifier") return `#${property.name}`;
+  if (property.type === "PrivateIdentifier") return computePrivateName(property.name);
   if (property.type === "Identifier") return member.computed ? undefined : property.name;
   if (property.type === "Literal") return String(property.value);
   return undefined;

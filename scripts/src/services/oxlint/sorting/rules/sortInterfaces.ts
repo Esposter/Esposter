@@ -7,7 +7,7 @@ import { defineRule } from "@oxlint/plugins";
 // The members of an interface, sorted by name
 const sortInterfaces: Rule = defineRule({
   create(context) {
-    const disabledLines = getOxlintDisabledLines(context, "sort-interfaces");
+    const disabledLines = getOxlintDisabledLines(context);
     return {
       TSInterfaceDeclaration(node) {
         reportTypeMembers(context, node.body.body, disabledLines);
