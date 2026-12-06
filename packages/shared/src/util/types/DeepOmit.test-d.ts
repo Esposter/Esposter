@@ -4,6 +4,9 @@ import type { Primitive } from "type-fest";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 describe("deepOmit type", () => {
+  // A value that may be a date, a primitive or an open record, so each case keeps the union whole
+  type DateOrPrimitiveOrRecord = Date | Primitive | Record<string, unknown>;
+
   test("omits top-level key", () => {
     expect.hasAssertions();
 
@@ -19,16 +22,16 @@ describe("deepOmit type", () => {
   test("preserves union with primitive and index signature when omitting different key", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DeepOmit<{ a: Date | Primitive | Record<string, unknown>; b: unknown }, "b">>().toEqualTypeOf<{
-      a: Date | Primitive | Record<string, unknown>;
+    expectTypeOf<DeepOmit<{ a: DateOrPrimitiveOrRecord; b: unknown }, "b">>().toEqualTypeOf<{
+      a: DateOrPrimitiveOrRecord;
     }>();
   });
 
   test("preserves nested union types when omitting different key", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DeepOmit<{ a: { b: Date | Primitive | Record<string, unknown> }; c: unknown }, "c">>().toEqualTypeOf<{
-      a: { b: Date | Primitive | Record<string, unknown> };
+    expectTypeOf<DeepOmit<{ a: { b: DateOrPrimitiveOrRecord }; c: unknown }, "c">>().toEqualTypeOf<{
+      a: { b: DateOrPrimitiveOrRecord };
     }>();
   });
 

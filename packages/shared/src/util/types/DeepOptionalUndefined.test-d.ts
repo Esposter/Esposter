@@ -4,19 +4,20 @@ import type { Primitive } from "type-fest";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 describe("deepOptionalUndefined type", () => {
+  // A value that may be a date, a primitive or an open record, so each case keeps the union whole
+  type DateOrPrimitiveOrRecord = Date | Primitive | Record<string, unknown>;
+
   test("retains type", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DeepOptionalUndefined<Date | Primitive | Record<string, unknown>>>().toEqualTypeOf<
-      Date | Primitive | Record<string, unknown>
-    >();
+    expectTypeOf<DeepOptionalUndefined<DateOrPrimitiveOrRecord>>().toEqualTypeOf<DateOrPrimitiveOrRecord>();
   });
 
   test("retains nested type", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DeepOptionalUndefined<{ "": Date | Primitive | Record<string, unknown> }>>().toEqualTypeOf<{
-      ""?: Date | Primitive | Record<string, unknown>;
+    expectTypeOf<DeepOptionalUndefined<{ "": DateOrPrimitiveOrRecord }>>().toEqualTypeOf<{
+      ""?: DateOrPrimitiveOrRecord;
     }>();
   });
 
