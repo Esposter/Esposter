@@ -22,11 +22,11 @@ describe(createEvictingPromiseCache, () => {
 
     const load = vi
       .fn<(key: string) => Promise<string>>()
-      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValueOnce("value");
     const getValue = createEvictingPromiseCache((key: string) => key, load);
 
-    await expect(getValue("a")).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: offline]`);
+    await expect(getValue("a")).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
     await expect(getValue("a")).resolves.toBe("value");
     expect(load).toHaveBeenCalledTimes(2);
   });

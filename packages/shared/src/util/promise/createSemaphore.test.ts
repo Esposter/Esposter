@@ -38,29 +38,24 @@ describe(createSemaphore, () => {
     expect(startedLabels).toStrictEqual(["a", "b", "c"]);
   });
 
-  // The queued task behind a rejection is the one that waits on its slot, so a slot not handed back would hang it
-  test("hands the slot to the queued task when a task rejects", async () => {
-    expect.hasAssertions();
-
-    const run = createSemaphore(1);
-    const failing = run(() => Promise.reject(new Error("offline")));
-    const next = run(() => Promise.resolve("value"));
-
-    await expect(failing).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: offline]`);
-    await expect(next).resolves.toBe("value");
-  });
-
+  // The queued task behind a failing task is the one that waits on its slot, so a slot not handed back would hang it.
   // A task that throws before it returns a promise must still hand its slot back, which a `.then` chain would not do
-  test("hands the slot to the queued task when a task throws before it returns a promise", async () => {
+  test.each([
+    ["rejects", () => Promise.reject(new Error(" "))],
+    [
+      "throws before it returns a promise",
+      (): Promise<string> => {
+        throw new Error(" ");
+      },
+    ],
+  ])("hands the slot to the queued task when a task %s", async (_name, failingTask) => {
     expect.hasAssertions();
 
     const run = createSemaphore(1);
-    const failing = run((): Promise<string> => {
-      throw new Error("sync");
-    });
+    const failing = run(failingTask);
     const next = run(() => Promise.resolve("value"));
 
-    await expect(failing).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: sync]`);
+    await expect(failing).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
     await expect(next).resolves.toBe("value");
   });
 

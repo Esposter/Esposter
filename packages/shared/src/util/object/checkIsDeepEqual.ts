@@ -1,15 +1,9 @@
 import { ObjectMethod } from "#src/models/object/ObjectMethod";
+import { checkIsBinary } from "#src/util/object/checkIsBinary";
 import { checkIsCustomMethod } from "#src/util/object/checkIsCustomMethod";
 import { checkIsSameBytes } from "#src/util/object/checkIsSameBytes";
 import { checkIsSameValueZero } from "#src/util/object/checkIsSameValueZero";
 import { getEnumerableKeys } from "#src/util/object/getEnumerableKeys";
-
-// A shared buffer is a global only where the page is cross-origin isolated, so its constructor is looked up rather than
-// Named
-const checkIsBinary = (value: unknown): value is ArrayBuffer | ArrayBufferView | SharedArrayBuffer =>
-  ArrayBuffer.isView(value) ||
-  value instanceof ArrayBuffer ||
-  (typeof SharedArrayBuffer !== "undefined" && value instanceof SharedArrayBuffer);
 
 export const checkIsDeepEqual = (first: unknown, second: unknown): boolean => {
   if (first === second) return true;

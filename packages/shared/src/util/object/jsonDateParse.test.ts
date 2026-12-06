@@ -10,6 +10,14 @@ describe(jsonDateParse, () => {
     expect(jsonDateParse(JSON.stringify(object))).toStrictEqual(object);
   });
 
+  test("keeps a text whose offset holds a pipe as text", () => {
+    expect.hasAssertions();
+
+    const text = new Date(0).toISOString().replace("Z", "+|");
+
+    expect(jsonDateParse(JSON.stringify({ "": text }))).toStrictEqual({ "": text });
+  });
+
   test("parses MS Ajax dates", () => {
     expect.hasAssertions();
 

@@ -3,14 +3,17 @@ import { describe, expect, test } from "vitest";
 import { reactive } from "vue";
 
 describe(omitDeep, () => {
+  const clickerId = "id";
+  const laterDate = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds"));
+
   // Mirrors the clicker's in-memory state: a class whose fields are its save fields and its ticking counters
   class Clicker {
     boughtBuildings: { amount: number; producedValue: number }[] = [{ amount: 1, producedValue: 2 }];
     createdAt = new Date(0);
-    id = "1";
+    id = clickerId;
     pointCount = 3;
     producedValue = 4;
-    updatedAt = new Date(1);
+    updatedAt = laterDate;
   }
 
   test("omits keys at every depth of plain objects and arrays", () => {
@@ -20,22 +23,22 @@ describe(omitDeep, () => {
       omitDeep(
         {
           boughtBuildings: [{ amount: 5, producedValue: 6 }],
-          id: "1",
+          id: clickerId,
           nested: [[{ pointCount: 2, value: 3 }]],
           pointCount: 4,
         },
         "pointCount",
         "producedValue",
       ),
-    ).toStrictEqual({ boughtBuildings: [{ amount: 5 }], id: "1", nested: [[{ value: 3 }]] });
+    ).toStrictEqual({ boughtBuildings: [{ amount: 5 }], id: clickerId, nested: [[{ value: 3 }]] });
   });
 
   test("keeps Dates as values", () => {
     expect.hasAssertions();
 
-    expect(omitDeep({ createdAt: new Date(0), name: "1", updatedAt: new Date(1) }, "name", "updatedAt")).toStrictEqual({
-      createdAt: new Date(0),
-    });
+    expect(omitDeep({ createdAt: new Date(0), name: "name", updatedAt: laterDate }, "name", "updatedAt")).toStrictEqual(
+      { createdAt: new Date(0) },
+    );
   });
 
   test("keeps Map and Set by reference", () => {
@@ -59,8 +62,8 @@ describe(omitDeep, () => {
   test("walks a null-prototype object", () => {
     expect.hasAssertions();
 
-    expect(omitDeep(Object.assign(Object.create(null), { id: "1", pointCount: 2 }), "pointCount")).toStrictEqual({
-      id: "1",
+    expect(omitDeep(Object.assign(Object.create(null), { id: clickerId, pointCount: 2 }), "pointCount")).toStrictEqual({
+      id: clickerId,
     });
   });
 
@@ -75,18 +78,17 @@ describe(omitDeep, () => {
     expect.hasAssertions();
 
     expect(
-      omitDeep(reactive({ id: "1", pointCount: 2, producedValue: 3 }), "pointCount", "producedValue"),
-    ).toStrictEqual({ id: "1" });
+      omitDeep(reactive({ id: clickerId, pointCount: 2, producedValue: 3 }), "pointCount", "producedValue"),
+    ).toStrictEqual({ id: clickerId });
   });
 
-  // Upstream returns a class instance by reference, so the keys are never omitted from the clicker's own state
   test("walks a reactive class instance, so its keys are omitted", () => {
     expect.hasAssertions();
 
     expect(omitDeep(reactive(new Clicker()), "pointCount", "producedValue", "updatedAt")).toStrictEqual({
       boughtBuildings: [{ amount: 1 }],
       createdAt: new Date(0),
-      id: "1",
+      id: clickerId,
     });
   });
 
@@ -98,9 +100,9 @@ describe(omitDeep, () => {
         {
           boughtBuildings: [{ amount: 1, producedValue: 2 }],
           createdAt: new Date(0),
-          id: "1",
+          id: clickerId,
           producedValue: 4,
-          updatedAt: new Date(1),
+          updatedAt: laterDate,
         },
       ],
     });

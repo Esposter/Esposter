@@ -3,31 +3,16 @@ import { describe, expect, test } from "vitest";
 import { reactive, readonly } from "vue";
 
 describe(getRawData, () => {
-  test("returns raw data for reactive objects", () => {
+  test.each<[string, (data: object) => object]>([
+    ["reactive", reactive],
+    ["readonly", readonly],
+    ["nested readonly reactive", (data) => readonly(reactive(data))],
+  ])("returns raw data for %s objects", (_name, wrap) => {
     expect.hasAssertions();
 
     const data = {};
-    const reactiveData = reactive(data);
 
-    expect(getRawData(reactiveData)).toBe(data);
-  });
-
-  test("returns raw data for readonly objects", () => {
-    expect.hasAssertions();
-
-    const data = {};
-    const readonlyData = readonly(data);
-
-    expect(getRawData(readonlyData)).toBe(data);
-  });
-
-  test("returns raw data for nested readonly reactive objects", () => {
-    expect.hasAssertions();
-
-    const data = {};
-    const nestedData = readonly(reactive(data));
-
-    expect(getRawData(nestedData)).toBe(data);
+    expect(getRawData(wrap(data))).toBe(data);
   });
 
   test("returns same data for non-reactive objects", () => {

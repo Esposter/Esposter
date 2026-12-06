@@ -4,6 +4,9 @@ import { describe, expect, test } from "vitest";
 const identity = () => 1;
 
 describe(checkIsDeepEqual, () => {
+  const laterDate = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds"));
+  const symbolKey = Symbol.for("");
+
   test(checkIsDeepEqual, () => {
     expect.hasAssertions();
 
@@ -55,8 +58,8 @@ describe(checkIsDeepEqual, () => {
   test("#136 compares symbol keys", () => {
     expect.hasAssertions();
 
-    expect(checkIsDeepEqual({ [Symbol.for("hi")]: 1 }, { [Symbol.for("hi")]: 2 })).toBe(false);
-    expect(checkIsDeepEqual({ [Symbol.for("hi")]: 1 }, { [Symbol.for("hi")]: 1 })).toBe(true);
+    expect(checkIsDeepEqual({ [symbolKey]: 1 }, { [symbolKey]: 2 })).toBe(false);
+    expect(checkIsDeepEqual({ [symbolKey]: 1 }, { [symbolKey]: 1 })).toBe(true);
   });
 
   test("a non-enumerable key on the second object is not a match", () => {
@@ -80,12 +83,12 @@ describe(checkIsDeepEqual, () => {
   test("#141 an object whose toString or valueOf is a data field compares by its keys", () => {
     expect.hasAssertions();
 
-    const first = { to: "3", toString: "In Progress" };
-    const second = { to: "3", toString: "In Progress" };
+    const first = { to: "3", toString: "" };
+    const second = { to: "3", toString: "" };
 
     expect(checkIsDeepEqual(first, second)).toBe(true);
-    expect(checkIsDeepEqual({ valueOf: "foo" }, {})).toBe(false);
-    expect(checkIsDeepEqual({}, { valueOf: "foo" })).toBe(false);
+    expect(checkIsDeepEqual({ valueOf: "" }, {})).toBe(false);
+    expect(checkIsDeepEqual({}, { valueOf: "" })).toBe(false);
   });
 
   test("#26 #47 #50 #151 Map and Set compare their contents", () => {
@@ -142,7 +145,7 @@ describe(checkIsDeepEqual, () => {
     expect.hasAssertions();
 
     expect(checkIsDeepEqual(new Date(0), new Date(0))).toBe(true);
-    expect(checkIsDeepEqual(new Date(0), new Date(1))).toBe(false);
+    expect(checkIsDeepEqual(new Date(0), laterDate)).toBe(false);
     expect(checkIsDeepEqual(new Date(Number.NaN), new Date(Number.NaN))).toBe(true);
   });
 
