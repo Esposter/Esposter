@@ -49,9 +49,7 @@ const emit = defineEmits<{
           :value-text="`${Math.round(lora.strength * 100)}%`"
           @update:model-value="(strength) => emit('setStrength', index, strength)"
         />
-        <p v-if="lora.skipped.length > 0" ui-lede text-muted>
-          Not applied, since the model has no slot for {{ lora.skipped.join(", ") }}
-        </p>
+        <ImageStudioLoraSkippedKeys v-if="lora.skipped.length > 0" :keys="lora.skipped" />
       </div>
     </div>
   </UiFrame>
