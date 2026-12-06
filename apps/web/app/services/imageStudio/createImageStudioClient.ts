@@ -1,3 +1,4 @@
+import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 import type { ImageStudioRequest } from "#src/models/imageStudio/ImageStudioRequest";
 import type { ImageStudioResponse } from "#src/models/imageStudio/ImageStudioResponse";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
@@ -6,6 +7,7 @@ import type { Except } from "type-fest";
 
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
+import { IMAGE_WORKER_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The page side of the image studio worker. Each request takes an id, and the responses carrying that id reach its
@@ -13,11 +15,18 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" | "postMessage">) => {
   const listeners = new Map<number, (response: ImageStudioResponse) => void>();
   let lastId = 0;
-  // The id of the last request sent, which is the generation a cancel stops while one runs
-  let lastRequestId: number | undefined;
+  // The generation a cancel stops while one runs
+  let generationId: number | undefined;
+  let isStopped = false;
 
   worker.addEventListener("message", (event: MessageEvent<ImageStudioResponse>) => {
     listeners.get(event.data.id)?.(event.data);
+  });
+  // A worker that fails to start or dies answers nothing, so every request waiting on it is answered here
+  worker.addEventListener("error", () => {
+    isStopped = true;
+    for (const [id, listener] of listeners)
+      listener({ errorMessage: IMAGE_WORKER_STOPPED_MESSAGE, id, type: ImageStudioResponseType.Error });
   });
 
   const postRequest = (request: ImageStudioRequest): void => {
@@ -30,7 +39,8 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
   ): Promise<ImageStudioResponse> => {
     lastId += 1;
     const id = lastId;
-    lastRequestId = id;
+    if (isStopped)
+      return Promise.resolve({ errorMessage: IMAGE_WORKER_STOPPED_MESSAGE, id, type: ImageStudioResponseType.Error });
     const { promise, resolve } = Promise.withResolvers<ImageStudioResponse>();
     listeners.set(id, (response) => {
       if (response.type === ImageStudioResponseType.Progress) onProgress?.(response.step, response.steps);
@@ -50,17 +60,20 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
   };
   // The image a generation makes, or undefined where the reader cancelled it before its image was made
   const generate = async (
-    settings: Except<Extract<ImageStudioRequest, { method: typeof ImageStudioMethod.Generate }>, "id" | "method">,
+    settings: Except<ImageStudioGenerateRequest, "id" | "method">,
     onProgress: (step: number, steps: number) => void,
   ): Promise<GeneratedImage | undefined> => {
-    const response = await send((id) => ({ ...settings, id, method: ImageStudioMethod.Generate }), onProgress);
+    const response = await send((id) => {
+      generationId = id;
+      return { ...settings, id, method: ImageStudioMethod.Generate };
+    }, onProgress);
     if (response.type === ImageStudioResponseType.Error)
       throw new InvalidOperationError(Operation.Create, generate.name, response.errorMessage);
     return response.type === ImageStudioResponseType.Image ? response.image : undefined;
   };
-  // Stops the generation the last request named. The worker answers it with a cancelled response, which settles it
+  // Stops the last generation. The worker answers it with a cancelled response, which settles it
   const cancel = (): void => {
-    if (lastRequestId !== undefined) postRequest({ id: lastRequestId, method: ImageStudioMethod.Cancel });
+    if (generationId !== undefined) postRequest({ id: generationId, method: ImageStudioMethod.Cancel });
   };
 
   return { cancel, generate, load };

@@ -4,8 +4,10 @@ import type { Mock } from "vitest";
 
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
+import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
 import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
+import { IMAGE_SIZE_STEP } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -44,11 +46,11 @@ const loadWorker = async () => {
 };
 
 describe("imageStudio", () => {
-  const SIZE = 8;
+  const SIZE = IMAGE_SIZE_STEP;
   const STEPS = 2;
   const PROMPT = "a";
   const LATENT_CHANNELS = 16;
-  const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, 1, 1];
+  const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, 2, 2];
   const files: ImageStudioSessionFiles = {
     decoder: { externalData: [], graph: { path: "decoder.onnx", url: "https://a/decoder" } },
     denoiser: { externalData: [], graph: { path: "denoiser.onnx", url: "https://a/denoiser" } },
@@ -69,7 +71,7 @@ describe("imageStudio", () => {
     steps: STEPS,
     width: SIZE,
   });
-  const createVelocity = () => new Tensor("float32", new Float32Array(LATENT_CHANNELS), LATENT_DIMENSIONS);
+  const createVelocity = () => new Tensor("float32", new Float32Array(LATENT_CHANNELS * 4), LATENT_DIMENSIONS);
   let denoiserRun: ImageStudioSession["run"];
   let fetchSpy: Mock<typeof fetch>;
 
@@ -136,8 +138,7 @@ describe("imageStudio", () => {
     await post(generateRequest(2));
 
     expect(scope.postMessage).toHaveBeenLastCalledWith({
-      errorMessage:
-        "Invalid operation: Create, name: generate, the GPU stopped the generation, so try a smaller size and generate again",
+      errorMessage: GPU_STOPPED_MESSAGE,
       id: 2,
       type: ImageStudioResponseType.Error,
     });

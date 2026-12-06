@@ -2,16 +2,17 @@ import type { ImageStudioLoadRequest } from "#src/models/imageStudio/ImageStudio
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
-import { loadModel } from "#src/services/imageStudio/worker/loadModel";
+import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync } from "@esposter/shared";
 
 export const load = async ({ files, id }: ImageStudioLoadRequest): Promise<void> => {
   await getResultAsync(async () => {
-    await releaseLoadedModel();
+    // A page opened again names the files already loaded, whose sessions are kept rather than made over
+    if (JSON.stringify(imageStudioWorkerState.loadedFiles) !== JSON.stringify(files)) await releaseLoadedModel();
     imageStudioWorkerState.loadedFiles = files;
-    imageStudioWorkerState.loadedModel = await loadModel(files);
+    await readLoadedModel();
   }).match(
     () => {
       respond({ id, type: ImageStudioResponseType.Loaded });

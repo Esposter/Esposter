@@ -31,6 +31,7 @@ import tempfile
 import numpy as np
 import onnxruntime as ort
 import torch
+from addLoraSlots import slot_input_names
 from constants import (
     ATTENTION_MASK,
     INPUT_IDS,
@@ -141,9 +142,10 @@ def self_test(work: str) -> None:
     # The graphs match their PyTorch modules on a LoRA that is applied, at a size other than the traced one
     slot_feeds = {}
     for slot, (inputs, outputs) in denoiser_graph.slots.items():
-        slot_feeds[f"{slot}.down"] = torch.randn(LORA_SLOT_RANK, inputs) * 0.05
-        slot_feeds[f"{slot}.up"] = torch.randn(outputs, LORA_SLOT_RANK) * 0.05
-        slot_feeds[f"{slot}.scale"] = torch.tensor([0.8])
+        down, up, scale = slot_input_names(slot)
+        slot_feeds[down] = torch.randn(LORA_SLOT_RANK, inputs) * 0.05
+        slot_feeds[up] = torch.randn(outputs, LORA_SLOT_RANK) * 0.05
+        slot_feeds[scale] = torch.tensor([0.8])
     session = ort.InferenceSession(denoiser_path, providers=["CPUExecutionProvider"])
     timestep = torch.tensor([0.4])
     latent = torch.randn(1, LATENT_CHANNELS, 6, 10)

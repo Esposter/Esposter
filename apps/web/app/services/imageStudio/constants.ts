@@ -2,8 +2,13 @@
 export const LORA_DEFAULT_STRENGTH = 0.5;
 // The scope the image studio's hosted files sit under, which its files product declares in `scripts`
 export const IMAGE_STUDIO_SCOPE = "image-studio";
+// What a reader is told when the worker fails to start or dies, and when the device fails a generation
+export const IMAGE_WORKER_STOPPED_MESSAGE = "the image worker stopped, so reload the page and try again";
+export const GPU_STOPPED_MESSAGE = "the GPU stopped the generation, so try a smaller size and generate again";
 // The connection speed a download's time is quoted at, in megabits a second, so a reader can scale it to their own
 export const REFERENCE_DOWNLINK_MBPS = 100;
+// How often a download's time left is read again while no bytes arrive
+export const DOWNLOAD_CLOCK_INTERVAL_MS: number = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");
 // The folder under the scope holding the model's build as the converter writes it: each graph, the weight shards it
 // Reads by bare file name, and the tokenizer
 export const Z_IMAGE_TURBO_FOLDER = "z-image-turbo/";

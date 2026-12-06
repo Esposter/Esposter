@@ -38,7 +38,8 @@ const hasRoom = computed(() => freeBytes >= pendingBytes);
     <p v-else>Your browser does not say how much space is free, so check that the model fits.</p>
     <p>The model is Z-Image Turbo, shared under the Apache-2.0 licence.</p>
     <UiAlert v-if="!hasRoom" status="error">
-      Only {{ formatBytes(freeBytes) }} is free on this device, and the model needs {{ formatBytes(pendingBytes) }}.
+      Only {{ formatBytes(freeBytes) }} is free on this device, and the model needs {{ formatBytes(pendingBytes) }}, so free
+      {{ formatBytes(pendingBytes - freeBytes) }} more.
     </UiAlert>
     <template #footer>
       <UiButton :variant="UiButtonVariant.Quiet" @click="isOpen = false">Cancel</UiButton>

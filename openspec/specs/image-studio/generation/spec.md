@@ -32,7 +32,20 @@ The pipeline SHALL stop a cancelled generation before its next denoising step an
 - **GIVEN** a generation of eight steps
 - **WHEN** the user cancels it during its third step
 - **THEN** no fourth step runs
-- **AND** no image is shown
+- **AND** the cancelled generation shows no image, the one before it staying
+
+#### Scenario: Leaving the page stops the generation
+
+- **GIVEN** a generation is running
+- **WHEN** the user leaves the page
+- **THEN** the generation is cancelled
+
+#### Scenario: A size the model cannot make is refused before it generates
+
+- **GIVEN** a size that is not a multiple of the model's step
+- **WHEN** the user enters it
+- **THEN** the form says what sizes it takes
+- **AND** no generation starts
 
 ### Requirement: A generation the GPU cannot hold fails with a way forward
 

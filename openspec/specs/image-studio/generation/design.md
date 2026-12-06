@@ -19,13 +19,13 @@ flowchart TD
 
 The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them: it encodes the prompt, draws the starting noise from the seed so a seed reproduces an image on the same device, runs the flow-matching sampler and decodes the latent. Z-Image Turbo needs no classifier-free guidance, so a step is one denoiser call.
 
-The sessions speak one contract, which the converter matches:
+The sessions speak one contract, which the converter matches, its tensor names being `SessionTensor`'s:
 
-- the text encoder takes `input_ids` and `attention_mask` and returns `prompt_embeds`;
-- the denoiser takes `latent`, `timestep` (one minus the step's sigma), `prompt_embeds` and the [slot feeds](../lora/design.md), and returns `velocity`, the reference transformer's output with its sign flipped;
-- the decoder takes the final `latent` and returns `image` in [-1, 1], its graph holding the VAE's scaling and shift.
+- the text encoder takes the prompt's tokens and their mask and returns the prompt's embeddings;
+- the denoiser takes the latent, the time (one minus the step's sigma), the embeddings and the [slot feeds](../lora/design.md), and returns the velocity, which is the reference transformer's output with its sign flipped;
+- the decoder takes the final latent and returns the image in [-1, 1], its graph holding the VAE's scaling and shift.
 
-The tokenizer is the caller's, since the package does not carry Qwen's. After each step the pipeline reports progress and reads the cancel signal. A lost device or a refused allocation releases the sessions, and the next generation creates them again. WebGPU tells a page nothing about a card's memory, so the form starts at a small size the visitor can raise; fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
+The tokenizer is the caller's, since the package does not carry Qwen's. After each step, and once more after decoding, the pipeline reads the cancel signal, and leaving the page raises it. The worker runs one load or generation at a time, so a page opened again waits its turn rather than releasing sessions in use. Each side of an image is a multiple of `IMAGE_SIZE_STEP`. A lost device or a refused allocation releases the sessions, and the next generation creates them again. WebGPU tells a page nothing about a card's memory, so the form starts at a small size the visitor can raise; fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
 
 A saved PNG carries the prompt, seed, size, steps, model and each LoRA's name and strength in `iTXt` chunks.
 

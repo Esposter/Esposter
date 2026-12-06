@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { DOWNLOAD_CLOCK_INTERVAL_MS } from "#src/services/imageStudio/constants";
 import { estimateDownloadMinutes } from "#src/services/imageStudio/estimateDownloadMinutes";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
 import { pluralize } from "@esposter/shared";
@@ -14,7 +15,9 @@ interface Props {
 
 const { pendingBytes, totalBytes, value } = defineProps<Props>();
 const emit = defineEmits<{ cancel: [] }>();
-const startedAt = performance.now();
+const startedAt = Date.now();
+// Read as time passes, so a download that stalls reads as taking longer rather than keeping its last estimate
+const now = useTimestamp({ scheduler: (callback) => useIntervalFn(callback, DOWNLOAD_CLOCK_INTERVAL_MS) });
 const percentage = computed(() => Math.trunc(value * 100));
 const heldBytes = computed(() => totalBytes - pendingBytes * (1 - value));
 // The speed this download has shown so far, or the quoted reference speed before any byte has arrived
@@ -22,9 +25,7 @@ const minutesLeft = computed(() => {
   const remainingBytes = pendingBytes * (1 - value);
   if (value === 0) return estimateDownloadMinutes(remainingBytes);
 
-  const elapsedMinutes = Temporal.Duration.from({ milliseconds: Math.round(performance.now() - startedAt) }).total(
-    "minutes",
-  );
+  const elapsedMinutes = Temporal.Duration.from({ milliseconds: Math.max(0, now.value - startedAt) }).total("minutes");
   return Math.max(1, Math.ceil((elapsedMinutes * (1 - value)) / value));
 });
 </script>

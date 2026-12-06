@@ -106,6 +106,12 @@ const findButton = (scope: Pick<VueWrapper, "findAll">, label: string) => {
   assert.exists(button);
   return button;
 };
+// The model card's button, which names the size it downloads, opens the confirmation
+const openConfirm = async (component: VueWrapper) => {
+  const button = component.findAll("button").find((candidate) => candidate.text().startsWith("Download "));
+  assert.exists(button);
+  await button.trigger("click");
+};
 // Mounts the page on a browser with WebGPU, which is the only kind the download is offered on
 const mountImageStudio = async () => {
   stubWebGpu();
@@ -114,7 +120,7 @@ const mountImageStudio = async () => {
   return component;
 };
 const startDownload = async (component: VueWrapper) => {
-  await findButton(component, "Download").trigger("click");
+  await openConfirm(component);
   await findButton(component.get("dialog"), "Download").trigger("click");
   await flushPromises();
 };
@@ -201,7 +207,7 @@ describe("imageStudio", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  test("a model that fails to load says why", async () => {
+  test("a model that fails to load says why, and can be tried again", async () => {
     expect.hasAssertions();
 
     // Every file is held, so the page loads the model without downloading it, and the load rejects
@@ -216,19 +222,24 @@ describe("imageStudio", () => {
         urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
       ].map((url) => cache.put(url, new Response())),
     );
-    await mountImageStudio();
+    const component = await mountImageStudio();
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
 
     expect(alerts.value.map(({ text, type }) => ({ text, type }))).toStrictEqual([{ text: " ", type: "error" }]);
+
+    await findButton(component, "Try again").trigger("click");
+    await flushPromises();
+
+    expect(load).toHaveBeenCalledTimes(2);
   });
 
   test("the confirmation dialog states the download's cost", async () => {
     expect.hasAssertions();
 
     const component = await mountImageStudio();
-    await findButton(component, "Download").trigger("click");
+    await openConfirm(component);
 
     expect(component.get("dialog").text()).toContain(MODEL_SIZE);
     expect(component.get("dialog").text()).toContain("minute");
@@ -240,7 +251,7 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     const component = await mountImageStudio();
-    await findButton(component, "Download").trigger("click");
+    await openConfirm(component);
     await findButton(component.get("dialog"), "Cancel").trigger("click");
 
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -251,9 +262,10 @@ describe("imageStudio", () => {
 
     stubStorageEstimate(FREE_BYTES, 0);
     const component = await mountImageStudio();
-    await findButton(component, "Download").trigger("click");
+    await openConfirm(component);
 
     expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeDefined();
+    expect(component.get("dialog").text()).toContain("so free 2.0 MB more");
   });
 
   test("a browser that does not say its free space still lets the user confirm", async () => {
@@ -261,7 +273,7 @@ describe("imageStudio", () => {
 
     stubStorageEstimate(10 * 2 ** 30, 0);
     const component = await mountImageStudio();
-    await findButton(component, "Download").trigger("click");
+    await openConfirm(component);
 
     expect(component.get("dialog").text()).toContain("does not say how much space is free");
     expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeUndefined();

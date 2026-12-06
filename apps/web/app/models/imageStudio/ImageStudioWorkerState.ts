@@ -10,4 +10,6 @@ export interface ImageStudioWorkerState {
   loadedModel?: ImageStudioLoadedModel | undefined;
   // The LoRA feeds of the last generation, and the files and strengths they were combined from
   loraFeeds?: { feeds: Record<string, Tensor>; key: string } | undefined;
+  // Settles once the last load or generation has answered, which the next one waits on
+  queue: Promise<void>;
 }

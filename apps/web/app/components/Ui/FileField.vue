@@ -48,7 +48,12 @@ const { isOverDropZone } = useDropZone(dropZone, {
         text-left
         w-full
         justify-start
-        @click="input?.click()"
+        @click="() => {
+          // Emptied first, so picking the same file again is still a change
+          if (!input) return;
+          input.value = '';
+          input.click();
+        }"
       >
         <UiIcon :meaning="UiIconMeaning.Attach" text-muted />
         <span v-if="modelValue.length === 0" text-muted>

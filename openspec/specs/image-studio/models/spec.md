@@ -64,6 +64,12 @@ The page SHALL show a confirmed download's bytes held, its total and its time le
 - **WHEN** a file of the model finishes
 - **THEN** the progress bar shows the bytes held out of the total and the time left
 
+#### Scenario: A model that fails to load can be tried again
+
+- **GIVEN** a model held on the device whose load fails
+- **WHEN** the user asks to try again
+- **THEN** the model is loaded again without downloading it
+
 #### Scenario: Cancelling a download stops it
 
 - **GIVEN** a download in progress

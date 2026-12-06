@@ -22,9 +22,9 @@ const emit = defineEmits<{ download: [] }>();
       >The model is not published yet, so there is nothing to download.</UiAlert>
       <p v-else-if="pendingBytes === 0">Kept on this device, so a visit loads it without downloading it again.</p>
       <template v-else>
-        <p>{{ formatBytes(pendingBytes) }} to download, kept on this device once it is downloaded.</p>
+        <p>The model is kept on this device once it is downloaded.</p>
         <UiButton :disabled="isDownloading" :variant="UiButtonVariant.Accent" @click="emit('download')">
-          Download
+          Download {{ formatBytes(pendingBytes) }}
         </UiButton>
       </template>
     </div>

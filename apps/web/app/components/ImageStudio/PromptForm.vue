@@ -6,6 +6,7 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
 import { UiRules } from "#src/services/ui/UiRules";
 import { checkIsBlankText } from "@esposter/shared";
+import { IMAGE_SIZE_STEP } from "image-diffusion";
 
 interface Props {
   // Held where the model is not yet on the device or a generation is running, so no prompt can be sent
@@ -25,6 +26,11 @@ const wholeRule: UiRule = (value) => Number.isInteger(Number(value)) || "You mus
 const promptRules = [UiRules.required()];
 const seedRules = [wholeRule];
 const positiveRules = [UiRules.required(), wholeRule, UiRules.minValue(1)];
+// The model makes only images whose sides are whole patches of its latent
+const sizeRules = [
+  ...positiveRules,
+  (value: string) => Number(value) % IMAGE_SIZE_STEP === 0 || `You must enter a multiple of ${IMAGE_SIZE_STEP}`,
+];
 </script>
 
 <template>
@@ -40,7 +46,7 @@ const positiveRules = [UiRules.required(), wholeRule, UiRules.minValue(1)];
     <UiTextField v-model="prompt" :rules="promptRules" label="Prompt" />
     <div flex gap-2>
       <UiTextField v-model="seed" :rules="seedRules" :type="UiTextFieldType.Number" label="Seed" />
-      <UiTextField v-model="size" :rules="positiveRules" :type="UiTextFieldType.Number" label="Size in pixels" />
+      <UiTextField v-model="size" :rules="sizeRules" :type="UiTextFieldType.Number" label="Size in pixels" />
       <UiTextField v-model="steps" :rules="positiveRules" :type="UiTextFieldType.Number" label="Steps" />
     </div>
     <UiButton

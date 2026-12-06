@@ -2,7 +2,7 @@
 import { pluralize } from "@esposter/shared";
 
 interface Props {
-  // The keys of a LoRA file that fill no slot of the model
+  // The keys of a LoRA file the model cannot take: it has no slot for them, or their layer does not fit one
   keys: string[];
 }
 
@@ -15,7 +15,7 @@ const isOpen = ref(false);
   <UiCollapsible v-model="isOpen">
     <template #title>
       <span ui-lede text-muted>
-        {{ keys.length }} {{ pluralize("key", keys.length) }} not applied, since the model has no slot for
+        {{ keys.length }} {{ pluralize("key", keys.length) }} not applied, since the model cannot take
         {{ keys.length === 1 ? "it" : "them" }}
       </span>
     </template>

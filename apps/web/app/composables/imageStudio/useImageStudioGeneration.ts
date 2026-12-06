@@ -14,12 +14,12 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
   const generationError = ref("");
   const generatedPng = shallowRef<Blob>();
   const generatedSize = ref(0);
-  const previewUrl = ref("");
-  const revokePreview = () => {
-    if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
-    previewUrl.value = "";
-  };
-  onUnmounted(revokePreview);
+  // Revoked as the image changes and as the page leaves, an image that finishes after it left getting no URL at all
+  const previewUrl = useObjectUrl(generatedPng);
+  // A generation nothing can show or stop is stopped, rather than left running on the GPU
+  onUnmounted(() => {
+    if (isGenerating.value) cancelGeneration();
+  });
   const exportFile = useExportFile();
 
   const generate = async (settings: ImageStudioGenerateSettings) => {
@@ -61,12 +61,15 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
         steps: String(settings.steps),
         width: String(settings.size),
       }),
-    ).match((png) => {
-      revokePreview();
-      generatedPng.value = png;
-      generatedSize.value = settings.size;
-      previewUrl.value = URL.createObjectURL(png);
-    }, console.error);
+    ).match(
+      (png) => {
+        generatedPng.value = png;
+        generatedSize.value = settings.size;
+      },
+      (error) => {
+        generationError.value = error.message;
+      },
+    );
   };
 
   const saveImage = async () => {

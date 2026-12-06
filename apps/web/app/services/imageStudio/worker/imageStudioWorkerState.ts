@@ -7,4 +7,5 @@ export const imageStudioWorkerState: ImageStudioWorkerState = {
   loadedFiles: undefined,
   loadedModel: undefined,
   loraFeeds: undefined,
+  queue: Promise.resolve(),
 };

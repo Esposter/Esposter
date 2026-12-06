@@ -4,7 +4,7 @@ A `.safetensors` file the visitor adds restyles the next image, read and applied
 
 ## How it works
 
-The converter exports the denoiser with an empty low-rank slot beside each attention projection and feed-forward layer, `LORA_SLOT_RANK` wide. A slot is named by its module path, and is three graph inputs, `<slot>.down`, `<slot>.up` and `<slot>.scale`. The graph has no default for any of them, so a slot no file fills is fed zeros at a scale of zero. The base weights never change, so adding a LoRA exports and quantizes nothing.
+The converter exports the denoiser with an empty low-rank slot beside each attention projection and feed-forward layer, `LORA_SLOT_RANK` wide. A slot is named by its module path, and is three graph inputs, its two matrices and a scale, named by `getLoraFeedNames`. The graph has no default for any of them, so a slot no file fills is fed zeros at a scale of zero. The base weights never change, so adding a LoRA exports and quantizes nothing.
 
 ```mermaid
 flowchart TD
@@ -12,7 +12,7 @@ flowchart TD
   map -->|no| refuse["Refused, naming why"]
   map -->|yes| keep["Layers kept, other keys listed as skipped"]
   keep --> one{"One file, rank<br/>within the slot's?"}
-  one -->|yes| direct["Matrices fed as they are<br/>strength is the scale"]
+  one -->|yes| direct["Matrices fed as they are<br/>strength scales the file's own scale"]
   one -->|no| combine["Scale, sum, truncate to the slot's rank"]
   direct --> cache["Feeds kept until a file or a strength changes"]
   combine --> cache

@@ -1,12 +1,13 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
+import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/worker/respond";
-import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
+import { getResultAsync, noop } from "@esposter/shared";
 import { generateImage } from "image-diffusion";
 
 export const generate = async ({
@@ -18,9 +19,10 @@ export const generate = async ({
   steps,
   width,
 }: ImageStudioGenerateRequest): Promise<void> => {
-  const controller = new AbortController();
-  imageStudioWorkerState.generations.set(id, controller);
+  const controller = imageStudioWorkerState.generations.get(id) ?? new AbortController();
   await getResultAsync(async () => {
+    // Cancelled while it waited its turn
+    controller.signal.throwIfAborted();
     const model = await readLoadedModel();
     return getResultAsync(() =>
       generateImage({
@@ -48,16 +50,14 @@ export const generate = async ({
         await getResultAsync(() => releaseLoadedModel()).match(noop, (releaseError) => {
           console.error("A model that failed to generate did not release", { error: releaseError });
         });
-        throw new InvalidOperationError(
-          Operation.Create,
-          generate.name,
-          "the GPU stopped the generation, so try a smaller size and generate again",
-        );
+        // Said as the reader's next move, in plain words the page names its own error around
+        respond({ errorMessage: GPU_STOPPED_MESSAGE, id, type: ImageStudioResponseType.Error });
+        return undefined;
       },
     );
   }).match(
     (image) => {
-      respond({ id, image, type: ImageStudioResponseType.Image });
+      if (image) respond({ id, image, type: ImageStudioResponseType.Image });
     },
     ({ message }) => {
       if (controller.signal.aborted) respond({ id, type: ImageStudioResponseType.Cancelled });
