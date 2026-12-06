@@ -8,6 +8,8 @@ Everything here is an existing Vitest option, an official action, a workflow con
 - [ ] 1.2 Run one shard with an empty share as CI does, `--shard=8/8 --passWithNoTests --reporter=blob`, then merge the blobs with `--changed` set. Verify: the shard exits 0 and still writes a blob, and the merged report lists the changed files only (scenarios 'A shard with nothing selected passes' and 'A push's report covers the changed files').
 - [ ] 1.3 Read how the web project's run-level wake check decides a run is whole, and whether `--changed` counts as filtered. Verify: a `--changed` run that selects nothing leaves the check silent, and a whole run with a watched procedure uncalled still fails it (scenarios 'A partial run skips the gap gate' and 'A whole run fails on a procedure no suite calls'), as tests written first beside the check.
 
+- [ ] 1.4 Decide whether a push runs the `scripts` project whole beside `--changed`. Verify: the recorded timings give the project's share of the test time, and the last month's commits are replayed through the selection of task 1.1 to count the `scripts` tests that read a file they do not import and that a commit broke; the decision and both numbers go in the commit body, and `Not built` in the design is updated if the answer is no.
+
 ## 2. Configuration
 
 - [ ] 2.1 Set `forceRerunTriggers` once in the shared Vitest configuration to Vitest's own default plus the lockfile, the workspace file, the node version file and the workflows. Verify: task 1.1's lockfile probe repeated selects every file.
