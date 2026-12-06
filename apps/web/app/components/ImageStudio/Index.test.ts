@@ -92,10 +92,14 @@ const stubWebGpu = () =>
     configurable: true,
     value: { requestAdapter: () => Promise.resolve({ features: new Set(["shader-f16"]) }) },
   });
-const stubStorageEstimate = (quota: number, usage: number) =>
+const stubStorageEstimate = (
+  quota: number,
+  usage: number,
+  persist = vi.fn<() => Promise<boolean>>(() => Promise.resolve(true)),
+) =>
   Object.defineProperty(window.navigator, "storage", {
     configurable: true,
-    value: { estimate: () => Promise.resolve({ quota, usage }) },
+    value: { estimate: () => Promise.resolve({ quota, usage }), persist },
   });
 const findButton = (scope: Pick<VueWrapper, "findAll">, label: string) => {
   const button = scope.findAll("button").find((candidate) => candidate.text() === label);
@@ -272,10 +276,7 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     const persist = vi.fn<() => Promise<boolean>>(() => Promise.resolve(true));
-    Object.defineProperty(window.navigator, "storage", {
-      configurable: true,
-      value: { estimate: () => Promise.resolve({ quota: 1_000_000_000, usage: 0 }), persist },
-    });
+    stubStorageEstimate(1_000_000_000, 0, persist);
     const component = await mountImageStudio();
     await startDownload(component);
 
