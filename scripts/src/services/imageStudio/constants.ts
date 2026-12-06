@@ -12,7 +12,7 @@ export const IMAGE_STUDIO_CACHE_DIRECTORY: string = join(CACHE_ROOT, "image-stud
 export const Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "z-image-turbo");
 export const BUILDS_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "builds");
 // The fp32 graphs one conversion exports, and the PyTorch reference it measures the builds against
-const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
+export const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
 export const DENOISER_DIRECTORY: string = join(WORK_DIRECTORY, "denoiser");
 export const TEXT_ENCODER_DIRECTORY: string = join(WORK_DIRECTORY, "text-encoder");
 export const DECODER_DIRECTORY: string = join(WORK_DIRECTORY, "decoder");
