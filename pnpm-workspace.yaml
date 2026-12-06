@@ -68,7 +68,7 @@ catalog:
   "@nuxtjs/seo": ^6.1.0
   "@oxlint/plugins": ^1.96.0
   "@pinia/nuxt": ^1.0.3
-  "@pulumi/cloudflare": ^6.24.0
+  "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
   "@pulumi/pulumi": ^3.279.0
   "@standard-schema/spec": ^1.1.0

@@ -296,8 +296,8 @@ catalogs:
       specifier: ^1.0.3
       version: 1.0.3
     '@pulumi/cloudflare':
-      specifier: ^6.24.0
-      version: 6.24.0
+      specifier: ^6.25.0
+      version: 6.25.0
     '@pulumi/github':
       specifier: ^6.15.1
       version: 6.15.1
@@ -758,7 +758,7 @@ importers:
         version: link:../../packages/shared-node
       '@pulumi/cloudflare':
         specifier: 'catalog:'
-        version: 6.24.0(supports-color@10.2.2)(typescript@6.0.3)
+        version: 6.25.0(supports-color@10.2.2)(typescript@6.0.3)
       '@pulumi/github':
         specifier: 'catalog:'
         version: 6.15.1(supports-color@10.2.2)(typescript@6.0.3)
@@ -5092,8 +5092,8 @@ packages:
     resolution: {integrity: sha512-4EDEmvxWtgsCnnVeBvtFIFZtUhPPt1+bA9JrSwU4Sa//6oKtzCSlGGXYJr44OD9aGISymbieJ4mCKHUygUDU+g==}
     engines: {node: '>=18'}
 
-  '@pulumi/cloudflare@6.24.0':
-    resolution: {integrity: sha512-UsgQbHLExQgIFLoGjACgpTeRp359khU6wCNyQ7CNqK6hzgRgyOWKRXg1GqZYOKLEXmA/nKv32p+2S3gM0Va1Vg==}
+  '@pulumi/cloudflare@6.25.0':
+    resolution: {integrity: sha512-5hhE7GqskZD0gXAPpFehRDiJlFE6DBhjrb2b2YdpUEPtt2hsOgITtWG5qg4CpX6UNcqkyjyZCumbgQ0REngtZw==}
 
   '@pulumi/github@6.15.1':
     resolution: {integrity: sha512-lXoLADTzeUvhOwxqnpt1Cz2loBm7B1ufsztBBvW4QiBkam6zbNOyq6WbOQVFMVEpoKpPhQxENTLTiJt1NKxLOQ==}
@@ -14677,7 +14677,7 @@ snapshots:
     dependencies:
       tinyexec: 1.5.0
 
-  '@pulumi/cloudflare@6.24.0(supports-color@10.2.2)(typescript@6.0.3)':
+  '@pulumi/cloudflare@6.25.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@pulumi/pulumi': 3.279.0(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:
