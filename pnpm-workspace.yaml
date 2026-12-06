@@ -68,7 +68,7 @@ catalog:
   "@nuxtjs/seo": ^6.1.0
   "@oxlint/plugins": ^1.96.0
   "@pinia/nuxt": ^1.0.3
-  "@pulumi/cloudflare": ^6.24.0
+  "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
   "@pulumi/pulumi": ^3.279.0
   "@standard-schema/spec": ^1.1.0
@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.849.0
-  "@vizejs/nuxt": ^0.849.0
-  "@vizejs/unplugin": ^0.849.0
-  "@vizejs/vite-plugin": ^0.849.0
+  "@vizejs/native": ^0.851.0
+  "@vizejs/nuxt": ^0.851.0
+  "@vizejs/unplugin": ^0.851.0
+  "@vizejs/vite-plugin": ^0.851.0
   "@vue/compiler-core": ^3.5.47
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -155,7 +155,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.12
+  node-html-parser: ^9.0.14
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`, and to the
   # `5x` tag before that once @nuxt/test-utils loads the server modules again (the comment above `@nuxt/kit`)
   nuxt: npm:nuxt-nightly@5.0.0-2612051138-bac53c1
@@ -184,7 +184,7 @@ catalog:
   three-mesh-bvh: ^0.10.0
   tinybench: ^6.2.5
   tsdown: ^0.23.8
-  tsrs: ^7.1.0-beta.tsrs9
+  tsrs: ^7.1.0-rc.1
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
   unimport: ^7.0.3
@@ -196,7 +196,7 @@ catalog:
   vite-plus: ^1.9.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.849.0
+  vize: ^0.851.0
   vue: ^3.5.47
   vue-router: ^5.6.1
   web-push: ^4.0.0
