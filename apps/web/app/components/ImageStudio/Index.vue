@@ -48,8 +48,8 @@ const refreshPlan = () =>
 const download = async () => {
   isConfirmOpen.value = false;
   downloadController = new AbortController();
-  await persistStorage();
-  await preload(downloadController.signal);
+  // Side by side, since a browser that asks the reader before persisting must not hold the download behind its prompt
+  await Promise.all([persistStorage(), preload(downloadController.signal)]);
   await refreshPlan();
 };
 
