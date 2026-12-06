@@ -17,7 +17,7 @@ const emit = defineEmits<{ cancel: [] }>();
 const startedAt = performance.now();
 const percentage = computed(() => Math.trunc(value * 100));
 const heldBytes = computed(() => totalBytes - pendingBytes * (1 - value));
-// The speed this download has shown so far, or the connection's reported one before any byte has arrived
+// The speed this download has shown so far, or the quoted reference speed before any byte has arrived
 const minutesLeft = computed(() => {
   const remainingBytes = pendingBytes * (1 - value);
   if (value === 0) return estimateDownloadMinutes(remainingBytes);
