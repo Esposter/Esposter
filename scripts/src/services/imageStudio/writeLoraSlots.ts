@@ -19,7 +19,7 @@ export const writeLoraSlots = async (build: string): Promise<number> => {
   const source = `import type { LoraSlot } from "image-diffusion";
 
 // The denoiser's LoRA slots, written from the published build's graph by \`pnpm -C scripts image-studio:slots <build>\`.
-// A LoRA key that maps to no slot is refused as made for another model rather than guessed at
+// A LoRA none of whose keys maps to a slot is refused as made for another model rather than guessed at
 export const imageStudioLoraSlots: readonly LoraSlot[] = [
   ${entries},
 ];

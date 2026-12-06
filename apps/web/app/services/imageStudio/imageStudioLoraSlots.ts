@@ -1,7 +1,7 @@
 import type { LoraSlot } from "image-diffusion";
 
 // The denoiser's LoRA slots, written from the published build's graph by `pnpm -C scripts image-studio:slots <build>`.
-// A LoRA key that maps to no slot is refused as made for another model rather than guessed at
+// A LoRA none of whose keys maps to a slot is refused as made for another model rather than guessed at
 export const imageStudioLoraSlots: readonly LoraSlot[] = [
   { inputDimension: 3840, outputDimension: 3840, slotName: "noise_refiner.0.attention.to_q" },
   { inputDimension: 3840, outputDimension: 3840, slotName: "noise_refiner.0.attention.to_k" },
