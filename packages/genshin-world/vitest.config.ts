@@ -9,4 +9,9 @@ const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.d
 });
 // The parity page's screen names, which its test reads as the page does, and the SFC pipeline for the interface
 // Package's components, which the tests reach through its source export
-export default { ...vitestConfiguration, plugins: [screenNamesPlugin, ...getVuePlugins()] };
+const vitestConfigurationWithPlugins: ViteUserConfig = {
+  ...vitestConfiguration,
+  plugins: [screenNamesPlugin, ...getVuePlugins()],
+};
+
+export default vitestConfigurationWithPlugins;

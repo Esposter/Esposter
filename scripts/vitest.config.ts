@@ -14,4 +14,6 @@ const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.d
 });
 
 // The tests resolve a sibling through its source export, and the game packages' barrels reach their `.vue` components
-export default { ...vitestConfiguration, plugins: getVuePlugins() };
+const vitestConfigurationWithVue: ViteUserConfig = { ...vitestConfiguration, plugins: getVuePlugins() };
+
+export default vitestConfigurationWithVue;
