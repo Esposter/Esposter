@@ -32,7 +32,7 @@ Peer requirement: `onnxruntime-common`, the same version the consumer's ONNX Run
 | `generateImage`         | Runs the text encoder, the denoiser per step and the decoder over the consumer's three sessions. |
 | `getFlowMatchingSigmas` | The noise levels of a flow-matching schedule, shifted toward the noise end.                      |
 | `createSeededNoise`     | Standard normal noise from a seed, so the same seed draws the same latent on the same device.    |
-| `readSafetensors`       | Every tensor in a safetensors file, its values read as float32.                                  |
+| `readSafetensors`       | Every tensor of a float32, float16 or bfloat16 safetensors file, its values read as float32.     |
 | `writePngParameters`    | Writes text settings into a PNG as `iTXt` chunks straight after its IHDR.                        |
 
 ```ts

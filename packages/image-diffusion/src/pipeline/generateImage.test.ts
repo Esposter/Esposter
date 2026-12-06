@@ -1,6 +1,6 @@
 import type { DiffusionSession } from "#src/models/DiffusionSession";
 
-import { LATENT_CHANNELS, LATENT_DOWNSCALE } from "#src/constants";
+import { IMAGE_SIZE_STEP, LATENT_CHANNELS, LATENT_DOWNSCALE } from "#src/constants";
 import { generateImage } from "#src/pipeline/generateImage";
 import { Tensor } from "onnxruntime-common";
 import { describe, expect, test, vi } from "vitest";
@@ -14,13 +14,14 @@ const createPromptEmbeds = (): Tensor => new Tensor("float32", new Float32Array(
 const tokenize = (): number[] => [0];
 
 describe(generateImage, () => {
-  // An eight-pixel image's latent is one position square, sixteen channels deep
-  const IMAGE_SIZE = 8;
+  // The smallest image's latent is two positions square, sixteen channels deep
+  const IMAGE_SIZE = IMAGE_SIZE_STEP;
   const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, IMAGE_SIZE / LATENT_DOWNSCALE, IMAGE_SIZE / LATENT_DOWNSCALE];
   const STEPS = 8;
   const PROMPT = "a";
   const CANCEL_AT_CALL = 3;
-  const createVelocity = (): Tensor => new Tensor("float32", new Float32Array(LATENT_CHANNELS), LATENT_DIMENSIONS);
+  const createVelocity = (): Tensor =>
+    new Tensor("float32", new Float32Array(LATENT_CHANNELS * (IMAGE_SIZE / LATENT_DOWNSCALE) ** 2), LATENT_DIMENSIONS);
   const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
   const decoder = createSession(() => Promise.resolve({ image: createImage(IMAGE_SIZE) }));
   const options = {
@@ -32,6 +33,25 @@ describe(generateImage, () => {
     tokenize,
     width: IMAGE_SIZE,
   };
+
+  test("a generation cancelled while it decodes produces no image", async () => {
+    expect.hasAssertions();
+
+    const controller = new AbortController();
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+    const cancellingDecoder = createSession(() => {
+      controller.abort();
+      return Promise.resolve({ image: createImage(IMAGE_SIZE) });
+    });
+
+    await expect(
+      generateImage({
+        ...options,
+        sessions: { decoder: cancellingDecoder, denoiser, textEncoder },
+        signal: controller.signal,
+      }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
+  });
 
   test("a prompt becomes an image", async () => {
     expect.hasAssertions();

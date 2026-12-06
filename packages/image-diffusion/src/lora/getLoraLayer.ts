@@ -6,7 +6,8 @@ import { LORA_MAX_RANK } from "#src/constants";
 import { takeOne } from "@esposter/shared";
 
 // The layer a group's tensors make for its slot, or undefined when a tensor is missing, its shape is not the slot's,
-// Or its rank is over LORA_MAX_RANK. Without an alpha the layer scales by one, its alpha being its rank
+// Its rank is over LORA_MAX_RANK, or a value is not finite, which would turn the whole image black. Without an alpha
+// The layer scales by one, its alpha being its rank
 export const getLoraLayer = (file: Map<string, SafetensorsTensor>, group: LoraKeyGroup): LoraLayer | undefined => {
   const { alphaKey, downKey, slot, upKey } = group;
   const down = downKey === undefined ? undefined : file.get(downKey);
@@ -26,5 +27,8 @@ export const getLoraLayer = (file: Map<string, SafetensorsTensor>, group: LoraKe
     return undefined;
 
   const alpha = alphaKey === undefined ? rank : (file.get(alphaKey)?.data[0] ?? rank);
+  if (!Number.isFinite(alpha) || ![down.data, up.data].every((data) => data.every((value) => Number.isFinite(value))))
+    return undefined;
+
   return { alpha, down: down.data, inputDimension, outputDimension, rank, slotName: slot.slotName, up: up.data };
 };
