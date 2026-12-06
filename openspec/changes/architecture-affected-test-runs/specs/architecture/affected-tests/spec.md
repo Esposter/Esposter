@@ -20,7 +20,7 @@ A push SHALL run the test files whose imports reach a file it changed since the 
 
 ### Requirement: A change to what every test depends on runs every test
 
-A push that changes a manifest, a build or test configuration, the lockfile, the workspace file, the node version or a workflow SHALL run every test file.
+A push that changes a manifest, a build or test configuration, the lockfile, the workspace file or the node version SHALL run every test file.
 
 #### Scenario: A lockfile change runs every test
 
