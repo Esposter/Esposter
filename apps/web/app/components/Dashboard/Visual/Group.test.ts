@@ -68,6 +68,15 @@ describe("dashboardVisualGroup", () => {
     expect(wrapper.get("header").text()).toBe("Untitled group");
   });
 
+  test("heads a group whose title is only spaces as untitled, in the muted style", async () => {
+    expect.hasAssertions();
+
+    const wrapper = await mountGroup(createGroup([], " "), true);
+
+    expect(wrapper.get("header").text()).toBe("Untitled group");
+    expect(wrapper.get("header p").classes()).toContain("text-muted");
+  });
+
   test("a published group draws no header when it is untitled", async () => {
     expect.hasAssertions();
 

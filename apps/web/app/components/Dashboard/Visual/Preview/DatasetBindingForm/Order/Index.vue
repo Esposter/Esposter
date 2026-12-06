@@ -3,7 +3,7 @@ import type { DatasetQueryOrder } from "#shared/models/dataset/DatasetQueryOrder
 import type { DatasetQuerySeries } from "#shared/models/dataset/DatasetQuerySeries";
 
 import { DatasetOrderDirection, DatasetOrderDirections } from "#shared/models/dataset/DatasetOrderDirection";
-import { DASHBOARD_TABLE_CATEGORY_KEY } from "#src/services/dashboard/constants";
+import { DASHBOARD_TABLE_CATEGORY_KEY, DASHBOARD_TABLE_CATEGORY_TITLE } from "#src/services/dashboard/constants";
 import { getDatasetSeriesTitle } from "#src/services/dashboard/dataset/getDatasetSeriesTitle";
 
 interface Props {
@@ -15,7 +15,7 @@ const { series } = defineProps<Props>();
 // The choices are the row order, the category, and each series by its place in the query
 const orderByItems = computed(() => [
   { title: "Row order", value: "" },
-  { title: "Category", value: DASHBOARD_TABLE_CATEGORY_KEY },
+  { title: DASHBOARD_TABLE_CATEGORY_TITLE, value: DASHBOARD_TABLE_CATEGORY_KEY },
   ...series.map(({ aggregation, column }, index) => ({
     title: getDatasetSeriesTitle(aggregation, column),
     value: String(index),

@@ -13,12 +13,12 @@ describe("dashboardVisualCard", () => {
   test("a card abbreviates a large number", async () => {
     expect.hasAssertions();
 
-    const data: AxisVisualPropsData = { series: [{ data: [12000], name }] };
+    const data: AxisVisualPropsData = { series: [{ data: [1000], name }] };
     const wrapper = await mountSuspended(DashboardVisualCard, {
       props: { data, visual: new Visual({ type: VisualType.Card }) },
     });
 
-    expect(wrapper.findAll("span").map((span) => span.text())).toStrictEqual(["12K", name]);
+    expect(wrapper.findAll("span").map((span) => span.text())).toStrictEqual(["1K", name]);
   });
 
   test("a card shows the label its owner wrote over the default", async () => {

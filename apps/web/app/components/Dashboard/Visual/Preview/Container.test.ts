@@ -1,6 +1,4 @@
 // @vitest-environment nuxt
-import type { VueWrapper } from "@vue/test-utils";
-
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { MimeType } from "#shared/models/file/MimeType";
@@ -8,7 +6,8 @@ import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
-import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
+import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
+import { openVisualMenu } from "#src/services/dashboard/openVisualMenu.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -24,14 +23,7 @@ vi.mock(import("@esposter/shared"), async (importOriginal) => ({
 describe("dashboardVisualPreviewContainer", () => {
   const gridProps = { collision: CollisionMode.Push, compactType: CompactType.Vertical };
   const { trpcMsw } = setupMswTrpc();
-  const menuLabel = '[aria-label="Visual actions"]';
   const responseColumn = "response";
-  // The menu opens from the keyboard, as the overflow menu's own test opens it, and its rows are read once it is open
-  const openMenu = async (wrapper: VueWrapper) => {
-    await wrapper.get(menuLabel).trigger("keydown", { key: "ArrowDown" });
-    await flushPromises();
-    return wrapper.findAll('[role="menuitem"]');
-  };
 
   // The tile's menu offers the file of the rows its visual draws, once the read has answered
   test("a bound visual's menu downloads the CSV of the rows it draws", async () => {
@@ -50,7 +42,7 @@ describe("dashboardVisualPreviewContainer", () => {
     });
     await readAnswered;
     await flushPromises();
-    const items = await openMenu(wrapper);
+    const items = await openVisualMenu(wrapper);
     await items.find((item) => item.text() === "Export CSV")?.trigger("click");
 
     expect(downloadFile).toHaveBeenCalledExactlyOnceWith(
@@ -67,7 +59,7 @@ describe("dashboardVisualPreviewContainer", () => {
     const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: new Visual({ type: VisualType.Card }) },
     });
-    const items = await openMenu(wrapper);
+    const items = await openVisualMenu(wrapper);
 
     expect(items.map((item) => item.text())).toStrictEqual(["Edit visual", "Duplicate visual", "Delete visual"]);
   });
@@ -76,11 +68,7 @@ describe("dashboardVisualPreviewContainer", () => {
   test("a bound visual whose read fails offers no Export CSV", async () => {
     expect.hasAssertions();
 
-    const { promise: readAnswered, resolve: onReadAnswered } = Promise.withResolvers<void>();
-    trpcMsw.dataset.readDataset.query(() => {
-      onReadAnswered();
-      throw TEST_TRPC_ERROR;
-    });
+    const readAnswered = failDatasetRead(trpcMsw);
     const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: createBoundVisual() },
     });
@@ -89,7 +77,7 @@ describe("dashboardVisualPreviewContainer", () => {
 
     expect(wrapper.findComponent(UiErrorState).exists()).toBe(true);
 
-    const items = await openMenu(wrapper);
+    const items = await openVisualMenu(wrapper);
 
     expect(items.map((item) => item.text())).toStrictEqual(["Edit visual", "Duplicate visual", "Delete visual"]);
   });

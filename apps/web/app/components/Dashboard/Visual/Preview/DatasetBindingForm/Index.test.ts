@@ -12,10 +12,15 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, describe, expect, test, vi } from "vitest";
+import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("dashboardVisualPreviewDatasetBindingForm", () => {
   const { trpcMsw } = setupMswTrpc();
+  const emptyDataset = { columns: [{ name: "", type: ColumnType.String }], rows: [] };
+
+  beforeEach(() => {
+    useSession.mockReturnValue(ref({ data: { user: { id: v7() } } }));
+  });
 
   // Picking a source reads it once, and that read is the one the bound source's columns come from. A slow read of the
   // Source picked first can land after the one picked second, and must not bind over it
@@ -32,9 +37,8 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
         onFirstReadReached();
         await readGate;
       } else secondReferenceReadCount += 1;
-      return { columns: [{ name: "", type: ColumnType.String }], rows: [] };
+      return emptyDataset;
     });
-    useSession.mockReturnValue(ref({ data: { user: { id: v7() } } }));
     const wrapper = await mountSuspended(DashboardVisualPreviewDatasetBindingForm, {
       props: { modelValue: undefined },
       shallow: true,
@@ -66,11 +70,10 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
         onFirstReadReached();
         await readGate;
       }
-      return { columns: [{ name: "", type: ColumnType.String }], rows: [] };
+      return emptyDataset;
     });
     // The read's request carries the signal its call was given, which is what an abort reaches
     const fetchSpy = vi.spyOn(globalThis, "fetch");
-    useSession.mockReturnValue(ref({ data: { user: { id: v7() } } }));
     const wrapper = await mountSuspended(DashboardVisualPreviewDatasetBindingForm, {
       props: { modelValue: undefined },
       shallow: true,
@@ -90,9 +93,10 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
 
     releaseRead();
     await flushPromises();
+    fetchSpy.mockRestore();
   });
 
-  // The Order control ranks the categories by one of the query's series, and the Direction control sets how
+  // The Order control ranks the categories by one of the query's series, and the Direction control sets how it runs.
   test("the owner orders a bar chart by its series", async () => {
     expect.hasAssertions();
 
@@ -103,7 +107,6 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       ],
       rows: [],
     }));
-    useSession.mockReturnValue(ref({ data: { user: { id: v7() } } }));
     // Reactive, as the store holds a visual's binding, so an order written into it re-renders the form that shows it
     const binding: VisualDatasetBinding = reactive({
       query: {

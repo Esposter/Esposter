@@ -7,7 +7,7 @@ import DashboardVisualCard from "#src/components/Dashboard/Visual/Card.vue";
 import DashboardVisualIndex from "#src/components/Dashboard/Visual/Index.vue";
 import DashboardVisualTable from "#src/components/Dashboard/Visual/Table.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
+import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -23,11 +23,7 @@ describe("dashboardVisualIndex", () => {
     expect.hasAssertions();
 
     // The read is answered after the mount, so the test waits for the answer to be sent before it asserts on the error
-    const { promise: readAnswered, resolve: onReadAnswered } = Promise.withResolvers<void>();
-    trpcMsw.dataset.readDataset.query(() => {
-      onReadAnswered();
-      throw TEST_TRPC_ERROR;
-    });
+    const readAnswered = failDatasetRead(trpcMsw);
     const visual = new Visual({
       dataset: {
         query: { series: [{ aggregation: DatasetAggregationType.Count, column: "x" }], xColumn: "x" },

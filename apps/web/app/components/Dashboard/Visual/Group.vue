@@ -11,6 +11,7 @@ import {
 } from "#src/services/dashboard/constants";
 import { getBreakpointColumnNumber } from "#src/services/dashboard/grid/getBreakpointColumnNumber";
 import { getGroupTitle } from "#src/services/dashboard/visual/getGroupTitle";
+import { checkIsBlankText } from "@esposter/shared";
 
 interface Props {
   collision: CollisionMode;
@@ -27,7 +28,7 @@ const { isEditable, visual } = defineProps<Props>();
 const emit = defineEmits<DashboardVisualEmits>();
 const container = useTemplateRef("container");
 const { width } = useElementSize(container);
-const title = computed(() => visual.chart.configuration.title);
+const isTitled = computed(() => !checkIsBlankText(visual.chart.configuration.title));
 const groupTitle = computed(() => getGroupTitle(visual));
 const visuals = computed(() => visual.visuals ?? []);
 // The editor's grid is the full twelve columns, and a published group reflows by its own width, as the dashboard does
@@ -37,8 +38,8 @@ const columnNumber = computed(() => (isEditable ? DASHBOARD_NO_COLUMNS : getBrea
 <template>
   <div ref="container" flex flex-col size-full role="group" :aria-label="groupTitle">
     <!-- The header keeps clear of the corner's menu, and a published group without a title has no header to draw -->
-    <header v-if="isEditable || title" py-1 pe-10 ps-3 min-w-0 ui-bar>
-      <p truncate :class="{ 'text-muted': !title }">{{ groupTitle }}</p>
+    <header v-if="isEditable || isTitled" py-1 pe-10 ps-3 min-w-0 ui-bar>
+      <p truncate :class="{ 'text-muted': !isTitled }">{{ groupTitle }}</p>
     </header>
     <div flex-1 min-h-0 relative of-y-auto>
       <UiEmptyState

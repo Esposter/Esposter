@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 import type { Dataset } from "#shared/models/dataset/Dataset";
-import type { VueWrapper } from "@vue/test-utils";
 
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
@@ -9,6 +8,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
+import { openVisualMenu } from "#src/services/dashboard/openVisualMenu.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardDialogStore } from "#src/store/dashboard/dialog";
 import { useDashboardStore } from "#src/store/dashboard/index";
@@ -35,14 +35,7 @@ const mountMenu = async (visual: Visual, menuDataset?: Dataset) => {
 describe("dashboardVisualPreviewActionsMenu", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const menuLabel = '[aria-label="Visual actions"]';
   const dataset: Dataset = { columns: [], rows: [] };
-  // The menu's rows are listed once it is opened from the keyboard, the way the overflow menu's own test opens it
-  const openMenu = async (wrapper: VueWrapper) => {
-    await wrapper.get(menuLabel).trigger("keydown", { key: "ArrowDown" });
-    await flushPromises();
-    return wrapper.findAll('[role^="menuitem"]').map((item) => item.text());
-  };
   const loadDashboard = async (visuals: Visual[]) => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
@@ -68,8 +61,9 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const table = createBoundVisual({ type: VisualType.Table });
     await loadDashboard([table]);
     const menu = await mountMenu(table, dataset);
+    const items = await openVisualMenu(menu);
 
-    await expect(openMenu(menu)).resolves.toStrictEqual([
+    expect(items.map((item) => item.text())).toStrictEqual([
       "Edit visual",
       "Duplicate visual",
       "Export CSV",
@@ -84,8 +78,9 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const chart = new Visual({ type: VisualType.Bar });
     await loadDashboard([chart]);
     const menu = await mountMenu(chart);
+    const items = await openVisualMenu(menu);
 
-    await expect(openMenu(menu)).resolves.toStrictEqual(["Edit visual", "Duplicate visual", "Delete visual"]);
+    expect(items.map((item) => item.text())).toStrictEqual(["Edit visual", "Duplicate visual", "Delete visual"]);
   });
 
   test("a bound visual's menu offers its rows as an export", async () => {
@@ -94,8 +89,9 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const bound = createBoundVisual({ type: VisualType.Card });
     await loadDashboard([bound]);
     const menu = await mountMenu(bound, dataset);
+    const items = await openVisualMenu(menu);
 
-    await expect(openMenu(menu)).resolves.toStrictEqual([
+    expect(items.map((item) => item.text())).toStrictEqual([
       "Edit visual",
       "Duplicate visual",
       "Export CSV",
@@ -112,7 +108,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const { visuals } = storeToRefs(visualStore);
     const table = takeOne(visuals.value);
     const menu = await mountMenu(table);
-    await openMenu(menu);
+    await openVisualMenu(menu);
     const fitItem = menu.findAll('[role^="menuitem"]').find((item) => item.text() === "Fit height to content");
     await fitItem?.trigger("click");
     await flushPromises();
@@ -129,7 +125,8 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const menu = await mountMenu(table);
     const dashboardDialogStore = useDashboardDialogStore();
     const { deletingVisualId } = storeToRefs(dashboardDialogStore);
-    const items = await openMenu(menu);
+    const menuItems = await openVisualMenu(menu);
+    const items = menuItems.map((item) => item.text());
     const deleteItem = menu.findAll('[role^="menuitem"]').find((item) => item.text() === "Delete visual");
     await deleteItem?.trigger("click");
     await flushPromises();
@@ -148,8 +145,9 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     await loadDashboard([group]);
     const menu = await mountMenu(group);
+    const items = await openVisualMenu(menu);
 
-    await expect(openMenu(menu)).resolves.toStrictEqual([
+    expect(items.map((item) => item.text())).toStrictEqual([
       "Edit visual",
       "Duplicate visual",
       "Fit height to content",
@@ -165,10 +163,12 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     const card = new Visual({ type: VisualType.Card });
     const group = new Visual({ type: VisualType.Group, visuals: [], x: 4 });
     await loadDashboard([card, group]);
-    const cardItems = await openMenu(await mountMenu(card));
-    const groupItems = await openMenu(await mountMenu(group));
+    const cardMenu = await mountMenu(card);
+    const cardItems = await openVisualMenu(cardMenu);
+    const groupMenu = await mountMenu(group);
+    const groupItems = await openVisualMenu(groupMenu);
 
-    expect({ card: cardItems, group: groupItems }).toStrictEqual({
+    expect({ card: cardItems.map((item) => item.text()), group: groupItems.map((item) => item.text()) }).toStrictEqual({
       card: ["Edit visual", "Duplicate visual", "Move to…", "Delete visual"],
       group: ["Edit visual", "Duplicate visual", "Fit height to content", "Delete visual"],
     });

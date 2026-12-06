@@ -19,6 +19,8 @@ export const DASHBOARD_BREAKPOINTS = [
 ] as const;
 // The key a dashboard dataset's category column is read under, and a table visual totals it under
 export const DASHBOARD_TABLE_CATEGORY_KEY = "category";
+// The title the category column shows under when no dataset names it, and the category's entry in the order menu
+export const DASHBOARD_TABLE_CATEGORY_TITLE = "Category";
 // The name a group shows while it has no title, in its header, its menu's move list and its delete confirm
 export const DASHBOARD_UNTITLED_GROUP_TITLE = "Untitled group";
 // The editor's regions, in the pixels a resize handle reports. The bar is one control row of 8 steps with its padding

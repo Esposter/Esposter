@@ -5,7 +5,7 @@ import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { NUMBER_FORMATTER } from "#shared/services/intl/constants";
-import { DASHBOARD_TABLE_CATEGORY_KEY } from "#src/services/dashboard/constants";
+import { DASHBOARD_TABLE_CATEGORY_KEY, DASHBOARD_TABLE_CATEGORY_TITLE } from "#src/services/dashboard/constants";
 import { takeOne } from "@esposter/shared";
 
 interface Props {
@@ -33,13 +33,14 @@ const rows = computed<TableRow[]>(() =>
 const getSeriesColumnKey = (index: number) => `series${index}`;
 const columns = computed<UiDataTableColumn<TableRow, string>[]>(() => [
   {
-    compare: (first, second) => first.category.localeCompare(second.category),
+    compare: (firstRow, secondRow) => firstRow.category.localeCompare(secondRow.category),
     getValue: ({ category }) => category,
     key: DASHBOARD_TABLE_CATEGORY_KEY,
-    title: visual.dataset ? visual.dataset.query.xColumn : "Category",
+    title: visual.dataset ? visual.dataset.query.xColumn : DASHBOARD_TABLE_CATEGORY_TITLE,
   },
   ...data.series.map((series, index) => ({
-    compare: (first: TableRow, second: TableRow) => takeOne(first.values, index) - takeOne(second.values, index),
+    compare: (firstRow: TableRow, secondRow: TableRow) =>
+      takeOne(firstRow.values, index) - takeOne(secondRow.values, index),
     getValue: ({ values }: TableRow) => NUMBER_FORMATTER.format(takeOne(values, index)),
     key: getSeriesColumnKey(index),
     title: `${series.name}`,
