@@ -11,7 +11,7 @@ Built on [CI caches](../../specs/architecture/ci-caches/design.md) and the [CI j
 - **Nothing homegrown.** Selection, its widening rules, the base commit and the coverage scope are each an existing Vitest option or an official action. The repository adds a base job, a few conditions in the workflow and a row in its resume report, and no planner.
 - **The coverage report stays.** A push reports the coverage of the files it changed, and the nightly run reports the whole repository, both through the merge job that exists.
 - **The suite still runs whole.** A nightly run tests every file, so what the selection cannot see is found within a day, and the release gate still tests the packages before anything ships.
-- **A red is always owned.** A red nightly run is listed by the next `pnpm ai:resume` with its failed files, so a session fixes it on `ai/queue` and re-dispatches.
+- **A red is always owned.** A red nightly run is listed by the next `pnpm ai:resume` with the command that reads its failures, so a session fixes it on `ai/queue` and re-dispatches.
 
 Not a goal: fewer checks. Lint, typecheck, format and the builds run on every push as before, and the required checks keep their names.
 
@@ -33,7 +33,7 @@ flowchart TD
 
   NIGHT["nightly schedule or dispatch"] --> EVERY["8 shards, every file, no --changed"]
   EVERY --> FULLMERGE["Merge Coverage: whole report,<br/>wake check, timings saved"]
-  FULLMERGE -->|red| ROW["pnpm ai:resume row:<br/>failed files of the newest nightly run"]
+  FULLMERGE -->|red| ROW["pnpm ai:resume row:<br/>the newest nightly run is red"]
   ROW --> FIX["a session fixes it on ai/queue"]
   FIX --> REDISPATCH["gh workflow run CI.yaml"]
   REDISPATCH --> NIGHT
@@ -58,7 +58,8 @@ The probe of task 1 ran the selection over real diffs on this repository, and th
 
 - **A file-granular selection works inside a package.** One leaf file of the app selects about ten of its tests, and five files of one app commit select under three percent of the app's tests.
 - **The graph stops at a package's built output.** Vite keeps a set of resolve conditions per environment, and the shared Vitest configuration's `resolve.conditions` reaches only the client one. A test in the node environment, which is nearly every test of the app and most of the packages, resolved a sibling through its `dist`, which git does not track. A change to the shared package's barrel selected none of the app's tests, and a change to the database package's barrel selected none of its server tests. The app holds more than half of the recorded test time, and the world package about a sixth.
-- **Naming the source condition in the server environment's conditions closes it.** With `ssr.resolve.conditions` set beside `resolve.conditions`, the same probe reaches the app, the world package and every consumer. The suites of the database package and a sample of the app's server and shared tests pass on source, and nothing else changes in what a test imports.
+- **Naming the source condition in the server environment's conditions closes it.** With `ssr.resolve.conditions` set, the same probe reaches the app's node tests, the world package and every consumer.
+- **The app's client environment stays on built output.** Its Nuxt tests, under a tenth of its files, compile a sibling's components when the condition is set there, and the game packages' compile then fails on some runs with the compiler finding no file for a `<style src>`: the same suites pass every run with the condition off the client environment and fail on most with it on. So a package change does not select the app's Nuxt tests; a change to the app's own files does, and the nightly run covers the rest.
 
 The selection is then package-granular for the foundations, because every package exports one barrel and every test imports the barrel. A leaf file of the shared package selects about four fifths of all test files, and a leaf file of the database package or the engine selects the whole app, because the app's setup files import the shared, mock database and engine barrels. That is correct: those tests do load the changed code. Replaying the last sixty commits of the queue branch through the selection puts the median at under a tenth of the test files and the mean at about a sixth; a sixth of the commits reach the whole app, and a few that change a manifest or the lockfile run every file.
 
@@ -152,13 +153,12 @@ When it is red, the repair goes through the one place a session already looks fi
 | `apps/infra/src/github/actionsPermissions.ts`                   | Unchanged: the base lookup is a step of `git` and `gh`, so no action is added to the allowed list.                                                                    |
 | `vitest.config.ts`                                              | The root run `--changed` selects over, and where `forceRerunTriggers` is set once for every project.                                                                  |
 | `packages/configuration/src/services/getVitestConfiguration.ts` | The shared options, where the server environment's source condition, the extra triggers and the coverage scope are stated.                                            |
-| `apps/web/vitest.config.ts`                                     | Names the source condition in the app's server environment, which Nuxt's wiring otherwise leaves on built output.                                                     |
+| `apps/web/vitest.config.ts`                                     | Names the source condition in the app's server environment alone; its client environment stays on built output.                                                       |
 | `packages/configuration/src/services/DurationSequencer.ts`      | Splits the selected files over the shards by recorded duration.                                                                                                       |
 | `packages/configuration/src/services/TestTimingsReporter.ts`    | Writes a shard's durations; the merge keeps the record's other files.                                                                                                 |
 | `apps/web/server/trpc/liveTopicWakeCheckGlobal.ts`              | The web project's run-level wake check, which must read a `--changed` run as partial.                                                                                 |
 | `scripts/src/resume/index.ts`                                   | The resume report, which gains the nightly row.                                                                                                                       |
 | `scripts/src/services/ci/readBranchRuns.ts`                     | Lists the branch's runs; the row reads the newest scheduled or dispatched one.                                                                                        |
-| `scripts/src/services/ci/readFailedJobLog.ts`                   | Reads a red run's failed files for the row.                                                                                                                           |
 | `package.json`                                                  | `release:gate` and the root `coverage` script the shards run.                                                                                                         |
 
 ## Sources

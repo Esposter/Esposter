@@ -1,20 +1,18 @@
-import type { FullSuiteRun } from "#src/models/ci/FullSuiteRun";
+import type { CiRun } from "#src/models/ci/CiRun";
 import type { ResumeItem } from "#src/models/resume/ResumeItem";
 
-import { FAILED_JOB_CONCLUSIONS } from "#src/services/ci/constants";
-import { FULL_SUITE_ACTION } from "#src/services/resume/constants";
+import { CI_WORKFLOW_FILE, FAILED_JOB_CONCLUSIONS } from "#src/services/ci/constants";
+import { QUEUE_BRANCH } from "#src/services/shared/constants";
 
-// The newest full-suite run decides the row: red lists its failed files, anything else, a run still going and a
-// Cancelled one included, is no leftover. A later green run clears an earlier red one by being the newest
-export const getFullSuiteItems = async (
-  runs: readonly FullSuiteRun[],
-  readFailedLines: (run: FullSuiteRun) => Promise<string[]>,
-): Promise<ResumeItem[]> => {
+// The newest run of every file decides the row, so a later green run clears an earlier red one. A run still going has no
+// Conclusion yet and a cancelled one is no verdict, so neither is a leftover
+export const getFullSuiteItems = (runs: readonly CiRun[]): ResumeItem[] => {
   const newest = runs.toSorted((first, second) => second.createdAt.localeCompare(first.createdAt)).at(0);
-  if (newest?.status !== "completed" || !FAILED_JOB_CONCLUSIONS.includes(newest.conclusion)) return [];
-  const failedLines = await readFailedLines(newest);
+  if (!newest || !FAILED_JOB_CONCLUSIONS.includes(newest.conclusion)) return [];
   return [
-    { action: FULL_SUITE_ACTION, text: `the newest full-suite run is red: ${newest.url}` },
-    ...failedLines.map((text) => ({ action: "", text })),
+    {
+      action: `fix on ${QUEUE_BRANCH}, then gh workflow run ${CI_WORKFLOW_FILE} --ref ${QUEUE_BRANCH}`,
+      text: `a run of every test file is red: gh run view ${newest.databaseId} --log-failed`,
+    },
   ];
 };

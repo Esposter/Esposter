@@ -47,13 +47,13 @@ The recorded test durations SHALL keep every file a run did not execute at its l
 
 ### Requirement: A red nightly run is handed to the next session
 
-The resume report SHALL list the newest nightly or dispatched run on the queue branch when it failed, with its failed jobs and test files, and SHALL report it clear once the newest such run is green.
+The resume report SHALL list the newest nightly or dispatched run on the queue branch when it failed, with the command that reads its failures, and SHALL report it clear once the newest such run is green.
 
 #### Scenario: A red nightly run is listed on resume
 
 - **GIVEN** the newest nightly run on `ai/queue` failed
 - **WHEN** a session runs the resume report
-- **THEN** the report lists the run's failed files
+- **THEN** the report names the run and the command that reads its failures
 - **AND** it exits non-zero until the row is cleared
 
 #### Scenario: A green nightly run clears the row

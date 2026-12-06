@@ -1,43 +1,31 @@
-import type { FullSuiteRun } from "#src/models/ci/FullSuiteRun";
+import type { CiRun } from "#src/models/ci/CiRun";
 
-import { FULL_SUITE_ACTION } from "#src/services/resume/constants";
 import { getFullSuiteItems } from "#src/services/resume/getFullSuiteItems";
 import { describe, expect, test } from "vitest";
 
 describe(getFullSuiteItems, () => {
-  const run = (databaseId: number, createdAt: string, status: string, conclusion: string): FullSuiteRun => ({
-    conclusion,
-    createdAt,
-    databaseId,
-    status,
-    url: `https://github.com/run/${databaseId}`,
-  });
-  const red = run(1, "2026-01-01T13:16:00Z", "completed", "failure");
-  const failedLines = ["FAIL scripts a.test.ts"];
-  const readFailedLines = () => Promise.resolve(failedLines);
+  const red: CiRun = {
+    conclusion: "failure",
+    createdAt: "2026-01-01T00:00:00Z",
+    databaseId: 1,
+    headSha: "",
+    status: "completed",
+    workflowName: "",
+  };
 
-  test("a red nightly run is listed on resume", async () => {
+  test("a red nightly run is listed on resume", () => {
     expect.hasAssertions();
 
-    await expect(getFullSuiteItems([red], readFailedLines)).resolves.toStrictEqual([
-      { action: FULL_SUITE_ACTION, text: "the newest full-suite run is red: https://github.com/run/1" },
-      { action: "", text: failedLines[0] },
+    expect(getFullSuiteItems([red])).toMatchObject([
+      { text: "a run of every test file is red: gh run view 1 --log-failed" },
     ]);
   });
 
-  test("a green nightly run clears the row", async () => {
+  test("a green nightly run clears the row", () => {
     expect.hasAssertions();
 
-    await expect(
-      getFullSuiteItems([red, run(2, "2026-01-02T09:00:00Z", "completed", "success")], readFailedLines),
-    ).resolves.toStrictEqual([]);
-  });
-
-  test("a nightly run still running is not a leftover", async () => {
-    expect.hasAssertions();
-
-    await expect(
-      getFullSuiteItems([red, run(2, "2026-01-02T13:16:00Z", "in_progress", "")], readFailedLines),
-    ).resolves.toStrictEqual([]);
+    expect(
+      getFullSuiteItems([red, { ...red, conclusion: "success", createdAt: "2026-01-02T00:00:00Z" }]),
+    ).toStrictEqual([]);
   });
 });

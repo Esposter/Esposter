@@ -2,7 +2,7 @@
 
 ### Requirement: A push runs the tests its changes can reach
 
-A push SHALL run the test files whose imports reach a file it changed since the base commit, across every project, and no other test file.
+A push SHALL run the test files whose imports reach a file it changed since the base commit, across every project, and no other test file; an import of a sibling package from the app's client environment ends at its built output.
 
 #### Scenario: A change reaches the tests that import it across packages
 

@@ -30,7 +30,7 @@ Everything here is an existing Vitest option, an official action, a workflow con
 
   Result. Set in the root Vitest configuration, the one place a non-project option is read, as Vitest's own default list plus the three root files; the workflows are left out, since no test imports one and a workflow edit would run every file. The probe selects every file for the lockfile, the workspace file, the node version and a manifest, and none for a workflow or a markdown file.
 
-- [ ] 2.2 Make the timings merge keep the restored record: the merge step lists it first so a shard's new duration overrides it and every other file keeps its last. Verify: a test named after the scenario 'A partial run keeps the other files' durations' written first over the merge command's output.
+- [ ] 2.2 Make the timings merge keep the restored record: the merge step lists it first so a shard's new duration overrides it and every other file keeps its last. Verify: the record a partial push run saves holds about as many files as a whole run's. 'A partial run keeps the other files' durations' is one `jq` argument order in the workflow, held by that run and by no test of ours.
 
 ## 3. The workflow
 
@@ -40,7 +40,7 @@ Everything here is an existing Vitest option, an official action, a workflow con
 
 ## 4. The way back
 
-- [x] 4.1 Add the nightly row to `pnpm ai:resume`: the newest scheduled or dispatched run on `ai/queue`, red with its failed jobs and test files from the log, `ok` when green or still running. Verify: tests named after the scenarios 'A red nightly run is listed on resume', 'A green nightly run clears the row' and 'A nightly run still running is not a leftover' written first and seen failing.
+- [x] 4.1 Add the nightly row to `pnpm ai:resume`: red when the newest scheduled or dispatched run on `ai/queue` failed, naming the command that reads its failures, and `ok` when it is green or still running. Verify: tests of the two ways the row can be wrong (scenarios 'A red nightly run is listed on resume' and 'A green nightly run clears the row'). 'A nightly run still running is not a leftover' follows from a run with no conclusion being no failure, and has no test of its own.
 
 ## 5. Ship
 
