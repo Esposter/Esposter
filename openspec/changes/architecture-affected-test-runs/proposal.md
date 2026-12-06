@@ -9,7 +9,7 @@ The tools the repository learns from do not run the whole suite per change. Vite
 ## What changes
 
 - **Vitest selects the tests.** A push runs `vitest --changed <base>`: the test files whose import graph reaches a changed file, across every project, and every file when a changed path matches `forceRerunTriggers`. No selector is written here.
-- **The base is the last tested commit.** The `nrwl/nx-set-shas` action finds the nearest ancestor of the push that a successful CI run tested, so a run that was cancelled, replaced or red leaves its changes in the next selection. A push with no such ancestor runs every file.
+- **The base is the last tested commit.** One pipeline of `git rev-list` and `gh run list` finds the nearest ancestor of the push that a successful CI run tested, so a run that was cancelled, replaced or red leaves its changes in the next selection. A push with no such ancestor runs every file.
 - **The coverage report stays.** The merge job still emits it: for the files a push changed on a push, and for the whole repository on the nightly run.
 - **The whole suite moves to a nightly run**, in the same workflow, and to a manual dispatch. It runs the checks that need every suite, the wake check's gap gate among them, and is the only run that sees a test reading a file it does not import.
 - **A red nightly run is handed to the next session.** `pnpm ai:resume` lists it with its failed files, and a session fixes it on `ai/queue` and dispatches the run again.
