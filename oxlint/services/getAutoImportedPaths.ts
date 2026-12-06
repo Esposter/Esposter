@@ -10,11 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 const RUNTIME_DECLARATION_REGEX = /typeof import\('(?<module>[^'#.][^']*)'\)\.(?<name>\w+)/gu;
 const TYPE_DECLARATION_REGEX =
   /export type \{(?<names>[^}]*)\}\s*(?:from '(?<fromModule>[^'#.][^']*)'|import\('(?<importModule>[^'#.][^']*)'\))/gu;
-export const getAutoImportedPaths = (
-  declarationsPath: string,
-  source: string,
-  allowTypeImports: boolean,
-): RestrictedImportPath[] => {
+export const getAutoImportedPaths = (declarationsPath: string): RestrictedImportPath[] => {
   const declarationsUrl = new URL(`../../${declarationsPath}`, import.meta.url);
   // A tree that has not run `nuxt prepare` (a fresh worktree) has no generated file yet, and every command that loads
   // The configuration, formatting included, would fail on it. CI installs first, so the ban always holds there
@@ -36,9 +32,9 @@ export const getAutoImportedPaths = (
   ok(moduleNamesMap.size > 0, `${declarationsPath} declares no auto-import this ban can read.`);
 
   return Array.from(moduleNamesMap, ([name, importNames]) => ({
-    allowTypeImports,
+    allowTypeImports: false,
     importNames: importNames.filter(Boolean),
-    message: `${source} auto-imports this, so it is never imported by hand — drop the import. The names are its generated \`${declarationsPath}\`.`,
+    message: `Nuxt auto-imports this, so it is never imported by hand — drop the import. The names are its generated \`${declarationsPath}\`.`,
     name,
   }));
 };

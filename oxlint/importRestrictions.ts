@@ -68,7 +68,7 @@ export const RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
 // The app's imports are Nuxt's, written on `nuxt prepare` (the install's postinstall)
 export const APP_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
   ...RESTRICTED_IMPORT_PATHS,
-  ...getAutoImportedPaths("apps/web/.nuxt/types/imports.d.ts", "Nuxt", false),
+  ...getAutoImportedPaths("apps/web/.nuxt/types/imports.d.ts"),
 ];
 export const VUETIFY_IMPORT_PATH: RestrictedImportPath = { message: VUETIFY_MESSAGE, name: "@vuetify/v0" };
 export const VUETIFY_IMPORT_PATTERN: RestrictedImportPattern = { group: ["@vuetify/v0/*"], message: VUETIFY_MESSAGE };
