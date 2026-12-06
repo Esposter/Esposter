@@ -1,24 +1,26 @@
 import type { ImageStudioGraphFiles } from "#src/models/imageStudio/ImageStudioGraphFiles";
 import type { HostedAssetLock } from "hosted-assets";
 
-import { IMAGE_STUDIO_SCOPE } from "#src/services/imageStudio/constants";
+import { IMAGE_STUDIO_SCOPE, Z_IMAGE_TURBO_FOLDER } from "#src/services/imageStudio/constants";
 import { toImageStudioFile } from "#src/services/imageStudio/toImageStudioFile";
 import { getHostedAssetFileKey } from "hosted-assets";
 
-// The lock keys the converter names the model's files by: each graph is `<graph>.onnx`, and the weight files it reads
-// By path start with that name and `_data`
+// The lock keys the converter names the model's files by: each graph is `<graph>.onnx`, and the weight shards it reads
+// Are `<graph>-<index>.bin` beside it. A shard's path is its bare file name, which is what the graph refers to it by
 export const toImageStudioGraph = (
   origin: string,
   lock: HostedAssetLock,
   name: string,
 ): ImageStudioGraphFiles | undefined => {
-  const graphKey = `${name}.onnx`;
-  const graph = toImageStudioFile(origin, lock, graphKey);
+  const graph = toImageStudioFile(origin, lock, `${Z_IMAGE_TURBO_FOLDER}${name}.onnx`);
   if (graph === undefined) return undefined;
 
   const externalData = Object.keys(lock.objects)
     .map((lockKey) => getHostedAssetFileKey(IMAGE_STUDIO_SCOPE, lockKey))
-    .filter((key) => key.startsWith(`${graphKey}_data`))
-    .map((key) => toImageStudioFile(origin, lock, key));
-  return { externalData: externalData.filter((file) => file !== undefined), graph };
+    .filter((key) => key.startsWith(`${Z_IMAGE_TURBO_FOLDER}${name}-`))
+    .flatMap((key) => {
+      const file = toImageStudioFile(origin, lock, key);
+      return file ? [{ path: key.slice(Z_IMAGE_TURBO_FOLDER.length), url: file.url }] : [];
+    });
+  return { externalData, graph };
 };

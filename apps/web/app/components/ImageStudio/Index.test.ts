@@ -18,20 +18,25 @@ const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
     imageStudioLock: {
       indexes: {},
       objects: {
-        "image-studio/decoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
-        "image-studio/denoiser.onnx": {
+        "image-studio/z-image-turbo/decoder.onnx": {
+          bytes: size,
+          extension: ".onnx",
+          scope: "image-studio",
+          sha256: "1".repeat(64),
+        },
+        "image-studio/z-image-turbo/denoiser.onnx": {
           bytes: size,
           extension: ".onnx",
           scope: "image-studio",
           sha256: "2".repeat(64),
         },
-        "image-studio/textEncoder.onnx": {
+        "image-studio/z-image-turbo/text_encoder.onnx": {
           bytes: size,
           extension: ".onnx",
           scope: "image-studio",
           sha256: "3".repeat(64),
         },
-        "image-studio/tokenizer.json": {
+        "image-studio/z-image-turbo/tokenizer.json": {
           bytes: size,
           extension: ".json",
           scope: "image-studio",
@@ -199,10 +204,10 @@ describe("imageStudio", () => {
     load.mockRejectedValueOnce(new Error(" "));
     await Promise.all(
       [
-        urlOf("image-studio/decoder.onnx"),
-        urlOf("image-studio/denoiser.onnx"),
-        urlOf("image-studio/textEncoder.onnx"),
-        urlOf("image-studio/tokenizer.json"),
+        urlOf("image-studio/z-image-turbo/decoder.onnx"),
+        urlOf("image-studio/z-image-turbo/denoiser.onnx"),
+        urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
+        urlOf("image-studio/z-image-turbo/tokenizer.json"),
         urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
         urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
       ].map((url) => cache.put(url, new Response())),
@@ -249,7 +254,10 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     // Two of the six files arrive, so a third of the model is held
-    fetchSpy = stubFetch([urlOf("image-studio/decoder.onnx"), urlOf("image-studio/denoiser.onnx")]);
+    fetchSpy = stubFetch([
+      urlOf("image-studio/z-image-turbo/decoder.onnx"),
+      urlOf("image-studio/z-image-turbo/denoiser.onnx"),
+    ]);
     const component = await mountImageStudio();
     await startDownload(component);
 
@@ -276,15 +284,15 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     fetchSpy = stubFetch([
-      urlOf("image-studio/decoder.onnx"),
-      urlOf("image-studio/denoiser.onnx"),
-      urlOf("image-studio/textEncoder.onnx"),
-      urlOf("image-studio/tokenizer.json"),
+      urlOf("image-studio/z-image-turbo/decoder.onnx"),
+      urlOf("image-studio/z-image-turbo/denoiser.onnx"),
+      urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
+      urlOf("image-studio/z-image-turbo/tokenizer.json"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
     ]);
     await Promise.all(
-      [urlOf("image-studio/decoder.onnx"), urlOf("image-studio/denoiser.onnx")].map((url) =>
+      [urlOf("image-studio/z-image-turbo/decoder.onnx"), urlOf("image-studio/z-image-turbo/denoiser.onnx")].map((url) =>
         cache.put(url, new Response()),
       ),
     );
@@ -292,8 +300,8 @@ describe("imageStudio", () => {
     await startDownload(component);
 
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
-      urlOf("image-studio/textEncoder.onnx"),
-      urlOf("image-studio/tokenizer.json"),
+      urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
+      urlOf("image-studio/z-image-turbo/tokenizer.json"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
     ]);

@@ -20,7 +20,7 @@ import { readBuildBytes } from "#src/services/imageStudio/readBuildBytes";
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
 import { selectBuild } from "#src/services/imageStudio/selectBuild";
-import { mkdir } from "node:fs/promises";
+import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width.
@@ -70,6 +70,8 @@ export const convertImageStudioModel = async (snapshot: string, isFresh: boolean
   for (const bits of BUILD_BITS) {
     const buildDirectory = join(BUILDS_DIRECTORY, `int${bits}`);
     await runUnfinishedStep(buildDirectory, isFresh, () => quantizeConvertBuild(buildDirectory, bits));
+    // The page reads the tokenizer from beside the graphs, so a build is complete only with it
+    await copyFile(join(snapshot, "tokenizer", "tokenizer.json"), join(buildDirectory, "tokenizer.json"));
     const measured = await measureConvertBuild(buildDirectory);
     builds.push({ bits, bytes: await readBuildBytes(buildDirectory), ...measured });
   }
