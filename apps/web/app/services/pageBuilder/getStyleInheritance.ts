@@ -1,16 +1,12 @@
 import type { NodeStyle } from "#shared/models/pageBuilder/NodeStyle";
 import type { StyleBreakpoint } from "#shared/models/pageBuilder/StyleBreakpoint";
 import type { StyleProperty } from "#shared/models/pageBuilder/StyleProperty";
+import type { StyleInheritance } from "#src/models/pageBuilder/StyleInheritance";
 
 import { StyleBreakpoints } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
 import { STYLE_BREAKPOINT_TITLE_MAP } from "#src/services/pageBuilder/constants";
 
-interface StyleInheritance {
-  // Where the value is set: a breakpoint's name, or the default state of the field's own breakpoint
-  from: string;
-  value: string;
-}
 // The value a field inherits when it sets none at its breakpoint and state: the nearest one the cascade applies there.
 // A hover rule has a class and a pseudo-class, which outweighs every default rule whatever its breakpoint, so every
 // Hover in the cascade comes before any default, and the defaults follow in the order their breakpoints win

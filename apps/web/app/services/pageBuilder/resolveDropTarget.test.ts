@@ -57,10 +57,11 @@ describe(resolveDropTarget, () => {
     root: TEST_ROOT,
   };
   const ROOT_DOCUMENT: WebpageDocument = { content: [createText(TEXT_ONE), createText(TEXT_TWO)], root: TEST_ROOT };
+  const BASE_RECT = { height: 40, left: 0, top: 0, width: 200 };
   const RECTS: Record<string, { height: number; left: number; top: number; width: number }> = {
-    [LONE_COLUMN]: { height: 40, left: 0, top: 0, width: 200 },
-    [TEXT_ONE]: { height: 40, left: 0, top: 0, width: 200 },
-    [TEXT_TWO]: { height: 40, left: 0, top: 40, width: 200 },
+    [LONE_COLUMN]: BASE_RECT,
+    [TEXT_ONE]: BASE_RECT,
+    [TEXT_TWO]: { ...BASE_RECT, top: 40 },
   };
 
   test("a block dragged into a column inserts it between the column's blocks", () => {

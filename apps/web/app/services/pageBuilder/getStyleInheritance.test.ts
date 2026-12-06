@@ -1,5 +1,6 @@
 import { StyleBreakpoint } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
+import { STYLE_BREAKPOINT_TITLE_MAP } from "#src/services/pageBuilder/constants";
 import { getStyleInheritance } from "#src/services/pageBuilder/getStyleInheritance";
 import { describe, expect, test } from "vitest";
 
@@ -10,7 +11,7 @@ describe(getStyleInheritance, () => {
     const style = { [StyleBreakpoint.Base]: { [StyleState.Default]: { color: "red" } } };
 
     expect(getStyleInheritance(style, StyleBreakpoint.Tablet, StyleState.Default, "color")).toStrictEqual({
-      from: "Desktop",
+      from: STYLE_BREAKPOINT_TITLE_MAP[StyleBreakpoint.Base],
       value: "red",
     });
   });
@@ -24,7 +25,7 @@ describe(getStyleInheritance, () => {
     };
 
     expect(getStyleInheritance(style, StyleBreakpoint.Tablet, StyleState.Hover, "color")).toStrictEqual({
-      from: "Desktop",
+      from: STYLE_BREAKPOINT_TITLE_MAP[StyleBreakpoint.Base],
       value: "red",
     });
   });
@@ -35,7 +36,7 @@ describe(getStyleInheritance, () => {
     const style = { [StyleBreakpoint.Base]: { [StyleState.Default]: { color: "red" } } };
 
     expect(getStyleInheritance(style, StyleBreakpoint.Base, StyleState.Hover, "color")).toStrictEqual({
-      from: "Default",
+      from: StyleState.Default,
       value: "red",
     });
   });

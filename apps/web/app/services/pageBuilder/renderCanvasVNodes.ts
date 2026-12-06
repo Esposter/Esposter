@@ -1,6 +1,5 @@
 import type { HtmlElement } from "#shared/models/pageBuilder/HtmlElement";
 import type { HtmlNode } from "#shared/models/pageBuilder/HtmlNode";
-import type { HtmlRawNode } from "#shared/models/pageBuilder/HtmlRawNode";
 import type { RenderContext } from "#shared/models/pageBuilder/RenderContext";
 import type { WebpageDocument } from "#shared/models/pageBuilder/WebpageDocument";
 import type { WebpageKind } from "#src/models/pageBuilder/WebpageKind";
@@ -8,10 +7,10 @@ import type { WebpageKind } from "#src/models/pageBuilder/WebpageKind";
 import { checkIsHtmlElement } from "#shared/services/pageBuilder/checkIsHtmlElement";
 import { renderWebpageNode } from "#shared/services/pageBuilder/renderWebpageNode";
 import { serializeHtml } from "#shared/services/pageBuilder/serializeHtml";
+import { checkIsRawNode } from "#src/services/pageBuilder/checkIsRawNode";
 import { createStaticVNode, createTextVNode } from "vue";
 import { renderBlockNodes } from "vue-block-editor-headless";
 
-const checkIsRawNode = (node: HtmlNode): node is HtmlRawNode => typeof node !== "string" && !checkIsHtmlElement(node);
 // Renders a webpage's document as the canvas's VNodes, folding its nodes through the same registry and render the
 // Published page uses, so the canvas shows the layout the page has. Each node's root element carries its id in the
 // Canvas only, so an overlay can find the node's box, and no script runs there, since the raw type's markup is inserted
