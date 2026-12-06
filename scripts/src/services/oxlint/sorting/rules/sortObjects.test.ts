@@ -86,6 +86,11 @@ describe("sortObjects", () => {
         violations: 1,
       },
       {
+        name: "orderedValueSetWithoutConstSorts",
+        source: `export const Foo = { B: "b", A: "a" } as Record<string, string> satisfies OrderedValueSet;`,
+        violations: 1,
+      },
+      {
         name: "orderedNumericSetKeepsOrder",
         source: `export const Bits = { B: 2, A: 1, C: 3 } as const satisfies OrderedValueSet;`,
         violations: 0,
