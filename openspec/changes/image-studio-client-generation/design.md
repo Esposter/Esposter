@@ -70,6 +70,10 @@ The sessions live in a dedicated Web Worker, so a step never blocks the page. Th
 
 The sessions speak one contract, which the converter must match. The text encoder takes `input_ids` and `attention_mask` and returns `prompt_embeds`. The denoiser takes `latent`, `timestep` (one minus the step's sigma, the reference pipeline's normalised time), `prompt_embeds` and the LoRA slot feeds, and returns `velocity`: the reference transformer's output with its sign flipped, which is the direction the sampler steps along. The decoder takes the final `latent` and returns `image` in [-1, 1], and its graph includes the VAE's latent scaling and shift. The tokenizer is the consumer's, passed in with the prompt, since the pipeline does not carry Qwen's tokenizer.
 
+Each slot is three denoiser inputs, `<slot>.down`, `<slot>.up` and `<slot>.scale`, and the graph has no default for any of them, so the page feeds every slot: one no LoRA fills takes zeros at a scale of zero.
+
+The files have one layout, which the converter writes and the page reads, in the model's folder `z-image-turbo/` under the scope: `text_encoder.onnx`, `denoiser.onnx` and `decoder.onnx`, each graph's weight shards as `<graph>-<index>.bin` beside it, which the graph refers to by bare file name, and `tokenizer.json`.
+
 After each step it reports progress and reads the cancel flag, so a cancellation lands within one step. A lost GPU device, or an allocation the GPU refuses, fails the generation with a message suggesting a smaller size or low-memory mode, and the sessions are rebuilt before the next generation.
 
 An image is saved as a PNG whose `iTXt` chunks carry the prompt, the seed, the size, the steps, the model and each LoRA's file name and strength.
