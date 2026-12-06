@@ -73,6 +73,7 @@
 - `packages/shared/src/services/sigv4`, `packages/shared/src/services/zod`, `packages/shared/src/services/zstd`
 - `packages/shared` — `src/util/types`
 - `packages/shared/src/util/array`, `packages/shared/src/util/date`, `packages/shared/src/util/dom`, `packages/shared/src/util/environment`, `packages/shared/src/util/function`, `packages/shared/src/util/id`, `packages/shared/src/util/map`
+- `packages/shared/src/util/object`
 - `packages/shared/src/util` — the rest
 - `packages/shared/src/util/secret`
 - `packages/shared/src/util/text`, `packages/shared/src/util/time`, `packages/shared/src/util/validation`

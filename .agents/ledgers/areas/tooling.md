@@ -242,7 +242,7 @@
 - `scripts/src/services/oxlint/sorting/computeExpressionNumberValue`
 - `scripts/src/services/oxlint/sorting/getItemRange`
 - `scripts/src/services/oxlint/sorting` — `checkIsNodeInsideDeferredFunction.test.ts`, `reportUnsorted.ts`, `reportUnsortedByGroup.ts`, `sortNodesByDependencies.ts`, `sortPartitions.ts`, `splitAtImpureItems.ts`, `splitRuns.ts`, `withEvaluated.ts`
-- `scripts/src/services/oxlint/sorting/rules` — `sortArrayIncludes.test.ts`, `sortArrayIncludes.ts`, `sortClasses.test.ts`, `sortClasses.ts`, `sortEnums.test.ts`, `sortEnums.ts`, `sortExportAttributes.test.ts`, `sortExportAttributes.ts`, `sortExports.test.ts`, `sortExports.ts`, `sortHeritageClauses.test.ts`, `sortHeritageClauses.ts`, `sortImportAttributes.test.ts`, `sortImportAttributes.ts`, `sortInterfaces.test.ts`, `sortInterfaces.ts`, `sortIntersectionTypes.test.ts`, `sortIntersectionTypes.ts`, `sortJsxProps.test.ts`, `sortJsxProps.ts`, `sortMaps.test.ts`, `sortMaps.ts`, `sortModules.test.ts`, `sortModules.ts`, `sortNamedExports.test.ts`, `sortNamedExports.ts`, `sortNamedImports.test.ts`, `sortNamedImports.ts`, `sortObjectTypes.test.ts`, `sortObjectTypes.ts`, `sortObjects.test.ts`, `sortObjects.ts`, `sortSets.test.ts`, `sortSets.ts`, `sortSwitchCase.test.ts`, `sortSwitchCase.ts`, `sortUnionTypes.ts`, `sortVariableDeclarations.test.ts`, `sortVariableDeclarations.ts`
+- `scripts/src/services/oxlint/sorting/rules`
 - `scripts/src/services/oxlint/sorting/rules/sortArrayIncludes`
 - `scripts/src/services/oxlint/sorting/rules/sortClasses`
 - `scripts/src/services/oxlint/sorting/rules/sortEnums`
