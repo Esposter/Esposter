@@ -1,8 +1,8 @@
 import type { ComponentFixture } from "#src/models/ComponentFixture";
 import type { Component } from "vue";
 
-import "@fontsource/signika/600.css";
 import GameScreen from "#src/components/GameScreen/Index.vue";
+import "@fontsource/signika/600.css";
 import { InteractionStates } from "#src/models/InteractionState";
 import { assertSettledRender } from "#src/services/assertSettledRender";
 import { FIXTURE_IMAGE_NAME } from "#src/services/constants";
@@ -13,6 +13,7 @@ import { recordConsoleWarnings } from "#src/services/recordConsoleWarnings";
 import { afterAll, assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
+import { defineComponent, h } from "vue";
 
 // Every component folder's `Index.vue` with an `Index.fixture.ts` beside it, drawn alone at the middle of a game screen
 // On a mid grey the game's pale and dark pieces both read against, shot to its own box and held to its own image,

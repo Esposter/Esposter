@@ -3,6 +3,7 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 
 import { getCharacterPackReader } from "#src/services/character/getCharacterPackReader";
 import { readCharacterTerms } from "#src/services/character/readCharacterTerms";
+import { ref } from "vue";
 
 interface Props {
   // The character the screen shows, whose pack's terms are shown beside it

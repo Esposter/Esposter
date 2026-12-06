@@ -12,6 +12,7 @@ import { AchievementMarkPathMap } from "#src/services/achievement/AchievementMar
 import { checkIsAchievementFinished } from "#src/services/achievement/checkIsAchievementFinished";
 import { CloseButton, CloseButtonMark, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 
 interface Props {
   achievements: readonly Achievement[];

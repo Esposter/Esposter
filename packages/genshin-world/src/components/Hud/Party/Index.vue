@@ -13,6 +13,7 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { checkIsBlankText, takeOne } from "@esposter/shared";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The party's characters' data, whose text id names each row

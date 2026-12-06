@@ -15,6 +15,7 @@ import {
   INTERACTION_REST_DURATION,
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The regions and their areas, which the chosen landmark's area is named from

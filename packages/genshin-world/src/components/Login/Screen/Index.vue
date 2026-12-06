@@ -27,6 +27,7 @@ import { GENSHIN_TONE_MAPPING, QualityTier } from "genshin-engine";
 import { GameScreen } from "genshin-interface";
 import { fillLinePlaceholders, GameTextKey } from "genshin-text";
 import { PCFShadowMap } from "three";
+import { computed, ref } from "vue";
 
 interface Props {
   bloomStructure?: GameBloomStructure | undefined;

@@ -27,6 +27,7 @@ import { useCharacterMenuLabels } from "#src/composables/useCharacterMenuLabels"
 import { CharacterMenu, CharacterMenuTab, CloseButton, CloseButtonMark, GameScreen } from "genshin-interface";
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { GameLanguage, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The character the screen opens on, the one on the field

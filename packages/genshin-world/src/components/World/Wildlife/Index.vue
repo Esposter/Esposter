@@ -20,6 +20,7 @@ import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { useLoop } from "@tresjs/core";
 import { createFixedStepLoop, createInstancedMesh, createSilhouetteGeometry, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Matrix4, Vector3 } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each animal stands on

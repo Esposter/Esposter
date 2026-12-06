@@ -5,6 +5,7 @@ import type { CharacterMenuArtifactEmits } from "#src/models/CharacterMenuArtifa
 import CharacterMenuButtons from "#src/components/CharacterMenu/Buttons/Index.vue";
 import GameButton from "#src/components/GameButton/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
+import { computed } from "vue";
 
 interface Props {
   // The picked piece's Enhance button label, the game's word for raising a worn artifact's level with its EXP

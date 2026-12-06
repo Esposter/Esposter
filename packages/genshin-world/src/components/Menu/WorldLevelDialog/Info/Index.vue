@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 import MenuScrollTrack from "#src/components/Menu/ScrollTrack/Index.vue";
 import { useScrollThumb } from "#src/composables/useScrollThumb";
 import { GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, useTemplateRef } from "vue";
 
 interface Props {
   // The game's words in the reader's language, which the help text is read from

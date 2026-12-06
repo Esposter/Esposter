@@ -5,6 +5,7 @@ import type { SetupContext, WatchHandle } from "vue";
 import { useInjectSceneKey } from "#src/composables/useInjectSceneKey";
 import { onNextTick } from "#src/hooks/onNextTick";
 import { getUpdateEvent } from "#src/services/emit/getUpdateEvent";
+import { toValue, watch } from "vue";
 
 export const useInitializeGameObjectSetters = <
   TConfiguration extends object,

@@ -1,3 +1,4 @@
+import { createApp, h, nextTick, provide, reactive, ref, shallowRef } from "vue";
 /* oxlint-disable selector-ban/no-restricted-syntax -- runtime: the parity page's entry runs only in a browser, never
    under server rendering */
 import type { WitnessView } from "#parity/models/witness/WitnessView";

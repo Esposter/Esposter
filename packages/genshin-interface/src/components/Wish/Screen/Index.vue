@@ -20,6 +20,7 @@ import Results from "#src/components/Wish/Screen/Results/Index.vue";
 import Sets from "#src/components/Wish/Screen/Sets/Index.vue";
 import { CloseButtonMark } from "#src/models/CloseButtonMark";
 import { GameButtonKind } from "#src/models/GameButtonKind";
+import { computed, ref } from "vue";
 
 interface Props {
   // The way back to the world in the reader's language

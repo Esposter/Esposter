@@ -3,6 +3,7 @@ import type { WishBannerCard } from "#src/models/WishBannerCard";
 import type { WishPoolCell } from "#src/models/WishPoolCell";
 
 import RarityStars from "#src/components/RarityStars/Index.vue";
+import { computed } from "vue";
 
 interface Props {
   // The open event banner's card, "undefined" on a banner the game gives no card to here

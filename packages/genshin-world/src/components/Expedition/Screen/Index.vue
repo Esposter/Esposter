@@ -22,6 +22,7 @@ import { sendExpedition } from "#src/services/expedition/sendExpedition";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { ConfirmDialog, ExpeditionActionKind, ExpeditionScreen, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   adventureRank: number;

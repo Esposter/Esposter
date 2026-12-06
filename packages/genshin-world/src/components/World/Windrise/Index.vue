@@ -122,6 +122,7 @@ import {
   QualityTierSettingsMap,
 } from "genshin-engine";
 import { HemisphereLight, Scene } from "three";
+import { computed, inject, onUnmounted, reactive, shallowRef, watch } from "vue";
 
 interface Props {
   // The character on the field, whose game model the host's exports draw in place of the pack's when it is the Traveler

@@ -6,6 +6,7 @@ import type { WaterUniforms } from "genshin-engine";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
+import { computed, onUnmounted, watch } from "vue";
 
 interface Props {
   // The regions in reach, each with the falls the game places in it

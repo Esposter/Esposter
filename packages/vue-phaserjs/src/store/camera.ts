@@ -1,6 +1,9 @@
 import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import type { Cameras } from "phaser";
 
+import { defineStore } from "pinia";
+import { ref } from "vue";
+
 export const useCameraStore = defineStore("phaser/camera", () => {
   const isFading = ref(false);
   const fadeIn = (scene: SceneWithPlugins, ...args: Parameters<Cameras.Scene2D.Camera["fadeIn"]>) => {

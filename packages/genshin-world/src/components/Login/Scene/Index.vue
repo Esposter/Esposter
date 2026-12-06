@@ -135,6 +135,7 @@ import {
   vec4,
 } from "three/tsl";
 import { MeshBasicNodeMaterial } from "three/webgpu";
+import { computed, inject, onUnmounted, shallowRef } from "vue";
 
 interface Props {
   // The shape of the bloom's chain, where a reference tests one of the game's other shapes, the game's own by default

@@ -34,6 +34,7 @@ import { takeOne } from "@esposter/shared";
 import { useLoop } from "@tresjs/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The moments the defeated bosses fell, by their spawn keys, as the save holds them: each boss stays down from its

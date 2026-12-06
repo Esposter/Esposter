@@ -21,6 +21,7 @@ import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { CloseButtonMark } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, onMounted, ref, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;

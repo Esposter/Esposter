@@ -6,6 +6,7 @@ import { LoginStatusStepGameTextKeyMap } from "#src/services/login/LoginStatusSt
 import { GameButton, GameButtonKind, ProgressBar } from "genshin-interface";
 import { ORNAMENT_MIDDLE_PATH } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

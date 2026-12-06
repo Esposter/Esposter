@@ -9,6 +9,7 @@ import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { useLoop } from "@tresjs/core";
 import { createCritterGeometry, createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
+import { computed, onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on

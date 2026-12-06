@@ -7,6 +7,7 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readSceneExportComponents } from "#src/services/scene/readSceneExportComponents";
 import { getResultAsync } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
+import { computed, onUnmounted, shallowRef } from "vue";
 
 // The Traveler's game model, read from the developer's exports in development when the export index holds it, and drawn
 // In place of the pack's while the Traveler is the character on the field. Read once, on the first time the Traveler

@@ -38,6 +38,7 @@ import {
   createTreeGeometry,
 } from "genshin-engine";
 import { Group } from "three";
+import { computed, onMounted, onUnmounted, watch } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each landmark stands on

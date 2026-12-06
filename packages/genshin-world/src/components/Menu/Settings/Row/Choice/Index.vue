@@ -5,6 +5,7 @@ import type { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 import type { GameText } from "genshin-text";
 
 import MenuSettingsRowButton from "#src/components/Menu/Settings/Row/Button/Index.vue";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

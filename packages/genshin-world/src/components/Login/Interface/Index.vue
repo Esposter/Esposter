@@ -33,6 +33,7 @@ import {
   ToastNotice,
 } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, useTemplateRef } from "vue";
 
 interface Props {
   // The paths of mainland China's age rating badge, which its client keeps in the corner of every stage

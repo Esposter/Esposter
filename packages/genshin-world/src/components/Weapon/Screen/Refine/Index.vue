@@ -7,6 +7,7 @@ import { getWeaponPassive } from "#src/services/weapon/getWeaponPassive";
 import { getWeaponRankText } from "#src/services/weapon/getWeaponRankText";
 import { OrnamentDivider } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The game's words in the reader's language, which the passive's rows and the Refine tab's labels are set in

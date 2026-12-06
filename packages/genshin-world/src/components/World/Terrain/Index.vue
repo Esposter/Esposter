@@ -20,6 +20,7 @@ import {
 } from "genshin-engine";
 import { BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { uniform } from "three/tsl";
+import { onUnmounted, watch } from "vue";
 
 interface Props {
   // Starts one of the pool's workers, which the app builds with its bundler from the package's worker entry

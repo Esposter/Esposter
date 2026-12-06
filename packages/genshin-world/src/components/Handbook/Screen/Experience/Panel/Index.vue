@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 
 import { ItemTile } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The panel's ring and bar: how many of its investigations are done out of how many

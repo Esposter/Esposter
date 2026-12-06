@@ -7,6 +7,7 @@ import Characters from "#src/components/CharacterMenu/Characters/Index.vue";
 import Keys from "#src/components/CharacterMenu/Keys/Index.vue";
 import Steps from "#src/components/CharacterMenu/Steps/Index.vue";
 import TabColumn from "#src/components/CharacterMenu/TabColumn/Index.vue";
+import { computed } from "vue";
 
 interface Props {
   // The player's characters, across the screen's top in the order given

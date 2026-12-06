@@ -9,6 +9,7 @@ import {
 } from "#src/services/offering/constants";
 import { setObjectSurface } from "genshin-engine";
 import { CapsuleGeometry, Mesh } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the offering stands on

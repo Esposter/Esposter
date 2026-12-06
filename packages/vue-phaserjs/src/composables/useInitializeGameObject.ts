@@ -10,6 +10,7 @@ import { getInitializeGameObjectLifecycleHook } from "#src/services/hooks/getIni
 import { getScene } from "#src/services/shared/getScene";
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
 import { pushGameObject } from "#src/services/shared/pushGameObject";
+import { inject, onUnmounted, toValue } from "vue";
 
 export const useInitializeGameObject = <
   TConfiguration extends object,

@@ -2,6 +2,7 @@ import { ORIGIN_SHIFT_STEP, ORIGIN_SHIFT_THRESHOLD } from "#src/services/constan
 import { useLoop, useTres } from "@tresjs/core";
 import { computeOriginShift } from "genshin-engine";
 import { Vector3 } from "three";
+import { shallowRef } from "vue";
 
 // The floating origin: single-precision positions tremble far from the origin, so once the camera has gone a
 // Kilometre out the world is moved back under it. The camera is pulled back by the shift, and the world's group, which

@@ -12,6 +12,7 @@ import { checkIsGiftBoxed } from "#src/services/mail/checkIsGiftBoxed";
 import { MailMarkPathMap } from "#src/services/mail/MailMarkPathMap";
 import { ConfirmDialog, GameButton, GameButtonKind, ItemTile, OrnamentDivider } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   birthdayMailIds: ReadonlySet<number>;

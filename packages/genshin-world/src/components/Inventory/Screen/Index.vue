@@ -34,6 +34,7 @@ import { ItemCategoryGameTextKeyMap } from "#src/services/inventory/ItemCategory
 import { toggleInventoryArtifactLock } from "#src/services/inventory/toggleInventoryArtifactLock";
 import { GameScreen, InventoryScreen, InventorySort, ItemCategories, ItemCategory } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The blueprint each diagram item opens in the realm, by the item's id, and the progress each recipe and blueprint is

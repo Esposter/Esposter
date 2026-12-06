@@ -6,6 +6,7 @@ import type { VNode } from "vue";
 import { useInjectSceneKey } from "#src/composables/useInjectSceneKey";
 import { getInitializeGameObjectLifecycleHook } from "#src/services/hooks/getInitializeGameObjectLifecycleHook";
 import { getScene } from "#src/services/shared/getScene";
+import { onUnmounted, shallowRef, watch } from "vue";
 
 interface Props {
   configuration: Types.Tilemaps.TilemapConfig;

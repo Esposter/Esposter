@@ -11,6 +11,7 @@ import {
 } from "#src/services/hud/constants";
 import { useEventListener, useWindowSize } from "@vueuse/core";
 import { WALK_MOVE_MAGNITUDE } from "genshin-engine";
+import { computed, onUnmounted, reactive, useTemplateRef } from "vue";
 
 interface Props {
   input: Input;

@@ -3,6 +3,8 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import { stopStartedScene } from "#src/services/shared/stopStartedScene";
 import { NotInitializedError } from "@esposter/shared";
 import { Game } from "phaser";
+import { defineStore } from "pinia";
+import { computed, markRaw, nextTick, ref } from "vue";
 
 export const usePhaserStore = defineStore("phaser", () => {
   // The Game is markRaw'd as it enters the ref, so Vue's deep reactive Proxy never wraps it.

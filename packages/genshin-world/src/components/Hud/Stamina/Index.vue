@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 
 import { STAMINA_METER_LOW_SHARE, STAMINA_METER_SECTION } from "#src/services/hud/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The world's frame, whose stamina the meter fills by and whose pivot it stands beside

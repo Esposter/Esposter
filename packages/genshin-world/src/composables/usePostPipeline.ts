@@ -6,6 +6,7 @@ import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
 import { AntialiasingMode, createPostPipeline, QualityTierSettingsMap } from "genshin-engine";
+import { inject, onUnmounted, shallowRef, toValue } from "vue";
 
 // The engine's post chain draws each frame in place of TresJS's plain render of the scene. The camera registers after
 // The canvas mounts, so the chain is built once the camera exists, and rebuilt only when the camera, the tier or the

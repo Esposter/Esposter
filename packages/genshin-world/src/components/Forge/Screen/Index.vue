@@ -27,6 +27,7 @@ import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { takeOne } from "@esposter/shared";
 import { ForgeQueueState, ForgeScreen, GameScreen, ItemCategory } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   adventureRank: number;

@@ -3,6 +3,7 @@ import type { ArchiveProgress } from "#src/models/archive/ArchiveProgress";
 import type { GameText } from "genshin-text";
 
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

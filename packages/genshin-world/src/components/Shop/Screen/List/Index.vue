@@ -5,6 +5,7 @@ import ShopScreenListDetail from "#src/components/Shop/Screen/List/Detail/Index.
 import ShopScreenListGood from "#src/components/Shop/Screen/List/Good/Index.vue";
 import { GameButton, GameButtonKind, ScreenTitle, ShopScreenCloseButton, useShopGoodPick } from "genshin-interface";
 import { GAME_CREAM, GAME_INK } from "genshin-interface/constants";
+import { computed } from "vue";
 
 interface Props {
   // The currencies the player holds, shown across the head

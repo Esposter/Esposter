@@ -3,6 +3,7 @@ import type { Input } from "genshin-engine";
 
 import { TOUCH_LOOK_RADIANS_PER_PIXEL } from "#src/services/hud/constants";
 import { useEventListener } from "@vueuse/core";
+import { useTemplateRef } from "vue";
 
 interface Props {
   input: Input;

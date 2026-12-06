@@ -2,6 +2,7 @@ import type { FogUniforms, PostUniforms, QualityTier, SightUniforms, SkyUniforms
 import type { Data3DTexture, Scene } from "three";
 
 import { usePostPipeline } from "#src/composables/usePostPipeline";
+import { ref } from "vue";
 
 interface PostChainOptions {
   fogUniforms: FogUniforms;

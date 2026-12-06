@@ -3,6 +3,7 @@ import type { DialogueChoice } from "#src/models/DialogueChoice";
 
 import DialogueScreenChoices from "#src/components/DialogueScreen/Choices/Index.vue";
 import { GAME_DIALOGUE_GOLD, ROLE_FLOURISH_PATH } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The replies on offer, shown once the line is written out, none while the talk only goes on

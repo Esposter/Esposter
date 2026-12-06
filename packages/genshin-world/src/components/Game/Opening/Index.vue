@@ -17,6 +17,7 @@ import { getResultAsync } from "@esposter/shared";
 import { whenever } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { HostedAssetPreloadStatus, useHostedAssetsPreload } from "hosted-assets";
+import { ref, shallowRef } from "vue";
 
 interface Props {
   // Where the hosted game data is read from: the title logo and the login screen's records

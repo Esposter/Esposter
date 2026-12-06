@@ -1,5 +1,6 @@
 import { useCameraStore } from "#src/store/camera";
 import { getTestPinia, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { setActivePinia, storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(useCameraStore, () => {

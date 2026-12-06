@@ -10,6 +10,7 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { takeOne } from "@esposter/shared";
 import { GameScreen, ReputationScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The bounty the keeper offers ahead of her request: its claim once its target is defeated, or one to take

@@ -18,6 +18,7 @@ import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 import { getHostedAssetUrl } from "hosted-assets";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
+import { nextTick } from "vue";
 
 // The opening's own reads made first, so each of its reads is answered by the page's one fetch of it within a frame of
 // Its mount rather than whenever the mirror answers

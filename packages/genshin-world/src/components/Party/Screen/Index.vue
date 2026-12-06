@@ -15,6 +15,7 @@ import { getSelectableCharacterIds } from "#src/services/party/getSelectableChar
 import { quickSetupPartyTeam } from "#src/services/party/quickSetupPartyTeam";
 import { GameScreen, PartySetupScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The character data by id, whose element and name text id each slot shows

@@ -1,6 +1,5 @@
 import type { OxlintConfig } from "oxlint";
 
-import { AUTO_IMPORT_PACKAGE_OVERRIDES } from "#oxlint/autoImportPackageOverrides";
 import {
   BROWSER_GLOBALS,
   FETCH_GLOBAL,
@@ -331,7 +330,6 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         ],
       },
     },
-    ...AUTO_IMPORT_PACKAGE_OVERRIDES,
     {
       // The wrappers are the one place node's child_process is imported, and two plugins keep it, each passing
       // `windowsHide` itself: genshin-persona's source installs from its own package-lock.json, and follow-ups installs

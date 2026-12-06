@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { stepTimeDialAdvance } from "#src/services/menu/stepTimeDialAdvance";
 import { MINUTES_PER_DAY } from "genshin-engine";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The world's clock minute of the day, which the hour hand stands at

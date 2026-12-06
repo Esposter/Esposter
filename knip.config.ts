@@ -74,10 +74,7 @@ const knipConfiguration: KnipConfig = {
     // Each Durable Object's schema has its own drizzle config, which `db:gen` passes to drizzle-kit by path
     "packages/db-schema": { entry: ["src/index.ts", "drizzle.*.config.ts"] },
     "packages/follow-ups": { entry: ["scripts/**/*.ts"] },
-    "packages/genshin-interface": {
-      entry: ["src/index.ts", "src/**/*.reference.ts", "src/**/*.visual.ts"],
-      ignore: ["**/auto-imports.d.ts"],
-    },
+    "packages/genshin-interface": { entry: ["src/index.ts", "src/**/*.reference.ts", "src/**/*.visual.ts"] },
     "packages/genshin-mods": { entry: ["src/register.ts"], ignoreDependencies: ["claude-code"] },
     "packages/genshin-persona": {
       entry: [
@@ -128,9 +125,6 @@ const knipConfiguration: KnipConfig = {
       // The sorting plugin reads its rules' folder at load and imports each rule by a path knip cannot follow, so each
       // Rule module is an entry, its test left out
       entry: ["src/oxlint/**/*.ts", "src/services/oxlint/sorting/rules/!(*.test).ts"],
-      // The Vue plugins its tests compile with write the declarations, as they do in each package that mounts
-      // Components
-      ignore: ["**/auto-imports.d.ts"],
       // Loaded by path through createRequire, which knip cannot follow
       ignoreDependencies: ["jscpd"],
     },

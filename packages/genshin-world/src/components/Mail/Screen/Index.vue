@@ -20,6 +20,7 @@ import { MenuFrameGlyphMap } from "#src/services/menu/MenuFrameGlyphMap";
 import { ID_SEPARATOR } from "@esposter/shared";
 import { CloseButton, CloseButtonMark, GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, ref, watch } from "vue";
 
 interface Props {
   // The held mails that are the Traveler's birthday mails, which the Gift Mail Box keeps once claimed

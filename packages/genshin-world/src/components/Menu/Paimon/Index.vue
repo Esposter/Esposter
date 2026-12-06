@@ -25,6 +25,7 @@ import { ScreenKindGameTextKeyMap } from "#src/services/screen/ScreenKindGameTex
 import { GameScreen } from "genshin-interface";
 import { GAME_SMOOTHSTEP_EASING } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 
 interface Props {
   // The signed-in account's avatar and name, which the profile card shows in place of the Traveler's disc and the

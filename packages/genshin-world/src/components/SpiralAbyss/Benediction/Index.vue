@@ -6,6 +6,7 @@ import type { GameText } from "genshin-text";
 import SpiralAbyssBenedictionCard from "#src/components/SpiralAbyss/Benediction/Card/Index.vue";
 import { GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The chamber the title names, counted from its floor's first; the title is absent until the screen is given it

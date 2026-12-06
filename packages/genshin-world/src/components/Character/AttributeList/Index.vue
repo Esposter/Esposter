@@ -15,6 +15,7 @@ import { getCharacterAttributeLines } from "#src/services/character/getCharacter
 import { GameButton, GameButtonKind } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The Adventure Rank, Mora and materials the character's next phase takes, each held against what it takes, none at

@@ -6,6 +6,7 @@ import type { TitledScreenKind } from "#src/models/screen/TitledScreenKind";
 import MenuGlyph from "#src/components/Menu/Glyph/Index.vue";
 import { getMenuFrameMark } from "#src/services/menu/getMenuFrameMark";
 import { GameButton, GameButtonKind } from "genshin-interface";
+import { computed } from "vue";
 
 interface Props {
   // The icons that carry a red dot, which this button shows when its own icon is one of them

@@ -4,6 +4,7 @@ import type { WorldCameraPose } from "#src/models/world/WorldCameraPose";
 import { createTresRenderer } from "#src/services/scene/createTresRenderer";
 import { TresCanvas } from "@tresjs/core";
 import { Euler, MathUtils } from "three";
+import { computed } from "vue";
 
 interface Props {
   // The camera the box is drawn through, held still as a reference holds its own

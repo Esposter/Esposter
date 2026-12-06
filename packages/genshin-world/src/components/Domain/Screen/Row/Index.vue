@@ -5,6 +5,7 @@ import type { GameText } from "genshin-text";
 import { DomainLevelState } from "#src/models/domains/DomainLevelState";
 import { GameButton, GameButtonKind } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

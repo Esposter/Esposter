@@ -16,6 +16,7 @@ import { GameRect } from "genshin-interface";
 import { GAME_CREAM, INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 import { MathUtils } from "three";
+import { watch } from "vue";
 
 interface Props {
   camera: MapCamera;

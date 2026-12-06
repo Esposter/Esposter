@@ -7,6 +7,8 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { disposeCharacterMesh } from "#src/services/character/disposeCharacterMesh";
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
 import { useWorldSessionStore } from "#src/store/session";
+import { storeToRefs } from "pinia";
+import { onUnmounted, shallowRef } from "vue";
 
 interface Props {
   // The character whose model this is, which sets the metres its PMX unit stands for

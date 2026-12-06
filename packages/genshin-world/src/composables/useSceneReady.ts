@@ -5,6 +5,7 @@ import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { getResultAsync, noop } from "@esposter/shared";
 import { useTres } from "@tresjs/core";
 import { whenever } from "@vueuse/core";
+import { ref } from "vue";
 
 interface SceneReadyOptions {
   // Whether the world is paused under a cover, its canvas drawing only the frames it is asked for

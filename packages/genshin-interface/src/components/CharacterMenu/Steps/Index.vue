@@ -2,6 +2,7 @@
 import type { CharacterMenuEntry } from "#src/models/CharacterMenuEntry";
 
 import { GAME_CREAM, INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The characters either side of the chosen one, which the arrows at the frame's left and right edges step to

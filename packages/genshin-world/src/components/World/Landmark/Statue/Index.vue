@@ -7,6 +7,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
 import { createStatueGeometries, setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the statue stands on

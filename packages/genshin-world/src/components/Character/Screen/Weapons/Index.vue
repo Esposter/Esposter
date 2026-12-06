@@ -13,6 +13,7 @@ import { getWeaponPassive } from "#src/services/weapon/getWeaponPassive";
 import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNameGameTextKeyMap";
 import { CharacterMenuWeapons } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The character whose weapon the panel shows, the one it wields at its level and phase

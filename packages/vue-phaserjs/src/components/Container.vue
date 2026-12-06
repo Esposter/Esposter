@@ -9,6 +9,7 @@ import type { VNode } from "vue";
 import { useInitializeGameObject } from "#src/composables/useInitializeGameObject";
 import { ContainerSetterMap } from "#src/services/setterMap/ContainerSetterMap";
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
+import { provide, shallowRef } from "vue";
 
 interface ContainerEmits extends /** @vue-ignore */ ContainerEventEmitsOptions {}
 

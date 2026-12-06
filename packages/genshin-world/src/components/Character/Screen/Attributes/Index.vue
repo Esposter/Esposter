@@ -18,6 +18,7 @@ import { liftCharacterLevel } from "#src/services/character/liftCharacterLevel";
 import { replaceCharacterInRoster } from "#src/services/character/replaceCharacterInRoster";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The player's Adventure Rank, which an ascension's phase requires

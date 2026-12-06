@@ -4,6 +4,7 @@ import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 
 import MapDrawingMark from "#src/components/Map/Drawing/Mark/Index.vue";
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
+import { computed } from "vue";
 
 interface Props {
   // The regions and their areas, whose drawn outlines the map fills in

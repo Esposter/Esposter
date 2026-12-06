@@ -10,7 +10,6 @@ export const IGNORE_PATTERNS: string[] = [
   AGENT_WORKTREES_DIRECTORY,
   "*.tsx",
   "**/tilemap.json",
-  "**/auto-imports.d.ts",
   // A file snapshot is written by its test verbatim, beside what it holds
   "**/*.snapshot.*",
   "**/snapshot.json",

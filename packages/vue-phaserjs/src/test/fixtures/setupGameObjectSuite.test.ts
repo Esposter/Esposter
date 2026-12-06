@@ -1,4 +1,5 @@
 import type { ComponentMountingOptions, VueWrapper } from "@vue/test-utils";
+import type { Component } from "vue";
 
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
 import { getTestPinia, removeTestScene } from "#src/test/fixtures/headlessGame.test";

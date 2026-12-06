@@ -1,6 +1,7 @@
 import type { Ref } from "vue";
 
 import { useResizeObserver } from "@vueuse/core";
+import { shallowRef } from "vue";
 
 // The scroll thumb's share of its track and how far down the track it stands, from a scroller's scroll as it stands,
 // And re-read whenever the content it scrolls over resizes. A scroller laid out in reverse scrolls from its end, so its

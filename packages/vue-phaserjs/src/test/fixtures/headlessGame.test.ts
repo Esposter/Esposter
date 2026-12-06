@@ -8,8 +8,9 @@ import { ExternalSceneStore } from "#src/store/ExternalSceneStore";
 import { usePhaserStore } from "#src/store/index";
 import { NotInitializedError } from "@esposter/shared";
 import { Core, Game, HEADLESS, Scenes } from "phaser";
-import { createPinia, setActivePinia } from "pinia";
+import { createPinia, setActivePinia, storeToRefs } from "pinia";
 import { afterAll, beforeAll, describe } from "vitest";
+import { createApp } from "vue";
 
 let testPinia: ReturnType<typeof createPinia>;
 export const getTestPinia = (): ReturnType<typeof createPinia> => testPinia;

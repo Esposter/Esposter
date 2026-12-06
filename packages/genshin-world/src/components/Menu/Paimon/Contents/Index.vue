@@ -8,6 +8,7 @@ import MenuPaimonContentsEntry from "#src/components/Menu/Paimon/Contents/Entry/
 import MenuPaimonContentsLink from "#src/components/Menu/Paimon/Contents/Link/Index.vue";
 import { checkIsSystemOpen } from "#src/services/adventureRank/checkIsSystemOpen";
 import { PAIMON_MENU_CONTENTS, PAIMON_MENU_LINKS } from "#src/services/menu/constants";
+import { computed } from "vue";
 
 interface Props {
   // The rank the player has, which the systems the contents open at are gated on

@@ -5,6 +5,7 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { MAP_MARK_RADIUS_PIXELS, MAP_PIN_CENTRE } from "#src/services/map/constants";
 import { MapPinPathMap } from "#src/services/map/MapPinPathMap";
 import { GAME_CREAM, INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
+import { computed } from "vue";
 
 interface Props {
   // The landmark the mark stands on, drawn at its place in the catalogue's metres

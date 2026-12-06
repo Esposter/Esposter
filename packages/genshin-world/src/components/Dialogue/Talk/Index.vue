@@ -22,6 +22,7 @@ import { InputAction } from "genshin-engine";
 import { DialogueChoiceIcon, DialogueScreen, GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { fillLinePlaceholders, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   gameText: GameText;

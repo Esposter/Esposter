@@ -7,6 +7,7 @@ import { EFFECT_HEIGHT } from "#src/services/effects/constants";
 import { useRafFn } from "@vueuse/core";
 import { GAME_FONT_FAMILY } from "genshin-interface/constants";
 import { Vector3 } from "three";
+import { shallowRef } from "vue";
 
 interface Props {
   // The world's visuals, which the kit steps and drops as their lives run out, each drawn where it shows

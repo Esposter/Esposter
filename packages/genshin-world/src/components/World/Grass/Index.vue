@@ -31,6 +31,7 @@ import {
 } from "genshin-engine";
 import { Matrix4, Mesh, Vector2, Vector3 } from "three";
 import { uniform } from "three/tsl";
+import { onUnmounted } from "vue";
 
 interface Props {
   bladeHeight: number;

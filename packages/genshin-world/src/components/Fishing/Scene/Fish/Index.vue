@@ -7,6 +7,7 @@ import { FISHING_FISH_COLOR, FISHING_FISH_LIFT } from "#src/services/fishing/con
 import { watchImmediate } from "@vueuse/core";
 import { createFishGeometry, createToonMaterial } from "genshin-engine";
 import { Mesh } from "three";
+import { onUnmounted, watch } from "vue";
 
 interface Props {
   // The fish hooked at the lure, and the body it is drawn with

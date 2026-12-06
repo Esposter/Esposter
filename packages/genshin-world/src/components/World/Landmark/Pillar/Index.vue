@@ -4,6 +4,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 
 import { setObjectSurface } from "genshin-engine";
 import { BoxGeometry, Mesh } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   arrival: LandmarkArrival;

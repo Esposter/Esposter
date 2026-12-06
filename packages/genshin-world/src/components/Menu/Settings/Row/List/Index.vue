@@ -6,6 +6,7 @@ import type { GameText } from "genshin-text";
 import MenuSettingsRowButton from "#src/components/Menu/Settings/Row/Button/Index.vue";
 import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 import { getLanguageDisplayName } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

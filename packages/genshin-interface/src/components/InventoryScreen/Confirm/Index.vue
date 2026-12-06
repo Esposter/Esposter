@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import GameButton from "#src/components/GameButton/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The dialog's way out without destroying, in the reader's language

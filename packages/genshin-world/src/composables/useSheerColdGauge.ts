@@ -4,6 +4,7 @@ import type { LocomotionPhase, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
 
 import { useSheerCold } from "#src/composables/useSheerCold";
+import { watch } from "vue";
 
 interface SheerColdGaugeOptions {
   catalogue: Catalogue;

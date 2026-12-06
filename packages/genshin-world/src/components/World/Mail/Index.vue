@@ -2,6 +2,7 @@
 import MailScreen from "#src/components/Mail/Screen/Index.vue";
 import { useWorldMailStore } from "#src/store/mail";
 import { useWorldSessionStore } from "#src/store/session";
+import { storeToRefs } from "pinia";
 
 const emit = defineEmits<{ close: [] }>();
 const worldSessionStore = useWorldSessionStore();

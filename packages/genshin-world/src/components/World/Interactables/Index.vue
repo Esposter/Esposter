@@ -18,6 +18,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { BoxGeometry, CapsuleGeometry, Matrix4, Quaternion, SphereGeometry, Vector3 } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The drops and the residents in the world, each a row of the prompts

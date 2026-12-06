@@ -6,6 +6,7 @@ import type { GameText } from "genshin-text";
 import { Currency } from "#src/models/inventory/Currency";
 import { regenerateOriginalResin } from "#src/services/originalResin/regenerateOriginalResin";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

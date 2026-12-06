@@ -10,6 +10,7 @@ import { getTimeTargetMinutes } from "#src/services/menu/getTimeTargetMinutes";
 import { CloseButtonMark, GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, onMounted, ref, useTemplateRef } from "vue";
 
 interface Props {
   // The world's clock minute of the day, which stays where it is while the screen is open, as the menus hold the clock

@@ -3,6 +3,7 @@ import WeaponScreenCellsEnhance from "#src/components/Weapon/Screen/Cells/Enhanc
 import WeaponScreenCellsRefine from "#src/components/Weapon/Screen/Cells/Refine/Index.vue";
 import { ENHANCE_SLOT_COUNT } from "#src/services/weapon/constants";
 import { WeaponMenuTab } from "genshin-interface";
+import { computed } from "vue";
 
 interface Props {
   // The copies of the weapon the bag holds beside it, which the Refine tab offers, each with its name and level

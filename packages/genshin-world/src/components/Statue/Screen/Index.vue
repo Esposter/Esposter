@@ -12,6 +12,7 @@ import { regenerateRestorativePower } from "#src/services/statue/regenerateResto
 import { stepAutoRecoverThreshold } from "#src/services/statue/stepAutoRecoverThreshold";
 import { BlessingScreen, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

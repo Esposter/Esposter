@@ -4,6 +4,7 @@ import type { Element } from "#src/models/shared/Element";
 
 import { formatGcgNumberLabel } from "#src/services/gcg/formatGcgNumberLabel";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
+import { computed } from "vue";
 
 interface Props {
   // The aura the character holds: an element, or none

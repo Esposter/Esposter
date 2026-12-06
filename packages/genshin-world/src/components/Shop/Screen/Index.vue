@@ -24,6 +24,7 @@ import { ShopTitleGameTextKeyMap } from "#src/services/shop/ShopTitleGameTextKey
 import { takeOne } from "@esposter/shared";
 import { GameScreen, ShopScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The Adventure Rank the player has reached, which opens the goods that show from it

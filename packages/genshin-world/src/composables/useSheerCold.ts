@@ -12,6 +12,7 @@ import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { useLoop } from "@tresjs/core";
 import { LocomotionState, WeatherKind } from "genshin-engine";
+import { shallowRef } from "vue";
 
 // The Sheer Cold gauge of the character, stepped each frame: the subzero climate of the area the character stands in
 // Fills it, a lit heat source near it drains it wherever it stands, and swimming or a snowstorm fills it faster, and an

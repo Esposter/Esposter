@@ -7,6 +7,7 @@ import {
   COOKING_ARC_RADIUS_X,
   COOKING_ZONE_RADIUS_Y,
 } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The place of the pointer along the bar, as a fraction from its left end

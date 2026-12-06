@@ -19,6 +19,7 @@ import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useLoop, useTres } from "@tresjs/core";
+import { ref, shallowReactive } from "vue";
 
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
 // Of its areas' outlines, and released when it leaves. Each region's ground, its own record or its areas' pieces, is

@@ -40,6 +40,7 @@ import {
 } from "genshin-engine";
 import { Color, MathUtils } from "three";
 import { uniform } from "three/tsl";
+import { watch } from "vue";
 
 interface Props {
   // The cloud coverage and fog density the region holds clear, which a weather raises and never lowers

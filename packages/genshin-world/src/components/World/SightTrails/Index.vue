@@ -8,6 +8,7 @@ import { SIGHT_TRAIL_CAPACITY, SIGHT_TRAIL_POINT_CAPACITY } from "#src/services/
 import { writeSightTrails } from "#src/services/elementalSight/writeSightTrails";
 import { useLoop } from "@tresjs/core";
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The sight the screen turns on and off, whose trails are drawn only while it is on, none where no screen holds one

@@ -4,6 +4,7 @@ import type { PartySetupSlot } from "#src/models/PartySetupSlot";
 import GameButton from "#src/components/GameButton/Index.vue";
 import PartySetupScreenTeamMember from "#src/components/PartySetupScreen/Team/Member/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
+import { computed } from "vue";
 
 interface Props {
   // The words of the arrows in the reader's language: the party the next arrow steps to, and the one the previous arrow

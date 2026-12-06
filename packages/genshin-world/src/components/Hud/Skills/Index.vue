@@ -18,6 +18,7 @@ import {
   INTERACTION_REST_DURATION,
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, onUnmounted } from "vue";
 
 interface Props {
   // The member on the field's burst: the seconds left of its cooldown and its whole cooldown, its energy and its cost

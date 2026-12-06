@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 import { getWeaponRankText } from "#src/services/weapon/getWeaponRankText";
 import { WeaponMenuTab } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The game's words in the reader's language, which the talent's label and the rank's text are set from

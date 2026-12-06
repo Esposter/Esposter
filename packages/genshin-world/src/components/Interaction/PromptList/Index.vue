@@ -3,6 +3,7 @@ import type { InteractionPrompts } from "#src/models/interaction/InteractionProm
 
 import { INTERACTION_WINDOW_SIZE } from "#src/services/interaction/constants";
 import { GameScreen, InteractionPrompts as InteractionPromptList } from "genshin-interface";
+import { computed } from "vue";
 
 interface Props {
   // The prompts beside the character, whose window of rows the list draws

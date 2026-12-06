@@ -4,6 +4,7 @@ import type { AchievementProgress } from "#src/models/achievement/AchievementPro
 
 import { AchievementTriggerEventKindMap } from "#src/services/achievement/AchievementTriggerEventKindMap";
 import { checkIsAchievementFinished } from "#src/services/achievement/checkIsAchievementFinished";
+import { watch } from "vue";
 
 // What a doing does to the achievements: each one whose watched trigger takes this kind of event and names its target
 // In the slot that trigger watches counts it, by one or by the event's quantity, up to its count, once the tier before

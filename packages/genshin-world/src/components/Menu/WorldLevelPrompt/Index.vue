@@ -5,6 +5,7 @@ import type { GameText } from "genshin-text";
 
 import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, onMounted, useTemplateRef } from "vue";
 
 interface Props {
   // The World Level now and the one the change sets, and whether the change lowers it

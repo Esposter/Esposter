@@ -42,6 +42,7 @@ import { readMondstadtWildlifePlaces } from "#src/services/wildlife/readMondstad
 import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { getResultAsync } from "@esposter/shared";
+import { computed, shallowRef } from "vue";
 
 // Whether the host holds the session back: the screen reads its tables all the same, and mounts the session once it is
 // No longer held, so a host can have the tables arrive while something else plays

@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 
 import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { onMounted, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;

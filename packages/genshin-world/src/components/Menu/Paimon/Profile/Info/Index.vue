@@ -4,6 +4,7 @@ import { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
 import { getMenuFrameMark } from "#src/services/menu/getMenuFrameMark";
 import { MenuFrameGlyphMap } from "#src/services/menu/MenuFrameGlyphMap";
 import { GameButton, GameButtonKind } from "genshin-interface";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The name the info button is labelled by for assistive technology, the World Level's name in the reader's language

@@ -3,6 +3,7 @@ import MenuGlyph from "#src/components/Menu/Glyph/Index.vue";
 import { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
 import { getMenuFrameMark } from "#src/services/menu/getMenuFrameMark";
 import { GameButton, GameButtonKind } from "genshin-interface";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The tooltip of the Quit Game button, its name in the reader's language

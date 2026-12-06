@@ -6,6 +6,7 @@ import type { GameText } from "genshin-text";
 import { getStatueLevelState } from "#src/services/statue/getStatueLevelState";
 import { GameScreen, WorshipScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

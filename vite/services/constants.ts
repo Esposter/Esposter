@@ -24,15 +24,10 @@ export const AUTO_TRACKED_PATTERNS: CachePattern[] = [{ auto: true }, ...PNPM_ST
 // `tsrs` would write it beside the root tsconfig, where every package build's listing of the workspace root names it.
 // So the check keeps it under `node_modules/.cache` instead.
 export const ROOT_TSBUILDINFO_PATH = "node_modules/.cache/tsrs/root.tsbuildinfo";
-// The files a package's own build writes, relative to the package: its dist and its generated barrels and auto-imports.
+// The files a package's own build writes, relative to the package: its dist and its generated barrels.
 // They are declared as outputs, since automatic write tracking can leave a build's files out of its archive.
 // A replay restores only what the archive holds, so a declared glob archives each file that exists when the task ends.
-export const PACKAGE_BUILD_WRITTEN_PATTERNS: string[] = [
-  "auto-imports.d.ts",
-  "dist/**",
-  "src/components/index.ts",
-  "src/index.ts",
-];
+export const PACKAGE_BUILD_WRITTEN_PATTERNS: string[] = ["dist/**", "src/components/index.ts", "src/index.ts"];
 // The parity page's production build, written into the world package by `build:parity`
 export const PARITY_BUILD_PATTERN = "parity-build/**";
 // The files a package's build rewrites, or another task writes into the package, relative to the package.

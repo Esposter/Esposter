@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 import { GameScreen, OrnamentDivider } from "genshin-interface";
 import { GAME_FONT_FAMILY } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

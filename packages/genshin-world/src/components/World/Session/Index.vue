@@ -143,7 +143,9 @@ import {
 } from "genshin-engine";
 import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
+import { storeToRefs } from "pinia";
 import { Group, PCFShadowMap, Vector3 } from "three";
+import { computed, defineAsyncComponent, inject, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
 
 interface Props extends WorldScreenProps, WorldTables {}
 

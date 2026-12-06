@@ -11,6 +11,7 @@ import { MailExpiryUnitGameTextKeyMap } from "#src/services/mail/MailExpiryUnitG
 import { MailMarkPathMap } from "#src/services/mail/MailMarkPathMap";
 import { GAME_INK, GAME_ROW_HOVER, GAME_ROW_PRESS } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   birthdayMailIds: ReadonlySet<number>;

@@ -5,6 +5,7 @@ import { MailMark } from "#src/models/mail/MailMark";
 import { MailMarkPathMap } from "#src/services/mail/MailMarkPathMap";
 import { ConfirmDialog, GameButton, GameButtonKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { ref } from "vue";
 
 interface Props {
   gameText: GameText;

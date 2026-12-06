@@ -16,6 +16,7 @@ import { useIntervalFn, useNow } from "@vueuse/core";
 import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GAME_GOLD } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, onMounted, ref, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;

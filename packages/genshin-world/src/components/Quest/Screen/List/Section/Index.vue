@@ -12,6 +12,7 @@ import { QuestCategoryGlyphMap } from "#src/services/quest/QuestCategoryGlyphMap
 import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The series of the category, each with the quests it lists under its own row

@@ -13,6 +13,7 @@ import HandbookScreenExperience from "#src/components/Handbook/Screen/Experience
 import HandbookScreenTabs from "#src/components/Handbook/Screen/Tabs/Index.vue";
 import { HandbookTab } from "#src/models/handbook/HandbookTab";
 import { GameScreen } from "genshin-interface";
+import { ref } from "vue";
 
 interface Props {
   // The investigation's commissions, top to bottom

@@ -19,6 +19,7 @@ import {
   INTERACTION_PRESS_MS,
   INTERACTION_REST_DURATION,
 } from "#src/services/constants";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The game's button template it is drawn as, which decides its look in each state

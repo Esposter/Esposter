@@ -6,6 +6,7 @@ import WeaponScreenEnhanceControls from "#src/components/Weapon/Screen/Enhance/C
 import { DIVIDER_OPACITY, ENHANCE_MATERIAL_LIMIT } from "#src/services/weapon/constants";
 import { OrnamentDivider } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The base ATK at the held phase, which the stat row beside the header reads

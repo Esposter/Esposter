@@ -18,6 +18,7 @@ import {
   INTERACTION_REST_DURATION,
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, onUnmounted, watch } from "vue";
 
 interface Props {
   gameText: GameText;

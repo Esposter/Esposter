@@ -11,6 +11,7 @@ import {
 } from "#src/services/quest/constants";
 import { useLoop, useTres } from "@tresjs/core";
 import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial } from "three";
+import { computed, onUnmounted, ref } from "vue";
 
 interface Props {
   // The world coordinate the scene's origin stands on, which the camera's distance from the objective is read through

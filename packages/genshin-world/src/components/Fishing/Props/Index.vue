@@ -5,6 +5,7 @@ import type { DataTexture } from "three";
 
 import { createFishingPropGroup } from "#src/services/fishingProps/createFishingPropGroup";
 import { createToonMaterial } from "genshin-engine";
+import { onUnmounted } from "vue";
 
 interface Props {
   lightUniforms: LightUniforms;

@@ -7,6 +7,8 @@ import { useGame } from "#src/composables/useGame";
 import { registerTiledJSONExternalLoader } from "#src/plugins/registerTiledJSONExternalLoader";
 import { usePhaserStore } from "#src/store/index";
 import { Core, Game } from "phaser";
+import { storeToRefs } from "pinia";
+import { onMounted, onUnmounted, ref, useTemplateRef } from "vue";
 
 interface Props {
   // `scene` is excluded because Phaser silently starts the first scene it is handed, bypassing the `Scene`

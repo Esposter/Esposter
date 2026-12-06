@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { CurrencyCount } from "#src/models/CurrencyCount";
 
+import { computed } from "vue";
+
 interface Props {
   // The counts the screen shows over its banner
   currencies: CurrencyCount[];

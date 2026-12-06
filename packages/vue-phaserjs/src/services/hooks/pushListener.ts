@@ -5,6 +5,7 @@ import { useInjectSceneKey } from "#src/composables/useInjectSceneKey";
 import { Lifecycle } from "#src/models/lifecycle/Lifecycle";
 import { ExternalSceneStore } from "#src/store/ExternalSceneStore";
 import { getOrCreate } from "@esposter/shared";
+import { getCurrentScope, onScopeDispose } from "vue";
 
 // Returns the function that removes the listener early.
 // A listener pushed from a component's setup is removed when the component unmounts.

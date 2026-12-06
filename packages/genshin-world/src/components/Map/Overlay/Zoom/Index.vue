@@ -5,6 +5,7 @@ import { computeZoomMetresAtShare } from "#src/services/map/computeZoomMetresAtS
 import { computeZoomShare } from "#src/services/map/computeZoomShare";
 import { MAP_ZOOM_DRAWING_HEIGHT, MAP_ZOOM_TRACK_HEIGHT, MAP_ZOOM_TRACK_TOP } from "#src/services/map/constants";
 import { GameTextKey } from "genshin-text";
+import { useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;

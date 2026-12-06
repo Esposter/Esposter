@@ -16,6 +16,7 @@ import {
 } from "#src/services/splash/constants";
 import { GameLanguageGameClientMap } from "#src/services/splash/GameLanguageGameClientMap";
 import { GAME_WHITE } from "genshin-interface/constants";
+import { computed, ref, useTemplateRef, watch } from "vue";
 
 interface Props {
   gameText: GameText;

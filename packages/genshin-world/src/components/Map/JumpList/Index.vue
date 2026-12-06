@@ -6,6 +6,7 @@ import type { GameText } from "genshin-text";
 import MapJumpListItem from "#src/components/Map/JumpList/Item/Index.vue";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The regions and their areas, which group the jumps and name each one

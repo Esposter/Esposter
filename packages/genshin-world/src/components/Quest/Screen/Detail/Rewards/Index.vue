@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 
 import { ItemTile } from "genshin-interface";
 import { GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The series whose rewards the pane lists

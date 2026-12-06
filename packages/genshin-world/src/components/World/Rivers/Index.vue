@@ -5,6 +5,7 @@ import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createRiverGeometry, createRiverMaterial } from "genshin-engine";
+import { computed, onUnmounted, watch } from "vue";
 
 interface Props {
   lightUniforms: LightUniforms;

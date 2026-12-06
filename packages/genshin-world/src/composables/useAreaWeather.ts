@@ -11,6 +11,7 @@ import { getAreaWeathers } from "#src/services/world/getAreaWeathers";
 import { getNextAreaWeather } from "#src/services/world/getNextAreaWeather";
 import { useLoop, useTres } from "@tresjs/core";
 import { createSeededRandom, WeatherKind } from "genshin-engine";
+import { computed, shallowRef } from "vue";
 
 // The weather of the area the camera stands in, its own first one, as the game draws only the weather where the
 // Player stands, and clear where no drawn outline holds the camera or where it stands in one of the area's cities. It

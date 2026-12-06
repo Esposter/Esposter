@@ -13,6 +13,7 @@ import { startProcessing } from "#src/services/cooking/startProcessing";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 
 interface Props {
   gameText: GameText;

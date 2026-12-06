@@ -7,6 +7,7 @@ import { AchievementMark } from "#src/models/achievement/AchievementMark";
 import { AchievementMarkPathMap } from "#src/services/achievement/AchievementMarkPathMap";
 import { checkIsAchievementFinished } from "#src/services/achievement/checkIsAchievementFinished";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   achievement: Achievement;

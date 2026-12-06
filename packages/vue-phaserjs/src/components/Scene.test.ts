@@ -7,6 +7,7 @@ import { useInputStore } from "#src/store/input";
 import { getTestGame, getTestPinia, removeTestScene } from "#src/test/fixtures/headlessGame.test";
 import { mount } from "@vue/test-utils";
 import { Cameras } from "phaser";
+import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("scene", () => {

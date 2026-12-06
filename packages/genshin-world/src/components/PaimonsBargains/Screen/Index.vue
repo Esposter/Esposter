@@ -34,6 +34,7 @@ import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { GameScreen, ShopScreen } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 // What buying one offer leaves in the player's hands and in the shop's record
 interface Bought {

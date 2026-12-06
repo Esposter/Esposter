@@ -1,5 +1,3 @@
-import type { Options } from "unplugin-auto-import/types";
-
 // The agent tree is stored once here. `.claude` is a symlink alias pointing at it, so Claude Code resolves its skills
 // And settings while every tool reads the real path — globbers follow directory symlinks, so a repo-wide walk that did
 // Not ignore the alias would enumerate the whole tree twice under two names.
@@ -25,17 +23,6 @@ export const DISTRIBUTION_DIRECTORY = "dist";
 export const TEST_TIMINGS_PATH = ".vitest/timings.json";
 // Where each shard's own record goes, under its shard number, before CI merges them into `TEST_TIMINGS_PATH`
 export const TEST_SHARD_TIMINGS_DIRECTORY = ".vitest/timings";
-// Shared by the SFC build and the SFC test run, so a component cannot compile against one set of ambient
-// Imports and be tested against another.
-export const VUE_AUTO_IMPORTS = ["pinia", "vue"] as const;
-// Pinia's deprecated alias of `mapState`, used nowhere, so neither the transform injects it nor a declaration types it
-export const IGNORED_VUE_AUTO_IMPORTS = ["mapGetters"] as const;
-// `dts` is off because `autoImportDeclarationsPlugin` writes the declarations from these same presets
-export const VUE_AUTO_IMPORT_OPTIONS: Options = {
-  dts: false,
-  ignore: [...IGNORED_VUE_AUTO_IMPORTS],
-  imports: [...VUE_AUTO_IMPORTS],
-};
 // A request for a stylesheet: a `.css` file, or a component's style block, whose request ends in `lang.css`
 export const STYLESHEET_REQUEST_REGEX: RegExp = /\.css(?:\?|$)/u;
 // The export condition under which a package resolves to its own TypeScript source rather than its build.

@@ -12,6 +12,7 @@ import { QUEST_DIVIDER_FILL } from "#src/services/quest/constants";
 import { getQuestCounter } from "#src/services/quest/getQuestCounter";
 import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { OrnamentDivider } from "genshin-interface";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

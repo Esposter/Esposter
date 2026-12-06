@@ -7,6 +7,7 @@ import { computeNavigationMark } from "#src/services/map/computeNavigationMark";
 import { useRafFn } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { MathUtils, Vector3 } from "three";
+import { shallowRef } from "vue";
 
 interface Props {
   // The camera the world is drawn through, none until the canvas has one

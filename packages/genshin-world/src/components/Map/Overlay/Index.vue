@@ -30,6 +30,7 @@ import { findAreaNameAt } from "#src/services/map/findAreaNameAt";
 import { projectMapPoint } from "#src/services/map/projectMapPoint";
 import { GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, shallowRef, useTemplateRef } from "vue";
 
 interface Props {
   camera: MapCamera;

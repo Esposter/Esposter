@@ -21,6 +21,7 @@ import { getCharacterAttributeLines } from "#src/services/character/getCharacter
 import { replaceCharacterInRoster } from "#src/services/character/replaceCharacterInRoster";
 import { CharacterMenuArtifacts } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The character whose artifacts the panel shows and whose pieces are locked, unequipped and held

@@ -18,6 +18,7 @@ import Sort from "#src/components/InventoryScreen/Sort/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { GAME_REPLY_HOVER_INK } from "#src/services/constants";
 import { useDestroyFocus } from "#src/services/useDestroyFocus";
+import { computed } from "vue";
 
 interface Props {
   // The slider's name for assistive tech, the game's "Amount to use" line in the reader's language

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { CharacterMenuEntry } from "#src/models/CharacterMenuEntry";
 
+import { computed } from "vue";
+
 interface Props {
   // The chosen character's id, whose name the band's words end with
   characterId: number;

@@ -7,6 +7,7 @@ import type { GameText } from "genshin-text";
 import QuestScreenListSection from "#src/components/Quest/Screen/List/Section/Index.vue";
 import { LIST_SCREEN_WIDTH } from "#src/services/menu/constants";
 import { getQuestGroups } from "#src/services/quest/getQuestGroups";
+import { computed, useTemplateRef } from "vue";
 
 interface Props {
   // The tab open, none for the first, which lists every quest

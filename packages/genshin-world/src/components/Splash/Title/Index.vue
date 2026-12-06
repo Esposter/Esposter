@@ -5,6 +5,7 @@ import { GameClient } from "#src/models/splash/GameClient";
 import { GameLanguageGameClientMap } from "#src/services/splash/GameLanguageGameClientMap";
 import { GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   gameText: GameText;

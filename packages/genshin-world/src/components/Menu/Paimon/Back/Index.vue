@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { GameButton, GameButtonKind } from "genshin-interface";
+import { useTemplateRef } from "vue";
 
 interface Props {
   // The name Back is labelled by for assistive technology, in the reader's language

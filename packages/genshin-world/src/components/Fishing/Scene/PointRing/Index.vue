@@ -7,6 +7,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createInstancedMesh, createRippleRingGeometry } from "genshin-engine";
 import { Matrix4 } from "three";
 import { float } from "three/tsl";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water each ring lies on stands at

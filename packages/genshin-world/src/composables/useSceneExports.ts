@@ -6,6 +6,7 @@ import { WITNESS_LAYOUT_FILE_NAME } from "#src/services/scene/constants";
 import { loadSceneExport } from "#src/services/scene/loadSceneExport";
 import { readSceneExportComponents } from "#src/services/scene/readSceneExportComponents";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { onUnmounted, shallowReactive, shallowRef, watch } from "vue";
 
 // The game's own exports of the components a scene wants, which a host serves in development from the developer's own
 // Extraction, and the scene draws in place of its stand-ins of each family they hold. A component is loaded once it is

@@ -10,6 +10,7 @@ import { BIRTHDAY_MONTHS } from "#src/services/profile/constants";
 import { getBirthdayDayCount } from "#src/services/profile/getBirthdayDayCount";
 import { GameButton, GameButtonKind } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   gameText: GameText;

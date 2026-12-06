@@ -9,6 +9,7 @@ import { replaceCharacterInRoster } from "#src/services/character/replaceCharact
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 import { CharacterMenuConstellation } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The character whose constellations the panel shows, the one its Activate button activates the next of

@@ -17,6 +17,7 @@ import { readExpeditionPassives } from "#src/services/expedition/readExpeditionP
 import { readMondstadtExpeditionPlaces } from "#src/services/expedition/readMondstadtExpeditionPlaces";
 import { computeUnlockedStatuePointIds } from "#src/services/statue/computeUnlockedStatuePointIds";
 import { getResultAsync } from "@esposter/shared";
+import { computed, onMounted, ref } from "vue";
 
 interface Props {
   adventureRank: number;

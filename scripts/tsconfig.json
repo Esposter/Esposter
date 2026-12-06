@@ -4,7 +4,6 @@
   "compilerOptions": { "isolatedDeclarations": false },
   "include": [
     "../packages/configuration/types/*.d.ts",
-    "../packages/genshin-world/auto-imports.d.ts",
     "types/*.d.ts",
     "*.ts",
     "scripts/**/*.ts",

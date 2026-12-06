@@ -8,6 +8,7 @@ import {
   INTERACTION_REST_DURATION,
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { onMounted, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;

@@ -7,6 +7,7 @@ import type { Camera, Vector3 } from "three";
 
 import { selectSightNameTags } from "#src/services/enemy/selectSightNameTags";
 import { useRafFn } from "@vueuse/core";
+import { shallowRef } from "vue";
 
 interface Props {
   elementalSight: ElementalSight;

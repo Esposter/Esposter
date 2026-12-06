@@ -6,6 +6,7 @@ import {
   INTERACTION_HOVER_DURATION,
   INTERACTION_REST_DURATION,
 } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The rewards the level pays, each by its name and its count, in the order it pays them

@@ -8,6 +8,7 @@ import { toCharacterProfileEntries } from "#src/services/profile/toCharacterProf
 import { getResultAsync } from "@esposter/shared";
 import { CharacterMenuProfile } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { ref } from "vue";
 
 interface Props {
   // The character whose Profile tab this is

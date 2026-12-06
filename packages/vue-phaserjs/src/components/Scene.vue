@@ -15,6 +15,8 @@ import { usePhaserStore } from "#src/store/index";
 import { useInputStore } from "#src/store/input";
 import { getResult } from "@esposter/shared";
 import { Cameras, Scenes } from "phaser";
+import { storeToRefs } from "pinia";
+import { computed, onMounted, onUnmounted, provide } from "vue";
 
 defineSlots<{ default: () => VNode }>();
 const { autoStart, sceneKey } = defineProps<SceneProps>();

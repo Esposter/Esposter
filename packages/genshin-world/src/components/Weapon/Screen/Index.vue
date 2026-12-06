@@ -28,6 +28,7 @@ import { getWeaponMaxLevel } from "#src/services/weapon/getWeaponMaxLevel";
 import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNameGameTextKeyMap";
 import { GameScreen, WeaponMenu, WeaponMenuTab } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The adventure rank the player holds, which an Ascend's next phase requires

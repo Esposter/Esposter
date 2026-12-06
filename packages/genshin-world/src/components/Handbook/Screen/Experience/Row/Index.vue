@@ -5,6 +5,7 @@ import type { GameText } from "genshin-text";
 import { toCommissionRowTop } from "#src/services/handbook/toCommissionRowTop";
 import { ItemTile } from "genshin-interface";
 import { CHECK_MARK_PATH } from "genshin-interface/constants";
+import { computed } from "vue";
 
 interface Props {
   // The commission this row shows

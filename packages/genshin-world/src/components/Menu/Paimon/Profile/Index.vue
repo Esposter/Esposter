@@ -12,6 +12,7 @@ import { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
 import { MenuFrameGlyphMap } from "#src/services/menu/MenuFrameGlyphMap";
 import { checkIsBlankText } from "@esposter/shared";
 import { GameTextKey } from "genshin-text";
+import { computed, useTemplateRef } from "vue";
 
 interface Props {
   accountAvatarUrl?: string | undefined;

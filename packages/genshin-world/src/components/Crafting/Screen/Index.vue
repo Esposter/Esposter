@@ -34,6 +34,7 @@ import { regenerateOriginalResin } from "#src/services/originalResin/regenerateO
 import { takeOne } from "@esposter/shared";
 import { CraftingScreen, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The Adventure Rank the player has reached, which opens the recipes that name one, and the Mystic Offering

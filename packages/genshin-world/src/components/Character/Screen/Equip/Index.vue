@@ -12,6 +12,7 @@ import { toArtifactPickerOption } from "#src/services/artifact/toArtifactPickerO
 import { replaceCharacterInRoster } from "#src/services/character/replaceCharacterInRoster";
 import { ArtifactPicker } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The slot the picker is open for, whose bag artifacts it lists for the player to choose one from

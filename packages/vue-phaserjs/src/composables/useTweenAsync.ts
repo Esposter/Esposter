@@ -1,4 +1,5 @@
 import type { TweenBuilderConfiguration } from "#src/models/configuration/shared/TweenBuilderConfiguration";
+import type { Ref } from "vue";
 
 import { useTween } from "#src/composables/useTween";
 

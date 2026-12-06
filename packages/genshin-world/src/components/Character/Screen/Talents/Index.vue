@@ -15,6 +15,7 @@ import { upgradeCharacterTalent } from "#src/services/character/upgradeCharacter
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { CharacterMenuTalents } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The character whose combat talents the panel shows, and whose next level its Upgrade buttons raise

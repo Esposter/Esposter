@@ -7,6 +7,7 @@ import { ElementMarkPathMap } from "#src/services/loading/ElementMarkPathMap";
 import { useTimeoutFn, whenever } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   gameText: GameText;

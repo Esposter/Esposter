@@ -8,6 +8,7 @@ import ScreenHeader from "#src/components/Menu/ScreenHeader/Index.vue";
 import SpiralAbyssEntryFloor from "#src/components/SpiralAbyss/Entry/Floor/Index.vue";
 import { GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The blessing of the Moon Spire's period the entry shows, and none in the Corridor, which runs no period

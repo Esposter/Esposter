@@ -7,6 +7,7 @@ import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 import { getTrackShare } from "#src/services/menu/getTrackShare";
 import { getTrackValue } from "#src/services/menu/getTrackValue";
 import { snapToRange } from "#src/services/menu/snapToRange";
+import { computed } from "vue";
 
 interface Props {
   // The game's words in the reader's language, which the slider's label reads

@@ -5,6 +5,7 @@ import type { CraftingMaterial } from "#src/models/CraftingMaterial";
 import GameButton from "#src/components/GameButton/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { GAME_WHITE } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The amount slider's name for assistive tech

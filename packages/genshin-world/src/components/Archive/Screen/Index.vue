@@ -18,6 +18,7 @@ import { ArchiveSectionGameTextKeyMap } from "#src/services/archive/ArchiveSecti
 import { ArchiveSectionOrder } from "#src/services/archive/ArchiveSectionOrder";
 import { CloseButtonMark, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { computed, ref } from "vue";
 
 interface Props {
   // The entries drawn dimmed, by their id

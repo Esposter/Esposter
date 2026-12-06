@@ -21,6 +21,7 @@ import { switchGcgCharacter } from "#src/services/gcg/switchGcgCharacter";
 import { tuneGcgDie } from "#src/services/gcg/tuneGcgDie";
 import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { getResultAsync } from "@esposter/shared";
+import { ref, shallowRef } from "vue";
 
 interface Props {
   // Where the host serves the game's tables and words

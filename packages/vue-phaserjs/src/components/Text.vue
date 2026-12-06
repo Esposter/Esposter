@@ -6,6 +6,7 @@ import { useInitializeGameObject } from "#src/composables/useInitializeGameObjec
 import { TextSetterMap } from "#src/services/setterMap/TextSetterMap";
 import { useTextStore } from "#src/store/text";
 import { omitUndefined } from "@esposter/shared";
+import { storeToRefs } from "pinia";
 
 interface TextEmits extends /** @vue-ignore */ TextEventEmitsOptions {}
 

@@ -6,6 +6,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 import { createBuildingParts } from "#src/services/world/createBuildingParts";
 import { setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the building stands on

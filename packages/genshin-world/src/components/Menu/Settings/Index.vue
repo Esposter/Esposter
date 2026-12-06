@@ -19,6 +19,7 @@ import { SettingsTabGameTextKeyMap } from "#src/services/menu/SettingsTabGameTex
 import { SettingsTabSectionsMap } from "#src/services/menu/SettingsTabSectionsMap";
 import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { onMounted, shallowRef, useTemplateRef } from "vue";
 
 interface Props {
   // The quality tier the device was given, which the row's words mark as the default

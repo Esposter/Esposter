@@ -24,6 +24,7 @@ import { takeOne } from "@esposter/shared";
 import { GameScreen, ToastNotice } from "genshin-interface";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The battle of the challenge the duel is, from one, and how many battles the challenge plays

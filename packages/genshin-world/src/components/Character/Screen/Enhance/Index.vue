@@ -20,6 +20,7 @@ import { replaceCharacterInRoster } from "#src/services/character/replaceCharact
 import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
 import { ArtifactEnhancePicker } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed } from "vue";
 
 interface Props {
   // The slot the picker is open for, whose worn artifact is the one enhanced
