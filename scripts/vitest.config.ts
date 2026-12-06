@@ -1,6 +1,6 @@
 import type { ViteUserConfig } from "vitest/config";
 
-import { getVitestConfiguration } from "@esposter/configuration";
+import { getVitestConfiguration, getVuePlugins } from "@esposter/configuration";
 
 // The factory names a project after `<workspace directory>/<package directory>`, which is how `--project` and
 // `--filter` select the same set. This member sits at the repository root rather than under one of the two
@@ -13,4 +13,5 @@ const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.d
   testTimeout: Temporal.Duration.from({ seconds: 30 }).total("milliseconds"),
 });
 
-export default vitestConfiguration;
+// The tests resolve a sibling through its source export, and the game packages' barrels reach their `.vue` components
+export default { ...vitestConfiguration, plugins: getVuePlugins() };
