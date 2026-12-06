@@ -3,6 +3,7 @@ import type { VueWrapper } from "@vue/test-utils";
 import type { SurveyDocument, SurveyPageNode, SurveyPlaceableNode } from "vue-survey-engine-headless";
 
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
+import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
 import LogicBuilder from "#src/components/Resource/Survey/Creator/LogicBuilder.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
@@ -37,15 +38,6 @@ const createQuestion = (name: string, visibleIf: string): SurveyPlaceableNode =>
   props: { ...surveyNodeTypeDefinitionMap[SurveyNodeType.Text].createDefaultProps(), id: v7(), name, visibleIf },
   type: SurveyNodeType.Text,
 });
-
-// The field a label names, found through the `for` its label points at
-const getFieldByLabel = (component: VueWrapper, label: string) => {
-  const id = component
-    .findAll("label")
-    .find((item) => item.text() === label)
-    ?.attributes("for");
-  return component.get(`[id="${id}"]`);
-};
 
 // The field of a section the Logic tab draws, found by the section's heading and the label the field names
 const getSectionField = (component: VueWrapper, sectionLabel: string, label: string) => {

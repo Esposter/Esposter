@@ -6,7 +6,6 @@ import { parseChoiceLines } from "#src/services/resource/survey/parseChoiceLines
 import { surveyChoiceSchema } from "vue-survey-engine-headless";
 
 interface Props {
-  // The list's name, drawn above its rows, such as "Choices" or "Rows"
   label: string;
 }
 // A choice's value is what an answer holds and its text is what a respondent reads, so a value is needed and unique
@@ -24,15 +23,15 @@ const { addFromText, addItems, addText, updateItem } = editor;
         :error
         label="Value"
         :model-value="String(row.item.value)"
-        placeholder="Value"
         is-label-hidden
+        placeholder="Value"
         @update:model-value="(value) => updateItem(row.id, { value })"
       />
       <UiTextField
         label="Text"
         :model-value="row.item.text"
-        placeholder="Text"
         is-label-hidden
+        placeholder="Text"
         @update:model-value="(text) => updateItem(row.id, { text })"
       />
     </template>

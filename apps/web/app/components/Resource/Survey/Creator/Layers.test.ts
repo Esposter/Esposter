@@ -42,6 +42,8 @@ const loadSurvey = () => {
 };
 
 describe("resourceSurveyCreatorLayers", () => {
+  const pointer = "/content/0/props/children/0/props/children/0";
+
   test("the tree lists every node in layer order, each row under its own pointer", async () => {
     expect.hasAssertions();
 
@@ -51,7 +53,7 @@ describe("resourceSurveyCreatorLayers", () => {
     expect(component.findAll("[data-pointer]").map((row) => row.attributes("data-pointer"))).toStrictEqual([
       "/content/0",
       "/content/0/props/children/0",
-      "/content/0/props/children/0/props/children/0",
+      pointer,
     ]);
 
     component.unmount();
@@ -64,9 +66,9 @@ describe("resourceSurveyCreatorLayers", () => {
     const { selectedPointer } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorLayers);
 
-    await component.get('[data-pointer="/content/0/props/children/0/props/children/0"]').trigger("click");
+    await component.get(`[data-pointer="${pointer}"]`).trigger("click");
 
-    expect(selectedPointer.value).toBe("/content/0/props/children/0/props/children/0");
+    expect(selectedPointer.value).toBe(pointer);
 
     component.unmount();
   });

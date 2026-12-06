@@ -8,3 +8,4 @@ export const SurveyMatrixCellType = {
   Text: "text",
 } as const;
 export type SurveyMatrixCellType = (typeof SurveyMatrixCellType)[keyof typeof SurveyMatrixCellType];
+export const SurveyMatrixCellTypes: readonly SurveyMatrixCellType[] = Object.values(SurveyMatrixCellType);

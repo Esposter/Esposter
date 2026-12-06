@@ -8,12 +8,13 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 
 describe("resourceSurveyCreatorChoiceListEditor", () => {
+  const red = { text: "Red", value: "red" };
+  const blue = { text: "Blue", value: "blue" };
+  const green = { text: "", value: "green" };
+
   test("an added choice is written, and moving it up one place is a second write", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
-    const blue = { text: "Blue", value: "blue" };
-    const green = { text: "", value: "green" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
@@ -29,7 +30,6 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
   test("a repeated value is flagged on its row and the list is not written", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red] },
     });
@@ -37,7 +37,7 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     wrapper.findComponent(UiForm).vm.$emit("submit");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.text()).toContain("Choice values must be unique");
+    expect(wrapper.get('[role="alert"]').text()).toBe("Choice values must be unique");
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
@@ -53,21 +53,12 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await wrapper.vm.$nextTick();
 
     expect(paste.defaultPrevented).toBe(true);
-    expect(wrapper.emitted("update:modelValue")).toStrictEqual([
-      [
-        [
-          { text: "", value: "green" },
-          { text: "Yellow", value: "yellow" },
-        ],
-      ],
-    ]);
+    expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[green, { text: "Yellow", value: "yellow" }]]]);
   });
 
   test("removing a row asks first, and removes it once confirmed", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
-    const blue = { text: "Blue", value: "blue" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
@@ -85,8 +76,6 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
   test("declining leaves the row", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
-    const blue = { text: "Blue", value: "blue" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
@@ -106,23 +95,19 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
   test("an edited value that is refused stays in its field, unwritten", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red] },
     });
     wrapper.findAllComponents(UiTextField)[0]?.vm.$emit("update:modelValue", "");
     await wrapper.vm.$nextTick();
 
-    expect(wrapper.text()).toContain("A choice needs a value");
+    expect(wrapper.get('[role="alert"]').text()).toBe("A choice needs a value");
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
   test("an outside change that removes the row a removal asks about closes its confirm", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
-    const blue = { text: "Blue", value: "blue" };
-    const green = { text: "", value: "green" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue, green] },
     });
@@ -139,9 +124,6 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
   test("an outside change that inserts a row above the one a removal asks about renumbers the confirm's title", async () => {
     expect.hasAssertions();
 
-    const red = { text: "Red", value: "red" };
-    const blue = { text: "Blue", value: "blue" };
-    const green = { text: "", value: "green" };
     const pink = { text: "", value: "pink" };
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue, green] },

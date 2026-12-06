@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { SurveyMultipleTextItem } from "vue-survey-engine-headless";
 
+import { getSurveyListEditorOptions } from "#src/services/resource/survey/getSurveyListEditorOptions";
 import { toSurveyMultipleTextItemFromText } from "#src/services/resource/survey/toSurveyMultipleTextItemFromText";
-import { SurveyMultipleTextItemInputType, surveyMultipleTextItemSchema } from "vue-survey-engine-headless";
+import { SurveyMultipleTextItemInputTypes, surveyMultipleTextItemSchema } from "vue-survey-engine-headless";
 
 interface Props {
   // The list's name, drawn above its rows, such as "Items"
@@ -12,16 +13,12 @@ interface Props {
 // The list and each item's own settings are checked by its schema
 const modelValue = defineModel<SurveyMultipleTextItem[]>({ required: true });
 defineProps<Props>();
-const editor = useSurveyListEditor(modelValue, {
-  duplicateMessage: "Item names must be unique",
-  getItemError: (item) => surveyMultipleTextItemSchema.safeParse(item).error?.issues[0]?.message,
-  getKey: (item) => item.name,
-});
+const editor = useSurveyListEditor(
+  modelValue,
+  getSurveyListEditorOptions(surveyMultipleTextItemSchema, "Item names must be unique", (item) => item.name),
+);
 const { addFromText, addText, updateItem } = editor;
-const inputTypeItems = Object.values(SurveyMultipleTextItemInputType).map((inputType) => ({
-  title: inputType,
-  value: inputType,
-}));
+const inputTypeItems = SurveyMultipleTextItemInputTypes.map((inputType) => ({ title: inputType, value: inputType }));
 </script>
 
 <template>

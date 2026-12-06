@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { SurveyMatrixColumn } from "vue-survey-engine-headless";
 
+import { getSurveyListEditorOptions } from "#src/services/resource/survey/getSurveyListEditorOptions";
 import { toSurveyMatrixColumnFromText } from "#src/services/resource/survey/toSurveyMatrixColumnFromText";
-import { SurveyMatrixCellType, surveyMatrixColumnSchema } from "vue-survey-engine-headless";
+import { SurveyMatrixCellType, SurveyMatrixCellTypes, surveyMatrixColumnSchema } from "vue-survey-engine-headless";
 
 interface Props {
   // The list's name, drawn above its rows, such as "Columns"
@@ -12,14 +13,13 @@ interface Props {
 // Schema. A column whose cell takes choices holds its list beneath it, drawn by the choice list editor
 const modelValue = defineModel<SurveyMatrixColumn[]>({ required: true });
 defineProps<Props>();
-const editor = useSurveyListEditor(modelValue, {
-  duplicateMessage: "Column names must be unique",
-  getItemError: (column) => surveyMatrixColumnSchema.safeParse(column).error?.issues[0]?.message,
-  getKey: (column) => column.name,
-});
+const editor = useSurveyListEditor(
+  modelValue,
+  getSurveyListEditorOptions(surveyMatrixColumnSchema, "Column names must be unique", (column) => column.name),
+);
 const { addFromText, addText, updateItem } = editor;
-const cellTypeItems = Object.values(SurveyMatrixCellType).map((cellType) => ({ title: cellType, value: cellType }));
-const isChoiceCellType = (cellType: SurveyMatrixCellType) =>
+const cellTypeItems = SurveyMatrixCellTypes.map((cellType) => ({ title: cellType, value: cellType }));
+const checkIsChoiceCellType = (cellType: SurveyMatrixCellType) =>
   cellType === SurveyMatrixCellType.Checkbox || cellType === SurveyMatrixCellType.Dropdown;
 </script>
 
@@ -42,7 +42,7 @@ const isChoiceCellType = (cellType: SurveyMatrixCellType) =>
     </template>
     <template #below="{ row }">
       <ResourceSurveyCreatorChoiceListEditor
-        v-if="isChoiceCellType(row.item.cellType)"
+        v-if="checkIsChoiceCellType(row.item.cellType)"
         label="Choices"
         :model-value="row.item.choices"
         @update:model-value="(choices) => updateItem(row.id, { choices })"

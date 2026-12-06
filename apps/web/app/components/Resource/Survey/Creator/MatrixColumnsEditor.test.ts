@@ -11,6 +11,8 @@ import { assert, describe, expect, test } from "vitest";
 import { SurveyMatrixCellType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
+  const often = { cellType: SurveyMatrixCellType.Text, choices: [], isRequired: false, name: "Often", title: "Often" };
+
   test("owner adds, renames and removes a matrix column", async () => {
     expect.hasAssertions();
 
@@ -36,13 +38,6 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
   test("removing a row asks first, and removes it once confirmed", async () => {
     expect.hasAssertions();
 
-    const often = {
-      cellType: SurveyMatrixCellType.Text,
-      choices: [],
-      isRequired: false,
-      name: "Often",
-      title: "Often",
-    };
     const sometimes = {
       cellType: SurveyMatrixCellType.Text,
       choices: [],
@@ -67,13 +62,6 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
   test("declining leaves the row", async () => {
     expect.hasAssertions();
 
-    const often = {
-      cellType: SurveyMatrixCellType.Text,
-      choices: [],
-      isRequired: false,
-      name: "Often",
-      title: "Often",
-    };
     const wrapper = await mountSuspended(ResourceSurveyCreatorMatrixColumnsEditor, {
       props: { label: "Columns", modelValue: [often] },
     });
