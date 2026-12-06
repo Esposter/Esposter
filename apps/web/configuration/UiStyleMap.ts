@@ -1,10 +1,15 @@
-import { STANDARD_TONAL_MIX_PERCENTAGE } from "#configuration/constants";
+import {
+  INTER_FONT_FAMILY,
+  JETBRAINS_MONO_FONT_FAMILY,
+  STANDARD_TONAL_MIX_PERCENTAGE,
+  VT323_FONT_FAMILY,
+} from "#configuration/constants";
 import { UiStyle } from "#src/models/ui/UiStyle";
 import { UiStyleToken } from "#src/models/ui/UiStyleToken";
 
-const PIXEL_FACE = "VT323, monospace";
-const SANS_FACE = "Inter, ui-sans-serif, system-ui, sans-serif";
-const MONO_FACE = '"JetBrains Mono", ui-monospace, monospace';
+const PIXEL_FACE = `${VT323_FONT_FAMILY}, monospace`;
+const SANS_FACE = `${INTER_FONT_FAMILY}, ui-sans-serif, system-ui, sans-serif`;
+const MONO_FACE = `"${JETBRAINS_MONO_FONT_FAMILY}", ui-monospace, monospace`;
 // A ring one step out on each side, which leaves the corners notched, and a faint lit line along the top
 const VOXEL_FRAME_SHADOW = [
   "0 calc(var(--ui-step) * -1) 0 0 var(--ui-border)",
@@ -19,15 +24,8 @@ const getStateLayer = (percentage: number) =>
   `linear-gradient(color-mix(in srgb, currentColor ${percentage}%, transparent) 0 0)`;
 // Each design style's value for every style token. `uno.config.ts` writes a style's column as one rule on its
 // `data-ui-style` value, so the tokens are static CSS, and a value may read the palette's tokens and the step but never
-// Set a length the layout reads. Voxel draws with hard-edged shadows in the edge colour and never a radius or a blur: a
-// Frame is ringed one step out on each side, which leaves its corners notched, with a faint lit line along its top; a
-// Raised block is lit along its top and left and shaded along the others; a field is a tone off its surface, set into
-// Its surface. One pixel face and one weight, headings in the accent so hierarchy survives a reader who scales the
-// Text. Standard draws in tones rather than lines, as Material 3 does at the app's density: a frame is a tone above the
-// Background with no edge, what floats is a tone further with a wide soft shadow and a faint ring, a field a filled
-// Tone and a button a tonal one of the accent, each state a layer of the content's colour. A container rounds more than
-// The controls inside it, a search field is a pill, and a sans face draws the interface with a mono for code, headings
-// In the text colour at a heavier weight
+// Set a length the layout reads. The look each style draws is held by
+// `openspec/specs/architecture/design-language/design.md`, which these values follow
 export const UiStyleMap = {
   [UiStyle.Standard]: {
     // A bar's blocks are kept for the layout, and the row drawn as one rounded track instead, filled to the

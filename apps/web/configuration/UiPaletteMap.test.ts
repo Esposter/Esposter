@@ -1,19 +1,20 @@
+import type { SrgbColor } from "#shared/models/shared/SrgbColor";
+
 import { STANDARD_TONAL_MIX_PERCENTAGE } from "#configuration/constants";
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
+import { MIN_TEXT_CONTRAST_RATIO } from "#shared/services/pageBuilder/critique/constants";
+import { getContrastRatio } from "#shared/services/pageBuilder/critique/getContrastRatio";
 import { ResolvedThemeModes } from "#src/models/ui/ResolvedThemeMode";
 import { UiStyle, UiStyles } from "#src/models/ui/UiStyle";
 import { UiToken } from "#src/models/ui/UiToken";
 import { describe, expect, test } from "vitest";
 
-// WCAG's relative luminance, from the linear value of each of a six-digit hex colour's channels
-const getLinearChannel = (hexColor: string, index: number) => {
-  const channel = Number.parseInt(hexColor.slice(index, index + 2), 16) / 255;
-  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
-};
-const getRelativeLuminance = (hexColor: string) =>
-  0.2126 * getLinearChannel(hexColor, 1) +
-  0.7152 * getLinearChannel(hexColor, 3) +
-  0.0722 * getLinearChannel(hexColor, 5);
+// A six-digit hex colour as its sRGB channels, each from 0 to 1
+const parseHexColor = (hexColor: string): SrgbColor => [
+  Number.parseInt(hexColor.slice(1, 3), 16) / 255,
+  Number.parseInt(hexColor.slice(3, 5), 16) / 255,
+  Number.parseInt(hexColor.slice(5, 7), 16) / 255,
+];
 // `color-mix(in srgb, <hexColor> <percentage>%, <otherHexColor>)` as a six-digit hex colour, channel by channel
 const getMixedHexColor = (hexColor: string, percentage: number, otherHexColor: string) =>
   `#${[1, 3, 5]
@@ -27,15 +28,11 @@ const getMixedHexColor = (hexColor: string, percentage: number, otherHexColor: s
         .padStart(2, "0"),
     )
     .join("")}`;
-// WCAG's contrast ratio between two six-digit hex colours, whichever is lighter
-const getContrastRatio = (hexColor: string, otherHexColor: string) => {
-  const luminance = getRelativeLuminance(hexColor);
-  const otherLuminance = getRelativeLuminance(otherHexColor);
-  return (Math.max(luminance, otherLuminance) + 0.05) / (Math.min(luminance, otherLuminance) + 0.05);
-};
+// WCAG's contrast ratio between two six-digit hex colours, from the shared ratio of their channels
+const getHexContrastRatio = (hexColor: string, otherHexColor: string) =>
+  getContrastRatio(parseHexColor(hexColor), parseHexColor(otherHexColor));
 
 describe("uiPaletteMap", () => {
-  const wcagAaContrastRatio = 4.5;
   const foregroundTokens = [
     UiToken.Accent,
     UiToken.Error,
@@ -60,8 +57,8 @@ describe("uiPaletteMap", () => {
 
     const palette = UiPaletteMap[uiStyle][themeMode];
 
-    expect(getContrastRatio(palette[foregroundToken], palette[surfaceToken])).toBeGreaterThanOrEqual(
-      wcagAaContrastRatio,
+    expect(getHexContrastRatio(palette[foregroundToken], palette[surfaceToken])).toBeGreaterThanOrEqual(
+      MIN_TEXT_CONTRAST_RATIO,
     );
   });
 
@@ -77,8 +74,8 @@ describe("uiPaletteMap", () => {
 
     const palette = UiPaletteMap[uiStyle][themeMode];
 
-    expect(getContrastRatio(palette[UiToken.Background], palette[fillToken])).toBeGreaterThanOrEqual(
-      wcagAaContrastRatio,
+    expect(getHexContrastRatio(palette[UiToken.Background], palette[fillToken])).toBeGreaterThanOrEqual(
+      MIN_TEXT_CONTRAST_RATIO,
     );
   });
 
@@ -97,11 +94,11 @@ describe("uiPaletteMap", () => {
       const palette = UiPaletteMap[uiStyle][themeMode];
 
       expect(
-        getContrastRatio(
+        getHexContrastRatio(
           palette[UiToken.Accent],
           getMixedHexColor(palette[UiToken.Accent], STANDARD_TONAL_MIX_PERCENTAGE, palette[surfaceToken]),
         ),
-      ).toBeGreaterThanOrEqual(wcagAaContrastRatio);
+      ).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST_RATIO);
     },
   );
 });

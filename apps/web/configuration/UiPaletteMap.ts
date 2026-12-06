@@ -10,14 +10,8 @@ import { UiToken } from "#src/models/ui/UiToken";
 // Beside it rather than computed from it. Voxel lifts nothing by tone and draws its
 // Lines in the edge colour, so its lifted panel is its panel and its divider its border
 export const UiPaletteMap = {
-  // Radix's slate for the neutrals — app background, a panel a tone above it, a lifted panel a tone further, the
-  // Divider a step fainter than the border, muted and text — and Vue's green as the one accent: the bright mint of the
-  // Script setup Vue logo's face in dark. Light's panel sits a tone below the background, as Material's surface
-  // Containers do, and what is lifted is white. The accent, error, info and warning are each the most saturated colour
-  // Of their hue that still passes the contrast tests below on every surface, as a link's blue is, so one colour serves
-  // A fill, a label's text and a mark alike; in light that puts a green far deeper than the logo's, since a green as
-  // Bright as it cannot be read on white. Success is a leaf green a hue yellower than the accent's mint, so a saved
-  // Mark and an accent button beside it never read as one colour
+  // The colours and the reason for each are held in `openspec/specs/architecture/design-language/design.md`, and each
+  // Accent, error, info and warning is the most saturated colour of its hue that passes the contrast tests below
   [UiStyle.Standard]: {
     [ThemeMode.Dark]: {
       [UiToken.Accent]: "#28e498",

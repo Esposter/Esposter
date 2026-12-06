@@ -25,3 +25,9 @@ export const CLOUDFLARE_INSIGHTS_URL = "https://cloudflareinsights.com";
 // Image that failed before hydration. The security config allows this exact string by its hash, and its test reads the
 // Module's components for the string, so an upgrade that rewords it fails the test rather than the page
 export const NUXT_IMAGE_ERROR_HANDLER = "this.setAttribute('data-error', 1)";
+
+// The families the app names, once: the global font faces load them and the style stacks read them
+export const INTER_FONT_FAMILY = "Inter";
+export const JETBRAINS_MONO_FONT_FAMILY = "JetBrains Mono";
+export const SIGNIKA_FONT_FAMILY = "Signika";
+export const VT323_FONT_FAMILY = "VT323";

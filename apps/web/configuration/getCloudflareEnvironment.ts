@@ -8,7 +8,7 @@ import {
 // The environment the app's bindings are for: CI sets CLOUDFLARE_ENV by its branch, and without it `nuxt dev` binds the
 // Development environment, which Nuxt marks by setting NODE_ENV before it loads this configuration, and a build binds
 // Prod. The dev server, the dev seed and the tests' mock database then open one local D1 file, the development
-// Database's. Any Other value is a typo that would deploy one environment's bindings under another's name, so it fails
+// Database's. Any other value is a typo that would deploy one environment's bindings under another's name, so it fails
 // The build
 export const getCloudflareEnvironment = (): CloudflareEnvironment => {
   const value =
