@@ -6,7 +6,7 @@ import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedMode
 import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/worker/respond";
-import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
+import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
 import { generateImage } from "image-diffusion";
 
 export const generate = async ({
@@ -44,7 +44,10 @@ export const generate = async ({
         if (controller.signal.aborted) throw error;
         // A generation the GPU failed is the one a lost device or an allocation it refused leaves behind, so the
         // Sessions are dropped and the next generation creates them again
-        await releaseLoadedModel();
+        // A release that fails here is logged rather than thrown, so the GPU message is the one the reader sees
+        await getResultAsync(() => releaseLoadedModel()).match(noop, (releaseError) => {
+          console.error("A model that failed to generate did not release", { error: releaseError });
+        });
         throw new InvalidOperationError(
           Operation.Create,
           generate.name,
