@@ -11,20 +11,20 @@ describe("restrictedSyntaxes", () => {
       {
         filePath: "hookRegistrationCatch.ts",
         name: "hookRegistrationCatch",
-        source: `on("tool.call", { tool: "Bash" }, (a, b, next) => next(b)).catch(c);`,
+        source: `on("a", { tool: "a" }, (a, b, next) => next(b)).catch(c);`,
         violations: 0,
       },
       // The exemption is the registration's `.catch` alone: its `.then` and `.finally` are still promise chains
       {
         filePath: "hookRegistrationThen.ts",
         name: "hookRegistrationThen",
-        source: `on("tool.call", { tool: "Bash" }, (a, b, next) => next(b)).then(c);`,
+        source: `on("a", { tool: "a" }, (a, b, next) => next(b)).then(c);`,
         violations: 1,
       },
       {
         filePath: "hookRegistrationFinally.ts",
         name: "hookRegistrationFinally",
-        source: `on("tool.call", { tool: "Bash" }, (a, b, next) => next(b)).finally(c);`,
+        source: `on("a", { tool: "a" }, (a, b, next) => next(b)).finally(c);`,
         violations: 1,
       },
       {

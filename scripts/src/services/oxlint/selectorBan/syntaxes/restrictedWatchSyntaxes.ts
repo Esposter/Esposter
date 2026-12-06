@@ -3,8 +3,8 @@ import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBan
 import { VUE_PACKAGES } from "#src/services/oxlint/selectorBan/constants";
 
 // `watchDeep(source, cb)` and `watchImmediate(source, cb)` say in the call what the option object says in a
-// Trailing argument the reader has to scroll past, and the aliases compose (`watchDeep(source, cb, { immediate:
-// True })` is the both-flags form), so the option is only ever an alias that was not reached for. The callee is
+// Trailing argument the reader must scroll past, and the aliases compose (`watchDeep(source, cb, { immediate: true })`
+// is the both-flags form), so the option is only ever an alias that was not reached for. The callee is
 // Pinned to `watch` so those alias calls keep their own option objects.
 // It runs over both modules and components: a `watch` lives in a store or a composable as often
 // As in a component.

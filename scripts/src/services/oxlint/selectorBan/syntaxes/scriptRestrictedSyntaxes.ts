@@ -32,7 +32,7 @@ const TYPE_KEYWORD_NODE_TYPES = [
 // Only that syntax is read here, since a boolean that comes from a call or a variable is the checker's to know.
 const BOOLEAN_OPERATOR_REGEX = "/^(===|!==|==|!=|<|<=|>|>=|instanceof|in)$/";
 const BOOLEAN_LITERAL_REGEX = "/^(true|false)$/";
-const booleanExpressionOf = (field: string): string =>
+const booleanExpressionOf = (field: string) =>
   `:matches([${field}.type='BinaryExpression'][${field}.operator=${BOOLEAN_OPERATOR_REGEX}], [${field}.type='UnaryExpression'][${field}.operator='!'], [${field}.raw=${BOOLEAN_LITERAL_REGEX}])`;
 // The two shapes a named function takes its body in: an arrow's expression, or a block whose top-level return is one.
 // `:not([returnType])` leaves an annotated function to the `BOOLEAN_RETURN_TYPE` selectors, so each is matched once.

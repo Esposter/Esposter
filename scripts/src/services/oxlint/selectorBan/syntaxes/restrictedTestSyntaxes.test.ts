@@ -2,17 +2,10 @@ import { setupSelectorBanSuite } from "#src/services/oxlint/selectorBan/setupSel
 import { RESTRICTED_TEST_SYNTAXES } from "#src/services/oxlint/selectorBan/syntaxes/restrictedTestSyntaxes";
 import { describe } from "vitest";
 
-const createClockFixture = (name: string, statement: string, violations: number) => ({
+const createFixture = (importedName: string, name: string, statement: string, violations: number) => ({
   filePath: "a.test.ts",
   name,
-  source: `import { vi } from "vitest";\n${statement}`,
-  violations,
-});
-
-const createTimeoutFixture = (name: string, statement: string, violations: number) => ({
-  filePath: "a.test.ts",
-  name,
-  source: `import { test } from "vitest";\n${statement}`,
+  source: `import { ${importedName} } from "vitest";\n${statement}`,
   violations,
 });
 
@@ -20,29 +13,30 @@ describe("restrictedTestSyntaxes", () => {
   setupSelectorBanSuite({
     entries: RESTRICTED_TEST_SYNTAXES.bans,
     fixtures: [
-      createClockFixture("setSystemTimeCount", "vi.setSystemTime(1);", 1),
-      createClockFixture("setSystemTimeDate", "vi.setSystemTime(new Date(0));", 1),
-      createClockFixture("setSystemTimeNegative", "vi.setSystemTime(-1);", 1),
-      createClockFixture("setSystemTimeArithmetic", "vi.setSystemTime(a * b);", 1),
-      createClockFixture("setSystemTimeTotal", 'vi.setSystemTime(duration.total("milliseconds"));', 1),
-      createClockFixture("setSystemTimeEpochMilliseconds", "vi.setSystemTime(instant.epochMilliseconds);", 1),
-      createClockFixture("setSystemTimeInstant", "vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(1));", 0),
-      createClockFixture("setSystemTimeIdentifier", "vi.setSystemTime(instant);", 0),
-      createClockFixture("fakeTimersNowCount", "vi.useFakeTimers({ now: 1 });", 1),
-      createClockFixture("fakeTimersNowDate", "vi.useFakeTimers({ now: new Date(0) });", 1),
-      createClockFixture("fakeTimersNowNegative", "vi.useFakeTimers({ now: -1 });", 1),
-      createClockFixture("fakeTimersNowEpochMilliseconds", "vi.useFakeTimers({ now: instant.epochMilliseconds });", 1),
-      createClockFixture("fakeTimersNowEpoch", "vi.useFakeTimers({ now: 0 });", 0),
-      createClockFixture(
+      createFixture("vi", "setSystemTimeCount", "vi.setSystemTime(1);", 1),
+      createFixture("vi", "setSystemTimeDate", "vi.setSystemTime(new Date(0));", 1),
+      createFixture("vi", "setSystemTimeNegative", "vi.setSystemTime(-1);", 1),
+      createFixture("vi", "setSystemTimeArithmetic", "vi.setSystemTime(a * b);", 1),
+      createFixture("vi", "setSystemTimeTotal", 'vi.setSystemTime(duration.total("milliseconds"));', 1),
+      createFixture("vi", "setSystemTimeEpochMilliseconds", "vi.setSystemTime(instant.epochMilliseconds);", 1),
+      createFixture("vi", "setSystemTimeInstant", "vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(1));", 0),
+      createFixture("vi", "setSystemTimeIdentifier", "vi.setSystemTime(instant);", 0),
+      createFixture("vi", "fakeTimersNowCount", "vi.useFakeTimers({ now: 1 });", 1),
+      createFixture("vi", "fakeTimersNowDate", "vi.useFakeTimers({ now: new Date(0) });", 1),
+      createFixture("vi", "fakeTimersNowNegative", "vi.useFakeTimers({ now: -1 });", 1),
+      createFixture("vi", "fakeTimersNowEpochMilliseconds", "vi.useFakeTimers({ now: instant.epochMilliseconds });", 1),
+      createFixture("vi", "fakeTimersNowEpoch", "vi.useFakeTimers({ now: 0 });", 0),
+      createFixture(
+        "vi",
         "fakeTimersNowInstant",
         "vi.useFakeTimers({ now: Temporal.Instant.fromEpochMilliseconds(1) });",
         0,
       ),
-      createClockFixture("fakeTimersNowAbsent", 'vi.useFakeTimers({ toFake: ["Date"] });', 0),
-      createTimeoutFixture("timeoutThirdArgumentLiteral", 'test("slow", () => {}, 60_000);', 1),
-      createTimeoutFixture("timeoutOptionLiteral", 'test("slow", { timeout: 60_000 }, () => {});', 1),
-      createTimeoutFixture("timeoutNamedConstant", 'test("slow", { timeout: SLOW_MS }, () => {});', 0),
-      createTimeoutFixture("timeoutAbsent", 'test("slow", () => {});', 0),
+      createFixture("vi", "fakeTimersNowAbsent", 'vi.useFakeTimers({ toFake: ["Date"] });', 0),
+      createFixture("test", "timeoutThirdArgumentLiteral", 'test("a", () => {}, 60_000);', 1),
+      createFixture("test", "timeoutOptionLiteral", 'test("a", { timeout: 60_000 }, () => {});', 1),
+      createFixture("test", "timeoutNamedConstant", 'test("a", { timeout: SLOW_MS }, () => {});', 0),
+      createFixture("test", "timeoutAbsent", 'test("a", () => {});', 0),
     ],
   });
 });

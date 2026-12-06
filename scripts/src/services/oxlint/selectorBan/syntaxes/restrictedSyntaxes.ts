@@ -9,7 +9,7 @@ const SERVER_COUNT_FIELDS = ["memberCount"];
 const SERVER_COUNT_ROLE_LIST = "countsByTopRole";
 const SERVER_COUNT_ROLE_FIELD = "count";
 
-const COUNT_FIELD_PATTERN = `/^(${SERVER_COUNT_FIELDS.join("|")})$/`;
+const COUNT_FIELD_REGEX = `/^(${SERVER_COUNT_FIELDS.join("|")})$/`;
 // Entries shared between script (`selector-ban/no-restricted-syntax`, through the script bans) and template expressions
 // (vize's `vue/no-restricted-syntax`) — the two hosts scan disjoint parts of an SFC, so a ban that applies to both
 // Contexts is read by both. A selector that cannot match one host's tree costs nothing there.
@@ -42,6 +42,7 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       // This rule on the line with their reason — there is nowhere else the shape is correct.
       // The mods engine's `on(...)` returns a registration, not a promise, and its `.catch` takes the handler run when
       // The hook rejects, so a `.catch` whose receiver is an `on` call is left alone; `.then` and `.finally` are not
+      // Exempt.
       message:
         "Use `getResult`/`getResultAsync` + `.match` instead of `.then`/`.catch`/`.finally` (`withFinalizer`/`withFinalizerAsync` for cleanup) — see the error-handling skill.",
       selector:
@@ -55,7 +56,7 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       // Counter elsewhere
       message:
         "A server-owned count is re-read, never adjusted by a delta — read it back with its batched refresh (see openspec/specs/architecture/client-data/design.md).",
-      selector: `UpdateExpression[argument.property.name=${COUNT_FIELD_PATTERN}], AssignmentExpression[operator=/^[+-]=$/][left.property.name=${COUNT_FIELD_PATTERN}], UpdateExpression[argument.property.name='${SERVER_COUNT_ROLE_FIELD}'][argument.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'], AssignmentExpression[operator=/^[+-]=$/][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}']`,
+      selector: `UpdateExpression[argument.property.name=${COUNT_FIELD_REGEX}], AssignmentExpression[operator=/^[+-]=$/][left.property.name=${COUNT_FIELD_REGEX}], UpdateExpression[argument.property.name='${SERVER_COUNT_ROLE_FIELD}'][argument.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'], AssignmentExpression[operator=/^[+-]=$/][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}']`,
     },
     {
       // The reassignment form of the same delta: a count set to a sum or difference is moved by the client, even when
@@ -63,7 +64,7 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       // Which is not matched
       message:
         "A server-owned count is set from the server's read, not from a sum or difference — read it back with its batched refresh (see openspec/specs/architecture/client-data/design.md).",
-      selector: `AssignmentExpression[operator='='][left.property.name=${COUNT_FIELD_PATTERN}][right.type='BinaryExpression'][right.operator=/^[+-]$/], AssignmentExpression[operator='='][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'][right.type='BinaryExpression'][right.operator=/^[+-]$/]`,
+      selector: `AssignmentExpression[operator='='][left.property.name=${COUNT_FIELD_REGEX}][right.type='BinaryExpression'][right.operator=/^[+-]$/], AssignmentExpression[operator='='][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'][right.type='BinaryExpression'][right.operator=/^[+-]$/]`,
     },
     {
       // A template literal already runs `ToString` on every substitution, so a `.toString()` inside one spells the
@@ -97,7 +98,7 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       // On the line with that reason. Narrowing to a plural context is not on offer — the ternary is as often
       // Assigned to a variable as written next to the count, and neither position is in the node.
       message:
-        "Use `pluralize(word, count)` from `#shared/util/text/pluralize` rather than a hand-rolled plural suffix — see the string-utils skill.",
+        "Use `pluralize(word, count)` from `@esposter/shared` rather than a hand-rolled plural suffix — see the string-utils skill.",
       selector:
         "ConditionalExpression:matches([consequent.value=''][alternate.value='s'], [consequent.value='s'][alternate.value=''])",
     },
@@ -185,7 +186,7 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
     },
     {
       // A procedure whose handler inserts on conflict writes a row it creates when absent, so its name is the upsert's,
-      // Not the update's. The name is what a caller and a tool reads the write as
+      // Not the update's. The name is what a caller and a tool read the write as: an upsert.
       message:
         "A procedure that inserts on conflict is an upsert — name it `upsert*`, not `update*` (see the trpc skill's procedure naming).",
       selector:

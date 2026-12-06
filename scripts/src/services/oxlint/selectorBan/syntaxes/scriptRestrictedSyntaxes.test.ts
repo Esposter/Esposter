@@ -22,7 +22,7 @@ describe("scriptRestrictedSyntaxes", () => {
       {
         filePath: "satisfiedConfiguration.ts",
         name: "satisfiedConfiguration",
-        source: `export const DialogStyle = { fontFamily: "Arial" } as const satisfies TextStyle;`,
+        source: `export const DialogStyle = { fontFamily: "a" } as const satisfies TextStyle;`,
         violations: 0,
       },
       // A relational read's `with` is keyed by relation names and holds booleans, so it is no value set
