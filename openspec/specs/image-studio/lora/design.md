@@ -24,14 +24,14 @@ Combining takes a fraction of a second for one file and tens of seconds for two,
 
 ## Key files
 
-| File                                                          | Role                                                                         |
-| :------------------------------------------------------------ | :--------------------------------------------------------------------------- |
-| `packages/image-diffusion/src/lora/mapLoraKeys.ts`            | maps a file's keys to slots and lists the rest                               |
-| `packages/image-diffusion/src/lora/fillLoraSlots.ts`          | one file fed directly, several combined                                      |
-| `packages/image-diffusion/src/safetensors/readSafetensors.ts` | the file's tensors                                                           |
-| `apps/web/app/services/imageStudio/imageStudioLoraSlots.ts`   | the published build's slots, written by `pnpm -C scripts image-studio:slots` |
-| `apps/web/app/services/imageStudio/worker/readLoraFeeds.ts`   | the feeds kept between generations                                           |
-| `apps/web/app/components/ImageStudio/LoraPanel.vue`           | the files, their strengths and what was skipped                              |
+| File                                                          | Role                                                                           |
+| :------------------------------------------------------------ | :----------------------------------------------------------------------------- |
+| `packages/image-diffusion/src/lora/mapLoraKeys.ts`            | maps a file's keys to slots and lists the rest                                 |
+| `packages/image-diffusion/src/lora/fillLoraSlots.ts`          | one file fed directly, several combined                                        |
+| `packages/image-diffusion/src/safetensors/readSafetensors.ts` | the file's tensors                                                             |
+| `apps/web/app/services/imageStudio/imageStudioLoraSlots.ts`   | the published build's slots, written by `pnpm -C scripts image-studio convert` |
+| `apps/web/app/services/imageStudio/worker/readLoraFeeds.ts`   | the feeds kept between generations                                             |
+| `apps/web/app/components/ImageStudio/LoraPanel.vue`           | the files, their strengths and what was skipped                                |
 
 ## Notes
 

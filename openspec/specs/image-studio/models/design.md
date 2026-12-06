@@ -31,11 +31,11 @@ Confirming asks the browser to persist the storage, beside the download rather t
 
 ### The runtime's wasm
 
-ONNX Runtime Web's asyncify wasm is over both the size Cloudflare accepts for a static asset and the size a hosted object may be. The Vite config resolves `onnxruntime-web` through its extern-wasm export condition, so the bundle emits only the glue module. The wasm is cut in two parts, named with the runtime's version, and published in the `image-studio` scope beside the model. `configureOrtRuntime` joins them from the cache before the first session, and a part the cache lacks fails the load. A new runtime version is cut and published again.
+ONNX Runtime Web's asyncify wasm is over both the size Cloudflare accepts for a static asset and the size a hosted object may be. The Vite config resolves `onnxruntime-web` through its extern-wasm export condition, so the bundle emits only the glue module. `pnpm -C scripts image-studio runtime` cuts the installed wasm in two parts, published in the `image-studio` scope beside the model. `configureOrtRuntime` joins them from the cache before the first session, and a part the cache lacks fails the load. The names carry no version, and a test holds the committed lock to the installed runtime's bytes, so a runtime bump cannot ship ahead of its parts.
 
 ### The weights
 
-`pnpm -C scripts image-studio:convert` reads the official release, checks that each component's licence is Apache-2.0 or MIT, and exports the denoiser with its LoRA slots, the text encoder and the decoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, measures each against the PyTorch reference on fixed prompts and seeds, and names the smaller build under `MAX_RELATIVE_DIFFERENCE`. The int4 denoiser measured far over that bar, so the published build is int8. Once a build is named, the command deletes its fp32 exports and the build it rejected; a run that stops or names none keeps them, to resume from.
+`pnpm -C scripts image-studio convert` reads the official release, checks that the licence the release declares is Apache-2.0 or MIT and that each component is there, and exports the denoiser with its LoRA slots, the text encoder and the decoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, measures each against the PyTorch reference on fixed prompts and seeds, and names the smaller build under `MAX_RELATIVE_DIFFERENCE`. The int4 denoiser measured far over that bar, so the published build is int8. The command then stages the named build, with its licence and notice, into the folder that is published, writes the page's LoRA slot list from it, and deletes its exports and builds. A run that stops or names none keeps them, to resume from.
 
 The export is Python run by `uv`, each entry script pinning its dependencies inline, so the repository keeps no Python environment. What the export had to change:
 
@@ -44,7 +44,7 @@ The export is Python run by `uv`, each entry script pinning its dependencies inl
 - **Layers with a bias** are written by the exporter as a Gemm, which the quantizer turns into a quantized multiply and an add.
 - **Prompt length** is read from the tensor's shape, so one graph takes any prompt and any image size.
 
-Publishing is a separate step, `hosted-assets publish image-studio`, from the product's git-ignored folder. `hosted-assets pull image-studio` restores that folder on a machine that lacks it, which a publish from there needs first.
+Publishing is `hosted-assets publish image-studio`, which takes that git-ignored folder as it is. A file the folder lacks leaves the lock, so a machine that did not stage both the model and the runtime restores it with `hosted-assets pull image-studio --all` first.
 
 ## Key files
 
@@ -57,8 +57,8 @@ Publishing is a separate step, `hosted-assets publish image-studio`, from the pr
 | `apps/web/app/services/imageStudio/readImageStudioSessionFiles.ts` | the file layout the page reads from the lock          |
 | `apps/web/app/services/imageStudio/worker/configureOrtRuntime.ts`  | joins the wasm and names the glue                     |
 | `apps/web/shared/generated/hostedAssets/imageStudioLock.json`      | the committed lock of the model and the runtime parts |
-| `scripts/src/imageStudio/convertModel.ts`                          | the conversion command                                |
-| `scripts/src/services/imageStudio/convertImageStudioModel.ts`      | export, quantize, measure, name a build and clean up  |
+| `scripts/src/services/imageStudio/commands/imageStudioCommand.ts`  | the tool that stages the model and the runtime        |
+| `scripts/src/services/imageStudio/convertImageStudioModel.ts`      | export, quantize, measure, stage a build and clean up |
 
 ## Notes
 

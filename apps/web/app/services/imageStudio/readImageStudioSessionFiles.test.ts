@@ -1,8 +1,11 @@
 import type { HostedAssetLock } from "hosted-assets";
 
-import { ORT_WASM_PART_KEYS } from "#src/services/imageStudio/constants";
+import { IMAGE_STUDIO_SCOPE, ORT_WASM_PART_KEYS } from "#src/services/imageStudio/constants";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { describe, expect, test } from "vitest";
 
 describe(readImageStudioSessionFiles, () => {
@@ -46,5 +49,26 @@ describe(readImageStudioSessionFiles, () => {
     expect(
       [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => (graph?.externalData.length ?? 0) > 0),
     ).toStrictEqual([true, true, true]);
+  });
+
+  // A runtime bump leaves the published parts behind its bundled glue, which no page load survives. Restore the folder
+  // With `hosted-assets pull image-studio --all`, run `image-studio runtime`, then publish
+  test("the committed lock holds the installed runtime's wasm", async () => {
+    expect.hasAssertions();
+
+    const wasm = await readFile(
+      createRequire(import.meta.url).resolve("onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm"),
+    );
+    const partBytes = Math.ceil(wasm.byteLength / ORT_WASM_PART_KEYS.length);
+
+    expect(
+      ORT_WASM_PART_KEYS.map((key) => imageStudioLock.objects[`${IMAGE_STUDIO_SCOPE}/${key}`]?.sha256),
+    ).toStrictEqual(
+      ORT_WASM_PART_KEYS.map((_key, index) =>
+        createHash("sha256")
+          .update(wasm.subarray(index * partBytes, (index + 1) * partBytes))
+          .digest("hex"),
+      ),
+    );
   });
 });

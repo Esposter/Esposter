@@ -55,8 +55,8 @@ describe("imageStudio", () => {
     textEncoder: { externalData: [], graph: { path: "textEncoder.onnx", url: "https://a/textEncoder" } },
     tokenizer: { path: "tokenizer.json", url: "https://a/tokenizer" },
     wasmParts: [
-      { path: "ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm", url: "https://a/wasmPart0" },
-      { path: "ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm", url: "https://a/wasmPart1" },
+      { path: "ort-wasm-simd-threaded.asyncify.part0.wasm", url: "https://a/wasmPart0" },
+      { path: "ort-wasm-simd-threaded.asyncify.part1.wasm", url: "https://a/wasmPart1" },
     ],
   };
   const generateRequest = (id: number) => ({

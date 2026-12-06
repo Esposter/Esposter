@@ -8,8 +8,8 @@ export const REFERENCE_DOWNLINK_MBPS = 100;
 // Reads by bare file name, and the tokenizer
 export const Z_IMAGE_TURBO_FOLDER = "z-image-turbo/";
 // The parts ONNX Runtime Web's asyncify wasm is cut into, each under the hosted object cap, in the order they join into
-// The installed file. The name carries the runtime's version
+// The installed file, which `pnpm -C scripts image-studio runtime` cuts them from
 export const ORT_WASM_PART_KEYS: readonly string[] = [
-  "ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm",
-  "ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm",
+  "ort-wasm-simd-threaded.asyncify.part0.wasm",
+  "ort-wasm-simd-threaded.asyncify.part1.wasm",
 ];

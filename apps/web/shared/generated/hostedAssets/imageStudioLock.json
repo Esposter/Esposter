@@ -1,13 +1,13 @@
 {
   "indexes": {},
   "objects": {
-    "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm": {
+    "image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm": {
       "bytes": 14373869,
       "extension": ".wasm",
       "scope": "image-studio",
       "sha256": "d71771c5fe01a8a2bb08b3bd44a8b49c20d3f301c1b32e800b6b8f7e193fae99"
     },
-    "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm": {
+    "image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm": {
       "bytes": 14373869,
       "extension": ".wasm",
       "scope": "image-studio",

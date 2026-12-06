@@ -42,13 +42,13 @@ const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
           scope: "image-studio",
           sha256: "4".repeat(64),
         },
-        "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm": {
+        "image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm": {
           bytes: size,
           extension: ".wasm",
           scope: "image-studio",
           sha256: "5".repeat(64),
         },
-        "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm": {
+        "image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm": {
           bytes: size,
           extension: ".wasm",
           scope: "image-studio",
@@ -212,8 +212,8 @@ describe("imageStudio", () => {
         urlOf("image-studio/z-image-turbo/denoiser.onnx"),
         urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
         urlOf("image-studio/z-image-turbo/tokenizer.json"),
-        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
-        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
+        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
+        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
       ].map((url) => cache.put(url, new Response())),
     );
     await mountImageStudio();
@@ -318,8 +318,8 @@ describe("imageStudio", () => {
       urlOf("image-studio/z-image-turbo/denoiser.onnx"),
       urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
       urlOf("image-studio/z-image-turbo/tokenizer.json"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
     ]);
     await Promise.all(
       [urlOf("image-studio/z-image-turbo/decoder.onnx"), urlOf("image-studio/z-image-turbo/denoiser.onnx")].map((url) =>
@@ -332,8 +332,8 @@ describe("imageStudio", () => {
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
       urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
       urlOf("image-studio/z-image-turbo/tokenizer.json"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
     ]);
   });
 

@@ -1,0 +1,7 @@
+Z-Image Turbo, ONNX build
+
+The denoiser, text encoder and decoder in this folder are the weights of Z-Image Turbo
+(https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), released by Tongyi-MAI under the Apache License, Version 2.0, whose
+text is the LICENSE file beside this one. They are converted to ONNX and quantized to int8 weights, the denoiser with a
+LoRA slot beside each attention and feed-forward layer. The slot construction is adapted from anima-webgpu
+(https://github.com/joykst96/anima-webgpu), export/add_lora_slots.py, which is MIT-licensed.

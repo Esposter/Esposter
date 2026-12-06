@@ -16,21 +16,16 @@ describe(removeConversionLeftovers, () => {
     await rm(directory, { force: true, recursive: true });
   });
 
-  test("only the selected build and its marker are kept", async () => {
+  test("each output goes with its finished marker, and nothing beside it", async () => {
     expect.hasAssertions();
 
-    const workDirectory = join(directory, "work");
-    const buildDirectories = [join(directory, "int4"), join(directory, "int8")];
-    await Promise.all(
-      [workDirectory, ...buildDirectories].map(async (output) => {
-        await mkdir(output);
-        await writeFile(join(output, TEST_FILENAME), "");
-        await writeFile(`${output}.complete`, "");
-      }),
-    );
+    const output = join(directory, "output");
+    await mkdir(output);
+    await writeFile(`${output}.complete`, "");
+    await writeFile(join(directory, TEST_FILENAME), "");
 
-    await removeConversionLeftovers(workDirectory, buildDirectories, join(directory, "int8"));
+    await removeConversionLeftovers([output]);
 
-    await expect(readdir(directory)).resolves.toStrictEqual(["int8", "int8.complete"]);
+    await expect(readdir(directory)).resolves.toStrictEqual([TEST_FILENAME]);
   });
 });

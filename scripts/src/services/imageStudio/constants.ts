@@ -12,15 +12,28 @@ export const IMAGE_STUDIO_CACHE_DIRECTORY: string = join(CACHE_ROOT, "image-stud
 export const Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "z-image-turbo");
 export const BUILDS_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "builds");
 // The fp32 graphs one conversion exports, and the PyTorch reference it measures the builds against
-export const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
+const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
 export const DENOISER_DIRECTORY: string = join(WORK_DIRECTORY, "denoiser");
 export const TEXT_ENCODER_DIRECTORY: string = join(WORK_DIRECTORY, "text-encoder");
 export const DECODER_DIRECTORY: string = join(WORK_DIRECTORY, "decoder");
 export const MEASURE_DIRECTORY: string = join(WORK_DIRECTORY, "measure");
 export const TEXT_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "text-reference.npz");
 export const REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "reference.npz");
+// The folder the published files are staged in, which git ignores, so the lock is the only committed record of them
+const IMAGE_STUDIO_FOLDER = "apps/web/shared/generated/hostedAssets/imageStudio";
+export const IMAGE_STUDIO_PRODUCT_DIRECTORY: string = join(REPOSITORY_ROOT, IMAGE_STUDIO_FOLDER);
+// The model's folder in it, which the page reads the graphs, weights and tokenizer from
+export const MODEL_DIRECTORY: string = join(IMAGE_STUDIO_PRODUCT_DIRECTORY, "z-image-turbo");
+// The installed runtime's wasm and the names of the parts it is published as, which the page's list matches
+export const ORT_WASM_SPECIFIER = "onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm";
+export const ORT_WASM_PART_NAMES: readonly string[] = [
+  "ort-wasm-simd-threaded.asyncify.part0.wasm",
+  "ort-wasm-simd-threaded.asyncify.part1.wasm",
+];
 // The Python scripts a conversion runs under uv, each a single-file script with its own dependency block
 export const CONVERT_DIRECTORY: string = join(REPOSITORY_ROOT, "scripts", "src", "imageStudio", "convert");
+// The licence and notice published beside the weights
+export const MODEL_NOTICES_DIRECTORY: string = join(CONVERT_DIRECTORY, "modelNotices");
 export const MEASURE_SCRIPT: string = "measure.py";
 export const QUANTIZE_SCRIPT: string = "quantize.py";
 export const UV_COMMAND = "uv";
@@ -47,8 +60,7 @@ export const IMAGE_STUDIO_LORA_SLOTS_PATH: string = join(
   "imageStudio",
   "imageStudioLoraSlots.ts",
 );
-// The lock the image studio's hosted files are committed under, from the repository root as git names it. Its files sit
-// In the folder beside it, which git ignores, so the lock is the only committed record of them
+// The lock the image studio's hosted files are committed under, from the repository root as git names it
 export const IMAGE_STUDIO_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/imageStudioLock.json";
 // The image studio's files as one files product under its one scope: the ONNX Runtime Web wasm the runtime is joined
 // From, and the model's files once they are published under the same scope
@@ -57,9 +69,5 @@ export const IMAGE_STUDIO_PRODUCT: HostedAssetProduct = {
   lockRepositoryPath: IMAGE_STUDIO_LOCK_REPOSITORY_PATH,
   name: "image-studio",
   scopes: ["image-studio"],
-  source: {
-    folder: "apps/web/shared/generated/hostedAssets/imageStudio",
-    kind: HostedAssetSourceKind.Files,
-    unhostedExtensions: [],
-  },
+  source: { folder: IMAGE_STUDIO_FOLDER, kind: HostedAssetSourceKind.Files, unhostedExtensions: [] },
 };

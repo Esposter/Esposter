@@ -5,7 +5,7 @@ import { jsonDateParse } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { describe, expect, test } from "vitest";
 
-describe("image-studio:convert self-test", () => {
+describe("image-studio convert self-test", () => {
   // Measured warm over two runs: the test body took 35 to 46 seconds on the converter's machine.
   // The bound leaves room for a cold uv cache, which downloads the scripts' dependencies before the self-test starts.
   // That download is not measured.
