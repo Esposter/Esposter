@@ -95,8 +95,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | trpc-msw                   | createTRPCMsw.js              |    3575 |    3.5 |
 | vue-editor-layout-headless | index.d.ts                    |    3477 |    3.4 |
 | image-diffusion            | index.js                      |    3361 |    3.3 |
-| tresjs-nuxt                | **/*.js                       |    3304 |    3.2 |
 | hosted-assets              | index.js                      |    3284 |    3.2 |
+| tresjs-nuxt                | **/*.js                       |    3281 |    3.2 |
 | trpc-msw                   | **/*.js                       |    3181 |    3.1 |
 | genshin-world              | terrainTileWorker.js          |    3027 |    3.0 |
 | vue-canvas-frame-headless  | **/*.js                       |    2923 |    2.9 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13501870 bytes, 13185.4 KiB, 12.88 MiB
+**Total:** 183 files, 13501847 bytes, 13185.4 KiB, 12.88 MiB
