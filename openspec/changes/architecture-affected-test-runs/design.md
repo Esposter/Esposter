@@ -52,20 +52,17 @@ flowchart TD
 
 The repository writes: the `Test Base` job that runs the action, the `--changed` flag and the conditions that drop it, one `jq` input and one concurrency key, and the resume row.
 
-### Dependents: the graph crosses packages for most projects, and not for the app
+### Dependents: the graph reaches a sibling only through its source export
 
 The probe of task 1 ran the selection over real diffs on this repository, and the result changes what the design can claim.
 
-- **A file-granular selection works.** The eleven files of a recent commit to the shared package and the lint scripts select under one percent of the test files. Five files of one app commit select under three percent of the app's tests, and one leaf file of the app selects about ten.
-- **The graph reaches the packages that resolve siblings through the `source` export condition**, which the shared Vitest configuration sets. A change to the shared package's barrel selects the test files of the other packages that import it.
-- **It does not reach the app.** The app builds its own configuration through Nuxt's wiring and reaches its sibling packages through their built output, which git does not track. A change to the shared package's barrel selects none of the app's tests, and a change to the database package's barrel selects none of its server tests. The app holds more than half of the recorded test time, and the world package, which also selected next to nothing, about a sixth.
+- **A file-granular selection works inside a package.** One leaf file of the app selects about ten of its tests, and five files of one app commit select under three percent of the app's tests.
+- **The graph stops at a package's built output.** Vite keeps a set of resolve conditions per environment, and the shared Vitest configuration's `resolve.conditions` reaches only the client one. A test in the node environment, which is nearly every test of the app and most of the packages, resolved a sibling through its `dist`, which git does not track. A change to the shared package's barrel selected none of the app's tests, and a change to the database package's barrel selected none of its server tests. The app holds more than half of the recorded test time, and the world package about a sixth.
+- **Naming the source condition in the server environment's conditions closes it.** With `ssr.resolve.conditions` set beside `resolve.conditions`, the same probe reaches the app, the world package and every consumer. The suites of the database package and a sample of the app's server and shared tests pass on source, and nothing else changes in what a test imports.
 
-So `--changed` alone would let a change to a package pass its push without the tests of the app that consumes it. That has to be closed before the workflow changes, and task 1.5 decides how:
+The selection is then package-granular for the foundations, because every package exports one barrel and every test imports the barrel. A leaf file of the shared package selects about four fifths of all test files, and a leaf file of the database package or the engine selects the whole app, because the app's setup files import the shared, mock database and engine barrels. That is correct: those tests do load the changed code. Replaying the last sixty commits of the queue branch through the selection puts the median at under a tenth of the test files and the mean at about a sixth; a sixth of the commits reach the whole app, and a few that change a manifest or the lockfile run every file.
 
-1. **The app's tests resolve siblings through the `source` condition**, so the graph reaches the app and the selection stays file-granular. It is one configuration change, and it makes the app's tests run the siblings' source where production runs their built output.
-2. **A changed package selects every test of the projects that depend on it**, from pnpm's own `--filter "...[base]"`, beside `--changed` for the rest. It keeps the app's tests on built output, and a change to a package the app imports runs the app's whole project.
-
-The first is the preferred one; the second is the fallback if the app's tests do not hold up on source.
+The alternative that was weighed, pnpm's `--filter "...[base]"` beside `--changed`, selects every test of the projects that depend on a changed package. It gives the same coarse answer for the foundations and a coarser one for the rest, so it is not needed.
 
 ### The base is the last tested commit
 
@@ -136,6 +133,7 @@ When it is red, the repair goes through the one place a session already looks fi
 | A nightly red is a flake                                    | A re-dispatch settles it; a second red is real. Nothing waits on the nightly.                                                 |
 | A release ships a package the nightly found broken          | `release:gate` tests the packages on `main` before every version, independent of the nightly.                                 |
 | `--changed` meets a project in a way the probe did not      | Task 1.1 compares the selection with the full run's on real diffs before the workflow changes.                                |
+| A cold run transforms sibling source and a test times out   | A first cold run timed out a few tests of the database package and a rerun passed them; the first week's runs measure it.     |
 
 ## Not built
 
@@ -152,7 +150,8 @@ When it is red, the repair goes through the one place a session already looks fi
 | `.github/workflows/Deploy.yaml`                                 | Already deploys only a push run, so a nightly run never reaches it.                                                                                                   |
 | `apps/infra/src/github/actionsPermissions.ts`                   | Allows the base action, which GitHub refuses the whole workflow without.                                                                                              |
 | `vitest.config.ts`                                              | The root run `--changed` selects over, and where `forceRerunTriggers` is set once for every project.                                                                  |
-| `packages/configuration/src/services/getVitestConfiguration.ts` | The shared options, where the extra triggers and the coverage scope are stated.                                                                                       |
+| `packages/configuration/src/services/getVitestConfiguration.ts` | The shared options, where the server environment's source condition, the extra triggers and the coverage scope are stated.                                            |
+| `apps/web/vitest.config.ts`                                     | Names the source condition in the app's server environment, which Nuxt's wiring otherwise leaves on built output.                                                     |
 | `packages/configuration/src/services/DurationSequencer.ts`      | Splits the selected files over the shards by recorded duration.                                                                                                       |
 | `packages/configuration/src/services/TestTimingsReporter.ts`    | Writes a shard's durations; the merge keeps the record's other files.                                                                                                 |
 | `apps/web/server/trpc/liveTopicWakeCheckGlobal.ts`              | The web project's run-level wake check, which must read a `--changed` run as partial.                                                                                 |

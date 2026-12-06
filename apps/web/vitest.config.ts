@@ -1,7 +1,8 @@
 import { getNuxtEnvironmentOptions } from "#configuration/nuxtEnvironmentOptions";
 import { getVitestConfiguration } from "@esposter/configuration";
+import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { defineVitestProject } from "@nuxt/test-utils/config";
-import { mergeAlias } from "vite";
+import { defaultServerConditions, mergeAlias } from "vite";
 
 // `defineVitestProject` builds its own config rather than taking the shared factory's, so the factory's test options
 // Are handed in and only the app's own are written here: the project name every member is addressed by, the
@@ -43,8 +44,16 @@ vitestConfig.test.globalSetup = [
 ];
 // `cloudflare:workers` exists only in the Workers runtime, so the server's imports of it resolve to the package whose
 // `env` `createMockDb` fills with the file's Miniflare bindings
+vitestConfig.ssr = {
+  ...vitestConfig.ssr,
+  resolve: {
+    ...vitestConfig.ssr?.resolve,
+    conditions: [SOURCE_CONDITION, ...(vitestConfig.ssr?.resolve?.conditions ?? defaultServerConditions)],
+  },
+};
 vitestConfig.resolve = {
   ...vitestConfig.resolve,
+  conditions: [SOURCE_CONDITION, ...defaultServerConditions],
   alias:
     mergeAlias(vitestConfig.resolve?.alias, { "cloudflare:workers": "@esposter/db-mock/cloudflare-workers" }) ?? {},
 };

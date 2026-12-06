@@ -26,6 +26,7 @@ export const getVitestConfiguration = (
       // `module` and `node` silently re-resolves half the dependency tree.
       conditions: [SOURCE_CONDITION, ...defaultServerConditions],
     },
+    ssr: { resolve: { conditions: [SOURCE_CONDITION, ...defaultServerConditions] } },
     test: {
       exclude: [...configDefaults.exclude, BROWSER_TEST_GLOB],
       ...(projectDirectory ? { globalSetup: getMockDatabaseGlobalSetup(projectDirectory) } : {}),
