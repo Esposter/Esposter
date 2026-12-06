@@ -6,11 +6,9 @@ const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.d
   setupFiles: ["./src/test/setup.ts"],
 });
 
-// `cloudflare:workers` exists only in the Workers runtime, so the Worker's imports of it resolve to the package whose
-// `env` `createMockDb` fills with the file's Miniflare bindings
-const vitestConfig: ViteUserConfig = {
+const jobsVitestConfiguration: ViteUserConfig = {
   ...vitestConfiguration,
   resolve: { ...vitestConfiguration.resolve, alias: { "cloudflare:workers": "@esposter/db-mock/cloudflare-workers" } },
 };
 
-export default vitestConfig;
+export default jobsVitestConfiguration;
