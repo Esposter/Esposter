@@ -52,9 +52,20 @@ flowchart TD
 
 The repository writes: the `Test Base` job that runs the action, the `--changed` flag and the conditions that drop it, one `jq` input and one concurrency key, and the resume row.
 
-### Dependents come from the graph already
+### Dependents: the graph crosses packages for most projects, and not for the app
 
-Every project's tests resolve the sibling packages through the `source` export condition, to their source rather than their built output, so a change to `packages/shared/src` sits inside the import graph of every consumer's tests, and `--changed` selects them across projects. A workspace dependency graph walk would add nothing the import graph does not already say.
+The probe of task 1 ran the selection over real diffs on this repository, and the result changes what the design can claim.
+
+- **A file-granular selection works.** The eleven files of a recent commit to the shared package and the lint scripts select under one percent of the test files. Five files of one app commit select under three percent of the app's tests, and one leaf file of the app selects about ten.
+- **The graph reaches the packages that resolve siblings through the `source` export condition**, which the shared Vitest configuration sets. A change to the shared package's barrel selects the test files of the other packages that import it.
+- **It does not reach the app.** The app builds its own configuration through Nuxt's wiring and reaches its sibling packages through their built output, which git does not track. A change to the shared package's barrel selects none of the app's tests, and a change to the database package's barrel selects none of its server tests. The app holds more than half of the recorded test time, and the world package, which also selected next to nothing, about a sixth.
+
+So `--changed` alone would let a change to a package pass its push without the tests of the app that consumes it. That has to be closed before the workflow changes, and task 1.5 decides how:
+
+1. **The app's tests resolve siblings through the `source` condition**, so the graph reaches the app and the selection stays file-granular. It is one configuration change, and it makes the app's tests run the siblings' source where production runs their built output.
+2. **A changed package selects every test of the projects that depend on it**, from pnpm's own `--filter "...[base]"`, beside `--changed` for the rest. It keeps the app's tests on built output, and a change to a package the app imports runs the app's whole project.
+
+The first is the preferred one; the second is the fallback if the app's tests do not hold up on source.
 
 ### The base is the last tested commit
 
@@ -79,7 +90,7 @@ The tests that read the repository from disk are concentrated in `scripts`, whic
 
 ### The shards, the report and the timings
 
-The shard matrix and every required check keep their names: `Coverage (1)` to `Coverage (8)` and `Merge Coverage` still report, so the ruleset needs no apply. A shard whose share is empty passes through `--passWithNoTests`. Each shard still pays its setup, so a small selection saves the tests and not the eight setups; lowering the shard count is one list edit and one ruleset apply, and waits for a measurement of selections in practice.
+The shard matrix and every required check keep their names: `Coverage (1)` to `Coverage (8)` and `Merge Coverage` still report, so the ruleset needs no apply. A shard whose share is empty passes through `--passWithNoTests`. Each shard still pays its setup, and `--changed` adds a crawl of every test file's imports before the shard's files are chosen, about half a minute with the transforms cached and a few minutes cold on the probe machine, so a small selection saves the tests and not the eight setups and crawls; lowering the shard count is one list edit and one ruleset apply, and waits for a measurement of selections in practice.
 
 The merge job emits the report the shards' blobs carry. On a push that report covers the files the diff changed, the figure a reviewer asks of a change, and on the nightly it covers the repository. It uploads the `coverage` artifact either way.
 
