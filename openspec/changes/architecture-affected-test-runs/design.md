@@ -72,7 +72,7 @@ A commit `main` receives is the one `ai/queue` ran green, so that run is its bas
 
 The lookup lists only runs of the push event, so a nightly run, which is not one, never becomes a base. A green nightly does not shorten the next push's diff, which costs a longer selection and never a missed one.
 
-The lookup has no fallback to the parent commit, the unsound base above: with no match the pipeline fails, and a failed `Test Base` leaves the shards without `--changed`, so a push with no tested ancestor, a history the run list no longer reaches and a rewritten branch all run every file.
+The lookup has no fallback to the parent commit, the unsound base above: with no match the base is empty, and an empty base leaves the shards without `--changed`. The job never fails for it, since a failed job would skip the shards. A push with no tested ancestor, a history the run list no longer reaches and a rewritten branch all run every file.
 
 ### What the selection cannot see
 
@@ -98,7 +98,7 @@ Two steps assume a whole run and change:
 
 ### The nightly run
 
-`CI.yaml` gains a `schedule` and a `workflow_dispatch`, with no second workflow. Its jobs are the same, `Test Base` is skipped, and the shards run without `--changed`. A schedule runs on the default branch, `ai/queue`, and fires before the release workflow, so a red is known before the release gate runs. Deploy already deploys only a `push` run, so a nightly run never deploys. The concurrency key gains the event name, so a nightly run neither waits behind nor replaces a push's run on the same branch.
+`CI.yaml` gains a `schedule` and a `workflow_dispatch`, with no second workflow. Its jobs are the same, `Test Base` outputs no base, and the shards run without `--changed`. A schedule runs on the default branch, `ai/queue`, and fires before the release workflow, so a red is known before the release gate runs. Deploy already deploys only a `push` run, so a nightly run never deploys. The concurrency key gains the event name, so a nightly run neither waits behind nor replaces a push's run on the same branch.
 
 When it is red, the repair goes through the one place a session already looks first. `pnpm ai:resume` gains a row for the newest scheduled or dispatched run on `ai/queue`: when it is red the row lists its failed jobs and the failing test files from the log, and when it is green or running the row is `ok`. The session fixes the break on `ai/queue` like any red there, dispatches the run with `gh workflow run CI.yaml --ref ai/queue`, and the row clears when the newest such run is green. A red a second run reproduces is real; one it does not is a flake, which the session records as the review's flaky-test finding is. The row is a reminder that stays until it clears and never a gate on a push, so nothing can hold forever.
 
