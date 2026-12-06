@@ -10,8 +10,8 @@ import {
   TRES_CANVAS_NAME,
   TRES_PACKAGE_SCOPE,
 } from "#src/services/constants";
-import { getExportNames } from "#src/services/getExportNames";
-import { getTresPackageNames } from "#src/services/getTresPackageNames";
+import { readExportNames } from "#src/services/readExportNames";
+import { readTresPackageNames } from "#src/services/readTresPackageNames";
 import { addComponent, addImports, addVitePlugin, createResolver, defineNuxtModule, resolvePath } from "@nuxt/kit";
 import { defu } from "defu";
 
@@ -27,7 +27,7 @@ const tresjsModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>(
     const { resolve } = createResolver(import.meta.url);
     nuxt.options.build.transpile.push(TRES_PACKAGE_SCOPE_REGEX);
     nuxt.options.vue.compilerOptions.isCustomElement = checkIsTresCustomElement;
-    const coreExportNames = await getExportNames(await resolvePath(CORE_PACKAGE_NAME));
+    const coreExportNames = await readExportNames(await resolvePath(CORE_PACKAGE_NAME));
     addImports([
       ...coreExportNames.filter((name) => name.startsWith("use")).map((name) => ({ from: CORE_PACKAGE_NAME, name })),
       { as: "extendTres", from: CORE_PACKAGE_NAME, name: "extend" },
@@ -36,12 +36,12 @@ const tresjsModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>(
     nuxt.hook("prepare:types", ({ references }) => {
       references.push({ types: CORE_PACKAGE_NAME });
     });
-    const packageNames = new Set([...(options.modules ?? []), ...(await getTresPackageNames(nuxt.options.rootDir))]);
+    const packageNames = new Set([...(options.modules ?? []), ...(await readTresPackageNames(nuxt.options.rootDir))]);
     const packageExports = await Promise.all(
       Array.from(packageNames, async (packageName) => {
         const entryPath = await resolvePath(packageName);
         if (entryPath === packageName) return [];
-        return (await getExportNames(entryPath)).map((name) => ({ name, packageName }));
+        return (await readExportNames(entryPath)).map((name) => ({ name, packageName }));
       }),
     );
     for (const { name, packageName } of packageExports.flat())
@@ -53,7 +53,6 @@ const tresjsModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>(
     addComponent({ filePath: await resolvePath(resolve("./runtime/TresCanvas.client")), name: TRES_CANVAS_NAME });
     addComponent({ filePath: await resolvePath(resolve("./runtime/TresCanvas.server")), name: TRES_CANVAS_NAME });
     if (options.glsl) {
-      // The plugin is an optional peer, so it is loaded only when enabled.
       // A static import would fail every consumer that leaves it out.
       /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the optional peer is loaded only when
          enabled */
