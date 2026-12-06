@@ -128,6 +128,8 @@ const knipConfiguration: KnipConfig = {
       // The sorting plugin reads its rules' folder at load and imports each rule by a path knip cannot follow, so each
       // Rule module is an entry, its test left out
       entry: ["src/oxlint/**/*.ts", "src/services/oxlint/sorting/rules/!(*.test).ts"],
+      // The Vue plugins its tests compile with write the declarations, as they do in each package that mounts components
+      ignore: ["**/auto-imports.d.ts"],
       // Loaded by path through createRequire, which knip cannot follow
       ignoreDependencies: ["jscpd"],
     },
