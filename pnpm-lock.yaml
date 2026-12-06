@@ -356,10 +356,10 @@ catalogs:
       specifier: ^5.12.0
       version: 5.12.0
     '@trpc/client':
-      specifier: ^11.36.3
+      specifier: ^11.36.5
       version: 11.36.5
     '@trpc/server':
-      specifier: ^11.36.3
+      specifier: ^11.36.5
       version: 11.36.5
     '@tsdown/css':
       specifier: ^0.23.8
