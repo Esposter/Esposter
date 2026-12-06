@@ -108,7 +108,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           base=$(git rev-list "$GITHUB_SHA" | grep -m1 -Fxf <(gh run list --workflow CI.yaml --event push --status success --limit 100 --json headSha --jq '.[].headSha')) || true
-          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "base=$base" | tee -a "$GITHUB_OUTPUT"
 
   coverage:
     name: Coverage

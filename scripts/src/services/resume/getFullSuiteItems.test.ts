@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 describe(getFullSuiteItems, () => {
   const red: CiRun = {
     conclusion: "failure",
-    createdAt: "2026-01-01T00:00:00Z",
+    createdAt: new Date(0).toISOString(),
     databaseId: 1,
     headSha: "",
     status: "completed",
@@ -16,8 +16,8 @@ describe(getFullSuiteItems, () => {
   test("a red nightly run is listed on resume", () => {
     expect.hasAssertions();
 
-    expect(getFullSuiteItems([red])).toMatchObject([
-      { text: "a run of every test file is red: gh run view 1 --log-failed" },
+    expect(getFullSuiteItems([red]).map(({ text }) => text)).toStrictEqual([
+      "a run of every test file is red: gh run view 1 --log-failed",
     ]);
   });
 
@@ -25,7 +25,7 @@ describe(getFullSuiteItems, () => {
     expect.hasAssertions();
 
     expect(
-      getFullSuiteItems([red, { ...red, conclusion: "success", createdAt: "2026-01-02T00:00:00Z" }]),
+      getFullSuiteItems([red, { ...red, conclusion: "success", createdAt: new Date(1).toISOString() }]),
     ).toStrictEqual([]);
   });
 });
