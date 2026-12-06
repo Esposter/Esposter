@@ -1,3 +1,5 @@
+import { MAIN_BRANCH, QUEUE_BRANCH } from "#src/services/shared/constants";
+
 // A pending path is grouped by this many leading path segments
 export const TREE_GROUP_SEGMENT_COUNT = 2;
 export const TREE_ACTION = "finish, commit or record each; never discard";
@@ -10,6 +12,10 @@ export const WATCHER_ACTION =
 export const WATCHER_MISSING_TEXT = "machine watcher not running";
 export const FULL_SUITE_ACTION =
   "fix the failed files on ai/queue, then gh workflow run CI.yaml --ref ai/queue and watch it pass";
-// The events of a run that tests every file: the nightly schedule and a dispatch
-export const FULL_SUITE_EVENTS: readonly string[] = ["schedule", "workflow_dispatch"];
+// The runs that test every file: the nightly schedule, which GitHub starts on the default branch,
+// And a dispatch on the queue branch
+export const FULL_SUITE_RUNS: readonly { branch: string; event: string }[] = [
+  { branch: MAIN_BRANCH, event: "schedule" },
+  { branch: QUEUE_BRANCH, event: "workflow_dispatch" },
+];
 export const FULL_SUITE_RUN_FIELDS = "conclusion,createdAt,databaseId,status,url";

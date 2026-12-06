@@ -5,19 +5,18 @@ import type { ResumeItem } from "#src/models/resume/ResumeItem";
 import { CI_WORKFLOW_FILE, FAILED_JOB_CONCLUSIONS } from "#src/services/ci/constants";
 import { getErrorLines } from "#src/services/ci/getErrorLines";
 import { readFailedJobLog } from "#src/services/ci/readFailedJobLog";
-import { FULL_SUITE_EVENTS, FULL_SUITE_RUN_FIELDS } from "#src/services/resume/constants";
+import { FULL_SUITE_RUN_FIELDS, FULL_SUITE_RUNS } from "#src/services/resume/constants";
 import { getFullSuiteItems } from "#src/services/resume/getFullSuiteItems";
 import { runToolAsync } from "#src/services/resume/runToolAsync";
-import { QUEUE_BRANCH } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 
 const FAIL_LINE_REGEX = /\bFAIL\b/u;
-
-// The newest scheduled run and the newest dispatched one on the queue branch, whose newer one the row reads
+// The newest scheduled run on the default branch and the newest dispatched one on the queue branch,
+// Whose newer one the row reads
 export const readFullSuiteItems = async (): Promise<ResumeItem[]> => {
   const runs = (
     await Promise.all(
-      FULL_SUITE_EVENTS.map(async (event) =>
+      FULL_SUITE_RUNS.map(async ({ branch, event }) =>
         parseMachineJson<FullSuiteRun[]>(
           await runToolAsync("gh", [
             "run",
@@ -25,7 +24,7 @@ export const readFullSuiteItems = async (): Promise<ResumeItem[]> => {
             "--workflow",
             CI_WORKFLOW_FILE,
             "--branch",
-            QUEUE_BRANCH,
+            branch,
             "--event",
             event,
             "--limit",
