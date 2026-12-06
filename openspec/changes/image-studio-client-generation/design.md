@@ -42,7 +42,7 @@ flowchart TD
 
 ### The models
 
-The page reads WebGPU first. With no adapter, or an adapter without `shader-f16`, it shows a notice naming the browsers that run the page, Chrome and Edge, and it never offers a download. WebGPU tells a page nothing about a card's memory, so the page reads the adapter's buffer limits and, after the first load, times one denoising step. It defaults to low-memory mode and a 768×768 image when that step is slow, and to 1024×1024 otherwise. The user can always change either. In low-memory mode the worker releases the text encoder's session once the prompt is encoded, so the encoder and the denoiser are never on the GPU together.
+The page reads WebGPU first. With no adapter, or an adapter without `shader-f16`, it shows a notice naming the browsers that run the page, Chrome and Edge, and it never offers a download. WebGPU tells a page nothing about a card's memory, so the page starts at a small image size the reader can raise, and a generation the card cannot hold says to try a smaller one. Switching the model's parts on and off the card for a small one is [deferred](../../deferred/image-studio/low-memory-mode/design.md).
 
 **Nothing downloads until the user confirms.** The model card shows a "Download" button that names the model's size. Pressing it opens a confirmation dialog built on the app's dialog shell. The dialog shows:
 
@@ -74,7 +74,7 @@ Each slot is three denoiser inputs, `<slot>.down`, `<slot>.up` and `<slot>.scale
 
 The files have one layout, which the converter writes and the page reads, in the model's folder `z-image-turbo/` under the scope: `text_encoder.onnx`, `denoiser.onnx` and `decoder.onnx`, each graph's weight shards as `<graph>-<index>.bin` beside it, which the graph refers to by bare file name, and `tokenizer.json`.
 
-After each step it reports progress and reads the cancel flag, so a cancellation lands within one step. A lost GPU device, or an allocation the GPU refuses, fails the generation with a message suggesting a smaller size or low-memory mode, and the sessions are rebuilt before the next generation.
+After each step it reports progress and reads the cancel flag, so a cancellation lands within one step. A lost GPU device, or an allocation the GPU refuses, fails the generation with a message suggesting a smaller size, and the sessions are rebuilt before the next generation.
 
 An image is saved as a PNG whose `iTXt` chunks carry the prompt, the seed, the size, the steps, the model and each LoRA's file name and strength.
 

@@ -30,13 +30,13 @@ The pipeline SHALL stop a cancelled generation before its next denoising step an
 
 ### Requirement: A generation the GPU cannot hold fails with a way forward
 
-The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message suggesting a smaller size or low-memory mode, and the next generation SHALL run on new sessions.
+The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message suggesting a smaller size, and the next generation SHALL run on new sessions.
 
 #### Scenario: A lost GPU device fails the generation with a message
 
 - **GIVEN** a generation in progress
 - **WHEN** the GPU device is lost
-- **THEN** the page shows a message suggesting a smaller size or low-memory mode
+- **THEN** the page shows a message suggesting a smaller size
 - **AND** the next generation creates its sessions again
 
 ### Requirement: A saved image carries its settings
