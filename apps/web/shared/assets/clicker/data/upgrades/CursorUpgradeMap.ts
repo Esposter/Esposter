@@ -1,52 +1,40 @@
 import type { Upgrade } from "#shared/models/clicker/data/upgrade/Upgrade";
 import type { Except } from "type-fest";
 
+import { getFingersMultiplier } from "#shared/assets/clicker/data/upgrades/CursorUpgradeMap/getFingersMultiplier";
+import { getMouseCursorMultiplier } from "#shared/assets/clicker/data/upgrades/CursorUpgradeMap/getMouseCursorMultiplier";
 import { EffectType } from "#shared/models/clicker/data/effect/EffectType";
 import { Target } from "#shared/models/clicker/data/Target";
 import { CursorUpgradeId } from "#shared/models/clicker/data/upgrade/CursorUpgradeId";
-import { getKeys, pluralize } from "@esposter/shared";
+import { getKeys } from "@esposter/shared";
 
-// Each fingers upgrade multiplies the gain from the Thousand Fingers by its own value.
-// Both its description and its effect are written once from that value
-const getFingersMultiplier = (value: number): Pick<Upgrade<CursorUpgradeId>, "description" | "effects"> => ({
-  description: `Multiplies the gain from ${CursorUpgradeId.ThousandFingers} by **${value}**.`,
-  effects: [
-    {
-      configuration: { itemType: Target.Upgrade, type: EffectType.Multiplicative },
-      targets: [CursorUpgradeId.ThousandFingers],
-      value,
-    },
-  ],
-});
+const THOUSAND_FINGERS_VALUE = 0.1;
 export const CursorUpgradeMap = {
   [CursorUpgradeId.ReinforcedIndexFinger]: {
-    description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
-    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
+    ...getMouseCursorMultiplier(),
     flavorDescription: "prod prod",
     price: 1e2,
     unlockConditions: [{ amount: 1, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.CarpalTunnelPreventionCream]: {
-    description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
-    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
+    ...getMouseCursorMultiplier(),
     flavorDescription: "it... it hurts to click...",
     price: 5e2,
     unlockConditions: [{ amount: 1, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.Ambidextrous]: {
-    description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
-    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
+    ...getMouseCursorMultiplier(),
     flavorDescription: "Look ma, both hands!",
     price: 1e4,
     unlockConditions: [{ amount: 10, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.ThousandFingers]: {
-    description: "The mouse and cursors gain **+0.1** cookies for each non-cursor object owned.",
+    description: `The mouse and cursors gain **+${THOUSAND_FINGERS_VALUE}** cookies for each non-cursor object owned.`,
     effects: [
       {
         configuration: { targets: [Target.Cursor], type: EffectType.BuildingAdditiveNor },
         targets: [Target.Mouse, Target.Cursor],
-        value: 0.1,
+        value: THOUSAND_FINGERS_VALUE,
       },
     ],
     flavorDescription: "clickity",
@@ -114,7 +102,6 @@ export const CursorUpgradeMap = {
     unlockConditions: [{ amount: 500, id: Target.Cursor, type: Target.Building }],
   },
 } as const satisfies Record<CursorUpgradeId, Except<Upgrade<CursorUpgradeId>, "id">>;
-// The order they unlock in, the cheapest first, which the store lists them in
 export const CURSOR_UPGRADE_ORDER = getKeys(CursorUpgradeMap).toSorted(
   (left, right) => CursorUpgradeMap[left].price - CursorUpgradeMap[right].price,
 );

@@ -1,16 +1,11 @@
 import type { Upgrade } from "#shared/models/clicker/data/upgrade/Upgrade";
 import type { Except } from "type-fest";
 
-import { EffectType } from "#shared/models/clicker/data/effect/EffectType";
+import { getGrandmaMultiplier } from "#shared/assets/clicker/data/upgrades/GrandmaUpgradeMap/getGrandmaMultiplier";
 import { Target } from "#shared/models/clicker/data/Target";
 import { GrandmaUpgradeId } from "#shared/models/clicker/data/upgrade/GrandmaUpgradeId";
-import { getKeys, pluralize } from "@esposter/shared";
+import { getKeys } from "@esposter/shared";
 
-// Every grandma upgrade doubles the grandmas, so its description and effect are written once
-const getGrandmaMultiplier = (): Pick<Upgrade<GrandmaUpgradeId>, "description" | "effects"> => ({
-  description: `${pluralize(Target.Grandma)} are **twice** as efficient.`,
-  effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Grandma], value: 2 }],
-});
 export const GrandmaUpgradeMap = {
   [GrandmaUpgradeId.ForwardsFromGrandma]: {
     ...getGrandmaMultiplier(),
@@ -103,7 +98,6 @@ export const GrandmaUpgradeMap = {
     unlockConditions: [{ amount: 550, id: Target.Grandma, type: Target.Building }],
   },
 } as const satisfies Record<GrandmaUpgradeId, Except<Upgrade<GrandmaUpgradeId>, "id">>;
-// The order they unlock in, the cheapest first, which the store lists them in
 export const GRANDMA_UPGRADE_ORDER = getKeys(GrandmaUpgradeMap).toSorted(
   (left, right) => GrandmaUpgradeMap[left].price - GrandmaUpgradeMap[right].price,
 );

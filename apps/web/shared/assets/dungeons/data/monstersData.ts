@@ -35,6 +35,6 @@ const MonstersDataMap = {
 } as const satisfies Record<MonsterKey, Except<Monster, "id" | "key" | "status">>;
 // Every species starts at full health with nothing earned, so its status is derived from its statistics rather
 // Than written beside them, where the two numbers could disagree
-export const monstersData: Except<Monster, "id">[] = parseDictionaryToArray(MonstersDataMap, "key").map((monsterData) =>
-  Object.assign(monsterData, { status: { experience: 0, health: monsterData.statistics.maxHealth } }),
+export const monstersData: Except<Monster, "id">[] = parseDictionaryToArray(MonstersDataMap, "key").map(
+  (monsterData) => ({ ...monsterData, status: { experience: 0, health: monsterData.statistics.maxHealth } }),
 );

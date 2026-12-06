@@ -1,9 +1,10 @@
 import { getById } from "#shared/services/dungeons/getById";
 import { NotFoundError } from "@esposter/shared";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(getById, () => {
-  const id = "id";
+  const id = v7();
 
   // Every lookup's caller goes on to write onto what it got back — a quantity, a position, a state
   test("hands out a copy, so a write to it never reaches the definition", () => {

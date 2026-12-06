@@ -1,10 +1,5 @@
-import { NotFoundError } from "@esposter/shared";
+import { getByField } from "#shared/services/dungeons/getByField";
 
-// The game's content lives in flat asset arrays keyed by a tiled id, so every lookup is a find-or-throw. It hands
-// Out a copy rather than the definition itself: callers go on to give what they looked up a quantity, a position or
-// A state of their own, and writing that onto the definition would reach everything built from it afterwards
-export const getById = <TItem extends { id: string }>(items: TItem[], id: TItem["id"], readerName: string) => {
-  const item = items.find((currentItem) => currentItem.id === id);
-  if (!item) throw new NotFoundError(readerName, id);
-  return structuredClone(item);
-};
+// A tiled id keys every item, so its lookup is getByField over the id
+export const getById = <TItem extends { id: string }>(items: TItem[], id: TItem["id"], readerName: string) =>
+  getByField(items, "id", id, readerName);

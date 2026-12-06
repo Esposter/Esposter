@@ -1,13 +1,8 @@
 import type { MonsterKey } from "#shared/models/dungeons/keys/MonsterKey";
 
 import { monstersData } from "#shared/assets/dungeons/data/monstersData";
-import { NotFoundError } from "@esposter/shared";
+import { getByField } from "#shared/services/dungeons/getByField";
 
-// A copy rather than the definition itself, for the reason getById gives, keyed by the species rather than an id: a
-// Monster's statistics and status are what gameplay goes on to change, and they must never reach the species every
-// Later monster is built from
-export const getMonsterData = (key: MonsterKey) => {
-  const monsterData = monstersData.find(({ key: monsterKey }) => monsterKey === key);
-  if (monsterData) return structuredClone(monsterData);
-  else throw new NotFoundError(getMonsterData.name, key);
-};
+// A species is keyed by its key rather than an id, and getByField gives the copy: a monster's statistics and status are
+// What gameplay goes on to change, and they must never reach the species every later monster is built from
+export const getMonsterData = (key: MonsterKey) => getByField(monstersData, "key", key, getMonsterData.name);
