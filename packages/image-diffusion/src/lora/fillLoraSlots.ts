@@ -4,13 +4,9 @@ import type { LoraSlotFill } from "#src/models/LoraSlotFill";
 
 import { LORA_SLOT_RANK } from "#src/constants";
 import { combineLoras } from "#src/lora/combineLoras";
-import { padLoraToSlotRank } from "#src/lora/padLoraToSlotRank";
-import { getOrCreate, takeOne } from "@esposter/shared";
+import { getOrCreate } from "@esposter/shared";
 
-// The inputs of every slot the LoRAs touch.
-// A slot one LoRA touches, at a rank the slot holds, takes its matrices as they are, with the user's strength as its
-// Scale, so moving the slider changes the next image without combining again. A slot several LoRAs touch, or one whose
-// Rank is over the slot's, is combined into one change at scale one
+// The matrices of every slot the LoRAs touch, each file's strength folded into them
 export const fillLoraSlots = (loras: readonly AppliedLora[]): LoraSlotFill[] => {
   const slotChangesMap = new Map<string, LoraChange[]>();
   for (const lora of loras)
@@ -24,10 +20,5 @@ export const fillLoraSlots = (loras: readonly AppliedLora[]): LoraSlotFill[] => 
         up: layer.up,
       });
 
-  return Array.from(slotChangesMap, ([slotName, changes]) => {
-    const change = takeOne(changes, 0);
-    if (changes.length === 1 && change.rank <= LORA_SLOT_RANK)
-      return { ...padLoraToSlotRank(change), scale: change.scale, slotName };
-    else return { ...combineLoras(changes, LORA_SLOT_RANK), scale: 1, slotName };
-  });
+  return Array.from(slotChangesMap, ([slotName, changes]) => ({ ...combineLoras(changes, LORA_SLOT_RANK), slotName }));
 };

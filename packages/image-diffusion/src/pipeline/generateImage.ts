@@ -47,7 +47,7 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
       [SessionTensor.Timestep]: new Tensor("float32", Float32Array.of(1 - sigma), [1]),
     });
     const velocity = getFloat32Tensor(takeOne(denoised, SessionTensor.Velocity), SessionTensor.Velocity);
-    latent = latent.map((value, index) => value + (nextSigma - sigma) * takeOne(velocity, index));
+    latent = latent.map((value, index) => value + (nextSigma - sigma) * (velocity[index] ?? 0));
     onProgress?.(step + 1, steps);
   }
   // A generation cancelled during its last step produces no image, as one cancelled before any later step does

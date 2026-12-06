@@ -6,8 +6,9 @@ import { LORA_SLOT_RANK } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 
 // Every slot of the denoiser as its feeds, each matrix at the slot's dimensions and at the rank every slot is exported.
-// The graph requires the inputs of every slot, so one no LoRA fills is fed zeros at a scale of zero. Slots of one size
-// Share their zeros, since the runtime copies a feed and never writes it
+// The graph requires the inputs of every slot, so one no LoRA fills is fed zeros. Its scale input is always one, each
+// File's strength being in its matrices. Slots of one size share their zeros, since the runtime copies a feed and never
+// Writes it
 export const createLoraFeeds = (fills: readonly LoraSlotFill[], slots: readonly LoraSlot[]): Record<string, Tensor> => {
   const slotNameFillMap = new Map(fills.map((fill) => [fill.slotName, fill]));
   const lengthZerosMap = new Map<number, Float32Array>();
@@ -20,7 +21,7 @@ export const createLoraFeeds = (fills: readonly LoraSlotFill[], slots: readonly 
     const up = fill?.up ?? getZeros(outputDimension * LORA_SLOT_RANK);
     feeds[names.down] = new Tensor("float32", down, [LORA_SLOT_RANK, inputDimension]);
     feeds[names.up] = new Tensor("float32", up, [outputDimension, LORA_SLOT_RANK]);
-    feeds[names.scale] = new Tensor("float32", [fill?.scale ?? 0], [1]);
+    feeds[names.scale] = new Tensor("float32", [1], [1]);
   }
   return feeds;
 };

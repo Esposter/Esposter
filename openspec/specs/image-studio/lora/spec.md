@@ -14,8 +14,7 @@ The page SHALL apply a LoRA file the user adds to the next image at its chosen s
 
 - **GIVEN** a LoRA file whose keys all map to the model's slots, carrying no scale of its own
 - **WHEN** it is added at a strength of one half
-- **THEN** each mapped slot holds the LoRA's down and up matrices
-- **AND** the slots' scale is one half
+- **THEN** each mapped slot's matrices multiply to half the LoRA's change
 
 #### Scenario: Adding a LoRA sends no request
 

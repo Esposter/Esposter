@@ -15,10 +15,10 @@ describe(fillLoraSlots, () => {
     const down = new Float32Array(LORA_SLOT_RANK * 2);
     down.set([1, 0]);
     const up = new Float32Array(2 * LORA_SLOT_RANK);
-    up.set([1]);
+    up.set([0.5]);
 
     expect(fillLoraSlots([{ layers, strength: 0.5 }])).toStrictEqual([
-      { down, scale: 0.5, slotName: "layers.0.attention.to_q", up },
+      { down, slotName: "layers.0.attention.to_q", up },
     ]);
   });
 

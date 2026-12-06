@@ -10,12 +10,21 @@ describe(combineLoras, () => {
   const first: LoraChange = { ...baseChange, down: Float32Array.of(1, 0), up: Float32Array.of(3, 0) };
   const second: LoraChange = { ...baseChange, down: Float32Array.of(0, 1), up: Float32Array.of(0, 2) };
 
+  test("changes within the slot's rank are placed side by side", () => {
+    expect.hasAssertions();
+
+    expect(combineLoras([first, { ...second, scale: 0.5 }], 2)).toStrictEqual({
+      down: Float32Array.of(1, 0, 0, 1),
+      up: Float32Array.of(3, 0, 0, 1),
+    });
+  });
+
   test("a combination over the slot's rank keeps its largest components", () => {
     expect.hasAssertions();
 
     const combined = combineLoras([first, second], 1);
 
-    expect(getSlotChange({ ...combined, scale: 1 }, 1)).toStrictEqual([3, 0, 0, 0]);
+    expect(getSlotChange(combined, 1)).toStrictEqual([3, 0, 0, 0]);
   });
 
   // Overlapping changes are not orthogonal, so only a decomposition that rotates them keeps the largest component
@@ -30,6 +39,6 @@ describe(combineLoras, () => {
       1,
     );
 
-    expect(getSlotChange({ ...combined, scale: 1 }, 1)).toStrictEqual([2.06066, 0.85355, 0.85355, 0.35355]);
+    expect(getSlotChange(combined, 1)).toStrictEqual([2.06066, 0.85355, 0.85355, 0.35355]);
   });
 });
