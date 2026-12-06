@@ -7,6 +7,6 @@ export interface DraftItem extends Draft {
   // And one per thread open in it, so the room alone names several
   composerKey: string;
   room: RoomInMessage;
-  // The thread this draft replies into, empty for a draft of the room's own message
+  // The thread this draft replies into, zero for a draft of the room's own message
   threadRootId: ComposerTarget["threadRootId"];
 }
