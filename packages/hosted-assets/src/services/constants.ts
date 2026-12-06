@@ -14,9 +14,11 @@ export const HOSTED_ASSETS_LOCAL_BASE_URL = "/hosted-assets";
 // The content type each extension of a hosted object is served as, so a mirror answers with the type its publish
 // Declares
 export const HOSTED_ASSET_CONTENT_TYPES: Readonly<Record<string, string>> = {
+  ".bin": "application/octet-stream",
   ".json": "application/json",
   ".mp3": "audio/mpeg",
   ".ogg": "audio/ogg",
+  ".onnx": "application/octet-stream",
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".tmx": "application/xml",

@@ -37,6 +37,16 @@ export const LICENCE_REGEX = /^license:\s*(?<licence>\S+)\s*$/mu;
 export const SNAPSHOT_COMPONENT_DIRECTORIES: readonly string[] = ["text_encoder", "transformer", "vae"];
 // The object cap every converted file must fit, the same one the hosted-assets publish refuses files over
 export const CONVERT_CAP_BYTES: number = HOSTED_OBJECT_MAX_BYTES;
+// The module the web app imports its LoRA slots from, which a build's denoiser graph writes
+export const IMAGE_STUDIO_LORA_SLOTS_PATH: string = join(
+  REPOSITORY_ROOT,
+  "apps",
+  "web",
+  "app",
+  "services",
+  "imageStudio",
+  "imageStudioLoraSlots.ts",
+);
 // The lock the image studio's hosted files are committed under, from the repository root as git names it. Its files sit
 // In the folder beside it, which git ignores, so the lock is the only committed record of them
 export const IMAGE_STUDIO_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/imageStudioLock.json";

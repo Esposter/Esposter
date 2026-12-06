@@ -89,6 +89,7 @@
     "genshin:version": "node src/gameVersion/index.ts",
     "hosted-assets": "node src/hostedAssets/index.ts",
     "image-studio:convert": "node src/imageStudio/convertModel.ts",
+    "image-studio:slots": "node src/imageStudio/writeLoraSlots.ts",
     "recreation": "node src/recreation/index.ts",
     "globe:gen": "node src/globeLandMask/index.ts",
     "bundle-sizes:gen": "node src/bundleSizes/index.ts",
