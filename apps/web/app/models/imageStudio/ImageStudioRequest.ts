@@ -1,6 +1,6 @@
+import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudioAppliedLora";
 import type { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
-import type { AppliedLora } from "image-diffusion";
 
 // What the page asks the worker to do: load the model's files, generate an image from a prompt, or cancel a generation
 export type ImageStudioRequest =
@@ -8,7 +8,7 @@ export type ImageStudioRequest =
   | {
       height: number;
       id: number;
-      loras: AppliedLora[];
+      loras: ImageStudioAppliedLora[];
       method: typeof ImageStudioMethod.Generate;
       prompt: string;
       seed: number;

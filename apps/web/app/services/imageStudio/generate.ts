@@ -1,14 +1,13 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { createLoraFeeds } from "#src/services/imageStudio/createLoraFeeds";
-import { imageStudioLoraSlots } from "#src/services/imageStudio/imageStudioLoraSlots";
 import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/readLoadedModel";
+import { readLoraFeeds } from "#src/services/imageStudio/readLoraFeeds";
 import { releaseLoadedModel } from "#src/services/imageStudio/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/respond";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
-import { fillLoraSlots, generateImage } from "image-diffusion";
+import { generateImage } from "image-diffusion";
 
 export const generate = async ({
   height,
@@ -25,7 +24,7 @@ export const generate = async ({
     const model = await readLoadedModel();
     return getResultAsync(() =>
       generateImage({
-        denoiserFeeds: createLoraFeeds(fillLoraSlots(loras), imageStudioLoraSlots),
+        denoiserFeeds: readLoraFeeds(loras),
         height,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });

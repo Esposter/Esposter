@@ -1,5 +1,6 @@
 import type { ImageStudioLoadedModel } from "#src/models/imageStudio/ImageStudioLoadedModel";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
+import type { Tensor } from "onnxruntime-web/webgpu";
 
 export interface ImageStudioWorkerState {
   // The generations running, by their request id, so a cancel reaches the one it names
@@ -7,4 +8,6 @@ export interface ImageStudioWorkerState {
   // The files the last load named, which a generation creates its sessions from again once a device has lost them
   loadedFiles?: ImageStudioSessionFiles | undefined;
   loadedModel?: ImageStudioLoadedModel | undefined;
+  // The LoRA feeds of the last generation, and the files and strengths they were combined from
+  loraFeeds?: { feeds: Record<string, Tensor>; key: string } | undefined;
 }

@@ -31,7 +31,7 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
       getImageStudioClient().generate(
         {
           height: settings.size,
-          loras: loraSnapshot.map(({ layers, strength }) => ({ layers, strength })),
+          loras: loraSnapshot.map(({ id, layers, strength }) => ({ id, layers, strength })),
           prompt: settings.prompt,
           seed: settings.seed,
           steps: settings.steps,

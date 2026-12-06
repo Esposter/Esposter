@@ -105,6 +105,8 @@ One LoRA fills the slots directly, and its strength is the scale input, so movin
 2. the changes are summed;
 3. the sum is truncated back to rank 48 by a singular value decomposition, in the worker.
 
+The worker keeps the last combination and reuses it until a file or a strength changes. Combining one rank-32 file over the slots takes 0.2 s on the development machine, two take 26 s and four 79 s, so every image would otherwise pay that again.
+
 A LoRA whose rank exceeds 48, or several whose summed rank does, loses its smallest components in that truncation. The design accepts this loss, and the LoRA panel says so when it happens.
 
 A layer's own rank is bounded at 128. A layer over it is refused, its keys listed as skipped, rather than truncated, and a file none of whose layers fits is refused as not fitting the slots. The truncation's cost grows with the cube of the rank: on the development machine one layer took 0.29 s at rank 128, 1.1 s at 256 and 11.5 s at 512, and a LoRA pays that once for each slot it touches, so a file at 512 would hold the page for minutes. 128 is nearly three times the slot rank and the largest power-of-two bound whose layers combine in under a second. The bound is per layer: several LoRAs that each stay under it can still sum past it on one slot, and that sum is truncated as above, at the same cubic cost.
@@ -136,12 +138,9 @@ The converter found these facts, which differ from the plan above:
 - **Slot graphs over merging a LoRA into the weights.** Merging on the device would dequantize and requantize six billion weights for every LoRA change. Exporting a model per LoRA cannot take a file the user brings. Slots keep the base weights fixed and make one LoRA's strength a single input.
 - **A package with the consumer's session, as `pitch-transcription` does.** `image-diffusion` builds its tensors from `onnxruntime-common`, and the worker brings `onnxruntime-web`. So the pipeline's pure parts (key mapping, the truncation, the sampler, the PNG chunk) are tested under Node with fake sessions, and no test needs a GPU. Transformers.js, already in the catalog, has no pipeline for these models.
 - **The native WebGPU build of ONNX Runtime Web (`onnxruntime-web/webgpu`), not its JSEP build.** Timed on the owner's GPU: the JSEP build cannot create the denoiser's session, since its `MatMulNBits` takes 2 and 4 bit weights only and the selected build is int8. The native build runs a 1024×1024 step in about 10 to 12 seconds there, and its JSPI variant matches it, so the page keeps the build whose wasm it already hosts.
+- **No bound on several LoRAs' summed rank.** A cap on the sum would refuse a stack a reader wants, while its cost is one wait in the worker, with the page still responding, until a file or a strength changes. `LORA_MAX_RANK` (`packages/image-diffusion/src/constants.ts`) caps each file's layer alone.
 - **`iTXt` over `tEXt` for the settings.** A prompt is text in any script, and `tEXt` holds only Latin-1, so a Japanese prompt would be written as garbage or refused. `iTXt` is PNG's own UTF-8 text chunk, uncompressed here, and the settings are read by any reader that reads PNG text.
 - **Images for the session only.** A stored gallery is a second feature with its own quota and deletion. Saving a PNG with its settings keeps every image the user wants.
-
-## Open questions
-
-- **The bound on several LoRAs' sum.** `LORA_MAX_RANK` (`packages/image-diffusion/src/constants.ts`) is 128 and caps each layer, but several LoRAs that each stay under it can still sum past it on one slot. The cost of combining a whole file is unmeasured until the converter publishes the slot list (task 3.1), so the bound on the sum is decided by task 4.3's run on the owner's GPU, and not before.
 
 ## Key files
 

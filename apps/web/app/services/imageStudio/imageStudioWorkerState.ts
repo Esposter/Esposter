@@ -6,4 +6,5 @@ export const imageStudioWorkerState: ImageStudioWorkerState = {
   generations: new Map(),
   loadedFiles: undefined,
   loadedModel: undefined,
+  loraFeeds: undefined,
 };
