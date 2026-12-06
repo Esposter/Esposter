@@ -1,4 +1,4 @@
-import { styleValueSchema } from "#shared/models/pageBuilder/StyleValue";
+import { styleValueSchema } from "#shared/models/pageBuilder/styleValueSchema";
 import { describe, expect, test } from "vitest";
 
 describe("styleValueSchema", () => {

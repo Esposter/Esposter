@@ -1,6 +1,6 @@
 import type { StyleProperty } from "#shared/models/pageBuilder/StyleProperty";
 
-import { styleValueSchema } from "#shared/models/pageBuilder/StyleValue";
+import { styleValueSchema } from "#shared/models/pageBuilder/styleValueSchema";
 import { checkIsBlankText } from "@esposter/shared";
 
 // The message a style value is refused with as it is typed, or undefined when it may be saved. An empty value is saved:
