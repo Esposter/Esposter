@@ -1,6 +1,7 @@
 import type { HostedAssetLock } from "hosted-assets";
 
 import { ORT_WASM_PART_KEYS } from "#src/services/imageStudio/constants";
+import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
 import { describe, expect, test } from "vitest";
 
@@ -34,5 +35,16 @@ describe(readImageStudioSessionFiles, () => {
     expect(
       [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => graph?.externalData.map(({ path }) => path)),
     ).toStrictEqual([["decoder-0000.bin"], ["denoiser-0000.bin"], ["text_encoder-0000.bin"]]);
+  });
+
+  // The converter's names and the page's meet only in the published lock, which no other test reads
+  test("the committed lock names every file the page loads", () => {
+    expect.hasAssertions();
+
+    const files = readImageStudioSessionFiles(origin, imageStudioLock);
+
+    expect(
+      [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => (graph?.externalData.length ?? 0) > 0),
+    ).toStrictEqual([true, true, true]);
   });
 });
