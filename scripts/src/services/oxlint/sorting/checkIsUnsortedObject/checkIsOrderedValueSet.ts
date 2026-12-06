@@ -6,6 +6,9 @@ export const checkIsOrderedValueSet = (node: ESTree.ObjectExpression | ESTree.Ob
   if (parent?.type !== "TSAsExpression" || parent.parent?.type !== "TSSatisfiesExpression") return false;
   const { typeAnnotation } = parent.parent;
   return (
+    parent.typeAnnotation.type === "TSTypeReference" &&
+    parent.typeAnnotation.typeName.type === "Identifier" &&
+    parent.typeAnnotation.typeName.name === "const" &&
     typeAnnotation.type === "TSTypeReference" &&
     typeAnnotation.typeName.type === "Identifier" &&
     typeAnnotation.typeName.name === "OrderedValueSet"
