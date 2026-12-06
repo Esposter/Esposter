@@ -1,5 +1,5 @@
 name: Game Data Mirror Key
-description: The cache key of the hosted game data's mirror, hashed over the committed lock of every product it holds
+description: The cache key of the hosted game data's mirror, hashed over the committed lock of every records product it holds
 outputs:
   key:
     description: The mirror's cache key, `game-data-mirror-` and the hash of the locks

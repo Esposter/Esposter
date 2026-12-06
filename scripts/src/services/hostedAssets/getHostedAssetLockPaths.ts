@@ -1,5 +1,5 @@
-import { getHostedAssetProducts } from "#src/services/hostedAssets/getHostedAssetProducts";
+import { getMirroredHostedAssetProducts } from "#src/services/hostedAssets/getMirroredHostedAssetProducts";
 
-// The committed lock of every declared product, from the repository root as git names it
+// The committed lock of every mirrored product, from the repository root as git names it: what the mirror's key hashes
 export const getHostedAssetLockPaths = (): string[] =>
-  getHostedAssetProducts().map(({ lockRepositoryPath }) => lockRepositoryPath);
+  getMirroredHostedAssetProducts().map(({ lockRepositoryPath }) => lockRepositoryPath);

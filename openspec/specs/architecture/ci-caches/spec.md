@@ -42,7 +42,7 @@ No workflow or action SHALL restore or save the pnpm store, by the setup action'
 
 ### Requirement: The game data mirror is filled and saved only from the saving branches
 
-Every branch SHALL restore the newest game data mirror it can see. Only the default branch and ai/queue SHALL fill a missing mirror and save it under the key of every product's lock, before the coverage shards start.
+Every branch SHALL restore the newest game data mirror it can see. Only the default branch and ai/queue SHALL fill a missing mirror and save it under the key of every records product's lock, before the coverage shards start.
 
 #### Scenario: a branch that cannot save restores the newest mirror
 

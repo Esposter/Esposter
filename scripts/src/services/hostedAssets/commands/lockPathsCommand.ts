@@ -5,7 +5,7 @@ import { defineCommand } from "citty";
 
 export const lockPathsCommand: SubCommandsDef[string] = defineCommand({
   meta: {
-    description: "Print the repository path of every product's committed lock, one per line",
+    description: "Print the repository path of every records product's committed lock, one per line",
     name: "lock-paths",
   },
   run: () => {

@@ -56,7 +56,7 @@ jobs:
       - name: 🔑 Key the game data mirror
         id: game-data-mirror-key
         uses: ./.github/actions/game-data-mirror-key
-      # The coverage shards only restore the hosted game data's mirror, under the hashes of every product's lock. Every
+      # The coverage shards only restore the hosted game data's mirror, under the hashes of every records product's lock. Every
       # branch restores the newest mirror it can see; the default branch and `ai/queue` alone fill and save one, so a
       # lock no cache holds yet is filled there, every object and index entry it names, and saved under that key before
       # any shard starts (`openspec/specs/architecture/ci-caches/design.md`). The fill runs on the built

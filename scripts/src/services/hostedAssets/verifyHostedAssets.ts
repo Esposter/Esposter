@@ -6,7 +6,7 @@ import { toLockedBytesMap } from "#src/services/hostedAssets/toLockedBytesMap";
 import { verifyHostedAssetObject } from "#src/services/hostedAssets/verifyHostedAssetObject";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { settleAll } from "@esposter/shared";
-import { getHostedAssetPath } from "hosted-assets";
+import { getHostedAssetPath, HOSTED_ASSETS_FETCH_TIMEOUT_MS } from "hosted-assets";
 
 // Every object the lock reaches, as one origin serves it.
 // Each index is fetched and checked as it is read.
@@ -23,7 +23,16 @@ export const verifyHostedAssets = async (baseUrl: string, lock: HostedAssetLock)
     MAX_CONCURRENT_VERIFY_FETCHES,
   );
   await settleAll(
-    objects.map((name) => () => verifyHostedAssetObject(baseUrl, name, lockedBytesMap.get(getHostedAssetPath(name)))),
+    // An object may be megabytes sharing the line with a wave of others, so its read has the long timeout
+    objects.map(
+      (name) => () =>
+        verifyHostedAssetObject(
+          baseUrl,
+          name,
+          lockedBytesMap.get(getHostedAssetPath(name)),
+          HOSTED_ASSETS_FETCH_TIMEOUT_MS,
+        ),
+    ),
     MAX_CONCURRENT_VERIFY_FETCHES,
   );
   return indexes.length + objects.length;
