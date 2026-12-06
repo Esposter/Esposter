@@ -2,8 +2,8 @@ import type { CritiqueFinding } from "#shared/models/pageBuilder/CritiqueFinding
 import type { WebpageNode } from "#shared/models/pageBuilder/WebpageNode";
 
 import { CritiqueFindingKind } from "#shared/models/pageBuilder/CritiqueFindingKind";
+import { StyleBreakpoints } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
-import { STYLE_BREAKPOINT_ORDER } from "#shared/services/pageBuilder/constants";
 import { NARROWEST_DEVICE_WIDTH } from "#shared/services/pageBuilder/critique/constants";
 import { getLengthInPixels } from "#shared/services/pageBuilder/critique/getLengthInPixels";
 import { getNodeStyle } from "#shared/services/pageBuilder/critique/getNodeStyle";
@@ -12,7 +12,7 @@ import { getNodeStyle } from "#shared/services/pageBuilder/critique/getNodeStyle
 // Phone's width too
 export const checkFixedWidth = (node: WebpageNode): CritiqueFinding[] => {
   const style = getNodeStyle(node);
-  const phoneWidth = STYLE_BREAKPOINT_ORDER.flatMap((breakpoint) => {
+  const phoneWidth = StyleBreakpoints.flatMap((breakpoint) => {
     const width = style?.[breakpoint]?.[StyleState.Default]?.width;
     return width ? [width] : [];
   }).at(-1);

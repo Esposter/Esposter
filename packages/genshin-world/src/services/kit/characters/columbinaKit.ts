@@ -12,7 +12,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { LunarReactionType, LunarReactionTypes } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
@@ -94,12 +94,6 @@ const CONSTELLATION_2_TEAM_BUFFS: Record<
   },
 };
 const CONSTELLATION_2_TEAM_SOURCES = new Set(Object.values(CONSTELLATION_2_TEAM_BUFFS).map(({ source }) => source));
-// The Lunar reactions in the order gcsim reads them, which breaks a tie in gravity toward the first
-const GRAVITY_REACTION_TYPES = [
-  LunarReactionType.LunarCharged,
-  LunarReactionType.LunarBloom,
-  LunarReactionType.LunarCrystallize,
-] as const;
 // The reaction a team with no gravity built fires, by the element its members hold most of, the first of them on a tie
 const ELEMENT_REACTION_TYPES: [Element, LunarReactionType][] = [
   [Element.Electro, LunarReactionType.LunarCharged],
@@ -196,7 +190,7 @@ const getGravityRate = (combatant: Combatant): number =>
   combatant.constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_GRAVITY_RATE : 0;
 
 const getTotalGravity = (gravity: Gravity): number =>
-  GRAVITY_REACTION_TYPES.reduce((total, reactionType) => total + gravity.amounts[reactionType], 0);
+  LunarReactionTypes.reduce((total, reactionType) => total + gravity.amounts[reactionType], 0);
 // The gravity built over a step: ten a second, scaled by Constellation 2, for the seconds of the window the step covers
 const accrueGravity = (gravity: Gravity, stepSeconds: number, rate: number): void => {
   if (gravity.lastReactionType !== undefined)
@@ -219,7 +213,7 @@ const pickGravityReaction = (gravity: Gravity, { characterIdCombatantMap, party 
       reactionType = elementReactionType;
     }
   let maxGravity = 0;
-  for (const gravityReactionType of GRAVITY_REACTION_TYPES)
+  for (const gravityReactionType of LunarReactionTypes)
     if (gravity.amounts[gravityReactionType] > maxGravity) {
       maxGravity = gravity.amounts[gravityReactionType];
       reactionType = gravityReactionType;
@@ -279,7 +273,7 @@ const fireGravityRipple = (
   clearsGravity: boolean,
 ): void => {
   const reactionType = pickGravityReaction(gravity, context);
-  if (clearsGravity) for (const gravityReactionType of GRAVITY_REACTION_TYPES) gravity.amounts[gravityReactionType] = 0;
+  if (clearsGravity) for (const gravityReactionType of LunarReactionTypes) gravity.amounts[gravityReactionType] = 0;
   // Measured: gcsim (MIT) columbina/asc.go, Ascension 1's CRIT Rate of 5% for each Lunacy stack, up to three, which
   // Each Gravity Ripple gains (skill.go) and which restarts every stack's 10 seconds
   // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go

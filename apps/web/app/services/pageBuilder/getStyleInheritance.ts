@@ -2,8 +2,8 @@ import type { NodeStyle } from "#shared/models/pageBuilder/NodeStyle";
 import type { StyleBreakpoint } from "#shared/models/pageBuilder/StyleBreakpoint";
 import type { StyleProperty } from "#shared/models/pageBuilder/StyleProperty";
 
+import { StyleBreakpoints } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
-import { STYLE_BREAKPOINT_ORDER } from "#shared/services/pageBuilder/constants";
 import { STYLE_BREAKPOINT_TITLE_MAP } from "#src/services/pageBuilder/constants";
 
 interface StyleInheritance {
@@ -21,7 +21,7 @@ export const getStyleInheritance = (
   property: StyleProperty,
 ): StyleInheritance | undefined => {
   const states = state === StyleState.Hover ? [StyleState.Hover, StyleState.Default] : [StyleState.Default];
-  const cascade = STYLE_BREAKPOINT_ORDER.slice(0, STYLE_BREAKPOINT_ORDER.indexOf(breakpoint) + 1).toReversed();
+  const cascade = StyleBreakpoints.slice(0, StyleBreakpoints.indexOf(breakpoint) + 1).toReversed();
   const sources = states.flatMap((sourceState) =>
     cascade.map((source) => ({ breakpoint: source, state: sourceState })),
   );

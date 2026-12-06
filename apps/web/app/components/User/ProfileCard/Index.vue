@@ -35,16 +35,15 @@ const profileCardValues = computed(() => {
   // Better Auth declares the image nullable, but its column is `notNull().default("")`, so absence is `""` here too
   return { biography, image: image ?? "", name };
 });
+// The rows in the order they render, Name first
 const profileCardRows = computed(() => {
   const { biography, image, name } = profileCardValues.value;
-  return {
-    biography: { type: RowValueType.Textarea, value: biography },
-    image: { type: RowValueType.Image, value: image },
-    name: { type: RowValueType.Text, value: name },
-  } as const;
+  return [
+    { row: { type: RowValueType.Text, value: name }, title: "name" },
+    { row: { type: RowValueType.Textarea, value: biography }, title: "biography" },
+    { row: { type: RowValueType.Image, value: image }, title: "image" },
+  ] as const;
 });
-// The rows render in this order, and Name is the first row
-const profileCardRowTitles = ["name", "biography", "image"] as const;
 const editedProfileCardRows = ref(structuredClone(profileCardValues.value));
 const isEditMode = ref(false);
 const isEditFormValid = ref(true);
@@ -90,11 +89,11 @@ const isSavePending = computed(() => checkIsPending(PROFILE_MUTATION_KEY));
       </template>
       <div flex flex-col gap-4>
         <UserProfileCardRow
-          v-for="title of profileCardRowTitles"
+          v-for="{ row, title } of profileCardRows"
           :key="title"
           v-model="editedProfileCardRows[title]"
           :is-edit-mode
-          :row="profileCardRows[title]"
+          :row
           :title
         />
       </div>

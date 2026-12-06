@@ -3,29 +3,7 @@ import type { Except } from "type-fest";
 
 import { BuildingId } from "#shared/models/clicker/data/building/BuildingId";
 import { compileVariable } from "#shared/services/compiler/compileVariable";
-
-// The order the buildings unlock in, which the store lists them in; the map is declared in the same order
-export const BUILDING_ORDER = [
-  BuildingId.Cursor,
-  BuildingId.Grandma,
-  BuildingId.Farm,
-  BuildingId.Mine,
-  BuildingId.Factory,
-  BuildingId.Bank,
-  BuildingId.Temple,
-  BuildingId["Wizard Tower"],
-  BuildingId.Shipment,
-  BuildingId["Alchemy Lab"],
-  BuildingId.Portal,
-  BuildingId["Time Machine"],
-  BuildingId["Antimatter Condenser"],
-  BuildingId.Prism,
-  BuildingId.Chancemaker,
-  BuildingId["Fractal Engine"],
-  BuildingId["Javascript Console"],
-  BuildingId.Idleverse,
-  BuildingId["Cortex Baker"],
-] as const;
+import { getKeys } from "@esposter/shared";
 
 export const BuildingMap = {
   [BuildingId.Cursor]: { basePrice: 15, baseValue: 1e-1, flavorDescription: "Autoclicks once every 10 seconds." },
@@ -124,5 +102,9 @@ export const BuildingMap = {
     baseValue: 6.4e13,
   },
 } as const satisfies Record<BuildingId, Except<Building, "id">>;
+// The order they unlock in, the cheapest first, which the store lists them in
+export const BUILDING_ORDER = getKeys(BuildingMap).toSorted(
+  (left, right) => BuildingMap[left].basePrice - BuildingMap[right].basePrice,
+);
 
 export const Buildings = BUILDING_ORDER.map((buildingId) => BuildingMap[buildingId]);

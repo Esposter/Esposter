@@ -8,15 +8,15 @@
 
 ## 2. The authored orders
 
-- [ ] 2.1 Mark and reorder `SkinTone`, `UserSettingsType`, `UserSettingsPageSection`, `AccountSettingsSection`, `CallVirtualBackground`, `UiCalendarView`, `SocialProvider`, `DateFormat` and `StyleBreakpoint` in `apps/web`. Each list becomes `Object.values` (or `getKeys` for the skin tone names), and `dateFormatSchema` reads `DateFormat` itself. Verify: every list reads in the order it had before, compared by the app's typecheck and the touched suites.
-- [ ] 2.2 Mark and reorder `FilterType` and `FilterTypeHas` in `packages/db-schema`, and derive `FilterTypes` and `FilterTypeHases`. Verify: the search menu's filter order is unchanged and the package's suites pass.
-- [ ] 2.3 Mark and reorder `BannerKind`, `CharacterMenuTab` and `ItemCategory` in `packages/genshin-interface`, `Element` and `LunarReactionType` in `packages/genshin-world`, and `ComputeKind` in `scripts`, deriving each list; the gravity tie-break reads `LunarReactionType` in gcsim's order. Verify: the packages' suites pass, the Columbina kit's gravity suite included.
+- [x] 2.1 Mark and reorder `SkinTone`, `UserSettingsType`, `UserSettingsPageSection`, `AccountSettingsSection`, `CallVirtualBackground`, `UiCalendarView`, `SocialProvider`, `DateFormat` and `StyleBreakpoint` in `apps/web`. Each list becomes `Object.values` (or `getKeys` for the skin tone names), and `dateFormatSchema` reads `DateFormat` itself. Verify: every list reads in the order it had before, compared by the app's typecheck and the touched suites.
+- [x] 2.2 Mark and reorder `FilterType` and `FilterTypeHas` in `packages/db-schema`, and derive `FilterTypes` and `FilterTypeHases`. Verify: the search menu's filter order is unchanged and the package's suites pass.
+- [x] 2.3 Mark and reorder `BannerKind`, `CharacterMenuTab` and `ItemCategory` in `packages/genshin-interface`, `Element` and `LunarReactionType` in `packages/genshin-world`, and `ComputeKind` in `scripts`, deriving each list; the gravity tie-break reads `LunarReactionType` in gcsim's order. Verify: the packages' suites pass, the Columbina kit's gravity suite included.
 
 ## 3. The computed orders and the rows
 
-- [ ] 3.1 Derive `BREAKPOINT_ORDER` by width and `RoomPermissionNames` by bit. Verify: `templates.test.ts` reads the derived breakpoint order unchanged, and `RoomPermissionCategoryItems.ts` still lists every permission in bit order.
-- [ ] 3.2 Derive `BUILDING_ORDER`, `CURSOR_UPGRADE_ORDER` and `GRANDMA_UPGRADE_ORDER` by price, and delete the price-order suites the derivation makes vacuous. Verify: the clicker store lists the buildings and upgrades in the order it did before.
-- [ ] 3.3 Make the profile card's rows an array in display order and delete `profileCardRowTitles`. Verify: the card's suite reads the rows in order.
+- [x] 3.1 Derive `BREAKPOINT_ORDER` by width and `RoomPermissionNames` by bit. Verify: `templates.test.ts` reads the derived breakpoint order unchanged, and `RoomPermissionCategoryItems.ts` still lists every permission in bit order.
+- [x] 3.2 Derive `BUILDING_ORDER`, `CURSOR_UPGRADE_ORDER` and `GRANDMA_UPGRADE_ORDER` by price, and delete the price-order suites the derivation makes vacuous. Verify: the clicker store lists the buildings and upgrades in the order it did before.
+- [x] 3.3 Make the profile card's rows an array in display order and delete `profileCardRowTitles`. Verify: the card's suite reads the rows in order.
 
 ## 4. Documentation
 

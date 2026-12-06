@@ -1,28 +1,20 @@
+import type { OrderedValueSet } from "@esposter/shared";
+
 import { z } from "zod";
 
+// Discord's filter order, which the search menu lists
 export const FilterType = {
-  After: "After",
   AuthorType: "AuthorType",
-  Before: "Before",
-  During: "During",
   From: "From",
-  Has: "Has",
   In: "In",
   Mentions: "Mentions",
+  Has: "Has",
+  Before: "Before",
+  During: "During",
+  After: "After",
   Pinned: "Pinned",
-} as const;
+} as const satisfies OrderedValueSet;
 export type FilterType = (typeof FilterType)[keyof typeof FilterType];
-// Discord's filter order, which the search menu lists
-export const FilterTypes = [
-  FilterType.AuthorType,
-  FilterType.From,
-  FilterType.In,
-  FilterType.Mentions,
-  FilterType.Has,
-  FilterType.Before,
-  FilterType.During,
-  FilterType.After,
-  FilterType.Pinned,
-] as const;
+export const FilterTypes = Object.values(FilterType);
 
-export const filterTypeSchema = z.enum(FilterTypes) satisfies z.ZodType<FilterType>;
+export const filterTypeSchema = z.enum(FilterType) satisfies z.ZodType<FilterType>;

@@ -1,21 +1,15 @@
-// The seven elements, each spelt as the game's own tables spell it, so a table read from the game parses into them
+import type { OrderedValueSet } from "@esposter/shared";
+
+// The seven elements, each spelt as the game's own tables spell it, so a table read from the game parses into them, in
+// The order the game lays the elements out, as its loading row does
 export const Element = {
-  Anemo: "Wind",
-  Cryo: "Ice",
-  Dendro: "Grass",
-  Electro: "Electric",
-  Geo: "Rock",
-  Hydro: "Water",
   Pyro: "Fire",
-} as const;
+  Hydro: "Water",
+  Anemo: "Wind",
+  Electro: "Electric",
+  Dendro: "Grass",
+  Cryo: "Ice",
+  Geo: "Rock",
+} as const satisfies OrderedValueSet;
 export type Element = (typeof Element)[keyof typeof Element];
-// In the order the game lays the elements out, as its loading row does
-export const Elements: Element[] = [
-  Element.Pyro,
-  Element.Hydro,
-  Element.Anemo,
-  Element.Electro,
-  Element.Dendro,
-  Element.Cryo,
-  Element.Geo,
-];
+export const Elements: Element[] = Object.values(Element);

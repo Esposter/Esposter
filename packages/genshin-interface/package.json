@@ -93,6 +93,9 @@
     "test:visual": "vitest --config vitest.browser.config.ts",
     "typecheck": "tsrs --fast --runExternalCode"
   },
+  "dependencies": {
+    "@esposter/shared": "workspace:*"
+  },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
     "@fontsource/signika": "catalog:",

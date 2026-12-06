@@ -1,3 +1,5 @@
+import { getKeys } from "@esposter/shared";
+
 // The bits run by category, the text-channel permissions first and Administrator last, as
 // `openspec/specs/esbabbler/rbac/design.md` orders them.
 // Adding one mid-list renumbers the bits after it, since a stored bitfield is read as the current shape.
@@ -21,23 +23,9 @@ export const RoomPermission = {
   ReadMessages: 1n << 0n,
   SendMessages: 1n << 1n,
 } as const;
-// The order the list shows the permissions in, which is the bit order, so a new bit goes in here at its place too
-export const RoomPermissionNames = [
-  "ReadMessages",
-  "SendMessages",
-  "ManageMessages",
-  "MentionEveryone",
-  "ManageRoom",
-  "ManageRoles",
-  "ManageInvites",
-  "KickMembers",
-  "BanMembers",
-  "MuteMembers",
-  "MoveMembers",
-  "ManageDisplayNames",
-  "ManageWebhooks",
-  "ManageEmojis",
-  "Administrator",
-] as const satisfies readonly (keyof typeof RoomPermission)[];
+// The order the list shows the permissions in, which is the bit order
+export const RoomPermissionNames = getKeys(RoomPermission).toSorted((left, right) =>
+  Number(RoomPermission[left] - RoomPermission[right]),
+);
 
 export type RoomPermission = (typeof RoomPermission)[keyof typeof RoomPermission];

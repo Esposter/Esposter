@@ -1,11 +1,10 @@
 import type { WebpageNode } from "#shared/models/pageBuilder/WebpageNode";
 import type { WebpageNodeDefinition } from "#shared/models/pageBuilder/WebpageNodeDefinition";
 
-import { StyleBreakpoint } from "#shared/models/pageBuilder/StyleBreakpoint";
+import { StyleBreakpoint, StyleBreakpoints } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
 import {
   MOBILE_BREAKPOINT_WIDTH,
-  STYLE_BREAKPOINT_ORDER,
   STYLE_PROPERTY_NAMES,
   TABLET_BREAKPOINT_WIDTH,
 } from "#shared/services/pageBuilder/constants";
@@ -29,7 +28,7 @@ export const getNodeStyleCss = (node: WebpageNode, definition: WebpageNodeDefini
     [StyleState.Hover]: definition.isFocusable ? `${selector}:hover, ${selector}:focus-visible` : `${selector}:hover`,
   } satisfies Record<StyleState, string>;
 
-  return STYLE_BREAKPOINT_ORDER.flatMap((breakpoint) => {
+  return StyleBreakpoints.flatMap((breakpoint) => {
     const mediaQuery = BREAKPOINT_MEDIA_QUERIES[breakpoint];
     return Object.values(StyleState).flatMap((state) => {
       const declarations = STYLE_PROPERTY_NAMES.flatMap((property) => {

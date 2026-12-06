@@ -1,20 +1,14 @@
+import type { OrderedValueSet } from "@esposter/shared";
+
+// Discord's order, which the has-filter menu lists
 export const FilterTypeHas = {
+  Link: "Link",
   Embed: "Embed",
   File: "File",
-  Forward: "Forward",
   Image: "Image",
-  Link: "Link",
-  Sound: "Sound",
   Video: "Video",
-} as const;
+  Sound: "Sound",
+  Forward: "Forward",
+} as const satisfies OrderedValueSet;
 export type FilterTypeHas = (typeof FilterTypeHas)[keyof typeof FilterTypeHas];
-// Discord's order, which the has-filter menu lists
-export const FilterTypeHases = [
-  FilterTypeHas.Link,
-  FilterTypeHas.Embed,
-  FilterTypeHas.File,
-  FilterTypeHas.Image,
-  FilterTypeHas.Video,
-  FilterTypeHas.Sound,
-  FilterTypeHas.Forward,
-] as const;
+export const FilterTypeHases = Object.values(FilterTypeHas);

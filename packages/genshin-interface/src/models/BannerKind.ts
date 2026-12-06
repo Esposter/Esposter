@@ -1,16 +1,13 @@
-// The game's kinds of wish, each with its own rates and its own counters: the character event wish, its second banner
-// Included, the weapon event wish, the standard wish and the beginners' wish
+import type { OrderedValueSet } from "@esposter/shared";
+
+// The game's kinds of wish, each with its own rates and its own counters: the beginners' wish, the character event
+// Wish, its second banner included, the weapon event wish and the standard wish, in the order the game shows them
+// Across the wish screen's head
 export const BannerKind = {
   Beginners: "Beginners",
   CharacterEvent: "CharacterEvent",
-  Standard: "Standard",
   WeaponEvent: "WeaponEvent",
-} as const;
+  Standard: "Standard",
+} as const satisfies OrderedValueSet;
 export type BannerKind = (typeof BannerKind)[keyof typeof BannerKind];
-// In the order the game shows them across the wish screen's head
-export const BannerKinds: readonly BannerKind[] = [
-  BannerKind.Beginners,
-  BannerKind.CharacterEvent,
-  BannerKind.WeaponEvent,
-  BannerKind.Standard,
-];
+export const BannerKinds: readonly BannerKind[] = Object.values(BannerKind);

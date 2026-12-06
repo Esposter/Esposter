@@ -1,25 +1,16 @@
-// The bag's tabs, each a kind of item the game files apart
+import type { OrderedValueSet } from "@esposter/shared";
+
+// The bag's tabs, each a kind of item the game files apart, in the order the game shows them across the bag's head
 export const ItemCategory = {
+  Weapon: "Weapon",
   Artifact: "Artifact",
   CharacterDevelopmentItem: "CharacterDevelopmentItem",
   Food: "Food",
-  Furnishing: "Furnishing",
-  Gadget: "Gadget",
   Material: "Material",
-  PreciousItem: "PreciousItem",
+  Gadget: "Gadget",
   Quest: "Quest",
-  Weapon: "Weapon",
-} as const;
+  PreciousItem: "PreciousItem",
+  Furnishing: "Furnishing",
+} as const satisfies OrderedValueSet;
 export type ItemCategory = (typeof ItemCategory)[keyof typeof ItemCategory];
-// In the order the game shows them across the bag's head
-export const ItemCategories: readonly ItemCategory[] = [
-  ItemCategory.Weapon,
-  ItemCategory.Artifact,
-  ItemCategory.CharacterDevelopmentItem,
-  ItemCategory.Food,
-  ItemCategory.Material,
-  ItemCategory.Gadget,
-  ItemCategory.Quest,
-  ItemCategory.PreciousItem,
-  ItemCategory.Furnishing,
-];
+export const ItemCategories: readonly ItemCategory[] = Object.values(ItemCategory);
