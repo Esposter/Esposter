@@ -16,7 +16,7 @@ const frame = useTemplateRef("frame");
 const pane = useTemplateRef("pane");
 const { frameBody, frameStyle } = useCanvasFrame({
   css: () => css,
-  fill: () => device === PageBuilderDevice.Desktop,
+  isFill: () => device === PageBuilderDevice.Desktop,
   frame,
   pane,
   width: () => (device === PageBuilderDevice.Desktop ? DESKTOP_MIN_WIDTH : DEVICE_WIDTH_MAP[device]),
