@@ -17,46 +17,58 @@ import { measureConvertBuild } from "#src/services/imageStudio/measureConvertBui
 import { quantizeConvertBuild } from "#src/services/imageStudio/quantizeConvertBuild";
 import { readBuildBytes } from "#src/services/imageStudio/readBuildBytes";
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
+import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
 import { selectBuild } from "#src/services/imageStudio/selectBuild";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width.
 // Each build is measured against that reference, and the report names the smallest one that measures under the bar.
-// Publishing takes that build.
-export const convertImageStudioModel = async (snapshot: string): Promise<ConvertReport> => {
+// Publishing takes that build. A step an earlier run finished is not made again unless the run is fresh, so a run a
+// Low-memory stop killed carries on from the step it was in.
+export const convertImageStudioModel = async (snapshot: string, isFresh: boolean): Promise<ConvertReport> => {
   const licence = await checkSnapshotLicence(snapshot);
   await mkdir(MEASURE_DIRECTORY, { recursive: true });
 
   const capArguments = ["--cap-bytes", String(CONVERT_CAP_BYTES)];
   // Each PyTorch run is its own process: the encoder and the denoiser each take most of the machine's memory at fp32
-  await runConvertStep("exportDenoiser.py", ["--snapshot", snapshot, "--out-dir", DENOISER_DIRECTORY]);
-  await runConvertStep("exportTextEncoder.py", [
-    "--snapshot",
-    snapshot,
-    "--out-dir",
-    TEXT_ENCODER_DIRECTORY,
-    ...capArguments,
-  ]);
-  await runConvertStep("exportDecoder.py", ["--snapshot", snapshot, "--out-dir", DECODER_DIRECTORY]);
+  await runUnfinishedStep(DENOISER_DIRECTORY, isFresh, () =>
+    runConvertStep("exportDenoiser.py", ["--snapshot", snapshot, "--out-dir", DENOISER_DIRECTORY]),
+  );
+  await runUnfinishedStep(TEXT_ENCODER_DIRECTORY, isFresh, () =>
+    runConvertStep("exportTextEncoder.py", [
+      "--snapshot",
+      snapshot,
+      "--out-dir",
+      TEXT_ENCODER_DIRECTORY,
+      ...capArguments,
+    ]),
+  );
+  await runUnfinishedStep(DECODER_DIRECTORY, isFresh, () =>
+    runConvertStep("exportDecoder.py", ["--snapshot", snapshot, "--out-dir", DECODER_DIRECTORY]),
+  );
 
-  await runConvertStep("measure.py", ["text-reference", "--snapshot", snapshot, "--out", TEXT_REFERENCE_PATH]);
-  await runConvertStep("measure.py", [
-    "denoiser-reference",
-    "--snapshot",
-    snapshot,
-    "--reference",
-    TEXT_REFERENCE_PATH,
-    "--out",
-    REFERENCE_PATH,
-  ]);
+  await runUnfinishedStep(TEXT_REFERENCE_PATH, isFresh, () =>
+    runConvertStep("measure.py", ["text-reference", "--snapshot", snapshot, "--out", TEXT_REFERENCE_PATH]),
+  );
+  await runUnfinishedStep(REFERENCE_PATH, isFresh, () =>
+    runConvertStep("measure.py", [
+      "denoiser-reference",
+      "--snapshot",
+      snapshot,
+      "--reference",
+      TEXT_REFERENCE_PATH,
+      "--out",
+      REFERENCE_PATH,
+    ]),
+  );
 
   const builds: ConvertBuild[] = [];
   /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one build at a time, since each export
      needs about 28 GB */
   for (const bits of BUILD_BITS) {
     const buildDirectory = join(BUILDS_DIRECTORY, `int${bits}`);
-    await quantizeConvertBuild(buildDirectory, bits);
+    await runUnfinishedStep(buildDirectory, isFresh, () => quantizeConvertBuild(buildDirectory, bits));
     const measured = await measureConvertBuild(buildDirectory);
     builds.push({ bits, bytes: await readBuildBytes(buildDirectory), ...measured });
   }
