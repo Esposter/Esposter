@@ -106,5 +106,3 @@ export const BuildingMap = {
 export const BUILDING_ORDER = getKeys(BuildingMap).toSorted(
   (left, right) => BuildingMap[left].basePrice - BuildingMap[right].basePrice,
 );
-
-export const Buildings = BUILDING_ORDER.map((buildingId) => BuildingMap[buildingId]);

@@ -1,6 +1,8 @@
 # Dependencies
 node_modules
 .pnpm-store
+# Python's bytecode cache, which the image studio's conversion scripts write beside themselves under uv
+__pycache__/
 
 # Build output
 dist
