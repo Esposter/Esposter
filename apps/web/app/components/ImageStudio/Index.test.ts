@@ -232,6 +232,8 @@ describe("imageStudio", () => {
 
     expect(component.get("dialog").text()).toContain(MODEL_SIZE);
     expect(component.get("dialog").text()).toContain("minute");
+    expect(component.get("dialog").text()).toContain("1.0 GB is free");
+    expect(component.get("dialog").text()).toContain("Apache-2.0");
   });
 
   test("dismissing the confirmation downloads nothing", async () => {
@@ -252,6 +254,17 @@ describe("imageStudio", () => {
     await findButton(component, "Download").trigger("click");
 
     expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeDefined();
+  });
+
+  test("a browser that does not say its free space still lets the user confirm", async () => {
+    expect.hasAssertions();
+
+    stubStorageEstimate(10 * 2 ** 30, 0);
+    const component = await mountImageStudio();
+    await findButton(component, "Download").trigger("click");
+
+    expect(component.get("dialog").text()).toContain("does not say how much space is free");
+    expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeUndefined();
   });
 
   test("a download shows its progress", async () => {

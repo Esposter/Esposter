@@ -1,15 +1,11 @@
-import type { NavigatorWithConnection } from "#src/models/imageStudio/NavigatorWithConnection";
+import { REFERENCE_DOWNLINK_MBPS } from "#src/services/imageStudio/constants";
 
-// The speed a browser that reports no connection is assumed to have, a typical home line in megabits a second
-const ASSUMED_DOWNLINK_MBPS = 10;
 const BITS_PER_BYTE = 8;
 const BITS_PER_MEGABIT = 1_000_000;
 const SECONDS_PER_MINUTE = 60;
-// The whole minutes a download of these bytes takes at the reader's connection speed, at least one
+// The whole minutes a download of these bytes takes at the stated speed, at least one. The browser's own figure for
+// The connection is not used, since Chrome caps it far below a home line's speed
 export const estimateDownloadMinutes = (bytes: number): number => {
-  const { connection } = window.navigator as Navigator & NavigatorWithConnection;
-  // A browser that reports no connection speed gets the assumed one, so the estimate still reads as a figure
-  const downlinkMbps = connection?.downlink ?? ASSUMED_DOWNLINK_MBPS;
-  const seconds = (bytes * BITS_PER_BYTE) / (downlinkMbps * BITS_PER_MEGABIT);
+  const seconds = (bytes * BITS_PER_BYTE) / (REFERENCE_DOWNLINK_MBPS * BITS_PER_MEGABIT);
   return Math.max(1, Math.ceil(seconds / SECONDS_PER_MINUTE));
 };

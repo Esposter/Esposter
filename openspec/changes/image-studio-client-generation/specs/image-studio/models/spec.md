@@ -28,6 +28,13 @@ The page SHALL start a model's download only after the user confirms a dialog sh
 - **THEN** a dialog shows the model's download size, the free space, a time estimate and the model's licence
 - **AND** no model file is requested until the user confirms it
 
+#### Scenario: A browser that does not say its free space still lets the user confirm
+
+- **GIVEN** a browser that reports no free space, or only the ceiling it reports to every site
+- **WHEN** the confirmation dialog opens
+- **THEN** it says the free space is unknown
+- **AND** its confirm button is enabled
+
 #### Scenario: Dismissing the confirmation downloads nothing
 
 - **GIVEN** the confirmation dialog is open

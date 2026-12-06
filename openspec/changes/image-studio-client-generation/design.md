@@ -48,12 +48,13 @@ The page reads WebGPU first. With no adapter, or an adapter without `shader-f16`
 
 - the download size, read from the lock;
 - the space the model takes, the same figure, since the cache holds the files as they were sent;
-- the free space `navigator.storage.estimate()` reports;
-- a time estimate from the connection's `downlink`, falling back to "a few minutes on a fast connection" when the browser does not report one;
-- the model's licence, Apache-2.0, linked in full;
-- whether part of the model is already held from an interrupted download, and how much is left.
+- the free space `navigator.storage.estimate()` reports, or that the browser does not say;
+- a time estimate at `REFERENCE_DOWNLINK_MBPS`, named beside it so a reader can scale it to their own line. The connection's `downlink` is not used, since Chrome caps it far below a home line;
+- the model and its licence, Apache-2.0.
 
-Confirm is disabled, and the dialog says how much space is missing, when the estimate leaves too little room. Confirming calls `navigator.storage.persist()`, so the browser does not evict the model under storage pressure, and then starts the download. The progress bar shows the bytes held out of the total, the time left and a Cancel button. Cancelling keeps the files already finished, so the next confirmation shows only what is left.
+Part of the model already held from an interrupted download is left out of the size, so the dialog asks for what is left.
+
+Confirm is disabled, and the dialog says how much space is missing, when the estimate leaves too little room. An estimate at 10 GiB or more is no answer: Chrome gives every site that figure whatever its disk holds, so treating it as the room would block every download. Confirming calls `navigator.storage.persist()`, so the browser does not evict the model under storage pressure, and then starts the download. The progress bar shows the bytes held out of the total, the time left and a Cancel button. Cancelling keeps the files already finished, so the next confirmation shows only what is left.
 
 The files are the model's ONNX graphs and their external weight files. These are content-addressed objects under the hosted-assets lock for the `image-studio` scope, served from our public bucket and held in the hosted cache. Hosted assets already plans a download as the files the cache lacks, reports progress and evicts the files a newer lock no longer names. So a resumed download fetches only the missing files, and a model update fetches only the files that changed. Its preload cannot be stopped once started, so this change gives it an abort signal: a cancelled preload stops requesting files and keeps the ones it finished. The page adds the dialog, the space check and the persistence request around it.
 
