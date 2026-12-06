@@ -10,16 +10,10 @@ import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync, noop } from "@esposter/shared";
 import { generateImage } from "image-diffusion";
 
-export const generate = async ({
-  height,
-  id,
-  loras,
-  prompt,
-  seed,
-  steps,
-  width,
-}: ImageStudioGenerateRequest): Promise<void> => {
-  const controller = imageStudioWorkerState.generations.get(id) ?? new AbortController();
+export const generate = async (
+  { height, id, loras, prompt, seed, steps, width }: ImageStudioGenerateRequest,
+  controller: AbortController,
+): Promise<void> => {
   await getResultAsync(async () => {
     // Cancelled while it waited its turn
     controller.signal.throwIfAborted();
