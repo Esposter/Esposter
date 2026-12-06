@@ -14,6 +14,11 @@ import superjson from "superjson";
 import { afterAll, afterEach, assert, beforeAll, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
 
+// A subscription that yields one event and ends, which the WebSocket and the event-stream tests both register
+const yieldOne = async function* () {
+  yield 1;
+};
+
 describe(createTRPCMsw, () => {
   const endpoint = "http://localhost/trpc";
   const webSocketUrl = "ws://localhost/trpc";
@@ -372,9 +377,7 @@ describe(createTRPCMsw, () => {
     });
     trpc.nested.query.query(() => " ");
     await webSocketTRPCClient.nested.query.query();
-    trpc.events.subscription(async function* () {
-      yield 1;
-    });
+    trpc.events.subscription(yieldOne);
     const { promise, resolve } = Promise.withResolvers<number>();
     const subscription = webSocketTRPCClient.events.subscribe(undefined, { onData: resolve });
 
@@ -387,9 +390,7 @@ describe(createTRPCMsw, () => {
   test("streams a subscription as server-sent events", async () => {
     expect.hasAssertions();
 
-    trpc.events.subscription(async function* () {
-      yield 1;
-    });
+    trpc.events.subscription(yieldOne);
     const response = await fetch(`${endpoint}/events`, { headers: { accept: "text/event-stream" } });
     assert.exists(response.body);
     let text = "";
