@@ -47,6 +47,7 @@ Each direction's full statement, with the pointers it carries, is `references/se
 
 ## Rules
 
+- **The game is what a change is judged against; an approved image is only the baseline that catches a later change in our own render.** A change to what a screen, a scene or a motion shows is checked against the game before it is called done: `compare` against its reference, or its values against the game's own files, and the report says which. Where neither exists, the spec's Open says it is unchecked against the game, and nothing calls it matched. A delegated brief for such a change names this check, since an agent runs only what its brief names.
 - **Numbers before looking:** run `pnpm -C scripts genshin:parity compare <reference>`: its last stdout line is JSON with the score, the bar and the worst cells of the grid, each with both images' mean colour, so where the error is read there and not from the difference image. `genshin:parity probe <reference> <x> <y> <width> <height>` reads a rectangle's colour, ink and edges off both images as JSON. Zoom only on a cell or a rectangle the JSON names (`references/compare.md`).
 - **A figure a comment derives from the values it prints (a difference, a ratio) is computed from those values before it ships**, so a figure typed by hand cannot disagree with the numbers beside it.
 - **An agent writes a screen's image with `genshin:parity approve` after each change, whatever its compare scores: an image is a snapshot of the render, and the score beside it is a report** — `references/approval.md`.
