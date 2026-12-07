@@ -23,8 +23,33 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/ai/queue' }}
 
 jobs:
-  # Shared with 🏎️ Bench; the job id stays `build-packages` so every `needs:` below reads unchanged
+  # `main` only receives commits `ai/queue` ran, so a push there of a commit that already passed every check skips
+  # them all: the run is green and Deploy follows it. Only `main` is asked, which requires no status check. A lookup that
+  # fails leaves the commit checked
+  commit:
+    name: Check Already Passed
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      checked: ${{ steps.checked.outputs.checked }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 🔎 Ask for a passing run of this commit
+        id: checked
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh run list --workflow CI.yaml --branch ai/queue --commit "$GITHUB_SHA" --status success --json databaseId --jq length) || true
+          [ "${count:-0}" -gt 0 ] && checked=true || checked=false
+          echo "checked=$checked" | tee -a "$GITHUB_OUTPUT"
+
   build-packages:
+    needs: commit
+    if: ${{ needs.commit.outputs.checked != 'true' }}
     permissions:
       contents: read
       id-token: write
@@ -60,10 +85,98 @@ jobs:
       - name: 📏 Check the server bundle size
         run: pnpm -C scripts server-bundle:check
 
+  # The tests to run, worked out once. The base is the nearest ancestor whose tests passed, whatever its other checks
+  # said; with none, and on every run that is not a push, every file runs. With one, Vitest lists the files its changes
+  # reach, and the shards run that list, as many of them as it needs and none for an empty one
+  select:
+    name: Select Tests
+    needs: build-packages
+    permissions:
+      checks: read
+      contents: read
+    outputs:
+      base: ${{ steps.base.outputs.base }}
+      shards: ${{ steps.shards.outputs.shards }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The whole history, without file contents, so `--changed` can diff the base's tree against the checkout's
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: 🔎 Find the last tested commit
+        id: base
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          query='query($owner: String!, $name: String!, $sha: GitObjectID!) { repository(owner: $owner, name: $name) { object(oid: $sha) { ... on Commit { history(first: 100) { nodes { oid checkSuites(first: 20) { nodes { checkRuns(first: 1, filterBy: { checkName: "Merge Coverage" }) { nodes { conclusion } } } } } } } } } }'
+          base=$(gh api graphql -F owner="$OWNER" -F name="$NAME" -F sha="$GITHUB_SHA" -f query="$query" --jq 'first(.data.repository.object.history.nodes[] | select(any(.checkSuites.nodes[].checkRuns.nodes[]; .conclusion == "SUCCESS")) | .oid)') || true
+          echo "base=$base" | tee -a "$GITHUB_OUTPUT"
+
+      - name: 🔧 Setup Project Dependencies
+        if: ${{ steps.base.outputs.base != '' }}
+        uses: ./.github/actions/setup-project-dependencies
+
+      - name: 📦 Setup Packages
+        if: ${{ steps.base.outputs.base != '' }}
+        uses: ./.github/actions/setup-packages
+      # Vitest's persisted transforms: listing walks the imports of every test file, which this takes from over a minute
+      # to some seconds
+      - name: ♻️ Restore the Vitest module cache
+        if: ${{ steps.base.outputs.base != '' }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-
+      - name: 🧮 List the affected test files
+        if: ${{ steps.base.outputs.base != '' }}
+        env:
+          BASE: ${{ steps.base.outputs.base }}
+        run: |
+          mkdir -p .vitest
+          pnpm exec vitest list --filesOnly --changed "$BASE" --json=.vitest/listed.json
+          jq -r --arg root "$PWD/" '[.[].file | ltrimstr($root)] | unique | .[]' .vitest/listed.json > .vitest/selection.txt
+      # One shard per this many files, up to eight. A selection that needs all eight runs every file instead of passing
+      # a list that long on a command line
+      - name: 🧮 Size the shards
+        id: shards
+        env:
+          FILES_PER_SHARD: 500
+        run: |
+          count=8
+          if [ -f .vitest/selection.txt ]; then
+            files=$(wc -l < .vitest/selection.txt)
+            count=$(( (files + FILES_PER_SHARD - 1) / FILES_PER_SHARD ))
+            [ "$count" -lt 8 ] || { count=8; rm .vitest/selection.txt; }
+          fi
+          echo "shards=$(jq -nc --argjson count "$count" '[range(1; $count + 1)]')" | tee -a "$GITHUB_OUTPUT"
+      - name: 📤 Upload the selection
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-selection
+          path: .vitest/selection.txt
+          if-no-files-found: ignore
+          include-hidden-files: true
+      - name: 💾 Save the Vitest module cache
+        if: ${{ steps.base.outputs.base != '' && github.ref_name == 'ai/queue' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
   # One copy of the durations the last run recorded, handed to every shard: each shard splits the files by them, and a
   # shard that restored a newer save than its siblings would split differently, running a file twice or never
   test-timings:
     name: Test Timings
+    needs: select
+    if: ${{ needs.select.outputs.shards != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -81,47 +194,18 @@ jobs:
           if-no-files-found: ignore
           include-hidden-files: true
 
-  # The nearest ancestor of the pushed commit that a successful push run of this workflow tested: the base `--changed`
-  # selects from. It is empty when none is found and on every run that is not a push, and an empty base leaves the
-  # shards running every file. Never fails, since a failed job would skip the shards
-  test-base:
-    name: Test Base
-    permissions:
-      actions: read
-      contents: read
-    outputs:
-      base: ${{ steps.base.outputs.base }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: 📥 Checkout
-        if: ${{ github.event_name == 'push' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          filter: tree:0
-          persist-credentials: false
-      - name: 🔎 Find the last tested commit
-        id: base
-        if: ${{ github.event_name == 'push' }}
-        env:
-          GH_REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          base=$(git rev-list "$GITHUB_SHA" | grep -m1 -Fxf <(gh run list --workflow CI.yaml --event push --status success --limit 100 --json headSha --jq '.[].headSha')) || true
-          echo "base=$base" | tee -a "$GITHUB_OUTPUT"
-
   coverage:
     name: Coverage
-    needs: [build-packages, test-timings, test-base]
+    needs: [build-packages, select, test-timings]
+    if: ${{ needs.select.outputs.shards != '[]' }}
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+        shard: ${{ fromJSON(needs.select.outputs.shards) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # The whole history, without file contents, so `--changed` can diff the base's tree against the checkout's
+      # The whole history, without file contents, so the coverage of a selection can be scoped to what changed
       - name: 📥 Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -137,14 +221,6 @@ jobs:
       # only, so it is built here, from the source this shard checked out.
       - name: 🏗️ Build the app bundles the suite asserts against
         run: pnpm --filter "@esposter/infra" build
-      # Vitest's persisted transforms, which a selection reads: every shard walks the same imports of every test file to
-      # find the affected ones, so one copy serves them all
-      - name: ♻️ Restore the Vitest module cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules/.vitest-cache
-          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-
       # None on a first run or after an eviction, when the shards split by hash
       - name: 📥 Download the test timings
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -152,23 +228,27 @@ jobs:
           path: .vitest
           pattern: vitest-timings
           merge-multiple: true
+      - name: 📥 Download the selection
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: .vitest
+          pattern: test-selection
+          merge-multiple: true
       # `default` beside `blob`, on purpose (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job shape).
       # The timings reporter writes this shard's durations into `.vitest/timings/`, which the upload below sends on to
       # `coverage-merge`, where they are merged into `.vitest/timings.json`
-      # With a base, only the files whose imports reach a change run, and a shard left with none passes; without one,
-      # every file runs
+      # With a selection the shard runs its share of those files, and without one its share of every file. Vitest is run
+      # itself rather than through a package script, whose one shell string would not hold a long list
       - name: 🧪 Test
         env:
-          BASE: ${{ needs.test-base.outputs.base }}
+          BASE: ${{ needs.select.outputs.base }}
           SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
-        run: pnpm coverage --reporter=default --reporter=blob --reporter=./packages/configuration/src/services/TestTimingsReporter.ts --shard="$SHARD" ${BASE:+--changed "$BASE" --passWithNoTests}
-      # One shard's save of a selected run, which walked the whole graph, passed or failed
-      - name: 💾 Save the Vitest module cache
-        if: ${{ !cancelled() && matrix.shard == 1 && github.ref_name == 'ai/queue' && needs.test-base.outputs.base != '' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: node_modules/.vitest-cache
-          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+        run: |
+          arguments=(--reporter=default --reporter=blob --reporter=./packages/configuration/src/services/TestTimingsReporter.ts --shard="$SHARD")
+          [ -z "$BASE" ] || arguments+=(--coverage.changed="$BASE" --passWithNoTests)
+          files=()
+          [ ! -f .vitest/selection.txt ] || mapfile -t files < .vitest/selection.txt
+          pnpm exec vitest run --coverage "${arguments[@]}" "${files[@]}"
 
       - name: 📤 Upload blob report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -199,20 +279,23 @@ jobs:
 
   coverage-merge:
     name: Merge Coverage
-    needs: [build-packages, coverage, test-base]
-    # A skipped job satisfies its required check, so the aggregate gate must run when a shard failed —
+    needs: [commit, build-packages, select, coverage]
+    # A skipped job satisfies its required check, so the aggregate gate must run when a dependency failed —
     # `!cancelled()` rather than `always()` so a cancelled run still reads as cancelled
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.commit.outputs.checked != 'true' }}
+    env:
+      HAS_TESTS: ${{ needs.select.outputs.shards != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # `needs.*.result` covers the shard matrix as a whole — one shard that did not succeed fails the aggregate
-      - name: 🚦 Gate on the shard results
-        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+      # `needs.*.result` covers the shard matrix as a whole. The shards may be skipped only when none was called for
+      - name: 🚦 Gate on the selection and its shards
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.build-packages.result != 'success' || needs.select.result != 'success' || (needs.select.outputs.shards != '[]' && needs.coverage.result != 'success') }}
         run: exit 1
 
       # The whole history, without file contents, so the report's `--changed` scope can diff against the base
       - name: 📥 Checkout
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -220,12 +303,15 @@ jobs:
           persist-credentials: false
 
       - name: 🔧 Setup Project Dependencies
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: ./.github/actions/setup-project-dependencies
 
       - name: 📦 Setup Packages
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: ./.github/actions/setup-packages
 
       - name: 📥 Download blob reports
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: .vitest/blob
@@ -234,7 +320,7 @@ jobs:
       # A whole run only, a push with no base included: a selection omits suites, and a procedure only an omitted suite
       # calls would read as a gap
       - name: 📥 Download wake-check records
-        if: ${{ needs.test-base.outputs.base == '' }}
+        if: ${{ env.HAS_TESTS == 'true' && needs.select.outputs.base == '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: .vitest/wake-check
@@ -242,15 +328,17 @@ jobs:
           merge-multiple: true
       # Over the records of every shard together: a procedure no shard calls is a gap that no single shard can see
       - name: 🚦 Gate on the wake check's gaps
-        if: ${{ needs.test-base.outputs.base == '' }}
+        if: ${{ env.HAS_TESTS == 'true' && needs.select.outputs.base == '' }}
         run: pnpm -C scripts wake-check:gaps
       # Re-emits the report from the blobs; no test runs again. With a base the report covers the files changed since it
       - name: 🧪 Merge coverage
+        if: ${{ env.HAS_TESTS == 'true' }}
         env:
-          BASE: ${{ needs.test-base.outputs.base }}
+          BASE: ${{ needs.select.outputs.base }}
         run: pnpm coverage --merge-reports ${BASE:+--changed "$BASE"}
 
       - name: 📥 Download the test timings
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: .vitest/timings
@@ -259,7 +347,7 @@ jobs:
       # A partial run keeps the other files at their last duration: the restored record is listed first, so a shard's new
       # duration overrides it. A whole run starts from the shards' records alone, which drops a deleted file's entry
       - name: 📥 Download the restored test timings
-        if: ${{ needs.test-base.outputs.base != '' }}
+        if: ${{ env.HAS_TESTS == 'true' && needs.select.outputs.base != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: .vitest/restored
@@ -267,27 +355,31 @@ jobs:
           merge-multiple: true
       # Each file ran on one shard, so a deep merge of the shards' records holds every file once
       - name: 📋 Merge the test timings
+        if: ${{ env.HAS_TESTS == 'true' }}
         run: |
           restored=.vitest/restored/timings.json
           [ -f "$restored" ] || restored=
           jq -s 'reduce .[] as $timings ({}; . * $timings)' $restored .vitest/timings/*.json > .vitest/timings.json
       - name: 💾 Save the test timings
-        if: ${{ github.ref_name == 'ai/queue' }}
+        if: ${{ env.HAS_TESTS == 'true' && github.ref_name == 'ai/queue' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .vitest/timings.json
           key: vitest-timings-${{ github.sha }}
 
       - name: 📊 Upload Coverage
+        if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage
           path: coverage
           if-no-files-found: error
 
-  # No `needs`: oxfmt and vize are standalone binaries over source files, so it waits on no build
+  # No build among its `needs`: oxfmt and vize are standalone binaries over source files
   format:
     name: Format
+    needs: commit
+    if: ${{ needs.commit.outputs.checked != 'true' }}
     permissions:
       contents: read
       id-token: write
@@ -346,3 +438,32 @@ jobs:
         uses: ./.github/actions/run-cached-task
         with:
           task: ${{ matrix.task }}
+
+  # Proves each `*.bench.ts` still executes; the committed `*.bench.md` stay the offline walltime gate. Never on a push,
+  # since a break found within a day is soon enough
+  bench:
+    name: Bench
+    needs: build-packages
+    if: ${{ github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🔧 Setup Project Dependencies
+        uses: ./.github/actions/setup-project-dependencies
+
+      - name: 📦 Setup Packages
+        uses: ./.github/actions/setup-packages
+      # `bench:ci`, not `bench`: one root `vitest bench --run` over every project's `*.bench.ts` in one process,
+      # where `pnpm bench` is each member's own run in turn, and a smoke run, so each bench executes once and no
+      # report is written. Unsharded because a smoke test gains nothing from splitting but repeated setup.
+      #
+      # `scripts/src/workspace/packages/buildPackages.bench.ts` opts out on `CI` itself: it measures cold builds by
+      # deleting each `dist` — here the `package-builds` artifact just downloaded, including the smoke provider
+      # this run executes through.
+      - name: 🏎️ Run benchmarks
+        run: pnpm bench:ci

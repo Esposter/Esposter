@@ -15,7 +15,7 @@ flowchart TD
   DISPATCH --> NIGHT
 ```
 
-**The same workflow, without the flag.** `CI.yaml` takes a `schedule` and a `workflow_dispatch` beside its push trigger. On both, `Test Base` outputs no base, so the shards run every file. A schedule runs on the default branch, `ai/queue`, and is due before the release workflow. Deploy takes only a `push` run, so a nightly run never deploys. The concurrency key holds the event name, so a nightly run neither waits behind nor replaces a push's run on the same branch.
+**The same workflow, without the flag.** `CI.yaml` takes a `schedule` and a `workflow_dispatch` beside its push trigger. On both, `Select Tests` looks for no base, so the shards run every file, and the `Bench` job runs, which no push does. A schedule runs on the default branch, `ai/queue`, and is due before the release workflow. Deploy takes only a `push` run, so a nightly run never deploys. The concurrency key holds the event name, so a nightly run neither waits behind nor replaces a push's run on the same branch.
 
 **A red run is a row of the resume report.** The row reads the newest scheduled or dispatched run on `ai/queue`. When it failed, the row names the run and the command that reads its failures; when it is green, cancelled or still running, the row is `ok`. The session fixes the break on `ai/queue`, dispatches the run again, and the row clears once the newest such run is green. A red that a second run reproduces is real; one it does not is a flake. The row is a reminder and never a gate on a push, so nothing can hold forever.
 
@@ -38,12 +38,12 @@ flowchart TD
 
 ## Key files
 
-| File                                                | Role                                                                               |
-| :-------------------------------------------------- | :--------------------------------------------------------------------------------- |
-| `.github/workflows/CI.yaml`                         | The schedule and dispatch triggers, the gap gate's condition and the timings merge |
-| `scripts/src/services/resume/readFullSuiteItems.ts` | Reads the newest scheduled and dispatched runs                                     |
-| `scripts/src/services/resume/getFullSuiteItems.ts`  | Turns the newest of them into the row                                              |
-| `apps/web/server/trpc/liveTopicWakeCheckGlobal.ts`  | The wake check's run-level half, which reads a `--changed` run as partial          |
+| File                                                | Role                                                                                                |
+| :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
+| `.github/workflows/CI.yaml`                         | The schedule and dispatch triggers, the `Bench` job, the gap gate's condition and the timings merge |
+| `scripts/src/services/resume/readFullSuiteItems.ts` | Reads the newest scheduled and dispatched runs                                                      |
+| `scripts/src/services/resume/getFullSuiteItems.ts`  | Turns the newest of them into the row                                                               |
+| `apps/web/server/trpc/liveTopicWakeCheckGlobal.ts`  | The wake check's run-level half, which reads a `--changed` run as partial                           |
 
 ## Sources
 

@@ -30,7 +30,7 @@ describe("benchmarkReporter", () => {
   const BENCHING_PACKAGE_PATHS = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter((packagePath) =>
     BENCH_FILE_PATHS.some((filePath) => filePath.startsWith(`${packagePath}/`)),
   );
-  // The other way: the root owns no bench file, so nothing about the tree points at it, yet 🏎️ Bench starts its
+  // The other way: the root owns no bench file, so nothing about the tree points at it, yet CI's `Bench` job starts its
   // `vitest bench --run` here, which makes the root a run directory with no import to justify its dependency.
   // The `""` entry is the root's own directory.
   const RUN_DIRECTORIES = ["", ...BENCHING_PACKAGE_PATHS];

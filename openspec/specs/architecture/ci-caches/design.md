@@ -23,7 +23,7 @@ flowchart TD
 
 The repository's own steps cache two things: Vitest's module cache and the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)).
 
-The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, every shard walks the imports of every test file before taking its share, and reading the transforms from the cache takes that walk from over a minute to some seconds. Every shard walks the same graph, so there is one copy, keyed on the lockfile and the commit: all shards restore the newest, and the first shard of a selected run saves it. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
+The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, the `Select Tests` job walks the imports of every test file, and reading the transforms from the cache takes that walk from over a minute to some seconds. One copy is keyed on the lockfile and the commit: that job restores the newest, and saves it on the default branch. The shards run the files they are given and carry no cache. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
 
 ## The task cache
 
@@ -58,12 +58,12 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 
 ## Key files
 
-| File                                                                          | Role                                                                                           |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `.github/actions/run-cached-task/action.yaml`                                 | runs a task against the remote cache; names the endpoint and the `read` or `read-write` mode   |
-| `.github/workflows/CI.yaml`                                                   | the shards restore the module cache, one saves it, and the merge job saves the test timings    |
-| `scripts/src/workspace/ci/ciCaches.test.ts`                                   | the guard: no combined cache action, gated saves, no task cache in the Actions cache, the mode |
-| `apps/infra/src/cloudflare/resources/accountTokens/tokEsposterRemoteCache.ts` | the operator's account token                                                                   |
+| File                                                                          | Role                                                                                            |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `.github/actions/run-cached-task/action.yaml`                                 | runs a task against the remote cache; names the endpoint and the `read` or `read-write` mode    |
+| `.github/workflows/CI.yaml`                                                   | the selecting job restores and saves the module cache, and the merge job saves the test timings |
+| `scripts/src/workspace/ci/ciCaches.test.ts`                                   | the guard: no combined cache action, gated saves, no task cache in the Actions cache, the mode  |
+| `apps/infra/src/cloudflare/resources/accountTokens/tokEsposterRemoteCache.ts` | the operator's account token                                                                    |
 
 ## Notes
 
@@ -77,5 +77,5 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 
 - **The hosted game data is not cached.** It was kept as a mirror, filled ahead of the shards and keyed on the locks. Each new save started from the one before it and nothing removed an object, so it grew to the repository's whole ten-gigabyte cap, evicted every other entry and then itself, and cost minutes in each job that restored it. A test already downloads a record it lacks and keeps it by hash, so a runner now pays for what its selected tests read. Rejected: pruning the mirror to the lock, or only looking the key up in the job that filled it, each of which keeps a key, a fill and a save rule for downloads a run mostly never needs.
 - **The pnpm store is not cached.** It was kept under the lockfile's hash by a hand-written restore and save, and the setup action's own `cache: true` was weighed as the replacement. Both are rejected. The store was about three gigabytes compressed, so every job paid over a minute to restore it whatever it installed: the format job restored it to install the root project alone in seconds, and each lockfile version held a third of the repository's ten-gigabyte cap. A job now installs from the registry only what its filter selects. `cache: true` was turned down on its own account: its save key carries a random identifier per job, so every parallel job that changes the store writes its own copy, and it saves at the end of the job, which a superseding push can cancel.
-- **One module cache for every shard, saved by one.** A copy per shard stored the same walked graph eight times. Rejected: dropping the cache, tried on the evidence of runs of every test file, where it saves little, which left each shard of a selected run walking the graph cold for over a minute. Rejected: the merge job saving the union of the shards' transforms, which cost more to move than it saved.
+- **One module cache, carried by the selecting job.** Rejected: dropping the cache, tried on the evidence of runs of every test file, where it saves little, which left each selection walking the graph cold for over a minute. Rejected: the merge job saving the union of the shards' transforms, which cost more to move than it saved.
 - **The save condition is written in each save step, not in a composite action.** A composite holding the save would carry its own `if:`, and each caller keeps its own clauses either way, so a wrapper moves the expression rather than stating it once. `ciCaches.test.ts` holds every save to the condition.

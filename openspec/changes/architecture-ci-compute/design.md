@@ -31,7 +31,7 @@ One job runs `vitest list --changed <base> --filesOnly --json`, which reports th
 
 A job whose `if` is false never expands its matrix, so an empty selection starts nothing. `Merge Coverage` passes when there was nothing to run and fails when the selecting job or any shard did not succeed.
 
-Rejected: **each shard selecting for itself**, which is the present shape and spends the walk and the setup eight times over. Rejected: **a `paths` filter on the workflow**, since a workflow skipped that way leaves its required checks pending, and the list of paths would be a second selector. Selecting from recorded dependencies is [deferred](../../deferred/architecture/recorded-test-dependencies/design.md); fewer shards at a fixed count is [superseded](../../deferred/architecture/affected-test-shard-count/design.md) by sizing them to the selection, and that page is removed when this ships.
+Rejected: **each shard selecting for itself**, which is the present shape and spends the walk and the setup eight times over. Selecting from recorded dependencies is [deferred](../../deferred/architecture/recorded-test-dependencies/design.md); fewer shards at a fixed count is [superseded](../../deferred/architecture/affected-test-shard-count/design.md) by sizing them to the selection, and that page is removed when this ships.
 
 ### The one coverage check that is required is the gate
 
@@ -47,17 +47,19 @@ The base is found from successful runs today, so any red job, a lint warning inc
 
 Rejected: **no CI on `main`**, which the deploy follows, and which a commit whose queue run was replaced still needs.
 
-### Benchmarks and CodeQL move off the push
+### Benchmarks move off the push
 
-Benchmarks exist to show that each one still runs, so a break found within a day is soon enough: the workflow takes a daily schedule and manual dispatch. CodeQL keeps its push on `ai/queue` and its weekly schedule, and loses `main`, whose commits it has already scanned.
+Benchmarks exist to show that each one still runs, so a break found within a day is soon enough: they become a job of the nightly and dispatched CI run, whose red [the next session already takes](../../specs/architecture/full-suite/design.md), and their own workflow goes.
 
 Rejected: **running a benchmark only when its file changes**, which misses the change to the code it measures.
 
-### Updates that merge themselves share a branch
+### CodeQL scans `main` as well
 
-Each Renovate branch runs the whole suite, since it changes the lockfile, and runs again after each rebase. The first rule of `renovate.json`, which already says that a minor or patch update merges on green, also gives them one group. The rules after it that name their own group keep it, because a later rule's `groupName` replaces an earlier one. A rule that holds a package for a person must name a group of its own, or it would hold the shared branch.
+Rejected: **scanning `ai/queue` alone**. A newer push cancels the older scan there, so `main` can receive a commit whose scan never finished, and the scan of `main` is the one alert list for what production runs.
 
-The trade is that one failing update holds the others in the branch until it is fixed or given its own rule. Rejected: **a daily schedule window**, which delays the newest version that [dependency updates](../../../.agents/skills/dependency-updates/SKILL.md) is set to take, and **rebasing only on conflict**, which that skill already settles against.
+### Dependency updates stay one branch each
+
+Each Renovate branch runs the whole suite, since it changes the lockfile, and again after a rebase. Grouping the self-merging updates into one branch would cut those runs, and is rejected: one pull request per dependency is how the owner reads what has been updated, and a group hides it. How often Renovate rebases is [dependency updates](../../../.agents/skills/dependency-updates/SKILL.md)'s to settle.
 
 ## Failure semantics
 
@@ -72,17 +74,11 @@ The trade is that one failing update holds the others in the branch until it is 
 
 ## Key files
 
-| File                                                   | Role after the change                                                                             |
-| :----------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
-| `.github/workflows/CI.yaml`                            | the already-checked job, the base from the gate, the selecting job, the sized matrix and the gate |
-| `.github/workflows/Bench.yaml`                         | scheduled and dispatched, not run on a push                                                       |
-| `.github/workflows/CodeQL.yaml`                        | pushes to `ai/queue` only                                                                         |
-| `apps/infra/src/github/rulesets/queueStatusChecks.ts`  | requires `Merge Coverage` and no shard                                                            |
-| `apps/infra/src/github/services/readCoverageShards.ts` | removed with the per-shard contexts                                                               |
-| `renovate.json`                                        | the non-major group on its first rule                                                             |
+| File                                                  | Role after the change                                                                             |
+| :---------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| `.github/workflows/CI.yaml`                           | the already-checked job, the base from the gate, the selecting job, the sized matrix and the gate |
+| `apps/infra/src/github/rulesets/queueStatusChecks.ts` | requires `Merge Coverage` and no shard                                                            |
 
 ## Sources
 
 - [Vitest command line](https://vitest.dev/guide/cli): `list`, `--filesOnly`, and filters naming the files a run takes.
-- [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax): a job's `if` is evaluated before its matrix is applied, and a workflow skipped by a path filter leaves its checks pending.
-- [Renovate package rules](https://docs.renovatebot.com/configuration-options/#packagerules): rules are evaluated in order and a later one overrides the same option.

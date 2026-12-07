@@ -1,6 +1,6 @@
 name: 🏗️ Build Packages
-# Reusable workflow called by 🏗️ CI and 🏎️ Bench: builds every library once and publishes the `package-builds`
-# artifact to the caller's run. Why the build runs under vp's traced cache is
+# Reusable workflow called by 🏗️ CI: builds every library once and publishes the `package-builds` artifact to the
+# caller's run. Why the build runs under vp's traced cache is
 # `openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`.
 on:
   workflow_call:
@@ -14,12 +14,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    # The two callers' copies queue on the commit (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job
-    # shape)
-    concurrency:
-      group: build-packages-${{ github.sha }}
-      cancel-in-progress: false
-      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

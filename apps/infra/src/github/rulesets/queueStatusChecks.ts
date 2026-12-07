@@ -1,6 +1,5 @@
 import GitHubAdminRepositoryRoleBypassActor from "#src/github/constants/GitHubAdminRepositoryRoleBypassActor";
 import { repository } from "#src/github/repository";
-import { readCoverageShards } from "#src/github/services/readCoverageShards";
 import * as github from "@pulumi/github";
 
 // Required status checks live in their own ruleset so that Renovate is not a bypass actor for them.
@@ -8,11 +7,9 @@ import * as github from "@pulumi/github";
 // Bypass is granted per ruleset and never per rule, so the two cannot share one.
 // The up-to-date requirement is off: ai/queue moves every few minutes, so a requirement that a PR be current
 // With it would starve a Renovate PR. A Renovate PR merges once its own head is green.
-// The sharded Coverage matrix is required shard by shard as well as through its `Merge Coverage` fan-in.
-// GitHub scores a skipped required check as passing, so a fan-in job that a failing shard can skip is not a
-// Gate at all — it merges a red suite. Coverage-merge therefore runs under `!cancelled()` and fails on any
-// Failed dependency; the per-shard contexts stay as the belt to its braces, since they are what holds if that
-// Job is ever edited back into a skip.
+// The coverage shards are required through `Merge Coverage` alone: CI starts as many as the selected tests need, so a
+// Shard's own context may never be reported. GitHub scores a skipped required check as passing, so that job runs under
+// `!cancelled()` and fails on any dependency that did not succeed (`scripts/src/workspace/ci/ciCompute.test.ts`)
 export const queueStatusChecks: github.RepositoryRuleset = new github.RepositoryRuleset(
   "queueStatusChecks",
   {
@@ -29,7 +26,6 @@ export const queueStatusChecks: github.RepositoryRuleset = new github.Repository
         requiredChecks: [
           { context: "build-packages / Build Packages" },
           { context: "Build App" },
-          ...readCoverageShards().map((shard) => ({ context: `Coverage (${shard})` })),
           { context: "Merge Coverage" },
           { context: "Lint" },
           { context: "Format" },
