@@ -3,7 +3,7 @@ import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Surv
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorMatrixColumnsEditor from "#src/components/Resource/Survey/Creator/MatrixColumnsEditor.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
-import UiForm from "#src/components/Ui/Form.vue";
+import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -20,13 +20,13 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
       props: { label: "Columns", modelValue: [] },
     });
     await wrapper.find('input[placeholder="Column title"]').setValue("Often");
-    wrapper.findComponent(UiForm).vm.$emit("submit");
-    await wrapper.vm.$nextTick();
-    wrapper.findAllComponents(UiTextField)[0]?.vm.$emit("update:modelValue", "Sometimes");
-    await wrapper.vm.$nextTick();
+    await submitForm(wrapper);
+    await nextTick();
+    await wrapper.findAllComponents(UiTextField)[0]?.get("input").setValue("Sometimes");
+    await nextTick();
     await wrapper.find('button[aria-label="Remove column 1"]').trigger("click");
     await getButtonByText(wrapper, "Remove")?.trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([
       [[{ cellType: SurveyMatrixCellType.Text, choices: [], isRequired: false, name: "Often", title: "Often" }]],
@@ -49,12 +49,12 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
       props: { label: "Columns", modelValue: [often, sometimes] },
     });
     await wrapper.find('button[aria-label="Remove column 1"]').trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
 
     await getButtonByText(wrapper, "Remove")?.trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[sometimes]]]);
   });
@@ -72,7 +72,7 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
     const cancelButton = getButtonByText(wrapper, "Cancel");
     assert.exists(cancelButton);
     await cancelButton.trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.find('button[aria-label="Remove column 1"]').exists()).toBe(true);
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
@@ -87,8 +87,8 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
         modelValue: [{ cellType: SurveyMatrixCellType.Text, choices: [], isRequired: false, name: "often", title: "" }],
       },
     });
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", SurveyMatrixCellType.Dropdown);
-    await wrapper.vm.$nextTick();
+    await chooseOption(wrapper.getComponent(UiSelect), SurveyMatrixCellType.Dropdown);
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([
       [[{ cellType: SurveyMatrixCellType.Dropdown, choices: [], isRequired: false, name: "often", title: "" }]],

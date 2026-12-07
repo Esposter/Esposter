@@ -2,7 +2,7 @@
 import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Survey/Creator/ChoiceListEditor.vue";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
-import UiForm from "#src/components/Ui/Form.vue";
+import { submitForm } from "#src/components/Ui/driveFields.test";
 import UiTextField from "#src/components/Ui/TextField.vue";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
@@ -19,10 +19,10 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
       props: { label: "Choices", modelValue: [red, blue] },
     });
     await wrapper.find('input[placeholder="Value or value|text"]').setValue("green");
-    wrapper.findComponent(UiForm).vm.$emit("submit");
-    await wrapper.vm.$nextTick();
+    await submitForm(wrapper);
+    await nextTick();
     await wrapper.findAll('[role="group"]')[2]?.trigger("keydown", { altKey: true, key: "ArrowUp" });
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[red, blue, green]], [[red, green, blue]]]);
   });
@@ -34,8 +34,8 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
       props: { label: "Choices", modelValue: [red] },
     });
     await wrapper.find('input[placeholder="Value or value|text"]').setValue("red");
-    wrapper.findComponent(UiForm).vm.$emit("submit");
-    await wrapper.vm.$nextTick();
+    await submitForm(wrapper);
+    await nextTick();
 
     expect(wrapper.get('[role="alert"]').text()).toBe("Choice values must be unique");
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
@@ -50,7 +50,7 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     const paste = new Event("paste", { bubbles: true, cancelable: true });
     Object.defineProperty(paste, "clipboardData", { value: { getData: () => "green\nyellow|Yellow" } });
     wrapper.find('input[placeholder="Value or value|text"]').element.dispatchEvent(paste);
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(paste.defaultPrevented).toBe(true);
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[green, { text: "Yellow", value: "yellow" }]]]);
@@ -63,12 +63,12 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
       props: { label: "Choices", modelValue: [red, blue] },
     });
     await wrapper.find('button[aria-label="Remove choice 1"]').trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
 
     await getButtonByText(wrapper, "Remove")?.trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[blue]]]);
   });
@@ -86,7 +86,7 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     const cancelButton = getButtonByText(wrapper, "Cancel");
     assert.exists(cancelButton);
     await cancelButton.trigger("click");
-    await wrapper.vm.$nextTick();
+    await nextTick();
 
     expect(wrapper.find('button[aria-label="Remove choice 1"]').exists()).toBe(true);
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
@@ -98,8 +98,8 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red] },
     });
-    wrapper.findAllComponents(UiTextField)[0]?.vm.$emit("update:modelValue", "");
-    await wrapper.vm.$nextTick();
+    await wrapper.findAllComponents(UiTextField)[0]?.get("input").setValue("");
+    await nextTick();
 
     expect(wrapper.get('[role="alert"]').text()).toBe("A choice needs a value");
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
