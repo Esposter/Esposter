@@ -12,11 +12,11 @@ A component test SHALL pass unchanged against the virtual-DOM compilation and th
 
 ### Requirement: Instance Reads Are Banned In Component Tests
 
-A component test SHALL NOT read a mounted component's instance, its props or its emitted events through the wrapper.
+A component test SHALL NOT read a mounted component's instance through the wrapper's instance proxy.
 
 #### Scenario: a component test reading a wrapper instance fails lint
 
-- **GIVEN** a component test that calls a child wrapper's instance emit
+- **GIVEN** a component test that emits a child event through the child wrapper's instance proxy
 - **WHEN** the test file is linted
 - **THEN** lint reports the instance read as banned
 

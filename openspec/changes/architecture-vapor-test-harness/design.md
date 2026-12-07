@@ -1,16 +1,16 @@
 # Vapor Test Harness
 
-Make the component tests mode-independent by moving them off the instance, before any component converts. Built on [the toolchain part](../architecture-vapor-toolchain/design.md).
+Make the component tests mode-independent by moving them off the instance proxy, before any component converts. Phase one of [the program](../architecture-vapor-mode-program/design.md), valid on the current Vue line and gated on nothing.
 
 ## What works today against what the change adds
 
-Today most component tests mount through Nuxt's wrapper over the test utilities. They drive a composite child by emitting from its instance, read props and events off wrappers, and in a handful of places read exposed state through the instance proxy. All of it works in the virtual DOM, and none of it has a Vapor form: the work-in-progress Vapor mount in the test utilities throws on the props, emit and wrapper-level value methods, lets a component be found only by its exact definition, and supports neither shallow mounting nor stubs.
+Today most component tests mount through Nuxt's wrapper over the test utilities. Several dozen files drive a composite child by emitting from its instance proxy, a handful await the tick through it, and a few read state a component never exposed. Reading a component's props, setting them and reading its emitted events through the wrapper are far more common, and they are left alone: whether they work on a component compiled without a virtual DOM is decided by the test utilities' Vapor mount, which is an open work-in-progress change that has not shipped, so a rewrite now would be work whose need is unknown.
 
-The change adds a probe that proves the shared test form, a sweep that rewrites the tests into it, and a ban that keeps them there.
+The change adds a ledger of the instance-proxy reads, a rewrite that removes them, and a ban that keeps them out.
 
 ## How it works
 
-Every instance read has a replacement that exists in both modes, and the sweep picks it by what the test is really checking.
+Every instance-proxy read has a replacement that exists in both modes, and the sweep picks it by what the test is really checking.
 
 ```mermaid
 flowchart TD
@@ -25,7 +25,7 @@ flowchart TD
   F --> G
 ```
 
-A test that fakes a child's event, such as emitting a model update from a select's instance, tests that the parent listens, and not that the select can be used. Replacing it with a click on the select's real option checks both, and it is the form the test utilities support for Vapor. A test that asserts an event with the emitted-events reader moves to a spy handler, which needs no developer-tools hook, and which the work-in-progress Vapor mount otherwise requires.
+A test that fakes a child's event, such as emitting a model update from a select's instance, tests that the parent listens, and not that the select can be used. Replacing it with a click on the select's real option checks both. A test that awaits the tick through the instance imports it instead, and a test that reads state the component never exposed reads the DOM, or, where the state is a public exposed API, reads it under a lint directive that says so.
 
 The sweep is a ledger in the agent tree with one unit per component folder, drained in its own commits, per the `sweeps` skill. The ban is enabled in the same change as the last unit, as a selector ban in the oxlint configuration, because a ban with violations still in the tree becomes an exceptions list.
 
@@ -33,7 +33,7 @@ The sweep is a ledger in the agent tree with one unit per component folder, drai
 
 - **Rewrite the tests before converting the components.** A test rewritten under the virtual DOM stays green, so a later red is a Vapor red. Rejected: rewriting each test as its component converts, which makes every conversion two changes and hides which one broke.
 - **Take the test utilities' Vapor mount when it ships, and write none.** Nothing here wraps the experimental option or stubs the missing methods. Until it ships, a Vapor component mounts through the interop plugin inside a virtual-DOM wrapper, and the DOM is what a test reads. Rejected: a home-made mount for Vapor roots, which is infrastructure around a tool that is about to ship the real one.
-- **The ban names the replacement.** Its message says to drive or read the DOM or to spy on a handler prop, since a ban that only says no is the one a sweep re-litigates.
+- **The ban is the instance proxy and nothing wider.** Props, set-props and emitted-events reads are not banned, since banning what may still work would force a rewrite the test utilities could make unnecessary. The ban names the replacement in its message, since a ban that only says no is the one a sweep re-litigates.
 - **Nuxt's mount is probed, not assumed.** Most tests mount through Nuxt's wrapper, which has no Vapor mention anywhere. The probe's first run tells whether it mounts a marked component through the interop plugin, and a failure there is filed upstream like any Vize result.
 
 ## Key files

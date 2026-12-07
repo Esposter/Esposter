@@ -7,7 +7,7 @@ This is the step the program exists for: the components the repo owns compile to
 ## What changes
 
 - A benchmark of a repeated list region measures the boundary three ways, and its outcome picks the conversion order.
-- Components are marked Vapor region by region under a ledger, with the components bound to a custom renderer or rendering no DOM exempted by name and reason.
+- Components are marked Vapor region by region under a ledger, with the components bound to a custom renderer, built on virtual-DOM nodes by design or rendering no DOM exempted by directive and reason.
 - A component whose element is read through a template ref exposes it.
 - Published packages with components convert after the app, each README stating the interop requirement.
 - When the ledger is empty, the marker rule makes a component without a stated mode a lint error.

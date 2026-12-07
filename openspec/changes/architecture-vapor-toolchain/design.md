@@ -1,6 +1,6 @@
 # Vapor Toolchain
 
-Take the Vue 3.6 release line in the virtual DOM first, prove every Vize job accepts a Vapor component, then switch Nuxt's interop on with nothing converted. Built on [the program](../architecture-vapor-mode-program/design.md).
+Take the Vue 3.6 release line in the virtual DOM first, prove every Vize job accepts a Vapor component, then switch Nuxt's interop on with nothing converted. Phase two of [the program](../architecture-vapor-mode-program/design.md), after the pre-prep parts.
 
 ## What works today against what the change adds
 
@@ -25,7 +25,7 @@ flowchart TD
   F -->|"fails"| X
 ```
 
-The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot, a template ref, a template read of the implicit slots and attributes, and a render-call child, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships.
+The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot and a template ref, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships.
 
 | Job             | What is read                                                              |
 | :-------------- | :------------------------------------------------------------------------ |

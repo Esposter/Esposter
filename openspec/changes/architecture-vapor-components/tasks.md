@@ -4,16 +4,15 @@
 
 ## 2. Classify
 
-- [ ] 2.1 Create the sweep ledger with one unit per component folder, each marked convert, VNode-built, renderer-bound or no DOM. Verify: every `.vue` file belongs to a unit and the `sweeps` skill's ledger checks pass.
-- [ ] 2.2 Add the exemption directive, with its reason, to every renderer-bound and no-DOM component. Verify: tests named after the scenarios 'a virtual-DOM component with a stated reason passes lint' and 'a virtual-DOM component with an empty reason fails lint', seen failing first.
+- [ ] 2.1 Create the sweep ledger with one unit per component folder, each marked convert, VNode-bound, renderer-bound or no DOM. Verify: every `.vue` file belongs to a unit and the `sweeps` skill's ledger checks pass.
+- [ ] 2.2 Add the exemption directive, with its reason, to every renderer-bound, VNode-bound and no-DOM component. Verify: tests named after the scenarios 'a virtual-DOM component with a stated reason passes lint' and 'a virtual-DOM component with an empty reason fails lint', seen failing first.
 
 ## 3. Convert
 
 - [ ] 3.1 When the benchmark's outcome is that interop is above baseline, rebuild each `Ui*` wrapper whose behaviour Vuetify 0 ships as a composable, one at a time, and leave the others virtual DOM, then rerun the benchmark. Verify: the Ui suites pass, the ledger names each wrapper left as it was and why, and the rerun states the new outcome.
 - [ ] 3.2 Expose the root element of each converted component that a parent reads through a template ref. Verify: tests named after the scenarios 'a parent reads the element of a Vapor child that exposes it' and 'a parent reading a child with no exposed element gets none', seen failing first.
-- [ ] 3.3 Rewrite each render-call component as a template and each template read of the implicit slots, attributes, emits or props as its script-setup form, region by region ahead of the marker. Verify: the region's suites pass and a search of its marked components for the implicit forms and for render calls finds nothing.
-- [ ] 3.4 Mark each region's components Vapor, region by region, and tick its ledger unit with its `Ledger:` trailer. Verify: the region's suites pass in the background and a driven-browser run of its page shows no hydration message and no console error.
-- [ ] 3.5 Convert the published packages' components after the app and add the interop line to each README. Verify: each package's build and declarations pass, its suites pass, and its README names the plugin.
+- [ ] 3.3 Mark each region's components Vapor, region by region, and tick its ledger unit with its `Ledger:` trailer. Verify: the region's suites pass in the background and a driven-browser run of its page shows no hydration message and no console error.
+- [ ] 3.4 Convert the published packages' components after the app and add the interop line to each README. Verify: each package's build and declarations pass, its suites pass, and its README names the plugin.
 
 ## 4. Hold the line
 

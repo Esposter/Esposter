@@ -7,7 +7,7 @@
 
 - [ ] 2.1 Compile a throwaway marked component in the app build and in Vitest under the node and Nuxt environments. Verify: the build output imports the Vapor runtime and the test renders it, with the result written as the first two rows of the matrix in the design.
 - [ ] 2.2 Build the component through a published package's unplugin pipeline and check its declarations. Verify: the package build exits zero and the declaration file types its props, emits and slot, as the third matrix row.
-- [ ] 2.3 Type check, format and lint the component through the repo's own commands. Verify: `tsrs` accepts it, `vize fmt` keeps the marker and `vize lint` reads its template, as the last two matrix rows, with the template's reads of the implicit slots and attributes recorded as their own line. A failing row is filed upstream by hand and the part's `x-waiting` names it.
+- [ ] 2.3 Type check, format and lint the component through the repo's own commands. Verify: `tsrs` accepts it, `vize fmt` keeps the marker and `vize lint` reads its template, as the last two matrix rows. A failing row is filed upstream by hand and the part's `x-waiting` names it.
 
 ## 3. Interop on, nothing converted
 

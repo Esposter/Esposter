@@ -1,10 +1,10 @@
 # Instance-Free Composables
 
-Remove every read of the component instance from composables and their tests, so each behaves the same in a virtual-DOM component and a Vapor one. Built on [the toolchain part](../architecture-vapor-toolchain/design.md).
+Remove every read of the component instance from composables and their tests, so each behaves the same in a virtual-DOM component and a Vapor one. Phase one of [the program](../architecture-vapor-mode-program/design.md), valid on the current Vue line and gated on nothing.
 
 ## What works today against what the change adds
 
-Today `getOnlineSubscribableContext` captures the instance and the scope together, and `useOnlineSubscribable` uses the scope for teardown and the instance as the target of its mount hook. `useReadData` and `useUserSubscribables` capture the instance before an await and pass it as the target of `onUnmounted` and `onMounted` after it. `useInitializeGameObjectEvents` reads the parent's attributes off the instance.
+Today `getOnlineSubscribableContext` captures the instance and the scope together, `useOnlineSubscribable` uses the scope for teardown and the instance as the target of its mount hook, and the call page's composable reads the instance back out of the context to target an unmount hook. `useReadData` and `useUserSubscribables` capture the instance before an await and pass it as the target of `onUnmounted` and `onMounted` after it. `useInitializeGameObjectEvents` reads the parent's attributes off the instance.
 
 The instance serves one purpose in all three data composables: a lifecycle hook registered after an await has no active instance, so it is handed one. Vapor offers no instance to hand. The change replaces that purpose with two things that exist in both modes: the effect scope, which already carries teardown, and a hook registered while the setup frame is still active.
 
@@ -43,15 +43,17 @@ The Phaser composable reads the attributes API in its own frame. Every Phaser co
 
 ## Key files
 
-| File                                                                     | Role                                                                           |
-| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| `apps/web/app/composables/shared/getOnlineSubscribableContext.ts`        | builds the context in the setup frame, now with the scope and the mounted flag |
-| `apps/web/app/models/shared/OnlineSubscribableContext.ts`                | the context's shape, the instance field removed                                |
-| `apps/web/app/composables/shared/useOnlineSubscribable.ts`               | starts the subscription from the flag and stops it with the scope              |
-| `apps/web/app/composables/shared/useOnlineSubscribable.test.ts`          | the suite that built a subscription from an instance                           |
-| `apps/web/app/composables/useReadData.ts`                                | registers its mount hook before the session await                              |
-| `apps/web/app/composables/message/subscribables/useUserSubscribables.ts` | tears its room listener down through the captured scope                        |
-| `packages/vue-phaserjs/src/composables/useInitializeGameObjectEvents.ts` | reads the parent's attributes through the attributes API                       |
+| File                                                                     | Role                                                                                                                                         |
+| :----------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/app/composables/shared/getOnlineSubscribableContext.ts`        | builds the context in the setup frame, now with the scope and the mounted flag                                                               |
+| `apps/web/app/composables/shared/useIsMounted.ts`                        | the flag a hook registered in the setup frame sets, shared by the context and `useReadData`                                                  |
+| `apps/web/app/models/shared/OnlineSubscribableContext.ts`                | the context's shape, the instance field removed                                                                                              |
+| `apps/web/app/composables/shared/useOnlineSubscribable.ts`               | starts the subscription from the flag and stops it with the scope                                                                            |
+| `apps/web/app/composables/shared/useOnlineSubscribable.test.ts`          | the suite that built a subscription from an instance                                                                                         |
+| `apps/web/app/composables/message/room/call/useCallIdSubscribables.ts`   | the one caller that used the context's instance as the target of an unmount hook, and tears its call down through the captured scope instead |
+| `apps/web/app/composables/useReadData.ts`                                | registers its mount hook before the session await                                                                                            |
+| `apps/web/app/composables/message/subscribables/useUserSubscribables.ts` | tears its room listener down through the captured scope                                                                                      |
+| `packages/vue-phaserjs/src/composables/useInitializeGameObjectEvents.ts` | reads the parent's attributes through the attributes API                                                                                     |
 
 ## Notes
 

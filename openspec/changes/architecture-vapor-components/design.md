@@ -1,6 +1,6 @@
 # Vapor Components
 
-Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free part](../architecture-vapor-instance-free/design.md) and [the test harness part](../architecture-vapor-test-harness/design.md).
+Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free composables](../../specs/architecture/instance-free-composables/design.md) and [the test harness part](../architecture-vapor-test-harness/design.md).
 
 ## What works today against what the change adds
 
@@ -35,7 +35,7 @@ Four classes of component exist, and the ledger names each unit's class.
 | Renderer-bound | stays virtual DOM, its directive names the custom renderer                                      |
 | No DOM         | stays virtual DOM, its directive names that it renders none                                     |
 
-Vapor templates do not reliably offer the implicit instance properties, so a template read of the slots, attributes, emits or props becomes the script-setup form, which means the return of the slots macro, the attributes API, the emits macro and the destructured props. A parent that reads a child's element through a template ref gets nothing by default in Vapor, so the child exposes its root element and the parent treats a missing element as absent, which is the pattern Vuetify 0's guide gives and the one Vue's element helpers need.
+A parent that reads a child's element through a template ref gets nothing by default in Vapor, so the child exposes its root element and the parent treats a missing element as absent, which is the pattern Vuetify 0's guide gives and the one Vue's element helpers need.
 
 The marker rule turns on last, as Vize's own rule rejecting a file with no marker, with the exemption directive carrying the reason through the repo's lint-directive rules. A rule enabled before the ledger is empty would fail the tree and become a list of exceptions.
 
@@ -57,7 +57,7 @@ The marker rule turns on last, as Vize's own rule rejecting a file with no marke
 | `apps/web/app/pages/view/[type]/[id].vue`                        | a page with a Suspense, the boundary's edge in its region                                            |
 | `packages/tresjs-nuxt/src/runtime/TresCanvas.client.ts`          | the client entry of the custom renderer, the first renderer-bound boundary                           |
 | `vite/vueOptions.ts`                                             | the component formatter's options, which must keep a marker on a component                           |
-| `apps/web/app/components/PageBuilder/Editor.vue`                 | a component that builds its children with render calls, the VNode-built class's first unit           |
+| `apps/web/app/components/PageBuilder/Editor.vue`                 | the registry of render calls that feeds the editor shell, a VNode-bound unit                         |
 
 ## Notes
 
