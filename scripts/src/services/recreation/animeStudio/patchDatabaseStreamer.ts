@@ -4,7 +4,6 @@ import { join } from "node:path";
 
 // One exact edit: the search must occur `expected` times at the pinned commit, so a bumped commit fails here
 type StreamerEdit = [search: string, replacement: string, expected: number];
-
 // The database decoder reads a Genshin clip's lowest importance tier through a streamer, which the managed reader
 // Passes as null, while the clip's bulk is appended to the database, where the decoder never reads it. The bulk is
 // Kept apart and passed as the streamer, copied aligned as the other inputs are. A clip with no bulk, and the MHY and
