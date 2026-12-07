@@ -14,8 +14,7 @@ runs:
       with:
         name: package-builds
         path: packages
-    # The builds land before the install: the app's postinstall is `nuxt prepare`, which skips an auto-import it cannot
-    # resolve into a package's `dist`, and the Lint job reads the types that run writes
+    # The builds land before the install: its postinstall runs `nuxt prepare`, which reads the packages on disk
     - name: 📦 Install the selected projects
       uses: ./.github/actions/install-projects
       with:
