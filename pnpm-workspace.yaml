@@ -28,11 +28,11 @@ bail: false
 
 catalog:
   "@arethetypeswrong/core": ^0.18.5
-  "@better-auth/api-key": ^1.7.29
-  "@better-auth/drizzle-adapter": ^1.7.29
+  "@better-auth/api-key": ^1.7.30
+  "@better-auth/drizzle-adapter": ^1.7.30
   "@cloudflare/realtimekit": ^2.2.0
   "@cloudflare/realtimekit-virtual-background": ^0.0.3
-  "@cloudflare/workers-types": ^5.20261203.1
+  "@cloudflare/workers-types": ^5.20261205.1
   "@codemirror/lang-vue": ^0.1.3
   "@codemirror/language": ^6.13.1
   "@codemirror/language-data": ^6.5.2
@@ -44,10 +44,10 @@ catalog:
   "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.164
+  "@iconify-json/lucide": ^1.2.165
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
-  "@jsonforms/core": ^3.8.0
+  "@jsonforms/core": ^3.9.0
   "@kjanat/actionlint": ^1.17.1
   "@lerna-lite/cli": ^5.9.1
   "@lerna-lite/publish": ^5.9.1
@@ -66,30 +66,30 @@ catalog:
   "@nuxt/scripts": ^2.0.0-beta.18
   "@nuxt/test-utils": ^4.4.0
   "@nuxtjs/seo": ^6.1.0
-  "@oxlint/plugins": ^1.96.0
+  "@oxlint/plugins": ^1.97.0
   "@pinia/nuxt": ^1.0.3
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
   "@pulumi/pulumi": ^3.279.0
   "@standard-schema/spec": ^1.1.0
-  "@tiptap/core": ^3.35.1
-  "@tiptap/extension-code-block-lowlight": ^3.35.1
-  "@tiptap/extension-file-handler": ^3.35.1
-  "@tiptap/extension-image": ^3.35.1
-  "@tiptap/extension-list": ^3.35.1
-  "@tiptap/extension-mention": ^3.35.1
-  "@tiptap/extension-table": ^3.35.1
-  "@tiptap/extensions": ^3.35.1
-  "@tiptap/html": ^3.35.1
-  "@tiptap/pm": ^3.35.1
-  "@tiptap/starter-kit": ^3.35.1
-  "@tiptap/static-renderer": ^3.35.1
-  "@tiptap/suggestion": ^3.35.1
-  "@tiptap/vue-3": ^3.35.1
+  "@tiptap/core": ^3.35.2
+  "@tiptap/extension-code-block-lowlight": ^3.35.2
+  "@tiptap/extension-file-handler": ^3.35.2
+  "@tiptap/extension-image": ^3.35.2
+  "@tiptap/extension-list": ^3.35.2
+  "@tiptap/extension-mention": ^3.35.2
+  "@tiptap/extension-table": ^3.35.2
+  "@tiptap/extensions": ^3.35.2
+  "@tiptap/html": ^3.35.2
+  "@tiptap/pm": ^3.35.2
+  "@tiptap/starter-kit": ^3.35.2
+  "@tiptap/static-renderer": ^3.35.2
+  "@tiptap/suggestion": ^3.35.2
+  "@tiptap/vue-3": ^3.35.2
   "@tresjs/cientos": ^5.13.0
   "@tresjs/core": ^5.12.0
-  "@trpc/client": ^11.36.6
-  "@trpc/server": ^11.36.6
+  "@trpc/client": ^11.36.7
+  "@trpc/server": ^11.36.7
   "@tsdown/css": ^0.23.8
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.857.0
-  "@vizejs/nuxt": ^0.857.0
-  "@vizejs/unplugin": ^0.857.0
-  "@vizejs/vite-plugin": ^0.857.0
+  "@vizejs/native": ^0.859.0
+  "@vizejs/nuxt": ^0.859.0
+  "@vizejs/unplugin": ^0.859.0
+  "@vizejs/vite-plugin": ^0.859.0
   "@vue/compiler-core": ^3.5.47
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -123,7 +123,7 @@ catalog:
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
   apexcharts: ^8.10.0
-  better-auth: ^1.7.29
+  better-auth: ^1.7.30
   citty: ^0.2.2
   codemirror: ^6.0.2
   crossws: ^0.4.17
@@ -133,7 +133,7 @@ catalog:
   emojilib: ^4.0.3
   esquery: ^1.7.0
   fake-indexeddb: ^6.2.9
-  fflate: ^0.8.3
+  fflate: ^0.8.4
   h3: ^2.0.8
   happy-dom: ^21.0.4
   imagetracerjs: ^1.2.6
@@ -145,7 +145,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.0
   mime-db: ^1.54.0
-  miniflare: 5.20261201.0-beta
+  miniflare: 5.20261203.0-beta
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -155,7 +155,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.14
+  node-html-parser: ^9.0.15
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`, and to the
   # `5x` tag before that once @nuxt/test-utils loads the server modules again (the comment above `@nuxt/kit`)
   nuxt: npm:nuxt-nightly@5.0.0-2612051138-bac53c1
@@ -163,9 +163,9 @@ catalog:
   onnxruntime-common: ^1.31.1
   onnxruntime-node: ^1.31.1
   onnxruntime-web: ^1.31.1
-  oxc-parser: ^0.161.0
-  oxfmt: ^0.81.0
-  oxlint: ^1.96.0
+  oxc-parser: ^0.162.0
+  oxfmt: ^0.82.0
+  oxlint: ^1.97.0
   parse5: ^8.1.1
   pdfjs-dist: ^6.5.438
   phaser: ^4.2.1
@@ -173,7 +173,7 @@ catalog:
   playwright: ^1.65.2
   publint: ^0.3.25
   re2js: ^2.10.0
-  read-excel-file: ^9.3.24
+  read-excel-file: ^9.3.25
   rolldown: ^1.4.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -194,12 +194,12 @@ catalog:
   vite-plus: ^1.9.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.857.0
+  vize: ^0.859.0
   vue: ^3.5.47
   vue-router: ^5.6.1
   web-push: ^4.0.0
-  wrangler: ^4.171.0
-  write-excel-file: ^4.1.7
+  wrangler: ^4.171.1
+  write-excel-file: ^4.1.8
   zod: ^4.6.7
 
 catalogMode: strict
@@ -220,7 +220,7 @@ overrides:
   "@cloudflare/realtimekit>uuid": ^14.0.3
   # Arborist, lerna-lite's publish, sigstore's tuf and js-beautify's editorconfig still declare minimatch 10, below the
   # patched 11.0.1 of GHSA-g3hv-75wg-m249, which glob and map-workspaces already take: drop once those declare 11
-  "minimatch@<11.0.1": ^11.0.10
+  "minimatch@<11.0.1": ^11.0.11
   nitro: "catalog:"
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree, so the stable and nightly stacks each took their
   # own 0.140, 0.153, 0.154 or 0.155 copy, and `nuxt-nightly` split into peer variants that each declare a separate `NuxtApp`.

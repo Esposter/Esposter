@@ -224,7 +224,8 @@ describe("resourceProgramStatus", () => {
     assert.instanceOf(invitesZip, Uint8Array);
 
     expect([fileName, mimeType]).toStrictEqual([`${resource.name}-invites.zip`, "application/zip"]);
-    expect(unzipSync(invitesZip)).toStrictEqual({
+    // The unzipped entries come back on an object with no prototype, which the strict comparison tells apart
+    expect({ ...unzipSync(invitesZip) }).toStrictEqual({
       [`${keyValue}.html`]: strToU8(createProgramInviteHtml(emailHtml, surveyPath, invite)),
     });
   });
