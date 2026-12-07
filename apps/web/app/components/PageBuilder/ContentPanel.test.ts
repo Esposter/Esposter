@@ -27,6 +27,7 @@ import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vu
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
 import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
+import { chooseFile, chooseOption, setFieldValue } from "#src/components/Ui/driveFields.test";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import UiFileField from "#src/components/Ui/FileField.vue";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
@@ -148,7 +149,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    component.getComponent(UiSchemaForm).vm.$emit("update:modelValue", { href: TEST_URL, label: "a" });
+    await setFieldValue(component, "Label", "a");
 
     const document = webpageDocumentSchema.parse(getDocument(resourceId));
 
@@ -181,7 +182,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    component.getComponent(UiSchemaForm).vm.$emit("update:modelValue", { href: TEST_URL, label: "" });
+    await setFieldValue(component, "Label", "");
 
     expect(getDocument(resourceId)?.content).toStrictEqual(createButtonDocument().content);
 
@@ -202,7 +203,7 @@ describe("pageBuilderContentPanel", () => {
 
     expect(component.findComponent({ name: "UiSchemaForm" }).props("modelValue")).toStrictEqual({ content: "a" });
 
-    component.getComponent(UiSchemaForm).vm.$emit("update:modelValue", { content: "b" });
+    await setFieldValue(component, "Content", "b");
 
     expect(getHeldDocument(resourceId)?.document).toStrictEqual(createEmailButtonDocument("b"));
 
@@ -239,7 +240,7 @@ describe("pageBuilderContentPanel", () => {
     setDocument(resourceId, webpageKind, createButtonDocument());
     const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    component.getComponent(UiSchemaForm).vm.$emit("update:modelValue", { lang: "a" });
+    await setFieldValue(component, "Lang", "a");
 
     expect(getDocument(resourceId)?.root).toStrictEqual({ props: { lang: "a", tokens: {} } });
 
@@ -282,7 +283,7 @@ describe("pageBuilderContentPanel", () => {
       nextCursor: "",
     });
 
-    component.getComponent(ResourceLinkSelect).vm.$emit("update:modelValue", published.id);
+    await chooseOption(component.getComponent(ResourceLinkSelect), published.id);
 
     expect(getDocument(resourceId)?.content).toStrictEqual(createSurveyInviteDocument(published.id).content);
 
@@ -300,7 +301,7 @@ describe("pageBuilderContentPanel", () => {
       nextCursor: "",
     });
 
-    component.getComponent(ResourceLinkSelect).vm.$emit("update:modelValue", published.id);
+    await chooseOption(component.getComponent(ResourceLinkSelect), published.id);
 
     expect(getEmailDocument(resourceId)?.content).toStrictEqual(createEmailSurveyInviteDocument(published.id).content);
 
@@ -367,9 +368,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    component
-      .getComponent(UiSchemaForm)
-      .vm.$emit("update:modelValue", { elementId: "", href: TEST_URL, label: TEST_LABEL, target: ButtonTarget.NewTab });
+    await chooseOption(component.getComponent(UiSelect), ButtonTarget.NewTab);
 
     expect(getDocument(resourceId)?.content).toStrictEqual([
       {
@@ -393,14 +392,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    component
-      .getComponent(UiSchemaForm)
-      .vm.$emit("update:modelValue", {
-        elementId: "a",
-        href: TEST_URL,
-        label: TEST_LABEL,
-        target: ButtonTarget.SameTab,
-      });
+    await setFieldValue(component, "Element Id", "a");
 
     expect(getDocument(resourceId)?.content).toStrictEqual([
       {
@@ -423,7 +415,7 @@ describe("pageBuilderContentPanel", () => {
     uploadFileMock.mockResolvedValueOnce(TEST_UPLOADED_URL);
     const component = await mountMediaPanel(resourceId, createTestImageNode(PLACEHOLDER_MEDIA_URL, TEST_OTHER_ID));
     const file = createFile("image/png");
-    component.findComponent(UiFileField).vm.$emit("update:modelValue", [file]);
+    await chooseFile(component.getComponent(UiFileField), file);
     await flushPromises();
 
     expect(uploadFileMock).toHaveBeenCalledExactlyOnceWith(file);
@@ -436,7 +428,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     uploadFileMock.mockRejectedValueOnce(new Error(" "));
     const component = await mountMediaPanel(resourceId, createTestImageNode(TEST_URL, TEST_OTHER_ID));
-    component.findComponent(UiFileField).vm.$emit("update:modelValue", [createFile("image/png")]);
+    await chooseFile(component.getComponent(UiFileField), createFile("image/png"));
     await flushPromises();
 
     const alertStore = useAlertStore();
@@ -451,7 +443,7 @@ describe("pageBuilderContentPanel", () => {
 
     const resourceId = v7();
     const component = await mountMediaPanel(resourceId, createTestImageNode(TEST_URL, TEST_OTHER_ID));
-    component.findComponent(UiFileField).vm.$emit("update:modelValue", [createFile("text/plain")]);
+    await chooseFile(component.getComponent(UiFileField), createFile("text/plain"));
     await flushPromises();
 
     expect(uploadFileMock).not.toHaveBeenCalled();
@@ -464,7 +456,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     uploadFileMock.mockResolvedValueOnce(TEST_UPLOADED_URL);
     const component = await mountMediaPanel(resourceId, createVideoNode(PLACEHOLDER_MEDIA_URL));
-    component.findComponent(UiFileField).vm.$emit("update:modelValue", [createFile("video/mp4")]);
+    await chooseFile(component.getComponent(UiFileField), createFile("video/mp4"));
     await flushPromises();
 
     expect(getMediaSource(resourceId)).toBe(TEST_UPLOADED_URL);
@@ -475,9 +467,7 @@ describe("pageBuilderContentPanel", () => {
 
     const resourceId = v7();
     const component = await mountMediaPanel(resourceId, createVideoNode(TEST_URL));
-    component
-      .findComponent(UiFileField)
-      .vm.$emit("update:modelValue", [createFile("video/mp4", MAX_FILE_REQUEST_SIZE + 1)]);
+    await chooseFile(component.getComponent(UiFileField), createFile("video/mp4", MAX_FILE_REQUEST_SIZE + 1));
     await flushPromises();
 
     expect(uploadFileMock).not.toHaveBeenCalled();
@@ -490,10 +480,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, VIDEO_FILE]);
     const component = await mountMediaPanel(resourceId, createTestImageNode(PLACEHOLDER_MEDIA_URL, TEST_OTHER_ID));
-    component
-      .findComponent(PageBuilderFilePicker)
-      .findComponent(UiSelect)
-      .vm.$emit("update:modelValue", IMAGE_FILE.url);
+    await chooseOption(component.getComponent(PageBuilderFilePicker), IMAGE_FILE.url);
     await flushPromises();
 
     expect(component.findComponent(PageBuilderMediaField).exists()).toBe(true);
@@ -506,10 +493,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, VIDEO_FILE]);
     const component = await mountMediaPanel(resourceId, createVideoNode(PLACEHOLDER_MEDIA_URL));
-    component
-      .findComponent(PageBuilderFilePicker)
-      .findComponent(UiSelect)
-      .vm.$emit("update:modelValue", VIDEO_FILE.url);
+    await chooseOption(component.getComponent(PageBuilderFilePicker), VIDEO_FILE.url);
     await flushPromises();
 
     expect(getMediaSource(resourceId)).toBe(VIDEO_FILE.url);
