@@ -21,7 +21,7 @@ describe(useReadData, () => {
     TRPCClientError.from<never>({ error: { code: -32_603, data: { code }, message } });
 
   // A guest at mount, so the signed-in reader is not called until the session appears
-  const mountReadData = async (authedReader: () => void, unauthedReader: () => void = noop) => {
+  const mountReadData = async (authedReader: (accountUserId: string) => void, unauthedReader: () => void = noop) => {
     wrapper = await mountSuspended(
       defineComponent({
         async setup() {
