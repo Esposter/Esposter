@@ -9,7 +9,7 @@ The request behind this program was to move the whole app to Vapor with a config
 ## What changes
 
 - Phase one, valid on the current Vue line: composables and component tests stop reading the component instance, so each behaves the same in either rendering mode and is a better pattern on its own.
-- Phase two, gated on the release candidate: the Vue catalog entry moves onto the 3.6 line, Vize is probed for Vapor in each of its roles, Nuxt's Vapor interop is switched on, and a lint rule makes every new component state whether it is Vapor.
+- Phase two, gated on the stable 3.6 release: the Vue catalog entry moves onto the 3.6 line, Vize is probed for Vapor in each of its roles, Nuxt's Vapor interop is switched on, and a lint rule makes every new component state whether it is Vapor.
 - A necessity audit cut the template and render-call rewrites the first draft planned, and narrowed the test ban to the instance proxy, so only the work that is needed remains.
 - Components the repo owns are converted region by region, behind a benchmark of the interop boundary, until only the ones tied to a custom renderer, built on virtual-DOM nodes by design or rendering no DOM remain in the virtual DOM.
 

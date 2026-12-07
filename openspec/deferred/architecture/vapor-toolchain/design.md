@@ -4,7 +4,7 @@ Take the Vue 3.6 release line in the virtual DOM first, prove every Vize job acc
 
 ## Why deferred
 
-It takes the Vue 3.6 line, a Vize probe, the Nuxt interop switch and a lint rule, each of which needs a release the catalog does not hold. The [program](../vapor-mode-program/design.md) holds the trigger: it revives when Vue 3.6 is stable and the catalog takes it, and this part is the first one back. Its text names the release-candidate line, and it reads as the stable 3.6 line when it returns.
+It takes the Vue 3.6 line, a Vize probe, the Nuxt interop switch and a lint rule, each of which needs a release the catalog does not hold. The [program](../vapor-mode-program/design.md) holds the trigger: it revives when Vue 3.6 is stable and the catalog takes it, and this part is the first one back.
 
 ## What works today against what the change adds
 
@@ -61,5 +61,4 @@ A probe that fails is one of three things, decided by reading the failure and no
 
 ## Notes
 
-- Vue's stable line keeps shipping patch releases, and a catalog range on the 3.6 line stops receiving them. That is the accepted cost of taking the release candidate, and it ends when the stable release lands and Renovate moves the entry.
 - Nuxt warns and disables the switch when Vue is older than the Vapor line, so a catalog that regresses silently turns the interop off. The first scenario's test fails in that case, which is why it renders a real marked component and does not read a configuration value.

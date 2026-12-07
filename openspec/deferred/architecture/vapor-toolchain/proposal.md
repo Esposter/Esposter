@@ -6,7 +6,7 @@ Nothing converts to Vapor until the compiler, the type check, the formatter, the
 
 ## What changes
 
-- The Vue catalog entry moves onto the 3.6 release-candidate line and the whole touched suite runs green with every component still virtual DOM.
+- The Vue catalog entry moves onto the stable 3.6 line and the whole touched suite runs green with every component still virtual DOM.
 - A throwaway Vapor component is pushed through every job Vize does, and the result is written into the design as a matrix. A failing job becomes a filed upstream issue, or a task here.
 - Nuxt's Vapor interop switch is enabled, with zero Vapor components, and the app is driven in a browser.
 - The lint rule that rejects Vue-internal syntax Vapor does not support is enabled, since the tree holds none of it.

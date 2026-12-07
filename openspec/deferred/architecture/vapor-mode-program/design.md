@@ -14,7 +14,7 @@ Vue 3.6 ships as a stable release and the catalog reaches it through the bump th
 
 Today every one of the repo's single-file components is compiled for the virtual DOM, the catalog sits on the 3.5 line, and nothing in the repo mentions Vapor. The code is friendly to the move in the ways that matter most: no component uses the Options API, JSX, a custom directive, `v-memo` or a per-element lifecycle event, and `defineSlots` and `useTemplateRef` carry the typed contracts that Vapor keeps. The shapes that look like they need work mostly do not, as the pre-prep audit below shows.
 
-The program adds, in phase one, composables and component tests that never read a component instance, and in phase two a Vue release-candidate pin with the Nuxt interop switch and a converted component tree with a written boundary.
+The program adds, in phase one, composables and component tests that never read a component instance, and in phase two a stable Vue 3.6 pin with the Nuxt interop switch and a converted component tree with a written boundary.
 
 ## Findings that shape the program
 
@@ -53,7 +53,7 @@ Every 3.6 prerelease was read, and each change that can touch this repo is answe
 
 ## Pre-prep: what stands alone
 
-A change enters pre-prep only when all three hold: it is valid and green on the current Vue line, it is a better or neutral pattern with Vapor out of the picture, and it removes work the conversion would otherwise owe. Anything that needs the release candidate, the interop, a Vize result or a test-utilities feature that has not shipped is gated and waits in phase two. The necessity audit applied that test to every item the research raised, and its verdicts are recorded so none is proposed again.
+A change enters pre-prep only when all three hold: it is valid and green on the current Vue line, it is a better or neutral pattern with Vapor out of the picture, and it removes work the conversion would otherwise owe. Anything that needs the stable 3.6 release, the interop, a Vize result or a test-utilities feature that has not shipped is gated and waits in phase two. The necessity audit applied that test to every item the research raised, and its verdicts are recorded so none is proposed again.
 
 | Item                                                                 | Verdict  | Why                                                                                                                      |
 | :------------------------------------------------------------------- | :------- | :----------------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ A change enters pre-prep only when all three hold: it is valid and green on the 
 | Templates stop reading `$slots`, `$attrs`, `$emit` and `$props`      | Cut      | The release candidate's compiler accepts all four, probed by compiling a marked component, so the rewrite would be churn |
 | Render-call components become templates                              | Cut      | The registry and the canvas are built on virtual-DOM nodes by design, so they are exempt with a stated reason instead    |
 | A component exposes its element                                      | Gated    | Only a Vapor component needs it, and it is meaningless before the conversion                                             |
-| The release candidate, the interop switch, the Vize probe            | Gated    | They depend on the Vue release, Nuxt and Vize                                                                            |
+| The stable 3.6 release, the interop switch, the Vize probe           | Gated    | They depend on the Vue release, Nuxt and Vize                                                                            |
 | Rebuilding a wrapper on a Vuetify 0 composable                       | Gated    | The benchmark decides whether any wrapper needs it                                                                       |
 
 ## How it works

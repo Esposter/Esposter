@@ -1,6 +1,6 @@
 ## 1. The reactivity rewrite, in the virtual DOM
 
-- [ ] 1.1 Move the Vue catalog entry onto the 3.6 release-candidate line and refresh the lockfile, keeping the peer rules accepting a prerelease. Verify: `pnpm outdated:dependencies` passes and `pnpm install` reports no unmet Vue peer.
+- [ ] 1.1 Move the Vue catalog entry onto the stable 3.6 line and refresh the lockfile, keeping the peer rules accepting it. Verify: `pnpm outdated:dependencies` passes and `pnpm install` reports no unmet Vue peer.
 - [ ] 1.2 Run the suites of every package and app that touches reactivity and fix what the rewrite breaks, checking the detached-scope route read by name. Verify: the touched suites pass with no component marked, and the commit body lists each fix and its cause.
 
 ## 2. Probe every Vize job
