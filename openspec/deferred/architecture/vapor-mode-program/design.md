@@ -8,7 +8,7 @@ Phase one shipped on the current Vue line and is built: [composables read no ins
 
 ## Revisit when
 
-Vue 3.6 ships as a stable release and the catalog reaches it through the bump the `dependency-updates` skill owns. Then the three parts come back into `openspec/changes/` as `architecture-vapor-mode-program`, `architecture-vapor-toolchain` and `architecture-vapor-components`, each with its `.openspec.yaml` rewritten, and the toolchain part runs first. The pure-Vapor app stays its own [deferred idea](../pure-vapor-app/design.md).
+Vue 3.6 ships as a stable release and the catalog reaches it through the bump the `dependency-updates` skill owns. Then the three parts come back into `openspec/changes/` as `architecture-vapor-mode-program`, `architecture-vapor-toolchain` and `architecture-vapor-components`, each with its `.openspec.yaml` rewritten, and the toolchain part runs first. The task lists and spec deltas the three parts once carried are re-derived from their designs, not restored; their text is in git at `0eab2d07d390^`, in the changes folders prefixed `architecture-vapor-`, as a reference. The pure-Vapor app stays its own [deferred idea](../pure-vapor-app/design.md).
 
 ## What works today against what the program adds
 
