@@ -2,6 +2,7 @@ import { NUXT_MODULE_CONSTANTS_PATH, NUXT_MODULE_ENTRY_PATH } from "#src/service
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readNuxtModulePackagePaths } from "#src/services/shared/readNuxtModulePackagePaths";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
+import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { describe, expect, test } from "vitest";
 
@@ -18,12 +19,14 @@ describe("nuxtModuleNames", () => {
   const MODULE_META_NAME_REGEX = /^\s*meta: \{.*\bname: MODULE_NAME\b/mu;
   const workspacePackages = readWorkspacePackages(REPOSITORY_ROOT);
   const modulePackagePaths = readNuxtModulePackagePaths();
+  const readPackageName = (packagePath: string) =>
+    workspacePackages.find(({ directory }) => packagePath.endsWith(directory))?.manifest.name;
 
   test("declare MODULE_NAME as the package's name and use it as meta.name", () => {
     expect.hasAssertions();
 
     const mismatches = modulePackagePaths.flatMap((packagePath) => {
-      const packageName = workspacePackages.find(({ directory }) => packagePath.endsWith(directory))?.manifest.name;
+      const packageName = readPackageName(packagePath);
       const constantsSource = readRepositoryFile(`${packagePath}/${NUXT_MODULE_CONSTANTS_PATH}`);
       const moduleSource = readRepositoryFile(`${packagePath}/${NUXT_MODULE_ENTRY_PATH}`);
       const declaredName = MODULE_NAME_DECLARATION_REGEX.exec(constantsSource)?.groups?.name;
@@ -35,5 +38,23 @@ describe("nuxtModuleNames", () => {
 
     expect(modulePackagePaths).not.toStrictEqual([]);
     expect(mismatches).toStrictEqual([]);
+  });
+
+  test("reach their own files by path, never by a specifier named for the package", () => {
+    expect.hasAssertions();
+
+    // The name resolves to `dist`, which a fresh checkout has not built when the app's `nuxt prepare` loads the module
+    const selfNamingPaths = modulePackagePaths.flatMap((packagePath) => {
+      const packageName = readPackageName(packagePath);
+      const specifiers = [`"${packageName}/`, `'${packageName}/`, `\`${packageName}/`];
+      return readSweepFilePaths(packagePath)
+        .filter((path) => path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.endsWith(".test-d.ts"))
+        .filter((path) => {
+          const text = readRepositoryFile(path);
+          return specifiers.some((specifier) => text.includes(specifier));
+        });
+    });
+
+    expect(selfNamingPaths).toStrictEqual([]);
   });
 });

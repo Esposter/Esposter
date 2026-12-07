@@ -1,4 +1,5 @@
 import type { ExportReference } from "#src/models/ExportReference";
+import type { RuntimePaths } from "#src/models/RuntimePaths";
 import type { WebSocketOptions } from "#src/models/WebSocketOptions";
 
 import { getImportStatement } from "#src/services/getImportStatement";
@@ -9,13 +10,14 @@ import { getImportStatement } from "#src/services/getImportStatement";
 export const getWebSocketHandlerTemplate = (
   router: ExportReference,
   { keepAlive }: WebSocketOptions,
+  runtime: RuntimePaths,
   createContext?: ExportReference,
 ): string =>
   [
     `import { useNitroHooks } from "nitro/app";`,
     `import { defineWebSocketHandler } from "nitro/h3";`,
-    `import { WEBSOCKET_CLOSE_HOOK, WEBSOCKET_OPEN_HOOK } from "trpc-nuxt-module/runtime/constants";`,
-    `import { createTRPCWebSocketHandler } from "trpc-nuxt-module/runtime/server/createTRPCWebSocketHandler";`,
+    `import { WEBSOCKET_CLOSE_HOOK, WEBSOCKET_OPEN_HOOK } from ${JSON.stringify(runtime.constants)};`,
+    `import { createTRPCWebSocketHandler } from ${JSON.stringify(runtime.createTRPCWebSocketHandler)};`,
     getImportStatement(router, "router"),
     createContext ? getImportStatement(createContext, "createContext") : "const createContext = () => ({});",
     `const nitroHooks = useNitroHooks();`,

@@ -24,7 +24,7 @@ flowchart TD
 ```
 
 - **The module entry is loaded before any package is built.** The app's `postinstall` runs `nuxt prepare`, which loads every module in the config, and on a fresh clone no workspace package has a `dist` yet. A module registered by its package name resolves to that missing `dist` and fails the install. So the app registers a workspace module by the path to its source entry — `../../packages/<package>/src/module.ts` — which Nuxt resolves from the app root and loads through jiti, `#src/*` imports included. A consumer outside the repository registers it by name, as the README shows. It is not an import: the configuration evaluates no workspace package, and Nuxt resolves the path itself — the same line a configuration file keeps everywhere else, where a value a package owns is written out rather than imported.
-- **The runtime is loaded from `dist`, at dev and build time only**, after `build:packages`, the same as every other package the app bundles. The module names its runtime files by package subpath — `<package>/runtime/client/…` in `addImports`, `<package>/runtime/server/…` in a generated handler — never by a path into `src`.
+- **The runtime is resolved from the module's own location, at dev and build time.** The module reaches its runtime files — `runtime/client/…` in `addImports`, `runtime/server/…` in a generated handler — by a path from `createResolver(import.meta.url)`, so a checkout's app bundles the source the module was loaded from and a published package bundles its `dist`. Nothing names the package, which a fresh checkout has not built.
 
 ## Layout and build
 
