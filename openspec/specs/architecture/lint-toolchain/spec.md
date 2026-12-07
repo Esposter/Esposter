@@ -283,6 +283,23 @@ Every selector in the selector-ban lists SHALL name the node type of its subject
 - **WHEN** the selector-ban suites run
 - **THEN** the suite passes
 
+### Requirement: Bans that give the same advice are one entry
+
+Two selector entries in one list that carry the same message SHALL be one entry whose selector lists their shapes.
+
+#### Scenario: Two entries with one message
+
+- **GIVEN** two entries in one list whose messages say the same thing
+- **WHEN** the list is audited
+- **THEN** they are one entry with one message
+- **AND** each shape keeps a fixture
+
+#### Scenario: Two entries with different advice
+
+- **GIVEN** two entries whose messages name different fixes
+- **WHEN** the list is audited
+- **THEN** they stay two entries
+
 ### Requirement: A local plugin passes the plugin gates
 
 A local lint plugin SHALL cover a convention that is syntactic, found twice, free of a list that grows with the repository, and not already expressed by a stock rule or selector. The only lists a plugin MAY carry are ones the repository cannot outgrow: the construct's own domain as a scope, the mechanism's own definition sites, and a library's vocabulary.
