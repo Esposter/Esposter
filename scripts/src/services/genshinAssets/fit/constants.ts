@@ -1,6 +1,10 @@
+import type { MotionTolerance } from "#src/models/genshinAssets/motion/MotionTolerance";
 import type { Vector } from "#src/models/shared/Vector";
 
 export const ORIGIN: Vector = [0, 0, 0];
+// How far a fitted motion loop may stray from the decoded frames: half a degree of a bone's rotation, a millimetre of its
+// Position (Unity's units are metres) and a thousandth of its scale. The fit takes the fewest knots that keep it
+export const MOTION_TOLERANCE: MotionTolerance = { positionMetres: 0.001, rotationDegrees: 0.5, scale: 0.001 };
 // The octaves and seed the residual is drawn with, fixed so one residual always fits to the same noise
 export const RESIDUAL_OCTAVES = 3;
 export const RESIDUAL_SEED = 1;

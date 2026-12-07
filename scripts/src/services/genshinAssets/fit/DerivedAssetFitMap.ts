@@ -2,6 +2,7 @@ import type { DerivedAssetFit } from "#src/models/genshinAssets/fit/DerivedAsset
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { createCharacterFit } from "#src/services/genshinAssets/fit/createCharacterFit";
+import { createCharacterMotionEntry } from "#src/services/genshinAssets/fit/createCharacterMotionEntry";
 import { createInterfaceRectsEntry } from "#src/services/genshinAssets/fit/createInterfaceRectsEntry";
 import { createRegionFit } from "#src/services/genshinAssets/fit/createRegionFit";
 import { createRegionPlantsFit } from "#src/services/genshinAssets/fit/createRegionPlantsFit";
@@ -73,6 +74,9 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     statue: () => fitRegionStatue(DerivedAssetComponent.Sumeru),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Sumeru, fitOptions),
   }),
+  // The Traveler's motion: her locomotion clips, each sampled over its own span at the fewest knots the tolerance allows
+  [DerivedAssetComponent.Traveler]: (only, options) =>
+    runFits([createCharacterMotionEntry(DerivedAssetComponent.Traveler)], only, options),
   [DerivedAssetComponent.Weapons]: fitWeaponShapes,
   [DerivedAssetComponent.Windrise]: fitWindriseScene,
 };

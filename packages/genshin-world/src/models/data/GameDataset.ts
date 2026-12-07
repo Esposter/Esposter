@@ -11,6 +11,7 @@ export const GameDataset = {
   Character: "character",
   CharacterModels: "characterModels",
   CharacterPackIndex: "characterPackIndex",
+  Characters: "characters",
   CharacterTrials: "characterTrials",
   Chests: "chests",
   Commissions: "commissions",

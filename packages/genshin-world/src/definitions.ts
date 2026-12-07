@@ -20,6 +20,7 @@ export { Attribute, Attributes } from "#src/models/character/Attribute";
 export { attributeLineSchema } from "#src/models/character/AttributeLine";
 export { characterConstellationKitSchema } from "#src/models/character/CharacterConstellationKit";
 export { characterDataSchema } from "#src/models/character/CharacterData";
+export { characterMotionRecordSchema } from "#src/models/character/CharacterMotion";
 export { characterPackFileSchema } from "#src/models/character/CharacterPackIndex";
 export { characterScaleRecordSchema } from "#src/models/character/CharacterScale";
 export { characterSkillKitSchema } from "#src/models/character/CharacterSkillKit";
