@@ -8,16 +8,6 @@ import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinText/readExcelTable"));
 
-const WEAPON_PROMOTE_TABLE_NAME = "WeaponPromoteExcelConfigData";
-const PROMOTE_ROW: ExcelWeaponPromoteRow = {
-  addProps: [],
-  coinCost: 0,
-  costItems: [],
-  promoteLevel: 0,
-  requiredPlayerLevel: 0,
-  unlockMaxLevel: 20,
-  weaponPromoteId: 1,
-};
 const createWeaponRow = (id: number, descTextMapHash: number | undefined): ExcelWeaponRow => ({
   awakenCosts: [],
   awakenMaterial: 0,
@@ -37,6 +27,17 @@ const createWeaponRow = (id: number, descTextMapHash: number | undefined): Excel
 });
 
 describe(getWeaponDatas, () => {
+  const WEAPON_PROMOTE_TABLE_NAME = "WeaponPromoteExcelConfigData";
+  const PROMOTE_ROW: ExcelWeaponPromoteRow = {
+    addProps: [],
+    coinCost: 0,
+    costItems: [],
+    promoteLevel: 0,
+    requiredPlayerLevel: 0,
+    unlockMaxLevel: 20,
+    weaponPromoteId: 1,
+  };
+
   test("should carry each weapon's description text hash, and an empty one for a weapon whose row holds none", () => {
     expect.hasAssertions();
 
