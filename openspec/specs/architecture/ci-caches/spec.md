@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Which CI runs save a cache and which only read one: only the default branch, ai/queue, saves, every other branch restores the newest cache it can see, and the pnpm store, the hosted game data and Vitest's module cache are not cached. The `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
+Which CI runs save a cache and which only read one: only the default branch, ai/queue, saves, every other branch restores the newest cache it can see, and neither the pnpm store nor the hosted game data is cached. The `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
 
 ## Requirements
 
@@ -22,6 +22,17 @@ Every Actions cache save SHALL run only on a workflow run of the default branch,
 - **WHEN** the run reaches a cache save step
 - **THEN** the step does not run
 - **AND** the run's restore reads the newest cache from its own branch or the default branch
+
+### Requirement: A selected run reuses the transforms an earlier selection made
+
+Every coverage shard SHALL restore one shared copy of Vitest's module cache, and one shard of a selected run SHALL save it.
+
+#### Scenario: one shard saves the cache every shard restores
+
+- **GIVEN** a push run of the default branch with a base commit
+- **WHEN** its shards finish
+- **THEN** one module cache is saved
+- **AND** every shard of the next run restores it
 
 ### Requirement: The pnpm store is not cached
 

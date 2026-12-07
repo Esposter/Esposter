@@ -137,6 +137,14 @@ jobs:
       # only, so it is built here, from the source this shard checked out.
       - name: 🏗️ Build the app bundles the suite asserts against
         run: pnpm --filter "@esposter/infra" build
+      # Vitest's persisted transforms, which a selection reads: every shard walks the same imports of every test file to
+      # find the affected ones, so one copy serves them all
+      - name: ♻️ Restore the Vitest module cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-
       # None on a first run or after an eviction, when the shards split by hash
       - name: 📥 Download the test timings
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -154,6 +162,14 @@ jobs:
           BASE: ${{ needs.test-base.outputs.base }}
           SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: pnpm coverage --reporter=default --reporter=blob --reporter=./packages/configuration/src/services/TestTimingsReporter.ts --shard="$SHARD" ${BASE:+--changed "$BASE" --passWithNoTests}
+      # One shard's save of a selected run, which walked the whole graph, passed or failed
+      - name: 💾 Save the Vitest module cache
+        if: ${{ !cancelled() && matrix.shard == 1 && github.ref_name == 'ai/queue' && needs.test-base.outputs.base != '' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+
       - name: 📤 Upload blob report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

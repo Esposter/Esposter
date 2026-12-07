@@ -73,6 +73,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 
 - Vitest counts a module it cannot transform as changed, so its importers run and report the error. One in a setup file selects every test of its project: it fails toward running more.
 - A red queue stops the base advancing, so selections widen until a run goes green again.
+- A selection costs a walk of every test file's imports even when it picks nothing, as a push of prose alone does. CI keeps the transforms that walk reads ([CI caches](../ci-caches/design.md)); selecting from recorded dependencies instead is [deferred](../../../deferred/architecture/recorded-test-dependencies/design.md).
 
 ## Key files
 
