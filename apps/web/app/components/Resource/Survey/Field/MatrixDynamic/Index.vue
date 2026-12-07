@@ -31,9 +31,11 @@ const rows = computed(() => getSurveyAnswerRows(answer.value, node.props.rowCoun
 const getChoiceItems = (choices: SurveyChoice[]): UiMenuItem<string>[] =>
   choices.map((choice) => ({ title: getSurveyChoiceText(choice), value: String(choice.value) }));
 // Each column's choices as the options its select and toggle group list, built once rather than for every row
+// @TODO: no upstream issue — github/codeql: its extractor cannot parse a tuple type argument on a call in a `.vue`
+// Script, and skips the whole file. The callback's return type goes back to a type argument on `map` once it can
 const columnNameChoiceItemsMap = computed(() =>
   Object.fromEntries(
-    node.props.columns.map<[string, UiMenuItem<string>[]]>((column) => [column.name, getChoiceItems(column.choices)]),
+    node.props.columns.map((column): [string, UiMenuItem<string>[]] => [column.name, getChoiceItems(column.choices)]),
   ),
 );
 // A row's record replaces the one at its place, so the answer stays a list in the order its rows are drawn
