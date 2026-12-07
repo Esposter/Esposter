@@ -4,7 +4,6 @@ import MapOverlayResin from "#src/components/Map/Overlay/Resin/Index.vue";
 import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
-import { refillOriginalResinWithPrimogems } from "#src/services/originalResin/refillOriginalResinWithPrimogems";
 import { takeOne } from "@esposter/shared";
 import { ENGLISH_GAME_TEXT, fillGameTextValues, GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
@@ -40,7 +39,15 @@ describe("mapOverlayResin", () => {
         resinParam.primogemResinRestore,
       ),
     );
-    expect(wallets).toStrictEqual([refillOriginalResinWithPrimogems(wallet, now, resinParam)]);
+    expect(wallets).toStrictEqual([
+      {
+        ...wallet,
+        [Currency.OriginalResin]: 160,
+        [Currency.Primogem]: 0,
+        primogemResinRefillCount: 1,
+        primogemResinRefillDay: now.toZonedDateTimeISO("UTC").toPlainDate(),
+      },
+    ]);
   });
 
   test("a refill the game refuses leaves the plus disabled", async () => {
