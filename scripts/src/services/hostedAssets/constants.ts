@@ -23,5 +23,3 @@ export const HOSTED_ASSET_CACHE_CONTROL = "public, max-age=31536000, immutable";
 export const MAX_CONCURRENT_OBJECT_BODIES = 16;
 // Fetches in flight at once against one account, which keeps a check's memory bounded by one wave of objects
 export const MAX_CONCURRENT_VERIFY_FETCHES = 16;
-// Downloads in flight at once while the mirror is filled whole, which bounds the fill's memory by one wave of objects
-export const MAX_CONCURRENT_MIRROR_DOWNLOADS = 16;

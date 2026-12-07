@@ -226,13 +226,6 @@ Test suites SHALL read game data through a local mirror of the published objects
 - **THEN** the read throws
 - **AND** nothing is kept in the cache
 
-#### Scenario: CI restores the mirror for every shard
-
-- **GIVEN** a CI run for a lock whose hash already has a cache
-- **WHEN** the test shards start
-- **THEN** each shard restores the cache
-- **AND** no shard fetches any record
-
 ### Requirement: The package bundles its lock and no game record
 
 The package SHALL bundle only its lock and the one achievement count the save schema needs at import, and SHALL NOT bundle any game record.

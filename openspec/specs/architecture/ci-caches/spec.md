@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Which CI runs save a cache and which only read one: the default branch and ai/queue save, every other branch restores the newest cache it can see, and each save is made under a content key so it happens only once per key. The pnpm store is not cached, and the `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
+Which CI runs save a cache and which only read one: the default branch and ai/queue save, every other branch restores the newest cache it can see, and neither the pnpm store nor the hosted game data is cached. The `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
 
 ## Requirements
 
 ### Requirement: A cache is saved only from the default branch and ai/queue
 
-Every Actions cache save SHALL run only on a workflow run of the default branch or of ai/queue. A run on any other branch SHALL restore the newest cache it can see and SHALL save no game data mirror.
+Every Actions cache save SHALL run only on a workflow run of the default branch or of ai/queue. A run on any other branch SHALL restore the newest cache it can see and its cache save steps SHALL not run.
 
 #### Scenario: a run on ai/queue saves its caches
 
@@ -20,7 +20,7 @@ Every Actions cache save SHALL run only on a workflow run of the default branch 
 
 - **GIVEN** a run whose branch is a Renovate or pull request branch
 - **WHEN** the run reaches a cache save step
-- **THEN** no mirror is saved
+- **THEN** the step does not run
 - **AND** the run's restore reads the newest cache from its own branch or the default branch
 
 ### Requirement: The pnpm store is not cached
@@ -40,22 +40,16 @@ No workflow or action SHALL restore or save the pnpm store, by the setup action'
 - **WHEN** the setup step is configured
 - **THEN** its `cache` option is not enabled
 
-### Requirement: The game data mirror is filled and saved only from the saving branches
+### Requirement: The hosted game data is not cached
 
-Every branch SHALL restore the newest game data mirror it can see. Only the default branch and ai/queue SHALL fill a missing mirror and save it under the key of every records product's lock, before the coverage shards start.
+No workflow or action SHALL restore, fill or save the hosted game data. A test SHALL download what it reads, when it reads it.
 
-#### Scenario: a branch that cannot save restores the newest mirror
+#### Scenario: a shard downloads only what its tests read
 
-- **GIVEN** a run on a branch that is neither the default branch nor `ai/queue`
-- **WHEN** the mirror's exact key is missing
-- **THEN** the newest mirror it can see is restored
-- **AND** the run fills and saves nothing
-
-#### Scenario: ai/queue fills and saves a mirror its lock lacks
-
-- **GIVEN** a run on `ai/queue` whose locks' key has no saved mirror
-- **WHEN** the build packages job runs
-- **THEN** the mirror is filled and saved under the locks' key before any coverage shard restores it
+- **GIVEN** a fresh runner
+- **WHEN** a selected test reads a hosted record
+- **THEN** that record is downloaded
+- **AND** no hosted data is restored before the tests start
 
 ### Requirement: The cache rule is held by a test
 

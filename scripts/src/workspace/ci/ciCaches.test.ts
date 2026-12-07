@@ -79,14 +79,4 @@ describe("ciCaches", () => {
       /VP_REMOTE_CACHE: \$\{\{ inputs\.save == 'true' && github\.ref_name == github\.event\.repository\.default_branch && 'read-write' \|\| 'read' \}\}/u,
     );
   });
-
-  // A lock named here would keep a product declared later out of the key the lister feeds
-  test("the game data mirror key reads its lock paths from the lister and names no lock file", () => {
-    expect.hasAssertions();
-
-    const action = readCompositeAction("game-data-mirror-key");
-
-    expect(action).toContain("hosted-assets lock-paths");
-    expect(action).not.toMatch(/Lock\.json/u);
-  });
 });

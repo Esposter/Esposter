@@ -129,12 +129,12 @@ A successful preload SHALL delete the cached objects under its own product's sco
 
 ### Requirement: Tests read hosted objects from a local mirror
 
-A test SHALL read hosted objects from a local mirror keyed on the product's lock, so no test makes a network request for a hosted object.
+A test SHALL read a hosted object through a local mirror keyed on the object's hash, and SHALL request it from the network only when the mirror lacks it.
 
 #### Scenario: A suite that loads a hosted object runs offline
 
-- **GIVEN** a suite that reads a product's objects
-- **WHEN** it runs with no network
+- **GIVEN** a mirror that holds every object a suite reads
+- **WHEN** the suite runs with no network
 - **THEN** every object resolves from the mirror and the suite passes
 
 ### Requirement: A lost object is restored from the other environment's bucket

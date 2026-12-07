@@ -1,7 +1,7 @@
 name: 🏗️ Build Packages
 # Reusable workflow called by 🏗️ CI and 🏎️ Bench: builds every library once and publishes the `package-builds`
-# artifact to the caller's run, and fills the hosted game data's mirror the coverage shards restore. Why the build
-# runs under vp's traced cache is `openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`.
+# artifact to the caller's run. Why the build runs under vp's traced cache is
+# `openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`.
 on:
   workflow_call:
 
@@ -30,12 +30,11 @@ jobs:
 
       - name: 🔧 Setup Project Dependencies
         uses: ./.github/actions/setup-project-dependencies
-      # Filtered to the libraries and the scripts package, which the game data fill below runs from; the apps' trees are
-      # install work nothing here reads
+      # Filtered to the libraries; the apps' trees are install work nothing here reads
       - name: 📦 Install dependencies
         uses: ./.github/actions/install-projects
         with:
-          filter: ./{packages/*,scripts}
+          filter: ./packages/*
 
       - name: 🏗️ Build packages
         uses: ./.github/actions/run-cached-task
@@ -53,33 +52,6 @@ jobs:
       # readable, rather than as a missing barrel in `typecheck`
       - name: 🔍 Verify the build is complete
         uses: ./.github/actions/verify-package-builds
-      - name: 🔑 Key the game data mirror
-        id: game-data-mirror-key
-        uses: ./.github/actions/game-data-mirror-key
-      # The coverage shards only restore the hosted game data's mirror, under the hashes of every records product's lock. Every
-      # branch restores the newest mirror it can see; the default branch and `ai/queue` alone fill and save one, so a
-      # lock no cache holds yet is filled there, every object and index entry it names, and saved under that key before
-      # any shard starts (`openspec/specs/architecture/ci-caches/design.md`). The fill runs on the built
-      # `@esposter/shared` and `@esposter/shared-node`, so it follows the build
-      - name: ♻️ Restore the game data mirror
-        id: game-data-mirror
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/workspace-data/content
-          key: ${{ steps.game-data-mirror-key.outputs.key }}
-          restore-keys: game-data-mirror-
-      # Every object is named by its hash, so whatever an earlier lock's mirror holds is still valid, and the fill
-      # downloads only what that mirror lacks
-      - name: 📥 Fill the game data mirror
-        if: steps.game-data-mirror.outputs.cache-hit != 'true' && (github.ref_name == 'main' || github.ref_name == 'ai/queue')
-        working-directory: scripts
-        run: pnpm hosted-assets fill
-      - name: 💾 Save the game data mirror
-        if: steps.game-data-mirror.outputs.cache-hit != 'true' && (github.ref_name == 'main' || github.ref_name == 'ai/queue')
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/workspace-data/content
-          key: ${{ steps.game-data-mirror-key.outputs.key }}
       # `*/dist` is the build output, and the generated barrels and the `src/generated` files a build hook writes
       # (gitignored) sit beside the sources; libraries only
       - name: 📤 Upload package builds
