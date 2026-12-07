@@ -2,7 +2,7 @@ import { getNuxtEnvironmentOptions } from "#configuration/nuxtEnvironmentOptions
 import { getVitestConfiguration } from "@esposter/configuration";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { defineVitestProject } from "@nuxt/test-utils/config";
-import { defaultServerConditions, mergeAlias } from "vite";
+import { defaultClientConditions, defaultServerConditions, mergeAlias } from "vite";
 
 // `defineVitestProject` builds its own config rather than taking the shared factory's, so the factory's test options
 // Are handed in and only the app's own are written here: the project name every member is addressed by, the
@@ -42,8 +42,7 @@ vitestConfig.test.globalSetup = [
   ...[vitestConfig.test.globalSetup ?? []].flat(),
   "./server/trpc/liveTopicWakeCheckGlobal.ts",
 ];
-// The server environment resolves a sibling source, which is what lets a `--changed` run reach the tests through it
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14547 — name the source condition on `resolve` below too
+// Both environments resolve a sibling source, which is what lets a `--changed` run reach the tests through it
 vitestConfig.ssr = {
   ...vitestConfig.ssr,
   resolve: {
@@ -53,6 +52,7 @@ vitestConfig.ssr = {
 };
 vitestConfig.resolve = {
   ...vitestConfig.resolve,
+  conditions: [SOURCE_CONDITION, ...(vitestConfig.resolve?.conditions ?? defaultClientConditions)],
   // `cloudflare:workers` exists only in the Workers runtime, so the server's imports of it resolve to the
   // Package whose `env` `createMockDb` fills with the file's Miniflare bindings
   alias:

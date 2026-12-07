@@ -8,7 +8,7 @@ Which tests a push runs, what it diffs against, and when it runs every one, so a
 
 ### Requirement: A push runs the tests its changes can reach
 
-A push SHALL run the test files whose imports reach a file it changed since the base commit, across every project, and no other test file. The app's browser-environment tests do not follow a sibling package's source yet.
+A push SHALL run the test files whose imports reach a file it changed since the base commit, across every project, and no other test file.
 
 #### Scenario: A change reaches the tests that import it across packages
 

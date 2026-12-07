@@ -74,10 +74,6 @@ The clone holds the whole history without file contents: the diff needs both tre
 - Vitest counts a module it cannot transform as changed, so its importers run and report the error. One in a setup file selects every test of its project: it fails toward running more.
 - A red queue stops the base advancing, so selections widen until a run goes green again.
 
-## Not built
-
-- **The app's Nuxt tests following a sibling's source.** Their environment reads built output while [a vize bug](https://github.com/ubugeeei-prod/vize/issues/14547) fails a package `<style src>` compiled from source. So a package change does not select them, a change to the app's own files does, and the nightly run covers the rest. Naming the source condition there, once the fix is released, closes it.
-
 ## Key files
 
 | File                                                            | Role                                                                                      |
@@ -85,7 +81,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 | `.github/workflows/CI.yaml`                                     | The `Test Base` job, `--changed` on the shards and the merge, and the empty-base fallback |
 | `vitest.config.ts`                                              | The root run `--changed` selects over, and `forceRerunTriggers`                           |
 | `packages/configuration/src/services/getVitestConfiguration.ts` | The source condition in both environments of every package                                |
-| `apps/web/vitest.config.ts`                                     | The source condition in the app's server environment, and the marker for the other        |
+| `apps/web/vitest.config.ts`                                     | The source condition in both of the app's environments                                    |
 | `packages/configuration/src/services/DurationSequencer.ts`      | Splits the selected files over the shards by recorded duration                            |
 
 ## Sources
