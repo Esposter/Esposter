@@ -9,7 +9,7 @@
 - [ ] 2.2 Build the component through a published package's unplugin pipeline and check its declarations. Verify: the package build exits zero and the declaration file types its props, emits and slot, as the third matrix row.
 - [ ] 2.3 Type check, format and lint the component through the repo's own commands. Verify: `tsrs` accepts it, `vize fmt` keeps the marker and `vize lint` reads its template, as the last two matrix rows. A failing row is filed upstream by hand and the part's `x-waiting` names it.
 
-- [ ] 2.4 Compile one fixture component both ways and run one test against each, mounted through the test utilities and through Nuxt's mount. Verify: a test named after the scenario 'a component test passes against both compilations of one component', seen failing first with the Vapor compile off; a Nuxt-mount failure is filed upstream by hand.
+- [ ] 2.4 Compile one fixture component both ways and run one test against each, mounted through the test utilities and through Nuxt's mount. Verify: a test named after the scenario 'a component test passes against both compilations of one component', seen failing first with the Vapor compile off; a Nuxt-mount failure is filed upstream by hand. The probe also writes down which of `props()`, `setProps()` and `emitted()` each mount supports on a Vapor root and on a Vapor child found from a virtual-DOM root.
 
 ## 3. Interop on, nothing converted
 
