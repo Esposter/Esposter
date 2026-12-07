@@ -531,7 +531,7 @@ catalogs:
       version: 8.2.0
     nitro:
       specifier: npm:nitro-nightly@latest
-      version: 3.0.1-20261207-003538-200e3428
+      version: 3.0.1-20261207-012140-b921bbd0
     node-html-parser:
       specifier: ^9.0.14
       version: 9.0.14
@@ -1200,7 +1200,7 @@ importers:
         version: 8.2.0
       nitro:
         specifier: npm:nitro-nightly@latest
-        version: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+        version: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nuxt:
         specifier: 'catalog:'
         version: nuxt-nightly@5.0.0-2612051138-bac53c1(e9f62ddf260721945425d17bfff74ac5)
@@ -1724,7 +1724,7 @@ importers:
         version: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
       nitro:
         specifier: 'catalog:'
-        version: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+        version: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nuxt:
         specifier: 'catalog:'
         version: nuxt-nightly@5.0.0-2612051138-bac53c1(7660b3c2c2b68e004919cba0dc66e2c2)
@@ -1984,7 +1984,7 @@ importers:
         version: 0.4.17(srvx@1.0.8)
       nitro:
         specifier: 'catalog:'
-        version: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+        version: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nuxt:
         specifier: 'catalog:'
         version: nuxt-nightly@5.0.0-2612051138-bac53c1(7660b3c2c2b68e004919cba0dc66e2c2)
@@ -2045,7 +2045,7 @@ importers:
         version: 8.0.15(magicast@0.5.5)(rolldown@1.4.0)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))
       nitro:
         specifier: 'catalog:'
-        version: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+        version: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nuxt:
         specifier: 'catalog:'
         version: nuxt-nightly@5.0.0-2612051138-bac53c1(7660b3c2c2b68e004919cba0dc66e2c2)
@@ -8960,8 +8960,8 @@ packages:
     resolution: {integrity: sha512-kOCT/1MCPAxY5iUV3wytNFUMUolzuwd/VF/1KCx7kf6CutrOsTie+84zTGTpgQycjvfLdBBdvBvFLqFD2c0wkQ==}
     engines: {node: '>=18'}
 
-  nitro-nightly@3.0.1-20261207-003538-200e3428:
-    resolution: {integrity: sha512-bHFVAgwR1SNFWU3OLji36GEuV7VUGt8WH388nW67wi3yO3ELdbNpiTb8vCJ1l7JST3N4WKN1uThO43Qe7pxIQA==}
+  nitro-nightly@3.0.1-20261207-012140-b921bbd0:
+    resolution: {integrity: sha512-uZogfG21DU5calAAPd2Ze++725FEc76/M6P7LOo3HaTX39VTGGd1BU7/f7EdoDT+27bvV/MUE8Uhmx7LHBHw7w==}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
@@ -11038,8 +11038,8 @@ packages:
   vue-bundle-renderer@2.5.0:
     resolution: {integrity: sha512-1dFEyECSjbpSXjblL5b7T/JWtxsABoSgmYaCrxih5Khuy67AOjd7YZnaaqQTzggy12glZl85zSjJ2utuJa8/nA==}
 
-  vue-component-type-helpers@3.4.0:
-    resolution: {integrity: sha512-fhLDKk6EdiN0xDr8XBsA2ttK/hNjAGy7J7evAWF68/eWqDhYDuoqdnt3hZd6CCG7LWMfqElW2F3Qoqi7ZwAwyQ==}
+  vue-component-type-helpers@3.4.1:
+    resolution: {integrity: sha512-kQnhP/qB9F6tWk3vzGXXXYFBbLSDn8KGM+V1TkxzCPJCdcXyArxKUpcJwFoUDUzJ6fnBoXlcxX+RYPeNupQeBg==}
 
   vue-devtools-stub@0.1.0:
     resolution: {integrity: sha512-RutnB7X8c5hjq39NceArgXg28WZtZpGc3+J16ljMiYnFhKvd8hITxSWQSQ5bvldxMDU6gG5mkxl1MTQLXckVSQ==}
@@ -13435,7 +13435,7 @@ snapshots:
       magic-string: 1.4.5
       mocked-exports: 0.1.1
       my-bad: 1.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      nitro: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+      nitro: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nostics: 1.4.0
       nuxt: nuxt-nightly@5.0.0-2612051138-bac53c1(e9f62ddf260721945425d17bfff74ac5)
       ofetch: 2.0.0-alpha.3
@@ -13495,7 +13495,7 @@ snapshots:
       magic-string: 1.4.5
       mocked-exports: 0.1.1
       my-bad: 1.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      nitro: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+      nitro: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       nostics: 1.4.0
       nuxt: nuxt-nightly@5.0.0-2612051138-bac53c1(7660b3c2c2b68e004919cba0dc66e2c2)
       ofetch: 2.0.0-alpha.3
@@ -16110,7 +16110,7 @@ snapshots:
       '@vue/compiler-dom': 3.5.47
       js-beautify: 2.0.3
       vue: 3.5.47(typescript@6.0.3)
-      vue-component-type-helpers: 3.4.0
+      vue-component-type-helpers: 3.4.1
     optionalDependencies:
       '@vue/server-renderer': 3.5.47
 
@@ -18905,12 +18905,12 @@ snapshots:
     optionalDependencies:
       '@rollup/rollup-linux-x64-gnu': 4.70.0
 
-  nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428):
+  nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0):
     dependencies:
       crossws: 0.4.17(srvx@1.0.8)
       env-runner: 0.3.11
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))(ocache@0.3.2)
-      nitro: nitro-nightly@3.0.1-20261207-003538-200e3428(nitro-nightly@3.0.1-20261207-003538-200e3428)
+      nitro: nitro-nightly@3.0.1-20261207-012140-b921bbd0(nitro-nightly@3.0.1-20261207-012140-b921bbd0)
       ocache: 0.3.2
       rou3: 1.0.0
       srvx: 1.0.8
@@ -19169,7 +19169,7 @@ snapshots:
       verkit: 0.5.0
       vue: 3.5.47(typescript@6.0.3)
       vue-bundle-renderer: 2.5.0
-      vue-component-type-helpers: 3.4.0
+      vue-component-type-helpers: 3.4.1
     optionalDependencies:
       '@types/node': 26.6.11
       jiti: 2.7.0
@@ -19289,7 +19289,7 @@ snapshots:
       verkit: 0.5.0
       vue: 3.5.47(typescript@6.0.3)
       vue-bundle-renderer: 2.5.0
-      vue-component-type-helpers: 3.4.0
+      vue-component-type-helpers: 3.4.1
     optionalDependencies:
       '@types/node': 26.6.11
       jiti: 2.7.0
@@ -21519,7 +21519,7 @@ snapshots:
     dependencies:
       ufo: 1.6.4
 
-  vue-component-type-helpers@3.4.0: {}
+  vue-component-type-helpers@3.4.1: {}
 
   vue-devtools-stub@0.1.0: {}
 
