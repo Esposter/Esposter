@@ -41,7 +41,7 @@ Each program is named by its index in the uber's named list: pass, then stage, t
 
 Programs 795, 753 and 788 are pixel programs, so the vertex stage of the body, hair and face rows is not identified: `00795.asm` is a `ps_5_0` pixel program with one `SV_Target`, and 00753 and 00788 are the same. Every listing carries the D3D disassembler header, so the containers in the table are all D3D.
 
-Candidates before the choice: body 124 pixel and 41 vertex, hair 60 and 5, face 68 and 30, the face's outline 16 and 24 (Exact).
+Candidates before the choice: body 124 pixel and 41 vertex, hair 60 and 5, face 68 and 30, the face's outline 16 and 24 (Exact). Each count is the programs whose keyword set holds a material's keywords and none of the excluded ones. Body: "METAL_MAT", "SHADOW_RAMP_ON" and "TOON_LIGHTMAP_ON", without "BACK_FACE_ON" or "FACE_MAP_NEW_ON". Hair: "SHADOW_RAMP_ON" and "TOON_LIGHTMAP_ON", without those two or "METAL_MAT". Face: "FACE_MAP_NEW_ON" and "TOON_LIGHTMAP_ON" in the "BODY" pass, without "BACK_FACE_ON" or "METAL_MAT". The outline takes the face's rule in the "OUTLINE" pass.
 
 ## Decisions
 
@@ -391,7 +391,6 @@ The only case where a ramp stays raw is an artist painting it in linear values, 
 - [ ] **The metal gate** — no source yet: a body variant that reads "_MTMap", since the variant read for the emission and the specular uses no metal constant, so the "Lm.r > 0.9" gate and the matcap are unconfirmed; the listing headers hold only the input signature, so the sampled register needs the texture binding.
 - [ ] **The register-to-texture binding** — no source yet: a check against a rendered frame of the order the parameter table lists the textures, which the bindings above use.
 - [ ] **TOON_SPECULAR_ON is defined by no uber variant** — no source yet: a compile-time dump of the uber variants' defines, since none of the 6,337 listings or 43 `Shader#*.dat` dumps names the keyword, and the extracted shaders name it in no file.
-- [ ] **The candidate counts (body 124 and 41, hair 60 and 5, face 68 and 30, outline 16 and 24)** — no source yet: a count over the uber's keyword sets, which the listing headers do not carry; a script over the sets must print 124 and 41, 60 and 5, 68 and 30, and 16 and 24.
 - [ ] **The outline's width equations (the vertex program's moves, knots, tangent push and offset above)** — no source yet: a listing of the outline's vertex program, since `{data-root}/genshin-parity/extracted/shaders/asm/uber/00958.asm` is a pixel program whose inputs are SV_POSITION and TEXCOORD only.
 - [ ] **The metal gate's threshold `Lm.r > 0.9`** — no source yet: the threshold literal in the program holding the metal gate; pixel 460 holds 0.930000 and no listing under `{data-root}/genshin-parity/extracted/shaders/asm/uber` holds 0.900000.
 - [ ] **The half-Lambert scale 0.4975 in `N_v`** — no source yet: a listing that holds the literal 0.4975; none under `{data-root}/genshin-parity/extracted/shaders/asm/uber` holds 0.497500, and pixel 460 holds 0.498000 in one add.
