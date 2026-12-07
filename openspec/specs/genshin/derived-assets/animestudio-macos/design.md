@@ -10,6 +10,7 @@
 - **Maps:** a rebuild keeps the CAB map's copy. The CLI reads its map from `Maps` beside the published CLI, so on a pass the build moves that folder into the staged CLI's before the staged folder replaces the published one `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`. The parity runs pass no map, so the staged CLI is checked without it.
 - **Acceptance:** before the staged CLI replaces the published one, the build exports each reference block in `PARITY_REFERENCE_BLOCKS` once per type with it, into an `animestudio-parity` folder under `{data-root}/tools`, and fails unless each type's file count matches Windows AnimeStudio's on game 7.1.0 and no run names an exception `scripts/src/services/genshinAssets/shared/constants.ts` (`PARITY_REFERENCE_BLOCKS`), `scripts/src/services/genshinAssets/shared/checkParityBlock.ts`. `--skip-parity` skips the check only when the game's blocks are absent, and prints why `scripts/src/services/genshinAssets/shared/checkAnimeStudioParity.ts`.
 - **Leviathan:** the build makes the decoder's match offsets signed (`ptrdiff_t`) instead of `size_t` `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`. The defect is drafted in [AnimeStudio upstream defects](../animestudio-upstream/design.md).
+- **Database streamer:** the build passes a Genshin clip's bulk to the database decoder as its streamer, in the managed source `scripts/src/services/recreation/animeStudio/patchDatabaseStreamer.ts`. The defect is drafted in [AnimeStudio upstream defects](../animestudio-upstream/design.md), and this Mac build's database decode is not yet run.
 - **Natives:** `Texture2DDecoderNative` and Ooz build and load; ACL's MHY library builds and loads `{data-root}/tools/animestudio-cli/libTexture2DDecoderNative.dylib`, `{data-root}/tools/animestudio-cli/libAnimeStudio.Ooz.dll.dylib`, `{data-root}/tools/animestudio-cli/libAnimeStudio.ACL.MHY.dylib`. The other ACL libraries (SR, ZZZ, DB) fail to compile under clang, and ZZZV2 needs `windows.h` (`{data-root}/tools/animestudio-build/AnimeStudio/AnimeStudio.ACL/AnimeStudio.ACL.ZZZV2/framework.h` line 5), so animation clips from those are not available.
 - **Requirements:** .NET 10 and CMake to build `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`. The CLI is published self-contained, so it runs with no "DOTNET_ROOT" however .NET was installed `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`, and the game-running check reads Windows' process list `scripts/src/services/genshinParity/shared/checkIsGameRunning.ts`, which off Windows never reads it: its first test, `process.platform === "win32"` in `checkIsGameRunning`, is false there, so on macOS the check reports the game not running and passes.
 - **Not on arm64:** FMOD audio, FBX export and HLSL shader decompilation ("AnimeStudio.HLSLDecompiler") are Windows-only or proprietary, so `genshin:assets` steps that need them do not run here.
@@ -31,13 +32,14 @@ flowchart TD
 
 ## Key files
 
-| File                                                                       | Role                                                                                                             |
-| :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `scripts/src/animeStudio/index.ts`                                         | The macOS build command, `genshin:animestudio:build`                                                             |
-| `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`          | Fetches the pinned sources, builds the natives, publishes the CLI and copies the dylibs under their import names |
-| `scripts/src/services/recreation/animeStudio/checkIsOodlePatchPending.ts`  | Decides whether the Oodle patch is still to be applied to the checkout, or the checkout already carries it       |
-| `scripts/src/services/recreation/animeStudio/patches/OodleHelper.patch`    | The one patch applied to the checked-out tree: the Oodle fingerprint hook, against the pinned commit             |
-| `scripts/src/services/recreation/animeStudio/readAnimeStudioExceptions.ts` | Reads the exception lines off the CLI's output, so a run that skipped an asset does not read as clean            |
+| File                                                                       | Role                                                                                                              |
+| :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| `scripts/src/animeStudio/index.ts`                                         | The macOS build command, `genshin:animestudio:build`                                                              |
+| `scripts/src/services/recreation/animeStudio/buildAnimeStudio.ts`          | Fetches the pinned sources, builds the natives, publishes the CLI and copies the dylibs under their import names  |
+| `scripts/src/services/recreation/animeStudio/checkIsOodlePatchPending.ts`  | Decides whether the Oodle patch is still to be applied to the checkout, or the checkout already carries it        |
+| `scripts/src/services/recreation/animeStudio/patchDatabaseStreamer.ts`     | Passes a Genshin clip's bulk to the database decoder as its streamer, edited into the managed source before build |
+| `scripts/src/services/recreation/animeStudio/patches/OodleHelper.patch`    | The one patch applied to the checked-out tree: the Oodle fingerprint hook, against the pinned commit              |
+| `scripts/src/services/recreation/animeStudio/readAnimeStudioExceptions.ts` | Reads the exception lines off the CLI's output, so a run that skipped an asset does not read as clean             |
 
 ## Sources
 

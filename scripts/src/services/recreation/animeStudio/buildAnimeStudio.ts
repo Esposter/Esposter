@@ -20,6 +20,7 @@ import {
 } from "#src/services/recreation/animeStudio/constants";
 import { fetchSource } from "#src/services/recreation/animeStudio/fetchSource";
 import { patchAnimatorControllerExport } from "#src/services/recreation/animeStudio/patchAnimatorControllerExport";
+import { patchDatabaseStreamer } from "#src/services/recreation/animeStudio/patchDatabaseStreamer";
 import { patchOozCopies } from "#src/services/recreation/animeStudio/patchOozCopies";
 import { patchOozSignedOffsets } from "#src/services/recreation/animeStudio/patchOozSignedOffsets";
 import { resolveBuildDirectory } from "#src/services/recreation/animeStudio/resolveBuildDirectory";
@@ -56,6 +57,7 @@ export const buildAnimeStudio = async (
   patchOozCopies(join(animeStudio, "AnimeStudio.Ooz"));
   patchOozSignedOffsets(join(animeStudio, "AnimeStudio.Ooz"));
   patchAnimatorControllerExport(animeStudio);
+  patchDatabaseStreamer(animeStudio);
 
   const oozLibrary = buildCmakeLibrary(
     join(animeStudio, "AnimeStudio.Ooz"),
