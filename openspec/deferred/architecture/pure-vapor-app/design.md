@@ -15,7 +15,7 @@ A fifth, smaller thing sits behind them: the test utilities have no Vapor mount,
 
 ## Revisit when
 
-Nuxt documents full Vapor apps as supported, Vue ships a Vapor Suspense, and Vuetify 0 ships Vapor-native components, all three. The renderer problem then has one remaining answer to weigh, which is moving the Genshin world's scene into an entry of its own, so the main app holds no custom-renderer component.
+All five blockers in the sections above must hold at once: Nuxt documents full Vapor apps as supported, Vue ships a Vapor Suspense, Vuetify 0 ships Vapor-native components, the test utilities mount Vapor components, and the main app holds no custom-renderer component, which means the Genshin world's scene moves into an entry of its own. Until then the interop tree stays the answer.
 
 ## Cheaper interim
 
