@@ -43,8 +43,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          count=$(gh run list --workflow CI.yaml --branch ai/queue --commit "$GITHUB_SHA" --status success --json databaseId --jq length) || true
-          [ "${count:-0}" -gt 0 ] && checked=true || checked=false
+          count=$(gh run list --workflow CI.yaml --branch ai/queue --commit "$GITHUB_SHA" --status success --json databaseId --jq length) || count=0
+          [ "$count" -gt 0 ] && checked=true || checked=false
           echo "checked=$checked" | tee -a "$GITHUB_OUTPUT"
 
   build-packages:
@@ -112,11 +112,14 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          NAME: ${{ github.event.repository.name }}
-          OWNER: ${{ github.repository_owner }}
+        # One request a commit, nearest first, since the answer is usually a few commits back. A request that fails leaves
+        # no base: `gh` prints an error's body to the same stream as an answer
         run: |
-          query='query($owner: String!, $name: String!, $sha: GitObjectID!) { repository(owner: $owner, name: $name) { object(oid: $sha) { ... on Commit { history(first: 100) { nodes { oid checkSuites(first: 20) { nodes { checkRuns(first: 1, filterBy: { checkName: "Merge Coverage" }) { nodes { conclusion } } } } } } } } } }'
-          base=$(gh api graphql -F owner="$OWNER" -F name="$NAME" -F sha="$GITHUB_SHA" -f query="$query" --jq 'first(.data.repository.object.history.nodes[] | select(any(.checkSuites.nodes[].checkRuns.nodes[]; .conclusion == "SUCCESS")) | .oid)') || true
+          base=
+          for sha in $(git rev-list --max-count=100 "$GITHUB_SHA"); do
+            passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Merge%20Coverage&filter=all" --jq '[.check_runs[] | select(.conclusion == "success")] | length') || break
+            [ "$passed" -eq 0 ] || { base=$sha; break; }
+          done
           echo "base=$base" | tee -a "$GITHUB_OUTPUT"
 
       - name: 🔧 Setup Project Dependencies
