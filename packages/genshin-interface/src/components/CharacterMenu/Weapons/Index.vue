@@ -17,6 +17,8 @@ interface Props {
   levelText: string;
   // The weapon's name in the reader's language
   name: string;
+  // The held rank's passive description, split into its coloured runs, which its column draws beneath the passive's name
+  passiveDescription: { color: string; text: string }[];
   // The weapon's passive's name in the reader's language, which its column draws beneath the refinement rank
   passiveName: string;
   // The weapon's rarity in stars
@@ -36,10 +38,9 @@ defineProps<Props>();
 
 <template>
   <!-- The Weapons tab's panel: the weapon's name and kind beside its lock, its base ATK and secondary attribute,
-    its stars, its level with the ascension phases reached, its refinement rank, its passive's name beneath that,
-    the scrollbar of its passive's column, and the two buttons beneath. The passive's text is not drawn yet: its
-    rank's numbers are not filled into it and its colour tags are not split, and the frame sets it in the game's
-    typeface -->
+    its stars, its level with the ascension phases reached, its refinement rank, its passive's name beneath that with
+    the held rank's description beneath the name in its coloured runs, the scrollbar of its passive's column, and the
+    two buttons beneath. The frame sets the description in the game's typeface, which is not measured yet -->
   <div class="weapons">
     <p class="name">{{ name }}</p>
     <p class="kind">{{ kind }}</p>
@@ -63,6 +64,11 @@ defineProps<Props>();
     </p>
     <p class="refinement">{{ refinement }}</p>
     <p class="passive-name">{{ passiveName }}</p>
+    <p class="passive-description">
+      <span v-for="(segment, index) of passiveDescription" :key="index" :style="{ color: segment.color }">{{
+        segment.text
+      }}</span>
+    </p>
     <span class="scrollbar"><span class="thumb" /></span>
     <CharacterMenuButtons>
       <span class="action cream-pill">{{ switchLabel }}</span>
@@ -210,6 +216,22 @@ defineProps<Props>();
   font-size: calc(var(--unit) * 24);
   font-weight: 600;
   line-height: calc(var(--unit) * 28);
+}
+
+/* The held rank's description beneath the passive's name, wrapped to the column and clipped at its foot, where the
+   column's scrollbar takes over. Its place is provisional, read off the reference's column at 21:9 */
+.passive-description {
+  position: absolute;
+  top: calc(var(--unit) * 354);
+  right: 0;
+  left: 0;
+  height: calc(var(--unit) * 478);
+  margin: 0;
+  overflow: hidden;
+  font-size: calc(var(--unit) * 24);
+  font-weight: 600;
+  line-height: calc(var(--unit) * 29);
+  white-space: pre-line;
 }
 
 /* The scrollbar beside the passive's column, its thumb over the top of its track */

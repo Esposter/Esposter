@@ -12,7 +12,7 @@ import { getWeaponAttributeTotals } from "#src/services/weapon/getWeaponAttribut
 import { getWeaponPassive } from "#src/services/weapon/getWeaponPassive";
 import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNameGameTextKeyMap";
 import { CharacterMenuWeapons } from "genshin-interface";
-import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
 import { computed } from "vue";
 
 interface Props {
@@ -44,6 +44,7 @@ const weaponPanel = computed(() => {
   const subStatValue =
     subStatAttribute === undefined ? "" : formatAttributeValue(subStatAttribute, attributeTotalMap[subStatAttribute]);
   const maxLevel = weaponData.ascensionPhases[weapon.ascension]?.maxLevel ?? weapon.level;
+  const passive = getWeaponPassive(weaponData, weapon.refinement, nameText);
   return {
     ascension: weapon.ascension,
     baseAttack: formatWholeNumber(attributeTotalMap[Attribute.BaseAttack]),
@@ -52,7 +53,9 @@ const weaponPanel = computed(() => {
     kind: gameText[WeaponTypeNameGameTextKeyMap[weaponData.weaponType]],
     levelText: fillGameTextValues(gameText[GameTextKey.LevelFormat], `${weapon.level}/${maxLevel}`),
     name: nameText[weaponData.nameTextId] || "",
-    passiveName: getWeaponPassive(weaponData, weapon.refinement, nameText)?.name ?? "",
+    // The held rank's description, split into the runs its colour tags make, which the panel draws beneath the name
+    passiveDescription: splitGameTextColors(passive?.rows.find(({ isHeld }) => isHeld)?.description ?? ""),
+    passiveName: passive?.name ?? "",
     rarity: weaponData.rarity,
     refinement: weapon.refinement,
     subStatLabel: getAttributeLabel(subStatAttribute, gameText),

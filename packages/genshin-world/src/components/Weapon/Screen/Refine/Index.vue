@@ -37,7 +37,7 @@ const passiveRows = computed(() =>
             }),
           )
         : [],
-      description: row.description,
+      descriptionSegments: splitGameTextColors(row.description),
       isHeld: row.isHeld,
       rankText: getWeaponRankText(gameText, refinement + index),
     })),
@@ -57,7 +57,11 @@ const passiveRows = computed(() =>
           segment.text
         }}</span>
       </template>
-      <template v-else><span class="rank-label">{{ row.rankText }}:</span> {{ row.description }}</template>
+      <template v-else><span class="rank-label">{{ row.rankText }}:</span> <span
+          v-for="(segment, index) of row.descriptionSegments"
+          :key="index"
+          :style="{ color: segment.color }"
+        >{{ segment.text }}</span></template>
     </p>
   </div>
   <span class="stats-rule refine-stats-rule" aria-hidden="true" />
