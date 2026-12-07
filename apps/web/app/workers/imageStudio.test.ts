@@ -5,6 +5,7 @@ import type { Mock } from "vitest";
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
+import { stubGpuDevice } from "#src/services/imageStudio/worker/stubGpuDevice.test";
 import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { flushPromises } from "@vue/test-utils";
@@ -98,6 +99,7 @@ describe("imageStudio", () => {
     });
     fetchSpy = vi.fn<typeof fetch>(() => Promise.reject(new Error("request")));
     vi.stubGlobal("fetch", fetchSpy);
+    stubGpuDevice();
   });
 
   afterEach(() => {

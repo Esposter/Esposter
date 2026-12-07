@@ -18,9 +18,11 @@ export const generate = async (
     // Cancelled while it waited its turn
     controller.signal.throwIfAborted();
     const model = await readLoadedModel();
+    // Before the GPU's own failures are caught below, since a cancel or a stopped helper here is neither
+    const denoiserFeeds = await readLoraFeeds(loras, controller.signal);
     return getResultAsync(() =>
       generateImage({
-        denoiserFeeds: readLoraFeeds(loras),
+        denoiserFeeds,
         height,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });

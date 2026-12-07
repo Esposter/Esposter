@@ -1,24 +1,34 @@
 import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudioAppliedLora";
 
 import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
-import { describe, expect, test } from "vitest";
+import { stubGpuDevice } from "#src/services/imageStudio/worker/stubGpuDevice.test";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(readLoraFeeds, () => {
   const lora: ImageStudioAppliedLora = { id: "a", layers: [], strength: 0.5 };
+  const { signal } = new AbortController();
 
-  test("the same files at the same strengths are not combined again", () => {
-    expect.hasAssertions();
-
-    const feeds = readLoraFeeds([lora]);
-
-    expect(readLoraFeeds([{ ...lora }])).toBe(feeds);
+  beforeEach(() => {
+    stubGpuDevice();
   });
 
-  test("a changed strength combines again", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  test("the same files at the same strengths are not combined again", async () => {
     expect.hasAssertions();
 
-    const feeds = readLoraFeeds([lora]);
+    const feeds = await readLoraFeeds([lora], signal);
 
-    expect(readLoraFeeds([{ ...lora, strength: 1 }])).not.toBe(feeds);
+    await expect(readLoraFeeds([{ ...lora }], signal)).resolves.toBe(feeds);
+  });
+
+  test("a changed strength combines again", async () => {
+    expect.hasAssertions();
+
+    const feeds = await readLoraFeeds([lora], signal);
+
+    await expect(readLoraFeeds([{ ...lora, strength: 1 }], signal)).resolves.not.toBe(feeds);
   });
 });

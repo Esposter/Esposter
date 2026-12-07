@@ -2,15 +2,25 @@ import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudio
 import type { Tensor } from "onnxruntime-web/webgpu";
 
 import { imageStudioLoraSlots } from "#src/services/imageStudio/imageStudioLoraSlots";
+import { combineLoraSlots } from "#src/services/imageStudio/worker/combineLoraSlots";
 import { createLoraFeeds } from "#src/services/imageStudio/worker/createLoraFeeds";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
-import { fillLoraSlots } from "image-diffusion";
+import { releaseLoraFeeds } from "#src/services/imageStudio/worker/releaseLoraFeeds";
+import { env } from "onnxruntime-web/webgpu";
 
-// The denoiser's LoRA feeds, kept from the last generation while the same files are applied at the same strengths:
-// Files whose ranks sum past a slot's take tens of seconds to combine, which every image would otherwise pay again
-export const readLoraFeeds = (loras: readonly ImageStudioAppliedLora[]): Record<string, Tensor> => {
+// The denoiser's LoRA feeds, kept from the last generation while the same files are applied at the same strengths, so
+// Neither the combination nor the upload is paid again. Read once the model is loaded, which is what makes the device
+export const readLoraFeeds = async (
+  loras: readonly ImageStudioAppliedLora[],
+  signal: AbortSignal,
+): Promise<Record<string, Tensor>> => {
   const key = JSON.stringify(loras.map(({ id, strength }) => [id, strength]));
-  if (imageStudioWorkerState.loraFeeds?.key !== key)
-    imageStudioWorkerState.loraFeeds = { feeds: createLoraFeeds(fillLoraSlots(loras), imageStudioLoraSlots), key };
-  return imageStudioWorkerState.loraFeeds.feeds;
+  if (imageStudioWorkerState.loraFeeds?.key === key) return imageStudioWorkerState.loraFeeds.feeds;
+
+  const fills = await combineLoraSlots(loras, signal);
+  const device = await env.webgpu.device;
+  releaseLoraFeeds();
+  const loraFeeds = { ...createLoraFeeds(device, fills, imageStudioLoraSlots), key };
+  imageStudioWorkerState.loraFeeds = loraFeeds;
+  return loraFeeds.feeds;
 };

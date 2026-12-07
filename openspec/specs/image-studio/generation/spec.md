@@ -34,6 +34,12 @@ The pipeline SHALL stop a cancelled generation before its next denoising step an
 - **THEN** no fourth step runs
 - **AND** the cancelled generation shows no image, the one before it staying
 
+#### Scenario: Cancelling while LoRAs combine stops at once
+
+- **GIVEN** a generation whose LoRAs are still being combined
+- **WHEN** the user cancels it
+- **THEN** the combining stops without finishing
+
 #### Scenario: Leaving the page stops the generation
 
 - **GIVEN** a generation is running
