@@ -34,7 +34,7 @@ import { v7 } from "uuid";
 import { assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 // A press on a tile, dragged past the start distance and released at the point, as a pointer drags a visual
-const dragTileTo = async (tile: DOMWrapper<Element>, point: { clientX: number; clientY: number }) => {
+const dragTileTo = async (tile: Pick<DOMWrapper<Element>, "trigger">, point: { clientX: number; clientY: number }) => {
   const pointerId = 1;
   await tile.trigger("pointerdown", { button: 0, clientX: 0, clientY: 0, pointerId });
   await tile.trigger("pointermove", { buttons: 1, ...point, pointerId });
