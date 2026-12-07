@@ -73,7 +73,15 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     ],
     // JSON Forms' Ajv is CommonJS and the schema forms only load in a dialog, so it is named through its importer,
     // Whose own copy it is
-    include: ["@jsonforms/core > ajv", "@jsonforms/core > ajv-formats"],
+    // The image studio's worker is the one importer of the last three, and it starts only once its model is held: found
+    // Then, they reload the page the reader is on, emptying what they typed
+    include: [
+      "@jsonforms/core > ajv",
+      "@jsonforms/core > ajv-formats",
+      "@huggingface/tokenizers",
+      "image-diffusion > onnxruntime-common",
+      "onnxruntime-web/webgpu",
+    ],
   },
 };
 // The app assets the three.js scenes load by URL at runtime, the textures the bundle names into the engine folder
