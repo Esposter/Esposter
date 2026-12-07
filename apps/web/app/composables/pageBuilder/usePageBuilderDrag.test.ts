@@ -9,6 +9,7 @@ import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { NO_SURVEY_ID } from "#shared/services/pageBuilder/constants";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT } from "#shared/services/pageBuilder/constants.test";
 import { usePageBuilderDrag } from "#src/composables/pageBuilder/usePageBuilderDrag";
+import { mountComposable } from "#src/composables/shared/mountComposable.test";
 import { toMergeField } from "#src/services/emailEditor/toMergeField";
 import { WEBPAGE_NODE_TYPE_TITLE_MAP } from "#src/services/pageBuilder/constants";
 import { TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
@@ -20,7 +21,6 @@ import { TOUCH_DRAG_DELAY_MS } from "#src/services/ui/constants";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -69,11 +69,8 @@ describe(usePageBuilderDrag, () => {
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(RESOURCE_ID, webpageKind, document);
     const announce = vi.fn<(message: string) => void>();
-    const drag = await mountSuspended(
-      defineComponent({
-        render: () => h("div"),
-        setup: () => usePageBuilderDrag(webpageKind, () => getDocument(RESOURCE_ID), RESOURCE_ID, announce),
-      }),
+    const { result: drag } = await mountComposable(() =>
+      usePageBuilderDrag(webpageKind, () => getDocument(RESOURCE_ID), RESOURCE_ID, announce),
     );
     return { announce, drag, pageBuilderCanvasStore, pageBuilderDocumentStore };
   };
@@ -129,14 +126,11 @@ describe(usePageBuilderDrag, () => {
     };
     setEmailDocument(RESOURCE_ID, emailKind, EMAIL_TEXT_DOCUMENT);
     const announce = vi.fn<(message: string) => void>();
-    const drag = await mountSuspended(
-      defineComponent({
-        render: () => h("div"),
-        setup: () => usePageBuilderDrag(emailKind, () => getEmailDocument(RESOURCE_ID), RESOURCE_ID, announce),
-      }),
+    const { result: drag } = await mountComposable(() =>
+      usePageBuilderDrag(emailKind, () => getEmailDocument(RESOURCE_ID), RESOURCE_ID, announce),
     );
 
-    drag.vm.startMergeFieldDrag(COLUMN_NAME, pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startMergeFieldDrag(COLUMN_NAME, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
@@ -185,16 +179,13 @@ describe(usePageBuilderDrag, () => {
   test("a drag does not also click the control it is released on", async () => {
     expect.hasAssertions();
 
-    const drag = await mountSuspended(
-      defineComponent({
-        render: () => h("div"),
-        setup: () => usePageBuilderDrag(emailKind, () => undefined, RESOURCE_ID, vi.fn<(message: string) => void>()),
-      }),
+    const { result: drag } = await mountComposable(() =>
+      usePageBuilderDrag(emailKind, () => undefined, RESOURCE_ID, vi.fn<(message: string) => void>()),
     );
     const onClick = vi.fn<(event: MouseEvent) => void>();
     document.body.addEventListener("click", onClick);
 
-    drag.vm.startMergeFieldDrag("first_name", pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startMergeFieldDrag("first_name", pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
     document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -209,7 +200,7 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     await nextTick();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
@@ -226,7 +217,7 @@ describe(usePageBuilderDrag, () => {
     const { getDocument } = pageBuilderDocumentStore;
     const { getSelectedNodeId } = pageBuilderCanvasStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
@@ -248,11 +239,11 @@ describe(usePageBuilderDrag, () => {
     const { getSelectedNodeId } = pageBuilderCanvasStore;
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pressedWith("pointerdown", 0, 0, 1), () => createGeometry(TEXT_ONE));
+    drag.startPaletteDrag(WebpageNodeType.Text, pressedWith("pointerdown", 0, 0, 1), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pressedWith("pointermove", 100, 30, 2));
     window.dispatchEvent(pressedWith("pointerup", 100, 30, 2));
 
-    expect(drag.vm.dropTarget).toBeUndefined();
+    expect(drag.dropTarget).toBeUndefined();
     expect(getDocument(RESOURCE_ID)).toStrictEqual(COLUMN_DOCUMENT);
 
     window.dispatchEvent(pressedWith("pointermove", 100, 30, 1));
@@ -275,9 +266,7 @@ describe(usePageBuilderDrag, () => {
     const { getDocument } = pageBuilderDocumentStore;
     const { getSelectedNodeId } = pageBuilderCanvasStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.SurveyInvite, pointerAt("pointerdown", 0, 0), () =>
-      createGeometry(TEXT_ONE),
-    );
+    drag.startPaletteDrag(WebpageNodeType.SurveyInvite, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
@@ -296,7 +285,7 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 600, 30));
     window.dispatchEvent(pointerAt("pointerup", 600, 30));
 
@@ -309,18 +298,18 @@ describe(usePageBuilderDrag, () => {
 
     const { drag } = await setup(ROOT_DOCUMENT);
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 1, 1));
 
-    expect(drag.vm.isDragging).toBe(false);
+    expect(drag.isDragging).toBe(false);
 
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
 
-    expect(drag.vm.isDragging).toBe(true);
+    expect(drag.isDragging).toBe(true);
 
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
-    expect(drag.vm.isDragging).toBe(false);
+    expect(drag.isDragging).toBe(false);
   });
 
   test("a click without movement does not start an insert", async () => {
@@ -329,7 +318,7 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointerup", 0, 0));
 
     expect(getDocument(RESOURCE_ID)).toStrictEqual(ROOT_DOCUMENT);
@@ -342,10 +331,10 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Column, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
+    drag.startPaletteDrag(WebpageNodeType.Column, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
 
-    expect(drag.vm.refusal).toBe(getDropRefusal(WEBPAGE_NODE_TYPE_TITLE_MAP[WebpageNodeType.Column]));
+    expect(drag.refusal).toBe(getDropRefusal(WEBPAGE_NODE_TYPE_TITLE_MAP[WebpageNodeType.Column]));
 
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
     // The release's click, which the drag swallows, so the swallow is consumed here rather than left for a later test
@@ -353,7 +342,7 @@ describe(usePageBuilderDrag, () => {
 
     expect(getDocument(RESOURCE_ID)).toStrictEqual(ROOT_DOCUMENT);
     expect(announce).not.toHaveBeenCalled();
-    expect(drag.vm.refusal).toBe("");
+    expect(drag.refusal).toBe("");
   });
 
   test("a finger that moves before it rests does not start a drag", async () => {
@@ -361,11 +350,11 @@ describe(usePageBuilderDrag, () => {
 
     const { drag } = await setup(ROOT_DOCUMENT);
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 700, 30));
     vi.advanceTimersByTime(TOUCH_DRAG_DELAY_MS);
 
-    expect(drag.vm.isDragging).toBe(false);
+    expect(drag.isDragging).toBe(false);
   });
 
   test("a finger that rests starts its drag, which is drawn where it rests", async () => {
@@ -373,12 +362,12 @@ describe(usePageBuilderDrag, () => {
 
     const { drag } = await setup(ROOT_DOCUMENT);
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
     vi.advanceTimersByTime(TOUCH_DRAG_DELAY_MS);
 
-    expect(drag.vm.isDragging).toBe(true);
-    expect(drag.vm.draggedType).toBe(WebpageNodeType.Text);
-    expect(drag.vm.dragPoint).toStrictEqual({ x: 600, y: 30 });
+    expect(drag.isDragging).toBe(true);
+    expect(drag.draggedType).toBe(WebpageNodeType.Text);
+    expect(drag.dragPoint).toStrictEqual({ x: 600, y: 30 });
 
     window.dispatchEvent(pointerAt("pointerup", 600, 30, "touch"));
   });
@@ -393,7 +382,7 @@ describe(usePageBuilderDrag, () => {
       document.body.removeEventListener("click", onClick);
     });
 
-    drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
+    drag.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
     vi.advanceTimersByTime(TOUCH_DRAG_DELAY_MS);
     window.dispatchEvent(pointerAt("pointerup", 600, 30, "touch"));
     document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -447,7 +436,7 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
+    drag.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
     window.dispatchEvent(pointerAt("pointermove", 100, 70));
     window.dispatchEvent(pointerAt("pointerup", 100, 70));
 
@@ -466,7 +455,7 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
+    drag.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
     window.dispatchEvent(pointerAt("pointermove", 100, 70));
     await nextTick();
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
@@ -482,10 +471,10 @@ describe(usePageBuilderDrag, () => {
     const { announce, drag, pageBuilderDocumentStore } = await setup(NESTED_SECTION_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
-    drag.vm.startNodeDrag(OUTER_SECTION_ID, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
+    drag.startNodeDrag(OUTER_SECTION_ID, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
 
-    expect(drag.vm.dropTarget).toBeUndefined();
+    expect(drag.dropTarget).toBeUndefined();
 
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
@@ -500,7 +489,7 @@ describe(usePageBuilderDrag, () => {
     const { getDocument } = pageBuilderDocumentStore;
 
     // Outside the frame no slot lies under the pointer, and a text is accepted by every slot the frame offers
-    drag.vm.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 600, 30));
     window.dispatchEvent(pointerAt("pointerup", 600, 30));
 
@@ -516,7 +505,7 @@ describe(usePageBuilderDrag, () => {
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { undo } = pageBuilderHistoryStore;
 
-    drag.vm.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
+    drag.startNodeDrag(TEXT_ONE, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_TWO));
     window.dispatchEvent(pointerAt("pointermove", 100, 70));
     window.dispatchEvent(pointerAt("pointerup", 100, 70));
     undo(RESOURCE_ID);

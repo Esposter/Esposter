@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { WhiteboardEditState } from "#src/models/whiteboard/WhiteboardEditState";
 
+import { mountComposable } from "#src/composables/shared/mountComposable.test";
 import { useWhiteboardKeyboard } from "#src/composables/whiteboard/useWhiteboardKeyboard";
 import { GestureTool } from "#src/models/whiteboard/GestureTool";
 import {
@@ -17,24 +18,20 @@ import { getMoveOperations } from "#src/services/whiteboard/gesture/getMoveOpera
 import { WHITEBOARD_NUDGE_LARGE_STEP, WHITEBOARD_NUDGE_STEP } from "#src/services/whiteboard/keyboard/constants";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 // The keyboard mounted as a surface, so its commands are bound for as long as the mount lasts and unbound when it
 // Unmounts
-const mountKeyboard = (
+const mountKeyboard = async (
   editState: Ref<WhiteboardEditState>,
   selectedIds: Ref<string[]>,
   deletingIds: Ref<string[]>,
   tool: Ref<GestureTool> = ref<GestureTool>(GestureTool.Select),
-) =>
-  mountSuspended(
-    defineComponent({
-      render: () => h("div"),
-      setup: () => useWhiteboardKeyboard(editState, selectedIds, deletingIds, tool),
-    }),
-  );
+) => {
+  const { result } = await mountComposable(() => useWhiteboardKeyboard(editState, selectedIds, deletingIds, tool));
+  return result;
+};
 
 // A clipboard held in memory, so the text a cut writes is the text the paste reads
 const stubClipboard = () => {
@@ -71,7 +68,7 @@ describe(useWhiteboardKeyboard, () => {
       expect(deletingIds.value).toStrictEqual([WHITEBOARD_PROCESS_ID]);
       expect(editState.value.document).toStrictEqual(document);
 
-      keyboard.vm.confirmDelete();
+      keyboard.confirmDelete();
 
       expect(editState.value.document).toStrictEqual({ elements: [] });
     },
@@ -87,7 +84,7 @@ describe(useWhiteboardKeyboard, () => {
     const keyboard = await mountKeyboard(editState, selectedIds, deletingIds);
 
     pressKey({ bubbles: true, key: "Delete" });
-    keyboard.vm.confirmDelete();
+    keyboard.confirmDelete();
     // The confirmation dialog clears its target as it closes on the answer
     deletingIds.value = [];
     await nextTick();
@@ -398,7 +395,7 @@ describe(useWhiteboardKeyboard, () => {
 
     pressKey({ bubbles: true, ctrlKey: true, key: "x" });
     await flushPromises();
-    keyboard.vm.pasteClipboardText(clipboard.text);
+    keyboard.pasteClipboardText(clipboard.text);
     pressKey({ bubbles: true, ctrlKey: true, key: "z" });
 
     expect(editState.value.document).toStrictEqual({ elements: [] });

@@ -1,31 +1,28 @@
 // @vitest-environment nuxt
 import type { RoomMessage } from "@esposter/db-schema";
 
+import { mountComposable } from "#src/composables/shared/mountComposable.test";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useReplyStore } from "#src/store/message/input/reply";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { Operation } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(useReadReplies, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
-  const mountReadReplies = () =>
-    mountSuspended(
-      defineComponent({
-        render: () => h("div"),
-        setup: () => {
-          setRouteId(roomId);
-          const replyStore = useReplyStore();
-          const { getReplyMapRef } = replyStore;
-          return { getReplyMapRef, readReplies: useReadReplies() };
-        },
-      }),
-    );
+  const mountReadReplies = async () => {
+    const { result } = await mountComposable(() => {
+      setRouteId(roomId);
+      const replyStore = useReplyStore();
+      const { getReplyMapRef } = replyStore;
+      return { getReplyMapRef, readReplies: useReadReplies() };
+    });
+    return result;
+  };
   // Holds the reply read until the test resolves it, and reports when the read has gone out
   const holdRead = () => {
     const read = Promise.withResolvers<RoomMessage[]>();
@@ -43,8 +40,7 @@ describe(useReadReplies, () => {
 
     const message = createMessage(roomId);
     trpcMsw.message.readMessagesByIds.query(() => [{ ...message, message: "older" }]);
-    const wrapper = await mountReadReplies();
-    const { getReplyMapRef, readReplies } = wrapper.vm;
+    const { getReplyMapRef, readReplies } = await mountReadReplies();
     getReplyMapRef(roomId).value.set(message.id, { ...message, message: "newer", version: 1 });
     await readReplies(roomId, [message.id]);
 
@@ -57,8 +53,7 @@ describe(useReadReplies, () => {
 
     const message = createMessage(roomId);
     const { read, readStarted } = holdRead();
-    const wrapper = await mountReadReplies();
-    const { getReplyMapRef, readReplies } = wrapper.vm;
+    const { getReplyMapRef, readReplies } = await mountReadReplies();
     const readPromise = readReplies(roomId, [message.id]);
     await readStarted.promise;
     await MessageHookMap[Operation.Delete].run({ id: message.id, roomId });
@@ -74,8 +69,7 @@ describe(useReadReplies, () => {
 
     const message = createMessage(roomId);
     const { read, readStarted } = holdRead();
-    const wrapper = await mountReadReplies();
-    const { getReplyMapRef, readReplies } = wrapper.vm;
+    const { getReplyMapRef, readReplies } = await mountReadReplies();
     const readPromise = readReplies(roomId, [message.id]);
     await readStarted.promise;
     await MessageHookMap[Operation.Update].run({
