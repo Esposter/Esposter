@@ -3147,10 +3147,10 @@
       "sha256": "5eba0c9efb4af69a4defcb2ca4d54b8c6c90a8d0e0a9b3fd78971d5471d20cf2"
     },
     "stats/weapons": {
-      "bytes": 586224,
+      "bytes": 596157,
       "extension": ".json",
       "scope": "stats/weapons",
-      "sha256": "16c27ecd64436b7dd0de35f4c917bfdc0471c304bddf851b4637ac1139170538"
+      "sha256": "e6ca71652e3c23f85c47e3747aa43d2b1c8154900f10987c74c3b644f3f38045"
     },
     "statueLevels/liyue": {
       "bytes": 1905,
