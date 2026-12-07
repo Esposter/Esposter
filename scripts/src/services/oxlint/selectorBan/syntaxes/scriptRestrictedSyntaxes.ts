@@ -44,6 +44,8 @@ const CALLABLE_FUNCTION_SELECTOR = `FunctionDeclaration[id.name=${CALLABLE_NAME_
 const CALLABLE_MEMBER_SELECTOR = `:matches(Property, PropertyDefinition, MethodDefinition, TSAbstractMethodDefinition)[key.name=${CALLABLE_NAME_REGEX}]`;
 // The neverthrow constructors `getResult`/`getResultAsync` wrap, named bare or off `Result`/`ResultAsync`
 const NEVERTHROW_WRAPPER_REGEX = "/^(fromAsyncThrowable|fromPromise|fromThrowable)$/";
+// A `.refine`/`.superRefine` call, whose second argument carries the refinement's text
+const REFINE_CALL = "CallExpression[callee.property.name=/^(refine|superRefine)$/]";
 // The script bans with no list of their own: each runs over every script, whatever its path
 export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
   bans: [
@@ -256,19 +258,15 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
     },
     {
       // Zod 3's `message` still parses under Zod 4, so a refinement written either way works and the tree would hold
-      // Two spellings of one key. The `message` of an issue pushed onto `ctx` is a different object and keeps its name
+      // Two spellings of one key. The `message` of an issue pushed onto `ctx` is a different object and keeps its name.
+      // A bare string as the second argument is a second spelling of the same parameter, and the object form is the one
+      // The `message` branch leaves alone
       message:
-        "A refinement's custom text goes under `error` — `.refine(check, { error: \"…\" })` — never Zod 3's `message`. See the zod skill.",
-      selector:
-        "CallExpression[callee.property.name=/^(refine|superRefine)$/] > ObjectExpression.arguments > Property[key.name='message']",
-    },
-    {
-      // A refinement's text goes under its `error` key, so a bare string as the second argument is a second spelling of
-      // The same parameter, and the object form is the one the rule above leaves alone
-      message:
-        'A refinement\'s text goes under `error` — `.refine(check, { error: "…" })` — never as a bare string in the second argument. See the zod skill.',
-      selector:
-        "CallExpression[callee.property.name=/^(refine|superRefine)$/] > :matches(Literal, TemplateLiteral):nth-child(2)",
+        "A refinement's custom text goes under `error` — `.refine(check, { error: \"…\" })` — never Zod 3's `message` or a bare string in the second argument. See the zod skill.",
+      selector: [
+        `${REFINE_CALL} > ObjectExpression.arguments > Property[key.name='message']`,
+        `${REFINE_CALL} > :matches(Literal, TemplateLiteral):nth-child(2)`,
+      ].join(", "),
     },
     {
       // The Pulumi logical name is the resource name here, so an alias can never serve the rename it is
