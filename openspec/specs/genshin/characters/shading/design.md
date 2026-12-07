@@ -9,7 +9,7 @@ Hair and face are written in their sections. The open items are at the end.
 
 ## What her materials select
 
-Each material sets a different set of keywords on the shader. These are read from the material's own bytes, so they are exact (`{data-root}/genshin-parity/extracted/characters/playergirl/inventory.md` holds these keyword names).
+The table below is not read from the materials' bytes: the material export carries no enabled-keyword list (`{data-root}/genshin-parity/extracted/characters/playergirl/inventory.md`, line 29), so which keywords each material enables is open (see Open). The names are the shader's own.
 
 | Material | Keywords set                                                                          |
 | :------- | :------------------------------------------------------------------------------------ |
@@ -18,7 +18,7 @@ Each material sets a different set of keywords on the shader. These are read fro
 | Face     | "FACE_MAP_NEW_ON", "TOON_LIGHTMAP_ON", "TOON_SPECULAR_ON"                             |
 | Hair     | "SHADOW_RAMP_ON", "TOON_LIGHTMAP_ON", "TOON_SPECULAR_ON"                              |
 
-- **"TOON_SPECULAR_ON" is not a keyword in the dumped variants.** None of the dumped uber variants lists it, so no dumped program is selected by it; whether a variant outside the dump defines it is open (see Open). The specular is gated by the material's own floats instead ("_UseSpecular", "_Shininess", "_SpecMulti").
+- **"TOON_SPECULAR_ON" is not a keyword of Character_Base_Uber's programs, but nine sibling character shaders define it.** None of the 1,553 programs of `Shader#0` (Character_Base_Uber) lists it, so no program of her shader is selected by it. It is in the keyword sets of Shader#6, #10, #13, #40, #49, #55, #59, #66 and #70, 664 programs in all (`{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/programs/Shader/Shader#N/programs.tsv`), and the parameter tables of fourteen `Shader#N.dat` files name it. The specular is gated by the material's own floats instead ("_UseSpecular", "_Shininess", "_SpecMulti").
 - **The program is picked by the keywords that do exist.** The uber's programs are named by pass, stage and keyword set (`readShaderPrograms`). A body's variant is one whose material keywords are exactly "METAL_MAT", "SHADOW_RAMP_ON" and "TOON_LIGHTMAP_ON", and no program has only those: every candidate also carries engine-wide keywords ("LOD_FADE_CROSSFADE", "MHY_SKINMESH_ENABLE_VSSKINNING", "ENABLE_PACK_NORMAL_ON" and the like). The candidates fall into 76 engine-wide sets. Exact on the material match; Provisional on which engine-wide set the game draws Lumine with, since it is set at runtime and is not in the program's bytes.
 - **The body's four texture slots** are "_MainTex", "_LightMapTex", "_MTMap" and "_PackedShadowRampTex". The variant also samples "_MTSpecularRamp" and "_EyeMask". Provisional: the register each slot is bound to is taken from the order the program's own parameter table lists the textures, which matches the sampling sites but is not yet checked against a binding.
 
@@ -204,13 +204,13 @@ Hair's equations are not fitted to a rendered frame, so no number is claimed.
 
 ## The face
 
-The face is not shaded on the body's ramp (`packages/genshin-engine/src/character/shading/createFaceShadeNode.ts`). Its shadow is its face map compared with a threshold that turns with the light, and both the threshold and the flip of the face map are set once a frame on the CPU from the light and the face's root bone. The shadow colour is set per pixel, and its equations are below.
+The face is not shaded on the body's ramp (`packages/genshin-engine/src/character/shading/createFaceShadeNode.ts`). Its shadow is its face map compared with a threshold that turns with the light. In the game, the threshold and the flip are computed per vertex in the face-map vertex program from the light and the root bone's two rows (`{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/programs/Shader/Shader#0/00838.asm`, lines 261 to 308). The engine sets both once a frame on the CPU (`packages/genshin-engine/src/character/shading/updateFaceDraw.ts`) from the body's main light, which is the same rule without the game's light override. The shadow colour is set per pixel, and its equations are below.
 
 ```mermaid
 flowchart LR
   LIGHT["the main light and the root bone"] --> ANGLE["angle"]
-  ANGLE -->|"CPU, once a frame"| THRESHOLD["threshold"]
-  ANGLE -->|"CPU, once a frame"| FLIP["flip"]
+  ANGLE -->|"face-map vertex program, per vertex"| THRESHOLD["threshold"]
+  ANGLE -->|"face-map vertex program, per vertex"| FLIP["flip"]
   THRESHOLD --> LOOKUP["face-map lookup"]
   FLIP --> LOOKUP
   LOOKUP -->|"shader"| COLOUR["shadow colour"]
@@ -225,6 +225,8 @@ angle = -atan2(b, a)                       in degrees, when a ≠ 0
 angle = +90 if b < 0, otherwise -90        when a = 0
 t     = |angle| / 180
 ```
+
+The game's face-map vertex program takes the same angle (Exact on the form): it computes `atan2(b, a)` in radians with the arctangent's quadrants, and its threshold reads `t = |angle| / 180` as `|atan2| / π` (`00838.asm` lines 265 to 290). A simulation of those instructions against the arctangent over 120 pairs of `(a, b)` agrees to 1.2e-5 radians. Two things differ. The game's light is `mhy_AvatarLightDir` (`cb0[271]`), taken instead as `mhy_CharacterOverrideLightDir` (`cb0[275]`) or `mhy_CharacterOverrideLightDirInShadow` (`cb0[276]`) under a flag (lines 261 to 262), which the engine does not take. And `a` and `b` are dots with `cb2[1]` and `cb2[2]`, which no layout names, so that they are the root bone's Y and Z axes is not read from any file (see Open).
 
 ### The threshold
 
@@ -245,6 +247,8 @@ A light straight along the root's Y axis gives the minimum, `1e-4`, and a light 
 uv = (flip ? 1 - uv.x : uv.x, uv.y)
 ```
 
+The game's rule is the same, read from the face-map vertex program (`{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/programs/Shader/Shader#0/00838.asm`, lines 82, 304 to 308). The mirror is on where `_FaceFlipFactor` is above one half, or where the angle is above zero and `_FaceFlipFactor` is not below minus one half; the mirrored u is `1 - u` in the same program. `_FaceFlipFactor` is named in the game's parameter table (`{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/Shader/Shader#0.dat`), and Lumine's face material sets it to 0 (`{data-root}/genshin-parity/extracted/characters/playergirl/export/materials/Material/Avatar_Girl_Sword_PlayerGirl_Mat_Face.json`, line 417), so the angle alone decides her face. The other ten face-map vertex programs (00783, 00785, 00812, 00814, 00824, 00826, 00843, 01515, 01522 and 01528 of the same folder) carry the same flip instructions.
+
 ### The shadow's lookup
 
 With the face map's texel `T` at that UV, which is its alpha, not its red (Exact: the program samples "t2" into a destination's `.w`), the softness window `s = max(_FaceMapSoftness, 1e-6)`, and the threshold above (`packages/genshin-engine/src/character/shading/createFaceShadeNode.ts`, a `smoothstep` of a saturated ratio):
@@ -255,25 +259,27 @@ hi = min(threshold + s, 0.9999)
 F  = smoothstep(0, 1, saturate((T - lo) / (hi - lo)))
 ```
 
-A face with no face map is lit, so `F` is one.
+The game's face program computes the same window, clamps and smoothstep (Exact: `{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/programs/Shader/Shader#0/00432.asm`, lines 180 to 193, the face's pixel program in that dump). The engine lights a face that has no map, with `F` one (`createFaceShadeNode.ts`, `faceMap ? … : float(1)`). The game's listing has no such test, and Lumine's face material names a face map (`{data-root}/genshin-parity/extracted/characters/playergirl/export/materials/Material/Avatar_Girl_Sword_PlayerGirl_Mat_Face.json`, line 42), so that case does not arise for her; whether an unbound map samples alpha one in the game is not in the files (see Open).
 
 The face map holds the nose's two flanks at its two ends, and both are at full alpha in `{data-root}/genshin-parity/extracted/characters/playergirl/raw/tex-12271586/Texture2D/Avatar_Tex_Face_Shadow.png` (rows 212 to 240), with zero alpha between them, so the lookup reads both flanks as lit whatever the threshold.
 
 ### The shadow colour
 
-The face's colour is the material colour blended toward white by the lookup, over the face's shadow colour. With `Cm` the material colour on the main texture and `F` the lookup above (Provisional, see Open):
+The face's colour is the material colour blended toward white by the lookup, over the face's shadow colour. With `Cm` the material colour on the main texture and `F` the lookup above:
 
 ```text
 C = Cm * mix(S, 1, F)
 ```
 
-`S` is the pixel's region's first shadow colour, read from the lightmap's alpha as the body's region is: `_FirstShadowMultColor` for region one and `_FirstShadowMultColor2` to `5` for regions two to five. Where `_UseCoolShadowColorOrTex` is set, `S` is mixed toward the cool shadow colour of the same region, `_CoolShadowMultColor` (and `2` to `5`), by the colour tone:
+In the game's face program this product is taken only where a gate in the same program is on (`00432.asm` lines 282 and 283). The gate is built from `F`, the lightmap terms (lines 194 to 236) and the vertex's flag `v8.w` (lines 237 and 283). Off the gate the product is the material colour times `_ES_CharacterMainLightBrightness` (`cb0[268].x`, lines 285 and 286), not times `S`. With Lumine's `_UseShadowTransition` at 0 (`.../Avatar_Girl_Sword_PlayerGirl_Mat_Face.json`, line 581), the shade is `mix(S, 1, F)` where `v8.w` is zero and `S` where it is not (lines 277 to 281). The listing then adds its specular and emission terms (lines 300 to 345), so the equation is the shadow term of the colour, not the whole colour. The engine takes the product at every pixel, with no gate (`createCharacterShadingNode.ts`, lines 100 to 106 and 112).
+
+`S` is the pixel's region's first shadow colour, read from the lightmap's alpha as the body's region is: `_FirstShadowMultColor` for region one and `_FirstShadowMultColor2` to `5` for regions two to five. Where `_UseCoolShadowColorOrTex` is set, `S` is mixed with the cool shadow colour of the same region, `_CoolShadowMultColor` (and `2` to `5`), by the colour tone. The game's listing mixes from the cool colour toward the first one (`00432.asm` lines 244 to 247):
 
 ```text
-S = mix(S, S_cool, tone)    where _UseCoolShadowColorOrTex is set
+S = mix(S_cool, S, tone)    where _UseCoolShadowColorOrTex is set
 ```
 
-A face in shadow therefore takes its shadow colour and is never black. The tone is the body's cool tone, which the avatar does not yet drive, so the cool colour weighs nothing until it is set.
+The engine writes the other order (`createCharacterShadingNode.ts`, `createShadowMultiplyNode`, line 57: `mix(firstShadow, cool, tone)`), so at a tone of 1 it gives the cool colour where the game gives the first shadow colour. Lumine's face sets `_UseCoolShadowColorOrTex` to 1 (`.../Avatar_Girl_Sword_PlayerGirl_Mat_Face.json`, line 560), so this applies to her face. The tone is `_ES_CharacterColorTone` (`cb0[269].w`), which no material file holds; the engine's default is 0 (`createCharacterShadingInputs.ts`, line 25). Under the game's order a tone of 0 gives the cool colour in full, so "the cool colour weighs nothing until it is set" holds only for the engine's order. The value the game sets is not in the files (see Open).
 
 ## The outline
 
@@ -404,19 +410,18 @@ The only case where a ramp stays raw is an artist painting it in linear values, 
 - [ ] **Hair constants** — no source yet: a rendered hair frame that fits the hair's equations, which are written and not fitted; the face's threshold and flip, read from the game's own light and root bone, need a rendered face frame to check them.
 - [ ] **The deferred pass's loops B to D, and a character variant without "ELEMENT_VIEW_ON"** — no source yet: loop B and loops C and D of program 394 are not traced into its output, and no listing of a variant without "ELEMENT_VIEW_ON" (program 426, for instance) is decoded, so which variant draws a character in the world is not settled. The source is the parser's program list of `{data-root}/genshin-parity/extracted/login/shaders/raw/00612967/Shader/Shader#25.dat`, disassembled as program 394 was.
 - [ ] **The register-to-texture binding** — no source yet: a check against a rendered frame of the order the parameter table lists the textures, which the bindings above use.
-- [ ] **TOON_SPECULAR_ON is defined by no uber variant** — no source yet: a compile-time dump of the uber variants' defines, since none of the 6,337 listings or 43 `Shader#*.dat` dumps names the keyword, and the extracted shaders name it in no file.
-- [ ] **The face's flip, `_FaceFlipFactor` and its angle rule** — no source yet: a game listing that names `_FaceFlipFactor`, since none under `{data-root}/genshin-parity/extracted/shaders` does, and the repo's `updateFaceDraw.ts` is repo code.
-- [ ] **The face's shadow colour `C = Cm * mix(S, 1, F)` and the no-face-map case lit** — no source yet: a rendered face that checks the equation, since `{data-root}/genshin-parity/extracted/shaders/asm/uber/00432.asm` is not decoded to this form. No capture in `{data-root}/genshin-parity/captures` is named for her face, so a recording of Lumine's face in light and in shadow is what would settle it.
-- [ ] **The outline's region intensities `_OutLineIntensity{k}`** — no source yet: the pixel program's read of each intensity, since the 885 listing's `cb0` indices are not matched to the names.
-- [ ] **The outline's "\_OutLineZOffset" at `cb0[31].x` is not built** — no source yet: the game's "_OutLineZOffset" bias, which no listing under `{data-root}/genshin-parity/extracted/shaders/asm/uber` or `Shader#*.dat` names.
-- [ ] **Each program's index is the same in its "NNNNN.dxbc" and its "programs.tsv" line** — no source yet: the cited file "programs.tsv" is not on disk under `{data-root}/genshin-parity` or the dump backup, searched by name.
+- [ ] **Which keywords each of Lumine's materials enables** — no source yet: the material export carries no enabled-keyword list (`{data-root}/genshin-parity/extracted/characters/playergirl/inventory.md`, line 29), so the table at the top of this page is not read from the materials. Known: the keyword set of every program (the `programs.tsv` files under `{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/programs/Shader/`), and that TOON_SPECULAR_ON is defined by nine sibling character shaders and by no program of Character_Base_Uber. Open: which program set each material draws, and so whether any of her draws uses TOON_SPECULAR_ON.
+- [ ] **The gate before the face's shadow product, and the undriven face constants** — no source yet: the game's gate (`00432.asm` lines 282 and 283) chooses between `Cm * mix(S, 1, F)` and `Cm * _ES_CharacterMainLightBrightness`, and the engine takes the product at every pixel (`createCharacterShadingNode.ts`, lines 100 to 106). Which branch a pixel of her face takes depends on `_ES_CharacterMainLightBrightness` (`cb0[268].x`) and `_ES_CharacterColorTone` (`cb0[269].w`), which the game sets at runtime and no material or extracted file holds. Also open: the no-face-map case. The engine lights a face with no map (`createFaceShadeNode.ts`, line 21); the game's listing has no such test, and whether an unbound map samples alpha one in the game is not in the files. The uber listing `{data-root}/genshin-parity/extracted/shaders/asm/uber/00432.asm` is a different program (`ps_5_0`, one `SV_Target`) from the face's pixel program `Shader#0/00432.asm` of the `shaders-09032823` dump (six `SV_Target`s), so the cited index is not that program. A recording of Lumine's face in light and in shadow would settle the undriven values.
+- [ ] **The engine's face cool mix and face light** — the engine writes a face's cool shadow mix as `mix(S, S_cool, tone)` (`createCharacterShadingNode.ts`, line 57), the reverse of the game's `mix(S_cool, S, tone)` (`00432.asm` lines 244 to 247). The engine takes the face's light from the body's main light only (`updateAvatarFaces.ts`, line 11), where the game's face program takes `cb0[271]` unless a flag picks `cb0[275]` or `cb0[276]` (`00838.asm` lines 261 and 262). Open: whether the body's own light takes the same override, which the body's listings would show, and whether the engine's body cool-ramp mix (`createCharacterShadingNode.ts`, line 108) matches the game's body listing; neither is read here.
+- [ ] **The outline's region intensities `_OutLineIntensity{k}`** — the read is still open. Neither outline vertex listing reads them (`00958.asm` and `00936.asm` read no register above `cb0[246]`). The pixel program that reads them is index 885 of the `shaders-09032823` dump, a DXIL program with no listing on disk, so its read needs a DXIL disassembly. The slots are known from the parser's table over `{data-root}/genshin-parity/extracted/playergirl/shaders-09032823/Shader/Shader#0.dat` (layouts 56 and 130 agree): `_OutLineIntensity` at `cb0[258].x`, and `_OutLineIntensity2` to `5` at `cb0[251].w`, `cb0[253].w`, `cb0[255].w` and `cb0[257].w`. For Lumine all five are 0 on all four materials (`{data-root}/genshin-parity/extracted/characters/playergirl/inventory.md` lines 177 to 181), so her outline colour is `C = Oc`.
+- [ ] **Unbuilt and inert for Lumine: the outline's depth bias, the ToonPerspective move, the dither jitter and the vertex colour passthrough** — the repo builds none of the four, and each is off on all four Lumine materials, so none changes her outline. The depth bias is `clip.z -= _OutLineZOffset` where `dot(eye - P, N) < 0` (`00958.asm` lines 276 to 279; `_OutLineZOffset` is 0, `inventory.md` line 182). The ToonPerspective move runs only when `_ToonPerspectiveEnable` (`cb0[186].y`) is nonzero and the root index (`cb0[188].z`) is above zero (`00958.asm` lines 62 to 160; Enable is 0, `inventory.md` line 247). It scales the vertex's view depth from its root point `R` by `w = f + (1 - f) * smoothstep(saturate((|P - R| - (Radius - Smooth)) / (2 * Smooth)))`, where `f` blends the begin and end scales by the eye-to-root distance, lifted toward one by the elevation of the root, or is `_ToonPerspectiveScale` when `_ToonPerspectiveUseCamDistScale` is zero. The dither jitter is `clip.xy += 2 * clip.w * (_mhyJittered.z, _mhyJittered.w * _ProjectionParams.x)` when `_UsingDitherAlpha` is nonzero and `_DitherAlpha` is below 0.95 (`00958.asm` lines 280 to 287; `_UsingDitherAlpha` is 0, `inventory.md` line 289). The passthrough sets `o1` to the vertex colour where `_OutlineVertexColorPassthrough` is above a half and otherwise to `_OutlineColor` (`00958.asm` lines 205 to 210; the flag is 0, `inventory.md` line 189). The names are the parser's table's.
+- [ ] **Unbuilt: the face outline's width texture** — the game multiplies a face outline's width by the blue channel of texture `t0` (non-skinned, `00958.asm` line 246) or `t1` (skinned, `00952.asm` line 308), sampled at `v2` (TEXCOORD0) at lod 0. The repo's width reads no texture (`packages/genshin-engine/src/models/nodes/createOutlineMaterial.ts` and `packages/genshin-engine/src/models/nodes/SharedToonOutlinePassNode.ts` line 83). The body's width has no such factor. Still open: which texture slot Lumine's face texture is bound to (the register-to-texture binding is open) and whether its blue channel varies.
+- [ ] **Unbuilt: `_OutlineCorrectionWidth`** — the game multiplies every outline width, face and body, by `cb0[240].w`, the parser's `_OutlineCorrectionWidth` at offset 3852 (`00936.asm` line 254, `00958.asm` line 257). The repo never reads it. Lumine holds it on no material (`inventory.md` has no row for it), so its value is the shader's declared default, which the dump's property table does not give. The width stays open until that default is read.
 - [ ] **The nose shows a dark mark in front light, as the character screen draws it** — no source yet: the Hydro Lumine character-screen video (https://www.youtube.com/watch?v=KPlvZW6udfk, 0:18) is not on disk; only a frame of it at 0:18 settles it.
 - [ ] **A pale dot on the nose of a back-lit face is the lit flank** — no source yet: a rendered back-lit frame of the face.
-- [ ] **The repo's outline projection scale holds the game's value** — no source yet: a game listing holding that literal in its own spelling, with its trailing zeros; none under `{data-root}/genshin-parity/extracted/shaders/asm/uber` does.
-- [ ] **The outline's width is `_OutlineWidth` times 0.41425, weighted by the alpha, with no `T_w`** — no source yet: a game listing holding the literal 0.41425; none under `{data-root}/genshin-parity/extracted/shaders/asm/uber` does.
 - [ ] **The tone curve is the game's** — no source yet: a read of the game's tone curve from the raw shader exports under `{data-root}/genshin-parity/extracted/shaders/Shader/`.
 - [ ] **The game's tone curve against ACES at scene 0.05, 0.18, 0.5, 1 and 4** — no source yet: a script evaluating both curves must print the values the tone-curve bullet gives; none is committed.
 - [ ] **Lumine's body draws without fog** — no source yet: the game's own post pass for characters, whether it fogs the body, is not read; the body's program reads no fog constant, which is the shader side only; only a frame of Lumine inside the game's haze settles it.
-- [ ] **The outline's region toggle slot** — no source yet: which constant buffer slot is her region toggle and what each slot holds, which `{data-root}/genshin-parity/extracted/shaders/asm/uber/00885.asm` does not name.
+- [ ] **The outline's region toggle slot** — the read is still open. The outline vertex program reads no region toggle, and its gate `cb0[246].w` (`00958.asm` line 211, which decides whether output `o2` carries the object normal) has no name in the parser's layout. The parser's region block (layouts 56 and 130) puts `_UseMaterial2` to `5` at `cb0[250].x`, `cb0[252].x`, `cb0[254].x` and `cb0[256].x`, but other layouts put `_UseMaterial2` at `cb0[233].x`, so the slot waits on the pixel read of index 885 (see the intensities item). Lumine's toggles are `_UseMaterial2` 1 on Body, Face and Dress and 0 on Hair, `_UseMaterial3` 1 on Body and Face, and 4 and 5 are 0 (`{data-root}/genshin-parity/extracted/characters/playergirl/inventory.md` lines 272 to 275).
 
 Related: [drawing a character](../drawing/design.md), [derived assets](../../derived-assets/design.md), [game data formats](../../game-data-formats/design.md).
