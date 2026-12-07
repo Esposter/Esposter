@@ -2,12 +2,12 @@ import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/con
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { readJsonFile } from "#src/workspace/readJsonFile.test";
+import { readModuleRequests } from "#src/workspace/readModuleRequests.test";
 import { matchImportPattern } from "#src/workspace/source/matchImportPattern.test";
 import { getResult } from "@esposter/shared";
 import { existsSync, readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join } from "node:path";
-import { parseSync } from "oxc-parser";
 import { describe, expect, test } from "vitest";
 
 describe("packageScripts", () => {
@@ -82,22 +82,6 @@ describe("packageScripts", () => {
     expect.hasAssertions();
 
     const NODE_ENTRY_REGEX = /\bnode\s+(?<entry>\S+\.ts)\b/gu;
-    const STRING_LITERAL_REGEX = /^["'](?<value>[^"']*)["']$/u;
-    // The module requests a source makes, read from its parse so an import written inside a generated source's template
-    // Is not one; a dynamic import of a computed name has no literal to follow
-    const readModuleRequests = (path: string, text: string) => {
-      const { module } = parseSync(path, text);
-      return [
-        ...module.staticImports.map(({ moduleRequest }) => moduleRequest.value),
-        ...module.staticExports.flatMap(({ entries }) =>
-          entries.flatMap(({ moduleRequest }) => moduleRequest?.value ?? []),
-        ),
-        ...module.dynamicImports.flatMap(
-          ({ moduleRequest }) =>
-            STRING_LITERAL_REGEX.exec(text.slice(moduleRequest.start, moduleRequest.end))?.groups?.value ?? [],
-        ),
-      ].filter((specifier) => specifier.startsWith("#") || specifier.startsWith("."));
-    };
     // Node resolves a `#` name through the `imports` of the manifest nearest the importing file, in its own order: the
     // Key with the longest text before its `*`, then the longest key
     const importsPatternsMap = new Map<string, [string, string][]>();
@@ -148,7 +132,10 @@ describe("packageScripts", () => {
           () => false,
         );
         if (!isStrippable) return [toFailure(toRepositoryPath(path))];
-        for (const specifier of readModuleRequests(path, text)) {
+        const internalRequests = readModuleRequests(path, text).filter(
+          (specifier) => specifier.startsWith("#") || specifier.startsWith("."),
+        );
+        for (const specifier of internalRequests) {
           const resolvedPath = resolveSpecifier(specifier, path);
           if (resolvedPath === undefined) return [toFailure(`${toRepositoryPath(path)} imports ${specifier}`)];
           pending.push(resolvedPath);

@@ -1,6 +1,7 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
+import { readModuleRequests } from "#src/workspace/readModuleRequests.test";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
@@ -69,22 +70,6 @@ const checkIsThreeLoad = ({ manifest, packageName }: { manifest?: PackageManifes
   packageName === "three" ||
   [manifest?.dependencies, manifest?.peerDependencies].some((dependencies) => dependencies?.three !== undefined);
 
-const readRuntimeSpecifiers = (text: string): string[] => {
-  const STATIC_REGEX = /^\s*(?:import|export)\s+(?<type>type\s+)?[^;'"`]*?from\s*["'](?<specifier>[^"']+)["']/gmu;
-  const SIDE_EFFECT_IMPORT_REGEX = /^\s*import\s*["'](?<specifier>[^"']+)["']/gmu;
-  const DYNAMIC_IMPORT_REGEX = /\bimport\(\s*["'](?<specifier>[^"']+)["']\s*\)/gu;
-  const code = text.replaceAll(/\/\*[\s\S]*?\*\//gu, "").replaceAll(/^\s*\/\/.*$/gmu, "");
-  const staticImports = [...code.matchAll(STATIC_REGEX)]
-    .filter(({ groups }) => groups?.type === undefined)
-    .map(({ groups }) => groups?.specifier ?? "");
-  const sideEffectImports = Array.from(
-    code.matchAll(SIDE_EFFECT_IMPORT_REGEX),
-    ({ groups }) => groups?.specifier ?? "",
-  );
-  const dynamicImports = Array.from(code.matchAll(DYNAMIC_IMPORT_REGEX), ({ groups }) => groups?.specifier ?? "");
-  return [...staticImports, ...sideEffectImports, ...dynamicImports];
-};
-
 const walkRuntimeGraph = (entry: string) => {
   const manifests = new Map<string, PackageManifest>();
   const readPackageManifest = (packageDirectory: string): PackageManifest => {
@@ -101,7 +86,7 @@ const walkRuntimeGraph = (entry: string) => {
   const unresolved = new Set<string>();
   for (let file = pending.pop(); file !== undefined; file = pending.pop()) {
     const label = relative(REPOSITORY_ROOT, file).replaceAll("\\", "/");
-    for (const specifier of readRuntimeSpecifiers(readFileSync(file, "utf8"))) {
+    for (const specifier of readModuleRequests(file, readFileSync(file, "utf8"))) {
       const resolution = resolveSpecifier(specifier, file, readPackageManifest);
       if ("unresolved" in resolution) unresolved.add(`${label} imports ${specifier}`);
       else if ("packageName" in resolution) {
