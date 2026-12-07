@@ -1,6 +1,6 @@
 # Vapor Mode Program
 
-Move Esposter onto Vue's Vapor compilation mode in two phases. Pre-prep first: every change that is valid on the current Vue line and removes work the conversion would owe. Then the steps that need the release candidate, the interop and a measurement, with components last.
+Move Esposter onto Vue's Vapor compilation mode in two phases. Pre-prep first: every change that is valid on the current Vue line and removes work the conversion would owe. Then the steps that need the stable 3.6 release, the interop and a measurement, with components last.
 
 ## Why deferred
 
