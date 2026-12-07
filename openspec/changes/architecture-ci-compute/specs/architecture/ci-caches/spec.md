@@ -10,11 +10,11 @@
 
 ### Requirement: The selection reuses the transforms an earlier selection made
 
-The job that selects a push's tests SHALL restore Vitest's module cache, and on the default branch SHALL save it. No coverage shard SHALL restore or save it.
+The job that selects a push's tests SHALL restore Vitest's module cache, and on the default branch SHALL save one when none exists for the lockfile, never one for each push. No coverage shard SHALL restore or save it.
 
 #### Scenario: the selecting job alone carries the module cache
 
-- **GIVEN** a push run of the default branch with a base commit
+- **GIVEN** a push run of the default branch whose lockfile has no module cache
 - **WHEN** its tests are selected
 - **THEN** the selecting job saves one module cache
-- **AND** the next run's selecting job restores it
+- **AND** later runs of that lockfile restore it and save none

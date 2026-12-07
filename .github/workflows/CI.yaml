@@ -130,14 +130,14 @@ jobs:
         if: ${{ steps.base.outputs.base != '' }}
         uses: ./.github/actions/setup-packages
       # Vitest's persisted transforms: listing walks the imports of every test file, which this takes from over a minute
-      # to some seconds
+      # to some seconds. Keyed on the lockfile alone, so one copy is kept for each version of it, not one for each push
       - name: ♻️ Restore the Vitest module cache
+        id: module-cache
         if: ${{ steps.base.outputs.base != '' }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.vitest-cache
-          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
-          restore-keys: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}
       - name: 🧮 List the affected test files
         if: ${{ steps.base.outputs.base != '' }}
         env:
@@ -157,7 +157,8 @@ jobs:
           if [ -f .vitest/selection.txt ]; then
             files=$(wc -l < .vitest/selection.txt)
             count=$(( (files + FILES_PER_SHARD - 1) / FILES_PER_SHARD ))
-            [ "$count" -lt 8 ] || { count=8; rm .vitest/selection.txt; }
+            # A list kept is one Vitest walked the imports for; a change that runs every test walks none
+            if [ "$count" -lt 8 ]; then echo "walked=true" >> "$GITHUB_OUTPUT"; else count=8; rm .vitest/selection.txt; fi
           fi
           echo "shards=$(jq -nc --argjson count "$count" '[range(1; $count + 1)]')" | tee -a "$GITHUB_OUTPUT"
       - name: 📤 Upload the selection
@@ -168,11 +169,11 @@ jobs:
           if-no-files-found: ignore
           include-hidden-files: true
       - name: 💾 Save the Vitest module cache
-        if: ${{ steps.base.outputs.base != '' && github.ref_name == 'ai/queue' }}
+        if: ${{ steps.shards.outputs.walked == 'true' && steps.module-cache.outputs.cache-hit != 'true' && github.ref_name == 'ai/queue' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.vitest-cache
-          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          key: vitest-module-cache-${{ hashFiles('pnpm-lock.yaml') }}
 
   # One copy of the durations the last run recorded, handed to every shard: each shard splits the files by them, and a
   # shard that restored a newer save than its siblings would split differently, running a file twice or never

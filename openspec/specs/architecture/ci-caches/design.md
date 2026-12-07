@@ -23,7 +23,7 @@ flowchart TD
 
 The repository's own steps cache two things: Vitest's module cache and the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)).
 
-The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, the `Select Tests` job walks the imports of every test file, and reading the transforms from the cache takes that walk from over a minute to some seconds. One copy is keyed on the lockfile and the commit: that job restores the newest, and saves it on the default branch. The shards run the files they are given and carry no cache. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
+The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, the `Select Tests` job walks the imports of every test file, and reading the transforms from the cache takes that walk from over a minute to some seconds. It is keyed on the lockfile alone, so one copy of some tens of megabytes is kept for each version of it: that job restores it, and on the default branch saves it when the lockfile has none yet and the selection walked the imports. A key naming the commit would add a copy on every push. The shards run the files they are given and carry no cache. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
 
 ## The task cache
 
