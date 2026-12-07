@@ -42,6 +42,8 @@ const UNANNOTATED_BOOLEAN_BLOCK_RETURN = `:matches(ArrowFunctionExpression, Func
 const CALLABLE_VARIABLE_SELECTOR = `VariableDeclarator[id.name=${CALLABLE_NAME_REGEX}]`;
 const CALLABLE_FUNCTION_SELECTOR = `FunctionDeclaration[id.name=${CALLABLE_NAME_REGEX}]`;
 const CALLABLE_MEMBER_SELECTOR = `:matches(Property, PropertyDefinition, MethodDefinition, TSAbstractMethodDefinition)[key.name=${CALLABLE_NAME_REGEX}]`;
+// The neverthrow constructors `getResult`/`getResultAsync` wrap, named bare or off `Result`/`ResultAsync`
+const NEVERTHROW_WRAPPER_REGEX = "/^(fromAsyncThrowable|fromPromise|fromThrowable)$/";
 // The script bans with no list of their own: each runs over every script, whatever its path
 export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
   bans: [
@@ -205,7 +207,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "Use `IS_PRODUCTION`/`IS_DEVELOPMENT` from `#shared/util/environment/constants` rather than reading the build mode off `import.meta`. See the typescript skill.",
       selector:
-        "MemberExpression[object.type='MetaProperty'][property.name='dev'], MemberExpression[object.object.type='MetaProperty'][object.property.name='env'][property.name=/^(DEV|MODE|PROD)$/]",
+        "MemberExpression[property.name='dev'] > MetaProperty.object, MemberExpression[property.name=/^(DEV|MODE|PROD)$/] > MemberExpression.object[property.name='env'] > MetaProperty.object",
     },
     {
       // An export list names a binding a second time, away from its declaration, so a reader finds what a module
@@ -241,7 +243,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "Use the Zod 4 top-level builder — `z.email()`, `z.url()`, `z.uuidv7()`, `z.int()`, `z.iso.datetime()`, `z.strictObject()`, `z.looseObject()`, `z.enum(SomeEnum)` — never the Zod 3 chain or `z.nativeEnum`. See the zod skill.",
       selector:
-        "MemberExpression[object.name='z'][property.name='nativeEnum'], CallExpression[callee.property.name=/^(base64|base64url|cidr|cuid|cuid2|date|datetime|duration|email|emoji|guid|ip|ipv4|ipv6|nanoid|time|ulid|url|uuid)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='string'], CallExpression[callee.property.name='int'] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='number'], CallExpression[callee.property.name=/^(passthrough|strict)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='object']",
+        "CallExpression[callee.object.name='z'][callee.property.name='nativeEnum'], CallExpression[callee.property.name=/^(base64|base64url|cidr|cuid|cuid2|date|datetime|duration|email|emoji|guid|ip|ipv4|ipv6|nanoid|time|ulid|url|uuid)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='string'], CallExpression[callee.property.name='int'] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='number'], CallExpression[callee.property.name=/^(passthrough|strict)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='object']",
     },
     {
       // `z.int().min(1)` and `z.int().positive()` parse alike, so a count could be written either way and the tree
@@ -291,8 +293,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       // Configuration, which loads before any workspace package is built, is the one caller that cannot import them
       message:
         "Wrap with `getResult`/`getResultAsync` from `@esposter/shared`, never neverthrow's `fromThrowable`/`fromPromise` directly. See the error-handling skill.",
-      selector:
-        "CallExpression[callee.name=/^(fromAsyncThrowable|fromPromise|fromThrowable)$/], MemberExpression[object.name=/^(Result|ResultAsync)$/][property.name=/^(fromAsyncThrowable|fromPromise|fromThrowable)$/]",
+      selector: `CallExpression:matches([callee.name=${NEVERTHROW_WRAPPER_REGEX}], [callee.object.name=/^(Result|ResultAsync)$/][callee.property.name=${NEVERTHROW_WRAPPER_REGEX}])`,
     },
     {
       // A no-op ok handler is `noop`, so every terminator reads the same. `() => undefined` is matched only where the

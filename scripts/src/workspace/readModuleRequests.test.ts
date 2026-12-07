@@ -12,7 +12,7 @@ export const readModuleRequests = (path: string, text: string): string[] => {
     : [text];
   return codes.flatMap((code) => {
     const { module } = parseSync(isComponent ? `${path}.ts` : path, code);
-    const isTypeStatement = ({ start, end }: { end: number; start: number }) =>
+    const isTypeStatement = ({ end, start }: { end: number; start: number }) =>
       /^(?:import|export)\s+type\b/u.test(code.slice(start, end));
     return [
       ...module.staticImports

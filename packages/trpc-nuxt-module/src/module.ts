@@ -27,7 +27,8 @@ declare module "@nuxt/schema" {
   }
 }
 // The runtime is resolved from this module's own location, so a checkout's app loads the source the module was loaded
-// From and a published package loads its dist. Nothing imports the package by its name, whose dist a fresh checkout lacks.
+// From and a published package loads its dist. Nothing imports the package by its name, whose dist a fresh checkout
+// Lacks.
 const { resolvePath: resolveRuntimePath } = createResolver(import.meta.url);
 // What the app imports from the client runtime without naming it, the way it reaches every other Nuxt composable
 const CLIENT_IMPORTS = [

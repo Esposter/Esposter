@@ -18,6 +18,8 @@ Read when writing or reviewing a selector-ban entry or a JS plugin rule, or when
 
   The report then lands on the owner rather than on the identifier, and a fixture's violation count follows it.
 
+- **Compare selectors by time only when their shapes differ, and never let a call count stand in for it.** A `:has(…)` on a subject with no attribute filter walks the subtree of every node of that type: `:function:has(> Identifier.params[name='_'])` made 17× fewer calls than `:function > Identifier.params[name='_']` and ran about 9× slower. A plain `Identifier` subject with one attribute is cheap per call, so its call count is not its cost.
+- **Anchor on the rarer node only where the swap removes a branch or a subtree walk.** A `MemberExpression` branch that only restates a call (`z.nativeEnum`, `Result.fromThrowable`) is a `CallExpression` branch, and `import.meta.dev` is read from the `MetaProperty` it hangs off, which are the swaps that measured faster.
 - **A subject with no type runs on every node**: `*`, a bare `:not(…)`, a bare attribute, or a `:matches(…)` with any such branch. Give every branch a node type.
 - **One message is one entry.** Bans that give the same advice are one entry whose selector lists their shapes with commas, and two selectors that read one syntax for two reasons (`window.localStorage` anywhere, any `window` member at module scope) are one `:matches` on the shared node. A prefix two lists repeat (the test-call selector) is a constant in `constants.ts`, and a shared ancestor is written once ahead of a `:matches` of the shapes below it.
 - **Scope a list's `files` to the trees its convention covers**, since an entry costs nothing in a file it is not run on.

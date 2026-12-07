@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
 // A top-level key and the comment lines above it are one block, set off from the block before by a blank line. A key
-// that shares a block with another key has lost its blank line, and its comment reads as part of the key above it.
+// That shares a block with another key has lost its blank line, and its comment reads as part of the key above it.
 describe("pnpmWorkspaceSpacing", () => {
   test("every top-level key opens its own block, set off by exactly one blank line", () => {
     expect.hasAssertions();
