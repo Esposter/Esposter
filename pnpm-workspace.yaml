@@ -28,8 +28,8 @@ bail: false
 
 catalog:
   "@arethetypeswrong/core": ^0.18.5
-  "@better-auth/api-key": ^1.7.29
-  "@better-auth/drizzle-adapter": ^1.7.29
+  "@better-auth/api-key": ^1.7.30
+  "@better-auth/drizzle-adapter": ^1.7.30
   "@cloudflare/realtimekit": ^2.2.0
   "@cloudflare/realtimekit-virtual-background": ^0.0.3
   "@cloudflare/workers-types": ^5.20261203.1
@@ -123,7 +123,7 @@ catalog:
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
   apexcharts: ^8.10.0
-  better-auth: ^1.7.29
+  better-auth: ^1.7.30
   citty: ^0.2.2
   codemirror: ^6.0.2
   crossws: ^0.4.17
