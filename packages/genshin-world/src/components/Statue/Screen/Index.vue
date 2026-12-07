@@ -16,8 +16,8 @@ import { computed } from "vue";
 
 interface Props {
   gameText: GameText;
-  // The level of a character by its id, which its member's tab shows; none while the host does not know it
-  getLevel?: ((characterId: number) => number | undefined) | undefined;
+  // The level of a character by its id, which its member's card shows; none for a character the roster does not hold
+  getLevel: (characterId: number) => number | undefined;
   // The Max HP of a character on the field, by its id
   getMaxHealth: (characterId: number) => number;
   // The name of a character in the reader's language, by its id
@@ -48,9 +48,9 @@ const stepThreshold = (direction: -1 | 1) => {
     thresholdPercent: stepAutoRecoverThreshold(autoRecover.value.thresholdPercent, direction),
   };
 };
-// A member as the Blessing lists it: its share of Max HP, its name and, while the host knows it, its level's words
+// A member as the Blessing lists it: its share of Max HP, its name and its level's words
 const toMember = (id: number) => {
-  const level = getLevel?.(id);
+  const level = getLevel(id);
   return {
     healthShare: getPartyMember(party, id).healthShare,
     id,

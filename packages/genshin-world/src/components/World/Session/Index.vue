@@ -716,6 +716,8 @@ watch(unlockedLandmarkIds, (landmarkIds) => {
 // A character's name in the reader's language, read from the game's text by its data's name
 const getCharacterName = (characterId: number) =>
   nameText[statTables.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
+// A character's level in the roster the player holds, which the Blessing's member cards show
+const getCharacterLevel = (characterId: number) => characters.value.find(({ id }) => id === characterId)?.level;
 // The world's developer commands, which read and change the state this session holds, and join the registry while it is
 // Mounted; the scene's clock and weather are read through the Windrise scene
 const { stepHolds } = useWorldDevHandles({
@@ -1602,6 +1604,7 @@ useWorldSaveSync({
       v-model:auto-recover="autoRecoverSetting"
       v-model:power="restorativePower"
       :game-text
+      :get-level="getCharacterLevel"
       :get-max-health="getStatueMaxHealth"
       :get-name="getCharacterName"
       :get-now="getWorldNow"
