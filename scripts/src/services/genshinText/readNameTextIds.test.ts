@@ -16,7 +16,7 @@ describe(readNameTextIds, () => {
     async () => {
       expect.hasAssertions();
 
-      const textIds = await readNameTextIds();
+      const { textIds } = await readNameTextIds();
       const names = await readPublishedGameData<Readonly<Record<string, string>>>(
         `${GameDataset.NameText}/${GameLanguage.English}`,
       );

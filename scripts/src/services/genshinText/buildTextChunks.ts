@@ -1,15 +1,17 @@
 import type { GameDataset } from "genshin-world";
 
+import { getInterfaceGameText } from "#src/services/genshinText/getInterfaceGameText";
 import { getPlainGameText } from "#src/services/genshinText/getPlainGameText";
 import { readTextMap } from "#src/services/genshinText/readTextMap";
 import { GameLanguage, GameLanguages } from "genshin-text";
 
 // The texts of the given text ids, one record a language under the dataset, keyed `<dataset>/<language>`, each holding
 // Every text by its id. A language lacking a text takes English's and says so. A text English lacks is published empty,
-// And listed once in the notes
+// And listed once in the notes. A text in `colorTextIds` keeps its colour tags for the screen to split
 export const buildTextChunks = (
   dataset: GameDataset,
   textIds: readonly string[],
+  colorTextIds: ReadonlySet<string> = new Set(),
 ): { notes: string[]; objects: Record<string, unknown> } => {
   const notes: string[] = [];
   const englishTextMap = readTextMap(GameLanguage.English);
@@ -26,7 +28,8 @@ export const buildTextChunks = (
           const gameText = textMap.get(textId);
           if (!gameText && englishTextMap.has(textId))
             notes.push(`${textId} has no ${language} text; English stands in`);
-          return [textId, getPlainGameText(gameText || (englishTextMap.get(textId) ?? ""))];
+          const cleanText = colorTextIds.has(textId) ? getInterfaceGameText : getPlainGameText;
+          return [textId, cleanText(gameText || (englishTextMap.get(textId) ?? ""))];
         }),
       );
       return [`${dataset}/${language}`, text] as const;

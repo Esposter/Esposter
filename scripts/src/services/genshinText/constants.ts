@@ -219,3 +219,6 @@ export const NAME_TEXT_ID_KEYS: readonly string[] = [
   "passiveNameTextId",
   "passiveRankDescriptionTextIds",
 ];
+// The keys whose text a screen splits into coloured runs, a weapon's refinement description: the names build keeps its
+// Colour tags, where every other name and description loses them
+export const COLORED_DESCRIPTION_TEXT_ID_KEYS: readonly string[] = ["passiveRankDescriptionTextIds"];
