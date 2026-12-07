@@ -2,10 +2,11 @@ import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBan
 
 import { VUE_PACKAGES } from "#src/services/oxlint/selectorBan/constants";
 
-// A component compiled without a virtual DOM has no instance object, and Vue returns null from this getter there on
-// Purpose, so what a composable captures from it registers nothing in such a component. The scope and a mounted flag
-// Are the same in both modes and cover every use the app had: a hook registers in the setup frame, and what continues
-// After an await runs in a captured scope. The attributes API reads a parent's attributes.
+// A component compiled without a virtual DOM has no instance object, so Vue returns null from this getter by design.
+// What a composable captures from it therefore registers nothing in such a component.
+// The scope and a mounted flag are the same in both modes, and they cover every use the app had.
+// A hook registers in the setup frame, and what continues after an await runs in a captured scope.
+// The attributes API reads a parent's attributes.
 export const RESTRICTED_INSTANCE_SYNTAXES: SelectorBanList = {
   bans: [
     {
