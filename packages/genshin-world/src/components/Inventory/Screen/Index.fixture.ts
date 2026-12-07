@@ -2,14 +2,17 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { readStatTables } from "#src/services/character/readStatTables";
 import { createForgeProgress } from "#src/services/forging/createForgeProgress";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { readItemCategoryRoomMap } from "#src/services/inventory/readItemCategoryRoomMap";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { toHomeProgress } from "#src/services/save/toHomeProgress";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { InventorySort, ItemCategory } from "genshin-interface";
-import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
+import { ENGLISH_GAME_TEXT } from "genshin-text";
 
 // The weapons' tab of the English client at 1080 high, holding 1,347 weapons, is sorted by quality.
 // Its room is counted beside its name, as in `Weapons 1347/2000`, and the account tour's recording shows that order.
@@ -27,13 +30,23 @@ const SHOWN_WEAPONS: { level: number; rarity: number }[] = [
   { level: 50, rarity: 4 },
   ...Array.from({ length: 5 }, () => ({ level: 40, rarity: 4 })),
 ];
+const { weaponDataMap, weaponGrowCurveMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+// The Eye of Perception's game row, found by the name the names record gives it, so its panel is read from the data
+const eyeOfPerception = [...weaponDataMap.values()].find(
+  ({ nameTextId }) => englishNameText[nameTextId] === "Eye of Perception",
+);
+if (!eyeOfPerception)
+  throw new InvalidOperationError(Operation.Read, "Eye of Perception", "missing from the weapon tables");
+// Its ascension and refinement, which the panel's level tag and rank read beside its shown level of fifty
+const EYE_OF_PERCEPTION_STATE = { ascension: 2, experience: 0, refinement: 5 };
 const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, index) => {
   const shown = SHOWN_WEAPONS.at(index);
+  const isEyeOfPerception = index === EYE_OF_PERCEPTION_INDEX;
   return {
     definition: {
       category: ItemCategory.Weapon,
-      id: index,
-      name: index === EYE_OF_PERCEPTION_INDEX ? "Eye of Perception" : `Weapon ${index + 1}`,
+      id: isEyeOfPerception ? eyeOfPerception.id : index,
+      name: isEyeOfPerception ? englishNameText[eyeOfPerception.nameTextId] : `Weapon ${index + 1}`,
       rank: index,
       rarity: shown?.rarity ?? WEAPON_RARITY,
       stackLimit: 1,
@@ -41,6 +54,7 @@ const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, i
     id: index,
     level: shown?.level ?? WEAPON_LEVEL,
     quantity: 1,
+    ...(isEyeOfPerception ? EYE_OF_PERCEPTION_STATE : {}),
   };
 });
 
@@ -66,22 +80,7 @@ export const props = {
   materialDataMap: await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL),
   names: englishNameText,
   wallet: EMPTY_WALLET,
-  // The Eye of Perception's panel as the reference shows it, its words the game's own, its passive and description read
-  // Off it
-  weaponDetails: {
-    [String(EYE_OF_PERCEPTION_INDEX)]: {
-      baseAttack: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeBaseAttack], value: "238" },
-      description: "A dim black glaze pearl that is said to have the power to read the purity of one's heart.",
-      kind: ENGLISH_GAME_TEXT[GameTextKey.WeaponTypeCatalyst],
-      passiveDescription: [
-        {
-          color: "",
-          text: "· Normal and Charged Attacks have a 50% chance to fire a Bolt of Perception, dealing 360% ATK as DMG. This bolt can bounce between opponents a maximum of 4 times. This effect can occur once every 8s.",
-        },
-      ],
-      passiveName: "Echo",
-      refinement: 5,
-      secondaryStat: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeAttack], value: "35.7%" },
-    },
-  },
+  // The weapons whose game data the bag reads, the Eye of Perception's panel among them, drawn from the game's own
+  // Tables and names rather than typed out
+  weaponDetails: getBagWeaponDetails(weapons, weaponDataMap, weaponGrowCurveMap, ENGLISH_GAME_TEXT, englishNameText),
 };

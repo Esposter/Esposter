@@ -7,7 +7,7 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { WEAPON_DEFINITION } from "#src/services/inventory/constants.test";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { ItemCategory } from "genshin-interface";
-import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
+import { ENGLISH_GAME_TEXT, fillGameTextValues, GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
 describe(getBagWeaponDetails, () => {
@@ -50,15 +50,18 @@ describe(getBagWeaponDetails, () => {
     // The weapon's record holds no description hash, so its description stays empty
     expect(getBagWeaponDetails(items, weaponDataMap, growCurveMap, ENGLISH_GAME_TEXT, nameText)).toStrictEqual({
       "0": {
+        ascension: 0,
         baseAttack: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeBaseAttack], value: "200" },
         description: "",
         kind: ENGLISH_GAME_TEXT[GameTextKey.WeaponTypeSword],
+        levelText: fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.LevelFormat], "2/20"),
         passiveDescription: [
           { color: "", text: "b" },
           { color: "#80FFD7FF", text: "c" },
         ],
         passiveName: "c",
         refinement: 2,
+        refinementText: fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.WeaponRefinementRankLabel], 2),
         secondaryStat: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeCriticalRate], value: "20.0%" },
       },
     });

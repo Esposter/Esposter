@@ -17,7 +17,7 @@ export const props = {
   ],
   passiveName: "Halcyon Years Unending",
   rarity: 5,
-  refinement: 5,
+  refinementText: "Refinement Rank 5",
   subStatLabel: "DEF",
   subStatValue: "82.7%",
   switchLabel: "Switch",

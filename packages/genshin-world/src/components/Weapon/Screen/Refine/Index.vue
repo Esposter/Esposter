@@ -24,22 +24,22 @@ const { gameText, nameText, refinement, weaponData } = defineProps<Props>();
 // The passive's name, and the two rows the game's panel lists: the held rank, then the one above it, named by its rank
 const passive = computed(() => getWeaponPassive(weaponData, refinement, nameText));
 // The held rank's row is the game's Current line, its label coloured in the text, and the next rank's row is labelled
-// By its rank. Each row's dot is drawn as a bullet, so the Current line's own dot is left out of its first run
+// By its rank. Each row's dot is drawn as a bullet, so the Current line's own dot is left out of its first run. Each
+// Row is split only as its own branch of the template draws it
 const passiveRows = computed(() =>
   (passive.value?.rows ?? [])
     .slice(refinement - 1, refinement + 1)
     .map((row, index) => ({
-      currentSegments: row.isHeld
+      isHeld: row.isHeld,
+      rankText: getWeaponRankText(gameText, refinement + index),
+      segments: row.isHeld
         ? splitGameTextColors(fillGameTextValues(gameText[GameTextKey.WeaponRefinementCurrent], row.description)).map(
             (segment, segmentIndex) => ({
               ...segment,
               text: segmentIndex === 0 ? segment.text.replace(CURRENT_DOT_REGEX, "") : segment.text,
             }),
           )
-        : [],
-      descriptionSegments: splitGameTextColors(row.description),
-      isHeld: row.isHeld,
-      rankText: getWeaponRankText(gameText, refinement + index),
+        : splitGameTextColors(row.description),
     })),
 );
 </script>
@@ -53,12 +53,12 @@ const passiveRows = computed(() =>
   <div class="passive">
     <p v-for="row of passiveRows" :key="row.rankText" class="passive-row">
       <template v-if="row.isHeld">
-        <span v-for="(segment, index) of row.currentSegments" :key="index" :style="{ color: segment.color }">{{
+        <span v-for="(segment, index) of row.segments" :key="index" :style="{ color: segment.color }">{{
           segment.text
         }}</span>
       </template>
       <template v-else><span class="rank-label">{{ row.rankText }}:</span> <span
-          v-for="(segment, index) of row.descriptionSegments"
+          v-for="(segment, index) of row.segments"
           :key="index"
           :style="{ color: segment.color }"
         >{{ segment.text }}</span></template>

@@ -19,7 +19,7 @@ committed.
 | `character-constellation-tabs`         | `CharacterScreen`           |                                                                           1.31% | 0.979 |  0.44% | 0.0478 |
 | `character-talents`                    | `CharacterScreen`           |                                                                           1.97% | 0.918 |  0.71% | 0.0830 |
 | `character-talents-tabs`               | `CharacterScreen`           |                                                                           0.89% | 0.978 |  0.28% | 0.0466 |
-| `character-weapons`                    | `CharacterScreen`           |                                                                           2.58% | 0.916 |  0.82% | 0.1030 |
+| `character-weapons`                    | `CharacterScreen`           |                                                                           2.53% | 0.954 |  0.80% | 0.1003 |
 | `character-weapons-tabs`               | `CharacterScreen`           |                                                                           0.89% | 0.976 |  0.30% | 0.0453 |
 | `cooking-screen`                       | `CookingScreen`             |                                                                           1.17% | 0.938 |  0.53% | 0.0540 |
 | `court-of-fontaine-location`           | `WorldScreen`               |                                                                          21.15% | 0.224 | 16.61% | 0.6791 |
@@ -52,7 +52,7 @@ committed.
 | `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
-| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.58% | 0.804 |  2.32% | 0.2458 |
+| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.54% | 0.807 |  2.27% | 0.2448 |
 | `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.85% | 0.480 |  7.85% | 0.4432 |

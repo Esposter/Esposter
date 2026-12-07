@@ -888,6 +888,8 @@ export const GameTextKey = {
   WeaponRefinementMaterial: "UI_WEAPON_AWAKEN_NEED_2",
   // The refinement tab's label for the weapon's refinement, "Rank {0}"
   WeaponRefinementRank: "EQUIP_AWAKEN_LEVEL_TITLE",
+  // The weapon's refinement as the character and bag panels name it beside its rank, "Refinement Rank {0}"
+  WeaponRefinementRankLabel: "EQUIP_ITEM_AWAKEN_LEVEL",
   // Each kind of weapon by the game's own word for it, spelt as the tables spell the kind
   WeaponTypeBow: "WEAPON_BOW",
   WeaponTypeCatalyst: "WEAPON_CATALYST",

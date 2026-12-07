@@ -5,7 +5,7 @@ import type { InventoryWeaponDetails } from "#src/models/InventoryWeaponDetails"
 import GameButton from "#src/components/GameButton/Index.vue";
 import RarityStars from "#src/components/RarityStars/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
-import { GAME_REPLY_HOVER_INK } from "#src/services/constants";
+import { ASCENSION_PHASE_COUNT, GAME_REPLY_HOVER_INK } from "#src/services/constants";
 
 interface Props {
   // The entry the panel shows, its name, rarity, caption and lock
@@ -36,14 +36,23 @@ const emit = defineEmits<{ lock: [id: string] }>();
       color="var(--rarity-gold)"
       :rarity="cell.rarity"
     />
-    <p class="detail-caption">{{ cell.caption }}</p>
+    <p class="detail-caption">{{ weapon ? weapon.levelText : cell.caption }}</p>
     <template v-if="weapon">
+      <p class="weapon-ascension">
+        <span
+          v-for="phase in ASCENSION_PHASE_COUNT"
+          :key="phase"
+          class="spark"
+          :class="{ lit: phase <= weapon.ascension }"
+        />
+      </p>
       <p class="weapon-kind">{{ weapon.kind }}</p>
       <p class="weapon-stat-label">{{ weapon.secondaryStat.label }}</p>
       <p class="weapon-stat-value">{{ weapon.secondaryStat.value }}</p>
       <p class="weapon-stat-label weapon-base-label">{{ weapon.baseAttack.label }}</p>
       <p class="weapon-base-value">{{ weapon.baseAttack.value }}</p>
       <p class="weapon-refinement">{{ weapon.refinement }}</p>
+      <p class="weapon-refinement-label">{{ weapon.refinementText }}</p>
       <p class="weapon-passive-name">{{ weapon.passiveName }}</p>
       <p class="weapon-passive">
         <span v-for="(segment, index) of weapon.passiveDescription" :key="index" :style="{ color: segment.color }">{{
@@ -167,21 +176,56 @@ const emit = defineEmits<{ lock: [id: string] }>();
   line-height: calc(var(--unit) * 48);
 }
 
-/* The refinement rank's badge, a peach square with the rank in it, beside the stars' row */
+/* The refinement rank's badge, a peach square with the rank in it, beside the stars' row, its digit the game's gold */
 .weapon-refinement {
   position: absolute;
-  top: calc(var(--unit) * 358);
+  top: calc(var(--unit) * 355);
   left: calc(var(--unit) * 29);
-  width: calc(var(--unit) * 28);
-  height: calc(var(--unit) * 25);
+  width: calc(var(--unit) * 32);
+  height: calc(var(--unit) * 28);
   margin: 0;
   border-radius: calc(var(--unit) * 4);
-  background: #f5a16e;
-  color: v-bind(GAME_REPLY_HOVER_INK);
-  font-size: calc(var(--unit) * 20);
+  background: #f5a26a;
+  color: #fed069;
+  font-size: calc(var(--unit) * 24);
   font-weight: 600;
-  line-height: calc(var(--unit) * 25);
+  line-height: calc(var(--unit) * 28);
   text-align: center;
+}
+
+/* The rank's name the badge stands beside, in the game's olive gold, its letters spaced out to the game's line width */
+.weapon-refinement-label {
+  position: absolute;
+  top: calc(var(--unit) * 355);
+  left: calc(var(--unit) * 73);
+  margin: 0;
+  color: #c9ae72;
+  font-size: calc(var(--unit) * 27);
+  font-weight: 600;
+  letter-spacing: calc(var(--unit) * 1);
+  line-height: calc(var(--unit) * 28);
+  white-space: nowrap;
+}
+
+/* The ascension phases beside the level's tag, six sparks the reached phases light, on the cream the panel is drawn on */
+.weapon-ascension {
+  position: absolute;
+  top: calc(var(--unit) * 314);
+  left: calc(var(--unit) * 176);
+  display: flex;
+  margin: 0;
+  gap: calc(var(--unit) * 4.5);
+}
+
+.weapon-ascension .spark {
+  width: calc(var(--unit) * 22);
+  height: calc(var(--unit) * 22);
+  background: #9a9488;
+  clip-path: var(--sparkle-clip-path);
+}
+
+.weapon-ascension .spark.lit {
+  background: #fffdf8;
 }
 
 .weapon-passive-name {

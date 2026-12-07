@@ -5,7 +5,7 @@ import type { GameText } from "genshin-text";
 
 import { getWeaponDetails } from "#src/services/weapon/getWeaponDetails";
 import { CharacterMenuWeapons } from "genshin-interface";
-import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { GameTextKey } from "genshin-text";
 import { computed } from "vue";
 
 interface Props {
@@ -26,20 +26,19 @@ const weaponPanel = computed(() => {
   const weaponData = weapon && statTables.weaponDataMap.get(weapon.id);
   if (!weapon || !weaponData) return undefined;
   const details = getWeaponDetails(weapon, weaponData, statTables.weaponGrowCurveMap, gameText, nameText);
-  const maxLevel = weaponData.ascensionPhases[weapon.ascension]?.maxLevel ?? weapon.level;
   return {
-    ascension: weapon.ascension,
+    ascension: details.ascension,
     baseAttack: details.baseAttack.value,
     baseAttackLabel: details.baseAttack.label,
     enhanceLabel: gameText[GameTextKey.WeaponEnhance],
     kind: details.kind,
-    levelText: fillGameTextValues(gameText[GameTextKey.LevelFormat], `${weapon.level}/${maxLevel}`),
+    levelText: details.levelText,
     name: nameText[weaponData.nameTextId] || "",
     // The held rank's description, split into the runs its colour tags make, which the panel draws beneath the name
     passiveDescription: details.passiveDescription,
     passiveName: details.passiveName,
     rarity: weaponData.rarity,
-    refinement: weapon.refinement,
+    refinementText: details.refinementText,
     subStatLabel: details.secondaryStat.label,
     subStatValue: details.secondaryStat.value,
     switchLabel: gameText[GameTextKey.QuickSwapSwitch],

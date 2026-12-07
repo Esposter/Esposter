@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { TextSegment } from "#src/models/TextSegment";
+
 import CharacterMenuButtons from "#src/components/CharacterMenu/Buttons/Index.vue";
 import { ASCENSION_PHASE_COUNT } from "#src/services/constants";
 
@@ -18,13 +20,13 @@ interface Props {
   // The weapon's name in the reader's language
   name: string;
   // The held rank's passive description, split into its coloured runs that its column draws beneath the passive's name
-  passiveDescription: { color: string; text: string }[];
+  passiveDescription: TextSegment[];
   // The weapon's passive's name in the reader's language, which its column draws beneath the refinement rank
   passiveName: string;
   // The weapon's rarity in stars
   rarity: number;
-  // The weapon's refinement rank, from one to five
-  refinement: number;
+  // The weapon's refinement rank in the reader's language, the game's words for it beside its number
+  refinementText: string;
   // The weapon's secondary attribute's label, the game's name for it, a percentage under its flat attribute's name
   subStatLabel: string;
   // The weapon's secondary attribute at its level, as the game writes it
@@ -62,7 +64,7 @@ defineProps<Props>();
       <span class="level-text">{{ levelText }}</span>
       <span v-for="phase in ASCENSION_PHASE_COUNT" :key="phase" class="spark" :class="{ lit: phase <= ascension }" />
     </p>
-    <p class="refinement">{{ refinement }}</p>
+    <p class="refinement">{{ refinementText }}</p>
     <p class="passive-name">{{ passiveName }}</p>
     <p class="passive-description">
       <span v-for="(segment, index) of passiveDescription" :key="index" :style="{ color: segment.color }">{{
@@ -194,12 +196,12 @@ defineProps<Props>();
 
 .refinement {
   position: absolute;
-  top: calc(var(--unit) * 287);
+  top: calc(var(--unit) * 284);
   right: 0;
   left: 0;
   margin: 0;
-  color: #f0d27a;
-  font-size: calc(var(--unit) * 26);
+  color: #fae99b;
+  font-size: calc(var(--unit) * 32);
   font-weight: 600;
   line-height: calc(var(--unit) * 30);
 }
@@ -212,8 +214,8 @@ defineProps<Props>();
   right: 0;
   left: 0;
   margin: 0;
-  color: #f0d27a;
-  font-size: calc(var(--unit) * 24);
+  color: #fefcf4;
+  font-size: calc(var(--unit) * 28);
   font-weight: 600;
   line-height: calc(var(--unit) * 28);
 }
@@ -228,7 +230,8 @@ defineProps<Props>();
   height: calc(var(--unit) * 478);
   margin: 0;
   overflow: hidden;
-  font-size: calc(var(--unit) * 24);
+  color: #e3ddd2;
+  font-size: calc(var(--unit) * 28);
   font-weight: 600;
   line-height: calc(var(--unit) * 29);
   white-space: pre-line;
@@ -252,7 +255,7 @@ defineProps<Props>();
   left: 0;
   height: calc(var(--unit) * 578);
   border-radius: inherit;
-  background: rgb(255 255 255 / 0.6);
+  background: #cac1a6;
 }
 
 .action {
