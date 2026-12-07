@@ -92,7 +92,7 @@ jobs:
     name: Select Tests
     needs: build-packages
     permissions:
-      checks: read
+      actions: read
       contents: read
     outputs:
       base: ${{ steps.base.outputs.base }}
@@ -112,14 +112,10 @@ jobs:
         if: ${{ github.event_name == 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        # One request a commit, nearest first, since the answer is usually a few commits back. A request that fails leaves
-        # no base: `gh` prints an error's body to the same stream as an answer
+        # `Merge Coverage` uploads its report only when the tests passed, so the reports' commits are the tested ones, in
+        # one request. `-x` takes whole lines of the history alone, so a failed request leaves no base
         run: |
-          base=
-          for sha in $(git rev-list --max-count=100 "$GITHUB_SHA~"); do
-            passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Merge%20Coverage&filter=all" --jq '[.check_runs[] | select(.conclusion == "success")] | length') || break
-            [ "$passed" -eq 0 ] || { base=$sha; break; }
-          done
+          base=$(git rev-list "$GITHUB_SHA~" | grep -m1 -Fxf <(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=coverage&per_page=100" --jq '.artifacts[].workflow_run.head_sha')) || true
           echo "base=$base" | tee -a "$GITHUB_OUTPUT"
 
       - name: 🔧 Setup Project Dependencies
@@ -370,6 +366,7 @@ jobs:
           path: .vitest/timings.json
           key: vitest-timings-${{ github.sha }}
 
+      # `Select Tests` reads this report's commit as one whose tests passed, so it is uploaded on success alone
       - name: 📊 Upload Coverage
         if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

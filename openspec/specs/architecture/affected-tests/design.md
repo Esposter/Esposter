@@ -22,7 +22,7 @@ Every part is a tool's own option or command. The repository writes the `Select 
 
 | Need                               | Taken from                                                                                                                                                                                                    |
 | :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The base commit of a diff          | GitHub's check runs API, asked commit by commit: the nearest one whose `Merge Coverage` succeeded                                                                                                             |
+| The base commit of a diff          | the commits of the `coverage` reports GitHub lists, which one is uploaded for only when the tests passed                                                                                                      |
 | Which tests a diff can affect      | Vitest `list --changed <base> --filesOnly`: the import graph from each changed file to the test files, across every project of the root run                                                                   |
 | Files that make every test suspect | Vitest `forceRerunTriggers`: its default names every `package.json` and every Vite or Vitest config, and the repository adds the lockfile, the workspace file, the node version and every tsdown build config |
 | Running a selection on shards      | the listed files as Vitest's filters, which `--shard` splits                                                                                                                                                  |
@@ -31,6 +31,8 @@ Every part is a tool's own option or command. The repository writes the `Select 
 ### The base is the last tested commit
 
 The run diffs against the **nearest ancestor of the pushed commit whose tests passed**, never the push's parent. On `ai/queue` a waiting run is replaced by a newer one, and on a working branch a newer push cancels the older run, so a parent-based diff would forget the changes of every run that never finished. With a tested ancestor as the base, a cancelled run or a failed test changes nothing about the next selection: its commits are still ahead of the base. A red lint or typecheck is not a test's verdict, so it does not hold the base back.
+
+The record of a passed run is its coverage report, listed with its commit in one request, so the lookup costs the same however far back the base is. A push that selected nothing uploads none, and the next one diffs past it to the same selection, since nothing it changed reaches a test.
 
 With no match the base is empty and every file runs. The lookup never fails the job, and a history too old to be searched and a rewritten branch run every file the same way. The version commit a release pushes changes manifests, which run every file too.
 
@@ -63,6 +65,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 - **pnpm's `--filter "...[ref]"` and per-package test scripts.** Rejected: the suite is one root run, with one set of shards, blobs, timings and a merged report, and a per-package fan-out gives each of those up. It is the fallback if the nightly reports misses that package granularity would have caught.
 - **Nx or Turborepo `affected`.** Rejected: a second task runner beside Vite+, adopted for one command.
 - **`nrwl/nx-set-shas` for the base.** Rejected: it reads a workflow's successful runs, where the base here is one job's verdict, and the action would cost an allowlist entry, an infrastructure apply and a pinned version to keep.
+- **Asking each commit for its `Merge Coverage` check.** Rejected: a request per commit back to the base, and the one query asking for them together exceeds GitHub's resource limits.
 - **A whole run's conclusion as the verdict.** Rejected: it ties what a push tests to checks that test nothing, so one red typecheck widens every following push.
 - **Each shard selecting for itself.** Rejected: the same walk and the same setup on every shard, for a push that may run nothing.
 - **A `paths` filter on the workflow.** Rejected: a workflow skipped that way leaves its required checks pending, and the list of paths would be a second selector.
