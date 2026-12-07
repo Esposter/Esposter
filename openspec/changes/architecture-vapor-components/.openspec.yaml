@@ -1,0 +1,11 @@
+schema: spec-driven
+affected_areas: [architecture]
+x-model: claude-sonnet-5-5
+x-touches:
+  [
+    "apps/web/app/components/**",
+    "apps/web/app/pages/**",
+    "packages/genshin-interface/src/**",
+    "packages/genshin-world/src/components/**",
+    "packages/configuration/**",
+  ]

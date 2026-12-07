@@ -1,0 +1,99 @@
+# Vapor Mode Program
+
+Move Esposter onto Vue's Vapor compilation mode in the order that keeps every step shippable: reactivity first, instance reads second, tests third, components last and only behind a measurement.
+
+## What works today against what the program adds
+
+Today every one of the repo's single-file components is compiled for the virtual DOM, the catalog sits on the 3.5 line, and nothing in the repo mentions Vapor. The code is friendly to the move in the ways that matter most: no component uses the Options API, JSX, a custom directive, `v-memo` or a per-element lifecycle event, and `defineSlots` and `useTemplateRef` carry the typed contracts that Vapor keeps. Two shapes need work first. A few page-builder components build their children with render calls, which are virtual-DOM nodes and not templates, and a few dozen templates read the implicit instance properties for slots, attributes and emits.
+
+The program adds four things: a Vue release-candidate pin with the Nuxt interop switch, composables that never read a component instance, tests that never reach into one, and a converted component tree with a written boundary.
+
+## Findings that shape the program
+
+The research read the Vue release notes for every 3.6 prerelease, the Vapor roadmap, the Nuxt and Vuetify 0 pages on Vapor, and the status of the test, lint and routing tools. Six findings decide the shape.
+
+- **Vize, not Vue's own plugin, compiles every component here.** The app build, Vitest, each package build, the type-check mapping and the formatter and linter all run on Vize (see [the compiler page](../../specs/architecture/vize-compiler/design.md)). Vize documents Vapor as experimental in both Vue and Vize, with the marker winning per file and four Vapor lint rules, and whether its type-check mapping and formatter handle a marked component is unrecorded. Every claim the other findings make about Nuxt and Vue assumes Vize compiles Vapor correctly in all five of its roles, so the toolchain part's first gate is a probe of exactly that.
+- **The Nuxt flag converts nothing.** The Nuxt option installs Vue's interop plugin and nothing else. A component is Vapor only where its "script setup" carries the `vapor` marker, and the application root stays virtual DOM. Nuxt documents "full Vapor apps are not yet supported" and recommends trying it in a fresh project. The program's target is therefore "every component the repo owns is Vapor, under a virtual-DOM root", never a pure Vapor app.
+- **Vuetify 0 is a virtual-DOM library with Vapor-ready composables.** Its guide says its components are classic SFCs reached through the interop plugin and that "Vapor-native v0 builds are the actual fix", while its composables, `useId` included, run unchanged in a Vapor `setup`. It also measured the interop boundary at tens of percent of mount time and heap when it sits inside a repeated region. The repo's own `Ui*` components are exactly that boundary: each takes its behaviour from one Vuetify 0 primitive and sits inside every list row. They already follow the pattern Vuetify 0 recommends, a renderless primitive whose attributes the wrapper spreads onto its own element, so they are thin and not unoptimized, and the [UI library page](../../specs/architecture/ui-library/design.md) rejects writing the behaviour ourselves, which limits what can replace a primitive.
+- **The test tools lag the compiler.** The Vapor roadmap leaves the test utilities unchecked. Their support is an open work-in-progress change behind an explicit mount option, with "props()", wrapper-level "setValue()", shallow mounting and stubs unsupported, and "emitted()" needing the devtools hook. The repo mounts components in several hundred test files, most through Nuxt's `mountSuspended`, and a large share call the instance directly.
+- **`getCurrentInstance` returns null in a Vapor component, on purpose.** Maintainers describe it as intentional, and the focused replacements are only now landing as narrow APIs. A handful of repo sites read the instance, and every other instance read is a test.
+- **A custom renderer has no Vapor form.** Neither the release notes nor the roadmap mention one. TresJS builds on Vue's custom renderer, so the components that render inside a `TresCanvas` stay virtual DOM until a source says otherwise.
+
+## Release-note audit
+
+Every 3.6 prerelease was read, and each change that can touch this repo is answered here. A row marked "no site" was checked with a search of the tree.
+
+| Release-note item                                                                                                                                          | Applies                                                                                                         | Answered by                                                                                                                                        |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reactivity rewritten on a signals core, for every app                                                                                                      | Yes, with or without Vapor                                                                                      | Toolchain: the reactivity rewrite ships first, with no component converted                                                                         |
+| "getCurrentInstance" returns null in a Vapor component                                                                                                     | Yes, a handful of sites                                                                                         | Instance-free composables                                                                                                                          |
+| Component template refs expose no `$el`, `$props`, `$attrs`, `$slots` or `$refs`                                                                           | Yes, template refs on components and every element-ref helper that reads an element from a component ref        | Components: a component that needs its element exposes it                                                                                          |
+| Implicit `$slots`, `$props` and `$attrs` are absent from Vapor template expressions, listed in the early notes and dropped from the release-candidate list | Yes, a few dozen template reads of `$slots`, `$attrs`, `$emit` and `$props`                                     | Components: each is rewritten to the script-setup form, which works in both modes, and the toolchain probe records whether the template form works |
+| Components built from render calls or JSX stay virtual DOM                                                                                                 | Yes, a few page-builder components build children with render calls                                             | Components: each is rewritten as a template and then marked                                                                                        |
+| Third-party composables that read the instance or a component ref's element                                                                                | Yes, the element helpers are used in many components                                                            | Components: the exposed-element rule, with the helpers' own Vapor handling read at the pin                                                         |
+| Options API and `app.config.globalProperties` unsupported                                                                                                  | Options API none, and one dev-script read of the Nuxt app from the virtual-DOM root, which keeps its properties | None needed, the read is of the app and not of a Vapor component                                                                                   |
+| Per-element lifecycle events and `v-memo` unsupported                                                                                                      | No site                                                                                                         | Components: a lint rule rejects both in Vapor files                                                                                                |
+| Custom directives take a different signature                                                                                                               | No site                                                                                                         | Components: a new directive is written in the Vapor form                                                                                           |
+| Event delegation is opt-in and listeners attach directly by default                                                                                        | Yes, as a default we adopt                                                                                      | Components: no ".delegate" modifier until a profile of a hot list asks for it                                                                      |
+| A slot called to inspect its output is not a safe dry run                                                                                                  | Two test doubles call a slot function, no component does                                                        | Test harness                                                                                                                                       |
+| Vapor slots passed to a virtual-DOM component need a slot renderer                                                                                         | Yes at the boundary                                                                                             | Components: the boundary rule keeps slot content on one side                                                                                       |
+| Suspense is not supported in Vapor-only mode, a virtual-DOM Suspense can hold Vapor components                                                             | Yes, several components use Suspense                                                                            | Components: Suspense stays at a virtual-DOM boundary                                                                                               |
+| Teleport, KeepAlive, Transition, async components and hydration are supported                                                                              | Yes                                                                                                             | Components: converted with their parents, driven-browser checked                                                                                   |
+| A virtual-DOM component library in a Vapor tree has rough edges                                                                                            | Yes, Vuetify 0                                                                                                  | Components: the benchmark and the boundary rule                                                                                                    |
+| New narrow instance APIs and a current-app getter                                                                                                          | Opportunity                                                                                                     | Instance-free composables: used where they remove a capture, adopted when the pinned release has them                                              |
+| Vapor-aware devtools hooks                                                                                                                                 | Opportunity                                                                                                     | Toolchain: the devtools remain the tool for reading a Vapor tree                                                                                   |
+
+## How it works
+
+The parts are gated, and the gates are measurements, never dates.
+
+```mermaid
+flowchart TD
+  A["Toolchain part"] -->|"reactivity green, interop on"| B["Instance-free part"]
+  A -->|"reactivity green, interop on"| C["Test harness part"]
+  B -->|"no instance read"| D["Boundary benchmark"]
+  C -->|"tests mount either mode"| D
+  D -->|"interop at or below baseline"| E["Convert components"]
+  D -->|"interop above baseline"| F["Rebuild wrappers its composables cover"]
+  F -->|"benchmark rerun"| D
+  D -->|"still above baseline"| G["Stop and defer"]
+```
+
+The benchmark is the one decision the program cannot make in advance, so its three outcomes are decided here. Interop at or below the virtual-DOM baseline in a repeated region lets the component sweep run over the whole tree. Interop above it sends the `Ui*` wrappers back for a narrower rebuild: only a wrapper whose behaviour Vuetify 0 ships as a composable is rebuilt on it, with the markup written in the repo, and a wrapper whose behaviour only the compound component carries stays virtual DOM and waits for a Vapor-native release, since writing that behaviour ourselves is already rejected. The benchmark reruns after the rebuild. A second failure ends the program in a deferred page whose revisit trigger is Vuetify 0 shipping Vapor-native components.
+
+## Decisions
+
+- **Take the release candidate now.** The repo is not in production, the reactivity rewrite benefits every component, and the test tools and Nuxt only improve under use. Rejected: wait for the stable release. Waiting leaves the five instance reads, the tests and the interop boundary unexamined until the day the stable release forces all of them at once.
+- **Tests change first, under the virtual DOM.** Removing instance reads from the tests is behaviour-preserving, so it lands and runs green before any component converts, and the flip to Vapor then fails only for Vapor reasons. Rejected: converting components and fixing tests as they fail, which mixes two causes in every red run.
+- **Wait for the test utilities' own Vapor mount, build no harness.** The repo keeps no home-made test infrastructure around a tool that is about to ship the real one. Until it ships, a Vapor component is mounted through the interop plugin inside a virtual-DOM wrapper and asserted through the DOM, the form that works in both modes.
+- **A marker per component, enforced by a lint rule, rather than a forced compile mode.** Vue's own plugin has an undocumented option that forces Vapor onto compatible files, and this repo does not compile through that plugin at all. A marker states the mode in the file, both Vue and Vize document it, Vize's linter ships a rule that rejects a file without one, and an exempt file carries a lint directive naming why it is bound to the virtual DOM. Revisit when Vize documents a project-wide option that can also name exceptions, since a build-level rule outranks a lint rule on the enforcement ladder.
+- **Published packages follow the app.** Every package that holds components is published with the catalog's Vue range as its peer, so its consumers already need the same Vue line. Its components convert after the app's, and its README says a virtual-DOM consumer installs the interop plugin. Rejected: converting them first, since the app is the consumer that can show whether the boundary holds.
+- **The Phaser components stay virtual DOM.** They render no DOM, so Vapor has nothing to speed up in them, and their parent-child links run through provide and inject that nothing has probed under Vapor. Their instance read is removed regardless, so nothing blocks a later conversion. Rejected: converting them for uniformity, which spends a probe and a risk on no gain.
+- **Instance-free means no replacement, not a shim.** A composable that read the instance is rewritten to register its hooks synchronously and to capture the effect scope for what continues after an await. No wrapper offers both forms side by side (the `no-compatibility-debt` rule).
+
+## Key files
+
+| File                                   | Role                                                                                  |
+| :------------------------------------- | :------------------------------------------------------------------------------------ |
+| `pnpm-workspace.yaml`                  | the catalog entries for Vue, Nuxt, Vize and the test tools that move with the program |
+| `apps/web/nuxt.config.ts`              | the Nuxt configuration where the interop switch is set                                |
+| `apps/web/configuration/modules.ts`    | the module list holding the Vize module and the Vitest allowlist                      |
+| `apps/web/configuration/typescript.ts` | the `.vue` content mapper the type check runs through Vize                            |
+| `renovate.json`                        | the rule that moves the Vize packages as one group                                    |
+| `AGENTS.md`                            | the owners table that gains a row for the components capability                       |
+
+## Notes
+
+- The five pages built from these changes are the four capabilities and the benchmark page. The owners table in `AGENTS.md` gains one row, pointing at the components capability, when the first part ships.
+- A converted component is smaller to ship, and the program's other promise, a smaller baseline bundle, needs the virtual-DOM runtime to leave the bundle. That is impossible while Nuxt's root is virtual DOM, so the program claims no baseline-size gain and the bundle-size record shows what interop adds.
+- Reading a Vapor tree in the browser needs the devtools build that understands it, which is a tooling fact the toolchain part records rather than a requirement.
+
+## Sources
+
+- The Vue core release notes for every 3.6 prerelease and the prerelease branch's changelog: the compatibility list, the opt-in forms, the event delegation change and the narrow instance APIs.
+- The Vapor roadmap issue in the Vue core repository: the feature checklist, with Suspense and the test utilities unchecked.
+- The Nuxt documentation on Vue development and the pull request that added Vapor support: the interop-only scope and the six known limitations.
+- The Vuetify 0 guide on Vapor integration: the interop plugin, the boundary rule and the measured cost.
+- The test utilities' open pull request on experimental Vapor mounting: the supported and unsupported wrapper methods.
+- The plugin-vue pull request adding a forced Vapor option: the option that the marker decision sets aside, since the repo compiles with Vize.
+- The Vize guide on Vapor and its lint rule list: the marker, the experimental status and the four Vapor rules.
