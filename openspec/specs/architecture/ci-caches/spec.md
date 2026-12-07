@@ -23,17 +23,6 @@ Every Actions cache save SHALL run only on a workflow run of the default branch,
 - **THEN** the step does not run
 - **AND** the run's restore reads the newest cache from its own branch or the default branch
 
-### Requirement: A selected run reuses the transforms an earlier selection made
-
-Every coverage shard SHALL restore one shared copy of Vitest's module cache, and one shard of a selected run SHALL save it.
-
-#### Scenario: one shard saves the cache every shard restores
-
-- **GIVEN** a push run of the default branch with a base commit
-- **WHEN** its shards finish
-- **THEN** one module cache is saved
-- **AND** every shard of the next run restores it
-
 ### Requirement: The pnpm store is not cached
 
 No workflow or action SHALL restore or save the pnpm store, by the setup action's own cache or by a step of its own. Every job SHALL install what it selects from the registry.
@@ -111,3 +100,14 @@ A CI run SHALL upload task outputs to the remote cache only on a push to the def
 - **WHEN** a task misses its local and remote caches
 - **THEN** the task executes and nothing is uploaded
 - **AND** no upload token is requested
+
+### Requirement: The selection reuses the transforms an earlier selection made
+
+The job that selects a push's tests SHALL restore Vitest's module cache, and on the default branch SHALL save one when none exists for the lockfile, never one for each push. No coverage shard SHALL restore or save it.
+
+#### Scenario: the selecting job alone carries the module cache
+
+- **GIVEN** a push run of the default branch whose lockfile has no module cache
+- **WHEN** its tests are selected
+- **THEN** the selecting job saves one module cache
+- **AND** later runs of that lockfile restore it and save none

@@ -75,17 +75,6 @@ The coverage shards SHALL be given their test files by the durations the previou
 - **WHEN** the coverage shards split the files
 - **THEN** gives every file to exactly one shard, balancing their recorded durations
 
-### Requirement: The shard count matches the required checks
-
-The coverage shard count SHALL match the number of coverage checks that branch protection requires, so that no required check is left without a result.
-
-#### Scenario: The shard count changes without the required checks
-
-- **GIVEN** the coverage shard count has changed
-- **WHEN** the required check list still names the old count
-- **THEN** pull requests wait on a check that never reports
-- **AND** the change that altered the count also updates the required check list
-
 ### Requirement: CI jobs run each tool through its root script
 
 A CI job SHALL run each check through its root script with tool flags passed as direct arguments.
