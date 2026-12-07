@@ -84,7 +84,7 @@ The benchmark is the one decision the program cannot make in advance, so its thr
 
 ## Notes
 
-- The five pages built from these changes are the four capabilities and the benchmark page. The owners table in `AGENTS.md` gains one row, pointing at the components capability, when the first part ships.
+- The five pages built from these changes are the four capabilities and the benchmark page. The owners table in `AGENTS.md` gains one row, pointing at the components capability, when that capability ships in the components part (its task 5.1), so the row never points at a spec that does not exist yet.
 - A converted component is smaller to ship, and the program's other promise, a smaller baseline bundle, needs the virtual-DOM runtime to leave the bundle. That is impossible while Nuxt's root is virtual DOM, so the program claims no baseline-size gain and the bundle-size record shows what interop adds.
 - Reading a Vapor tree in the browser needs the devtools build that understands it, which is a tooling fact the toolchain part records rather than a requirement.
 

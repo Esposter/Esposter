@@ -15,8 +15,10 @@ flowchart TD
   A["Catalog moves to 3.6"] --> B["Touched suites green in virtual DOM"]
   B --> C["Probe component"]
   C --> D{"Vize compile"}
-  D -->|"app build and Vitest"| E{"Type check and declarations"}
+  D -->|"app build and Vitest"| P{"Package build and declarations"}
   D -->|"fails"| X["File upstream issue, hold part"]
+  P -->|"unplugin build"| E{"Type check"}
+  P -->|"fails"| X
   E -->|"tsrs content mapper"| F{"Format and lint"}
   E -->|"fails"| X
   F -->|"passes"| G["Interop switch on, browser run"]

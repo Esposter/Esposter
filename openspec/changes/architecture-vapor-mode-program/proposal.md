@@ -23,4 +23,4 @@ The request behind this program was to move the whole app to Vapor with a config
 
 ## Impact
 
-BREAKING for the test suite and for `vue-phaserjs`: component tests that call a mounted component's emit or read its props through the wrapper are rewritten, and the Phaser event composable takes its attributes from its caller instead of reading the instance. No stored data, procedure or schema changes. The built pages for each capability are written when its part ships, and the program folder is removed when the last part is archived.
+BREAKING for the test suite: component tests that call a mounted component's emit or read its props through the wrapper are rewritten. The Phaser event composable reads the attributes API in its own frame instead of the instance, so its callers change nothing. No stored data, procedure or schema changes. The built pages for each capability are written when its part ships, and the program folder is removed when the last part is archived.
