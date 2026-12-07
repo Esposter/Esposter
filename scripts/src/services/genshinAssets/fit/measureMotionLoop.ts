@@ -1,7 +1,7 @@
 import type { MotionLoopError } from "#src/models/genshinAssets/motion/MotionLoopError";
 import type { CharacterMotionTrack } from "genshin-world";
 
-import { interpolateValues } from "#src/services/genshinAssets/fit/interpolateValues";
+import { computeDotProduct, interpolateValues } from "#src/services/genshinAssets/fit/interpolateValues";
 import { takeOne } from "@esposter/shared";
 
 // One bone at one frame: how far the loop's pose there is from the decoded pose, by each measure
@@ -14,7 +14,7 @@ interface MotionSample {
 
 // The angle between two quaternions, the smaller of the two arcs between them
 const computeRotationDegrees = (from: number[], to: number[]): number => {
-  const dot = from.reduce((sum, component, index) => sum + component * takeOne(to, index), 0);
+  const dot = computeDotProduct(from, to);
   const fromLength = Math.hypot(...from);
   const toLength = Math.hypot(...to);
   const cosine = Math.min(Math.abs(dot) / (fromLength * toLength), 1);
