@@ -87,14 +87,14 @@ jobs:
           restore-keys: web-nuxt-${{ env.CLOUDFLARE_ENV }}-
 
       # This build's files are copied aside before the previous release's are added, since the save needs this build
-      # alone. The directory is made for a miss, so the merge is an empty copy
+      # alone. The directory is made for a miss, so the merge is an empty copy. Not `cp -n`, which fails on a file it skips
       - name: 📦 Keep this build's /_nuxt files and add the previous release's
         working-directory: apps/web
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/nuxt-previous"
           cp -r .output/public/_nuxt/. "$RUNNER_TEMP/nuxt-this-build"
-          cp -rn "$RUNNER_TEMP/nuxt-previous/." .output/public/_nuxt
+          rsync -a --ignore-existing "$RUNNER_TEMP/nuxt-previous/" .output/public/_nuxt/
 
       - name: 🏗️ Build the realtime Worker
         uses: ./.github/actions/build-app
