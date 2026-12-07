@@ -53,7 +53,7 @@ export const reference: ComponentReference = {
         },
       ],
       openQuestions: [
-        "The clips' transform and muscle curves are not decoded on this Mac, so the fit has no sampled bone tracks to take, and its inputs wait on an ACL decode with the clip's database as streamer",
+        "The clips' transform tracks decode on Windows; their Animator float (muscle) tracks decode wrongly and are being fixed, and nothing is published, so the fit's inputs wait on those float tracks decoding correctly and publishing",
         "The three unnamed bone hashes: the rig they name is not PlayerGirl's, so the bones of the Traveler's own pack (their PMX names) may name them",
       ],
     },
