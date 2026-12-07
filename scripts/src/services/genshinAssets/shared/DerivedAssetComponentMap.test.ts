@@ -10,7 +10,7 @@ describe("derived asset component map", () => {
     expect.hasAssertions();
 
     expect(DerivedAssetComponentMap[DerivedAssetComponent.PlayerGirl].roots).toStrictEqual([
-      { block: "00/02666572.blk", name: "Avatar_Girl_Sword_PlayerGirl_Model", pathId: "7275937277578795946" },
+      { block: "00/13818720.blk", name: "Avatar_Girl_Sword_PlayerGirl_Model", pathId: "7275937277578795946" },
     ]);
   });
 

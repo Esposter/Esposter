@@ -153,7 +153,7 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   // So `extract` walks her skinned renderers and their materials the way it walks a scene's.
   // No parity screen draws her yet.
   [DerivedAssetComponent.PlayerGirl]: {
-    roots: [{ block: "00/02666572.blk", name: "Avatar_Girl_Sword_PlayerGirl_Model", pathId: "7275937277578795946" }],
+    roots: [{ block: "00/13818720.blk", name: "Avatar_Girl_Sword_PlayerGirl_Model", pathId: "7275937277578795946" }],
     screen: "",
   },
   // The props and gadgets the world places.

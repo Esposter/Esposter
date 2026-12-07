@@ -8,7 +8,7 @@ import { GameSourceKind, InvestigationOutcome } from "genshin-interface";
 export const reference: ComponentReference = {
   sources: {
     playerGirlAvatar: {
-      block: "00/02666572.blk",
+      block: "00/13818720.blk",
       kind: GameSourceKind.Avatar,
       name: "Avatar_Girl_Sword_PlayerGirl_Model",
       role: "The rig the Traveler's clips bind, written beside the exports as avatar.json (`genshin:assets avatar playergirl`) and read for each bone's path",
