@@ -3,16 +3,9 @@ import type { Character } from "#src/models/character/Character";
 import type { StatTables } from "#src/models/character/StatTables";
 import type { GameText } from "genshin-text";
 
-import { Attribute } from "#src/models/character/Attribute";
-import { formatAttributeValue } from "#src/services/character/formatAttributeValue";
-import { formatWholeNumber } from "#src/services/character/formatWholeNumber";
-import { getAttributeLabel } from "#src/services/character/getAttributeLabel";
-import { getSecondaryAttribute } from "#src/services/character/getSecondaryAttribute";
-import { getWeaponAttributeTotals } from "#src/services/weapon/getWeaponAttributeTotals";
-import { getWeaponPassive } from "#src/services/weapon/getWeaponPassive";
-import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNameGameTextKeyMap";
+import { getWeaponDetails } from "#src/services/weapon/getWeaponDetails";
 import { CharacterMenuWeapons } from "genshin-interface";
-import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
+import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { computed } from "vue";
 
 interface Props {
@@ -32,34 +25,23 @@ const weaponPanel = computed(() => {
   const weapon = character.weapon;
   const weaponData = weapon && statTables.weaponDataMap.get(weapon.id);
   if (!weapon || !weaponData) return undefined;
-  const attributeTotalMap = getWeaponAttributeTotals(
-    weaponData,
-    statTables.weaponGrowCurveMap,
-    weapon.level,
-    weapon.ascension,
-  );
-  // The secondary attribute is the one the weapon grows beside its base ATK, written whole or as a percentage as the
-  // Game writes it, captioned by the label the Weapon screen draws it under, and nothing for a weapon that grows none
-  const subStatAttribute = getSecondaryAttribute(weaponData);
-  const subStatValue =
-    subStatAttribute === undefined ? "" : formatAttributeValue(subStatAttribute, attributeTotalMap[subStatAttribute]);
+  const details = getWeaponDetails(weapon, weaponData, statTables.weaponGrowCurveMap, gameText, nameText);
   const maxLevel = weaponData.ascensionPhases[weapon.ascension]?.maxLevel ?? weapon.level;
-  const passive = getWeaponPassive(weaponData, weapon.refinement, nameText);
   return {
     ascension: weapon.ascension,
-    baseAttack: formatWholeNumber(attributeTotalMap[Attribute.BaseAttack]),
-    baseAttackLabel: gameText[GameTextKey.AttributeBaseAttack],
+    baseAttack: details.baseAttack.value,
+    baseAttackLabel: details.baseAttack.label,
     enhanceLabel: gameText[GameTextKey.WeaponEnhance],
-    kind: gameText[WeaponTypeNameGameTextKeyMap[weaponData.weaponType]],
+    kind: details.kind,
     levelText: fillGameTextValues(gameText[GameTextKey.LevelFormat], `${weapon.level}/${maxLevel}`),
     name: nameText[weaponData.nameTextId] || "",
     // The held rank's description, split into the runs its colour tags make, which the panel draws beneath the name
-    passiveDescription: splitGameTextColors(passive?.rows.find(({ isHeld }) => isHeld)?.description ?? ""),
-    passiveName: passive?.name ?? "",
+    passiveDescription: details.passiveDescription,
+    passiveName: details.passiveName,
     rarity: weaponData.rarity,
     refinement: weapon.refinement,
-    subStatLabel: getAttributeLabel(subStatAttribute, gameText),
-    subStatValue,
+    subStatLabel: details.secondaryStat.label,
+    subStatValue: details.secondaryStat.value,
     switchLabel: gameText[GameTextKey.QuickSwapSwitch],
   };
 });

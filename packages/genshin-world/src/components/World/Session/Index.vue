@@ -101,6 +101,7 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
+import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import {
   MAP_REFERENCE_ZOOM_METRES,
@@ -620,6 +621,16 @@ const { profileNamecards } = useWorldProfileNamecards();
 // The recipes and blueprints a diagram or an instruction opens, by the item's Id, and the progress each is learned in
 const blueprintMap = computed(() => createUnlockItemMap(records.homeBlueprints ?? []));
 const craftingRecipeMap = computed(() => createUnlockItemMap(records.craftingRecipes ?? []));
+// The bag's weapon detail panels, read off the stat tables the weapon screen reads
+const bagWeaponDetails = computed(() =>
+  getBagWeaponDetails(
+    inventory.value.items,
+    statTables.weaponDataMap,
+    statTables.weaponGrowCurveMap,
+    gameText,
+    nameText,
+  ),
+);
 // Using an entry of the bag, which the bag's screen offers
 const { useBagEntry } = useWorldBagUse({
   blueprintMap,
@@ -1422,6 +1433,7 @@ useWorldSaveSync({
           :material-data-map
           :names="nameText"
           :wallet
+          :weapon-details="bagWeaponDetails"
           @close="closeScreen()"
           @destroy="(destruction) => applyDestruction(destruction)"
           @update:inventory="(nextInventory) => setInventory(nextInventory)"

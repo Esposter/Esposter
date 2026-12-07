@@ -45,7 +45,11 @@ const emit = defineEmits<{ lock: [id: string] }>();
       <p class="weapon-base-value">{{ weapon.baseAttack.value }}</p>
       <p class="weapon-refinement">{{ weapon.refinement }}</p>
       <p class="weapon-passive-name">{{ weapon.passiveName }}</p>
-      <p class="weapon-passive">{{ weapon.passiveText }}</p>
+      <p class="weapon-passive">
+        <span v-for="(segment, index) of weapon.passiveDescription" :key="index" :style="{ color: segment.color }">{{
+          segment.text
+        }}</span>
+      </p>
       <p class="weapon-description">{{ weapon.description }}</p>
     </template>
     <GameButton

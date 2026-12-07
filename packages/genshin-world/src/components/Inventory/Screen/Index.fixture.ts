@@ -73,9 +73,13 @@ export const props = {
       baseAttack: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeBaseAttack], value: "238" },
       description: "A dim black glaze pearl that is said to have the power to read the purity of one's heart.",
       kind: ENGLISH_GAME_TEXT[GameTextKey.WeaponTypeCatalyst],
+      passiveDescription: [
+        {
+          color: "",
+          text: "· Normal and Charged Attacks have a 50% chance to fire a Bolt of Perception, dealing 360% ATK as DMG. This bolt can bounce between opponents a maximum of 4 times. This effect can occur once every 8s.",
+        },
+      ],
       passiveName: "Echo",
-      passiveText:
-        "· Normal and Charged Attacks have a 50% chance to fire a Bolt of Perception, dealing 360% ATK as DMG. This bolt can bounce between opponents a maximum of 4 times. This effect can occur once every 8s.",
       refinement: 5,
       secondaryStat: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeAttack], value: "35.7%" },
     },
