@@ -1,6 +1,6 @@
 /* The detail pane's frame and the children it places: each direct child of the pane is absolute, pointer-events auto,
-   with no margin, so every pane that is a child of it pulls this sheet in to draw its own. The cream is `GAME_CREAM`,
-   restated because this sheet is plain CSS */
+   with no margin, so every pane that is a child of it pulls this sheet in to draw its own. The cream is the screen's
+   `--cream`, as a plain sheet cannot read `GAME_CREAM` */
 .detail {
   position: absolute;
   top: 0;
@@ -25,7 +25,7 @@
   padding-left: calc(var(--unit) * 39);
   border: none;
   border-radius: calc(var(--unit) * 39);
-  background: #ece5d8;
+  background: var(--cream);
   color: #3b3b3b;
   font-size: calc(var(--unit) * 36);
   letter-spacing: calc(var(--unit) * 2.9);

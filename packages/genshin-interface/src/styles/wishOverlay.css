@@ -1,5 +1,5 @@
-/* The overlay, panel, title and close the wish screens share, WishDetails and WishHistory alike. The cream is
-   `GAME_CREAM`, restated because this sheet is plain CSS */
+/* The overlay, panel, title and close the wish screens share, WishDetails and WishHistory alike. The cream is the
+   screen's `--cream`, as a plain sheet cannot read `GAME_CREAM` */
 .wish-details,
 .wish-history {
   position: absolute;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
   border-radius: calc(var(--unit) * 8);
   background: rgb(28 32 42 / 0.96);
-  color: #ece5d8;
+  color: var(--cream);
 }
 
 .title {

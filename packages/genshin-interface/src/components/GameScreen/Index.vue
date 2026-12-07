@@ -7,6 +7,7 @@ import {
   GAME_BACKDROP_WASH,
   GAME_CANVAS_INSET,
   GAME_CANVAS_UNIT,
+  GAME_CREAM,
   GAME_CURSOR,
   GAME_FONT_FAMILY,
   GAME_UNIT,
@@ -59,6 +60,9 @@ defineProps<Props>();
   --canvas-unit: v-bind(GAME_CANVAS_UNIT);
   --unit: v-bind(GAME_UNIT);
   --white: v-bind(GAME_WHITE);
+  /* The game's cream for the plain sheets, which cannot read the constant (`creamDiscPress.css`, `forgeDetail.css`,
+     `wishOverlay.css`) */
+  --cream: v-bind(GAME_CREAM);
   --sparkle-clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
   --backdrop-blur: v-bind(GAME_BACKDROP_BLUR);
   --backdrop-keep: v-bind(GAME_BACKDROP_KEEP);
