@@ -49,22 +49,15 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
         "CallExpression[callee.property.name=/^(then|finally)$/], CallExpression[callee.property.name='catch']:not([callee.object.callee.name='on'])",
     },
     {
-      // A server-derived count is re-read, never moved by the client: a step (`count++`) or a compound assignment
-      // (`count += n`). Reading a count arithmetically, such as a roleless group derived from the total, is
-      // Not matched. A delta computed into a variable first (`const next = count + 1; count = next`) is not matched by
-      // Any selector. A role's `count` is matched only as an item of `countsByTopRole`, since a bare `count` is a
-      // Counter elsewhere
+      // A server-derived count is re-read, never moved by the client: a step (`count++`), a compound assignment
+      // (`count += n`), or a reassignment to a sum or difference, even when the sum reads the count it replaces
+      // (`count = count + 1`). Reading a count arithmetically, such as a roleless group derived from the total, is not
+      // Matched, and neither is a count set from a read, which is an identifier or a call. A delta computed into a
+      // Variable first (`const next = count + 1; count = next`) is not matched by any selector. A role's `count` is
+      // Matched only as an item of `countsByTopRole`, since a bare `count` is a counter elsewhere
       message:
-        "A server-owned count is re-read, never adjusted by a delta — read it back with its batched refresh (see openspec/specs/architecture/client-data/design.md).",
-      selector: `UpdateExpression[argument.property.name=${COUNT_FIELD_REGEX}], AssignmentExpression[operator=/^[+-]=$/][left.property.name=${COUNT_FIELD_REGEX}], UpdateExpression[argument.property.name='${SERVER_COUNT_ROLE_FIELD}'][argument.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'], AssignmentExpression[operator=/^[+-]=$/][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}']`,
-    },
-    {
-      // The reassignment form of the same delta: a count set to a sum or difference is moved by the client, even when
-      // The sum reads the count it replaces (`count = count + 1`). A count set from a read is an identifier or a call,
-      // Which is not matched
-      message:
-        "A server-owned count is set from the server's read, not from a sum or difference — read it back with its batched refresh (see openspec/specs/architecture/client-data/design.md).",
-      selector: `AssignmentExpression[operator='='][left.property.name=${COUNT_FIELD_REGEX}][right.type='BinaryExpression'][right.operator=/^[+-]$/], AssignmentExpression[operator='='][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'][right.type='BinaryExpression'][right.operator=/^[+-]$/]`,
+        "A server-owned count is re-read, never adjusted by a delta or set from a sum or difference — read it back with its batched refresh (see openspec/specs/architecture/client-data/design.md).",
+      selector: `UpdateExpression[argument.property.name=${COUNT_FIELD_REGEX}], AssignmentExpression[operator=/^[+-]=$/][left.property.name=${COUNT_FIELD_REGEX}], AssignmentExpression[operator='='][left.property.name=${COUNT_FIELD_REGEX}][right.type='BinaryExpression'][right.operator=/^[+-]$/], UpdateExpression[argument.property.name='${SERVER_COUNT_ROLE_FIELD}'][argument.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'], AssignmentExpression[operator=/^[+-]=$/][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'], AssignmentExpression[operator='='][left.property.name='${SERVER_COUNT_ROLE_FIELD}'][left.object.object.property.name='${SERVER_COUNT_ROLE_LIST}'][right.type='BinaryExpression'][right.operator=/^[+-]$/]`,
     },
     {
       // A template literal already runs `ToString` on every substitution, so a `.toString()` inside one spells the
@@ -111,25 +104,19 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
     {
       // The bare API is the one that has to answer "which environment is this" at every call site, and answers it
       // Differently each time — which is how a debounced draft save throws `window is not defined` in a
-      // Node-environment test. VueUse's ref reads the default off-browser instead. One-shot I/O that genuinely
-      // Cannot be a ref belongs in a client-only phase and disables this rule there with that reason. Tests are
-      // Unaffected: they address the global bare, which this selector does not match.
+      // Node-environment test. VueUse's ref reads the default off-browser instead, so `window.localStorage` is banned
+      // Wherever it is written. One-shot I/O that genuinely cannot be a ref belongs in a client-only phase and
+      // Disables this rule there with that reason. Tests are unaffected: they address the global bare, which this
+      // Selector does not match.
+      // Any other browser global read at the top level of a module is read while the module is being evaluated, which
+      // On the server is before any phase has had the chance to decide anything — so this is the one position where
+      // The environment question cannot have been answered already. Inside a function it can have been, which is why
+      // That half of the selector stops there: `onMounted`, an event handler and a `.client.ts` plugin's default export
+      // Are all correct, and telling them apart is a reading pass rather than a pattern. A genuine top-level fork
+      // Disables this on the line with its reason.
       message:
-        "Use `useLocalStorage(LocalStorageKey.X, default)` rather than `window.localStorage` — see openspec/specs/architecture/browser-execution/design.md.",
-      selector: "MemberExpression[object.name='window'][property.name='localStorage']",
-    },
-    {
-      // A browser global read at the top level of a module is read while the module is being evaluated, which on
-      // The server is before any phase has had the chance to decide anything — so this is the one position where
-      // The environment question cannot have been answered already. Inside a function it can have been, which is
-      // Why the selector stops there: `onMounted`, an event handler and a `.client.ts` plugin's default export are
-      // All correct, and telling them apart is a reading pass rather than a pattern. A genuine top-level fork
-      // Disables this on the line with its reason, the same way the ban above is excepted.
-      message:
-        "A browser global at module scope is evaluated during SSR — move it into a phase (`onMounted`, `.client.ts`) or a ref — see openspec/specs/architecture/browser-execution/design.md.",
-      // `localStorage` is excluded rather than left to match both: the ban above names the replacement for it, and
-      // A module-scope `window.localStorage` matching both selectors reports the same node twice
-      selector: "MemberExpression[object.name='window'][property.name!='localStorage']:not(:function *)",
+        "Use `useLocalStorage(LocalStorageKey.X, default)` rather than `window.localStorage`, and keep every other `window` read out of module scope — move it into a phase (`onMounted`, `.client.ts`) or a ref. See openspec/specs/architecture/browser-execution/design.md.",
+      selector: "MemberExpression[object.name='window']:matches([property.name='localStorage'], :not(:function *))",
     },
     {
       // A failure downgraded to a warning is a failure nobody reads: `console.warn` handed to a Result's error

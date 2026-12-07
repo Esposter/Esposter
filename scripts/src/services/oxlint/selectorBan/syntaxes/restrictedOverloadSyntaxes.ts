@@ -11,26 +11,12 @@ export const RESTRICTED_OVERLOAD_SYNTAXES: SelectorBanList = {
   bans: [
     {
       message:
-        "Overloads are banned — write one function per call shape, each with its own exact type (a batch and a single read over it). See the typescript skill's references/function-signatures.md.",
-      selector: "TSDeclareFunction:not([declare=true]):not(TSModuleDeclaration[declare=true] TSDeclareFunction)",
-    },
-    {
-      // The same trust in an interface or a type literal: a second call signature is an overload of the first, so the
-      // Callable is one checked type only with the one
-      message:
-        "Overloads are banned — a second call signature is an overload. Write one function per call shape, each with its own exact type. See the typescript skill's references/function-signatures.md.",
-      selector:
+        "Overloads are banned — a function, a second call signature or a class method's overload signatures is one function per call shape, each with its own exact type (a batch and a single read over it). See the typescript skill's references/function-signatures.md.",
+      selector: [
+        "TSDeclareFunction:not([declare=true]):not(TSModuleDeclaration[declare=true] TSDeclareFunction)",
         "TSCallSignatureDeclaration ~ TSCallSignatureDeclaration:not(TSModuleDeclaration[declare=true] TSCallSignatureDeclaration)",
-    },
-    {
-      // A method with no body in a class is an overload signature, since the implementation is the one with a body. A
-      // Declared class is ambient, so its bodiless methods are declarations rather than overloads, as in a declared
-      // Module. An abstract method is a different node, and two abstract methods of different names are not overloads
-      // Of each other either, so no selector names an abstract overload
-      message:
-        "Overloads are banned — a class method's overload signatures are one method per call shape, each with its own exact type. See the typescript skill's references/function-signatures.md.",
-      selector:
         "MethodDefinition[value.type=TSEmptyBodyFunctionExpression]:not(TSModuleDeclaration[declare=true] MethodDefinition, ClassDeclaration[declare=true] MethodDefinition)",
+      ].join(", "),
     },
   ],
   excludeFiles: ["**/*.d.ts"],

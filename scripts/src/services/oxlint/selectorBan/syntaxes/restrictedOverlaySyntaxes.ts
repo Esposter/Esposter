@@ -32,11 +32,8 @@ const REF_MESSAGE =
 
 export const RESTRICTED_OVERLAY_SYNTAXES: SelectorBanList = {
   bans: [
-    ...ITERATION_SELECTORS.map((selector) => ({
-      message: ITERATION_MESSAGE,
-      selector: `${ENTRY_FUNCTION} ${selector}`,
-    })),
-    ...REF_SELECTORS.map((selector) => ({ message: REF_MESSAGE, selector: `${ENTRY_FUNCTION} ${selector}` })),
+    { message: ITERATION_MESSAGE, selector: `${ENTRY_FUNCTION} :matches(${ITERATION_SELECTORS.join(", ")})` },
+    { message: REF_MESSAGE, selector: `${ENTRY_FUNCTION} :matches(${REF_SELECTORS.join(", ")})` },
   ],
   files: SCRIPT_FILES,
 };

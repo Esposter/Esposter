@@ -1,5 +1,7 @@
 import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBanList";
 
+import { TEST_CALL } from "#src/services/oxlint/selectorBan/constants";
+
 // Test-file-only bans, run over the tests beside the script bans, as the date bans are for `.vue`.
 export const RESTRICTED_TEST_SYNTAXES: SelectorBanList = {
   bans: [
@@ -45,8 +47,7 @@ export const RESTRICTED_TEST_SYNTAXES: SelectorBanList = {
       // Option
       message:
         "Name a test's timeout as a constant — `const SLOW_MS = Temporal.Duration.from({ seconds: 60 }).total(\"milliseconds\")` — never a literal. See the testing skill's timeouts page.",
-      selector:
-        "CallExpression:matches([callee.name='it'], [callee.name='test'], [callee.object.name='it'], [callee.object.name='test'])[arguments.2.type='Literal'], CallExpression:matches([callee.name='it'], [callee.name='test'], [callee.object.name='it'], [callee.object.name='test']) > ObjectExpression > Property[key.name='timeout'][value.type='Literal']",
+      selector: `${TEST_CALL}[arguments.2.type='Literal'], ${TEST_CALL} > ObjectExpression > Property[key.name='timeout'][value.type='Literal']`,
     },
   ],
   files: ["**/*.test.ts", "**/test/setup.ts"],

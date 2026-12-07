@@ -16,11 +16,10 @@ export const RESTRICTED_UTIL_IMPORT_SYNTAXES: SelectorBanList = {
   bans: [
     {
       message: MESSAGE,
-      selector: `ImportDeclaration[importKind='value']${PACKAGE_SOURCE}:matches(:not(:has(> :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier, ImportSpecifier))), :has(> ImportDefaultSpecifier, > ImportNamespaceSpecifier, > ImportSpecifier[importKind='value']))`,
-    },
-    {
-      message: MESSAGE,
-      selector: `:matches(ExportAllDeclaration, ExportNamedDeclaration)[exportKind='value']${PACKAGE_SOURCE}:matches(:not(:has(> ExportSpecifier)), :has(> ExportSpecifier[exportKind='value']))`,
+      selector: [
+        `ImportDeclaration[importKind='value']${PACKAGE_SOURCE}:matches(:not(:has(> :matches(ImportDefaultSpecifier, ImportNamespaceSpecifier, ImportSpecifier))), :has(> ImportDefaultSpecifier, > ImportNamespaceSpecifier, > ImportSpecifier[importKind='value']))`,
+        `:matches(ExportAllDeclaration, ExportNamedDeclaration)[exportKind='value']${PACKAGE_SOURCE}:matches(:not(:has(> ExportSpecifier)), :has(> ExportSpecifier[exportKind='value']))`,
+      ].join(", "),
     },
   ],
   excludeFiles: TEST_FILE_PATTERNS,

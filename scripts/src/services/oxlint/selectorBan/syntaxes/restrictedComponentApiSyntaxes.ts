@@ -11,8 +11,10 @@ const MESSAGE =
 
 export const RESTRICTED_COMPONENT_API_SYNTAXES: SelectorBanList = {
   bans: [
-    { message: MESSAGE, selector: "ExportDefaultDeclaration > ObjectExpression" },
-    { message: MESSAGE, selector: "CallExpression[callee.name='defineComponent']" },
+    {
+      message: MESSAGE,
+      selector: "ExportDefaultDeclaration > ObjectExpression, CallExpression[callee.name='defineComponent']",
+    },
   ],
   files: [`${VUE_PACKAGES}/**/*.vue`],
 };

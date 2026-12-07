@@ -15,8 +15,10 @@ const message =
 
 export const RESTRICTED_DELETE_SYNTAXES: SelectorBanList = {
   bans: [
-    { message, selector: `VAttribute[directive=true][key.name.name='on'] ${DELETE_CALL}` },
-    { message, selector: `Property[key.name='onClick'] ${DELETE_CALL}` },
+    {
+      message,
+      selector: `:matches(VAttribute[directive=true][key.name.name='on'], Property[key.name='onClick']) ${DELETE_CALL}`,
+    },
   ],
   files: SCRIPT_FILES,
   isTemplate: true,

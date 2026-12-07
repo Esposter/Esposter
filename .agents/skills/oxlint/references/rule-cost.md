@@ -19,6 +19,7 @@ Read when writing or reviewing a selector-ban entry or a JS plugin rule, or when
   The report then lands on the owner rather than on the identifier, and a fixture's violation count follows it.
 
 - **A subject with no type runs on every node**: `*`, a bare `:not(…)`, a bare attribute, or a `:matches(…)` with any such branch. Give every branch a node type.
+- **One message is one entry.** Bans that give the same advice are one entry whose selector lists their shapes with commas, and two selectors that read one syntax for two reasons (`window.localStorage` anywhere, any `window` member at module scope) are one `:matches` on the shared node. A prefix two lists repeat (the test-call selector) is a constant in `constants.ts`, and a shared ancestor is written once ahead of a `:matches` of the shapes below it.
 - **Scope a list's `files` to the trees its convention covers**, since an entry costs nothing in a file it is not run on.
 
 ## JS plugin rules

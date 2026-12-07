@@ -139,6 +139,30 @@ describe("restrictedSyntaxes", () => {
         violations: 1,
       },
       {
+        filePath: "windowLocalStorageInFunction.ts",
+        name: "windowLocalStorageInFunction",
+        source: "const read = () => window.localStorage.getItem('key');",
+        violations: 1,
+      },
+      {
+        filePath: "windowLocalStorageAtModuleScope.ts",
+        name: "windowLocalStorageAtModuleScope",
+        source: "const storage = window.localStorage;",
+        violations: 1,
+      },
+      {
+        filePath: "windowAtModuleScope.ts",
+        name: "windowAtModuleScope",
+        source: "const width = window.innerWidth;",
+        violations: 1,
+      },
+      {
+        filePath: "windowInFunction.ts",
+        name: "windowInFunction",
+        source: "const read = () => window.innerWidth;",
+        violations: 0,
+      },
+      {
         filePath: "dateNowOutsideComputed.ts",
         name: "dateNowOutsideComputed",
         source: "const startedAt = Date.now();",

@@ -11,8 +11,11 @@ const MESSAGE =
 
 export const RESTRICTED_TRIM_SYNTAXES: SelectorBanList = {
   bans: [
-    { message: MESSAGE, selector: "ImportSpecifier[imported.name='normalizeString']" },
-    { message: MESSAGE, selector: "CallExpression[callee.property.name=/^trim(End|Start)?$/u]" },
+    {
+      message: MESSAGE,
+      selector:
+        "ImportSpecifier[imported.name='normalizeString'], CallExpression[callee.property.name=/^trim(End|Start)?$/u]",
+    },
   ],
   files: [`${VUE_PACKAGES}/**/*.vue`],
   isTemplate: true,

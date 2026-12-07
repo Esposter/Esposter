@@ -13,7 +13,7 @@ export const RESTRICTED_MODULE_SYNTAXES: SelectorBanList = {
       message:
         "A reactive value at module scope is a singleton every caller and every server request shares — put it in a Pinia store. See the vue-composable-patterns skill.",
       selector:
-        ":matches(Program, Program > ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > CallExpression[callee.name=/^(ref|shallowRef|reactive|shallowReactive|computed)$/]",
+        ":matches(Program, Program > ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator[init.type='CallExpression'][init.callee.name=/^(ref|shallowRef|reactive|shallowReactive|computed)$/]",
     },
   ],
   files: ["**/*.ts"],
