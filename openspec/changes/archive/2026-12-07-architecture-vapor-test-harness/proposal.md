@@ -6,13 +6,12 @@ The component tests are the largest piece of the repo that depends on the virtua
 
 ## What changes
 
-- A probe proves one component, compiled both ways, passes the same test.
-- The instance-proxy reads in component tests are rewritten, a unit at a time under a sweep ledger, to click the child's element, read the DOM, or await the tick directly.
-- When the ledger is empty, a lint ban makes a read of the instance proxy a lint error, so the rewrite cannot regress.
+- The instance-proxy reads in component tests are rewritten, largest file first, to click the child's element, read the DOM, or await the tick directly.
+- The shared helpers for the moves a test makes (set a field, choose an option, pick a file, submit a form, and compose a composable) land with the first files that need them, and the lint ban that finds the reads lands with the last rewritten file, so the rewrite cannot regress.
 
 ## Capabilities
 
-- "vapor-test-harness": how a component test drives and reads a component, and what keeps it from reaching into an instance.
+- "instance-free-component-tests": how a component test drives and reads a component, and what keeps it from reaching into an instance.
 
 ## Impact
 

@@ -1,14 +1,10 @@
-## ADDED Requirements
+# architecture/instance-free-component-tests Specification
 
-### Requirement: Mode-Independent Component Tests
+## Purpose
 
-A component test SHALL pass unchanged against the virtual-DOM compilation and the Vapor compilation of the same component.
+A component test drives and reads a component through its DOM and never through the wrapper's instance proxy, so the same test passes against a component of either rendering mode.
 
-#### Scenario: a component test passes against both compilations of one component
-
-- **GIVEN** one component with typed props, an emitted event and a slot, compiled for the virtual DOM and for Vapor
-- **WHEN** the same test mounts each compilation, clicks its button and reads its text
-- **THEN** both runs pass with the same assertions
+## Requirements
 
 ### Requirement: Instance Reads Are Banned In Component Tests
 

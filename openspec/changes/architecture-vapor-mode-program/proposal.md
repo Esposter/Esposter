@@ -17,7 +17,7 @@ The request behind this program was to move the whole app to Vapor with a config
 
 - "vapor-toolchain": the version, the Nuxt switch, the lint rule and the checks that keep a mixed tree honest (change "architecture-vapor-toolchain").
 - "instance-free-composables": composables that need no component instance (built, as its capability page).
-- "vapor-test-harness": component tests that assert through the DOM rather than through an instance (change "architecture-vapor-test-harness").
+- "instance-free-component-tests": component tests that assert through the DOM rather than through an instance (built, as its capability page).
 - "vapor-components": which components are Vapor, where the boundary sits and what it costs (change "architecture-vapor-components").
 
 ## Impact

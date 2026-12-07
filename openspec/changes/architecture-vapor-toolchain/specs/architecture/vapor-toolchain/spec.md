@@ -16,6 +16,16 @@ The app SHALL render a Vapor component inside its virtual-DOM root and a virtual
 - **WHEN** the Vapor component is rendered with a value for the child
 - **THEN** the page holds the child's own markup with the value
 
+### Requirement: Mode-Independent Component Tests
+
+A component test SHALL pass unchanged against the virtual-DOM compilation and the Vapor compilation of the same component.
+
+#### Scenario: a component test passes against both compilations of one component
+
+- **GIVEN** one component with typed props, an emitted event and a slot, compiled for the virtual DOM and for Vapor
+- **WHEN** the same test mounts each compilation, clicks its button and reads its text
+- **THEN** both runs pass with the same assertions
+
 ### Requirement: Vapor-Only Syntax Check
 
 A component marked as Vapor SHALL fail lint when it uses a per-element lifecycle event, which Vapor does not support.

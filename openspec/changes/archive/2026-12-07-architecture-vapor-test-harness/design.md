@@ -6,7 +6,7 @@ Make the component tests mode-independent by moving them off the instance proxy,
 
 Today most component tests mount through Nuxt's wrapper over the test utilities. Several dozen files drive a composite child by emitting from its instance proxy, a handful await the tick through it, and a few read state a component never exposed. Reading a component's props, setting them and reading its emitted events through the wrapper are far more common, and they are left alone: whether they work on a component compiled without a virtual DOM is decided by the test utilities' Vapor mount, which is an open work-in-progress change that has not shipped, so a rewrite now would be work whose need is unknown.
 
-The change adds a ledger of the instance-proxy reads, a rewrite that removes them, and a ban that keeps them out.
+The change adds a rewrite that removes the instance-proxy reads and a ban that keeps them out.
 
 ## How it works
 
@@ -27,7 +27,7 @@ flowchart TD
 
 A test that fakes a child's event, such as emitting a model update from a select's instance, tests that the parent listens, and not that the select can be used. Replacing it with a click on the select's real option checks both. A test that awaits the tick through the instance imports it instead, and a test that reads state the component never exposed reads the DOM, or, where the state is a public exposed API, reads it under a lint directive that says so.
 
-The sweep is a ledger in the agent tree with one unit per component folder, drained in its own commits, per the `sweeps` skill. The ban is enabled in the same change as the last unit, as a selector ban in the oxlint configuration, because a ban with violations still in the tree becomes an exceptions list.
+There is no sweep ledger. A ledger is worth a file only for a convention no enforcer decides, and a read of the instance proxy is decidable by a selector, so the ban's own lint output is the work list, and a ledger beside it would be a second copy that drifts as the list drains. The ban is written first and held uncommitted, its violations are collected whole, the files are rewritten largest first, and the ban lands with the last one, as the lint rollout rule asks, because a ban with violations still in the tree becomes an exceptions list.
 
 ## Decisions
 
@@ -49,4 +49,4 @@ The sweep is a ledger in the agent tree with one unit per component folder, drai
 ## Notes
 
 - A couple of test files define a small component with a render function and read a slot's function, the form Vapor treats as unsafe to call for inspection. Both are test doubles and not components, so they stay virtual DOM and the ban does not reach a render function.
-- The ledger's units are component folders and not files, so a folder's ban-clean state is one fact.
+-

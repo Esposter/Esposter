@@ -9,6 +9,8 @@
 - [ ] 2.2 Build the component through a published package's unplugin pipeline and check its declarations. Verify: the package build exits zero and the declaration file types its props, emits and slot, as the third matrix row.
 - [ ] 2.3 Type check, format and lint the component through the repo's own commands. Verify: `tsrs` accepts it, `vize fmt` keeps the marker and `vize lint` reads its template, as the last two matrix rows. A failing row is filed upstream by hand and the part's `x-waiting` names it.
 
+- [ ] 2.4 Compile one fixture component both ways and run one test against each, mounted through the test utilities and through Nuxt's mount. Verify: a test named after the scenario 'a component test passes against both compilations of one component', seen failing first with the Vapor compile off; a Nuxt-mount failure is filed upstream by hand.
+
 ## 3. Interop on, nothing converted
 
 - [ ] 3.1 Enable the Nuxt interop switch in the app's configuration and render a marked component in a virtual-DOM parent. Verify: tests named after the scenarios 'a Vapor component renders inside the virtual-DOM root' and 'a virtual-DOM component renders inside a Vapor component', seen failing first with the switch off.

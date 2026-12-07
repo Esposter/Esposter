@@ -1,6 +1,6 @@
 # Vapor Components
 
-Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free composables](../../specs/architecture/instance-free-composables/design.md) and [the test harness part](../architecture-vapor-test-harness/design.md).
+Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free composables](../../specs/architecture/instance-free-composables/design.md) and [the instance-free component tests](../../specs/architecture/instance-free-component-tests/design.md).
 
 ## What works today against what the change adds
 

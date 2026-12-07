@@ -1,6 +1,6 @@
 ## 1. Phase one, on the current Vue line
 
-- [ ] 1.1 Ship the instance-free composables, built as [their capability page](../../specs/architecture/instance-free-composables/design.md), and [the test harness part](../architecture-vapor-test-harness/design.md) in either order. Verify: both parts' tasks are ticked and the suites they touched pass on the current Vue line.
+- [ ] 1.1 Ship the instance-free composables, built as [their capability page](../../specs/architecture/instance-free-composables/design.md), and [the instance-free component tests](../../specs/architecture/instance-free-component-tests/design.md) in either order. Verify: both parts' tasks are ticked and the suites they touched pass on the current Vue line.
 
 ## 2. Phase two, gated on the release candidate
 

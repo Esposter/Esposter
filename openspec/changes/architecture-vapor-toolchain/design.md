@@ -25,7 +25,7 @@ flowchart TD
   F -->|"fails"| X
 ```
 
-The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot and a template ref, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships.
+The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot and a template ref, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships. The same component is also mounted by one test through the test utilities and through Nuxt's mount, once with the Vapor compile off and once on, which proves the mode-independent form the [instance-free component tests](../../specs/architecture/instance-free-component-tests/design.md) leave behind.
 
 | Job             | What is read                                                              |
 | :-------------- | :------------------------------------------------------------------------ |
