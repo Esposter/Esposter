@@ -77,6 +77,25 @@ jobs:
         with:
           package: "@esposter/web"
 
+      # This run's key is never saved yet, so the restore falls to `restore-keys`: the environment's newest save. A miss
+      # restores nothing, and the step below adds nothing
+      - name: ♻️ Restore the previous release's /_nuxt files
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nuxt-previous
+          key: web-nuxt-${{ env.CLOUDFLARE_ENV }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: web-nuxt-${{ env.CLOUDFLARE_ENV }}-
+
+      # This build's files are copied aside before the previous release's are added, since the save needs this build
+      # alone. The directory is made for a miss, so the merge is an empty copy
+      - name: 📦 Keep this build's /_nuxt files and add the previous release's
+        working-directory: apps/web
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nuxt-previous"
+          cp -r .output/public/_nuxt/. "$RUNNER_TEMP/nuxt-this-build"
+          cp -rn "$RUNNER_TEMP/nuxt-previous/." .output/public/_nuxt
+
       - name: 🏗️ Build the realtime Worker
         uses: ./.github/actions/build-app
         with:
@@ -157,6 +176,14 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm -C apps/web deploy:worker
+
+      # This build's copy alone, not the merged set, so each deploy carries exactly one previous release. The default
+      # `if` saves it only once the deploy above has succeeded
+      - name: 💾 Save this build's /_nuxt files
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/nuxt-this-build
+          key: web-nuxt-${{ env.CLOUDFLARE_ENV }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: 🔐 Put the web Worker's secrets
         uses: ./.github/actions/put-worker-secrets
