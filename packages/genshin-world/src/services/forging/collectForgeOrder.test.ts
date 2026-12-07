@@ -205,9 +205,9 @@ describe(collectForgeOrder, () => {
     const weaponData: WeaponData = {
       ascensionPhases: [],
       baseExp: 0,
+      descriptionTextHash: "",
       destroyReturnMaterial: ORE_ID,
       destroyReturnMaterialCount: 1,
-      descriptionTextHash: "",
       destroyRule: DestroyRule.ReturnMaterial,
       growAttributes: [],
       id: WEAPON_ID,

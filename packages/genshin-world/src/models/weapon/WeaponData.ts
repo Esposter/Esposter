@@ -21,9 +21,9 @@ import { z } from "zod";
 export interface WeaponData {
   ascensionPhases: WeaponAscensionPhase[];
   baseExp: number;
+  descriptionTextHash: string;
   destroyReturnMaterial: number;
   destroyReturnMaterialCount: number;
-  descriptionTextHash: string;
   destroyRule: DestroyRule;
   growAttributes: GrowAttribute[];
   id: number;

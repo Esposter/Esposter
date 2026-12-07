@@ -73,7 +73,7 @@ const confirmRefill = () => {
     "
     :title="gameText[GameTextKey.ReplenishOriginalResin]"
     @cancel="isRefillOpen = false"
-    @confirm="confirmRefill"
+    @confirm="confirmRefill()"
   />
 </template>
 

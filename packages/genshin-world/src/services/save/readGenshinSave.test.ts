@@ -95,9 +95,9 @@ describe(readGenshinSave, () => {
       {
         ascensionPhases: [],
         baseExp: 0,
+        descriptionTextHash: "",
         destroyReturnMaterial: 0,
         destroyReturnMaterialCount: 0,
-        descriptionTextHash: "",
         destroyRule: DestroyRule.None,
         growAttributes: [],
         id: FORGED_WEAPON_ID,
@@ -117,9 +117,9 @@ describe(readGenshinSave, () => {
       {
         ascensionPhases: [],
         baseExp: 0,
+        descriptionTextHash: "",
         destroyReturnMaterial: 0,
         destroyReturnMaterialCount: 0,
-        descriptionTextHash: "",
         destroyRule: DestroyRule.None,
         growAttributes: [],
         id: WISHED_WEAPON_ID,

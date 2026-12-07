@@ -163,9 +163,9 @@ describe(pickUpDroppedItem, () => {
     const weaponData: WeaponData = {
       ascensionPhases: [],
       baseExp: 0,
+      descriptionTextHash: "",
       destroyReturnMaterial: 0,
       destroyReturnMaterialCount: 0,
-      descriptionTextHash: "",
       destroyRule: DestroyRule.None,
       growAttributes: [],
       id: weaponId,

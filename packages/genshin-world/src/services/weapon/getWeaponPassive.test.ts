@@ -10,9 +10,9 @@ describe(getWeaponPassive, () => {
   const WEAPON_DATA: WeaponData = {
     ascensionPhases: [{ attributeLines: [], coinCost: 0, costItems: [], maxLevel: 20, requiredPlayerLevel: 0 }],
     baseExp: 1800,
+    descriptionTextHash: "",
     destroyReturnMaterial: 0,
     destroyReturnMaterialCount: 0,
-    descriptionTextHash: "",
     destroyRule: DestroyRule.None,
     growAttributes: [],
     id: 1,

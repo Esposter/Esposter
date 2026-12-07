@@ -1,6 +1,6 @@
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
-import { describe, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { shallowRef } from "vue";
 
 const READ_COUNT = 1000;
@@ -29,5 +29,8 @@ describe("a read of the session's context", () => {
       }),
       BENCHMARK_RUN_OPTIONS,
     );
+
+    // The counted reads are summed so the compiler keeps each one, and the two that read a name find it
+    expect(reads).toBeGreaterThan(0);
   });
 });

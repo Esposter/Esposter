@@ -17,7 +17,7 @@ interface Props {
   levelText: string;
   // The weapon's name in the reader's language
   name: string;
-  // The held rank's passive description, split into its coloured runs, which its column draws beneath the passive's name
+  // The held rank's passive description, split into its coloured runs that its column draws beneath the passive's name
   passiveDescription: { color: string; text: string }[];
   // The weapon's passive's name in the reader's language, which its column draws beneath the refinement rank
   passiveName: string;
