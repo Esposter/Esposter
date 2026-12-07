@@ -6,6 +6,7 @@
 
 - [ ] 2.1 Create the sweep ledger with one unit per component folder, each marked convert, VNode-bound, renderer-bound or no DOM. Verify: every `.vue` file belongs to a unit and the `sweeps` skill's ledger checks pass.
 - [ ] 2.2 Add the exemption directive, with its reason, to every renderer-bound, VNode-bound and no-DOM component. Verify: tests named after the scenarios 'a virtual-DOM component with a stated reason passes lint' and 'a virtual-DOM component with an empty reason fails lint', seen failing first.
+- [ ] 2.3 Count the test files that read a child's props through the wrapper, and list each child whose conversion would break one of them. Verify: the ledger names each such child with its file count, and each child is either left virtual DOM or converted with its reads rewritten, as the design's measured-need decision settles.
 
 ## 3. Convert
 
