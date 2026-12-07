@@ -44,7 +44,7 @@ catalog:
   "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.164
+  "@iconify-json/lucide": ^1.2.165
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.8.0
