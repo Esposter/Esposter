@@ -29,7 +29,10 @@ describe("resourceListFilterBar", () => {
     expect.hasAssertions();
 
     const component = await mountFilterBar();
-    component.findComponent(ResourceListStatusFilterPill).vm.$emit("remove");
+    await component
+      .findComponent(ResourceListStatusFilterPill)
+      .get('[aria-label="Remove the Status filter"]')
+      .trigger("click");
     await nextTick();
 
     expect(component.emitted("update:status")).toStrictEqual([[""]]);
@@ -39,7 +42,10 @@ describe("resourceListFilterBar", () => {
     expect.hasAssertions();
 
     const component = await mountFilterBar();
-    component.findComponent(ResourceListTagFilterPill).vm.$emit("remove");
+    await component
+      .findComponent(ResourceListTagFilterPill)
+      .get('[aria-label="Remove the Tag filter"]')
+      .trigger("click");
     await nextTick();
 
     expect(component.emitted("update:tagName")).toStrictEqual([[""]]);
@@ -50,7 +56,10 @@ describe("resourceListFilterBar", () => {
     expect.hasAssertions();
 
     const component = await mountFilterBar();
-    component.findComponent(ResourceListUpdatedFilterPill).vm.$emit("remove");
+    await component
+      .findComponent(ResourceListUpdatedFilterPill)
+      .get('[aria-label="Remove the Updated filter"]')
+      .trigger("click");
     await nextTick();
 
     expect(component.emitted("update:updatedFilter")).toStrictEqual([[""]]);

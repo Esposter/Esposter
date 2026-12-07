@@ -72,7 +72,7 @@ describe("userSessionsCard", () => {
     });
     const component = await mountCard();
     await flushPromises();
-    component.findComponent(UserSessionsCardRow).vm.$emit("revoke");
+    await component.findComponent(UserSessionsCardRow).get("button").trigger("click");
     await flushPromises();
     const revoking = component.findComponent(UserSessionsCardConfirmRevokeDialog).props("revoke")();
     await revokeReceived;

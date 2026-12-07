@@ -74,7 +74,7 @@ describe("userApiKeysCard", () => {
     });
     const component = await mountCard();
     await flushPromises();
-    component.findComponent(UserApiKeysCardRow).vm.$emit("delete");
+    await component.findComponent(UserApiKeysCardRow).get("button").trigger("click");
     await flushPromises();
     const deleting = component.findComponent(UserApiKeysCardConfirmDeleteDialog).props("deleteKey")();
     await deleteReceived;

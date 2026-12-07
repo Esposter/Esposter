@@ -2,7 +2,6 @@
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
 import PdfViewer from "#src/components/Pdf/Viewer/Index.vue";
-import PdfViewerSidebar from "#src/components/Pdf/Viewer/Sidebar.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiSpinner from "#src/components/Ui/Spinner.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
@@ -89,6 +88,19 @@ const mountViewer = (props: {
   mountSuspended(PdfViewer, {
     props: { filename: "report.pdf", isFailed: false, isPasswordRequested: false, isPasswordWrong: false, ...props },
   });
+
+// A page is chosen from the thumbnails, the way a reader chooses one, and the sidebar hears of it from there
+const chooseThumbnail = async (component: Awaited<ReturnType<typeof mountViewer>>, pageNumber: number) => {
+  await component
+    .findAll('[role="tab"]')
+    .find((tab) => tab.text() === "Thumbnails")
+    ?.trigger("click");
+  await component
+    .findAll("button")
+    .find((button) => button.text() === `Page ${pageNumber}`)
+    ?.trigger("click");
+  await flushPromises();
+};
 
 describe("pdfViewer", () => {
   beforeEach(() => {
@@ -181,12 +193,13 @@ describe("pdfViewer", () => {
     test("a wide screen starts with the sidebar open and keeps it open on choosing a page", async () => {
       expect.hasAssertions();
 
-      const component = await mountViewer({});
+      vi.mocked(loadPdfViewer).mockResolvedValueOnce(createViewerModule());
+      const component = await mountViewer({ pdfDocument: createDocument() });
+      await flushPromises();
 
       expect(component.find('[role="tablist"]').exists()).toBe(true);
 
-      component.findComponent(PdfViewerSidebar).vm.$emit("choosePage");
-      await flushPromises();
+      await chooseThumbnail(component, 1);
 
       expect(component.find('[role="tablist"]').exists()).toBe(true);
     });
@@ -235,14 +248,15 @@ describe("pdfViewer", () => {
       expect.hasAssertions();
 
       device.isPhone = true;
-      const component = await mountViewer({});
+      vi.mocked(loadPdfViewer).mockResolvedValueOnce(createViewerModule());
+      const component = await mountViewer({ pdfDocument: createDocument() });
+      await flushPromises();
 
       expect(component.find('[role="tablist"]').exists()).toBe(false);
 
       await component.get('[aria-label="Sidebar"]').trigger("click");
       // The outline and the thumbnails report a page chosen through the sidebar, which the dialog answers by closing it
-      component.findComponent(PdfViewerSidebar).vm.$emit("choosePage");
-      await flushPromises();
+      await chooseThumbnail(component, 1);
 
       expect(component.find('[role="tablist"]').exists()).toBe(false);
     });

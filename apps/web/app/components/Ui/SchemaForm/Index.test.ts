@@ -2,6 +2,7 @@
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
+import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
 import UiSchemaFormText from "#src/components/Ui/SchemaForm/Text.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
@@ -99,7 +100,7 @@ describe("uiSchemaForm", () => {
       expect(getSelectModelValue()).toBe("1");
       expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(2);
 
-      component.findComponent(UiSelect).vm.$emit("update:modelValue", "0");
+      await chooseOption(component, "0");
       await flushPromises();
 
       expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ id: "id", name: "", type: "Text" }]);

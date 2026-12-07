@@ -57,6 +57,7 @@ describe("uiTextField", () => {
 
       const component = mount(UiTextField, { props: { label, modelValue: "" } });
 
+      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed control is the subject
       expect(component.vm.element).toBe(component.get("input").element);
     });
 

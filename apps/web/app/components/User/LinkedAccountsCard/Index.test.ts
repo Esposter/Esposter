@@ -20,6 +20,7 @@ const findRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: Soc
 
 describe("userLinkedAccountsCard", () => {
   const accountId = v7();
+  const otherAccountId = v7();
 
   test("draws the loading rows while the accounts are out", async () => {
     expect.hasAssertions();
@@ -63,14 +64,20 @@ describe("userLinkedAccountsCard", () => {
     const provider = SocialProvider.Github;
     const { promise: heldUnlink, reject: refuseUnlink } = Promise.withResolvers<unknown>();
     const { promise: unlinkReceived, resolve: onUnlinkReceived } = Promise.withResolvers<void>();
-    listAccounts.mockResolvedValue({ data: [{ id: accountId, providerId: provider }], error: null });
+    listAccounts.mockResolvedValue({
+      data: [
+        { id: accountId, providerId: provider },
+        { id: otherAccountId, providerId: SocialProvider.Google },
+      ],
+      error: null,
+    });
     unlinkAccount.mockImplementationOnce(async () => {
       onUnlinkReceived();
       return heldUnlink;
     });
     const component = await mountCard();
     await flushPromises();
-    findRow(component, provider)?.vm.$emit("unlink");
+    await findRow(component, provider)?.get("button").trigger("click");
     await flushPromises();
     const unlinking = component.findComponent(UserLinkedAccountsCardConfirmUnlinkDialog).props("unlink")();
     await unlinkReceived;

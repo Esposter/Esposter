@@ -1,10 +1,13 @@
 // @vitest-environment nuxt
 import ClickerModelItemList from "#src/components/Clicker/Model/ItemList.vue";
-import UiList from "#src/components/Ui/List/Index.vue";
 import UiPopover from "#src/components/Ui/Popover.vue";
 import { DIALOG_CLOSE_DURATION_MS } from "#src/services/ui/constants";
+import { ID_SEPARATOR } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
+// A row is found by the key it carries, which the list draws from its label and the item's id
+const getRowSelector = (rowId: string) => `[data-item-key="label${ID_SEPARATOR}${rowId}"]`;
 
 describe("clickerModelItemList", () => {
   const id = "id";
@@ -29,7 +32,7 @@ describe("clickerModelItemList", () => {
         detail: ({ item: detailItem }: { item: typeof otherItem }) => h("p", { class: "detail" }, detailItem.id),
       },
     });
-    component.getComponent(UiList).vm.$emit("select", otherId);
+    await component.get(getRowSelector(otherId)).trigger("click");
     await nextTick();
 
     expect(component.get(".detail").text()).toBe(otherId);
@@ -54,10 +57,9 @@ describe("clickerModelItemList", () => {
         detail: ({ item: detailItem }: { item: typeof otherItem }) => h("p", { class: "detail" }, detailItem.id),
       },
     });
-    const list = component.getComponent(UiList);
-    list.vm.$emit("select", id);
+    await component.get(getRowSelector(id)).trigger("click");
     await nextTick();
-    list.vm.$emit("select", otherId);
+    await component.get(getRowSelector(otherId)).trigger("click");
     await nextTick();
     component.get('[role="dialog"]').element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
     await nextTick();

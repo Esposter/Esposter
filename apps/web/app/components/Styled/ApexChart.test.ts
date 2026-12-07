@@ -21,6 +21,7 @@ describe(StyledApexChart, () => {
     await flushPromises();
 
     expect(component.emitted("load")).toStrictEqual([[]]);
+    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed chart getter is the subject
     expect(component.vm.getChart()).toBe(takeOne(render.mock.contexts));
   });
 

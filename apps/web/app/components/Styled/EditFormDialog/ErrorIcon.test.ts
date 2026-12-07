@@ -22,6 +22,6 @@ describe("styledEditFormDialogErrorIcon", () => {
 
     const component = mount(StyledEditFormDialogErrorIcon, { props: { editedValue, isFormValid, schema } });
 
-    expect(component.vm.isValid).toBe(isValid);
+    expect(component.get("span").classes()).toContain(isValid ? "text-muted" : "text-error");
   });
 });
