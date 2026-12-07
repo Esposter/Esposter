@@ -352,6 +352,7 @@
 - `scripts/src/services/precheck`
 - `scripts/src/services` — `provenance`, `realtimeKit`
 - `scripts/src/services/recreation/animeStudio`
+- `scripts/src/services/recreation/animeStudio/patches`
 - `scripts/src/services/recreation` — `commands`, `image`
 - `scripts/src/services/recreation/lua`
 - `scripts/src/services/recreation` — `signal`, `solve`, `statistics`
