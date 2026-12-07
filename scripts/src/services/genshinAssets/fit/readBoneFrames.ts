@@ -12,6 +12,9 @@ const toFrames = (curves: DecodedCurve[]): number[][] =>
   Array.from({ length: takeOne(curves).samples.length }, (_value, frame) =>
     curves.map(({ samples }) => takeOne(samples, frame)),
   );
+// The number of decoded frames a clip's bone tracks hold, every bone's position track being the same length
+export const countBoneFrames = (frames: Record<string, CharacterMotionTrack>): number =>
+  takeOne(Object.values(frames)).position.length;
 // Every bone the clip moves, as its position, rotation and scale at each decoded frame. A bone the clip moves in only
 // Some of them is refused: the bind pose is not decoded, so the rest of its track would be a value made up here
 export const readBoneFrames = ({ curves, name }: DecodedClip): Record<string, CharacterMotionTrack> => {

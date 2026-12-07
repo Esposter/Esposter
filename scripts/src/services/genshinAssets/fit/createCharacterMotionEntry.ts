@@ -4,7 +4,7 @@ import type { CharacterMotionRecord } from "genshin-world";
 
 import { MOTION_TOLERANCE } from "#src/services/genshinAssets/fit/constants";
 import { fitMotionLoop } from "#src/services/genshinAssets/fit/fitMotionLoop";
-import { readBoneFrames } from "#src/services/genshinAssets/fit/readBoneFrames";
+import { countBoneFrames, readBoneFrames } from "#src/services/genshinAssets/fit/readBoneFrames";
 import { sampleMotionKnots } from "#src/services/genshinAssets/fit/sampleMotionKnots";
 import { readSkeletonPaths } from "#src/services/genshinAssets/interface/readSkeletonPaths";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
@@ -13,7 +13,7 @@ import { getComponentDirectory } from "#src/services/genshinAssets/shared/getCom
 import { readComponentClips } from "#src/services/genshinAssets/shared/readComponentClips";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
-import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { GameDataset } from "genshin-world/definitions";
 import { join } from "node:path";
 
@@ -37,7 +37,7 @@ export const createCharacterMotionEntry = (component: DerivedAssetComponent): Ru
       const rigPaths = await readSkeletonPaths(clipSkeleton);
       const clipFits = (await readComponentClips(component)).map((clip) => {
         const frames = readBoneFrames(clip);
-        const frameCount = takeOne(Object.values(frames)).position.length;
+        const frameCount = countBoneFrames(frames);
         return {
           clip,
           fitted: fitMotionLoop(frames, MOTION_TOLERANCE),
