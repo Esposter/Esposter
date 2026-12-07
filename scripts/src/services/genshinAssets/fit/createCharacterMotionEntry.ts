@@ -17,13 +17,13 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { GameDataset } from "genshin-world/definitions";
 import { join } from "node:path";
 
-// A clip's bone path names a rig bone when it is the end of that bone's path in the rig, since a clip's paths start below
-// The animator, which sits above the rig's root bone
+// A clip's bone path names a rig bone when it is the end of that bone's path in the rig, since a clip's paths start
+// Below The animator, which sits above the rig's root bone
 const checkIsRigBone = (path: string, rigPaths: readonly string[]): boolean =>
   rigPaths.some((rigPath) => rigPath === path || rigPath.endsWith(`/${path}`));
-// A component's motion, fitted from the clips `clips` decoded for it: each clip's bone tracks sampled at the fewest knots
-// The tolerance allows, published as one record under the component's key. The entry is named for that key, so `--only`
-// Selects it by the record it publishes
+// A component's motion, fitted from the clips `clips` decoded for it: each clip's bone tracks sampled at the fewest
+// Knots The tolerance allows, published as one record under the component's key. The entry is named for that key, so
+// `--only` Selects it by the record it publishes
 export const createCharacterMotionEntry = (component: DerivedAssetComponent): RunFitEntry => {
   const key = `${GameDataset.Characters}/motion/${component}`;
   return [

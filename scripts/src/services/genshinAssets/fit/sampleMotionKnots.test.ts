@@ -13,7 +13,7 @@ describe(sampleMotionKnots, () => {
     return { position: values, rotation: values.map(() => [0, 0, 0, 1]), scale: values.map(() => [1, 1, 1]) };
   };
 
-  test("A clip's bone track is sampled over its loop", () => {
+  test("a clip's bone track is sampled over its loop", () => {
     expect.hasAssertions();
 
     const knots = sampleMotionKnots({ [BONE]: createTrack() }, KNOT_COUNT);

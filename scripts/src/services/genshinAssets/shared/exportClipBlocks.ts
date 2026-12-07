@@ -1,4 +1,5 @@
-import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
+import type { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
+
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { GENSHIN_ANIMESTUDIO_OPTIONS, INSTALLED_BLOCKS_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
 import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStudio";
@@ -6,7 +7,7 @@ import { mkdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 // Exports the clips a name pattern matches from each block holding them, in the export type given, a folder per block
-// under the directory
+// Under the directory
 export const exportClipBlocks = async (
   clipPattern: string,
   blocks: readonly string[],

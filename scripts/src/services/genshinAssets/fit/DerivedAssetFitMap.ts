@@ -74,7 +74,8 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     statue: () => fitRegionStatue(DerivedAssetComponent.Sumeru),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Sumeru, fitOptions),
   }),
-  // The Traveler's motion: her locomotion clips, each sampled over its own span at the fewest knots the tolerance allows
+  // The Traveler's motion: her locomotion clips, each sampled over its own span at the fewest knots the tolerance
+  // Allows
   [DerivedAssetComponent.Traveler]: (only, options) =>
     runFits([createCharacterMotionEntry(DerivedAssetComponent.Traveler)], only, options),
   [DerivedAssetComponent.Weapons]: fitWeaponShapes,

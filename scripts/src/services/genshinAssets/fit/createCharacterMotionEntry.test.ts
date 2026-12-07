@@ -67,7 +67,7 @@ describe(createCharacterMotionEntry, () => {
     name: CLIP_NAME,
   };
 
-  test("The motion record is published under its component's key and parses against its schema", async () => {
+  test("the motion record is published under its component's key and parses against its schema", async () => {
     expect.hasAssertions();
 
     readComponentClipsMock.mockResolvedValue([clip]);

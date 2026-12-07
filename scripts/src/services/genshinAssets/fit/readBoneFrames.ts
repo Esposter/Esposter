@@ -21,7 +21,7 @@ export const readBoneFrames = ({ curves, name }: DecodedClip): Record<string, Ch
   const transformCurves = curves.filter(({ type }) => type === AssetType.Transform);
   if (transformCurves.length === 0) throw new InvalidOperationError(Operation.Read, name, "moves no bone");
   return Object.fromEntries(
-    Object.entries(Object.groupBy(transformCurves, ({ path }) => path)).map(([bone, boneCurves = []]) => {
+    Object.entries(Object.groupBy(transformCurves, ({ path }) => path)).map(([bone, boneCurves]) => {
       const propertyCurves = Object.groupBy(boneCurves, ({ property }) => property);
       for (const property of Object.keys(propertyCurves))
         if (!TRACK_PROPERTIES.includes(property))

@@ -10,7 +10,7 @@ export const joinResidentBodies = (
   bodyTypeMap: ReadonlyMap<string, string>,
 ): ResidentBodies =>
   Object.fromEntries(
-    residentIds.map((residentId): [string, ResidentBodyType | ""] => {
+    residentIds.map((residentId): [string, "" | ResidentBodyType] => {
       const bodyType = bodyTypeMap.get(residentId) ?? "";
       return [residentId, checkIsEnumValue(ResidentBodyType, bodyType) ? bodyType : ""];
     }),

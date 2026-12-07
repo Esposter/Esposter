@@ -8,8 +8,8 @@ import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { GameDataset, residentBodiesSchema } from "genshin-world/definitions";
 
 // Each resident the regions' data places, joined to the body type its NPC row in the community dump names, published as
-// one record keyed by game id. Every resident has an entry, with "" where its row names no body, so a resident missing
-// from the record is one the join dropped. The note names the dump's revision the rows are read at
+// One record keyed by game id. Every resident has an entry, with "" where its row names no body, so a resident missing
+// From the record is one the join dropped. The note names the dump's revision the rows are read at
 export const buildResidentBodies = async (): Promise<GameDataBuild> => {
   const residentIds = [...new Set((await readRegionResidents()).map(({ id }) => id))];
   const bodyTypeMap = new Map(

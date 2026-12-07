@@ -27,8 +27,8 @@ export const fitMotionLoop = (
     )
       return fitted;
   }
-  // A knot for every frame reproduces the frames, so an error that is not a number is the frames' own. A zero quaternion
-  // Has no angle to measure, and no comparison above counts it, so the fit is refused rather than returned
+  // A knot for every frame reproduces the frames, so an error that is not a number is the frames' own. A zero
+  // Quaternion has no angle to measure, and no comparison above counts it, so the fit is refused rather than returned
   const lastFit = fitAt(frameCount - 1);
   const { worstPositionMetres, worstRotationDegrees, worstScale } = lastFit.error;
   if (!Number.isFinite(worstPositionMetres) || !Number.isFinite(worstRotationDegrees) || !Number.isFinite(worstScale))

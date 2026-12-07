@@ -63,12 +63,13 @@ describe(fitMotionLoop, () => {
     };
   };
 
-  test("A fitted loop stays within the tolerance at every decoded frame", () => {
+  test("a fitted loop stays within the tolerance at every decoded frame", () => {
     expect.hasAssertions();
 
     const frames = readBoneFrames(createSwingClip());
     const { bones, knotCount } = fitMotionLoop(frames, TOLERANCE);
-    // The error is measured again here, on the loop the fit returned, so a loop that strays fails whatever the fit reports
+    // The error is measured again here, on the loop the fit returned, so a loop that strays fails whatever the fit
+    // Reports
     const error = measureMotionLoop(frames, bones);
 
     expect(error.worstRotationDegrees).toBeLessThanOrEqual(TOLERANCE.rotationDegrees);
@@ -78,7 +79,7 @@ describe(fitMotionLoop, () => {
     expect(knotCount).toBeLessThan(FRAME_COUNT - 1);
   });
 
-  test("A loop with too few knots strays past the tolerance", () => {
+  test("a loop with too few knots strays past the tolerance", () => {
     expect.hasAssertions();
 
     const frames = readBoneFrames(createSwingClip());
@@ -87,7 +88,7 @@ describe(fitMotionLoop, () => {
     expect(error.worstRotationDegrees).toBeGreaterThan(TOLERANCE.rotationDegrees);
   });
 
-  test("A motion whose error is not finite is refused, since no loop can be judged within the tolerance", () => {
+  test("a motion whose error is not finite is refused, since no loop can be judged within the tolerance", () => {
     expect.hasAssertions();
 
     // A zero quaternion has no angle, so every loop's rotation error is not a number and no comparison counts it
@@ -99,6 +100,8 @@ describe(fitMotionLoop, () => {
       },
     };
 
-    expect(() => fitMotionLoop(frames, TOLERANCE)).toThrow(BONE);
+    expect(() => fitMotionLoop(frames, TOLERANCE)).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: Bip001 Fixture, fits no loop with a finite error]`,
+    );
   });
 });
