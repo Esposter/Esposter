@@ -23,6 +23,7 @@ const WEAPON_COUNT = 1347;
 const WEAPON_LEVEL = 20;
 const WEAPON_RARITY = 4;
 const EYE_OF_PERCEPTION_INDEX = 12;
+const EYE_OF_PERCEPTION_NAME = "Eye of Perception";
 const SHOWN_WEAPONS: { level: number; rarity: number }[] = [
   ...Array.from({ length: 11 }, () => ({ level: 20, rarity: 5 })),
   { level: 1, rarity: 5 },
@@ -33,10 +34,10 @@ const SHOWN_WEAPONS: { level: number; rarity: number }[] = [
 const { weaponDataMap, weaponGrowCurveMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 // The Eye of Perception's game row, found by the name the names record gives it, so its panel is read from the data
 const eyeOfPerception = [...weaponDataMap.values()].find(
-  ({ nameTextId }) => englishNameText[nameTextId] === "Eye of Perception",
+  ({ nameTextId }) => englishNameText[nameTextId] === EYE_OF_PERCEPTION_NAME,
 );
 if (!eyeOfPerception)
-  throw new InvalidOperationError(Operation.Read, "Eye of Perception", "missing from the weapon tables");
+  throw new InvalidOperationError(Operation.Read, EYE_OF_PERCEPTION_NAME, "missing from the weapon tables");
 // Its ascension and refinement, which the panel's level tag and rank read beside its shown level of fifty
 const EYE_OF_PERCEPTION_STATE = { ascension: 2, experience: 0, refinement: 5 };
 const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, index) => {
@@ -46,7 +47,7 @@ const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, i
     definition: {
       category: ItemCategory.Weapon,
       id: isEyeOfPerception ? eyeOfPerception.id : index,
-      name: isEyeOfPerception ? englishNameText[eyeOfPerception.nameTextId] : `Weapon ${index + 1}`,
+      name: isEyeOfPerception ? EYE_OF_PERCEPTION_NAME : `Weapon ${index + 1}`,
       rank: index,
       rarity: shown?.rarity ?? WEAPON_RARITY,
       stackLimit: 1,
