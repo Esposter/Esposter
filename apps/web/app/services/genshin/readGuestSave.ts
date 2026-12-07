@@ -8,7 +8,7 @@ import { getResult } from "@esposter/shared";
 // Player's account save still loads
 export const readGuestSave = (): GenshinSave | undefined => {
   const guestJson = getResult(
-    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the offline save system reads and writes
+    /* oxlint-disable-next-line no-restricted-properties -- runtime: the offline save system reads and writes
        this key imperatively through `useSaveToLocalStorage`; a ref would be a second owner of it. The read is
        already client-only, inside `useReadData`'s `onMounted` */
     () => window.localStorage.getItem(genshinLocalSave.key),

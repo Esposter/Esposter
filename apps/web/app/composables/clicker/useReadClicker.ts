@@ -33,7 +33,7 @@ export const useReadClicker = async () => {
     () => {
       isRead = false;
       // See openspec/specs/architecture/browser-execution/design.md for why this key is read imperatively
-      /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the offline save system reads and writes
+      /* oxlint-disable-next-line no-restricted-properties -- runtime: the offline save system reads and writes
          this browser key imperatively, so a ref would be a second owner of it */
       const clickerJson = window.localStorage.getItem(clickerLocalSave.key);
       // A guest's save lives only in this browser, so one that no longer parses starts a fresh game

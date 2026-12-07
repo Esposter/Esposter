@@ -220,7 +220,7 @@ export const useGenshinSave = async () => {
         const journal = parseGenshinJournal(
           getResult(
             // The journal is the offline save system's, read imperatively the
-            /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: way `readGuestSave` reads the
+            /* oxlint-disable-next-line no-restricted-properties -- runtime: way `readGuestSave` reads the
                guest's copy */
             () => window.localStorage.getItem(LocalStorageKey.GenshinPending(accountUserId)),
           )

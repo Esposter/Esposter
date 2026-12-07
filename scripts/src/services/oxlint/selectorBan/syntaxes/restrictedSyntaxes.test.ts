@@ -138,17 +138,12 @@ describe("restrictedSyntaxes", () => {
         source: "const isExpired = computed(() => expiresAt > new Date());",
         violations: 1,
       },
-      {
-        filePath: "windowLocalStorageInFunction.ts",
-        name: "windowLocalStorageInFunction",
-        source: "const read = () => window.localStorage.getItem('key');",
-        violations: 1,
-      },
+      // `window.localStorage` is `no-restricted-properties`' to report, so this ban leaves it alone at module scope too
       {
         filePath: "windowLocalStorageAtModuleScope.ts",
         name: "windowLocalStorageAtModuleScope",
         source: "const storage = window.localStorage;",
-        violations: 1,
+        violations: 0,
       },
       {
         filePath: "windowAtModuleScope.ts",

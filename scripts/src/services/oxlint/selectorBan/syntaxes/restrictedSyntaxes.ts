@@ -102,21 +102,17 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       selector: "CallExpression[callee.property.name='stopImmediatePropagation']",
     },
     {
-      // The bare API is the one that has to answer "which environment is this" at every call site, and answers it
-      // Differently each time — which is how a debounced draft save throws `window is not defined` in a
-      // Node-environment test. VueUse's ref reads the default off-browser instead, so `window.localStorage` is banned
-      // Wherever it is written. One-shot I/O that genuinely cannot be a ref belongs in a client-only phase and
-      // Disables this rule there with that reason. Tests are unaffected: they address the global bare, which this
-      // Selector does not match.
-      // Any other browser global read at the top level of a module is read while the module is being evaluated, which
-      // On the server is before any phase has had the chance to decide anything — so this is the one position where
-      // The environment question cannot have been answered already. Inside a function it can have been, which is why
-      // That half of the selector stops there: `onMounted`, an event handler and a `.client.ts` plugin's default export
-      // Are all correct, and telling them apart is a reading pass rather than a pattern. A genuine top-level fork
-      // Disables this on the line with its reason.
+      // A browser global read at the top level of a module is read while the module is being evaluated, which on the
+      // Server is before any phase has had the chance to decide anything — so this is the one position where the
+      // Environment question cannot have been answered already. Inside a function it can have been, which is why the
+      // Selector stops there: `onMounted`, an event handler and a `.client.ts` plugin's default export are all correct,
+      // And telling them apart is a reading pass rather than a pattern. A genuine top-level fork disables this on the
+      // Line with its reason.
       message:
-        "Use `useLocalStorage(LocalStorageKey.X, default)` rather than `window.localStorage`, and keep every other `window` read out of module scope — move it into a phase (`onMounted`, `.client.ts`) or a ref. See openspec/specs/architecture/browser-execution/design.md.",
-      selector: "MemberExpression[object.name='window']:matches([property.name='localStorage'], :not(:function *))",
+        "A browser global at module scope is evaluated during SSR — move it into a phase (`onMounted`, `.client.ts`) or a ref — see openspec/specs/architecture/browser-execution/design.md.",
+      // `localStorage` is excluded rather than left to match both: `no-restricted-properties` names the replacement for
+      // It wherever it is written, and a module-scope `window.localStorage` matching both would report the node twice
+      selector: "MemberExpression[object.name='window'][property.name!='localStorage']:not(:function *)",
     },
     {
       // A failure downgraded to a warning is a failure nobody reads: `console.warn` handed to a Result's error

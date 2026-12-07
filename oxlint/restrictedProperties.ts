@@ -43,6 +43,15 @@ export const RESTRICTED_PROPERTIES: RestrictedProperty[] = [
   },
   { message: POLLING_MESSAGE, object: "vi", property: "waitFor" },
   { message: POLLING_MESSAGE, object: "vi", property: "waitUntil" },
+  // The bare API answers "which environment is this" at every call site and answers it differently each time, which
+  // Is how a debounced draft save throws `window is not defined` in a Node-environment test. VueUse's ref reads the
+  // Default off-browser instead. Tests are unaffected: they address the global bare, which this entry does not name
+  {
+    message:
+      "Use `useLocalStorage(LocalStorageKey.X, default)` rather than `window.localStorage` — see openspec/specs/architecture/browser-execution/design.md.",
+    object: "window",
+    property: "localStorage",
+  },
   // A Durable Object is named by its namespace only inside `getObjectStub`, so every stub a Worker holds runs its RPC
   // Methods through the object's invoke, which records the reads of each call and publishes its writes. A stub named
   // Any other way records nothing and publishes nothing. A topic's Topic object is the one exception, named behind a

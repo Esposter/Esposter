@@ -9,7 +9,7 @@ export const useReadDungeons = async () => {
   await useReadData(
     () => {
       // See openspec/specs/architecture/browser-execution/design.md for why this key is read imperatively
-      /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the offline save system reads and writes
+      /* oxlint-disable-next-line no-restricted-properties -- runtime: the offline save system reads and writes
          this browser key imperatively, so a ref would be a second owner of it */
       setDungeons(toLocalDungeons(window.localStorage.getItem(dungeonsLocalSave.key)));
     },

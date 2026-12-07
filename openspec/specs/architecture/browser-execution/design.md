@@ -29,7 +29,7 @@ A store that needs a `Map` or a class instance passes a `serializer` rather than
 
 Some reads are genuinely not state: the offline save system reads one JSON blob once and hands it to a class constructor. Those live inside a client-only phase — `onMounted`, or `useReadData`, whose unauthenticated branch is `onMounted` for exactly this reason — and the module carries no guard of its own, because the phase already decided.
 
-`window.localStorage` is a `no-restricted-syntax` error, so this is enforced rather than remembered. The offline save system is the standing exception and disables the rule on the line, with its reason: the key is a parameter there, so no ref can own it. Tests need no exemption either, because a test addresses the global bare (`localStorage.clear()`): the `window.` prefix the rule requires of `app/` source would be a `ReferenceError` in a Node-environment test.
+`window.localStorage` is a `no-restricted-properties` error, so this is enforced rather than remembered. The offline save system is the standing exception and disables the rule on the line, with its reason: the key is a parameter there, so no ref can own it. Tests need no exemption either, because a test addresses the global bare (`localStorage.clear()`): the `window.` prefix the rule requires of `app/` source would be a `ReferenceError` in a Node-environment test.
 
 ## Module scope is the one position a rule can see
 
@@ -51,10 +51,11 @@ A genuine fork, where both branches are real and reachable: `useCursorPagination
 
 ## Key files
 
-| File                                                                     | Role                                                         |
-| :----------------------------------------------------------------------- | :----------------------------------------------------------- |
-| `app/services/shared/LocalStorageKey.ts`                                 | Every persisted key, so two features cannot collide          |
-| `app/services/message/draft/draftsSerializer.ts`                         | Map ⇄ storage with schema validation on read                 |
-| `app/composables/useReadData.ts`                                         | The client-only phase for an unauthenticated local read      |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.ts` | The `window.localStorage` and module-scope ban, one selector |
-| `packages/shared/src/util/environment/checkIsServer.ts`                  | The fork primitive                                           |
+| File                                                                     | Role                                                    |
+| :----------------------------------------------------------------------- | :------------------------------------------------------ |
+| `app/services/shared/LocalStorageKey.ts`                                 | Every persisted key, so two features cannot collide     |
+| `app/services/message/draft/draftsSerializer.ts`                         | Map ⇄ storage with schema validation on read            |
+| `app/composables/useReadData.ts`                                         | The client-only phase for an unauthenticated local read |
+| `oxlint/restrictedProperties.ts`                                         | The `window.localStorage` ban, a native property entry  |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.ts` | The module-scope `window` ban                           |
+| `packages/shared/src/util/environment/checkIsServer.ts`                  | The fork primitive                                      |
