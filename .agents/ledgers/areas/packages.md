@@ -203,7 +203,9 @@
 - `packages/genshin-world/src/composables` — `useWorldTips.test.ts`, `useWorldTips.ts`, `useWorldTrials.test.ts`, `useWorldTrials.ts`, `useWorldTrounceBlossoms.test.ts`, `useWorldTrounceBlossoms.ts`, `createLoadedRegion.test.ts`
 - `packages/genshin-world` — `CHANGELOG.md`, `README.md`, `package.json`, `tsconfig.build.json`, `tsconfig.json`, `tsdown.config.ts`, `vitest.browser.config.ts`, `vitest.config.ts`
 - `packages/genshin-world` — `nuxt-components.d.ts`
-- `packages/genshin-world/src` — the rest
+- `packages/genshin-world/src` — `definitions.ts`, `save.ts`, `sceneExport.ts`, `worldHeight.ts`
+- `packages/genshin-world/src/composables` — the rest
+- `packages/genshin-world/src/services` — the rest
 - `packages/genshin-world/src/models/achievement`, `packages/genshin-world/src/models/adventureRank`, `packages/genshin-world/src/models/archive`
 - `packages/genshin-world/src/models/artifact`, `packages/genshin-world/src/models/avatar`, `packages/genshin-world/src/models/bosses`
 - `packages/genshin-world/src/models/character` — `AscensionCost.ts`, `AscensionMaterial.ts`, `AscensionPhase.ts`, `AscensionRefusal.ts`, `Attribute.ts`, `AttributeDetailRow.ts`, `AttributeLine.ts`, `AttributeStar.ts`, `BodyType.ts`, `Character.ts`, `CharacterAscensionPhase.ts`, `CharacterAttributes.ts`, `CharacterConstellationKit.ts`, `CharacterData.ts`, `CharacterPackIndex.ts`, `CharacterPackReader.ts`, `CharacterPackTerms.ts`, `CharacterPackTextures.ts`, `CharacterSave.ts`, `CharacterScale.ts`, `CharacterSkillKit.ts`, `CharacterTalentKit.ts`, `CharacterTermsEncoding.ts`, `CombatTalent.ts`, `Constellation.ts`, `ConstellationActivationRefusal.ts`, `ConstellationDepot.ts`, `GrowAttribute.ts`, `Passive.ts`, `RawStatTables.ts`, `SkillDepot.ts`, `StatTables.ts`, `TalentLabel.ts`, `TalentLabelMap.ts`, `TalentLevelMap.ts`, `TalentLevels.ts`, `TalentMultiplier.ts`
