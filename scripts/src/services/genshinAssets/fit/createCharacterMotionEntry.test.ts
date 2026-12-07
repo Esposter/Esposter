@@ -1,22 +1,19 @@
 import type { DecodedClip } from "#src/models/genshinAssets/shared/DecodedClip";
 import type { DecodedCurve } from "#src/models/genshinAssets/shared/DecodedCurve";
+import type { Provenance } from "#src/models/provenance/Provenance";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { createCharacterMotionEntry } from "#src/services/genshinAssets/fit/createCharacterMotionEntry";
-import { readSkeletonPaths } from "#src/services/genshinAssets/interface/readSkeletonPaths";
-import { readComponentClips } from "#src/services/genshinAssets/shared/readComponentClips";
-import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
-import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
 import { characterMotionRecordSchema } from "genshin-world/definitions";
 import { describe, expect, test, vi } from "vitest";
 
 const { readComponentClipsMock, readGameVersionMock, readSkeletonPathsMock, readVouchedProvenanceMock } = vi.hoisted(
   () => ({
-    readComponentClipsMock: vi.fn<() => Promise<unknown>>(),
+    readComponentClipsMock: vi.fn<() => Promise<DecodedClip[]>>(),
     readGameVersionMock: vi.fn<() => Promise<string>>(),
     readSkeletonPathsMock: vi.fn<() => Promise<string[]>>(),
-    readVouchedProvenanceMock: vi.fn<() => Promise<unknown>>(),
+    readVouchedProvenanceMock: vi.fn<() => Promise<Provenance>>(),
   }),
 );
 vi.mock(import("#src/services/genshinAssets/shared/readComponentClips"), () => ({
@@ -37,6 +34,14 @@ describe(createCharacterMotionEntry, () => {
   const DURATION = 1;
   const FRAME_COUNT = 3;
   const RECORD_KEY = "characters/motion/traveler";
+  const PROVENANCE: Provenance = {
+    command: "",
+    gameVersion: "a",
+    operatingSystem: { platform: "", release: "", version: "" },
+    producer: { commit: "", isDirty: false, producerPaths: [] },
+    sources: [],
+    tools: [],
+  };
   const createCurve = (property: string, component: string, value: number): DecodedCurve => ({
     component,
     path: BONE,
@@ -69,7 +74,7 @@ describe(createCharacterMotionEntry, () => {
     // The rig's path to the bone starts above it, as a rig's root does, and the clip's path is the end of that path
     readSkeletonPathsMock.mockResolvedValue([`${RIG_ROOT}/${BONE}`]);
     readGameVersionMock.mockResolvedValue("a");
-    readVouchedProvenanceMock.mockResolvedValue({});
+    readVouchedProvenanceMock.mockResolvedValue(PROVENANCE);
     const [key, fit] = createCharacterMotionEntry(DerivedAssetComponent.Traveler);
     const { notes, objects } = await fit({ isDryRun: true });
     const record = characterMotionRecordSchema.parse(objects[key]);

@@ -8,11 +8,11 @@ import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinText/readExcelTable"));
 
-const createWeaponRow = (id: number, descTextMapHash: number | undefined): ExcelWeaponRow => ({
+const createWeaponRow = (id: number, descTextMapHash?: number): ExcelWeaponRow => ({
   awakenCosts: [],
   awakenMaterial: 0,
   awakenTexture: "",
-  descTextMapHash,
+  ...(descTextMapHash === undefined ? {} : { descTextMapHash }),
   destroyReturnMaterial: [0],
   destroyReturnMaterialCount: [0],
   icon: "",
