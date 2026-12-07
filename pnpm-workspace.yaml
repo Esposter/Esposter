@@ -97,7 +97,7 @@ catalog:
   "@types/three": ^0.187.0
   "@types/web-push": ^3.6.4
   "@typesafe-ai/sdk": ^0.7.0
-  "@unocss/nuxt": ^66.13.1
+  "@unocss/nuxt": ^66.14.0
   "@unplugin-pwa/core": ^0.0.13
   "@unplugin-pwa/vite": ^0.0.13
   "@vite-pwa/workbox-build": ^8.0.15
@@ -187,7 +187,7 @@ catalog:
   tsrs: ^7.1.0-rc.1
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
-  unocss: ^66.13.1
+  unocss: ^66.14.0
   uuid: ^14.0.3
   vite: ^8.4.1
   vite-plugin-glsl: ^1.6.4
