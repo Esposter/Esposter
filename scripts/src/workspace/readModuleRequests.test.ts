@@ -1,3 +1,4 @@
+import { readVueSegments } from "#src/services/shared/readVueSegments";
 import { parseSync } from "oxc-parser";
 import { describe } from "vitest";
 
@@ -8,7 +9,7 @@ import { describe } from "vitest";
 export const readModuleRequests = (path: string, text: string): string[] => {
   const isComponent = path.endsWith(".vue");
   const codes = isComponent
-    ? Array.from(text.matchAll(/<script\b[^>]*>(?<code>[\s\S]*?)<\/script>/gu), ({ groups }) => groups?.code ?? "")
+    ? readVueSegments(text).flatMap(({ isScript, text: body }) => (isScript ? [body] : []))
     : [text];
   return codes.flatMap((code) => {
     const { module } = parseSync(isComponent ? `${path}.ts` : path, code);
