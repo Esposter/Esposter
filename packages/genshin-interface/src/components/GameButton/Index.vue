@@ -15,8 +15,8 @@ import {
   GAME_ROW_PRESS,
   GAME_SMOOTHSTEP_EASING,
   INTERACTION_HOVER_DURATION,
-  INTERACTION_PILL_REST_MS,
-  INTERACTION_PRESS_MS,
+  INTERACTION_PILL_REST_DURATION,
+  INTERACTION_PRESS_DURATION,
   INTERACTION_REST_DURATION,
 } from "#src/services/constants";
 import { useTemplateRef } from "vue";
@@ -31,8 +31,6 @@ interface Props {
 defineSlots<{ default?: () => VNode }>();
 defineProps<Props>();
 const button = useTemplateRef("button");
-const pillRestDuration = `${INTERACTION_PILL_REST_MS}ms`;
-const pressDuration = `${INTERACTION_PRESS_MS}ms`;
 // A dialog moves the keyboard's focus to its button
 defineExpose({ focus: () => button.value?.focus() });
 </script>
@@ -227,7 +225,7 @@ defineExpose({ focus: () => button.value?.focus() });
   --lit-shadow:
     0 0 0 calc(var(--unit) * 1) #fff, inset 0 0 0 calc(var(--unit) * 2) #fff, inset 0 0 0 calc(var(--unit) * 3) #f1ede5,
     inset 0 0 0 calc(var(--unit) * 6) #e6e1d5, 0 0 calc(var(--unit) * 7) rgb(255 255 255 / 0.125);
-  --state-duration: v-bind(pillRestDuration);
+  --state-duration: v-bind(INTERACTION_PILL_REST_DURATION);
   border-radius: calc(infinity * 1px);
   background-color: v-bind(GAME_CREAM);
   box-shadow:
@@ -280,12 +278,12 @@ defineExpose({ focus: () => button.value?.focus() });
     inset 0 0 0 calc(var(--unit) * 6) rgb(230 225 213 / 0),
     0 0 calc(var(--unit) * 7) rgb(255 255 255 / 0.1);
   color: v-bind(GAME_CREAM);
-  animation: pill-press-words v-bind(pressDuration) v-bind(GAME_SMOOTHSTEP_EASING);
+  animation: pill-press-words v-bind(INTERACTION_PRESS_DURATION) v-bind(GAME_SMOOTHSTEP_EASING);
 }
 
 .game-button[data-kind="Pill"]:enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *)::before {
   opacity: 1;
-  animation: pill-press-light v-bind(pressDuration) v-bind(GAME_SMOOTHSTEP_EASING);
+  animation: pill-press-light v-bind(INTERACTION_PRESS_DURATION) v-bind(GAME_SMOOTHSTEP_EASING);
 }
 
 @keyframes pill-press-words {

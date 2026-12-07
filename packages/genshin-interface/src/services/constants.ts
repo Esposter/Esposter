@@ -120,8 +120,10 @@ export const INTERACTION_HOVER_DURATION = `${INTERACTION_HOVER_MS}ms`;
 export const INTERACTION_REST_DURATION = `${INTERACTION_REST_MS}ms`;
 // The cream pill's own controllers take twice as long back to rest
 export const INTERACTION_PILL_REST_MS = 200;
+export const INTERACTION_PILL_REST_DURATION = `${INTERACTION_PILL_REST_MS}ms`;
 // A press plays its own clip over its 10 frames at 60: a cream pill's gold light fading as its words turn cream
 export const INTERACTION_PRESS_MS = 167;
+export const INTERACTION_PRESS_DURATION = `${INTERACTION_PRESS_MS}ms`;
 // The game's ease in and out, Unity's default curve, a smoothstep: its clips' samples read 0.028, 0.104 and 0.216 at a
 // Tenth, a fifth and three tenths of the way, and a cubic bezier with its handles at the thirds is exactly that
 export const GAME_SMOOTHSTEP_EASING = "cubic-bezier(0.333, 0, 0.667, 1)";

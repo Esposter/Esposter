@@ -7,7 +7,7 @@ import {
   STICK_VIEW_BOX_SIZE,
   TOUCH_STICK_CLEARANCE_X,
   TOUCH_STICK_CLEARANCE_Y,
-  TOUCH_STICK_FADE_MS,
+  TOUCH_STICK_FADE_DURATION,
 } from "#src/services/hud/constants";
 import { useEventListener, useWindowSize } from "@vueuse/core";
 import { WALK_MOVE_MAGNITUDE } from "genshin-engine";
@@ -59,7 +59,7 @@ const groupStyle = computed(() => {
     left: `${centre.x}px`,
     opacity: stick.isHeld ? 1 : 0,
     top: `${centre.y}px`,
-    transition: `opacity ${TOUCH_STICK_FADE_MS}ms`,
+    transition: `opacity ${TOUCH_STICK_FADE_DURATION}`,
     width: `calc(var(--canvas-unit) * ${groupWidth})`,
   };
 });

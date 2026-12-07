@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InteractionPrompt } from "#src/models/InteractionPrompt";
 
-import { GAME_ROW_PRESS, INTERACTION_HOVER_MS, INTERACTION_KEY_LABEL } from "#src/services/constants";
+import { GAME_ROW_PRESS, INTERACTION_HOVER_DURATION, INTERACTION_KEY_LABEL } from "#src/services/constants";
 
 interface Props {
   // Whether the rows are laid out for a touch screen, which has no key to press, so no row is the one it acts on
@@ -18,7 +18,6 @@ const emit = defineEmits<{
   // Selected
   press: [id: string];
 }>();
-const selectionDuration = `${INTERACTION_HOVER_MS}ms`;
 </script>
 
 <template>
@@ -96,7 +95,7 @@ const selectionDuration = `${INTERACTION_HOVER_MS}ms`;
   border-color: transparent transparent transparent #ececec;
   content: "";
   opacity: 0;
-  transition: opacity v-bind(selectionDuration) linear;
+  transition: opacity v-bind(INTERACTION_HOVER_DURATION) linear;
 }
 
 .prompt[aria-current="true"] .key::after {
@@ -146,7 +145,7 @@ const selectionDuration = `${INTERACTION_HOVER_MS}ms`;
     inset 0 0 0 calc(var(--unit) * 4.5) rgb(255 255 255 / 0.24);
   content: "";
   mask-image: linear-gradient(to right, #000 calc(var(--unit) * 78), transparent);
-  transition: box-shadow v-bind(selectionDuration) linear;
+  transition: box-shadow v-bind(INTERACTION_HOVER_DURATION) linear;
 }
 
 .prompt[aria-current="true"] .pill::before,

@@ -12,6 +12,7 @@ export const TOUCH_STICK_CLEARANCE_X = 199.5;
 export const TOUCH_STICK_CLEARANCE_Y = 172.5;
 // How long a held stick takes to appear or to fade out, provisional until the game's fade on the stick is measured
 export const TOUCH_STICK_FADE_MS = 100;
+export const TOUCH_STICK_FADE_DURATION = `${TOUCH_STICK_FADE_MS}ms`;
 // The touch layout's action buttons' discs, a dark blue at a sixth over the world: inside the jump's, sprint's, skill's
 // And attack's discs on `hud-world-pickup` the scene reads 0.84, 0.88 and 0.91 of itself just outside them, red to blue
 export const ACTION_BUTTON_BACKGROUND = "rgb(0 27 61 / 0.16)";

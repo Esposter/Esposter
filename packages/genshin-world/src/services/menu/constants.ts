@@ -66,6 +66,9 @@ export const PAIMON_MENU_SIDE_BAR: readonly PaimonMenuScreenEntry<MenuFrameIcon>
 export const PAIMON_MENU_FADE_MS = 160;
 export const PAIMON_MENU_PANEL_DELAY_MS = 100;
 export const PAIMON_MENU_CLOSE_MS = PAIMON_MENU_FADE_MS + PAIMON_MENU_PANEL_DELAY_MS;
+// The same two times as a CSS duration, which the menu's style reads as custom properties
+export const PAIMON_MENU_FADE_DURATION = `${PAIMON_MENU_FADE_MS}ms`;
+export const PAIMON_MENU_PANEL_DELAY_DURATION = `${PAIMON_MENU_PANEL_DELAY_MS}ms`;
 // The mirrorings over a dialog frame's middle that turn its top left ornament into each of its four corners', as CSS
 // Scales: the frame is symmetric, so one traced ornament stands for every corner
 export const MENU_DIALOG_CORNER_SCALES: readonly string[] = ["1 1", "-1 1", "1 -1", "-1 -1"];

@@ -16,8 +16,8 @@ import MenuPaimonSideEntry from "#src/components/Menu/Paimon/SideEntry/Index.vue
 import { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
 import {
   PAIMON_MENU_CLOSE_MS,
-  PAIMON_MENU_FADE_MS,
-  PAIMON_MENU_PANEL_DELAY_MS,
+  PAIMON_MENU_FADE_DURATION,
+  PAIMON_MENU_PANEL_DELAY_DURATION,
   PAIMON_MENU_SIDE_BAR,
 } from "#src/services/menu/constants";
 import { MenuFrameGlyphMap } from "#src/services/menu/MenuFrameGlyphMap";
@@ -80,8 +80,8 @@ const sideBar = computed(() =>
 // The easing and fades the menu's CSS animations read as custom properties on the screen
 const menuStyle = {
   "--menu-ease": GAME_SMOOTHSTEP_EASING,
-  "--menu-fade": `${PAIMON_MENU_FADE_MS}ms`,
-  "--menu-panel-delay": `${PAIMON_MENU_PANEL_DELAY_MS}ms`,
+  "--menu-fade": PAIMON_MENU_FADE_DURATION,
+  "--menu-panel-delay": PAIMON_MENU_PANEL_DELAY_DURATION,
 };
 const back = useTemplateRef("back");
 const profile = useTemplateRef("profile");
