@@ -15,15 +15,16 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: deploy-${{ github.event.workflow_run.head_branch }}
-  cancel-in-progress: false
-
 jobs:
   deploy:
     name: Deploy
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
+    # On the job, not the workflow: deploy jobs were measured running side by side under a workflow-level group, and a run
+    # whose deploy job is skipped never joins the group
+    concurrency:
+      group: deploy-${{ github.event.workflow_run.head_branch }}
+      cancel-in-progress: false
     env:
       # Nitro reads it while building the web Worker, and wrangler reads it to pick the environment each Worker deploys
       # to
