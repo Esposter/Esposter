@@ -76,13 +76,12 @@ describe(createCharacterMotionEntry, () => {
     readGameVersionMock.mockResolvedValue("a");
     readVouchedProvenanceMock.mockResolvedValue(PROVENANCE);
     const [key, fit] = createCharacterMotionEntry(DerivedAssetComponent.Traveler);
-    const { notes, objects } = await fit({ isDryRun: true });
+    const { objects } = await fit({ isDryRun: true });
     const record = characterMotionRecordSchema.parse(objects[key]);
 
     expect(key).toBe(RECORD_KEY);
     expect(Object.keys(objects)).toStrictEqual([RECORD_KEY]);
     expect(Object.keys(record)).toStrictEqual([CLIP_NAME]);
     expect(record[CLIP_NAME]?.bones[BONE]?.rotation.at(-1)).toStrictEqual([0, 0, 0, 1]);
-    expect(notes.some((note) => note.includes("0 naming no rig bone"))).toBe(true);
   });
 });

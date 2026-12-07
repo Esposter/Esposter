@@ -86,4 +86,19 @@ describe(fitMotionLoop, () => {
 
     expect(error.worstRotationDegrees).toBeGreaterThan(TOLERANCE.rotationDegrees);
   });
+
+  test("A motion whose error is not finite is refused, since no loop can be judged within the tolerance", () => {
+    expect.hasAssertions();
+
+    // A zero quaternion has no angle, so every loop's rotation error is not a number and no comparison counts it
+    const frames = {
+      [BONE]: {
+        position: Array.from({ length: FRAME_COUNT }, () => [0, 0, 0]),
+        rotation: Array.from({ length: FRAME_COUNT }, () => [0, 0, 0, 0]),
+        scale: Array.from({ length: FRAME_COUNT }, () => [1, 1, 1]),
+      },
+    };
+
+    expect(() => fitMotionLoop(frames, TOLERANCE)).toThrow(BONE);
+  });
 });

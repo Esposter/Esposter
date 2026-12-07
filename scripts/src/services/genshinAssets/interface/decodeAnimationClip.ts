@@ -19,9 +19,10 @@ const AttributeTransformPropertyMap: Record<number, { components: string[]; prop
 const VECTOR_COMPONENTS = ["x", "y", "z", "w"];
 // An ACL-compressed curve's value at each time, a vector's component or a float's value.
 // The Convert export writes a key at every frame in time order, so the nearest key moves forward as the times ascend.
-// A binding with no converted curve carries no samples, so a curve with none is never a held zero.
+// A binding with no converted curve, or a converted curve with no keys, carries no samples, so a curve with none is
+// Never a held zero.
 const sampleConvertedCurve = (curve: ConvertedClipCurve | undefined, component: string, times: number[]): number[] => {
-  if (!curve) return [];
+  if (!curve || curve.keys.length === 0) return [];
   const { keys } = curve;
   const valueIndex = Math.max(VECTOR_COMPONENTS.indexOf(component), 0);
   let nearest = 0;

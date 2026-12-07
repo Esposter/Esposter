@@ -26,6 +26,8 @@ export const readBoneFrames = ({ curves, name }: DecodedClip): Record<string, Ch
       for (const property of Object.keys(propertyCurves))
         if (!TRACK_PROPERTIES.includes(property))
           throw new InvalidOperationError(Operation.Read, bone, `moves its ${property}, which no track holds`);
+      if (boneCurves.some(({ samples }) => samples.length === 0))
+        throw new InvalidOperationError(Operation.Read, bone, `has a curve with no samples in ${name}`);
       const track = TRACK_PROPERTIES.map((property) => {
         const curvesOfProperty = propertyCurves[property];
         if (!curvesOfProperty) throw new InvalidOperationError(Operation.Read, bone, `moves no ${property} in ${name}`);
