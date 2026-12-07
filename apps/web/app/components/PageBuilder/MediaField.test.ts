@@ -2,7 +2,7 @@
 import { MimeType } from "#shared/models/file/MimeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
-import UiFileField from "#src/components/Ui/FileField.vue";
+import { chooseFile } from "#src/components/Ui/driveFields.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -30,9 +30,7 @@ describe("pageBuilderMediaField", () => {
       global,
       props: { category: MimeCategory.Image, resourceId: TEST_ID, type: ResourceType.Email },
     });
-    component
-      .getComponent(UiFileField)
-      .vm.$emit("update:modelValue", [new File([], TEST_IMAGE_FILE_NAME, { type: MimeType.Png })]);
+    await chooseFile(component, new File([], TEST_IMAGE_FILE_NAME, { type: MimeType.Png }));
     await flushPromises();
 
     expect(component.emitted("update")).toStrictEqual([[assetUrl, TEST_OTHER_ID]]);
@@ -51,9 +49,7 @@ describe("pageBuilderMediaField", () => {
       global,
       props: { category: MimeCategory.Image, resourceId: TEST_ID, type: ResourceType.Email },
     });
-    component
-      .getComponent(UiFileField)
-      .vm.$emit("update:modelValue", [new File([], TEST_IMAGE_FILE_NAME, { type: MimeType.Png })]);
+    await chooseFile(component, new File([], TEST_IMAGE_FILE_NAME, { type: MimeType.Png }));
     setSelectedNodeId(TEST_ID, TEST_THIRD_ID);
     resolve(assetUrl);
     await flushPromises();

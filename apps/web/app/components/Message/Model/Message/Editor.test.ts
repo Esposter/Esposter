@@ -27,7 +27,11 @@ describe("messageModelMessageEditor", () => {
       render: () => h(MessageModelMessageEditor, { message, "onUpdate:update-mode": onUpdateMode }),
     });
     await flushPromises();
-    component.findComponent({ name: "RichTextEditor" }).vm.$emit("update:modelValue", "<p>edited</p>");
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: { files: [], getData: (format: string) => (format === "text/plain" ? "edited" : "") },
+    });
+    component.get(".ProseMirror").element.dispatchEvent(paste);
     await flushPromises();
 
     expect(findButton(component, "Cancel").disabled).toBe(false);

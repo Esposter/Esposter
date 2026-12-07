@@ -2,6 +2,7 @@
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { MjmlDocument } from "mjml-blocks";
 
+import { MimeType } from "#shared/models/file/MimeType";
 import {
   TEST_ID,
   TEST_LABEL,
@@ -14,6 +15,7 @@ import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
 import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { getSectorTitle } from "#src/components/PageBuilder/StylePanel/getSectorTitle.test";
+import { chooseFile, chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -23,7 +25,12 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
+
+// The upload is covered by useUploadResourceFile's own suite, so it is answered with the address the file is stored at
+vi.mock(import("#src/composables/resource/useUploadResourceFile"), () => ({
+  useUploadResourceFile: () => () => Promise.resolve(TEST_URL),
+}));
 
 const createImageDocument = (): MjmlDocument => ({
   content: [
@@ -176,7 +183,7 @@ describe("pageBuilderEmailStylePanel", () => {
     setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
     const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId } });
-    component.getComponent(PageBuilderMediaField).vm.$emit("update", TEST_URL, TEST_OTHER_ID);
+    await chooseFile(component.getComponent(PageBuilderMediaField), new File([], "a", { type: MimeType.Png }));
     await flushPromises();
     await nextTick();
     const forId = component
@@ -288,7 +295,7 @@ describe("pageBuilderEmailStylePanel", () => {
 
     const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId } });
     await flushPromises();
-    component.findComponent(PageBuilderFilePicker).findComponent(UiSelect).vm.$emit("update:modelValue", TEST_URL);
+    await chooseOption(component.getComponent(PageBuilderFilePicker), TEST_URL);
     await flushPromises();
 
     expect((getFieldInput(component, "src").element as HTMLInputElement).value).toBe(TEST_URL);

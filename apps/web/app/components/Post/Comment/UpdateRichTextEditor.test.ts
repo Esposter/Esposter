@@ -2,7 +2,6 @@
 import type { PostInPostWithRelations } from "@esposter/db-schema";
 
 import PostCommentUpdateRichTextEditor from "#src/components/Post/Comment/UpdateRichTextEditor.vue";
-import PostDescriptionEditor from "#src/components/Post/Description/Editor.vue";
 import { createPost } from "#src/services/post/createPost.test";
 import { findButton } from "#src/services/shared/findButton.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -23,7 +22,11 @@ describe("postCommentUpdateRichTextEditor", () => {
     trpcMsw.post.updateComment.mutation(() => answer);
     const comment = createPost({ parentId: v7() });
     const component = await mountSuspended(PostCommentUpdateRichTextEditor, { props: { comment } });
-    component.findComponent(PostDescriptionEditor).vm.$emit("update:modelValue", "<p>edited</p>");
+    const paste = new Event("paste", { bubbles: true, cancelable: true });
+    Object.defineProperty(paste, "clipboardData", {
+      value: { files: [], getData: (format: string) => (format === "text/plain" ? "edited" : "") },
+    });
+    component.get(".ProseMirror").element.dispatchEvent(paste);
     await flushPromises();
 
     expect(findButton(component, "Cancel").disabled).toBe(false);

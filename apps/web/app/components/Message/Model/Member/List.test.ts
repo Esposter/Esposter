@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 import MessageModelMemberList from "#src/components/Message/Model/Member/List.vue";
-import UiList from "#src/components/Ui/List/Index.vue";
 import UiPopover from "#src/components/Ui/Popover.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
@@ -47,10 +46,9 @@ describe("messageModelMemberList", () => {
       { attachTo: document.body },
     );
     await flushPromises();
-    const list = component.getComponent(UiList);
-    list.vm.$emit("select", firstMember.id);
+    await component.get(`[data-member-id="${firstMember.id}"]`).trigger("click");
     await flushPromises();
-    list.vm.$emit("select", secondMember.id);
+    await component.get(`[data-member-id="${secondMember.id}"]`).trigger("click");
     await flushPromises();
     component.get('[role="dialog"]').element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
     await flushPromises();

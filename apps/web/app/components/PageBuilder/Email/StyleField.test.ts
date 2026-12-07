@@ -2,7 +2,6 @@
 import type { EmailStyleField } from "#src/models/pageBuilder/EmailStyleField";
 
 import PageBuilderEmailStyleField from "#src/components/PageBuilder/Email/StyleField.vue";
-import UiColorField from "#src/components/Ui/ColorField.vue";
 import UiSwitch from "#src/components/Ui/Switch.vue";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { MjmlAttributeKind } from "mjml-blocks";
@@ -12,7 +11,7 @@ describe("pageBuilderEmailStyleField", () => {
   const FIELD_NAME = "a";
   const ENUM_OPTION = "a";
   const ENUM_OTHER_OPTION = "b";
-  const COLOR_VALUE = "a";
+  const COLOR_VALUE = "#123456";
   const BOOLEAN_NAME = "a";
   const createField = (type: EmailStyleField["type"], overrides: Partial<EmailStyleField> = {}): EmailStyleField => ({
     isSet: false,
@@ -42,7 +41,7 @@ describe("pageBuilderEmailStyleField", () => {
     const component = await mountSuspended(PageBuilderEmailStyleField, {
       props: { field: createField({ kind: MjmlAttributeKind.Color }) },
     });
-    component.findComponent(UiColorField).vm.$emit("update:modelValue", COLOR_VALUE);
+    await component.get<HTMLInputElement>('input[type="color"]').setValue(COLOR_VALUE);
 
     expect(component.emitted("update")).toStrictEqual([[COLOR_VALUE]]);
   });
@@ -53,7 +52,7 @@ describe("pageBuilderEmailStyleField", () => {
     const component = await mountSuspended(PageBuilderEmailStyleField, {
       props: { field: createField({ kind: MjmlAttributeKind.Boolean }, { name: BOOLEAN_NAME, placeholder: "false" }) },
     });
-    component.findComponent(UiSwitch).vm.$emit("update:modelValue", true);
+    await component.get('[role="switch"]').trigger("click");
 
     expect(component.findComponent(UiSwitch).props("modelValue")).toBe(false);
     expect(component.emitted("update")).toStrictEqual([["true"]]);

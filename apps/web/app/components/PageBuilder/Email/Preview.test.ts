@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+/* oxlint-disable selector-ban/no-restricted-syntax -- exception: the exposed findings are what the tests read */
 import type { EmailDocument } from "#src/models/pageBuilder/EmailDocument";
 
 import { EmailValidationLevel } from "#shared/models/pageBuilder/EmailValidationLevel";

@@ -143,7 +143,7 @@ describe("pageBuilderStylePanel", () => {
     await getWidthInput().setValue("10px}");
 
     setSelectedNodeId(TEST_ID, TEST_THIRD_ID);
-    await component.vm.$nextTick();
+    await nextTick();
 
     expect((getWidthInput().element as HTMLInputElement).value).toBe("");
   });

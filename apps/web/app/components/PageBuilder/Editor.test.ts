@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+/* oxlint-disable selector-ban/no-restricted-syntax -- runtime: happy-dom gives the canvas frame no document to key */
 import type { ResourceListPage } from "#shared/models/resource/ResourceListPage";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
@@ -640,9 +641,8 @@ describe("pageBuilderEditor", () => {
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
     const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    component
-      .findComponent(PageBuilderCanvas)
-      .vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Delete" }));
+    const canvas = component.findComponent(PageBuilderCanvas);
+    canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Delete" }));
 
     expect(getDocument(resourceId)?.content.map(({ props }) => props.id)).toStrictEqual([TEST_OTHER_ID]);
   });
@@ -665,9 +665,8 @@ describe("pageBuilderEditor", () => {
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
     const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    component
-      .findComponent(PageBuilderCanvas)
-      .vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Enter" }));
+    const canvas = component.findComponent(PageBuilderCanvas);
+    canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Enter" }));
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });

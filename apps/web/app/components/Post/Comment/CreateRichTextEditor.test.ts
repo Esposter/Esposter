@@ -1,11 +1,22 @@
 // @vitest-environment nuxt
+import type { VueWrapper } from "@vue/test-utils";
+
 import PostCommentCreateRichTextEditor from "#src/components/Post/Comment/CreateRichTextEditor.vue";
-import PostDescriptionEditor from "#src/components/Post/Description/Editor.vue";
 import { findButton } from "#src/services/shared/findButton.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
+
+// The text is pasted into the editor, which takes it at the caret as a reader's paste does
+const pasteText = async (component: Pick<VueWrapper, "get">, text: string) => {
+  const paste = new Event("paste", { bubbles: true, cancelable: true });
+  Object.defineProperty(paste, "clipboardData", {
+    value: { files: [], getData: (format: string) => (format === "text/plain" ? text : "") },
+  });
+  component.get(".ProseMirror").element.dispatchEvent(paste);
+  await flushPromises();
+};
 
 describe("postCommentCreateRichTextEditor", () => {
   // A typed space is a paragraph the reader sees as nothing, so Comment stays disabled for it, where a check on the
@@ -14,13 +25,11 @@ describe("postCommentCreateRichTextEditor", () => {
     expect.hasAssertions();
 
     const component = await mountSuspended(PostCommentCreateRichTextEditor, { props: { parentId: v7() } });
-    component.findComponent(PostDescriptionEditor).vm.$emit("update:modelValue", "<p> </p>");
-    await flushPromises();
+    await pasteText(component, " ");
 
     expect(findButton(component, "Comment").disabled).toBe(true);
 
-    component.findComponent(PostDescriptionEditor).vm.$emit("update:modelValue", "<p>a</p>");
-    await flushPromises();
+    await pasteText(component, "a");
 
     expect(findButton(component, "Comment").disabled).toBe(false);
   });
