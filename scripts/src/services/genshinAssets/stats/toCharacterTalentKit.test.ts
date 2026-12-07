@@ -10,6 +10,7 @@ describe(toCharacterTalentKit, () => {
   const NORMAL_ATTACK_ID = 1;
   const SKILL_ID = 2;
   const BURST_ID = 3;
+  const UNNAMED_SKILL_ID = 4;
   const NORMAL_ATTACK_NAME_TEXT_HASH = 101;
   const SKILL_NAME_TEXT_HASH = 102;
   const BURST_NAME_TEXT_HASH = 103;
@@ -48,6 +49,10 @@ describe(toCharacterTalentKit, () => {
         proudSkillGroupId: 12,
       },
     ],
+    [
+      UNNAMED_SKILL_ID,
+      { cdTime: 10, costElemVal: 0, id: UNNAMED_SKILL_ID, maxChargeNum: 1, nameTextMapHash: 0, proudSkillGroupId: 14 },
+    ],
   ]);
   // The first level's name of each proud skill group, which a passive is named by
   const proudSkillNameTextIdMap: ReadonlyMap<number, string> = new Map([[22, PASSIVE_NAME_TEXT_ID]]);
@@ -67,21 +72,62 @@ describe(toCharacterTalentKit, () => {
     talents: [],
   };
 
+  const PASSIVE = { nameTextId: PASSIVE_NAME_TEXT_ID, phase: 4, proudSkillGroupId: 22 };
+  const TALENT_GROUP_IDS = {
+    [CombatTalent.ElementalBurst]: 13,
+    [CombatTalent.ElementalSkill]: 12,
+    [CombatTalent.NormalAttack]: 11,
+  };
+  const TALENT_NAMES = {
+    [CombatTalent.ElementalBurst]: { nameTextId: String(BURST_NAME_TEXT_HASH) },
+    [CombatTalent.ElementalSkill]: { nameTextId: String(SKILL_NAME_TEXT_HASH) },
+    [CombatTalent.NormalAttack]: { nameTextId: String(NORMAL_ATTACK_NAME_TEXT_HASH) },
+  };
+
   test("takes the talents, their names and the passives of the first set that names all three", () => {
     expect.hasAssertions();
     expect(
       toCharacterTalentKit(CHARACTER_ID, [OWN_DEPOT, ELEMENT_DEPOT], skillMap, proudSkillNameTextIdMap),
     ).toStrictEqual({
       characterId: CHARACTER_ID,
-      passives: [{ nameTextId: PASSIVE_NAME_TEXT_ID, phase: 4, proudSkillGroupId: 22 }],
-      talentGroupIds: {
-        [CombatTalent.ElementalBurst]: 13,
-        [CombatTalent.ElementalSkill]: 12,
-        [CombatTalent.NormalAttack]: 11,
-      },
+      passives: [PASSIVE],
+      talentGroupIds: TALENT_GROUP_IDS,
+      talentNames: TALENT_NAMES,
+    });
+  });
+
+  test("drops a passive that no first-level row names, keeping the rest of the kit", () => {
+    expect.hasAssertions();
+    expect(
+      toCharacterTalentKit(
+        CHARACTER_ID,
+        [{ ...ELEMENT_DEPOT, LLEFDMDOMGG: [...ELEMENT_DEPOT.LLEFDMDOMGG, { DHIEHDPAFGI: 1, proudSkillGroupId: 23 }] }],
+        skillMap,
+        proudSkillNameTextIdMap,
+      ),
+    ).toStrictEqual({
+      characterId: CHARACTER_ID,
+      passives: [PASSIVE],
+      talentGroupIds: TALENT_GROUP_IDS,
+      talentNames: TALENT_NAMES,
+    });
+  });
+
+  test("drops the name of a combat talent whose skill names no text, keeping its group", () => {
+    expect.hasAssertions();
+    expect(
+      toCharacterTalentKit(
+        CHARACTER_ID,
+        [{ ...ELEMENT_DEPOT, skills: [NORMAL_ATTACK_ID, UNNAMED_SKILL_ID, 0, 0] }],
+        skillMap,
+        proudSkillNameTextIdMap,
+      ),
+    ).toStrictEqual({
+      characterId: CHARACTER_ID,
+      passives: [PASSIVE],
+      talentGroupIds: { ...TALENT_GROUP_IDS, [CombatTalent.ElementalSkill]: 14 },
       talentNames: {
         [CombatTalent.ElementalBurst]: { nameTextId: String(BURST_NAME_TEXT_HASH) },
-        [CombatTalent.ElementalSkill]: { nameTextId: String(SKILL_NAME_TEXT_HASH) },
         [CombatTalent.NormalAttack]: { nameTextId: String(NORMAL_ATTACK_NAME_TEXT_HASH) },
       },
     });

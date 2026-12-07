@@ -8,7 +8,8 @@ import { characterTalentKitSchema, CombatTalent } from "genshin-world/definition
 // Talents, the sets given in the order they are read (`getCharacterSkillDepotRows`). Each combat talent is named by its
 // Skill, and each passive by its proud skill group's name in `proudSkillNameTextIdMap`. Its passives are the ones that
 // Same set opens. A set naming none for one of them is passed over, as the Traveler's own form is, whose Elemental
-// Skill and Burst its element forms hold
+// Skill and Burst its element forms hold. A passive with no name is left out, and a combat talent whose skill names no
+// Text keeps its group without a name, so one nameless entry does not drop the rest of the kit
 export const toCharacterTalentKit = (
   characterId: number,
   depotRows: readonly ExcelSkillDepotRow[],
@@ -27,22 +28,24 @@ export const toCharacterTalentKit = (
       [CombatTalent.ElementalSkill]: getProudSkillGroupId(elementalSkillId),
       [CombatTalent.NormalAttack]: getProudSkillGroupId(normalAttackSkillId),
     };
+    const talentNameTextIdEntries = [
+      [CombatTalent.ElementalBurst, getSkillNameTextId(energySkill)],
+      [CombatTalent.ElementalSkill, getSkillNameTextId(elementalSkillId)],
+      [CombatTalent.NormalAttack, getSkillNameTextId(normalAttackSkillId)],
+    ] as const;
     if (Object.values(talentGroupIds).every((groupId) => groupId > 0))
       return characterTalentKitSchema.parse({
         characterId,
-        passives: LLEFDMDOMGG.filter(({ proudSkillGroupId }) => proudSkillGroupId > 0).map(
-          ({ DHIEHDPAFGI, proudSkillGroupId }) => ({
-            nameTextId: proudSkillNameTextIdMap.get(proudSkillGroupId) ?? "",
-            phase: DHIEHDPAFGI,
-            proudSkillGroupId,
-          }),
-        ),
+        passives: LLEFDMDOMGG.flatMap(({ DHIEHDPAFGI, proudSkillGroupId }) => {
+          const nameTextId = proudSkillNameTextIdMap.get(proudSkillGroupId);
+          return proudSkillGroupId > 0 && nameTextId ? [{ nameTextId, phase: DHIEHDPAFGI, proudSkillGroupId }] : [];
+        }),
         talentGroupIds,
-        talentNames: {
-          [CombatTalent.ElementalBurst]: { nameTextId: getSkillNameTextId(energySkill) },
-          [CombatTalent.ElementalSkill]: { nameTextId: getSkillNameTextId(elementalSkillId) },
-          [CombatTalent.NormalAttack]: { nameTextId: getSkillNameTextId(normalAttackSkillId) },
-        },
+        talentNames: Object.fromEntries(
+          talentNameTextIdEntries
+            .filter(([, nameTextId]) => nameTextId)
+            .map(([talent, nameTextId]) => [talent, { nameTextId }]),
+        ),
       });
   }
   return undefined;

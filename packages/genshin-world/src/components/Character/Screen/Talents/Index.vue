@@ -66,7 +66,8 @@ const talentPanel = computed(() => {
     // A talent at its last level draws no Upgrade and names no reason, the game showing neither
     isUpgradeDisabled: rows.map(({ refusal }) => refusal !== undefined),
     levelTexts: rows.map(({ level }) => fillGameTextValues(gameText[GameTextKey.LevelFormat], level)),
-    names: rows.map(({ talent }) => nameText[kit.talentNames[talent].nameTextId] || ""),
+    // A talent whose skill names no text has no name entry, and its row shows the name blank
+    names: rows.map(({ talent }) => nameText[kit.talentNames[talent]?.nameTextId || ""] || ""),
     passiveNames: kit.passives.map(({ nameTextId }) => nameText[nameTextId] || ""),
     phases: rows.map(({ upgrade }) =>
       upgrade ? fillGameTextValues(gameText[GameTextKey.TalentPhaseRequired], upgrade.phase) : "",
