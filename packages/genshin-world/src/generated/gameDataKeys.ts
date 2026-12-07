@@ -488,6 +488,7 @@ export const GameDataKeys = {
     },
   },
   reputation: { functions: "reputation/functions", mondstadt: "reputation/mondstadt" },
+  residents: { bodies: "residents/bodies" },
   sceneGroups: { scene3: "sceneGroups/scene3" },
   sceneNpcBorn: { scene3: "sceneNpcBorn/scene3" },
   shops: {

@@ -2624,6 +2624,12 @@
       "scope": "reputation/mondstadt",
       "sha256": "e48d903928180b1a29e15fb056c8eec34610e36b6c17397f919ad672d31f52d4"
     },
+    "residents/bodies": {
+      "bytes": 8670,
+      "extension": ".json",
+      "scope": "residents/bodies",
+      "sha256": "8c29826012ca01495f70777420f7f45dbfc8e7254b0c6dd6a54331d8a792bee5"
+    },
     "sceneGroups/scene3": {
       "bytes": 279178,
       "extension": ".json",
