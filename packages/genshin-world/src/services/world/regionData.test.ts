@@ -16,6 +16,7 @@ import { readGameData } from "#src/services/data/readGameData";
 import { readGameDataIndex } from "#src/services/data/readGameDataIndex";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { readResidentBodies } from "#src/services/resident/readResidentBodies";
 import { jsonDateParse } from "@esposter/shared";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -110,6 +111,12 @@ describe("regionData", () => {
             ),
           ),
         ),
+    },
+    {
+      name: "resident's body",
+      published: async () => new Set(Object.keys(await readResidentBodies(GAME_DATA_LOCAL_BASE_URL))),
+      references: (regions: RegionData[]) =>
+        regions.flatMap(({ residents }) => residents.map(({ id }) => ({ id, source: id }))),
     },
     ...[
       {
