@@ -663,11 +663,13 @@ overrides:
   '@cloudflare/realtimekit>uuid': ^14.0.3
   minimatch@<11.0.1: ^11.0.11
   glob@<14.0.6: ^14.0.6
-  skills>tar: ^8.1.5
   nitro: npm:nitro-nightly@latest
   oxc-parser: ^0.162.0
   vite: ^8.4.1
   vite-plus>@oxlint/plugins: ^1.97.0
+  vite-plus>oxfmt: ^0.82.0
+  vite-plus>oxlint: ^1.97.0
+  vite-plus>tsrs: ^7.1.0-rc.1
   vite-plus>@vitest/browser: ^5.1.2
   vite-plus>@vitest/browser-preview: ^5.1.2
   vite-plus>@vitest/mocker: ^5.1.2
@@ -675,9 +677,6 @@ overrides:
   vite-plus>@vitest/snapshot: ^5.1.2
   vite-plus>@vitest/spy: ^5.1.2
   vite-plus>@vitest/utils: ^5.1.2
-  vite-plus>oxfmt: ^0.82.0
-  vite-plus>oxlint: ^1.97.0
-  vite-plus>tsrs: ^7.1.0-rc.1
   vite-plus>vitest: ^5.1.2
 
 packageExtensionsChecksum: sha256-UmGml4kneNNKc/BwAORVOR6lIEUtbegsk51xaXV5VO0=
@@ -20706,7 +20705,7 @@ snapshots:
   skills@1.9.0:
     dependencies:
       nostics: 1.4.0
-      tar: 8.1.5
+      tar: 7.5.24
       yaml: 2.9.1
 
   slick@1.12.2: {}

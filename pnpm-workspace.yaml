@@ -15,10 +15,12 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
   workerd: true
+
 # Every non-frozen install dedupes as it resolves, so a hand bump and a Renovate branch leave the same lockfile a
 # `pnpm dedupe` would; a frozen install (CI) never rewrites it.
 # The lockfile records these settings, so a `pnpm run` after a frozen install does not start a second install
 autoDedupe: true
+
 # A recursive run reports every project's result rather than stopping at the first failure and killing the rest,
 # Because almost every one here is a check: a check reads the tree and produces nothing, so a bailed run hides
 # However many failures sat behind the first, and each one hidden is another full round of fix-and-rerun. The run
@@ -216,26 +218,34 @@ minimumReleaseAge: 0
 nodeOptions: --max-old-space-size=8192 --trace-warnings
 
 overrides:
-  # RealtimeKit declares uuid `^8.3.2`, below the patched 11.1.1 of GHSA-w5hq-g745-h8pq: drop once it declares a patched range
+  # RealtimeKit 2.2.0, its latest, still declares uuid `^8.3.2`, below the patched 11.1.1 of
+  # GHSA-w5hq-g745-h8pq: drop once a release declares a patched range
   "@cloudflare/realtimekit>uuid": ^14.0.3
-  # Arborist, lerna-lite's publish, sigstore's tuf and js-beautify's editorconfig still declare minimatch 10, below the
-  # patched 11.0.1 of GHSA-g3hv-75wg-m249, which glob and map-workspaces already take: drop once those declare 11
+  # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
+  # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
+  # below 11.0.1
   "minimatch@<11.0.1": ^11.0.11
-  # js-beautify and mjml-cli still declare glob 13, and lerna's npm packages an older one, below the patched 14.0.6 of
-  # GHSA-c6wh-w8c3-cv3g: drop once those declare 14
+  # Without it the lockfile resolves glob 13.0.7 through js-beautify, mjml-cli and three npm packages, below the patched
+  # 14.0.6 of GHSA-c6wh-w8c3-cv3g: drop once no lockfile package resolves below 14.0.6
   "glob@<14.0.6": ^14.0.6
-  # openspec pins a skills release on tar 7, and skills makes only calls tar 8 keeps: drop once skills declares 8. The
-  # copies under node-gyp and pacote stay, since both stream through an interface tar 8 removed
-  "skills>tar": ^8.1.5
+  # Without it the lockfile holds a second `nitro@3.0.261103-rc` beside the nightly the alias installs: drop with the
+  # alias, once Nitro 3 reaches `latest` (the @TODO above the catalog entry)
   nitro: "catalog:"
-  # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree, so the stable and nightly stacks each took their
-  # own 0.140, 0.153, 0.154 or 0.155 copy, and `nuxt-nightly` split into peer variants that each declare a separate `NuxtApp`.
-  # One forced copy keeps a single `nuxt-nightly`; remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
+  # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
+  # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
+  # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core@8.4.0`, beside the catalog's
+  # vite. Drop once vite-plus stops aliasing `vite` onto that core
   vite: "catalog:"
-  # vp runs the catalog's tools rather than the exact copies vite-plus pins, so the lockfile holds one of each and
-  # Renovate keeps owning their versions; its `vite`, aliased to Vite+'s own core, takes the global `vite` above.
+  # vite-plus 1.9.0 pins these exactly; without these the lockfile holds its copies beside the catalog's. Drop each once
+  # vite-plus stops pinning it exactly
   vite-plus>@oxlint/plugins: "catalog:"
+  vite-plus>oxfmt: "catalog:"
+  vite-plus>oxlint: "catalog:"
+  vite-plus>tsrs: "catalog:"
+  # vite-plus 1.9.0 pins vitest and the @vitest/* packages at 5.1.2 exactly. The catalog resolves 5.1.2 too today, so the
+  # lockfile is unchanged without these; a catalog move past 5.1.2 would leave vite-plus's copies beside it. Drop once
+  # vite-plus stops pinning them exactly
   "vite-plus>@vitest/browser": "catalog:"
   "vite-plus>@vitest/browser-preview": "catalog:"
   "vite-plus>@vitest/mocker": "catalog:"
@@ -243,9 +253,6 @@ overrides:
   "vite-plus>@vitest/snapshot": "catalog:"
   "vite-plus>@vitest/spy": "catalog:"
   "vite-plus>@vitest/utils": "catalog:"
-  vite-plus>oxfmt: "catalog:"
-  vite-plus>oxlint: "catalog:"
-  vite-plus>tsrs: "catalog:"
   vite-plus>vitest: "catalog:"
 
 packageExtensions:
@@ -347,9 +354,11 @@ permissions:
     skills: true
 
 shellEmulator: true
+
 skills:
   dirs:
     - .agents/skills
+
 # Every checkout on a machine, and every CI job, links its packages from one virtual store under the pnpm store's
 # `links` folder, so a worktree's install only writes symlinks and the machine holds one copy of each resolved package
 # rather than one per checkout. This file is the one place the layout is set: a `vp run` task starts a pnpm of its own,

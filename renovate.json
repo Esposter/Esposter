@@ -71,6 +71,11 @@
         "@nuxt/schema",
         "@nuxt/schema-nightly"
       ]
+    },
+    {
+      "allowedVersions": "<15",
+      "description": "`glob` is the package the `glob@<14.0.6` override in `pnpm-workspace.yaml` forces onto the 14 line, and Renovate matches a rule on the package name, not on the override's key. The 14 line's patches merge as they land. glob 15 would reach js-beautify, mjml-cli and the npm packages that resolve 13 today, so the cap keeps the bot off that major and a person takes it by reading its release notes.",
+      "matchPackageNames": ["glob"]
     }
   ],
   "rangeStrategy": "bump"
