@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "Diminuir",
   "UI_BUTTON_TEAM_ACTIVATED": "Implantado",
   "UI_BUTTON_ZOOM": "Zoom",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "Consuma {0} Gema(s) Essencial(is) para obter {1} Resina(s) Original(is).",
+  "UI_BUY_WORLD_STAMINA_TITLE": "Reabastecer Resina Original",
   "UI_CHARACTER_DETAIL": "Informação Detalhada",
   "UI_CHAT_CHAT_BUTTON": "Bate-papo",
   "UI_CLOCK_PAGE_CURRENT_TIME": "Horário Atual",

@@ -1286,6 +1286,7 @@ useWorldSaveSync({
           :subarea-labels
           :wallet
           @close="closeScreen()"
+          @update:wallet="(nextWallet) => setWallet(nextWallet)"
           @jump="(pose) => {
             closeScreen();
             teleport(pose, jumpTo);

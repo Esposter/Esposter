@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "ลด",
   "UI_BUTTON_TEAM_ACTIVATED": "ทำการต่อสู้อยู่",
   "UI_BUTTON_ZOOM": "ซูม",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "ใช้ Primogem x{0} เพื่อฟื้นฟู Original Resin x{1}",
+  "UI_BUY_WORLD_STAMINA_TITLE": "เสริม Original Resin",
   "UI_CHARACTER_DETAIL": "รายละเอียด",
   "UI_CHAT_CHAT_BUTTON": "แชท",
   "UI_CLOCK_PAGE_CURRENT_TIME": "เวลาปัจจุบัน",

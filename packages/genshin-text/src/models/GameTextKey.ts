@@ -653,6 +653,10 @@ export const GameTextKey = {
   RecommendedLevel: "UI_QUEST_RECOMMEND_LEVEL",
   // The Remarkable Chest, the kind found in a few regions and rewarding blueprints, as the game names it
   RemarkableChest: "26276094",
+  // The title of the dialog that refills Original Resin with Primogems, opened from the map's top bar's plus
+  ReplenishOriginalResin: "UI_BUY_WORLD_STAMINA_TITLE",
+  // The line under that title, its Primogems and its Original Resin in place of `{0}` and `{1}`
+  ReplenishOriginalResinCost: "UI_BUY_WORLD_STAMINA_COST_LABEL",
   // The mark of a Reputation level the player has reached, worded as the game words a finished donation, "Completed"
   ReputationLevelReached: "REPUTATION_DONATION_DEMAND_FINISH",
   ReputationNotAchieved: "UI_WISHINGPOND_OFFERING_LEVEL_UNREACH",

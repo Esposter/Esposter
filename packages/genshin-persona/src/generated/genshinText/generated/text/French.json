@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "Réduire",
   "UI_BUTTON_TEAM_ACTIVATED": "Déployée",
   "UI_BUTTON_ZOOM": "Zoomer",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "Dépensez {0} primo-gemme(s) pour recharger {1} Résine(s) originelle(s).",
+  "UI_BUY_WORLD_STAMINA_TITLE": "Recharger la Résine originelle",
   "UI_CHARACTER_DETAIL": "Détails",
   "UI_CHAT_CHAT_BUTTON": "Tchat",
   "UI_CLOCK_PAGE_CURRENT_TIME": "Heure actuelle",

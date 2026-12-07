@@ -58,7 +58,7 @@ interface Props {
 const metres = defineModel<number>("metres", { required: true });
 const { camera, catalogue, explorationAreas, gameText, landmarks, nameText, recordedDoingIds, subareaLabels } =
   defineProps<Props>();
-const emit = defineEmits<{ close: []; jump: [pose: WorldJumpPose] }>();
+const emit = defineEmits<{ close: []; jump: [pose: WorldJumpPose]; "update:wallet": [wallet: Wallet] }>();
 // The landmark chosen on the map or in the list, whose teleport panel names its area and jumps there on its Teleport
 // Button alone, so a stray click on the map never teleports
 const chosenLandmark = shallowRef<PlaceLandmark>();
@@ -163,7 +163,13 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
     </ul>
     <MapJumpList class="jumps" :catalogue :game-text :landmarks @jump="(landmark) => chooseLandmark(landmark)" />
     <MapOverlayRegionTag v-if="regionTag" :name="regionTag.name" :progress-segments="regionTag.progressSegments" />
-    <MapOverlayResin :game-text :now :resin-param :wallet />
+    <MapOverlayResin
+      :game-text
+      :now
+      :resin-param
+      :wallet
+      @update:wallet="(nextWallet) => emit('update:wallet', nextWallet)"
+    />
     <MapOverlayDomainsOnly :game-text />
     <MapOverlayTeleport v-model:landmark="chosenLandmark" :catalogue :game-text @jump="(pose) => emit('jump', pose)" />
     <MapOverlayClose :game-text @close="emit('close')" />

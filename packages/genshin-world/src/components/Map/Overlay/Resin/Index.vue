@@ -4,9 +4,12 @@ import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { GameText } from "genshin-text";
 
 import { Currency } from "#src/models/inventory/Currency";
+import { refillOriginalResinWithPrimogems } from "#src/services/originalResin/refillOriginalResinWithPrimogems";
 import { regenerateOriginalResin } from "#src/services/originalResin/regenerateOriginalResin";
-import { GameTextKey } from "genshin-text";
-import { computed } from "vue";
+import { ConfirmDialog, DiscButton } from "genshin-interface";
+import { GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
+import { fillGameTextValues, GameTextKey } from "genshin-text";
+import { computed, shallowRef } from "vue";
 
 interface Props {
   gameText: GameText;
@@ -17,14 +20,57 @@ interface Props {
 }
 
 const { now, resinParam, wallet } = defineProps<Props>();
+const emit = defineEmits<{
+  // The wallet after the Original Resin is refilled with Primogems, which the host keeps
+  "update:wallet": [wallet: Wallet];
+}>();
 const originalResin = computed(() => regenerateOriginalResin(wallet, now, resinParam)[Currency.OriginalResin]);
+// The refill the plus offers, with the Primogems it takes, or undefined where the game refuses one, which leaves the
+// Plus disabled
+const refill = computed(() => {
+  const refilledWallet = refillOriginalResinWithPrimogems(wallet, now, resinParam);
+  if (!refilledWallet) return undefined;
+
+  return { price: wallet[Currency.Primogem] - refilledWallet[Currency.Primogem], wallet: refilledWallet };
+});
+const isRefillOpen = shallowRef(false);
 </script>
 
 <template>
   <p class="resin">
     <span>{{ gameText[GameTextKey.OriginalResin] }}</span>
     <span>{{ originalResin }}/{{ resinParam.originalResinCap }}</span>
+    <DiscButton
+      class="plus"
+      :disabled="!refill"
+      :label="gameText[GameTextKey.ReplenishOriginalResin]"
+      :size="32"
+      @click="isRefillOpen = true"
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M 0 8 H 16 M 8 0 V 16" />
+      </svg>
+    </DiscButton>
   </p>
+  <!-- The dialog sits over the screen, outside the pill that holds the count -->
+  <ConfirmDialog
+    v-if="refill && isRefillOpen"
+    :cancel-label="gameText[GameTextKey.Cancel]"
+    :confirm-label="gameText[GameTextKey.Confirm]"
+    :text="
+      fillGameTextValues(
+        gameText[GameTextKey.ReplenishOriginalResinCost],
+        refill.price,
+        resinParam.primogemResinRestore,
+      )
+    "
+    :title="gameText[GameTextKey.ReplenishOriginalResin]"
+    @cancel="isRefillOpen = false"
+    @confirm="() => {
+      emit('update:wallet', refill.wallet);
+      isRefillOpen = false;
+    }"
+  />
 </template>
 
 <style scoped>
@@ -46,5 +92,24 @@ const originalResin = computed(() => regenerateOriginalResin(wallet, now, resinP
   background: rgb(24 30 40 / 0.6);
   color: #ece5d7;
   font-size: calc(var(--unit) * 26);
+}
+
+/* Provisional: the plus is a light disc 32 units across that overhangs the pill's end by a unit, copied from the
+   inventory's top-up, its mark the same ink, until the map top bar clip measures it. A refill the game refuses is faded
+   and presses nothing, the game's own look for it provisional until a recording shows one */
+.plus {
+  margin-right: calc(var(--unit) * -17);
+}
+
+.plus svg {
+  width: calc(var(--unit) * 16);
+  height: calc(var(--unit) * 16);
+  fill: none;
+  stroke: v-bind(GAME_REPLY_HOVER_INK);
+  stroke-width: 3;
+}
+
+.plus:disabled {
+  opacity: 0.4;
 }
 </style>

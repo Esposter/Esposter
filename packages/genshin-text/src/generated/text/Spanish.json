@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "Disminuir",
   "UI_BUTTON_TEAM_ACTIVATED": "Enviado",
   "UI_BUTTON_ZOOM": "Hacer Zoom",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "Consumir {0} Protogemas para obtener {1} Resina original",
+  "UI_BUY_WORLD_STAMINA_TITLE": "Obtener Resina original",
   "UI_CHARACTER_DETAIL": "Detalles",
   "UI_CHAT_CHAT_BUTTON": "Chat",
   "UI_CLOCK_PAGE_CURRENT_TIME": "Hora actual",

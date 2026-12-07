@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "減少",
   "UI_BUTTON_TEAM_ACTIVATED": "已出戰",
   "UI_BUTTON_ZOOM": "縮放",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "消耗{0}個原石，補充{1}個原粹樹脂",
+  "UI_BUY_WORLD_STAMINA_TITLE": "補充原粹樹脂",
   "UI_CHARACTER_DETAIL": "詳細資訊",
   "UI_CHAT_CHAT_BUTTON": "聊天",
   "UI_CLOCK_PAGE_CURRENT_TIME": "目前時間",

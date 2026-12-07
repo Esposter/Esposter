@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "Kurangi",
   "UI_BUTTON_TEAM_ACTIVATED": "Bertarung",
   "UI_BUTTON_ZOOM": "Zoom",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "Konsumsi {0} Primogem untuk mengisi {1} Original Resin",
+  "UI_BUY_WORLD_STAMINA_TITLE": "Pengisian Original Resin",
   "UI_CHARACTER_DETAIL": "Rincian",
   "UI_CHAT_CHAT_BUTTON": "Obrolan",
   "UI_CLOCK_PAGE_CURRENT_TIME": "Waktu Saat Ini",

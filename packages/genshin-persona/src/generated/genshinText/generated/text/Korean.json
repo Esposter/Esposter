@@ -296,6 +296,8 @@
   "UI_BUTTON_REDUCE": "감소",
   "UI_BUTTON_TEAM_ACTIVATED": "출전 중",
   "UI_BUTTON_ZOOM": "화면 조절",
+  "UI_BUY_WORLD_STAMINA_COST_LABEL": "{0} 원석을 소모해 퓨어 레진을 {1}개 보충합니다",
+  "UI_BUY_WORLD_STAMINA_TITLE": "퓨어 레진 보충",
   "UI_CHARACTER_DETAIL": "상세 정보",
   "UI_CHAT_CHAT_BUTTON": "채팅",
   "UI_CLOCK_PAGE_CURRENT_TIME": "현재 시간",
