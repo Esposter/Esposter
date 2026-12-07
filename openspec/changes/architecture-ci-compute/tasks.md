@@ -5,7 +5,7 @@ The ruleset changes before the matrix does. What only a real run can show is tic
 ## 1. Stop repeating work
 
 - [ ] 1.1 Move the benchmark job into `.github/workflows/CI.yaml`, running on every event but a push, and delete its workflow. Verify: the next push starts no benchmark, which holds 'A push runs no benchmark'; the job's condition is the whole behaviour, so no test of ours.
-- [ ] 1.2 Add the first job that, on a push to `main`, asks for a green `ai/queue` run of the commit, and condition every other job on its answer. Verify: the next push to `main` of a green commit shows every job skipped and Deploy still following, which holds 'A commit main receives after a green run runs no check'; 'A commit with no green run is checked' is the same condition's other answer. A job missing the condition only spends minutes, so no test of ours.
+- [ ] 1.2 Add the first job that, on a push to `main`, waits for the `ai/queue` run of the commit, and condition every other job on its answer. Verify: the next push to `main` of a green commit shows every job skipped and Deploy still following, which holds 'A commit main receives after a green run runs no check' and 'A run still going is waited for'; 'A commit with no green run is checked' is the same condition's other answer. A job missing the condition only spends minutes, so no test of ours.
 
 ## 2. Move the base
 

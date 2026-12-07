@@ -2,7 +2,7 @@
 
 ### Requirement: A commit is checked once
 
-A push to `main` SHALL run no CI check on a commit that a run of the queue branch already passed every check of.
+A push to `main` SHALL run no CI check on a commit whose run on the queue branch passes every check, waiting for that run when it is still going.
 
 #### Scenario: A commit main receives after a green run runs no check
 
@@ -11,9 +11,15 @@ A push to `main` SHALL run no CI check on a commit that a run of the queue branc
 - **THEN** every check is skipped
 - **AND** the run is green
 
+#### Scenario: A run still going is waited for
+
+- **GIVEN** a commit whose run on the queue branch has not finished
+- **WHEN** it is pushed to `main` and that run then passes
+- **THEN** every check is skipped
+
 #### Scenario: A commit with no green run is checked
 
-- **GIVEN** a commit whose earlier run failed or did not finish
+- **GIVEN** a commit whose run on the queue branch failed or was cancelled
 - **WHEN** it is pushed to `main`
 - **THEN** every check runs
 

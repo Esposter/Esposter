@@ -43,9 +43,9 @@ The base is found from successful runs today, so any red job, a lint warning inc
 
 ### A commit is checked once
 
-`main` receives only commits `ai/queue` ran, and CI runs there again. A first job asks whether this commit already has a successful run of the workflow; when it does, every other job is skipped and the run is green, so [Deploy](../../specs/architecture/monorepo-tooling/design.md), which builds from the commit itself, still follows it. A commit with no green run is checked in full. `main` requires no status check, so a skipped job blocks nothing there.
+`main` receives only commits `ai/queue` ran, and CI runs there again. A first job waits for the queue branch's run of this commit; when that run passes, every other job is skipped and the run is green, so [Deploy](../../specs/architecture/monorepo-tooling/design.md), which builds from the commit itself, still follows it. A commit with no green run is checked in full. `main` requires no status check, so a skipped job blocks nothing there.
 
-Rejected: **no CI on `main`**, which the deploy follows, and which a commit whose queue run was replaced still needs.
+Rejected: **asking only for a run that has already finished**. `main` is moved while the commit's run is still going, so over days of pushes none had finished in time and the question never skipped anything. Rejected: **no CI on `main`**, which the deploy follows, and which a commit whose queue run was replaced still needs.
 
 ### Benchmarks move off the push
 
