@@ -7,6 +7,7 @@ import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResp
 import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
 import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
+import { flushPromises } from "@vue/test-utils";
 import { IMAGE_SIZE_STEP } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -36,12 +37,16 @@ const loadWorker = async () => {
   const { listener, scope } = await loadWorkerScope(() => import("#src/workers/imageStudio"));
   // Read after the worker loads, from the same module registry it registered its synchronized functions in
   const { waitForSynchronizedFunctions } = await import("@esposter/shared");
+  // Sends without waiting, for a request that must arrive while another still runs
+  const send = (request: unknown) => listener?.(new MessageEvent("message", { data: request }));
   return {
     post: async (request: unknown) => {
-      listener?.(new MessageEvent("message", { data: request }));
+      send(request);
       await waitForSynchronizedFunctions();
     },
     scope,
+    send,
+    waitForSynchronizedFunctions,
   };
 };
 
@@ -193,5 +198,35 @@ describe("imageStudio", () => {
       id: 1,
       type: ImageStudioResponseType.Error,
     });
+  });
+
+  test("a load waits for the generation running before it", async () => {
+    expect.hasAssertions();
+
+    await holdFiles();
+    const { post, scope, send, waitForSynchronizedFunctions } = await loadWorker();
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+    const { promise: running, resolve: run } = Promise.withResolvers<void>();
+    const { promise: held, resolve: release } = Promise.withResolvers<void>();
+    denoiserRun = async () => {
+      run();
+      await held;
+      return { velocity: createVelocity() };
+    };
+    send(generateRequest(2));
+    await running;
+    // Other files, so the load would release the sessions the generation is running on
+    send({ files: { ...files, tokenizer: files.decoder.graph }, id: 3, method: ImageStudioMethod.Load });
+    await flushPromises();
+    release();
+    await waitForSynchronizedFunctions();
+
+    expect(scope.postMessage.mock.calls).toStrictEqual([
+      [{ id: 1, type: ImageStudioResponseType.Loaded }],
+      [{ id: 2, step: 1, steps: STEPS, type: ImageStudioResponseType.Progress }],
+      [{ id: 2, step: 2, steps: STEPS, type: ImageStudioResponseType.Progress }],
+      [{ id: 2, image: expect.anything(), type: ImageStudioResponseType.Image }],
+      [{ id: 3, type: ImageStudioResponseType.Loaded }],
+    ]);
   });
 });

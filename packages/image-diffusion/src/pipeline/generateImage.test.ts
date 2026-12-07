@@ -107,4 +107,18 @@ describe(generateImage, () => {
 
     await expectCancelledDuringCall(STEPS);
   });
+
+  test("refuses a side the denoiser cannot cut into patches", async () => {
+    expect.hasAssertions();
+
+    await expect(
+      generateImage({
+        ...options,
+        height: IMAGE_SIZE + 1,
+        sessions: { decoder: textEncoder, denoiser: textEncoder, textEncoder },
+      }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Create, name: generateImage, each side of an image is a multiple of 16]`,
+    );
+  });
 });

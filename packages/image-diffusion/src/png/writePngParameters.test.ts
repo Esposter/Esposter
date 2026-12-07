@@ -65,11 +65,11 @@ describe(writePngParameters, () => {
     ]);
   });
 
-  test("refuses a keyword the PNG cannot hold", () => {
+  test.each(["x".repeat(80), " a"])("refuses a keyword the PNG cannot hold: %j", (keyword) => {
     expect.hasAssertions();
 
     expect(() =>
-      writePngParameters(Uint8Array.fromBase64(PNG_BASE64), { ["x".repeat(80)]: "0.5" }),
+      writePngParameters(Uint8Array.fromBase64(PNG_BASE64), { [keyword]: "0.5" }),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: writePngParameters, a keyword the PNG cannot hold, one to seventy-nine Latin-1 characters]`,
     );

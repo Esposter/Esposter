@@ -11,10 +11,13 @@ import { flushPromises } from "@vue/test-utils";
 import { getHostedAssetUrl } from "hosted-assets";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
-const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
+const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => {
   const size = 500_000;
   return {
+    cancel: vi.fn<() => void>(),
     fileBytes: size,
+    // Never settles, as a generation still running
+    generate: vi.fn<() => Promise<undefined>>(() => new Promise<undefined>(() => {})),
     imageStudioLock: {
       indexes: {},
       objects: {
@@ -62,7 +65,7 @@ const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
 
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
 vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
-  getImageStudioClient: () => ({ cancel: vi.fn<() => void>(), generate: vi.fn<() => Promise<undefined>>(), load }),
+  getImageStudioClient: () => ({ cancel, generate, load }),
 }));
 vi.mock(import("#src/services/imageStudio/imageStudioLoraSlots"), () => ({
   imageStudioLoraSlots: [{ inputDimension: 2, outputDimension: 2, slotName: "blocks.0.attn" }],
@@ -111,6 +114,12 @@ const openConfirm = async (component: VueWrapper) => {
   const button = component.findAll("button").find((candidate) => candidate.text().startsWith("Download "));
   assert.exists(button);
   await button.trigger("click");
+};
+// The text field its label names
+const findField = (component: VueWrapper, label: string) => {
+  const match = component.findAll("label").find((candidate) => candidate.text() === label);
+  assert.exists(match);
+  return component.get(`[id="${match.attributes("for")}"]`);
 };
 // Mounts the page on a browser with WebGPU, which is the only kind the download is offered on
 const mountImageStudio = async () => {
@@ -207,21 +216,48 @@ describe("imageStudio", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  const holdFiles = () =>
+    Promise.all(
+      Object.values(imageStudioLock.objects).map((object) =>
+        cache.put(getHostedAssetUrl(useRuntimeConfig().public.hostedAssets.baseUrl, object), new Response()),
+      ),
+    );
+  // A visit that holds the model and has a prompt written, so only the form's own rules can hold a generation back
+  const mountWithPrompt = async () => {
+    await holdFiles();
+    const component = await mountImageStudio();
+    await findField(component, "Prompt").setValue("a");
+    return component;
+  };
+
+  test("a size the model cannot make is refused before it generates", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    await findField(component, "Size in pixels").setValue("500");
+    await flushPromises();
+
+    expect(component.text()).toContain("You must enter a multiple of 16");
+    expect(findButton(component, "Generate").attributes("disabled")).toBeDefined();
+  });
+
+  test("leaving the page stops the generation", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    await component.get("form").trigger("submit");
+    await flushPromises();
+    component.unmount();
+
+    expect(cancel).toHaveBeenCalledExactlyOnceWith();
+  });
+
   test("a model that fails to load says why, and can be tried again", async () => {
     expect.hasAssertions();
 
     // Every file is held, so the page loads the model without downloading it, and the load rejects
     load.mockRejectedValueOnce(new Error(" "));
-    await Promise.all(
-      [
-        urlOf("image-studio/z-image-turbo/decoder.onnx"),
-        urlOf("image-studio/z-image-turbo/denoiser.onnx"),
-        urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
-        urlOf("image-studio/z-image-turbo/tokenizer.json"),
-        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
-        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
-      ].map((url) => cache.put(url, new Response())),
-    );
+    await holdFiles();
     const component = await mountImageStudio();
 
     const alertStore = useAlertStore();

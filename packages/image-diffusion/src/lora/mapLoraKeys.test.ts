@@ -89,4 +89,23 @@ describe(mapLoraKeys, () => {
       `[InvalidOperationError: Invalid operation: Read, name: mapLoraKeys, no layer fits a slot: each is incomplete, over the rank bound, or the wrong shape for its slot]`,
     );
   });
+
+  test("a layer with a weight that is not finite is skipped", () => {
+    expect.hasAssertions();
+
+    const brokenDown = "diffusion_model.layers.1.attention.to_q.lora_A.weight";
+    const brokenUp = "diffusion_model.layers.1.attention.to_q.lora_B.weight";
+    const slots = [...SLOTS, { inputDimension: 2, outputDimension: 2, slotName: "layers.1.attention.to_q" }];
+    const { skipped } = mapLoraKeys(
+      new Map([
+        [DENOISER_DOWN, createTensor([1, 2], [1, 0])],
+        [DENOISER_UP, createTensor([2, 1], [1, 0])],
+        [brokenDown, createTensor([1, 2], [1, 0])],
+        [brokenUp, createTensor([2, 1], [Number.NaN, 0])],
+      ]),
+      slots,
+    );
+
+    expect(skipped).toStrictEqual([brokenDown, brokenUp]);
+  });
 });

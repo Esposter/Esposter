@@ -43,4 +43,15 @@ describe(readSafetensors, () => {
       `[InvalidOperationError: Invalid operation: Read, name: readSafetensors, its header runs past the end of the file]`,
     );
   });
+
+  test("refuses tensors that overlap past what the file could hold apart", () => {
+    expect.hasAssertions();
+
+    const tensor = { data_offsets: [0, 8], dtype: "F32", shape: [2] };
+    const bytes = createSafetensors({ a: tensor, b: tensor, c: tensor }, new Uint8Array(8));
+
+    expect(() => readSafetensors(bytes)).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: readSafetensors, its tensors overlap one another]`,
+    );
+  });
 });
