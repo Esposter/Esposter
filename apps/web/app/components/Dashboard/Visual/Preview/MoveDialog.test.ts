@@ -3,7 +3,6 @@ import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import DashboardVisualPreviewMoveDialog from "#src/components/Dashboard/Visual/Preview/MoveDialog.vue";
-import UiRadioGroup from "#src/components/Ui/RadioGroup.vue";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -24,7 +23,8 @@ describe("dashboardVisualPreviewMoveDialog", () => {
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     loadDashboard([visual, group]);
     const wrapper = await mountSuspended(DashboardVisualPreviewMoveDialog, { props: { modelValue: true, visual } });
-    wrapper.findComponent(UiRadioGroup).vm.$emit("update:modelValue", group.id);
+    // The visual's only target is the group, so its option is the one the dialog lists
+    await wrapper.get("[ui-item]").trigger("click");
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -43,7 +43,8 @@ describe("dashboardVisualPreviewMoveDialog", () => {
     const visual = new Visual({ type: VisualType.Card, x: 4 });
     loadDashboard([group, visual]);
     const wrapper = await mountSuspended(DashboardVisualPreviewMoveDialog, { props: { modelValue: true, visual } });
-    wrapper.findComponent(UiRadioGroup).vm.$emit("update:modelValue", group.id);
+    // The visual's only target is the group, so its option is the one the dialog lists
+    await wrapper.get("[ui-item]").trigger("click");
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 

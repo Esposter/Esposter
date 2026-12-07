@@ -6,6 +6,7 @@ import type { PageCursor } from "@esposter/db-schema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
+import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
@@ -36,8 +37,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await wrapper.setProps({ modelValue: true });
     await surveysRead;
     await flushPromises();
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
-    await flushPromises();
+    await chooseOption(wrapper.getComponent(UiSelect), survey.id);
     return wrapper;
   };
 

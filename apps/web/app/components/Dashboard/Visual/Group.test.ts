@@ -3,6 +3,8 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
 import DashboardVisualGroup from "#src/components/Dashboard/Visual/Group.vue";
+import { DASHBOARD_EDITOR_ROW_HEIGHT, DASHBOARD_NO_COLUMNS } from "#src/services/dashboard/constants";
+import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -93,26 +95,45 @@ describe("dashboardVisualGroup", () => {
     expect(wrapper.text()).toBe("Untitled groupDrop a visual hereOr choose Move to in a visual's menu");
   });
 
-  test("hands a nested grid's commit, open and transfer up to its caller", async () => {
+  // Shift with the down arrow resizes the focused child one row taller, which its grid commits as one change
+  test("hands a nested grid's commit up to its caller", async () => {
     expect.hasAssertions();
 
-    const child = new Visual({ type: VisualType.Bar });
-    const group = createGroup([child], "Sales");
-    const wrapper = await mountGroup(group, true);
-    const nestedGrid = wrapper.findComponent(DashboardGrid);
+    const child = new Visual({ h: 1, type: VisualType.Bar, w: 2, x: 0, y: 0 });
+    const wrapper = await mountGroup(createGroup([child], "Sales"), true);
+    await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowDown", shiftKey: true });
+
+    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: child.id, w: 2, x: 0, y: 0 }]]]);
+  });
+
+  test("hands a nested grid's open and transfer up to its caller", async () => {
+    expect.hasAssertions();
+
+    const pointerId = 1;
     const cell = { h: 2, w: 2, x: 0, y: 0 };
-    nestedGrid.vm.$emit("commit", [{ ...cell, id: child.id }]);
-    nestedGrid.vm.$emit("open", child);
-    nestedGrid.vm.$emit("transfer", { cell, id: child.id, targetGroupId: undefined });
+    const child = new Visual({ ...cell, type: VisualType.Bar });
+    const wrapper = await mountGroup(createGroup([child], "Sales"), true);
+    // The release lands in the first cell of a grid that names no group, past its padding
+    const target = await mountSuspended(DashboardGrid, {
+      props: {
+        collision,
+        columnNumber: DASHBOARD_NO_COLUMNS,
+        compactType,
+        isEditable: true,
+        rowHeight: DASHBOARD_EDITOR_ROW_HEIGHT,
+        visuals: [],
+      },
+    });
+    stubElementAtPoint(target.element);
+    const tile = wrapper.get(".dashboard-grid-tile");
+    await tile.trigger("keydown", { key: "Enter" });
+    await tile.trigger("pointerdown", { button: 0, clientX: 0, clientY: 0, pointerId });
+    await tile.trigger("pointermove", { buttons: 1, clientX: 10, clientY: 10, pointerId });
+    await tile.trigger("pointerup", { clientX: 10, clientY: 10, pointerId });
 
     expect({
-      commit: wrapper.emitted("commit"),
-      open: wrapper.emitted("open"),
+      open: wrapper.emitted<[Visual]>("open")?.map(([visual]) => visual.id),
       transfer: wrapper.emitted("transfer"),
-    }).toStrictEqual({
-      commit: [[[{ ...cell, id: child.id }]]],
-      open: [[child]],
-      transfer: [[{ cell, id: child.id, targetGroupId: undefined }]],
-    });
+    }).toStrictEqual({ open: [child.id], transfer: [[{ cell, id: child.id, targetGroupId: undefined }]] });
   });
 });

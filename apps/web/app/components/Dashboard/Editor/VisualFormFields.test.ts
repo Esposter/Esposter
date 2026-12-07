@@ -52,7 +52,7 @@ describe("dashboardEditorVisualFormFields", () => {
       .findAllComponents(UiTextField)
       .find((field) => field.props("label") === "Alternative text");
     assert.exists(altTextField);
-    altTextField.vm.$emit("update:modelValue", altText);
+    await altTextField.get("input").setValue(altText);
 
     expect(visual.altText).toBe(altText);
   });

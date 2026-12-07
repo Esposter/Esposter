@@ -4,6 +4,7 @@ import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
+import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -36,8 +37,7 @@ describe("datasetReferencePicker", () => {
     const [typeSelect, sourceSelect] = wrapper.findAllComponents(UiSelect);
     assert.exists(typeSelect);
     assert.exists(sourceSelect);
-    typeSelect.vm.$emit("update:modelValue", DatasetProviderType.Sheet);
-    await flushPromises();
+    await chooseOption(typeSelect, DatasetProviderType.Sheet);
     releaseRead();
     await flushPromises();
 

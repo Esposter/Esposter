@@ -10,11 +10,10 @@ import DashboardEditorPalette from "#src/components/Dashboard/Editor/Palette.vue
 import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.vue";
 import DashboardEditorVisualForm from "#src/components/Dashboard/Editor/VisualForm.vue";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
-import EditorShell from "#src/components/Editor/Shell.vue";
 import ResourceDashboardEditor from "#src/components/Resource/Dashboard/Editor.vue";
+import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiRadioGroup from "#src/components/Ui/RadioGroup.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
-import { DashboardEditorRegion } from "#src/models/dashboard/DashboardEditorRegion";
 import { DashboardSelectionKind } from "#src/models/dashboard/DashboardSelectionKind";
 import { useSession } from "#src/services/auth/authClient.test";
 import { DashboardEditorRegistry } from "#src/services/dashboard/editor/DashboardEditorRegistry";
@@ -155,8 +154,7 @@ describe("resourceDashboardEditor", () => {
       .findAllComponents({ name: "UiSelect" })
       .find((select) => select.props("label") === "Visual type");
     assert(typeSelect);
-    typeSelect.vm.$emit("update:modelValue", VisualType.Line);
-    await flushPromises();
+    await chooseOption(typeSelect, VisualType.Line);
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -192,15 +190,17 @@ describe("resourceDashboardEditor", () => {
     }).toStrictEqual({ labels: ["Packing", "Overlaps"], settings: true });
   });
 
-  // A compact window draws the palette as a sheet that stays shut until the reader opens it. The shell's button for it
-  // Calls toggleSheet, which toggles the region through toggleRegion, so the test toggles the region directly
+  // A compact window draws the palette as a sheet that stays shut until the reader opens it, from the sheet button the
+  // Shell draws for it
   test("the palette is a region the reader opens", async () => {
     expect.hasAssertions();
 
     display.isCompact = true;
     display.isMobile = true;
     const wrapper = await mountEditor([barVisual]);
-    wrapper.findComponent(EditorShell).vm.toggleRegion(DashboardEditorRegion.Visuals);
+    const paletteButton = wrapper.findAll('[aria-haspopup="dialog"]').find((button) => button.text() === "Visuals");
+    assert(paletteButton);
+    await paletteButton.trigger("click");
     await flushPromises();
     const palette = wrapper.findComponent(DashboardEditorPalette);
     assert(palette.element instanceof HTMLElement);

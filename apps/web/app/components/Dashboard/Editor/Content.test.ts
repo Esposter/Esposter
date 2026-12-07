@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
+/* oxlint-disable selector-ban/no-restricted-syntax -- runtime: happy-dom measures no content height for a tile */
 import type { ResourceInResource } from "@esposter/db-schema";
-import type { VueWrapper } from "@vue/test-utils";
+import type { DOMWrapper, VueWrapper } from "@vue/test-utils";
 
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
@@ -18,6 +19,7 @@ import {
   DASHBOARD_GRID_COMMANDS,
   DASHBOARD_GRID_MARGIN,
 } from "#src/services/dashboard/constants";
+import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { stubApexChartEngine } from "#src/services/styled/stubApexChartEngine.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -30,6 +32,14 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+
+// A press on a tile, dragged past the start distance and released at the point, as a pointer drags a visual
+const dragTileTo = async (tile: DOMWrapper, point: { clientX: number; clientY: number }) => {
+  const pointerId = 1;
+  await tile.trigger("pointerdown", { button: 0, clientX: 0, clientY: 0, pointerId });
+  await tile.trigger("pointermove", { buttons: 1, ...point, pointerId });
+  await tile.trigger("pointerup", { ...point, pointerId });
+};
 
 describe("dashboardEditorContent", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -216,13 +226,8 @@ describe("dashboardEditorContent", () => {
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     const cardVisual = new Visual({ type: VisualType.Card, x: 4 });
     const wrapper = await mountEditor([group, cardVisual]);
-    wrapper
-      .findComponent(DashboardGrid)
-      .vm.$emit("transfer", {
-        cell: { h: cardVisual.h, w: cardVisual.w, x: 0, y: 0 },
-        id: cardVisual.id,
-        targetGroupId: group.id,
-      });
+    stubElementAtPoint(wrapper.get(`[data-group-id="${group.id}"]`).element);
+    await dragTileTo(wrapper.get('[aria-label="Card visual"]'), { clientX: 10, clientY: 10 });
     await flushPromises();
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
@@ -237,13 +242,9 @@ describe("dashboardEditorContent", () => {
     const cardVisual = new Visual({ type: VisualType.Card });
     const group = new Visual({ type: VisualType.Group, visuals: [cardVisual] });
     const wrapper = await mountEditor([group]);
-    wrapper
-      .findComponent(DashboardGrid)
-      .vm.$emit("transfer", {
-        cell: { h: cardVisual.h, w: cardVisual.w, x: 4, y: 0 },
-        id: cardVisual.id,
-        targetGroupId: undefined,
-      });
+    // The dashboard's own grid is the one naming no group, and the release lands in its fifth column past the padding
+    stubElementAtPoint(wrapper.get(".dashboard-grid:not([data-group-id])").element);
+    await dragTileTo(wrapper.get('[aria-label="Card visual"]'), { clientX: 340, clientY: 10 });
     await flushPromises();
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);

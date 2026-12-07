@@ -3,7 +3,7 @@ import type { PageCursor, ResourceInResource } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import ResourceShareDialog from "#src/components/Resource/ShareDialog.vue";
-import UiForm from "#src/components/Ui/Form.vue";
+import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createRoom } from "#src/services/message/room/createRoom.test";
@@ -28,8 +28,8 @@ describe("resourceShareDialog", () => {
     const createNotification = vi.spyOn(notificationStore, "createNotification");
     const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
     await flushPromises();
-    component.findComponent(UiSelect).vm.$emit("update:modelValue", roomId);
-    component.findComponent(UiForm).vm.$emit("submit");
+    await chooseOption(component.getComponent(UiSelect), roomId);
+    await submitForm(component);
     await flushPromises();
     return createNotification;
   };
