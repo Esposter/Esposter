@@ -14,15 +14,13 @@ import { describe, expect, test } from "vitest";
 describe(useReadReplies, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
-  const mountReadReplies = async () => {
-    const { result } = await mountComposable(() => {
+  const mountReadReplies = () =>
+    mountComposable(() => {
       setRouteId(roomId);
       const replyStore = useReplyStore();
       const { getReplyMapRef } = replyStore;
       return { getReplyMapRef, readReplies: useReadReplies() };
     });
-    return result;
-  };
   // Holds the reply read until the test resolves it, and reports when the read has gone out
   const holdRead = () => {
     const read = Promise.withResolvers<RoomMessage[]>();

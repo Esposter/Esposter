@@ -8,7 +8,7 @@ import { describe } from "vitest";
 // Component's instance
 export const mountComposable = async <T extends object>(composable: () => T) => {
   let result: ShallowUnwrapRef<T> | undefined;
-  const wrapper = await mountSuspended(
+  await mountSuspended(
     defineComponent({
       render: () => h("div"),
       setup: () => {
@@ -17,7 +17,7 @@ export const mountComposable = async <T extends object>(composable: () => T) => 
     }),
   );
   if (!result) throw new Error("The composable did not run");
-  return { result, wrapper };
+  return result;
 };
 
 describe.todo("mountComposable");

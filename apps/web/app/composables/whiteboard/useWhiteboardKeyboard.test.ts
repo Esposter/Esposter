@@ -23,15 +23,12 @@ import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 // The keyboard mounted as a surface, so its commands are bound for as long as the mount lasts and unbound when it
 // Unmounts
-const mountKeyboard = async (
+const mountKeyboard = (
   editState: Ref<WhiteboardEditState>,
   selectedIds: Ref<string[]>,
   deletingIds: Ref<string[]>,
   tool: Ref<GestureTool> = ref<GestureTool>(GestureTool.Select),
-) => {
-  const { result } = await mountComposable(() => useWhiteboardKeyboard(editState, selectedIds, deletingIds, tool));
-  return result;
-};
+) => mountComposable(() => useWhiteboardKeyboard(editState, selectedIds, deletingIds, tool));
 
 // A clipboard held in memory, so the text a cut writes is the text the paste reads
 const stubClipboard = () => {

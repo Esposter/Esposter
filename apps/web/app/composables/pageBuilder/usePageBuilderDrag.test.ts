@@ -69,7 +69,7 @@ describe(usePageBuilderDrag, () => {
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(RESOURCE_ID, webpageKind, document);
     const announce = vi.fn<(message: string) => void>();
-    const { result: drag } = await mountComposable(() =>
+    const drag = await mountComposable(() =>
       usePageBuilderDrag(webpageKind, () => getDocument(RESOURCE_ID), RESOURCE_ID, announce),
     );
     return { announce, drag, pageBuilderCanvasStore, pageBuilderDocumentStore };
@@ -126,7 +126,7 @@ describe(usePageBuilderDrag, () => {
     };
     setEmailDocument(RESOURCE_ID, emailKind, EMAIL_TEXT_DOCUMENT);
     const announce = vi.fn<(message: string) => void>();
-    const { result: drag } = await mountComposable(() =>
+    const drag = await mountComposable(() =>
       usePageBuilderDrag(emailKind, () => getEmailDocument(RESOURCE_ID), RESOURCE_ID, announce),
     );
 
@@ -179,7 +179,7 @@ describe(usePageBuilderDrag, () => {
   test("a drag does not also click the control it is released on", async () => {
     expect.hasAssertions();
 
-    const { result: drag } = await mountComposable(() =>
+    const drag = await mountComposable(() =>
       usePageBuilderDrag(emailKind, () => undefined, RESOURCE_ID, vi.fn<(message: string) => void>()),
     );
     const onClick = vi.fn<(event: MouseEvent) => void>();
