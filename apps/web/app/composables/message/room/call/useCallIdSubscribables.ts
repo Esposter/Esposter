@@ -26,14 +26,16 @@ export const useCallIdSubscribables = async (callId: string) => {
 
   useCallJoinedSubscribables(onlineSubscribableContext);
   useCallKnockingSubscribables(callId, onlineSubscribableContext);
-
-  onUnmounted(() => {
-    // Popping out keeps a standalone call alive while the user navigates away; the PiP window owns the call surface.
-    if (isPoppedOut.value) return;
-    if (!activeCallSessionId.value && checkIsKnockingCall(callId)) cancelKnock();
-    // A socket a knock opened has no joined call whose leave would close it
-    if (!activeCallSessionId.value) closeCall();
-    leaveCall();
-  }, onlineSubscribableContext.instance);
+  // The page is torn down with its scope, which this runs in because the await above left no active one
+  onlineSubscribableContext.scope?.run(() => {
+    onScopeDispose(() => {
+      // Popping out keeps a standalone call alive while the user navigates away; the PiP window owns the call surface.
+      if (isPoppedOut.value) return;
+      if (!activeCallSessionId.value && checkIsKnockingCall(callId)) cancelKnock();
+      // A socket a knock opened has no joined call whose leave would close it
+      if (!activeCallSessionId.value) closeCall();
+      leaveCall();
+    });
+  });
   return callSession;
 };

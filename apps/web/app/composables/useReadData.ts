@@ -11,23 +11,31 @@ export const useReadData = async (
   authedReader: (accountUserId: string) => Promisable<void>,
 ) => {
   // https://antfu.me/posts/async-with-composition-api
-  const currentInstance = getCurrentInstance();
+  // Both are taken before the await, which leaves no active scope and no frame to register a hook in behind it
+  const scope = getCurrentScope();
+  const isMounted = useIsMounted();
   const { data: session } = await useAuthSession();
-  // The watch runs after the await above, so Vue has no component to hand a failed read to, and it is alerted here
-  // Instead
-  const stop = watch(
-    () => session.value,
-    (newSessionData) =>
-      readAlerted(async () => {
-        if (newSessionData) await authedReader(newSessionData.user.id);
-        else await unauthedReader();
-      }),
-  );
-  onUnmounted(() => {
-    stop();
-  }, currentInstance);
+  scope?.run(() => {
+    // The watch runs after the await above, so Vue has no component to hand a failed read to, and it is alerted here
+    // Instead. It is made inside the captured scope, which stops it with its owner
+    watch(
+      () => session.value,
+      (newSessionData) =>
+        readAlerted(async () => {
+          if (newSessionData) await authedReader(newSessionData.user.id);
+          else await unauthedReader();
+        }),
+    );
+    // Unauthenticated means reading data from local storage, which must happen onMounted
+    if (!session.value)
+      watchImmediate(
+        isMounted,
+        async (newIsMounted) => {
+          if (newIsMounted) await readAlerted(unauthedReader);
+        },
+        { flush: "sync" },
+      );
+  });
 
   if (session.value) await authedReader(session.value.user.id);
-  // Unauthenticated means reading data from local storage, which must happen onMounted.
-  else onMounted(() => readAlerted(unauthedReader), currentInstance);
 };

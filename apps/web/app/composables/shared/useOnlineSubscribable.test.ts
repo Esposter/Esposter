@@ -95,17 +95,47 @@ describe(useOnlineSubscribable, () => {
 
   // The call page establishes its subscriptions after an await, where no scope is active: the online listeners belong
   // To the scope it hands over, so stopping that scope removes them
-  test("removes its listeners with the supplied scope when established outside it", async () => {
+  test("a subscription handed a scope removes its listeners when that scope stops", () => {
     expect.hasAssertions();
 
-    await mountSubscribable();
-    const instance = getCurrentInstance() ?? wrapper.vm.$;
     const removeEventListener = vi.spyOn(window, "removeEventListener");
     const scope = effectScope();
-    useOnlineSubscribable(source, callback, { instance, scope });
+    useOnlineSubscribable(source, callback, { isMounted: ref(true), scope });
     scope.stop();
 
     expect(removeEventListener.mock.calls.map(([type]) => type)).toStrictEqual(["offline", "online"]);
+  });
+
+  // The flag is what the owner's mount hook sets, so a subscription established while it is still false has nothing
+  // To start from until the owner mounts
+  test("a subscription waits for its owner to mount", async () => {
+    expect.hasAssertions();
+
+    const isMounted = ref(false);
+    const scope = effectScope();
+    useOnlineSubscribable(source, callback, { isMounted, scope });
+    await flushPromises();
+
+    expect(callback).not.toHaveBeenCalled();
+
+    isMounted.value = true;
+    await flushPromises();
+
+    expect(callback).toHaveBeenCalledExactlyOnceWith("");
+
+    scope.stop();
+  });
+
+  test("a subscription established after its owner mounted starts at once", async () => {
+    expect.hasAssertions();
+
+    const scope = effectScope();
+    useOnlineSubscribable(source, callback, { isMounted: ref(true), scope });
+    await flushPromises();
+
+    expect(callback).toHaveBeenCalledExactlyOnceWith("");
+
+    scope.stop();
   });
 
   test("calls cleanup on unmount", async () => {
@@ -187,7 +217,7 @@ describe(useOnlineSubscribable, () => {
     expect(callback).toHaveBeenCalledExactlyOnceWith("");
   });
 
-  test("calls cleanup on unmount when called after an async operation with pre-captured context", async () => {
+  test("a subscription established after an await is torn down with its owner", async () => {
     expect.hasAssertions();
 
     callback = vi.fn<SubscribeCallback>(() => cleanup);

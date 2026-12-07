@@ -21,3 +21,13 @@ An `IntersectionObserver` is the clearest case: on a `display: none` element it 
 A composable invoked from a `watch` handler, an event handler or a `.then` runs outside the component's effect scope, so its `tryOnScopeDispose` cleanup never registers — the timer, listener or observer outlives unmount and fires into a destroyed component, and a fresh one leaks on every invocation.
 
 Instantiate once at setup with the composable's own defer option (`useTimeoutFn(fn, ms, { immediate: false })`) and call the returned `start`/`resume` from the callback.
+
+## Own teardown through the scope, never the instance
+
+A component of the compile mode that renders without a virtual DOM has no instance object to read, and Vue returns null from the instance getter there on purpose, so a composable that captures the instance to hand a hook as its target silently registers nothing in such a component. The scope is the same in both modes, so the rule is the one that never needed the instance.
+
+- **Register a hook in the setup frame, before the first await.** A hook registered behind an await has no frame, so what must act on mount reads a flag instead: `useIsMounted` is registered in the frame and read by whatever continues later, and `getOnlineSubscribableContext` hands that flag over with the scope.
+- **Tear down through a captured scope.** Capture `getCurrentScope()` before the await, then run the later work in `scope.run(...)`, where a watch, a listener or an `onScopeDispose` belongs to the owner and stops with it. A watch made that way needs no manual `stop` and no unmount hook.
+- **A composable that needs the parent's attributes reads them through the attributes API**, never off the instance.
+
+The audit that made these rules found every instance read in the app was one of these two purposes, so no other replacement exists to reach for.

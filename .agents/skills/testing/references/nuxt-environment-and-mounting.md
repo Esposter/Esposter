@@ -39,3 +39,16 @@ mockNuxtImport("navigateTo", () => vi.fn<typeof navigateTo>());
 ```
 
 `typescript/no-floating-promises` will not save you here — it sees `dispatchEvent`'s `boolean`, not the handler Vue invokes — though it does cover the forms written directly in a test (a bare `navigateTo(...)`, an un-awaited `.trigger()`). Vitest exits `1` on an unhandled error even when every test passes, so this does fail the build; it fails it **intermittently**, since the promise only loses the race when teardown is prompt. A suite that passes alone and fails in the full run is this shape until proven otherwise.
+
+## Drive and read the DOM, never the instance
+
+A component compiled without a virtual DOM has no instance proxy, so a test that emits from a child's `vm`, reads `vm.$nextTick` or reads state a component never exposed has nothing to read there, and the same test would fail the day that component converts. Every such call has a replacement that runs in both modes, picked by what the test is checking:
+
+| The test is checking                 | It does                                                                                                  |
+| :----------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| a user action on a child             | clicks or types on the child's own element, since a faked child event tests only that the parent listens |
+| what the component shows             | reads the rendered DOM                                                                                   |
+| the next tick                        | awaits the `nextTick` import, or `flushPromises`                                                         |
+| state a component exposes on purpose | reads it through `vm` under a lint directive that says the component exposes it                          |
+
+`props()`, `setProps()` and `emitted()` are not part of this rule. Whether they work on a component compiled without a virtual DOM is decided by the test utilities' own support for it, which has not shipped, so they are revisited when it does.

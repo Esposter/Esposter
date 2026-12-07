@@ -58,6 +58,7 @@ single operation resolves is a bug wearing rigour.
 - **`Promise.resolve(value)` for sync-to-async** — when a sync expression must satisfy a `Promise<T>` return type, never `async () => value`.
 - **Composable return types are inferred** — the `typescript` skill's inferred-return rule (`references/function-signatures.md`) applies to a composable as to any function.
 - **Call a composable at setup, never inside a callback** (`references/resource-cleanup.md`).
+- **A composable never reads the component instance** — no `getCurrentInstance`, and no instance handed to a hook as its target. A hook registers in the setup frame before the first await, and what continues after one tears down through a captured effect scope (`references/resource-cleanup.md`, "Own teardown through the scope, never the instance").
 
 ## MaybeRefOrGetter vs Function Argument
 

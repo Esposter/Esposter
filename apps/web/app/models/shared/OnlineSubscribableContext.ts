@@ -1,6 +1,6 @@
-import type { ComponentInternalInstance, EffectScope } from "vue";
+import type { EffectScope } from "vue";
 
 export interface OnlineSubscribableContext {
-  instance?: ComponentInternalInstance | null;
+  isMounted: Readonly<Ref<boolean>>;
   scope?: EffectScope | undefined;
 }

@@ -9,8 +9,8 @@ export const useOnlineSubscribable = <TSource>(
   callback: (value: TSource) => Promisable<(() => Promisable<void>) | undefined>,
   context?: OnlineSubscribableContext,
 ) => {
-  const instance = context?.instance ?? getCurrentInstance();
-  const scope = context?.scope ?? getCurrentScope();
+  // Called in the setup frame itself, the owner's context is made here, where its mount hook can still be registered
+  const { isMounted, scope } = context ?? getOnlineSubscribableContext();
   // One subscription is one target, so tearing the previous one down and establishing the next run as a single
   // Queued unit — and a subscribe that rejects unwinds on its own instead of wedging every later one behind it
   const { executeBackgroundMutation } = useMutation();
@@ -48,10 +48,15 @@ export const useOnlineSubscribable = <TSource>(
     const { trigger } = watchTriggerable([source, online], ([value, isOnline]) => {
       resubscribe(value, isOnline);
     });
-
-    onMounted(() => {
-      trigger();
-    }, instance);
+    // Starts once the owner has mounted, and at once when it already had, so a subscription established after an await
+    // Waits for nothing it has already passed. The flag only ever turns true, so this starts it once
+    watchImmediate(
+      isMounted,
+      (newIsMounted) => {
+        if (newIsMounted) trigger();
+      },
+      { flush: "sync" },
+    );
     // The teardown is whatever the subscribe handed back — an unsubscribe, a socket stop — and a scope disposing
     // Holds nothing to catch it, so a cleanup that rejects reports here rather than escaping the dispose
     const disposeHandler = getSynchronizedFunction(() =>

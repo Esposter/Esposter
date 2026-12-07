@@ -8,12 +8,11 @@ import { GameObjectEventMap } from "#src/services/emit/GameObjectEventMap";
 import { getEventName } from "#src/services/emit/getEventName";
 import { onClickOutside } from "#src/services/emit/onClickOutside";
 import { takeOne } from "@esposter/shared";
-import { getCurrentInstance } from "vue";
+import { useAttrs } from "vue";
 
 export const useInitializeGameObjectEvents = () => {
-  const currentInstance = getCurrentInstance();
   const events = new Set(
-    Object.keys(currentInstance?.attrs ?? {})
+    Object.keys(useAttrs())
       .filter((key) => checkIsEvent(key))
       .map((key) => getEventName(key)),
   );

@@ -9,7 +9,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCClientError } from "@trpc/client";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useReadData, () => {
   const message = "";
@@ -72,8 +72,55 @@ describe(useReadData, () => {
     expect(alerts.value).toHaveLength(0);
   });
 
+  test("a signed-out reader reads local data once mounted", async () => {
+    expect.hasAssertions();
+
+    const authedReader = vi.fn<(accountUserId: string) => void>();
+    const unauthedReader = vi.fn<() => void>();
+    await mountReadData(authedReader, unauthedReader);
+
+    expect(unauthedReader).toHaveBeenCalledExactlyOnceWith();
+    expect(authedReader).not.toHaveBeenCalled();
+  });
+
+  test("a signed-in reader reads from the session without waiting for mount", async () => {
+    expect.hasAssertions();
+
+    session.value = { user: { id: userId } };
+    const authedReader = vi.fn<(accountUserId: string) => void>();
+    const unauthedReader = vi.fn<() => void>();
+    let authedReadCountAtSetup = 0;
+    wrapper = await mountSuspended(
+      defineComponent({
+        async setup() {
+          await useReadData(unauthedReader, authedReader);
+          authedReadCountAtSetup = authedReader.mock.calls.length;
+          return () => h("div");
+        },
+      }),
+    );
+    await flushPromises();
+
+    expect(authedReadCountAtSetup).toBe(1);
+    expect(authedReader).toHaveBeenCalledExactlyOnceWith(userId);
+    expect(unauthedReader).not.toHaveBeenCalled();
+  });
+
+  test("the session watch stops with its owner", async () => {
+    expect.hasAssertions();
+
+    const authedReader = vi.fn<(accountUserId: string) => void>();
+    await mountReadData(authedReader);
+    wrapper?.unmount();
+    wrapper = undefined;
+    session.value = { user: { id: userId } };
+    await flushPromises();
+
+    expect(authedReader).not.toHaveBeenCalled();
+  });
+
   // A guest read runs onMounted, where no component is left to hand a failure to, so it is alerted there as well
-  test("alerts a guest read that fails at mount", async () => {
+  test("a failed read is alerted and not thrown", async () => {
     expect.hasAssertions();
 
     const alertStore = useAlertStore();

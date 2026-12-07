@@ -4,7 +4,7 @@ import { useConnectionStore } from "#src/store/realtime/connection";
 import { RealtimeEventType } from "@esposter/db-schema";
 
 export const useUserSubscribables = async () => {
-  const currentInstance = getCurrentInstance();
+  const scope = getCurrentScope();
   const memberStore = useMemberStore();
   const { members } = storeToRefs(memberStore);
   const statusStore = useStatusStore();
@@ -17,5 +17,8 @@ export const useUserSubscribables = async () => {
     const isListedMember = members.value.some(({ id }) => id === userStatus.userId);
     if (isListedMember && userStatus.userId !== session.value?.user.id) storeStatus(userStatus);
   });
-  onUnmounted(unregister, currentInstance);
+  // The await above left no active scope, so the listener is released with the one captured before it
+  scope?.run(() => {
+    onScopeDispose(unregister);
+  });
 };

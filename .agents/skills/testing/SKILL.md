@@ -64,6 +64,7 @@ Environment and running:
 - **`expect.hasAssertions()`** — top of every test body.
 - **Assertions after all assignments** — `expect` calls follow that phase's operations and locals, after a blank line.
 - **A `void` return is never assigned or asserted at runtime** — `await fn();` bare, or `resolves.toBeUndefined()` (`references/assertions.md`).
+- **A component test never reads a mounted component's instance** — no `wrapper.vm`, so no faked child event through `vm.$emit` and no `vm.$nextTick`. It clicks the child's own element, reads the rendered DOM, or awaits `nextTick` (`references/nuxt-environment-and-mounting.md`, "Drive and read the DOM, never the instance").
 - **Reuse utilities, and prefix factories `create*`** — look for an existing helper beside the code under test first; builders are `createRow`, never `make*`.
 
 ## Test data — the `test-values` skill
