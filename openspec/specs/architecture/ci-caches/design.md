@@ -23,7 +23,7 @@ flowchart TD
 
 The repository's own steps cache two things: Vitest's module cache and the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)).
 
-The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, every shard walks the imports of every test file before taking its share, and reading the transforms from the cache takes that walk from over a minute to some seconds. Every shard walks the same graph, so there is one copy, keyed on the lockfile and the commit: all shards restore the newest, and the first shard of a selected run saves it. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and Nuxt adds its auto-imports and components to the key, without which a moved composable left its callers importing the old file.
+The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, every shard walks the imports of every test file before taking its share, and reading the transforms from the cache takes that walk from over a minute to some seconds. Every shard walks the same graph, so there is one copy, keyed on the lockfile and the commit: all shards restore the newest, and the first shard of a selected run saves it. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
 
 ## The task cache
 
