@@ -1,5 +1,5 @@
 name: Setup Packages
-description: Install dependencies, then download the compiled library output (dist + generated barrels) produced by the build-packages job
+description: Download the compiled library output (dist + generated barrels) the build-packages job produced, then install dependencies
 inputs:
   filter:
     description: The pnpm selector `install-projects` takes — `@esposter/web...` for the app build, its default for the repo-wide checks
@@ -8,13 +8,15 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: 📦 Install the selected projects
-      uses: ./.github/actions/install-projects
-      with:
-        filter: ${{ inputs.filter }}
     # The artifact's entries share `packages` as their common ancestor, so that is where they unpack
     - name: 📥 Download package builds
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         name: package-builds
         path: packages
+    # The builds land before the install: the app's postinstall is `nuxt prepare`, which skips an auto-import it cannot
+    # resolve into a package's `dist`, and the Lint job reads the types that run writes
+    - name: 📦 Install the selected projects
+      uses: ./.github/actions/install-projects
+      with:
+        filter: ${{ inputs.filter }}
