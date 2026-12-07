@@ -10,8 +10,9 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { MAX_RARITY } from "#src/services/shared/constants";
 import { z } from "zod";
 
-// A weapon of the game's as its tables hold it, by the game's own id: its name by text id, its kind, its rarity in
-// Stars, its base ATK and secondary attribute growing with its level, its ascension phases, the EXP it gives as fodder,
+// A weapon of the game's as its tables hold it, by the game's own id: its name by text id and its description by text
+// Id, empty where its row holds none, its kind, its rarity in Stars, its base ATK and secondary attribute growing with
+// Its level, its ascension phases, the EXP it gives as fodder,
 // Its passive by its name's text id and each refinement rank's description, numbers and the stats it adds, and what
 // Each refinement rank takes: the Mora per rank gained, from the second rank, and the material that may stand for a
 // Copy,
@@ -22,6 +23,7 @@ export interface WeaponData {
   baseExp: number;
   destroyReturnMaterial: number;
   destroyReturnMaterialCount: number;
+  descriptionTextHash: string;
   destroyRule: DestroyRule;
   growAttributes: GrowAttribute[];
   id: number;
@@ -42,6 +44,8 @@ export const weaponDataSchema = z
     baseExp: z.int().nonnegative(),
     destroyReturnMaterial: z.int().nonnegative(),
     destroyReturnMaterialCount: z.int().nonnegative(),
+    // Absent from a record published before the field, which reads as the empty text id it means
+    descriptionTextHash: z.string().default(""),
     destroyRule: z.enum(DestroyRule),
     growAttributes: z.array(growAttributeSchema),
     id: z.int().positive(),

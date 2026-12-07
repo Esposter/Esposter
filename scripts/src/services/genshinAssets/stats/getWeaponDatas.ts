@@ -16,8 +16,9 @@ import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { takeOne } from "@esposter/shared";
 import { weaponDataSchema } from "genshin-world/definitions";
 
-// Every weapon with ascension phases as the game's tables hold it: its name by text id, its base ATK and secondary
-// Attribute growing along their curves, its phases from its promotion table with what entering each costs, its fodder
+// Every weapon with ascension phases as the game's tables hold it: its name and description by text id, its base ATK
+// And secondary attribute growing along their curves, its phases from its promotion table with what entering each
+// Costs, its fodder
 // EXP, the Mora and material each refinement rank takes, what its destroy gives back, and its passive from its skill
 // Affix
 export const getWeaponDatas = (notes: string[]): WeaponData[] => {
@@ -48,6 +49,7 @@ export const getWeaponDatas = (notes: string[]): WeaponData[] => {
         baseExp: row.weaponBaseExp,
         destroyReturnMaterial: takeOne(row.destroyReturnMaterial, 0),
         destroyReturnMaterialCount: takeOne(row.destroyReturnMaterialCount, 0),
+        descriptionTextHash: row.descTextMapHash ? String(row.descTextMapHash) : "",
         destroyRule: row.destroyRule ?? DEFAULT_DESTROY_RULE,
         growAttributes: row.weaponProp.flatMap(({ initValue, propType = EMPTY_PROPERTY_TYPE, type }) =>
           propType === EMPTY_PROPERTY_TYPE ? [] : [{ attribute: propType, base: initValue, curve: type }],

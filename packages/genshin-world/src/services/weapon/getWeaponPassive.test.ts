@@ -12,6 +12,7 @@ describe(getWeaponPassive, () => {
     baseExp: 1800,
     destroyReturnMaterial: 0,
     destroyReturnMaterialCount: 0,
+    descriptionTextHash: "",
     destroyRule: DestroyRule.None,
     growAttributes: [],
     id: 1,

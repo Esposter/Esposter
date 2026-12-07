@@ -207,6 +207,7 @@ describe(collectForgeOrder, () => {
       baseExp: 0,
       destroyReturnMaterial: ORE_ID,
       destroyReturnMaterialCount: 1,
+      descriptionTextHash: "",
       destroyRule: DestroyRule.ReturnMaterial,
       growAttributes: [],
       id: WEAPON_ID,

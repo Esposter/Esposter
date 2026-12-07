@@ -165,6 +165,7 @@ describe(pickUpDroppedItem, () => {
       baseExp: 0,
       destroyReturnMaterial: 0,
       destroyReturnMaterialCount: 0,
+      descriptionTextHash: "",
       destroyRule: DestroyRule.None,
       growAttributes: [],
       id: weaponId,
