@@ -14,12 +14,18 @@ import { armCacheWarning } from "./resin/armCacheWarning";
 import { runDetached } from "./runDetached";
 import { readTypeSafeKey } from "./sins/readTypeSafeKey";
 import { scoreSins } from "./sins/scoreSins";
+import { forgetNotifiedWork } from "./stall/forgetNotifiedWork";
+import { watchStalls } from "./stall/watchStalls";
 import { turnState } from "./turnState";
 import { suggestWaypoints } from "./waypoints/suggestWaypoints";
 
 // The engine traces a state reference only to an atom made in its own file, so a file declares the atoms it reads.
 // These copies of another file's atoms are required, and the duplicate-code gate skips them
 // `jscpd:ignore-start`
+const backgroundWorkAtom = atom(
+  { key: "backgroundWork", plugin: "genshin-mods" } as const,
+  InitialState.backgroundWork,
+);
 const commissionAtom = atom({ key: "commission", plugin: "genshin-mods" } as const, InitialState.commission);
 const enabledModsAtom = atom({ key: "enabledMods", plugin: "genshin-mods" } as const, InitialState.enabledMods);
 const lastPromptAtom = atom({ key: "lastPrompt", plugin: "genshin-mods" } as const, InitialState.lastPrompt);
@@ -64,12 +70,14 @@ export const registerLifecycle = (on: On, typeSafeKey: string): void => {
       ),
     );
     runDetached(() => watchPulse($));
+    runDetached(() => watchStalls($));
     return next(e);
   });
   // A `/clear` or a resume carries on in this process under another conversation, with no `session.start` for it, so
   // Nothing the old one showed is kept
   on("session.end", async ($, e, next) => {
     if (["clear", "resume"].includes(e.reason)) {
+      await update($, backgroundWorkAtom, () => InitialState.backgroundWork);
       await update($, lastCacheRequestAtAtom, () => InitialState.lastCacheRequestAt);
       await update($, sinHistoryAtom, () => InitialState.sinHistory);
       await update($, sinSessionAtom, () => InitialState.sinSession);
@@ -87,6 +95,7 @@ export const registerLifecycle = (on: On, typeSafeKey: string): void => {
     await update($, waypointsAtom, () => InitialState.waypoints);
     await update($, lookupStreakAtom, () => InitialState.lookupStreak);
     await update($, lastPromptAtom, () => e.text);
+    await forgetNotifiedWork($, e);
     const { tasks } = await read($, commissionAtom);
     if (tasks.length > 0 && tasks.every(({ status }) => status === TaskStatus.Completed)) await closeCommission($);
     $.clock.after(0, () => {

@@ -11,6 +11,7 @@ Claude Code loads **mods**: plugins whose hooks are a TypeScript module the engi
 | [Ward](ward/design.md)                     | A question before editing a file another session changed in the last half hour                                                          |
 | [Pulse](pulse/design.md)                   | Keeps the machine watcher running from any session with the plugin                                                                      |
 | [Sins](sins/design.md)                     | Scores each prompt against seven sins with TypeSafe, drawn as bars in a pane, off until switched on                                     |
+| [Stall](stall/design.md)                   | Tells the session once a background agent or command has been silent for ten minutes, and touches nothing itself                        |
 | [Delegation guard](delegation/design.md)   | Refuses a subagent or a workflow's agent not on haiku, and after every third lookup in a row, a note to hand the chain to a haiku agent |
 | [Disk-scan guard](disk-scan/design.md)     | Refuses a Bash `find`, `du`, `grep -r` or `ls -R` that starts at a root or a home folder, naming where to look                          |
 | [Whole-index guard](whole-index/design.md) | Refuses a git command over the whole index (`git add .`, `git stash`, `git clean`) while another session shares the checkout            |
@@ -23,7 +24,7 @@ A checkout enables the plugin at project scope through `.agents/settings.json`, 
 claude plugin install genshin-mods@esposter
 ```
 
-Seven mods are switched by their own command, `/waypoints`, `/resin`, `/veil`, `/commission`, `/ward`, `/pulse` or `/sins`: bare, it flips the mod; with `on` or `off`, it sets it. The setting is kept in the plugin's store, so it holds for every later session. Veil and sins start off and the other five start on. The delegation and disk-scan guards have no command and run in every session; the whole-index guard follows `/ward`. The band above the prompt draws one row per mod with something to say and steps aside for the engine's own surveys; it is focused with a click or `ctrl+x tab`, where every button has a key that presses it. A click lands only where the terminal reports clicks, the fullscreen interface in a terminal attached directly, so the keys are the path that always works.
+Eight mods are switched by their own command, `/waypoints`, `/resin`, `/veil`, `/commission`, `/ward`, `/pulse`, `/sins` or `/stall`: bare, it flips the mod; with `on` or `off`, it sets it. The setting is kept in the plugin's store, so it holds for every later session. Veil and sins start off and the other six start on. The delegation and disk-scan guards have no command and run in every session; the whole-index guard follows `/ward`. The band above the prompt draws one row per mod with something to say and steps aside for the engine's own surveys; it is focused with a click or `ctrl+x tab`, where every button has a key that presses it. A click lands only where the terminal reports clicks, the fullscreen interface in a terminal attached directly, so the keys are the path that always works.
 
 ## Decisions
 

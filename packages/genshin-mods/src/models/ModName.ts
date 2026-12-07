@@ -3,6 +3,7 @@ export const ModName = {
   Pulse: "pulse",
   Resin: "resin",
   Sins: "sins",
+  Stall: "stall",
   Veil: "veil",
   Ward: "ward",
   Waypoints: "waypoints",

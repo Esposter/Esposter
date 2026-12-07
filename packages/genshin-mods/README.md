@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-A Claude Code plugin of seven mods, each switched by its own command. The band above the prompt, in the session character's colour, shows:
+A Claude Code plugin of eight mods, each switched by its own command. The band above the prompt, in the session character's colour, shows:
 
 - waypoints: the next steps, one press away
 - what the session is spending, with a one-press handoff
@@ -13,7 +13,7 @@ A Claude Code plugin of seven mods, each switched by its own command. The band a
 - a goal's task list and clock
 - each prompt's seven sins, scored with TypeSafe: a line in the band and bars in a pane
 
-Ward asks before an edit to a file that another session just changed, and pulse keeps the machine watcher running from any session. Neither draws a row above the prompt.
+Ward asks before an edit to a file that another session just changed, pulse keeps the machine watcher running from any session, and stall tells the session once a background agent or command has been silent for ten minutes. None of them draws a row above the prompt.
 
 Guards also run:
 
@@ -74,6 +74,7 @@ Each mod has its own slash command. With no argument, the command flips the mod.
 | `/pulse [on \| off]`      | Keeps the machine watcher running, or stops                                                                                                 |
 | `/resin [on \| off]`      | Shows the cache, context, limits and cost row and its warning toast                                                                         |
 | `/sins [on \| off]`       | Scores each prompt's seven sins with TypeSafe, drawn as bars in a pane. Needs the `typesafe_key` option or `TYPESAFE_API_KEY`               |
+| `/stall [on \| off]`      | Tells the session once a background agent or command has been silent for ten minutes, or stops telling it                                   |
 | `/veil [on \| off]`       | Turns recording mode on or off; off by default                                                                                              |
 | `/ward [on \| off]`       | Asks before an edit to a file another session just changed, and refuses a whole-index git command while another session shares the checkout |
 | `/waypoints [on \| off]`  | Suggests the next steps after each answered turn, or stops                                                                                  |

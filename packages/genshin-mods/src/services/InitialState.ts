@@ -5,8 +5,18 @@ import { SinStatusKind } from "../models/SinStatusKind";
 // Every state value's initial, read by each file's atoms: the engine traces a state reference only to an atom made in
 // The file that uses it, so each file makes its own and this is the one place their initials are written
 export const InitialState: PluginState["genshin-mods"] = {
+  backgroundWork: [],
   commission: { goal: "", openedAt: 0, tasks: [] },
-  enabledMods: { commission: true, pulse: true, resin: true, sins: false, veil: false, ward: true, waypoints: true },
+  enabledMods: {
+    commission: true,
+    pulse: true,
+    resin: true,
+    sins: false,
+    stall: true,
+    veil: false,
+    ward: true,
+    waypoints: true,
+  },
   isCommissionExpanded: false,
   isHandingOff: false,
   lastCacheRequestAt: 0,

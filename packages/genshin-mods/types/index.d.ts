@@ -1,6 +1,17 @@
 // The plugin's state contract, the one self-contained file the engine validates the module's `$.state` keys against,
 // So the value types the modules share are declared here too, and a value set the mod also keeps as an enum is repeated
 // Here by hand, with `src/models/stateContract.test-d.ts` holding the two equal
+// One background agent or command the stall watch follows: its liveness is the modification time of `livenessPath`, or
+// `startedAt` until that file is written, and `isTold` is set once the session has been told it has stalled
+export interface BackgroundWork {
+  id: string;
+  isAgent: boolean;
+  isTold: boolean;
+  label: string;
+  livenessPath: string;
+  startedAt: number;
+}
+
 export interface Commission {
   goal: string;
   openedAt: number;
@@ -18,6 +29,7 @@ export interface EnabledMods {
   pulse: boolean;
   resin: boolean;
   sins: boolean;
+  stall: boolean;
   veil: boolean;
   ward: boolean;
   waypoints: boolean;
@@ -33,6 +45,7 @@ export interface WardRecord {
 declare module "claude-code" {
   interface PluginState {
     "genshin-mods": {
+      backgroundWork: BackgroundWork[];
       commission: Commission;
       enabledMods: EnabledMods;
       isCommissionExpanded: boolean;

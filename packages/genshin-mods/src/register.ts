@@ -7,6 +7,7 @@ import { registerWorkflowGuard } from "./services/delegation/registerWorkflowGua
 import { registerDiskScan } from "./services/diskScan/registerDiskScan";
 import { registerLifecycle } from "./services/registerLifecycle";
 import { registerSins } from "./services/sins/registerSins";
+import { registerStallWatch } from "./services/stall/registerStallWatch";
 import { registerVeil } from "./services/veil/registerVeil";
 import { registerWard } from "./services/ward/registerWard";
 import { registerWholeIndex } from "./services/ward/registerWholeIndex";
@@ -21,6 +22,7 @@ export const register: Register = (on, options) => {
   registerDiskScan(on);
   registerLifecycle(on, typeSafeKey);
   registerSins(on, typeSafeKey);
+  registerStallWatch(on);
   registerVeil(on);
   registerWard(on);
   registerWholeIndex(on);
