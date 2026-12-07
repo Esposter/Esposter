@@ -14,8 +14,9 @@ import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNam
 import { GameTextKey, splitGameTextColors } from "genshin-text";
 
 // A weapon's words and figures as its panels draw them, each read the way the Weapon screen reads it: its kind, its
-// Base ATK and secondary attribute at its level and phase, and its passive's name and the text of the rank it holds,
-// Split into the runs its colour tags make. The weapon's stats hold no description text, so the description is empty
+// Base ATK and secondary attribute at its level and phase, its description read from the names by its text hash, and
+// Its passive's name and the text of the rank it holds, split into the runs its colour tags make. A description the
+// Names do not hold yet, which every name is until its names are published, reads as empty
 export const getWeaponDetails = (
   weapon: Weapon,
   weaponData: WeaponData,
@@ -31,7 +32,7 @@ export const getWeaponDetails = (
       label: gameText[GameTextKey.AttributeBaseAttack],
       value: formatWholeNumber(attributeTotalMap[Attribute.BaseAttack]),
     },
-    description: "",
+    description: nameText[weaponData.descriptionTextHash] || "",
     kind: gameText[WeaponTypeNameGameTextKeyMap[weaponData.weaponType]],
     passiveDescription: splitGameTextColors(passive?.rows.find(({ isHeld }) => isHeld)?.description ?? ""),
     passiveName: passive?.name ?? "",

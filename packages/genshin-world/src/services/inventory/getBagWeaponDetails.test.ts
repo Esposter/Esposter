@@ -16,6 +16,7 @@ describe(getBagWeaponDetails, () => {
   const WEAPON_DATA: WeaponData = {
     ascensionPhases: [{ attributeLines: [], coinCost: 0, costItems: [], maxLevel: 20, requiredPlayerLevel: 0 }],
     baseExp: 0,
+    descriptionTextHash: "",
     destroyReturnMaterial: 0,
     destroyReturnMaterialCount: 0,
     destroyRule: DestroyRule.None,
@@ -46,7 +47,7 @@ describe(getBagWeaponDetails, () => {
       { ascension: 0, definition: WEAPON_DEFINITION, experience: 0, id: 0, level: 2, quantity: 1, refinement: 2 },
     ];
 
-    // The description is not in the weapon's game data, so it stays empty
+    // The weapon's record holds no description hash, so its description stays empty
     expect(getBagWeaponDetails(items, weaponDataMap, growCurveMap, ENGLISH_GAME_TEXT, nameText)).toStrictEqual({
       "0": {
         baseAttack: { label: ENGLISH_GAME_TEXT[GameTextKey.AttributeBaseAttack], value: "200" },
