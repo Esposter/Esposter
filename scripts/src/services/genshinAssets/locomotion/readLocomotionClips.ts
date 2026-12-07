@@ -1,12 +1,14 @@
 import type { ExportedLocomotionClip } from "#src/models/genshinAssets/locomotion/ExportedLocomotionClip";
 import type { LocomotionClipReading } from "#src/models/genshinAssets/locomotion/LocomotionClipReading";
 
+import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { computeLocomotionClipReading } from "#src/services/genshinAssets/locomotion/computeLocomotionClipReading";
 import { LOCOMOTION_CLIP_ACTIONS } from "#src/services/genshinAssets/locomotion/constants";
 import { EXTRACTED_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
 import { exportClipBlocks } from "#src/services/genshinAssets/shared/exportClipBlocks";
 import { readAssetBlocks } from "#src/services/genshinAssets/shared/readAssetBlocks";
 import { readExportedClips } from "#src/services/genshinAssets/shared/readExportedClips";
+import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -20,10 +22,10 @@ export const readLocomotionClips = async (body: string, humanScale: number): Pro
   if (blocks.length === 0) throw new InvalidOperationError(Operation.Read, clipPattern, "in no indexed block");
   const directory = join(EXTRACTED_DIRECTORY, "locomotion", body);
   await rm(directory, { force: true, recursive: true });
-  await exportClipBlocks(clipPattern, blocks, directory);
-  const readings: LocomotionClipReading[] = (await readExportedClips<ExportedLocomotionClip>(directory)).map((clip) =>
-    computeLocomotionClipReading(clip, humanScale),
-  );
+  await exportClipBlocks(clipPattern, blocks, directory, AnimeStudioExportType.Json);
+  const readings: LocomotionClipReading[] = (
+    await readExportedClips(directory, (text) => parseMachineJson<ExportedLocomotionClip>(text))
+  ).map((clip) => computeLocomotionClipReading(clip, humanScale));
   await writeFile(join(directory, "locomotion.json"), JSON.stringify(readings));
   return readings;
 };

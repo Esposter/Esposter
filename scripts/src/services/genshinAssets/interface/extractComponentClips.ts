@@ -1,12 +1,15 @@
+import type { ConvertedClip } from "#src/models/genshinAssets/interface/ConvertedClip";
 import type { ExportedAnimationClip } from "#src/models/genshinAssets/interface/ExportedAnimationClip";
 import type { DecodedClip } from "#src/models/genshinAssets/shared/DecodedClip";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { InterfaceNode } from "#src/models/genshinAssets/shared/InterfaceNode";
 
+import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { collectInterfacePaths } from "#src/services/genshinAssets/interface/collectInterfacePaths";
 import { collectScenePaths } from "#src/services/genshinAssets/interface/collectScenePaths";
 import { createClipNameResolver } from "#src/services/genshinAssets/interface/createClipNameResolver";
 import { decodeAnimationClip } from "#src/services/genshinAssets/interface/decodeAnimationClip";
+import { parseConvertedClip } from "#src/services/genshinAssets/interface/parseConvertedClip";
 import { readSkeletonPaths } from "#src/services/genshinAssets/interface/readSkeletonPaths";
 import { composeSceneTree } from "#src/services/genshinAssets/scene/composeSceneTree";
 import { ANIMESTUDIO_TOOL, GENSHIN_ASSETS_PRODUCER_PATHS } from "#src/services/genshinAssets/shared/constants";
@@ -35,10 +38,13 @@ export const extractComponentClips = async (component: DerivedAssetComponent): P
   if (!clipPattern) throw new InvalidOperationError(Operation.Read, component, "names no clips");
   const { layout, root } = getComponentDirectory(component);
   const directory = join(root, "clips");
+  const convertedDirectory = join(root, "clips-converted");
   await rm(directory, { force: true, recursive: true });
+  await rm(convertedDirectory, { force: true, recursive: true });
   const blocks = await readAssetBlocks(clipPattern);
   if (blocks.length === 0) throw new InvalidOperationError(Operation.Read, clipPattern, "in no indexed block");
-  await exportClipBlocks(clipPattern, blocks, directory);
+  await exportClipBlocks(clipPattern, blocks, directory, AnimeStudioExportType.Json);
+  await exportClipBlocks(clipPattern, blocks, convertedDirectory, AnimeStudioExportType.Convert);
   const interfacePath = join(root, "interface", "interface.json");
   const interfaceTree = existsSync(interfacePath)
     ? parseMachineJson<InterfaceNode>(await readFile(interfacePath, "utf8"))
@@ -50,8 +56,16 @@ export const extractComponentClips = async (component: DerivedAssetComponent): P
     : [];
   const skeletonPaths = clipSkeleton ? await readSkeletonPaths(clipSkeleton) : [];
   const resolveName = createClipNameResolver([...interfacePaths, ...scenePaths, ...skeletonPaths]);
-  const clips: DecodedClip[] = (await readExportedClips<ExportedAnimationClip>(directory)).map((clip) => ({
-    ...decodeAnimationClip(clip, CLIP_SAMPLE_RATE, resolveName),
+  const convertedClips = new Map(
+    (await readExportedClips(convertedDirectory, parseConvertedClip)).map((clip): [string, ConvertedClip] => [
+      clip.name,
+      clip,
+    ]),
+  );
+  const clips: DecodedClip[] = (
+    await readExportedClips(directory, (text) => parseMachineJson<ExportedAnimationClip>(text))
+  ).map((clip) => ({
+    ...decodeAnimationClip(clip, CLIP_SAMPLE_RATE, resolveName, convertedClips.get(clip.m_Name)),
     name: clip.m_Name,
   }));
   await writeFile(join(directory, "clips.json"), JSON.stringify(clips));

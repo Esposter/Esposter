@@ -1,3 +1,4 @@
+import type { ConvertedClip } from "#src/models/genshinAssets/interface/ConvertedClip";
 import type { ExportedAnimationClip } from "#src/models/genshinAssets/interface/ExportedAnimationClip";
 
 import { decodeAnimationClip } from "#src/services/genshinAssets/interface/decodeAnimationClip";
@@ -34,7 +35,7 @@ describe(decodeAnimationClip, () => {
     ]);
   });
 
-  test("leaves an ACL-compressed clip's curves undecoded, so none reads as a held zero", () => {
+  test("leaves an ACL-compressed clip's curves undecoded when no converted clip is given, so none reads as a held zero", () => {
     expect.hasAssertions();
 
     const clip: ExportedAnimationClip = {
@@ -56,6 +57,69 @@ describe(decodeAnimationClip, () => {
       { component: "x", path: "0", pathHash: 0, property: "position", samples: [], type: "Transform" },
       { component: "y", path: "0", pathHash: 0, property: "position", samples: [], type: "Transform" },
       { component: "z", path: "0", pathHash: 0, property: "position", samples: [], type: "Transform" },
+    ]);
+  });
+
+  test("samples an ACL-compressed clip's curves from its converted clip, a float matched by its place among its path's floats", () => {
+    expect.hasAssertions();
+
+    const clip: ExportedAnimationClip = {
+      m_ClipBindingConstant: {
+        genericBindings: [
+          { attribute: 2, path: 5, typeID: "Transform" },
+          { attribute: 1, path: 5, typeID: "Animator" },
+          { attribute: 2, path: 5, typeID: "Animator" },
+        ],
+      },
+      m_MuscleClip: {
+        m_Clip: {
+          m_ACLClip: { IsSet: true },
+          m_ConstantClip: { data: [] },
+          m_DenseClip: { m_BeginTime: 0, m_CurveCount: 0, m_FrameCount: 0, m_SampleArray: [], m_SampleRate: 1 },
+          m_StreamedClip: { curveCount: 0, data: [] },
+        },
+        m_StartTime: 0,
+        m_StopTime: 1,
+      },
+      m_Name: "",
+    };
+    const convertedClip: ConvertedClip = {
+      curves: [
+        {
+          attribute: 2,
+          keys: [
+            { time: 0, values: [0, 0, 0, 1] },
+            { time: 1, values: [0.5, 0, 0, 1] },
+          ],
+          pathHash: 5,
+        },
+        {
+          keys: [
+            { time: 0, values: [3] },
+            { time: 1, values: [4] },
+          ],
+          pathHash: 5,
+        },
+        {
+          keys: [
+            { time: 0, values: [6] },
+            { time: 1, values: [7] },
+          ],
+          pathHash: 5,
+        },
+      ],
+      name: "",
+    };
+
+    expect(
+      decodeAnimationClip(clip, 1, (hash) => (hash === 1 ? "MotionT.x" : String(hash)), convertedClip).curves,
+    ).toStrictEqual([
+      { component: "x", path: "5", pathHash: 5, property: "rotation", samples: [0, 0.5], type: "Transform" },
+      { component: "y", path: "5", pathHash: 5, property: "rotation", samples: [0, 0], type: "Transform" },
+      { component: "z", path: "5", pathHash: 5, property: "rotation", samples: [0, 0], type: "Transform" },
+      { component: "w", path: "5", pathHash: 5, property: "rotation", samples: [1, 1], type: "Transform" },
+      { component: "", path: "5", pathHash: 5, property: "MotionT.x", samples: [3, 4], type: "Animator" },
+      { component: "", path: "5", pathHash: 5, property: "2", samples: [6, 7], type: "Animator" },
     ]);
   });
 });

@@ -5,11 +5,13 @@ import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStu
 import { mkdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
-// Exports the clips a name pattern matches from each block holding them as JSON, a folder per block under the directory
+// Exports the clips a name pattern matches from each block holding them, in the export type given, a folder per block
+// under the directory
 export const exportClipBlocks = async (
   clipPattern: string,
   blocks: readonly string[],
   directory: string,
+  exportType: AnimeStudioExportType,
 ): Promise<void> => {
   // Made here, since AnimeStudio makes it only for a block holding a clip it exports
   await mkdir(directory, { recursive: true });
@@ -23,7 +25,7 @@ export const exportClipBlocks = async (
         "--names",
         clipPattern,
         "--export_type",
-        AnimeStudioExportType.Json,
+        exportType,
       ],
       GENSHIN_ANIMESTUDIO_OPTIONS,
     );
