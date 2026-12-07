@@ -119,6 +119,8 @@ export { checkIsJumpKind, REGION_LANDMARKS_SUFFIX } from "#src/models/world/Jump
 export { LandmarkKind } from "#src/models/world/LandmarkKind";
 export { regionGroundSchema } from "#src/models/world/RegionGround";
 export { residentSchema } from "#src/models/world/Resident";
+export { residentBodiesSchema } from "#src/models/world/ResidentBodies";
+export { ResidentBodyType } from "#src/models/world/ResidentBodyType";
 export { WorldLayer } from "#src/models/world/WorldLayer";
 export { ArtifactMainAffixWeightMap } from "#src/services/artifact/constants";
 export { TALENT_START_LEVEL, TALENT_START_LEVELS, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";

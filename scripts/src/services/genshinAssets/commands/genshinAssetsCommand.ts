@@ -65,6 +65,7 @@ import { profileCommand } from "#src/services/genshinAssets/commands/profileComm
 import { puzzlesCommand } from "#src/services/genshinAssets/commands/puzzlesCommand";
 import { rankCommand } from "#src/services/genshinAssets/commands/rankCommand";
 import { reputationCommand } from "#src/services/genshinAssets/commands/reputationCommand";
+import { residentBodiesCommand } from "#src/services/genshinAssets/commands/residentBodiesCommand";
 import { residentsCommand } from "#src/services/genshinAssets/commands/residentsCommand";
 import { rootFindCommand } from "#src/services/genshinAssets/commands/rootFindCommand";
 import { sceneGroupsCommand } from "#src/services/genshinAssets/commands/sceneGroupsCommand";
@@ -153,6 +154,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     outcrops: leyLineCommand,
     chests: chestsCommand,
     residents: residentsCommand,
+    "resident-bodies": residentBodiesCommand,
     "scene-groups": sceneGroupsCommand,
     "scene-npc-born": sceneNpcBornCommand,
     "scene-scripts": sceneScriptsCommand,
