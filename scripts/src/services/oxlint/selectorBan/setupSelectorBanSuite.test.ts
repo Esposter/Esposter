@@ -38,7 +38,7 @@ const SELECTOR_BAN_PLUGIN = join(REPOSITORY_ROOT, "scripts", "src", "oxlint", "s
 // Kind and path it names. A script is oxlint's and a template is vize's,
 // Run from the repository root so it reads the root `vite.config.ts`, so a component fixture goes through both. Each
 // Runs once per suite, and only the entries under test are counted, so a fixture may break any other ban freely
-export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSuiteOptions): void => {
+export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSuiteOptions) => {
   const messages = new Set(entries.map(({ message }) => message));
   // A vize finding prefixes the entry's message with its rule, so an entry matches by its end
   const checkIsEntryMessage = (message: string) => [...messages].some((entry) => message.endsWith(entry));
@@ -91,6 +91,9 @@ export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSui
 
     expect(fixtureViolationsMap.get(name)).toBe(violations);
   });
+
+  // A suite whose change names its scenarios holds each by a test of that title, reading a fixture's count here
+  return { getViolationCount: (name: string) => fixtureViolationsMap.get(name) };
 };
 
 describe.todo("setupSelectorBanSuite");
