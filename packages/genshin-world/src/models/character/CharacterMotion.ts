@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 // One clip's motion: its span in seconds, and each bone's track by the bone's path. The track's values are evenly
-// Spaced From the clip's start to its stop, the first at the start and the last at the stop, so a reader plays the clip
-// By Interpolating between them over its span
+// Spaced from the clip's start to its stop, the first at the start and the last at the stop, so a reader plays the clip
+// By interpolating between them over its span
 export interface CharacterMotionClip {
   bones: Record<string, CharacterMotionTrack>;
   duration: number;
