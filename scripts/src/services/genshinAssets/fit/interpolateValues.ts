@@ -1,8 +1,6 @@
+import { computeDotProduct } from "#src/services/genshinAssets/fit/computeDotProduct";
 import { takeOne } from "@esposter/shared";
 
-// The sum of two vectors' products, a quaternion's dot product with another's
-export const computeDotProduct = (from: number[], to: number[]): number =>
-  from.reduce((sum, component, index) => sum + component * takeOne(to, index), 0);
 // A vector blended from one toward another by a fraction of the way between them
 const blendVector = (from: number[], to: number[], fraction: number): number[] =>
   from.map((component, index) => component + (takeOne(to, index) - component) * fraction);

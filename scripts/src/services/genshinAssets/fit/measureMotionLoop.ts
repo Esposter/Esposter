@@ -1,7 +1,8 @@
 import type { MotionLoopError } from "#src/models/genshinAssets/motion/MotionLoopError";
 import type { CharacterMotionTrack } from "genshin-world";
 
-import { computeDotProduct, interpolateValues } from "#src/services/genshinAssets/fit/interpolateValues";
+import { computeDotProduct } from "#src/services/genshinAssets/fit/computeDotProduct";
+import { interpolateValues } from "#src/services/genshinAssets/fit/interpolateValues";
 import { takeOne } from "@esposter/shared";
 
 // One bone at one frame: how far the loop's pose there is from the decoded pose, by each measure
