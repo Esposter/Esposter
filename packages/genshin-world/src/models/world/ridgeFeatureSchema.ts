@@ -1,6 +1,6 @@
 import type { RidgeFeature } from "genshin-engine";
 
-import { TerrainFeatureKind } from "genshin-engine";
+import { TerrainFeatureKind } from "genshin-engine/pure";
 import { z } from "zod";
 
 export const ridgeFeatureSchema = z.object({

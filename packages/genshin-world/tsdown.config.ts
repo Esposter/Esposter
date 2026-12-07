@@ -71,6 +71,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ 
     save: "src/save.ts",
     sceneExport: "src/sceneExport.ts",
     terrainTileWorker: "src/workers/terrainTile.worker.ts",
+    worldHeight: "src/worldHeight.ts",
   },
   exports: {
     customExports: (exports, { isPublish }) =>

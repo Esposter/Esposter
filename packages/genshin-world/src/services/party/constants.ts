@@ -1,6 +1,6 @@
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { InputAction } from "genshin-engine";
+import { InputAction } from "genshin-engine/pure";
 import { GameTextKey } from "genshin-text";
 
 // The team the world starts deployed with, the Traveler alone as a new player's, whose kits the world's gate reads

@@ -5,7 +5,7 @@ import { catalogueSubareaSchema } from "#src/models/world/CatalogueSubarea";
 import { groundPointSchema } from "#src/models/world/groundPointSchema";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { createUniqueArraySchema, createUniquePrimitiveArraySchema } from "@esposter/shared";
-import { WeatherKind } from "genshin-engine";
+import { WeatherKind } from "genshin-engine/pure";
 import { z } from "zod";
 
 // An area of a region as the game names it, the part of the map its Statue of The Seven lights: which map it is on,

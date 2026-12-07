@@ -4,7 +4,7 @@ import type { KitBody } from "#src/models/kit/KitBody";
 
 import { ENEMY_CAPSULE_HEIGHT, ENEMY_CAPSULE_RADIUS } from "#src/services/enemy/constants";
 import { computeFacingAngle } from "#src/services/kit/computeFacingAngle";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance } from "genshin-engine/pure";
 
 // Whether an area, a cylinder centred on the body's feet or ahead of them by its forward offset, reaches a target's
 // Capsule: within its radius plus the capsule's, within half its fan plus the capsule's angular half width as seen from

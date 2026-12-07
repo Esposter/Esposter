@@ -1,6 +1,6 @@
 import type { Vector3Tuple } from "three";
 
-import { MmdBoneName } from "genshin-engine";
+import { MmdBoneName } from "genshin-engine/pure";
 
 // The fallback colour of a region the material holds none for: white
 export const WHITE: Vector3Tuple = [1, 1, 1];

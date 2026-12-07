@@ -1,7 +1,7 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
 
-import { computeOutlineDistance } from "genshin-engine";
+import { computeOutlineDistance } from "genshin-engine/pure";
 
 // The area a point stands in: the first whose drawn outline holds it, and none where no outline does. An area with no
 // Outline drawn yet is never found, since nothing places a point inside it

@@ -79,6 +79,8 @@ renderer.setAnimationLoop(() => renderPipeline.render());
 
 A web worker that generates the ground imports its generators from the `genshin-engine/terrainWorker` subpath, not from the main entry. The subpath holds `computeTerrainTile` and the height, paint and scatter functions that the worker runs. They use three's math and do not use the renderer, so the worker starts without loading the renderer.
 
+A Node script that reads the engine's enums and helpers without three imports the `genshin-engine/pure` subpath, which holds those with no three.js in their import graph, such as the ground distance and the locomotion states.
+
 ## <a name="key-exports">🧩 Key Exports</a>
 
 | Export                   | Kind     | Purpose                                                                                                    |

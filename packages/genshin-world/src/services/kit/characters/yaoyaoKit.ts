@@ -38,7 +38,7 @@ import { selectRandomKitEnemy } from "#src/services/kit/selectRandomKitEnemy";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-import { LocomotionState } from "genshin-engine";
+import { LocomotionState } from "genshin-engine/pure";
 
 export const YAOYAO_CHARACTER_ID = 10_000_077;
 // Measured: gcsim (MIT) yaoyao/yuegui.go, a Yuegui throws at a random enemy within 8 metres of itself while the active

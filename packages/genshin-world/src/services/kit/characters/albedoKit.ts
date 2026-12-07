@@ -20,7 +20,7 @@ import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getPartyMember } from "#src/services/party/getPartyMember";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance } from "genshin-engine/pure";
 
 // Measured: gcsim v2.47.2 (MIT) albedo/skill.go, Abiogenesis: Solar Isotoma's field set 3 metres ahead of the body with
 // A Radius of 10, and each Transient Blossom set off by a hit on an enemy inside it once every 2 seconds

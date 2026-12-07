@@ -3,7 +3,8 @@ import type { RegionGround } from "genshin-world";
 
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { computeRootMeanSquare } from "#src/services/recreation/statistics/computeRootMeanSquare";
-import { createWorldHeight, toLaidGround } from "genshin-world/definitions";
+import { toLaidGround } from "genshin-world/definitions";
+import { createWorldHeight } from "genshin-world/worldHeight";
 
 export interface ComposedGroundPieceCheck {
   bar: number;

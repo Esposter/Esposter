@@ -1,7 +1,7 @@
 import type { PlateauFeature } from "genshin-engine";
 
 import { groundPointSchema } from "#src/models/world/groundPointSchema";
-import { TerrainFeatureKind } from "genshin-engine";
+import { TerrainFeatureKind } from "genshin-engine/pure";
 import { z } from "zod";
 
 export const plateauFeatureSchema = z.object({

@@ -1,7 +1,6 @@
 // The world's enums, schemas, constants and the pure functions over them: the parts the tooling in `scripts` reads
-// Without the world's components behind them. The modules named here reach none of the root entry's components, but
-// A few Still load three.js through the engine's terrain worker and the interface's root, which the genshin roadmap
-// Tracks, so A Node script that reads them loads that much of it too
+// Without the world's components behind them. No module named here loads three.js, so a Node script that reads them
+// Loads none of it. The world's ground, whose terrain generators use three's math, is `genshin-world/worldHeight`
 export { CharacterIdCreateKitBehaviourMap } from "#src/generated/characterKitMap/CharacterIdCreateKitBehaviourMap";
 export { GameDataKeys } from "#src/generated/gameDataKeys";
 export { achievementSchema } from "#src/models/achievement/Achievement";
@@ -147,7 +146,6 @@ export { readWindriseBaseGrounds } from "#src/services/windrise/readWindriseBase
 export { WindrisePartFamilyMeshRegexMap } from "#src/services/windrise/WindrisePartFamilyMeshRegexMap";
 export { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 export { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
-export { createWorldHeight } from "#src/services/world/createWorldHeight";
 export { getGroundPieceKey } from "#src/services/world/getGroundPieceKey";
 export { getGroundPieceQuarter } from "#src/services/world/getGroundPieceQuarter";
 export { getGroundPieceSquare } from "#src/services/world/getGroundPieceSquare";

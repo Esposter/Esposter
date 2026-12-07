@@ -12,7 +12,7 @@ import { castKitField } from "#src/services/kit/effects/castKitField";
 import { generateKitNightsoulPoints } from "#src/services/kit/effects/generateKitNightsoulPoints";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance } from "genshin-engine/pure";
 
 // The blind spot lies a quarter turn either side of Kinich's bearing from the enemy his press turns to, on the side the
 // Random source draws, as gcsim's createBlindSpot does, at the distance he stands from it. Its circle is the chord of

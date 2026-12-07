@@ -24,7 +24,7 @@ import { dealKitEnemyDamage } from "#src/services/kit/dealKitEnemyDamage";
 import { getDeployedReactionBonuses } from "#src/services/kit/getDeployedReactionBonuses";
 import { getPartyTransformativeDamage } from "#src/services/kit/getPartyTransformativeDamage";
 import { priceEnemyReactions } from "#src/services/kit/priceEnemyReactions";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance } from "genshin-engine/pure";
 
 // A reaction that landed on an enemy, or burst from a Dendro Core, reaching every other standing enemy within its
 // Radius of it, written into each in place and priced from the combatant that triggered it. An Overloaded's or a

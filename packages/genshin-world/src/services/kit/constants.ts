@@ -3,7 +3,7 @@ import type { AttackArea } from "#src/models/kit/AttackArea";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
-import { LocomotionState } from "genshin-engine";
+import { LocomotionState } from "genshin-engine/pure";
 
 // The reach a kit's strikes, and a sword's attacks, target within: 5 metres and 6 high, the wiki's targeting reach
 export const STRIKE_TARGETING_AREA: AttackArea = Object.freeze({ angle: 2 * Math.PI, height: 6, radius: 5 });

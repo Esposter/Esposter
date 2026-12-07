@@ -37,6 +37,10 @@
       "source": "./src/index.ts",
       "default": "./dist/index.js"
     },
+    "./pure": {
+      "source": "./src/pure.ts",
+      "default": "./dist/pure.js"
+    },
     "./terrainWorker": {
       "source": "./src/terrainWorker.ts",
       "default": "./dist/terrainWorker.js"
@@ -46,6 +50,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./pure": "./dist/pure.js",
       "./terrainWorker": "./dist/terrainWorker.js",
       "./package.json": "./package.json"
     },

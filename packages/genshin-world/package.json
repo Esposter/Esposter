@@ -57,6 +57,10 @@
       "source": "./src/workers/terrainTile.worker.ts",
       "default": "./dist/terrainTileWorker.js"
     },
+    "./worldHeight": {
+      "source": "./src/worldHeight.ts",
+      "default": "./dist/worldHeight.js"
+    },
     "./package.json": "./package.json",
     "./style.css": "./dist/style.css",
     "./parity/models/LoadBench": {
@@ -94,6 +98,7 @@
       "./save": "./dist/save.js",
       "./sceneExport": "./dist/sceneExport.js",
       "./terrainTileWorker": "./dist/terrainTileWorker.js",
+      "./worldHeight": "./dist/worldHeight.js",
       "./package.json": "./package.json",
       "./style.css": "./dist/style.css"
     },

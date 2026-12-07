@@ -1,6 +1,6 @@
 import type { CliffFeature } from "genshin-engine";
 
-import { TerrainFeatureKind } from "genshin-engine";
+import { TerrainFeatureKind } from "genshin-engine/pure";
 import { z } from "zod";
 
 export const cliffFeatureSchema = z.object({

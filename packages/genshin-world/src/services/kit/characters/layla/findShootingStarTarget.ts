@@ -2,7 +2,7 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance } from "genshin-engine/pure";
 
 const SHOOTING_STAR_REACH = 10;
 // The enemy a Shooting Star flies at: the closest living one within its reach of the body, or none
