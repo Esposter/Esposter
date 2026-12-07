@@ -1,6 +1,5 @@
 import type { ConvertedClip } from "#src/models/genshinAssets/interface/ConvertedClip";
 import type { ConvertedClipCurve } from "#src/models/genshinAssets/interface/ConvertedClipCurve";
-import type { ConvertedClipKey } from "#src/models/genshinAssets/interface/ConvertedClipKey";
 import type { ExportedAnimationClip } from "#src/models/genshinAssets/interface/ExportedAnimationClip";
 import type { ExportedGenericBinding } from "#src/models/genshinAssets/interface/ExportedGenericBinding";
 import type { DecodedCurve } from "#src/models/genshinAssets/shared/DecodedCurve";
@@ -18,22 +17,24 @@ const AttributeTransformPropertyMap: Record<number, { components: string[]; prop
 };
 // The order a vector's components are written in, its values taken by their index in it
 const VECTOR_COMPONENTS = ["x", "y", "z", "w"];
-// The key nearest a time: the Convert export writes a key at every frame of a clip, so the nearest is the frame's own
-const getNearestKey = (keys: readonly ConvertedClipKey[], time: number): ConvertedClipKey | undefined =>
-  keys.reduce<ConvertedClipKey | undefined>(
-    (nearest, key) => (!nearest || Math.abs(key.time - time) < Math.abs(nearest.time - time) ? key : nearest),
-    undefined,
-  );
-// An ACL-compressed curve's value at each time, a vector's component or a float's value. A binding with no converted
-// curve carries no samples, so a curve with none is never a held zero
+// An ACL-compressed curve's value at each time, a vector's component or a float's value.
+// The Convert export writes a key at every frame in time order, so the nearest key moves forward as the times ascend.
+// A binding with no converted curve carries no samples, so a curve with none is never a held zero.
 const sampleConvertedCurve = (curve: ConvertedClipCurve | undefined, component: string, times: number[]): number[] => {
   if (!curve) return [];
+  const { keys } = curve;
   const valueIndex = Math.max(VECTOR_COMPONENTS.indexOf(component), 0);
-  return times.map((time) => getNearestKey(curve.keys, time)?.values[valueIndex] ?? 0);
+  let nearest = 0;
+  return times.map((time) => {
+    const distance = (index: number) => Math.abs((keys[index]?.time ?? Infinity) - time);
+    while (distance(nearest + 1) < distance(nearest)) nearest++;
+    return keys[nearest]?.values[valueIndex] ?? 0;
+  });
 };
-// Finds the converted curve each binding reads: a transform's by its path and attribute, and a float's by its path and
-// its place among that path's floats, since a float's binding names it by a hash the export does not write. A PPtr
-// binding has none, as the export writes its curves apart from the floats
+// Finds the converted curve each binding reads.
+// A transform's is found by its path and attribute, and a float's by its path and its place among that path's floats.
+// A float's binding names it by a hash the export does not write.
+// A PPtr binding has none, as the export writes its curves apart from the floats..
 const createConvertedCurveFinder = (curves: readonly ConvertedClipCurve[]) => {
   const transformCurves = new Map<string, ConvertedClipCurve>();
   const floatCurves = new Map<number, ConvertedClipCurve[]>();
@@ -55,8 +56,9 @@ const createConvertedCurveFinder = (curves: readonly ConvertedClipCurve[]) => {
 };
 // A clip decoded into curves sampled at the rate given over its span: its bindings expanded into one curve a component
 // (a Transform's position, rotation, scale or Euler angles taking a curve each), numbered across its streamed, dense
-// And constant curves in that order. An ACL-compressed clip's curves are read from its converted clip, which the export
-// decodes, and carry no samples without it. A property or path is named by `resolveName` where its CRC32 resolves
+// And constant curves in that order. An ACL-compressed clip's curves are read from its converted clip.
+// Without that clip they carry no samples. The export decodes it.
+// A property or path is named by `resolveName` where its CRC32 resolves
 export const decodeAnimationClip = (
   clip: ExportedAnimationClip,
   sampleRate: number,
