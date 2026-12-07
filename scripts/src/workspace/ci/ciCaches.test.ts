@@ -15,10 +15,9 @@ const readCompositeAction = (name: string): string =>
   readFileSync(join(REPOSITORY_ROOT, ".github", "actions", name, "action.yaml"), "utf8");
 
 describe("ciCaches", () => {
-  // A cache is saved from the default branch and `ai/queue` alone, so every other branch restores what those two saved.
-  // Restoring rather than writing its own copy is the point. Each save has to carry this condition, which
-  // `openspec/specs/architecture/ci-caches/design.md` states
-  const SAVING_BRANCH_CONDITION = "github.ref_name == 'main' || github.ref_name == 'ai/queue'";
+  // A cache is saved from the default branch, `ai/queue`, alone, which every other branch can restore from.
+  // Each save has to carry this condition, which `openspec/specs/architecture/ci-caches/design.md` states
+  const SAVING_BRANCH_CONDITION = "github.ref_name == 'ai/queue'";
 
   test("no workflow or action uses the combined cache action, which saves on every run", () => {
     expect.hasAssertions();
@@ -42,7 +41,7 @@ describe("ciCaches", () => {
     expect(offenders).toStrictEqual([]);
   });
 
-  test("a cache save outside the saving branches fails the test", () => {
+  test("a cache save outside the default branch fails the test", () => {
     expect.hasAssertions();
 
     const offenders = readWorkflowFiles().flatMap(({ content, path }) =>

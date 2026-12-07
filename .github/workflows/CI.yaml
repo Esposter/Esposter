@@ -163,9 +163,10 @@ jobs:
           BASE: ${{ needs.test-base.outputs.base }}
           SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: pnpm coverage --reporter=default --reporter=blob --reporter=./packages/configuration/src/services/TestTimingsReporter.ts --shard="$SHARD" ${BASE:+--changed "$BASE" --passWithNoTests}
-      # Saved whether the suite passed or failed, since a failing test transformed its modules all the same
+      # Saved by a run of every file alone, whether it passed or failed, since a failing test transformed its modules all
+      # the same
       - name: 💾 Save the Vitest module cache
-        if: ${{ !cancelled() && (github.ref_name == 'main' || github.ref_name == 'ai/queue') }}
+        if: ${{ !cancelled() && github.ref_name == 'ai/queue' && needs.test-base.outputs.base == '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.vitest-cache
@@ -273,7 +274,7 @@ jobs:
           [ -f "$restored" ] || restored=
           jq -s 'reduce .[] as $timings ({}; . * $timings)' $restored .vitest/timings/*.json > .vitest/timings.json
       - name: 💾 Save the test timings
-        if: ${{ github.ref_name == 'main' || github.ref_name == 'ai/queue' }}
+        if: ${{ github.ref_name == 'ai/queue' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .vitest/timings.json

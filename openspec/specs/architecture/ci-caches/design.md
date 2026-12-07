@@ -1,12 +1,12 @@
 # CI caches
 
-Which CI runs save a cache, and which only read one. A cache is written from the default branch and `ai/queue`, and every other branch restores what those two saved. Neither the pnpm store nor the hosted game data is cached, and the `vp` task cache is no Actions cache: it lives on a remote cache server of our own. The requirements of record are in `spec.md`.
+Which CI runs save a cache, and which only read one. A cache is written from the default branch, `ai/queue`, alone, and every other branch restores what it saved. Neither the pnpm store nor the hosted game data is cached, and the `vp` task cache is no Actions cache: it lives on a remote cache server of our own. The requirements of record are in `spec.md`.
 
 ## Why the branches split
 
 GitHub scopes a cache to the branch that wrote it, and a run reads only its own branch's caches and the default branch's. A cache written on a Renovate or pull request branch therefore serves that branch alone. Every such write still counts toward the repository's ten-gigabyte cap, and the cap evicts the least recently used entry, so a write that no other run will read pushes out one that will.
 
-`main` is the one scope every run can read, and `ai/queue` is the scope most runs write. So those two write, and the rest read.
+`ai/queue` is the default branch, the one scope every run can read, so it alone writes. `main` only ever fast-forwards to its commits, so a save there would copy what `main` can already read.
 
 ## How it works
 
@@ -16,14 +16,14 @@ flowchart TD
   Restore --> Exact{"exact key hit?"}
   Exact -->|yes| Skip["nothing is saved"]
   Exact -->|no| Work["the job's work fills the cache"]
-  Work --> Branch{"default branch or ai/queue?"}
+  Work --> Branch{"the default branch?"}
   Branch -->|yes| Save["save under the key"]
   Branch -->|no| Nothing["the run saves nothing"]
 ```
 
 The repository's own steps cache two things, both small beside what they save: Vitest's module cache and the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)).
 
-Each coverage shard restores and saves Vitest's module cache, its persisted transforms, keyed on the shard, the lockfile and the commit, and restored from the newest entry under the same shard and lockfile. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands. Nuxt adds its auto-imports and components to the key, without which a moved composable left its callers importing the old file. A lockfile change starts the cache over, which is also what keeps entries no file names any more from accumulating. The save runs whether the suite passed or failed, since a failing suite transformed its modules all the same.
+Each coverage shard restores and saves Vitest's module cache, its persisted transforms, keyed on the shard, the lockfile and the commit, and restored from the newest entry under the same shard and lockfile. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands. Nuxt adds its auto-imports and components to the key, without which a moved composable left its callers importing the old file. A lockfile change starts the cache over, which is also what keeps entries no file names any more from accumulating. Only a run of every test file saves it, whether it passed or failed: a lockfile change is such a run, and so is the nightly, which between them keep the copy complete without a new one for every push.
 
 ## The task cache
 
@@ -54,7 +54,7 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 
 ## What the regression test checks
 
-`scripts/src/workspace/ci/ciCaches.test.ts` scans every workflow and composite action. It fails if a file uses the combined cache action, which saves on every run, if a cache save step lacks the default-branch-and-`ai/queue` condition, or if a step moves the `vp` task cache directory through the Actions cache. It also reads the action's mode, which must be `read-write` only for a caller that saves on the default branch. It names the file, so a new save added without the condition fails the workspace suite.
+`scripts/src/workspace/ci/ciCaches.test.ts` scans every workflow and composite action. It fails if a file uses the combined cache action, which saves on every run, if a cache save step lacks the default-branch condition, or if a step moves the `vp` task cache directory through the Actions cache. It also reads the action's mode, which must be `read-write` only for a caller that saves on the default branch. It names the file, so a new save added without the condition fails the workspace suite.
 
 ## Key files
 
@@ -72,7 +72,7 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 
 ## Settled
 
-- **The task cache is not an Actions cache.** It was restored by key prefix and saved after any run that executed a task, from the default branch and `ai/queue`, with a log grep deciding whether a run had replayed. That shared the ten-gigabyte cap with every other entry, scoped each copy to the branch that wrote it, and needed a save rule and a hand-written replay test. The remote cache replaces all of it. Rejected: keeping the Actions cache as a fallback beside the server, which keeps the code that decided when to save for a failure the client already survives by running the task.
+- **The task cache is not an Actions cache.** It was restored by key prefix and saved after any run that executed a task, from the default branch and `main`, with a log grep deciding whether a run had replayed. That shared the ten-gigabyte cap with every other entry, scoped each copy to the branch that wrote it, and needed a save rule and a hand-written replay test. The remote cache replaces all of it. Rejected: keeping the Actions cache as a fallback beside the server, which keeps the code that decided when to save for a failure the client already survives by running the task.
 - **Pull requests do not upload to the remote cache.** Rejected: opting them in, which lets any branch publish an entry that a default-branch build later restores.
 
 - **The hosted game data is not cached.** It was kept as a mirror, filled ahead of the shards and keyed on the locks. Each new save started from the one before it and nothing removed an object, so it grew to the repository's whole ten-gigabyte cap, evicted every other entry and then itself, and cost minutes in each job that restored it. A test already downloads a record it lacks and keeps it by hash, so a runner now pays for what its selected tests read. Rejected: pruning the mirror to the lock, or only looking the key up in the job that filled it, each of which keeps a key, a fill and a save rule for downloads a run mostly never needs.

@@ -12,8 +12,8 @@ import { assert, describe, expect, test } from "vitest";
 import { z } from "zod";
 
 describe("kitOverlays", () => {
-  // A cold cache downloads every kit record: past the default test timeout, and read a wave at a time, since each
-  // download's own limit runs from when it is asked for
+  // A cold cache downloads every kit record, past the default test timeout. They are read a wave at a time, since each
+  // Download's own limit runs from when it is asked for
   const MAX_CONCURRENT_RECORD_DOWNLOADS = 16;
   const RECORD_DOWNLOAD_TIMEOUT_MS = Temporal.Duration.from({ minutes: 2 }).total("milliseconds");
   const overlayPathMap = import.meta.glob<Record<string, { cause?: string; value?: unknown }>>(

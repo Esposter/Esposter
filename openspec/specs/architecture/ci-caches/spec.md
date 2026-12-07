@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Which CI runs save a cache and which only read one: the default branch and ai/queue save, every other branch restores the newest cache it can see, and neither the pnpm store nor the hosted game data is cached. The `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
+Which CI runs save a cache and which only read one: only the default branch, ai/queue, saves, every other branch restores the newest cache it can see, and neither the pnpm store nor the hosted game data is cached. The `vp` task cache is shared through a remote cache that only a push to the default branch uploads to.
 
 ## Requirements
 
-### Requirement: A cache is saved only from the default branch and ai/queue
+### Requirement: A cache is saved only from the default branch
 
-Every Actions cache save SHALL run only on a workflow run of the default branch or of ai/queue. A run on any other branch SHALL restore the newest cache it can see and its cache save steps SHALL not run.
+Every Actions cache save SHALL run only on a workflow run of the default branch, ai/queue. A run on any other branch SHALL restore the newest cache it can see and its cache save steps SHALL not run.
 
 #### Scenario: a run on ai/queue saves its caches
 
@@ -22,6 +22,16 @@ Every Actions cache save SHALL run only on a workflow run of the default branch 
 - **WHEN** the run reaches a cache save step
 - **THEN** the step does not run
 - **AND** the run's restore reads the newest cache from its own branch or the default branch
+
+### Requirement: The module cache is saved by a run of every test file
+
+Vitest's module cache SHALL be saved only by a run of every test file. A run of a selection SHALL restore it and save none.
+
+#### Scenario: a selected run saves no module cache
+
+- **GIVEN** a push run with a base commit
+- **WHEN** its shards finish
+- **THEN** no module cache is saved
 
 ### Requirement: The pnpm store is not cached
 
@@ -53,11 +63,11 @@ No workflow or action SHALL restore, fill or save the hosted game data. A test S
 
 ### Requirement: The cache rule is held by a test
 
-The workflows and composite actions SHALL be checked by a test that fails when a cache save runs outside the saving branches, when the combined cache action is used, or when the task cache directory goes through the Actions cache.
+The workflows and composite actions SHALL be checked by a test that fails when a cache save runs outside the default branch, when the combined cache action is used, or when the task cache directory goes through the Actions cache.
 
-#### Scenario: a cache save outside the saving branches fails the test
+#### Scenario: a cache save outside the default branch fails the test
 
-- **GIVEN** a workflow step that saves a cache without the saving-branch condition
+- **GIVEN** a workflow step that saves a cache without the default-branch condition
 - **WHEN** the workspace test runs
 - **THEN** the test fails and names the file
 
