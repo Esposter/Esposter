@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 // Published JSON record outside the text datasets, and every data file the lock does not name, which the package still
 // Keeps. A new source needs no edit here. The lock's extension says which objects are records: a recording (`.ogg`) is
 // An object too, and parsing its bytes as JSON fails
-export const readNameTextIds = async (): Promise<{ colorTextIds: string[]; textIds: string[] }> => {
+export const readNameTextIds = async (): Promise<{ colorTextIds: Set<string>; textIds: string[] }> => {
   const { objects } = await readGameDataLock();
   const textIds = new Set<string>();
   const colorTextIds = new Set<string>();
@@ -35,5 +35,5 @@ export const readNameTextIds = async (): Promise<{ colorTextIds: string[]; textI
   for (const path of walkJsonFiles(WORLD_DATA_DIRECTORY))
     if (!Object.hasOwn(objects, toDataFileKey(path)))
       collectNameTextIds(parseMachineJson(readFileSync(path, "utf8")), textIds, colorTextIds);
-  return { colorTextIds: [...colorTextIds].toSorted(), textIds: [...textIds].toSorted() };
+  return { colorTextIds, textIds: [...textIds].toSorted() };
 };

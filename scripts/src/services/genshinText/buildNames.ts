@@ -8,7 +8,7 @@ import { GameDataset } from "genshin-world/definitions";
 // Here. A coloured description keeps its colour tags, which the screen that shows it splits into runs
 export const buildNames = async (): Promise<{ notes: string[]; objects: Record<string, unknown> }> => {
   const { colorTextIds, textIds } = await readNameTextIds();
-  const { notes, objects } = buildTextChunks(GameDataset.NameText, textIds, new Set(colorTextIds));
+  const { notes, objects } = buildTextChunks(GameDataset.NameText, textIds, colorTextIds);
   notes.push(`${textIds.length} names written in ${GameLanguages.length} languages`);
   return { notes, objects };
 };
