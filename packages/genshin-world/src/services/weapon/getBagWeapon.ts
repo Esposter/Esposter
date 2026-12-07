@@ -5,7 +5,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The weapon a bag entry holds, with the state its entry carries. Only a weapon's entry holds that state, so an entry
 // That lacks it, or that the bag does not hold, is refused
-export const getBagWeapon = (items: InventoryItem[], entryId: number): Weapon => {
+export const getBagWeapon = (items: readonly InventoryItem[], entryId: number): Weapon => {
   const item = items.find((entry) => entry.id === entryId);
   if (
     item?.ascension === undefined ||

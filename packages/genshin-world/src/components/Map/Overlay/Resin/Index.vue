@@ -34,6 +34,13 @@ const refill = computed(() => {
   return { price: wallet[Currency.Primogem] - refilledWallet[Currency.Primogem], wallet: refilledWallet };
 });
 const isRefillOpen = shallowRef(false);
+// The dialog opens only over a refill the game allows, so the guard narrows the type for the wallet it emits
+const confirmRefill = () => {
+  if (!refill.value) return;
+
+  emit("update:wallet", refill.value.wallet);
+  isRefillOpen.value = false;
+};
 </script>
 
 <template>
@@ -66,10 +73,7 @@ const isRefillOpen = shallowRef(false);
     "
     :title="gameText[GameTextKey.ReplenishOriginalResin]"
     @cancel="isRefillOpen = false"
-    @confirm="() => {
-      emit('update:wallet', refill.wallet);
-      isRefillOpen = false;
-    }"
+    @confirm="confirmRefill"
   />
 </template>
 
