@@ -72,7 +72,9 @@ export const MAP_DRAG_THRESHOLD_PIXELS = 4;
 // The loading screen's plateau (frame 111), and the fade in the 12 frames from the last plateau still (frame 164) to
 // The first within 5 of the world's darkness (frame 176). A cross-region teleport loads longer than a near one
 export const TELEPORT_FADE_OUT_MS = 801;
+export const TELEPORT_FADE_OUT_DURATION = `${TELEPORT_FADE_OUT_MS}ms`;
 export const TELEPORT_FADE_IN_MS = 200;
+export const TELEPORT_FADE_IN_DURATION = `${TELEPORT_FADE_IN_MS}ms`;
 // The stand-in a Teleport Waypoint draws until its own model is built: one pillar in one colour, standing where its
 // Arrival is
 export const WAYPOINT_STAND_IN_COLOR = "#c9b26b";

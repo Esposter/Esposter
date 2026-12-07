@@ -102,7 +102,11 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
-import { MAP_REFERENCE_ZOOM_METRES, TELEPORT_FADE_IN_MS, TELEPORT_FADE_OUT_MS } from "#src/services/map/constants";
+import {
+  MAP_REFERENCE_ZOOM_METRES,
+  TELEPORT_FADE_IN_DURATION,
+  TELEPORT_FADE_OUT_DURATION,
+} from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
@@ -1788,12 +1792,12 @@ useWorldSaveSync({
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity calc(v-bind(TELEPORT_FADE_IN_MS) * 1ms) linear;
+  transition: opacity v-bind(TELEPORT_FADE_IN_DURATION) linear;
 }
 
 .teleport-fade.faded {
   opacity: 1;
-  transition-duration: calc(v-bind(TELEPORT_FADE_OUT_MS) * 1ms);
+  transition-duration: v-bind(TELEPORT_FADE_OUT_DURATION);
 }
 
 .world-screen :deep(canvas) {

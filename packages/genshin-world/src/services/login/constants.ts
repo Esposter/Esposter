@@ -29,6 +29,7 @@ export const LOGIN_STATUS_STEPS: readonly { ms: number; step: LoginStatusStep }[
 export const LOGIN_SPINNER_START_MS = 1300;
 export const LOGIN_TITLE_START_MS = 2000;
 export const LOGIN_WELCOME_FADE_MS = 200;
+export const LOGIN_WELCOME_FADE_DURATION = `${LOGIN_WELCOME_FADE_MS}ms`;
 // The camera's flight from the title to the door follows loading, then ends a fixed time after it: in the English
 // Recording the bar is full at 8.4 s and the door rises at 11.75, about 3 s later, however long the load before it
 // Took. While loading, the camera flies the share of the path the recording's does before its bar is full (6.4 of its
@@ -79,8 +80,11 @@ export const LOGIN_MASTER_LIMITER_OPTIONS = {
 // The door's interface after the door has formed, from the English recording at 10 frames a second: formed by 12.7 s,
 // The corner buttons at 13.0, and the prompt's band fading in from 13.7 to full by 14.0
 export const LOGIN_DOOR_BUTTONS_DELAY_MS = 300;
+export const LOGIN_DOOR_BUTTONS_DELAY_DURATION = `${LOGIN_DOOR_BUTTONS_DELAY_MS}ms`;
 export const LOGIN_DOOR_PROMPT_DELAY_MS = 1000;
+export const LOGIN_DOOR_PROMPT_DELAY_DURATION = `${LOGIN_DOOR_PROMPT_DELAY_MS}ms`;
 export const LOGIN_DOOR_PROMPT_FADE_MS = 300;
+export const LOGIN_DOOR_PROMPT_FADE_DURATION = `${LOGIN_DOOR_PROMPT_FADE_MS}ms`;
 // The last stretch's pace, a share of the path a millisecond, which bounds the flight while loading too
 export const LOGIN_LAST_STRETCH_PACE: number = (1 - LOGIN_FLIGHT_LOADING_SHARE) / LOGIN_DOOR_AFTER_LOAD_MS;
 // The procedural normal detail the bridges' stone leans its normals by: a cell as wide as the exports' own surface

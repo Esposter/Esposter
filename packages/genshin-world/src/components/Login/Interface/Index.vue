@@ -12,11 +12,11 @@ import { LoginInterfaceRectName } from "#src/models/login/LoginInterfaceRectName
 import { LoginStage } from "#src/models/login/LoginStage";
 import { GameClient } from "#src/models/splash/GameClient";
 import {
-  LOGIN_DOOR_BUTTONS_DELAY_MS,
-  LOGIN_DOOR_PROMPT_DELAY_MS,
-  LOGIN_DOOR_PROMPT_FADE_MS,
+  LOGIN_DOOR_BUTTONS_DELAY_DURATION,
+  LOGIN_DOOR_PROMPT_DELAY_DURATION,
+  LOGIN_DOOR_PROMPT_FADE_DURATION,
   LOGIN_SERVER_NAME,
-  LOGIN_WELCOME_FADE_MS,
+  LOGIN_WELCOME_FADE_DURATION,
 } from "#src/services/login/constants";
 import { GameClientVersionTextMap } from "#src/services/login/GameClientVersionTextMap";
 import { InterfaceIconGameTextKeyMap } from "#src/services/login/InterfaceIconGameTextKeyMap";
@@ -262,7 +262,7 @@ const { isStartShown } = useLoginStageClips({
   top: calc(var(--unit) * 133);
   left: 50%;
   opacity: 0;
-  transition: opacity calc(v-bind(LOGIN_WELCOME_FADE_MS) * 1ms) linear;
+  transition: opacity v-bind(LOGIN_WELCOME_FADE_DURATION) linear;
   translate: -50% 0;
 }
 
@@ -383,8 +383,8 @@ const { isStartShown } = useLoginStageClips({
   right: calc(var(--unit) * 100 - var(--canvas-unit) * 128);
   bottom: calc(var(--unit) * 38 - var(--canvas-unit) * 128);
   left: calc(var(--unit) * 100 - var(--canvas-unit) * 128);
-  animation: door-arrive calc(v-bind(LOGIN_DOOR_PROMPT_FADE_MS) * 1ms) linear
-    calc(v-bind(LOGIN_DOOR_PROMPT_DELAY_MS) * 1ms) backwards;
+  animation: door-arrive v-bind(LOGIN_DOOR_PROMPT_FADE_DURATION) linear
+    v-bind(LOGIN_DOOR_PROMPT_DELAY_DURATION) backwards;
 }
 
 /* Mainland China's band is shorter than the English one, 37 units on the same middle line (its top at 1002 and foot at
@@ -399,7 +399,7 @@ const { isStartShown } = useLoginStageClips({
 }
 
 .arriving {
-  animation: door-arrive 0s linear calc(v-bind(LOGIN_DOOR_BUTTONS_DELAY_MS) * 1ms) backwards;
+  animation: door-arrive 0s linear v-bind(LOGIN_DOOR_BUTTONS_DELAY_DURATION) backwards;
 }
 
 @keyframes door-arrive {

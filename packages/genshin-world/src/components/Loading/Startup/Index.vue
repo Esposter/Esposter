@@ -2,7 +2,7 @@
 import type { GameText } from "genshin-text";
 
 import { Elements } from "#src/models/shared/Element";
-import { MARKS_FADE_MS, WHITE_HOLD_MS } from "#src/services/loading/constants";
+import { MARKS_FADE_DURATION, MARKS_FADE_MS, WHITE_HOLD_MS } from "#src/services/loading/constants";
 import { ElementMarkPathMap } from "#src/services/loading/ElementMarkPathMap";
 import { useTimeoutFn, whenever } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
@@ -73,12 +73,12 @@ whenever(
   gap: calc(var(--unit) * 4.875);
   translate: -50% -50%;
   /* The marks fade in as the screen starts, and out once loading completes */
-  animation: marks-fade-in calc(v-bind(MARKS_FADE_MS) * 1ms) linear;
+  animation: marks-fade-in v-bind(MARKS_FADE_DURATION) linear;
 }
 
 .complete {
   opacity: 0;
-  transition: opacity calc(v-bind(MARKS_FADE_MS) * 1ms) linear;
+  transition: opacity v-bind(MARKS_FADE_DURATION) linear;
 }
 
 @keyframes marks-fade-in {
