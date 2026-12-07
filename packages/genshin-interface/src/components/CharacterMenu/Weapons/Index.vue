@@ -82,7 +82,7 @@ defineProps<Props>();
 <style scoped>
 /* Measured off the English PC client's Weapons tab at 21:9 (references/character-weapons.png, 156 seconds), in units
    from the panel's top: a pixel of that frame at 1440 high is 0.75 units. The name's line sits 15 units down, the kind 64,
-   the two stat rows at 101 and 145, the stars at 210, the level at 243, the refinement at 287, the scrollbar from 4 to 765
+   the two stat rows at 101 and 145, the stars at 210, the level at 243, the refinement at 284, the scrollbar from 4 to 765
    and the buttons at 859. Their colours are provisional, sampled off the frame's darker panel glass */
 .weapons {
   position: absolute;

@@ -127,7 +127,7 @@ const emit = defineEmits<{ lock: [id: string] }>();
 }
 
 /* A weapon's kind, stats, refinement rank, passive and description, each placed off the recording's panel: the purple head's
-   lines at 70, 100, 122, 159 and 187 units, the refinement badge at 358 and the cream body's passive from 396 down */
+   lines at 70, 100, 122, 159 and 187 units, the refinement badge at 355 and the cream body's passive from 396 down */
 .weapon-kind,
 .weapon-stat-label,
 .weapon-stat-value,
