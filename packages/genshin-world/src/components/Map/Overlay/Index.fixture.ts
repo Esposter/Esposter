@@ -1,4 +1,5 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { Currency } from "#src/models/inventory/Currency";
 import { NameTextLoaderMap } from "#src/services/character/NameTextLoaderMap";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJumpLandmarks";
@@ -22,6 +23,8 @@ const jumpLandmarks = (
 const landmarks = computeUnlockedJumpLandmarks(jumpLandmarks, new Set(jumpLandmarks.map(({ id }) => id)), new Set());
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
+const now = Temporal.Now.instant();
+
 export const props = {
   camera: { facing: 0, x: -1094.6, yaw: 0, z: -2699.7 },
   catalogue,
@@ -30,9 +33,11 @@ export const props = {
   landmarks,
   metres: MAP_REFERENCE_ZOOM_METRES,
   nameText: await NameTextLoaderMap[GameLanguage.English](GAME_DATA_LOCAL_BASE_URL),
-  now: Temporal.Now.instant(),
+  now,
   recordedDoingIds: new Set(),
   resinParam,
   subareaLabels: await readMapSubareaLabels(GAME_DATA_LOCAL_BASE_URL),
-  wallet: EMPTY_WALLET,
+  // The reference's top bar reads 12, held at the moment the map opens so none regenerates, with the Primogems for a
+  // Refill, which lights the plus
+  wallet: { ...EMPTY_WALLET, [Currency.OriginalResin]: 12, [Currency.Primogem]: 1600, originalResinChangedAt: now },
 };

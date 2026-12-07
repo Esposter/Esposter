@@ -45,7 +45,7 @@ const confirmRefill = () => {
 
 <template>
   <p class="resin">
-    <span>{{ gameText[GameTextKey.OriginalResin] }}</span>
+    <span class="hidden-label">{{ gameText[GameTextKey.OriginalResin] }}</span>
     <span>{{ originalResin }}/{{ resinParam.originalResinCap }}</span>
     <DiscButton
       class="plus"
@@ -78,6 +78,16 @@ const confirmRefill = () => {
 </template>
 
 <style scoped>
+/* The game's top bar shows the count with no name beside it, so the name is kept for a screen reader only */
+.hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Provisional: the resin counter's place, left of the close button, and its type, until the map top bar clip in the
    roadmap's References sought list measures them. It sits in a dark pill as the reference's top bar does, its middle
    level with the close button's */
