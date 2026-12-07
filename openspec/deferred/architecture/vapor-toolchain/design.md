@@ -1,6 +1,10 @@
 # Vapor Toolchain
 
-Take the Vue 3.6 release line in the virtual DOM first, prove every Vize job accepts a Vapor component, then switch Nuxt's interop on with nothing converted. Phase two of [the program](../architecture-vapor-mode-program/design.md), after the pre-prep parts.
+Take the Vue 3.6 release line in the virtual DOM first, prove every Vize job accepts a Vapor component, then switch Nuxt's interop on with nothing converted. Phase two of [the program](../vapor-mode-program/design.md), after the pre-prep parts.
+
+## Why deferred
+
+It takes the Vue 3.6 line, a Vize probe, the Nuxt interop switch and a lint rule, each of which needs a release the catalog does not hold. The [program](../vapor-mode-program/design.md) holds the trigger: it revives when Vue 3.6 is stable and the catalog takes it, and this part is the first one back. Its text names the release-candidate line, and it reads as the stable 3.6 line when it returns.
 
 ## What works today against what the change adds
 
@@ -25,7 +29,7 @@ flowchart TD
   F -->|"fails"| X
 ```
 
-The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot and a template ref, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships. The same component is also mounted by one test through the test utilities and through Nuxt's mount, once with the Vapor compile off and once on, which proves the mode-independent form the [instance-free component tests](../../specs/architecture/instance-free-component-tests/design.md) leave behind.
+The probe component is a throwaway, never committed: a marked component with typed props, emits, a slot and a template ref, rendered inside a virtual-DOM parent through the interop plugin. Its results go into the matrix below, one row per job, when the part ships. The same component is also mounted by one test through the test utilities and through Nuxt's mount, once with the Vapor compile off and once on, which proves the mode-independent form the [instance-free component tests](../../../specs/architecture/instance-free-component-tests/design.md) leave behind.
 
 | Job             | What is read                                                              |
 | :-------------- | :------------------------------------------------------------------------ |

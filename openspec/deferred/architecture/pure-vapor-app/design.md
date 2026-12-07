@@ -1,6 +1,6 @@
 # Pure Vapor App
 
-An application root created as a Vapor app, with no interop plugin installed, so the virtual-DOM runtime leaves the client bundle and the baseline size drops with it. The [Vapor program](../../../changes/architecture-vapor-mode-program/design.md) converts the components the repo owns beneath a virtual-DOM root instead, and this page is the stop sign for going further before its triggers hold.
+An application root created as a Vapor app, with no interop plugin installed, so the virtual-DOM runtime leaves the client bundle and the baseline size drops with it. The [Vapor program](../vapor-mode-program/design.md) converts the components the repo owns beneath a virtual-DOM root instead, and this page is the stop sign for going further before its triggers hold.
 
 ## Why deferred
 

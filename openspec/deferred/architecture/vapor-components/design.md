@@ -1,6 +1,10 @@
 # Vapor Components
 
-Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free composables](../../specs/architecture/instance-free-composables/design.md) and [the instance-free component tests](../../specs/architecture/instance-free-component-tests/design.md).
+Convert the components the repo owns to Vapor in the order a measurement picks, and make the result permanent with a lint rule. Built on [the instance-free composables](../../../specs/architecture/instance-free-composables/design.md) and [the instance-free component tests](../../../specs/architecture/instance-free-component-tests/design.md).
+
+## Why deferred
+
+It converts components, which needs the toolchain part's release, interop and probe results first, and its benchmark decides whether any conversion pays. The [program](../vapor-mode-program/design.md) holds the trigger, and this part revives after the toolchain part ships.
 
 ## What works today against what the change adds
 
@@ -22,7 +26,7 @@ flowchart TD
   E -->|"above baseline"| G["Stop, write the deferred page"]
 ```
 
-The benchmark runs a list region of many rows, each holding the `Ui*` components a real row holds, in three forms: all virtual DOM, a Vapor row over the existing wrappers, and a Vapor row over wrappers rebuilt on Vuetify 0's composables where one ships the behaviour. It measures mount time and retained heap, and it lives as a benchmark page under the `bench` skill, with its outcome stated in prose. The three outcomes are decided in the [program](../architecture-vapor-mode-program/design.md): interop at or below baseline converts regions over the wrappers as they are, interop above it rebuilds the wrappers a composable covers first and reruns, and a second failure stops the program. A wrapper whose behaviour only the compound component carries is not rebuilt, since [writing the behaviour ourselves](../../specs/architecture/ui-library/design.md) is rejected there: it stays virtual DOM, which keeps one crossing per use and not per loop where the region's row does not hold it.
+The benchmark runs a list region of many rows, each holding the `Ui*` components a real row holds, in three forms: all virtual DOM, a Vapor row over the existing wrappers, and a Vapor row over wrappers rebuilt on Vuetify 0's composables where one ships the behaviour. It measures mount time and retained heap, and it lives as a benchmark page under the `bench` skill, with its outcome stated in prose. The three outcomes are decided in the [program](../vapor-mode-program/design.md): interop at or below baseline converts regions over the wrappers as they are, interop above it rebuilds the wrappers a composable covers first and reruns, and a second failure stops the program. A wrapper whose behaviour only the compound component carries is not rebuilt, since [writing the behaviour ourselves](../../../specs/architecture/ui-library/design.md) is rejected there: it stays virtual DOM, which keeps one crossing per use and not per loop where the region's row does not hold it.
 
 A region is a page or feature folder with its subtree. The boundary sits at a region's edge, where the page meets the virtual-DOM layout and the router, never inside a row. Suspense and the renderer-bound scene components stay on the virtual-DOM side of the edge.
 

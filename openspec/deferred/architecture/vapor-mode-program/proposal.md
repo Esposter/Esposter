@@ -15,11 +15,11 @@ The request behind this program was to move the whole app to Vapor with a config
 
 ## Capabilities
 
-- "vapor-toolchain": the version, the Nuxt switch, the lint rule and the checks that keep a mixed tree honest (change "architecture-vapor-toolchain").
+- "vapor-toolchain": the version, the Nuxt switch, the lint rule and the checks that keep a mixed tree honest (the deferred toolchain part).
 - "instance-free-composables": composables that need no component instance (built, as its capability page).
 - "instance-free-component-tests": component tests that assert through the DOM rather than through an instance (built, as its capability page).
-- "vapor-components": which components are Vapor, where the boundary sits and what it costs (change "architecture-vapor-components").
+- "vapor-components": which components are Vapor, where the boundary sits and what it costs (the deferred components part).
 
 ## Impact
 
-BREAKING for the test suite: component tests that read a mounted component's instance proxy are rewritten. The Phaser event composable reads the attributes API in its own frame instead of the instance, so its callers change nothing. No stored data, procedure or schema changes. The built pages for each capability are written when its part ships, and the program folder is removed when the last part is archived.
+BREAKING for the test suite: component tests that read a mounted component's instance proxy are rewritten. The Phaser event composable reads the attributes API in its own frame instead of the instance, so its callers change nothing. No stored data, procedure or schema changes. The built pages for each capability are written when its part ships, and the folders return to `openspec/changes/` when the program's trigger holds.
