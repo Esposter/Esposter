@@ -2,35 +2,35 @@
 
 Read when a composable `await`s before registering hooks or watchers, or when wiring a feature's live-event handlers. Teardown is `references/resource-cleanup.md`, and watches in `setup()` with `watchImmediate` as the SSR concern are `references/browser-observation.md`.
 
-## Capture the instance before `await`
+## Capture the scope before `await`
 
-`<script setup>` top-level `await` is compiled with `withAsyncContext`, so pages/components may freely register hooks and watchers after an `await`. **Composable bodies get no such treatment** — after the first `await` inside an async composable, `getCurrentInstance()` is `null`, lifecycle hooks warn ("no active component instance") and watchers are no longer bound to the component scope.
+`<script setup>` top-level `await` is compiled with `withAsyncContext`, so pages/components may freely register hooks and watchers after an `await`. **Composable bodies get no such treatment** — after the first `await` inside an async composable there is no setup frame: lifecycle hooks warn ("no active component instance") and watchers are no longer bound to the component scope. The fix is never the instance (a component compiled without a virtual DOM has none); it is the scope and a flag, as `references/resource-cleanup.md` ("Own teardown through the scope") lays out.
 
-Pattern from the article the snippet's comment links — see `useReadData`:
+Pattern:
 
 ```ts
 export const useFoo = async () => {
-  // https://antfu.me/posts/async-with-composition-api
-  const currentInstance = getCurrentInstance();
+  // Both are captured before the await: the flag is set on mount, and the scope owns what is made after the await
+  const isMounted = useIsMounted();
+  const scope = getCurrentScope();
   const { data: session } = await useAuthSession();
-  const { stop, trigger } = watchTriggerable(session, () => {
-    /* ... */
+
+  scope?.run(() => {
+    const { trigger } = watchTriggerable(session, () => {
+      /* ... */
+    });
+
+    // Registered inside the scope, so it stops with its owner and needs no unmount hook
+    watch(isMounted, (mounted) => {
+      if (mounted) trigger();
+    });
   });
-
-  onMounted(() => {
-    trigger();
-  }, currentInstance);
-
-  // The watcher is registered after an await, so the component scope cannot auto-stop it
-  onUnmounted(() => {
-    stop();
-  }, currentInstance);
 };
 ```
 
-- Capture `getCurrentInstance()` into a `const` **before** the first `await`; pass it as the second argument to every lifecycle hook registered after the await.
+- Register `useIsMounted()` and capture `getCurrentScope()` into `const`s **before** the first `await`. Never pass an instance to a hook: `getCurrentInstance` is banned by lint.
 - **Every injecting composable goes before the first `await` too** — a store, `useRouter`, anything built on `inject`. After it there is no instance to inject from, and the injection throws or silently reads nothing the first time the component renders, which no typecheck sees. Order the body: injections, then the `await`, then what reads the awaited value (`useAccountCommands`).
-- Watchers created after an `await` are not auto-disposed — keep the `stop` handle and call it in `onUnmounted`.
+- Watchers created after an `await` go inside `scope.run(...)`, so their owner stops them; no `stop` handle and no unmount hook is needed.
 - Subscribable composables use `getOnlineSubscribableContext()` (the `esbabbler` skill, `references/client-state.md`), which packages this capture.
 
 ## Subscribable composables (`use*Subscribables`) and event composables (`use*Events`)
