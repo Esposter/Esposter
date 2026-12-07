@@ -116,7 +116,7 @@ jobs:
         # no base: `gh` prints an error's body to the same stream as an answer
         run: |
           base=
-          for sha in $(git rev-list --max-count=100 "$GITHUB_SHA"); do
+          for sha in $(git rev-list --max-count=100 "$GITHUB_SHA~"); do
             passed=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Merge%20Coverage&filter=all" --jq '[.check_runs[] | select(.conclusion == "success")] | length') || break
             [ "$passed" -eq 0 ] || { base=$sha; break; }
           done
