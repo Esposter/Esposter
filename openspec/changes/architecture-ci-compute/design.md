@@ -49,7 +49,7 @@ Rejected: **no CI on `main`**, which the deploy follows, and which a commit whos
 
 ### Benchmarks and CodeQL move off the push
 
-Benchmarks exist to show that each one still runs, so a break found within a day is soon enough: the workflow takes a daily schedule and manual dispatch. CodeQL keeps its push on the default branch and its weekly schedule, and loses `main`, whose commits it has already scanned.
+Benchmarks exist to show that each one still runs, so a break found within a day is soon enough: the workflow takes a daily schedule and manual dispatch. CodeQL keeps its push on `ai/queue` and its weekly schedule, and loses `main`, whose commits it has already scanned.
 
 Rejected: **running a benchmark only when its file changes**, which misses the change to the code it measures.
 
@@ -76,7 +76,7 @@ The trade is that one failing update holds the others in the branch until it is 
 | :----------------------------------------------------- | :------------------------------------------------------------------------------------------------ |
 | `.github/workflows/CI.yaml`                            | the already-checked job, the base from the gate, the selecting job, the sized matrix and the gate |
 | `.github/workflows/Bench.yaml`                         | scheduled and dispatched, not run on a push                                                       |
-| `.github/workflows/CodeQL.yaml`                        | pushes to the default branch only                                                                 |
+| `.github/workflows/CodeQL.yaml`                        | pushes to `ai/queue` only                                                                         |
 | `apps/infra/src/github/rulesets/queueStatusChecks.ts`  | requires `Merge Coverage` and no shard                                                            |
 | `apps/infra/src/github/services/readCoverageShards.ts` | removed with the per-shard contexts                                                               |
 | `renovate.json`                                        | the non-major group on its first rule                                                             |
