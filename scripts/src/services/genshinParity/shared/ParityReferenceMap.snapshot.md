@@ -5,124 +5,124 @@ all). The mean difference, the tone and FLIP's perceptual error run from 0 (iden
 the reference's edges the shot shares, 1 identical. Commit it with the change that moved it, as a bench's report is
 committed.
 
-| Reference                              | Screen                      |                                                                Mean difference | Shape |   Tone |   FLIP |
-| :------------------------------------- | :-------------------------- | -----------------------------------------------------------------------------: | ----: | -----: | -----: |
-| `achievement-screen`                   | `AchievementScreen`         |                                                                          3.56% | 0.919 |  1.29% | 0.1612 |
-| `archive-screen`                       | `ArchiveScreen`             |                                                                          9.00% | 0.897 |  2.01% | 0.3243 |
-| `character-artifacts`                  | `CharacterScreen`           |                                                                          2.86% | 0.924 |  0.89% | 0.1220 |
-| `character-artifacts-tabs`             | `CharacterScreen`           |                                                                          0.88% | 0.976 |  0.32% | 0.0474 |
-| `character-attributes`                 | `CharacterScreen`           |                                                                          1.58% | 0.978 |  0.56% | 0.0674 |
-| `character-attributes-panel`           | `CharacterScreen`           |                                                                          2.94% | 0.944 |  1.54% | 0.1428 |
-| `character-attributes-tabs`            | `CharacterScreen`           |                                                                          0.97% | 0.985 |  0.34% | 0.0441 |
-| `character-attributes-top`             | `CharacterScreen`           |                                                                          6.15% | 0.846 |  2.14% | 0.2645 |
-| `character-constellation`              | `CharacterScreen`           |                                                                          1.88% | 0.905 |  0.88% | 0.0746 |
-| `character-constellation-tabs`         | `CharacterScreen`           |                                                                          1.31% | 0.979 |  0.44% | 0.0478 |
-| `character-talents`                    | `CharacterScreen`           |                                                                          1.99% | 0.916 |  0.73% | 0.0835 |
-| `character-talents-tabs`               | `CharacterScreen`           |                                                                          0.89% | 0.978 |  0.28% | 0.0466 |
-| `character-weapons`                    | `CharacterScreen`           |                                                                          2.45% | 0.920 |  1.29% | 0.1043 |
-| `character-weapons-tabs`               | `CharacterScreen`           |                                                                          0.89% | 0.976 |  0.30% | 0.0453 |
-| `cooking-screen`                       | `CookingScreen`             |                                                                          1.17% | 0.938 |  0.53% | 0.0540 |
-| `court-of-fontaine-location`           | `WorldScreen`               |                                                                         21.15% | 0.224 | 16.61% | 0.6791 |
-| `crafting-strongbox`                   | `CraftingStrongbox`         |                                       pending: no screenshot of the screen yet |       |        |        |
-| `crafting-table`                       | `CraftingScreen`            |                                          pending: its recording is not on disk |       |        |        |
-| `dialogue-choices-line`                | `DialogueTalk`              |                                                                          8.70% | 0.925 |  1.94% | 0.2502 |
-| `dialogue-choices-replies`             | `DialogueTalk`              |                                                                         13.02% | 0.856 |  8.34% | 0.4185 |
-| `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                          6.37% | 0.798 |  4.63% | 0.2878 |
-| `dialogue-line`                        | `DialogueTalk`              |                                                                          8.52% | 0.987 |  1.64% | 0.2789 |
-| `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                          8.56% | 0.962 |  1.36% | 0.2339 |
-| `everfrozen-earth-location`            | `WorldScreen`               |                                                                         21.38% | 0.243 | 19.17% | 0.6961 |
-| `exit-prompt`                          | `MenuExit`                  |                                                                          1.59% | 0.999 |  1.24% | 0.1205 |
-| `expedition-screen`                    | `ExpeditionScreen`          |                                                                          1.56% | 0.934 |  0.44% | 0.0674 |
-| `fishing-screen`                       | `FishingScreen`             |                                                                          0.05% | 0.998 |  0.03% | 0.0035 |
-| `forge-screen`                         | `ForgeScreen`               |                                                                          3.32% | 0.843 |  1.90% | 0.1427 |
-| `forge-screen-ores-done`               | `ForgeScreen`               |                                                                          2.73% | 0.870 |  1.57% | 0.1328 |
-| `forge-screen-queues`                  | `ForgeScreen`               |                                                                          3.22% | 0.803 |  1.75% | 0.1522 |
-| `forge-screen-refused`                 | `ForgeScreen`               |                                     pending: no screenshot of this variant yet |       |        |        |
-| `forge-screen-weapons-done`            | `ForgeScreen`               |                                     pending: no screenshot of this variant yet |       |        |        |
-| `gcg-duel-board`                       | `GcgScreen`                 |                                                                          5.01% | 0.603 |  3.34% | 0.2403 |
-| `handbook-experience`                  | `HandbookScreen`            |                                                                          3.47% | 0.958 |  1.97% | 0.1828 |
-| `health-notice`                        | `SplashHealthNotice`        |                                                                          6.17% | 0.964 |  1.51% | 0.1780 |
-| `health-notice-japanese`               | `SplashHealthNotice`        |                                                                          8.38% | 0.873 |  1.54% | 0.2395 |
-| `health-notice-mainland`               | `SplashHealthNotice`        |                                                                          4.71% | 0.960 |  1.19% | 0.1419 |
-| `hud-paimon-button`                    | `HudScreen`                 |                                                                          1.63% | 0.914 |  2.23% | 0.0940 |
-| `hud-stamina-climb`                    | `HudScreen`                 |                                                                          0.62% | 0.787 |  0.75% | 0.0629 |
-| `hud-world-keys`                       | `HudScreen`                 |                                                                          2.07% | 0.983 |  1.52% | 0.1296 |
-| `hud-world-pickup`                     | `HudScreen`                 |                                                                          2.69% | 0.864 |  1.34% | 0.1277 |
-| `inazuma-city-location`                | `WorldScreen`               |                                                                         18.59% | 0.212 | 16.73% | 0.6035 |
-| `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                          4.63% | 0.954 |  1.79% | 0.2034 |
-| `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                          5.07% | 0.937 |  2.64% | 0.2181 |
-| `inventory-food`                       | `InventoryScreen`           |                                                                          3.00% | 0.994 |  1.96% | 0.1851 |
-| `inventory-weapons`                    | `InventoryScreen`           |                                                                          5.48% | 0.813 |  2.25% | 0.2414 |
-| `liyue-harbor-location`                | `WorldScreen`               |                                                                         19.84% | 0.391 | 17.24% | 0.6757 |
-| `loading-startup`                      | `LoadingStartup`            |                                                                          0.07% | 0.765 |  0.04% | 0.0027 |
-| `login-dawn-title`                     | `LoginScreen`               |                                                                         10.85% | 0.480 |  7.85% | 0.4432 |
-| `login-day-title`                      | `LoginScreen`               |                                                                         13.31% | 0.321 | 10.42% | 0.4841 |
-| `login-door`                           | `LoginScreen`               |                                                                         13.40% | 0.205 | 11.04% | 0.5123 |
-| `login-door-recording`                 | `LoginScreen`               |                                                                         17.26% | 0.357 | 12.37% | 0.6008 |
-| `login-door-session`                   | `LoginScreen`               |                                                                         12.28% | 0.416 |  8.42% | 0.4568 |
-| `login-interface-arriving`             | `LoginInterface`            |                                     pending: no screenshot of this variant yet |       |        |        |
-| `login-interface-door`                 | `LoginInterface`            |                                                                          0.46% | 0.992 |  0.20% | 0.0381 |
-| `login-interface-door-mainland`        | `LoginInterface`            |                                                                          0.57% | 0.975 |  0.38% | 0.0288 |
+| Reference                              | Screen                      |                                                                 Mean difference | Shape |   Tone |   FLIP |
+| :------------------------------------- | :-------------------------- | ------------------------------------------------------------------------------: | ----: | -----: | -----: |
+| `achievement-screen`                   | `AchievementScreen`         |                                                                           3.56% | 0.919 |  1.29% | 0.1612 |
+| `archive-screen`                       | `ArchiveScreen`             |                                                                           9.00% | 0.897 |  2.01% | 0.3243 |
+| `character-artifacts`                  | `CharacterScreen`           |                                                                           2.86% | 0.924 |  0.89% | 0.1220 |
+| `character-artifacts-tabs`             | `CharacterScreen`           |                                                                           0.88% | 0.976 |  0.32% | 0.0474 |
+| `character-attributes`                 | `CharacterScreen`           |                                                                           1.58% | 0.978 |  0.56% | 0.0674 |
+| `character-attributes-panel`           | `CharacterScreen`           |                                                                           2.94% | 0.944 |  1.54% | 0.1428 |
+| `character-attributes-tabs`            | `CharacterScreen`           |                                                                           0.97% | 0.985 |  0.34% | 0.0441 |
+| `character-attributes-top`             | `CharacterScreen`           |                                                                           6.15% | 0.846 |  2.14% | 0.2645 |
+| `character-constellation`              | `CharacterScreen`           |                                                                           1.88% | 0.905 |  0.88% | 0.0746 |
+| `character-constellation-tabs`         | `CharacterScreen`           |                                                                           1.31% | 0.979 |  0.44% | 0.0478 |
+| `character-talents`                    | `CharacterScreen`           |                                                                           1.97% | 0.918 |  0.71% | 0.0830 |
+| `character-talents-tabs`               | `CharacterScreen`           |                                                                           0.89% | 0.978 |  0.28% | 0.0466 |
+| `character-weapons`                    | `CharacterScreen`           |                                                                           2.58% | 0.916 |  0.82% | 0.1030 |
+| `character-weapons-tabs`               | `CharacterScreen`           |                                                                           0.89% | 0.976 |  0.30% | 0.0453 |
+| `cooking-screen`                       | `CookingScreen`             |                                                                           1.17% | 0.938 |  0.53% | 0.0540 |
+| `court-of-fontaine-location`           | `WorldScreen`               |                                                                          21.15% | 0.224 | 16.61% | 0.6791 |
+| `crafting-strongbox`                   | `CraftingStrongbox`         |                                        pending: no screenshot of the screen yet |       |        |        |
+| `crafting-table`                       | `CraftingScreen`            |                                           pending: its recording is not on disk |       |        |        |
+| `dialogue-choices-line`                | `DialogueTalk`              |                                                                           8.70% | 0.925 |  1.94% | 0.2502 |
+| `dialogue-choices-replies`             | `DialogueTalk`              |                                                                          13.02% | 0.856 |  8.34% | 0.4185 |
+| `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                           6.37% | 0.798 |  4.63% | 0.2878 |
+| `dialogue-line`                        | `DialogueTalk`              |                                                                           8.52% | 0.987 |  1.64% | 0.2789 |
+| `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                           8.56% | 0.962 |  1.36% | 0.2339 |
+| `everfrozen-earth-location`            | `WorldScreen`               |                                                                          21.38% | 0.243 | 19.17% | 0.6961 |
+| `exit-prompt`                          | `MenuExit`                  |                                                                           1.59% | 0.999 |  1.24% | 0.1205 |
+| `expedition-screen`                    | `ExpeditionScreen`          |                                                                           1.56% | 0.934 |  0.44% | 0.0674 |
+| `fishing-screen`                       | `FishingScreen`             |                                                                           0.05% | 0.998 |  0.03% | 0.0035 |
+| `forge-screen`                         | `ForgeScreen`               |                                                                           3.32% | 0.843 |  1.90% | 0.1427 |
+| `forge-screen-ores-done`               | `ForgeScreen`               |                                                                           2.73% | 0.870 |  1.57% | 0.1328 |
+| `forge-screen-queues`                  | `ForgeScreen`               |                                                                           3.22% | 0.803 |  1.75% | 0.1522 |
+| `forge-screen-refused`                 | `ForgeScreen`               |                                      pending: no screenshot of this variant yet |       |        |        |
+| `forge-screen-weapons-done`            | `ForgeScreen`               |                                      pending: no screenshot of this variant yet |       |        |        |
+| `gcg-duel-board`                       | `GcgScreen`                 |                                                                           5.01% | 0.603 |  3.34% | 0.2403 |
+| `handbook-experience`                  | `HandbookScreen`            |                                                                           3.47% | 0.958 |  1.97% | 0.1828 |
+| `health-notice`                        | `SplashHealthNotice`        |                                                                           6.17% | 0.964 |  1.51% | 0.1780 |
+| `health-notice-japanese`               | `SplashHealthNotice`        |                                                                           8.38% | 0.873 |  1.54% | 0.2395 |
+| `health-notice-mainland`               | `SplashHealthNotice`        |                                                                           4.71% | 0.960 |  1.19% | 0.1419 |
+| `hud-paimon-button`                    | `HudScreen`                 |                                                                           1.63% | 0.914 |  2.23% | 0.0940 |
+| `hud-stamina-climb`                    | `HudScreen`                 |                                                                           0.62% | 0.787 |  0.75% | 0.0629 |
+| `hud-world-keys`                       | `HudScreen`                 |                                                                           2.07% | 0.983 |  1.52% | 0.1296 |
+| `hud-world-pickup`                     | `HudScreen`                 |                                                                           2.69% | 0.864 |  1.34% | 0.1277 |
+| `inazuma-city-location`                | `WorldScreen`               |                                                                          18.59% | 0.212 | 16.73% | 0.6035 |
+| `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
+| `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
+| `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
+| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.58% | 0.804 |  2.32% | 0.2458 |
+| `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
+| `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
+| `login-dawn-title`                     | `LoginScreen`               |                                                                          10.85% | 0.480 |  7.85% | 0.4432 |
+| `login-day-title`                      | `LoginScreen`               |                                                                          13.31% | 0.321 | 10.42% | 0.4841 |
+| `login-door`                           | `LoginScreen`               |                                                                          13.40% | 0.205 | 11.04% | 0.5123 |
+| `login-door-recording`                 | `LoginScreen`               |                                                                          17.26% | 0.357 | 12.37% | 0.6008 |
+| `login-door-session`                   | `LoginScreen`               |                                                                          12.28% | 0.416 |  8.42% | 0.4568 |
+| `login-interface-arriving`             | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
+| `login-interface-door`                 | `LoginInterface`            |                                                                           0.46% | 0.992 |  0.20% | 0.0381 |
+| `login-interface-door-mainland`        | `LoginInterface`            |                                                                           0.57% | 0.975 |  0.38% | 0.0288 |
 | `login-interface-downloading`          | `LoginInterface`            | pending: its only frame is 21:9, which compare stretches the 16:9 shot to match |       |        |        |
-| `login-interface-loading`              | `LoginInterface`            |                                                                          0.28% | 0.994 |  0.13% | 0.0250 |
-| `login-interface-loading-game`         | `LoginInterface`            |                                     pending: no screenshot of this variant yet |       |        |        |
-| `login-interface-mainland-rating`      | `LoginInterface`            |                                                                          3.01% | 0.992 |  2.34% | 0.1915 |
-| `login-interface-title`                | `LoginInterface`            |                                                                          0.36% | 0.996 |  0.24% | 0.0158 |
-| `login-night-title`                    | `LoginScreen`               |                                                                          9.42% | 0.369 |  7.01% | 0.3917 |
-| `login-screen-dusk`                    | `LoginScreen`               |                                                                         20.18% | 0.349 | 14.45% | 0.6674 |
-| `mail-screen`                          | `MailScreen`                |                                                                          4.96% | 0.659 |  3.12% | 0.2035 |
-| `map-overlay-galesong`                 | `MapOverlay`                |                                                                          6.39% | 0.748 | 22.00% | 0.4761 |
-| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                         13.89% | 0.397 | 30.66% | 0.6304 |
-| `menu-exit-hover`                      | `MenuExit`                  |                                                                          1.69% | 0.999 |  1.32% | 0.1237 |
-| `menu-exit-pressed`                    | `MenuExit`                  |                                                                          1.59% | 0.996 |  1.29% | 0.1233 |
-| `menu-paimon-disabled`                 | `MenuPaimon`                |                                     pending: no screenshot of this variant yet |       |        |        |
-| `menu-paimon-hover`                    | `MenuPaimon`                |                                     pending: no screenshot of this variant yet |       |        |        |
-| `menu-paimon-pressed`                  | `MenuPaimon`                |                                     pending: no screenshot of this variant yet |       |        |        |
-| `menu-time`                            | `MenuTime`                  |                                                                          0.70% | 0.895 |  1.19% | 0.0304 |
-| `menu-world-level-prompt`              | `MenuWorldLevelPrompt`      |                                       pending: no screenshot of the screen yet |       |        |        |
-| `menu-world-level-prompt-hover`        | `MenuWorldLevelPrompt`      |                                     pending: no screenshot of this variant yet |       |        |        |
-| `menu-world-level-prompt-pressed`      | `MenuWorldLevelPrompt`      |                                     pending: no screenshot of this variant yet |       |        |        |
-| `menu-world-level-prompt-revert`       | `MenuWorldLevelPrompt`      |                                     pending: no screenshot of this variant yet |       |        |        |
-| `mondstadt-city-location`              | `WorldScreen`               |                                                                         22.94% | 0.314 | 20.86% | 0.6845 |
-| `nasha-town-location`                  | `WorldScreen`               |                                                                         32.68% | 0.291 | 27.56% | 0.7918 |
-| `paimon-menu`                          | `MenuPaimon`                |                                                                          3.73% | 0.930 |  1.92% | 0.2058 |
-| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                          6.12% | 0.633 |  3.57% | 0.2770 |
-| `party-screen`                         | `PartyScreen`               |                                                                          4.26% | 0.366 |  2.51% | 0.1582 |
-| `people-of-the-springs-location`       | `WorldScreen`               |                                                                         22.29% | 0.222 | 17.64% | 0.7110 |
-| `props-fixture`                        | `PropsFixture`              |                                                                          0.00% | 1.000 |  0.00% | 0.0000 |
-| `publisher-splash`                     | `SplashPublisher`           |                                                                          0.07% | 1.000 |  0.01% | 0.0036 |
-| `quest-screen`                         | `QuestScreen`               |                                                                          2.11% | 0.941 |  1.02% | 0.1004 |
-| `quest-screen-details`                 | `QuestScreen`               |                                                                          1.34% | 0.963 |  0.70% | 0.0644 |
-| `quest-screen-header`                  | `QuestScreen`               |                                                                          3.37% | 0.999 |  2.70% | 0.1857 |
-| `quest-screen-list`                    | `QuestScreen`               |                                                                          3.16% | 0.941 |  1.59% | 0.1543 |
-| `reputation-screen`                    | `ReputationScreen`          |                                                                          1.99% | 0.875 |  1.39% | 0.1429 |
-| `settings-audio-rows`                  | `MenuSettings`              |                                                                          1.01% | 0.997 |  0.38% | 0.0742 |
-| `settings-graphics`                    | `MenuSettings`              |                                                                          1.56% | 0.996 |  1.26% | 0.1010 |
-| `settings-graphics-rows`               | `MenuSettings`              |                                                                          1.07% | 0.998 |  0.41% | 0.0888 |
-| `shop-screen`                          | `ShopScreen`                |                                                                          6.32% | 0.796 |  4.26% | 0.2798 |
-| `spiral-abyss-benediction`             | `SpiralAbyssBenediction`    |                                                                          1.70% | 0.979 |  0.48% | 0.0696 |
-| `spiral-abyss-entry`                   | `SpiralAbyssEntry`          |                                       pending: no screenshot of the screen yet |       |        |        |
-| `splash-title-chinese-traditional`     | `SplashTitle`               |                                     pending: no screenshot of this variant yet |       |        |        |
-| `splash-title-japanese`                | `SplashTitle`               |                                                                          0.16% | 1.000 |  0.39% | 0.0342 |
-| `splash-title-korean`                  | `SplashTitle`               |                                     pending: no screenshot of this variant yet |       |        |        |
-| `statue-blessing`                      | `StatueScreen`              |                                                                          4.95% | 0.939 |  4.01% | 0.2340 |
-| `statue-worship`                       | `StatueWorship`             |                                                                          2.31% | 0.756 |  1.36% | 0.1500 |
-| `sumeru-city-location`                 | `WorldScreen`               |                                                                         23.87% | 0.271 | 21.33% | 0.6945 |
-| `title-splash`                         | `SplashTitle`               |                                                                          0.20% | 1.000 |  0.01% | 0.0089 |
-| `title-splash-mainland`                | `SplashTitle`               |                                                                          1.89% | 0.991 |  0.89% | 0.0807 |
-| `weapon-screen`                        | `WeaponScreen`              |                                                                          2.00% | 0.897 |  0.94% | 0.0832 |
-| `weapon-screen-ascend`                 | `WeaponScreen`              |                                                                          1.86% | 0.827 |  0.85% | 0.0741 |
-| `weapon-screen-at-cap`                 | `WeaponScreen`              | pending: the recording zooms over the state, so no whole-screen frame shows it |       |        |        |
-| `weapon-screen-many-fodder`            | `WeaponScreen`              |                                     pending: no screenshot of this variant yet |       |        |        |
-| `weapon-screen-rank-five`              | `WeaponScreen`              |                                     pending: no screenshot of this variant yet |       |        |        |
-| `weapon-screen-refine`                 | `WeaponScreen`              |                                                                          2.40% | 0.941 |  0.59% | 0.0875 |
-| `weapon-screen-two-star`               | `WeaponScreen`              |                                     pending: no screenshot of this variant yet |       |        |        |
-| `windrise-statue-day`                  | `WorldScreen`               |                                                                         25.98% | 0.317 | 26.36% | 0.7570 |
-| `wish-screen`                          | `WishScreen`                |                                                                          9.02% | 0.627 |  6.18% | 0.2759 |
-| `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                          5.74% | 0.864 |  1.72% | 0.1914 |
-| `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                     pending: no screenshot of this variant yet |       |        |        |
-| `world-realm-placement-editor`         | `WorldRealmPlacementEditor` |                                       pending: no screenshot of the screen yet |       |        |        |
-| `world-realm-placement-editor-at-load` | `WorldRealmPlacementEditor` |                                     pending: no screenshot of this variant yet |       |        |        |
+| `login-interface-loading`              | `LoginInterface`            |                                                                           0.28% | 0.994 |  0.13% | 0.0250 |
+| `login-interface-loading-game`         | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
+| `login-interface-mainland-rating`      | `LoginInterface`            |                                                                           3.01% | 0.992 |  2.34% | 0.1915 |
+| `login-interface-title`                | `LoginInterface`            |                                                                           0.36% | 0.996 |  0.24% | 0.0158 |
+| `login-night-title`                    | `LoginScreen`               |                                                                           9.42% | 0.369 |  7.01% | 0.3917 |
+| `login-screen-dusk`                    | `LoginScreen`               |                                                                          20.18% | 0.349 | 14.45% | 0.6674 |
+| `mail-screen`                          | `MailScreen`                |                                                                           4.96% | 0.659 |  3.12% | 0.2035 |
+| `map-overlay-galesong`                 | `MapOverlay`                |                                                                           6.27% | 0.751 | 21.99% | 0.4876 |
+| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          13.94% | 0.396 | 30.64% | 0.6342 |
+| `menu-exit-hover`                      | `MenuExit`                  |                                                                           1.69% | 0.999 |  1.32% | 0.1237 |
+| `menu-exit-pressed`                    | `MenuExit`                  |                                                                           1.59% | 0.996 |  1.29% | 0.1233 |
+| `menu-paimon-disabled`                 | `MenuPaimon`                |                                      pending: no screenshot of this variant yet |       |        |        |
+| `menu-paimon-hover`                    | `MenuPaimon`                |                                      pending: no screenshot of this variant yet |       |        |        |
+| `menu-paimon-pressed`                  | `MenuPaimon`                |                                      pending: no screenshot of this variant yet |       |        |        |
+| `menu-time`                            | `MenuTime`                  |                                                                           0.70% | 0.895 |  1.19% | 0.0304 |
+| `menu-world-level-prompt`              | `MenuWorldLevelPrompt`      |                                        pending: no screenshot of the screen yet |       |        |        |
+| `menu-world-level-prompt-hover`        | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
+| `menu-world-level-prompt-pressed`      | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
+| `menu-world-level-prompt-revert`       | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
+| `mondstadt-city-location`              | `WorldScreen`               |                                                                          22.94% | 0.314 | 20.86% | 0.6845 |
+| `nasha-town-location`                  | `WorldScreen`               |                                                                          32.68% | 0.291 | 27.56% | 0.7918 |
+| `paimon-menu`                          | `MenuPaimon`                |                                                                           3.73% | 0.930 |  1.92% | 0.2058 |
+| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           6.12% | 0.633 |  3.57% | 0.2770 |
+| `party-screen`                         | `PartyScreen`               |                                                                           4.26% | 0.366 |  2.51% | 0.1582 |
+| `people-of-the-springs-location`       | `WorldScreen`               |                                                                          22.29% | 0.222 | 17.64% | 0.7110 |
+| `props-fixture`                        | `PropsFixture`              |                                                                           0.00% | 1.000 |  0.00% | 0.0000 |
+| `publisher-splash`                     | `SplashPublisher`           |                                                                           0.07% | 1.000 |  0.01% | 0.0036 |
+| `quest-screen`                         | `QuestScreen`               |                                                                           2.11% | 0.941 |  1.02% | 0.1004 |
+| `quest-screen-details`                 | `QuestScreen`               |                                                                           1.34% | 0.963 |  0.70% | 0.0644 |
+| `quest-screen-header`                  | `QuestScreen`               |                                                                           3.37% | 0.999 |  2.70% | 0.1857 |
+| `quest-screen-list`                    | `QuestScreen`               |                                                                           3.16% | 0.941 |  1.59% | 0.1543 |
+| `reputation-screen`                    | `ReputationScreen`          |                                                                           1.99% | 0.875 |  1.39% | 0.1429 |
+| `settings-audio-rows`                  | `MenuSettings`              |                                                                           1.01% | 0.997 |  0.38% | 0.0742 |
+| `settings-graphics`                    | `MenuSettings`              |                                                                           1.56% | 0.996 |  1.26% | 0.1010 |
+| `settings-graphics-rows`               | `MenuSettings`              |                                                                           1.07% | 0.998 |  0.41% | 0.0888 |
+| `shop-screen`                          | `ShopScreen`                |                                                                           6.32% | 0.796 |  4.26% | 0.2798 |
+| `spiral-abyss-benediction`             | `SpiralAbyssBenediction`    |                                                                           1.70% | 0.979 |  0.48% | 0.0696 |
+| `spiral-abyss-entry`                   | `SpiralAbyssEntry`          |                                        pending: no screenshot of the screen yet |       |        |        |
+| `splash-title-chinese-traditional`     | `SplashTitle`               |                                      pending: no screenshot of this variant yet |       |        |        |
+| `splash-title-japanese`                | `SplashTitle`               |                                                                           0.16% | 1.000 |  0.39% | 0.0342 |
+| `splash-title-korean`                  | `SplashTitle`               |                                      pending: no screenshot of this variant yet |       |        |        |
+| `statue-blessing`                      | `StatueScreen`              |                                                                           4.96% | 0.939 |  4.07% | 0.2347 |
+| `statue-worship`                       | `StatueWorship`             |                                                                           2.29% | 0.755 |  1.29% | 0.1511 |
+| `sumeru-city-location`                 | `WorldScreen`               |                                                                          23.87% | 0.271 | 21.33% | 0.6945 |
+| `title-splash`                         | `SplashTitle`               |                                                                           0.20% | 1.000 |  0.01% | 0.0089 |
+| `title-splash-mainland`                | `SplashTitle`               |                                                                           1.89% | 0.991 |  0.89% | 0.0807 |
+| `weapon-screen`                        | `WeaponScreen`              |                                                                           2.00% | 0.897 |  0.94% | 0.0832 |
+| `weapon-screen-ascend`                 | `WeaponScreen`              |                                                                           1.86% | 0.827 |  0.85% | 0.0741 |
+| `weapon-screen-at-cap`                 | `WeaponScreen`              |  pending: the recording zooms over the state, so no whole-screen frame shows it |       |        |        |
+| `weapon-screen-many-fodder`            | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
+| `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
+| `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.40% | 0.941 |  0.59% | 0.0875 |
+| `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
+| `windrise-statue-day`                  | `WorldScreen`               |                                                                          25.98% | 0.317 | 26.36% | 0.7570 |
+| `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |
+| `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                           5.74% | 0.864 |  1.72% | 0.1914 |
+| `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
+| `world-realm-placement-editor`         | `WorldRealmPlacementEditor` |                                        pending: no screenshot of the screen yet |       |        |        |
+| `world-realm-placement-editor-at-load` | `WorldRealmPlacementEditor` |                                      pending: no screenshot of this variant yet |       |        |        |
 
 ## Layers
 
