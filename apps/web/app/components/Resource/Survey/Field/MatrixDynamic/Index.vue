@@ -31,8 +31,8 @@ const rows = computed(() => getSurveyAnswerRows(answer.value, node.props.rowCoun
 const getChoiceItems = (choices: SurveyChoice[]): UiMenuItem<string>[] =>
   choices.map((choice) => ({ title: getSurveyChoiceText(choice), value: String(choice.value) }));
 // Each column's choices as the options its select and toggle group list, built once rather than for every row
-// @TODO: no upstream issue — github/codeql: its extractor cannot parse a tuple type argument on a call in a `.vue`
-// Script, and skips the whole file. The callback's return type goes back to a type argument on `map` once it can
+// @TODO: https://github.com/github/codeql/issues/23391 — CodeQL blanks `]]>` in a script and then skips the file,
+// So the tuple is the callback's return type. It goes back to a type argument on `map` once CodeQL keeps it
 const columnNameChoiceItemsMap = computed(() =>
   Object.fromEntries(
     node.props.columns.map((column): [string, UiMenuItem<string>[]] => [column.name, getChoiceItems(column.choices)]),

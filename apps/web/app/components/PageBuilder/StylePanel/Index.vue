@@ -49,8 +49,8 @@ const getColorValue = (property: StyleProperty) => {
 };
 // Each choice of a property is a segment of its toggle group, titled as the value it sets, built once rather than per
 // Render
-// @TODO: no upstream issue — github/codeql: its extractor cannot parse a tuple type argument on a call in a `.vue`
-// Script, and skips the whole file. The callback's return type goes back to a type argument on `map` once it can
+// @TODO: https://github.com/github/codeql/issues/23391 — CodeQL blanks `]]>` in a script and then skips the file,
+// So the tuple is the callback's return type. It goes back to a type argument on `map` once CodeQL keeps it
 const choiceItemsMap = Object.fromEntries(
   Object.entries(STYLE_CHOICES).map(([property, choices = []]): [string, { title: string; value: string }[]] => [
     property,
