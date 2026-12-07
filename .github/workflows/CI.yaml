@@ -26,7 +26,8 @@ jobs:
   # `main` only receives commits `ai/queue` runs, so a push there of a commit whose run passed every check skips them
   # all: the run is green and Deploy follows it. `main` is mostly moved while that run is still going, so the run is
   # waited for on one machine rather than repeated on all of them. A run that failed, was cancelled or cannot be read
-  # leaves the commit checked. Only `main` is asked, which requires no status check
+  # leaves the commit checked, and so does one still running when the wait gives up before the job's timeout. Only `main`
+  # is asked, which requires no status check
   commit:
     name: Check Already Passed
     permissions:
@@ -47,7 +48,7 @@ jobs:
         run: |
           checked=false
           run=$(gh run list --workflow CI.yaml --branch ai/queue --event push --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[].databaseId') || run=
-          if [ -n "$run" ] && gh run watch "$run" --exit-status --interval 60 > /dev/null; then checked=true; fi
+          if [ -n "$run" ] && timeout 50m gh run watch "$run" --exit-status --interval 60 > /dev/null; then checked=true; fi
           echo "checked=$checked" | tee -a "$GITHUB_OUTPUT"
 
   build-packages:
