@@ -54,4 +54,4 @@ Everything here is an existing Vitest option, an official action, a workflow con
 
 ## 5. Ship
 
-- [x] 5.1 Rewrite the owning pages as built: the CI job shape in the monorepo tooling design, the lines in `AGENTS.md` and the skills that said every test runs on every push, and the two capability designs. Verify: a grep for the old wording across `openspec`, `.agents` and the READMEs finds only the new rule, and `pnpm exec openspec archive architecture-affected-test-runs --yes` merges the deltas. Measuring a week of real selections, and the shard count with it, is [deferred](../../../deferred/architecture/affected-test-shard-count/design.md).
+- [x] 5.1 Rewrite the owning pages as built: the CI job shape in the monorepo tooling design, the lines in `AGENTS.md` and the skills that said every test runs on every push, and the two capability designs. Verify: a grep for the old wording across `openspec`, `.agents` and the READMEs finds only the new rule, and `pnpm exec openspec archive architecture-affected-test-runs --yes` merges the deltas. Measuring a week of real selections, and the shard count with it, is deferred.
