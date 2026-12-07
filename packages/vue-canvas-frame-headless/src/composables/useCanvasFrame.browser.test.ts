@@ -32,14 +32,14 @@ describe(useCanvasFrame, () => {
     setup(props) {
       const frame = shallowRef<HTMLIFrameElement>();
       const pane = shallowRef<HTMLElement>();
-      const { frameBody, frameStyle, loaded } = useCanvasFrame({
+      const { frameBody, frameStyle } = useCanvasFrame({
         css: () => props.css,
         frame,
         isFill: () => props.isFill,
         pane,
         width: () => props.width,
       });
-      return { frame, frameBody, frameStyle, loaded, pane };
+      return { frame, frameBody, frameStyle, pane };
     },
   });
 
@@ -63,15 +63,19 @@ describe(useCanvasFrame, () => {
     return wrapper;
   };
 
-  // Waits for the frame's first load, then for the render it causes, then for the next animation frame.
-  // That frame is the one the composable writes the page's css in
+  // Waits for the frame's first load, which the composable's own listener has already run by the time this one fires.
+  // Then it waits for the render that load causes, and for the next animation frame.
+  // The composable writes the page's css in that frame
   const settleFrame = async (wrapper: VueWrapper<InstanceType<typeof CanvasFrameTest>>): Promise<HTMLIFrameElement> => {
-    await wrapper.vm.loaded;
+    const frame = wrapper.find("iframe").element;
+    await new Promise((resolve) => {
+      frame.addEventListener("load", resolve, { once: true });
+    });
     await nextTick();
     await new Promise((resolve) => {
       requestAnimationFrame(resolve);
     });
-    return wrapper.find("iframe").element;
+    return frame;
   };
 
   test("a desktop frame is never narrower than its least width", async () => {
