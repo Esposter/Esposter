@@ -201,6 +201,7 @@ describe("resourceSurveyResponses", () => {
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
     // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
+    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed refresh starts the late read
     const lateRefresh = component.vm.refreshResponses();
     chooseDelete(component);
     // The delete's answer refreshes the table, so the refresh is in flight before the late read is released

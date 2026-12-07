@@ -6,6 +6,7 @@ import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Surv
 import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
 import ResourceSurveyCreatorImageUpload from "#src/components/Resource/Survey/Creator/ImageUpload.vue";
 import ResourceSurveyCreatorProperties from "#src/components/Resource/Survey/Creator/Properties.vue";
+import { chooseOption, setFieldValue } from "#src/components/Ui/driveFields.test";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
@@ -63,8 +64,8 @@ describe("resourceSurveyCreatorProperties", () => {
     const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const renamedProps = { ...question.props, name: "renamed" };
-    wrapper.getComponent(UiSchemaForm).vm.$emit("update:modelValue", renamedProps);
-    await wrapper.vm.$nextTick();
+    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "renamed");
+    await nextTick();
 
     expect(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props).toStrictEqual(renamedProps);
   });
@@ -81,8 +82,8 @@ describe("resourceSurveyCreatorProperties", () => {
     const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const initialProps = { ...question.props };
-    wrapper.getComponent(UiSchemaForm).vm.$emit("update:modelValue", { ...question.props, name: "a{b" });
-    await wrapper.vm.$nextTick();
+    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "a{b");
+    await nextTick();
 
     expect(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props).toStrictEqual(initialProps);
   });
@@ -113,8 +114,8 @@ describe("resourceSurveyCreatorProperties", () => {
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
     const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
-    findFirstStepSelect(wrapper).vm.$emit("update:modelValue", "0");
-    await wrapper.vm.$nextTick();
+    await chooseOption(findFirstStepSelect(wrapper), "0");
+    await nextTick();
 
     expect(Reflect.get(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props, "rateMin")).toBe(0);
   });
@@ -192,8 +193,8 @@ describe("resourceSurveyCreatorProperties", () => {
     const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
     const rootKeys = getDrawnKeys(wrapper);
     const renamedRootProps = { ...surveyDocument.value.root.props, title: "Renamed survey" };
-    wrapper.getComponent(UiSchemaForm).vm.$emit("update:modelValue", renamedRootProps);
-    await wrapper.vm.$nextTick();
+    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Title", "Renamed survey");
+    await nextTick();
 
     expect(rootKeys).toContain("title");
     expect(rootKeys).not.toContain("logo");

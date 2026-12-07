@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import ResourceSurveyCreatorMultipleTextItemsEditor from "#src/components/Resource/Survey/Creator/MultipleTextItemsEditor.vue";
-import UiForm from "#src/components/Ui/Form.vue";
+import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
@@ -14,10 +14,10 @@ describe("resourceSurveyCreatorMultipleTextItemsEditor", () => {
       props: { label: "Items", modelValue: [] },
     });
     await wrapper.find('input[placeholder="Item name"]').setValue("Email");
-    wrapper.findComponent(UiForm).vm.$emit("submit");
-    await wrapper.vm.$nextTick();
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", SurveyMultipleTextItemInputType.Email);
-    await wrapper.vm.$nextTick();
+    await submitForm(wrapper);
+    await nextTick();
+    await chooseOption(wrapper.getComponent(UiSelect), SurveyMultipleTextItemInputType.Email);
+    await nextTick();
 
     expect(wrapper.emitted("update:modelValue")).toStrictEqual([
       [[{ inputType: SurveyMultipleTextItemInputType.Text, isRequired: false, name: "Email", title: "Email" }]],

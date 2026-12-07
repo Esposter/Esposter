@@ -2,6 +2,7 @@
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import ResourceSurveyCreatorImageUpload from "#src/components/Resource/Survey/Creator/ImageUpload.vue";
+import { chooseFile } from "#src/components/Ui/driveFields.test";
 import UiFileField from "#src/components/Ui/FileField.vue";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
@@ -55,8 +56,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspended(ResourceSurveyCreatorImageUpload, { props: { pointer } });
-    component.getComponent(UiFileField).vm.$emit("update:modelValue", [new File(["a"], "a")]);
-    await flushPromises();
+    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
 
     expect(getImageLink(surveyDocument.value, pointer)).toBe(url);
   });
@@ -92,8 +92,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspended(ResourceSurveyCreatorImageUpload, { props: { pointer } });
-    component.getComponent(UiFileField).vm.$emit("update:modelValue", [new File(["a"], "a")]);
-    await flushPromises();
+    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
     await component
       .findAll("button")
       .find((button) => button.text() === "Remove image")

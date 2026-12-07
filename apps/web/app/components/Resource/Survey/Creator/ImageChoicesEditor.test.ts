@@ -4,6 +4,7 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
+import { chooseFile } from "#src/components/Ui/driveFields.test";
 import UiFileField from "#src/components/Ui/FileField.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
@@ -69,8 +70,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    component.getComponent(UiFileField).vm.$emit("update:modelValue", [new File(["a"], "a")]);
-    await flushPromises();
+    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
 
     const choices = getChoices(surveyDocument.value, pointer);
     const choice = takeOne(choices, 0);
@@ -176,7 +176,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const valueField = component
       .findAllComponents(UiTextField)
       .find((field) => field.props("label") === "Value of choice 2");
-    valueField?.vm.$emit("update:modelValue", "a");
+    await valueField?.get("input").setValue("a");
     await flushPromises();
 
     expect(getChoices(surveyDocument.value, pointer).map(({ value }) => value)).toStrictEqual(["a", "b"]);
@@ -199,8 +199,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    component.getComponent(UiFileField).vm.$emit("update:modelValue", [new File(["a"], "a")]);
-    await flushPromises();
+    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
     await flushPromises();
@@ -223,10 +222,11 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockReturnValue(promise);
 
     const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    component
+    const replaceField = component
       .findAllComponents(UiFileField)
-      .find((field) => field.props("label") === "Replace image of choice 2")
-      ?.vm.$emit("update:modelValue", [new File(["c"], "c")]);
+      .find((field) => field.props("label") === "Replace image of choice 2");
+    assert.exists(replaceField);
+    await chooseFile(replaceField, new File(["c"], "c", { type: "image/png" }));
     await component.get('[aria-label="Remove choice 2"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
     resolve("c");

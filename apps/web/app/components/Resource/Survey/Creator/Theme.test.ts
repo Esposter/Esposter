@@ -2,6 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import ResourceSurveyCreatorTheme from "#src/components/Resource/Survey/Creator/Theme.vue";
+import { chooseFile, chooseOption } from "#src/components/Ui/driveFields.test";
 import UiFileField from "#src/components/Ui/FileField.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -72,8 +73,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
-      component.getComponent(UiSelect).vm.$emit("update:modelValue", SurveyProgressBarPlacement.Bottom);
-      await flushPromises();
+      await chooseOption(component.getComponent(UiSelect), SurveyProgressBarPlacement.Bottom);
 
       expect(surveyDocument.value.root.props.showProgressBar).toBe(SurveyProgressBarPlacement.Bottom);
     });
@@ -131,8 +131,7 @@ describe("resourceSurveyCreatorTheme", () => {
       uploadFile.mockResolvedValue(url);
 
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
-      component.getComponent(UiFileField).vm.$emit("update:modelValue", [new File(["a"], "a")]);
-      await flushPromises();
+      await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
       await component
         .findAll("button")
         .find((button) => button.text() === "Remove logo")
@@ -156,8 +155,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
       const field = findFileField(component, "Background picture");
       assert.exists(field);
-      field.vm.$emit("update:modelValue", [new File(["a"], "a")]);
-      await flushPromises();
+      await chooseFile(field, new File(["a"], "a", { type: "image/png" }));
 
       expect(surveyDocument.value.root.props.backgroundImage).toBe(url);
     });
@@ -193,8 +191,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
       const field = findFileField(component, "Background picture");
       assert.exists(field);
-      field.vm.$emit("update:modelValue", [new File([], "empty.png", { type: "image/png" })]);
-      await flushPromises();
+      await chooseFile(field, new File([], "empty.png", { type: "image/png" }));
 
       expect(uploadFile).not.toHaveBeenCalled();
       expect(alerts.value.map(({ text }) => text)).toStrictEqual([`empty.png: ${EMPTY_FILE_MESSAGE}`]);
@@ -213,8 +210,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
       const field = findFileField(component, label);
       assert.exists(field);
-      field.vm.$emit("update:modelValue", [new File(["a"], "a")]);
-      await flushPromises();
+      await chooseFile(field, new File(["a"], "a", { type: "image/png" }));
 
       expect(field.get("button").attributes("aria-busy")).toBe("true");
 
