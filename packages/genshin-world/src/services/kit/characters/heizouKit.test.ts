@@ -16,6 +16,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createHeizouKitBehaviour, HEIZOU_CHARACTER_ID } from "#src/services/kit/characters/heizouKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
@@ -136,6 +137,29 @@ describe(createHeizouKitBehaviour, () => {
       burstEnergyCost: HEIZOU_KIT.burstEnergyCost,
       skillCooldownSeconds: HEIZOU_KIT.skillCooldownSeconds,
     }).toStrictEqual({ burstCooldownSeconds: 12, burstEnergyCost: 40, skillCooldownSeconds: 10 });
+  });
+
+  test("from Constellation 1 his Normal Attack SPD rises 15% for 5 seconds each time he takes the field, once every 10 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createHeizouCombatant(), constellationCount: 1 };
+    const context = createKitTestContext(combatant);
+    const takeField = () =>
+      HEIZOU_KIT.onKitEvent?.(
+        { characterId: HEIZOU_CHARACTER_ID, kind: KitEventKind.CharacterSwapped },
+        context,
+        combatant,
+      );
+    const readSpeedBonus = () => HEIZOU_KIT.getNormalAttackSpeedBonus?.(context);
+    takeField();
+    const bonusWhenTakingField = readSpeedBonus();
+    stepKitTestEffects(5, context);
+    takeField();
+    const bonusInCooldown = readSpeedBonus();
+    stepKitTestEffects(5, context);
+    takeField();
+
+    expect([bonusWhenTakingField, bonusInCooldown, readSpeedBonus()]).toStrictEqual([0.15, 0, 0.15]);
   });
 });
 

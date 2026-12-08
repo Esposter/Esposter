@@ -8,12 +8,14 @@ import type { Element } from "#src/models/shared/Element";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
@@ -28,6 +30,13 @@ const PENETRATIVE_REASONING_ELEMENTAL_MASTERY = 80;
 const PENETRATIVE_REASONING_SECONDS = 10;
 const CONSTELLATION_4_FIRST_TAG_ENERGY = 9;
 const CONSTELLATION_4_LATER_TAG_ENERGY = 1.5;
+// Constellation 1, Named Juvenile Casebook: for 5 seconds after he takes the field his Normal Attack SPD rises by 15%,
+// Once every 10 seconds, as the table's paramList 5, 0.15 and 10 give
+const CONSTELLATION_1_SECONDS = 5;
+const CONSTELLATION_1_NORMAL_ATTACK_SPEED_BONUS = 0.15;
+const CONSTELLATION_1_COOLDOWN_SECONDS = 10;
+const CONSTELLATION_1_STATUS_ID = "heizou-constellation-1";
+const CONSTELLATION_1_COOLDOWN_STATUS_ID = "heizou-constellation-1-cooldown";
 
 export const HEIZOU_CHARACTER_ID = 10_000_059;
 // Penetrative Reasoning gives the rest of the team Elemental Mastery as a Heartstopper Strike hit lands, from Ascension
@@ -49,7 +58,8 @@ const addPenetrativeReasoning = ({ kitEffectState, party }: KitContext, { combat
 // Heizou's behaviour: Fudou Style Vacuum Slugger counts the enemies its aura check tags afresh each cast, and each it
 // Tags, up to 4 a cast, that holds an aura Windmuster Iris takes has an Iris cast where it stands, in the first of the
 // Four elements it holds. Penetrative Reasoning from Ascension 4 and Constellation 4's Energy are built. His Ascension
-// 1 is not, and neither are Constellations 1 and 6, which need the Declension stacks his press does not read
+// 1 is not. Constellation 1's Normal Attack SPD is built, while its Declension stack and Constellation 6 need the
+// Declension stacks his press does not read
 // Constellation 2 needs Windmuster Kick's Arresting Windtunnel, whose pull and duration the kit does not build
 export const createHeizouKitBehaviour = ({ kit, readHit }: KitRecordReader): KitBehaviour => {
   const [irisCheckHit] = kit.elementalBurst.hits;
@@ -72,7 +82,29 @@ export const createHeizouKitBehaviour = ({ kit, readHit }: KitRecordReader): Kit
     // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/cons.go
     // Each enemy the aura check strikes, up to 4 a cast, is tagged, and one holding an aura the Iris takes has an Iris
     // Cast where it stands, in the first of the four elements it holds
-    onKitEvent: (event, { kitEffectState, party }) => {
+    getNormalAttackSpeedBonus: ({ activeCombatant, kitEffectState }) =>
+      activeCombatant.constellationCount >= CONSTELLATION_1 &&
+      checkIsKitStatusActive(kitEffectState.effects, activeCombatant.characterId, CONSTELLATION_1_STATUS_ID)
+        ? CONSTELLATION_1_NORMAL_ATTACK_SPEED_BONUS
+        : 0,
+    onKitEvent: (event, { kitEffectState, party }, combatant) => {
+      if (event.kind === KitEventKind.CharacterSwapped) {
+        if (
+          event.characterId === combatant.characterId &&
+          combatant.constellationCount >= CONSTELLATION_1 &&
+          startKitCooldown(
+            kitEffectState,
+            combatant.characterId,
+            CONSTELLATION_1_COOLDOWN_STATUS_ID,
+            CONSTELLATION_1_COOLDOWN_SECONDS,
+          )
+        )
+          addKitStatus(kitEffectState, combatant.characterId, {
+            id: CONSTELLATION_1_STATUS_ID,
+            secondsRemaining: CONSTELLATION_1_SECONDS,
+          });
+        return;
+      }
       if (event.kind !== KitEventKind.DamageTaken || event.hit !== irisCheckHit) return;
       const { enemy, striker } = event;
       const tags = findKitStatus(kitEffectState.effects, striker.characterId, IRIS_TAG_STATUS_ID);
