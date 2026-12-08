@@ -229,7 +229,7 @@ overrides:
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.2
   # Without it the lockfile holds a second `nitro@3.0.261103-rc` beside the nightly the alias installs: drop with the
-  # alias, once Nitro 3 reaches `latest` (the @TODO above the catalog entry)
+  # alias, once Nitro 3 reaches `latest` (the marker above the catalog entry links it)
   nitro: "catalog:"
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
   # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
