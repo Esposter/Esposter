@@ -232,6 +232,28 @@ describe(createEscoffierKitBehaviour, () => {
     ]);
   });
 
+  test("constellation 4 adds six Rehab Diet ticks, and the first seven successful rolls add a share and 2 Energy each", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createHealableCombatant(1), constellationCount: 4 };
+    const context = createKitTestContext(combatant);
+    const member = getPartyMember(context.party, ESCOFFIER_CHARACTER_ID);
+    member.healthShare = HEAL_HEALTH_SHARE;
+    ESCOFFIER_KIT.elementalBurst.onStart?.(context);
+    // Rehab Diet's nine ticks end at 625 frames, and its six more fall at its interval after them, within the field
+    let heals = 0;
+    let healthShare = member.healthShare;
+    for (let frame = 0; frame < 1100; frame++) {
+      stepKitEffects(1 / 60, context);
+      if (member.healthShare > healthShare) heals++;
+      healthShare = member.healthShare;
+    }
+
+    // Scoring Cuts' one heal, and Rehab Diet's fifteen ticks
+    expect(heals).toBe(16);
+    expect(member.energy).toBe(14);
+  });
+
   const TEAMMATE_CHARACTER_ID = 10_000_001;
   const CRYO_HYDRO_TEAM = [Element.Cryo, Element.Hydro];
   const CONSTELLATION_1_BONUS = 0.6;

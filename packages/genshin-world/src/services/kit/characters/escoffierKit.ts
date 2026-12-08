@@ -1,17 +1,23 @@
+import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { getAscension4Status } from "#src/services/kit/characters/escoffier/getAscension4Status";
 import { getConstellation1CriticalDamage } from "#src/services/kit/characters/escoffier/getConstellation1CriticalDamage";
 import { startConstellation1 } from "#src/services/kit/characters/escoffier/startConstellation1";
+import { CONSTELLATION_4 } from "#src/services/kit/constants";
 import { copyKitBody } from "#src/services/kit/copyKitBody";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getBuffedAttack } from "#src/services/kit/effects/getBuffedAttack";
+import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
@@ -31,6 +37,13 @@ const BURST_HEAL_FIELD_ID = "escoffier-scoring-cuts-heal";
 const REHAB_DIET_SCALING = 1.3824;
 const REHAB_DIET_FIELD_ID = "escoffier-rehab-diet";
 const REHAB_DIET_ASCENSION = 1;
+// Constellation 4, Secret Rosemary Recipe: Rehab Diet gets six more ticks, and each may add a share of her ATK to its
+// Heal on a roll against her CRIT Rate, which restores 2 Energy, seven times to a Rehab Diet, as gcsim (MIT, v2.47.2)
+// `escoffier/cons.go` and `asc.go` give them
+const CONSTELLATION_4_EXTRA_TICKS = 6;
+const CONSTELLATION_4_HEAL_SCALING = 1;
+const CONSTELLATION_4_ENERGY = 2;
+const CONSTELLATION_4_MAXIMUM_HEALS = 7;
 
 export const ESCOFFIER_CHARACTER_ID = 10_000_112;
 // Escoffier's behaviour outside the passives and constellations that wait: Low-Temperature Cooking casts its Frosty
@@ -39,7 +52,8 @@ export const ESCOFFIER_CHARACTER_ID = 10_000_112;
 // Hooks the page names Constellation 1 is built: her skill and burst open its 15-second window, and its CRIT DMG
 // Reaches each deployed member's Cryo strikes Constellation 2 needs Cooking Mek's Cold Storage Mode, which the skill
 // Does not build yet
-// Constellation 4 needs Rehab Diet's six seconds and its chance to heal and restore energy, which the kit does not roll
+// Constellation 4 is built: Rehab Diet's six more ticks, and each tick's roll on her CRIT Rate for the extra heal
+// And Energy
 // Constellation 6 needs Cooking Mek's Cold Storage Mode and the effects it sets, which are not built
 export const createEscoffierKitBehaviour = ({
   kit,
@@ -58,6 +72,24 @@ export const createEscoffierKitBehaviour = ({
   const rehabDietFirstTickSeconds = readSeconds("rehabDietFirstTick");
   const rehabDietIntervalSeconds = readSeconds("rehabDietInterval");
   const rehabDietLastTickSeconds = readSeconds("rehabDietLastTick");
+  // The extra heals Constellation 4 has given the Rehab Diet that is running, which the burst starts from none
+  let constellation4Heals = 0;
+  // A Rehab Diet tick's share of ATK added by Constellation 4: while heals are left, a roll against the caster's CRIT
+  // Rate adds one share and restores her Energy, as gcsim's c4ExtraHeal rolls it
+  const rollConstellation4Heal = (tick: KitContext, combatant: Combatant): number => {
+    if (combatant.constellationCount < CONSTELLATION_4 || constellation4Heals >= CONSTELLATION_4_MAXIMUM_HEALS)
+      return 0;
+    const criticalRate = getBuffedCombatant(
+      combatant,
+      tick.kitEffectState.effects,
+      tick.party,
+      tick.characterIdCombatantMap,
+    ).attributes.attributeTotalMap[Attribute.CriticalRate];
+    if (tick.random() > criticalRate) return 0;
+    constellation4Heals++;
+    gainPartyMemberEnergy(tick.party, combatant, CONSTELLATION_4_ENERGY);
+    return CONSTELLATION_4_HEAL_SCALING;
+  };
   return {
     burst: {
       hits: [{ enemyStatus: getAscension4Status }],
@@ -82,7 +114,9 @@ export const createEscoffierKitBehaviour = ({
           tickIntervalSeconds: 1,
         });
         if (combatant.ascension < REHAB_DIET_ASCENSION) return;
-        // Rehab Diet heals the active character from the caster's ATK with the buffs on her at each tick
+        constellation4Heals = 0;
+        // Rehab Diet heals the active character from the caster's ATK with the buffs on her at each tick, and from
+        // Constellation 4 a tick may add a share of it
         castKitField(kitEffectState, combatant.characterId, body.position, {
           id: REHAB_DIET_FIELD_ID,
           nextTickSeconds: rehabDietFirstTickSeconds,
@@ -91,11 +125,16 @@ export const createEscoffierKitBehaviour = ({
               tick,
               combatant,
               tick.activeCombatant.characterId,
-              REHAB_DIET_SCALING * getBuffedAttack(combatant, tick),
+              (REHAB_DIET_SCALING + rollConstellation4Heal(tick, combatant)) * getBuffedAttack(combatant, tick),
             );
           },
           radius: burstRadius,
-          secondsRemaining: rehabDietLastTickSeconds + 0.5,
+          secondsRemaining:
+            rehabDietLastTickSeconds +
+            0.5 +
+            (combatant.constellationCount >= CONSTELLATION_4
+              ? CONSTELLATION_4_EXTRA_TICKS * rehabDietIntervalSeconds
+              : 0),
           tickIntervalSeconds: rehabDietIntervalSeconds,
         });
       },
