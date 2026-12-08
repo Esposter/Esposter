@@ -28,9 +28,9 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width.
-// Each build is measured against that reference. The smallest one under the bar is staged as the model to publish, and
-// What the run made is then deleted. A step an earlier run finished is not made again unless the run is fresh, so
-// A run a low-memory stop killed carries on from the step it was in
+// Each build is measured against that reference. The smallest one under the bar is staged as the model to publish.
+// What the run made is then deleted. A step an earlier run finished is not made again unless the run is fresh.
+// A run a low-memory stop killed carries on from the step it was in.
 export const convertImageStudioModel = async (snapshot: string, isFresh: boolean): Promise<ConvertReport> => {
   const licence = await checkSnapshotLicence(snapshot);
   await mkdir(MEASURE_DIRECTORY, { recursive: true });
