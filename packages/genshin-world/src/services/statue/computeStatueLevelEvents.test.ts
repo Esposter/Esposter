@@ -1,4 +1,8 @@
+import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { AchievementTriggerEventKind } from "#src/models/achievement/AchievementTriggerEventKind";
+import { readAchievements } from "#src/services/achievement/readAchievements";
+import { readRegionCityIds } from "#src/services/leyLine/readRegionCityIds";
 import { computeStatueLevelEvents } from "#src/services/statue/computeStatueLevelEvents";
 import { describe, expect, test } from "vitest";
 
@@ -24,5 +28,24 @@ describe(computeStatueLevelEvents, () => {
     expect.hasAssertions();
 
     expect(computeStatueLevelEvents("-1", 0, 1, { mondstadt: 1 })).toStrictEqual([]);
+  });
+
+  test("every region the joined city table names reaches the city its own level-up achievement watches", async () => {
+    expect.hasAssertions();
+
+    const regionCityIds = await readRegionCityIds(GAME_DATA_LOCAL_BASE_URL);
+    const { achievements } = await readAchievements(GAME_DATA_LOCAL_BASE_URL);
+    for (const [regionId, cityId] of Object.entries(regionCityIds)) {
+      const targetId = String(cityId);
+      const watchingRows = achievements.filter(
+        ({ trigger }) =>
+          trigger.type === AchievementTriggerEventKind.TriggerCityLevelUp && trigger.parameters[0]?.includes(targetId),
+      );
+
+      expect(computeStatueLevelEvents(regionId, 0, 10, regionCityIds)).toStrictEqual([
+        { kind: AchievementEventKind.StatueLevelReached, quantity: 10, targetId },
+      ]);
+      expect({ regionId, watchingRowCount: watchingRows.length }).toStrictEqual({ regionId, watchingRowCount: 1 });
+    }
   });
 });
