@@ -239,8 +239,8 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
         // The dais's steps and the two carved pedestals either side of the statue carry no path hash of their own.
         // So the LOD table names them by their finest level's.
         {
-          blob: { block: "00/05825684.blk", name: "012854bd" },
-          index: { block: "00/05825684.blk", name: "BigWorld_1_-2_Index" },
+          blob: { block: "00/00815597.blk", name: "012854bd" },
+          index: { block: "00/00815597.blk", name: "BigWorld_1_-2_Index" },
           prefabs: [
             {
               prefab: {

@@ -121,7 +121,7 @@ export const reference: ComponentReference = {
       role: "The statue under the oak at every hour on the current build, a game minute a second",
     },
     tilePlacements: {
-      block: "00/05825684.blk",
+      block: "00/00815597.blk",
       kind: GameSourceKind.BinaryData,
       name: "012854bd, StreamGen/BigWorld_1_-2",
       role: "Every object the tile lays out, the ruins, rocks and grass round the statue among them, its chunk offsets in BigWorld_1_-2_Index in the same block",
@@ -133,7 +133,7 @@ export const reference: ComponentReference = {
       role: "The valley from the south through a whole day, a game minute a second, on an older build",
     },
     water: {
-      block: "00/05825684.blk, 012854bd",
+      block: "00/00815597.blk, 012854bd",
       kind: GameSourceKind.BinaryData,
       name: "Area_Md_Water_Common_01_Vo, placed by the tile's StreamGen blob",
       role: "The valley's water surface, a kilometre across, whose height water.json's level is",
