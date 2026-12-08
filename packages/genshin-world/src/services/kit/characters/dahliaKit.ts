@@ -2,7 +2,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
@@ -21,7 +20,7 @@ import {
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
-import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
+import { checkHasKitShield } from "#src/services/kit/effects/checkHasKitShield";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
@@ -65,9 +64,6 @@ const NO_SHIELD_REGENERATION_FRAMES = 31;
 const CONSTELLATION_2_SHIELD_STRENGTH_BONUS = 0.25;
 const CONSTELLATION_2_SECONDS = 12;
 const CONSTELLATION_2_SOURCE = "dahlia-constellation-2";
-// Whether a shield of hers is up, which a regeneration checks both when it is scheduled and when it fires
-const checkHasLiveShieldOfHers = (effects: readonly KitEffect[], characterId: number): boolean =>
-  effects.some((effect) => checkIsKitShieldLive(effect) && effect.characterId === characterId);
 // Dahlia's behaviour: Radiant Psalter places her Hydro shield for the seconds its Favonian Favor holds. Immersive
 // Ordinance's Hydro particles, which gcsim gives on an internal cooldown, wait on the particle hook. A broken shield,
 // Or a Benison stack gained with none up, is made again from a stack, which the stack then spends. Ascension 4's ATK
@@ -105,7 +101,7 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
       const favour = findKitStatus(tick.kitEffectState.effects, characterId, FAVONIAN_FAVOR_STATUS_ID);
       const spent = findKitStatus(tick.kitEffectState.effects, characterId, BENISON_AVAILABLE_STATUS_ID);
       if (!favour || !spent || (spent.stacks ?? 0) <= 0) return;
-      if (checkHasLiveShieldOfHers(tick.kitEffectState.effects, characterId)) return;
+      if (checkHasKitShield(tick.kitEffectState.effects, characterId)) return;
       spent.stacks = (spent.stacks ?? 0) - 1;
       castRadiantPsalterShield(tick, combatant, favour.secondsRemaining);
       if (combatant.constellationCount < CONSTELLATION_2) return;
@@ -217,7 +213,7 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
       if (combatant.constellationCount >= CONSTELLATION_1)
         gainPartyMemberEnergy(party, combatant, INFALLIBLE_PROCESSION_ENERGY);
       // With no shield of hers up, a new stack makes one 31 frames on
-      if (!checkHasLiveShieldOfHers(kitEffectState.effects, characterId))
+      if (!checkHasKitShield(kitEffectState.effects, characterId))
         regenerateShield(combatant, kitEffectState, toKitSeconds(NO_SHIELD_REGENERATION_FRAMES));
     },
     // Constellation 6: the active member under Favonian Favor has its Normal Attack SPD raised by a buff, renewed each
