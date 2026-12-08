@@ -1,6 +1,6 @@
 ## Purpose
 
-Xiao's kit as built, with the Lemniscatic Wind Cycling dash, Bane of All Evil's converted attacks and drain, and Heaven Fall's stacks, Constellation 1's extra charge, Constellation 4's DEF Bonus, and what is left of his jump and Constellation 6.
+Xiao's kit as built, with the Lemniscatic Wind Cycling dash, Bane of All Evil's converted attacks and drain, and Heaven Fall's stacks, Constellation 1's extra charge, Constellation 4's DEF Bonus, Constellation 6's plunge reset, and what is left of his jump.
 
 ## Requirements
 
@@ -162,11 +162,22 @@ From Constellation 2, Xiao SHALL gain 25% Energy Recharge while he is off the fi
 - **WHEN** he is on the field
 - **THEN** no Energy Recharge is gained
 
+### Requirement: Constellation 6 resets the skill's cooldown on a second plunge
+
+At Constellation 6, while Bane of All Evil stands, a second plunge hit on an enemy by Xiao SHALL reset his skill's cooldown, and plunge hits SHALL count for nothing for 1.2 seconds after it.
+
+#### Scenario: The second plunge hit resets the skill's cooldown
+
+- **GIVEN** Xiao is at Constellation 6 and Bane of All Evil stands
+- **WHEN** his plunge hits two enemies
+- **THEN** his skill's cooldown is reset to none
+
+#### Scenario: Plunge hits in the 1.2 seconds after a reset count for nothing
+
+- **GIVEN** a plunge reset Xiao's skill's cooldown less than 1.2 seconds ago
+- **WHEN** his plunge hits two more enemies
+- **THEN** his skill's cooldown is not reset again
+
 ### Requirement: Unbuilt effects
 
-Xiao's jump, his Constellation 6 and his dash particles SHALL have no effect in the world yet.
-
-#### Scenario: Constellation 6 has no effect
-
-- **WHEN** Xiao holds Constellation 6
-- **THEN** no effect of it is applied in the fight
+Xiao's jump and his dash particles SHALL have no effect in the world yet.

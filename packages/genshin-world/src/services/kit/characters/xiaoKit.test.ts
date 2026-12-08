@@ -1,11 +1,17 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
+import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createXiaoKitBehaviour, XIAO_CHARACTER_ID } from "#src/services/kit/characters/xiaoKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -22,6 +28,7 @@ import { describe, expect, test } from "vitest";
 
 const XIAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIAO_CHARACTER_ID);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createXiaoCombatant = (ascension: number): Combatant =>
   createKitCombatant(XIAO_CHARACTER_ID, XIAO_KIT, {
     ascension,
@@ -170,5 +177,52 @@ describe(createXiaoKitBehaviour, () => {
       XIAO_KIT.getPassiveBonuses?.(combatant, 0.4, [], []),
       XIAO_KIT.getPassiveBonuses?.({ ...combatant, constellationCount: 4 }, 0.5, [], []),
     ]).toStrictEqual([[], []]);
+  });
+});
+
+describe("constellation 6", () => {
+  test("under Bane of All Evil, the second plunge hit on an enemy resets Xiao's skill cooldown, and the gate holds", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createXiaoCombatant(0), constellationCount: 6 };
+    const party = createParty([XIAO_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
+    const kitEffectState: KitEffectState = { effects: [] };
+    const context = createKitTestContext(combatant, {
+      characterIdCombatantMap: new Map([[combatant.characterId, combatant]]),
+      kitEffectState,
+      party,
+    });
+    XIAO_KIT.elementalBurst.onStart?.(context);
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const plungeHit = (): void =>
+      XIAO_KIT.onKitEvent?.(
+        {
+          attackTag: AttackTag.PlungingAttack,
+          enemy,
+          hit: takeOne(XIAO_KIT.elementalBurst.hits),
+          isCritical: false,
+          isDefeated: false,
+          kind: KitEventKind.DamageTaken,
+          striker: combatant,
+        },
+        context,
+        combatant,
+      );
+    const setSkillCooldown = (seconds: number): void => {
+      getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds = seconds;
+    };
+    const readSkillCooldown = (): number => getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds;
+
+    setSkillCooldown(5);
+    plungeHit();
+    const afterFirstHit = readSkillCooldown();
+    plungeHit();
+    const afterSecondHit = readSkillCooldown();
+    setSkillCooldown(5);
+    plungeHit();
+    plungeHit();
+    const withinGate = readSkillCooldown();
+
+    expect([afterFirstHit, afterSecondHit, withinGate]).toStrictEqual([5, 0, 5]);
   });
 });

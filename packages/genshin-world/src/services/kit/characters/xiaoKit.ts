@@ -8,13 +8,26 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, LINGER_SECONDS } from "#src/services/kit/constants";
+import {
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  LINGER_SECONDS,
+} from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
+import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
+import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
+import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 import { damagePartyMember } from "#src/services/party/damagePartyMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
@@ -39,11 +52,38 @@ export const XIAO_CHARACTER_ID = 10_000_026;
 const CONSTELLATION_2_OFF_FIELD_ENERGY_RECHARGE = 0.25;
 const CONSTELLATION_4_DEFENSE_BONUS = 1;
 const CONSTELLATION_4_HEALTH_SHARE = 0.5;
+// Constellation 6, as gcsim (MIT, v2.47.2) xiao/cons.go gives it: under Bane of All Evil, a second plunge hit
+// On an enemy resets his skill's cooldown; the 1.2 seconds after it (72 frames) count no plunge hit
+const CONSTELLATION_6_GATE_ID = "xiao-constellation-6-gate";
+const CONSTELLATION_6_GATE_SECONDS = 1.2;
+const CONSTELLATION_6_PLUNGE_HITS = 2;
+const CONSTELLATION_6_PLUNGE_HITS_ID = "xiao-constellation-6-plunge-hits";
+// Counts a plunge hit toward Constellation 6 while Bane of All Evil, his plunges' infusion, stands.
+// The second resets his skill's cooldown and opens the gate.
+const countConstellation6Plunge = ({ kitEffectState, party }: KitContext, characterId: number): void => {
+  if (
+    !getKitInfusion(kitEffectState.effects, characterId) ||
+    checkIsKitStatusActive(kitEffectState.effects, characterId, CONSTELLATION_6_GATE_ID)
+  )
+    return;
+  const plungeHits = countKitStatusStacks(kitEffectState.effects, characterId, CONSTELLATION_6_PLUNGE_HITS_ID) + 1;
+  if (plungeHits < CONSTELLATION_6_PLUNGE_HITS) {
+    setKitStatusStacks(kitEffectState, characterId, CONSTELLATION_6_PLUNGE_HITS_ID, plungeHits);
+    return;
+  }
+  setKitStatusStacks(kitEffectState, characterId, CONSTELLATION_6_PLUNGE_HITS_ID, 0);
+  addKitStatus(kitEffectState, characterId, {
+    id: CONSTELLATION_6_GATE_ID,
+    secondsRemaining: CONSTELLATION_6_GATE_SECONDS,
+  });
+  const { skillCooldownSeconds } = getPartyMember(party, characterId);
+  changeKitSkillCooldown(party, characterId, -skillCooldownSeconds);
+};
 // Xiao's behaviour: Lemniscatic Wind Cycling's dash lands from a summon cast where he stands, carrying from Ascension 4
 // Heaven Fall's stacks of the dashes before it. Bane of All Evil is an Anemo infusion converting his attacks with its
 // DMG Bonus, ended as he leaves the field, which drains his HP each second and from Ascension 1 gives Tamer of Demons'
 // Anemo DMG Bonus while it stands
-// Constellation 6 needs a Plunging Attack hit on two opponents as an event, which the kit does not emit
+// Constellation 6 is built: a second plunge hit on an enemy under Bane of All Evil resets the skill's cooldown.
 // Constellation 2 needs an Energy Recharge buff while he is off the field, which a swap must start and end
 export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const baneOfAllEvilDamageBonus = readParameter("baneOfAllEvilDamageBonus");
@@ -136,6 +176,15 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
       return bonuses;
     },
     getSkillChargeBonus: createConstellationSkillChargeBonus(CONSTELLATION_1),
+    onKitEvent: (event, context, combatant) => {
+      if (
+        event.kind === KitEventKind.DamageTaken &&
+        combatant.constellationCount >= CONSTELLATION_6 &&
+        event.striker.characterId === combatant.characterId &&
+        event.attackTag === AttackTag.PlungingAttack
+      )
+        countConstellation6Plunge(context, combatant.characterId);
+    },
     skill: { onStart: castDash },
   };
 };
