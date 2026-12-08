@@ -21,10 +21,10 @@ import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared"
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
-// The mailbox's rows and texts, read as the world starts, with the Traveler's birthday mail delivered and the expired
-// Mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and a claim the
-// Bag cannot take whole leaves the mail held and says so. The session starts it after the session store and stops it as
-// It unmounts
+// The mailbox's rows and texts, read once the world is ready, with the Traveler's birthday mail delivered and the
+// Expired mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and
+// A claim the bag cannot take whole leaves the mail held and says so. The session starts it after the session store
+// And stops it as it unmounts
 export const useWorldMailStore = defineStore("world/mail", () => {
   const worldSessionStore = useWorldSessionStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -43,29 +43,31 @@ export const useWorldMailStore = defineStore("world/mail", () => {
 
   const start = (savedMails: MailSave[], savedTravelerBirthday?: TravelerBirthdaySave) => {
     mails.value = savedMails;
-    // The session's game data and language are taken before the first await, while the session is still there to read
-    const { gameDataBaseUrl, language } = worldSessionStore;
-    const load = Symbol("mail load");
-    loading = load;
-    getSynchronizedFunction(() =>
-      getResultAsync(async () => {
-        const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
-        const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
-        const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
-        const [mailRows, maxMailCount, textMap] = await Promise.all([
-          readMailRows(gameDataBaseUrl, [...mailIds]),
-          readMailMaxCount(gameDataBaseUrl),
-          readMailText(gameDataBaseUrl, language),
-        ]);
-        if (loading !== load) return;
-        const now = getWorldNow();
-        const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
-        mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
-        mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
-      }).match(noop, (error) => {
-        if (loading === load) console.error(error);
-      }),
-    )();
+    // The load waits for the world to be ready, and a stop before then retires it with the session's callbacks
+    worldSessionStore.onWorldReady(() => {
+      const { gameDataBaseUrl, language } = worldSessionStore;
+      const load = Symbol("mail load");
+      loading = load;
+      getSynchronizedFunction(() =>
+        getResultAsync(async () => {
+          const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
+          const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
+          const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
+          const [mailRows, maxMailCount, textMap] = await Promise.all([
+            readMailRows(gameDataBaseUrl, [...mailIds]),
+            readMailMaxCount(gameDataBaseUrl),
+            readMailText(gameDataBaseUrl, language),
+          ]);
+          if (loading !== load) return;
+          const now = getWorldNow();
+          const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
+          mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
+          mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
+        }).match(noop, (error) => {
+          if (loading === load) console.error(error);
+        }),
+      )();
+    });
   };
   const stop = () => {
     loading = undefined;

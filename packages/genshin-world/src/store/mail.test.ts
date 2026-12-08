@@ -126,7 +126,7 @@ describe(useWorldMailStore, () => {
     });
   });
 
-  test("a load still in flight when the session stops ends quietly rather than reading the stopped session", async () => {
+  test("a load in flight when the session stops ends quietly, without reading the stopped session", async () => {
     expect.hasAssertions();
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
@@ -138,6 +138,7 @@ describe(useWorldMailStore, () => {
     const worldSessionStore = startTestWorldSession();
     const worldMailStore = useWorldMailStore();
     worldMailStore.start([], undefined);
+    worldSessionStore.markWorldReady();
     // The Session page stops the session before the mailbox, as it unmounts
     worldSessionStore.stop();
     worldMailStore.stop();
@@ -165,6 +166,7 @@ describe(useWorldMailStore, () => {
     const worldSessionStore = startTestWorldSession();
     const worldMailStore = useWorldMailStore();
     worldMailStore.start([], undefined);
+    worldSessionStore.markWorldReady();
     worldSessionStore.stop();
     worldMailStore.stop();
     birthdayMailRowsRead.reject(new Error(" "));
