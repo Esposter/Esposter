@@ -7,6 +7,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AuraType } from "#src/models/combat/AuraType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -16,6 +17,8 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createLyneyKitBehaviour, LYNEY_CHARACTER_ID } from "#src/services/kit/characters/lyneyKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
@@ -139,6 +142,33 @@ describe(createLyneyKitBehaviour, () => {
     const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.enemyStatus?.(combatant, combatant.attributes.maxHealth)).toBeUndefined();
+  });
+
+  test("from Constellation 2 Crisp Focus gains a stack every 2 seconds on the field, up to 3, and a swap off the field clears it", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createLyneyCombatant(), constellationCount: 2 };
+    const context = createKitTestContext(combatant);
+    const stacksAfterEachGain: (number | undefined)[] = [];
+    for (let gain = 0; gain < 4; gain++) {
+      LYNEY_KIT.onStep?.(context, combatant, 0);
+      stacksAfterEachGain.push(
+        findKitStatus(context.kitEffectState.effects, combatant.characterId, "lyney-crisp-focus")?.stacks,
+      );
+      stepKitTestEffects(2, context);
+    }
+    LYNEY_KIT.onKitEvent?.(
+      { characterId: 1, kind: KitEventKind.CharacterSwapped, previousCharacterId: LYNEY_CHARACTER_ID },
+      context,
+      combatant,
+    );
+
+    expect({
+      critDamageBuffed: context.kitEffectState.effects.some(
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.CriticalDamage,
+      ),
+      stacksAfterEachGain,
+    }).toStrictEqual({ critDamageBuffed: false, stacksAfterEachGain: [1, 2, 3, 3] });
   });
 
   test("ascension 4's DMG bonus takes effect as a passive at its ascension phase", () => {
