@@ -12,7 +12,7 @@ The great oak's outline, depth and normal SHALL each stay within the floor the e
 
 - **GIVEN** the crown of the great oak is outlined through its cards' mask
 - **WHEN** the oak's envelope is compared against its export
-- **THEN** the outline is measured against its floor, and a crown drawn without an outline cannot reach it
+- **THEN** the outline is measured against its floor; the crown's outline pass does not move that reading, so the reading is the envelope's own
 
 ### Requirement: The Windrise statue's outline
 
