@@ -291,7 +291,9 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       // Configuration, which loads before any workspace package is built, is the one caller that cannot import them
       message:
         "Wrap with `getResult`/`getResultAsync` from `@esposter/shared`, never neverthrow's `fromThrowable`/`fromPromise` directly. See the error-handling skill.",
-      selector: `CallExpression:matches([callee.name=${NEVERTHROW_WRAPPER_REGEX}], [callee.object.name=/^(Result|ResultAsync)$/][callee.property.name=${NEVERTHROW_WRAPPER_REGEX}])`,
+      // The member branch stays a `MemberExpression`: a bare `Result.fromPromise` passed on uncalled is no call, so a
+      // `CallExpression` branch would let it through
+      selector: `CallExpression[callee.name=${NEVERTHROW_WRAPPER_REGEX}], MemberExpression[object.name=/^(Result|ResultAsync)$/][property.name=${NEVERTHROW_WRAPPER_REGEX}]`,
     },
     {
       // A no-op ok handler is `noop`, so every terminator reads the same. `() => undefined` is matched only where the

@@ -240,6 +240,13 @@ describe("scriptRestrictedSyntaxes", () => {
         violations: 1,
       },
       { filePath: "fromPromise.ts", name: "fromPromise", source: "export const a = fromPromise(b, c);", violations: 1 },
+      // A bare reference passed on uncalled is no call, and the member branch is what catches it
+      {
+        filePath: "bareNeverthrowReference.ts",
+        name: "bareNeverthrowReference",
+        source: "export const a = items.map(Result.fromPromise);",
+        violations: 1,
+      },
       {
         filePath: "getResult.ts",
         name: "getResult",
