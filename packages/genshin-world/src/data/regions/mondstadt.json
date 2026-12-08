@@ -2,7 +2,7 @@
   "enemyCamps": [
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-1",
+      "id": "mondstadt-camp-enemy-99085",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -29,7 +29,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-2",
+      "id": "mondstadt-camp-enemy-95771",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -49,7 +49,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-3",
+      "id": "mondstadt-camp-enemy-95767",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -83,7 +83,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-4",
+      "id": "mondstadt-camp-enemy-95764",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -110,7 +110,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-5",
+      "id": "mondstadt-camp-enemy-95757",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -123,7 +123,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-6",
+      "id": "mondstadt-camp-enemy-95755",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -143,7 +143,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-7",
+      "id": "mondstadt-camp-enemy-95753",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -163,7 +163,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-8",
+      "id": "mondstadt-camp-enemy-95751",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -183,7 +183,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-9",
+      "id": "mondstadt-camp-enemy-95748",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -210,7 +210,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-10",
+      "id": "mondstadt-camp-enemy-95747",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -223,7 +223,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-11",
+      "id": "mondstadt-camp-enemy-95745",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -243,7 +243,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-12",
+      "id": "mondstadt-camp-enemy-99006",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -256,7 +256,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-13",
+      "id": "mondstadt-camp-enemy-96036",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -269,7 +269,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-14",
+      "id": "mondstadt-camp-enemy-96035",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -282,7 +282,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-15",
+      "id": "mondstadt-camp-enemy-96034",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -295,7 +295,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-16",
+      "id": "mondstadt-camp-enemy-96033",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -308,7 +308,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-17",
+      "id": "mondstadt-camp-enemy-96031",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -321,7 +321,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-18",
+      "id": "mondstadt-camp-enemy-98297",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -334,7 +334,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-19",
+      "id": "mondstadt-camp-enemy-98296",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -347,7 +347,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-20",
+      "id": "mondstadt-camp-enemy-98295",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -360,7 +360,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-21",
+      "id": "mondstadt-camp-enemy-95672",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -373,7 +373,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-22",
+      "id": "mondstadt-camp-enemy-95671",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -386,7 +386,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-23",
+      "id": "mondstadt-camp-enemy-95670",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -399,7 +399,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-24",
+      "id": "mondstadt-camp-enemy-97266",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -419,7 +419,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-25",
+      "id": "mondstadt-camp-enemy-97267",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -439,7 +439,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-26",
+      "id": "mondstadt-camp-enemy-97261",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -459,7 +459,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-27",
+      "id": "mondstadt-camp-enemy-96007",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -479,7 +479,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-28",
+      "id": "mondstadt-camp-enemy-96005",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -499,7 +499,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-29",
+      "id": "mondstadt-camp-enemy-96004",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -512,7 +512,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-30",
+      "id": "mondstadt-camp-enemy-96002",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -532,7 +532,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-31",
+      "id": "mondstadt-camp-enemy-95999",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -559,7 +559,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-32",
+      "id": "mondstadt-camp-enemy-95998",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -572,7 +572,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-33",
+      "id": "mondstadt-camp-enemy-95997",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -585,7 +585,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-34",
+      "id": "mondstadt-camp-enemy-95995",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -605,7 +605,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-35",
+      "id": "mondstadt-camp-enemy-95963",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -632,7 +632,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-36",
+      "id": "mondstadt-camp-enemy-95960",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -659,7 +659,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-37",
+      "id": "mondstadt-camp-enemy-95958",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -679,7 +679,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-38",
+      "id": "mondstadt-camp-enemy-97265",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -692,7 +692,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-39",
+      "id": "mondstadt-camp-enemy-97264",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -705,7 +705,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-40",
+      "id": "mondstadt-camp-enemy-95781",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -718,7 +718,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-41",
+      "id": "mondstadt-camp-enemy-95780",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -731,7 +731,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-42",
+      "id": "mondstadt-camp-enemy-95774",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -744,7 +744,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-43",
+      "id": "mondstadt-camp-enemy-97263",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -757,7 +757,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-44",
+      "id": "mondstadt-camp-enemy-95690",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -770,7 +770,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-45",
+      "id": "mondstadt-camp-enemy-95689",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -783,7 +783,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-46",
+      "id": "mondstadt-camp-enemy-95688",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -796,7 +796,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-47",
+      "id": "mondstadt-camp-enemy-95687",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -809,7 +809,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-48",
+      "id": "mondstadt-camp-enemy-95686",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -822,7 +822,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-49",
+      "id": "mondstadt-camp-enemy-95677",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -835,7 +835,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-50",
+      "id": "mondstadt-camp-enemy-95676",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -848,7 +848,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-51",
+      "id": "mondstadt-camp-enemy-95675",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -861,7 +861,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-52",
+      "id": "mondstadt-camp-enemy-96808",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -902,7 +902,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-53",
+      "id": "mondstadt-camp-enemy-95889",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -929,7 +929,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-54",
+      "id": "mondstadt-camp-enemy-95886",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -956,7 +956,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-55",
+      "id": "mondstadt-camp-enemy-95885",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -969,7 +969,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-56",
+      "id": "mondstadt-camp-enemy-95884",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -982,7 +982,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-57",
+      "id": "mondstadt-camp-enemy-95883",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -995,7 +995,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-58",
+      "id": "mondstadt-camp-enemy-95882",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1008,7 +1008,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-59",
+      "id": "mondstadt-camp-enemy-95881",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1021,7 +1021,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-60",
+      "id": "mondstadt-camp-enemy-95880",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1034,7 +1034,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-61",
+      "id": "mondstadt-camp-enemy-95877",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1061,7 +1061,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-62",
+      "id": "mondstadt-camp-enemy-95874",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1081,7 +1081,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-63",
+      "id": "mondstadt-camp-enemy-95875",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1094,7 +1094,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-64",
+      "id": "mondstadt-camp-enemy-95871",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1121,7 +1121,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-65",
+      "id": "mondstadt-camp-enemy-95866",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1148,7 +1148,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-66",
+      "id": "mondstadt-camp-enemy-95868",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1168,7 +1168,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-67",
+      "id": "mondstadt-camp-enemy-95865",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1181,7 +1181,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-68",
+      "id": "mondstadt-camp-enemy-95864",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1194,7 +1194,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-69",
+      "id": "mondstadt-camp-enemy-95863",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1207,7 +1207,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-70",
+      "id": "mondstadt-camp-enemy-95862",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1220,7 +1220,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-71",
+      "id": "mondstadt-camp-enemy-95860",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1240,7 +1240,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-72",
+      "id": "mondstadt-camp-enemy-95858",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1260,7 +1260,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-73",
+      "id": "mondstadt-camp-enemy-95857",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1273,7 +1273,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-74",
+      "id": "mondstadt-camp-enemy-95855",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1293,7 +1293,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-75",
+      "id": "mondstadt-camp-enemy-95850",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1306,7 +1306,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-76",
+      "id": "mondstadt-camp-enemy-95844",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1326,7 +1326,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-77",
+      "id": "mondstadt-camp-enemy-95845",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1346,7 +1346,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-78",
+      "id": "mondstadt-camp-enemy-95847",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1359,7 +1359,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-79",
+      "id": "mondstadt-camp-enemy-95846",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1372,7 +1372,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-80",
+      "id": "mondstadt-camp-enemy-95839",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1413,7 +1413,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-81",
+      "id": "mondstadt-camp-enemy-95835",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1447,7 +1447,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-82",
+      "id": "mondstadt-camp-enemy-95834",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1460,7 +1460,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-83",
+      "id": "mondstadt-camp-enemy-95830",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1494,7 +1494,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-84",
+      "id": "mondstadt-camp-enemy-95825",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1535,7 +1535,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-85",
+      "id": "mondstadt-camp-enemy-95822",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1562,7 +1562,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-86",
+      "id": "mondstadt-camp-enemy-95819",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1589,7 +1589,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-87",
+      "id": "mondstadt-camp-enemy-95816",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1616,7 +1616,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-88",
+      "id": "mondstadt-camp-enemy-95812",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1650,7 +1650,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-89",
+      "id": "mondstadt-camp-enemy-95807",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1677,7 +1677,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-90",
+      "id": "mondstadt-camp-enemy-95804",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1704,7 +1704,7 @@
     },
     {
       "areaId": "windrest-peak",
-      "id": "mondstadt-camp-91",
+      "id": "mondstadt-camp-enemy-95944",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1717,7 +1717,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-92",
+      "id": "mondstadt-camp-enemy-97182",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1730,7 +1730,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-93",
+      "id": "mondstadt-camp-enemy-95779",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1743,7 +1743,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-94",
+      "id": "mondstadt-camp-enemy-95778",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1756,7 +1756,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-95",
+      "id": "mondstadt-camp-enemy-95777",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1769,7 +1769,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-96",
+      "id": "mondstadt-camp-enemy-95776",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1782,7 +1782,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-97",
+      "id": "mondstadt-camp-enemy-95775",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1795,7 +1795,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-98",
+      "id": "mondstadt-camp-enemy-95773",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1808,7 +1808,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-99",
+      "id": "mondstadt-camp-enemy-1619",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1821,7 +1821,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-100",
+      "id": "mondstadt-camp-enemy-1594",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1834,7 +1834,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-101",
+      "id": "mondstadt-camp-enemy-1581",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1847,7 +1847,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-102",
+      "id": "mondstadt-camp-enemy-1522",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1860,7 +1860,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-103",
+      "id": "mondstadt-camp-enemy-1005",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1873,7 +1873,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-104",
+      "id": "mondstadt-camp-enemy-950",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1886,7 +1886,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-105",
+      "id": "mondstadt-camp-enemy-780",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1899,7 +1899,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-106",
+      "id": "mondstadt-camp-enemy-614",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1912,7 +1912,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-107",
+      "id": "mondstadt-camp-enemy-523",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1925,7 +1925,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-108",
+      "id": "mondstadt-camp-enemy-97181",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1938,7 +1938,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-109",
+      "id": "mondstadt-camp-enemy-97164",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1951,7 +1951,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-110",
+      "id": "mondstadt-camp-enemy-95685",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1964,7 +1964,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-111",
+      "id": "mondstadt-camp-enemy-95684",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1977,7 +1977,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-112",
+      "id": "mondstadt-camp-enemy-95681",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2004,7 +2004,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-113",
+      "id": "mondstadt-camp-enemy-95680",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2017,7 +2017,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-114",
+      "id": "mondstadt-camp-enemy-95679",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2030,7 +2030,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-115",
+      "id": "mondstadt-camp-enemy-95678",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2043,7 +2043,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-116",
+      "id": "mondstadt-camp-enemy-60996",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2056,7 +2056,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-117",
+      "id": "mondstadt-camp-enemy-3119",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2076,7 +2076,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-118",
+      "id": "mondstadt-camp-enemy-59983",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2103,7 +2103,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-119",
+      "id": "mondstadt-camp-enemy-59957",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2123,7 +2123,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-120",
+      "id": "mondstadt-camp-enemy-59944",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2136,7 +2136,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-121",
+      "id": "mondstadt-camp-enemy-59942",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2156,7 +2156,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-122",
+      "id": "mondstadt-camp-enemy-59941",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2169,7 +2169,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-123",
+      "id": "mondstadt-camp-enemy-59930",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2189,7 +2189,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-124",
+      "id": "mondstadt-camp-enemy-59927",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2216,7 +2216,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-125",
+      "id": "mondstadt-camp-enemy-59912",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2236,7 +2236,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-126",
+      "id": "mondstadt-camp-enemy-59911",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2249,7 +2249,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-127",
+      "id": "mondstadt-camp-enemy-59910",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2262,7 +2262,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-128",
+      "id": "mondstadt-camp-enemy-59890",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2275,7 +2275,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-129",
+      "id": "mondstadt-camp-enemy-59847",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2295,7 +2295,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-130",
+      "id": "mondstadt-camp-enemy-3000",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2315,7 +2315,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-131",
+      "id": "mondstadt-camp-enemy-3134",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2335,7 +2335,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-132",
+      "id": "mondstadt-camp-enemy-3130",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2348,7 +2348,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-133",
+      "id": "mondstadt-camp-enemy-3112",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2361,7 +2361,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-134",
+      "id": "mondstadt-camp-enemy-3110",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2374,7 +2374,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-135",
+      "id": "mondstadt-camp-enemy-3107",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2387,7 +2387,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-136",
+      "id": "mondstadt-camp-enemy-3104",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2400,7 +2400,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-137",
+      "id": "mondstadt-camp-enemy-3097",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2420,7 +2420,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-138",
+      "id": "mondstadt-camp-enemy-3092",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2433,7 +2433,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-139",
+      "id": "mondstadt-camp-enemy-3088",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2446,7 +2446,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-140",
+      "id": "mondstadt-camp-enemy-3085",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2466,7 +2466,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-141",
+      "id": "mondstadt-camp-enemy-3082",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2479,7 +2479,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-142",
+      "id": "mondstadt-camp-enemy-3079",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2492,7 +2492,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-143",
+      "id": "mondstadt-camp-enemy-3067",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2505,7 +2505,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-144",
+      "id": "mondstadt-camp-enemy-3062",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2518,7 +2518,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-145",
+      "id": "mondstadt-camp-enemy-3059",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2531,7 +2531,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-146",
+      "id": "mondstadt-camp-enemy-3056",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2544,7 +2544,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-147",
+      "id": "mondstadt-camp-enemy-3009",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2557,7 +2557,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-148",
+      "id": "mondstadt-camp-enemy-2997",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2570,7 +2570,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-149",
+      "id": "mondstadt-camp-enemy-97180",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2583,7 +2583,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-150",
+      "id": "mondstadt-camp-enemy-97163",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2596,7 +2596,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-151",
+      "id": "mondstadt-camp-enemy-95993",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2616,7 +2616,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-152",
+      "id": "mondstadt-camp-enemy-95992",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2629,7 +2629,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-153",
+      "id": "mondstadt-camp-enemy-95989",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2656,7 +2656,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-154",
+      "id": "mondstadt-camp-enemy-95987",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2676,7 +2676,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-155",
+      "id": "mondstadt-camp-enemy-95985",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2696,7 +2696,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-156",
+      "id": "mondstadt-camp-enemy-95984",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2709,7 +2709,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-157",
+      "id": "mondstadt-camp-enemy-95983",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2722,7 +2722,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-158",
+      "id": "mondstadt-camp-enemy-95980",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2749,7 +2749,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-159",
+      "id": "mondstadt-camp-enemy-95978",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2769,7 +2769,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-160",
+      "id": "mondstadt-camp-enemy-95977",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2782,7 +2782,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-161",
+      "id": "mondstadt-camp-enemy-95975",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2802,7 +2802,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-162",
+      "id": "mondstadt-camp-enemy-95973",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2822,7 +2822,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-163",
+      "id": "mondstadt-camp-enemy-95972",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2835,7 +2835,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-164",
+      "id": "mondstadt-camp-enemy-95970",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2855,7 +2855,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-165",
+      "id": "mondstadt-camp-enemy-95968",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2875,7 +2875,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-166",
+      "id": "mondstadt-camp-enemy-95966",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2895,7 +2895,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-167",
+      "id": "mondstadt-camp-enemy-95957",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2908,7 +2908,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-168",
+      "id": "mondstadt-camp-enemy-95956",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2921,7 +2921,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-169",
+      "id": "mondstadt-camp-enemy-95955",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2934,7 +2934,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-170",
+      "id": "mondstadt-camp-enemy-59976",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2954,7 +2954,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-171",
+      "id": "mondstadt-camp-enemy-59975",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2967,7 +2967,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-172",
+      "id": "mondstadt-camp-enemy-59888",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2987,7 +2987,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-173",
+      "id": "mondstadt-camp-enemy-59879",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3000,7 +3000,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-174",
+      "id": "mondstadt-camp-enemy-4128",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3013,7 +3013,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-175",
+      "id": "mondstadt-camp-enemy-4096",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3033,7 +3033,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-176",
+      "id": "mondstadt-camp-enemy-4117",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3046,7 +3046,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-177",
+      "id": "mondstadt-camp-enemy-4088",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3059,7 +3059,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-178",
+      "id": "mondstadt-camp-enemy-4081",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3072,7 +3072,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-179",
+      "id": "mondstadt-camp-enemy-4074",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3092,7 +3092,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-180",
+      "id": "mondstadt-camp-enemy-4064",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3119,7 +3119,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-181",
+      "id": "mondstadt-camp-enemy-4053",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3139,7 +3139,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-182",
+      "id": "mondstadt-camp-enemy-4031",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3152,7 +3152,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-183",
+      "id": "mondstadt-camp-enemy-4029",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3165,7 +3165,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-184",
+      "id": "mondstadt-camp-enemy-4028",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3178,7 +3178,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-185",
+      "id": "mondstadt-camp-enemy-4015",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3198,7 +3198,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-186",
+      "id": "mondstadt-camp-enemy-4017",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3211,7 +3211,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-187",
+      "id": "mondstadt-camp-enemy-4016",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3224,7 +3224,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-188",
+      "id": "mondstadt-camp-enemy-4014",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3237,7 +3237,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-189",
+      "id": "mondstadt-camp-enemy-4013",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3250,7 +3250,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-190",
+      "id": "mondstadt-camp-enemy-4012",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3263,7 +3263,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-191",
+      "id": "mondstadt-camp-enemy-3997",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3283,7 +3283,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-192",
+      "id": "mondstadt-camp-enemy-3976",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3303,7 +3303,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-193",
+      "id": "mondstadt-camp-enemy-4009",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3316,7 +3316,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-194",
+      "id": "mondstadt-camp-enemy-3999",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3336,7 +3336,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-195",
+      "id": "mondstadt-camp-enemy-3978",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3356,7 +3356,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-196",
+      "id": "mondstadt-camp-enemy-3990",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3376,7 +3376,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-197",
+      "id": "mondstadt-camp-enemy-3993",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3389,7 +3389,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-198",
+      "id": "mondstadt-camp-enemy-3992",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3402,7 +3402,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-199",
+      "id": "mondstadt-camp-enemy-3979",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3415,7 +3415,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-200",
+      "id": "mondstadt-camp-enemy-3966",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3428,7 +3428,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-201",
+      "id": "mondstadt-camp-enemy-97177",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3455,7 +3455,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-202",
+      "id": "mondstadt-camp-enemy-95810",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3475,7 +3475,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-203",
+      "id": "mondstadt-camp-enemy-85743",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3502,7 +3502,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-204",
+      "id": "mondstadt-camp-enemy-85767",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3529,7 +3529,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-205",
+      "id": "mondstadt-camp-enemy-85764",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3556,7 +3556,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-206",
+      "id": "mondstadt-camp-enemy-85746",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3583,7 +3583,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-207",
+      "id": "mondstadt-camp-enemy-85745",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3596,7 +3596,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-208",
+      "id": "mondstadt-camp-enemy-85740",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3623,7 +3623,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-209",
+      "id": "mondstadt-camp-enemy-85737",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3650,7 +3650,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-210",
+      "id": "mondstadt-camp-enemy-85735",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3670,7 +3670,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-211",
+      "id": "mondstadt-camp-enemy-85732",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3697,7 +3697,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-212",
+      "id": "mondstadt-camp-enemy-85690",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3717,7 +3717,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-213",
+      "id": "mondstadt-camp-enemy-85688",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3737,7 +3737,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-214",
+      "id": "mondstadt-camp-enemy-82159",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3757,7 +3757,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-215",
+      "id": "mondstadt-camp-enemy-61990",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3777,7 +3777,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-216",
+      "id": "mondstadt-camp-enemy-61372",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3804,7 +3804,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-217",
+      "id": "mondstadt-camp-enemy-60982",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3817,7 +3817,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-218",
+      "id": "mondstadt-camp-enemy-60980",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3830,7 +3830,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-219",
+      "id": "mondstadt-camp-enemy-60978",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3850,7 +3850,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-220",
+      "id": "mondstadt-camp-enemy-3869",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3870,7 +3870,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-221",
+      "id": "mondstadt-camp-enemy-60974",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3897,7 +3897,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-222",
+      "id": "mondstadt-camp-enemy-59965",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3924,7 +3924,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-223",
+      "id": "mondstadt-camp-enemy-59959",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3951,7 +3951,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-224",
+      "id": "mondstadt-camp-enemy-3881",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3978,7 +3978,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-225",
+      "id": "mondstadt-camp-enemy-59949",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4005,7 +4005,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-226",
+      "id": "mondstadt-camp-enemy-59905",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4032,7 +4032,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-227",
+      "id": "mondstadt-camp-enemy-59899",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4059,7 +4059,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-228",
+      "id": "mondstadt-camp-enemy-59880",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4086,7 +4086,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-229",
+      "id": "mondstadt-camp-enemy-59876",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4113,7 +4113,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-230",
+      "id": "mondstadt-camp-enemy-59870",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4140,7 +4140,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-231",
+      "id": "mondstadt-camp-enemy-59861",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4167,7 +4167,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-232",
+      "id": "mondstadt-camp-enemy-59853",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4194,7 +4194,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-233",
+      "id": "mondstadt-camp-enemy-59841",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4221,7 +4221,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-234",
+      "id": "mondstadt-camp-enemy-59836",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4248,7 +4248,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-235",
+      "id": "mondstadt-camp-enemy-59834",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4268,7 +4268,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-236",
+      "id": "mondstadt-camp-enemy-59831",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4288,7 +4288,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-237",
+      "id": "mondstadt-camp-enemy-59827",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4308,7 +4308,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-238",
+      "id": "mondstadt-camp-enemy-58187",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4335,7 +4335,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-239",
+      "id": "mondstadt-camp-enemy-58184",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4362,7 +4362,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-240",
+      "id": "mondstadt-camp-enemy-3907",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4389,7 +4389,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-241",
+      "id": "mondstadt-camp-enemy-3905",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4409,7 +4409,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-242",
+      "id": "mondstadt-camp-enemy-3902",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4436,7 +4436,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-243",
+      "id": "mondstadt-camp-enemy-3899",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4463,7 +4463,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-244",
+      "id": "mondstadt-camp-enemy-3897",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4483,7 +4483,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-245",
+      "id": "mondstadt-camp-enemy-3895",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4503,7 +4503,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-246",
+      "id": "mondstadt-camp-enemy-3893",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4523,7 +4523,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-247",
+      "id": "mondstadt-camp-enemy-3891",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4543,7 +4543,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-248",
+      "id": "mondstadt-camp-enemy-3890",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4556,7 +4556,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-249",
+      "id": "mondstadt-camp-enemy-3889",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4569,7 +4569,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-250",
+      "id": "mondstadt-camp-enemy-3886",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4596,7 +4596,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-251",
+      "id": "mondstadt-camp-enemy-3883",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4623,7 +4623,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-252",
+      "id": "mondstadt-camp-enemy-3880",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4636,7 +4636,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-253",
+      "id": "mondstadt-camp-enemy-3877",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4663,7 +4663,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-254",
+      "id": "mondstadt-camp-enemy-3876",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4676,7 +4676,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-255",
+      "id": "mondstadt-camp-enemy-3873",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4703,7 +4703,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-256",
+      "id": "mondstadt-camp-enemy-3865",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4723,7 +4723,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-257",
+      "id": "mondstadt-camp-enemy-3871",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4736,7 +4736,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-258",
+      "id": "mondstadt-camp-enemy-3870",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4749,7 +4749,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-259",
+      "id": "mondstadt-camp-enemy-3864",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4783,7 +4783,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-260",
+      "id": "mondstadt-camp-enemy-3863",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4796,7 +4796,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-261",
+      "id": "mondstadt-camp-enemy-96944",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4809,7 +4809,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-262",
+      "id": "mondstadt-camp-enemy-96943",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4822,7 +4822,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-263",
+      "id": "mondstadt-camp-enemy-96052",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4835,7 +4835,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-264",
+      "id": "mondstadt-camp-enemy-1579",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4848,7 +4848,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-265",
+      "id": "mondstadt-camp-enemy-1574",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4861,7 +4861,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-266",
+      "id": "mondstadt-camp-enemy-1547",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4874,7 +4874,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-267",
+      "id": "mondstadt-camp-enemy-96032",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -4887,7 +4887,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-268",
+      "id": "mondstadt-camp-enemy-95946",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4900,7 +4900,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-269",
+      "id": "mondstadt-camp-enemy-95945",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4913,7 +4913,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-270",
+      "id": "mondstadt-camp-enemy-10938",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4926,7 +4926,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-271",
+      "id": "mondstadt-camp-enemy-95923",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4939,7 +4939,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-272",
+      "id": "mondstadt-camp-enemy-95922",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4952,7 +4952,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-273",
+      "id": "mondstadt-camp-enemy-59934",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4965,7 +4965,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-274",
+      "id": "mondstadt-camp-enemy-17800",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4978,7 +4978,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-275",
+      "id": "mondstadt-camp-enemy-15843",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4991,7 +4991,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-276",
+      "id": "mondstadt-camp-enemy-4223",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5004,7 +5004,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-277",
+      "id": "mondstadt-camp-enemy-4222",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5017,7 +5017,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-278",
+      "id": "mondstadt-camp-enemy-4221",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5030,7 +5030,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-279",
+      "id": "mondstadt-camp-enemy-4220",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5043,7 +5043,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-280",
+      "id": "mondstadt-camp-enemy-4191",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5063,7 +5063,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-281",
+      "id": "mondstadt-camp-enemy-4217",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5076,7 +5076,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-282",
+      "id": "mondstadt-camp-enemy-4214",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5089,7 +5089,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-283",
+      "id": "mondstadt-camp-enemy-4212",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5102,7 +5102,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-284",
+      "id": "mondstadt-camp-enemy-4211",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5115,7 +5115,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-285",
+      "id": "mondstadt-camp-enemy-4208",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5128,7 +5128,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-286",
+      "id": "mondstadt-camp-enemy-4202",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5141,7 +5141,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-287",
+      "id": "mondstadt-camp-enemy-4197",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5154,7 +5154,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-288",
+      "id": "mondstadt-camp-enemy-4193",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5167,7 +5167,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-289",
+      "id": "mondstadt-camp-enemy-4189",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5180,7 +5180,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-290",
+      "id": "mondstadt-camp-enemy-4187",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5193,7 +5193,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-291",
+      "id": "mondstadt-camp-enemy-4186",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5206,7 +5206,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-292",
+      "id": "mondstadt-camp-enemy-4185",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5219,7 +5219,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-293",
+      "id": "mondstadt-camp-enemy-95758",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -5267,7 +5267,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-294",
+      "id": "mondstadt-camp-enemy-95674",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -5280,7 +5280,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-295",
+      "id": "mondstadt-camp-enemy-95673",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -5293,7 +5293,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-296",
+      "id": "mondstadt-camp-enemy-85697",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5306,7 +5306,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-297",
+      "id": "mondstadt-camp-enemy-85696",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5319,7 +5319,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-298",
+      "id": "mondstadt-camp-enemy-2848",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5332,7 +5332,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-299",
+      "id": "mondstadt-camp-enemy-2847",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5345,7 +5345,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-300",
+      "id": "mondstadt-camp-enemy-3468",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5372,7 +5372,7 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-301",
+      "id": "mondstadt-camp-enemy-15653",
       "members": [
         {
           "enemyKindId": 20020101,
@@ -5385,7 +5385,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-302",
+      "id": "mondstadt-camp-enemy-91932",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5419,7 +5419,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-303",
+      "id": "mondstadt-camp-enemy-85694",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5439,7 +5439,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-304",
+      "id": "mondstadt-camp-enemy-85662",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5452,7 +5452,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-305",
+      "id": "mondstadt-camp-enemy-85661",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5465,7 +5465,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-306",
+      "id": "mondstadt-camp-enemy-85660",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5478,7 +5478,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-307",
+      "id": "mondstadt-camp-enemy-85643",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5505,7 +5505,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-308",
+      "id": "mondstadt-camp-enemy-85642",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5518,7 +5518,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-309",
+      "id": "mondstadt-camp-enemy-85559",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5552,7 +5552,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-310",
+      "id": "mondstadt-camp-enemy-85558",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5565,7 +5565,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-311",
+      "id": "mondstadt-camp-enemy-85345",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5578,7 +5578,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-312",
+      "id": "mondstadt-camp-enemy-85344",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5591,7 +5591,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-313",
+      "id": "mondstadt-camp-enemy-85343",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5604,7 +5604,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-314",
+      "id": "mondstadt-camp-enemy-3832",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5624,7 +5624,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-315",
+      "id": "mondstadt-camp-enemy-85286",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5644,7 +5644,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-316",
+      "id": "mondstadt-camp-enemy-84796",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5678,7 +5678,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-317",
+      "id": "mondstadt-camp-enemy-82360",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5691,7 +5691,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-318",
+      "id": "mondstadt-camp-enemy-82359",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5704,7 +5704,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-319",
+      "id": "mondstadt-camp-enemy-67021",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5745,7 +5745,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-320",
+      "id": "mondstadt-camp-enemy-71210",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5779,7 +5779,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-321",
+      "id": "mondstadt-camp-enemy-70925",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5792,7 +5792,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-322",
+      "id": "mondstadt-camp-enemy-70924",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5805,7 +5805,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-323",
+      "id": "mondstadt-camp-enemy-13478",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5825,7 +5825,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-324",
+      "id": "mondstadt-camp-enemy-3843",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5845,7 +5845,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-325",
+      "id": "mondstadt-camp-enemy-3838",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5872,7 +5872,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-326",
+      "id": "mondstadt-camp-enemy-67019",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5892,7 +5892,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-327",
+      "id": "mondstadt-camp-enemy-67016",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5919,7 +5919,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-328",
+      "id": "mondstadt-camp-enemy-3844",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5946,7 +5946,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-329",
+      "id": "mondstadt-camp-enemy-63854",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5973,7 +5973,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-330",
+      "id": "mondstadt-camp-enemy-63853",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5986,7 +5986,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-331",
+      "id": "mondstadt-camp-enemy-63112",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5999,7 +5999,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-332",
+      "id": "mondstadt-camp-enemy-63070",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6026,7 +6026,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-333",
+      "id": "mondstadt-camp-enemy-63040",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6039,7 +6039,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-334",
+      "id": "mondstadt-camp-enemy-61370",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6059,7 +6059,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-335",
+      "id": "mondstadt-camp-enemy-58191",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6072,7 +6072,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-336",
+      "id": "mondstadt-camp-enemy-58190",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6085,7 +6085,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-337",
+      "id": "mondstadt-camp-enemy-10164",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6098,7 +6098,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-338",
+      "id": "mondstadt-camp-enemy-7308",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6111,7 +6111,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-339",
+      "id": "mondstadt-camp-enemy-3862",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6124,7 +6124,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-340",
+      "id": "mondstadt-camp-enemy-3857",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6158,7 +6158,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-341",
+      "id": "mondstadt-camp-enemy-3858",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6171,7 +6171,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-342",
+      "id": "mondstadt-camp-enemy-3855",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6184,7 +6184,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-343",
+      "id": "mondstadt-camp-enemy-3854",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6197,7 +6197,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-344",
+      "id": "mondstadt-camp-enemy-3853",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6210,7 +6210,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-345",
+      "id": "mondstadt-camp-enemy-3851",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6223,7 +6223,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-346",
+      "id": "mondstadt-camp-enemy-3847",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6236,7 +6236,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-347",
+      "id": "mondstadt-camp-enemy-3845",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6256,7 +6256,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-348",
+      "id": "mondstadt-camp-enemy-3839",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6290,7 +6290,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-349",
+      "id": "mondstadt-camp-enemy-3837",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6303,7 +6303,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-350",
+      "id": "mondstadt-camp-enemy-3836",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6316,7 +6316,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-351",
+      "id": "mondstadt-camp-enemy-3831",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6329,7 +6329,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-352",
+      "id": "mondstadt-camp-enemy-85663",
       "members": [
         {
           "enemyKindId": 20020101,
@@ -6342,7 +6342,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-353",
+      "id": "mondstadt-camp-enemy-82150",
       "members": [
         {
           "enemyKindId": 20020101,
@@ -6355,7 +6355,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-354",
+      "id": "mondstadt-camp-enemy-85659",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6368,7 +6368,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-355",
+      "id": "mondstadt-camp-enemy-85654",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6381,7 +6381,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-356",
+      "id": "mondstadt-camp-enemy-85339",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6394,7 +6394,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-357",
+      "id": "mondstadt-camp-enemy-63041",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6407,7 +6407,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-358",
+      "id": "mondstadt-camp-enemy-48025",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6420,7 +6420,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-359",
+      "id": "mondstadt-camp-enemy-15842",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6433,7 +6433,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-360",
+      "id": "mondstadt-camp-enemy-4205",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6446,7 +6446,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-361",
+      "id": "mondstadt-camp-enemy-4200",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6459,7 +6459,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-362",
+      "id": "mondstadt-camp-enemy-4198",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6472,7 +6472,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-363",
+      "id": "mondstadt-camp-enemy-4196",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6485,7 +6485,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-364",
+      "id": "mondstadt-camp-enemy-4195",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6498,7 +6498,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-365",
+      "id": "mondstadt-camp-enemy-85658",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6511,7 +6511,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-366",
+      "id": "mondstadt-camp-enemy-85657",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6524,7 +6524,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-367",
+      "id": "mondstadt-camp-enemy-85652",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6544,7 +6544,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-368",
+      "id": "mondstadt-camp-enemy-84766",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6557,7 +6557,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-369",
+      "id": "mondstadt-camp-enemy-82358",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6570,7 +6570,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-370",
+      "id": "mondstadt-camp-enemy-3045",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6590,7 +6590,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-371",
+      "id": "mondstadt-camp-enemy-68074",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6603,7 +6603,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-372",
+      "id": "mondstadt-camp-enemy-68071",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6616,7 +6616,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-373",
+      "id": "mondstadt-camp-enemy-3126",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6636,7 +6636,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-374",
+      "id": "mondstadt-camp-enemy-61369",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6649,7 +6649,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-375",
+      "id": "mondstadt-camp-enemy-61368",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6662,7 +6662,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-376",
+      "id": "mondstadt-camp-enemy-60997",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6675,7 +6675,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-377",
+      "id": "mondstadt-camp-enemy-7401",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6695,7 +6695,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-378",
+      "id": "mondstadt-camp-enemy-3142",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6708,7 +6708,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-379",
+      "id": "mondstadt-camp-enemy-3139",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6721,7 +6721,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-380",
+      "id": "mondstadt-camp-enemy-3131",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6734,7 +6734,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-381",
+      "id": "mondstadt-camp-enemy-3121",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6747,7 +6747,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-382",
+      "id": "mondstadt-camp-enemy-3052",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6760,7 +6760,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-383",
+      "id": "mondstadt-camp-enemy-3040",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6773,7 +6773,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-384",
+      "id": "mondstadt-camp-enemy-85656",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6786,7 +6786,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-385",
+      "id": "mondstadt-camp-enemy-85655",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6799,7 +6799,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-386",
+      "id": "mondstadt-camp-enemy-85646",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6819,7 +6819,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-387",
+      "id": "mondstadt-camp-enemy-85341",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6832,7 +6832,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-388",
+      "id": "mondstadt-camp-enemy-4118",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6852,7 +6852,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-389",
+      "id": "mondstadt-camp-enemy-85285",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6865,7 +6865,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-390",
+      "id": "mondstadt-camp-enemy-85284",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6878,7 +6878,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-391",
+      "id": "mondstadt-camp-enemy-85283",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6891,7 +6891,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-392",
+      "id": "mondstadt-camp-enemy-85274",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6904,7 +6904,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-393",
+      "id": "mondstadt-camp-enemy-85271",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6924,7 +6924,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-394",
+      "id": "mondstadt-camp-enemy-82404",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6937,7 +6937,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-395",
+      "id": "mondstadt-camp-enemy-82349",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6971,7 +6971,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-396",
+      "id": "mondstadt-camp-enemy-4025",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6998,7 +6998,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-397",
+      "id": "mondstadt-camp-enemy-63857",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7025,7 +7025,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-398",
+      "id": "mondstadt-camp-enemy-63861",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7059,7 +7059,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-399",
+      "id": "mondstadt-camp-enemy-63053",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7079,7 +7079,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-400",
+      "id": "mondstadt-camp-enemy-63038",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7099,7 +7099,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-401",
+      "id": "mondstadt-camp-enemy-62784",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7119,7 +7119,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-402",
+      "id": "mondstadt-camp-enemy-62782",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7139,7 +7139,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-403",
+      "id": "mondstadt-camp-enemy-61550",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7159,7 +7159,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-404",
+      "id": "mondstadt-camp-enemy-61549",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7172,7 +7172,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-405",
+      "id": "mondstadt-camp-enemy-4144",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7185,7 +7185,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-406",
+      "id": "mondstadt-camp-enemy-4143",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7198,7 +7198,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-407",
+      "id": "mondstadt-camp-enemy-4138",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7211,7 +7211,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-408",
+      "id": "mondstadt-camp-enemy-4022",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7231,7 +7231,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-409",
+      "id": "mondstadt-camp-enemy-4132",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7258,7 +7258,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-410",
+      "id": "mondstadt-camp-enemy-4134",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7271,7 +7271,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-411",
+      "id": "mondstadt-camp-enemy-4124",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7291,7 +7291,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-412",
+      "id": "mondstadt-camp-enemy-4109",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7318,7 +7318,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-413",
+      "id": "mondstadt-camp-enemy-4101",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7331,7 +7331,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-414",
+      "id": "mondstadt-camp-enemy-4058",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7351,7 +7351,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-415",
+      "id": "mondstadt-camp-enemy-4021",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7371,7 +7371,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-416",
+      "id": "mondstadt-camp-enemy-4063",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7384,7 +7384,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-417",
+      "id": "mondstadt-camp-enemy-4062",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7397,7 +7397,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-418",
+      "id": "mondstadt-camp-enemy-4018",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7417,7 +7417,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-419",
+      "id": "mondstadt-camp-enemy-3984",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7437,7 +7437,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-420",
+      "id": "mondstadt-camp-enemy-4034",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7450,7 +7450,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-421",
+      "id": "mondstadt-camp-enemy-4033",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7463,7 +7463,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-422",
+      "id": "mondstadt-camp-enemy-4005",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7476,7 +7476,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-423",
+      "id": "mondstadt-camp-enemy-3982",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7496,7 +7496,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-424",
+      "id": "mondstadt-camp-enemy-3991",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7509,7 +7509,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-425",
+      "id": "mondstadt-camp-enemy-3981",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7522,7 +7522,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-426",
+      "id": "mondstadt-camp-enemy-3980",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7535,7 +7535,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-427",
+      "id": "mondstadt-camp-enemy-85273",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7548,7 +7548,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-428",
+      "id": "mondstadt-camp-enemy-24735",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7561,7 +7561,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-429",
+      "id": "mondstadt-camp-enemy-24552",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7574,7 +7574,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-430",
+      "id": "mondstadt-camp-enemy-2881",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7587,7 +7587,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-431",
+      "id": "mondstadt-camp-enemy-2851",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7600,7 +7600,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-432",
+      "id": "mondstadt-camp-enemy-2282",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7613,7 +7613,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-433",
+      "id": "mondstadt-camp-enemy-2277",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -7626,7 +7626,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-434",
+      "id": "mondstadt-camp-enemy-15424",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7639,7 +7639,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-435",
+      "id": "mondstadt-camp-enemy-7406",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7659,7 +7659,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-436",
+      "id": "mondstadt-camp-enemy-4720",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7672,7 +7672,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-437",
+      "id": "mondstadt-camp-enemy-4706",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7685,7 +7685,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-438",
+      "id": "mondstadt-camp-enemy-2280",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7698,7 +7698,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-439",
+      "id": "mondstadt-camp-enemy-1438",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7711,7 +7711,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-440",
+      "id": "mondstadt-camp-enemy-938",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7724,7 +7724,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-441",
+      "id": "mondstadt-camp-enemy-693",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7737,7 +7737,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-442",
+      "id": "mondstadt-camp-enemy-7412",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -7757,7 +7757,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-443",
+      "id": "mondstadt-camp-enemy-7038",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -7770,7 +7770,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "id": "mondstadt-camp-444",
+      "id": "mondstadt-camp-enemy-3499",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -7783,7 +7783,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-445",
+      "id": "mondstadt-camp-enemy-91893",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7810,7 +7810,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-446",
+      "id": "mondstadt-camp-enemy-4250",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7823,7 +7823,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-447",
+      "id": "mondstadt-camp-enemy-2408",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -7843,7 +7843,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-448",
+      "id": "mondstadt-camp-enemy-2534",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -7863,7 +7863,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-449",
+      "id": "mondstadt-camp-enemy-4713",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7876,7 +7876,7 @@
     },
     {
       "areaId": "qiongji-estuary",
-      "id": "mondstadt-camp-450",
+      "id": "mondstadt-camp-enemy-1676",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -7889,7 +7889,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-451",
+      "id": "mondstadt-camp-enemy-91754",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7902,7 +7902,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-452",
+      "id": "mondstadt-camp-enemy-91656",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7915,7 +7915,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-453",
+      "id": "mondstadt-camp-enemy-91625",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7928,7 +7928,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-454",
+      "id": "mondstadt-camp-enemy-91513",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7941,7 +7941,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-455",
+      "id": "mondstadt-camp-enemy-91409",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7954,7 +7954,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-456",
+      "id": "mondstadt-camp-enemy-91402",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7981,7 +7981,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-457",
+      "id": "mondstadt-camp-enemy-90514",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7994,7 +7994,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-458",
+      "id": "mondstadt-camp-enemy-85215",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8021,7 +8021,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-459",
+      "id": "mondstadt-camp-enemy-7309",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8034,7 +8034,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-460",
+      "id": "mondstadt-camp-enemy-7217",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8054,7 +8054,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-461",
+      "id": "mondstadt-camp-enemy-7177",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8081,7 +8081,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-462",
+      "id": "mondstadt-camp-enemy-91655",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8094,7 +8094,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-463",
+      "id": "mondstadt-camp-enemy-91405",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8107,7 +8107,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-464",
+      "id": "mondstadt-camp-enemy-91227",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8120,7 +8120,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-465",
+      "id": "mondstadt-camp-enemy-7318",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8147,7 +8147,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-466",
+      "id": "mondstadt-camp-enemy-6958",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8160,7 +8160,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-467",
+      "id": "mondstadt-camp-enemy-88036",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8173,7 +8173,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-468",
+      "id": "mondstadt-camp-enemy-7225",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8193,7 +8193,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-469",
+      "id": "mondstadt-camp-enemy-7222",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8206,7 +8206,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-470",
+      "id": "mondstadt-camp-enemy-7221",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8219,7 +8219,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-471",
+      "id": "mondstadt-camp-enemy-7219",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8232,7 +8232,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-472",
+      "id": "mondstadt-camp-enemy-7147",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8252,7 +8252,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-473",
+      "id": "mondstadt-camp-enemy-7188",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8265,7 +8265,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-474",
+      "id": "mondstadt-camp-enemy-7162",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8278,7 +8278,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-475",
+      "id": "mondstadt-camp-enemy-88017",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8305,7 +8305,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-476",
+      "id": "mondstadt-camp-enemy-6974",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8332,7 +8332,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-477",
+      "id": "mondstadt-camp-enemy-85816",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8359,7 +8359,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-478",
+      "id": "mondstadt-camp-enemy-7403",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8372,7 +8372,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-479",
+      "id": "mondstadt-camp-enemy-7307",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8385,7 +8385,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-480",
+      "id": "mondstadt-camp-enemy-7306",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8398,7 +8398,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-481",
+      "id": "mondstadt-camp-enemy-7289",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8418,7 +8418,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-482",
+      "id": "mondstadt-camp-enemy-7288",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8438,7 +8438,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-483",
+      "id": "mondstadt-camp-enemy-7287",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8458,7 +8458,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-484",
+      "id": "mondstadt-camp-enemy-7286",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8471,7 +8471,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-485",
+      "id": "mondstadt-camp-enemy-6918",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8498,7 +8498,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-486",
+      "id": "mondstadt-camp-enemy-7090",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8511,7 +8511,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-487",
+      "id": "mondstadt-camp-enemy-7086",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8524,7 +8524,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-488",
+      "id": "mondstadt-camp-enemy-7081",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8537,7 +8537,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-489",
+      "id": "mondstadt-camp-enemy-7006",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8564,7 +8564,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-490",
+      "id": "mondstadt-camp-enemy-6637",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8584,7 +8584,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-491",
+      "id": "mondstadt-camp-enemy-7052",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8604,7 +8604,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-492",
+      "id": "mondstadt-camp-enemy-7030",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8617,7 +8617,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-493",
+      "id": "mondstadt-camp-enemy-6981",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8630,7 +8630,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-494",
+      "id": "mondstadt-camp-enemy-6964",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8643,7 +8643,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-495",
+      "id": "mondstadt-camp-enemy-6952",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8656,7 +8656,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-496",
+      "id": "mondstadt-camp-enemy-6946",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8669,7 +8669,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-497",
+      "id": "mondstadt-camp-enemy-6939",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8682,7 +8682,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-498",
+      "id": "mondstadt-camp-enemy-6930",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8695,7 +8695,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-499",
+      "id": "mondstadt-camp-enemy-6816",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8715,7 +8715,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-500",
+      "id": "mondstadt-camp-enemy-6889",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8735,7 +8735,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-501",
+      "id": "mondstadt-camp-enemy-6883",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8748,7 +8748,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-502",
+      "id": "mondstadt-camp-enemy-6871",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8768,7 +8768,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-503",
+      "id": "mondstadt-camp-enemy-6861",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8781,7 +8781,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-504",
+      "id": "mondstadt-camp-enemy-6798",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8801,7 +8801,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-505",
+      "id": "mondstadt-camp-enemy-6775",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8828,7 +8828,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-506",
+      "id": "mondstadt-camp-enemy-6841",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8841,7 +8841,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-507",
+      "id": "mondstadt-camp-enemy-6620",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8861,7 +8861,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-508",
+      "id": "mondstadt-camp-enemy-6805",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8881,7 +8881,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-509",
+      "id": "mondstadt-camp-enemy-6794",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8894,7 +8894,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-510",
+      "id": "mondstadt-camp-enemy-6786",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8907,7 +8907,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-511",
+      "id": "mondstadt-camp-enemy-6640",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8920,7 +8920,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-512",
+      "id": "mondstadt-camp-enemy-6624",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8933,7 +8933,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-513",
+      "id": "mondstadt-camp-enemy-87938",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -8946,7 +8946,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-514",
+      "id": "mondstadt-camp-enemy-10941",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -8959,7 +8959,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-515",
+      "id": "mondstadt-camp-enemy-7405",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -8972,7 +8972,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-516",
+      "id": "mondstadt-camp-enemy-6895",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -8992,7 +8992,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-517",
+      "id": "mondstadt-camp-enemy-6907",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -9005,7 +9005,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-518",
+      "id": "mondstadt-camp-enemy-87937",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9018,7 +9018,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-519",
+      "id": "mondstadt-camp-enemy-87873",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9031,7 +9031,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-520",
+      "id": "mondstadt-camp-enemy-85820",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9044,7 +9044,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-521",
+      "id": "mondstadt-camp-enemy-85819",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9057,7 +9057,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-522",
+      "id": "mondstadt-camp-enemy-7032",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9070,7 +9070,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-523",
+      "id": "mondstadt-camp-enemy-7028",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9083,7 +9083,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-524",
+      "id": "mondstadt-camp-enemy-85815",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -9096,7 +9096,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-525",
+      "id": "mondstadt-camp-enemy-7005",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -9109,7 +9109,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-526",
+      "id": "mondstadt-camp-enemy-6865",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -9122,7 +9122,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-527",
+      "id": "mondstadt-camp-enemy-6852",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -9135,7 +9135,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-528",
+      "id": "mondstadt-camp-enemy-6823",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -9148,7 +9148,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-529",
+      "id": "mondstadt-camp-enemy-70928",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9161,7 +9161,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-530",
+      "id": "mondstadt-camp-enemy-6900",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9181,7 +9181,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-531",
+      "id": "mondstadt-camp-enemy-7314",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9194,7 +9194,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-532",
+      "id": "mondstadt-camp-enemy-7294",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9207,7 +9207,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-533",
+      "id": "mondstadt-camp-enemy-7293",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9220,7 +9220,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-534",
+      "id": "mondstadt-camp-enemy-6978",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9247,7 +9247,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-535",
+      "id": "mondstadt-camp-enemy-6947",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9260,7 +9260,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-536",
+      "id": "mondstadt-camp-enemy-6923",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9273,7 +9273,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-537",
+      "id": "mondstadt-camp-enemy-6916",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9293,7 +9293,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-538",
+      "id": "mondstadt-camp-enemy-6913",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9306,7 +9306,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-539",
+      "id": "mondstadt-camp-enemy-6910",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9319,7 +9319,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-540",
+      "id": "mondstadt-camp-enemy-6903",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9332,7 +9332,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-541",
+      "id": "mondstadt-camp-enemy-6891",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9345,7 +9345,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-542",
+      "id": "mondstadt-camp-enemy-6888",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9358,7 +9358,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-543",
+      "id": "mondstadt-camp-enemy-6856",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9371,7 +9371,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-544",
+      "id": "mondstadt-camp-enemy-6847",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9384,7 +9384,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-545",
+      "id": "mondstadt-camp-enemy-6840",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9404,7 +9404,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-546",
+      "id": "mondstadt-camp-enemy-6832",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9417,7 +9417,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-547",
+      "id": "mondstadt-camp-enemy-7457",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9430,7 +9430,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-548",
+      "id": "mondstadt-camp-enemy-7411",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9443,7 +9443,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-549",
+      "id": "mondstadt-camp-enemy-6893",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9463,7 +9463,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-550",
+      "id": "mondstadt-camp-enemy-7313",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9476,7 +9476,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-551",
+      "id": "mondstadt-camp-enemy-7021",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9489,7 +9489,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-552",
+      "id": "mondstadt-camp-enemy-7012",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9502,7 +9502,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-553",
+      "id": "mondstadt-camp-enemy-6996",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9515,7 +9515,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-554",
+      "id": "mondstadt-camp-enemy-6975",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9528,7 +9528,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-555",
+      "id": "mondstadt-camp-enemy-6873",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9541,7 +9541,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-556",
+      "id": "mondstadt-camp-enemy-6828",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -9554,7 +9554,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-557",
+      "id": "mondstadt-camp-enemy-7409",
       "members": [
         {
           "enemyKindId": 26030101,
@@ -9567,7 +9567,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-558",
+      "id": "mondstadt-camp-enemy-7408",
       "members": [
         {
           "enemyKindId": 26030101,
@@ -9580,7 +9580,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-559",
+      "id": "mondstadt-camp-enemy-7407",
       "members": [
         {
           "enemyKindId": 26030101,
@@ -9593,7 +9593,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-560",
+      "id": "mondstadt-camp-enemy-7311",
       "members": [
         {
           "enemyKindId": 26030101,
@@ -9606,7 +9606,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-561",
+      "id": "mondstadt-camp-enemy-7400",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9619,7 +9619,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-562",
+      "id": "mondstadt-camp-enemy-7305",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9632,7 +9632,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-563",
+      "id": "mondstadt-camp-enemy-7209",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9652,7 +9652,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-564",
+      "id": "mondstadt-camp-enemy-7214",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9665,7 +9665,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-565",
+      "id": "mondstadt-camp-enemy-7205",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9678,7 +9678,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-566",
+      "id": "mondstadt-camp-enemy-7194",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9691,7 +9691,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-567",
+      "id": "mondstadt-camp-enemy-7193",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9704,7 +9704,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-568",
+      "id": "mondstadt-camp-enemy-7129",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9717,7 +9717,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-569",
+      "id": "mondstadt-camp-enemy-6628",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -9730,7 +9730,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-570",
+      "id": "mondstadt-camp-enemy-7144",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -9771,7 +9771,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-571",
+      "id": "mondstadt-camp-enemy-7291",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -9805,7 +9805,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-572",
+      "id": "mondstadt-camp-enemy-6288",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -9825,7 +9825,7 @@
     },
     {
       "areaId": "dragonspine",
-      "id": "mondstadt-camp-573",
+      "id": "mondstadt-camp-enemy-7153",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -9845,7 +9845,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-574",
+      "id": "mondstadt-camp-enemy-85808",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -9872,7 +9872,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-575",
+      "id": "mondstadt-camp-enemy-85698",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -9976,7 +9976,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-576",
+      "id": "mondstadt-camp-enemy-85693",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -9989,7 +9989,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-577",
+      "id": "mondstadt-camp-enemy-82322",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10016,7 +10016,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-578",
+      "id": "mondstadt-camp-enemy-82321",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10029,7 +10029,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-579",
+      "id": "mondstadt-camp-enemy-82312",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10049,7 +10049,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-580",
+      "id": "mondstadt-camp-enemy-82311",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10062,7 +10062,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-581",
+      "id": "mondstadt-camp-enemy-82310",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10075,7 +10075,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-582",
+      "id": "mondstadt-camp-enemy-82305",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10095,7 +10095,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-583",
+      "id": "mondstadt-camp-enemy-10626",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10122,7 +10122,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-584",
+      "id": "mondstadt-camp-enemy-82301",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10142,7 +10142,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-585",
+      "id": "mondstadt-camp-enemy-82299",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10162,7 +10162,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-586",
+      "id": "mondstadt-camp-enemy-82298",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10175,7 +10175,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-587",
+      "id": "mondstadt-camp-enemy-82284",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10188,7 +10188,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-588",
+      "id": "mondstadt-camp-enemy-82280",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10201,7 +10201,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-589",
+      "id": "mondstadt-camp-enemy-82274",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10228,7 +10228,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-590",
+      "id": "mondstadt-camp-enemy-82273",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10241,7 +10241,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-591",
+      "id": "mondstadt-camp-enemy-82272",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10254,7 +10254,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-592",
+      "id": "mondstadt-camp-enemy-10877",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10281,7 +10281,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-593",
+      "id": "mondstadt-camp-enemy-82237",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10308,7 +10308,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-594",
+      "id": "mondstadt-camp-enemy-82235",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10328,7 +10328,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-595",
+      "id": "mondstadt-camp-enemy-82231",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10362,7 +10362,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-596",
+      "id": "mondstadt-camp-enemy-82230",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10375,7 +10375,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-597",
+      "id": "mondstadt-camp-enemy-82227",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10395,7 +10395,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-598",
+      "id": "mondstadt-camp-enemy-82228",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10408,7 +10408,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-599",
+      "id": "mondstadt-camp-enemy-82226",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10421,7 +10421,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-600",
+      "id": "mondstadt-camp-enemy-82225",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10434,7 +10434,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-601",
+      "id": "mondstadt-camp-enemy-82222",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10461,7 +10461,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-602",
+      "id": "mondstadt-camp-enemy-3821",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10481,7 +10481,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-603",
+      "id": "mondstadt-camp-enemy-82216",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10501,7 +10501,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-604",
+      "id": "mondstadt-camp-enemy-82214",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10514,7 +10514,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-605",
+      "id": "mondstadt-camp-enemy-82211",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10527,7 +10527,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-606",
+      "id": "mondstadt-camp-enemy-82208",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10554,7 +10554,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-607",
+      "id": "mondstadt-camp-enemy-82205",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10581,7 +10581,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-608",
+      "id": "mondstadt-camp-enemy-82202",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10608,7 +10608,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-609",
+      "id": "mondstadt-camp-enemy-82198",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10628,7 +10628,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-610",
+      "id": "mondstadt-camp-enemy-82199",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10648,7 +10648,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-611",
+      "id": "mondstadt-camp-enemy-82194",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10661,7 +10661,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-612",
+      "id": "mondstadt-camp-enemy-82192",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10674,7 +10674,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-613",
+      "id": "mondstadt-camp-enemy-82186",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10694,7 +10694,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-614",
+      "id": "mondstadt-camp-enemy-82184",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10714,7 +10714,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-615",
+      "id": "mondstadt-camp-enemy-82181",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10727,7 +10727,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-616",
+      "id": "mondstadt-camp-enemy-82178",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10754,7 +10754,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-617",
+      "id": "mondstadt-camp-enemy-82176",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10774,7 +10774,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-618",
+      "id": "mondstadt-camp-enemy-82171",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10787,7 +10787,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-619",
+      "id": "mondstadt-camp-enemy-82144",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10800,7 +10800,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-620",
+      "id": "mondstadt-camp-enemy-71303",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10813,7 +10813,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-621",
+      "id": "mondstadt-camp-enemy-71302",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10826,7 +10826,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-622",
+      "id": "mondstadt-camp-enemy-71301",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10839,7 +10839,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-623",
+      "id": "mondstadt-camp-enemy-58181",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10866,7 +10866,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-624",
+      "id": "mondstadt-camp-enemy-40879",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10879,7 +10879,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-625",
+      "id": "mondstadt-camp-enemy-26526",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10892,7 +10892,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-626",
+      "id": "mondstadt-camp-enemy-20053",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10905,7 +10905,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-627",
+      "id": "mondstadt-camp-enemy-20052",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10918,7 +10918,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-628",
+      "id": "mondstadt-camp-enemy-11921",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10931,7 +10931,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-629",
+      "id": "mondstadt-camp-enemy-11920",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10944,7 +10944,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-630",
+      "id": "mondstadt-camp-enemy-10875",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10957,7 +10957,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-631",
+      "id": "mondstadt-camp-enemy-10874",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10970,7 +10970,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-632",
+      "id": "mondstadt-camp-enemy-9705",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10983,7 +10983,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-633",
+      "id": "mondstadt-camp-enemy-3823",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11010,7 +11010,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-634",
+      "id": "mondstadt-camp-enemy-3828",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11023,7 +11023,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-635",
+      "id": "mondstadt-camp-enemy-3825",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11043,7 +11043,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-636",
+      "id": "mondstadt-camp-enemy-3822",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11063,7 +11063,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-637",
+      "id": "mondstadt-camp-enemy-3824",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11076,7 +11076,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-638",
+      "id": "mondstadt-camp-enemy-3820",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11089,7 +11089,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-639",
+      "id": "mondstadt-camp-enemy-3815",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11116,7 +11116,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-640",
+      "id": "mondstadt-camp-enemy-3813",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11150,7 +11150,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-641",
+      "id": "mondstadt-camp-enemy-3810",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11177,7 +11177,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-642",
+      "id": "mondstadt-camp-enemy-3809",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11190,7 +11190,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-643",
+      "id": "mondstadt-camp-enemy-3806",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11217,7 +11217,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-644",
+      "id": "mondstadt-camp-enemy-3805",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11230,7 +11230,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-645",
+      "id": "mondstadt-camp-enemy-3804",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11243,7 +11243,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-646",
+      "id": "mondstadt-camp-enemy-3803",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -11256,7 +11256,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-647",
+      "id": "mondstadt-camp-enemy-85714",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11269,7 +11269,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-648",
+      "id": "mondstadt-camp-enemy-85710",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11289,7 +11289,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-649",
+      "id": "mondstadt-camp-enemy-9706",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11302,7 +11302,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-650",
+      "id": "mondstadt-camp-enemy-4226",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11315,7 +11315,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-651",
+      "id": "mondstadt-camp-enemy-4224",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11328,7 +11328,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-652",
+      "id": "mondstadt-camp-enemy-4218",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11341,7 +11341,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-653",
+      "id": "mondstadt-camp-enemy-4216",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11354,7 +11354,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-654",
+      "id": "mondstadt-camp-enemy-4213",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11367,7 +11367,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-655",
+      "id": "mondstadt-camp-enemy-4201",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11380,7 +11380,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-656",
+      "id": "mondstadt-camp-enemy-4199",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11393,7 +11393,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-657",
+      "id": "mondstadt-camp-enemy-4188",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11406,7 +11406,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-658",
+      "id": "mondstadt-camp-enemy-1958",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11419,7 +11419,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-659",
+      "id": "mondstadt-camp-enemy-1956",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -11432,7 +11432,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-660",
+      "id": "mondstadt-camp-enemy-85692",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -11445,7 +11445,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-661",
+      "id": "mondstadt-camp-enemy-82182",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -11458,7 +11458,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-662",
+      "id": "mondstadt-camp-enemy-1010",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -11471,7 +11471,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-663",
+      "id": "mondstadt-camp-enemy-82309",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11484,7 +11484,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-664",
+      "id": "mondstadt-camp-enemy-82307",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11504,7 +11504,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-665",
+      "id": "mondstadt-camp-enemy-82286",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11524,7 +11524,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-666",
+      "id": "mondstadt-camp-enemy-82279",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11537,7 +11537,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-667",
+      "id": "mondstadt-camp-enemy-82269",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11550,7 +11550,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-668",
+      "id": "mondstadt-camp-enemy-82267",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11570,7 +11570,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-669",
+      "id": "mondstadt-camp-enemy-82265",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11590,7 +11590,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-670",
+      "id": "mondstadt-camp-enemy-82215",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11603,7 +11603,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-671",
+      "id": "mondstadt-camp-enemy-82213",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11616,7 +11616,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-672",
+      "id": "mondstadt-camp-enemy-82191",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11629,7 +11629,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-673",
+      "id": "mondstadt-camp-enemy-82188",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11656,7 +11656,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-674",
+      "id": "mondstadt-camp-enemy-82183",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11669,7 +11669,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-675",
+      "id": "mondstadt-camp-enemy-82143",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11682,7 +11682,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-676",
+      "id": "mondstadt-camp-enemy-71361",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11695,7 +11695,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-677",
+      "id": "mondstadt-camp-enemy-71359",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11715,7 +11715,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-678",
+      "id": "mondstadt-camp-enemy-71358",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11728,7 +11728,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-679",
+      "id": "mondstadt-camp-enemy-71356",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11748,7 +11748,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-680",
+      "id": "mondstadt-camp-enemy-70831",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11761,7 +11761,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-681",
+      "id": "mondstadt-camp-enemy-3170",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11774,7 +11774,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-682",
+      "id": "mondstadt-camp-enemy-3163",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11787,7 +11787,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-683",
+      "id": "mondstadt-camp-enemy-3161",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11800,7 +11800,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-684",
+      "id": "mondstadt-camp-enemy-3160",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11813,7 +11813,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-685",
+      "id": "mondstadt-camp-enemy-3159",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11826,7 +11826,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-686",
+      "id": "mondstadt-camp-enemy-3157",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11839,7 +11839,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-687",
+      "id": "mondstadt-camp-enemy-3155",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11852,7 +11852,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-688",
+      "id": "mondstadt-camp-enemy-3150",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11865,7 +11865,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-689",
+      "id": "mondstadt-camp-enemy-3143",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11885,7 +11885,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-690",
+      "id": "mondstadt-camp-enemy-3133",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11898,7 +11898,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-691",
+      "id": "mondstadt-camp-enemy-2845",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -11911,7 +11911,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-692",
+      "id": "mondstadt-camp-enemy-82296",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -11931,7 +11931,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-693",
+      "id": "mondstadt-camp-enemy-82285",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -11944,7 +11944,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-694",
+      "id": "mondstadt-camp-enemy-82283",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -11957,7 +11957,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-695",
+      "id": "mondstadt-camp-enemy-82281",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -11977,7 +11977,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-696",
+      "id": "mondstadt-camp-enemy-82277",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -11997,7 +11997,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-697",
+      "id": "mondstadt-camp-enemy-82212",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12010,7 +12010,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-698",
+      "id": "mondstadt-camp-enemy-3965",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12037,7 +12037,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-699",
+      "id": "mondstadt-camp-enemy-82172",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12071,7 +12071,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-700",
+      "id": "mondstadt-camp-enemy-82170",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12084,7 +12084,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-701",
+      "id": "mondstadt-camp-enemy-4099",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12104,7 +12104,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-702",
+      "id": "mondstadt-camp-enemy-10861",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12124,7 +12124,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-703",
+      "id": "mondstadt-camp-enemy-4091",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12151,7 +12151,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-704",
+      "id": "mondstadt-camp-enemy-4115",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12164,7 +12164,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-705",
+      "id": "mondstadt-camp-enemy-4110",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12177,7 +12177,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-706",
+      "id": "mondstadt-camp-enemy-4040",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12197,7 +12197,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-707",
+      "id": "mondstadt-camp-enemy-4107",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12210,7 +12210,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-708",
+      "id": "mondstadt-camp-enemy-4106",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12223,7 +12223,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-709",
+      "id": "mondstadt-camp-enemy-4105",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12236,7 +12236,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-710",
+      "id": "mondstadt-camp-enemy-4103",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12249,7 +12249,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-711",
+      "id": "mondstadt-camp-enemy-4102",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12262,7 +12262,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-712",
+      "id": "mondstadt-camp-enemy-4093",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12282,7 +12282,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-713",
+      "id": "mondstadt-camp-enemy-4085",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12309,7 +12309,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-714",
+      "id": "mondstadt-camp-enemy-4092",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12322,7 +12322,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-715",
+      "id": "mondstadt-camp-enemy-4089",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12335,7 +12335,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-716",
+      "id": "mondstadt-camp-enemy-4082",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12348,7 +12348,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-717",
+      "id": "mondstadt-camp-enemy-4080",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12361,7 +12361,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-718",
+      "id": "mondstadt-camp-enemy-4050",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12388,7 +12388,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-719",
+      "id": "mondstadt-camp-enemy-4077",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12401,7 +12401,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-720",
+      "id": "mondstadt-camp-enemy-4076",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12414,7 +12414,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-721",
+      "id": "mondstadt-camp-enemy-4046",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12434,7 +12434,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-722",
+      "id": "mondstadt-camp-enemy-4073",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12447,7 +12447,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-723",
+      "id": "mondstadt-camp-enemy-4067",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12460,7 +12460,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-724",
+      "id": "mondstadt-camp-enemy-4052",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12480,7 +12480,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-725",
+      "id": "mondstadt-camp-enemy-4002",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12500,7 +12500,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-726",
+      "id": "mondstadt-camp-enemy-4059",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12513,7 +12513,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-727",
+      "id": "mondstadt-camp-enemy-4003",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12540,7 +12540,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-728",
+      "id": "mondstadt-camp-enemy-4043",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12560,7 +12560,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-729",
+      "id": "mondstadt-camp-enemy-3967",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12587,7 +12587,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-730",
+      "id": "mondstadt-camp-enemy-4047",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12600,7 +12600,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-731",
+      "id": "mondstadt-camp-enemy-4045",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12613,7 +12613,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-732",
+      "id": "mondstadt-camp-enemy-4042",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12633,7 +12633,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-733",
+      "id": "mondstadt-camp-enemy-4041",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12646,7 +12646,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-734",
+      "id": "mondstadt-camp-enemy-4038",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12666,7 +12666,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-735",
+      "id": "mondstadt-camp-enemy-4036",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12679,7 +12679,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-736",
+      "id": "mondstadt-camp-enemy-4035",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12692,7 +12692,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-737",
+      "id": "mondstadt-camp-enemy-3985",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12712,7 +12712,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-738",
+      "id": "mondstadt-camp-enemy-4026",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12725,7 +12725,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-739",
+      "id": "mondstadt-camp-enemy-4000",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12745,7 +12745,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-740",
+      "id": "mondstadt-camp-enemy-3971",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12765,7 +12765,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-741",
+      "id": "mondstadt-camp-enemy-3973",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12785,7 +12785,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-742",
+      "id": "mondstadt-camp-enemy-3983",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12798,7 +12798,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-743",
+      "id": "mondstadt-camp-enemy-3968",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12818,7 +12818,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-744",
+      "id": "mondstadt-camp-enemy-3975",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12831,7 +12831,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-745",
+      "id": "mondstadt-camp-enemy-3972",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12844,7 +12844,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-746",
+      "id": "mondstadt-camp-enemy-3969",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12857,7 +12857,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-747",
+      "id": "mondstadt-camp-enemy-3964",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12870,7 +12870,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-748",
+      "id": "mondstadt-camp-enemy-70833",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12883,7 +12883,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-749",
+      "id": "mondstadt-camp-enemy-2268",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12896,7 +12896,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-750",
+      "id": "mondstadt-camp-enemy-1022",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12909,7 +12909,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-751",
+      "id": "mondstadt-camp-enemy-941",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12922,7 +12922,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-752",
+      "id": "mondstadt-camp-enemy-828",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12935,7 +12935,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-753",
+      "id": "mondstadt-camp-enemy-20790",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -12948,7 +12948,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-754",
+      "id": "mondstadt-camp-enemy-20789",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -12961,7 +12961,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-755",
+      "id": "mondstadt-camp-enemy-912",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -12974,7 +12974,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-756",
+      "id": "mondstadt-camp-enemy-751",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -12987,7 +12987,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-757",
+      "id": "mondstadt-camp-enemy-5986",
       "members": [
         {
           "enemyKindId": 20040201,
@@ -13000,7 +13000,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-758",
+      "id": "mondstadt-camp-enemy-2895",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13013,7 +13013,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-759",
+      "id": "mondstadt-camp-enemy-2879",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13026,7 +13026,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-760",
+      "id": "mondstadt-camp-enemy-2861",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13039,7 +13039,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-761",
+      "id": "mondstadt-camp-enemy-2272",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13052,7 +13052,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-762",
+      "id": "mondstadt-camp-enemy-2269",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13065,7 +13065,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "id": "mondstadt-camp-763",
+      "id": "mondstadt-camp-enemy-2267",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -13078,7 +13078,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-764",
+      "id": "mondstadt-camp-enemy-85730",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13098,7 +13098,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-765",
+      "id": "mondstadt-camp-enemy-85229",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13125,7 +13125,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-766",
+      "id": "mondstadt-camp-enemy-85222",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13138,7 +13138,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-767",
+      "id": "mondstadt-camp-enemy-85219",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13151,7 +13151,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-768",
+      "id": "mondstadt-camp-enemy-85218",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13164,7 +13164,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-769",
+      "id": "mondstadt-camp-enemy-85210",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13191,7 +13191,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-770",
+      "id": "mondstadt-camp-enemy-84822",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13211,7 +13211,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-771",
+      "id": "mondstadt-camp-enemy-84821",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13224,7 +13224,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-772",
+      "id": "mondstadt-camp-enemy-84761",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13251,7 +13251,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-773",
+      "id": "mondstadt-camp-enemy-3784",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13285,7 +13285,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-774",
+      "id": "mondstadt-camp-enemy-84754",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13312,7 +13312,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-775",
+      "id": "mondstadt-camp-enemy-84751",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13332,7 +13332,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-776",
+      "id": "mondstadt-camp-enemy-82419",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13352,7 +13352,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-777",
+      "id": "mondstadt-camp-enemy-82400",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13386,7 +13386,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-778",
+      "id": "mondstadt-camp-enemy-82356",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13406,7 +13406,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-779",
+      "id": "mondstadt-camp-enemy-82331",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13440,7 +13440,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-780",
+      "id": "mondstadt-camp-enemy-11694",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13460,7 +13460,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-781",
+      "id": "mondstadt-camp-enemy-82146",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13487,7 +13487,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-782",
+      "id": "mondstadt-camp-enemy-3776",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13521,7 +13521,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-783",
+      "id": "mondstadt-camp-enemy-23678",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13555,7 +13555,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-784",
+      "id": "mondstadt-camp-enemy-20054",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13568,7 +13568,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-785",
+      "id": "mondstadt-camp-enemy-20051",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13588,7 +13588,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-786",
+      "id": "mondstadt-camp-enemy-20048",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13601,7 +13601,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-787",
+      "id": "mondstadt-camp-enemy-3834",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13614,7 +13614,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-788",
+      "id": "mondstadt-camp-enemy-3802",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13627,7 +13627,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-789",
+      "id": "mondstadt-camp-enemy-3801",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13640,7 +13640,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-790",
+      "id": "mondstadt-camp-enemy-3800",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13653,7 +13653,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-791",
+      "id": "mondstadt-camp-enemy-3797",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13673,7 +13673,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-792",
+      "id": "mondstadt-camp-enemy-3795",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13693,7 +13693,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-793",
+      "id": "mondstadt-camp-enemy-3793",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13713,7 +13713,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-794",
+      "id": "mondstadt-camp-enemy-3785",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13733,7 +13733,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-795",
+      "id": "mondstadt-camp-enemy-3787",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13753,7 +13753,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-796",
+      "id": "mondstadt-camp-enemy-3786",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13766,7 +13766,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-797",
+      "id": "mondstadt-camp-enemy-3783",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13779,7 +13779,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-798",
+      "id": "mondstadt-camp-enemy-3782",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13792,7 +13792,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-799",
+      "id": "mondstadt-camp-enemy-3781",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13805,7 +13805,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-800",
+      "id": "mondstadt-camp-enemy-3780",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13818,7 +13818,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-801",
+      "id": "mondstadt-camp-enemy-3779",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13831,7 +13831,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-802",
+      "id": "mondstadt-camp-enemy-3775",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13844,7 +13844,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-803",
+      "id": "mondstadt-camp-enemy-3774",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13857,7 +13857,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-804",
+      "id": "mondstadt-camp-enemy-3773",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13870,7 +13870,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-805",
+      "id": "mondstadt-camp-enemy-3769",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13897,7 +13897,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-806",
+      "id": "mondstadt-camp-enemy-3770",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -13910,7 +13910,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-807",
+      "id": "mondstadt-camp-enemy-85221",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13923,7 +13923,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-808",
+      "id": "mondstadt-camp-enemy-85220",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13936,7 +13936,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-809",
+      "id": "mondstadt-camp-enemy-85213",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13956,7 +13956,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-810",
+      "id": "mondstadt-camp-enemy-84820",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13969,7 +13969,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-811",
+      "id": "mondstadt-camp-enemy-84819",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13982,7 +13982,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-812",
+      "id": "mondstadt-camp-enemy-84818",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -13995,7 +13995,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-813",
+      "id": "mondstadt-camp-enemy-84813",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14015,7 +14015,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-814",
+      "id": "mondstadt-camp-enemy-84804",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14049,7 +14049,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-815",
+      "id": "mondstadt-camp-enemy-84765",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14062,7 +14062,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-816",
+      "id": "mondstadt-camp-enemy-4149",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14082,7 +14082,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-817",
+      "id": "mondstadt-camp-enemy-82405",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14102,7 +14102,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-818",
+      "id": "mondstadt-camp-enemy-82406",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14115,7 +14115,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-819",
+      "id": "mondstadt-camp-enemy-20050",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14128,7 +14128,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-820",
+      "id": "mondstadt-camp-enemy-20049",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14141,7 +14141,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-821",
+      "id": "mondstadt-camp-enemy-7456",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14154,7 +14154,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-822",
+      "id": "mondstadt-camp-enemy-4170",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14167,7 +14167,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-823",
+      "id": "mondstadt-camp-enemy-4169",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14180,7 +14180,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-824",
+      "id": "mondstadt-camp-enemy-4168",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14193,7 +14193,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-825",
+      "id": "mondstadt-camp-enemy-4166",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14206,7 +14206,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-826",
+      "id": "mondstadt-camp-enemy-4165",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14219,7 +14219,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-827",
+      "id": "mondstadt-camp-enemy-4164",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14232,7 +14232,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-828",
+      "id": "mondstadt-camp-enemy-4163",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14245,7 +14245,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-829",
+      "id": "mondstadt-camp-enemy-4162",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14258,7 +14258,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-830",
+      "id": "mondstadt-camp-enemy-4160",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14271,7 +14271,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-831",
+      "id": "mondstadt-camp-enemy-4156",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14284,7 +14284,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-832",
+      "id": "mondstadt-camp-enemy-4083",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14311,7 +14311,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-833",
+      "id": "mondstadt-camp-enemy-4104",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14331,7 +14331,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-834",
+      "id": "mondstadt-camp-enemy-4150",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14344,7 +14344,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-835",
+      "id": "mondstadt-camp-enemy-4111",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14371,7 +14371,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-836",
+      "id": "mondstadt-camp-enemy-4142",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14384,7 +14384,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-837",
+      "id": "mondstadt-camp-enemy-4087",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14404,7 +14404,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-838",
+      "id": "mondstadt-camp-enemy-4069",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14424,7 +14424,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-839",
+      "id": "mondstadt-camp-enemy-4122",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14444,7 +14444,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-840",
+      "id": "mondstadt-camp-enemy-4100",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14464,7 +14464,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-841",
+      "id": "mondstadt-camp-enemy-4113",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14484,7 +14484,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-842",
+      "id": "mondstadt-camp-enemy-4066",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14504,7 +14504,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-843",
+      "id": "mondstadt-camp-enemy-4019",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14524,7 +14524,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-844",
+      "id": "mondstadt-camp-enemy-4037",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14537,7 +14537,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-845",
+      "id": "mondstadt-camp-enemy-4030",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14550,7 +14550,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-846",
+      "id": "mondstadt-camp-enemy-4027",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -14563,7 +14563,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-847",
+      "id": "mondstadt-camp-enemy-84817",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14576,7 +14576,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-848",
+      "id": "mondstadt-camp-enemy-84816",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14589,7 +14589,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-849",
+      "id": "mondstadt-camp-enemy-84815",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14602,7 +14602,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-850",
+      "id": "mondstadt-camp-enemy-3005",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14629,7 +14629,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-851",
+      "id": "mondstadt-camp-enemy-3026",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14656,7 +14656,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-852",
+      "id": "mondstadt-camp-enemy-3020",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14676,7 +14676,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-853",
+      "id": "mondstadt-camp-enemy-3023",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14696,7 +14696,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-854",
+      "id": "mondstadt-camp-enemy-84801",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14709,7 +14709,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-855",
+      "id": "mondstadt-camp-enemy-84764",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14722,7 +14722,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-856",
+      "id": "mondstadt-camp-enemy-84757",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14735,7 +14735,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-857",
+      "id": "mondstadt-camp-enemy-82408",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14748,7 +14748,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-858",
+      "id": "mondstadt-camp-enemy-82325",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14761,7 +14761,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-859",
+      "id": "mondstadt-camp-enemy-3175",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14774,7 +14774,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-860",
+      "id": "mondstadt-camp-enemy-3168",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14787,7 +14787,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-861",
+      "id": "mondstadt-camp-enemy-3162",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14807,7 +14807,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-862",
+      "id": "mondstadt-camp-enemy-3154",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14820,7 +14820,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-863",
+      "id": "mondstadt-camp-enemy-3147",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14833,7 +14833,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-864",
+      "id": "mondstadt-camp-enemy-3115",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14853,7 +14853,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-865",
+      "id": "mondstadt-camp-enemy-3037",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14866,7 +14866,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-866",
+      "id": "mondstadt-camp-enemy-3031",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14879,7 +14879,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-867",
+      "id": "mondstadt-camp-enemy-3018",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14892,7 +14892,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-868",
+      "id": "mondstadt-camp-enemy-3002",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -14905,7 +14905,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-869",
+      "id": "mondstadt-camp-enemy-84803",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -14918,7 +14918,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-870",
+      "id": "mondstadt-camp-enemy-82195",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -14931,7 +14931,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-871",
+      "id": "mondstadt-camp-enemy-17702",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -14944,7 +14944,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-872",
+      "id": "mondstadt-camp-enemy-7458",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -14957,7 +14957,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-873",
+      "id": "mondstadt-camp-enemy-385",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -14970,7 +14970,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-874",
+      "id": "mondstadt-camp-enemy-84800",
       "members": [
         {
           "enemyKindId": 20020101,
@@ -14983,7 +14983,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-875",
+      "id": "mondstadt-camp-enemy-82145",
       "members": [
         {
           "enemyKindId": 20020101,
@@ -14996,7 +14996,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-876",
+      "id": "mondstadt-camp-enemy-82197",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -15009,7 +15009,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-877",
+      "id": "mondstadt-camp-enemy-7455",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -15022,7 +15022,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-878",
+      "id": "mondstadt-camp-enemy-4225",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -15035,7 +15035,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-879",
+      "id": "mondstadt-camp-enemy-4215",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -15048,7 +15048,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-880",
+      "id": "mondstadt-camp-enemy-82196",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -15061,7 +15061,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-881",
+      "id": "mondstadt-camp-enemy-10902",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -15074,7 +15074,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-882",
+      "id": "mondstadt-camp-enemy-4173",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -15087,7 +15087,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-883",
+      "id": "mondstadt-camp-enemy-2284",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -15100,7 +15100,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-884",
+      "id": "mondstadt-camp-enemy-2287",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -15127,7 +15127,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-885",
+      "id": "mondstadt-camp-enemy-2290",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -15147,7 +15147,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-886",
+      "id": "mondstadt-camp-enemy-2286",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -15167,7 +15167,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-887",
+      "id": "mondstadt-camp-enemy-3267",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15180,7 +15180,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-888",
+      "id": "mondstadt-camp-enemy-3021",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15193,7 +15193,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-889",
+      "id": "mondstadt-camp-enemy-3015",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15206,7 +15206,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-890",
+      "id": "mondstadt-camp-enemy-2886",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15219,7 +15219,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-891",
+      "id": "mondstadt-camp-enemy-2882",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15232,7 +15232,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-892",
+      "id": "mondstadt-camp-enemy-2870",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15245,7 +15245,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-893",
+      "id": "mondstadt-camp-enemy-2868",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15258,7 +15258,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-894",
+      "id": "mondstadt-camp-enemy-2289",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15271,7 +15271,7 @@
     },
     {
       "areaId": "galesong-hill",
-      "id": "mondstadt-camp-895",
+      "id": "mondstadt-camp-enemy-2270",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15284,7 +15284,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "id": "mondstadt-camp-896",
+      "id": "mondstadt-camp-enemy-58192",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -15297,7 +15297,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "id": "mondstadt-camp-897",
+      "id": "mondstadt-camp-enemy-7399",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -15310,7 +15310,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "id": "mondstadt-camp-898",
+      "id": "mondstadt-camp-enemy-2375",
       "members": [
         {
           "enemyKindId": 21030201,

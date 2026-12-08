@@ -2,7 +2,7 @@
   "enemyCamps": [
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-1",
+      "id": "nod-krai-camp-enemy-95023",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -15,7 +15,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-2",
+      "id": "nod-krai-camp-enemy-93538",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -35,7 +35,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-3",
+      "id": "nod-krai-camp-enemy-93535",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -62,7 +62,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-4",
+      "id": "nod-krai-camp-enemy-93532",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -89,7 +89,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-5",
+      "id": "nod-krai-camp-enemy-93526",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -102,7 +102,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-6",
+      "id": "nod-krai-camp-enemy-93522",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -115,7 +115,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-7",
+      "id": "nod-krai-camp-enemy-93519",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -135,7 +135,7 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-8",
+      "id": "nod-krai-camp-enemy-93499",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -148,7 +148,7 @@
     },
     {
       "areaId": "voidsea-outlook",
-      "id": "nod-krai-camp-9",
+      "id": "nod-krai-camp-enemy-93548",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -161,7 +161,7 @@
     },
     {
       "areaId": "voidsea-outlook",
-      "id": "nod-krai-camp-10",
+      "id": "nod-krai-camp-enemy-93530",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -181,7 +181,7 @@
     },
     {
       "areaId": "ashveil-peak",
-      "id": "nod-krai-camp-11",
+      "id": "nod-krai-camp-enemy-93498",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -194,7 +194,7 @@
     },
     {
       "areaId": "ashveil-peak",
-      "id": "nod-krai-camp-12",
+      "id": "nod-krai-camp-enemy-93497",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -207,7 +207,7 @@
     },
     {
       "areaId": "ashveil-peak",
-      "id": "nod-krai-camp-13",
+      "id": "nod-krai-camp-enemy-93496",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -220,7 +220,7 @@
     },
     {
       "areaId": "ashveil-peak",
-      "id": "nod-krai-camp-14",
+      "id": "nod-krai-camp-enemy-93481",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -233,7 +233,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-15",
+      "id": "nod-krai-camp-enemy-91951",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -274,7 +274,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-16",
+      "id": "nod-krai-camp-enemy-91335",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -301,7 +301,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-17",
+      "id": "nod-krai-camp-enemy-91332",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -328,7 +328,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-18",
+      "id": "nod-krai-camp-enemy-91331",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -341,7 +341,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-19",
+      "id": "nod-krai-camp-enemy-91161",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -375,7 +375,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-20",
+      "id": "nod-krai-camp-enemy-91158",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -402,7 +402,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-21",
+      "id": "nod-krai-camp-enemy-90617",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -415,7 +415,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-22",
+      "id": "nod-krai-camp-enemy-90615",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -435,7 +435,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-23",
+      "id": "nod-krai-camp-enemy-91157",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -448,7 +448,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-24",
+      "id": "nod-krai-camp-enemy-91156",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -461,7 +461,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-25",
+      "id": "nod-krai-camp-enemy-91149",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -488,7 +488,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-26",
+      "id": "nod-krai-camp-enemy-91022",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -515,7 +515,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-27",
+      "id": "nod-krai-camp-enemy-91007",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -535,7 +535,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-28",
+      "id": "nod-krai-camp-enemy-91006",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -548,7 +548,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-29",
+      "id": "nod-krai-camp-enemy-91002",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -582,7 +582,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-30",
+      "id": "nod-krai-camp-enemy-90664",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -595,7 +595,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-31",
+      "id": "nod-krai-camp-enemy-90663",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -608,7 +608,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-32",
+      "id": "nod-krai-camp-enemy-90661",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -628,7 +628,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-33",
+      "id": "nod-krai-camp-enemy-90659",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -648,7 +648,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-34",
+      "id": "nod-krai-camp-enemy-90657",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -668,7 +668,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-35",
+      "id": "nod-krai-camp-enemy-90653",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -702,7 +702,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-36",
+      "id": "nod-krai-camp-enemy-90652",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -715,7 +715,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-37",
+      "id": "nod-krai-camp-enemy-90651",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -728,7 +728,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-38",
+      "id": "nod-krai-camp-enemy-90650",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -741,7 +741,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-39",
+      "id": "nod-krai-camp-enemy-90626",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -768,7 +768,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-40",
+      "id": "nod-krai-camp-enemy-90624",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -788,7 +788,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-41",
+      "id": "nod-krai-camp-enemy-90621",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -815,7 +815,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-42",
+      "id": "nod-krai-camp-enemy-90618",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -842,7 +842,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-43",
+      "id": "nod-krai-camp-enemy-90614",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -855,7 +855,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-44",
+      "id": "nod-krai-camp-enemy-90613",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -868,7 +868,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-45",
+      "id": "nod-krai-camp-enemy-90717",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -881,7 +881,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-46",
+      "id": "nod-krai-camp-enemy-90666",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -901,7 +901,7 @@
     },
     {
       "areaId": "lempo-isle",
-      "id": "nod-krai-camp-47",
+      "id": "nod-krai-camp-enemy-90665",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -914,7 +914,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-48",
+      "id": "nod-krai-camp-enemy-91188",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -927,7 +927,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-49",
+      "id": "nod-krai-camp-enemy-91186",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -947,7 +947,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-50",
+      "id": "nod-krai-camp-enemy-91010",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -960,7 +960,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-51",
+      "id": "nod-krai-camp-enemy-91009",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -973,7 +973,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-52",
+      "id": "nod-krai-camp-enemy-91185",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -986,7 +986,7 @@
     },
     {
       "areaId": "paha-isle",
-      "id": "nod-krai-camp-53",
+      "id": "nod-krai-camp-enemy-91184",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -999,7 +999,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-54",
+      "id": "nod-krai-camp-enemy-91152",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1033,7 +1033,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-55",
+      "id": "nod-krai-camp-enemy-91021",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1046,7 +1046,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-56",
+      "id": "nod-krai-camp-enemy-91019",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1066,7 +1066,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-57",
+      "id": "nod-krai-camp-enemy-91016",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1093,7 +1093,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-58",
+      "id": "nod-krai-camp-enemy-90645",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1113,7 +1113,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-59",
+      "id": "nod-krai-camp-enemy-90642",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1140,7 +1140,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-60",
+      "id": "nod-krai-camp-enemy-90641",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1153,7 +1153,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-61",
+      "id": "nod-krai-camp-enemy-90640",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1166,7 +1166,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-62",
+      "id": "nod-krai-camp-enemy-90639",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1179,7 +1179,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-63",
+      "id": "nod-krai-camp-enemy-90638",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1192,7 +1192,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-64",
+      "id": "nod-krai-camp-enemy-90635",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1205,7 +1205,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-65",
+      "id": "nod-krai-camp-enemy-90634",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1218,7 +1218,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-66",
+      "id": "nod-krai-camp-enemy-90632",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1238,7 +1238,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-67",
+      "id": "nod-krai-camp-enemy-91015",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1251,7 +1251,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-68",
+      "id": "nod-krai-camp-enemy-91012",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1278,7 +1278,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-69",
+      "id": "nod-krai-camp-enemy-90637",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1291,7 +1291,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-70",
+      "id": "nod-krai-camp-enemy-91011",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1304,7 +1304,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-71",
+      "id": "nod-krai-camp-enemy-90631",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1317,7 +1317,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-72",
+      "id": "nod-krai-camp-enemy-90649",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -1330,7 +1330,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-73",
+      "id": "nod-krai-camp-enemy-90647",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -1350,7 +1350,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-74",
+      "id": "nod-krai-camp-enemy-90630",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1363,7 +1363,7 @@
     },
     {
       "areaId": "hiisi-island",
-      "id": "nod-krai-camp-75",
+      "id": "nod-krai-camp-enemy-90629",
       "members": [
         {
           "enemyKindId": 21010401,

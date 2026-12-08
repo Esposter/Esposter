@@ -2,7 +2,7 @@
   "enemyCamps": [
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-1",
+      "id": "inazuma-camp-enemy-100308",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -22,7 +22,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-2",
+      "id": "inazuma-camp-enemy-15809",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -42,7 +42,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-3",
+      "id": "inazuma-camp-enemy-15525",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -69,7 +69,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-4",
+      "id": "inazuma-camp-enemy-14113",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -82,7 +82,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-5",
+      "id": "inazuma-camp-enemy-14110",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -95,7 +95,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-6",
+      "id": "inazuma-camp-enemy-14108",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -108,7 +108,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-7",
+      "id": "inazuma-camp-enemy-88029",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -128,7 +128,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-8",
+      "id": "inazuma-camp-enemy-17497",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -141,7 +141,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-9",
+      "id": "inazuma-camp-enemy-17496",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -154,7 +154,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-10",
+      "id": "inazuma-camp-enemy-17495",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -167,7 +167,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-11",
+      "id": "inazuma-camp-enemy-15524",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -180,7 +180,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-12",
+      "id": "inazuma-camp-enemy-14541",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -193,7 +193,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-13",
+      "id": "inazuma-camp-enemy-14538",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -213,7 +213,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-14",
+      "id": "inazuma-camp-enemy-14514",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -226,7 +226,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-15",
+      "id": "inazuma-camp-enemy-14314",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -246,7 +246,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-16",
+      "id": "inazuma-camp-enemy-87646",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -273,7 +273,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-17",
+      "id": "inazuma-camp-enemy-14299",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -293,7 +293,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-18",
+      "id": "inazuma-camp-enemy-13192",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -313,7 +313,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-19",
+      "id": "inazuma-camp-enemy-60017",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -340,7 +340,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-20",
+      "id": "inazuma-camp-enemy-60014",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -367,7 +367,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-21",
+      "id": "inazuma-camp-enemy-60011",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -394,7 +394,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-22",
+      "id": "inazuma-camp-enemy-15523",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -435,7 +435,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-23",
+      "id": "inazuma-camp-enemy-15520",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -448,7 +448,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-24",
+      "id": "inazuma-camp-enemy-14598",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -461,7 +461,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-25",
+      "id": "inazuma-camp-enemy-85865",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -474,7 +474,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-26",
+      "id": "inazuma-camp-enemy-15806",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -501,7 +501,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-27",
+      "id": "inazuma-camp-enemy-15660",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -514,7 +514,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-28",
+      "id": "inazuma-camp-enemy-15658",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -534,7 +534,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-29",
+      "id": "inazuma-camp-enemy-14907",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -547,7 +547,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-30",
+      "id": "inazuma-camp-enemy-14906",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -560,7 +560,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-31",
+      "id": "inazuma-camp-enemy-14301",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -587,7 +587,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-32",
+      "id": "inazuma-camp-enemy-14298",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -600,7 +600,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-33",
+      "id": "inazuma-camp-enemy-14295",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -620,7 +620,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-34",
+      "id": "inazuma-camp-enemy-14293",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -640,7 +640,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-35",
+      "id": "inazuma-camp-enemy-14282",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -653,7 +653,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-36",
+      "id": "inazuma-camp-enemy-14271",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -666,7 +666,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-37",
+      "id": "inazuma-camp-enemy-14081",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -679,7 +679,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-38",
+      "id": "inazuma-camp-enemy-14075",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -692,7 +692,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-39",
+      "id": "inazuma-camp-enemy-14074",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -705,7 +705,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-40",
+      "id": "inazuma-camp-enemy-14019",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -725,7 +725,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-41",
+      "id": "inazuma-camp-enemy-13605",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -752,7 +752,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-42",
+      "id": "inazuma-camp-enemy-13824",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -765,7 +765,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-43",
+      "id": "inazuma-camp-enemy-13610",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -792,7 +792,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-44",
+      "id": "inazuma-camp-enemy-13820",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -812,7 +812,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-45",
+      "id": "inazuma-camp-enemy-13608",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -832,7 +832,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-46",
+      "id": "inazuma-camp-enemy-13607",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -859,7 +859,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-47",
+      "id": "inazuma-camp-enemy-13604",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -886,7 +886,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-48",
+      "id": "inazuma-camp-enemy-13715",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -899,7 +899,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-49",
+      "id": "inazuma-camp-enemy-13714",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -912,7 +912,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-50",
+      "id": "inazuma-camp-enemy-13711",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -939,7 +939,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-51",
+      "id": "inazuma-camp-enemy-13710",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -952,7 +952,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-52",
+      "id": "inazuma-camp-enemy-13706",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -965,7 +965,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-53",
+      "id": "inazuma-camp-enemy-13609",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -978,7 +978,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-54",
+      "id": "inazuma-camp-enemy-13606",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -991,7 +991,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-55",
+      "id": "inazuma-camp-enemy-13353",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -1011,7 +1011,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-56",
+      "id": "inazuma-camp-enemy-13347",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -1031,7 +1031,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-57",
+      "id": "inazuma-camp-enemy-13345",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -1051,7 +1051,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-58",
+      "id": "inazuma-camp-enemy-13344",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -1064,7 +1064,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-59",
+      "id": "inazuma-camp-enemy-13343",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -1077,7 +1077,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-60",
+      "id": "inazuma-camp-enemy-71284",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1090,7 +1090,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-61",
+      "id": "inazuma-camp-enemy-63448",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1110,7 +1110,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-62",
+      "id": "inazuma-camp-enemy-15519",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1123,7 +1123,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-63",
+      "id": "inazuma-camp-enemy-14594",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1143,7 +1143,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-64",
+      "id": "inazuma-camp-enemy-14300",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1156,7 +1156,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-65",
+      "id": "inazuma-camp-enemy-48029",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1169,7 +1169,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-66",
+      "id": "inazuma-camp-enemy-14080",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1189,7 +1189,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-67",
+      "id": "inazuma-camp-enemy-48026",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1202,7 +1202,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-68",
+      "id": "inazuma-camp-enemy-14096",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1215,7 +1215,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-69",
+      "id": "inazuma-camp-enemy-14086",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1228,7 +1228,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-70",
+      "id": "inazuma-camp-enemy-14077",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1241,7 +1241,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-71",
+      "id": "inazuma-camp-enemy-13705",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -1254,7 +1254,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-72",
+      "id": "inazuma-camp-enemy-19399",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1267,7 +1267,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-73",
+      "id": "inazuma-camp-enemy-15720",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1280,7 +1280,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-74",
+      "id": "inazuma-camp-enemy-14122",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1293,7 +1293,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-75",
+      "id": "inazuma-camp-enemy-14119",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1306,7 +1306,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-76",
+      "id": "inazuma-camp-enemy-14116",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1326,7 +1326,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-77",
+      "id": "inazuma-camp-enemy-14104",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1339,7 +1339,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-78",
+      "id": "inazuma-camp-enemy-13632",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1359,7 +1359,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-79",
+      "id": "inazuma-camp-enemy-14100",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1379,7 +1379,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-80",
+      "id": "inazuma-camp-enemy-13725",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -1399,7 +1399,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-81",
+      "id": "inazuma-camp-enemy-15704",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1412,7 +1412,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-82",
+      "id": "inazuma-camp-enemy-15522",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1425,7 +1425,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-83",
+      "id": "inazuma-camp-enemy-15521",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1438,7 +1438,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-84",
+      "id": "inazuma-camp-enemy-14296",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1451,7 +1451,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-85",
+      "id": "inazuma-camp-enemy-14292",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1464,7 +1464,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-86",
+      "id": "inazuma-camp-enemy-14291",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1477,7 +1477,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-87",
+      "id": "inazuma-camp-enemy-14290",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1490,7 +1490,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-88",
+      "id": "inazuma-camp-enemy-13194",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1503,7 +1503,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-89",
+      "id": "inazuma-camp-enemy-13193",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1516,7 +1516,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-90",
+      "id": "inazuma-camp-enemy-13191",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1529,7 +1529,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-91",
+      "id": "inazuma-camp-enemy-13190",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1542,7 +1542,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-92",
+      "id": "inazuma-camp-enemy-13189",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1555,7 +1555,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-93",
+      "id": "inazuma-camp-enemy-13188",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1568,7 +1568,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-94",
+      "id": "inazuma-camp-enemy-13187",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1581,7 +1581,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-95",
+      "id": "inazuma-camp-enemy-13186",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1594,7 +1594,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-96",
+      "id": "inazuma-camp-enemy-15530",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1607,7 +1607,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-97",
+      "id": "inazuma-camp-enemy-15529",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1620,7 +1620,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-98",
+      "id": "inazuma-camp-enemy-15528",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1633,7 +1633,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-99",
+      "id": "inazuma-camp-enemy-14121",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1653,7 +1653,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-100",
+      "id": "inazuma-camp-enemy-15255",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1666,7 +1666,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-101",
+      "id": "inazuma-camp-enemy-15253",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1679,7 +1679,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-102",
+      "id": "inazuma-camp-enemy-15252",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1692,7 +1692,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-103",
+      "id": "inazuma-camp-enemy-14313",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1705,7 +1705,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-104",
+      "id": "inazuma-camp-enemy-14129",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1718,7 +1718,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-105",
+      "id": "inazuma-camp-enemy-14120",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1731,7 +1731,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-106",
+      "id": "inazuma-camp-enemy-14118",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1744,7 +1744,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-107",
+      "id": "inazuma-camp-enemy-14105",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1757,7 +1757,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-108",
+      "id": "inazuma-camp-enemy-14102",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1770,7 +1770,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-109",
+      "id": "inazuma-camp-enemy-14163",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1783,7 +1783,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-110",
+      "id": "inazuma-camp-enemy-14162",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1796,7 +1796,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-111",
+      "id": "inazuma-camp-enemy-14095",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1809,7 +1809,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-112",
+      "id": "inazuma-camp-enemy-14087",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1822,7 +1822,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-113",
+      "id": "inazuma-camp-enemy-14085",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1835,7 +1835,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-114",
+      "id": "inazuma-camp-enemy-14084",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1848,7 +1848,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-115",
+      "id": "inazuma-camp-enemy-14083",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1861,7 +1861,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-116",
+      "id": "inazuma-camp-enemy-14082",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1874,7 +1874,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-117",
+      "id": "inazuma-camp-enemy-14079",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1887,7 +1887,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-118",
+      "id": "inazuma-camp-enemy-14076",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1900,7 +1900,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-119",
+      "id": "inazuma-camp-enemy-14073",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1913,7 +1913,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-120",
+      "id": "inazuma-camp-enemy-14127",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -1926,7 +1926,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-121",
+      "id": "inazuma-camp-enemy-14126",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -1939,7 +1939,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-122",
+      "id": "inazuma-camp-enemy-14112",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -1952,7 +1952,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-123",
+      "id": "inazuma-camp-enemy-14123",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -1965,7 +1965,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-124",
+      "id": "inazuma-camp-enemy-13724",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -1978,7 +1978,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-125",
+      "id": "inazuma-camp-enemy-13723",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -1991,7 +1991,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-126",
+      "id": "inazuma-camp-enemy-14115",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -2004,7 +2004,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-127",
+      "id": "inazuma-camp-enemy-14111",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -2017,7 +2017,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-128",
+      "id": "inazuma-camp-enemy-14109",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -2030,7 +2030,7 @@
     },
     {
       "areaId": "kannazuka",
-      "id": "inazuma-camp-129",
+      "id": "inazuma-camp-enemy-13631",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -2043,7 +2043,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-130",
+      "id": "inazuma-camp-enemy-98191",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2056,7 +2056,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-131",
+      "id": "inazuma-camp-enemy-19872",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2069,7 +2069,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-132",
+      "id": "inazuma-camp-enemy-19637",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2082,7 +2082,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-133",
+      "id": "inazuma-camp-enemy-19479",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2095,7 +2095,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-134",
+      "id": "inazuma-camp-enemy-19340",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2108,7 +2108,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-135",
+      "id": "inazuma-camp-enemy-18891",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2121,7 +2121,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-136",
+      "id": "inazuma-camp-enemy-18888",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2134,7 +2134,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-137",
+      "id": "inazuma-camp-enemy-18875",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2147,7 +2147,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-138",
+      "id": "inazuma-camp-enemy-18822",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2160,7 +2160,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-139",
+      "id": "inazuma-camp-enemy-18820",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2173,7 +2173,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-140",
+      "id": "inazuma-camp-enemy-18816",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2186,7 +2186,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-141",
+      "id": "inazuma-camp-enemy-18805",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2199,7 +2199,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-142",
+      "id": "inazuma-camp-enemy-18802",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2212,7 +2212,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-143",
+      "id": "inazuma-camp-enemy-18777",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2225,7 +2225,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-144",
+      "id": "inazuma-camp-enemy-18775",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2238,7 +2238,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-145",
+      "id": "inazuma-camp-enemy-18771",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2251,7 +2251,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-146",
+      "id": "inazuma-camp-enemy-19367",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2299,7 +2299,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-147",
+      "id": "inazuma-camp-enemy-98178",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2326,7 +2326,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-148",
+      "id": "inazuma-camp-enemy-70844",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2353,7 +2353,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-149",
+      "id": "inazuma-camp-enemy-19894",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2380,7 +2380,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-150",
+      "id": "inazuma-camp-enemy-19893",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2393,7 +2393,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-151",
+      "id": "inazuma-camp-enemy-19891",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2413,7 +2413,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-152",
+      "id": "inazuma-camp-enemy-19889",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2426,7 +2426,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-153",
+      "id": "inazuma-camp-enemy-19885",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2446,7 +2446,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-154",
+      "id": "inazuma-camp-enemy-19880",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2466,7 +2466,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-155",
+      "id": "inazuma-camp-enemy-19873",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2486,7 +2486,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-156",
+      "id": "inazuma-camp-enemy-19658",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2513,7 +2513,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-157",
+      "id": "inazuma-camp-enemy-19654",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2533,7 +2533,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-158",
+      "id": "inazuma-camp-enemy-19653",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2553,7 +2553,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-159",
+      "id": "inazuma-camp-enemy-19647",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2580,7 +2580,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-160",
+      "id": "inazuma-camp-enemy-19646",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2593,7 +2593,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-161",
+      "id": "inazuma-camp-enemy-19645",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2606,7 +2606,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-162",
+      "id": "inazuma-camp-enemy-19467",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2626,7 +2626,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-163",
+      "id": "inazuma-camp-enemy-19458",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2646,7 +2646,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-164",
+      "id": "inazuma-camp-enemy-19451",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2666,7 +2666,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-165",
+      "id": "inazuma-camp-enemy-19449",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2679,7 +2679,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-166",
+      "id": "inazuma-camp-enemy-19379",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2699,7 +2699,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-167",
+      "id": "inazuma-camp-enemy-19385",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2726,7 +2726,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-168",
+      "id": "inazuma-camp-enemy-19381",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2746,7 +2746,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-169",
+      "id": "inazuma-camp-enemy-19380",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2759,7 +2759,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-170",
+      "id": "inazuma-camp-enemy-19378",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2772,7 +2772,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-171",
+      "id": "inazuma-camp-enemy-19377",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2785,7 +2785,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-172",
+      "id": "inazuma-camp-enemy-19360",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2805,7 +2805,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-173",
+      "id": "inazuma-camp-enemy-19374",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2818,7 +2818,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-174",
+      "id": "inazuma-camp-enemy-19366",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2831,7 +2831,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-175",
+      "id": "inazuma-camp-enemy-19363",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2851,7 +2851,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-176",
+      "id": "inazuma-camp-enemy-19349",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2878,7 +2878,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-177",
+      "id": "inazuma-camp-enemy-19350",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2891,7 +2891,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-178",
+      "id": "inazuma-camp-enemy-19347",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2911,7 +2911,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-179",
+      "id": "inazuma-camp-enemy-19344",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2931,7 +2931,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-180",
+      "id": "inazuma-camp-enemy-19343",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2944,7 +2944,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-181",
+      "id": "inazuma-camp-enemy-87941",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -2971,7 +2971,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-182",
+      "id": "inazuma-camp-enemy-19401",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -2998,7 +2998,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-183",
+      "id": "inazuma-camp-enemy-87939",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3011,7 +3011,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-184",
+      "id": "inazuma-camp-enemy-85849",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3024,7 +3024,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-185",
+      "id": "inazuma-camp-enemy-19870",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3044,7 +3044,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-186",
+      "id": "inazuma-camp-enemy-19868",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3064,7 +3064,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-187",
+      "id": "inazuma-camp-enemy-19635",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3084,7 +3084,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-188",
+      "id": "inazuma-camp-enemy-19634",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3097,7 +3097,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-189",
+      "id": "inazuma-camp-enemy-19486",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3124,7 +3124,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-190",
+      "id": "inazuma-camp-enemy-19480",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3144,7 +3144,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-191",
+      "id": "inazuma-camp-enemy-19471",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3157,7 +3157,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-192",
+      "id": "inazuma-camp-enemy-19336",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3170,7 +3170,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-193",
+      "id": "inazuma-camp-enemy-18890",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3183,7 +3183,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-194",
+      "id": "inazuma-camp-enemy-18887",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3196,7 +3196,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-195",
+      "id": "inazuma-camp-enemy-18832",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3209,7 +3209,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-196",
+      "id": "inazuma-camp-enemy-18803",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3222,7 +3222,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-197",
+      "id": "inazuma-camp-enemy-87856",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -3235,7 +3235,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-198",
+      "id": "inazuma-camp-enemy-19490",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -3255,7 +3255,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-199",
+      "id": "inazuma-camp-enemy-19489",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -3268,7 +3268,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-200",
+      "id": "inazuma-camp-enemy-19472",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -3281,7 +3281,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-201",
+      "id": "inazuma-camp-enemy-19339",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -3294,7 +3294,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-202",
+      "id": "inazuma-camp-enemy-70843",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3307,7 +3307,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-203",
+      "id": "inazuma-camp-enemy-19882",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3320,7 +3320,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-204",
+      "id": "inazuma-camp-enemy-19875",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3347,7 +3347,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-205",
+      "id": "inazuma-camp-enemy-19650",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3360,7 +3360,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-206",
+      "id": "inazuma-camp-enemy-19461",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3373,7 +3373,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-207",
+      "id": "inazuma-camp-enemy-19448",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3386,7 +3386,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-208",
+      "id": "inazuma-camp-enemy-19362",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3399,7 +3399,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-209",
+      "id": "inazuma-camp-enemy-19303",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3412,7 +3412,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-210",
+      "id": "inazuma-camp-enemy-18979",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3425,7 +3425,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-211",
+      "id": "inazuma-camp-enemy-18977",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3438,7 +3438,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-212",
+      "id": "inazuma-camp-enemy-18976",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3451,7 +3451,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-213",
+      "id": "inazuma-camp-enemy-18973",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3478,7 +3478,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-214",
+      "id": "inazuma-camp-enemy-18972",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3491,7 +3491,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-215",
+      "id": "inazuma-camp-enemy-18970",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3504,7 +3504,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-216",
+      "id": "inazuma-camp-enemy-18968",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3517,7 +3517,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-217",
+      "id": "inazuma-camp-enemy-18967",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3530,7 +3530,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-218",
+      "id": "inazuma-camp-enemy-18776",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3543,7 +3543,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-219",
+      "id": "inazuma-camp-enemy-63544",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3570,7 +3570,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-220",
+      "id": "inazuma-camp-enemy-19878",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3590,7 +3590,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-221",
+      "id": "inazuma-camp-enemy-19660",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3603,7 +3603,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-222",
+      "id": "inazuma-camp-enemy-19390",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3630,7 +3630,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-223",
+      "id": "inazuma-camp-enemy-19370",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3664,7 +3664,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-224",
+      "id": "inazuma-camp-enemy-19354",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3698,7 +3698,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-225",
+      "id": "inazuma-camp-enemy-19352",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3711,7 +3711,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-226",
+      "id": "inazuma-camp-enemy-19342",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3724,7 +3724,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-227",
+      "id": "inazuma-camp-enemy-19304",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3744,7 +3744,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-228",
+      "id": "inazuma-camp-enemy-19305",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3757,7 +3757,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-229",
+      "id": "inazuma-camp-enemy-23421",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3777,7 +3777,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-230",
+      "id": "inazuma-camp-enemy-19662",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3790,7 +3790,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-231",
+      "id": "inazuma-camp-enemy-19454",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3803,7 +3803,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-232",
+      "id": "inazuma-camp-enemy-19400",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3816,7 +3816,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-233",
+      "id": "inazuma-camp-enemy-19391",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3836,7 +3836,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-234",
+      "id": "inazuma-camp-enemy-19384",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3849,7 +3849,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-235",
+      "id": "inazuma-camp-enemy-19361",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3862,7 +3862,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-236",
+      "id": "inazuma-camp-enemy-18969",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3875,7 +3875,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-237",
+      "id": "inazuma-camp-enemy-18966",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3888,7 +3888,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-238",
+      "id": "inazuma-camp-enemy-20368",
       "members": [
         {
           "enemyKindId": 22060101,
@@ -3901,7 +3901,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-239",
+      "id": "inazuma-camp-enemy-19887",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3928,7 +3928,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-240",
+      "id": "inazuma-camp-enemy-19884",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3941,7 +3941,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-241",
+      "id": "inazuma-camp-enemy-19883",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3954,7 +3954,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-242",
+      "id": "inazuma-camp-enemy-19657",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3967,7 +3967,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-243",
+      "id": "inazuma-camp-enemy-19652",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3980,7 +3980,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-244",
+      "id": "inazuma-camp-enemy-19651",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3993,7 +3993,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-245",
+      "id": "inazuma-camp-enemy-19644",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4006,7 +4006,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-246",
+      "id": "inazuma-camp-enemy-19469",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4019,7 +4019,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-247",
+      "id": "inazuma-camp-enemy-19468",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4032,7 +4032,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-248",
+      "id": "inazuma-camp-enemy-19463",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4066,7 +4066,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-249",
+      "id": "inazuma-camp-enemy-19462",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4079,7 +4079,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-250",
+      "id": "inazuma-camp-enemy-19459",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4092,7 +4092,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-251",
+      "id": "inazuma-camp-enemy-19457",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4105,7 +4105,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-252",
+      "id": "inazuma-camp-enemy-19456",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4118,7 +4118,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-253",
+      "id": "inazuma-camp-enemy-19453",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4131,7 +4131,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-254",
+      "id": "inazuma-camp-enemy-19450",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4144,7 +4144,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-255",
+      "id": "inazuma-camp-enemy-19389",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4157,7 +4157,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-256",
+      "id": "inazuma-camp-enemy-19383",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4170,7 +4170,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-257",
+      "id": "inazuma-camp-enemy-19375",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4183,7 +4183,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-258",
+      "id": "inazuma-camp-enemy-19364",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4196,7 +4196,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-259",
+      "id": "inazuma-camp-enemy-19359",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4209,7 +4209,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-260",
+      "id": "inazuma-camp-enemy-19357",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4222,7 +4222,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-261",
+      "id": "inazuma-camp-enemy-19346",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4235,7 +4235,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-262",
+      "id": "inazuma-camp-enemy-19341",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4248,7 +4248,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-263",
+      "id": "inazuma-camp-enemy-19864",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4261,7 +4261,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-264",
+      "id": "inazuma-camp-enemy-19633",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4274,7 +4274,7 @@
     },
     {
       "areaId": "tsurumi-island",
-      "id": "inazuma-camp-265",
+      "id": "inazuma-camp-enemy-19492",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4287,7 +4287,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-266",
+      "id": "inazuma-camp-enemy-88043",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4307,7 +4307,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-267",
+      "id": "inazuma-camp-enemy-60023",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4334,7 +4334,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-268",
+      "id": "inazuma-camp-enemy-60020",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4361,7 +4361,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-269",
+      "id": "inazuma-camp-enemy-49983",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4381,7 +4381,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-270",
+      "id": "inazuma-camp-enemy-49981",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4401,7 +4401,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-271",
+      "id": "inazuma-camp-enemy-49979",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4421,7 +4421,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-272",
+      "id": "inazuma-camp-enemy-17594",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4434,7 +4434,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-273",
+      "id": "inazuma-camp-enemy-17587",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4468,7 +4468,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-274",
+      "id": "inazuma-camp-enemy-17457",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4481,7 +4481,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-275",
+      "id": "inazuma-camp-enemy-17455",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4494,7 +4494,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-276",
+      "id": "inazuma-camp-enemy-17441",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4521,7 +4521,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-277",
+      "id": "inazuma-camp-enemy-17405",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4534,7 +4534,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-278",
+      "id": "inazuma-camp-enemy-87948",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4561,7 +4561,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-279",
+      "id": "inazuma-camp-enemy-87947",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4581,7 +4581,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-280",
+      "id": "inazuma-camp-enemy-87952",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4594,7 +4594,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-281",
+      "id": "inazuma-camp-enemy-87951",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4607,7 +4607,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-282",
+      "id": "inazuma-camp-enemy-87949",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4627,7 +4627,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-283",
+      "id": "inazuma-camp-enemy-87944",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4654,7 +4654,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-284",
+      "id": "inazuma-camp-enemy-17731",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4681,7 +4681,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-285",
+      "id": "inazuma-camp-enemy-17595",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4701,7 +4701,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-286",
+      "id": "inazuma-camp-enemy-17584",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4721,7 +4721,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-287",
+      "id": "inazuma-camp-enemy-17585",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4734,7 +4734,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-288",
+      "id": "inazuma-camp-enemy-17581",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4761,7 +4761,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-289",
+      "id": "inazuma-camp-enemy-17578",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4788,7 +4788,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-290",
+      "id": "inazuma-camp-enemy-17440",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4815,7 +4815,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-291",
+      "id": "inazuma-camp-enemy-17468",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4828,7 +4828,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-292",
+      "id": "inazuma-camp-enemy-17439",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4862,7 +4862,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-293",
+      "id": "inazuma-camp-enemy-17466",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4875,7 +4875,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-294",
+      "id": "inazuma-camp-enemy-17464",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4888,7 +4888,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-295",
+      "id": "inazuma-camp-enemy-16399",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4915,7 +4915,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-296",
+      "id": "inazuma-camp-enemy-17460",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4928,7 +4928,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-297",
+      "id": "inazuma-camp-enemy-17445",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4941,7 +4941,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-298",
+      "id": "inazuma-camp-enemy-17442",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4954,7 +4954,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-299",
+      "id": "inazuma-camp-enemy-17423",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -4988,7 +4988,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-300",
+      "id": "inazuma-camp-enemy-17402",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5015,7 +5015,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-301",
+      "id": "inazuma-camp-enemy-17430",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5028,7 +5028,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-302",
+      "id": "inazuma-camp-enemy-17428",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5041,7 +5041,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-303",
+      "id": "inazuma-camp-enemy-17426",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5054,7 +5054,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-304",
+      "id": "inazuma-camp-enemy-17420",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5067,7 +5067,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-305",
+      "id": "inazuma-camp-enemy-17419",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5080,7 +5080,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-306",
+      "id": "inazuma-camp-enemy-17410",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5093,7 +5093,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-307",
+      "id": "inazuma-camp-enemy-17401",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5106,7 +5106,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-308",
+      "id": "inazuma-camp-enemy-17400",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5119,7 +5119,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-309",
+      "id": "inazuma-camp-enemy-16479",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5146,7 +5146,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-310",
+      "id": "inazuma-camp-enemy-16478",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5159,7 +5159,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-311",
+      "id": "inazuma-camp-enemy-16474",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5193,7 +5193,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-312",
+      "id": "inazuma-camp-enemy-16471",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5213,7 +5213,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-313",
+      "id": "inazuma-camp-enemy-16467",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5226,7 +5226,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-314",
+      "id": "inazuma-camp-enemy-16465",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5246,7 +5246,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-315",
+      "id": "inazuma-camp-enemy-16455",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5273,7 +5273,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-316",
+      "id": "inazuma-camp-enemy-16458",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5286,7 +5286,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-317",
+      "id": "inazuma-camp-enemy-16453",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5306,7 +5306,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-318",
+      "id": "inazuma-camp-enemy-16450",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5319,7 +5319,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-319",
+      "id": "inazuma-camp-enemy-16445",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5332,7 +5332,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-320",
+      "id": "inazuma-camp-enemy-16442",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5345,7 +5345,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-321",
+      "id": "inazuma-camp-enemy-16436",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5358,7 +5358,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-322",
+      "id": "inazuma-camp-enemy-16417",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5371,7 +5371,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-323",
+      "id": "inazuma-camp-enemy-16416",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -5384,7 +5384,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-324",
+      "id": "inazuma-camp-enemy-88014",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -5397,7 +5397,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-325",
+      "id": "inazuma-camp-enemy-17388",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5417,7 +5417,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-326",
+      "id": "inazuma-camp-enemy-17422",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5437,7 +5437,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-327",
+      "id": "inazuma-camp-enemy-17425",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5457,7 +5457,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-328",
+      "id": "inazuma-camp-enemy-17421",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5470,7 +5470,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-329",
+      "id": "inazuma-camp-enemy-16602",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5490,7 +5490,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-330",
+      "id": "inazuma-camp-enemy-17392",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5503,7 +5503,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-331",
+      "id": "inazuma-camp-enemy-17391",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5516,7 +5516,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-332",
+      "id": "inazuma-camp-enemy-17389",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5529,7 +5529,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-333",
+      "id": "inazuma-camp-enemy-16610",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5549,7 +5549,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-334",
+      "id": "inazuma-camp-enemy-16604",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5562,7 +5562,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-335",
+      "id": "inazuma-camp-enemy-16597",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5596,7 +5596,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-336",
+      "id": "inazuma-camp-enemy-16596",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5609,7 +5609,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-337",
+      "id": "inazuma-camp-enemy-16593",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5622,7 +5622,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-338",
+      "id": "inazuma-camp-enemy-16592",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5635,7 +5635,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-339",
+      "id": "inazuma-camp-enemy-16583",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5655,7 +5655,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-340",
+      "id": "inazuma-camp-enemy-16586",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5668,7 +5668,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-341",
+      "id": "inazuma-camp-enemy-16581",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5688,7 +5688,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-342",
+      "id": "inazuma-camp-enemy-16582",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5701,7 +5701,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-343",
+      "id": "inazuma-camp-enemy-16580",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5714,7 +5714,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-344",
+      "id": "inazuma-camp-enemy-16577",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5727,7 +5727,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-345",
+      "id": "inazuma-camp-enemy-16576",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5740,7 +5740,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-346",
+      "id": "inazuma-camp-enemy-16573",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5753,7 +5753,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-347",
+      "id": "inazuma-camp-enemy-47946",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5766,7 +5766,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-348",
+      "id": "inazuma-camp-enemy-17447",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5779,7 +5779,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-349",
+      "id": "inazuma-camp-enemy-17446",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5792,7 +5792,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-350",
+      "id": "inazuma-camp-enemy-17431",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5805,7 +5805,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-351",
+      "id": "inazuma-camp-enemy-17418",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5818,7 +5818,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-352",
+      "id": "inazuma-camp-enemy-17417",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5831,7 +5831,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-353",
+      "id": "inazuma-camp-enemy-17412",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5844,7 +5844,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-354",
+      "id": "inazuma-camp-enemy-17390",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5864,7 +5864,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-355",
+      "id": "inazuma-camp-enemy-16608",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5877,7 +5877,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-356",
+      "id": "inazuma-camp-enemy-16606",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5890,7 +5890,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-357",
+      "id": "inazuma-camp-enemy-16603",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5903,7 +5903,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-358",
+      "id": "inazuma-camp-enemy-16595",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5916,7 +5916,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-359",
+      "id": "inazuma-camp-enemy-16594",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5929,7 +5929,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-360",
+      "id": "inazuma-camp-enemy-16590",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5942,7 +5942,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-361",
+      "id": "inazuma-camp-enemy-16589",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5955,7 +5955,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-362",
+      "id": "inazuma-camp-enemy-16579",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5968,7 +5968,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-363",
+      "id": "inazuma-camp-enemy-16578",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5981,7 +5981,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-364",
+      "id": "inazuma-camp-enemy-16574",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -5994,7 +5994,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-365",
+      "id": "inazuma-camp-enemy-16572",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6007,7 +6007,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-366",
+      "id": "inazuma-camp-enemy-17986",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6020,7 +6020,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-367",
+      "id": "inazuma-camp-enemy-17818",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6033,7 +6033,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-368",
+      "id": "inazuma-camp-enemy-17799",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6046,7 +6046,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-369",
+      "id": "inazuma-camp-enemy-17609",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6073,7 +6073,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-370",
+      "id": "inazuma-camp-enemy-17608",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6086,7 +6086,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-371",
+      "id": "inazuma-camp-enemy-17489",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6099,7 +6099,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-372",
+      "id": "inazuma-camp-enemy-17487",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6112,7 +6112,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-373",
+      "id": "inazuma-camp-enemy-17486",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6125,7 +6125,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-374",
+      "id": "inazuma-camp-enemy-17473",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6138,7 +6138,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-375",
+      "id": "inazuma-camp-enemy-17472",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6151,7 +6151,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-376",
+      "id": "inazuma-camp-enemy-17770",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6164,7 +6164,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-377",
+      "id": "inazuma-camp-enemy-17488",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6177,7 +6177,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-378",
+      "id": "inazuma-camp-enemy-16734",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6197,7 +6197,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-379",
+      "id": "inazuma-camp-enemy-17479",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6210,7 +6210,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-380",
+      "id": "inazuma-camp-enemy-17478",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6223,7 +6223,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-381",
+      "id": "inazuma-camp-enemy-17476",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6243,7 +6243,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-382",
+      "id": "inazuma-camp-enemy-17475",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6256,7 +6256,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-383",
+      "id": "inazuma-camp-enemy-17474",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6269,7 +6269,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-384",
+      "id": "inazuma-camp-enemy-17471",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6282,7 +6282,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-385",
+      "id": "inazuma-camp-enemy-16732",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6295,7 +6295,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-386",
+      "id": "inazuma-camp-enemy-16727",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6308,7 +6308,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-387",
+      "id": "inazuma-camp-enemy-16726",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6321,7 +6321,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-388",
+      "id": "inazuma-camp-enemy-16725",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6334,7 +6334,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-389",
+      "id": "inazuma-camp-enemy-17704",
       "members": [
         {
           "enemyKindId": 20070101,
@@ -6347,7 +6347,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-390",
+      "id": "inazuma-camp-enemy-16605",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6381,7 +6381,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-391",
+      "id": "inazuma-camp-enemy-16626",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6401,7 +6401,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-392",
+      "id": "inazuma-camp-enemy-17458",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6414,7 +6414,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-393",
+      "id": "inazuma-camp-enemy-17450",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6434,7 +6434,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-394",
+      "id": "inazuma-camp-enemy-17451",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6447,7 +6447,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-395",
+      "id": "inazuma-camp-enemy-16613",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6467,7 +6467,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-396",
+      "id": "inazuma-camp-enemy-17448",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6480,7 +6480,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-397",
+      "id": "inazuma-camp-enemy-16569",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6521,7 +6521,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-398",
+      "id": "inazuma-camp-enemy-16570",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6541,7 +6541,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-399",
+      "id": "inazuma-camp-enemy-16653",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6554,7 +6554,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-400",
+      "id": "inazuma-camp-enemy-16614",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6567,7 +6567,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-401",
+      "id": "inazuma-camp-enemy-16612",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -6580,7 +6580,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-402",
+      "id": "inazuma-camp-enemy-17485",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6593,7 +6593,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-403",
+      "id": "inazuma-camp-enemy-17482",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6606,7 +6606,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-404",
+      "id": "inazuma-camp-enemy-16777",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6619,7 +6619,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-405",
+      "id": "inazuma-camp-enemy-16776",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6632,7 +6632,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-406",
+      "id": "inazuma-camp-enemy-16773",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6645,7 +6645,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-407",
+      "id": "inazuma-camp-enemy-16759",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6658,7 +6658,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-408",
+      "id": "inazuma-camp-enemy-16757",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6671,7 +6671,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-409",
+      "id": "inazuma-camp-enemy-17483",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -6684,7 +6684,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-410",
+      "id": "inazuma-camp-enemy-17481",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6697,7 +6697,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-411",
+      "id": "inazuma-camp-enemy-16774",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6710,7 +6710,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-412",
+      "id": "inazuma-camp-enemy-16772",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6723,7 +6723,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-413",
+      "id": "inazuma-camp-enemy-16771",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6736,7 +6736,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-414",
+      "id": "inazuma-camp-enemy-16768",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6763,7 +6763,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-415",
+      "id": "inazuma-camp-enemy-16764",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6790,7 +6790,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-416",
+      "id": "inazuma-camp-enemy-16765",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6803,7 +6803,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-417",
+      "id": "inazuma-camp-enemy-16763",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6816,7 +6816,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-418",
+      "id": "inazuma-camp-enemy-16758",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6843,7 +6843,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-419",
+      "id": "inazuma-camp-enemy-16609",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6863,7 +6863,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-420",
+      "id": "inazuma-camp-enemy-17452",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6876,7 +6876,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-421",
+      "id": "inazuma-camp-enemy-16591",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6889,7 +6889,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-422",
+      "id": "inazuma-camp-enemy-16588",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6902,7 +6902,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-423",
+      "id": "inazuma-camp-enemy-16575",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6915,7 +6915,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-424",
+      "id": "inazuma-camp-enemy-17453",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -6935,7 +6935,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-425",
+      "id": "inazuma-camp-enemy-17408",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -6962,7 +6962,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-426",
+      "id": "inazuma-camp-enemy-17407",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -6975,7 +6975,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-427",
+      "id": "inazuma-camp-enemy-17406",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -6988,7 +6988,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-428",
+      "id": "inazuma-camp-enemy-17394",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7015,7 +7015,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-429",
+      "id": "inazuma-camp-enemy-16647",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7028,7 +7028,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-430",
+      "id": "inazuma-camp-enemy-16646",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7041,7 +7041,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-431",
+      "id": "inazuma-camp-enemy-16645",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7054,7 +7054,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-432",
+      "id": "inazuma-camp-enemy-16644",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7067,7 +7067,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-433",
+      "id": "inazuma-camp-enemy-16643",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7080,7 +7080,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-434",
+      "id": "inazuma-camp-enemy-16642",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7093,7 +7093,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-435",
+      "id": "inazuma-camp-enemy-16639",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7120,7 +7120,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-436",
+      "id": "inazuma-camp-enemy-16636",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7140,7 +7140,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-437",
+      "id": "inazuma-camp-enemy-16635",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7153,7 +7153,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-438",
+      "id": "inazuma-camp-enemy-16634",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7166,7 +7166,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-439",
+      "id": "inazuma-camp-enemy-16633",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7179,7 +7179,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-440",
+      "id": "inazuma-camp-enemy-16630",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7206,7 +7206,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-441",
+      "id": "inazuma-camp-enemy-16627",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7233,7 +7233,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-442",
+      "id": "inazuma-camp-enemy-16624",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7253,7 +7253,7 @@
     },
     {
       "areaId": "seirai-island",
-      "id": "inazuma-camp-443",
+      "id": "inazuma-camp-enemy-16615",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7273,7 +7273,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-444",
+      "id": "inazuma-camp-enemy-88028",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -7286,7 +7286,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-445",
+      "id": "inazuma-camp-enemy-14135",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -7299,7 +7299,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-446",
+      "id": "inazuma-camp-enemy-87878",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -7312,7 +7312,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-447",
+      "id": "inazuma-camp-enemy-13845",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -7325,7 +7325,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-448",
+      "id": "inazuma-camp-enemy-85880",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -7345,7 +7345,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-449",
+      "id": "inazuma-camp-enemy-13963",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -7358,7 +7358,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-450",
+      "id": "inazuma-camp-enemy-85864",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7371,7 +7371,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-451",
+      "id": "inazuma-camp-enemy-15657",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7384,7 +7384,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-452",
+      "id": "inazuma-camp-enemy-15656",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7397,7 +7397,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-453",
+      "id": "inazuma-camp-enemy-14422",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7417,7 +7417,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-454",
+      "id": "inazuma-camp-enemy-14207",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7430,7 +7430,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-455",
+      "id": "inazuma-camp-enemy-14179",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7443,7 +7443,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-456",
+      "id": "inazuma-camp-enemy-14178",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7456,7 +7456,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-457",
+      "id": "inazuma-camp-enemy-14176",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7476,7 +7476,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-458",
+      "id": "inazuma-camp-enemy-14175",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7489,7 +7489,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-459",
+      "id": "inazuma-camp-enemy-14174",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7502,7 +7502,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-460",
+      "id": "inazuma-camp-enemy-14171",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7529,7 +7529,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-461",
+      "id": "inazuma-camp-enemy-14170",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7542,7 +7542,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-462",
+      "id": "inazuma-camp-enemy-14169",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7555,7 +7555,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-463",
+      "id": "inazuma-camp-enemy-14165",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7568,7 +7568,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-464",
+      "id": "inazuma-camp-enemy-14024",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7581,7 +7581,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-465",
+      "id": "inazuma-camp-enemy-14023",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7594,7 +7594,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-466",
+      "id": "inazuma-camp-enemy-14022",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7607,7 +7607,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-467",
+      "id": "inazuma-camp-enemy-14021",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7620,7 +7620,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-468",
+      "id": "inazuma-camp-enemy-13934",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7633,7 +7633,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-469",
+      "id": "inazuma-camp-enemy-13931",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7653,7 +7653,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-470",
+      "id": "inazuma-camp-enemy-13930",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7666,7 +7666,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-471",
+      "id": "inazuma-camp-enemy-13926",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7700,7 +7700,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-472",
+      "id": "inazuma-camp-enemy-13924",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7713,7 +7713,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-473",
+      "id": "inazuma-camp-enemy-13838",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7733,7 +7733,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-474",
+      "id": "inazuma-camp-enemy-13613",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7767,7 +7767,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-475",
+      "id": "inazuma-camp-enemy-13834",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7780,7 +7780,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-476",
+      "id": "inazuma-camp-enemy-13831",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7807,7 +7807,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-477",
+      "id": "inazuma-camp-enemy-13830",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7820,7 +7820,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-478",
+      "id": "inazuma-camp-enemy-13829",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7833,7 +7833,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-479",
+      "id": "inazuma-camp-enemy-13827",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7853,7 +7853,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-480",
+      "id": "inazuma-camp-enemy-13459",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7873,7 +7873,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-481",
+      "id": "inazuma-camp-enemy-13717",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7900,7 +7900,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-482",
+      "id": "inazuma-camp-enemy-13612",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7913,7 +7913,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-483",
+      "id": "inazuma-camp-enemy-13611",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7926,7 +7926,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-484",
+      "id": "inazuma-camp-enemy-13489",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -7946,7 +7946,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-485",
+      "id": "inazuma-camp-enemy-14323",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -7973,7 +7973,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-486",
+      "id": "inazuma-camp-enemy-14910",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8000,7 +8000,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-487",
+      "id": "inazuma-camp-enemy-63441",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8027,7 +8027,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-488",
+      "id": "inazuma-camp-enemy-14416",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8047,7 +8047,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-489",
+      "id": "inazuma-camp-enemy-13198",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8067,7 +8067,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-490",
+      "id": "inazuma-camp-enemy-13202",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8087,7 +8087,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-491",
+      "id": "inazuma-camp-enemy-14426",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8135,7 +8135,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-492",
+      "id": "inazuma-camp-enemy-13197",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8162,7 +8162,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-493",
+      "id": "inazuma-camp-enemy-49972",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8189,7 +8189,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-494",
+      "id": "inazuma-camp-enemy-47935",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8209,7 +8209,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-495",
+      "id": "inazuma-camp-enemy-47932",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8236,7 +8236,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-496",
+      "id": "inazuma-camp-enemy-14418",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8263,7 +8263,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-497",
+      "id": "inazuma-camp-enemy-14168",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8276,7 +8276,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-498",
+      "id": "inazuma-camp-enemy-14167",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8289,7 +8289,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-499",
+      "id": "inazuma-camp-enemy-14166",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8302,7 +8302,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-500",
+      "id": "inazuma-camp-enemy-13201",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8315,7 +8315,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-501",
+      "id": "inazuma-camp-enemy-13200",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8328,7 +8328,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-502",
+      "id": "inazuma-camp-enemy-13199",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -8341,7 +8341,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-503",
+      "id": "inazuma-camp-enemy-57721",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8361,7 +8361,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-504",
+      "id": "inazuma-camp-enemy-23111",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8374,7 +8374,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-505",
+      "id": "inazuma-camp-enemy-17987",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8387,7 +8387,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-506",
+      "id": "inazuma-camp-enemy-15141",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8414,7 +8414,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-507",
+      "id": "inazuma-camp-enemy-14312",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8427,7 +8427,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-508",
+      "id": "inazuma-camp-enemy-13935",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8440,7 +8440,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-509",
+      "id": "inazuma-camp-enemy-13846",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -8453,7 +8453,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-510",
+      "id": "inazuma-camp-enemy-14092",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8473,7 +8473,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-511",
+      "id": "inazuma-camp-enemy-14089",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -8493,7 +8493,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-512",
+      "id": "inazuma-camp-enemy-13195",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -8520,7 +8520,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-513",
+      "id": "inazuma-camp-enemy-17766",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -8554,7 +8554,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-514",
+      "id": "inazuma-camp-enemy-14421",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -8574,7 +8574,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-515",
+      "id": "inazuma-camp-enemy-13196",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -8587,7 +8587,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-516",
+      "id": "inazuma-camp-enemy-15251",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8600,7 +8600,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-517",
+      "id": "inazuma-camp-enemy-15250",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8613,7 +8613,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-518",
+      "id": "inazuma-camp-enemy-15249",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8626,7 +8626,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-519",
+      "id": "inazuma-camp-enemy-15248",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8639,7 +8639,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-520",
+      "id": "inazuma-camp-enemy-15247",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8652,7 +8652,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-521",
+      "id": "inazuma-camp-enemy-15246",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -8665,7 +8665,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-522",
+      "id": "inazuma-camp-enemy-14911",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8699,7 +8699,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-523",
+      "id": "inazuma-camp-enemy-14909",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8712,7 +8712,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-524",
+      "id": "inazuma-camp-enemy-14908",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8725,7 +8725,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-525",
+      "id": "inazuma-camp-enemy-14427",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8738,7 +8738,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-526",
+      "id": "inazuma-camp-enemy-14321",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8751,7 +8751,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-527",
+      "id": "inazuma-camp-enemy-14309",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8764,7 +8764,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-528",
+      "id": "inazuma-camp-enemy-14307",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8777,7 +8777,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-529",
+      "id": "inazuma-camp-enemy-14306",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8790,7 +8790,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-530",
+      "id": "inazuma-camp-enemy-14304",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8803,7 +8803,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-531",
+      "id": "inazuma-camp-enemy-14094",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8816,7 +8816,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-532",
+      "id": "inazuma-camp-enemy-14093",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8829,7 +8829,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-533",
+      "id": "inazuma-camp-enemy-14091",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8842,7 +8842,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-534",
+      "id": "inazuma-camp-enemy-14090",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8855,7 +8855,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-535",
+      "id": "inazuma-camp-enemy-14088",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8868,7 +8868,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-536",
+      "id": "inazuma-camp-enemy-13876",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -8881,7 +8881,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-537",
+      "id": "inazuma-camp-enemy-14425",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -8894,7 +8894,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-538",
+      "id": "inazuma-camp-enemy-14417",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -8907,7 +8907,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-539",
+      "id": "inazuma-camp-enemy-14310",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -8920,7 +8920,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-540",
+      "id": "inazuma-camp-enemy-14308",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -8933,7 +8933,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-541",
+      "id": "inazuma-camp-enemy-14305",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -8946,7 +8946,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-542",
+      "id": "inazuma-camp-enemy-14134",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -8959,7 +8959,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-543",
+      "id": "inazuma-camp-enemy-13962",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -8972,7 +8972,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-544",
+      "id": "inazuma-camp-enemy-13847",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -8985,7 +8985,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-545",
+      "id": "inazuma-camp-enemy-13727",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -8998,7 +8998,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-546",
+      "id": "inazuma-camp-enemy-13466",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -9011,7 +9011,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-547",
+      "id": "inazuma-camp-enemy-13936",
       "members": [
         {
           "enemyKindId": 24010201,
@@ -9024,7 +9024,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-548",
+      "id": "inazuma-camp-enemy-13852",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9051,7 +9051,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-549",
+      "id": "inazuma-camp-enemy-13850",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9071,7 +9071,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-550",
+      "id": "inazuma-camp-enemy-13849",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -9084,7 +9084,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-551",
+      "id": "inazuma-camp-enemy-13853",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -9097,7 +9097,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-552",
+      "id": "inazuma-camp-enemy-13465",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -9110,7 +9110,7 @@
     },
     {
       "areaId": "narukami-island",
-      "id": "inazuma-camp-553",
+      "id": "inazuma-camp-enemy-13356",
       "members": [
         {
           "enemyKindId": 24021101,
@@ -9123,7 +9123,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-554",
+      "id": "inazuma-camp-enemy-87857",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9136,7 +9136,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-555",
+      "id": "inazuma-camp-enemy-85867",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9156,7 +9156,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-556",
+      "id": "inazuma-camp-enemy-26711",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9183,7 +9183,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-557",
+      "id": "inazuma-camp-enemy-15805",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9196,7 +9196,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-558",
+      "id": "inazuma-camp-enemy-14276",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9209,7 +9209,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-559",
+      "id": "inazuma-camp-enemy-14275",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9222,7 +9222,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-560",
+      "id": "inazuma-camp-enemy-14159",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9249,7 +9249,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-561",
+      "id": "inazuma-camp-enemy-14156",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9262,7 +9262,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-562",
+      "id": "inazuma-camp-enemy-13603",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9296,7 +9296,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-563",
+      "id": "inazuma-camp-enemy-13601",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9323,7 +9323,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-564",
+      "id": "inazuma-camp-enemy-13600",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9350,7 +9350,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-565",
+      "id": "inazuma-camp-enemy-14009",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9377,7 +9377,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-566",
+      "id": "inazuma-camp-enemy-13602",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9390,7 +9390,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-567",
+      "id": "inazuma-camp-enemy-13598",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9403,7 +9403,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-568",
+      "id": "inazuma-camp-enemy-13595",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9430,7 +9430,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-569",
+      "id": "inazuma-camp-enemy-13594",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9443,7 +9443,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-570",
+      "id": "inazuma-camp-enemy-13593",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9456,7 +9456,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-571",
+      "id": "inazuma-camp-enemy-13589",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9469,7 +9469,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-572",
+      "id": "inazuma-camp-enemy-13588",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9482,7 +9482,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-573",
+      "id": "inazuma-camp-enemy-13585",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9509,7 +9509,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-574",
+      "id": "inazuma-camp-enemy-13584",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9522,7 +9522,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-575",
+      "id": "inazuma-camp-enemy-13456",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9549,7 +9549,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-576",
+      "id": "inazuma-camp-enemy-13455",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9562,7 +9562,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-577",
+      "id": "inazuma-camp-enemy-13451",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9575,7 +9575,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-578",
+      "id": "inazuma-camp-enemy-13448",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9602,7 +9602,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-579",
+      "id": "inazuma-camp-enemy-13444",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9636,7 +9636,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-580",
+      "id": "inazuma-camp-enemy-13442",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9656,7 +9656,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-581",
+      "id": "inazuma-camp-enemy-13439",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9683,7 +9683,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-582",
+      "id": "inazuma-camp-enemy-13435",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9717,7 +9717,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-583",
+      "id": "inazuma-camp-enemy-13434",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9730,7 +9730,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-584",
+      "id": "inazuma-camp-enemy-13430",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9764,7 +9764,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-585",
+      "id": "inazuma-camp-enemy-13426",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9791,7 +9791,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-586",
+      "id": "inazuma-camp-enemy-13423",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9811,7 +9811,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-587",
+      "id": "inazuma-camp-enemy-13422",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9824,7 +9824,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-588",
+      "id": "inazuma-camp-enemy-13421",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9837,7 +9837,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-589",
+      "id": "inazuma-camp-enemy-13420",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9850,7 +9850,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-590",
+      "id": "inazuma-camp-enemy-13389",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9863,7 +9863,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-591",
+      "id": "inazuma-camp-enemy-13342",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -9876,7 +9876,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-592",
+      "id": "inazuma-camp-enemy-14164",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9903,7 +9903,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-593",
+      "id": "inazuma-camp-enemy-14902",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9916,7 +9916,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-594",
+      "id": "inazuma-camp-enemy-14586",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9929,7 +9929,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-595",
+      "id": "inazuma-camp-enemy-14584",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9942,7 +9942,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-596",
+      "id": "inazuma-camp-enemy-14583",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9955,7 +9955,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-597",
+      "id": "inazuma-camp-enemy-14582",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9968,7 +9968,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-598",
+      "id": "inazuma-camp-enemy-14155",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9981,7 +9981,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-599",
+      "id": "inazuma-camp-enemy-14153",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -9994,7 +9994,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-600",
+      "id": "inazuma-camp-enemy-14280",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10028,7 +10028,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-601",
+      "id": "inazuma-camp-enemy-15039",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10055,7 +10055,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-602",
+      "id": "inazuma-camp-enemy-14904",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10082,7 +10082,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-603",
+      "id": "inazuma-camp-enemy-14903",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10109,7 +10109,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-604",
+      "id": "inazuma-camp-enemy-14905",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10129,7 +10129,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-605",
+      "id": "inazuma-camp-enemy-14318",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10156,7 +10156,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-606",
+      "id": "inazuma-camp-enemy-14588",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10183,7 +10183,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-607",
+      "id": "inazuma-camp-enemy-14587",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10210,7 +10210,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-608",
+      "id": "inazuma-camp-enemy-63455",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10237,7 +10237,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-609",
+      "id": "inazuma-camp-enemy-14589",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10264,7 +10264,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-610",
+      "id": "inazuma-camp-enemy-14273",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10298,7 +10298,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-611",
+      "id": "inazuma-camp-enemy-14272",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10325,7 +10325,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-612",
+      "id": "inazuma-camp-enemy-14279",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10352,7 +10352,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-613",
+      "id": "inazuma-camp-enemy-14430",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10365,7 +10365,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-614",
+      "id": "inazuma-camp-enemy-14281",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10378,7 +10378,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-615",
+      "id": "inazuma-camp-enemy-23612",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10391,7 +10391,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-616",
+      "id": "inazuma-camp-enemy-15043",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10404,7 +10404,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-617",
+      "id": "inazuma-camp-enemy-15040",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10417,7 +10417,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-618",
+      "id": "inazuma-camp-enemy-13629",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10437,7 +10437,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-619",
+      "id": "inazuma-camp-enemy-13628",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10450,7 +10450,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-620",
+      "id": "inazuma-camp-enemy-13627",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10463,7 +10463,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-621",
+      "id": "inazuma-camp-enemy-13625",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -10476,7 +10476,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-622",
+      "id": "inazuma-camp-enemy-14278",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10496,7 +10496,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-623",
+      "id": "inazuma-camp-enemy-15803",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10516,7 +10516,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-624",
+      "id": "inazuma-camp-enemy-14901",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10529,7 +10529,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-625",
+      "id": "inazuma-camp-enemy-14593",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10542,7 +10542,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-626",
+      "id": "inazuma-camp-enemy-14592",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10555,7 +10555,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-627",
+      "id": "inazuma-camp-enemy-14590",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10575,7 +10575,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-628",
+      "id": "inazuma-camp-enemy-14585",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10588,7 +10588,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-629",
+      "id": "inazuma-camp-enemy-14274",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10601,7 +10601,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-630",
+      "id": "inazuma-camp-enemy-14158",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10614,7 +10614,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-631",
+      "id": "inazuma-camp-enemy-14157",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10627,7 +10627,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-632",
+      "id": "inazuma-camp-enemy-13185",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10640,7 +10640,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-633",
+      "id": "inazuma-camp-enemy-13184",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10653,7 +10653,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-634",
+      "id": "inazuma-camp-enemy-13183",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -10666,7 +10666,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-635",
+      "id": "inazuma-camp-enemy-15257",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -10679,7 +10679,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-636",
+      "id": "inazuma-camp-enemy-15254",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -10692,7 +10692,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-637",
+      "id": "inazuma-camp-enemy-14180",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -10705,7 +10705,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-638",
+      "id": "inazuma-camp-enemy-14597",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -10718,7 +10718,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-639",
+      "id": "inazuma-camp-enemy-14581",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -10731,7 +10731,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-640",
+      "id": "inazuma-camp-enemy-14277",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -10744,7 +10744,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-641",
+      "id": "inazuma-camp-enemy-14154",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -10757,7 +10757,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-642",
+      "id": "inazuma-camp-enemy-14181",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -10770,7 +10770,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-643",
+      "id": "inazuma-camp-enemy-13626",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -10783,7 +10783,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-644",
+      "id": "inazuma-camp-enemy-13464",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -10796,7 +10796,7 @@
     },
     {
       "areaId": "yashiori-island",
-      "id": "inazuma-camp-645",
+      "id": "inazuma-camp-enemy-13668",
       "members": [
         {
           "enemyKindId": 25090101,
@@ -10809,7 +10809,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-646",
+      "id": "inazuma-camp-enemy-63542",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10822,7 +10822,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-647",
+      "id": "inazuma-camp-enemy-63471",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10856,7 +10856,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-648",
+      "id": "inazuma-camp-enemy-47976",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10883,7 +10883,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-649",
+      "id": "inazuma-camp-enemy-17573",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10896,7 +10896,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-650",
+      "id": "inazuma-camp-enemy-17572",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10909,7 +10909,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-651",
+      "id": "inazuma-camp-enemy-17569",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10936,7 +10936,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-652",
+      "id": "inazuma-camp-enemy-17565",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10956,7 +10956,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-653",
+      "id": "inazuma-camp-enemy-17561",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10969,7 +10969,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-654",
+      "id": "inazuma-camp-enemy-17552",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10982,7 +10982,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-655",
+      "id": "inazuma-camp-enemy-17551",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -10995,7 +10995,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-656",
+      "id": "inazuma-camp-enemy-20207",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11008,7 +11008,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-657",
+      "id": "inazuma-camp-enemy-17798",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11021,7 +11021,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-658",
+      "id": "inazuma-camp-enemy-17606",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11034,7 +11034,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-659",
+      "id": "inazuma-camp-enemy-17603",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11047,7 +11047,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-660",
+      "id": "inazuma-camp-enemy-17599",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11060,7 +11060,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-661",
+      "id": "inazuma-camp-enemy-17597",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11080,7 +11080,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-662",
+      "id": "inazuma-camp-enemy-17490",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11107,7 +11107,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-663",
+      "id": "inazuma-camp-enemy-16710",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -11120,7 +11120,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-664",
+      "id": "inazuma-camp-enemy-17695",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11133,7 +11133,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-665",
+      "id": "inazuma-camp-enemy-17577",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11146,7 +11146,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-666",
+      "id": "inazuma-camp-enemy-17576",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11159,7 +11159,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-667",
+      "id": "inazuma-camp-enemy-17575",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11172,7 +11172,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-668",
+      "id": "inazuma-camp-enemy-17574",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11185,7 +11185,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-669",
+      "id": "inazuma-camp-enemy-17568",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11198,7 +11198,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-670",
+      "id": "inazuma-camp-enemy-17562",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11218,7 +11218,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-671",
+      "id": "inazuma-camp-enemy-17557",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11231,7 +11231,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-672",
+      "id": "inazuma-camp-enemy-17544",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11244,7 +11244,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-673",
+      "id": "inazuma-camp-enemy-17543",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11257,7 +11257,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-674",
+      "id": "inazuma-camp-enemy-16697",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11270,7 +11270,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-675",
+      "id": "inazuma-camp-enemy-16696",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11283,7 +11283,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-676",
+      "id": "inazuma-camp-enemy-16695",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11296,7 +11296,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-677",
+      "id": "inazuma-camp-enemy-16692",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11323,7 +11323,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-678",
+      "id": "inazuma-camp-enemy-16689",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11350,7 +11350,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-679",
+      "id": "inazuma-camp-enemy-16686",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11377,7 +11377,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-680",
+      "id": "inazuma-camp-enemy-16684",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11397,7 +11397,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-681",
+      "id": "inazuma-camp-enemy-16682",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11417,7 +11417,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-682",
+      "id": "inazuma-camp-enemy-16681",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11430,7 +11430,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-683",
+      "id": "inazuma-camp-enemy-16679",
       "members": [
         {
           "enemyKindId": 25080201,
@@ -11450,7 +11450,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-684",
+      "id": "inazuma-camp-enemy-17607",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -11463,7 +11463,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-685",
+      "id": "inazuma-camp-enemy-17605",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -11476,7 +11476,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-686",
+      "id": "inazuma-camp-enemy-16722",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -11489,7 +11489,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-687",
+      "id": "inazuma-camp-enemy-16719",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -11502,7 +11502,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-688",
+      "id": "inazuma-camp-enemy-16718",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -11515,7 +11515,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-689",
+      "id": "inazuma-camp-enemy-17602",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -11528,7 +11528,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-690",
+      "id": "inazuma-camp-enemy-16702",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -11541,7 +11541,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-691",
+      "id": "inazuma-camp-enemy-17600",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -11561,7 +11561,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-692",
+      "id": "inazuma-camp-enemy-16721",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -11588,7 +11588,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-693",
+      "id": "inazuma-camp-enemy-16720",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -11601,7 +11601,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-694",
+      "id": "inazuma-camp-enemy-16717",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -11614,7 +11614,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-695",
+      "id": "inazuma-camp-enemy-17567",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11627,7 +11627,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-696",
+      "id": "inazuma-camp-enemy-17560",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11647,7 +11647,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-697",
+      "id": "inazuma-camp-enemy-17548",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11674,7 +11674,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-698",
+      "id": "inazuma-camp-enemy-17540",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11701,7 +11701,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-699",
+      "id": "inazuma-camp-enemy-17386",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11714,7 +11714,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-700",
+      "id": "inazuma-camp-enemy-17385",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11727,7 +11727,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-701",
+      "id": "inazuma-camp-enemy-16510",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11754,7 +11754,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-702",
+      "id": "inazuma-camp-enemy-16506",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11774,7 +11774,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-703",
+      "id": "inazuma-camp-enemy-16515",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11787,7 +11787,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-704",
+      "id": "inazuma-camp-enemy-16514",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11800,7 +11800,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-705",
+      "id": "inazuma-camp-enemy-16513",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11813,7 +11813,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-706",
+      "id": "inazuma-camp-enemy-16512",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11826,7 +11826,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-707",
+      "id": "inazuma-camp-enemy-16505",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11839,7 +11839,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-708",
+      "id": "inazuma-camp-enemy-16504",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11852,7 +11852,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-709",
+      "id": "inazuma-camp-enemy-16503",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11865,7 +11865,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-710",
+      "id": "inazuma-camp-enemy-16501",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11878,7 +11878,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-711",
+      "id": "inazuma-camp-enemy-16497",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11912,7 +11912,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-712",
+      "id": "inazuma-camp-enemy-16495",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11932,7 +11932,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-713",
+      "id": "inazuma-camp-enemy-16493",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11952,7 +11952,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-714",
+      "id": "inazuma-camp-enemy-16490",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11972,7 +11972,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-715",
+      "id": "inazuma-camp-enemy-16489",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11985,7 +11985,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-716",
+      "id": "inazuma-camp-enemy-16488",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -11998,7 +11998,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-717",
+      "id": "inazuma-camp-enemy-16482",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -12025,7 +12025,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-718",
+      "id": "inazuma-camp-enemy-16485",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -12038,7 +12038,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-719",
+      "id": "inazuma-camp-enemy-16483",
       "members": [
         {
           "enemyKindId": 20060301,
@@ -12051,7 +12051,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-720",
+      "id": "inazuma-camp-enemy-17559",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12064,7 +12064,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-721",
+      "id": "inazuma-camp-enemy-16663",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12084,7 +12084,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-722",
+      "id": "inazuma-camp-enemy-16662",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12104,7 +12104,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-723",
+      "id": "inazuma-camp-enemy-17381",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12124,7 +12124,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-724",
+      "id": "inazuma-camp-enemy-16660",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -12137,7 +12137,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-725",
+      "id": "inazuma-camp-enemy-17556",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -12150,7 +12150,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-726",
+      "id": "inazuma-camp-enemy-17382",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -12163,7 +12163,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-727",
+      "id": "inazuma-camp-enemy-16658",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -12176,7 +12176,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-728",
+      "id": "inazuma-camp-enemy-16656",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -12189,7 +12189,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-729",
+      "id": "inazuma-camp-enemy-17553",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -12209,7 +12209,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-730",
+      "id": "inazuma-camp-enemy-17554",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -12222,7 +12222,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-731",
+      "id": "inazuma-camp-enemy-17494",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12235,7 +12235,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-732",
+      "id": "inazuma-camp-enemy-17493",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -12248,7 +12248,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-733",
+      "id": "inazuma-camp-enemy-16707",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -12261,7 +12261,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-734",
+      "id": "inazuma-camp-enemy-16706",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -12274,7 +12274,7 @@
     },
     {
       "areaId": "watatsumi-island",
-      "id": "inazuma-camp-735",
+      "id": "inazuma-camp-enemy-16705",
       "members": [
         {
           "enemyKindId": 22010101,

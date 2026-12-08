@@ -44,8 +44,8 @@ describe(buildEnemyCamps, () => {
     );
 
     expect(camps.map(({ areaId, id }) => ({ areaId, id }))).toStrictEqual([
-      { areaId: "area-west", id: "mondstadt-camp-1" },
-      { areaId: "area-east", id: "mondstadt-camp-2" },
+      { areaId: "area-west", id: "mondstadt-camp-enemy-1" },
+      { areaId: "area-east", id: "mondstadt-camp-enemy-2" },
     ]);
   });
 

@@ -2,7 +2,7 @@
   "enemyCamps": [
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-1",
+      "id": "fontaine-camp-enemy-105905",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -15,7 +15,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-2",
+      "id": "fontaine-camp-enemy-97686",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -28,7 +28,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-3",
+      "id": "fontaine-camp-enemy-58172",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -41,7 +41,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-4",
+      "id": "fontaine-camp-enemy-56965",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -54,7 +54,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-5",
+      "id": "fontaine-camp-enemy-105904",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -67,7 +67,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-6",
+      "id": "fontaine-camp-enemy-105903",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -80,7 +80,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-7",
+      "id": "fontaine-camp-enemy-105902",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -93,7 +93,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-8",
+      "id": "fontaine-camp-enemy-105899",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -120,7 +120,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-9",
+      "id": "fontaine-camp-enemy-98534",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -133,7 +133,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-10",
+      "id": "fontaine-camp-enemy-98533",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -146,7 +146,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-11",
+      "id": "fontaine-camp-enemy-98532",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -159,7 +159,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-12",
+      "id": "fontaine-camp-enemy-98531",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -172,7 +172,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-13",
+      "id": "fontaine-camp-enemy-97688",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -213,7 +213,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-14",
+      "id": "fontaine-camp-enemy-60026",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -254,7 +254,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-15",
+      "id": "fontaine-camp-enemy-58173",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -274,7 +274,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-16",
+      "id": "fontaine-camp-enemy-57286",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -287,7 +287,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-17",
+      "id": "fontaine-camp-enemy-57284",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -307,7 +307,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-18",
+      "id": "fontaine-camp-enemy-56861",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -327,7 +327,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-19",
+      "id": "fontaine-camp-enemy-69506",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -340,7 +340,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-20",
+      "id": "fontaine-camp-enemy-56867",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -360,7 +360,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-21",
+      "id": "fontaine-camp-enemy-56868",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -387,7 +387,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-22",
+      "id": "fontaine-camp-enemy-56866",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -400,7 +400,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-23",
+      "id": "fontaine-camp-enemy-56865",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -413,7 +413,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-24",
+      "id": "fontaine-camp-enemy-57163",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -433,7 +433,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-25",
+      "id": "fontaine-camp-enemy-57172",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -453,7 +453,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-26",
+      "id": "fontaine-camp-enemy-57170",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -466,7 +466,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-27",
+      "id": "fontaine-camp-enemy-57167",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -486,7 +486,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-28",
+      "id": "fontaine-camp-enemy-57157",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -499,7 +499,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-29",
+      "id": "fontaine-camp-enemy-57151",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -519,7 +519,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-30",
+      "id": "fontaine-camp-enemy-57123",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -532,7 +532,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-31",
+      "id": "fontaine-camp-enemy-57122",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -545,7 +545,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-32",
+      "id": "fontaine-camp-enemy-56864",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -558,7 +558,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-33",
+      "id": "fontaine-camp-enemy-56863",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -571,7 +571,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-34",
+      "id": "fontaine-camp-enemy-56860",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -584,7 +584,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-35",
+      "id": "fontaine-camp-enemy-56859",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -597,7 +597,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-36",
+      "id": "fontaine-camp-enemy-56857",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -617,7 +617,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-37",
+      "id": "fontaine-camp-enemy-56855",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -630,7 +630,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-38",
+      "id": "fontaine-camp-enemy-56852",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -643,7 +643,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-39",
+      "id": "fontaine-camp-enemy-56851",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -656,7 +656,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-40",
+      "id": "fontaine-camp-enemy-56849",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -676,7 +676,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-41",
+      "id": "fontaine-camp-enemy-56848",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -689,7 +689,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-42",
+      "id": "fontaine-camp-enemy-56846",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -702,7 +702,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-43",
+      "id": "fontaine-camp-enemy-56840",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -722,7 +722,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-44",
+      "id": "fontaine-camp-enemy-56838",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -735,7 +735,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-45",
+      "id": "fontaine-camp-enemy-56837",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -748,7 +748,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-46",
+      "id": "fontaine-camp-enemy-56720",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -761,7 +761,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-47",
+      "id": "fontaine-camp-enemy-57171",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -774,7 +774,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-48",
+      "id": "fontaine-camp-enemy-57166",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -787,7 +787,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-49",
+      "id": "fontaine-camp-enemy-56854",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -800,7 +800,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-50",
+      "id": "fontaine-camp-enemy-54911",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -820,7 +820,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-51",
+      "id": "fontaine-camp-enemy-54910",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -833,7 +833,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-52",
+      "id": "fontaine-camp-enemy-57115",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -846,7 +846,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-53",
+      "id": "fontaine-camp-enemy-56856",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -859,7 +859,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-54",
+      "id": "fontaine-camp-enemy-56842",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -886,7 +886,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-55",
+      "id": "fontaine-camp-enemy-56853",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -899,7 +899,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-56",
+      "id": "fontaine-camp-enemy-56847",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -912,7 +912,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-57",
+      "id": "fontaine-camp-enemy-56845",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -925,7 +925,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-58",
+      "id": "fontaine-camp-enemy-56839",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -938,7 +938,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-59",
+      "id": "fontaine-camp-enemy-54909",
       "members": [
         {
           "enemyKindId": 24080101,
@@ -951,7 +951,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-60",
+      "id": "fontaine-camp-enemy-54900",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -964,7 +964,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-61",
+      "id": "fontaine-camp-enemy-54899",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -977,7 +977,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "id": "fontaine-camp-62",
+      "id": "fontaine-camp-enemy-54897",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -997,7 +997,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-63",
+      "id": "fontaine-camp-enemy-57098",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1059,7 +1059,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-64",
+      "id": "fontaine-camp-enemy-63330",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1072,7 +1072,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-65",
+      "id": "fontaine-camp-enemy-62779",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1099,7 +1099,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-66",
+      "id": "fontaine-camp-enemy-58162",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1126,7 +1126,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-67",
+      "id": "fontaine-camp-enemy-57316",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1146,7 +1146,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-68",
+      "id": "fontaine-camp-enemy-56444",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1173,7 +1173,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-69",
+      "id": "fontaine-camp-enemy-57037",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1186,7 +1186,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-70",
+      "id": "fontaine-camp-enemy-56974",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1206,7 +1206,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-71",
+      "id": "fontaine-camp-enemy-56970",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1219,7 +1219,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-72",
+      "id": "fontaine-camp-enemy-56966",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1246,7 +1246,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-73",
+      "id": "fontaine-camp-enemy-56895",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1266,7 +1266,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-74",
+      "id": "fontaine-camp-enemy-56884",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1286,7 +1286,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-75",
+      "id": "fontaine-camp-enemy-56881",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1299,7 +1299,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-76",
+      "id": "fontaine-camp-enemy-56880",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1312,7 +1312,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-77",
+      "id": "fontaine-camp-enemy-56828",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1325,7 +1325,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-78",
+      "id": "fontaine-camp-enemy-56812",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1338,7 +1338,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-79",
+      "id": "fontaine-camp-enemy-56802",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1365,7 +1365,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-80",
+      "id": "fontaine-camp-enemy-56732",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1378,7 +1378,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-81",
+      "id": "fontaine-camp-enemy-56730",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1398,7 +1398,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-82",
+      "id": "fontaine-camp-enemy-56669",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1411,7 +1411,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-83",
+      "id": "fontaine-camp-enemy-56666",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1438,7 +1438,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-84",
+      "id": "fontaine-camp-enemy-56384",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1458,7 +1458,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-85",
+      "id": "fontaine-camp-enemy-97685",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1471,7 +1471,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-86",
+      "id": "fontaine-camp-enemy-58160",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1491,7 +1491,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-87",
+      "id": "fontaine-camp-enemy-57290",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1511,7 +1511,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-88",
+      "id": "fontaine-camp-enemy-56978",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1531,7 +1531,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-89",
+      "id": "fontaine-camp-enemy-56977",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1544,7 +1544,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-90",
+      "id": "fontaine-camp-enemy-56883",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1564,7 +1564,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-91",
+      "id": "fontaine-camp-enemy-56893",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1577,7 +1577,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-92",
+      "id": "fontaine-camp-enemy-56882",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1590,7 +1590,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-93",
+      "id": "fontaine-camp-enemy-56877",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1603,7 +1603,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-94",
+      "id": "fontaine-camp-enemy-56875",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1616,7 +1616,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-95",
+      "id": "fontaine-camp-enemy-56874",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1629,7 +1629,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-96",
+      "id": "fontaine-camp-enemy-56834",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1642,7 +1642,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-97",
+      "id": "fontaine-camp-enemy-56829",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1655,7 +1655,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-98",
+      "id": "fontaine-camp-enemy-56827",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1668,7 +1668,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-99",
+      "id": "fontaine-camp-enemy-56826",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1681,7 +1681,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-100",
+      "id": "fontaine-camp-enemy-56816",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1694,7 +1694,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-101",
+      "id": "fontaine-camp-enemy-56815",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1707,7 +1707,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-102",
+      "id": "fontaine-camp-enemy-56807",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1734,7 +1734,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-103",
+      "id": "fontaine-camp-enemy-56805",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1754,7 +1754,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-104",
+      "id": "fontaine-camp-enemy-56799",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1767,7 +1767,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-105",
+      "id": "fontaine-camp-enemy-56796",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1780,7 +1780,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-106",
+      "id": "fontaine-camp-enemy-56761",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1800,7 +1800,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-107",
+      "id": "fontaine-camp-enemy-56741",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1820,7 +1820,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-108",
+      "id": "fontaine-camp-enemy-56737",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1833,7 +1833,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-109",
+      "id": "fontaine-camp-enemy-56734",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1853,7 +1853,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-110",
+      "id": "fontaine-camp-enemy-56733",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1866,7 +1866,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-111",
+      "id": "fontaine-camp-enemy-56729",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1879,7 +1879,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-112",
+      "id": "fontaine-camp-enemy-56726",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1899,7 +1899,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-113",
+      "id": "fontaine-camp-enemy-56719",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1912,7 +1912,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-114",
+      "id": "fontaine-camp-enemy-56718",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1925,7 +1925,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-115",
+      "id": "fontaine-camp-enemy-56675",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1938,7 +1938,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-116",
+      "id": "fontaine-camp-enemy-56674",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1951,7 +1951,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-117",
+      "id": "fontaine-camp-enemy-56671",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1971,7 +1971,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-118",
+      "id": "fontaine-camp-enemy-56661",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1984,7 +1984,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-119",
+      "id": "fontaine-camp-enemy-56446",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1997,7 +1997,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-120",
+      "id": "fontaine-camp-enemy-56443",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2010,7 +2010,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-121",
+      "id": "fontaine-camp-enemy-56441",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2023,7 +2023,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-122",
+      "id": "fontaine-camp-enemy-56439",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2043,7 +2043,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-123",
+      "id": "fontaine-camp-enemy-56437",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2056,7 +2056,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-124",
+      "id": "fontaine-camp-enemy-56436",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2069,7 +2069,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-125",
+      "id": "fontaine-camp-enemy-56432",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2082,7 +2082,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-126",
+      "id": "fontaine-camp-enemy-56415",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2102,7 +2102,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-127",
+      "id": "fontaine-camp-enemy-87858",
       "members": [
         {
           "enemyKindId": 22020201,
@@ -2115,7 +2115,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-128",
+      "id": "fontaine-camp-enemy-60995",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2128,7 +2128,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-129",
+      "id": "fontaine-camp-enemy-60994",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2141,7 +2141,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-130",
+      "id": "fontaine-camp-enemy-60993",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2154,7 +2154,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-131",
+      "id": "fontaine-camp-enemy-59512",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2167,7 +2167,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-132",
+      "id": "fontaine-camp-enemy-59511",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2180,7 +2180,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-133",
+      "id": "fontaine-camp-enemy-59510",
       "members": [
         {
           "enemyKindId": 26050601,
@@ -2193,7 +2193,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-134",
+      "id": "fontaine-camp-enemy-60986",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2248,7 +2248,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-135",
+      "id": "fontaine-camp-enemy-56686",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2268,7 +2268,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-136",
+      "id": "fontaine-camp-enemy-57296",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2288,7 +2288,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-137",
+      "id": "fontaine-camp-enemy-57294",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2308,7 +2308,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-138",
+      "id": "fontaine-camp-enemy-57293",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2321,7 +2321,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-139",
+      "id": "fontaine-camp-enemy-57292",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2334,7 +2334,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-140",
+      "id": "fontaine-camp-enemy-57278",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2354,7 +2354,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-141",
+      "id": "fontaine-camp-enemy-57094",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2367,7 +2367,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-142",
+      "id": "fontaine-camp-enemy-57093",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2380,7 +2380,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-143",
+      "id": "fontaine-camp-enemy-57090",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2407,7 +2407,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-144",
+      "id": "fontaine-camp-enemy-56909",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2420,7 +2420,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-145",
+      "id": "fontaine-camp-enemy-56810",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -2440,7 +2440,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-146",
+      "id": "fontaine-camp-enemy-58179",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2453,7 +2453,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-147",
+      "id": "fontaine-camp-enemy-58178",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2466,7 +2466,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-148",
+      "id": "fontaine-camp-enemy-58177",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2479,7 +2479,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-149",
+      "id": "fontaine-camp-enemy-58176",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2492,7 +2492,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-150",
+      "id": "fontaine-camp-enemy-57311",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2505,7 +2505,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-151",
+      "id": "fontaine-camp-enemy-57526",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2518,7 +2518,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-152",
+      "id": "fontaine-camp-enemy-56959",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2531,7 +2531,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-153",
+      "id": "fontaine-camp-enemy-56894",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2544,7 +2544,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-154",
+      "id": "fontaine-camp-enemy-56801",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2557,7 +2557,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-155",
+      "id": "fontaine-camp-enemy-56794",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2570,7 +2570,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-156",
+      "id": "fontaine-camp-enemy-57095",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2590,7 +2590,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-157",
+      "id": "fontaine-camp-enemy-56980",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2610,7 +2610,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-158",
+      "id": "fontaine-camp-enemy-56908",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2623,7 +2623,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-159",
+      "id": "fontaine-camp-enemy-56904",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2643,7 +2643,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-160",
+      "id": "fontaine-camp-enemy-56901",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2656,7 +2656,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-161",
+      "id": "fontaine-camp-enemy-56879",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2669,7 +2669,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-162",
+      "id": "fontaine-camp-enemy-56878",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2682,7 +2682,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-163",
+      "id": "fontaine-camp-enemy-56836",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2695,7 +2695,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-164",
+      "id": "fontaine-camp-enemy-56833",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2708,7 +2708,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-165",
+      "id": "fontaine-camp-enemy-56832",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2721,7 +2721,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-166",
+      "id": "fontaine-camp-enemy-56822",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2734,7 +2734,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-167",
+      "id": "fontaine-camp-enemy-56818",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2754,7 +2754,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-168",
+      "id": "fontaine-camp-enemy-56814",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2767,7 +2767,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-169",
+      "id": "fontaine-camp-enemy-56800",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2780,7 +2780,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-170",
+      "id": "fontaine-camp-enemy-56728",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2793,7 +2793,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-171",
+      "id": "fontaine-camp-enemy-56725",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2806,7 +2806,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-172",
+      "id": "fontaine-camp-enemy-56723",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2826,7 +2826,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-173",
+      "id": "fontaine-camp-enemy-56721",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2839,7 +2839,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-174",
+      "id": "fontaine-camp-enemy-56717",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2852,7 +2852,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-175",
+      "id": "fontaine-camp-enemy-56716",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2865,7 +2865,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-176",
+      "id": "fontaine-camp-enemy-56670",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2878,7 +2878,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-177",
+      "id": "fontaine-camp-enemy-56438",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2891,7 +2891,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-178",
+      "id": "fontaine-camp-enemy-56976",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2904,7 +2904,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-179",
+      "id": "fontaine-camp-enemy-56902",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2917,7 +2917,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-180",
+      "id": "fontaine-camp-enemy-56892",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2930,7 +2930,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-181",
+      "id": "fontaine-camp-enemy-56835",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2943,7 +2943,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-182",
+      "id": "fontaine-camp-enemy-56831",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2956,7 +2956,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-183",
+      "id": "fontaine-camp-enemy-56820",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2969,7 +2969,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-184",
+      "id": "fontaine-camp-enemy-56813",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2982,7 +2982,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-185",
+      "id": "fontaine-camp-enemy-56797",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2995,7 +2995,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-186",
+      "id": "fontaine-camp-enemy-56735",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -3008,7 +3008,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-187",
+      "id": "fontaine-camp-enemy-56705",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -3021,7 +3021,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-188",
+      "id": "fontaine-camp-enemy-56907",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3034,7 +3034,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-189",
+      "id": "fontaine-camp-enemy-56821",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3047,7 +3047,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-190",
+      "id": "fontaine-camp-enemy-56798",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3060,7 +3060,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-191",
+      "id": "fontaine-camp-enemy-56722",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3073,7 +3073,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-192",
+      "id": "fontaine-camp-enemy-56673",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3086,7 +3086,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-193",
+      "id": "fontaine-camp-enemy-56442",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3099,7 +3099,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-194",
+      "id": "fontaine-camp-enemy-56435",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3112,7 +3112,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-195",
+      "id": "fontaine-camp-enemy-56876",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -3125,7 +3125,7 @@
     },
     {
       "areaId": "erinnyes-forest",
-      "id": "fontaine-camp-196",
+      "id": "fontaine-camp-enemy-56793",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3138,7 +3138,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-197",
+      "id": "fontaine-camp-enemy-98307",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -3151,7 +3151,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-198",
+      "id": "fontaine-camp-enemy-51630",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3185,7 +3185,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-199",
+      "id": "fontaine-camp-enemy-51642",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3205,7 +3205,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-200",
+      "id": "fontaine-camp-enemy-51636",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3232,7 +3232,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-201",
+      "id": "fontaine-camp-enemy-51628",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3252,7 +3252,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-202",
+      "id": "fontaine-camp-enemy-51645",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3265,7 +3265,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-203",
+      "id": "fontaine-camp-enemy-51644",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3278,7 +3278,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-204",
+      "id": "fontaine-camp-enemy-51643",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3291,7 +3291,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-205",
+      "id": "fontaine-camp-enemy-51641",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3304,7 +3304,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-206",
+      "id": "fontaine-camp-enemy-51639",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3324,7 +3324,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-207",
+      "id": "fontaine-camp-enemy-51638",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3337,7 +3337,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-208",
+      "id": "fontaine-camp-enemy-51627",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3350,7 +3350,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-209",
+      "id": "fontaine-camp-enemy-51695",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3384,7 +3384,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-210",
+      "id": "fontaine-camp-enemy-56698",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3397,7 +3397,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-211",
+      "id": "fontaine-camp-enemy-53322",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3410,7 +3410,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-212",
+      "id": "fontaine-camp-enemy-51633",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3430,7 +3430,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-213",
+      "id": "fontaine-camp-enemy-53324",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -3443,7 +3443,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-214",
+      "id": "fontaine-camp-enemy-51709",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3456,7 +3456,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-215",
+      "id": "fontaine-camp-enemy-51694",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3469,7 +3469,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-216",
+      "id": "fontaine-camp-enemy-51693",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3482,7 +3482,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-217",
+      "id": "fontaine-camp-enemy-51692",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3495,7 +3495,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-218",
+      "id": "fontaine-camp-enemy-51673",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3508,7 +3508,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-219",
+      "id": "fontaine-camp-enemy-51616",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3521,7 +3521,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-220",
+      "id": "fontaine-camp-enemy-51614",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3541,7 +3541,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-221",
+      "id": "fontaine-camp-enemy-51629",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -3554,7 +3554,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-222",
+      "id": "fontaine-camp-enemy-51583",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -3567,7 +3567,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-223",
+      "id": "fontaine-camp-enemy-51582",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -3580,7 +3580,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-224",
+      "id": "fontaine-camp-enemy-51581",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -3593,7 +3593,7 @@
     },
     {
       "areaId": "belleau-region",
-      "id": "fontaine-camp-225",
+      "id": "fontaine-camp-enemy-51287",
       "members": [
         {
           "enemyKindId": 26170101,
@@ -3606,7 +3606,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-226",
+      "id": "fontaine-camp-enemy-97687",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3619,7 +3619,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-227",
+      "id": "fontaine-camp-enemy-57223",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3646,7 +3646,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-228",
+      "id": "fontaine-camp-enemy-57215",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3666,7 +3666,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-229",
+      "id": "fontaine-camp-enemy-57212",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3693,7 +3693,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-230",
+      "id": "fontaine-camp-enemy-53840",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3706,7 +3706,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-231",
+      "id": "fontaine-camp-enemy-52934",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3726,7 +3726,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-232",
+      "id": "fontaine-camp-enemy-51285",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3746,7 +3746,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-233",
+      "id": "fontaine-camp-enemy-51283",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3766,7 +3766,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-234",
+      "id": "fontaine-camp-enemy-51281",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3786,7 +3786,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-235",
+      "id": "fontaine-camp-enemy-51279",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3806,7 +3806,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-236",
+      "id": "fontaine-camp-enemy-51275",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3840,7 +3840,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-237",
+      "id": "fontaine-camp-enemy-51273",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3860,7 +3860,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-238",
+      "id": "fontaine-camp-enemy-51271",
       "members": [
         {
           "enemyKindId": 22110101,
@@ -3880,7 +3880,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-239",
+      "id": "fontaine-camp-enemy-91352",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3893,7 +3893,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-240",
+      "id": "fontaine-camp-enemy-70841",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3906,7 +3906,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-241",
+      "id": "fontaine-camp-enemy-51664",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3926,7 +3926,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-242",
+      "id": "fontaine-camp-enemy-51653",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3939,7 +3939,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-243",
+      "id": "fontaine-camp-enemy-51648",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3952,7 +3952,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-244",
+      "id": "fontaine-camp-enemy-85878",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3972,7 +3972,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-245",
+      "id": "fontaine-camp-enemy-62069",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3985,7 +3985,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-246",
+      "id": "fontaine-camp-enemy-51658",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4005,7 +4005,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-247",
+      "id": "fontaine-camp-enemy-51656",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4025,7 +4025,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-248",
+      "id": "fontaine-camp-enemy-51654",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4052,7 +4052,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-249",
+      "id": "fontaine-camp-enemy-51655",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4065,7 +4065,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-250",
+      "id": "fontaine-camp-enemy-51647",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4078,7 +4078,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-251",
+      "id": "fontaine-camp-enemy-51635",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4091,7 +4091,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-252",
+      "id": "fontaine-camp-enemy-51254",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4104,7 +4104,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-253",
+      "id": "fontaine-camp-enemy-85877",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4117,7 +4117,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-254",
+      "id": "fontaine-camp-enemy-70842",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4130,7 +4130,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-255",
+      "id": "fontaine-camp-enemy-51667",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4143,7 +4143,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-256",
+      "id": "fontaine-camp-enemy-62728",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -4156,7 +4156,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-257",
+      "id": "fontaine-camp-enemy-62725",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -4183,7 +4183,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-258",
+      "id": "fontaine-camp-enemy-62724",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -4196,7 +4196,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-259",
+      "id": "fontaine-camp-enemy-62721",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -4223,7 +4223,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-260",
+      "id": "fontaine-camp-enemy-51646",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -4236,7 +4236,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-261",
+      "id": "fontaine-camp-enemy-56280",
       "members": [
         {
           "enemyKindId": 20051201,
@@ -4249,7 +4249,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-262",
+      "id": "fontaine-camp-enemy-53323",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4262,7 +4262,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-263",
+      "id": "fontaine-camp-enemy-51666",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4275,7 +4275,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-264",
+      "id": "fontaine-camp-enemy-51657",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -4288,7 +4288,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-265",
+      "id": "fontaine-camp-enemy-53321",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4301,7 +4301,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-266",
+      "id": "fontaine-camp-enemy-51668",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4314,7 +4314,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-267",
+      "id": "fontaine-camp-enemy-51649",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -4327,7 +4327,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-268",
+      "id": "fontaine-camp-enemy-51610",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4354,7 +4354,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-269",
+      "id": "fontaine-camp-enemy-51607",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4381,7 +4381,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-270",
+      "id": "fontaine-camp-enemy-51611",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4408,7 +4408,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-271",
+      "id": "fontaine-camp-enemy-51608",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4435,7 +4435,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-272",
+      "id": "fontaine-camp-enemy-51612",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4455,7 +4455,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-273",
+      "id": "fontaine-camp-enemy-51595",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4496,7 +4496,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-274",
+      "id": "fontaine-camp-enemy-51231",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4530,7 +4530,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-275",
+      "id": "fontaine-camp-enemy-51264",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4550,7 +4550,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-276",
+      "id": "fontaine-camp-enemy-51261",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4577,7 +4577,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-277",
+      "id": "fontaine-camp-enemy-51672",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -4590,7 +4590,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-278",
+      "id": "fontaine-camp-enemy-51259",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -4610,7 +4610,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-279",
+      "id": "fontaine-camp-enemy-51256",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -4623,7 +4623,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-280",
+      "id": "fontaine-camp-enemy-51255",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -4636,7 +4636,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-281",
+      "id": "fontaine-camp-enemy-51662",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -4649,7 +4649,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-282",
+      "id": "fontaine-camp-enemy-51661",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -4662,7 +4662,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-283",
+      "id": "fontaine-camp-enemy-51266",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -4675,7 +4675,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-284",
+      "id": "fontaine-camp-enemy-51650",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4695,7 +4695,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-285",
+      "id": "fontaine-camp-enemy-51606",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4708,7 +4708,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-286",
+      "id": "fontaine-camp-enemy-51602",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4721,7 +4721,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-287",
+      "id": "fontaine-camp-enemy-51601",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4734,7 +4734,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-288",
+      "id": "fontaine-camp-enemy-51603",
       "members": [
         {
           "enemyKindId": 24010201,
@@ -4747,7 +4747,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-289",
+      "id": "fontaine-camp-enemy-51241",
       "members": [
         {
           "enemyKindId": 24010201,
@@ -4760,7 +4760,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-290",
+      "id": "fontaine-camp-enemy-51269",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -4773,7 +4773,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-291",
+      "id": "fontaine-camp-enemy-51240",
       "members": [
         {
           "enemyKindId": 24030201,
@@ -4786,7 +4786,7 @@
     },
     {
       "areaId": "beryl-region",
-      "id": "fontaine-camp-292",
+      "id": "fontaine-camp-enemy-51239",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4799,7 +4799,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-293",
+      "id": "fontaine-camp-enemy-97684",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4812,7 +4812,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-294",
+      "id": "fontaine-camp-enemy-91353",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4825,7 +4825,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-295",
+      "id": "fontaine-camp-enemy-91351",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4838,7 +4838,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-296",
+      "id": "fontaine-camp-enemy-91350",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4851,7 +4851,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-297",
+      "id": "fontaine-camp-enemy-97683",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4864,7 +4864,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-298",
+      "id": "fontaine-camp-enemy-51622",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4884,7 +4884,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-299",
+      "id": "fontaine-camp-enemy-51620",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4911,7 +4911,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-300",
+      "id": "fontaine-camp-enemy-51625",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4924,7 +4924,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-301",
+      "id": "fontaine-camp-enemy-51624",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4937,7 +4937,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-302",
+      "id": "fontaine-camp-enemy-51623",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4950,7 +4950,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-303",
+      "id": "fontaine-camp-enemy-51621",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4963,7 +4963,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-304",
+      "id": "fontaine-camp-enemy-51617",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4976,7 +4976,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-305",
+      "id": "fontaine-camp-enemy-51253",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4989,7 +4989,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-306",
+      "id": "fontaine-camp-enemy-51250",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5016,7 +5016,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-307",
+      "id": "fontaine-camp-enemy-51247",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5043,7 +5043,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-308",
+      "id": "fontaine-camp-enemy-51244",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5063,7 +5063,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-309",
+      "id": "fontaine-camp-enemy-51243",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5076,7 +5076,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-310",
+      "id": "fontaine-camp-enemy-88038",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5089,7 +5089,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-311",
+      "id": "fontaine-camp-enemy-62786",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5102,7 +5102,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-312",
+      "id": "fontaine-camp-enemy-58169",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5115,7 +5115,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-313",
+      "id": "fontaine-camp-enemy-56897",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5142,7 +5142,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-314",
+      "id": "fontaine-camp-enemy-56899",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5155,7 +5155,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-315",
+      "id": "fontaine-camp-enemy-51671",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5175,7 +5175,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-316",
+      "id": "fontaine-camp-enemy-51669",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5202,7 +5202,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-317",
+      "id": "fontaine-camp-enemy-51591",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5229,7 +5229,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-318",
+      "id": "fontaine-camp-enemy-51590",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5242,7 +5242,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-319",
+      "id": "fontaine-camp-enemy-51267",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5262,7 +5262,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-320",
+      "id": "fontaine-camp-enemy-51242",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5275,7 +5275,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-321",
+      "id": "fontaine-camp-enemy-51236",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5302,7 +5302,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-322",
+      "id": "fontaine-camp-enemy-51235",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5315,7 +5315,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-323",
+      "id": "fontaine-camp-enemy-51233",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5335,7 +5335,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-324",
+      "id": "fontaine-camp-enemy-51230",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5348,7 +5348,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-325",
+      "id": "fontaine-camp-enemy-51228",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5368,7 +5368,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-326",
+      "id": "fontaine-camp-enemy-51225",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5395,7 +5395,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-327",
+      "id": "fontaine-camp-enemy-51224",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5408,7 +5408,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-328",
+      "id": "fontaine-camp-enemy-51221",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5435,7 +5435,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-329",
+      "id": "fontaine-camp-enemy-51219",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5455,7 +5455,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-330",
+      "id": "fontaine-camp-enemy-51218",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5468,7 +5468,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-331",
+      "id": "fontaine-camp-enemy-51217",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5481,7 +5481,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-332",
+      "id": "fontaine-camp-enemy-51215",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5501,7 +5501,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-333",
+      "id": "fontaine-camp-enemy-51214",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5514,7 +5514,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-334",
+      "id": "fontaine-camp-enemy-51213",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5527,7 +5527,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-335",
+      "id": "fontaine-camp-enemy-51674",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -5554,7 +5554,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-336",
+      "id": "fontaine-camp-enemy-51686",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -5567,7 +5567,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-337",
+      "id": "fontaine-camp-enemy-51246",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -5580,7 +5580,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-338",
+      "id": "fontaine-camp-enemy-51626",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -5593,7 +5593,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-339",
+      "id": "fontaine-camp-enemy-51288",
       "members": [
         {
           "enemyKindId": 24070101,
@@ -5606,7 +5606,7 @@
     },
     {
       "areaId": "court-of-fontaine-region",
-      "id": "fontaine-camp-340",
+      "id": "fontaine-camp-enemy-51270",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -5619,7 +5619,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-341",
+      "id": "fontaine-camp-enemy-91888",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -5639,7 +5639,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-342",
+      "id": "fontaine-camp-enemy-82376",
       "members": [
         {
           "enemyKindId": 23020101,
@@ -5652,7 +5652,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-343",
+      "id": "fontaine-camp-enemy-58165",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -5665,7 +5665,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-344",
+      "id": "fontaine-camp-enemy-54885",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5685,7 +5685,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-345",
+      "id": "fontaine-camp-enemy-54883",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5698,7 +5698,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-346",
+      "id": "fontaine-camp-enemy-54882",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5711,7 +5711,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-347",
+      "id": "fontaine-camp-enemy-54879",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5731,7 +5731,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-348",
+      "id": "fontaine-camp-enemy-54877",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5751,7 +5751,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-349",
+      "id": "fontaine-camp-enemy-54875",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5764,7 +5764,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-350",
+      "id": "fontaine-camp-enemy-54870",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5777,7 +5777,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-351",
+      "id": "fontaine-camp-enemy-54869",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -5790,7 +5790,7 @@
     },
     {
       "areaId": "liffey-region",
-      "id": "fontaine-camp-352",
+      "id": "fontaine-camp-enemy-54757",
       "members": [
         {
           "enemyKindId": 26180101,
@@ -5803,7 +5803,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-353",
+      "id": "fontaine-camp-enemy-69396",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5830,7 +5830,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-354",
+      "id": "fontaine-camp-enemy-69395",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5843,7 +5843,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-355",
+      "id": "fontaine-camp-enemy-68486",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5856,7 +5856,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-356",
+      "id": "fontaine-camp-enemy-68485",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5869,7 +5869,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-357",
+      "id": "fontaine-camp-enemy-68484",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5882,7 +5882,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-358",
+      "id": "fontaine-camp-enemy-68483",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5895,7 +5895,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-359",
+      "id": "fontaine-camp-enemy-68481",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5915,7 +5915,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-360",
+      "id": "fontaine-camp-enemy-68479",
       "members": [
         {
           "enemyKindId": 26140201,
@@ -5935,7 +5935,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-361",
+      "id": "fontaine-camp-enemy-68487",
       "members": [
         {
           "enemyKindId": 26140101,
@@ -5948,7 +5948,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-362",
+      "id": "fontaine-camp-enemy-68469",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5968,7 +5968,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-363",
+      "id": "fontaine-camp-enemy-68467",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -5988,7 +5988,7 @@
     },
     {
       "areaId": "nostoi-region",
-      "id": "fontaine-camp-364",
+      "id": "fontaine-camp-enemy-68440",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6001,7 +6001,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-365",
+      "id": "fontaine-camp-enemy-58175",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6014,7 +6014,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-366",
+      "id": "fontaine-camp-enemy-58167",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6027,7 +6027,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-367",
+      "id": "fontaine-camp-enemy-58166",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6040,7 +6040,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-368",
+      "id": "fontaine-camp-enemy-58064",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6053,7 +6053,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-369",
+      "id": "fontaine-camp-enemy-58058",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -6073,7 +6073,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-370",
+      "id": "fontaine-camp-enemy-58065",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6093,7 +6093,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-371",
+      "id": "fontaine-camp-enemy-56692",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6106,7 +6106,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-372",
+      "id": "fontaine-camp-enemy-56691",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -6119,7 +6119,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-373",
+      "id": "fontaine-camp-enemy-58053",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6132,7 +6132,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-374",
+      "id": "fontaine-camp-enemy-58052",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6145,7 +6145,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-375",
+      "id": "fontaine-camp-enemy-58051",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6158,7 +6158,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-376",
+      "id": "fontaine-camp-enemy-56964",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6171,7 +6171,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-377",
+      "id": "fontaine-camp-enemy-56916",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6184,7 +6184,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-378",
+      "id": "fontaine-camp-enemy-56912",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6197,7 +6197,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-379",
+      "id": "fontaine-camp-enemy-56910",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6217,7 +6217,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-380",
+      "id": "fontaine-camp-enemy-56697",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6237,7 +6237,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-381",
+      "id": "fontaine-camp-enemy-56694",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6257,7 +6257,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-382",
+      "id": "fontaine-camp-enemy-56646",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6270,7 +6270,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-383",
+      "id": "fontaine-camp-enemy-56634",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6290,7 +6290,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-384",
+      "id": "fontaine-camp-enemy-56623",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6303,7 +6303,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-385",
+      "id": "fontaine-camp-enemy-56622",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6316,7 +6316,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-386",
+      "id": "fontaine-camp-enemy-56562",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6343,7 +6343,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-387",
+      "id": "fontaine-camp-enemy-56497",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6356,7 +6356,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-388",
+      "id": "fontaine-camp-enemy-56447",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6376,7 +6376,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-389",
+      "id": "fontaine-camp-enemy-56429",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6389,7 +6389,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-390",
+      "id": "fontaine-camp-enemy-56427",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6409,7 +6409,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-391",
+      "id": "fontaine-camp-enemy-56400",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6422,7 +6422,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-392",
+      "id": "fontaine-camp-enemy-56399",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -6435,7 +6435,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-393",
+      "id": "fontaine-camp-enemy-57536",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6455,7 +6455,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-394",
+      "id": "fontaine-camp-enemy-57305",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6468,7 +6468,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-395",
+      "id": "fontaine-camp-enemy-57304",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6481,7 +6481,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-396",
+      "id": "fontaine-camp-enemy-56915",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6494,7 +6494,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-397",
+      "id": "fontaine-camp-enemy-56913",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6514,7 +6514,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-398",
+      "id": "fontaine-camp-enemy-56703",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6527,7 +6527,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-399",
+      "id": "fontaine-camp-enemy-56700",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6547,7 +6547,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-400",
+      "id": "fontaine-camp-enemy-56589",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6574,7 +6574,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-401",
+      "id": "fontaine-camp-enemy-56409",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6594,7 +6594,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-402",
+      "id": "fontaine-camp-enemy-56407",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -6607,7 +6607,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-403",
+      "id": "fontaine-camp-enemy-57303",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6620,7 +6620,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-404",
+      "id": "fontaine-camp-enemy-57302",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6633,7 +6633,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-405",
+      "id": "fontaine-camp-enemy-56449",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6646,7 +6646,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-406",
+      "id": "fontaine-camp-enemy-56395",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -6659,7 +6659,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-407",
+      "id": "fontaine-camp-enemy-56963",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6672,7 +6672,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-408",
+      "id": "fontaine-camp-enemy-56962",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6685,7 +6685,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-409",
+      "id": "fontaine-camp-enemy-56637",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6698,7 +6698,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-410",
+      "id": "fontaine-camp-enemy-56559",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6718,7 +6718,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-411",
+      "id": "fontaine-camp-enemy-56540",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6738,7 +6738,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-412",
+      "id": "fontaine-camp-enemy-56493",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6758,7 +6758,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-413",
+      "id": "fontaine-camp-enemy-56492",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6771,7 +6771,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-414",
+      "id": "fontaine-camp-enemy-56421",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6798,7 +6798,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-415",
+      "id": "fontaine-camp-enemy-56425",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6818,7 +6818,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-416",
+      "id": "fontaine-camp-enemy-56423",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6838,7 +6838,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-417",
+      "id": "fontaine-camp-enemy-56419",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6858,7 +6858,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-418",
+      "id": "fontaine-camp-enemy-56417",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -6878,7 +6878,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-419",
+      "id": "fontaine-camp-enemy-56707",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -6891,7 +6891,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-420",
+      "id": "fontaine-camp-enemy-56645",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -6904,7 +6904,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-421",
+      "id": "fontaine-camp-enemy-56636",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -6917,7 +6917,7 @@
     },
     {
       "areaId": "morte-region",
-      "id": "fontaine-camp-422",
+      "id": "fontaine-camp-enemy-56394",
       "members": [
         {
           "enemyKindId": 21020401,

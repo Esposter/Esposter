@@ -2,7 +2,7 @@
   "enemyCamps": [
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-1",
+      "id": "natlan-camp-enemy-88026",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -15,7 +15,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-2",
+      "id": "natlan-camp-enemy-76393",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -28,7 +28,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-3",
+      "id": "natlan-camp-enemy-73499",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -41,7 +41,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-4",
+      "id": "natlan-camp-enemy-72496",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -54,7 +54,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-5",
+      "id": "natlan-camp-enemy-78378",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -67,7 +67,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-6",
+      "id": "natlan-camp-enemy-76056",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -80,7 +80,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-7",
+      "id": "natlan-camp-enemy-72302",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -93,7 +93,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-8",
+      "id": "natlan-camp-enemy-72299",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -106,7 +106,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-9",
+      "id": "natlan-camp-enemy-72298",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -119,7 +119,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-10",
+      "id": "natlan-camp-enemy-72297",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -132,7 +132,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-11",
+      "id": "natlan-camp-enemy-76552",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -159,7 +159,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-12",
+      "id": "natlan-camp-enemy-76373",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -172,7 +172,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-13",
+      "id": "natlan-camp-enemy-76371",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -192,7 +192,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-14",
+      "id": "natlan-camp-enemy-76370",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -205,7 +205,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-15",
+      "id": "natlan-camp-enemy-75116",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -218,7 +218,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-16",
+      "id": "natlan-camp-enemy-75112",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -231,7 +231,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-17",
+      "id": "natlan-camp-enemy-73500",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -258,7 +258,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-18",
+      "id": "natlan-camp-enemy-72466",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -278,7 +278,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-19",
+      "id": "natlan-camp-enemy-74746",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -291,7 +291,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-20",
+      "id": "natlan-camp-enemy-73504",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -304,7 +304,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-21",
+      "id": "natlan-camp-enemy-71977",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -331,7 +331,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-22",
+      "id": "natlan-camp-enemy-71975",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -351,7 +351,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-23",
+      "id": "natlan-camp-enemy-73190",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -364,7 +364,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-24",
+      "id": "natlan-camp-enemy-73189",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -377,7 +377,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-25",
+      "id": "natlan-camp-enemy-73188",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -390,7 +390,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-26",
+      "id": "natlan-camp-enemy-72861",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -410,7 +410,7 @@
     },
     {
       "areaId": "tequemecan-valley",
-      "id": "natlan-camp-27",
+      "id": "natlan-camp-enemy-71518",
       "members": [
         {
           "enemyKindId": 26220301,
@@ -423,7 +423,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-28",
+      "id": "natlan-camp-enemy-88013",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -436,7 +436,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-29",
+      "id": "natlan-camp-enemy-88012",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -449,7 +449,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-30",
+      "id": "natlan-camp-enemy-88011",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -462,7 +462,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-31",
+      "id": "natlan-camp-enemy-77225",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -475,7 +475,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-32",
+      "id": "natlan-camp-enemy-77090",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -488,7 +488,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-33",
+      "id": "natlan-camp-enemy-82417",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -508,7 +508,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-34",
+      "id": "natlan-camp-enemy-82414",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -535,7 +535,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-35",
+      "id": "natlan-camp-enemy-73375",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -569,7 +569,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-36",
+      "id": "natlan-camp-enemy-73241",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -603,7 +603,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-37",
+      "id": "natlan-camp-enemy-72461",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -630,7 +630,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-38",
+      "id": "natlan-camp-enemy-81213",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -650,7 +650,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-39",
+      "id": "natlan-camp-enemy-81212",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -663,7 +663,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-40",
+      "id": "natlan-camp-enemy-81211",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -676,7 +676,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-41",
+      "id": "natlan-camp-enemy-77444",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -689,7 +689,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-42",
+      "id": "natlan-camp-enemy-77443",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -702,7 +702,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-43",
+      "id": "natlan-camp-enemy-74685",
       "members": [
         {
           "enemyKindId": 24090201,
@@ -715,7 +715,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-44",
+      "id": "natlan-camp-enemy-72510",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -728,7 +728,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-45",
+      "id": "natlan-camp-enemy-72296",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -741,7 +741,7 @@
     },
     {
       "areaId": "toyac-springs",
-      "id": "natlan-camp-46",
+      "id": "natlan-camp-enemy-72295",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -754,7 +754,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-47",
+      "id": "natlan-camp-enemy-88010",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -767,7 +767,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-48",
+      "id": "natlan-camp-enemy-76609",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -780,7 +780,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-49",
+      "id": "natlan-camp-enemy-76607",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -800,7 +800,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-50",
+      "id": "natlan-camp-enemy-76605",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -813,7 +813,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-51",
+      "id": "natlan-camp-enemy-76603",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -833,7 +833,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-52",
+      "id": "natlan-camp-enemy-87855",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -846,7 +846,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-53",
+      "id": "natlan-camp-enemy-77549",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -859,7 +859,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-54",
+      "id": "natlan-camp-enemy-77548",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -872,7 +872,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-55",
+      "id": "natlan-camp-enemy-81210",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -885,7 +885,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-56",
+      "id": "natlan-camp-enemy-81208",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -905,7 +905,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-57",
+      "id": "natlan-camp-enemy-77033",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -918,7 +918,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-58",
+      "id": "natlan-camp-enemy-73382",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -931,7 +931,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-59",
+      "id": "natlan-camp-enemy-79350",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -944,7 +944,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-60",
+      "id": "natlan-camp-enemy-79349",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -957,7 +957,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-61",
+      "id": "natlan-camp-enemy-79345",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -977,7 +977,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-62",
+      "id": "natlan-camp-enemy-77018",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -997,7 +997,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-63",
+      "id": "natlan-camp-enemy-72471",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1031,7 +1031,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-64",
+      "id": "natlan-camp-enemy-77161",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1044,7 +1044,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-65",
+      "id": "natlan-camp-enemy-77158",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1071,7 +1071,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-66",
+      "id": "natlan-camp-enemy-76601",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1091,7 +1091,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-67",
+      "id": "natlan-camp-enemy-76602",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1104,7 +1104,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-68",
+      "id": "natlan-camp-enemy-76599",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1124,7 +1124,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-69",
+      "id": "natlan-camp-enemy-76598",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1137,7 +1137,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-70",
+      "id": "natlan-camp-enemy-76597",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1150,7 +1150,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-71",
+      "id": "natlan-camp-enemy-72506",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1177,7 +1177,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-72",
+      "id": "natlan-camp-enemy-72505",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1190,7 +1190,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-73",
+      "id": "natlan-camp-enemy-76940",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -1217,7 +1217,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-74",
+      "id": "natlan-camp-enemy-73949",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -1230,7 +1230,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-75",
+      "id": "natlan-camp-enemy-72501",
       "members": [
         {
           "enemyKindId": 26230301,
@@ -1243,7 +1243,7 @@
     },
     {
       "areaId": "basin-of-unnumbered-flames",
-      "id": "natlan-camp-76",
+      "id": "natlan-camp-enemy-72303",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1256,7 +1256,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-77",
+      "id": "natlan-camp-enemy-87966",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1269,7 +1269,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-78",
+      "id": "natlan-camp-enemy-77226",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1282,7 +1282,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-79",
+      "id": "natlan-camp-enemy-76099",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1295,7 +1295,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-80",
+      "id": "natlan-camp-enemy-76091",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1308,7 +1308,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-81",
+      "id": "natlan-camp-enemy-72499",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1328,7 +1328,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-82",
+      "id": "natlan-camp-enemy-72497",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -1348,7 +1348,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-83",
+      "id": "natlan-camp-enemy-87961",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1389,7 +1389,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-84",
+      "id": "natlan-camp-enemy-75134",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1409,7 +1409,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-85",
+      "id": "natlan-camp-enemy-73498",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1422,7 +1422,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-86",
+      "id": "natlan-camp-enemy-73497",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1435,7 +1435,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-87",
+      "id": "natlan-camp-enemy-73494",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1455,7 +1455,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-88",
+      "id": "natlan-camp-enemy-72468",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1482,7 +1482,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-89",
+      "id": "natlan-camp-enemy-72464",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -1502,7 +1502,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-90",
+      "id": "natlan-camp-enemy-76570",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1515,7 +1515,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-91",
+      "id": "natlan-camp-enemy-76088",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1535,7 +1535,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-92",
+      "id": "natlan-camp-enemy-75160",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1555,7 +1555,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-93",
+      "id": "natlan-camp-enemy-75157",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1568,7 +1568,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-94",
+      "id": "natlan-camp-enemy-75151",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -1581,7 +1581,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-95",
+      "id": "natlan-camp-enemy-76551",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1594,7 +1594,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-96",
+      "id": "natlan-camp-enemy-76550",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1607,7 +1607,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-97",
+      "id": "natlan-camp-enemy-76057",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1620,7 +1620,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-98",
+      "id": "natlan-camp-enemy-75173",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1633,7 +1633,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-99",
+      "id": "natlan-camp-enemy-75133",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1646,7 +1646,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-100",
+      "id": "natlan-camp-enemy-72301",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1659,7 +1659,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-101",
+      "id": "natlan-camp-enemy-72300",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -1672,7 +1672,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-102",
+      "id": "natlan-camp-enemy-76096",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -1692,7 +1692,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-103",
+      "id": "natlan-camp-enemy-76072",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -1712,7 +1712,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-104",
+      "id": "natlan-camp-enemy-76071",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -1725,7 +1725,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-105",
+      "id": "natlan-camp-enemy-75107",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -1738,7 +1738,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-106",
+      "id": "natlan-camp-enemy-75106",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -1751,7 +1751,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-107",
+      "id": "natlan-camp-enemy-74752",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -1764,7 +1764,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-108",
+      "id": "natlan-camp-enemy-75159",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -1777,7 +1777,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-109",
+      "id": "natlan-camp-enemy-75155",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1797,7 +1797,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-110",
+      "id": "natlan-camp-enemy-75149",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1817,7 +1817,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-111",
+      "id": "natlan-camp-enemy-75117",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1830,7 +1830,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-112",
+      "id": "natlan-camp-enemy-72509",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1843,7 +1843,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-113",
+      "id": "natlan-camp-enemy-72502",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -1870,7 +1870,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-114",
+      "id": "natlan-camp-enemy-73496",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -1883,7 +1883,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-115",
+      "id": "natlan-camp-enemy-72871",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1896,7 +1896,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-116",
+      "id": "natlan-camp-enemy-72870",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1909,7 +1909,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-117",
+      "id": "natlan-camp-enemy-72869",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1922,7 +1922,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-118",
+      "id": "natlan-camp-enemy-72867",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1942,7 +1942,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-119",
+      "id": "natlan-camp-enemy-72865",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1962,7 +1962,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-120",
+      "id": "natlan-camp-enemy-72864",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1975,7 +1975,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-121",
+      "id": "natlan-camp-enemy-72863",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -1988,7 +1988,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-122",
+      "id": "natlan-camp-enemy-72860",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2001,7 +2001,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-123",
+      "id": "natlan-camp-enemy-72858",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2021,7 +2021,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-124",
+      "id": "natlan-camp-enemy-72856",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2041,7 +2041,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-125",
+      "id": "natlan-camp-enemy-72855",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2054,7 +2054,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-126",
+      "id": "natlan-camp-enemy-72854",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2067,7 +2067,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-127",
+      "id": "natlan-camp-enemy-72853",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2080,7 +2080,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-128",
+      "id": "natlan-camp-enemy-72852",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2093,7 +2093,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-129",
+      "id": "natlan-camp-enemy-72851",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -2106,7 +2106,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-130",
+      "id": "natlan-camp-enemy-72188",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -2119,7 +2119,7 @@
     },
     {
       "areaId": "coatepec-mountain",
-      "id": "natlan-camp-131",
+      "id": "natlan-camp-enemy-71609",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -2132,7 +2132,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-132",
+      "id": "natlan-camp-enemy-86492",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -2145,7 +2145,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-133",
+      "id": "natlan-camp-enemy-86491",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -2158,7 +2158,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-134",
+      "id": "natlan-camp-enemy-86490",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2171,7 +2171,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-135",
+      "id": "natlan-camp-enemy-86489",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2184,7 +2184,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-136",
+      "id": "natlan-camp-enemy-86488",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2197,7 +2197,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-137",
+      "id": "natlan-camp-enemy-86487",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2210,7 +2210,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-138",
+      "id": "natlan-camp-enemy-86486",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -2223,7 +2223,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-139",
+      "id": "natlan-camp-enemy-86485",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -2236,7 +2236,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-140",
+      "id": "natlan-camp-enemy-86482",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -2263,7 +2263,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-141",
+      "id": "natlan-camp-enemy-86479",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -2290,7 +2290,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-142",
+      "id": "natlan-camp-enemy-86476",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -2317,7 +2317,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-143",
+      "id": "natlan-camp-enemy-86474",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -2330,7 +2330,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-144",
+      "id": "natlan-camp-enemy-86473",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -2343,7 +2343,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-145",
+      "id": "natlan-camp-enemy-86472",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -2356,7 +2356,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-146",
+      "id": "natlan-camp-enemy-86471",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -2369,7 +2369,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-147",
+      "id": "natlan-camp-enemy-86470",
       "members": [
         {
           "enemyKindId": 26270201,
@@ -2382,7 +2382,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-148",
+      "id": "natlan-camp-enemy-86440",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -2395,7 +2395,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-149",
+      "id": "natlan-camp-enemy-86439",
       "members": [
         {
           "enemyKindId": 21030201,
@@ -2408,7 +2408,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-150",
+      "id": "natlan-camp-enemy-86438",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -2421,7 +2421,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-151",
+      "id": "natlan-camp-enemy-86434",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2434,7 +2434,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-152",
+      "id": "natlan-camp-enemy-86433",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2447,7 +2447,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-153",
+      "id": "natlan-camp-enemy-86432",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2460,7 +2460,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-154",
+      "id": "natlan-camp-enemy-86431",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2473,7 +2473,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-155",
+      "id": "natlan-camp-enemy-86430",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2486,7 +2486,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-156",
+      "id": "natlan-camp-enemy-86428",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -2506,7 +2506,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-157",
+      "id": "natlan-camp-enemy-86426",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2526,7 +2526,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-158",
+      "id": "natlan-camp-enemy-86424",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2546,7 +2546,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-159",
+      "id": "natlan-camp-enemy-86423",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2559,7 +2559,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-160",
+      "id": "natlan-camp-enemy-86422",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2572,7 +2572,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-161",
+      "id": "natlan-camp-enemy-86421",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2585,7 +2585,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-162",
+      "id": "natlan-camp-enemy-86419",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2605,7 +2605,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-163",
+      "id": "natlan-camp-enemy-86418",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2618,7 +2618,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-164",
+      "id": "natlan-camp-enemy-86416",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2638,7 +2638,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-165",
+      "id": "natlan-camp-enemy-86414",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2658,7 +2658,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-166",
+      "id": "natlan-camp-enemy-86413",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2671,7 +2671,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-167",
+      "id": "natlan-camp-enemy-86412",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2684,7 +2684,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-168",
+      "id": "natlan-camp-enemy-86409",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2711,7 +2711,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-169",
+      "id": "natlan-camp-enemy-86407",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2731,7 +2731,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-170",
+      "id": "natlan-camp-enemy-86403",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2751,7 +2751,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-171",
+      "id": "natlan-camp-enemy-86400",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2778,7 +2778,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-172",
+      "id": "natlan-camp-enemy-86399",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2791,7 +2791,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-173",
+      "id": "natlan-camp-enemy-86398",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2804,7 +2804,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-174",
+      "id": "natlan-camp-enemy-86397",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2817,7 +2817,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-175",
+      "id": "natlan-camp-enemy-86394",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2844,7 +2844,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-176",
+      "id": "natlan-camp-enemy-86392",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2864,7 +2864,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-177",
+      "id": "natlan-camp-enemy-86391",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -2877,7 +2877,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-178",
+      "id": "natlan-camp-enemy-86390",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2890,7 +2890,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-179",
+      "id": "natlan-camp-enemy-86389",
       "members": [
         {
           "enemyKindId": 26010101,
@@ -2903,7 +2903,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-180",
+      "id": "natlan-camp-enemy-86388",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2916,7 +2916,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-181",
+      "id": "natlan-camp-enemy-86387",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2929,7 +2929,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-182",
+      "id": "natlan-camp-enemy-86386",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2942,7 +2942,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-183",
+      "id": "natlan-camp-enemy-86384",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2962,7 +2962,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-184",
+      "id": "natlan-camp-enemy-86382",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -2982,7 +2982,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-185",
+      "id": "natlan-camp-enemy-86380",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3002,7 +3002,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-186",
+      "id": "natlan-camp-enemy-86379",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3015,7 +3015,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-187",
+      "id": "natlan-camp-enemy-86377",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3035,7 +3035,7 @@
     },
     {
       "areaId": "easybreeze-holiday-resort",
-      "id": "natlan-camp-188",
+      "id": "natlan-camp-enemy-86376",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -3048,7 +3048,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-189",
+      "id": "natlan-camp-enemy-84688",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3068,7 +3068,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-190",
+      "id": "natlan-camp-enemy-83059",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -3088,7 +3088,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-191",
+      "id": "natlan-camp-enemy-83331",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3108,7 +3108,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-192",
+      "id": "natlan-camp-enemy-83329",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3128,7 +3128,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-193",
+      "id": "natlan-camp-enemy-83328",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3141,7 +3141,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-194",
+      "id": "natlan-camp-enemy-83327",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3154,7 +3154,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-195",
+      "id": "natlan-camp-enemy-83325",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3174,7 +3174,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-196",
+      "id": "natlan-camp-enemy-83324",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -3187,7 +3187,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-197",
+      "id": "natlan-camp-enemy-83322",
       "members": [
         {
           "enemyKindId": 21020401,
@@ -3200,7 +3200,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-198",
+      "id": "natlan-camp-enemy-83321",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -3213,7 +3213,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-199",
+      "id": "natlan-camp-enemy-83319",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -3226,7 +3226,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-200",
+      "id": "natlan-camp-enemy-83318",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -3239,7 +3239,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-201",
+      "id": "natlan-camp-enemy-83317",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -3252,7 +3252,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-202",
+      "id": "natlan-camp-enemy-83316",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -3265,7 +3265,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-203",
+      "id": "natlan-camp-enemy-83314",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3278,7 +3278,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-204",
+      "id": "natlan-camp-enemy-83312",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3298,7 +3298,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-205",
+      "id": "natlan-camp-enemy-83311",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3311,7 +3311,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-206",
+      "id": "natlan-camp-enemy-83309",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3331,7 +3331,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-207",
+      "id": "natlan-camp-enemy-83306",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3358,7 +3358,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-208",
+      "id": "natlan-camp-enemy-83303",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3385,7 +3385,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-209",
+      "id": "natlan-camp-enemy-83300",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3412,7 +3412,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-210",
+      "id": "natlan-camp-enemy-83296",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3446,7 +3446,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-211",
+      "id": "natlan-camp-enemy-83291",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3473,7 +3473,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-212",
+      "id": "natlan-camp-enemy-83294",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3486,7 +3486,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-213",
+      "id": "natlan-camp-enemy-83293",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3499,7 +3499,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-214",
+      "id": "natlan-camp-enemy-83290",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3512,7 +3512,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-215",
+      "id": "natlan-camp-enemy-83283",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3546,7 +3546,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-216",
+      "id": "natlan-camp-enemy-83278",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3559,7 +3559,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-217",
+      "id": "natlan-camp-enemy-83277",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3572,7 +3572,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-218",
+      "id": "natlan-camp-enemy-83275",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3592,7 +3592,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-219",
+      "id": "natlan-camp-enemy-83274",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3605,7 +3605,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-220",
+      "id": "natlan-camp-enemy-83273",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3618,7 +3618,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-221",
+      "id": "natlan-camp-enemy-83272",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3631,7 +3631,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-222",
+      "id": "natlan-camp-enemy-83268",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -3665,7 +3665,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-223",
+      "id": "natlan-camp-enemy-83262",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3692,7 +3692,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-224",
+      "id": "natlan-camp-enemy-83263",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3705,7 +3705,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-225",
+      "id": "natlan-camp-enemy-83261",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3718,7 +3718,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-226",
+      "id": "natlan-camp-enemy-83259",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3738,7 +3738,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-227",
+      "id": "natlan-camp-enemy-83254",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3758,7 +3758,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-228",
+      "id": "natlan-camp-enemy-83255",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3785,7 +3785,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-229",
+      "id": "natlan-camp-enemy-83253",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3798,7 +3798,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-230",
+      "id": "natlan-camp-enemy-83252",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3811,7 +3811,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-231",
+      "id": "natlan-camp-enemy-83251",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3824,7 +3824,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-232",
+      "id": "natlan-camp-enemy-83248",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3844,7 +3844,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-233",
+      "id": "natlan-camp-enemy-83249",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3857,7 +3857,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-234",
+      "id": "natlan-camp-enemy-83245",
       "members": [
         {
           "enemyKindId": 23010401,
@@ -3884,7 +3884,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-235",
+      "id": "natlan-camp-enemy-83244",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -3897,7 +3897,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-236",
+      "id": "natlan-camp-enemy-83243",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -3910,7 +3910,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-237",
+      "id": "natlan-camp-enemy-83061",
       "members": [
         {
           "enemyKindId": 23050101,
@@ -3923,7 +3923,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-238",
+      "id": "natlan-camp-enemy-83016",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -3936,7 +3936,7 @@
     },
     {
       "areaId": "atocpan",
-      "id": "natlan-camp-239",
+      "id": "natlan-camp-enemy-83015",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -3949,7 +3949,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-240",
+      "id": "natlan-camp-enemy-81382",
       "members": [
         {
           "enemyKindId": 25520101,
@@ -3962,7 +3962,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-241",
+      "id": "natlan-camp-enemy-79560",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3982,7 +3982,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-242",
+      "id": "natlan-camp-enemy-79559",
       "members": [
         {
           "enemyKindId": 25010201,
@@ -3995,7 +3995,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-243",
+      "id": "natlan-camp-enemy-78898",
       "members": [
         {
           "enemyKindId": 21040101,
@@ -4008,7 +4008,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-244",
+      "id": "natlan-camp-enemy-78897",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4021,7 +4021,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-245",
+      "id": "natlan-camp-enemy-78896",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4034,7 +4034,7 @@
     },
     {
       "areaId": "tezcatepetonco-range",
-      "id": "natlan-camp-246",
+      "id": "natlan-camp-enemy-78890",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4047,7 +4047,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-247",
+      "id": "natlan-camp-enemy-80122",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4060,7 +4060,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-248",
+      "id": "natlan-camp-enemy-79571",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4073,7 +4073,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-249",
+      "id": "natlan-camp-enemy-79569",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4086,7 +4086,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-250",
+      "id": "natlan-camp-enemy-79567",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4099,7 +4099,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-251",
+      "id": "natlan-camp-enemy-80118",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4112,7 +4112,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-252",
+      "id": "natlan-camp-enemy-79946",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4139,7 +4139,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-253",
+      "id": "natlan-camp-enemy-79572",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4152,7 +4152,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-254",
+      "id": "natlan-camp-enemy-79570",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4165,7 +4165,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-255",
+      "id": "natlan-camp-enemy-79568",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4178,7 +4178,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-256",
+      "id": "natlan-camp-enemy-79565",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4198,7 +4198,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-257",
+      "id": "natlan-camp-enemy-79564",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4211,7 +4211,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-258",
+      "id": "natlan-camp-enemy-79696",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4238,7 +4238,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-259",
+      "id": "natlan-camp-enemy-79573",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4251,7 +4251,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-260",
+      "id": "natlan-camp-enemy-79336",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4271,7 +4271,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-261",
+      "id": "natlan-camp-enemy-79159",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4284,7 +4284,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-262",
+      "id": "natlan-camp-enemy-79158",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4297,7 +4297,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-263",
+      "id": "natlan-camp-enemy-79157",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4310,7 +4310,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-264",
+      "id": "natlan-camp-enemy-79155",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4323,7 +4323,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-265",
+      "id": "natlan-camp-enemy-79154",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4336,7 +4336,7 @@
     },
     {
       "areaId": "quahuacan-cliff",
-      "id": "natlan-camp-266",
+      "id": "natlan-camp-enemy-79574",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4349,7 +4349,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-267",
+      "id": "natlan-camp-enemy-80121",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4362,7 +4362,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-268",
+      "id": "natlan-camp-enemy-79855",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4375,7 +4375,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-269",
+      "id": "natlan-camp-enemy-79653",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4395,7 +4395,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-270",
+      "id": "natlan-camp-enemy-79623",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4408,7 +4408,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-271",
+      "id": "natlan-camp-enemy-79606",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4428,7 +4428,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-272",
+      "id": "natlan-camp-enemy-79604",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4441,7 +4441,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-273",
+      "id": "natlan-camp-enemy-79303",
       "members": [
         {
           "enemyKindId": 21010401,
@@ -4454,7 +4454,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-274",
+      "id": "natlan-camp-enemy-80120",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4467,7 +4467,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-275",
+      "id": "natlan-camp-enemy-80119",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4480,7 +4480,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-276",
+      "id": "natlan-camp-enemy-79980",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4507,7 +4507,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-277",
+      "id": "natlan-camp-enemy-80023",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4527,7 +4527,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-278",
+      "id": "natlan-camp-enemy-80021",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4547,7 +4547,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-279",
+      "id": "natlan-camp-enemy-79981",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4560,7 +4560,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-280",
+      "id": "natlan-camp-enemy-79977",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4580,7 +4580,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-281",
+      "id": "natlan-camp-enemy-79854",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4593,7 +4593,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-282",
+      "id": "natlan-camp-enemy-79655",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4613,7 +4613,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-283",
+      "id": "natlan-camp-enemy-79621",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4633,7 +4633,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-284",
+      "id": "natlan-camp-enemy-79615",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4646,7 +4646,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-285",
+      "id": "natlan-camp-enemy-79608",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4659,7 +4659,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-286",
+      "id": "natlan-camp-enemy-79601",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4679,7 +4679,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-287",
+      "id": "natlan-camp-enemy-79600",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4692,7 +4692,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-288",
+      "id": "natlan-camp-enemy-79583",
       "members": [
         {
           "enemyKindId": 21010101,
@@ -4705,7 +4705,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-289",
+      "id": "natlan-camp-enemy-79979",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4718,7 +4718,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-290",
+      "id": "natlan-camp-enemy-79853",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4731,7 +4731,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-291",
+      "id": "natlan-camp-enemy-79609",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4744,7 +4744,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-292",
+      "id": "natlan-camp-enemy-79501",
       "members": [
         {
           "enemyKindId": 21020101,
@@ -4757,7 +4757,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-293",
+      "id": "natlan-camp-enemy-79849",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4770,7 +4770,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-294",
+      "id": "natlan-camp-enemy-79264",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4783,7 +4783,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-295",
+      "id": "natlan-camp-enemy-78922",
       "members": [
         {
           "enemyKindId": 24010301,
@@ -4796,7 +4796,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-296",
+      "id": "natlan-camp-enemy-79757",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4809,7 +4809,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-297",
+      "id": "natlan-camp-enemy-78894",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4822,7 +4822,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-298",
+      "id": "natlan-camp-enemy-78889",
       "members": [
         {
           "enemyKindId": 26260801,
@@ -4835,7 +4835,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-299",
+      "id": "natlan-camp-enemy-79612",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4862,7 +4862,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-300",
+      "id": "natlan-camp-enemy-79310",
       "members": [
         {
           "enemyKindId": 20010301,
@@ -4882,7 +4882,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-301",
+      "id": "natlan-camp-enemy-79307",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -4902,7 +4902,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-302",
+      "id": "natlan-camp-enemy-79098",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -4915,7 +4915,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-303",
+      "id": "natlan-camp-enemy-78918",
       "members": [
         {
           "enemyKindId": 24090101,
@@ -4928,7 +4928,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-304",
+      "id": "natlan-camp-enemy-79302",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4941,7 +4941,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-305",
+      "id": "natlan-camp-enemy-79267",
       "members": [
         {
           "enemyKindId": 22010101,
@@ -4954,7 +4954,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-306",
+      "id": "natlan-camp-enemy-79076",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4967,7 +4967,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-307",
+      "id": "natlan-camp-enemy-79074",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -4987,7 +4987,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-308",
+      "id": "natlan-camp-enemy-79063",
       "members": [
         {
           "enemyKindId": 24010101,
@@ -5000,7 +5000,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "id": "natlan-camp-309",
+      "id": "natlan-camp-enemy-79046",
       "members": [
         {
           "enemyKindId": 24030201,
