@@ -1773,94 +1773,94 @@
       "sha256": "6c81e550b961784524938bcd8abfcb988fa76ea4659ff6a226e33a7c8f5b7569"
     },
     "nameText/ChineseSimplified": {
-      "bytes": 922830,
+      "bytes": 923420,
       "extension": ".json",
       "scope": "nameText/ChineseSimplified",
-      "sha256": "d3a3b5224207cb9de5d155f52911aa9b19344c5804b50365311ca0cfc590da6a"
+      "sha256": "70463ced928d0c83966b251a1a4a5a8e9b49dd6bccd11bd9412e9b0246be05e2"
     },
     "nameText/ChineseTraditional": {
-      "bytes": 922100,
+      "bytes": 922666,
       "extension": ".json",
       "scope": "nameText/ChineseTraditional",
-      "sha256": "ea34895f5ee8eb9fe00762dd162e88f3840a4fb97a68e69eb7aab31fca5b9671"
+      "sha256": "0382787a752a437768cbd64eee6e23baa20f0168654a5dd0a02ddee81ac17181"
     },
     "nameText/English": {
-      "bytes": 1050228,
+      "bytes": 1050898,
       "extension": ".json",
       "scope": "nameText/English",
-      "sha256": "480eb589537011e7bfc36306d20b88a318a7ce6f74bba4511ceb79bfbdb21533"
+      "sha256": "3cd552943654e295539a913fa074fc54e90c3aa444e03965bb8c3ab445904d22"
     },
     "nameText/French": {
-      "bytes": 1205322,
+      "bytes": 1206071,
       "extension": ".json",
       "scope": "nameText/French",
-      "sha256": "9139f2671cd57b3044c3109808f5e881068df89b86a906869771491d0a2724e7"
+      "sha256": "304c86d77f57f4bc8ab052c47e8d92d8f6dbf8e1b87c799ac788cb7ddee02cb0"
     },
     "nameText/German": {
-      "bytes": 1168072,
+      "bytes": 1168784,
       "extension": ".json",
       "scope": "nameText/German",
-      "sha256": "546cec6b009988c78638b084a6c7167da721774c2c8ee352eb8b1f58bae5d34f"
+      "sha256": "8ce27c8e6c7cd2cf72fcf787aca89d39ffb94e4d51671f164d044ab1c3211e38"
     },
     "nameText/Indonesian": {
-      "bytes": 1103731,
+      "bytes": 1104405,
       "extension": ".json",
       "scope": "nameText/Indonesian",
-      "sha256": "18c950e73049b345621b03a5bcee545f294f3a4b3d70fbcbcd29ac62a2cb5a4f"
+      "sha256": "04824cf5228e5bfe375f49e62f1b3ba1a3628e87f067480a98c76263b99da229"
     },
     "nameText/Italian": {
-      "bytes": 1157198,
+      "bytes": 1157981,
       "extension": ".json",
       "scope": "nameText/Italian",
-      "sha256": "46656b3765d5cfd9b59499276602a94baf48ad0f52865ff01541043d15a1bf21"
+      "sha256": "614edf16a77ff12fd754588f827bf2377b1af2f081710ceecff1c1401230d5a0"
     },
     "nameText/Japanese": {
-      "bytes": 1083261,
+      "bytes": 1083952,
       "extension": ".json",
       "scope": "nameText/Japanese",
-      "sha256": "318e2170ca3f06333eb69a37f2df0127e76b59e4b3b9084cb7312d69701979ed"
+      "sha256": "b35a9dbe8a83ccce688cffb4d0788d10f8ae2c0f15e39e40227c155522f6b79d"
     },
     "nameText/Korean": {
-      "bytes": 1115180,
+      "bytes": 1115864,
       "extension": ".json",
       "scope": "nameText/Korean",
-      "sha256": "8f14a6082d619abeffa26aa1e96d875b17da9cf6c11bee984b6e03a882f0c65d"
+      "sha256": "8ce6727f337efd83b08f72fcb38ad8367ee8f22da78fd3ef078f1e8de2c194ca"
     },
     "nameText/Portuguese": {
-      "bytes": 1143679,
+      "bytes": 1144484,
       "extension": ".json",
       "scope": "nameText/Portuguese",
-      "sha256": "88c748dc4a30d487f06be792fe9b9fcbea134af175648f821828d2a98e61efca"
+      "sha256": "843866e00b6746911c398fab163c76dade231e1199bc8d279003ecf3651974fb"
     },
     "nameText/Russian": {
-      "bytes": 1661574,
+      "bytes": 1662716,
       "extension": ".json",
       "scope": "nameText/Russian",
-      "sha256": "e749bf15579c1639e89bbfd5a08402aa270ca7669dabd0be6a8be1a24cc40bf5"
+      "sha256": "c4956e2a136847b234dfc6ab7ba1b6e3a7b3e5cb4c303cfd622495e2efdf78d2"
     },
     "nameText/Spanish": {
-      "bytes": 1177579,
+      "bytes": 1178372,
       "extension": ".json",
       "scope": "nameText/Spanish",
-      "sha256": "2dff72034400f10eb68797301da70f22e1c8f72789979daae4e9c6dd3414178d"
+      "sha256": "a498248294ca957d253912aa03fb109a587a1b6be55d6bdf27a613466899cc2c"
     },
     "nameText/Thai": {
-      "bytes": 1950577,
+      "bytes": 1951713,
       "extension": ".json",
       "scope": "nameText/Thai",
-      "sha256": "13513a8a40f07dbb157c6977eb6230269deb4e6703a7227419066d113b90f332"
+      "sha256": "5e971e944639505985d40417515aa3ab921a732b35f0b3293d1b341e28bcd80f"
     },
     "nameText/Turkish": {
-      "bytes": 1093521,
+      "bytes": 1094212,
       "extension": ".json",
       "scope": "nameText/Turkish",
-      "sha256": "0d7dc04b9e1f075a7e1fec61dba1c180ff1b6fa898fae00332af4bf53ffd9944"
+      "sha256": "f1b6bb723e92b829257a71fd300977415dad6d43f1133f4f790dccfb79a21d12"
     },
     "nameText/Vietnamese": {
-      "bytes": 1229312,
+      "bytes": 1230046,
       "extension": ".json",
       "scope": "nameText/Vietnamese",
-      "sha256": "1a544111911ebe3a3125ecab4d145acbfe3cb09dabaccd40e5440bf265fe98f8"
+      "sha256": "c8c3b9969391c5a03ef5a292a81321ce381934522f0f16748de4b7ba78187a3c"
     },
     "oculi/fontaine": {
       "bytes": 15904,
