@@ -2,7 +2,7 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { ASCENSION_4 } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_2 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 
 export const GAMING_CHARACTER_ID = 10_000_092;
@@ -25,7 +25,7 @@ export const createGamingKitBehaviour = (): KitBehaviour => ({
       ? [{ amount: AIR_OF_PROSPERITY_INCOMING_HEALING_BONUS, attribute: Attribute.IncomingHealingBonus }]
       : [],
   onKitEvent: (event, { kitEffectState }, combatant) => {
-    if (event.kind !== KitEventKind.HealthChanged || combatant.constellationCount < 2) return;
+    if (event.kind !== KitEventKind.HealthChanged || combatant.constellationCount < CONSTELLATION_2) return;
     if (event.characterId !== combatant.characterId || event.overflowHealthShare <= 0) return;
 
     buffKitMember(kitEffectState, combatant.characterId, {

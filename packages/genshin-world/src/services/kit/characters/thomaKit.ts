@@ -201,11 +201,9 @@ export const createThomaKitBehaviour = ({ readHit, readParameter, readSeconds }:
           infusionSeconds: blazingBlessingInfusionSeconds,
           shieldSeconds: blazingBlessingShieldSeconds,
         });
-        // Measured: gcsim v2.47.2 (MIT) thoma/shield.go and thoma.go, Constellation 6 gives the team 15% DMG for
-        // Normal, Charged and Plunging attacks for six seconds each time a Blazing Blessing sets its shield. The wiki's
-        // Burning Heart gives the
-        // Same https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/shield.go
-        // Each shield set restarts Constellation 6's status, as the game restarts the Blazing Barrier's
+        // Measured: gcsim v2.47.2 (MIT) thoma/shield.go gives Constellation 6 a 15% DMG Bonus for normal, charged and
+        // Plunging attacks for six seconds each time a Blazing Blessing sets its shield, and each set restarts it
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/shield.go
         if (combatant.constellationCount >= CONSTELLATION_6)
           addKitStatus(kitEffectState, combatant.characterId, {
             id: CONSTELLATION_6_STATUS_ID,

@@ -15,7 +15,14 @@ import { clearGrimheartStacks } from "#src/services/kit/characters/eula/clearGri
 import { GRIMHEART_MAX_STACKS } from "#src/services/kit/characters/eula/constants";
 import { countGrimheartStacks } from "#src/services/kit/characters/eula/countGrimheartStacks";
 import { gainGrimheartStack } from "#src/services/kit/characters/eula/gainGrimheartStack";
-import { ASCENSION_1, ASCENSION_4, CONSTELLATION_2, CONSTELLATION_6 } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -155,7 +162,7 @@ export const createEulaKitBehaviour = ({
     getSkillHoldCooldownSeconds: ({ activeCombatant }, cooldownSeconds) =>
       activeCombatant.constellationCount >= CONSTELLATION_2 ? kit.skillCooldownSeconds : cooldownSeconds,
     getStrikeDamageBonus: ({ combatant, hit }, enemy) =>
-      combatant.constellationCount >= 4 &&
+      combatant.constellationCount >= CONSTELLATION_4 &&
       hit === burstInitialHit &&
       enemy.health / enemy.maxHealth < CONSTELLATION_4_HEALTH_SHARE
         ? CONSTELLATION_4_DAMAGE_BONUS
@@ -220,7 +227,7 @@ export const createEulaKitBehaviour = ({
               attackTag: AttackTag.ElementalBurst,
             });
           // Constellation 1's bonus lasts six seconds plus six for each stack consumed
-          if (combatant.constellationCount >= 1)
+          if (combatant.constellationCount >= CONSTELLATION_1)
             buffKitMember(kitEffectState, characterId, {
               amount: CONSTELLATION_1_PHYSICAL_BONUS,
               attribute: Attribute.PhysicalDamageBonus,

@@ -37,14 +37,14 @@ const CONSTELLATION_4_POISE_DAMAGE = 30;
 export const BEIDOU_CHARACTER_ID = 10_000_024;
 // Beidou's behaviour: Tidecaller's press sets her Electro shield until its hit, and Stormbreaker casts the
 // Thunderbeast's Targe, a summon that follows the body on the field for its seconds, landing Bane of Evil's cut from
-// Six constellations. While the Targe stands, her strikes and charged attack cast its lightning discharge beside each
-// Strike that hits Constellation 1 needs its Sea Beast's Scourge shield kept beside Tidecaller's, as a shield is keyed
+// Constellation 6. While the Targe stands, her strikes and charged attack cast its lightning discharge beside each
+// Strike that hits. Constellation 1 needs its Sea Beast's Scourge shield kept beside Tidecaller's, as a shield is keyed
 // On its caster and telling two of one caster apart changes the shield, and its Electro absorb of 250% more waits too.
-// Constellation 2 needs Stormbreaker's arc lightning to jump to two more targets, which the burst's hit does
-// Not chain Constellation 4 is built for a hit she takes on the field, an enemy's strike, a drown or a wildlife's
-// Charge: its extra Electro hit lands where her normal attack's hit reaches, where gcsim hits the enemy it
-// Struck alone. The wiki says it also applies to her charged attack, which is not built: gcsim leaves it out, and the
-// Hook is handed only normal attacks
+// Constellation 2 needs Stormbreaker's arc lightning to jump to two more targets, which the burst's hit does not chain.
+// Constellation 4 is built for a hit she takes on the field, an enemy's strike, a drown or a wildlife's charge: its
+// Extra Electro hit lands where her normal attack's hit reaches, where gcsim hits the enemy it struck alone. The wiki
+// Says it also applies to her charged attack, which is not built: gcsim leaves it out, and the hook is handed only
+// Normal attacks
 export const createBeidouKitBehaviour = ({
   kit,
   readHitFields,

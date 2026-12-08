@@ -12,7 +12,7 @@ const CONSTELLATION_6_EXTRA_INSTANCE_MULTIPLIER = 0.4;
 // Wanderer's behaviour: Hanega: Song of the Wind enters Windfavored for as long as its skydweller points last, whose
 // Strikes and charged attack take the skill's bonus and whose burst plays its fall. The framework builds a stance's own
 // Dash and jump, the resource they spend and a skill's swap lock, which this kit does not play yet: his Dash and Jump
-// While Windfavored, his Ascension and Constellation Passives are not built
+// While Windfavored and his skydweller swap lock are not built. His Ascension effects are not built either
 // Constellation 1's Attack SPD is built on Kuugo: Fushoudan, the normal attacks. Kuugo: Toufukai is the charged attack,
 // Whose speed the engine does not change, and the Gales of Reverie arrows wait on his Ascension talent
 // Constellation 2 needs the skydweller points, which the kit does not drain or track

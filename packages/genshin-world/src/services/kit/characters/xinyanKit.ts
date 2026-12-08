@@ -52,8 +52,8 @@ const SHIELD_DOT_FIELD_ID = "xinyan-shield-dot";
 const ROCK_N_ROLL_ASCENSION = 4;
 const ROCK_N_ROLL_PHYSICAL_DAMAGE_BONUS = 0.15;
 const ROCK_N_ROLL_SOURCE = "xinyan-a4";
-// Constellation gates, as gcsim v2.47.2 (MIT) gives them: 1's ATK SPD is not built, as the kit's normal attack speed
-// Reads only an infusion's, 2's Riff Revolution CRIT Rate and shield, and 4's Physical RES cut
+// Constellation gates, as gcsim v2.47.2 (MIT) gives them: 2's Riff Revolution CRIT Rate and shield, and 4's
+// Physical RES cut
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xinyan/cons.go
 const CRITICAL_RATE_CONSTELLATION = 2;
 const SHIELD_ON_BURST_CONSTELLATION = 2;

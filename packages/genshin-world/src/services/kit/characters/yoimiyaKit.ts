@@ -119,8 +119,8 @@ export const createYoimiyaKitBehaviour = ({
           // Measured: gcsim v2.47.2 (MIT) yoimiya/asc.go, Ascension 1: each Blazing Arrow that strikes an enemy while
           // Niwabi Fire-Dance stands and Yoimiya is on the field raises a count to 10, giving 2% Pyro DMG Bonus per
           // Count for 3 seconds, the count starting again once that lapses. Gcsim's Ascension 4 ATK share is defined
-          // There but never called, so it is not
-          // Built https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yoimiya/asc.go
+          // There and called at the burst's hitmark, and the record builds no share, so it is not built
+          // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yoimiya/asc.go
           combatant.ascension >= ASCENSION_1 &&
           attackTag === AttackTag.NormalAttack &&
           activeCombatant.characterId === characterId &&

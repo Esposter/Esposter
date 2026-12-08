@@ -10,7 +10,13 @@ import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsInKitHitbox } from "#src/services/kit/checkIsInKitHitbox";
-import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6, STRIKE_TARGETING_AREA } from "#src/services/kit/constants";
+import {
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  STRIKE_TARGETING_AREA,
+} from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
@@ -63,7 +69,8 @@ export const createKavehKitBehaviour = ({ readSeconds, readStance }: KitRecordRe
     },
     // Constellation 2, Grace of Royal Roads: his Normal Attack SPD is raised while Painted Dome holds him
     getNormalAttackSpeedBonus: ({ activeCombatant, kitEffectState }) =>
-      activeCombatant.constellationCount >= 2 && findKitStance(kitEffectState.effects, activeCombatant.characterId)
+      activeCombatant.constellationCount >= CONSTELLATION_2 &&
+      findKitStance(kitEffectState.effects, activeCombatant.characterId)
         ? 0.15
         : 0,
     // Constellation 4 raises each Bloom its character triggers by 60%, as gcsim (MIT) kaveh/cons.go's c4 does on
