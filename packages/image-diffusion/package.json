@@ -1,14 +1,12 @@
 {
   "name": "image-diffusion",
   "version": "4.22.0",
-  "description": "The image pipeline for Image Studio: a safetensors reader, LoRA slots combined per layer, a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.",
+  "description": "The image pipeline for Image Studio: a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.",
   "keywords": [
     "diffusion",
     "flow-matching",
-    "lora",
     "onnx",
     "png",
-    "safetensors",
     "text-to-image"
   ],
   "homepage": "https://github.com/Esposter/Esposter/blob/main/packages/image-diffusion#readme",

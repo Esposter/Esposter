@@ -1,6 +1,6 @@
 import type { UserConfig } from "tsdown";
 
-import { FLOW_MATCHING_SHIFT, LATENT_CHANNELS, LORA_SLOT_RANK } from "#src/constants";
+import { FLOW_MATCHING_SHIFT, LATENT_CHANNELS } from "#src/constants";
 import { SessionTensor } from "#src/models/SessionTensor";
 import { getTsdownConfiguration } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
@@ -16,7 +16,6 @@ const writeContract = (packageDirectory: string): void => {
   const contract = {
     flowMatchingShift: FLOW_MATCHING_SHIFT,
     latentChannels: LATENT_CHANNELS,
-    loraSlotRank: LORA_SLOT_RANK,
     tensorNames: SessionTensor,
   };
   writeFileSync(join(directory, "contract.json"), `${JSON.stringify(contract, null, 2)}\n`);

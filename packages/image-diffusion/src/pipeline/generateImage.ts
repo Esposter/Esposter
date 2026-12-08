@@ -12,7 +12,7 @@ import { Tensor } from "onnxruntime-common";
 
 // The text encoder runs once, the denoiser once per step with no guidance, and the decoder once on the final latent
 export const generateImage = async (options: GenerateImageOptions): Promise<GeneratedImage> => {
-  const { denoiserFeeds, height, onProgress, prompt, seed, sessions, signal, steps, tokenize, width } = options;
+  const { height, onProgress, prompt, seed, sessions, signal, steps, tokenize, width } = options;
   if (height % IMAGE_SIZE_STEP !== 0 || width % IMAGE_SIZE_STEP !== 0)
     throw new InvalidOperationError(
       Operation.Create,
@@ -41,7 +41,6 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     const nextSigma = takeOne(sigmas, step + 1);
     // Each step's latent is the one the step before it produced, so the steps run in order and cannot be overlapped
     const denoised = await sessions.denoiser.run({
-      ...denoiserFeeds,
       [SessionTensor.Latent]: new Tensor("float32", latent, latentDimensions),
       [SessionTensor.PromptEmbeds]: promptEmbeds,
       [SessionTensor.Timestep]: new Tensor("float32", Float32Array.of(1 - sigma), [1]),

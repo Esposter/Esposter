@@ -24,15 +24,7 @@ describe(generateImage, () => {
     new Tensor("float32", new Float32Array(LATENT_CHANNELS * (IMAGE_SIZE / LATENT_DOWNSCALE) ** 2), LATENT_DIMENSIONS);
   const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
   const decoder = createSession(() => Promise.resolve({ image: createImage(IMAGE_SIZE) }));
-  const options = {
-    denoiserFeeds: {},
-    height: IMAGE_SIZE,
-    prompt: PROMPT,
-    seed: 0,
-    steps: STEPS,
-    tokenize,
-    width: IMAGE_SIZE,
-  };
+  const options = { height: IMAGE_SIZE, prompt: PROMPT, seed: 0, steps: STEPS, tokenize, width: IMAGE_SIZE };
 
   test("a generation cancelled while it decodes produces no image", async () => {
     expect.hasAssertions();

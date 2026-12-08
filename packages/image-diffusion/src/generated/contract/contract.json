@@ -1,7 +1,6 @@
 {
   "flowMatchingShift": 3,
   "latentChannels": 16,
-  "loraSlotRank": 48,
   "tensorNames": {
     "AttentionMask": "attention_mask",
     "Image": "image",

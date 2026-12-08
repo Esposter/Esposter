@@ -34,7 +34,6 @@ describe(writePngParameters, () => {
     expect.hasAssertions();
 
     const png = writePngParameters(Uint8Array.fromBase64(PNG_BASE64), {
-      "lora:a": "0.5",
       model: "a",
       prompt: "漢",
       seed: "0",
@@ -51,12 +50,10 @@ describe(writePngParameters, () => {
       "iTXt",
       "iTXt",
       "iTXt",
-      "iTXt",
       "IDAT",
       "IEND",
     ]);
     expect(texts).toStrictEqual([
-      ["lora:a", "0.5"],
       ["model", "a"],
       ["prompt", "漢"],
       ["seed", "0"],

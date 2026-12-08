@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-The image pipeline for Image Studio: a safetensors reader, LoRA slots combined per layer, a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.
+The image pipeline for Image Studio: a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 
@@ -32,16 +32,7 @@ Peer requirement: `onnxruntime-common`, the same version the consumer's ONNX Run
 | `generateImage`         | Runs the text encoder, the denoiser per step and the decoder over the consumer's three sessions. |
 | `getFlowMatchingSigmas` | The noise levels of a flow-matching schedule, shifted toward the noise end.                      |
 | `createSeededNoise`     | Standard normal noise from a seed, so the same seed draws the same latent on the same device.    |
-| `readSafetensors`       | Every tensor of a float32, float16 or bfloat16 safetensors file, its values read as float32.     |
 | `writePngParameters`    | Writes text settings into a PNG as `iTXt` chunks straight after its IHDR.                        |
-
-```ts
-import { readSafetensors } from "image-diffusion";
-
-// Reads a LoRA file the user picked, without sending its bytes anywhere
-export const readLora = async (file: File): Promise<Map<string, { data: Float32Array; shape: number[] }>> =>
-  readSafetensors(new Uint8Array(await file.arrayBuffer()));
-```
 
 ## <a name="license">⚖️ License</a>
 

@@ -1,9 +1,6 @@
 import type { ImageDiffusionSessions } from "#src/models/ImageDiffusionSessions";
-import type { Tensor } from "onnxruntime-common";
 
 export interface GenerateImageOptions {
-  // Extra feeds every denoiser call receives, such as the LoRA slots
-  denoiserFeeds: Record<string, Tensor>;
   height: number;
   // Called after each denoising step with the steps done and the steps in all
   onProgress?: (step: number, steps: number) => void;
