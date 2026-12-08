@@ -14,7 +14,7 @@ import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { useWorldSessionStore } from "#src/store/session";
-import { assert, describe, expect, onTestFinished, test } from "vitest";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
 
 // The three readings a session holds across a save: a quest's step, the defeats the Archive counts and Mora in the
@@ -45,6 +45,8 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 
   return state.ok && String(state.value).includes(` place=${area} `);
 };
+// Whether the teleport's fade still covers the view, which its class keeps while its pose is held
+const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?.classList.contains("faded") === true;
 
 describe("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back
@@ -194,6 +196,48 @@ describe("worldSession", () => {
       expect(teleported).toStrictEqual({ ok: true, value: CLIMATE_AREA });
       expect(landed).toBe(true);
       expect(sheerCold).toBeGreaterThan(0);
+    },
+    timeoutMs,
+  );
+
+  test(
+    "holds a teleport's fade until the destination's region has arrived, then lifts it",
+    async () => {
+      expect.hasAssertions();
+
+      // A place of Natlan, a region the world does not stand in where it starts, so its data is read only on the jump
+      const DESTINATION = "Coatepec Mountain";
+      // The frames the view is stepped through held, long enough for the fade to have lifted were it not held
+      const HELD_FRAMES = 30;
+      const { devRegistry, sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      // The destination's region data is held until released, so the ground it lands on has not arrived
+      const { promise: released, resolve: release } = Promise.withResolvers<void>();
+      const { fetch } = window;
+      const fetchSpy = vi.spyOn(window, "fetch").mockImplementation(async (input, init) => {
+        if (typeof input !== "string" || !input.endsWith("/natlan.json")) return fetch(input, init);
+        await released;
+        return fetch(input, init);
+      });
+      onTestFinished(() => {
+        release();
+        fetchSpy.mockRestore();
+      });
+      const teleported = devRegistry.run(`teleport "${DESTINATION}"`);
+      const landed = await stepFramesUntil(sessionDriver.frame, () =>
+        checkIsStandingIn(devRegistry, DESTINATION) ? true : undefined,
+      );
+      // Steps the held frames, then reads whether the fade still covers the view
+      await stepFramesUntil(sessionDriver.frame, () => true, HELD_FRAMES);
+      const isHeld = checkIsFadeHeld();
+      release();
+      const lifted = await stepFramesUntil(sessionDriver.frame, () => (checkIsFadeHeld() ? undefined : true));
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(teleported).toStrictEqual({ ok: true, value: DESTINATION });
+      expect(landed).toBe(true);
+      expect(isHeld).toBe(true);
+      expect(lifted).toBe(true);
     },
     timeoutMs,
   );

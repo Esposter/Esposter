@@ -14,8 +14,9 @@ flowchart TD
   PANEL -->|"Teleport"| POSE["The jump's pose: the landmark's arrival, facing its turn"]
   POSE --> CLOSE["The map closes to the world"]
   CLOSE --> FADE["The screen fades to the loading screen's pale grey"]
-  FADE -->|"the fade ends"| PLACE["The character placed on the ground there, the camera behind it"]
-  PLACE --> IN["The screen fades back in"]
+  FADE -->|"the fade covers the view"| PLACE["The character placed on the ground there, the camera behind it"]
+  PLACE --> HOLD["The veil holds until the regions the camera stands in have settled"]
+  HOLD -->|"settled, a failed read counting"| IN["The screen fades back in"]
 ```
 
 - **One drawing, two views.** `Map/Drawing` draws the outlines of the filled areas and every unlocked landmark a jump lands at ([map unlocking](../map-unlocking/design.md)), in the catalogue's own metres. The overlay turns it into the map's frame (below) and places it relative to the player, and the [minimap](../minimap/design.md) cuts it to a circle round the player, so the two never disagree about what the world holds.
@@ -70,7 +71,7 @@ The overlay is scored against two references, each over its interface alone, the
 | `packages/genshin-world/src/services/map/computeZoomShare.ts`             | Where a view's metres sit on the zoom slider's track, on a logarithm                                         |
 | `packages/genshin-world/src/services/map/computeZoomMetresAtShare.ts`     | The metres a place on the track shows, clamped at either end                                                 |
 | `packages/genshin-world/src/services/map/computeWheelZoomMetres.ts`       | The metres after a wheel turn, along the same track                                                          |
-| `packages/genshin-world/src/components/World/Session/Index.vue`           | Opens the map, fades and places on a jump, and exposes both to its host                                      |
+| `packages/genshin-world/src/components/World/Session/Index.vue`           | Opens the map, fades and places on a jump, holds the fade for its ground, and exposes both to its host       |
 | `packages/genshin-world/src/components/World/Character/Index.vue`         | Places the body at a pose, the follow camera level behind it                                                 |
 
 ## Notes
@@ -83,7 +84,7 @@ The overlay is scored against two references, each over its interface alone, the
 - Whether the jump list should be shown beside the map is a call for the user.
 - **The minimap still draws the catalogue unturned.** The overlay's frame turns the drawing a quarter turn, but `Hud/Minimap` draws the same `Drawing` as the catalogue holds it, with x to the right and z down. Until the minimap's own orientation is read off a recording, the two views disagree on which way x points.
 - **The pointer is the overlay's alone.** The minimap marks the character with the game's own arrow at its centre and the view with its fan, each placed by the HUD's tree ([minimap](../minimap/design.md)) `packages/genshin-world/src/components/Hud/Minimap/Index.vue`, so `Map/Pointer` `packages/genshin-world/src/components/Map/Pointer/Index.vue` is measured off the map's reference only.
-- **The fade does not wait on the ground.** A jump far from where the camera stood fades back in as soon as it is placed (the `teleport-fade` element in `packages/genshin-world/src/components/World/Session/Index.vue`, whose class binds `jumpPose` alone, so no distance holds it), and the terrain streams in round it as it does after any flight.
+- **The fade waits on the ground.** The character is placed as the veil covers the view, and the veil lifts on the first frame the region loader reports the regions the camera stands in settled there (`isRegionDataSettled`, read through `WorldWindrise`'s expose in `packages/genshin-world/src/components/World/Session/Index.vue`, on the canvas's `loop` event, which follows the frame's region check). A read that fails settles too, so the veil lifts rather than holding the screen. A jump inside ground already loaded settles on that same frame, so it lifts no later than the placement's next frame. The browser test `holds a teleport's fade until the destination's region has arrived, then lifts it` in `packages/genshin-world/src/components/World/Session/Index.browser.test.ts` holds the destination's region read and fails with the wait removed.
 
 ## Sources
 

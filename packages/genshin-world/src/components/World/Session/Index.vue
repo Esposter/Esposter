@@ -4,6 +4,7 @@ import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
+import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 import type { TresCanvasInstance } from "@tresjs/core";
@@ -983,6 +984,26 @@ const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.ef
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
 // Where the quests' targets stand from the character, which the quest screen and the tracker read
 const { questDistanceMap, questMark } = useWorldQuestTargets({ mapCamera, windrise });
+// The character is placed as the teleport's fade covers the view, and the fade lifts only once the regions the camera
+// Stands in have settled there, so the character is not seen over ground still being read. A read that fails settles
+// Too, so a failed read lifts the fade rather than holding it
+let placedTeleportPose: undefined | WorldJumpPose;
+const placeTeleport = () => {
+  if (!jumpPose.value || jumpPose.value === placedTeleportPose) return;
+  placedTeleportPose = jumpPose.value;
+  character.value?.place(placedTeleportPose);
+};
+const liftTeleport = () => {
+  if (!placedTeleportPose) return;
+  // A jump set over the held one is placed as well, and the fade holds for the ground it lands on
+  if (jumpPose.value !== placedTeleportPose) {
+    placeTeleport();
+    return;
+  }
+  if (!(windrise.value?.isRegionDataSettled ?? true)) return;
+  placedTeleportPose = undefined;
+  jumpPose.value = undefined;
+};
 defineExpose({ jumpTo, readCameraPosition });
 // The Companionship EXP, the day's commissions, the statues, the solved puzzles, the realm's placements and the
 // Traveler's name no source changes yet, so they are carried as they were saved
@@ -1064,6 +1085,7 @@ useWorldSaveSync({
         stepFrame(context);
         stepHolds(context.delta);
       }"
+      @loop="liftTeleport()"
       @error="emit('ready')"
     >
       <TresPerspectiveCamera
@@ -1766,15 +1788,7 @@ useWorldSaveSync({
       @update:inventory="(nextInventory) => setInventory(nextInventory)"
       @update:wallet="(nextWallet) => setWallet(nextWallet)"
     />
-    <div
-      class="teleport-fade"
-      :class="{ faded: jumpPose }"
-      @transitionend="() => {
-        if (!jumpPose) return;
-        character?.place(jumpPose);
-        jumpPose = undefined;
-      }"
-    />
+    <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
   </div>
 </template>
 
