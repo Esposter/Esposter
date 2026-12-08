@@ -1,10 +1,17 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
+import type { KitBuff } from "#src/models/kit/KitBuff";
+import type { KitReactionTriggeredEvent } from "#src/models/kit/KitReactionTriggeredEvent";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { Attribute } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TALENT_START_LEVELS } from "#src/services/character/constants";
@@ -13,6 +20,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createDurinKitBehaviour, DURIN_CHARACTER_ID } from "#src/services/kit/characters/durinKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
@@ -119,6 +127,35 @@ describe(createDurinKitBehaviour, () => {
       burstAtConstellation6: readDefenceIgnored(createDurinStrike(6, AttackTag.ElementalBurst)),
       normalAttackAtConstellation6: readDefenceIgnored(createDurinStrike(6, AttackTag.NormalAttack)),
     }).toStrictEqual({ burstAtConstellation4: 0, burstAtConstellation6: 0.3, normalAttackAtConstellation6: 0 });
+  });
+
+  test("constellation 2 gives the team 50% Hydro and Pyro DMG Bonus for a Vaporize, once the burst opens its window", () => {
+    expect.hasAssertions();
+
+    const durin = createDurinCombatant(2);
+    const context = createKitTestContext(durin, { party: createParty([DURIN_CHARACTER_ID]) });
+    const vaporize: KitReactionTriggeredEvent = {
+      enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+      kind: KitEventKind.ReactionTriggered,
+      reactions: [{ element: Element.Pyro, reactionType: ReactionType.Vaporize }],
+      striker: durin,
+    };
+    const readBuffs = () =>
+      context.kitEffectState.effects
+        .filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff)
+        .map(({ amount, attribute }) => ({ amount, attribute }));
+
+    DURIN_KIT.onKitEvent?.(vaporize, context, durin);
+
+    expect(readBuffs()).toStrictEqual([]);
+
+    DURIN_KIT.elementalBurst.onStart?.(context);
+    DURIN_KIT.onKitEvent?.(vaporize, context, durin);
+
+    expect(readBuffs()).toStrictEqual([
+      { amount: 0.5, attribute: Attribute.HydroDamageBonus },
+      { amount: 0.5, attribute: Attribute.PyroDamageBonus },
+    ]);
   });
 
   test("his burst's hits scale with its level", async () => {

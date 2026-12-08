@@ -1,12 +1,21 @@
+import type { Reaction } from "#src/models/combat/Reaction";
+import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEvent } from "#src/models/kit/KitEvent";
+import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
+import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 import { createDragonOnStart } from "#src/services/kit/characters/durin/createDragonOnStart";
 import { endWindow } from "#src/services/kit/characters/durin/endWindow";
-import { CONSTELLATION_6 } from "#src/services/kit/constants";
+import { CONSTELLATION_2, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
@@ -24,6 +33,56 @@ const SKILL_ENERGY_ICD_STATUS_ID = "durin-skill-energy-icd";
 // Constellation 6, Dual Birth: his Elemental Burst DMG ignores 30% of the enemy's DEF, as the table's paramList 0.3
 // Gives
 const CONSTELLATION_6_DEFENCE_IGNORED = 0.3;
+// Constellation 2, Unground Visions: for 20 seconds after a burst, a reaction the team triggers, or a Pyro or Dendro
+// Hit on a Burning enemy, gives the team 50% DMG Bonus of the elements it involves for 6 seconds, as gcsim (MIT)
+// `durin/cons.go` gives it. The window is one status, restarted by each burst
+const CONSTELLATION_2_WINDOW_ID = "durin-constellation-2-window";
+const CONSTELLATION_2_WINDOW_SECONDS = 20;
+const CONSTELLATION_2_DAMAGE_BONUS = 0.5;
+const CONSTELLATION_2_BONUS_SECONDS = 6;
+const CONSTELLATION_2_SOURCE = "durin-constellation-2";
+// The elements a reaction gives the Constellation 2 bonus to, as gcsim's reaction map gives them: each reaction's own
+// Elements, Pyro included, and a Swirl or a Crystallize only when its element is Pyro
+const getReactionElements = ({ element, reactionType }: Reaction): Element[] => {
+  switch (reactionType) {
+    case ReactionType.Burning:
+      return [Element.Dendro, Element.Pyro];
+    case ReactionType.Crystallize:
+      return element === Element.Pyro ? [Element.Geo, Element.Pyro] : [];
+    case ReactionType.Melt:
+      return [Element.Cryo, Element.Pyro];
+    case ReactionType.Overloaded:
+      return [Element.Electro, Element.Pyro];
+    case ReactionType.Swirl:
+      return element === Element.Pyro ? [Element.Anemo, Element.Pyro] : [];
+    case ReactionType.Vaporize:
+      return [Element.Hydro, Element.Pyro];
+    default:
+      return [];
+  }
+};
+// The elements a Constellation 2 event gives the team's bonus to: the reactions a hit triggers, or Pyro and Dendro for
+// A Pyro or Dendro hit on a Burning enemy, as gcsim's OnEnemyDamage hook gives them
+const getConstellation2Elements = (event: KitEvent): Element[] => {
+  if (event.kind === KitEventKind.ReactionTriggered) return event.reactions.flatMap(getReactionElements);
+  const isBurningPyroOrDendroHit =
+    event.kind === KitEventKind.EnemyHit &&
+    event.enemy.burningCombatant !== undefined &&
+    (event.element === Element.Pyro || event.element === Element.Dendro);
+  return isBurningPyroOrDendroHit ? [Element.Pyro, Element.Dendro] : [];
+};
+// Starts the burst's Dragon as it did, and opens Constellation 2's window beside it
+const createBurstOnStart = (hits: KitHit[]): NonNullable<KitAction["onStart"]> => {
+  const startDragon = createDragonOnStart(hits);
+  return (context, target) => {
+    startDragon?.(context, target);
+    if (context.activeCombatant.constellationCount < CONSTELLATION_2) return;
+    addKitStatus(context.kitEffectState, context.activeCombatant.characterId, {
+      id: CONSTELLATION_2_WINDOW_ID,
+      secondsRemaining: CONSTELLATION_2_WINDOW_SECONDS,
+    });
+  };
+};
 // Durin's behaviour: Tap E opens the window's stance, whose normal attack is Denial of Darkness, the black recast, and
 // Whose skill press is the chain's Confirmation of Purity, the white recast, each recast ending the window and giving
 // The skill's energy. Denial of Darkness sets the burst to its black variant, As the Stars Smolder, until Confirmation
@@ -32,9 +91,10 @@ const CONSTELLATION_6_DEFENCE_IGNORED = 0.3;
 // Passive yet, and
 // The Pyro particles of his recasts, which need a particle a hit drops with its own delay and internal cooldown, which
 // No hook gives a kit yet Constellation 1 needs the burst's Principle of Purity and As the Stars Smolder states to
-// Change what the burst does Constellation 2 needs the Vaporize, Melt, Burning and Pyro reactions of nearby members,
-// Which the kit does not price Constellation 4 needs the Cycle of Enlightenment's consuming effects and the burst's 40%
-// DMG, neither built. Constellation 6's 30% DEF ignore is built, and its two states' effects are not
+// Change what the burst does. Constellation 2 is built: the reactions the team triggers in the burst's window give the
+// Team the DMG bonus of the elements they involve. Constellation 4 needs the Cycle of Enlightenment's consuming effects
+// And the burst's 40% DMG, neither built. Constellation 6's 30% DEF ignore is built, and its two states' effects
+// Are not
 export const createDurinKitBehaviour = ({
   kit,
   readHits,
@@ -67,7 +127,7 @@ export const createDurinKitBehaviour = ({
     ],
   });
   return {
-    burst: { onStart: createDragonOnStart(readHits("whiteDragonTicks")) },
+    burst: { onStart: createBurstOnStart(readHits("whiteDragonTicks")) },
     getStrikeDefenceIgnored: ({ attackTag, combatant }) =>
       combatant.constellationCount >= CONSTELLATION_6 && attackTag === AttackTag.ElementalBurst
         ? CONSTELLATION_6_DEFENCE_IGNORED
@@ -75,7 +135,23 @@ export const createDurinKitBehaviour = ({
     burstVariant: {
       checkIsActive: ({ activeCombatant: combatant, kitEffectState }) =>
         checkHasKitStatus(kitEffectState.effects, combatant.characterId, BLACK_STATUS_ID),
-      onStart: createDragonOnStart(readHits("blackDragonTicks")),
+      onStart: createBurstOnStart(readHits("blackDragonTicks")),
+    },
+    // Constellation 2: while the window holds, a reaction the team triggers, or a Pyro or Dendro hit on a Burning
+    // Enemy, gives the deployed team the DMG Bonus of the elements it involves
+    onKitEvent: (event, { kitEffectState, party }, combatant) => {
+      if (
+        combatant.constellationCount < CONSTELLATION_2 ||
+        !checkHasKitStatus(kitEffectState.effects, combatant.characterId, CONSTELLATION_2_WINDOW_ID)
+      )
+        return;
+      for (const element of getConstellation2Elements(event))
+        buffKitTeam(kitEffectState, party, {
+          amount: CONSTELLATION_2_DAMAGE_BONUS,
+          attribute: ElementDamageBonusAttributeMap[element],
+          secondsRemaining: CONSTELLATION_2_BONUS_SECONDS,
+          source: CONSTELLATION_2_SOURCE,
+        });
     },
     // Tap E starts the window's stance, and the chain plays the white recast whatever the cooldown Tap E set
     skill: {
