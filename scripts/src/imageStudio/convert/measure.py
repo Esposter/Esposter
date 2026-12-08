@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
 # dependencies = [
+#   "diffusers==0.43.0",
 #   "numpy==2.5.5",
 #   "onnxruntime==1.32.0",
 #   "tokenizers==0.23.1",
