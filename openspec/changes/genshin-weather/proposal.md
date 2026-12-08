@@ -19,7 +19,7 @@ Each open-world area's weather turns through the game's own chain of weathers, a
 
 ## Waiting on
 
-- Each weather area's outline. The installed client's assets were searched for it and none was found (the design records what was read), so the per-area template waits on a source that names the outlines.
+- Each weather area's outline. The installed client's assets were searched for it and none was found (the design records what was read). The outlines are held in the client's own scene, which the user must allow reading, so the per-area template waits on that.
 - Recordings the page marks as not yet found: the weather turn, the area's change schedule, the rain and the snow looks.
 
 ## Impact
