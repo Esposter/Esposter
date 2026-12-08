@@ -22,8 +22,8 @@ describe(getWeaponIconOutlines, () => {
     onTestFinished(async () => {
       await rm(directory, { force: true, recursive: true });
     });
-    // The painted icon's left half is whole and its right half clear, the clear icon is all clear, and the missing
-    // icon is not in the folder at all
+    // The painted icon's left half is whole and its right half clear. The clear icon is all clear, and the missing
+    // Icon is not in the folder at all
     const painted = Buffer.alloc(iconWidth * iconHeight * 4);
     for (let y = 0; y < iconHeight; y++)
       for (let x = 0; x < iconWidth / 2; x++) painted[(y * iconWidth + x) * 4 + 3] = 255;
@@ -47,7 +47,7 @@ describe(getWeaponIconOutlines, () => {
       { icon: "UI_EquipIcon_Test_Missing", id: missingId },
     ];
 
-    expect(await getWeaponIconOutlines(rows, directory)).toStrictEqual({
+    await expect(getWeaponIconOutlines(rows, directory)).resolves.toStrictEqual({
       [String(paintedId)]: [
         [
           [0, 0],

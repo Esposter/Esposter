@@ -13,14 +13,14 @@ export const getWeaponIconOutlines = async (
 ): Promise<Record<string, [number, number][][]>> => {
   const iconNames = new Set(readPngNames(directory));
   const icons = [...new Set(rows.map(({ icon }) => icon))].filter((icon) => iconNames.has(icon));
-  const loopsByIcon = new Map(
+  const iconLoopsMap = new Map(
     await Promise.all(
       icons.map(async (icon) => [icon, await traceWeaponIcon(join(directory, `${icon}${PNG_EXTENSION}`))] as const),
     ),
   );
   return Object.fromEntries(
     rows.flatMap(({ icon, id }) => {
-      const loops = loopsByIcon.get(icon) ?? [];
+      const loops = iconLoopsMap.get(icon) ?? [];
       return loops.length > 0 ? [[String(id), loops]] : [];
     }),
   );
