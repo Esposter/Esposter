@@ -21,7 +21,7 @@ flowchart TD
   Branch -->|no| Nothing["the run saves nothing"]
 ```
 
-The repository's own steps cache two things: Vitest's module cache and the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)).
+The repository's own steps cache three things: Vitest's module cache, the test timings the shards split by ([monorepo tooling](../monorepo-tooling/design.md)), and each environment's last `/_nuxt` build, which only that environment's next deploy reads so open tabs keep their files ([static assets](../static-assets/design.md)).
 
 The module cache holds Vitest's persisted transforms, and what it saves is the selection. To find the tests a push affects, the `Select Tests` job walks the imports of every test file, and reading the transforms from the cache takes that walk from over a minute to some seconds. It is keyed on the lockfile alone, so one copy of some tens of megabytes is kept for each version of it: that job restores it, and on the default branch saves it when the lockfile has none yet and the selection walked the imports. A key naming the commit would add a copy on every push. The shards run the files they are given and carry no cache. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands, and the key takes in what Nuxt adds to it ([runner settings](../../../../.agents/skills/testing/references/running-the-suite.md)).
 
@@ -62,6 +62,7 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `.github/actions/run-cached-task/action.yaml`                                 | runs a task against the remote cache; names the endpoint and the `read` or `read-write` mode    |
 | `.github/workflows/CI.yaml`                                                   | the selecting job restores and saves the module cache, and the merge job saves the test timings |
+| `.github/workflows/Deploy.yaml`                                               | restores the previous release's `/_nuxt` files and saves this build's                           |
 | `scripts/src/workspace/ci/ciCaches.test.ts`                                   | the guard: no combined cache action, gated saves, no task cache in the Actions cache, the mode  |
 | `apps/infra/src/cloudflare/resources/accountTokens/tokEsposterRemoteCache.ts` | the operator's account token                                                                    |
 

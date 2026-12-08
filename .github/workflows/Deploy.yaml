@@ -177,9 +177,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm -C apps/web deploy:worker
 
-      # This build's copy alone, not the merged set, so each deploy carries exactly one previous release. The default
-      # `if` saves it only once the deploy above has succeeded
+      # This build's copy alone, not the merged set, so each deploy carries exactly one previous release. A `workflow_run`
+      # run is on the default branch whichever branch it deploys, and the condition keeps the implied `success()`
       - name: 💾 Save this build's /_nuxt files
+        if: github.ref_name == 'ai/queue'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/nuxt-this-build
