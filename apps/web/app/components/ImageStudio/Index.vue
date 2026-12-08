@@ -31,7 +31,7 @@ const roomBytes = computed(() => freeBytes.value ?? Number.POSITIVE_INFINITY);
 </script>
 
 <template>
-  <div p-3 flex flex-col gap-3 ui-body>
+  <div mx-a p-3 flex flex-col gap-3 max-w-2xl w-full ui-body>
     <header flex flex-col gap-1>
       <h1 ui-heading>Z-Image Turbo</h1>
       <p ui-lede>Makes images on your own graphics card. Nothing you type leaves this device.</p>
