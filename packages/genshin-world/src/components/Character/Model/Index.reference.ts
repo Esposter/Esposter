@@ -53,7 +53,7 @@ export const reference: ComponentReference = {
         },
       ],
       openQuestions: [
-        "The clips' transform tracks decode on Windows; their Animator float (muscle) tracks decode wrongly and are being fixed, and nothing is published, so the fit's inputs wait on those float tracks decoding correctly and publishing",
+        "The clips' transform and muscle float tracks decode on Windows, but the muscle curves are not converted to bone poses yet, so nothing is published and the fit's inputs wait on that conversion",
         "The three unnamed bone hashes: the rig they name is not PlayerGirl's, so the bones of the Traveler's own pack (their PMX names) may name them",
       ],
     },

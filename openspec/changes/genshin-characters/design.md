@@ -34,6 +34,7 @@ flowchart LR
 
 ## Open questions
 
+- **The muscle conversion is unsolved.** The [assets page's notes](../genshin-assets-characters/design.md) hold the variants tried and their errors. What to read before another fit, recalled and unchecked against any source: a goal's rotation is its bone's rotation times the bone's `postQ`; a foot goal sits the bone's axis length along that frame's x; goals are held in the body's frame and divided by the avatar's human scale; the body's rotation is built from the hip and shoulder joints rather than taken from the hips bone; and the exports and the avatar's quaternions may not share a handedness. The goal frame is confirmed from Unity's own source first, since the fitted scale and the rig's disagree.
 - **The decoded rotation tracks.** With the decoder's streamer fixed, the weapon and finger rotations moved by a few degrees, and which reading is right is open ([upstream draft](../../specs/genshin/derived-assets/animestudio-upstream/design.md)).
 - **How a motion starts, ends and hands over.** The asset index names no animator controller, so transitions come from the clip names (`_BS` start, `_Loop`, `_AS` end), the kits' frame data and video.
 - **Characters whose clips sit under another name.** A few sets read as nearly empty by name, so their clips are found before they are called missing.
