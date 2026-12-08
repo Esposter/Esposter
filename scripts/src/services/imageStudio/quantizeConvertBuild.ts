@@ -2,7 +2,6 @@ import {
   CONVERT_CAP_BYTES,
   DECODER_DIRECTORY,
   DENOISER_DIRECTORY,
-  QUANTIZE_SCRIPT,
   TEXT_ENCODER_DIRECTORY,
 } from "#src/services/imageStudio/constants";
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
@@ -16,7 +15,7 @@ export const quantizeConvertBuild = async (buildDirectory: string, bits: number)
   await rm(buildDirectory, { force: true, recursive: true });
   await mkdir(buildDirectory, { recursive: true });
   const outputArguments = ["--out-dir", buildDirectory, "--cap-bytes", String(CONVERT_CAP_BYTES)];
-  await runConvertStep(QUANTIZE_SCRIPT, [
+  await runConvertStep("quantize.py", [
     "--src",
     join(DENOISER_DIRECTORY, "denoiser.onnx"),
     "--stem",
@@ -25,7 +24,7 @@ export const quantizeConvertBuild = async (buildDirectory: string, bits: number)
     String(bits),
     ...outputArguments,
   ]);
-  await runConvertStep(QUANTIZE_SCRIPT, [
+  await runConvertStep("quantize.py", [
     "--src",
     join(TEXT_ENCODER_DIRECTORY, "text_encoder.onnx"),
     "--stem",

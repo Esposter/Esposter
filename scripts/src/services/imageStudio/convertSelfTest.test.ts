@@ -14,7 +14,7 @@ describe("image-studio convert self-test", () => {
   const isUvOnPath = spawnSync(UV_COMMAND, ["--version"]).status === 0;
 
   test.skipIf(!isUvOnPath)(
-    "the converter's export, slot, quantize, shard and measure steps pass on tiny models",
+    "the converter's export, quantize, shard and measure steps pass on tiny models",
     async () => {
       expect.hasAssertions();
 

@@ -6,7 +6,6 @@
 #   "onnx==1.23.2",
 #   "onnxruntime==1.32.0",
 #   "onnxscript==0.7.2",
-#   "safetensors==0.8.0",
 #   "torch==2.15.0",
 #   "transformers==5.24.1",
 # ]
