@@ -26,13 +26,16 @@ flowchart TD
   G0 -->|"larger"| R0["Record why, in this design"]
   G0 -->|"within"| P1
   R0 --> P1["Phase 1: cleanup<br/>door and camera in the loop, one disposal composable, Session split"]
-  P1 --> P2["Phase 2: headless package<br/>pilot on one small scene"]
+  P1 --> P2A["Phase 2, first: audit<br/>every TresJS issue, open and closed"]
+  P2A --> P2["Phase 2: API from the audit and the probes, Vapor-first, pilot on one small scene"]
   P2 --> G2{"Pilot gate<br/>captures, frame time, bundle"}
   G2 -->|"any gate fails"| S["Stop, record the cause here"]
   G2 -->|"all hold"| P3["Phase 3: convert the rest"]
-  P3 --> G3{"Nothing imports TresJS"}
-  G3 -->|"yes"| A["Absorb TresJS under the absorption flow"]
-  A --> D["Deprecate tresjs-nuxt on npm, by the owner"]
+  P3 --> GD{"Done gate<br/>measurably better than TresJS"}
+  GD -->|"any measure worse"| S
+  GD -->|"all measures better"| A["Replace TresJS under the absorption flow"]
+  A --> G3{"Nothing imports TresJS"}
+  G3 -->|"yes"| D["Deprecate tresjs-nuxt on npm, by the owner"]
 ```
 
 ### Phase 0: probes
@@ -99,7 +102,7 @@ The three probes ran as throwaway projects outside the repository, with their `n
 
 The table is larger than the five, so the gate records why each extra item is in or out. Every extra item that is out is a phase 3 removal, such as the loaders, the controls, the module, the element list and the pins, so none of them changes phase 1 or phase 2. The one extra item that touches phase 1 and phase 2 is the manual render mode with its owed frame. The own canvas must reproduce it before the pilot's parity captures can pass, so it is the pilot's first risk.
 
-**Verdict: continue.** Phase 1 starts, and phase 2 builds `vue-threejs-headless` as designed. Nothing in the probes contradicts the attach rule on either Vue line, and no table row needs a different package shape. The attach composable is about ten lines, so the package earns its place through its second consumer and the pilot gate, which is where this design already tests it. "Do not build the package" was not triggered.
+**Verdict: continue.** Phase 1 starts. Phase 2 opens with the TresJS upstream audit, then builds `vue-threejs-headless` as a redesign taken from that audit and these probes, not as a port. Nothing in the probes contradicts the attach rule on either Vue line, and no table row needs a different package shape. The attach composable is about ten lines, so the package earns its place through its second consumer and the pilot gate, which is where this design already tests it. "Do not build the package" was not triggered.
 
 **Not run.** The probes never drew a frame, so the disposal counts are `dispose()` calls and not GPU frees. Vue 3.6 is a release candidate, so its behaviour may change at stable. The bundle sizes are one production build per entry, and each includes the probe's harness. TresJS's loop order was read from its source, not measured. Nuxt, SSR, the parity captures, frame time and the Visual/Gem render belong to phases 1 to 3 and were not run here.
 
@@ -115,19 +118,34 @@ Each part keeps the touched suites green and its parity captures unchanged.
 
 ### Phase 2: the headless package
 
-The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
+Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect gets a reproduction against TresJS, recorded with its verdict.
 
-The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md).
+The package is a redesign, not a port. Its API is designed from the audit and the phase 0 probes, Vapor-first, with no TresJS name, alias or adapter. The call sites in the converted scenes move to the new form in the change that writes it.
 
-### Phase 3: convert the rest, then remove TresJS
+The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`, and its spec area, `openspec/specs/vue-threejs-headless/`, carries the audit's Upstream table, moved out of this design when the package is created. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
 
-The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene among them, since it is the consumer outside `genshin-world` that gives the headless package its second consumer. Once no file imports a TresJS package, TresJS is absorbed under the [dependency absorption flow](../../specs/architecture/dependency-admission/design.md): the survey, the upstream audit of every TresJS issue with an evidenced verdict, the replacement behind the call sites, the swap, the residue sweep and the verification.
+The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md). The pilot's first risk is the manual render mode with its owed frame, which the table names.
+
+### Phase 3: convert the rest, then replace TresJS
+
+The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene among them, since it is the consumer outside `genshin-world` that gives the package its second consumer. The done gate below is read before anything is removed. Once it passes and no file imports a TresJS package, TresJS is replaced under the [dependency absorption flow](../../specs/architecture/dependency-admission/design.md) from its residue sweep onward: the audit already ran in phase 2, so the call sites are on the new form, no alias is left, and the verification runs.
+
+### The done gate
+
+The change is done when the layer is measurably better than the TresJS layer it replaces. Four named measures are read against the TresJS build of the same converted scenes:
+
+- **Audit defects excluded by construction.** The audited defects that the package's construction makes impossible, each named with its mechanism: a type, the ownership rule, the composable's scope, or the teardown the API fixes. Each in-scope defect the package fixes keeps a regression test whose title names its issue, which fails against TresJS.
+- **Bundle.** The gzip bytes of the converted scenes and the package, against the TresJS, `tresjs-nuxt` and Vize element list build, from the [bundle size record](../../specs/architecture/bundle-sizes/design.md).
+- **Frame time.** The median frame time of the converted scenes, measured beside the TresJS build on the same machine.
+- **Lines at call sites.** The lines of each converted scene's script and template, counted by one script before and after.
+
+Better means each measure is better in aggregate, and no converted scene is worse on frame time or bundle. A measure that is not better stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
 
 `tresjs-nuxt` is published to npm. Its removal from the repository is a deprecation on npm, by the owner's hand, never an unpublish from a session, following the file-organization skill's npm lifecycle.
 
 ## Decisions
 
-- **Renderless single-file components, with a composable that attaches the object.** The piece keeps declarative markup, `v-if` and `v-for`, and the composable does the attach and the removal. Rejected: custom elements standing in for the three objects. Reading the 3.6 release candidate's source, a Vapor template clones its element from an inert template and sets each prop by `key in el`, so while the element has not upgraded an array prop becomes an attribute string; a move fires disconnect and connect; and delegated events reach the document, not the element. The upgrade timing is the first thing the phase 0 Vapor probe confirms.
+- **Renderless single-file components, with a composable that attaches the object.** The piece keeps declarative markup, `v-if` and `v-for`, and the composable does the attach and the removal. Rejected: custom elements standing in for the three objects. Reading the 3.6 release candidate's source, a Vapor template clones its element from an inert template and sets each prop by `key in el`, so while the element has not upgraded an array prop becomes an attribute string; a move fires disconnect and connect; and delegated events reach the document, not the element. The upgrade timing was not tested in phase 0, since no custom element was built, so it stays unconfirmed.
 - **No custom compiler of our own.** Rejected: a compiler that emits the scene, because it would have to be kept in step with Vize's five jobs on every Vue release.
 - **Not waiting for a Vapor custom renderer.** Rejected: waiting, because the 3.6 release candidate has no renderer hook and no proposal for one was found in the Vue repository. The scene pieces need no renderer, so they do not wait on one.
 - **Not moving to SolidJS with solid-three.** Rejected: a rewrite of the scene in another framework, and solid-three's own README says it is early development and not yet ready for production use.
@@ -136,6 +154,10 @@ The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene amon
 - **The engine stays free of Vue.** `genshin-engine` imports no Vue and no TresJS package, and the Vue layer lives in `vue-threejs-headless`. Rejected: the scene pieces inside `genshin-engine`, which would break that rule, and inside `genshin-world` alone, which would leave the attach rule without a second consumer to hold it to.
 - **Disposal follows ownership.** A piece disposes what it created and never a resource handed to it. Rejected: the current pattern of each component disposing whatever it touches, which is how a shared geometry gets disposed under a live user.
 - **A missing parent throws.** A piece mounted with no parent object throws a named error. Rejected: attaching to nothing, which fails silently, the same way a null instance did in the Vapor work this change builds on.
+- **A redesign, not a port.** The package's API is designed from the audit and the phase 0 probes. Rejected: porting TresJS's API, because its shape serves its own renderer internals and its older users, and its defects would carry across with it.
+- **No TresJS compatibility.** Rejected: an alias or adapter layer that keeps TresJS names working beside the package, which is compatibility debt. Call sites move to the new form in the change that replaces them, as the no-compatibility-debt rule requires.
+- **Vapor-first, and independent of render order and reload.** The API assumes no VDOM: no render functions and no VNode slot types. It does not rely on a parent tearing down before its children, which the phase 0 Vapor probe found reversed, or on an instance surviving a template hot reload, which Vapor does not keep. It runs on the locked Vue line until Vapor is stable, and phase 4 stays deferred.
+- **Done is measured.** Rejected: calling the layer finished when the scenes convert, since the bar is measurably better on the named measures of the done gate.
 
 ## Key files
 

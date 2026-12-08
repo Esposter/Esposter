@@ -109,3 +109,31 @@ The repository SHALL import no TresJS package once its last scene converts, and 
 - **GIVEN** the tresjs-nuxt package removed from the repository
 - **WHEN** its npm listing is read
 - **THEN** the package carries a deprecation notice and no version is unpublished
+
+### Requirement: The Scene Layer Is A Redesign Measured Against TresJS
+
+The scene layer SHALL be designed from the upstream audit of TresJS and the phase 0 probes, SHALL expose no TresJS name, alias or adapter, and SHALL be done only when it is measurably better than the TresJS layer it replaces.
+
+#### Scenario: the upstream audit precedes the package's API
+
+- **GIVEN** the start of phase 2
+- **WHEN** the package's first export is written
+- **THEN** every TresJS issue, open and closed, already has one typed verdict with its evidence in this change's design
+
+#### Scenario: the package exposes no TresJS name
+
+- **GIVEN** the package's exports
+- **WHEN** their names are read
+- **THEN** none is a TresJS export name, and no export re-exports, aliases or adapts one
+
+#### Scenario: an audited defect fixed in the package fails against TresJS first
+
+- **GIVEN** an in-scope defect in the TresJS audit
+- **WHEN** its regression test runs against TresJS
+- **THEN** the test fails there, the test passes on the package, and its title names the issue
+
+#### Scenario: the layer is measurably better than TresJS when it is done
+
+- **GIVEN** every scene converted to scene pieces
+- **WHEN** the four done-gate measures are read against the TresJS build of the same scenes
+- **THEN** more audited defects are excluded by construction, the gzip bundle is smaller in aggregate, the median frame time and the bundle are not higher on any converted scene, and the lines at call sites are fewer
