@@ -2229,10 +2229,10 @@
       "sha256": "06eeaf3a48a0193717fa3f4fbf12ecdc4178c9645217956d27cee56e82d1dfa8"
     },
     "regions/fontaine/palette": {
-      "bytes": 639,
+      "bytes": 637,
       "extension": ".json",
       "scope": "regions/fontaine/palette",
-      "sha256": "06b96950c3111634b54c7552a0c8b2fd65a8e05dcdff6808bb2905b36356a7cf"
+      "sha256": "f98c72bb389450f02300e0a5d7f5b814f1f5695bb93005a69a63322976a6d6f1"
     },
     "regions/fontaine/plants": {
       "bytes": 334622,
@@ -2265,10 +2265,10 @@
       "sha256": "750103fc7eac45e2c190992e5afad1772f251d6fc25b1681c9f41e12afb13de3"
     },
     "regions/liyue/palette": {
-      "bytes": 769,
+      "bytes": 731,
       "extension": ".json",
       "scope": "regions/liyue/palette",
-      "sha256": "d50a258777fd304d25f3d8943d7791685253e0e081cb49d5ffe420a7b9b3a0ea"
+      "sha256": "29af7d7b8709764cf6c8be8dc6f78575d55af86b2a508085abbbfebfa7bc65cf"
     },
     "regions/liyue/plants": {
       "bytes": 722348,
@@ -2280,7 +2280,7 @@
       "bytes": 522,
       "extension": ".json",
       "scope": "regions/mondstadt/palette",
-      "sha256": "783234507e9250d8c12dc5b8580c7945764729c9ff39fc321ce63f2454d607c9"
+      "sha256": "394562b17b8e2b37ca278d2c9c2c1b4693a2709b64735b4a9b402ec8d3cc952e"
     },
     "regions/mondstadt/plants": {
       "bytes": 1040356,
@@ -2379,10 +2379,10 @@
       "sha256": "8c29826012ca01495f70777420f7f45dbfc8e7254b0c6dd6a54331d8a792bee5"
     },
     "sceneGroups/scene3": {
-      "bytes": 279178,
+      "bytes": 280447,
       "extension": ".json",
       "scope": "sceneGroups/scene3",
-      "sha256": "3a75f5dfe3dc5e3290ef38ecbcf93dbd1a2ecfa6008c188ba1775b2a38d4c7f1"
+      "sha256": "579fab8ed2a4279f999dd986f2350c445300a44ed7f327a023b383c2ec704560"
     },
     "sceneNpcBorn/scene3": {
       "bytes": 160183,
