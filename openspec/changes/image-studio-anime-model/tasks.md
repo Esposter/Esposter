@@ -18,6 +18,8 @@ Proven:
 
 Not done: the quantised builds, the measurement of the text encoder and the quantised graphs against the reference, the browser gate, the TypeScript converter (it still passes the old snapshot arguments to the Python steps), the replacement of Z-Image, and any publish for this model.
 
+The unfinished converter code, the text encoder fix among it, is not on the queue: it is on the local branch `wip/neta-lumina`, which the next steps start from.
+
 Next steps, from the worktree root:
 
 1. Download the Neta Lumina checkpoints (Unet, Text Encoder, VAE), the Lumina-Image-2.0 text encoder config, tokenizer and VAE config, and the FLUX.1-schnell autoencoder weights, into a folder outside the repository.
