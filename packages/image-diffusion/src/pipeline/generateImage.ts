@@ -21,8 +21,8 @@ import { stepDpmSolverPlusPlus2m } from "#src/sampler/stepDpmSolverPlusPlus2m";
 import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { Tensor } from "onnxruntime-common";
 
-// The prompt and the negative prompt are encoded once each, the denoiser runs once per step, or twice on the steps the
-// guidance covers, and the decoder runs once on the final latent
+// Each prompt is encoded once, the denoiser runs once per step (twice on the steps the guidance covers),
+// And the decoder runs once on the final latent
 const encodePrompt = async (textEncoder: DiffusionSession, tokenIds: number[]): Promise<Tensor> => {
   const ids = tokenIds.slice(0, MAX_PROMPT_TOKENS);
   const encoded = await textEncoder.run({
@@ -88,7 +88,6 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
   const image = getFloat32Tensor(takeOne(decoded, SessionTensor.Image), SessionTensor.Image);
   return { height, pixels: toRgbaPixels(image, width, height), width };
 };
-
 // Classifier-free guidance: the unconditional velocity pushed toward the conditional one by the guidance scale
 const applyGuidance = (conditional: Float32Array, unconditional: Float32Array): Float32Array =>
   conditional.map((value, index) => {
