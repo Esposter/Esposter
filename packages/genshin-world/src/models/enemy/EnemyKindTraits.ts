@@ -11,9 +11,9 @@ export interface EnemyKindTraits {
   attackElement?: Element | undefined;
   element?: Element | undefined;
   energyDrops: EnergyDrop[];
-  // Whether the kind is immune to Air staggers, so a launching hit that staggers it leaves it on the ground
   // The share of its max HP at which a boss's Fury bar fills and it enrages, none for a kind that does not enrage
   furyHealthPercent?: number;
+  // Whether the kind is immune to Air staggers, so a launching hit that staggers it leaves it on the ground
   isAirStaggerImmune?: true;
   poiseType: PoiseType;
   // The share of its max HP the shield a kind holds on top of its health has, none for a kind with no shield
