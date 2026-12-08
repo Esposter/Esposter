@@ -1,3 +1,0 @@
-schema: spec-driven
-affected_areas: [image-studio, styling]
-x-touches: ["apps/web/app/components/ImageStudio/Index.vue"]
