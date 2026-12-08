@@ -5,6 +5,7 @@ import { PoiseType } from "#src/models/enemy/PoiseType";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { STORMTERROR_SHIELD_HP_FRACTION } from "#src/services/bosses/constants";
+import { THUNDER_MANIFESTATION_FURY_HEALTH_PERCENT } from "#src/services/bosses/thunderManifestation";
 import { createParticleDrops } from "#src/services/enemy/createParticleDrops";
 
 // What the wiki gives of each kind the world places, its energy drops in falling order with the drop on its defeat last
@@ -180,7 +181,12 @@ export const EnemyKindTraitsMap: Record<EnemyKindId, EnemyKindTraits> = {
   [EnemyKindId.TaintedWaterSpoutingPhantasm]: { energyDrops: [], poiseType: PoiseType.Minion },
   [EnemyKindId.ThundercravenRifthound]: { energyDrops: [], poiseType: PoiseType.HumanoidDemiboss },
   [EnemyKindId.ThunderhelmLawachurl]: { energyDrops: [], poiseType: PoiseType.HumanoidDemiboss },
-  [EnemyKindId.ThunderManifestation]: { element: Element.Electro, energyDrops: [], poiseType: PoiseType.Boss },
+  [EnemyKindId.ThunderManifestation]: {
+    element: Element.Electro,
+    energyDrops: [],
+    furyHealthPercent: THUNDER_MANIFESTATION_FURY_HEALTH_PERCENT,
+    poiseType: PoiseType.Boss,
+  },
   [EnemyKindId.TreasureHoarderScout]: { energyDrops: createParticleDrops([66, 33, 0]), poiseType: PoiseType.Minion },
   [EnemyKindId.WaywardHermeticSpiritspeaker]: { element: Element.Cryo, energyDrops: [], poiseType: PoiseType.Boss },
   [EnemyKindId.WingedCryoshroom]: { element: Element.Cryo, energyDrops: [], poiseType: PoiseType.Minion },

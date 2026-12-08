@@ -45,6 +45,7 @@ export const createEnemy = (
     home: { ...position },
     id,
     internalCooldownMap: new Map(),
+    isEnraged: false,
     level: spawnLevel,
     maxHealth,
     moondriftHarmonyHits: [],

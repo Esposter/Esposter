@@ -240,6 +240,25 @@ describe(stepEnemy, () => {
     expect(enemy.moveIndex).toBe(0);
   });
 
+  test("a strike of a move that locks the boss onto its target enrages it", () => {
+    expect.hasAssertions();
+
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const moves: BossMove[] = [
+      {
+        atkPercent: 100,
+        locksOnHit: true,
+        name: "name",
+        recoverySeconds: ENEMY_RECOVERY_SECONDS,
+        windupSeconds: ENEMY_WINDUP_SECONDS,
+      },
+    ];
+    setEnemyState(enemy, EnemyState.Windup);
+
+    expect(stepEnemy(enemy, enemy.position, ENEMY_WINDUP_SECONDS, moves)).toBe(EnemyEvent.Strike);
+    expect(enemy.isEnraged).toBe(true);
+  });
+
   test("an attack cooldown and a broken poise run out on the step their seconds do, not one step late", () => {
     expect.hasAssertions();
 

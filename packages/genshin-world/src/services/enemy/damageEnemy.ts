@@ -16,7 +16,7 @@ import { setEnemyState } from "#src/services/enemy/setEnemyState";
 export const damageEnemy = (enemy: Enemy, { damage, poiseDamage }: EnemyHit): EnergyDrop[] => {
   if (!checkIsEnemyStrikable(enemy)) return [];
   enemy.hitSeconds = 0;
-  const { energyDrops, poiseType } = enemy.traits;
+  const { energyDrops, furyHealthPercent, poiseType } = enemy.traits;
   const shieldTakenDamage = enemy.shield ? Math.min(enemy.shield.health, damage) : 0;
   if (enemy.shield) enemy.shield.health -= shieldTakenDamage;
   const isShieldBroken = checkIsEnemyShieldBroken(enemy) && shieldTakenDamage > 0;
@@ -28,6 +28,8 @@ export const damageEnemy = (enemy: Enemy, { damage, poiseDamage }: EnemyHit): En
     droppedEnergy.push(energyDrop);
     enemy.droppedThresholdCount += 1;
   }
+  // A boss's Fury bar fills at its share of health, and the boss enrages from then on
+  if (furyHealthPercent !== undefined && healthPercent <= furyHealthPercent) enemy.isEnraged = true;
 
   if (enemy.health === 0) {
     setEnemyState(enemy, EnemyState.Dead);

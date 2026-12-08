@@ -1,5 +1,6 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
+import { BossMovePhase } from "#src/models/bosses/BossMovePhase";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { createTestBoss } from "#src/services/bosses/createTestBoss.test";
 import { startBossMove } from "#src/services/bosses/startBossMove";
@@ -36,6 +37,19 @@ describe(startBossMove, () => {
     expect(startBossMove(boss, MOVES, "Made-up Pulse")).toBe(false);
     expect(boss.moveIndex).toBe(0);
     expect(boss.attackCooldownSeconds).toBe(3);
+  });
+
+  test("starts the copy of a move that shares its name with another, the one its phase makes", () => {
+    expect.hasAssertions();
+
+    const phasedMoves: BossMove[] = [
+      { atkPercent: 100, name: "Made-up Sweep", phase: BossMovePhase.Normal, recoverySeconds: 1, windupSeconds: 1 },
+      { atkPercent: 50, name: "Made-up Sweep", phase: BossMovePhase.Enraged, recoverySeconds: 1, windupSeconds: 1 },
+    ];
+    const boss = createTestBoss({ isEnraged: true, state: EnemyState.Chase });
+
+    expect(startBossMove(boss, phasedMoves, "Made-up Sweep")).toBe(true);
+    expect(boss.moveIndex).toBe(1);
   });
 
   test("starts nothing for a move the boss does not make", () => {

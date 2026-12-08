@@ -23,6 +23,7 @@ export const createTestBoss = (overrides: Partial<Enemy> = {}): Enemy => ({
   home: { x: 0, z: 0 },
   id: "id",
   internalCooldownMap: new Map(),
+  isEnraged: false,
   level: 1,
   maxHealth: 1,
   moondriftHarmonyHits: [],

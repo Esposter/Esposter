@@ -1,5 +1,7 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { createTestBoss } from "#src/services/bosses/createTestBoss.test";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { damageEnemy } from "#src/services/enemy/damageEnemy";
@@ -83,6 +85,24 @@ describe(damageEnemy, () => {
     expect(enemy.health).toBe(enemy.maxHealth - 1);
     expect(enemy.shield).toStrictEqual({ health: 0, maxHealth: 100 });
     expect(enemy.state).toBe(EnemyState.Stagger);
+  });
+
+  test("a hit that takes a boss to its Fury share enrages it, and one above that share does not", () => {
+    expect.hasAssertions();
+
+    const enemy = createTestBoss({
+      enemyKindId: EnemyKindId.ThunderManifestation,
+      health: 100,
+      maxHealth: 100,
+      traits: EnemyKindTraitsMap[EnemyKindId.ThunderManifestation],
+    });
+    damageEnemy(enemy, { damage: 24, poiseDamage: 0 });
+
+    expect(enemy.isEnraged).toBe(false);
+
+    damageEnemy(enemy, { damage: 1, poiseDamage: 0 });
+
+    expect(enemy.isEnraged).toBe(true);
   });
 
   test("a returning enemy is immune", () => {

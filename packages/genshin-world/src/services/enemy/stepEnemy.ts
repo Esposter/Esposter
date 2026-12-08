@@ -4,6 +4,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { EnemyEvent } from "#src/models/enemy/EnemyEvent";
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { computeAvailableMoveIndex } from "#src/services/bosses/computeAvailableMoveIndex";
 import { checkHasArrivedWalking } from "#src/services/enemy/checkHasArrivedWalking";
 import {
   ENEMY_AGGRO_RANGE,
@@ -68,7 +69,11 @@ export const stepEnemy = (
         );
       else {
         face(enemy, target);
-        if (enemy.attackCooldownSeconds === 0) setEnemyState(enemy, EnemyState.Windup);
+        // The move wound up is the next one its phase makes, so an enraged boss does not wind up a normal move
+        if (enemy.attackCooldownSeconds === 0) {
+          if (moves.length > 0) enemy.moveIndex = computeAvailableMoveIndex(enemy, moves, enemy.moveIndex);
+          setEnemyState(enemy, EnemyState.Windup);
+        }
       }
       return undefined;
     }
@@ -97,9 +102,10 @@ export const stepEnemy = (
       }
       return undefined;
     case EnemyState.Return:
-      // Home, it is healed, and its shield and poise restored, as the game heals an enemy that gives up
+      // Home, it is healed, its Fury spent, and its shield and poise restored, as the game heals an enemy that gives up
       if (checkHasArrivedWalking(enemy, enemy.home, ENEMY_RUN_SPEED * stepSeconds)) {
         enemy.health = enemy.maxHealth;
+        enemy.isEnraged = false;
         if (enemy.shield) enemy.shield.health = enemy.shield.maxHealth;
         enemy.poise = PoiseTypeSettingsMap[enemy.traits.poiseType].length;
         enemy.poiseBrokenSeconds = 0;
@@ -112,13 +118,16 @@ export const stepEnemy = (
         setEnemyState(enemy, EnemyState.Chase);
       }
       return undefined;
-    case EnemyState.Windup:
+    case EnemyState.Windup: {
       if (target) face(enemy, target);
-      if (enemy.stateSeconds < (getMove(enemy, moves)?.windupSeconds ?? ENEMY_WINDUP_SECONDS)) return undefined;
+      const move = getMove(enemy, moves);
+      if (enemy.stateSeconds < (move?.windupSeconds ?? ENEMY_WINDUP_SECONDS)) return undefined;
       setEnemyState(enemy, EnemyState.Recovery);
-      return target && computeGroundDistance(target, enemy.position) <= ENEMY_ATTACK_REACH
-        ? EnemyEvent.Strike
-        : undefined;
+      if (!target || computeGroundDistance(target, enemy.position) > ENEMY_ATTACK_REACH) return undefined;
+      // A hit that locks the boss onto its target enrages it
+      if (move?.locksOnHit) enemy.isEnraged = true;
+      return EnemyEvent.Strike;
+    }
     default:
       return exhaustiveGuard(enemy.state);
   }

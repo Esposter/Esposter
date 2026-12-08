@@ -39,6 +39,8 @@ export interface Enemy {
   home: GroundPoint;
   id: string;
   internalCooldownMap: Map<string, InternalCooldown>;
+  // Whether a boss has enraged, which its enraged moves are gated on, and which a return home clears
+  isEnraged: boolean;
   level: number;
   maxHealth: number;
   moondriftHarmonyHits: MoondriftHarmonyHit[];
