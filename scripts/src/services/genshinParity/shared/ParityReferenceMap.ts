@@ -1190,10 +1190,10 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
   "menu-paimon-pressed": { pending: NO_VARIANT_SCREENSHOT, screen: "MenuPaimon", variant: "pressed" },
   // The English PC client's Time screen at 1080 high from a public recording (yt-a4_J84iMqR0), ten seconds in: the
   // Clock at 03:52 and the dial turned to 18:00 Today, drawn over the world it dims. The capture is a controller's, so
-  // The frame shows no title, close cross or Confirm pill, and the mask leaves those three out: the screen draws them
-  // As the pointer's controls, an input-mode deviation, so they are drawn and unscored. The dial and the column of
-  // Words are the frame's own pieces, filled from round them, so the frame's copies never show under ours. The rest of
-  // The frame is scored
+  // The frame shows no title, close cross, Storm toggle or Confirm pill, and the mask leaves those four out: the
+  // Screen draws them as the pointer's controls, an input-mode deviation, so they are drawn and unscored. The dial
+  // And the column of words are the frame's own pieces, filled from round them, so the frame's copies never show
+  // Under ours. The rest of the frame is scored
   "menu-time": {
     isBackdrop: true,
     mask: [
