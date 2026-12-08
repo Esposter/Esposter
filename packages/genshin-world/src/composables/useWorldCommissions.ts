@@ -63,7 +63,7 @@ export const useWorldCommissions = ({
       tasks: commissionSlices.value.flatMap(({ tasks }) => tasks),
     };
   });
-  // The slices are read, and the day dealt from them, once the world is ready, since the first frame shows no commission
+  // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
   worldSessionStore.onWorldReady(() => {
     getSynchronizedFunction(() =>
       getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
