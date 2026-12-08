@@ -1,14 +1,16 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitField } from "#src/models/kit/KitField";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -20,7 +22,10 @@ import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMember
 import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
+import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { takeOne } from "@esposter/shared";
 
 // Measured: gcsim v2.47.2 (MIT) gorou/skill.go, the General's War Banner placed two metres ahead of the body, where
@@ -49,6 +54,15 @@ const BURST_DEFENSE_SHARE = 0.156;
 const CONSTELLATION_1_COOLDOWN_CUT_SECONDS = 2;
 const CONSTELLATION_1_ICD_ID = "gorou-c1-icd";
 const CONSTELLATION_1_ICD_SECONDS = 10;
+// Constellation 2, General's Glory, as gcsim (MIT, v2.47.2) gorou/cons.go gives it: a shard the active character picks
+// Up from a Crystallize reaction, or a Lunar-Crystallize reaction it triggers, extends Juuga's field by a second, up to
+// Three extensions a cast and once every 0.1 seconds
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/gorou/cons.go
+const CONSTELLATION_2_EXTENSION_SECONDS = 1;
+const CONSTELLATION_2_MAX_EXTENSIONS = 3;
+const CONSTELLATION_2_EXTENSIONS_ID = "gorou-c2-extensions";
+const CONSTELLATION_2_ICD_ID = "gorou-c2-icd";
+const CONSTELLATION_2_ICD_SECONDS = 0.1;
 // Constellation 6's CRIT DMG on Geo lasts 12 seconds from each skill or burst, at the level the team's Geo count sets
 // Then
 const CONSTELLATION_6_SECONDS = 12;
@@ -105,15 +119,34 @@ const createConstellation4Heal =
         defenceAtCast * CONSTELLATION_4_DEFENCE_SHARE,
       );
   };
+// Extends General's Glory, Juuga's field, by a second for a shard or Lunar-Crystallize, up to three a cast
+const extendGeneralsGlory = ({ kitEffectState }: KitContext, combatant: Combatant): void => {
+  const field = kitEffectState.effects.find(
+    (effect): effect is KitField =>
+      effect.kind === KitEffectKind.Field && effect.id === JUUGA_ID && effect.characterId === combatant.characterId,
+  );
+  const extensions = findKitStatus(kitEffectState.effects, combatant.characterId, CONSTELLATION_2_EXTENSIONS_ID);
+  if (
+    !field ||
+    field.secondsRemaining <= 0 ||
+    !extensions ||
+    (extensions.stacks ?? 0) >= CONSTELLATION_2_MAX_EXTENSIONS ||
+    !startKitCooldown(kitEffectState, combatant.characterId, CONSTELLATION_2_ICD_ID, CONSTELLATION_2_ICD_SECONDS)
+  )
+    return;
+  field.secondsRemaining += CONSTELLATION_2_EXTENSION_SECONDS;
+  extensions.secondsRemaining += CONSTELLATION_2_EXTENSION_SECONDS;
+  extensions.stacks = (extensions.stacks ?? 0) + 1;
+};
 // Gorou's behaviour: Inuzaka All-Round Defense places the General's War Banner ahead of him, unless Juuga's field
 // Stands, and Juuga puts the banner out for its own field, which follows the body, and casts Crystal Collapse, one
 // Summon Following the body with its ticks set out at the cast. Each field's ticks buff the active character's DEF, and
 // Its Geo DMG Bonus from Crunch's count of Geo characters. Ascension 1 raises the party's DEF as Juuga is cast, and
-// Ascension 4 Adds a share of his DEF to the skill's and the burst's hits. Constellations 1, 4 and 6 are built.
+// Ascension 4 Adds a share of his DEF to the skill's and the burst's hits. Constellations 1, 2, 4 and 6 are built.
 // Constellation 1 counts the Geo hits in the field's circle, once every 10 seconds, and Constellation 6 reads the Geo
-// Count at each cast. Constellation 4 heals the active character every 1.5 seconds on half his DEF at the cast, while
-// General's Glory stands. Constellation 2 needs the Elemental Shard and Lunar-Crystallize events nearby, which no kit
-// Event reports.
+// Count at each cast. Constellation 2 extends General's Glory for a shard or Lunar-Crystallize the active character
+// Gets, and Constellation 4 heals the active character every 1.5 seconds on half his DEF at the cast, while General's
+// Glory stands.
 export const createGorouKitBehaviour = ({
   kit,
   readHit,
@@ -180,6 +213,16 @@ export const createGorouKitBehaviour = ({
           secondsRemaining: burstHitmarkSeconds + juugaSeconds,
           tickIntervalSeconds: bannerTickSeconds,
         });
+        // Each cast of Juuga starts its own count of Constellation 2's extensions, as gcsim resets it at the burst
+        removeKitEffects(
+          kitEffectState,
+          (effect) => effect.kind === KitEffectKind.Status && effect.id === CONSTELLATION_2_EXTENSIONS_ID,
+        );
+        addKitStatus(kitEffectState, combatant.characterId, {
+          id: CONSTELLATION_2_EXTENSIONS_ID,
+          secondsRemaining: burstHitmarkSeconds + juugaSeconds,
+          stacks: 0,
+        });
         castKitSummon(kitEffectState, body, combatant, crystalCollapseHits, {
           attackTag: AttackTag.ElementalBurst,
           isFollowing: true,
@@ -211,6 +254,17 @@ export const createGorouKitBehaviour = ({
       },
     },
     onKitEvent: (event, context, combatant) => {
+      // Constellation 2: a shard the active character picks up, or a Lunar-Crystallize it triggers, extends Juuga's
+      // Field
+      if (
+        combatant.constellationCount >= CONSTELLATION_2 &&
+        ((event.kind === KitEventKind.CrystallizeShardPickedUp &&
+          event.characterId === context.activeCombatant.characterId) ||
+          (event.kind === KitEventKind.ReactionTriggered &&
+            event.striker.characterId === context.activeCombatant.characterId &&
+            event.reactions.some(({ reactionType }) => reactionType === LunarReactionType.LunarCrystallize)))
+      )
+        extendGeneralsGlory(context, combatant);
       // Constellation 1: a nearby character's Geo hit inside the banner's or Juuga's circle cuts the skill's cooldown,
       // Once every 10 seconds
       if (

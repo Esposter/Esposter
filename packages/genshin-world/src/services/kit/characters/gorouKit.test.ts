@@ -8,6 +8,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
@@ -25,6 +26,7 @@ import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElem
 import { stepKitField } from "#src/services/kit/effects/stepKitField";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
@@ -421,5 +423,37 @@ describe(createGorouKitBehaviour, () => {
     stepKitTestEffects(readBurstHitmarkSeconds() + 1.5, context);
 
     expect(member.healthShare).toBeCloseTo(0.5 + (0.5 * 1000) / 10_000, 10);
+  });
+});
+
+// The seconds General's Glory has left after a cast, with the active character taking a Crystallize shard and a
+// Lunar-Crystallize one after another, a tenth of a second apart, from the given count of them
+const readGloryAfterEvents = (eventCount: number): number => {
+  const { combatant, context, kitEffectState } = createTeam(2, []);
+  GOROU_KIT.elementalBurst.onStart?.(context);
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const shard: KitEvent = {
+    characterId: GOROU_CHARACTER_ID,
+    element: Element.Geo,
+    kind: KitEventKind.CrystallizeShardPickedUp,
+  };
+  const lunarCrystallize: KitEvent = {
+    enemy,
+    kind: KitEventKind.ReactionTriggered,
+    reactions: [{ reactionType: LunarReactionType.LunarCrystallize }],
+    striker: combatant,
+  };
+  for (let index = 0; index < 4; index++) {
+    if (index < eventCount) GOROU_KIT.onKitEvent?.(index % 2 === 0 ? shard : lunarCrystallize, context, combatant);
+    stepKitSeconds(context, 0.1);
+  }
+  return takeOne(kitEffectState.effects.filter((effect) => checkIsField(effect))).secondsRemaining;
+};
+
+describe("constellation 2", () => {
+  test("a shard or Lunar-Crystallize by the active character extends General's Glory a second, three times at most", () => {
+    expect.hasAssertions();
+
+    expect(readGloryAfterEvents(4) - readGloryAfterEvents(0)).toBeCloseTo(3, 9);
   });
 });

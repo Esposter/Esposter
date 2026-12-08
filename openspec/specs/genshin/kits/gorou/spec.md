@@ -1,6 +1,6 @@
 ## Purpose
 
-Gorou's kit as built: his strikes, fully charged shot and plunges, Inuzaka All-Round Defense and its General's War Banner, and Juuga with its following field and Crystal Collapse, with Constellations 1, 4 and 6 built and Constellation 2 left unbuilt.
+Gorou's kit as built: his strikes, fully charged shot and plunges, Inuzaka All-Round Defense and its General's War Banner, and Juuga with its following field and Crystal Collapse, with Constellations 1, 2, 4 and 6 built.
 
 ## Requirements
 
@@ -118,6 +118,22 @@ At Constellation 1 Gorou SHALL cut Inuzaka All-Round Defense's cooldown by 2 sec
 - **GIVEN** Gorou is at Constellation 1 and has placed the General's War Banner
 - **WHEN** a Hydro hit lands inside the circle, a Geo hit by Gorou lands inside it, or a Geo hit by another character lands outside it
 - **THEN** the cooldown is not cut
+
+### Requirement: Constellation 2 extends General's Glory on a shard or Lunar-Crystallize
+
+At Constellation 2 a shard the active character picks up, or a Lunar-Crystallize reaction it triggers, SHALL extend General's Glory by a second, up to three extensions a cast.
+
+#### Scenario: A Lunar-Crystallize extends General's Glory
+
+- **GIVEN** Gorou is at Constellation 2 and General's Glory stands
+- **WHEN** the active character triggers a Lunar-Crystallize reaction
+- **THEN** General's Glory lasts a second longer
+
+#### Scenario: A fourth extension in one cast gives nothing
+
+- **GIVEN** Gorou is at Constellation 2 and General's Glory has been extended three times since its cast
+- **WHEN** the active character picks up another shard
+- **THEN** General's Glory is not extended again
 
 ### Requirement: Constellation 4 heals the active character while General's Glory stands
 
