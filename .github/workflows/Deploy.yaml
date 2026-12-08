@@ -79,22 +79,24 @@ jobs:
           package: "@esposter/web"
 
       # This run's key is never saved yet, so the restore falls to `restore-keys`: the environment's newest save. A miss
-      # restores nothing, and the step below adds nothing
+      # restores nothing, and the step below adds nothing. The path is the one the save names, since the cache matches
+      # on both
       - name: ♻️ Restore the previous release's /_nuxt files
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/nuxt-previous
+          path: ${{ runner.temp }}/nuxt-release
           key: web-nuxt-${{ env.CLOUDFLARE_ENV }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: web-nuxt-${{ env.CLOUDFLARE_ENV }}-
 
-      # This build's files are copied aside before the previous release's are added, since the save needs this build
+      # The restored files move out of the saved path and this build's take their place, since the save needs this build
       # alone. The directory is made for a miss, so the merge is an empty copy. Not `cp -n`, which fails on a file it skips
       - name: 📦 Keep this build's /_nuxt files and add the previous release's
         working-directory: apps/web
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/nuxt-previous"
-          cp -r .output/public/_nuxt/. "$RUNNER_TEMP/nuxt-this-build"
+          mkdir -p "$RUNNER_TEMP/nuxt-release"
+          mv "$RUNNER_TEMP/nuxt-release" "$RUNNER_TEMP/nuxt-previous"
+          cp -r .output/public/_nuxt "$RUNNER_TEMP/nuxt-release"
           rsync -a --ignore-existing "$RUNNER_TEMP/nuxt-previous/" .output/public/_nuxt/
 
       - name: 🏗️ Build the realtime Worker
@@ -184,7 +186,7 @@ jobs:
         if: github.ref_name == 'ai/queue'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/nuxt-this-build
+          path: ${{ runner.temp }}/nuxt-release
           key: web-nuxt-${{ env.CLOUDFLARE_ENV }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: 🔐 Put the web Worker's secrets

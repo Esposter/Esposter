@@ -14,6 +14,13 @@ const getListItems = (content: string): string[] => content.split(/^\s*- /mu);
 const readCompositeAction = (name: string): string =>
   readFileSync(join(REPOSITORY_ROOT, ".github", "actions", name, "action.yaml"), "utf8");
 
+// A step whose path is not read stands for itself, so it matches nothing rather than every other unread one
+const readCachePaths = (action: string): string[] =>
+  readWorkflowFiles()
+    .flatMap(({ content }) => getListItems(content))
+    .filter((item) => item.includes(`actions/cache/${action}@`))
+    .map((item) => /^\s*path: (?<path>.+)$/mu.exec(item)?.groups?.path ?? item);
+
 describe("ciCaches", () => {
   // A cache is saved from the default branch, `ai/queue`, alone, which every other branch can restore from.
   // Each save has to carry this condition, which `openspec/specs/architecture/ci-caches/design.md` states
@@ -51,6 +58,16 @@ describe("ciCaches", () => {
     );
 
     expect(offenders).toStrictEqual([]);
+  });
+
+  // The Actions cache matches an entry on its path as well as its key, so a restore of a path no step saves misses
+  // Every time, and a miss fails nothing
+  test("a restored path no step saves fails the test", () => {
+    expect.hasAssertions();
+
+    const savedPaths = new Set(readCachePaths("save"));
+
+    expect(readCachePaths("restore").filter((path) => !savedPaths.has(path))).toStrictEqual([]);
   });
 
   // The task cache crosses runs through the remote cache, so a step that moves its directory through the Actions cache
