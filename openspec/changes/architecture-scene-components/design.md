@@ -111,14 +111,14 @@ The table is larger than the five, so the gate records why each extra item is in
 Three changes, each valid and worth keeping with or without the rest.
 
 - The login door and the camera move in the render loop. The door's position, the rush time and the rising flag stop being refs and computeds, and their template bindings go, so the login scene writes no Vue state per frame.
-- One ownership-and-disposal composable replaces the hand-written dispose calls and the `useDisposedMesh` helper. A user of a resource never disposes it.
+- In a converted scene, one ownership-and-disposal composable replaces the hand-written dispose calls and the `useDisposedMesh` helper. A user of a resource never disposes it.
 - The world's composition root, `World/Session`, splits into a canvas, a session composable and the screens. The root is around two thousand lines, mostly wiring.
 
 Each part keeps the touched suites green and its parity captures unchanged.
 
 ### Phase 2: the headless package
 
-Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect gets a reproduction against TresJS, recorded with its verdict.
+Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect's reproduction is its failing test in task 2.3, named by its issue number, and the audit records its verdict.
 
 The package is a redesign, not a port. Its API is designed from the audit and the phase 0 probes, Vapor-first, with no TresJS name, alias or adapter. The call sites in the converted scenes move to the new form in the change that writes it.
 

@@ -4,14 +4,14 @@ The record of task 2.1 in `architecture-scene-components`, under the dependency 
 
 ## Method
 
-- Every issue of both trackers is named exactly once, in an out-of-scope group below or in the in-scope table. Pull requests are named exactly once in the class lists at the end, so the counts sum to each tracker's total. The brief scoped the audit to issues, so the code pull requests that close no tracker item are not individually verdicted; they are listed for the 2.2 reviewer, and the ones that close an in-scope issue take that issue's verdict.
+- Every issue of both trackers is named exactly once, in an out-of-scope group below or in the in-scope table. Pull requests are named exactly once in the class lists at the end, so the counts sum to each tracker's total. The audit gives verdicts to issues, so the code pull requests that close no tracker item are not individually verdicted; they are listed for the 2.2 reviewer, and the ones that close an in-scope issue take that issue's verdict.
 - Out of scope, by group, with the reason: a feature the repository does not use (checked against the `@tresjs` imports and the Tres tags in `apps/` and `packages/`), devtools, the docs site, tooling and types, packaging, a support question, or a refactor of TresJS's own internals. These are verdicted by title alone; the reason is the group's, and it is not a claim about the issue's body.
 - In scope, every issue touching the phase 0 table or the renderer lifecycle, disposal, reactivity, attach, args and props, events, the loop and render mode, resizing, HMR, SSR, memory or performance. Each was read with its body, its first comments and the pull request that closes it, from the API, and given one verdict:
   - `CBC`: cannot happen by construction in our design (why).
   - `MUST`: our design must handle it (how).
   - `NA`: not applicable (why).
 - A closed issue's fix is named in the last column, from the pull request that closes it, and an open issue's thread is what the verdict rests on.
-- Reproductions were not run in this audit (the session's brief forbids test suites beyond the openspec checks). The in-scope defects' reproductions are the failing tests task 2.3 writes against TresJS, one per issue, named by its number, as `dependency-absorption` requires. Until 2.3 runs them, each `MUST` and `CBC` row rests on the source, the thread and, where the phase 0 record covers it, the probe.
+- The in-scope defects' reproductions are the failing tests task 2.3 writes against TresJS, one per issue, named by its number, as `dependency-absorption` requires. Until 2.3 runs them, each `MUST` and `CBC` row rests on the source, the thread and, where the phase 0 record covers it, the probe.
 
 ## Counts
 
