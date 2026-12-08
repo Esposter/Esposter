@@ -500,8 +500,8 @@ catalogs:
       specifier: ^3.3.0
       version: 3.3.0
     marked:
-      specifier: ^18.4.0
-      version: 18.4.0
+      specifier: ^18.4.1
+      version: 18.4.1
     mime-db:
       specifier: ^1.54.0
       version: 1.54.0
@@ -1026,7 +1026,7 @@ importers:
         version: 3.3.0
       marked:
         specifier: 'catalog:'
-        version: 18.4.0
+        version: 18.4.1
       math-expression-compiler:
         specifier: workspace:*
         version: link:../../packages/math-expression-compiler
@@ -8591,8 +8591,8 @@ packages:
     resolution: {integrity: sha512-Je0fLJ0F5atA7F+eIlLzk+Wkcl57JDf4kf+EW8xiP5E31xOQxkIxTbgf1Oi1Lw9tRI9UEMRdI5Vz2xTzoNU1Jw==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  marked@18.4.0:
-    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
+  marked@18.4.1:
+    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -18239,7 +18239,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  marked@18.4.0: {}
+  marked@18.4.1: {}
 
   matcher@4.0.0:
     dependencies:
