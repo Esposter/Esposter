@@ -9,6 +9,7 @@
 - [x] 1.1 Drive the login door and the camera in the render loop instead of through refs and computeds. Write first the test 'a per-frame door move updates no template' in the login scene's suite, using a render counter, and see it fail against the refs. Verify: it passes after the change, the scene's browser test passes, and the login parity captures are unchanged.
 - [ ] 1.2 Replace the hand-written dispose calls and `useDisposedMesh` with one ownership-and-disposal composable. Write first the tests 'a scene piece disposes the resources it created when it unmounts' and 'a scene piece never disposes a resource handed to it', and see them fail. Verify: both pass after the change, and the touched suites and the parity captures of the touched scenes are unchanged.
 - [ ] 1.3 Split `World/Session` into a canvas component, a session composable and the screens, with the canvas and the screens owning no state the composable does not return. Verify: the Session suites and the parity captures of the world are unchanged, and no screen's behaviour changes.
+- [ ] 1.4 The LoginScreen capture was seen about 15% off in some runs on unchanged code, cause unidentified: the cloud synthesis in idle callbacks is a suspect, not shown. Verify: the cause is found and recorded in this change's design before phase 2 relies on that capture.
 
 ## 2. Headless package: audit, then API, then pilot
 
