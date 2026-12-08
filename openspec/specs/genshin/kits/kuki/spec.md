@@ -67,9 +67,29 @@ Kuki's burst SHALL land seven hits while her health is above half, and twelve at
 - **WHEN** the player casts Gyoei Narukami Kariyama Rite
 - **THEN** twelve hits land on the enemies in reach
 
-### Requirement: Kuki's Ascension and constellations
+### Requirement: Constellation 1 widens the burst
 
-Kuki's Ascension 1, Ascension 4 and Constellations 1, 2, 4 and 6 SHALL take effect.
+From Constellation 1, Gyoei Narukami Kariyama Rite's hits SHALL land on the wider area of 6 metres rather than 4.
+
+#### Scenario: Constellation 1's burst hits the wider area
+
+- **GIVEN** Kuki has Constellation 1
+- **WHEN** the player casts Gyoei Narukami Kariyama Rite
+- **THEN** its hits land on the area of 6 metres
+
+### Requirement: Constellation 2 extends the Grass Ring
+
+From Constellation 2, Grass Ring of Sanctification SHALL stand 3 seconds longer than its base.
+
+#### Scenario: Constellation 2's ring stands 3 seconds longer
+
+- **GIVEN** Kuki has Constellation 2
+- **WHEN** she casts Grass Ring of Sanctification
+- **THEN** the ring stands for 3 seconds longer than without Constellation 2
+
+### Requirement: Kuki's Ascension and Constellations 4 and 6
+
+Kuki's Ascension 1, Ascension 4, Constellation 4 and Constellation 6 SHALL take effect.
 
 #### Scenario: Breaking Free raises the Healing Bonus at half health
 
@@ -83,12 +103,6 @@ Kuki's Ascension 1, Ascension 4 and Constellations 1, 2, 4 and 6 SHALL take effe
 - **AND** an Elemental Mastery buff is put on her after the first tick
 - **WHEN** the second tick lands
 - **THEN** the second heal is larger than the first
-
-#### Scenario: Built constellations apply
-
-- **GIVEN** Kuki has Constellation 1 or 2 unlocked
-- **WHEN** the player fights with Kuki
-- **THEN** that constellation's effect applies
 
 #### Scenario: Thundergrass Mark under the ring
 
