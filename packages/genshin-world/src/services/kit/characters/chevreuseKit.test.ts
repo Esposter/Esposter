@@ -15,15 +15,20 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { CHEVREUSE_CHARACTER_ID, createChevreuseKitBehaviour } from "#src/services/kit/characters/chevreuseKit";
+import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { readCharacterKitRecord } from "#src/services/kit/readCharacterKitRecord.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
+import { createParty } from "#src/services/party/createParty";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const CHEVREUSE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CHEVREUSE_CHARACTER_ID);
+const KUKI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KUKI_CHARACTER_ID);
 const { record: chevreuseRecord } = await readCharacterKitRecord(CHEVREUSE_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createChevreuseCombatant = (): Combatant =>
@@ -155,5 +160,47 @@ describe("constellation 2", () => {
       [Element.Pyro, 1.2, true, -1.5],
       [Element.Pyro, 1.2, true, 1.5],
     ]);
+  });
+});
+
+describe("constellation 1", () => {
+  test("the active Electro character gains 6 Energy from its Overloaded on a Pyro and Electro team, once every 10 seconds", () => {
+    expect.hasAssertions();
+
+    const chevreuse = { ...createChevreuseCombatant(), ascension: 1, constellationCount: 1, element: Element.Pyro };
+    const kuki = createKitCombatant(KUKI_CHARACTER_ID, KUKI_KIT, { element: Element.Electro });
+    const party = createParty([CHEVREUSE_CHARACTER_ID, KUKI_CHARACTER_ID]);
+    const kitEffectState: KitEffectState = { effects: [] };
+    const context = createKitTestContext(chevreuse, {
+      activeCombatant: kuki,
+      characterIdCombatantMap: new Map([
+        [chevreuse.characterId, chevreuse],
+        [kuki.characterId, kuki],
+      ]),
+      kitEffectState,
+      party,
+    });
+    const overloadByKuki = (): void =>
+      CHEVREUSE_KIT.onKitEvent?.(
+        {
+          enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+          kind: KitEventKind.ReactionTriggered,
+          reactions: [{ reactionType: ReactionType.Overloaded }],
+          striker: kuki,
+        },
+        context,
+        chevreuse,
+      );
+    const readKukiEnergy = (): number => getPartyMember(party, KUKI_CHARACTER_ID).energy;
+
+    overloadByKuki();
+    const afterFirst = readKukiEnergy();
+    overloadByKuki();
+    const withinIcd = readKukiEnergy();
+    stepKitSeconds(context, 10);
+    overloadByKuki();
+    const afterIcd = readKukiEnergy();
+
+    expect([afterFirst, withinIcd, afterIcd]).toStrictEqual([6, 6, 12]);
   });
 });

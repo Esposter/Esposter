@@ -12,7 +12,14 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { ASCENSION_4, CONSTELLATION_2, CONSTELLATION_4, STRIKE_TARGETING_AREA } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  STRIKE_TARGETING_AREA,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
@@ -23,6 +30,7 @@ import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
+import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
@@ -31,6 +39,11 @@ export const CHEVREUSE_CHARACTER_ID = 10_000_090;
 const CONSTELLATION_4_SECONDS = 6;
 const CONSTELLATION_4_SHOTS = 2;
 const CONSTELLATION_4_STATUS_ID = "chevreuse-constellation-4";
+// Constellation 1, as gcsim (MIT, v2.47.2) chevreuse/cons.go gives it: an Overloaded reaction the active character
+// Triggers, on a team of only Pyro and Electro characters, gives it 6 Energy, once every 10 seconds
+const CONSTELLATION_1_ENERGY = 6;
+const CONSTELLATION_1_ICD_ID = "chevreuse-c1-icd";
+const CONSTELLATION_1_ICD_SECONDS = 10;
 // Constellation 2, Sniper Induced Explosion, as gcsim (MIT, v2.47.2) chevreuse/cons.go gives it: after her hold hits a
 // Target, two Pyro explosions of radius 3 land 1.5 metres to either side of the body's facing, each 0.6 to 1 second
 // Later at 120% of her Skill DMG, and once every 10 seconds
@@ -55,7 +68,7 @@ const CONSTELLATION_2_BOMB_HIT: KitHit = {
 const OVERCHARGED_BALL_STATUS_ID = "chevreuse-overcharged-ball";
 const VERTICAL_FORCE_ATK_PER_1000_MAX_HEALTH = 0.01;
 const VERTICAL_FORCE_ATK_MAX = 0.4;
-const VERTICAL_FORCE_ELEMENTS = new Set<Element>([Element.Electro, Element.Pyro]);
+const PYRO_ELECTRO_ELEMENTS = new Set<Element>([Element.Electro, Element.Pyro]);
 const VERTICAL_FORCE_SECONDS = 30;
 const VERTICAL_FORCE_SOURCE = "chevreuse-ascension-4";
 
@@ -69,7 +82,7 @@ const grantVerticalForce = ({
   const amount = Math.min((maxHealth / 1000) * VERTICAL_FORCE_ATK_PER_1000_MAX_HEALTH, VERTICAL_FORCE_ATK_MAX);
   for (const characterId of getDeployedCharacterIds(party)) {
     const member = characterIdCombatantMap.get(characterId);
-    if (!member?.element || !VERTICAL_FORCE_ELEMENTS.has(member.element)) continue;
+    if (!member?.element || !PYRO_ELECTRO_ELEMENTS.has(member.element)) continue;
     buffKitMember(kitEffectState, characterId, {
       amount,
       attribute: Attribute.AttackPercent,
@@ -77,6 +90,17 @@ const grantVerticalForce = ({
       source: VERTICAL_FORCE_SOURCE,
     });
   }
+};
+// Whether the team is only Pyro and Electro characters, with at least one of each, as Ascension 1's check reads it
+const checkIsPyroElectroTeam = ({ characterIdCombatantMap, party }: KitContext): boolean => {
+  const elements = getDeployedCharacterIds(party).map(
+    (characterId) => characterIdCombatantMap.get(characterId)?.element,
+  );
+  return (
+    elements.every((element) => element !== undefined && PYRO_ELECTRO_ELEMENTS.has(element)) &&
+    elements.includes(Element.Pyro) &&
+    elements.includes(Element.Electro)
+  );
 };
 // A hold the Constellation 4 status lets through spends one of its shots, and cuts its cooldown back to none. A hold
 // Starts only once her skill is ready, so its cooldown was none before the start, and the cut takes all it runs
@@ -109,8 +133,10 @@ const onHoldStrike = ({ kitEffectState, random }: KitContext, { body, combatant 
 // Of Its own shot while it is going, spending it. Constellation 2 is built: a hold's hit on an enemy sets off two Pyro
 // Explosions, from the plain hold's and the Overcharged Ball's hits alike. Constellation 4 is built: Ring of Bursting
 // Grenades sets a status that the next two holds spend, and a hold it lets through starts with no cooldown.
-// Constellation 1 needs the Coordinated Tactics status on other members, which the kit does not apply. Constellation 6
-// Needs the hold's 12-second healing effect and the team heals it triggers
+// Constellation 1 is built: the active character gains 6 Energy from its Overloaded, on a team of only Pyro and
+// Electro. Ascension 1's Coordinated Tactics, the Pyro and Electro RES cut on the enemies Overloaded hits, is not
+// Applied, as the kit does not apply it to other members. Constellation 6 needs the hold's 12-second healing effect
+// And the team heals it triggers
 export const createChevreuseKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => {
   const hold = takeOne(kit.elementalSkillHolds ?? []);
   return {
@@ -132,14 +158,30 @@ export const createChevreuseKitBehaviour = ({ kit }: KitRecordReader): KitBehavi
     },
     // Overloaded from any source sets the ball going on the team's Chevreuse, as gcsim's subscription does, until a
     // Hold casts it. The status has no end, so it stands until a hold spends it
-    onKitEvent: (event, { kitEffectState }, combatant) => {
+    onKitEvent: (event, context, combatant) => {
       if (
         event.kind !== KitEventKind.ReactionTriggered ||
         !event.reactions.some(({ reactionType }) => reactionType === ReactionType.Overloaded)
       )
         return;
-      if (checkHasKitStatus(kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID)) return;
-      addKitStatus(kitEffectState, combatant.characterId, {
+      // Constellation 1: the active character's Overloaded, on a Pyro-and-Electro-only team at Ascension 1, gives it
+      // Energy
+      if (
+        combatant.constellationCount >= CONSTELLATION_1 &&
+        combatant.ascension >= ASCENSION_1 &&
+        event.striker.characterId !== combatant.characterId &&
+        event.striker.characterId === context.activeCombatant.characterId &&
+        checkIsPyroElectroTeam(context) &&
+        startKitCooldown(
+          context.kitEffectState,
+          combatant.characterId,
+          CONSTELLATION_1_ICD_ID,
+          CONSTELLATION_1_ICD_SECONDS,
+        )
+      )
+        gainPartyMemberEnergy(context.party, context.activeCombatant, CONSTELLATION_1_ENERGY);
+      if (checkHasKitStatus(context.kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID)) return;
+      addKitStatus(context.kitEffectState, combatant.characterId, {
         id: OVERCHARGED_BALL_STATUS_ID,
         secondsRemaining: Number.POSITIVE_INFINITY,
       });

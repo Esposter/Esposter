@@ -76,6 +76,28 @@ Ring of Bursting Grenades SHALL land an Explosive Grenade circle of radius 6 met
 - **THEN** each shell lands in the area round the primary target
 - **AND** the shells land even though they explode after the burst's animation ends
 
+### Requirement: Constellation 1 gives the active character 6 Energy from an Overloaded reaction
+
+At Constellation 1, when Chevreuse is at Ascension 1 or above and the deployed team is only Pyro and Electro characters with at least one of each, an Overloaded reaction the active character triggers SHALL give that character 6 Energy, once every 10 seconds.
+
+#### Scenario: The active character's Overloaded gives it energy
+
+- **GIVEN** Chevreuse is at constellation 1 and Ascension 1, and the team is Pyro and Electro only
+- **WHEN** the active Electro character triggers an Overloaded reaction
+- **THEN** that character gains 6 Energy
+
+#### Scenario: A second Overloaded inside 10 seconds gives nothing
+
+- **GIVEN** the active character gained Energy from an Overloaded reaction less than 10 seconds ago
+- **WHEN** it triggers another Overloaded reaction
+- **THEN** it gains no Energy
+
+#### Scenario: A team with another element gives nothing
+
+- **GIVEN** Chevreuse is at constellation 1 and Ascension 1, and the team has a character that is neither Pyro nor Electro
+- **WHEN** the active character triggers an Overloaded reaction
+- **THEN** it gains no Energy
+
 ### Requirement: Constellation 2 explodes after a hold hits an enemy
 
 At constellation 2, each hit of Short-Range Rapid Interdiction Fire on an enemy SHALL set off two Pyro explosions 1.5 metres to either side of the body's facing, once every 10 seconds.
