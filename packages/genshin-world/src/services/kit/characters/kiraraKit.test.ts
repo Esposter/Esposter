@@ -33,6 +33,19 @@ const createKiraraCombatant = (): Combatant => ({
   weaponType: WeaponType.Claymore,
 });
 
+// The Cat Grass Cardamoms a burst sets for a Kirara of the given Max HP at Constellation 1
+const countCardamoms = (maxHealth: number): number => {
+  const combatant = {
+    ...createKiraraCombatant(),
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: maxHealth }]),
+    constellationCount: 1,
+  };
+  const effectState: KitEffectState = { effects: [] };
+  KIRARA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState: effectState }));
+  const cardamoms = effectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
+  return cardamoms?.hits.length ?? 0;
+};
+
 describe(createKiraraKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
@@ -91,6 +104,12 @@ describe(createKiraraKitBehaviour, () => {
     expect(mines?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual([
       180, 180, 800, 818, 836, 854,
     ]);
+  });
+
+  test("constellation 1 adds a Cat Grass Cardamom for each 8,000 of her Max HP, up to four", () => {
+    expect.hasAssertions();
+
+    expect([countCardamoms(10_000), countCardamoms(100_000)]).toStrictEqual([7, 10]);
   });
 
   test("the burst costs 60 energy and cools down for 15 seconds", () => {
