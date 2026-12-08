@@ -169,7 +169,6 @@ export const createChevreuseKitBehaviour = ({ kit }: KitRecordReader): KitBehavi
       if (
         combatant.constellationCount >= CONSTELLATION_1 &&
         combatant.ascension >= ASCENSION_1 &&
-        event.striker.characterId !== combatant.characterId &&
         event.striker.characterId === context.activeCombatant.characterId &&
         checkIsPyroElectroTeam(context) &&
         startKitCooldown(

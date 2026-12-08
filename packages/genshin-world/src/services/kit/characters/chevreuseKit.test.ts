@@ -203,4 +203,33 @@ describe("constellation 1", () => {
 
     expect([afterFirst, withinIcd, afterIcd]).toStrictEqual([6, 6, 12]);
   });
+
+  test("her own Overloaded, as the active character, gives Chevreuse 6 Energy on a Pyro and Electro team", () => {
+    expect.hasAssertions();
+
+    const chevreuse = { ...createChevreuseCombatant(), ascension: 1, constellationCount: 1, element: Element.Pyro };
+    const kuki = createKitCombatant(KUKI_CHARACTER_ID, KUKI_KIT, { element: Element.Electro });
+    const party = createParty([CHEVREUSE_CHARACTER_ID, KUKI_CHARACTER_ID]);
+    const context = createKitTestContext(chevreuse, {
+      activeCombatant: chevreuse,
+      characterIdCombatantMap: new Map([
+        [chevreuse.characterId, chevreuse],
+        [kuki.characterId, kuki],
+      ]),
+      kitEffectState: { effects: [] },
+      party,
+    });
+    CHEVREUSE_KIT.onKitEvent?.(
+      {
+        enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+        kind: KitEventKind.ReactionTriggered,
+        reactions: [{ reactionType: ReactionType.Overloaded }],
+        striker: chevreuse,
+      },
+      context,
+      chevreuse,
+    );
+
+    expect(getPartyMember(party, CHEVREUSE_CHARACTER_ID).energy).toBe(6);
+  });
 });
