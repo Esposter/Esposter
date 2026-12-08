@@ -19,10 +19,9 @@ interface Props {
   // The advance the dial opens at, in minutes: none as the game opens it, and the pointer turns it from there
   initialAdvance?: number | undefined;
 }
-
-const { clockMinutes, initialAdvance = 0 } = defineProps<Props>();
 // Whether the Inazuma storms are restored, which this screen's weather control switches
 const isStormRestored = defineModel<boolean>("isStormRestored", { default: false });
+const { clockMinutes, initialAdvance = 0 } = defineProps<Props>();
 const emit = defineEmits<{ close: []; confirm: [minutes: number] }>();
 const confirmButton = useTemplateRef("confirmButton");
 // How far the pointer has dialled the advance, which the dial moves

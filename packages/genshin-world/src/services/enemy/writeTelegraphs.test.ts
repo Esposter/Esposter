@@ -11,12 +11,7 @@ describe(writeTelegraphs, () => {
     expect.hasAssertions();
 
     const mesh = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 1);
-    const count = writeTelegraphs(
-      mesh,
-      [{ position: { x: 3, y: 0, z: 4 }, state: EnemyState.Windup }],
-      1,
-      getGroundHeight,
-    );
+    const count = writeTelegraphs(mesh, [{ position: { x: 3, z: 4 }, state: EnemyState.Windup }], 1, getGroundHeight);
     const rim = new Vector3(1, 0, 0).applyMatrix4(mesh.getMatrixAt(0, new Matrix4()));
 
     expect(count).toBe(1);
@@ -27,12 +22,7 @@ describe(writeTelegraphs, () => {
     expect.hasAssertions();
 
     const mesh = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 1);
-    const count = writeTelegraphs(
-      mesh,
-      [{ position: { x: 3, y: 0, z: 4 }, state: EnemyState.Idle }],
-      1,
-      getGroundHeight,
-    );
+    const count = writeTelegraphs(mesh, [{ position: { x: 3, z: 4 }, state: EnemyState.Idle }], 1, getGroundHeight);
 
     expect(count).toBe(0);
   });

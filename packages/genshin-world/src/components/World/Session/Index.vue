@@ -1144,7 +1144,7 @@ useWorldSaveSync({
         :interactables
         :outcrop-camps="fightingCamps"
         :is-paused
-        :is-storm-restored="isStormRestored"
+        :is-storm-restored
         :landmark-collider
         :origin
         :quality-tier="worldQualityTier"
@@ -1496,9 +1496,9 @@ useWorldSaveSync({
       <!-- The Time screen dials the hour and confirming sets the world's clock to it, from which the world runs on -->
       <template v-if="windrise" #[ScreenKind.Time]>
         <MenuTime
+          v-model:is-storm-restored="isStormRestored"
           :clock-minutes="windrise.gameClock.minutes"
           :game-text
-          v-model:is-storm-restored="isStormRestored"
           @close="closeScreen()"
           @confirm="(minutes) => {
             if (windrise) windrise.gameClock.minutes = minutes;
