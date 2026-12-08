@@ -2,25 +2,37 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitField } from "#src/models/kit/KitField";
+import type { KitStrike } from "#src/models/kit/KitStrike";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castEffects } from "#src/services/kit/castEffects.test";
 import { createKukiKitBehaviour, KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
+import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const KUKI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KUKI_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createKukiCombatant = (ascension = 0, constellationCount = 0, elementalMastery = 0): Combatant => ({
   ascension,
   attributes: computeCharacterAttributes([
@@ -33,6 +45,16 @@ const createKukiCombatant = (ascension = 0, constellationCount = 0, elementalMas
   kit: KUKI_KIT,
   level: 90,
   weaponType: WeaponType.Catalyst,
+});
+
+const healthChange = (healthShareBefore: number, healthShare: number): KitEvent => ({
+  bondOfLifeShare: 0,
+  characterId: KUKI_CHARACTER_ID,
+  healthShare,
+  healthShareBefore,
+  isFallRefused: false,
+  kind: KitEventKind.HealthChanged,
+  overflowHealthShare: 0,
 });
 
 const castSummon = (action: KitAction): KitSummon | undefined =>
@@ -194,5 +216,77 @@ describe("breaking Free", () => {
     expect.hasAssertions();
 
     expect(KUKI_KIT.getPassiveBonuses?.(createKukiCombatant(0), 0.5, [], [])).toStrictEqual([]);
+  });
+
+  test("a Constellation 4 Kuki's active character's hit under her ring marks the enemy for 9.7% of her Max HP, once every 5 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = createKukiCombatant(0, 4);
+    const kitEffectState: KitEffectState = { effects: castEffects(KUKI_KIT.elementalSkill, combatant) };
+    const context = createKitTestContext(combatant, { kitEffectState });
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const plungeHit: KitEvent = {
+      attackTag: AttackTag.PlungingAttack,
+      enemy,
+      hit: takeOne(takeOne(KUKI_KIT.normalAttacks).hits),
+      isCritical: false,
+      isDefeated: false,
+      kind: KitEventKind.DamageTaken,
+      striker: combatant,
+    };
+    KUKI_KIT.onKitEvent?.(plungeHit, context, combatant);
+    KUKI_KIT.onKitEvent?.(plungeHit, context, combatant);
+
+    const strikes: KitStrike[] = [];
+    for (let frame = 0; frame < 6; frame++) {
+      stepKitEffects(FIXED_STEP_SECONDS, context);
+      strikes.push(...context.strikes);
+    }
+
+    expect({
+      flatDamage: strikes.map((strike) => strike.hit.additiveBaseDamageBonus?.(combatant)),
+      strikes: strikes.map(({ hit, target }) => [hit.element, hit.talentMultiplier, target === enemy]),
+    }).toStrictEqual({
+      flatDamage: [expect.closeTo(0.097 * combatant.attributes.maxHealth, 9)],
+      strikes: [[Element.Electro, 0, true]],
+    });
+  });
+
+  test("a Constellation 6 Kuki's fall is refused once every minute", () => {
+    expect.hasAssertions();
+
+    const combatant = createKukiCombatant(0, 6);
+    const kitEffectState: KitEffectState = { effects: [] };
+    const context = createKitTestContext(combatant, { kitEffectState });
+    const firstRefusal = KUKI_KIT.refusesFall?.(combatant, kitEffectState);
+    const repeatRefusal = KUKI_KIT.refusesFall?.(combatant, kitEffectState);
+    stepKitSeconds(context, 60);
+
+    expect([firstRefusal, repeatRefusal, KUKI_KIT.refusesFall?.(combatant, kitEffectState)]).toStrictEqual([
+      true,
+      false,
+      true,
+    ]);
+  });
+
+  test("a Constellation 6 Kuki's HP falling past 25% gives her 150 Elemental Mastery for 15 seconds, and a rise past it none", () => {
+    expect.hasAssertions();
+
+    const combatant = createKukiCombatant(0, 6);
+    const kitEffectState: KitEffectState = { effects: [] };
+    const context = createKitTestContext(combatant, { kitEffectState });
+    KUKI_KIT.onKitEvent?.(healthChange(0.5, -0.2), context, combatant);
+    KUKI_KIT.onKitEvent?.(healthChange(0.3, -0.1), context, combatant);
+    KUKI_KIT.onKitEvent?.(healthChange(0.2, -0.1), context, combatant);
+
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([
+      {
+        amount: 150,
+        attribute: Attribute.ElementalMastery,
+        characterId: KUKI_CHARACTER_ID,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 15,
+      },
+    ]);
   });
 });

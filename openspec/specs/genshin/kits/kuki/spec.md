@@ -1,6 +1,6 @@
 ## Purpose
 
-Kuki's kit as built: four strikes, a charged attack, Grass Ring of Sanctification with its ring and drain, and Gyoei Narukami Kariyama Rite's seven hits or twelve at half health or less, with Ascension 1's Breaking Free, Ascension 4 and Constellations 1 and 2 built, and Constellations 4 and 6 not built.
+Kuki's kit as built: four strikes, a charged attack, Grass Ring of Sanctification with its ring and drain, and Gyoei Narukami Kariyama Rite's seven hits or twelve at half health or less, with Ascension 1's Breaking Free, Ascension 4 and Constellations 1, 2, 4 and 6 built.
 
 ## Requirements
 
@@ -69,7 +69,7 @@ Kuki's burst SHALL land seven hits while her health is above half, and twelve at
 
 ### Requirement: Kuki's Ascension and constellations
 
-Kuki's Ascension 1, Ascension 4 and Constellations 1 and 2 SHALL take effect, and her Constellations 4 and 6 SHALL NOT take effect.
+Kuki's Ascension 1, Ascension 4 and Constellations 1, 2, 4 and 6 SHALL take effect.
 
 #### Scenario: Breaking Free raises the Healing Bonus at half health
 
@@ -90,8 +90,20 @@ Kuki's Ascension 1, Ascension 4 and Constellations 1 and 2 SHALL take effect, an
 - **WHEN** the player fights with Kuki
 - **THEN** that constellation's effect applies
 
-#### Scenario: Unbuilt constellations do nothing
+#### Scenario: Thundergrass Mark under the ring
 
-- **GIVEN** Kuki has Constellation 4 or 6 unlocked
-- **WHEN** the player fights with Kuki
-- **THEN** that constellation has no effect
+- **GIVEN** Kuki has Constellation 4 and her Grass Ring stands
+- **WHEN** the character on the field lands a normal, charged or plunging hit on an enemy
+- **THEN** that enemy takes Electro DMG of 9.7% of Kuki's Max HP in a circle of radius 2, once every 5 seconds
+
+#### Scenario: A lethal fall is refused once a minute
+
+- **GIVEN** Kuki has Constellation 6
+- **WHEN** a hit would take her HP to none
+- **THEN** her HP is held at 1 instead, and a second refusal waits for 60 seconds
+
+#### Scenario: Falling past 25% HP gives Elemental Mastery
+
+- **GIVEN** Kuki has Constellation 6
+- **WHEN** her HP falls past 25%
+- **THEN** she gains 150 Elemental Mastery for 15 seconds, once every 60 seconds
