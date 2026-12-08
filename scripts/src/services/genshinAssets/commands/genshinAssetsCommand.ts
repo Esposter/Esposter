@@ -52,6 +52,7 @@ import { miningOutcropsCommand } from "#src/services/genshinAssets/commands/mini
 import { missingTilesCommand } from "#src/services/genshinAssets/commands/missingTilesCommand";
 import { monstersCommand } from "#src/services/genshinAssets/commands/monstersCommand";
 import { motionCommand } from "#src/services/genshinAssets/commands/motionCommand";
+import { musclesCommand } from "#src/services/genshinAssets/commands/musclesCommand";
 import { musicCommand } from "#src/services/genshinAssets/commands/musicCommand";
 import { namecardsCommand } from "#src/services/genshinAssets/commands/namecardsCommand";
 import { oculiCommand } from "#src/services/genshinAssets/commands/oculiCommand";
@@ -118,6 +119,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     camera: cameraCommand,
     timings: timingsCommand,
     motion: motionCommand,
+    muscles: musclesCommand,
     avatar: avatarCommand,
     measure: measureCommand,
     witness: witnessCommand,
