@@ -41,7 +41,7 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-"""Exports Z-Image Turbo's denoiser, with a LoRA slot beside each targeted layer, as one ONNX graph.
+"""Exports Z-Image Turbo's denoiser as one ONNX graph.
 
 The anima-webgpu exporter wraps a ComfyUI model and feeds it fixed-size inputs. This one wraps diffusers'
 ZImageTransformer2DModel in the call the reference pipeline makes: the latent is one frame of a list, the prompt
@@ -52,12 +52,10 @@ size the page offers.
 import os
 
 import torch
-from addLoraSlots import LoraSlotLinear, add_lora_slots, slot_input_names
 from constants import (
     DENOISER_FILE_NAME,
     LATENT,
     LATENT_CHANNELS,
-    LORA_SLOT_RANK,
     PROMPT_EMBEDS,
     TIMESTEP,
     TRACE_TEXT_LENGTH,
@@ -74,25 +72,13 @@ TRACE_LATENT_SIDE = 16
 
 
 class DenoiserGraph(nn.Module):
-    """The transformer as the sessions call it: latent, timestep, prompt embeddings and each slot's three inputs in."""
+    """The transformer as the sessions call it: latent, timestep and prompt embeddings in."""
 
     def __init__(self, transformer: nn.Module):
         super().__init__()
         self.transformer = transformer
-        self.slots = add_lora_slots(transformer)
 
-    def forward(
-        self,
-        latent: torch.Tensor,
-        timestep: torch.Tensor,
-        prompt_embeds: torch.Tensor,
-        slot_tensors: tuple[torch.Tensor, ...],
-    ) -> torch.Tensor:
-        # The feeds are set on the layers of the transformer this call runs, so a layer always reads the feeds of its
-        # own call
-        layers = {module.slot: module for module in self.transformer.modules() if isinstance(module, LoraSlotLinear)}
-        for index, slot in enumerate(self.slots):
-            layers[slot].feeds = (slot_tensors[3 * index], slot_tensors[3 * index + 1], slot_tensors[3 * index + 2])
+    def forward(self, latent: torch.Tensor, timestep: torch.Tensor, prompt_embeds: torch.Tensor) -> torch.Tensor:
         (predicted,) = self.transformer([latent[0].unsqueeze(1)], timestep, [prompt_embeds[0]], return_dict=False)
         return -predicted[0].squeeze(1).unsqueeze(0)
 
@@ -104,24 +90,13 @@ def export_denoiser(graph: DenoiserGraph, out_dir: str) -> str:
     latent = torch.randn(1, LATENT_CHANNELS, TRACE_LATENT_SIDE, TRACE_LATENT_SIDE)
     timestep = torch.tensor([0.5])
     prompt_embeds = torch.randn(1, TRACE_TEXT_LENGTH, cap_dimension)
-    slot_tensors: list[torch.Tensor] = []
-    input_names = [LATENT, TIMESTEP, PROMPT_EMBEDS]
-    for slot, (inputs, outputs) in graph.slots.items():
-        slot_tensors.extend(
-            [
-                torch.randn(LORA_SLOT_RANK, inputs) * 0.01,
-                torch.randn(outputs, LORA_SLOT_RANK) * 0.01,
-                torch.ones(1),
-            ],
-        )
-        input_names.extend(slot_input_names(slot))
-    dynamic_shapes = ({2: Dim.DYNAMIC, 3: Dim.DYNAMIC}, None, {1: Dim.DYNAMIC}, tuple(None for _ in slot_tensors))
+    dynamic_shapes = ({2: Dim.DYNAMIC, 3: Dim.DYNAMIC}, None, {1: Dim.DYNAMIC})
     path = os.path.join(out_dir, DENOISER_FILE_NAME)
     with export_patches(graph.transformer):
         export_onnx(
             graph,
-            (latent, timestep, prompt_embeds, tuple(slot_tensors)),
-            input_names,
+            (latent, timestep, prompt_embeds),
+            [LATENT, TIMESTEP, PROMPT_EMBEDS],
             [VELOCITY],
             dynamic_shapes,
             path,
@@ -138,7 +113,7 @@ def load_transformer(snapshot: str) -> nn.Module:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Export Z-Image Turbo's denoiser with its LoRA slots to ONNX")
+    parser = argparse.ArgumentParser(description="Export Z-Image Turbo's denoiser to ONNX")
     parser.add_argument("--snapshot", required=True, help="The Z-Image Turbo snapshot folder")
     parser.add_argument("--out-dir", required=True)
     arguments = parser.parse_args()

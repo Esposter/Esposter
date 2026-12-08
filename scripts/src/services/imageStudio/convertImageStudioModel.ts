@@ -24,14 +24,13 @@ import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
 import { selectBuild } from "#src/services/imageStudio/selectBuild";
 import { stageImageStudioModel } from "#src/services/imageStudio/stageImageStudioModel";
-import { writeLoraSlots } from "#src/services/imageStudio/writeLoraSlots";
 import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
 // Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width.
-// Each build is measured against that reference. The smallest one under the bar is staged as the model to publish, with
-// The page's LoRA slot list written from it, and what the run made is then deleted. A step an earlier run finished is
-// Not made again unless the run is fresh, so a run a low-memory stop killed carries on from the step it was in
+// Each build is measured against that reference. The smallest one under the bar is staged as the model to publish, and
+// What the run made is then deleted. A step an earlier run finished is not made again unless the run is fresh, so a run a
+// Low-memory stop killed carries on from the step it was in
 export const convertImageStudioModel = async (snapshot: string, isFresh: boolean): Promise<ConvertReport> => {
   const licence = await checkSnapshotLicence(snapshot);
   await mkdir(MEASURE_DIRECTORY, { recursive: true });
@@ -85,7 +84,6 @@ export const convertImageStudioModel = async (snapshot: string, isFresh: boolean
   // A run that selects nothing keeps everything, since its exports are what the next attempt starts from
   if (selected) {
     await stageImageStudioModel(getBuildDirectory(selected.bits), MODEL_NOTICES_DIRECTORY, MODEL_DIRECTORY);
-    await writeLoraSlots(MODEL_DIRECTORY);
     await removeConversionLeftovers([
       DENOISER_DIRECTORY,
       TEXT_ENCODER_DIRECTORY,

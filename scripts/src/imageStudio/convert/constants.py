@@ -1,5 +1,5 @@
 # The names, shapes and measurement inputs the converter's steps share, so each step reads them from one place.
-# The tensor names, the latent channels, the LoRA slot rank and the flow-matching shift are image-diffusion's, written
+# The tensor names, the latent channels and the flow-matching shift are image-diffusion's, written
 # by its build into the contract file below, so the converter and the package read the same numbers and names.
 import json
 from pathlib import Path
@@ -22,13 +22,6 @@ TIMESTEP = CONTRACT["tensorNames"]["Timestep"]
 VELOCITY = CONTRACT["tensorNames"]["Velocity"]
 IMAGE = CONTRACT["tensorNames"]["Image"]
 
-# The rank every denoiser LoRA slot is exported with
-LORA_SLOT_RANK = CONTRACT["loraSlotRank"]
-# The three inputs of a slot, named <slot>.<suffix>: the down matrix (rank by input), the up matrix (output by rank)
-# and the scale the LoRA's strength gives
-SLOT_SUFFIXES = ("down", "up", "scale")
-# The denoiser layers a LoRA may target: the attention and feed-forward projections of each transformer block
-LORA_SLOT_PATTERN = r"^(layers|noise_refiner|context_refiner)\.\d+\.(attention\.to_[qkv]|attention\.to_out\.0|feed_forward\.w[123])$"
 
 # The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's
 LATENT_CHANNELS = CONTRACT["latentChannels"]

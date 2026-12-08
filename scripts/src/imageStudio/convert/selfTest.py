@@ -19,7 +19,7 @@
 # ///
 """Runs the converter end to end on tiny diffusers, transformers and VAE models built from the real classes' configs.
 
-The models have the real layers' names and call signatures, so the export, the LoRA slots, the chunked vocabulary, the
+The models have the real layers' names and call signatures, so the export, the chunked vocabulary, the
 quantizer's N-split, the sharding and the measurement all run on the code the full conversion runs, in seconds. It prints
 one JSON line, the last line of its output, and exits non-zero when a check fails.
 """
@@ -31,13 +31,11 @@ import tempfile
 import numpy as np
 import onnxruntime as ort
 import torch
-from addLoraSlots import slot_input_names
 from constants import (
     ATTENTION_MASK,
     INPUT_IDS,
     LATENT,
     LATENT_CHANNELS,
-    LORA_SLOT_RANK,
     MEASURE_PROMPTS,
     PROMPT_EMBEDS,
     SEQ_MULTI_OF,
@@ -115,13 +113,8 @@ def run(session: ort.InferenceSession, feeds: dict[str, np.ndarray]) -> np.ndarr
     return session.run(None, feeds)[0]
 
 
-def denoiser_feeds(latent: torch.Tensor, timestep: torch.Tensor, embeds: torch.Tensor, slot_feeds: dict) -> dict:
-    return {
-        LATENT: latent.numpy(),
-        TIMESTEP: timestep.numpy(),
-        PROMPT_EMBEDS: embeds.numpy(),
-        **{name: value.numpy() for name, value in slot_feeds.items()},
-    }
+def denoiser_feeds(latent: torch.Tensor, timestep: torch.Tensor, embeds: torch.Tensor) -> dict:
+    return {LATENT: latent.numpy(), TIMESTEP: timestep.numpy(), PROMPT_EMBEDS: embeds.numpy()}
 
 
 def self_test(work: str) -> None:
@@ -129,7 +122,7 @@ def self_test(work: str) -> None:
     transformer = tiny_transformer().eval()
     text_model = tiny_text_model().eval()
     vae = tiny_vae().eval()
-    # Exporting adds the LoRA slots to the modules it is given, so the plain models are kept for the references
+    # Exporting may change the modules it is given, so the plain models are kept for the references
     plain_transformer = copy.deepcopy(transformer)
     plain_text_model = copy.deepcopy(text_model)
     plain_vae = copy.deepcopy(vae)
@@ -139,21 +132,15 @@ def self_test(work: str) -> None:
     text_path = export_text_encoder(text_model, os.path.join(work, "text_encoder"), CAP_BYTES)
     decoder_path = export_decoder(vae, os.path.join(work, "decoder"))
 
-    # The graphs match their PyTorch modules on a LoRA that is applied, at a size other than the traced one
-    slot_feeds = {}
-    for slot, (inputs, outputs) in denoiser_graph.slots.items():
-        down, up, scale = slot_input_names(slot)
-        slot_feeds[down] = torch.randn(LORA_SLOT_RANK, inputs) * 0.05
-        slot_feeds[up] = torch.randn(outputs, LORA_SLOT_RANK) * 0.05
-        slot_feeds[scale] = torch.tensor([0.8])
+    # The graphs match their PyTorch modules at a size other than the traced one
     session = ort.InferenceSession(denoiser_path, providers=["CPUExecutionProvider"])
     timestep = torch.tensor([0.4])
     latent = torch.randn(1, LATENT_CHANNELS, 6, 10)
     embeds = torch.randn(1, 9, 32)
     with torch.no_grad():
-        expected = denoiser_graph(latent, timestep, embeds, tuple(slot_feeds.values())).numpy()
+        expected = denoiser_graph(latent, timestep, embeds).numpy()
     export_difference = relative_difference(
-        run(session, denoiser_feeds(latent, timestep, embeds, slot_feeds)),
+        run(session, denoiser_feeds(latent, timestep, embeds)),
         expected,
     )
     assert export_difference < TOLERANCE_EXPORT, f"denoiser export differs by {export_difference}"
@@ -163,11 +150,9 @@ def self_test(work: str) -> None:
     aligned_latent = torch.randn(1, LATENT_CHANNELS, 16, 16)
     aligned_embeds = torch.randn(1, SEQ_MULTI_OF, 32)
     with torch.no_grad():
-        aligned_expected = denoiser_graph(
-            aligned_latent, timestep, aligned_embeds, tuple(slot_feeds.values())
-        ).numpy()
+        aligned_expected = denoiser_graph(aligned_latent, timestep, aligned_embeds).numpy()
     aligned_difference = relative_difference(
-        run(session, denoiser_feeds(aligned_latent, timestep, aligned_embeds, slot_feeds)),
+        run(session, denoiser_feeds(aligned_latent, timestep, aligned_embeds)),
         aligned_expected,
     )
     assert aligned_difference < TOLERANCE_EXPORT, f"denoiser export at aligned sizes differs by {aligned_difference}"

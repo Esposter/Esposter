@@ -116,12 +116,6 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
     text_session = ort.InferenceSession(os.path.join(build_dir, TEXT_ENCODER_FILE_NAME), providers=["CPUExecutionProvider"])
     denoiser_session = ort.InferenceSession(os.path.join(build_dir, DENOISER_FILE_NAME), providers=["CPUExecutionProvider"])
 
-    # No LoRA is applied: every slot's scale is zero, so the build's base weights are what is measured
-    slot_feeds = {
-        slot_input.name: np.zeros(slot_input.shape, dtype=np.float32)
-        for slot_input in denoiser_session.get_inputs()
-        if slot_input.name not in (LATENT, TIMESTEP, PROMPT_EMBEDS)
-    }
     timesteps = measured_timesteps()
     text_differences = []
     denoiser_differences = []
@@ -141,7 +135,6 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
                 LATENT: latent,
                 TIMESTEP: np.array([timestep], dtype=np.float32),
                 PROMPT_EMBEDS: reference_embeds,
-                **slot_feeds,
             }
             velocity = denoiser_session.run(None, feeds)[0]
             denoiser_differences.append(
