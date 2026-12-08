@@ -611,8 +611,8 @@ catalogs:
       specifier: ^0.23.8
       version: 0.23.8
     tsrs:
-      specifier: ^7.1.0-rc.1
-      version: 7.1.0-rc.1
+      specifier: ^7.1.0-rc.2
+      version: 7.1.0-rc.2
     type-fest:
       specifier: ^6.0.3
       version: 6.0.3
@@ -669,7 +669,7 @@ overrides:
   vite-plus>@oxlint/plugins: ^1.97.0
   vite-plus>oxfmt: ^0.82.0
   vite-plus>oxlint: ^1.97.0
-  vite-plus>tsrs: ^7.1.0-rc.1
+  vite-plus>tsrs: ^7.1.0-rc.2
   vite-plus>@vitest/browser: ^5.1.2
   vite-plus>@vitest/browser-preview: ^5.1.2
   vite-plus>@vitest/mocker: ^5.1.2
@@ -726,7 +726,7 @@ importers:
         version: 1.97.0(vite-plus@1.9.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.2)(terser@5.51.4)(yaml@2.9.1))
       tsrs:
         specifier: 'catalog:'
-        version: 7.1.0-rc.1
+        version: 7.1.0-rc.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.9.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.2)(terser@5.51.4)(yaml@2.9.1)
@@ -769,7 +769,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   apps/jobs:
     dependencies:
@@ -1276,7 +1276,7 @@ importers:
         version: 1.4.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1331,7 +1331,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/db-mock:
     dependencies:
@@ -1365,7 +1365,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1393,7 +1393,7 @@ importers:
         version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261207.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))(oxc-parser@0.162.0)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1423,7 +1423,7 @@ importers:
         version: 0.187.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/genshin-interface:
     dependencies:
@@ -1448,7 +1448,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       vite:
         specifier: ^8.4.1
         version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
@@ -1490,7 +1490,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/genshin-world:
     dependencies:
@@ -1557,7 +1557,7 @@ importers:
         version: 1.4.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1582,7 +1582,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/hosted-assets:
     dependencies:
@@ -1607,7 +1607,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/image-diffusion:
     dependencies:
@@ -1623,7 +1623,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/keyframe-store:
     dependencies:
@@ -1645,7 +1645,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/math-expression-compiler:
     dependencies:
@@ -1664,7 +1664,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/mjml-blocks:
     dependencies:
@@ -1701,7 +1701,7 @@ importers:
         version: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/nuxt-security-module:
     dependencies:
@@ -1744,7 +1744,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/parse-tmx:
     dependencies:
@@ -1763,7 +1763,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/pitch-transcription:
     dependencies:
@@ -1788,7 +1788,7 @@ importers:
         version: 1.31.1
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/shared:
     dependencies:
@@ -1825,7 +1825,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1856,7 +1856,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/survey-expression:
     dependencies:
@@ -1872,7 +1872,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/tresjs-nuxt:
     dependencies:
@@ -1912,7 +1912,7 @@ importers:
         version: 26.6.11
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/trpc-msw:
     dependencies:
@@ -1949,7 +1949,7 @@ importers:
         version: 2.2.7
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2013,7 +2013,7 @@ importers:
         version: 2.2.7
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2071,7 +2071,7 @@ importers:
         version: 8.0.15
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-block-editor-headless:
     dependencies:
@@ -2096,7 +2096,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-canvas-frame-headless:
     dependencies:
@@ -2118,7 +2118,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-editor-layout-headless:
     dependencies:
@@ -2140,7 +2140,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-grid-layout-headless:
     dependencies:
@@ -2162,7 +2162,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-pdfjs-headless:
     dependencies:
@@ -2193,7 +2193,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-phaserjs:
     dependencies:
@@ -2224,7 +2224,7 @@ importers:
         version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   packages/vue-survey-engine-headless:
     dependencies:
@@ -2255,7 +2255,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+        version: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
 
   scripts:
     dependencies:
@@ -3896,8 +3896,8 @@ packages:
     resolution: {integrity: sha512-mGUWr1uMnf0le2TwfOZY4SFxZGXGfm4Jtay/nwAa2FLNAKXUoUwaGwBMNH36UHPtinWfTSJ3nqFQr0091CxVGg==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  '@nuxt/cli-nightly@4.1.1-2612072240-01f60ac':
-    resolution: {integrity: sha512-oFCbiyM59smBHdzUuOAEfFHOnHs9SluOTusqJwghC4Q/B6N+MQSHwj/zNkvm/M2tWGPbCDI1p2lqeLaoQxX2KQ==}
+  '@nuxt/cli-nightly@4.1.1-2612081016-1947afd':
+    resolution: {integrity: sha512-36KFM0ohP8Tal37V3UtdsnWvf7qu+DKCYTDRfHrgMpQA/gcpr0X8thiV0VpK6xLayDqD7Sj8Ml0q1ecJEPPVKQ==}
     engines: {node: ^22.21.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
@@ -5653,54 +5653,54 @@ packages:
       sass-embedded:
         optional: true
 
-  '@tsrs/darwin-arm64@7.1.0-rc.1':
-    resolution: {integrity: sha512-gJ/897Ua83wKmqt0Lw/z4H5rPG7UaxPUG5W8aeKj5cMjHZooBhCjF+16OxU8D+AdAsOOjeOpMZVTQF9PRfAMFA==}
+  '@tsrs/darwin-arm64@7.1.0-rc.2':
+    resolution: {integrity: sha512-L4ymlR2bVvrTLW63tkZvQsBylcnDZLVbYXaAUsq/ej4qZfn4WmYYAsEigN1GcrqJuMWKWHn7MpucUn3fia9CSA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@tsrs/darwin-x64@7.1.0-rc.1':
-    resolution: {integrity: sha512-ysQ1Ovn140HiGwncBEbIpFcvQMGUBwx+uo+mKs2jHclW1Jo1lZTx86MRY6I6YEFmsaLziMsWps4yB+kN/Msayw==}
+  '@tsrs/darwin-x64@7.1.0-rc.2':
+    resolution: {integrity: sha512-Tp0tmxwQX8JQqDXMFPRmKw4IU2SO2MUkDPStCZN//EPqbFbu2L0LVAaYFvf7XlIgP/2jaaPrr5DVTFn2T8BKGg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@tsrs/linux-arm64-gnu@7.1.0-rc.1':
-    resolution: {integrity: sha512-4yMdpgtRKTOaHecLLZYdZGbPw6kVIA9almzUwUHg/CMbwW2x2u7epmAH9ECSKdic8Bi7Vq58OZejLZFc+dVr4g==}
+  '@tsrs/linux-arm64-gnu@7.1.0-rc.2':
+    resolution: {integrity: sha512-w3FwmYURDyVVHDhW3uXL0kSlQuSlAYjCikhSjes6WDcIOU+BvPTZyWvVncJKf7NbhAgIvDkJeOEvqgJJVcALTw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-arm64-musl@7.1.0-rc.1':
-    resolution: {integrity: sha512-DtI6gDqzBqhE5DgF1I7R1mzf4PH7mMbITs/sNrEFr+BrEjNYl6T2K+mBb+C6SfakCOlh0s6GeAW2L+1E69jjjg==}
+  '@tsrs/linux-arm64-musl@7.1.0-rc.2':
+    resolution: {integrity: sha512-QtKo9O0S8/ciFvwsK5dzk7XmCVZk5rycGXn/28QlgJUGML1HUDYihfYBoy5uH/bJIxejP9d4oIT0D+1SztCRjA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/linux-x64-gnu@7.1.0-rc.1':
-    resolution: {integrity: sha512-3vSK1dH9VhHanVctgcc1p46SxWTa9flmCNUlTnSVJ/BV4yCKbJnZzAPE82lwlCcHd/ClvrV+vseQCefEzCyi5w==}
+  '@tsrs/linux-x64-gnu@7.1.0-rc.2':
+    resolution: {integrity: sha512-JpIMENRX3oBZHIkIvwMPK0usB144LWysI79htwGoMUM6RB6tEQBY+J2STAHP+sIm6Vuh/23vn8uGoNF5H5zH4w==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-x64-musl@7.1.0-rc.1':
-    resolution: {integrity: sha512-q/bo8MvfB63RXHeE/T9S8Q+5vwIpoupeUmIZnx7nzDm7M0Z+IsFfehxVq6cF9/FvHi+YIdooZXodnmOjPegw+w==}
+  '@tsrs/linux-x64-musl@7.1.0-rc.2':
+    resolution: {integrity: sha512-oHiwPP4SAcnJ2up7n0wbhZcYFbmb84iBIZnHTSFvLXEg5ljexmd61tzQWH6VReY2rXq197Qa03sP/PtDdZRDFw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/win32-arm64@7.1.0-rc.1':
-    resolution: {integrity: sha512-cHQvsXByxRLii+isWc1wIWbrE4fTqcZuimrjFyCywBPVSRLq3coyUCONbSWsVTKNx0gOqtZbwClnf6iMFrANqg==}
+  '@tsrs/win32-arm64@7.1.0-rc.2':
+    resolution: {integrity: sha512-zwHTEu+/vU48XhxGNNa7cJL8uzzO2APgk+5ytUWiBF9/sU0e8jE3ZmpKIbXyrxOLPpSx+JfIxd8wDvI/uAr8xA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@tsrs/win32-x64@7.1.0-rc.1':
-    resolution: {integrity: sha512-HuiELWrMuOq+sIaRhmhu3va70rLGbqwfO51qsuUyHeBBROmygtM/SpOA4APxSFgKC1Z5kVp9gPkpiEZ97hqKzw==}
+  '@tsrs/win32-x64@7.1.0-rc.2':
+    resolution: {integrity: sha512-0fdKSguRKeNG/2pu3aEqwUuEKWQ9PxceZ1Dp8tFFVcCpZO4rLxYdJB1NqLH/LBhMr9ONDfNhJ41fNceJ34pBtg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -10515,8 +10515,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsrs@7.1.0-rc.1:
-    resolution: {integrity: sha512-WZeipgB6Gz/F4OdmjTDUdmotxKAhK8jgLrVOtxF+vY8EpSwItCi1VAjNJ5uISmh6pJkQovK08iJpSU1BZk012Q==}
+  tsrs@7.1.0-rc.2:
+    resolution: {integrity: sha512-xea0fm1FP6VIwIVacTLczPcgsrcrlG1S9Bj6VFKgY+gM82wLATX611++vpcRcY6VMdLXoyvoLe1ULRJACNUlZg==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -12936,7 +12936,7 @@ snapshots:
       node-gyp: 12.4.0
       proc-log: 6.1.0
 
-  '@nuxt/cli-nightly@4.1.1-2612072240-01f60ac(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@nuxt/cli-nightly@4.1.1-2612081016-1947afd(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@clack/prompts': 1.9.0
       args-tokenizer: 0.3.0
@@ -12969,7 +12969,7 @@ snapshots:
     transitivePeerDependencies:
       - vite
 
-  '@nuxt/cli-nightly@4.1.1-2612072240-01f60ac(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@nuxt/cli-nightly@4.1.1-2612081016-1947afd(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@clack/prompts': 1.9.0
       args-tokenizer: 0.3.0
@@ -15129,7 +15129,7 @@ snapshots:
       lightningcss: 1.33.0
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.34)(yaml@2.9.1)
       rolldown: 1.3.4
-      tsdown: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+      tsdown: 0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
     optionalDependencies:
       postcss: 8.5.34
     transitivePeerDependencies:
@@ -15137,28 +15137,28 @@ snapshots:
       - tsx
       - yaml
 
-  '@tsrs/darwin-arm64@7.1.0-rc.1':
+  '@tsrs/darwin-arm64@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/darwin-x64@7.1.0-rc.1':
+  '@tsrs/darwin-x64@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/linux-arm64-gnu@7.1.0-rc.1':
+  '@tsrs/linux-arm64-gnu@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/linux-arm64-musl@7.1.0-rc.1':
+  '@tsrs/linux-arm64-musl@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/linux-x64-gnu@7.1.0-rc.1':
+  '@tsrs/linux-x64-gnu@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/linux-x64-musl@7.1.0-rc.1':
+  '@tsrs/linux-x64-musl@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/win32-arm64@7.1.0-rc.1':
+  '@tsrs/win32-arm64@7.1.0-rc.2':
     optional: true
 
-  '@tsrs/win32-x64@7.1.0-rc.1':
+  '@tsrs/win32-x64@7.1.0-rc.2':
     optional: true
 
   '@tufjs/canonical-json@2.0.0': {}
@@ -19110,7 +19110,7 @@ snapshots:
     dependencies:
       '@dxup/nuxt': 0.5.11(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(confbox@0.3.2)(dotenv@18.0.10)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))
       '@jridgewell/trace-mapping': 0.3.31
-      '@nuxt/cli': '@nuxt/cli-nightly@4.1.1-2612072240-01f60ac(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))'
+      '@nuxt/cli': '@nuxt/cli-nightly@4.1.1-2612081016-1947afd(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))'
       '@nuxt/devtools-onboard': 4.3.0(@nuxt/kit-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))))
       '@nuxt/kit': '@nuxt/kit-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3)))'
       '@nuxt/nitro-server': '@nuxt/nitro-server-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(301cff74832b2fc79e11a9cb7340d3c7))(@oxc-project/types@0.162.0)(acorn@8.19.0)(confbox@0.3.2)(dotenv@18.0.10)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nuxt-nightly@5.0.0-2612051138-bac53c1(6e7823c409ff80ed77dd7add9f3c9893))(oxc-parser@0.162.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))'
@@ -19230,7 +19230,7 @@ snapshots:
     dependencies:
       '@dxup/nuxt': 0.5.11(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(confbox@0.3.2)(dotenv@18.0.10)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))
       '@jridgewell/trace-mapping': 0.3.31
-      '@nuxt/cli': '@nuxt/cli-nightly@4.1.1-2612072240-01f60ac(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))'
+      '@nuxt/cli': '@nuxt/cli-nightly@4.1.1-2612081016-1947afd(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(jiti@2.7.0)(oxc-parser@0.162.0)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))'
       '@nuxt/devtools-onboard': 4.3.0(@nuxt/kit-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))))
       '@nuxt/kit': '@nuxt/kit-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.4.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.4.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3)))'
       '@nuxt/nitro-server': '@nuxt/nitro-server-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(aee140044094d8de03ce0326891f08b2))(@oxc-project/types@0.153.0)(acorn@8.19.0)(confbox@0.3.2)(dotenv@18.0.10)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(lightningcss@1.33.0)(mlly@1.8.2)(nuxt-nightly@5.0.0-2612051138-bac53c1(ceb4240385a8216b450ebb584599dc11))(oxc-parser@0.162.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(uglify-js@3.19.3))'
@@ -20399,7 +20399,7 @@ snapshots:
 
   rettime@0.11.13: {}
 
-  rolldown-plugin-dts@0.30.4(oxc-resolver@11.25.0)(rolldown@1.3.4)(tsrs@7.1.0-rc.1)(typescript@6.0.3):
+  rolldown-plugin-dts@0.30.4(oxc-resolver@11.25.0)(rolldown@1.3.4)(tsrs@7.1.0-rc.2)(typescript@6.0.3):
     dependencies:
       dts-resolver: 3.0.0(oxc-resolver@11.25.0)
       get-tsconfig: 5.0.0-beta.6
@@ -20407,7 +20407,7 @@ snapshots:
       rolldown: 1.3.4
       yuku: 0.30.1
     optionalDependencies:
-      tsrs: 7.1.0-rc.1
+      tsrs: 7.1.0-rc.2
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
@@ -20968,7 +20968,7 @@ snapshots:
 
   treeverse@3.0.0: {}
 
-  tsdown@0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.1)(typescript@6.0.3):
+  tsdown@0.23.8(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.8)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -20978,7 +20978,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       rolldown: 1.3.4
-      rolldown-plugin-dts: 0.30.4(oxc-resolver@11.25.0)(rolldown@1.3.4)(tsrs@7.1.0-rc.1)(typescript@6.0.3)
+      rolldown-plugin-dts: 0.30.4(oxc-resolver@11.25.0)(rolldown@1.3.4)(tsrs@7.1.0-rc.2)(typescript@6.0.3)
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyps: 0.5.2
@@ -20999,16 +20999,16 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  tsrs@7.1.0-rc.1:
+  tsrs@7.1.0-rc.2:
     optionalDependencies:
-      '@tsrs/darwin-arm64': 7.1.0-rc.1
-      '@tsrs/darwin-x64': 7.1.0-rc.1
-      '@tsrs/linux-arm64-gnu': 7.1.0-rc.1
-      '@tsrs/linux-arm64-musl': 7.1.0-rc.1
-      '@tsrs/linux-x64-gnu': 7.1.0-rc.1
-      '@tsrs/linux-x64-musl': 7.1.0-rc.1
-      '@tsrs/win32-arm64': 7.1.0-rc.1
-      '@tsrs/win32-x64': 7.1.0-rc.1
+      '@tsrs/darwin-arm64': 7.1.0-rc.2
+      '@tsrs/darwin-x64': 7.1.0-rc.2
+      '@tsrs/linux-arm64-gnu': 7.1.0-rc.2
+      '@tsrs/linux-arm64-musl': 7.1.0-rc.2
+      '@tsrs/linux-x64-gnu': 7.1.0-rc.2
+      '@tsrs/linux-x64-musl': 7.1.0-rc.2
+      '@tsrs/win32-arm64': 7.1.0-rc.2
+      '@tsrs/win32-x64': 7.1.0-rc.2
 
   tuf-js@4.1.0(supports-color@10.2.2):
     dependencies:
@@ -21401,7 +21401,7 @@ snapshots:
       '@vitest/utils': 5.1.2
       oxfmt: 0.82.0(vite-plus@1.9.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.2)(terser@5.51.4)(yaml@2.9.1))
       oxlint: 1.97.0(vite-plus@1.9.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.65.2)(terser@5.51.4)(yaml@2.9.1))
-      tsrs: 7.1.0-rc.1
+      tsrs: 7.1.0-rc.2
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     optionalDependencies:
