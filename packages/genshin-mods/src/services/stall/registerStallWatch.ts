@@ -45,7 +45,7 @@ async function getLaunchedWork(
     };
   }
 
-  if (e.tool !== "Bash" || !checkIsCommandLaunch(launch)) return undefined;
+  if (!SHELL_TOOLS.some((tool) => tool === e.tool) || !checkIsCommandLaunch(launch)) return undefined;
 
   const livenessPath = getOutputPath(result.text || "");
   if (livenessPath === undefined || launch.backgroundEndsWithFinalResponse === true) return undefined;
