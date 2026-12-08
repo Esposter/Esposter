@@ -21,8 +21,8 @@ const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
   )();
 };
 // The cooking recipes and the stove's place in Mondstadt, each
-// Read from the hosted game data as the world starts, with the progress the save holds: the recipes learned and the
-// Proficiency in each, and the processing jobs running. The bag's use of an instruction item and the stove's prompt
+// Read from the hosted game data once the world is ready, with the progress the save holds: the recipes learned and
+// The proficiency in each, and the processing jobs running. The bag's use of an instruction item and the stove's prompt
 // Read it, and the session starts it before the save watches it and stops it as it unmounts
 export const useWorldCookingStore = defineStore("world/cooking", () => {
   const worldSessionStore = useWorldSessionStore();
@@ -37,19 +37,21 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
   const instructionRecipeMap = computed(() => createUnlockItemMap(cookingRecipes.value));
   const start = (saved: { cookingProgress: CookingProgress; processingJobs: Record<number, ProcessingJob> }) => {
     ({ cookingProgress: cookingProgress.value, processingJobs: processingJobs.value } = saved);
-    const { gameDataBaseUrl } = worldSessionStore;
-    read(
-      () => readCookingRecipes(gameDataBaseUrl),
-      (recipes) => {
-        cookingRecipes.value = recipes;
-      },
-    );
-    read(
-      () => readMondstadtCookingStovePlace(gameDataBaseUrl),
-      (place) => {
-        cookingStovePlace.value = place;
-      },
-    );
+    worldSessionStore.onWorldReady(() => {
+      const { gameDataBaseUrl } = worldSessionStore;
+      read(
+        () => readCookingRecipes(gameDataBaseUrl),
+        (recipes) => {
+          cookingRecipes.value = recipes;
+        },
+      );
+      read(
+        () => readMondstadtCookingStovePlace(gameDataBaseUrl),
+        (place) => {
+          cookingStovePlace.value = place;
+        },
+      );
+    });
   };
   const stop = () => {
     cookingProgress.value = createCookingProgress();

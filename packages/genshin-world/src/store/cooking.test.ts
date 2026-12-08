@@ -19,9 +19,10 @@ describe(useWorldCookingStore, () => {
   const savedProgress = { learnedRecipeIds: [1], proficiencies: { 1: 2 } };
 
   const startCooking = () => {
-    startTestWorldSession();
+    const worldSessionStore = startTestWorldSession();
     const worldCookingStore = useWorldCookingStore();
     worldCookingStore.start({ cookingProgress: savedProgress, processingJobs: {} });
+    worldSessionStore.markWorldReady();
     return worldCookingStore;
   };
 
