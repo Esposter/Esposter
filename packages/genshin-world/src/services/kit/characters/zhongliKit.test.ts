@@ -166,10 +166,14 @@ describe(createZhongliKitBehaviour, () => {
     },
   );
 
-  test("Constellation 6 converts 40% of the Jade Shield's damage to the active member's HP, and below it nothing", () => {
-    expect.hasAssertions();
+  test.each([
+    { constellationCount: 6, healthShare: 0.5 + (1000 * 0.4) / 10_000 },
+    { constellationCount: 5, healthShare: 0.5 },
+  ])(
+    "heals the active member from the Jade Shield's damage at constellation $constellationCount",
+    ({ constellationCount, healthShare }) => {
+      expect.hasAssertions();
 
-    const healthShareAfterShieldAbsorbs = (constellationCount: number): number => {
       const combatant = createZhongliCombatant(0, constellationCount);
       const party = createParty([ZHONGLI_CHARACTER_ID]);
       getPartyMember(party, ZHONGLI_CHARACTER_ID).healthShare = 0.5;
@@ -184,10 +188,8 @@ describe(createZhongliKitBehaviour, () => {
         createKitTestContext(combatant, { party }),
         combatant,
       );
-      return getPartyMember(party, ZHONGLI_CHARACTER_ID).healthShare;
-    };
 
-    expect(healthShareAfterShieldAbsorbs(6)).toBeCloseTo(0.5 + (1000 * 0.4) / 10_000);
-    expect(healthShareAfterShieldAbsorbs(5)).toBe(0.5);
-  });
+      expect(getPartyMember(party, ZHONGLI_CHARACTER_ID).healthShare).toBeCloseTo(healthShare);
+    },
+  );
 });

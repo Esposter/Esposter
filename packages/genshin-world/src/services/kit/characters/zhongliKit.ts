@@ -137,22 +137,6 @@ export const createZhongliKitBehaviour = ({
     },
     chargedAttack: { hits: [attackHitBehaviour] },
     normalAttacks: kit.normalAttacks.map(({ hits }) => ({ hits: hits.map(() => attackHitBehaviour) })),
-    plungeCollision: attackHitBehaviour,
-    plunges: { [KitPlunge.High]: { hits: [attackHitBehaviour] }, [KitPlunge.Low]: { hits: [attackHitBehaviour] } },
-    // A Stone Stele is a summon cast ahead of Zhongli, which lands its hits from there. A press with the most standing
-    // Ends the newest of them as its own lands, as gcsim's construct handler replaces the last of a kind
-    skill: {
-      onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
-        const steles = kitEffectState.effects.filter((effect) => checkIsStele(effect, combatant.characterId));
-        const newestStele = steles.at(-1);
-        if (newestStele && steles.length >= getMaxSteleCount(combatant))
-          newestStele.secondsRemaining = Math.min(newestStele.secondsRemaining, pressSteleLandingSeconds);
-        castKitSummon(kitEffectState, createAheadBody(body, STELE_OFFSET), combatant, pressSteleHits, {
-          attackTag: AttackTag.ElementalSkill,
-          secondsRemaining: pressSteleSeconds,
-        });
-      },
-    },
     // Constellation 6: the Jade Shield's damage, for the shield Zhongli owns, heals the active character, as the
     // Converted share, capped at the regeneration limit of its Max HP
     onKitEvent: (event, context, combatant) => {
@@ -171,6 +155,22 @@ export const createZhongliKitBehaviour = ({
         activeCombatant.characterId,
         Math.min(converted, maximumHealing * CHRYSOS_MAXIMUM_HEALTH_SHARE),
       );
+    },
+    plungeCollision: attackHitBehaviour,
+    plunges: { [KitPlunge.High]: { hits: [attackHitBehaviour] }, [KitPlunge.Low]: { hits: [attackHitBehaviour] } },
+    // A Stone Stele is a summon cast ahead of Zhongli, which lands its hits from there. A press with the most standing
+    // Ends the newest of them as its own lands, as gcsim's construct handler replaces the last of a kind
+    skill: {
+      onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        const steles = kitEffectState.effects.filter((effect) => checkIsStele(effect, combatant.characterId));
+        const newestStele = steles.at(-1);
+        if (newestStele && steles.length >= getMaxSteleCount(combatant))
+          newestStele.secondsRemaining = Math.min(newestStele.secondsRemaining, pressSteleLandingSeconds);
+        castKitSummon(kitEffectState, createAheadBody(body, STELE_OFFSET), combatant, pressSteleHits, {
+          attackTag: AttackTag.ElementalSkill,
+          secondsRemaining: pressSteleSeconds,
+        });
+      },
     },
     // A hold casts a Stone Stele unless the most stand, and its Jade Shield at its hitmark, through a task run then
     skillHolds: [
