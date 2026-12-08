@@ -21,6 +21,7 @@ flowchart LR
 ## Decisions
 
 - **Ascension 4's DMG bonus reads the team's Pyro members as the strike's combatant carries them.** gcsim gives 60% on a strike at an enemy affected by Pyro, 20% more for each other Pyro member of the team, up to 100%. Lyney's own Pyro is among the team's, so the bonus counts the others with it, and the strike's hook reads the enemy's auras and the combatant's `deployedElements` (gcsim `{cache-root}/gcsim-v2.47.2/internal/characters/lyney/asc.go` lines 38 to 56: 60% at Ascension 4, plus 20% for each other Pyro member, and the cap of 100%).
+- **Constellation 2's Crisp Focus is built on the field's own stack timer.** While Lyney is on the field, `addPassiveStack` adds a stack every 2 seconds, up to 3, each raising his CRIT DMG by 20%, the 0.2, 2 and 3 from the table's paramList. A swap that takes him off the field removes the stacks and the buffs they give.
 - **Constellation 4's Pyro RES cut rides on the Prop Arrow's Pyrotechnic Strike.** That strike is the Pyro Charged Attack the constellation names, so the hit carries the status from Constellation 4 through `enemyStatus`. gcsim gives it 20% for 6 seconds on the Pyro Charged Attack's hit (`{cache-root}/gcsim-v2.47.2/internal/characters/lyney/cons.go` lines 126 to 128).
 
 ## Key files

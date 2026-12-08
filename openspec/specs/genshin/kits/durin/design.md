@@ -26,7 +26,7 @@ stateDiagram-v2
 
 ## Not built
 
-- **His passives and constellations are not built.** They read the burst's state, the Burning and Pyro reactions and the team's buffs, none of which a passive prices yet, so the kit prices his strikes, recasts and bursts without them.
+- **His passives and Constellations 1, 2 and 4 are not built, and Constellation 6's two states are not.** They read the burst's state, the Burning and Pyro reactions and the team's buffs, none of which a passive prices yet, so the kit prices his strikes, recasts and bursts without them. Constellation 6's 30% DEF ignore on his Elemental Burst is built, on the kit's `getStrikeDefenceIgnored`, the 0.3 read from the table's paramList.
 - **The Pyro particles of his recasts are not built.** gcsim drops four Pyro particles on each enemy his recasts strike (`skill.go:153-154`), once every 0.3 seconds (`skill.go:151`), delayed by the particle delay. A kit's hit has no particle drop with its own delay and internal cooldown, so the energy the recasts give is built, and the particles wait on that hook.
 - **A skill press after Denial of Darkness, within the window's remaining seconds, plays Confirmation of Purity.** gcsim's Denial of Darkness ends the window, so the next press is Tap E, which the skill's cooldown holds. A kit's skill chain is not ended by its stance's normal attack, so the press still reads the chain's follow-up until the window's seconds run out. This differs from gcsim only in that press, and it waits on a hook that lets a stance end a skill chain.
 
