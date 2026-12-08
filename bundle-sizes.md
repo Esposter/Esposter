@@ -4,21 +4,21 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4345385 | 4243.5 |
-| genshin-world              | **/*.d.ts                     | 2867928 | 2800.7 |
+| genshin-world              | **/*.js                       | 4347420 | 4245.5 |
+| genshin-world              | **/*.d.ts                     | 2868258 | 2801.0 |
 | @esposter/db               | **/*.js                       |  846457 |  826.6 |
 | genshin-text               | **/*.js                       |  643682 |  628.6 |
-| genshin-engine             | **/*.js                       |  361920 |  353.4 |
+| genshin-engine             | **/*.js                       |  361211 |  352.7 |
 | genshin-interface          | **/*.d.ts                     |  350685 |  342.5 |
-| genshin-world              | index.d.ts                    |  296096 |  289.2 |
+| genshin-world              | index.d.ts                    |  296177 |  289.2 |
 | genshin-world              | style.css                     |  280244 |  273.7 |
 | genshin-interface          | **/*.js                       |  271318 |  265.0 |
 | @esposter/db-schema        | **/*.js                       |  251446 |  245.6 |
 | vue-phaserjs               | **/*.d.ts                     |  244739 |  239.0 |
-| genshin-world              | index.js                      |  243182 |  237.5 |
+| genshin-world              | index.js                      |  243263 |  237.6 |
 | genshin-interface          | style.css                     |  199747 |  195.1 |
 | @esposter/shared           | **/*.js                       |  134826 |  131.7 |
-| genshin-engine             | **/*.d.ts                     |  134785 |  131.6 |
+| genshin-engine             | **/*.d.ts                     |  134463 |  131.3 |
 | math-expression-compiler   | **/*.js                       |  111976 |  109.4 |
 | vue-survey-engine-headless | **/*.js                       |  109763 |  107.2 |
 | vue-phaserjs               | **/*.js                       |   98753 |   96.4 |
@@ -29,7 +29,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | survey-expression          | **/*.js                       |   72119 |   70.4 |
 | @esposter/infra            | index.js                      |   70186 |   68.5 |
 | @esposter/shared           | **/*.d.ts                     |   64269 |   62.8 |
-| genshin-engine             | index.d.ts                    |   55446 |   54.1 |
+| genshin-engine             | index.d.ts                    |   55339 |   54.0 |
 | nuxt-security-module       | **/*.js                       |   50992 |   49.8 |
 | vue-block-editor-headless  | **/*.d.ts                     |   48859 |   47.7 |
 | @esposter/db-schema        | index.js                      |   45511 |   44.4 |
@@ -192,4 +192,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 187 files, 13552013 bytes, 13234.4 KiB, 12.92 MiB
+**Total:** 187 files, 13553402 bytes, 13235.7 KiB, 12.93 MiB
