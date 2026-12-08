@@ -3278,6 +3278,12 @@
       "scope": "weaponRoots/roots",
       "sha256": "00782963513aba70f0daad26c4c4739148582a37d35ded7ecca0552a37b1506e"
     },
+    "weaponShapes/icons": {
+      "bytes": 154190,
+      "extension": ".json",
+      "scope": "weaponShapes/icons",
+      "sha256": "4e77788a03cb4c5ddbf1f049c5414e7118dfb79807c64f37cf81dda8f358b181"
+    },
     "wildlife/fontaine": {
       "bytes": 4728,
       "extension": ".json",

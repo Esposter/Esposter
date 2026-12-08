@@ -610,6 +610,7 @@ export const GameDataKeys = {
   },
   transPoints: { scene3: "transPoints/scene3", unlock: "transPoints/unlock" },
   weaponRoots: { roots: "weaponRoots/roots" },
+  weaponShapes: { icons: "weaponShapes/icons" },
   wildlife: {
     fontaine: "wildlife/fontaine",
     inazuma: "wildlife/inazuma",

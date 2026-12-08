@@ -1,28 +1,28 @@
+import type { ExcelWeaponRow } from "#src/models/genshinAssets/stats/ExcelWeaponRow";
 import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
 
-import { traceWeaponIcon } from "#src/services/genshinAssets/fit/traceWeaponIcon";
+import { WEAPON_TABLE_NAME } from "#src/services/genshinAssets/archive/constants";
+import { getWeaponIconOutlines } from "#src/services/genshinAssets/fit/getWeaponIconOutlines";
 import { readPngNames } from "#src/services/genshinAssets/shared/readPngNames";
 import { WEAPON_ICON_DIRECTORY } from "#src/services/genshinAssets/weapons/constants";
+import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { GameDataset } from "genshin-world/definitions";
-import { join } from "node:path";
 
-// Every exported weapon icon as the loops round where it is painted, in the icon's own unit square, published as
-// Numbers under one key by the icon's name. An icon with nothing painted is reported and left out
+// Every table weapon whose exported icon is painted, as the loops round where it is painted in the icon's own unit
+// Square, published under one key by the weapon's id: the key the bag reads a weapon's outline by. A weapon whose icon
+// Is painted nowhere has no outline and is counted in the notes
 export const fitWeaponIcons = async (): Promise<GameDataBuild> => {
-  const names = readPngNames(WEAPON_ICON_DIRECTORY).toSorted();
-  if (names.length === 0)
+  if (readPngNames(WEAPON_ICON_DIRECTORY).length === 0)
     throw new InvalidOperationError(Operation.Read, WEAPON_ICON_DIRECTORY, "holds no icon: run weapon-icons first");
-  const entries = await Promise.all(
-    names.map(async (name) => [name, await traceWeaponIcon(join(WEAPON_ICON_DIRECTORY, `${name}.png`))] as const),
-  );
-  const outlines = Object.fromEntries(entries.filter(([, loops]) => loops.length > 0));
-  const emptyNames = entries.filter(([, loops]) => loops.length === 0).map(([name]) => name);
+  const rows = readExcelTable<ExcelWeaponRow>(WEAPON_TABLE_NAME);
+  const outlines = await getWeaponIconOutlines(rows, WEAPON_ICON_DIRECTORY);
+  const outlineCount = Object.keys(outlines).length;
   const loopCount = Object.values(outlines).reduce((sum, loops) => sum + loops.length, 0);
   return {
     notes: [
-      `${Object.keys(outlines).length} weapon icon outlines fitted, ${loopCount} loops in all`,
-      ...(emptyNames.length > 0 ? [`${emptyNames.length} icons with nothing painted: ${emptyNames.join(", ")}`] : []),
+      `${outlineCount} weapon icon outlines fitted, ${loopCount} loops in all`,
+      `${rows.length - outlineCount} weapon rows with no painted icon`,
     ],
     objects: { [`${GameDataset.WeaponShapes}/icons`]: outlines },
   };
