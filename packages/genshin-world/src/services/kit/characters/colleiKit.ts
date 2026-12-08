@@ -19,7 +19,7 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
-import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
+import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
 export const COLLEI_CHARACTER_ID = 10_000_067;
@@ -29,7 +29,7 @@ const TRUMP_CARD_KITTY_BUFF_SECONDS = 12;
 const MINIATURE_CUILEIN_ANBAR_MULTIPLIER = 2;
 const MINIATURE_CUILEIN_ANBAR_RADIUS = 4;
 // The 22 frames from the Floral Brush's hit to the miniature's, as gcsim (MIT, v2.47.2) collei/cons.go's c6 queues them
-const MINIATURE_CUILEIN_ANBAR_DELAY_SECONDS = 22 / KIT_FRAMES_PER_SECOND;
+const MINIATURE_CUILEIN_ANBAR_DELAY_SECONDS = toKitSeconds(22);
 // Collei's behaviour: Trump-Card Kitty's leap, a field cast where the kitty was cast, which lands each leap's hit from
 // There for the kitty's seconds past its explosion. Her passives are not built yet: Sprout and The
 // Zone's extension wait on a reaction a party member's hit causes

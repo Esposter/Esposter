@@ -32,7 +32,7 @@ import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMu
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { damagePartyMember } from "#src/services/party/damagePartyMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
-import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
+import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 // Measured: gcsim (MIT) kuki/skill.go, Grass Ring of Sanctification lasts 3 seconds more from Constellation 2
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/kuki
@@ -59,7 +59,7 @@ const BURST_HALF_HEALTH_SHARE = 0.5;
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kuki/cons.go
 const THUNDERGRASS_MARK_HEALTH_SHARE = 0.097;
 const THUNDERGRASS_MARK_RADIUS = 2;
-const THUNDERGRASS_MARK_DELAY_SECONDS = 5 / KIT_FRAMES_PER_SECOND;
+const THUNDERGRASS_MARK_DELAY_SECONDS = toKitSeconds(5);
 const THUNDERGRASS_MARK_ICD_ID = "kuki-c4-icd";
 const THUNDERGRASS_MARK_ICD_SECONDS = 5;
 const THUNDERGRASS_MARK_ATTACK_TAGS = new Set<AttackTag | undefined>([
