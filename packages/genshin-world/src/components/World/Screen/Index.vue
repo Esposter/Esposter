@@ -6,6 +6,7 @@ import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 
 import WorldSession from "#src/components/World/Session/Index.vue";
+import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { createArtifactRarityDataMap } from "#src/services/artifact/createArtifactRarityDataMap";
@@ -31,8 +32,8 @@ import { readFrostbearingTreeLevels } from "#src/services/offering/readFrostbear
 import { readMondstadtFrostbearingTreePlaces } from "#src/services/offering/readMondstadtFrostbearingTreePlaces";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { pairSeelieCourts } from "#src/services/puzzle/pairSeelieCourts";
-import { readMondstadtPuzzlePlaces } from "#src/services/puzzle/readMondstadtPuzzlePlaces";
 import { readMondstadtShrineKeySources } from "#src/services/puzzle/readMondstadtShrineKeySources";
+import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
 import { createReliquaryPieceEntryMap } from "#src/services/reliquary/createReliquaryPieceEntryMap";
 import { readReliquarySets } from "#src/services/reliquary/readReliquarySets";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
@@ -105,7 +106,7 @@ getResultAsync(() =>
       measureLoadStep("wildlife-places", readMondstadtWildlifePlaces(props.gameDataBaseUrl)),
       measureLoadStep("frostbearing-tree-places", readMondstadtFrostbearingTreePlaces(props.gameDataBaseUrl)),
       measureLoadStep("crafting-bench-place", readMondstadtCraftingBenchPlace(props.gameDataBaseUrl)),
-      measureLoadStep("puzzle-places", readMondstadtPuzzlePlaces(props.gameDataBaseUrl)),
+      measureLoadStep("puzzle-places", readRegionPuzzlePlaces(props.gameDataBaseUrl, GameDataKeys.puzzles.mondstadt)),
       measureLoadStep("shrine-key-sources", readMondstadtShrineKeySources(props.gameDataBaseUrl)),
       measureLoadStep("frostbearing-tree-levels", readFrostbearingTreeLevels(props.gameDataBaseUrl)),
       measureLoadStep("reliquary-sets", readReliquarySets(props.gameDataBaseUrl)),

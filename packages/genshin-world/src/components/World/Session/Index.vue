@@ -110,6 +110,7 @@ import {
 } from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
+import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
@@ -488,7 +489,10 @@ const { campLockSources, openedChestIds } = storeToRefs(worldChestsStore);
 // The gadget equipped to the quick-use slot, which Z uses once its cooldown group is ready
 const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen, stepQuickUse } = useWorldGadgets({
   getRegionChestPlaces: (regionId) => windrise.value?.regionChestMap.get(regionId) ?? [],
+  getRegionIdAt: (position) => findRegionIdAt(catalogue, position.x, position.z),
+  getRegionPuzzlePlaces: (regionId) => windrise.value?.regionPuzzlePlaceMap.get(regionId) ?? [],
   openedChestIds,
+  settledSeelieIds,
 });
 // The Oculi not found, those near the camera and the one the body touches, with the levels the statues have reached
 const {

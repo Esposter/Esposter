@@ -5,8 +5,10 @@ import type { GroundPoint } from "genshin-engine";
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { useRegionData } from "#src/composables/useRegionData";
 import { ChestKind } from "#src/models/chest/ChestKind";
+import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
+import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
@@ -24,6 +26,7 @@ vi.mock(import("@tresjs/core"), () => ({
   useTres: () => ({ camera }) as unknown as ReturnType<typeof useTres>,
 }));
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
+vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
 // No ground piece is laid over either region, so the only reads the camera makes are the regions' own
 vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: () => [] }));
@@ -64,6 +67,7 @@ describe(useRegionData, () => {
   const NO_RECORD_REGION_ID = "dragonspine";
   const FAR_POSITION = { x: 10_050, z: 10_050 };
   const CHEST = { id: "made-up-chest", kind: ChestKind.Common, position: { x: 10, z: 10 } };
+  const PUZZLE_PLACE = { id: "made-up-seelie", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
   const catalogue: Catalogue = {
     regions: [
       { areas: [createArea("made-up-area", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
@@ -126,5 +130,28 @@ describe(useRegionData, () => {
       calls: vi.mocked(readRegionChestPlaces).mock.calls,
       hasNoRecordRegion: regionChestMap.has(NO_RECORD_REGION_ID),
     }).toStrictEqual({ calls: [["game-data", "chests/mondstadt"]], hasNoRecordRegion: false });
+  });
+
+  test("a region's puzzle places are read by its key once in reach, and a region with no key reads none", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
+      Promise.resolve(createLoadedRegion(id)),
+    );
+    vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
+    vi.mocked(readRegionPuzzlePlaces).mockResolvedValue([PUZZLE_PLACE]);
+    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    expect({
+      calls: vi.mocked(readRegionPuzzlePlaces).mock.calls,
+      nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID),
+      noRecordPlaces: regionPuzzlePlaceMap.has(NO_RECORD_REGION_ID),
+    }).toStrictEqual({
+      calls: [["game-data", "puzzles/mondstadt"]],
+      nearPlaces: [PUZZLE_PLACE],
+      noRecordPlaces: false,
+    });
   });
 });

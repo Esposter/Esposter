@@ -1,5 +1,6 @@
 import type { GameDataKey } from "#src/generated/gameDataKeys";
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
+import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
@@ -11,6 +12,7 @@ import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces
 import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
 import { readGameData } from "#src/services/data/readGameData";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
+import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
@@ -43,11 +45,15 @@ export const useRegionData = (
   const regionGroundMap = shallowReactive(new Map<string, LaidGround>());
   // Each region's chest record by its id, set once as the region comes within reach and kept after, as its ground is
   const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
+  // Each region's puzzle places by its id, set and kept as its chests are
+  const regionPuzzlePlaceMap = shallowReactive(new Map<string, PuzzlePlace[]>());
   const groundKeys = selectLaidGroundKeys(gameDataLockKeys);
   const pendingGroundKeys = new Set<string>();
   const pendingChestRegionIds = new Set<string>();
-  // The lock's chest key by region id, where a region the lock holds no chest record for has none
+  const pendingPuzzleRegionIds = new Set<string>();
+  // The lock's chest and puzzle keys by region id, where a region the lock holds no record for has none
   const chestKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.chests;
+  const puzzleKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.puzzles;
   const pendingRegionIds = new Set<string>();
   const wantedRegionIds = new Set<string>();
   const isRegionDataSettled = ref(false);
@@ -78,6 +84,26 @@ export const useRegionData = (
       ),
     )();
   };
+  // A region's record, by the lock's key for it, fetched once it comes within reach and kept after. A region the lock
+  // holds no key for has none
+  const requestRegionRecord = <TRecord>(
+    keys: Partial<Record<string, GameDataKey>>,
+    pendingIds: Set<string>,
+    recordMap: Map<string, TRecord>,
+    id: string,
+    read: (key: GameDataKey) => Promise<TRecord>,
+  ) => {
+    const key = keys[id];
+    if (key === undefined || recordMap.has(id) || pendingIds.has(id)) return;
+    requestLoad(
+      pendingIds,
+      id,
+      () => read(key),
+      (record) => {
+        recordMap.set(id, record);
+      },
+    );
+  };
   const checkIsRecheckDue = createRecheckDueCheck();
 
   onBeforeRender(() => {
@@ -106,17 +132,12 @@ export const useRegionData = (
       }
 
       wantedRegionIds.add(id);
-      // A region the lock holds no chest record for has no chests to read
-      const chestKey = chestKeys[id];
-      if (chestKey !== undefined && !regionChestMap.has(id) && !pendingChestRegionIds.has(id))
-        requestLoad(
-          pendingChestRegionIds,
-          id,
-          () => readRegionChestPlaces(gameDataBaseUrl, chestKey),
-          (places) => {
-            regionChestMap.set(id, places);
-          },
-        );
+      requestRegionRecord(chestKeys, pendingChestRegionIds, regionChestMap, id, (key) =>
+        readRegionChestPlaces(gameDataBaseUrl, key),
+      );
+      requestRegionRecord(puzzleKeys, pendingPuzzleRegionIds, regionPuzzlePlaceMap, id, (key) =>
+        readRegionPuzzlePlaces(gameDataBaseUrl, key),
+      );
       if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
       requestLoad(
         pendingRegionIds,
@@ -132,5 +153,5 @@ export const useRegionData = (
     settle();
   });
 
-  return { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap };
+  return { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap };
 };

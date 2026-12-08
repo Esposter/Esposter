@@ -1,4 +1,7 @@
+import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
+
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { computeDetectorTarget } from "#src/services/gadget/computeDetectorTarget";
 import {
   CHEST_PLACES,
@@ -11,26 +14,79 @@ import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeDetectorTarget, () => {
+  const seelie = (id: string, x: number, z: number): PuzzlePlace => ({
+    id,
+    kind: PuzzleKind.Seelie,
+    position: { x, z },
+  });
+  const nearest = seelie("nearest", 10, 10);
+  const farther = seelie("farther", 50, 50);
+  const settled = seelie("settled", 1, 1);
+  const puzzlePlaces = [nearest, farther, settled];
+
   test("a compass points to the nearest box in its city", () => {
     expect.hasAssertions();
 
     const compass = createGadgetRow({ region: "mondstadt" });
 
-    expect(computeDetectorTarget(compass, CHEST_PLACES, new Set([OPENED_CHEST.id]), PLAYER_POSITION)).toBe(
-      INSIDE_CHEST,
-    );
     expect(
-      computeDetectorTarget(compass, CHEST_PLACES, new Set([INSIDE_CHEST.id, OPENED_CHEST.id]), PLAYER_POSITION),
+      computeDetectorTarget(compass, {
+        chestPlaces: CHEST_PLACES,
+        openedChestIds: new Set([OPENED_CHEST.id]),
+        position: PLAYER_POSITION,
+        puzzlePlaces: [],
+        settledSeelieIds: new Set(),
+      }),
+    ).toBe(INSIDE_CHEST);
+    expect(
+      computeDetectorTarget(compass, {
+        chestPlaces: CHEST_PLACES,
+        openedChestIds: new Set([INSIDE_CHEST.id, OPENED_CHEST.id]),
+        position: PLAYER_POSITION,
+        puzzlePlaces: [],
+        settledSeelieIds: new Set(),
+      }),
     ).toBe(FARTHER_CHEST);
   });
 
-  test("a gadget that names no city, and a gadget that is not a detector, points to no box", () => {
+  test("a Seelie detector points to the nearest crystal in its region", () => {
     expect.hasAssertions();
 
     const seelieDetector = createGadgetRow({ region: "" });
-    const device = createGadgetRow({ kind: GadgetKind.Device, region: " " });
 
-    expect(computeDetectorTarget(seelieDetector, CHEST_PLACES, new Set(), PLAYER_POSITION)).toBeUndefined();
-    expect(computeDetectorTarget(device, CHEST_PLACES, new Set(), PLAYER_POSITION)).toBeUndefined();
+    expect(
+      computeDetectorTarget(seelieDetector, {
+        chestPlaces: [],
+        openedChestIds: new Set(),
+        position: PLAYER_POSITION,
+        puzzlePlaces,
+        settledSeelieIds: new Set([settled.id]),
+      }),
+    ).toBe(nearest);
+    expect(
+      computeDetectorTarget(seelieDetector, {
+        chestPlaces: [],
+        openedChestIds: new Set(),
+        position: PLAYER_POSITION,
+        puzzlePlaces,
+        settledSeelieIds: new Set([nearest.id, settled.id]),
+      }),
+    ).toBe(farther);
+  });
+
+  test("a gadget that is not a detector points to nothing, though it names a city", () => {
+    expect.hasAssertions();
+
+    const device = createGadgetRow({ kind: GadgetKind.Device, region: "mondstadt" });
+
+    expect(
+      computeDetectorTarget(device, {
+        chestPlaces: CHEST_PLACES,
+        openedChestIds: new Set(),
+        position: PLAYER_POSITION,
+        puzzlePlaces,
+        settledSeelieIds: new Set(),
+      }),
+    ).toBeUndefined();
   });
 });

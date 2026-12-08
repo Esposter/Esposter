@@ -1,7 +1,9 @@
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
+import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { QUICK_SWAP_HOLD_SECONDS } from "#src/services/gadget/constants";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
@@ -43,10 +45,39 @@ describe(useWorldGadgets, () => {
       {},
       { inventory: { ...EMPTY_INVENTORY, equippedGadgetItemId: GADGET.id }, wallet: { ...EMPTY_WALLET } },
     );
-    const { stepQuickUse } = useWorldGadgets({ getRegionChestPlaces: () => [], openedChestIds: shallowRef(new Set()) });
+    const { stepQuickUse } = useWorldGadgets({
+      getRegionChestPlaces: () => [],
+      getRegionIdAt: () => "",
+      getRegionPuzzlePlaces: () => [],
+      openedChestIds: shallowRef(new Set()),
+      settledSeelieIds: shallowRef(new Set()),
+    });
     await flushReads();
 
     expect(tap(stepQuickUse)).toStrictEqual(GADGET);
     expect(tap(stepQuickUse)).toBeUndefined();
+  });
+
+  test("a Seelie detector points to the nearest unsettled Seelie of the region the player stands in", async () => {
+    expect.hasAssertions();
+
+    const seelie: PuzzlePlace = { id: "made-up-seelie", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+    vi.mocked(readGadgetRows).mockResolvedValue([GADGET]);
+    startTestWorldSession(
+      {},
+      { inventory: { ...EMPTY_INVENTORY, equippedGadgetItemId: GADGET.id }, wallet: { ...EMPTY_WALLET } },
+    );
+    const { detectorTarget, stepQuickUse } = useWorldGadgets({
+      getRegionChestPlaces: () => [],
+      getRegionIdAt: () => "mondstadt",
+      getRegionPuzzlePlaces: (regionId) => (regionId === "mondstadt" ? [seelie] : []),
+      openedChestIds: shallowRef(new Set()),
+      settledSeelieIds: shallowRef(new Set()),
+    });
+    await flushReads();
+
+    tap(stepQuickUse);
+
+    expect(detectorTarget.value).toBe(seelie);
   });
 });
