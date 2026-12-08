@@ -146,6 +146,10 @@ export const MAIN_COLOUR_PROPERTY = "_Color";
 export const CUTOFF_PROPERTY = "_Cutoff";
 // The suffix AnimeStudio gives the folder it exports a block into when its assets are grouped by source
 export const SOURCE_EXPORT_SUFFIX = ".blk_export";
+// A move of an exported file is retried this many times, each after the wait below, while Windows holds a lock on it.
+// A scanner or the indexer reads what AnimeStudio has just written, and refuses the rename for a moment
+export const EXPORT_MOVE_LOCK_ATTEMPTS = 60;
+export const EXPORT_MOVE_LOCK_RETRY_MS = 500;
 // The extension of the PNG an export writes its textures and sprites as, which the palette and the namecards pick out
 // By
 export const PNG_EXTENSION = ".png";

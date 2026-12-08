@@ -68,6 +68,8 @@
 
   Blocked: the fishing kinds' meshes come from the owner's `extract props`; the props fit entry itself is built by props task 1.3.
 
+- [ ] 3.13 [phase 0] Publish the moved 7.2.0 fishing props, keeping the five props (Natlan's four Globefish props and the Liyue poles) and removing nothing else. Re-extract `natlan`, then `liyue`, with `pnpm -C scripts genshin:assets extract <component>`, one at a time, each several minutes: its layout stage writes tens of thousands of files. The first natlan run exited 1 with no message and no timing line, which points to an outside kill rather than a thrown error. The second failed with `EPERM` renaming AnimeStudio's export folder (`CAB-…` to `cab-…`) under a Windows lock. `exportBlockBySource.ts` now moves one file at a time and retries `EPERM` and `EBUSY` for 30 seconds; it is typechecked and linted, and its run to completion is unproven. Then `pnpm -C scripts genshin:assets fishing --dry-run`, checking the five props and the points, and only then the publish through the R2 wrapper, commit the lock, run `pnpm -C packages/genshin-world exec vitest run` and `pnpm -C scripts genshin:data verify`. After it, the weapon roots' export, which is slow rather than hung (see the game-text design's open item). Verify: the dry run's notes list the five props under their regions, and the lock's `fishing/props` record holds them.
+
 ## 4. Props and icons
 
 - [x] 4.1 [phase 6] Draw one stand-in per fishing-area prop at the place the fishing dataset from task 1.6 gives, in every region that holds one, standing in for the roadmap's `fishing-area prop meshes and textures` line. Verify: tests named after 'A prop stands at its layout's place' and 'A prop without a layout place is not drawn', written first and seen failing.
