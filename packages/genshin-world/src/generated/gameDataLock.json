@@ -837,16 +837,16 @@
       "sha256": "6d1286b7dc7eac53fdcbcca6cab407fe040b55fb0e02ddfe664149744f57cf52"
     },
     "gathering/fontaine": {
-      "bytes": 257858,
+      "bytes": 257775,
       "extension": ".json",
       "scope": "gathering/fontaine",
-      "sha256": "fd131a8be5b245b734ec6e0dc6da50d16edcf6f6f679393a2071ea715387019b"
+      "sha256": "3dbd14abdfea600e0d07053d9136484b364896441d20be1f7ae27209151c9d38"
     },
     "gathering/inazuma": {
-      "bytes": 191623,
+      "bytes": 191547,
       "extension": ".json",
       "scope": "gathering/inazuma",
-      "sha256": "8244385abeab785aec9b2ded3717d900652439a4f06af03e2ca69f59f19903ca"
+      "sha256": "2d3445226d6ea92ba762fa43dde89c3327f7a728bfc9c33f273e97ea8adbe7f0"
     },
     "gathering/items": {
       "bytes": 14076,
@@ -855,40 +855,40 @@
       "sha256": "7d01328a8e084c0ea3a78750389a65c252701c52e9c591f5467947df7669ea2b"
     },
     "gathering/liyue": {
-      "bytes": 303202,
+      "bytes": 303038,
       "extension": ".json",
       "scope": "gathering/liyue",
-      "sha256": "4831e92ed668c3177851b96548e0cd10f207ddba9c2ada730a286576057217af"
+      "sha256": "91ed99aa148a8a4f7a25c3bd2b3d4052395ce73723752dcf321b7b57a389b760"
     },
     "gathering/mondstadt": {
-      "bytes": 242458,
+      "bytes": 242430,
       "extension": ".json",
       "scope": "gathering/mondstadt",
-      "sha256": "21191cefc5253e85e7710ca87e8d22de1fd0d4ed286bb6229578a1bdced25181"
+      "sha256": "df6166d23f8a5cc20032073cf0ad52942f8e892c8b69da8581ce6ea7090c530f"
     },
     "gathering/natlan": {
-      "bytes": 262375,
+      "bytes": 262374,
       "extension": ".json",
       "scope": "gathering/natlan",
-      "sha256": "37933e4cd7e80be245a1fea8d5fd1497372360e3abcaba01c3e5d42ca41d257a"
+      "sha256": "578f6c711dddeac475912f77908f62ce7ac4a54e6462e6625c634fe978bdc9cf"
     },
     "gathering/nod-krai": {
-      "bytes": 103991,
+      "bytes": 103984,
       "extension": ".json",
       "scope": "gathering/nod-krai",
-      "sha256": "e27cdf2612a7f91034b73debd0bd650e84684e1553e0028566731fb5eb2d4991"
+      "sha256": "d1d2735f119fae870d98db716e98f0a5fb1238cb45bbcfd6520345ff73557cae"
     },
     "gathering/snezhnaya": {
-      "bytes": 113937,
+      "bytes": 113652,
       "extension": ".json",
       "scope": "gathering/snezhnaya",
-      "sha256": "e1c995df774f2373dfec9933a8cec3c142f2612d2c69eb6b753c55c46b758ab6"
+      "sha256": "76dd0e9ed8d8462b36a75ee7bde1b1dfa8ef75278a28511e9b8dd6d78bb2c19e"
     },
     "gathering/sumeru": {
-      "bytes": 430049,
+      "bytes": 429948,
       "extension": ".json",
       "scope": "gathering/sumeru",
-      "sha256": "f2af057d4607aef8fde42dc6e167c7144436e125cc20f60e913ece12c538ee94"
+      "sha256": "b6e1c773b8effdf46f9ebf4ad04c803f26e0f3c7ad9f838ed7cd8c9328f20c09"
     },
     "gcg/deck1": {
       "bytes": 5623,
