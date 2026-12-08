@@ -25,6 +25,9 @@ export const parseWishPage = (title: string, wikitext: string): undefined | Wish
   const poolParameters = readParameters(sliceWikiTemplate(wikitext, POOL_TEMPLATE_START));
   const kind = readKind(title, parameters, poolParameters);
   if (kind === undefined) return undefined;
+  // A window the page writes inside a comment is a placeholder for a banner not yet announced, which has no window to
+  // Schedule, so the page is left out like another kind
+  if (["time_start", "time_end"].some((name) => readValue(parameters, name)?.startsWith("<!--"))) return undefined;
 
   const featuredParameters = WishEventKindFeaturedParametersMap[kind];
   // A page naming no offset, as the older banner pages do, is read at the Asia server's GMT+8

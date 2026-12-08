@@ -34,6 +34,17 @@ describe(parseWishPage, () => {
     expect(parseWishPage(title, createWishPage("GMT+8"))).toStrictEqual(expectedPage);
   });
 
+  test("a banner whose window is commented out, a placeholder for one not yet announced, is left out", () => {
+    expect.hasAssertions();
+
+    expect(
+      parseWishPage(
+        title,
+        createWishPage("GMT+8").replace("|time_end = 1970-01-01 17:00:00", "|time_end = <!--1970-01-01 17:00:00-->"),
+      ),
+    ).toBeUndefined();
+  });
+
   test("a character event banner's featured items are read from its character parameters", () => {
     expect.hasAssertions();
 
