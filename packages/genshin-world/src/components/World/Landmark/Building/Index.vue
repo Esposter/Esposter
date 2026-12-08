@@ -3,10 +3,10 @@ import type { BuildingLandmark } from "#src/models/world/BuildingLandmark";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { ToonNodeMaterial } from "genshin-engine";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { createBuildingParts } from "#src/services/world/createBuildingParts";
 import { setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
-import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the building stands on
@@ -22,18 +22,15 @@ interface Props {
 const { getGroundHeight, landmark, partMaterial, regionPalettes } = defineProps<Props>();
 const { building, heightOffset, position, rotation } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
+const { own } = useOwnedResources();
 // The building's region kit decides its parts, each drawn in its own colour, from its own kit's palette, which arrived
 // With the building's region
 const buildingMeshes = createBuildingParts(building, regionPalettes as RegionPaletteMap).map(({ color, geometry }) => {
-  const mesh = new Mesh(geometry, partMaterial);
+  const mesh = new Mesh(own(geometry), partMaterial);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   setObjectSurface(mesh, color);
   return mesh;
-});
-
-onUnmounted(() => {
-  for (const { geometry } of buildingMeshes) geometry.dispose();
 });
 </script>
 

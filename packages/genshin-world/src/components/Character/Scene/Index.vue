@@ -3,6 +3,7 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 import type { CharacterMenuTab } from "genshin-interface";
 
 import CharacterModel from "#src/components/Character/Model/Index.vue";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { Element } from "#src/models/shared/Element";
 import { MODEL_CAMERA_DISTANCE, MODEL_CAMERA_FOV, MODEL_CAMERA_HEIGHT } from "#src/services/character/constants";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
@@ -10,7 +11,6 @@ import { createTresRenderer } from "#src/services/scene/createTresRenderer";
 import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
 import { TresCanvas } from "@tresjs/core";
 import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "genshin-engine";
-import { onUnmounted } from "vue";
 
 interface Props {
   // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no
@@ -24,13 +24,11 @@ interface Props {
 
 const { element = Element.Geo } = defineProps<Props>();
 // The world's ramp and rim, which the model is shaded by in the world, so the model reads the same on the screen
-const rampTexture = createRampTexture(WINDRISE_RAMP_OPTIONS);
+const { own } = useOwnedResources();
+// The ramp is the scene's own, released with it each time the character screen closes
+const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = RIM_STRENGTH;
-// The ramp is the scene's own, released with it each time the character screen closes
-onUnmounted(() => {
-  rampTexture.dispose();
-});
 </script>
 
 <template>

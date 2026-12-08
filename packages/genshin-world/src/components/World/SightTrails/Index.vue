@@ -4,6 +4,7 @@ import type { SightTrailRibbon } from "#src/models/sight/SightTrailRibbon";
 import type { GroundPoint } from "genshin-engine";
 import type { Scene, Vector3 } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { SIGHT_TRAIL_CAPACITY, SIGHT_TRAIL_POINT_CAPACITY } from "#src/services/elementalSight/constants";
 import { writeSightTrails } from "#src/services/elementalSight/writeSightTrails";
 import { useLoop } from "@tresjs/core";
@@ -25,6 +26,7 @@ interface Props {
 
 const { elementalSight, ends, getGroundHeight, sightScene, target } = defineProps<Props>();
 const { onBeforeRender } = useLoop();
+const { own } = useOwnedResources();
 const vertexCount = SIGHT_TRAIL_CAPACITY * SIGHT_TRAIL_POINT_CAPACITY * 2;
 const ribbon: SightTrailRibbon = {
   colors: new Float32Array(vertexCount * 3),
@@ -34,11 +36,11 @@ const ribbon: SightTrailRibbon = {
 const positionAttribute = new BufferAttribute(ribbon.positions, 3);
 const colorAttribute = new BufferAttribute(ribbon.colors, 3);
 const indexAttribute = new BufferAttribute(ribbon.indices, 1);
-const geometry = new BufferGeometry();
+const geometry = own(new BufferGeometry());
 geometry.setAttribute("position", positionAttribute);
 geometry.setAttribute("color", colorAttribute);
 geometry.setIndex(indexAttribute);
-const material = new MeshBasicMaterial({ side: DoubleSide, vertexColors: true });
+const material = own(new MeshBasicMaterial({ side: DoubleSide, vertexColors: true }));
 // The trails are drawn in the sight's scene alone, where the mute leaves them bright. Their points move each frame, so
 // The mesh is never culled by the bounds its first frame gave it
 const mesh = new Mesh(geometry, material);
@@ -57,8 +59,6 @@ onBeforeRender(() => {
 
 onUnmounted(() => {
   sightScene.remove(mesh);
-  geometry.dispose();
-  material.dispose();
 });
 </script>
 

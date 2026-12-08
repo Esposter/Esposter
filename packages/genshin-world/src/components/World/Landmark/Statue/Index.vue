@@ -4,10 +4,10 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
 import { createStatueGeometries, setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
-import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the statue stands on
@@ -24,18 +24,15 @@ interface Props {
 const { getGroundHeight, landmark, partMaterial, statue, surfaces } = defineProps<Props>();
 const { heightOffset, position, rotation } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
+const { own } = useOwnedResources();
 // Each part of the statue is drawn in the colours its stacks carry, read off its export mesh's textures where each of
 // Their vertices stands, unscaled, and in its own detail
 const statueMeshes = Object.entries(createStatueGeometries(statue.parts)).map(([part, geometry]) => {
-  const mesh = new Mesh(geometry, partMaterial);
+  const mesh = new Mesh(own(geometry), partMaterial);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   setObjectSurface(mesh, 0xffffff, getWindrisePartDetail(surfaces.Statue, part));
   return mesh;
-});
-
-onUnmounted(() => {
-  for (const { geometry } of statueMeshes) geometry.dispose();
 });
 </script>
 
