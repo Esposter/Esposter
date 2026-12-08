@@ -22,11 +22,10 @@ export const useImageStudioGeneration = () => {
   });
   const exportFile = useExportFile();
 
-  const clearGenerationError = () => {
-    generationError.value = "";
-  };
-
   const generate = async (settings: ImageStudioGenerateSettings) => {
+    // Enter in the prompt submits the form while an image is still being made
+    if (isGenerating.value) return;
+
     isGenerating.value = true;
     generationProgress.value = 0;
     generationError.value = "";
@@ -77,7 +76,6 @@ export const useImageStudioGeneration = () => {
 
   return {
     cancelGeneration,
-    clearGenerationError,
     generate,
     generatedSize,
     generationError,

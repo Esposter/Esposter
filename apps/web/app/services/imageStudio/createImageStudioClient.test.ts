@@ -26,10 +26,10 @@ describe(createImageStudioClient, () => {
     worker.dispatchEvent(new Event("error"));
 
     await expect(waiting).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: load, the image worker stopped, so reload the page and try again]`,
+      `[InvalidOperationError: Invalid operation: Create, name: load, The image worker stopped, so reload the page and try again.]`,
     );
     await expect(client.load(files)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: load, the image worker stopped, so reload the page and try again]`,
+      `[InvalidOperationError: Invalid operation: Create, name: load, The image worker stopped, so reload the page and try again.]`,
     );
   });
 });

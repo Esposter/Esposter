@@ -15,7 +15,6 @@ const {
 } = useImageStudioModel();
 const {
   cancelGeneration,
-  clearGenerationError,
   generate,
   generatedSize,
   generationError,
@@ -24,21 +23,11 @@ const {
   previewUrl,
   saveImage,
 } = useImageStudioGeneration();
-// A generation the device stopped is a failure too, and it takes the page's status over the model's
-const status = computed(() => {
-  if (isGenerating.value) return ImageStudioStatus.Generating;
-  if (generationError.value) return ImageStudioStatus.Failed;
-  return modelStatus.value;
-});
+// A generation the device stopped leaves the status Ready, so the prompt stays written for the next try
+const status = computed(() => (isGenerating.value ? ImageStudioStatus.Generating : modelStatus.value));
 // A device that gives no storage estimate leaves its room unknown, which must not block a download, so the room
 // Reads as unbounded
 const roomBytes = computed(() => freeBytes.value ?? Number.POSITIVE_INFINITY);
-const message = computed(() => generationError.value || failure.value);
-// A stopped generation is tried again from the prompt, and a model that did not load or download is tried again
-const tryAgain = () => {
-  if (generationError.value) clearGenerationError();
-  else retry();
-};
 </script>
 
 <template>
@@ -74,11 +63,12 @@ const tryAgain = () => {
         @cancel="cancelGeneration()"
         @generate="(settings) => generate(settings)"
       />
+      <UiAlert v-if="generationError" status="error">{{ generationError }}</UiAlert>
       <ImageStudioResult v-if="previewUrl" :preview-url :size="generatedSize" @save="saveImage()" />
     </template>
     <template v-else-if="status === ImageStudioStatus.Failed">
-      <UiAlert status="error">{{ message }}</UiAlert>
-      <UiButton :variant="UiButtonVariant.Quiet" @click="tryAgain()">Try again</UiButton>
+      <UiAlert status="error">{{ failure }}</UiAlert>
+      <UiButton :variant="UiButtonVariant.Quiet" @click="retry()">Try again</UiButton>
     </template>
   </div>
 </template>

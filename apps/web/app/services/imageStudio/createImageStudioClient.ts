@@ -5,6 +5,7 @@ import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudi
 import type { GeneratedImage } from "image-diffusion";
 import type { Except } from "type-fest";
 
+import { ImageStudioGenerationError } from "#src/models/imageStudio/ImageStudioGenerationError";
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { IMAGE_WORKER_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
@@ -67,8 +68,7 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
       generationId = id;
       return { ...settings, id, method: ImageStudioMethod.Generate };
     }, onProgress);
-    if (response.type === ImageStudioResponseType.Error)
-      throw new InvalidOperationError(Operation.Create, generate.name, response.errorMessage);
+    if (response.type === ImageStudioResponseType.Error) throw new ImageStudioGenerationError(response.errorMessage);
     return response.type === ImageStudioResponseType.Image ? response.image : undefined;
   };
   // Stops the last generation. The worker answers it with a cancelled response, which settles it

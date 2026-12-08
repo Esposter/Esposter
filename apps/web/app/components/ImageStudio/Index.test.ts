@@ -354,7 +354,7 @@ describe("imageStudio", () => {
     expect(component.findAll("button").some((candidate) => candidate.text() === "Create")).toBe(false);
   });
 
-  test("a generation the GPU stops says why, and Try again returns to the prompt", async () => {
+  test("a generation the GPU stops says why and keeps the prompt", async () => {
     expect.hasAssertions();
 
     generate.mockRejectedValueOnce(new Error("the GPU stopped the generation, so try again"));
@@ -363,9 +363,7 @@ describe("imageStudio", () => {
     await flushPromises();
 
     expect(component.text()).toContain("the GPU stopped the generation, so try again");
-
-    await findButton(component, "Try again").trigger("click");
-    await flushPromises();
+    expect(findField(component, "Prompt").element).toHaveProperty("value", "a");
 
     findButton(component, "Create");
   });
