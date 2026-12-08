@@ -24,7 +24,6 @@ export const ORORON_CHARACTER_ID = 10_000_105;
 // Orb's extra bounces and Nighttide, which wait on Hypersense and a chained hit. Constellation 6 needs the ATK stacks
 // After Hypersense, which wait on Hypersense and a chained hit. Ascension 1 waits on the same two
 // Measured: gcsim v2.47.2 (MIT) ororon/asc.go, Ascension 4's energy: each normal attack, charged attack or plunge of
-// Measured: gcsim v2.47.2 (MIT) ororon/asc.go, Ascension 4's energy: each normal attack, charged attack or plunge of
 // The active character that hits an enemy while the Spirit Orb's hit has set it going gives 3 energy to the active
 // Character and to Ororon, up to three times, with a second between them. The orb's hit sets it going for 15 seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ororon/asc.go

@@ -219,7 +219,7 @@ New files, named here as a tree and not as paths, are the motion fit in the fit 
 
 ```text
 scripts/src/services/genshinAssets/fit/        the motion fit module, one per the fit map's entries
-scripts/src/services/genshinAssets/motion/     the muscle conversion's measure, not landed (see the notes)
+scripts/src/services/genshinAssets/motion/     the muscle conversion's measure (see the notes)
 scripts/src/services/genshinAssets/residents/  the body join and its record
 packages/genshin-world/src/services/character/ the motion reader
 packages/genshin-world/src/services/resident/  the body reader and the shape choice
