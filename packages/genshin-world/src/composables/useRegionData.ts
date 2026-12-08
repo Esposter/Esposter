@@ -15,8 +15,8 @@ import { readGameData } from "#src/services/data/readGameData";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
-import { GROUND_KEY_SEPARATOR } from "#src/services/world/constants";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
+import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
@@ -26,11 +26,6 @@ import { useLoop, useTres } from "@tresjs/core";
 import { computeOutlineDistance } from "genshin-engine/pure";
 import { ref, shallowReactive } from "vue";
 
-// The region a laid ground key belongs to, the second part of its key
-const getGroundRegionId = (key: string): string => {
-  const [, regionId = ""] = key.split(GROUND_KEY_SEPARATOR);
-  return regionId;
-};
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
 // Of its areas' outlines, and released when it leaves. Each region's ground, its own record or its areas' pieces, is
 // Fetched as the region or that area comes within reach and kept once it arrives, since it is drawn past the reach a
@@ -75,7 +70,7 @@ export const useRegionData = (
   const settle = () => {
     isRegionDataSettled.value =
       [...pendingRegionIds].every((id) => !ownRegionIds.has(id)) &&
-      [...pendingGroundKeys].every((key) => !ownRegionIds.has(getGroundRegionId(key)));
+      [...pendingGroundKeys].every((key) => !ownRegionIds.has(parseGroundPieceKey(key).region));
   };
   // Whether a region's reads are made now: the region the camera stands in at once, and a neighbour once the world is
   // Ready
@@ -138,7 +133,8 @@ export const useRegionData = (
     for (const { areas, id } of catalogue.regions)
       if (areas.some(({ outline }) => computeOutlineDistance(outline, x, z) === 0)) ownRegionIds.add(id);
     for (const key of selectGroundKeysInReach(catalogue.regions, groundKeys, x, z)) {
-      if (regionGroundMap.has(key) || pendingGroundKeys.has(key) || !checkIsReadNow(getGroundRegionId(key))) continue;
+      if (regionGroundMap.has(key) || pendingGroundKeys.has(key) || !checkIsReadNow(parseGroundPieceKey(key).region))
+        continue;
       requestLoad(
         pendingGroundKeys,
         key,
