@@ -14,7 +14,7 @@ import { WORLD_AREAS_TABLE_NAME } from "#src/services/genshinAssets/shared/const
 import { readWorldBaseGrounds } from "#src/services/genshinAssets/shared/readWorldBaseGrounds";
 import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
-import { writeWorldData } from "#src/services/genshinAssets/shared/writeWorldData";
+import { writeWorldDataUnlessCurrent } from "#src/services/genshinAssets/shared/writeWorldDataUnlessCurrent";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
@@ -89,7 +89,7 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
         );
         const ground = { ...regionGround, features };
         return {
-          notes: [landmarkPath, await writeWorldData(groundFile, ground, { isDryRun })],
+          notes: [landmarkPath, await writeWorldDataUnlessCurrent(groundFile, ground, { isDryRun })],
           objects: { [`${GameDataset.Ground}/${region}`]: ground },
         };
       }),
