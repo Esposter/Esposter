@@ -206,6 +206,8 @@ const GcgSession = defineAsyncComponent(() => import("#src/components/Gcg/Sessio
 // Since its renderer and grass take the tier at setup, so a tier chosen in Settings is kept for the next start
 const settingsDefaults = { ...GENSHIN_SETTINGS_DEFAULTS, language, qualityTier };
 const settings = useStoredGenshinSettings(settingsDefaults);
+// Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted
+const isStormRestored = shallowRef(false);
 const worldQualityTier = settings.value.qualityTier;
 const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier];
 // The canvas's pixel ratio, held as one value so the canvas keeps its prop identity across the root's renders
@@ -1142,6 +1144,7 @@ useWorldSaveSync({
         :interactables
         :outcrop-camps="fightingCamps"
         :is-paused
+        :is-storm-restored="isStormRestored"
         :landmark-collider
         :origin
         :quality-tier="worldQualityTier"
@@ -1495,6 +1498,7 @@ useWorldSaveSync({
         <MenuTime
           :clock-minutes="windrise.gameClock.minutes"
           :game-text
+          v-model:is-storm-restored="isStormRestored"
           @close="closeScreen()"
           @confirm="(minutes) => {
             if (windrise) windrise.gameClock.minutes = minutes;

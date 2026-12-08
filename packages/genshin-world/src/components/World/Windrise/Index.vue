@@ -185,6 +185,8 @@ interface Props {
   isHeld: boolean;
   // Whether the world is paused under a cover, its canvas drawing only the frames it is asked for
   isPaused: boolean;
+  // Whether the Time screen's weather control restores the Inazuma storms, which are lifted until it does
+  isStormRestored: boolean;
   // The effects on the team, whose live taunts the enemies strike instead of the character within their aggro range
   kitEffectState: KitEffectState;
   // What the character's body and the camera collide with, which the landmarks are given to as they arrive
@@ -244,6 +246,7 @@ const {
   heldMinutes,
   isHeld,
   isPaused,
+  isStormRestored,
   origin,
   qualityTier,
   questClueTargetIds,
@@ -413,7 +416,7 @@ const terrainDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
 // Splashes stand on
 const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESOLUTION);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
-const areaWeather = useAreaWeather(origin, catalogue);
+const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
@@ -544,6 +547,7 @@ onUnmounted(() => {
     <WorldWeather
       :base-cloud-coverage="witness?.isAlone.value ? 0 : CLOUD_COVERAGE"
       :base-fog-density="witness?.isAlone.value ? 0 : FOG_DENSITY"
+      :chill-level="areaChillLevel"
       :fog-uniforms
       :get-ground-height
       :ground-capture

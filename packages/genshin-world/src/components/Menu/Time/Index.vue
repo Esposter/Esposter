@@ -21,6 +21,8 @@ interface Props {
 }
 
 const { clockMinutes, initialAdvance = 0 } = defineProps<Props>();
+// Whether the Inazuma storms are restored, which this screen's weather control switches
+const isStormRestored = defineModel<boolean>("isStormRestored", { default: false });
 const emit = defineEmits<{ close: []; confirm: [minutes: number] }>();
 const confirmButton = useTemplateRef("confirmButton");
 // How far the pointer has dialled the advance, which the dial moves
@@ -75,6 +77,15 @@ onMounted(() => {
       @click="emit('confirm', targetMinutes)"
     >
       {{ gameText[GameTextKey.TimeConfirm] }}
+    </GameButton>
+    <GameButton
+      class="storm"
+      :aria-pressed="isStormRestored"
+      :kind="GameButtonKind.Pill"
+      tip=""
+      @click="isStormRestored = !isStormRestored"
+    >
+      Storm
     </GameButton>
   </GameScreen>
 </template>
@@ -163,12 +174,20 @@ onMounted(() => {
   top: calc(var(--reference-pixel) * 539);
 }
 
-.confirm {
+.confirm,
+.storm {
   position: absolute;
-  top: calc(var(--reference-pixel) * 880);
   left: 50%;
   width: calc(var(--reference-pixel) * 300);
   height: calc(var(--reference-pixel) * 72);
   translate: -50% 0;
+}
+
+.confirm {
+  top: calc(var(--reference-pixel) * 880);
+}
+
+.storm {
+  top: calc(var(--reference-pixel) * 760);
 }
 </style>

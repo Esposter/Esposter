@@ -20,11 +20,12 @@ flowchart TD
 
 ## Deviations
 
-The capture is a controller's. At seven to nine seconds the game draws its button hints at the bottom right ("L Time", "X Confirm", "O Return") while the hour turns; at ten seconds the hints are gone and the frame shows no title, close cross or Confirm pill. The screen draws three pointer controls the frame does not show, so the mask leaves them out of the score and they are listed here as input-mode deviations, not parity gaps:
+The capture is a controller's. At seven to nine seconds the game draws its button hints at the bottom right ("L Time", "X Confirm", "O Return") while the hour turns; at ten seconds the hints are gone and the frame shows no title, close cross or Confirm pill. The screen draws four pointer controls the frame does not show, so the mask leaves them out of the score and they are listed here as input-mode deviations, not parity gaps:
 
 1. **The Confirm pill**, a `GameButton` of the Pill kind at 810, 880, 300 by 72 units. A pointer has no other way to confirm at rest, so the pill stays; gating it to the dial's input would leave Confirm unreachable by pointer.
 2. **The title**, "Time", drawn by `ScreenHeader` across the top left.
 3. **The close cross**, the `ScreenHeader`'s close disc at 1814, 19, 58 by 58 units.
+4. **The storm toggle**, a Pill `GameButton` at 810, 760, 300 by 72 units, which restores the Inazuma storms together (`isStormRestored`, read by `useAreaWeather`). Its word, "Storm", is English: the game's text holds no word for a weather control, so the label and the control's place wait on a person's choice.
 
 One gap is not a deviation and stays open: the dial's gear art is hand-drawn as a flat disc, since the install's extraction names no asset for the Time dial.
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChillLevel } from "#src/models/snezhnaya/ChillLevel";
 import type {
   FogUniforms,
   GroundCapture,
@@ -12,6 +13,7 @@ import type {
 import type { HemisphereLight, Vector3 } from "three";
 
 import { useDisposedMesh } from "#src/composables/useDisposedMesh";
+import { getChillWeatherSettings } from "#src/services/snezhnaya/getChillWeatherSettings";
 import { useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
 import {
@@ -35,7 +37,6 @@ import {
   PrecipitationKind,
   SPLASH_COUNT,
   toSceneColor,
-  WEATHER_SETTINGS_MAP,
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
 import { Color, MathUtils } from "three";
@@ -46,6 +47,8 @@ interface Props {
   // The cloud coverage and fog density the region holds clear, which a weather raises and never lowers
   baseCloudCoverage: number;
   baseFogDensity: number;
+  // The chill level of the area the camera stands in, which thickens a snowfall's fog and snow
+  chillLevel: ChillLevel;
   fogUniforms: FogUniforms;
   // The ground's height at a point in world coordinates, where a bolt strikes
   getGroundHeight: (x: number, z: number) => number;
@@ -65,6 +68,7 @@ interface Props {
 const {
   baseCloudCoverage,
   baseFogDensity,
+  chillLevel,
   fogUniforms,
   getGroundHeight,
   groundCapture,
@@ -111,7 +115,7 @@ const fromWeatherState: WeatherState = {
   wetness: 0,
 };
 const weatherState: WeatherState = { ...fromWeatherState };
-blendWeatherState(fromWeatherState, WEATHER_SETTINGS_MAP[weather], 1, weatherState);
+blendWeatherState(fromWeatherState, getChillWeatherSettings(weather, chillLevel), 1, weatherState);
 let transitionSeconds = WEATHER_TRANSITION_SECONDS;
 // Long past any strike, so the world loads dark
 let strikeSeconds = Infinity;
@@ -122,7 +126,7 @@ watchImmediate(
   },
 );
 watch(
-  () => weather,
+  () => getChillWeatherSettings(weather, chillLevel),
   () => {
     Object.assign(fromWeatherState, weatherState);
     transitionSeconds = 0;
@@ -140,7 +144,7 @@ onBeforeRender(({ delta }) => {
   if (transitionSeconds < WEATHER_TRANSITION_SECONDS) {
     transitionSeconds = Math.min(transitionSeconds + delta, WEATHER_TRANSITION_SECONDS);
     const amount = MathUtils.smoothstep(transitionSeconds, 0, WEATHER_TRANSITION_SECONDS);
-    blendWeatherState(fromWeatherState, WEATHER_SETTINGS_MAP[weather], amount, weatherState);
+    blendWeatherState(fromWeatherState, getChillWeatherSettings(weather, chillLevel), amount, weatherState);
     applyWeatherState(weatherState, weatherTargets, baseCloudCoverage, baseFogDensity);
   }
   if (weatherState.fogColorAmount > 0)
