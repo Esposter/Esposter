@@ -16,8 +16,10 @@ const LUSTROUS_MOONRISE_ELEMENTAL_MASTERY_SHARE = 7.74;
 // Not built: the Swallow-Wisp Pinion Dance's press, which sets a shield going that absorbs the element it finds on the
 // Enemy it detects, and its Feathermoon Rings, which play in place of her attacks for 66 frames from that detect. The
 // Rings wait on a stance's attack tags, and the shield on the hook that absorbs an element from the field, so the press
-// Deals nothing until then, as Constellations 1 and 2 and Ascension 1 wait on the same two. Skyfeather Evil-Subduing
-// Charm is built from Ascension 4 on Lustrous Moonrise, and its Swallow-Wisp Pinion Dance part waits with the press
+// Deals nothing until then. Constellation 1 needs the Feathermoon Ring that the Elemental Absorption makes, and
+// Constellation 2 needs the Swallow-Wisp Shield's restores on her party's normal attacks, which the kit does not build.
+// Skyfeather Evil-Subduing Charm is built from Ascension 4 on Lustrous Moonrise, and its Swallow-Wisp Pinion Dance part
+// Waits with the press
 export const createLanYanKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => ({
   burst: {
     hits: kit.elementalBurst.hits.map(() => ({

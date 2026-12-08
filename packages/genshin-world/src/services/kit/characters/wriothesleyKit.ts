@@ -106,7 +106,10 @@ const strikeEnhanced: NonNullable<KitHitBehaviour["onStrike"]> = (context, { com
 // The enhanced boxes in skill.go differ from the base ones.
 // Darkgold Wolfbite's Surging Blade hits past the burst's animation with a multiplier the record does not hold.
 // The charged attack's Ascension 1 Gracious Rebuke needs a charged attack variant.
-// Constellations 1, 4 and 6 all build on that Rebuke, and wait on the same pieces.
+// Constellation 1 needs the Gracious Rebuke its Ascension talent There Shall Be a Plea for Justice gives, which the kit
+// Does not build without Rebuke. Constellation 4 needs the Rebuke: Vaulting Fist's healing and the ATK SPD its overflow
+// Gives, and Constellation 6 needs the Rebuke: Vaulting Fist's CRIT Rate, CRIT DMG and extra icicle, none of which the
+// Kit builds
 export const createWriothesleyKitBehaviour = (): KitBehaviour => {
   // The five normal attacks, each strike enhanced as the skill's state allows, with the fourth attack's two strikes
   const enhancedStrike = { onStrike: strikeEnhanced };

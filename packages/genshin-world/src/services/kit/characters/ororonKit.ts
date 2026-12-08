@@ -20,10 +20,10 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 
 export const ORORON_CHARACTER_ID = 10_000_105;
 // Ororon's behaviour: Dark Voices' Echo casts its soundwave field where he stands, each tick a summon landing the
-// Soundwave from where it was cast. Constellations 2 and 4 and Ascension 4 are built. The Spirit Orb's bounce,
-// Ascension 1 and Constellations 1 and 6 wait on Hypersense and a chained hit, and Constellation 4's Energy restore on
-// The ritual's hit Constellation 1 needs the Spirit Orb's extra bounces and Nighttide, which wait on a chained hit and
-// Hypersense Constellation 6 needs the ATK stacks after Hypersense, which wait on Hypersense and a chained hit
+// Soundwave from where it was cast. Constellations 2 and 4 and Ascension 4 are built. Constellation 1 needs the Spirit
+// Orb's extra bounces and Nighttide, which wait on Hypersense and a chained hit. Constellation 6 needs the ATK stacks
+// After Hypersense, which wait on Hypersense and a chained hit. Ascension 1 waits on the same two
+// Measured: gcsim v2.47.2 (MIT) ororon/asc.go, Ascension 4's energy: each normal attack, charged attack or plunge of
 // Measured: gcsim v2.47.2 (MIT) ororon/asc.go, Ascension 4's energy: each normal attack, charged attack or plunge of
 // The active character that hits an enemy while the Spirit Orb's hit has set it going gives 3 energy to the active
 // Character and to Ororon, up to three times, with a second between them. The orb's hit sets it going for 15 seconds

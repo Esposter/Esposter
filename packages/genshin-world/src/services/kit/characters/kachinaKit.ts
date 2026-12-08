@@ -21,7 +21,8 @@ const CONSTELLATION_1_COOLDOWN_SECONDS = 5;
 // Nearby shards on mounting or dismounting Turbo Twirly is not, as the kit hears no mount or dismount
 // Constellation 2 needs Nightsoul points and Turbo Twirly's return, which wait on the Nightsoul hook
 // Constellation 4 needs the count of opponents in Turbo Drill Field and the buff it gives the active character
-// Constellation 6 needs the active character's shield replaced or destroyed, and an AoE Geo hit, not built
+// Constellation 6 needs the active character's shield replaced or destroyed, and its AoE Geo hit, not built: the kit
+// Reads a destroyed shield, but gcsim v2.47.2 has no Kachina package for the hit's radius
 export const createKachinaKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => ({
   // Constellation 1: a Crystallize shard any member picks up, or a Lunar-Crystallize any member triggers, gives Kachina
   // 3 Energy once every 5 seconds

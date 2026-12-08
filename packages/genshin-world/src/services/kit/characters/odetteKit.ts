@@ -29,9 +29,11 @@ const WING = 1;
 // This places the vortex on the next step, where gcsim v2.47.2 creates it inside the reaction
 // (pkg/reactable/stellarswirl_gadget.go) each further Stellar Swirl adds a stack, and the sixth explodes it at once,
 // While one that runs out explodes as it stands https://genshin-impact.fandom.com/wiki/Odette
-// Constellations 1, 2, 4 and 6 are not built: each adds a Stellar Glimmer hit or a Stellar Glimmer DMG bonus to her
-// Dance Double, Presto or the party, or enhances her Ascension Talent Spring Rite of the Chosen One and its Marvelous
-// Splendor stacks, none of which the kit builds
+// Constellation 1 needs the Cryo AoE the duet's end deals as Radiance's Stellar-Conduct or Stellar Swirl DMG, which the
+// Kit does not build. Constellation 2 needs her Ascension Talent Spring Rite of the Chosen One's Marvelous Splendor,
+// Which the kit does not build. Constellation 4 needs Presto: Bluebird Finale's Stellar Glimmer DMG share and the Cryo
+// AoE on each party member's Stellar Glimmer hit, which the kit does not build. Constellation 6 needs Spring Rite of
+// The Chosen One's Marvelous Splendor and its Stellar Glimmer DMG bonuses, which the kit does not build
 export const createOdetteKitBehaviour = ({ kit, readHit, readSeconds }: KitRecordReader): KitBehaviour => {
   const danceDoubleDurationSeconds = readSeconds("danceDoubleDuration");
   const recastDanceDoubleFirstTickSeconds = readSeconds("danceDoubleRecastFirstTick");

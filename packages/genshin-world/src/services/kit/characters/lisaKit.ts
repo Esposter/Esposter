@@ -45,10 +45,10 @@ const CONSTELLATION_1_MAX_ENERGY = 10;
 // From Ascension 1, and its hold strikes each enemy at the multiplier and poise of its stacks, consuming them.
 // Lightning Rose is a summon whose discharges land from her body, and from Ascension 4 each discharge lowers the DEF of
 // The enemy it hits. Constellations 1, 2 and 6 are built: Constellation 2's DEF lasts while the skill is held.
-// Constellation 4 needs the simultaneous bolt count of Lightning Rose, which the kit does not read measured: gcsim
-// V2.47.2 (MIT) lisa/burst.go lines 60 to 62: the discharges are
-// Queued from the cast, the first at 119 frames and one every 30 frames after it, thirty in all. The record's discharge
-// Hitmarks are that schedule
+// Constellation 4 is not built: each discharge strikes up to three random enemies or gadgets within 7 metres, rolling
+// The count of two or three as gcsim (MIT) lisa/burst.go does, and the kit has no gadgets to strike. The record's
+// Discharge hitmarks are gcsim's schedule of 119 frames, then one every 30 frames, thirty in all
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/burst.go
 export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const lightningRoseDefenseStatus: EnemyStatus = {
     damageTakenBonus: 0,

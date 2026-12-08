@@ -42,8 +42,8 @@ const CONSTELLATION_4_SOURCE = "yunjin-constellation-4";
 // Elemental Types on top Ascension 1's counter window is built. Constellation 1's Opening Flourish cooldown cut,
 // Constellation 2's party Normal attack DMG Bonus from the unleashed banner and Constellation 4's DEF from her own
 // Crystallize are built
-// Constellation 6's party Normal ATK SPD while the banner stands is not built: gcsim gates it on each member's own
-// Banner stacks, and the kit spends one pool of stacks for the banner, so the gate has no reading the kit can give
+// Constellation 6's party Normal ATK SPD is not built: the Normal ATK SPD hook reads only the active member's kit, so a
+// Teammate's normal attacks have no hook for the banner's bonus, and gcsim gates it on each member's own banner stacks
 export const createYunjinKitBehaviour = ({ kit, readParameter }: KitRecordReader): KitBehaviour => {
   const burstHitmarkSeconds = takeOne(kit.elementalBurst.hits).hitmarkSeconds;
   const shieldShare = readParameter("shieldShare");

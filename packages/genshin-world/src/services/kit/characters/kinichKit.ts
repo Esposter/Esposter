@@ -72,7 +72,7 @@ export const KINICH_CHARACTER_ID = 10_000_101;
 // Hits, and waits on the cooldown bypass and the points gate. Constellation 1 needs Movement SPD after a mid-air swing,
 // Which no attribute carries, and Cannon CRIT DMG. Constellation 2's Dendro RES cut on his skill's hits is built, and
 // Its first Scalespiker shot after the blessing is not. Constellation 4's Loop Shot energy and burst DMG are built, and
-// Its Scalespiker energy is not. Constellation 6 needs its bounce hit, which the kit does not build
+// Its Scalespiker energy is not. Constellation 6's bounce hit waits on the Scalespiker Cannon, which is not built
 export const createKinichKitBehaviour = ({
   kit,
   readFramesList,
