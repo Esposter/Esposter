@@ -47,6 +47,8 @@ The trade is memory for wall-clock: the Go state shares the Node process, so pea
 
 `tsrs` is unaffected either way — it ships its own native binaries as optional dependencies and declares no `typescript` dependency, so the typecheck and the type-aware lint pass, both `tsrs` binaries, neither gain nor lose from the override.
 
+The editor runs the same checker. `.vscode/settings.json` points `js/ts.tsdk.path` at `@tsrs/win32-x64`, the Windows build of `tsrs`, which the root manifest lists as an optional dependency and Renovate moves with `tsrs` as one group. The TypeScript 7 extension starts the `tsgo.exe` inside it as its language server, so `.vue` files go through the vize content mapper in the editor as on the command line. That path holds on Windows only: macOS and Linux use `node_modules/tsrs/tsdk`, until [one path for every platform](https://github.com/oxc-project/tsrs/issues/970) ships. Vize's own editor type checking stays off (`vize.typecheck.enable`), so `tsrs` is the one checker for `.vue` files.
+
 ## Recursive script orchestration
 
 Use pnpm recursive commands instead of Lerna Lite for running scripts across packages.

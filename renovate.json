@@ -14,6 +14,11 @@
       "matchUpdateTypes": ["minor", "patch"]
     },
     {
+      "description": "The editor loads `@tsrs/win32-x64` as the Windows build of `tsrs` and the two must stay at one version, so a bump of either alone leaves the pair mismatched.",
+      "groupName": "tsrs",
+      "matchPackageNames": ["@tsrs/win32-x64", "tsrs"]
+    },
+    {
       "description": "`@tsdown/css` pins its tsdown peer to the exact same version, so the two move as one; a bump of either alone leaves the pair mismatched.",
       "groupName": "tsdown",
       "matchPackageNames": ["@tsdown/css", "tsdown"]

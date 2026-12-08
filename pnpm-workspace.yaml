@@ -19,6 +19,8 @@ allowBuilds:
 # Every non-frozen install dedupes as it resolves, so a hand bump and a Renovate branch leave the same lockfile a
 # `pnpm dedupe` would; a frozen install (CI) never rewrites it.
 # The lockfile records these settings, so a `pnpm run` after a frozen install does not start a second install
+# @TODO: https://github.com/orgs/pnpm/discussions/15370 — drop autoDedupe if pnpm 13 makes it true by default, which is
+# Undecided there
 autoDedupe: true
 
 # A recursive run reports every project's result rather than stopping at the first failure and killing the rest,
@@ -93,6 +95,7 @@ catalog:
   "@trpc/client": ^11.36.8
   "@trpc/server": ^11.36.8
   "@tsdown/css": ^0.23.9
+  "@tsrs/win32-x64": ^7.1.0-rc.2
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.11
@@ -206,9 +209,14 @@ catalog:
 
 catalogMode: strict
 
+# @TODO: https://github.com/renovatebot/renovate/discussions/48746 — replace with `catalog.unused: prune` and move the
+# `catalog` under `catalog.entries` once Renovate reads that shape
+# (`openspec/deferred/architecture/pnpm-catalog-entries/design.md`)
 cleanupUnusedCatalogs: true
 
 lockfile:
+  # @TODO: https://github.com/orgs/pnpm/discussions/15370 — drop the lockfile block once pnpm 13 defaults
+  # `includeResolutionSettings` to true
   includeResolutionSettings: true
 
 minimumReleaseAge: 0
