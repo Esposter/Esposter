@@ -265,11 +265,10 @@ describe(publishHostedAssets, () => {
   test("names what it would publish without touching a bucket", async () => {
     expect.hasAssertions();
 
-    const result = await publishHostedAssets({ ...basePublishOptions, plan: planHostedAssetPublication(publication) });
+    const plan = planHostedAssetPublication(publication);
+    const result = await publishHostedAssets({ ...basePublishOptions, plan });
 
     // Nothing was published before, so the lock it would leave is the plan's own
-    const plan = planHostedAssetPublication(publication);
-
     expect(result).toStrictEqual({
       nextLock: plan.lock,
       outcome: HostedAssetPublishOutcome.DryRun,
@@ -320,7 +319,15 @@ describe(publishHostedAssets, () => {
     expect.hasAssertions();
 
     const bytes = Buffer.from(TEST_FILENAME);
-    const files = [{ bytes, extension: ".png", key: TEST_FILENAME, sha256: getContentAddress(bytes) }];
+    const files = [
+      {
+        byteLength: bytes.byteLength,
+        extension: ".png",
+        key: TEST_FILENAME,
+        read: async () => bytes,
+        sha256: getContentAddress(bytes),
+      },
+    ];
     const bucketClientMap = createMemoryR2BucketClientMap();
     const currentLock = getPlannedLock(
       await publishHostedAssets({
@@ -349,16 +356,18 @@ describe(publishHostedAssets, () => {
 
     const bucketClientMap = createMemoryR2BucketClientMap();
     const changed = Buffer.from("");
+    const original = Buffer.from(TEST_FILENAME);
     const currentLock = getPlannedLock(
       await publishHostedAssets({
         ...basePublishOptions,
         createBucketClientMap: () => bucketClientMap,
         plan: planHostedAssetFiles(filesScope, [
           {
-            bytes: Buffer.from(TEST_FILENAME),
+            byteLength: original.byteLength,
             extension: ".png",
             key: TEST_FILENAME,
-            sha256: getContentAddress(Buffer.from(TEST_FILENAME)),
+            read: async () => original,
+            sha256: getContentAddress(original),
           },
         ]),
         product: filesProduct,
@@ -370,7 +379,13 @@ describe(publishHostedAssets, () => {
       createBucketClientMap: () => bucketClientMap,
       currentLock,
       plan: planHostedAssetFiles(filesScope, [
-        { bytes: changed, extension: ".png", key: TEST_FILENAME, sha256: getContentAddress(changed) },
+        {
+          byteLength: changed.byteLength,
+          extension: ".png",
+          key: TEST_FILENAME,
+          read: async () => changed,
+          sha256: getContentAddress(changed),
+        },
       ]),
       product: filesProduct,
       scopes: [filesScope],
@@ -394,7 +409,9 @@ describe(publishHostedAssets, () => {
     await publishHostedAssets({
       ...basePublishOptions,
       createBucketClientMap: () => bucketClientMap,
-      plan: planHostedAssetFiles(filesScope, [{ bytes, extension: ".tsx", key: "map.tsx", sha256 }]),
+      plan: planHostedAssetFiles(filesScope, [
+        { byteLength: bytes.byteLength, extension: ".tsx", key: "map.tsx", read: async () => bytes, sha256 },
+      ]),
       product: filesProduct,
       scopes: [filesScope],
     });
@@ -425,7 +442,13 @@ describe(publishHostedAssets, () => {
       ...basePublishOptions,
       createBucketClientMap: () => bucketClientMap,
       plan: planHostedAssetFiles(GameDataset.LoginRecordings, [
-        { bytes, extension: ".ogg", key: `${TEST_FILENAME}.ogg`, sha256 },
+        {
+          byteLength: bytes.byteLength,
+          extension: ".ogg",
+          key: `${TEST_FILENAME}.ogg`,
+          read: async () => bytes,
+          sha256,
+        },
       ]),
       scopes: [GameDataset.LoginRecordings],
     });

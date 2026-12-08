@@ -23,11 +23,13 @@ describe(summarizeGameDataChanges, () => {
       indexes: {},
       objects: { "stats/weapons": createHostedAssetLockObject("stats/weapons", "2".repeat(64)) },
     };
+    const json = Buffer.from('{"attack":1,"defense":2}');
     const records: HostedAssetRecord[] = [
       {
+        byteLength: json.byteLength,
         extension: ".json",
         isIndex: false,
-        bytes: Buffer.from('{"attack":1,"defense":2}'),
+        read: async () => json,
         scope: "stats/weapons",
         sha256: "2".repeat(64),
       },

@@ -11,8 +11,7 @@ import { mergeHostedAssetLock } from "#src/services/hostedAssets/mergeHostedAsse
 import { publishHostedAssetsToBucket } from "#src/services/hostedAssets/publishHostedAssetsToBucket";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
 import { CloudflareEnvironment } from "@esposter/db-schema";
-import { getOrCreate, InvalidOperationError, Operation } from "@esposter/shared";
-import { getHostedAssetPath } from "hosted-assets";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // Stores what a plan names in every environment's bucket, and returns the entries it planned for the caller to merge
 // Into the lock and commit. The caller commits only once this resolves: a failure in either bucket throws before then,
@@ -46,15 +45,14 @@ export const publishHostedAssets = async ({
     };
   // A publish that changes the lock lists each bucket, and stores only the objects it lacks
   const bucketClientMap = createBucketClientMap();
-  const encodeStored = (record: HostedAssetRecord) => encodeStoredHostedAsset(product, record);
-  const encodeMap = new Map<string, ReturnType<typeof encodeStored>>();
-  // Encoded once per object and shared by both environments, which hold the same bytes
-  const getEncoded = (record: HostedAssetRecord) =>
-    getOrCreate(encodeMap, getHostedAssetPath(record), () => encodeStored(record));
+  // Each bucket reads and encodes an object as it stores it, and keeps neither, so a publish holds one wave of bodies
+  // At a time rather than every object's encoded body until the run ends
+  const encodeStored = async (record: HostedAssetRecord) =>
+    encodeStoredHostedAsset(product, { bytes: await record.read(), extension: record.extension });
   const publishBucket = async (bucketClient: (typeof bucketClientMap)[CloudflareEnvironment]) => {
     // A publish replaces its scopes, so an index of one of them that the bucket lacks is stored again rather than read
     const { objects: reachableObjects } = await readHostedAssetReachableObjects(bucketClient, [currentLock], scopes);
-    return publishHostedAssetsToBucket(bucketClient, plan.records, reachableObjects, getEncoded);
+    return publishHostedAssetsToBucket(bucketClient, plan.records, reachableObjects, encodeStored);
   };
   const [devCount, prodCount] = await Promise.all([
     publishBucket(bucketClientMap[CloudflareEnvironment.Development]),

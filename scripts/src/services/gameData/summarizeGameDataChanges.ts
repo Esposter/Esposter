@@ -19,7 +19,9 @@ export const summarizeGameDataChanges = async (
   nextLock: HostedAssetLock,
   records: HostedAssetRecord[],
 ): Promise<string[]> => {
-  const recordJsonMap = new Map(records.map(({ bytes, sha256 }) => [sha256, bytes.toString("utf8")]));
+  const recordJsonMap = new Map(
+    await Promise.all(records.map(async ({ read, sha256 }) => [sha256, (await read()).toString("utf8")] as const)),
+  );
   // A hash the next lock names under a dataset is one this publication planned, or one the current lock published
   const readNext = <T>(dataset: string, hash: string): Promise<T | undefined> => {
     const json = recordJsonMap.get(hash);

@@ -18,6 +18,6 @@ export const formatHostedAssetFilesDryRun = (
   return [
     `${name}: dry run, nothing stored, ${storedRecords.length} to publish`,
     ...getLockDifferences(nextLock, currentLock).map((difference) => `  ${difference}`),
-    ...storedRecords.map((record) => `  store ${getHostedAssetPath(record)}: ${record.bytes.byteLength} bytes`),
+    ...storedRecords.map((record) => `  store ${getHostedAssetPath(record)}: ${record.byteLength} bytes`),
   ].join("\n");
 };

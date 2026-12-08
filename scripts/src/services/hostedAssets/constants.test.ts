@@ -17,8 +17,20 @@ export const filesProductBase = {
 const bytesA = Buffer.from(TEST_FILENAME);
 const bytesB = Buffer.from("");
 export const filesPair: HostedAssetSourceFile[] = [
-  { bytes: bytesA, extension: ".png", key: `${TEST_FILENAME}.png`, sha256: getContentAddress(bytesA) },
-  { bytes: bytesB, extension: ".png", key: `${TEST_FILENAME}/${TEST_FILENAME}.png`, sha256: getContentAddress(bytesB) },
+  {
+    byteLength: bytesA.byteLength,
+    extension: ".png",
+    key: `${TEST_FILENAME}.png`,
+    read: async () => bytesA,
+    sha256: getContentAddress(bytesA),
+  },
+  {
+    byteLength: bytesB.byteLength,
+    extension: ".png",
+    key: `${TEST_FILENAME}/${TEST_FILENAME}.png`,
+    read: async () => bytesB,
+    sha256: getContentAddress(bytesB),
+  },
 ];
 
 // Fixtures only: a suite here would run again in every file that imports them

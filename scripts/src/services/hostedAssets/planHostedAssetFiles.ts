@@ -10,8 +10,8 @@ import { getHostedAssetPath } from "hosted-assets";
 // Two files of the same bytes and extension are one object, stored once
 export const planHostedAssetFiles = (scope: string, files: HostedAssetSourceFile[]): HostedAssetPlan => {
   const entries = files.map(
-    ({ bytes, extension, key, sha256 }) =>
-      [getHostedAssetLockKey(scope, key), { bytes, extension, isIndex: false, scope, sha256 }] as const,
+    ({ byteLength, extension, key, read, sha256 }) =>
+      [getHostedAssetLockKey(scope, key), { byteLength, extension, isIndex: false, read, scope, sha256 }] as const,
   );
   return {
     lock: {

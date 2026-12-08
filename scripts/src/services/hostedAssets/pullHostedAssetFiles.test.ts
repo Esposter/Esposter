@@ -26,8 +26,12 @@ describe(pullHostedAssetFiles, () => {
   let repositoryRoot: string;
 
   // The origin serves each stored object at its url, and answers any other url with a missing object
-  const serve = (records: HostedAssetRecord[]) => {
-    const bodies = new Map(records.map((record) => [getHostedAssetUrl(baseUrl, record), record.bytes]));
+  const serve = async (records: HostedAssetRecord[]) => {
+    const bodies = new Map(
+      await Promise.all(
+        records.map(async (record) => [getHostedAssetUrl(baseUrl, record), await record.read()] as const),
+      ),
+    );
     vi.spyOn(globalThis, "fetch").mockImplementation((url) => {
       const bytes = typeof url === "string" ? bodies.get(url) : undefined;
       return Promise.resolve(
@@ -50,11 +54,11 @@ describe(pullHostedAssetFiles, () => {
 
     // The objects as a publish stored them under the origin, and the lock that names them
     const { lock, records } = planHostedAssetFiles(TEST_FILENAME, filesPair);
-    serve(records);
+    await serve(records);
 
     await expect(pullHostedAssetFiles(baseUrl, product, lock, [fileA.key, fileB.key], repositoryRoot)).resolves.toBe(2);
-    await expect(readFile(join(repositoryRoot, folder, fileA.key))).resolves.toStrictEqual(fileA.bytes);
-    await expect(readFile(join(repositoryRoot, folder, fileB.key))).resolves.toStrictEqual(fileB.bytes);
+    await expect(readFile(join(repositoryRoot, folder, fileA.key))).resolves.toStrictEqual(await fileA.read());
+    await expect(readFile(join(repositoryRoot, folder, fileB.key))).resolves.toStrictEqual(await fileB.read());
   });
 
   test("a lock key that leaves the folder is refused before any file is written", async () => {
@@ -63,7 +67,7 @@ describe(pullHostedAssetFiles, () => {
     // The lock names a key with a parent segment, and its object is on the origin, so only the path check can refuse it
     const escaping = { ...fileA, key: `../${TEST_FILENAME}.png` };
     const { lock, records } = planHostedAssetFiles(TEST_FILENAME, [escaping]);
-    serve(records);
+    await serve(records);
 
     await expect(
       pullHostedAssetFiles(baseUrl, product, lock, [escaping.key], repositoryRoot),

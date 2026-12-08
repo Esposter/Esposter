@@ -7,5 +7,12 @@ import { HOSTED_RECORD_EXTENSION } from "hosted-assets";
 // The same way and a change of compression level never renames it
 export const createHostedAssetRecord = (scope: string, value: unknown, isIndex: boolean): HostedAssetRecord => {
   const bytes = Buffer.from(JSON.stringify(value));
-  return { bytes, extension: HOSTED_RECORD_EXTENSION, isIndex, scope, sha256: getContentAddress(bytes) };
+  return {
+    byteLength: bytes.byteLength,
+    extension: HOSTED_RECORD_EXTENSION,
+    isIndex,
+    read: async () => bytes,
+    scope,
+    sha256: getContentAddress(bytes),
+  };
 };
