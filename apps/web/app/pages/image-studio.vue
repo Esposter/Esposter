@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import ImageStudioIndex from "#src/components/ImageStudio/Index.vue";
 import { ImageStudioStatus } from "#src/models/imageStudio/ImageStudioStatus";
 
+// The studio is imported under its own name, since this file's name would otherwise make its tag the page itself
 // The page holds the model, since the settings drawer is shown only once the model is ready
 // And the studio draws with that same model
 const imageStudioModel = useImageStudioModel();
@@ -12,7 +14,7 @@ const isStudioReady = computed(() => imageStudioModel.status.value === ImageStud
 <template>
   <NuxtLayout :key="isStudioReady ? 'studio' : 'landing'" right-title="Settings">
     <template #default>
-      <ImageStudio :image-studio-model />
+      <ImageStudioIndex :image-studio-model />
     </template>
     <template v-if="isStudioReady" #right>
       <ImageStudioSettingsPanel />
