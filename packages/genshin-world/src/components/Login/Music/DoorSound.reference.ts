@@ -98,7 +98,42 @@ export const doorSoundTopic: ReferenceTopic = {
     },
     {
       method:
-        "The forming's low layer built from the readings above: the 63 hertz octave band of the engine's own noise at the band's level, under an attack of 1.0 second, a hold of 1.5 and a release of 0.4, started by the scene when the door's copy is a lead's glide from its rise",
+        "The English recording's low bands from 31.5 to 125 hertz read every 25 milliseconds from 10.5 to 14.5 seconds, with each frame that rises 3 decibels over the one before and peaks within a tenth of a second marked as an onset (a one-off script, not committed)",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "Four separate thuds come before the dense run, peaking at 10.70, 11.25, 11.73 and 12.15 seconds, and the run that follows holds from about 12.3 to 13.7 seconds. The spectrogram shows the same: short separate sounds, then a dense run, not one long layer",
+    },
+    {
+      method:
+        "The forming animation's door pieces from the record login/door: each piece's lift samples at 30 hertz, its displacement from rest, and the times it has moved 10, 50 and 90 percent of its travel after the rise",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "All thirteen pieces move together: each begins 33 to 100 milliseconds after the rise, reaches half its travel between 0.17 and 0.37 seconds, and 90 percent between 0.33 and 0.80 seconds. The animation has no piece-by-piece schedule, so the thuds line up only roughly: the 11.73-second thud with the pieces' starts, the 12.15-second thud with their 90 percent arrivals, the 11.25-second thud half a second before the rise, and the 10.70-second thud before the forming begins",
+    },
+    {
+      method:
+        "The four thuds as a measured stand-in: each band at 31.5, 63 and 125 hertz read at the thud's peak frame and decayed with a 120-millisecond time constant, the dense run as the steady level over 12.3 to 13.7 seconds, scored with the envelope layer's cosine and window, and two controls with the same levels moved half a second later and earlier (a one-off prototype, not committed)",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "Aligned, the four thuds score 0.623, and the three that come after the forming begins 0.626, against the envelope layer's 0.518, with a residual of 20.4 decibels against 21.7. Moved half a second late, the same levels score 0.574, and half a second early 0.512, which is the envelope layer's score, so the timing carries the gain. The levels are the recording's own, so the score is a fit to the recording rather than an independent match, and the half-second-early control is the floor for a misaligned copy",
+    },
+    {
+      method:
+        "The shipped forming rendered offline exactly as the composable plays it: each thud's 63 and 125 hertz noise under its time constant, the dense run with 50-millisecond fades, scored over the envelope layer's windows (a one-off script, not committed)",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "The candidate stand-in, rendered as the forming would play it, scores 0.632 cosine over 11.0 to 13.6 seconds and 0.612 over 11.0 to 13.9, leaving 21.4 decibels unexplained over 11.0 to 13.6, against the envelope layer's 0.518, 0.507 and 21.7. Its schedule is three thuds at -500, -20 and +400 milliseconds from the rise, each left out if its onset has passed, and the dense run from +550 to +1950 milliseconds. It is not shipped: the envelope layer still plays, since the candidate's levels are the recording's own and no change to the sound was approved. The 31.5 hertz power is left out, since the noise model's lowest band is 63 hertz",
+    },
+    {
+      method:
+        "Each thud matched on its own against the bank sounds, onset-aligned: a 0.3-second cut from 25 milliseconds before its onset, the quarter second before it taken out as the matcher does, scored by findSoundStart's best start and the aligned start, every sound decoded one at a time and deleted after reading (a one-off script, not committed); Banks0 to 9, Banks16 to 19, Banks30 to 31 and Minimum.pck finished, Banks10 to 15 and Banks20 to 29 stopped part-way",
+      outcome: InvestigationOutcome.DeadEnd,
+      result:
+        "Finished groups scored 41,880 sounds per thud, and the stopped groups read further sounds before they were stopped. The best sound for the 10.70 and 11.25-second thuds scores 0.76 (99.9th percentile of the scored sounds 0.69), for 11.73 0.84 (0.76) and for 12.15 0.88 (0.82). No sound is the best match of more than one thud, so no single source is evident. The 12.15-second match, sound 196815455 starting 0.025 seconds in, is not verified. The music and streamed packages were not searched, and the scored sounds' decoded WAVs were deleted",
+    },
+    {
+      method:
+        "The envelope layer that ships: the 63 hertz octave band of the engine's own noise at -27 decibels, under an attack of 1.0 second, a hold of 1.5 and a release of 0.4, started by the scene when the door's copy is a lead's glide from its rise",
       outcome: InvestigationOutcome.Adopted,
       result:
         "The band covers 44.5 to 89 hertz, which holds the layer's excess at 40 to 80 hertz (15 to 26 decibels over the pre-door spectrum); the parts from 30 to 44 and from 89 to 100 hertz are left out. The envelope gives 2.9 seconds from the layer's 11.0-second onset to its fall by 13.9, and the level is the band's -27 decibels, which the layer holds at -27 to -30 from 12.0 to 13.5 seconds. The layer ships in no record, its levels being its envelope's own, so no publish is owed. The lead is 750 milliseconds before the rise, the onset at 11.0 seconds against the first piece's rise at 11.75. The glide holds its pace from the door being due until it rises, so the lead holds whenever the glide has that long to fly after the due; the walkway's copies are 16 metres, so a due within the lead of the rise starts the layer with the due. The layer's match is not measured here: the search above is its reference",
