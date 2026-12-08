@@ -4,14 +4,19 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitInput } from "#src/models/kit/KitInput";
 import type { KitNormalAttackLandedEvent } from "#src/models/kit/KitNormalAttackLandedEvent";
+import type { KitReaction } from "#src/models/kit/KitReaction";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import {
   createZibaiKitBehaviour,
   PHASE_SHIFT_RADIANCE_STATUS_ID,
@@ -32,6 +37,7 @@ import { createStamina, LocomotionState, STAMINA_MAX } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 const ZIBAI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, ZIBAI_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(createZibaiKitBehaviour, () => {
   const MAX_HEALTH = 10_000;
@@ -128,6 +134,30 @@ describe(createZibaiKitBehaviour, () => {
     });
 
     expect(countLandedHits(gleamContext)).toBe(2);
+  });
+
+  test("from Constellation 2 her Lunar Phase Shift raises the party's Lunar-Crystallize DMG 30%, and no other reaction's", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createZibaiCombatant(), constellationCount: 2 };
+    const context = createKitTestContext(combatant);
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const createReaction = (reactionType: KitReaction["reactionType"]): KitReaction => ({
+      combatant,
+      enemy,
+      reactionType,
+    });
+    const readReactionBonus = (reactionType: KitReaction["reactionType"]) =>
+      ZIBAI_KIT.getPartyReactionBonus?.(combatant, createReaction(reactionType), context);
+    const outsideShift = readReactionBonus(LunarReactionType.LunarCrystallize);
+
+    ZIBAI_KIT.elementalSkill.onStart?.(context);
+
+    expect({
+      inShift: readReactionBonus(LunarReactionType.LunarCrystallize),
+      inShiftOtherReaction: readReactionBonus(LunarReactionType.LunarBloom),
+      outsideShift,
+    }).toStrictEqual({ inShift: { damageBonus: 0.3 }, inShiftOtherReaction: {}, outsideShift: {} });
   });
 
   test("her Lunar Phase Shift gains 10 Radiance a second, and 5 for a normal attack's hit once every half second, up to 100", () => {

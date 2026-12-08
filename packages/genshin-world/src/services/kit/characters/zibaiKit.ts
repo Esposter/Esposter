@@ -7,6 +7,7 @@ import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsInLunarPhaseShift } from "#src/services/kit/characters/zibai/checkIsInLunarPhaseShift";
 import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
@@ -30,6 +31,9 @@ const MOONSIGN_RADIANCE_COOLDOWN_SECONDS = 4;
 const SPIRIT_STEED_STRIDE_RADIANCE = 70;
 const SPIRIT_STEED_STRIDE_COUNT_STATUS_ID = "spirit-steed-stride";
 const SPIRIT_STEED_STRIDES_PER_SHIFT = 4;
+// Constellation 2, At Birth Are Souls Born, and in Death Leave But Husks: while the Lunar Phase Shift stands, every
+// Party member's Lunar-Crystallize DMG is raised 30%, as the table's paramList 0.3 gives
+const CONSTELLATION_2_LUNAR_CRYSTALLIZE_DAMAGE_BONUS = 0.3;
 // Zibai's behaviour: Heaven and Earth Made Manifest enters the Lunar Phase Shift for its record's seconds.
 // That is at most 15, as the wiki gives it, where her normal attacks and charged attack are Geo.
 // Her skill is Spirit Steed's Stride.
@@ -45,7 +49,7 @@ const SPIRIT_STEED_STRIDES_PER_SHIFT = 4;
 // Not built, each waiting on its own rule: the normal attack's Radiance is read at its first hit's hitmark.
 // It is not read at a hit on an enemy, since no event tells the two apart.
 // Constellation 1 needs Heaven and Earth Made Manifest's effects, which the kit does not build.
-// Constellation 2 needs the Lunar Phase Shift's effects, which the kit does not build.
+// Constellation 2's Lunar-Crystallize DMG is built on the shift's stance.
 // Constellation 4 needs the Lunar Phase Shift's effects, which the kit does not build.
 // Constellation 6 needs the Lunar Phase Shift's effects, which the kit does not build.
 export const createZibaiKitBehaviour = ({ readParameter, readStance }: KitRecordReader): KitBehaviour => {
@@ -95,6 +99,12 @@ export const createZibaiKitBehaviour = ({ readParameter, readStance }: KitRecord
   };
   return {
     checkIsSkillCooldownWaived: checkIsInLunarPhaseShift,
+    getPartyReactionBonus: (_member, { reactionType }, context) =>
+      context.activeCombatant.constellationCount >= CONSTELLATION_2 &&
+      checkIsInLunarPhaseShift(context) &&
+      reactionType === LunarReactionType.LunarCrystallize
+        ? { damageBonus: CONSTELLATION_2_LUNAR_CRYSTALLIZE_DAMAGE_BONUS }
+        : {},
     getSkillCooldownMultiplier: (context) => (checkIsInLunarPhaseShift(context) ? 0 : 1),
     onKitEvent: (event, context, combatant) => {
       const { characterId } = combatant;
