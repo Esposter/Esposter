@@ -70,36 +70,48 @@ export const useWorldFishing = ({
   const fishingUnlock = shallowRef<FishingUnlock | undefined>();
   // The catches each stock holds that are not yet back, by the stock's key
   const caughtAtMap = shallowRef<ReadonlyMap<string, readonly Temporal.Instant[]>>(savedFishingCatchAts);
+  // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
   getSynchronizedFunction(() =>
-    getResultAsync(() =>
-      Promise.all([
-        readFishingPoints(worldSessionStore.gameDataBaseUrl),
-        readFishingPools(worldSessionStore.gameDataBaseUrl),
-        readFish(worldSessionStore.gameDataBaseUrl),
-        readFishBaits(worldSessionStore.gameDataBaseUrl),
-        readFishRods(worldSessionStore.gameDataBaseUrl),
-        readFishProficiencies(worldSessionStore.gameDataBaseUrl),
-        readFishRewards(worldSessionStore.gameDataBaseUrl),
-        readFishingProps(worldSessionStore.gameDataBaseUrl),
-        readFishingUnlock(worldSessionStore.gameDataBaseUrl),
-      ]),
-    ).match(
-      ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, props, unlock]) => {
-        fishingPoints.value = points;
+    getResultAsync(() => readFishingProps(worldSessionStore.gameDataBaseUrl)).match(
+      (props) => {
         fishingProps.value = props;
-        fishingUnlock.value = unlock;
-        pools.value = regionPools;
-        fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
-        baits.value = fishBaits;
-        rods.value = fishRods;
-        proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
-        rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
       },
       (error) => {
         console.error(error);
       },
     ),
   )();
+  // The rest wait for the world to be ready: a first frame draws none of the points, pools or fish as objects
+  worldSessionStore.onWorldReady(() => {
+    getSynchronizedFunction(() =>
+      getResultAsync(() =>
+        Promise.all([
+          readFishingPoints(worldSessionStore.gameDataBaseUrl),
+          readFishingPools(worldSessionStore.gameDataBaseUrl),
+          readFish(worldSessionStore.gameDataBaseUrl),
+          readFishBaits(worldSessionStore.gameDataBaseUrl),
+          readFishRods(worldSessionStore.gameDataBaseUrl),
+          readFishProficiencies(worldSessionStore.gameDataBaseUrl),
+          readFishRewards(worldSessionStore.gameDataBaseUrl),
+          readFishingUnlock(worldSessionStore.gameDataBaseUrl),
+        ]),
+      ).match(
+        ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
+          fishingPoints.value = points;
+          fishingUnlock.value = unlock;
+          pools.value = regionPools;
+          fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
+          baits.value = fishBaits;
+          rods.value = fishRods;
+          proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
+          rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+  });
   // The Serenitea Pot is held in the bag, and the quest that unlocks fishing is finished once it is carried. A quest
   // Not carried leaves the gate to the Pot alone
   const isFishingOpen = computed(() => {
