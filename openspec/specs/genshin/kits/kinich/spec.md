@@ -110,6 +110,12 @@ Kinich's Scalespiker Cannon, his Ascension 1 and 4, Constellations 1 and 6, and 
 - **WHEN** the player fights with Kinich
 - **THEN** none of those effects is applied
 
+#### Scenario: Constellation 4 gives no Scalespiker Energy
+
+- **GIVEN** Kinich has Constellation 4 and is in the Nightsoul Blessing
+- **WHEN** the player presses his skill
+- **THEN** no Energy is gained from Constellation 4
+
 ### Requirement: Constellation 2 cuts Dendro RES on his skill's hits
 
 Constellation 2 SHALL cut the Dendro RES of each enemy his Elemental Skill hits by 30% for six seconds. The record gives his Elemental Skill no hits, so for now the cut reaches no enemy.
@@ -119,12 +125,6 @@ Constellation 2 SHALL cut the Dendro RES of each enemy his Elemental Skill hits 
 - **GIVEN** Kinich has Constellation 2 and his Elemental Skill has a hit that reaches an enemy
 - **WHEN** that hit lands
 - **THEN** that enemy's Dendro RES is cut by 30% for six seconds
-
-#### Scenario: Constellation 4 gives no Scalespiker Energy
-
-- **GIVEN** Kinich has Constellation 4 and is in the Nightsoul Blessing
-- **WHEN** the player presses his skill
-- **THEN** no Energy is gained from Constellation 4
 
 ### Requirement: Blessing gains points and lasts ten and a sixth seconds
 
