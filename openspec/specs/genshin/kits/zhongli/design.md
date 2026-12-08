@@ -26,7 +26,7 @@ flowchart TD
 
 ## Not built
 
-- **Resonant Waves, Chrysos, Bounty of Dominator and Zhongli's other constellations are not built.** Both act as the Jade Shield takes damage, and a shield runs nothing as it absorbs a strike, which Beidou's bonus on hits taken waits on too. The hold's drain of Geo from enemies and ores and its interruption resistance are not built, the skill's particles are not built, Jade, Shimmering through Darkness and Lazuli, Herald of the Order raise talent levels, which the [talents](../../talents/design.md) page holds, and Arcanum of Crystal is not combat.
+- **Chrysos, Bounty of Dominator is built; Resonant Waves and Zhongli's other constellations are not.** Chrysos reads the Jade Shield's `ShieldAbsorbed` event, which Zhongli's kit owns, and heals the active character by 40% of the damage the shield took, capped at 8% of its Max HP, as the table's paramList 0.4 and 0.08 give. The hold's drain of Geo from enemies and ores and its interruption resistance are not built, the skill's particles are not built, Jade, Shimmering through Darkness and Lazuli, Herald of the Order raise talent levels, which the [talents](../../talents/design.md) page holds, and Arcanum of Crystal is not combat.
 
 ## Key files
 

@@ -6,7 +6,7 @@
 
 ## 2. Constellation effects
 
-- [ ] 2.1 Write each constellation's switch in its character's kit module, applying only when active. Verify: tests named after the scenarios 'an active constellation's switch changes its character's kit' and 'an inactive constellation changes nothing', seen failing first. Blocked: most constellations have no switch yet. A kit module that names a constellation's unbuilt mechanic does so in a comment beside the function it concerns.
+- [ ] 2.1 Write each constellation's switch in its character's kit module, applying only when active. Verify: tests named after the scenarios 'an active constellation's switch changes its character's kit' and 'an inactive constellation changes nothing', seen failing first. Built: Zhongli's Constellation 6 (Chrysos), in `zhongliKit.ts`. Left: roughly two hundred switches across the kit modules, which each module's comments name as not built; those waiting on a primitive the engine lacks are listed in design.md under "Switches waiting on a primitive". A kit module that names a constellation's unbuilt mechanic does so in a comment beside the function it concerns.
 
 ## 3. Traveler's sets
 
@@ -19,4 +19,4 @@
 
 ## 5. Gate constants through the shared kit constants
 
-- [ ] 5.1 Replace each kit's local ascension and constellation gate constants (`ASCENSION_1`, `ASCENSION_4`, `CONSTELLATION_2`, `CONSTELLATION_4`, `CONSTELLATION_6` and the rest of the names `packages/genshin-world/src/services/kit/constants.ts` exports) with imports from that file, across the character kit modules under `packages/genshin-world/src/services/kit`, which still define their own copies (`flinsKit.ts`, `chevreuseKit.ts`, `tighnariKit.ts` and the rest). Scope the sweep first: a copy whose value differs from the shared one, or a name the shared file does not export, is decided before it moves. Verify: `grep` finds no local `ASCENSION_` or `CONSTELLATION_` definition outside `constants.ts`, and the existing kit suites stay green.
+- [x] 5.1 The six gate names (`ASCENSION_1`, `ASCENSION_4`, `CONSTELLATION_1`, `CONSTELLATION_2`, `CONSTELLATION_4`, `CONSTELLATION_6`) are defined only in `packages/genshin-world/src/services/kit/constants.ts`, and the character kit modules import them from there. Verify: `grep -rnE "const (ASCENSION_1|ASCENSION_4|CONSTELLATION_1|CONSTELLATION_2|CONSTELLATION_4|CONSTELLATION_6)\s*[:=]" packages/genshin-world/src` finds only `services/kit/constants.ts`.

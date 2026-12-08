@@ -20,6 +20,23 @@ The table, the activation, the talent levels the third and fifth add, and the St
 - **A normal attack can add a hit after one of its hits.** `getNormalAttackExtraHit` gives the hit a kit's normal attack adds after each of its hits that lands, given that hit, the normal attack's place in the kit's chain and the combat state, and `stepKit` lands it in the same step. Bennett's Unexpected Odyssey, a follow-up to the Normal Attack that follows Passion Overload's first charge, reads that state.
 - **A constellation can cut a skill's running cooldown.** `changeKitSkillCooldown` changes the skill cooldown a party member has running, which the party member carries rather than a status, so a cut is written to the member and ends at zero. Alhaitham's first constellation uses it; a hold's cooldown, Navia's Shrapnel included, is a status and takes `changeKitCooldown`.
 
+## Switches waiting on a primitive
+
+A switch its kit's engine cannot express is skipped, and the primitive it needs is named here. A primitive is built only once four or more switches need the same one. Each entry is the kit module's own comment on the constellation.
+
+| Kit                         | Constellation | Primitive the engine lacks                                                             |
+| :-------------------------- | :------------ | :------------------------------------------------------------------------------------- |
+| `amberKit.ts`               | 2             | A charged attack that reports the Bunny it lands on (`ChargedAttackLanded` names none) |
+| `eulaKit.ts`                | 2             | A cooldown set per hold (the kit model holds one cooldown for the skill)               |
+| `chevreuseKit.ts`           | 1             | The Coordinated Tactics status applied to other members                                |
+| `kazuhaKit.ts`              | 4             | Reading the character's Energy under 45 effects                                        |
+| `naviaKit.ts`, `mikaKit.ts` | 6, 6          | A strike's CRIT DMG hook (two switches so far, below the four that build one)          |
+| `kiraraKit.ts`              | 4             | The energy or shield a shield-protected member's hit gives                             |
+| `ineffaKit.ts`              | 6             | The Lunar-Charged reaction's own attack, which the kit does not hear                   |
+| `kachinaKit.ts`             | 2, 6          | The Nightsoul points hook; a shield replaced or destroyed, and an AoE Geo hit          |
+| `illugaKit.ts`              | 1             | The Lunar-Crystallize enhancement                                                      |
+| `mavuikaKit.ts`             | 4, 6          | The Kiongozi talent; the All-Fire Armaments of The Named Moment                        |
+
 ## How it works
 
 ```mermaid

@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createZhongliKitBehaviour, ZHONGLI_CHARACTER_ID } from "#src/services/kit/characters/zhongliKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -14,6 +15,8 @@ import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShield
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { createParty } from "#src/services/party/createParty";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
@@ -162,4 +165,29 @@ describe(createZhongliKitBehaviour, () => {
       expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Shield)).toHaveLength(shieldCount);
     },
   );
+
+  test("Constellation 6 converts 40% of the Jade Shield's damage to the active member's HP, and below it nothing", () => {
+    expect.hasAssertions();
+
+    const healthShareAfterShieldAbsorbs = (constellationCount: number): number => {
+      const combatant = createZhongliCombatant(0, constellationCount);
+      const party = createParty([ZHONGLI_CHARACTER_ID]);
+      getPartyMember(party, ZHONGLI_CHARACTER_ID).healthShare = 0.5;
+      ZHONGLI_KIT.onKitEvent?.(
+        {
+          amount: 1000,
+          characterId: ZHONGLI_CHARACTER_ID,
+          health: 0,
+          kind: KitEventKind.ShieldAbsorbed,
+          struckCharacterId: ZHONGLI_CHARACTER_ID,
+        },
+        createKitTestContext(combatant, { party }),
+        combatant,
+      );
+      return getPartyMember(party, ZHONGLI_CHARACTER_ID).healthShare;
+    };
+
+    expect(healthShareAfterShieldAbsorbs(6)).toBeCloseTo(0.5 + (1000 * 0.4) / 10_000);
+    expect(healthShareAfterShieldAbsorbs(5)).toBe(0.5);
+  });
 });

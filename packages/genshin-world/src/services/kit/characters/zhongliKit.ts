@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element, Elements } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
@@ -19,10 +20,12 @@ import {
 } from "#src/services/kit/characters/zhongli/constants";
 import { createDominanceOfEarthBehaviour } from "#src/services/kit/characters/zhongli/createDominanceOfEarthBehaviour";
 import { getMaxSteleCount } from "#src/services/kit/characters/zhongli/getMaxSteleCount";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
@@ -58,8 +61,12 @@ export const ZHONGLI_CHARACTER_ID = 10_000_030;
 // Zhongli's behaviour: Dominance of Earth's share of his Max HP on his attacks, steles, hold and meteor from Ascension
 // 4. Dominus Lapidis' press casts a Stone Stele ahead of him, replacing the newest once the most stand, and its hold
 // Casts one unless the most stand and its Jade Shield at its hitmark. Planet Befall casts its meteor ahead of him,
-// Wider from four constellations, and from two a Jade Shield
-// Constellation 6 needs the Jade Shield's damage converted to HP for the current character, not built
+// Wider from four constellations, and from two a Jade Shield, whose damage Constellation 6 converts to HP
+// Constellation 6, Chrysos, Bounty of Dominator: 40% of the damage the Jade Shield takes is converted to HP for the
+// Current character, and one regeneration cannot exceed 8% of that character's Max HP, as the table's paramList
+// 0.4 and 0.08 give
+const CHRYSOS_DAMAGE_CONVERSION_SHARE = 0.4;
+const CHRYSOS_MAXIMUM_HEALTH_SHARE = 0.08;
 export const createZhongliKitBehaviour = ({
   kit,
   readHit,
@@ -147,6 +154,25 @@ export const createZhongliKitBehaviour = ({
       },
     },
     // A hold casts a Stone Stele unless the most stand, and its Jade Shield at its hitmark, through a task run then
+    // Constellation 6: the Jade Shield's damage, for the shield Zhongli owns, heals the active character, as the
+    // Converted share, capped at the regeneration limit of its Max HP
+    onKitEvent: (event, context, combatant) => {
+      if (
+        event.kind !== KitEventKind.ShieldAbsorbed ||
+        event.characterId !== combatant.characterId ||
+        combatant.constellationCount < CONSTELLATION_6
+      )
+        return;
+      const { activeCombatant, characterIdCombatantMap, kitEffectState, party } = context;
+      const converted = event.amount * CHRYSOS_DAMAGE_CONVERSION_SHARE;
+      const maximumHealing = getKitMaxHealth(activeCombatant, kitEffectState.effects, party, characterIdCombatantMap);
+      changeKitMemberHealth(
+        context,
+        combatant,
+        activeCombatant.characterId,
+        Math.min(converted, maximumHealing * CHRYSOS_MAXIMUM_HEALTH_SHARE),
+      );
+    },
     skillHolds: [
       {
         hits: [skillHitBehaviour],
