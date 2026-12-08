@@ -73,7 +73,8 @@ const PERMUTATION_SECONDS = 20;
 // Constellation 1's Carrier Flow Composite is built: each shield she casts gives the party a Lunar-Charged DMG Bonus,
 // As the Constellation file of gcsim gives it
 // Constellation 2 places its shield and marks the first enemy the burst hits for its Punishment Edit, as built above
-// Constellation 6's 135% Electro hit and its 3.5-second cooldown wait on the record: it holds no Constellation 6 values for her
+// Constellation 6's 135% Electro hit and its 3.5-second cooldown wait on the record: it holds no Constellation 6 values
+// For her
 export const createIneffaKitBehaviour = ({
   kit,
   readArea,

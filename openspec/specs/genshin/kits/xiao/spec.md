@@ -181,3 +181,8 @@ At Constellation 6, while Bane of All Evil stands, a second plunge hit on an ene
 ### Requirement: Unbuilt effects
 
 Xiao's jump and his dash particles SHALL have no effect in the world yet.
+
+#### Scenario: A jump and a dash add nothing of their own
+
+- **WHEN** Xiao jumps, or dashes
+- **THEN** no jump of his own and no dash particle takes effect
