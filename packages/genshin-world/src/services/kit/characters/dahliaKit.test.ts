@@ -20,6 +20,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createDahliaKitBehaviour, DAHLIA_CHARACTER_ID } from "#src/services/kit/characters/dahliaKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
@@ -398,6 +399,29 @@ describe("shield regeneration", () => {
     breakShield(context, combatant);
 
     expect(readRegenerationField(context, BROKEN_SHIELD_SECONDS)).toBeUndefined();
+  });
+
+  test("a regeneration that fires while a shield of hers is up makes none, and spends no stack", () => {
+    expect.hasAssertions();
+
+    const { combatant, context } = startFavonianFavor(0);
+    gainBenisonStack(context, combatant);
+    for (let hit = 0; hit < 3; hit++) landNormalAttackHit(context, combatant);
+    breakShield(context, combatant);
+    const brokenShieldRegeneration = readRegenerationField(context, BROKEN_SHIELD_SECONDS);
+    landNormalAttackHit(context, combatant);
+    const noShieldRegeneration = readRegenerationField(context, NO_SHIELD_SECONDS);
+
+    expect(brokenShieldRegeneration).toBeDefined();
+    expect(noShieldRegeneration).toBeDefined();
+
+    brokenShieldRegeneration?.onTick(context, 0);
+    noShieldRegeneration?.onTick(context, 0);
+
+    expect(readLiveShields(context)).toHaveLength(1);
+    expect(findKitStatus(context.kitEffectState.effects, DAHLIA_CHARACTER_ID, "dahlia-benison-available")?.stacks).toBe(
+      1,
+    );
   });
 
   test("from constellation 2, a shield made from a stack gives the member on the field 25% Shield Strength for 12 seconds", () => {
