@@ -1,6 +1,6 @@
 ## Purpose
 
-Kamisato Ayato's kit as built: his strikes, charged attack and plunges, Kamisato Art: Kyouka with its water illusion and Soukai Kanka stance of Shunsuiken strikes and Namisen stacks, and Kamisato Art: Suiyuu's field, with his first ascension, his fourth-ascension energy off the field and his first, second and sixth constellations built; his fourth constellation's team attack speed, his second constellation's Max HP at three stacks and Suiyuu's normal attack DMG bonus are left unbuilt.
+Kamisato Ayato's kit as built: his strikes, charged attack and plunges, Kamisato Art: Kyouka with its water illusion and Soukai Kanka stance of Shunsuiken strikes and Namisen stacks, and Kamisato Art: Suiyuu's field, with his first ascension, his fourth-ascension energy off the field and his first, second, fourth and sixth constellations built; Suiyuu's normal attack DMG bonus is left unbuilt.
 
 ## Requirements
 
@@ -63,3 +63,29 @@ Kamisato Art: Suiyuu SHALL raise a field that follows Ayato's body for eighteen 
 - **WHEN** the player casts Kamisato Art: Suiyuu
 - **THEN** the field follows Ayato's body for eighteen seconds
 - **AND** on each tick it strikes every enemy within 12.5 metres of his body, not one random enemy
+
+### Requirement: Constellation 2 raises Max HP while Ayato holds three Namisen stacks
+
+At Constellation 2 Ayato SHALL raise his Max HP by 50% while he holds three or more Namisen stacks.
+
+#### Scenario: Three stacks raise Max HP by half
+
+- **GIVEN** Ayato is at Constellation 2 and holds three Namisen stacks
+- **WHEN** his Max HP is read
+- **THEN** it is 50% higher than without the bonus
+
+#### Scenario: Two stacks give nothing
+
+- **GIVEN** Ayato is at Constellation 2 and holds two Namisen stacks
+- **WHEN** his Max HP is read
+- **THEN** no Max HP bonus applies
+
+### Requirement: Constellation 4 gives the party attack speed when Suiyuu is cast
+
+At Constellation 4 casting Kamisato Art: Suiyuu SHALL give every party member 15% attack speed for 15 seconds.
+
+#### Scenario: Casting Suiyuu gives every party member the bonus
+
+- **GIVEN** Ayato is at Constellation 4
+- **WHEN** the player casts Kamisato Art: Suiyuu
+- **THEN** every party member gains 15% normal attack speed for 15 seconds

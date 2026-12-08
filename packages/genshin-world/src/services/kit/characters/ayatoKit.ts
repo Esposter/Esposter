@@ -5,6 +5,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
@@ -12,8 +13,16 @@ import { castMichiyukuHagetsu } from "#src/services/kit/characters/ayato/castMic
 import { MICHIYUKU_HAGETSU_ID, NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
 import { countNamisenStacks } from "#src/services/kit/characters/ayato/countNamisenStacks";
 import { getNamisenStacksMax } from "#src/services/kit/characters/ayato/getNamisenStacksMax";
-import { ASCENSION_1, ASCENSION_4, CONSTELLATION_1, CONSTELLATION_6 } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -31,6 +40,14 @@ const CONSTELLATION_6_HIT_MULTIPLIER = 4.5;
 const ASCENSION_1_CAST_STACKS = 2;
 const CONSTELLATION_1_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_1_HEALTH_SHARE = 0.5;
+// Constellation 2, as gcsim (MIT, v2.47.2) ayato/cons.go gives it: his Max HP rises 50% while he holds three
+// Namisen stacks
+const CONSTELLATION_2_HEALTH_PERCENT = 0.5;
+const CONSTELLATION_2_STACKS = 3;
+// Constellation 4, as gcsim (MIT, v2.47.2) ayato/burst.go gives it: Suiyuu's cast gives every party member 15% ATK SPD
+// For 15 seconds
+const CONSTELLATION_4_ATTACK_SPEED_BONUS = 0.15;
+const CONSTELLATION_4_SECONDS = 15;
 // A stack or a mark a kit holds until the swap ends it, as gcsim's Namisen stacks last while he stays on the field
 const HELD_UNTIL_SWAP_SECONDS = Number.POSITIVE_INFINITY;
 const CONSTELLATION_6_STATUS_ID = "ayato-constellation-6";
@@ -38,10 +55,8 @@ const CONSTELLATION_6_STATUS_ID = "ayato-constellation-6";
 export const AYATO_CHARACTER_ID = 10_000_066;
 // Ayato's behaviour: Kamisato Art: Kyouka enters Soukai Kanka, whose three Shunsuiken strikes take the Namisen stacks,
 // And Kamisato Art: Suiyuu casts its garden, which follows the body and rains its blades on its ticks. Ascension 1,
-// Ascension 4's energy off the field and Constellations 1, 2 and 6 are built. Constellation 4's team attack Speed and
-// The Max HP that Constellation 2 gives at three stacks are not, as the kit has no attack speed to price them, and a
-// Passive reads the combatant alone; the normal attack DMG bonus of Suiyuu is not either, as no kit step reads a normal
-// Attack's DMG Bonus from the team's effects
+// Ascension 4's energy off the field and Constellations 1, 2, 4 and 6 are built. The normal attack DMG bonus of Suiyuu
+// Is not, as no kit step reads a normal attack's DMG Bonus from the team's effects
 // Kamisato Art: Michiyuku Hagetsu, from Ascension 4, gives Ayato 2 Energy each second he is off the field while his
 // Energy is under 40, as gcsim v2.47.2 (MIT) ayato/asc.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayato/asc.go
@@ -124,10 +139,23 @@ export const createAyatoKitBehaviour = ({
   };
   return {
     burst: {
-      onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+      onStart: ({ activeCombatant: combatant, body, kitEffectState, party }) => {
         castGardenOfPurity(kitEffectState, body, combatant);
+        // Constellation 4: as Suiyuu is cast, every party member gains an ATK SPD bonus for its seconds
+        if (combatant.constellationCount >= CONSTELLATION_4)
+          buffKitTeam(kitEffectState, party, {
+            amount: CONSTELLATION_4_ATTACK_SPEED_BONUS,
+            attribute: Attribute.NormalAttackSpeed,
+            secondsRemaining: CONSTELLATION_4_SECONDS,
+          });
       },
     },
+    // Constellation 2: his Max HP rises while he holds three Namisen stacks
+    getPassiveBonuses: (combatant, _healthShare, _deployedCombatants, effects) =>
+      combatant.constellationCount >= CONSTELLATION_2 &&
+      countNamisenStacks(effects, combatant.characterId) >= CONSTELLATION_2_STACKS
+        ? [{ amount: CONSTELLATION_2_HEALTH_PERCENT, attribute: Attribute.HealthPercent }]
+        : [],
     // Constellation 1 raises each of his normal attacks against an enemy at half its HP or less, Shunsuiken's included
     getStrikeDamageBonus: ({ attackTag, combatant }, enemy) =>
       combatant.constellationCount >= CONSTELLATION_1 &&

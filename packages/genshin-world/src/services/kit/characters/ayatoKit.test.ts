@@ -16,12 +16,16 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
+import { NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
 import { AYATO_CHARACTER_ID, createAyatoKitBehaviour } from "#src/services/kit/characters/ayatoKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -258,5 +262,42 @@ describe(createAyatoKitBehaviour, () => {
     stepKitEffects(3, context);
 
     expect(getPartyMember(context.party, AYATO_CHARACTER_ID).energy).toBe(0);
+  });
+});
+
+describe("constellations 2 and 4", () => {
+  test("a Constellation 2 Ayato's Max HP rises 50% at three Namisen stacks, and not at two", () => {
+    expect.hasAssertions();
+
+    const combatant = createKitCombatant(AYATO_CHARACTER_ID, AYATO_KIT, { constellationCount: 2 });
+    const readBonusesAt = (stacks: number) => {
+      const kitEffectState: KitEffectState = { effects: [] };
+      addKitStatus(kitEffectState, AYATO_CHARACTER_ID, { id: NAMISEN_STATUS_ID, secondsRemaining: 10, stacks });
+      return AYATO_KIT.getPassiveBonuses?.(combatant, 1, [], kitEffectState.effects);
+    };
+
+    expect([readBonusesAt(3), readBonusesAt(2)]).toStrictEqual([
+      [{ amount: 0.5, attribute: Attribute.HealthPercent }],
+      [],
+    ]);
+  });
+
+  test("a Constellation 4 Ayato's Suiyuu gives every party member 15% ATK SPD for 15 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = createKitCombatant(AYATO_CHARACTER_ID, AYATO_KIT, { constellationCount: 4 });
+    const party = createParty([AYATO_CHARACTER_ID, KUKI_CHARACTER_ID]);
+    const kitEffectState: KitEffectState = { effects: [] };
+    AYATO_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState, party }));
+
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual(
+      [AYATO_CHARACTER_ID, KUKI_CHARACTER_ID].map((characterId) => ({
+        amount: 0.15,
+        attribute: Attribute.NormalAttackSpeed,
+        characterId,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 15,
+      })),
+    );
   });
 });
