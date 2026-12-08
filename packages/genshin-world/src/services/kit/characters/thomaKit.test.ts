@@ -29,7 +29,6 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const THOMA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, THOMA_CHARACTER_ID);
-const ALLY_CHARACTER_ID = 10_000_021;
 const createThomaCombatant = (): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -131,6 +130,8 @@ const readBlazingBlessingStatuses = (constellationCount: number): KitEffect[] =>
 };
 
 describe(createThomaKitBehaviour, () => {
+  const ALLY_CHARACTER_ID = 10_000_021;
+
   test("blazing Blessing sets a shield of the table's share of Max HP and flat HP, and infuses Thoma with Pyro", () => {
     expect.hasAssertions();
 

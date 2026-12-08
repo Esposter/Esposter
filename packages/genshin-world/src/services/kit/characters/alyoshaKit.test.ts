@@ -20,7 +20,6 @@ import { describe, expect, test } from "vitest";
 
 const ALYOSHA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, ALYOSHA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TEAMMATE_ID = 10_000_062;
 const createAlyoshaCombatant = (constellationCount: number): Combatant =>
   createKitCombatant(ALYOSHA_CHARACTER_ID, ALYOSHA_KIT, {
     attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -29,22 +28,24 @@ const createAlyoshaCombatant = (constellationCount: number): Combatant =>
     weaponType: WeaponType.Bow,
   });
 
-// The energy Alyosha holds after the same Superconduct lands on her party the given number of times, from the striker
-const readEnergyAfterReactions = (constellationCount: number, striker: Combatant, times: number): number => {
-  const combatant = createAlyoshaCombatant(constellationCount);
-  const party = createParty([ALYOSHA_CHARACTER_ID, TEAMMATE_ID]);
-  const context = createKitTestContext(combatant, { party });
-  const event: KitReactionTriggeredEvent = {
-    enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-    kind: KitEventKind.ReactionTriggered,
-    reactions: [{ element: Element.Electro, reactionType: ReactionType.Superconduct }],
-    striker,
-  };
-  for (let index = 0; index < times; index++) ALYOSHA_KIT.onKitEvent?.(event, context, combatant);
-  return party.characterIdMemberMap.get(ALYOSHA_CHARACTER_ID)?.energy ?? 0;
-};
-
 describe(createAlyoshaKitBehaviour, () => {
+  const TEAMMATE_ID = 10_000_062;
+
+  // The energy Alyosha holds after the same Superconduct lands on her party the given number of times, from the striker
+  const readEnergyAfterReactions = (constellationCount: number, striker: Combatant, times: number): number => {
+    const combatant = createAlyoshaCombatant(constellationCount);
+    const party = createParty([ALYOSHA_CHARACTER_ID, TEAMMATE_ID]);
+    const context = createKitTestContext(combatant, { party });
+    const event: KitReactionTriggeredEvent = {
+      enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+      kind: KitEventKind.ReactionTriggered,
+      reactions: [{ element: Element.Electro, reactionType: ReactionType.Superconduct }],
+      striker,
+    };
+    for (let index = 0; index < times; index++) ALYOSHA_KIT.onKitEvent?.(event, context, combatant);
+    return party.characterIdMemberMap.get(ALYOSHA_CHARACTER_ID)?.energy ?? 0;
+  };
+
   test("constellation 1 gives Alyosha 15 energy for a teammate's Electro-related reaction, once within its 18 seconds", () => {
     expect.hasAssertions();
 

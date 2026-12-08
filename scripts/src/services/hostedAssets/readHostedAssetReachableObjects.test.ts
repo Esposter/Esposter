@@ -5,8 +5,6 @@ import { createMemoryR2BucketClient } from "#src/services/cloudflare/createMemor
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
 import { describe, expect, test } from "vitest";
 
-const HASH = "0".repeat(64);
-const OTHER_HASH = "1".repeat(64);
 // A lock naming one index under the key, which is its scope
 const createLock = (key: string, sha256: string): HostedAssetLock => ({
   indexes: { [key]: { bytes: 0, extension: ".json", scope: key, sha256 } },
@@ -14,6 +12,9 @@ const createLock = (key: string, sha256: string): HostedAssetLock => ({
 });
 
 describe(readHostedAssetReachableObjects, () => {
+  const HASH = "0".repeat(64);
+  const OTHER_HASH = "1".repeat(64);
+
   // A missing index is skipped only when the listing confirms it absent. A read that comes back empty while the listing
   // Still holds the key is not proof of absence, so the walk aborts rather than skip it
   test("aborts a missing index the listing still holds, though its read came back empty", async () => {

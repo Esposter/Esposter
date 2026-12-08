@@ -4,9 +4,9 @@ import { MUSCLE_CHOICES } from "#src/services/genshinAssets/motion/constants";
 import { measureMuscleConversion } from "#src/services/genshinAssets/motion/measureMuscleConversion";
 import { describe, expect, test } from "vitest";
 
-const RIG: MuscleRig = { bones: {}, humanScale: 1, parents: [], rest: [] };
-
 describe(measureMuscleConversion, () => {
+  const RIG: MuscleRig = { bones: {}, humanScale: 1, parents: [], rest: [] };
+
   test("a conversion given no clip of its fit set fails rather than reporting a zero error", () => {
     expect.hasAssertions();
 

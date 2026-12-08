@@ -21,7 +21,6 @@ import { describe, expect, test } from "vitest";
 
 const FLINS_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FLINS_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TEAMMATE_CHARACTER_ID = 10_000_021;
 const createFlinsCombatant = (constellationCount: number): Combatant =>
   createKitCombatant(FLINS_CHARACTER_ID, FLINS_KIT, {
     attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -55,6 +54,8 @@ const getPassiveBonuses = (ascension: number) =>
   );
 
 describe(createFlinsKitBehaviour, () => {
+  const TEAMMATE_CHARACTER_ID = 10_000_021;
+
   test("reads the strikes', charged attack's, plunges' and burst's initial, middle and final multipliers from his proud skill groups", () => {
     expect.hasAssertions();
 
