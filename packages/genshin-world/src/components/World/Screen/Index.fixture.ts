@@ -16,6 +16,7 @@ import { SnezhnayaUndrawnMeshRegexMap } from "#src/services/snezhnaya/SnezhnayaU
 import { SumeruPartFamilyMeshRegexMap } from "#src/services/sumeru/SumeruPartFamilyMeshRegexMap";
 import { SumeruUndrawnMeshRegexMap } from "#src/services/sumeru/SumeruUndrawnMeshRegexMap";
 import { WindrisePartFamilyMeshRegexMap } from "#src/services/windrise/WindrisePartFamilyMeshRegexMap";
+import { WindriseUndrawnMeshRegexMap } from "#src/services/windrise/WindriseUndrawnMeshRegexMap";
 import { takeOne } from "@esposter/shared";
 import { QualityTier } from "genshin-engine";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
@@ -59,5 +60,5 @@ export const witnessComponents = {
   "nod-krai": { witnessFamilies: NodKraiPartFamilyMeshRegexMap, witnessUndrawn: NodKraiUndrawnMeshRegexMap },
   snezhnaya: { witnessFamilies: SnezhnayaPartFamilyMeshRegexMap, witnessUndrawn: SnezhnayaUndrawnMeshRegexMap },
   sumeru: { witnessFamilies: SumeruPartFamilyMeshRegexMap, witnessUndrawn: SumeruUndrawnMeshRegexMap },
-  windrise: { witnessFamilies: WindrisePartFamilyMeshRegexMap },
+  windrise: { witnessFamilies: WindrisePartFamilyMeshRegexMap, witnessUndrawn: WindriseUndrawnMeshRegexMap },
 };

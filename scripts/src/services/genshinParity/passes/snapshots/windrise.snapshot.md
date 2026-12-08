@@ -2,7 +2,7 @@
 
 | Pass | Reading | Value | Gate | Unit | Held |
 | :--- | :------ | ----: | ---: | :--- | :--- |
-| Inventory | renderers unclaimed | 3 | 0 | renderers | no |
+| Inventory | renderers unclaimed | 0 | 0 | renderers | yes |
 | Layout | Grass | 0 | 0.0200 | m | yes |
 | Layout | Trees | 0 | 0.0200 | m | yes |
 | Layout | windrise-great-oak root | 0.0027 | 0.0500 | m | yes |
