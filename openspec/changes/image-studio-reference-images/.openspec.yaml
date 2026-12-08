@@ -1,0 +1,4 @@
+schema: spec-driven
+affected_areas: [image-studio]
+x-touches: ["apps/web/app/components/ImageStudio", "packages/image-diffusion", "scripts/src/services/imageStudio"]
+x-waiting: "The anime model's swap, whose pipeline these build on."
