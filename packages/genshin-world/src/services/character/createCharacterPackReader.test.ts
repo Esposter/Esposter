@@ -82,6 +82,26 @@ describe(createCharacterPackReader, () => {
     await expect(modelBlob?.text()).resolves.toBe(modelText);
   });
 
+  test("a model choice that fails is made again by the next read", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(chooseCharacterPackModel).mockClear();
+    // A pack holding no model fails its choice, so each read makes it once more
+    const characterPackReader = createCharacterPackReader(gameDataBaseUrl, {
+      ...avatar,
+      files: [{ bytes: 7, path: "folder/tex.png", sha256 }],
+    });
+
+    await expect(characterPackReader.readFile(CHARACTER_MODEL_PATH)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: 1, holds no .pmx model]`,
+    );
+    await expect(characterPackReader.readFile(CHARACTER_MODEL_PATH)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: 1, holds no .pmx model]`,
+    );
+
+    expect(chooseCharacterPackModel).toHaveBeenCalledTimes(2);
+  });
+
   test("a texture the model names is read beside the model's folder", async () => {
     expect.hasAssertions();
 

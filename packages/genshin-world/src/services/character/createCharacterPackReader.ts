@@ -7,7 +7,7 @@ import { CHARACTER_MODEL_PATH, CHARACTER_TERMS_PATH } from "#src/services/charac
 import { getCharacterPackCacheUrl } from "#src/services/character/getCharacterPackCacheUrl";
 import { readCharacterNames } from "#src/services/character/readCharacterNames";
 import { resolveCharacterPackTextures } from "#src/services/character/resolveCharacterPackTextures";
-import { getResult, ID_SEPARATOR, InvalidOperationError, Operation } from "@esposter/shared";
+import { getResult, getResultAsync, ID_SEPARATOR, InvalidOperationError, Operation } from "@esposter/shared";
 import { parsePmx } from "genshin-engine";
 import { readHostedAssetFile } from "hosted-assets";
 
@@ -32,12 +32,20 @@ export const createCharacterPackReader = (
     if (modelBlob === undefined) throw new InvalidOperationError(Operation.Read, filePath, "is no file of the pack");
     return parsePmx(await modelBlob.arrayBuffer()).name;
   };
+  // A choice that fails is dropped rather than kept, so the next read makes it again
   let modelPathRequest: Promise<string> | undefined;
-  const getModelPath = (): Promise<string> => {
+  const getModelPath = async (): Promise<string> => {
     modelPathRequest ??= chooseCharacterPackModel(String(avatarId), filePaths, readModelName, () =>
       readCharacterNames(gameDataBaseUrl, avatarId),
     );
-    return modelPathRequest;
+    const request = modelPathRequest;
+    return getResultAsync(() => request).match(
+      (modelPath) => modelPath,
+      (error) => {
+        modelPathRequest = undefined;
+        throw error;
+      },
+    );
   };
   // A pack with no terms file still draws its model, and its terms read as unloaded, so the error is logged where it is
   // Found
