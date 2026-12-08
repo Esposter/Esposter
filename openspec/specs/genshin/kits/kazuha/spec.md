@@ -1,6 +1,6 @@
 ## Purpose
 
-Kazuha's kit as built: Chihayaburu's press and hold, and Kazuha Slash with its five-tick Autumn Whirlwind, with the absorption-dependent passives not built.
+Kazuha's kit as built: Chihayaburu's press and hold, and Kazuha Slash with its five-tick Autumn Whirlwind, with Constellations 1, 2, 4 and 6 built apart from the effects named under Unbuilt effects, and Ascension 1's absorption not built.
 
 ## Requirements
 
@@ -118,3 +118,35 @@ Kazuha's second constellation SHALL give 200 Elemental Mastery for a second, eve
 - **GIVEN** Kazuha is at constellation 1
 - **WHEN** he casts Kazuha Slash
 - **THEN** no constellation 2 field is cast
+
+### Requirement: Constellation 4 restores Energy under 45
+
+From Constellation 4, while Kazuha's Energy is under 45, Chihayaburu's press SHALL restore 3 Energy, its hold 4, and each second he glides 2.
+
+#### Scenario: The press restores Energy under 45
+
+- **GIVEN** Kazuha has Constellation 4 and 44 Energy
+- **WHEN** he presses Chihayaburu
+- **THEN** he gains 3 Energy
+
+#### Scenario: Gliding restores Energy under 45
+
+- **GIVEN** Kazuha has Constellation 4 and 20 Energy
+- **WHEN** he glides for one second
+- **THEN** he gains 2 Energy
+
+#### Scenario: No Energy at 45
+
+- **GIVEN** Kazuha has Constellation 4 and 45 Energy
+- **WHEN** he presses Chihayaburu
+- **THEN** he gains no Energy
+
+### Requirement: Unbuilt effects
+
+Kazuha's Ascension 1 absorption of Chihayaburu, Constellation 1's reset of Chihayaburu's cooldown on Kazuha Slash, and Constellation 6's Elemental Mastery damage bonus SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects take no effect
+
+- **GIVEN** Kazuha has Constellation 1 or 6, or Ascension 1
+- **WHEN** he presses, holds or slashes
+- **THEN** none of the unbuilt effects takes effect

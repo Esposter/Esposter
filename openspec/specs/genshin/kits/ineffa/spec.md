@@ -138,6 +138,16 @@ From Constellation 4, a Lunar-Charged reaction in Ineffa's party SHALL restore 5
 - **WHEN** a Lunar-Charged reaction occurs in the party
 - **THEN** no energy is gained
 
+### Requirement: Unbuilt effects
+
+Constellation 6's Electro hit and its cooldown SHALL NOT take effect.
+
+#### Scenario: Constellation 6 adds no Electro hit
+
+- **GIVEN** Ineffa has Constellation 6
+- **WHEN** a Lunar-Charged reaction occurs in the party
+- **THEN** no extra Electro hit is queued by Constellation 6
+
 ### Requirement: Birgitta's discharges drop Electro particles
 
 Each discharge of Birgitta that lands SHALL drop an Electro particle two times in three, and the particle SHALL land 100 frames later.

@@ -1,6 +1,6 @@
 ## Purpose
 
-Xiao's kit as built, with the Lemniscatic Wind Cycling dash, Bane of All Evil's converted attacks and drain, and Heaven Fall's stacks, Constellation 1's extra charge, Constellation 4's DEF Bonus, Constellation 6's plunge reset, and what is left of his jump.
+Xiao's kit as built, with the Lemniscatic Wind Cycling dash, Bane of All Evil's converted attacks and drain, and Heaven Fall's stacks, Constellation 1's extra charge, Constellation 2's off-field Energy Recharge, Constellation 4's DEF Bonus, Constellation 6's plunge reset, and what is left of his jump.
 
 ## Requirements
 

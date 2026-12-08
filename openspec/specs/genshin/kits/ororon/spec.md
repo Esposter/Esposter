@@ -44,7 +44,7 @@ Dark Voices' Echo SHALL cast a ritual and leave a soundwave field that first tic
 
 ### Requirement: Constellation 2 stacks
 
-From Constellation 2, the burst SHALL give an 8% buff that gains 8% for each enemy the ritual or a soundwave strikes, up to 32%, and each hit SHALL refresh the one buff rather than start a new one.
+From Constellation 2, the burst SHALL give an 8% buff that gains 8% for each enemy the ritual or a soundwave strikes, up to 32%, and each hit SHALL raise that one buff rather than start a new one.
 
 #### Scenario: Buff grows with each enemy struck
 

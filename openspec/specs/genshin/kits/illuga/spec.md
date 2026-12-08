@@ -1,6 +1,6 @@
 ## Purpose
 
-Illuga's kit as built: his four strikes, charged attack, plunges, Press of his skill and burst's two hits, Haunted Night and Nightingale's Song, Torchforger's Covenant's Lightkeeper's Oath, and Constellations 2, 4 and 6, with his skill's Hold not built and his timings provisional.
+Illuga's kit as built: his four strikes, charged attack, plunges, Press of his skill and burst's two hits, Haunted Night and Nightingale's Song, Torchforger's Covenant's Lightkeeper's Oath, and Constellations 1, 2, 4 and 6, with his skill's Hold not built, the Geo Constructs' stacks not built, and his timings provisional.
 
 ## Requirements
 
@@ -109,6 +109,28 @@ From ascension 1, Illuga's skill or burst SHALL give each other deployed party m
 - **WHEN** the player casts the burst
 - **THEN** no member carries Lightkeeper's Oath
 
+### Requirement: Constellation 1 gives Energy on a Geo-related reaction
+
+At Constellation 1, a Geo-related reaction Illuga triggers while he is on the field SHALL give him 12 Energy, at most once every 15 seconds.
+
+#### Scenario: A Geo-related reaction on the field gives Energy
+
+- **GIVEN** Illuga has Constellation 1 and is on the field
+- **WHEN** he triggers a Crystallize reaction
+- **THEN** he regains 12 Energy
+
+#### Scenario: A second reaction within 15 seconds gives nothing
+
+- **GIVEN** Illuga has Constellation 1 and a Geo-related reaction gave him Energy less than 15 seconds ago
+- **WHEN** he triggers another Geo-related reaction
+- **THEN** he regains no Energy
+
+#### Scenario: Below Constellation 1 nothing is given
+
+- **GIVEN** Illuga has Constellation 0 and is on the field
+- **WHEN** he triggers a Crystallize reaction
+- **THEN** he regains no Energy
+
 ### Requirement: Constellation 2 summons Aedon's hit
 
 At Constellation 2, for every seven stacks of Nightingale's Song consumed, Illuga SHALL summon one Geo hit of 400% of his Elemental Mastery and 200% of his DEF as Elemental Burst DMG on one nearby opponent.
@@ -154,3 +176,13 @@ Illuga's hit timings and areas SHALL stay provisional until a recording of his a
 - **GIVEN** a recording of Illuga's attacks exists
 - **WHEN** its timings and areas are compared with the kit's
 - **THEN** the timings and areas stay provisional until the comparison settles them
+
+### Requirement: Unbuilt effects
+
+The stacks a Geo Construct gives Nightingale's Song SHALL NOT take effect.
+
+#### Scenario: A Geo Construct adds no stacks
+
+- **GIVEN** Haunted Night holds
+- **WHEN** a Geo Construct is on the field
+- **THEN** it adds no Nightingale's Song stacks

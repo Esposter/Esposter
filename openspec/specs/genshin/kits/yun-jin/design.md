@@ -27,6 +27,10 @@ flowchart TD
 - **The Ascension 1 window's 0.5 seconds are open.** gcsim leaves Ascension 1 unbuilt (`{cache-root}/gcsim-v2.47.2/internal/characters/yunjin/asc.go` lines 8 to 9), so no source gives the window's length.
 - **The plunges' reaches and 0.4-second landing are open.** gcsim's directory has no "plunge.go", so these are the other kits' stand-ins.
 
+## Not built
+
+- **Constellation 6's party Normal ATK SPD is not built.** The Normal ATK SPD hook reads only the active member's kit, so a teammate's normal attacks have no hook for the banner's bonus, and gcsim gates it on each member's own banner stacks, which the kit does not hold per member (`packages/genshin-world/src/services/kit/characters/yunjinKit.ts`).
+
 ## Key files
 
 | File                                                                      | Role                                                                                                                                                                                                                                                                                                                                                     |

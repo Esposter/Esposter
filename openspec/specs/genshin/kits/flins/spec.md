@@ -1,6 +1,6 @@
 ## Purpose
 
-Flins's kit as built, with his five strikes, charged attack, provisional plunges, Manifest Flame's press and the stance it starts, and Cometh the Night's initial, middle and final hits, with his first constellation's Energy built, and what is left waiting on the Lunar-Charged hook and a stance's own skill cooldown.
+Flins's kit as built, with his five strikes, charged attack, provisional plunges, Manifest Flame's press and the stance it starts, Cometh the Night's initial, middle and final hits, Constellation 1's Energy, Constellation 4's ATK and Constellation 6's elevation built, and Northland Spearstorm, Thunderous Symphony and the rest of the constellations not built.
 
 ## Requirements
 
@@ -87,7 +87,7 @@ Flins's plunges SHALL land at the borrowed timings and deal the poise the design
 
 ### Requirement: Fourth constellation raises Flins's ATK by 20%
 
-From constellation 4, Flins's ATK SHALL be raised by 20% as a passive bonus. Its change to Whispering Flame, 10% up to 220 Elemental Mastery, is not built.
+From constellation 4, Flins's ATK SHALL be raised by 20% as a passive bonus.
 
 #### Scenario: A Flins at constellation 4 gets the ATK bonus
 
@@ -122,3 +122,35 @@ From constellation 1, a Lunar-Charged reaction that any member of the team trigg
 - **GIVEN** Flins is at constellation 0
 - **WHEN** a Lunar-Charged reaction is triggered
 - **THEN** Flins gains no Energy
+
+### Requirement: Sixth constellation elevates Lunar-Charged reactions
+
+From constellation 6, a Lunar-Charged reaction Flins triggers SHALL be elevated by 35%, and at Ascendant Gleam a Lunar-Charged reaction any member of the team triggers SHALL also be elevated by 10%, Flins's own included.
+
+#### Scenario: Flins's own reaction is elevated by 35%
+
+- **GIVEN** Flins is at constellation 6 and the team is at Nascent Gleam
+- **WHEN** Flins triggers a Lunar-Charged reaction
+- **THEN** the reaction's elevation is raised by 35%
+
+#### Scenario: A teammate's reaction at Ascendant Gleam is elevated by 10%
+
+- **GIVEN** Flins is at constellation 6 and the team is at Ascendant Gleam
+- **WHEN** a teammate triggers a Lunar-Charged reaction
+- **THEN** the reaction's elevation is raised by 10%
+
+#### Scenario: Flins's own reaction at Ascendant Gleam is elevated by 45%
+
+- **GIVEN** Flins is at constellation 6 and the team is at Ascendant Gleam
+- **WHEN** Flins triggers a Lunar-Charged reaction
+- **THEN** the reaction's elevation is raised by 45%
+
+### Requirement: Unbuilt effects
+
+Northland Spearstorm, Thunderous Symphony, Constellation 2, the shorter Northland Spearstorm cooldown of Constellation 1, and the Elemental Mastery part of Constellation 4 SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects take no effect
+
+- **GIVEN** Flins is at constellation 1, 2 or 4
+- **WHEN** the player fights with Flins
+- **THEN** none of the unbuilt effects takes effect

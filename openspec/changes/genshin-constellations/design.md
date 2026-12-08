@@ -28,15 +28,12 @@ A switch its kit's engine cannot express is skipped, and the primitive it needs 
 | :---------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `amberKit.ts`     | 2             | A charged attack that reports the Bunny it lands on (`ChargedAttackLanded` names none)                                                                                                      |
 | `chevreuseKit.ts` | 1             | The Coordinated Tactics status applied to other members                                                                                                                                     |
-| `kazuhaKit.ts`    | 4             | Reading the character's Energy under 45 effects                                                                                                                                             |
 | `mikaKit.ts`      | 6             | A strike's CRIT DMG hook (one switch so far, below the four that build one)                                                                                                                 |
 | `kiraraKit.ts`    | 4             | The energy or shield a shield-protected member's hit gives                                                                                                                                  |
 | `ineffaKit.ts`    | 6             | The Lunar-Charged reaction's own attack, which the kit does not hear                                                                                                                        |
 | `kachinaKit.ts`   | 1, 2, 4, 6    | A Turbo Twirly mount or dismount, for Constellation 1's shard absorb; the Nightsoul points hook; the Turbo Drill Field's opponent count; a shield replaced or destroyed, and an AoE Geo hit |
 | `illugaKit.ts`    | 1             | The Lunar-Crystallize enhancement                                                                                                                                                           |
 | `mavuikaKit.ts`   | 2, 4, 6       | The Nightsoul effect (2); the Kiongozi talent (4); the All-Fire Armaments of The Named Moment (6)                                                                                           |
-
-Gorou's second and Lisa's second constellations are not built, and are not named in the table: their `paramList` holds no number for the effect their descriptions give (the seconds and the 25% DEF), so the kit has nothing to read.
 
 ## How it works
 

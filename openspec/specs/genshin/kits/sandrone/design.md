@@ -17,6 +17,7 @@ Sandrone's kit is its record and one behaviour module, `createSandroneKitBehavio
 - **Power Overdrive is waiting on its record.** Her burst's Power Overdrive form and the hits it deals are not built; the wiki's text gives its state, when her Decoding Power is under 50, and its longer intervals.
 - **Her Condensed Beam is not built.** Its charged attack label, "Charged Attack Condensed Beam DMG" in the wiki's advanced properties, is not read, so her charged attack deals Sweeping Fire alone.
 - **Her Stellar-Conduct and Stellar Swirl hits are not built.** Her Prism Shot's and Condensed Beam's Stellar hits, and the burst's Stellar hits, are the wiki's Stellar-Conduct and Radiance: Stellar Glimmer text (`Light of Rationalisme`), and they are not in her record.
+- **Her constellations are not built.** Constellation 1 needs Decoding mode and its Decoding Power, Constellation 2 the CRIT DMG of her condensed beams in Decoding mode, Constellation 4 the Prismatic Resonance Cannon's coordinated attack on her Stellar-Conduct and Stellar Swirl hits, and Constellation 6 the Condensed Cluster Beam and its Stellar Glimmer DMG bonus (`packages/genshin-world/src/services/kit/characters/sandroneKit.ts`).
 
 ## Provisional constants
 

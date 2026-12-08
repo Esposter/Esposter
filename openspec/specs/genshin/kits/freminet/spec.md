@@ -90,3 +90,12 @@ From constellation 4, a Shatter, Frozen, Superconduct or Stellar-Conduct that Fr
 - **GIVEN** Freminet is at constellation 3
 - **WHEN** his attack triggers a Shatter
 - **THEN** he gains no ATK
+
+### Requirement: Unbuilt effects
+
+Constellations 1 and 2 SHALL have no effect yet.
+
+#### Scenario: Constellations 1 and 2 add nothing
+
+- **WHEN** the player fights with Freminet while he has Constellation 1 or 2
+- **THEN** none of those constellations' effects take place

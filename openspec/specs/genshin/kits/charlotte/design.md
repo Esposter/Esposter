@@ -30,9 +30,9 @@ flowchart LR
 
 ## Key files
 
-| File                                                                 | Role                                                                                                                                                                                          |
-| :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/charlotteKit.ts` | `createCharlotteKitBehaviour`, Charlotte's kit with her strikes, charged attack and Spiritbreath Thorn, plunges, Framing's press and its marks, and Still Photo with its cast heal and Kamera |
+| File                                                                 | Role                                                                                                                                                                                                                         |
+| :------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/charlotteKit.ts` | `createCharlotteKitBehaviour`, Charlotte's kit with her strikes, charged attack and Spiritbreath Thorn, plunges, Framing's press and its marks, and Still Photo with its cast heal and Kamera, and Constellations 1, 2 and 4 |
 
 ## Sources
 

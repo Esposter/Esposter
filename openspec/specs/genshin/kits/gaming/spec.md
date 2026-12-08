@@ -91,3 +91,12 @@ From constellation 2, when Gaming receives healing whose share overflows, his AT
 - **GIVEN** Gaming is at constellation 1
 - **WHEN** a heal lands on him with some of its share overflowing
 - **THEN** no ATK buff is added
+
+### Requirement: Unbuilt effects
+
+Constellations 1, 4 and 6 SHALL have no effect yet.
+
+#### Scenario: Constellations 1, 4 and 6 add nothing
+
+- **WHEN** the player fights with Gaming while he has Constellation 1, 4 or 6
+- **THEN** none of those constellations' effects take place

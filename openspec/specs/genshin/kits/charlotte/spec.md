@@ -172,11 +172,11 @@ From constellation 4, each burst hit of Charlotte's on an enemy marked by Framin
 - **WHEN** Still Photo or Kamera strikes that enemy
 - **THEN** the hit deals no bonus DMG and gives no energy
 
-### Requirement: Constellation 6 is not built
+### Requirement: Unbuilt effects
 
-Charlotte's Constellation 6 SHALL NOT take effect, as it needs the Focused Impression mark of her hold, which is not built.
+Charlotte's Constellation 6 SHALL have no effect yet, as it needs the Focused Impression mark of her hold, which is not built.
 
-#### Scenario: Constellation 6 does nothing
+#### Scenario: Constellation 6 adds nothing
 
 - **GIVEN** Charlotte has Constellation 6
 - **WHEN** the player fights with Charlotte

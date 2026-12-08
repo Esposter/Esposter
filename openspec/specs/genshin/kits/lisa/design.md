@@ -11,6 +11,7 @@ Lisa's kit is its record and one behaviour module, `createLisaKitBehaviour`, on 
 - **Violet Arc's hold reads the stacks on each enemy it strikes.** A `stackedHit` sets the hold's multiplier and poise for each enemy by its Conductive stacks, 320% to 487% and poise 150 to 300 from the wiki (the level-1 hold rows: 320% with no stacks, 487.2% with three, `{cache-root}/genshin-wiki/Category_Lisa_Talents.json`), and consumes the stacks (`{cache-root}/gcsim-v2.47.2/internal/characters/lisa/skill.go` lines 177 to 191). The hold reaches 10.2 metres, gcsim's 10 metres with each enemy's 0.2 circle (`{cache-root}/gcsim-v2.47.2/internal/characters/lisa/skill.go` lines 162 to 164).
 - **Lightning Rose's Ascension 4 lowers the DEF of each enemy a discharge hits by 15% for 10 seconds.** The wiki's 4th Ascension Passive text (`{cache-root}/genshin-wiki/Category_Lisa_Talents.json`) and gcsim's `{cache-root}/gcsim-v2.47.2/internal/characters/lisa/asc.go` (lines 26 to 38, `Value: -0.15` for 600 frames) give the same values. The reduction is a status's `defenseReduction`, which the enemy's DEF takes off where a hit reads it. gcsim applies it after the hit that carries it, and the framework applies a hit's own status before pricing that hit (`strikeEnemy` in `packages/genshin-world/src/services/kit/strikeEnemy.ts` adds it from `kitHit.enemyStatus` before the hit is priced, and its `damage` reads each status's `defenseReduction` in the `getDamage` call), so the first discharge of a cast is priced with the reduction where gcsim's is not; the later discharges match, as the status refreshes on each one.
 - **Violet Arc's hold is released by itself at 4 seconds.** A kit's `elementalSkillMaximumHeldSeconds` (the member of the `Kit` interface in `packages/genshin-world/src/models/kit/Kit.ts`) caps the seconds a skill is held at its maximum, and the skill is released there, once (`stepKit`'s skill-hold cap in `packages/genshin-world/src/services/kit/stepKit.ts`): the hold level its seconds reach at that moment starts, as a skill with holds starts on its release (the comment on the `elementalSkillHolds` member of the `Kit` interface in `packages/genshin-world/src/models/kit/Kit.ts`), and holding on past it starts nothing again. The wiki's Violet Arc page gives the maximum of 4 seconds (`{cache-root}/genshin-wiki/Category_Lisa_Talents.json`).
+- **Constellations 1, 2 and 6 are built.** Constellation 1 regenerates 2 Energy for each opponent Violet Arc's hold strikes, 10 at most per hold (`{cache-root}/gcsim-v2.47.2/internal/characters/lisa/skill.go` lines 144 to 158). Constellation 2 raises Lisa's DEF by 25% while the skill is held, renewed on each step of the hold and ending a moment after its release (`packages/genshin-world/src/services/kit/characters/lisaKit.ts`). Constellation 6 gives each opponent within 5 metres of Lisa three stacks of Conductive when she takes the field, once every 5 seconds (`{cache-root}/gcsim-v2.47.2/internal/characters/lisa/cons.go` lines 8 to 22).
 
 ```mermaid
 flowchart TD
@@ -20,6 +21,10 @@ flowchart TD
     Hold --> Consume["Hold consumes the stacks"]
 ```
 
+## Not built
+
+- **Constellation 4 waits on gadgets.** Each discharge strikes up to three random enemies or gadgets within 7 metres, rolling the count of two or three as gcsim (MIT, v2.47.2) `lisa/burst.go` does (`https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/burst.go`), and the kit has no gadgets to strike, so the discharges reach enemies only.
+
 ## Provisional constants
 
 - **Conductive stacks never expire, and gcsim does not say how long they last.** `{cache-root}/gcsim-v2.47.2/internal/characters/lisa/skill.go` line 67 is a TODO asking that very question, so the no-expiry rule is the kit's own choice until a recording settles it.
@@ -27,9 +32,9 @@ flowchart TD
 
 ## Key files
 
-| File                                                            | Role                                                                                                               |
-| :-------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/lisaKit.ts` | `createLisaKitBehaviour`, Lisa's kit with Violet Arc's hold and Conductive stacks, and Lightning Rose's discharges |
+| File                                                            | Role                                                                                                                                          |
+| :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/lisaKit.ts` | `createLisaKitBehaviour`, Lisa's kit with Violet Arc's hold and Conductive stacks, Lightning Rose's discharges, and Constellations 1, 2 and 6 |
 
 ## Sources
 

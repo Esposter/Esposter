@@ -95,7 +95,7 @@ From Ascension 4, each hit of Lan Yan's Lustrous Moonrise SHALL add 774% of her 
 - **WHEN** the player casts her elemental burst
 - **THEN** each of its three hits adds 774% of her Elemental Mastery to its damage
 
-### Requirement: Lan Yan's stance and shield not yet built
+### Requirement: Unbuilt Lan Yan effects
 
 Lan Yan's Feathermoon Rings, her element-absorbing shield, her Ascension 1, the 309% of her Ascension 4 on the press and its rings, and her constellations 1 and 2 SHALL NOT take effect.
 

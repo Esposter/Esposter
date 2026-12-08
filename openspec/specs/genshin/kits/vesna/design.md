@@ -14,6 +14,7 @@ Vesna's kit is its record and one behaviour module, `createVesnaKitBehaviour` (`
 
 - **Armed for Action is waiting on its hooks.** Her armed strikes (ExtraAttack_AS) and the Anemo they deal are not built, so her strikes deal Physical damage in every state (no source yet, see Open).
 - **Her burst's Stellar Swirl hit is not built.** The cached For the Tsaritsa! page (`{cache-root}/genshin-wiki/Category_Vesna_Talents.json`) gives a Spirit Blade Stellar Swirl DMG row beside the Spirit Blade DMG, and her burst deals its Spirit Blade hit alone.
+- **Her constellations are not built.** Constellation 1 needs Armed for Action and its Windborne Sword at the highest level, Constellation 2 her Ascension Talent Rite of Spring's Procession, Constellation 4 her Ascension Talent Truth Prevails, and Constellation 6 Windborne Sword: Transpose and its Spirit Blades (`packages/genshin-world/src/services/kit/characters/vesnaKit.ts`).
 
 ## Key files
 

@@ -1,6 +1,6 @@
 ## Purpose
 
-Lisa's kit as built: four strikes, a charged attack, Violet Arc's press and its hold, released by itself at 4 seconds, Lightning Rose's thirty discharges, Constellation 1's Energy from the hold, and Constellation 6's Conductive when she takes the field, with the Lightning Rose activation dealing no damage and Constellations 2 and 4 not built.
+Lisa's kit as built: four strikes, a charged attack, Violet Arc's press and its hold, released by itself at 4 seconds, Lightning Rose's thirty discharges, and Constellations 1, 2 and 6, with the Lightning Rose activation dealing no damage and Constellation 4 not built.
 
 ## Requirements
 

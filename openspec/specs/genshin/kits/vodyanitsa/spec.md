@@ -1,6 +1,6 @@
 ## Purpose
 
-Vodyanitsa's kit as built: her four Hydro strikes, charged attack, plunges, Rechitativ: Sonorous Dawn and Koda: Sink With Thee, with the timings and hitmarks provisional and the Song of Ages Past effect not built.
+Vodyanitsa's kit as built: her four Hydro strikes, charged attack, plunges, Rechitativ: Sonorous Dawn and Koda: Sink With Thee, with the timings and hitmarks provisional, and the Song of Ages Past effect and her constellations not built.
 
 ## Requirements
 
@@ -44,3 +44,13 @@ Vodyanitsa's burst SHALL deal its one Hydro hit on the enemies within reach.
 
 - **WHEN** the player casts Vodyanitsa's burst
 - **THEN** one Hydro hit lands on the enemies within reach
+
+### Requirement: Unbuilt effects
+
+Vodyanitsa's Constellations 1, 2, 4 and 6 SHALL NOT take effect.
+
+#### Scenario: Unbuilt constellations do nothing
+
+- **GIVEN** Vodyanitsa has one of Constellations 1, 2, 4 or 6 unlocked
+- **WHEN** the player fights with Vodyanitsa
+- **THEN** that constellation has no effect

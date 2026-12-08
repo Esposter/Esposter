@@ -141,3 +141,13 @@ At constellation 4, Ring of Bursting Grenades SHALL let the next two holds of Sh
 - **GIVEN** Chevreuse is at constellation 3
 - **WHEN** the player casts Ring of Bursting Grenades and then holds Short-Range Rapid Interdiction Fire
 - **THEN** the hold starts its ordinary cooldown
+
+### Requirement: Unbuilt effects
+
+Constellation 6's team heal and stacked elemental damage bonus SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects do nothing
+
+- **GIVEN** Chevreuse has Constellation 6
+- **WHEN** the player holds Short-Range Rapid Interdiction Fire
+- **THEN** no team heal or stacked elemental damage bonus is applied

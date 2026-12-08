@@ -1,6 +1,6 @@
 ## Purpose
 
-Heizou's kit as built: his Anemo strikes, charged attack and plunges, Heartstopper Strike's press and full hold, and Fudou Style Vacuum Slugger with its Windmuster Iris, with his Constellation 4 Energy built, and his Ascension 1 passive, the full hold's Declension stacks and Conviction bonus, and Constellations 1, 2 and 6 left unbuilt.
+Heizou's kit as built: his Anemo strikes, charged attack and plunges, Heartstopper Strike's press and full hold, and Fudou Style Vacuum Slugger with its Windmuster Iris, with his Constellation 1 Normal Attack SPD and Constellation 4 Energy built, and his Ascension 1 passive, the full hold's Declension stacks and Conviction bonus, Constellation 1's Declension stack, and Constellations 2 and 6 left unbuilt.
 
 ## Requirements
 
@@ -84,6 +84,22 @@ Heizou's strikes, charged attack, plunges, skill and burst SHALL deal no poise.
 - **WHEN** any of his hits lands
 - **THEN** it deals no poise
 
+### Requirement: First constellation raises Normal Attack SPD on taking the field
+
+From constellation 1, taking the field SHALL raise Heizou's Normal Attack SPD by 15% for 5 seconds, once every 10 seconds.
+
+#### Scenario: Taking the field raises Normal Attack SPD
+
+- **GIVEN** Heizou is at constellation 1 and is off the field
+- **WHEN** the player swaps him onto the field
+- **THEN** his Normal Attack SPD is raised by 15% for 5 seconds
+
+#### Scenario: A swap back within 10 seconds raises nothing
+
+- **GIVEN** Heizou is at constellation 1 and took the field less than 10 seconds ago
+- **WHEN** the player swaps him onto the field again
+- **THEN** his Normal Attack SPD is not raised
+
 ### Requirement: Fourth constellation regenerates Energy on each aura check tag
 
 From constellation 4, each enemy a Windmuster Kick's aura check tags SHALL regenerate 9 Energy for Heizou for the first, and 1.5 Energy for each of the three after it in the same cast.
@@ -111,3 +127,13 @@ From constellation 4, each enemy a Windmuster Kick's aura check tags SHALL regen
 - **GIVEN** Heizou is at constellation 3
 - **WHEN** his burst's aura check tags an enemy
 - **THEN** no Energy is regenerated
+
+### Requirement: Unbuilt Heizou effects
+
+Heizou's Ascension 1 passive, the full hold's Declension stacks and Conviction bonus, Constellation 1's Declension stack, and Constellations 2 and 6 SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects do nothing
+
+- **GIVEN** Heizou has Ascension 1, Constellation 2 or Constellation 6 unlocked, or a Declension stack or Conviction bonus in play
+- **WHEN** the player fights with Heizou
+- **THEN** that effect has no effect

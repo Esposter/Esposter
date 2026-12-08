@@ -1,6 +1,6 @@
 ## Purpose
 
-Arlecchino's kit as built: her six strikes, charged attack, collision and two plunges, All Is Ash's Spike and Cleave and Balemoon Rising, with Constellation 6's CRIT on her Normal Attacks and Balemoon Rising built, and Bond of Life, the Blood-Debt Directive, her HP-debt heal, Constellations 1, 2 and 4 and Constellation 6's added DMG not built.
+Arlecchino's kit as built: her six strikes, charged attack, collision and two plunges, All Is Ash's Spike and Cleave, Balemoon Rising, the Blood-Debt Directive that the Cleave marks and the burst absorbs, and Constellations 2, 4 and 6's CRIT on her Normal Attacks and Balemoon Rising. Bond of Life, her HP-debt heal, Constellation 1 and Constellation 6's added DMG are not built.
 
 ## Requirements
 
@@ -90,6 +90,22 @@ Arlecchino's elemental skill SHALL have a cooldown of 30 seconds.
 - **WHEN** she tries to use it again within 30 seconds
 - **THEN** the skill is not available
 
+### Requirement: The Cleave marks enemies with a Blood-Debt Directive that the burst absorbs
+
+The Cleave's final hit SHALL mark each enemy it strikes with a Blood-Debt Directive for 30 seconds, and Balemoon Rising SHALL absorb the directives of the enemies in its area 22 frames after it starts.
+
+#### Scenario: The Cleave marks each enemy it strikes
+
+- **GIVEN** Arlecchino uses her Cleave and it strikes an enemy
+- **WHEN** its final hit lands
+- **THEN** the enemy carries a Blood-Debt Directive for 30 seconds
+
+#### Scenario: Balemoon Rising absorbs a marked enemy's directive
+
+- **GIVEN** an enemy in Balemoon Rising's area carries a Blood-Debt Directive
+- **WHEN** the burst's absorb runs 22 frames after it starts
+- **THEN** the enemy no longer carries the directive
+
 ### Requirement: Constellation 6 raises her Normal Attack and Balemoon Rising CRIT for 20 seconds after All Is Ash
 
 From Constellation 6, Arlecchino's Normal Attacks and Balemoon Rising SHALL have 10% more CRIT Rate and 70% more CRIT DMG for 20 seconds after she uses All Is Ash.
@@ -121,3 +137,57 @@ The Constellation 6 bonus SHALL start at most once every 15 seconds.
 - **GIVEN** the bonus started less than 15 seconds ago
 - **WHEN** Arlecchino uses All Is Ash again
 - **THEN** the bonus is not restarted, and runs out 20 seconds after it first started
+
+### Requirement: Constellation 2 queues Balemoon Bloodfire when a level 2 directive is absorbed
+
+From Constellation 2 on Ascension 1 or above, a Blood-Debt Directive is level 2, and absorbing a level 2 directive SHALL queue Balemoon Bloodfire, a Pyro hit of 900% on the primary target within a circle of radius 6.5 metres about it, at most once every 10 seconds.
+
+#### Scenario: An absorbed level 2 directive queues Balemoon Bloodfire
+
+- **GIVEN** Arlecchino has Constellation 2 and Ascension 1, and her Cleave has marked an enemy
+- **WHEN** Balemoon Rising absorbs that directive
+- **THEN** a Pyro hit of 900% is queued on the primary target
+
+#### Scenario: A level 1 directive queues no hit
+
+- **GIVEN** Arlecchino has Constellation 2 and Ascension 0, and her Cleave has marked an enemy
+- **WHEN** Balemoon Rising absorbs that directive
+- **THEN** no Balemoon Bloodfire hit is queued
+
+#### Scenario: Balemoon Bloodfire waits 10 seconds between hits
+
+- **GIVEN** Balemoon Bloodfire was queued less than 10 seconds ago
+- **WHEN** another level 2 directive is absorbed
+- **THEN** no further hit is queued
+
+### Requirement: Constellation 4 gives Energy and cuts the burst's cooldown when a directive is absorbed
+
+From Constellation 4, absorbing a Blood-Debt Directive SHALL give Arlecchino 15 Energy and cut her burst's cooldown by 2 seconds, at most once every 10 seconds.
+
+#### Scenario: An absorb gives Energy and cuts the burst's cooldown
+
+- **GIVEN** Arlecchino has Constellation 4 and her burst is on cooldown
+- **WHEN** Balemoon Rising absorbs a directive
+- **THEN** she gains 15 Energy and her burst's cooldown is 2 seconds shorter
+
+#### Scenario: A second absorb within 10 seconds gives nothing
+
+- **GIVEN** an absorb gave Energy and cut the cooldown less than 10 seconds ago
+- **WHEN** another directive is absorbed
+- **THEN** she gains no Energy and her burst's cooldown is unchanged
+
+### Requirement: Unbuilt effects
+
+Constellation 1 and Constellation 6's added damage to Balemoon Rising SHALL NOT take effect.
+
+#### Scenario: Constellation 1 changes no strike
+
+- **GIVEN** Arlecchino has Constellation 1
+- **WHEN** she strikes an enemy with any of her attacks
+- **THEN** the strike carries no Masque of the Red Death damage
+
+#### Scenario: Constellation 6 adds no damage to Balemoon Rising
+
+- **GIVEN** Arlecchino has Constellation 6 and her Constellation 6 bonus is running
+- **WHEN** Balemoon Rising strikes
+- **THEN** the strike gains no damage from Constellation 6 beyond its CRIT

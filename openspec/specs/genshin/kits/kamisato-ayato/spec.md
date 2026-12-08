@@ -89,3 +89,41 @@ At Constellation 4 casting Kamisato Art: Suiyuu SHALL give every party member 15
 - **GIVEN** Ayato is at Constellation 4
 - **WHEN** the player casts Kamisato Art: Suiyuu
 - **THEN** every party member gains 15% normal attack speed for 15 seconds
+
+### Requirement: Constellation 1 raises normal attacks on enemies at half health
+
+At Constellation 1 Ayato's normal attacks, Shunsuiken strikes included, SHALL raise their DMG Bonus by 40% against an enemy at half its HP or less.
+
+#### Scenario: A normal attack on an enemy at half health gets the bonus
+
+- **GIVEN** Ayato is at Constellation 1
+- **WHEN** his normal attack hits an enemy at half its HP or less
+- **THEN** that hit's DMG Bonus is raised by 40%
+
+#### Scenario: A normal attack on an enemy above half health gets no bonus
+
+- **GIVEN** Ayato is at Constellation 1
+- **WHEN** his normal attack hits an enemy above half its HP
+- **THEN** no DMG Bonus from Constellation 1 applies
+
+### Requirement: Constellation 6 adds a pair of Shunsuiken strikes after Kyouka
+
+At Constellation 6 each cast of Kamisato Art: Kyouka SHALL arm one extra pair of Shunsuiken strikes, each dealing 450% of Ayato's ATK, which the first enemy struck by a Shunsuiken strike while armed sets off.
+
+#### Scenario: The first Shunsuiken strike after Kyouka sets off the pair
+
+- **GIVEN** Ayato is at Constellation 6 and has cast Kamisato Art: Kyouka
+- **WHEN** a Shunsuiken strike hits an enemy
+- **THEN** the extra pair of strikes lands, each dealing 450% of his ATK
+
+#### Scenario: Later strikes set off no further pair
+
+- **GIVEN** Ayato is at Constellation 6 and the extra pair has already landed since the last Kyouka cast
+- **WHEN** another Shunsuiken strike hits an enemy
+- **THEN** no further pair lands
+
+#### Scenario: Below Constellation 6 no pair lands
+
+- **GIVEN** Ayato is at Constellation 5 and has cast Kamisato Art: Kyouka
+- **WHEN** a Shunsuiken strike hits an enemy
+- **THEN** no extra pair lands

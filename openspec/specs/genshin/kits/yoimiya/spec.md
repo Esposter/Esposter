@@ -1,6 +1,6 @@
 ## Purpose
 
-Yoimiya's kit as built, with Niwabi Fire-Dance's Blazing Arrows and Ryuukin Saxifrage's initial hit with Aurous Blaze and its explosion, her Constellation 1 extension and defeat ATK, her Constellation 2 Pyro CRIT bonus, her Constellation 4 cooldown cut on each explosion, her Constellation 6 extra Blazing Arrow, and her Ascension 4 ATK share left unbuilt.
+Yoimiya's kit as built, with Niwabi Fire-Dance's Blazing Arrows and Ryuukin Saxifrage's initial hit with Aurous Blaze and its explosion, her Constellation 1 extension and defeat ATK, her Constellation 2 Pyro CRIT bonus, her Constellation 4 cooldown cut on each explosion and her Constellation 6 extra Blazing Arrow, with her Ascension 4 ATK share left unbuilt.
 
 ## Requirements
 
@@ -128,7 +128,7 @@ From Constellation 4, each Aurous Blaze explosion SHALL cut Niwabi Fire-Dance's 
 - **WHEN** an Aurous Blaze explosion sets off
 - **THEN** Niwabi Fire-Dance's cooldown is unchanged
 
-### Requirement: Unbuilt Ascension 4 passive
+### Requirement: Unbuilt Yoimiya effects
 
 Yoimiya's Ascension 4 passive SHALL have no effect in the world yet.
 

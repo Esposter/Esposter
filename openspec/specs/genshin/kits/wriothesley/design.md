@@ -28,12 +28,12 @@ flowchart TD
 
 ## Key files
 
-| File                                                                              | Role                                                                                                                                                              |
-| :-------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/wriothesleyKit.ts`            | `createWriothesleyKitBehaviour`, Wriothesley's kit with his strikes, charged attack, plunges, Icefang Rush's enhancement, Prosecution Edict and Darkgold Wolfbite |
-| `packages/genshin-world/src/models/kit/KitStatus.ts`                              | `KitStatus`, which extends `KitSwapEndable` so a status such as Icefang Rush ends when its character leaves the field                                             |
-| `packages/genshin-world/src/data/kits/wriothesley.json`                           | The five Darkgold Wolfbite areas as a circle 8 metres ahead, with a radius of 8.94, approximating gcsim's 8 by 16 box                                             |
-| `scripts/src/services/genshinAssets/kits/gcsim/addGcsimNormalAttackCandidates.ts` | The stance pass that emits Chilling Penalty's normal attacks, with the enhanced boxes and the factor                                                              |
+| File                                                                              | Role                                                                                                                                                                                                                             |
+| :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/wriothesleyKit.ts`            | `createWriothesleyKitBehaviour`, Wriothesley's kit with his strikes, charged attack, plunges, Icefang Rush's enhancement, Prosecution Edict, Darkgold Wolfbite and Constellation 2's damage bonus through `getStrikeDamageBonus` |
+| `packages/genshin-world/src/models/kit/KitStatus.ts`                              | `KitStatus`, which extends `KitSwapEndable` so a status such as Icefang Rush ends when its character leaves the field                                                                                                            |
+| `packages/genshin-world/src/data/kits/wriothesley.json`                           | The five Darkgold Wolfbite areas as a circle 8 metres ahead, with a radius of 8.94, approximating gcsim's 8 by 16 box                                                                                                            |
+| `scripts/src/services/genshinAssets/kits/gcsim/addGcsimNormalAttackCandidates.ts` | The stance pass that emits Chilling Penalty's normal attacks, with the enhanced boxes and the factor                                                                                                                             |
 
 ## Sources
 

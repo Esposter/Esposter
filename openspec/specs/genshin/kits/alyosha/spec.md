@@ -53,3 +53,12 @@ Alyosha's burst SHALL deal no hit until its field and Tugarin hits are built.
 
 - **WHEN** the player casts Alyosha's burst
 - **THEN** no hit lands from the burst
+
+### Requirement: Unbuilt effects
+
+Constellations 2, 4 and 6 SHALL have no effect yet.
+
+#### Scenario: Constellations 2, 4 and 6 add nothing
+
+- **WHEN** the player casts Alyosha's burst while she has Constellation 2, 4 or 6
+- **THEN** none of those constellations' effects take place

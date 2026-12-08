@@ -1,6 +1,6 @@
 ## Purpose
 
-Jahoda's kit as built: her three strikes, a fully charged shot, a collision and two plunges, Savvy Strategy's pursuit with its flask and drains, and Hidden Aces' first hit, heals and robots, Constellation 6's Moonsign buff, and her Moonsign Benediction, Rooftop Dash, as her record holds it, with Ascension 1 and 4 and Constellations 2 and 4 built, her Meowball built, and Constellation 1 not yet built.
+Jahoda's kit as built: her three strikes, a fully charged shot, a collision and two plunges, Savvy Strategy's pursuit with its flask and drains, and Hidden Aces' first hit, heals and robots, Constellation 6's Moonsign buff, and her Moonsign Benediction, Rooftop Dash, as her record holds it, with Ascension 1 and 4 and Constellations 1, 2, 4 and 6 built, and her Meowball built.
 
 ## Requirements
 
@@ -187,3 +187,57 @@ At Ascendant Gleam, a full flask's drain SHALL start ten Meowballs, the first 12
 - **GIVEN** Meowballs are running
 - **WHEN** the player presses Savvy Strategy
 - **THEN** no further Meowball strikes
+
+### Requirement: Constellation 1's Meowball bounce
+
+At Constellation 1, a Meowball that strikes an enemy SHALL bounce half the time, 32 frames later, onto a random enemy within 8 metres of the one it struck, or onto that enemy when none is within 8 metres.
+
+#### Scenario: A Meowball bounces onto a nearby enemy
+
+- **GIVEN** Jahoda has Constellation 1 and a Meowball strikes an enemy
+- **WHEN** the bounce roll succeeds and another enemy stands within 8 metres of it
+- **THEN** a strike lands 32 frames later on that other enemy
+
+#### Scenario: A Meowball whose bounce roll fails lands once
+
+- **GIVEN** Jahoda has Constellation 1 and a Meowball strikes an enemy
+- **WHEN** the bounce roll fails
+- **THEN** no second strike lands
+
+#### Scenario: Below Constellation 1 a Meowball does not bounce
+
+- **GIVEN** Jahoda has no Constellation 1
+- **WHEN** a Meowball strikes an enemy
+- **THEN** no second strike lands
+
+### Requirement: Constellation 2 adds the second element at Ascendant Gleam
+
+At Ascendant Gleam from Constellation 2, the team's second most common element of Pyro, Hydro, Electro and Cryo SHALL add the effect Ascension 1 gives its most common element to Hidden Aces' robots and heals, the two effects adding up.
+
+#### Scenario: The second element adds to the most common one's effect
+
+- **GIVEN** Jahoda has Constellation 2 and Ascension 1 at Ascendant Gleam, with Pyro the team's most common element and Hydro its second
+- **WHEN** she casts Hidden Aces
+- **THEN** the robots' strikes deal 30% more damage and the heals 20% more
+
+#### Scenario: Below Constellation 2 only the most common element counts
+
+- **GIVEN** Jahoda has Constellation 1 and Ascension 1 at Ascendant Gleam, with Pyro the team's most common element and Hydro its second
+- **WHEN** she casts Hidden Aces
+- **THEN** the robots' strikes deal 30% more damage and the heals are not raised
+
+### Requirement: Constellation 4 gives energy on each robot absorb
+
+From Constellation 4, each time a Hidden Aces robot absorbs an aura, Jahoda SHALL gain 4 energy.
+
+#### Scenario: A robot's absorb gives Jahoda energy
+
+- **GIVEN** Jahoda has Constellation 4 and a robot is checking its circle
+- **WHEN** the robot absorbs an aura
+- **THEN** Jahoda gains 4 energy
+
+#### Scenario: Constellation 3 gives no absorb energy
+
+- **GIVEN** Jahoda has Constellation 3
+- **WHEN** a robot absorbs an aura
+- **THEN** Jahoda gains no energy from it

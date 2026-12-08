@@ -1,6 +1,6 @@
 ## Purpose
 
-Lyney's kit as built, with his four strikes, Prop Arrow with its Grin-Malkin Hat, collision and two plunges, Bewildering Lights' press, and Wondrous Trick: Miracle Parade's Explosive Firework with its hat, and what is left of his tap-released and partial-hold shots, his Prop Surplus, his hat's explosions and his passives.
+Lyney's kit as built, with his four strikes, Prop Arrow with its Grin-Malkin Hat, collision and two plunges, Bewildering Lights' press, Wondrous Trick: Miracle Parade's Explosive Firework with its hat, his Constellation 2 Crisp Focus and Constellation 4 Pyro RES cut, and what is left of his tap-released and partial-hold shots, his Prop Surplus, his hat's explosions and his passives.
 
 ## Requirements
 
@@ -64,6 +64,34 @@ From Constellation 4, the Prop Arrow's Pyrotechnic Strike SHALL cut the Pyro RES
 - **GIVEN** Lyney has Constellation 3
 - **WHEN** his Prop Arrow's Pyrotechnic Strike hits an opponent
 - **THEN** the opponent's Pyro RES is not reduced
+
+### Requirement: Constellation 2 Crisp Focus
+
+From Constellation 2, Crisp Focus SHALL gain a stack every 2 seconds while Lyney is on the field, up to 3 stacks, each raising his CRIT DMG by 20%, and swapping him off the field SHALL clear the stacks.
+
+#### Scenario: Crisp Focus gains a stack on the field
+
+- **GIVEN** Lyney has Constellation 2 and is on the field
+- **WHEN** 2 seconds pass
+- **THEN** his CRIT DMG is raised by 20%
+
+#### Scenario: Crisp Focus stops at three stacks
+
+- **GIVEN** Lyney has Constellation 2 and three Crisp Focus stacks
+- **WHEN** 2 more seconds pass on the field
+- **THEN** his CRIT DMG stays raised by 60%
+
+#### Scenario: Swapping off the field clears Crisp Focus
+
+- **GIVEN** Lyney has Constellation 2 and Crisp Focus stacks
+- **WHEN** the player swaps Lyney off the field
+- **THEN** the stacks and their CRIT DMG are removed
+
+#### Scenario: Constellation 1 gains no stack
+
+- **GIVEN** Lyney has Constellation 1 and is on the field
+- **WHEN** 2 seconds pass
+- **THEN** no Crisp Focus stack is gained
 
 ### Requirement: Unbuilt Lyney effects
 

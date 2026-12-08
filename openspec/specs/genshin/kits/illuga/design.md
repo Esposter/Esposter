@@ -41,10 +41,10 @@ flowchart TD
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                                                     |
-| :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/illugaKit.ts` | `createIllugaKitBehaviour`, his burst, the Nightingale's Song stacks and their Geo DMG bonus, Torchforger's Covenant's Lightkeeper's Oath, and Constellations 2, 4 and 6 |
-| `packages/genshin-world/src/data/kits/illuga.json`                | Illuga's overlay                                                                                                                                                         |
+| File                                                              | Role                                                                                                                                                                        |
+| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/illugaKit.ts` | `createIllugaKitBehaviour`, his burst, the Nightingale's Song stacks and their Geo DMG bonus, Torchforger's Covenant's Lightkeeper's Oath, and Constellations 1, 2, 4 and 6 |
+| `packages/genshin-world/src/data/kits/illuga.json`                | Illuga's overlay                                                                                                                                                            |
 
 ## Sources
 

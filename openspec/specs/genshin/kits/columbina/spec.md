@@ -65,6 +65,53 @@ A Gravity Ripple SHALL fire when the gravity reaches 60, clearing it.
 - **WHEN** the player presses Gravity Interference
 - **THEN** a Gravity Ripple fires at once
 
+### Requirement: Constellation 1 gives Energy or a shield from each Gravity Ripple
+
+From Constellation 1, each Gravity Ripple SHALL give the active member 6 Energy when its reaction is Lunar-Charged, and Columbina a Hydro shield of 12% of her max HP for 8 seconds when its reaction is Lunar-Crystallize.
+
+#### Scenario: A Lunar-Charged Gravity Ripple gives Energy
+
+- **GIVEN** Columbina has Constellation 1
+- **WHEN** a Gravity Ripple fires with Lunar-Charged as its reaction
+- **THEN** the active member gains 6 Energy
+
+#### Scenario: A Lunar-Crystallize Gravity Ripple shields Columbina
+
+- **GIVEN** Columbina has Constellation 1
+- **WHEN** a Gravity Ripple fires with Lunar-Crystallize as its reaction
+- **THEN** Columbina gains a Hydro shield of 12% of her max HP that stands for 8 seconds
+
+### Requirement: Constellation 2 speeds up gravity
+
+From Constellation 2, gravity SHALL build 34% faster than the 10 a second it builds at no constellation.
+
+#### Scenario: Gravity builds 34% faster at Constellation 2
+
+- **GIVEN** Columbina has Constellation 2 and Gravity Interference's field is standing
+- **WHEN** a Lunar reaction forms in the team
+- **THEN** gravity builds at 13.4 a second for the reaction's type for the next two seconds
+
+### Requirement: Constellation 2 raises her max HP from each Gravity Ripple
+
+From Constellation 2, each Gravity Ripple SHALL raise Columbina's max HP by 40% for 8 seconds.
+
+#### Scenario: A Gravity Ripple raises her max HP
+
+- **GIVEN** Columbina has Constellation 2
+- **WHEN** a Gravity Ripple fires
+- **THEN** her max HP is raised by 40% for 8 seconds
+
+### Requirement: Constellation 2 gives the active member a stat at Ascendant Gleam
+
+From Constellation 2 at Ascendant Gleam, each Gravity Ripple SHALL give the active member, for 8 seconds, the stat its reaction sets: Elemental Mastery for Lunar-Bloom, ATK for Lunar-Charged and DEF for Lunar-Crystallize.
+
+#### Scenario: A Lunar-Charged Gravity Ripple gives the active member ATK
+
+- **GIVEN** Columbina has Constellation 2 and her team is at Ascendant Gleam
+- **WHEN** a Gravity Ripple fires with Lunar-Charged as its reaction
+- **THEN** the active member gains ATK of 1% of Columbina's max HP for 8 seconds, ending when she is swapped out
+- **AND** any stat an earlier ripple of another reaction gave a member ends
+
 ### Requirement: Damage-over-time reach
 
 The damage-over-time field SHALL reach enemies within 4 metres, or within 6 metres while her team is at Ascendant Gleam.
@@ -233,3 +280,19 @@ Moondew Cleanse SHALL strike three Dendro hits that ignore all of each enemy's D
 - **GIVEN** Moondew Cleanse is playing
 - **WHEN** each of its three hits strikes an enemy
 - **THEN** each hit ignores all of that enemy's DEF, and her normal charged attack ignores none
+
+### Requirement: Unbuilt effects
+
+Constellation 4 SHALL have no effect yet, and Constellation 6's CRIT DMG SHALL not reach a Lunar reaction's own damage yet.
+
+#### Scenario: Constellation 4 adds nothing to a Gravity Ripple
+
+- **GIVEN** Columbina has Constellation 4
+- **WHEN** a Gravity Ripple fires
+- **THEN** the ripple gives no energy and deals no flat DMG
+
+#### Scenario: Constellation 6's CRIT DMG stays off a Lunar reaction's own damage
+
+- **GIVEN** Columbina is at Constellation 6 and a Lunar reaction forms within her burst's window
+- **WHEN** the reaction's own damage is priced
+- **THEN** the buff's CRIT DMG is not added to that damage

@@ -1,6 +1,6 @@
 ## Purpose
 
-Collei's kit as built: her four strikes, fully charged shot, collision and two plunges, Floral Brush's two hits, and Trump-Card Kitty's explosion and leap field, with Constellation 1's Energy Recharge off the field and Constellation 4's Elemental Mastery built, and her other passives and constellations 2 and 6 left unbuilt.
+Collei's kit as built: her four strikes, fully charged shot, collision and two plunges, Floral Brush's two hits, and Trump-Card Kitty's explosion and leap field, with Constellation 1's Energy Recharge off the field, Constellation 4's Elemental Mastery and Constellation 6's miniature Cuilein-Anbar built, and her other passives and Constellation 2 left unbuilt.
 
 ## Requirements
 
@@ -120,3 +120,35 @@ From Constellation 1, Collei SHALL gain 20% Energy Recharge while she is not the
 - **GIVEN** Collei has no constellation
 - **WHEN** her passive bonuses are read off the field
 - **THEN** she gains no Energy Recharge from it
+
+### Requirement: Constellation 6 summons a miniature Cuilein-Anbar from Floral Brush
+
+From Constellation 6, the first enemy each Floral Brush hits SHALL be struck by a miniature Cuilein-Anbar 22 frames later, once for each Floral Brush cast.
+
+#### Scenario: The first enemy a Floral Brush hits is struck again
+
+- **GIVEN** Collei has Constellation 6
+- **WHEN** the player presses Floral Brush and its first hit lands on an enemy
+- **THEN** that enemy takes the miniature Cuilein-Anbar's hit 22 frames later
+
+#### Scenario: Later hits of the same Floral Brush summon no further miniature
+
+- **GIVEN** Collei has Constellation 6 and a Floral Brush has already summoned its miniature
+- **WHEN** the Floral Brush's later hits land
+- **THEN** no further miniature Cuilein-Anbar is summoned by it
+
+#### Scenario: Below the sixth constellation Floral Brush summons nothing
+
+- **GIVEN** Collei has five constellations
+- **WHEN** the player presses Floral Brush
+- **THEN** no miniature Cuilein-Anbar is summoned
+
+### Requirement: Unbuilt effects
+
+Constellation 2's Sprout extension SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects do nothing
+
+- **GIVEN** Collei has Constellation 2
+- **WHEN** a party member's hit causes a Dendro reaction on an enemy
+- **THEN** no Sprout effect is extended

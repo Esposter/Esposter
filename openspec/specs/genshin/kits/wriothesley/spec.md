@@ -1,6 +1,6 @@
 ## Purpose
 
-Wriothesley's kit as built, with his five strikes, charged attack, plunges and Darkgold Wolfbite, Icefang Rush's enhancement of his normal attacks and Prosecution Edict, and what is left of his enhanced damage and hitboxes, Surging Blade, Gracious Rebuke and constellations.
+Wriothesley's kit as built, with his five strikes, charged attack, plunges and Darkgold Wolfbite, Icefang Rush's enhancement of his normal attacks, Prosecution Edict and Constellation 2's Darkgold Wolfbite bonus, and what is left of his enhanced damage and hitboxes, Surging Blade, Gracious Rebuke and Constellations 1, 4 and 6.
 
 ## Requirements
 

@@ -18,6 +18,10 @@ flowchart TD
 - **Ascension 4's Physical DMG Bonus is given to every deployed member, where gcsim raises the character on the field's (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/asc.go` lines 24 to 44, which check `Player.Active()`).** Only the character on the field strikes in the world, so the two differ only for a member's off-field summon.
 - **Sweeping Fervor's shield steps up on a count its hit keeps, and its level lives beside the shield.** The hit counts each enemy it strikes on a status that carries `KitStatus.stacks` for the hit's window, and each count raises the shield to the level it reaches, Lead-In at 2 and Rave at 3 (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/xinyan.go` lines 29 to 30), Ascension 1 lowering each by one (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/asc.go` lines 16 to 22). The level is a status that lasts as long as the shield, so a shield that breaks takes it with it (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/shield.go` lines 33 to 38, which drop the level to 1 when a strike breaks the shield, and lines 29 to 31, which do the same on its expiry). Rave's Pyro DoT is a field that strikes every 2 seconds while the shield stands at level 3 (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/skill.go` lines 99 to 121). The shield is set at the press when none stands (the timing is open, see Provisional constants). gcsim queues each level 13 frames after the hit (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/skill.go` lines 52 to 59), and here the level is decided at the strike.
 
+## Not built
+
+- **Constellation 1's Charged Attack SPD is not built.** The engine does not change a charged attack's speed, so the kit raises only her Normal Attack SPD, from a CRIT hit (`packages/genshin-world/src/services/kit/characters/xinyanKit.ts`).
+
 ## Provisional constants
 
 - **The charged attack's stand-in is open.** Its reach and hitmark frames are the fourth strike's (`{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/attack.go` lines 16, 19 and 21, hitmark 35, fan 270). The wiki's Dance on Fire page gives the charged attack's poise as 60 and 120 (`{cache-root}/genshin-wiki/Category_Xinyan_Talents.json`), where the record takes the fourth strike's, so its poise waits on the wiki's figures.
@@ -25,13 +29,13 @@ flowchart TD
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                                |
-| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/xinyanKit.ts` | `createXinyanKitBehaviour`, Xinyan's kit with Sweeping Fervor's shield and its Pyro DoT, and Riff Revolution's Physical hit and seven Pyro DoT hits |
+| File                                                              | Role                                                                                                                                                                              |
+| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/xinyanKit.ts` | `createXinyanKitBehaviour`, Xinyan's kit with Sweeping Fervor's shield and its Pyro DoT, Riff Revolution's Physical hit and seven Pyro DoT hits, and Constellations 1, 2, 4 and 6 |
 
 ## Sources
 
-- [gcsim v2.47.2](https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/xinyan), MIT: Xinyan's strikes' hitmarks, cancels, reaches and poise, Sweeping Fervor's hit and shield levels, Rave's DoT, Riff Revolution's hit, DoT and Constellation 2's pulses, and her Ascension 1, Ascension 4 and Constellations 2 and 4.
+- [gcsim v2.47.2](https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/xinyan), MIT: Xinyan's strikes' hitmarks, cancels, reaches and poise, Sweeping Fervor's hit and shield levels, Rave's DoT, Riff Revolution's hit, DoT and Constellation 2's pulses, and her Ascension 1, Ascension 4 and Constellations 1, 2 and 4 (`cons.go`). Constellation 6 takes the game's table's values, as the kit's comment names them.
 - [Riff Revolution](https://genshin-impact.fandom.com/wiki/Riff_Revolution), Genshin Impact Wiki: the poise of the Pyro DoT hits, 50 on the first and each later one. The cached copy is `{cache-root}/genshin-wiki/Category_Xinyan_Talents.json`, with its Dance on Fire, Sweeping Fervor and Riff Revolution pages.
 - Local copies: `{data-root}/genshin-parity/text/ExcelBinOutput/ProudSkillExcelConfigData.json` (groups 4431, 4432 and 4439, read by level) and `{cache-root}/gcsim-v2.47.2/internal/characters/xinyan/` (on disk; the line numbers above are its files').
 

@@ -15,6 +15,7 @@ Zibai's kit is its record and one behaviour module, `createZibaiKitBehaviour` (`
 - **Her shift's entry, Phase Shift Radiance and Spirit Steed's Stride are built.** Heaven and Earth Made Manifest enters the Lunar Phase Shift for her record's seconds, which the cached wiki text gives as at most 15s (`{cache-root}/genshin-wiki/Category_Zibai_Talents.json`). The shift gains 10 Radiance a second, 5 for a normal attack once every half second, and 35 for each nearby Lunar-Crystallize while Ascendant Gleam holds, once every four seconds (the same text). Spirit Steed's Stride spends 70 of it, resets that Moonsign cooldown, and the fourth Stride ends the shift. A Stride with less than 70 Radiance does not start, its action's start gate refusing it. Spirit Steed's Stride costs no cooldown in the shift: gcsim v2.47.2 has no Zibai to read one from, so Radiance alone gates it, and the cooldown Heaven and Earth Made Manifest left running on the party does not hold it back.
 - **The fourth normal attack's extra instance is built, gated by Ascendant Gleam.** The stance's fourth strike keeps its second hit, the Additional DMG the record and the label map already carry, and that hit lands only while the team is at Ascendant Gleam, through its landing condition, which reads the same Moonsign check as her Radiance. The cached wiki text describes that hit as the extra Geo instance (`{cache-root}/genshin-wiki/Category_Zibai_Talents.json`: the fourth attack deals an additional instance of Geo DMG).
 - **The second instance of Spirit Steed's Stride is Lunar-Crystallize.** Its hit's `lunarReactionType` is `LunarCrystallize`, from the cached wiki text, which says the second instance is Lunar-Crystallize Reaction DMG (`{cache-root}/genshin-wiki/Category_Zibai_Talents.json`, the Heaven and Earth Made Manifest page). The hit keeps its Geo element, and its scaling stat is not read yet.
+- **Constellation 2 reads the shift, not the reaction's element.** From Constellation 2, a Lunar-Crystallize reaction any party member triggers while Zibai's Lunar Phase Shift stands raises that reaction's DMG by 30%, the 0.3 from the table's paramList, as `getPartyReactionBonus` in `packages/genshin-world/src/services/kit/characters/zibaiKit.ts` gives it. Outside the shift nothing is added.
 
 ```mermaid
 flowchart TD
@@ -35,13 +36,16 @@ flowchart TD
 ## Not built
 
 - **Radiance on a hit on an enemy is not built.** A normal attack's Radiance is read at its first hit's hitmark, since no event tells the two apart.
+- **Constellation 1 is not built.** It needs Heaven and Earth Made Manifest's effects, which the kit does not build.
+- **Constellation 4 is not built.** It needs the Lunar Phase Shift's effects, which the kit does not build.
+- **Constellation 6 is not built.** It needs the Lunar Phase Shift's effects, which the kit does not build.
 
 ## Key files
 
-| File                                                             | Role                                                               |
-| :--------------------------------------------------------------- | :----------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/zibaiKit.ts` | `createZibaiKitBehaviour`, her shift's entry, Radiance and Strides |
-| `packages/genshin-world/src/data/kits/zibai.json`                | Zibai's overlay                                                    |
+| File                                                             | Role                                                                                                                           |
+| :--------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/zibaiKit.ts` | `createZibaiKitBehaviour`, her shift's entry, Radiance and Strides, and her Constellation 2 Lunar-Crystallize DMG in the shift |
+| `packages/genshin-world/src/data/kits/zibai.json`                | Zibai's overlay                                                                                                                |
 
 ## Sources
 

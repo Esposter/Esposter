@@ -1,6 +1,6 @@
 ## Purpose
 
-Layla's kit as built, with her strikes, charged attack, plunges, Nights of Formal Focus's hit and shield, and Starlight Slug's field, her Night Stars with the Shooting Stars they fire, Ascension 4, Constellation 2, Constellation 4's Dawn Star and Constellation 6, and what is left of her passives.
+Layla's kit as built, with her strikes, charged attack, plunges, Nights of Formal Focus's hit and shield, and Starlight Slug's field, her Night Stars with the Shooting Stars they fire, Ascension 4, Constellation 1's Curtain absorption, Constellation 2, Constellation 4's Dawn Star and Constellation 6, and what is left of her Ascension 1 passive and Constellation 1's team shields.
 
 ## Requirements
 
@@ -154,7 +154,7 @@ From Constellation 4, the first Shooting Star SHALL give every deployed member D
 - **WHEN** the first Shooting Star fires
 - **THEN** no member gains Dawn Star
 
-### Requirement: Ascension 1 and Constellation 1's team shields not yet built
+### Requirement: Unbuilt Layla effects
 
 Layla's Ascension 1 and Constellation 1's team shields SHALL NOT take effect.
 
@@ -163,3 +163,9 @@ Layla's Ascension 1 and Constellation 1's team shields SHALL NOT take effect.
 - **GIVEN** Layla has Ascension 1 unlocked
 - **WHEN** the player fights with Layla
 - **THEN** that effect has no effect
+
+#### Scenario: Constellation 1 gives no shield to other members
+
+- **GIVEN** Layla has Constellation 1
+- **WHEN** she uses Nights of Formal Focus
+- **THEN** no other deployed member gains a shield

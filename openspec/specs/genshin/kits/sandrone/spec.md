@@ -1,6 +1,6 @@
 ## Purpose
 
-Sandrone's kit as built: her three strikes, charged attack, plunges, Prism Shot and the burst's four hits, with the timings and hitmarks provisional and Power Overdrive and the Stellar hits not built.
+Sandrone's kit as built: her three strikes, charged attack, plunges, Prism Shot and the burst's four hits, with the timings and hitmarks provisional, and Power Overdrive, the Stellar hits and her constellations not built.
 
 ## Requirements
 
@@ -53,3 +53,13 @@ Sandrone's Power Overdrive SHALL NOT take effect.
 
 - **WHEN** the player uses Sandrone's burst in Power Overdrive
 - **THEN** no Power Overdrive hit lands
+
+### Requirement: Unbuilt effects
+
+Sandrone's Constellations 1, 2, 4 and 6 SHALL NOT take effect.
+
+#### Scenario: Unbuilt constellations do nothing
+
+- **GIVEN** Sandrone has one of Constellations 1, 2, 4 or 6 unlocked
+- **WHEN** the player fights with Sandrone
+- **THEN** that constellation has no effect

@@ -1,6 +1,6 @@
 ## Purpose
 
-Kinich's kit as built: his three strikes outside the Nightsoul Blessing, his skill's press entering the blessing with its points, and the blessing's Loop Shots and blind spot.
+Kinich's kit as built: his three strikes outside the Nightsoul Blessing, his charged attack, plunges, burst and Ajaw's lasers, his skill's press entering the blessing with its points, the blessing's Loop Shots and blind spot, and Constellation 4's Loop Shot energy and burst damage. The Scalespiker Cannon, Constellations 1, 2 and 6, Constellation 4's Scalespiker energy, and his Ascension passives are not built.
 
 ## Requirements
 
@@ -84,15 +84,37 @@ Kinich's burst SHALL summon the Ajaw, which fires six Dendro lasers at the prima
 - **THEN** the first laser lands on the primary target
 - **AND** each following laser lands 145 or 150 frames after the one before until six have landed
 
-### Requirement: Nightsoul effects not yet built
+### Requirement: Constellation 4 Loop Shot Energy and burst damage
 
-Kinich's Scalespiker Cannon, his Ascension 1 and 4 and Constellations 1, 2, 4 and 6 SHALL NOT take effect until the Nightsoul hook is built.
+From Constellation 4, each Loop Shot in the blessing SHALL restore 5 Energy, once every 2.8 seconds, and Kinich's burst SHALL deal 70% more damage.
 
-#### Scenario: Nightsoul-dependent effects do nothing
+#### Scenario: A Loop Shot restores Energy once every 2.8 seconds
 
-- **GIVEN** Kinich has Constellation 1 or any other Nightsoul-dependent Ascension or constellation
+- **GIVEN** Kinich has Constellation 4 and is in the Nightsoul Blessing
+- **WHEN** two Loop Shots start within 2.8 seconds
+- **THEN** Kinich gains 5 Energy once
+
+#### Scenario: The burst deals 70% more damage at Constellation 4
+
+- **GIVEN** Kinich has Constellation 4
+- **WHEN** his Ajaw's Dragon Breath lasers strike
+- **THEN** each laser deals 70% more damage
+
+### Requirement: Unbuilt effects
+
+Kinich's Scalespiker Cannon, his Ascension 1 and 4, Constellations 1, 2 and 6, and Constellation 4's Scalespiker Energy SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects do nothing
+
+- **GIVEN** Kinich has Constellation 1, 2 or 6, or his Ascension 1 or 4 is unlocked
 - **WHEN** the player fights with Kinich
-- **THEN** no Nightsoul-based effect is applied
+- **THEN** none of those effects is applied
+
+#### Scenario: Constellation 4 gives no Scalespiker Energy
+
+- **GIVEN** Kinich has Constellation 4 and is in the Nightsoul Blessing
+- **WHEN** the player presses his skill
+- **THEN** no Energy is gained from Constellation 4
 
 ### Requirement: Blessing gains points and lasts ten and a sixth seconds
 

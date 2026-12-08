@@ -1,6 +1,6 @@
 ## Purpose
 
-Zhongli's kit as built, with the Stone Steles, the Jade Shield and its RES cut, and Planet Befall's meteor, and what is left of Resonant Waves, Chrysos and his other constellations.
+Zhongli's kit as built, with the Stone Steles, the Jade Shield and its RES cut, Planet Befall's meteor, and his Constellations 1, 2, 4 and 6, and what is left of Resonant Waves and Petrification.
 
 ## Requirements
 
@@ -37,6 +37,22 @@ Dominus Lapidis SHALL summon a Stone Stele 3 metres ahead of Zhongli, which reso
 
 - **GIVEN** the most steles already stand
 - **WHEN** Zhongli presses Dominus Lapidis again
+- **THEN** the newest stele ends as the new one lands
+
+### Requirement: First constellation's second stele
+
+From Constellation 1, two Stone Steles SHALL stand at once, and a press replaces the newest only once two stand.
+
+#### Scenario: A second stele stands beside the first
+
+- **GIVEN** Zhongli has Constellation 1 and one Stone Stele stands
+- **WHEN** the player presses Dominus Lapidis
+- **THEN** a second Stone Stele rises 3 metres ahead of Zhongli and both stand
+
+#### Scenario: A press with two steles standing replaces the newest
+
+- **GIVEN** Zhongli has Constellation 1 and two Stone Steles stand
+- **WHEN** the player presses Dominus Lapidis
 - **THEN** the newest stele ends as the new one lands
 
 ### Requirement: Jade Shield
@@ -101,11 +117,27 @@ Planet Befall SHALL drop a meteor 5 metres ahead of Zhongli, with a circle of ra
 - **WHEN** the player casts Planet Befall
 - **THEN** a Jade Shield is cast as the burst starts
 
+### Requirement: Constellation 6 converts the Jade Shield's damage into healing
+
+From Constellation 6, 40% of the damage the Jade Shield absorbs SHALL heal the active character, and no single heal SHALL exceed 8% of that character's Max HP.
+
+#### Scenario: Absorbed damage heals the active character
+
+- **GIVEN** Zhongli has Constellation 6 and the Jade Shield stands
+- **WHEN** the shield absorbs damage whose 40% is under 8% of the active character's Max HP
+- **THEN** the active character heals 40% of the absorbed damage
+
+#### Scenario: Healing stops at 8% of Max HP
+
+- **GIVEN** Zhongli has Constellation 6 and the Jade Shield stands
+- **WHEN** the shield absorbs damage whose 40% is over 8% of the active character's Max HP
+- **THEN** the active character heals 8% of its Max HP
+
 ### Requirement: Unbuilt constellations and effects
 
-Resonant Waves, Chrysos, Bounty of Dominator, Petrification and the hold's Geo drain SHALL have no effect in the world yet.
+Resonant Waves, Petrification, including Topaz, Unbreakable and Fearless' longer Petrification, and the hold's Geo drain SHALL have no effect in the world yet.
 
-#### Scenario: Shield absorbs without further effect
+#### Scenario: Shield absorbs without Resonant Waves
 
 - **WHEN** the Jade Shield absorbs a strike
-- **THEN** no Resonant Waves or Chrysos effect follows
+- **THEN** no Resonant Waves effect follows

@@ -136,3 +136,25 @@ From constellation 4, the Bloom reaction DMG of each Dendro Core Kaveh's Bloom l
 - **GIVEN** Kaveh is at constellation 4
 - **WHEN** an Overloaded's damage is priced for him
 - **THEN** it is raised by nothing
+
+### Requirement: Sixth constellation queues Pairidaeza's Light during Painted Dome
+
+From constellation 6, a Normal, Charged or Plunging Attack of Kaveh's that hits an enemy during Painted Dome SHALL queue Pairidaeza's Light on that enemy, a Dendro AoE of 61.8% of his ATK in a radius of 4 metres, once every 3 seconds.
+
+#### Scenario: A hit during Painted Dome queues Pairidaeza's Light
+
+- **GIVEN** Kaveh is at constellation 6 and Painted Dome's stance stands
+- **WHEN** his normal attack hits an enemy
+- **THEN** Pairidaeza's Light lands on that enemy
+
+#### Scenario: Pairidaeza's Light comes once every 3 seconds
+
+- **GIVEN** Kaveh is at constellation 6 and Pairidaeza's Light was queued less than 3 seconds ago
+- **WHEN** another of his attacks hits an enemy during Painted Dome
+- **THEN** no further Pairidaeza's Light is queued
+
+#### Scenario: Outside Painted Dome nothing is queued
+
+- **GIVEN** Kaveh is at constellation 6 and Painted Dome's stance does not stand
+- **WHEN** his normal attack hits an enemy
+- **THEN** no Pairidaeza's Light is queued

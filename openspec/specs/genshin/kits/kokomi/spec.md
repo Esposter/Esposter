@@ -1,6 +1,6 @@
 ## Purpose
 
-Kokomi's kit as built: three strikes, a charged attack, Bake-Kurage's ripples and heal field, and Nereid's Ascension with its Ceremonial Garment stance, with her passives, Constellation 4's garment speed and energy, and Constellation 6 built, and Constellations 1 and 2 not built.
+Kokomi's kit as built: three strikes, a charged attack, Bake-Kurage's ripples and heal field, and Nereid's Ascension with its Ceremonial Garment stance, with her passives, Constellation 1's Hydro hit, Constellation 4's garment speed and energy, and Constellation 6 built, and Constellation 2 not built.
 
 ## Requirements
 
@@ -98,15 +98,27 @@ Kokomi's plunge attacks SHALL land half a second after they start, provisionally
 - **WHEN** the player starts a plunge attack
 - **THEN** the plunge lands half a second after it starts
 
-### Requirement: Kokomi's Constellations 1 and 2 not yet built
+### Requirement: Constellation 1's Hydro hit after the garment's combo
 
-Kokomi's Constellations 1 and 2 SHALL NOT take effect.
+From Constellation 1, the garment's final normal attack of the combo SHALL add a Hydro hit of 30% of Kokomi's Max HP in a circle of 1.2 metres about her, while the Ceremonial Garment stands.
 
-#### Scenario: Constellations do nothing
+#### Scenario: The final garment attack adds a Hydro hit
 
-- **GIVEN** Kokomi has Constellation 1 or 2 unlocked
-- **WHEN** the player fights with Kokomi
-- **THEN** that constellation has no effect
+- **GIVEN** Kokomi has Constellation 1 and the Ceremonial Garment stands
+- **WHEN** her final normal attack of the combo strikes
+- **THEN** a Hydro hit of 30% of her Max HP lands in a circle of 1.2 metres about her
+
+#### Scenario: Earlier garment attacks add nothing
+
+- **GIVEN** Kokomi has Constellation 1 and the Ceremonial Garment stands
+- **WHEN** her first or second normal attack of the combo strikes
+- **THEN** no extra Hydro hit lands
+
+#### Scenario: No garment, no hit
+
+- **GIVEN** Kokomi has Constellation 1 and no Ceremonial Garment stands
+- **WHEN** her final normal attack of the combo strikes
+- **THEN** no extra Hydro hit lands
 
 ### Requirement: Constellation 6's Hydro DMG Bonus
 
@@ -123,3 +135,13 @@ From Constellation 6, a Normal or Charged Attack's heal by Kokomi on a member at
 - **GIVEN** Kokomi has Constellation 6
 - **WHEN** her Charged Attack heals a member at 79% HP
 - **THEN** her Hydro strikes deal no more DMG
+
+### Requirement: Unbuilt effects
+
+Kokomi's Constellation 2 SHALL NOT take effect.
+
+#### Scenario: Constellation 2 does nothing
+
+- **GIVEN** Kokomi has Constellation 2 unlocked
+- **WHEN** the player fights with Kokomi
+- **THEN** Constellation 2 has no effect

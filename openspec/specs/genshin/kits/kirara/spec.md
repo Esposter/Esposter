@@ -1,6 +1,6 @@
 ## Purpose
 
-Kirara's kit as built: four strikes, a charged attack, Tail-Flicking Flying Kick with its shield and holds, and Secret Art: Surprise Dispatch's Cat Grass Cardamoms, with her Ascension 4 passive and Constellation 6's team buff built, and her Ascension 1 passive and Constellations 1, 2 and 4 not built.
+Kirara's kit as built: four strikes, a charged attack, Tail-Flicking Flying Kick with its shield and holds, and Secret Art: Surprise Dispatch's Cat Grass Cardamoms, with her Ascension 4 passive, Constellation 1's extra Cardamoms and Constellation 6's team buff built, and her Ascension 1 passive and Constellations 2 and 4 not built.
 
 ## Requirements
 
@@ -81,12 +81,28 @@ At Constellation 6, Kirara's skill or burst SHALL give each deployed party membe
 - **WHEN** she uses her burst
 - **THEN** no elemental DMG Bonus buff is granted
 
-### Requirement: Kirara's Ascension 1 passive and Constellations 1, 2 and 4 not yet built
+### Requirement: Constellation 1's extra Cardamoms
 
-Kirara's Ascension 1 passive and Constellations 1, 2 and 4 SHALL NOT take effect.
+From Constellation 1, Secret Art: Surprise Dispatch SHALL place one more Cat Grass Cardamom for every 8,000 of Kirara's Max HP, up to four more beside its six.
+
+#### Scenario: Max HP adds a Cardamom for every 8,000
+
+- **GIVEN** Kirara has Constellation 1 and 16,000 Max HP
+- **WHEN** she casts Secret Art: Surprise Dispatch
+- **THEN** eight Cat Grass Cardamoms are placed
+
+#### Scenario: Extra Cardamoms cap at four
+
+- **GIVEN** Kirara has Constellation 1 and 40,000 Max HP
+- **WHEN** she casts Secret Art: Surprise Dispatch
+- **THEN** ten Cat Grass Cardamoms are placed
+
+### Requirement: Unbuilt effects
+
+Kirara's Ascension 1 passive and Constellations 2 and 4 SHALL NOT take effect.
 
 #### Scenario: Passives and unbuilt constellations do nothing
 
-- **GIVEN** Kirara has her Ascension 1 passive or Constellation 1, 2 or 4 unlocked
+- **GIVEN** Kirara has her Ascension 1 passive or Constellation 2 or 4 unlocked
 - **WHEN** the player fights with Kirara
 - **THEN** that passive or constellation has no effect

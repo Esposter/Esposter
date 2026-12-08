@@ -185,9 +185,9 @@ From Constellation 2, once Cliffbreaker's Banner is unleashed, every deployed me
 - **WHEN** a teammate's normal attack strikes
 - **THEN** no Constellation 2 bonus applies
 
-### Requirement: Constellation 6 not built
+### Requirement: Unbuilt effects
 
-Yun Jin's Constellation 6 SHALL give no effect yet.
+Yun Jin's Constellation 6 SHALL give no effect.
 
 #### Scenario: Constellation 6 changes nothing
 

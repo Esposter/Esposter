@@ -97,3 +97,12 @@ From her sixth constellation, Hunter's Vigil SHALL raise Clorinde's CRIT Rate by
 - **GIVEN** Clorinde has five constellations
 - **WHEN** the player uses Hunter's Vigil
 - **THEN** her CRIT Rate and CRIT DMG are unchanged
+
+### Requirement: Unbuilt effects
+
+Clorinde's Constellations 1, 2 and 4 SHALL have no effect yet.
+
+#### Scenario: Constellations 1, 2 and 4 add nothing
+
+- **WHEN** the player fights with Clorinde while she has Constellation 1, 2 or 4
+- **THEN** none of those constellations' effects take place

@@ -59,7 +59,7 @@ Kyougen: Five Ceremonial Plays SHALL land five strikes on the target, beginning 
 
 ### Requirement: Constellation 1 and 6 while Windfavored
 
-While Windfavored, Constellation 1 SHALL make Kuugo: Fushoudan 10% faster, and Constellation 6 SHALL give each of its hits an extra instance of 40% of its DMG, as Normal Attack DMG. Kuugo: Toufukai, the charged attack, SHALL NOT be sped, and Constellation 6's Kuugoryoku restoration SHALL NOT take effect.
+While Windfavored, Constellation 1 SHALL make Kuugo: Fushoudan 10% faster, and Constellation 6 SHALL give each of its hits an extra instance of 40% of its DMG, as Normal Attack DMG. Kuugo: Toufukai, the charged attack, SHALL NOT be sped.
 
 #### Scenario: Constellation 6 adds an instance on a Windfavored Fushoudan hit
 
@@ -75,10 +75,16 @@ While Windfavored, Constellation 1 SHALL make Kuugo: Fushoudan 10% faster, and C
 
 ### Requirement: Unbuilt Wanderer effects
 
-Wanderer's Dash, Jump, the skydweller swap lock, his passives, his Ascension effects and the constellation effects the kit does not build SHALL NOT take effect.
+Wanderer's Dash, Jump, the skydweller swap lock, his passives, his Ascension effects, Constellation 2, Constellation 4 and Constellation 6's Kuugoryoku restoration SHALL NOT take effect.
 
 #### Scenario: Unbuilt effects do nothing
 
-- **GIVEN** Wanderer has a Dash, Jump, swap lock or passive effect unlocked
+- **GIVEN** Wanderer has a Dash, Jump, swap lock, passive, Constellation 2 or Constellation 4 effect unlocked
 - **WHEN** the player fights with Wanderer
 - **THEN** that effect has no effect
+
+#### Scenario: Constellation 6 restores no Kuugoryoku
+
+- **GIVEN** Wanderer has Constellation 6 and is Windfavored
+- **WHEN** Kuugo: Fushoudan hits an opponent
+- **THEN** no Kuugoryoku is restored

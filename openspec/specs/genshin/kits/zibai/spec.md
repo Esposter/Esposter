@@ -1,6 +1,6 @@
 ## Purpose
 
-Zibai's kit as built: her four strikes, charged attack, plunges and burst's two hits, Lunar Phase Shift with its own strikes and the fourth strike's extra instance at Ascendant Gleam, with her timings provisional.
+Zibai's kit as built: her four strikes, charged attack, plunges and burst's two hits, Lunar Phase Shift with its own strikes, the fourth strike's extra instance at Ascendant Gleam and her Constellation 2 Lunar-Crystallize DMG in the shift, with her timings provisional and her Constellations 1, 4 and 6 left unbuilt.
 
 ## Requirements
 
@@ -42,3 +42,29 @@ In Lunar Phase Shift, Zibai's fourth normal attack SHALL deal its second hit, an
 - **GIVEN** Zibai is in Lunar Phase Shift and the team is not at Ascendant Gleam
 - **WHEN** her fourth normal attack lands
 - **THEN** only its first hit lands
+
+### Requirement: Constellation 2 raises Lunar-Crystallize DMG in the shift
+
+From Constellation 2, while Zibai's Lunar Phase Shift stands, every party member's Lunar-Crystallize DMG SHALL be raised by 30%.
+
+#### Scenario: A Lunar-Crystallize in the shift is raised
+
+- **GIVEN** Zibai has Constellation 2 and is in Lunar Phase Shift
+- **WHEN** a party member triggers Lunar-Crystallize
+- **THEN** that Lunar-Crystallize DMG is raised by 30%
+
+#### Scenario: Outside the shift nothing is raised
+
+- **GIVEN** Zibai has Constellation 2 and is not in Lunar Phase Shift
+- **WHEN** a party member triggers Lunar-Crystallize
+- **THEN** its DMG is not raised
+
+### Requirement: Unbuilt Zibai effects
+
+Zibai's Constellations 1, 4 and 6 SHALL NOT take effect.
+
+#### Scenario: Unbuilt constellations do nothing
+
+- **GIVEN** Zibai has Constellation 1, 4 or 6 unlocked
+- **WHEN** the player fights with Zibai
+- **THEN** that constellation has no effect

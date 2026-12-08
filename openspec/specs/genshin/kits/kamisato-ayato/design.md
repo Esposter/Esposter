@@ -28,9 +28,10 @@ flowchart TD
 
 ## Key files
 
-| File                                                             | Role                                                                                                                                                                                        |
-| :--------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/genshin-world/src/services/kit/characters/ayatoKit.ts` | `createAyatoKitBehaviour`, Ayato's kit with his strikes, charged attack and plunges, Kamisato Art: Kyouka with its Soukai Kanka stance and Namisen stacks, and Kamisato Art: Suiyuu's field |
+| File                                                                              | Role                                                                                                                                                                                        |
+| :-------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/genshin-world/src/services/kit/characters/ayatoKit.ts`                  | `createAyatoKitBehaviour`, Ayato's kit with his strikes, charged attack and plunges, Kamisato Art: Kyouka with its Soukai Kanka stance and Namisen stacks, and Kamisato Art: Suiyuu's field |
+| `packages/genshin-world/src/services/kit/characters/ayato/getNamisenStacksMax.ts` | The Namisen stack cap, five from Constellation 2                                                                                                                                            |
 
 ## Sources
 

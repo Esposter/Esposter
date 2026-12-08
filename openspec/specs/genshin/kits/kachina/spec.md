@@ -1,6 +1,6 @@
 ## Purpose
 
-Kachina's kit as built: her four strikes, charged attack, plunges and burst's Geo hit, with her Constellation 1 Energy built, her skill's Turbo Twirly left unbuilt and most timings provisional.
+Kachina's kit as built: her four strikes, charged attack, plunges and burst's Geo hit, with her Constellation 1 Energy built, her skill's Turbo Twirly left unbuilt, Constellations 2, 4 and 6 not built, and most timings provisional.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ Kachina's four normal attacks SHALL play in order from the attack button, with o
 
 ### Requirement: Constellation 1 Energy from a shard or a Lunar-Crystallize
 
-From constellation 1, a Crystallize shard any member picks up, or a Lunar-Crystallize any member triggers, SHALL give Kachina 3 Energy, once every 5 seconds. Her absorb of nearby shards on mounting or dismounting Turbo Twirly SHALL NOT take effect yet.
+From constellation 1, a Crystallize shard any member picks up, or a Lunar-Crystallize any member triggers, SHALL give Kachina 3 Energy, once every 5 seconds.
 
 #### Scenario: A second shard pickup within 5 seconds gives no Energy
 
@@ -72,3 +72,19 @@ Kachina's skill SHALL play its 48-frame animation and SHALL deal no hit yet.
 - **WHEN** the player presses the skill
 - **THEN** its 48-frame animation plays
 - **AND** no hit lands
+
+### Requirement: Unbuilt effects
+
+Kachina's absorb of nearby shards on mounting or dismounting Turbo Twirly, and her Constellations 2, 4 and 6, SHALL NOT take effect.
+
+#### Scenario: Mounting Turbo Twirly absorbs no nearby shard
+
+- **GIVEN** Kachina has Constellation 1 and Crystallize shards lie nearby
+- **WHEN** she mounts or dismounts Turbo Twirly
+- **THEN** no nearby shard is absorbed
+
+#### Scenario: Constellations 2, 4 and 6 change nothing
+
+- **GIVEN** Kachina has Constellation 2, 4 or 6
+- **WHEN** the player fights with her
+- **THEN** those constellations have no effect

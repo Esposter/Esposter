@@ -1,6 +1,6 @@
 ## Purpose
 
-Thoma's kit as built: Blazing Blessing's hit, shield and Pyro infusion, and Crimson Ooyoroi's initial hit with its Fiery Collapses and their shield, with Flaming Assault from Ascension 4, with Constellations 2, 4 and 6 built, and his Ascension 1 passive and Constellation 1 left unbuilt.
+Thoma's kit as built: Blazing Blessing's hit, shield and Pyro infusion, and Crimson Ooyoroi's initial hit with its Fiery Collapses and their shield, with Flaming Assault from Ascension 4, with Constellations 1, 2, 4 and 6 built, and his Ascension 1 passive left unbuilt.
 
 ## Requirements
 
@@ -107,3 +107,35 @@ Constellation 1 SHALL cut Blazing Blessing's and Crimson Ooyoroi's cooldowns by 
 - **GIVEN** Thoma has Constellation 1 and his Blazing Barrier protects an ally
 - **WHEN** the ally is attacked and the shield takes part of the strike
 - **THEN** both cooldowns drop by 3 seconds, and no further cut comes for 20 seconds
+
+### Requirement: Constellation 2 holds Crimson Ooyoroi for three seconds longer
+
+At Constellation 2 Crimson Ooyoroi SHALL stand for 18 seconds, three seconds past its 15.
+
+#### Scenario: Crimson Ooyoroi stands 18 seconds at Constellation 2
+
+- **GIVEN** Thoma has Constellation 2
+- **WHEN** the player casts the burst, Crimson Ooyoroi
+- **THEN** Crimson Ooyoroi stands for 18 seconds
+
+#### Scenario: Below Constellation 2 Crimson Ooyoroi stands 15 seconds
+
+- **GIVEN** Thoma has Constellation 1
+- **WHEN** the player casts the burst, Crimson Ooyoroi
+- **THEN** Crimson Ooyoroi stands for 15 seconds
+
+### Requirement: Constellation 4 restores 15 Energy to Thoma after Crimson Ooyoroi
+
+At Constellation 4 casting Crimson Ooyoroi SHALL restore 15 Energy to Thoma 8 frames into the burst.
+
+#### Scenario: Thoma gains 15 Energy 8 frames into the burst
+
+- **GIVEN** Thoma has Constellation 4
+- **WHEN** the player casts the burst, Crimson Ooyoroi
+- **THEN** Thoma gains 15 Energy 8 frames later
+
+#### Scenario: Below Constellation 4 the burst restores no Energy
+
+- **GIVEN** Thoma has Constellation 3
+- **WHEN** the player casts the burst, Crimson Ooyoroi
+- **THEN** no Energy is restored by it

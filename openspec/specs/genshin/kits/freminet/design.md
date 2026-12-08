@@ -14,7 +14,7 @@ flowchart LR
   GATE -->|"passes at Constellation 6"| CRIT["CRIT DMG stacks, up to three"]
 ```
 
-Not built: Pressurized Floe's Pers Time stance, which holds the frost of each strike and the stacks it gains, and the detonation that replaces the skill on its next press; Shadowhunter's Ambush's stalking state, which lowers the skill's cooldown to three seconds and resets it (`burst.go:16`, `skill.go:92-95`); his ascension passives (`asc.go:21`, `:28`); and Constellations 1 and 2, which act on the stance's pressure attacks (`cons.go:24-35`, the 15% CRIT Rate) and on the Energy each unleashed Shattering Pressure restores.
+Not built: Pressurized Floe's Pers Time stance, which holds the frost of each strike and the stacks it gains, and the detonation that replaces the skill on its next press; Shadowhunter's Ambush's stalking state, which lowers the skill's cooldown to three seconds and resets it (`burst.go:16`, `skill.go:92-95`); his ascension passives (`asc.go:21`, `:28`); and Constellations 1 and 2, which wait on that stance and its detonation, as they act on the stance's pressure attacks (`cons.go:24-35`, the 15% CRIT Rate) and on the Energy each unleashed Shattering Pressure restores.
 
 ## Decisions
 
@@ -23,9 +23,9 @@ Not built: Pressurized Floe's Pers Time stance, which holds the frost of each st
 
 ## Key files
 
-| File                                                                | Role                                                                                                                                               |
-| :------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/freminetKit.ts` | `createFreminetKitBehaviour`, Freminet's kit with his strikes, charged attack, plunges, Pressurized Floe's upward thrust and Shadowhunter's Ambush |
+| File                                                                | Role                                                                                                                                                                                                  |
+| :------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/freminetKit.ts` | `createFreminetKitBehaviour`, Freminet's kit with his strikes, charged attack, plunges, Pressurized Floe's upward thrust, Shadowhunter's Ambush, and Constellations 4 and 6's stacks on his reactions |
 
 ## Sources
 

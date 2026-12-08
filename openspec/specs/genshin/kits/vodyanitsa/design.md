@@ -22,6 +22,7 @@ flowchart TD
 
 - **The Song of Ages Past effect is waiting on its module.** Her press starts it (the cached Rechitativ page's info text), and its Horn of Spring's Call and healing (the page's Horn of Spring's Call DMG and Song of Ages Past healing rows) are not built, so her skill deals its press alone.
 - **Her burst's Song of Ages Past bonus is not built.** The cached Koda page gives a Song of Ages Past DMG Bonus column, and Koda: Sink With Thee deals its hit alone.
+- **Her constellations are not built.** Constellation 1 needs the ATK bonus each Song of Ages Past healing tick gives, Constellation 2 the CRIT DMG of Horn of Spring's Call's Two Voices and Song of Ages Past's extension, Constellation 4 the Max HP and heal changes Song of Ages Past's healing makes, and Constellation 6 Two Voices on all members and the Stellar Swirl DMG they deal (`packages/genshin-world/src/services/kit/characters/vodyanitsaKit.ts`).
 
 ## Key files
 

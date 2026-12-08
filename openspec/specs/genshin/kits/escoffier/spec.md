@@ -1,6 +1,6 @@
 ## Purpose
 
-Escoffier's kit as built: her three normal attacks, charged attack, low, high and collision plunges, Low-Temperature Cooking with its Frosty Parfait ticks and Surging Blade, Scoring Cuts with its heal, and Rehab Diet from Ascension 1. Her Cryo and Hydro RES shred from Ascension 4 is built, as is her Constellation 1, and her Constellations 2, 4 and 6 wait on their hooks.
+Escoffier's kit as built: her three normal attacks, charged attack, low, high and collision plunges, Low-Temperature Cooking with its Frosty Parfait ticks and Surging Blade, Scoring Cuts with its heal, Rehab Diet from Ascension 1, her Cryo and Hydro RES shred from Ascension 4, and Constellations 1 and 4. Constellations 2 and 6 are not built.
 
 ## Requirements
 
@@ -104,3 +104,64 @@ From Ascension 1, Scoring Cuts SHALL also start Rehab Diet, a field of nine heal
 - **GIVEN** Rehab Diet has healed the active character once at Ascension 1
 - **WHEN** an ATK buff is put on her before the next heal falls
 - **THEN** that heal is larger than the one before it
+
+### Requirement: Constellation 1 gives Cryo strikes 60% CRIT DMG while her window is open
+
+From Constellation 1, on Ascension 4 with a team of only Cryo and Hydro members, Escoffier's skill and burst SHALL open a 15-second window in which each deployed member's Cryo strikes gain 60% CRIT DMG.
+
+#### Scenario: Casting the skill opens the window
+
+- **GIVEN** Escoffier has Constellation 1 and Ascension 4, and her team holds only Cryo and Hydro members
+- **WHEN** the player presses Low-Temperature Cooking
+- **THEN** the window opens for 15 seconds
+
+#### Scenario: A Cryo strike gains CRIT DMG while the window is open
+
+- **GIVEN** the window is open
+- **WHEN** a deployed member's Cryo strike lands
+- **THEN** the strike has 60% more CRIT DMG
+
+#### Scenario: A non-Cryo strike gains no CRIT DMG
+
+- **GIVEN** the window is open
+- **WHEN** a deployed member's Hydro strike lands
+- **THEN** the strike gains no CRIT DMG from Constellation 1
+
+### Requirement: Constellation 4 adds Rehab Diet ticks and Energy
+
+From Constellation 4, Rehab Diet SHALL have six more ticks, and each tick SHALL roll against Escoffier's CRIT Rate for one more heal of her ATK, at most seven to a Rehab Diet, restoring 2 Energy for each roll that succeeds.
+
+#### Scenario: Rehab Diet ticks fifteen times at Constellation 4
+
+- **GIVEN** Escoffier is at Constellation 4 and Ascension 1
+- **WHEN** Scoring Cuts is cast
+- **THEN** Rehab Diet ticks fifteen times
+
+#### Scenario: A tick that rolls under her CRIT Rate adds a heal and Energy
+
+- **GIVEN** Escoffier is at Constellation 4 and fewer than seven extra heals have been added to the running Rehab Diet
+- **WHEN** a Rehab Diet tick rolls at or under her CRIT Rate
+- **THEN** the tick heals the active character for one more share of her ATK
+- **AND** Escoffier gains 2 Energy
+
+#### Scenario: Extra heals stop at seven
+
+- **GIVEN** seven extra heals have been added to the running Rehab Diet
+- **WHEN** a later tick falls
+- **THEN** no further extra heal is added
+
+### Requirement: Unbuilt effects
+
+Constellations 2 and 6 SHALL NOT take effect.
+
+#### Scenario: Constellation 2 changes nothing
+
+- **GIVEN** Escoffier has Constellation 2 and Frosty Parfait holds
+- **WHEN** another member's Cryo normal attack hits an enemy
+- **THEN** the hit gains no damage from Constellation 2
+
+#### Scenario: Constellation 6 adds no Frozen Parfait strike
+
+- **GIVEN** Escoffier has Constellation 6 and Frosty Parfait holds
+- **WHEN** the active character's normal attack hits an enemy
+- **THEN** no Special-Grade Frozen Parfait strike is queued by Constellation 6

@@ -1,6 +1,6 @@
 ## Purpose
 
-Albedo's kit as built: his strikes, charged attack and plunges, with Solar Isotoma and its Transient Blossoms and Rite of Progeniture's Fatal Blossoms, with his Ascension 1 and 4 passives built, his Constellations 1 and 2 built, his Constellation 4's plunging attack bonus in the field built, and his Constellation 6's DMG bonus in the field built.
+Albedo's kit as built: his strikes, charged attack and plunges, with Solar Isotoma and its Transient Blossoms and Rite of Progeniture's Fatal Blossoms, with his Ascension 1 and 4 passives built, his Constellations 1, 2, 4 and 6 built, and what is left of Constellation 2's Fatal Reckoning on the burst's first hit, Constellation 4's Silver Isotoma clause and Calcite Might's DEF-scaled clause unbuilt.
 
 ## Requirements
 
@@ -51,6 +51,22 @@ Rite of Progeniture's Fatal Blossoms SHALL appear only while the burst's field s
 - **GIVEN** Tectonic Tide has ended
 - **WHEN** the burst's remaining frames pass
 - **THEN** no further Fatal Blossom appears
+
+### Requirement: Constellation 1's Energy and DEF
+
+From Constellation 1, each Transient Blossom SHALL regenerate 1.2 Energy for Albedo, and casting Solar Isotoma SHALL raise his DEF by 50% for 20 seconds.
+
+#### Scenario: A Transient Blossom regenerates Energy
+
+- **GIVEN** Albedo has Constellation 1 and Solar Isotoma stands
+- **WHEN** a Transient Blossom is set off
+- **THEN** Albedo regenerates 1.2 Energy
+
+#### Scenario: Solar Isotoma raises DEF
+
+- **GIVEN** Albedo has Constellation 1
+- **WHEN** he casts Abiogenesis: Solar Isotoma
+- **THEN** his DEF is raised by 50% for 20 seconds
 
 ### Requirement: Constellation 2's Fatal Reckoning adds flat damage to the Fatal Blossoms
 
@@ -147,3 +163,25 @@ From Constellation 6, the active party member SHALL have its DMG raised 17% for 
 - **GIVEN** Albedo has Constellation 5
 - **WHEN** the active member stands within a standing Solar Isotoma's field under a Crystallize shield
 - **THEN** its DMG is not raised by Constellation 6
+
+### Requirement: Unbuilt Albedo effects
+
+Constellation 2's Fatal Reckoning on the burst's first hit, Constellation 4's Silver Isotoma clause and Calcite Might's DEF-scaled clause SHALL NOT take effect.
+
+#### Scenario: The burst's first hit takes no Fatal Reckoning
+
+- **GIVEN** Albedo has Constellation 2 and four Fatal Reckoning stacks
+- **WHEN** he casts Rite of Progeniture: Tectonic Tide
+- **THEN** its first hit deals no Fatal Reckoning damage
+
+#### Scenario: Calcite Might adds no DEF-scaled damage
+
+- **GIVEN** Albedo has Ascension 1 and Solar Isotoma stands
+- **WHEN** a Transient Blossom deals its damage
+- **THEN** it deals no extra damage scaled by his DEF from Calcite Might
+
+#### Scenario: Silver Isotoma clause adds nothing
+
+- **GIVEN** Albedo has Constellation 4
+- **WHEN** the player fights with Albedo
+- **THEN** the Silver Isotoma clause has no effect

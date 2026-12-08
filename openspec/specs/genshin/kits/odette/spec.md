@@ -1,6 +1,6 @@
 ## Purpose
 
-Odette's kit as built: her five strikes, charged attack, plunges, Adagio's press and Presto's four hits, with the timings and hitmarks provisional, and the Polestar Field and the Stellar Vortex placed for the combat's Stellar reactions. Her skill's recast, her Dance Double and her burst's Stellar Glimmer damage are not built.
+Odette's kit as built: her five strikes, charged attack, plunges, Adagio's press and Presto's four hits, with the timings and hitmarks provisional, the Polestar Field and the Stellar Vortex placed for the combat's Stellar reactions, and her Dance Double with its skill recast. Her constellations and her burst's Stellar Glimmer damage are not built.
 
 ## Requirements
 
@@ -128,11 +128,25 @@ While Odette is deployed, her Stellar Jubilee passive SHALL enable Stellar-Condu
 - **WHEN** Odette is deployed
 - **THEN** a Superconduct becomes a Stellar-Conduct and a Cryo Swirl becomes a Stellar Swirl for the party
 
-### Requirement: Recast, Dance Double and Stellar Glimmer not built
+### Requirement: Her skill and burst summon a Dance Double
 
-Odette's skill recast, her Dance Double and her burst's extra Stellar Glimmer damage SHALL NOT take effect.
+Odette's elemental skill and elemental burst SHALL each summon a Dance Double, which attacks Plume and Wing in turn while it stands, and her skill recast SHALL restart a standing one.
 
-#### Scenario: Skill summons no Dance Double
+#### Scenario: Skill summons a Dance Double
 
 - **WHEN** the player presses Odette's elemental skill
-- **THEN** no Dance Double is summoned, and no hit beyond the press lands
+- **THEN** a Dance Double is summoned, and it attacks in turn at provisional timings
+
+#### Scenario: Skill recast restarts a standing Dance Double
+
+- **WHEN** the player uses Odette's skill recast while a Dance Double stands
+- **THEN** the Dance Double restarts on a Plume from the recast
+
+### Requirement: Unbuilt effects
+
+Odette's Constellation 1, 2, 4 and 6 effects and her burst's extra Stellar Glimmer damage SHALL NOT take effect.
+
+#### Scenario: Constellations and Stellar Glimmer damage do nothing
+
+- **WHEN** the player casts Odette's elemental burst at any constellation
+- **THEN** no constellation effect applies, and no Stellar Glimmer damage is added to its hits

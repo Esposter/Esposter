@@ -1,6 +1,6 @@
 ## Purpose
 
-Vesna's kit as built: her six strikes, charged attack, plunges, The Art of Victory and For the Tsaritsa!, with the timings and hitmarks provisional and Armed for Action not built.
+Vesna's kit as built: her six strikes, charged attack, plunges, The Art of Victory and For the Tsaritsa!, with the timings and hitmarks provisional, and Armed for Action and her constellations not built.
 
 ## Requirements
 
@@ -53,3 +53,13 @@ Vesna's Armed for Action form SHALL NOT take effect.
 
 - **WHEN** the player uses Vesna's strikes while Armed for Action is active
 - **THEN** the strikes deal Physical damage, as they do outside the form
+
+### Requirement: Unbuilt effects
+
+Vesna's Constellations 1, 2, 4 and 6 SHALL NOT take effect.
+
+#### Scenario: Unbuilt constellations do nothing
+
+- **GIVEN** Vesna has one of Constellations 1, 2, 4 or 6 unlocked
+- **WHEN** the player fights with Vesna
+- **THEN** that constellation has no effect

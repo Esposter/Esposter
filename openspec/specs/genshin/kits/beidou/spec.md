@@ -131,3 +131,18 @@ From constellation four, a hit Beidou takes while she is on the field SHALL give
 - **GIVEN** Beidou is at constellation three
 - **WHEN** an enemy's strike costs her HP and a normal attack hit lands
 - **THEN** no extra hit follows that hit
+
+### Requirement: Unbuilt effects
+
+Constellations 1 and 2 SHALL have no effect yet, and Constellation 4's extra hit SHALL not follow her charged attack.
+
+#### Scenario: Constellations 1 and 2 add nothing
+
+- **WHEN** the player casts Stormbreaker or presses Tidecaller while Beidou has Constellation 1 or 2
+- **THEN** none of those constellations' effects take place
+
+#### Scenario: Constellation 4 adds no hit to a charged attack
+
+- **GIVEN** Beidou is at constellation four and is on the field, and an enemy's strike has cost her HP within the last 10 seconds
+- **WHEN** her charged attack hits an enemy
+- **THEN** no extra Electro hit follows it

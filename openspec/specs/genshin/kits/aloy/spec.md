@@ -56,3 +56,15 @@ Prophecies of Dawn SHALL strike the enemies inside its circle, which sits at its
 - **GIVEN** Aloy casts Prophecies of Dawn
 - **WHEN** the burst strikes
 - **THEN** it strikes the enemies inside its circle
+
+### Requirement: Unbuilt effects
+
+Aloy's six constellations, the clearing of her coil stacks after she leaves the field and her Coil and Rushing Ice normal attack bonuses SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects do nothing
+
+- **GIVEN** Aloy has any of her six constellations unlocked
+- **WHEN** the player fights with Aloy
+- **THEN** no constellation effect applies
+- **AND** her coil stacks are not cleared when she leaves the field
+- **AND** her normal attacks gain no Coil or Rushing Ice bonus

@@ -1,6 +1,6 @@
 ## Purpose
 
-Durin's kit as built, with his four strikes, charged attack, provisional plunges, Tap E's window, the Confirmation of Purity and Denial of Darkness recasts, and both Dragon bursts, and what is left waiting on the passive and particle hooks.
+Durin's kit as built, with his four strikes, charged attack, provisional plunges, Tap E's window, the Confirmation of Purity and Denial of Darkness recasts, both Dragon bursts, Constellation 2's DMG Bonus and Constellation 6's DEF ignore, with his passives, Constellations 1 and 4, Constellation 6's burst states and the recasts' particles not built.
 
 ## Requirements
 
@@ -104,6 +104,54 @@ Each burst SHALL leave a Dragon that strikes the primary target in twenty ticks 
 - **GIVEN** a Dragon is standing
 - **WHEN** Durin casts another burst
 - **THEN** the Dragon standing ends
+
+### Requirement: Constellation 2 DMG Bonus after a burst
+
+From Constellation 2, for 20 seconds after a burst, a reaction the team triggers, or a Pyro or Dendro hit on a Burning enemy, SHALL give each deployed member a 50% DMG Bonus of the elements involved for 6 seconds.
+
+#### Scenario: A reaction in the window gives its elements a bonus
+
+- **GIVEN** Durin has Constellation 2 and cast a burst 10 seconds ago
+- **WHEN** the team triggers Vaporize
+- **THEN** each deployed member gains 50% Hydro and Pyro DMG Bonus for 6 seconds
+
+#### Scenario: A Pyro hit on a Burning enemy gives Pyro and Dendro a bonus
+
+- **GIVEN** Durin has Constellation 2, cast a burst 10 seconds ago, and an enemy is Burning
+- **WHEN** a Pyro hit lands on it
+- **THEN** each deployed member gains 50% Pyro and Dendro DMG Bonus for 6 seconds
+
+#### Scenario: No bonus once the window has passed
+
+- **GIVEN** Durin has Constellation 2 and 20 seconds have passed since his last burst
+- **WHEN** the team triggers Vaporize
+- **THEN** no DMG Bonus is given
+
+### Requirement: Constellation 6 ignores 30% of DEF on the burst
+
+From Constellation 6, Durin's Elemental Burst SHALL ignore 30% of the enemy's DEF.
+
+#### Scenario: The burst ignores 30% of DEF
+
+- **GIVEN** Durin has Constellation 6
+- **WHEN** his Elemental Burst deals damage
+- **THEN** 30% of the enemy's DEF is ignored
+
+#### Scenario: A normal attack ignores no DEF
+
+- **GIVEN** Durin has Constellation 6
+- **WHEN** his normal attack deals damage
+- **THEN** no DEF is ignored
+
+### Requirement: Unbuilt effects
+
+Durin's passives, Constellations 1 and 4, Constellation 6's effects in his two burst states, and the Pyro particles of his recasts SHALL NOT take effect.
+
+#### Scenario: Unbuilt effects take no effect
+
+- **GIVEN** Durin has Constellation 1, 4 or 6, or one of his passives
+- **WHEN** he casts a burst or a recast
+- **THEN** none of the unbuilt effects takes effect
 
 ### Requirement: Provisional plunges
 
