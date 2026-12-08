@@ -4,7 +4,7 @@ import type { HostedAssetLock } from "hosted-assets";
 import { checkHasLockAt } from "#src/services/hostedAssets/checkHasLockAt";
 import { HOSTED_ASSET_RETENTION_MS } from "#src/services/hostedAssets/constants";
 import { getCommitsOf } from "#src/services/hostedAssets/getCommitsOf";
-import { readLockAt } from "#src/services/hostedAssets/readLockAt";
+import { readHistoryLockAt } from "#src/services/hostedAssets/readHistoryLockAt";
 import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
 import { runGit } from "#src/services/shared/runGit";
 
@@ -24,6 +24,6 @@ export const readLiveHostedAssetLocks = (
   ];
   const remoteLocks = [...new Set(revisions)]
     .filter((revision) => checkHasLockAt(product, revision))
-    .map((revision) => readLockAt(product, revision));
+    .map((revision) => readHistoryLockAt(product, revision));
   return [workingTreeLock, ...remoteLocks];
 };
