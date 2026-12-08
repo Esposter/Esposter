@@ -76,6 +76,22 @@ Ring of Bursting Grenades SHALL land an Explosive Grenade circle of radius 6 met
 - **THEN** each shell lands in the area round the primary target
 - **AND** the shells land even though they explode after the burst's animation ends
 
+### Requirement: Constellation 2 explodes after a hold hits an enemy
+
+At constellation 2, each hit of Short-Range Rapid Interdiction Fire on an enemy SHALL set off two Pyro explosions 1.5 metres to either side of the body's facing, once every 10 seconds.
+
+#### Scenario: A hold hit sets off two explosions
+
+- **GIVEN** Chevreuse is at constellation 2
+- **WHEN** her hold hits an enemy
+- **THEN** two Pyro explosions land, one either side of the body's facing, each after 0.6 to 1 second
+
+#### Scenario: Below constellation 2 a hold sets off nothing
+
+- **GIVEN** Chevreuse is at constellation 1
+- **WHEN** her hold hits an enemy
+- **THEN** no explosion lands
+
 ### Requirement: Constellation 4 waives the hold's cooldown after the Ring
 
 At constellation 4, Ring of Bursting Grenades SHALL let the next two holds of Short-Range Rapid Interdiction Fire start with no cooldown, for six seconds from the cast, and a Ring cast again restarts the two holds.

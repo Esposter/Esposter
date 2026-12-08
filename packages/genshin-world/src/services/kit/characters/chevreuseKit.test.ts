@@ -1,6 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -9,12 +10,14 @@ import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { CHEVREUSE_CHARACTER_ID, createChevreuseKitBehaviour } from "#src/services/kit/characters/chevreuseKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { readCharacterKitRecord } from "#src/services/kit/readCharacterKitRecord.test";
 import { takeOne } from "@esposter/shared";
@@ -120,5 +123,37 @@ describe(createChevreuseKitBehaviour, () => {
     expect.hasAssertions();
 
     expect(getAttackBuff(fireOverchargedBall(3))).toBe(0);
+  });
+});
+
+describe("constellation 2", () => {
+  test("a hold's hit on an enemy sets off two Pyro explosions 1.5 metres either side of the facing, once every 10 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createChevreuseCombatant(), constellationCount: 2 };
+    const context = createKitTestContext(combatant);
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const hold = takeOne(CHEVREUSE_KIT.elementalSkillHolds ?? []);
+    const strike: KitStrike = { body: context.body, combatant, hit: takeOne(hold.action.hits) };
+    takeOne(hold.action.hits).onStrike?.(context, strike, enemy);
+    takeOne(hold.action.hits).onStrike?.(context, strike, enemy);
+
+    const strikes: KitStrike[] = [];
+    for (let frame = 0; frame < 40; frame++) {
+      stepKitEffects(FIXED_STEP_SECONDS, context);
+      strikes.push(...context.strikes);
+    }
+
+    expect(
+      strikes.map((landed) => [
+        landed.hit.element,
+        landed.hit.talentMultiplier,
+        landed.target === enemy,
+        landed.hitbox?.offset.x,
+      ]),
+    ).toStrictEqual([
+      [Element.Pyro, 1.2, true, -1.5],
+      [Element.Pyro, 1.2, true, 1.5],
+    ]);
   });
 });

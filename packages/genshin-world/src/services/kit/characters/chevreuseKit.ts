@@ -1,12 +1,18 @@
+import type { Enemy } from "#src/models/enemy/Enemy";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitHit } from "#src/models/kit/KitHit";
+import type { KitHitbox } from "#src/models/kit/KitHitbox";
+import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
+import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_2, CONSTELLATION_4, STRIKE_TARGETING_AREA } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
@@ -14,13 +20,36 @@ import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { takeOne } from "@esposter/shared";
 
 export const CHEVREUSE_CHARACTER_ID = 10_000_090;
 const CONSTELLATION_4_SECONDS = 6;
 const CONSTELLATION_4_SHOTS = 2;
 const CONSTELLATION_4_STATUS_ID = "chevreuse-constellation-4";
+// Constellation 2, Sniper Induced Explosion, as gcsim (MIT, v2.47.2) chevreuse/cons.go gives it: after her hold hits a
+// Target, two Pyro explosions of radius 3 land 1.5 metres to either side of the body's facing, each 0.6 to 1 second
+// Later at 120% of her Skill DMG, and once every 10 seconds
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/cons.go
+const CONSTELLATION_2_ICD_ID = "chevreuse-c2-icd";
+const CONSTELLATION_2_ICD_SECONDS = 10;
+const CONSTELLATION_2_BOMB_OFFSET = 1.5;
+const CONSTELLATION_2_BOMB_RADIUS = 3;
+const CONSTELLATION_2_BOMB_MIN_DELAY_SECONDS = 0.6;
+const CONSTELLATION_2_BOMB_DELAY_RANGE_SECONDS = 0.4;
+const CONSTELLATION_2_BOMB_HIT: KitHit = {
+  attackTag: AttackTag.ElementalSkill,
+  element: Element.Pyro,
+  gauge: 1,
+  hitArea: { ...STRIKE_TARGETING_AREA, radius: CONSTELLATION_2_BOMB_RADIUS },
+  hitmarkSeconds: 0,
+  poiseDamage: 25,
+  talentMultiplier: 1.2,
+};
 // Overloaded reactions set the Overcharged Ball going for the next hold, as gcsim's overcharged-ball subscription does,
 // Whoever triggers them, until a hold casts the ball
 const OVERCHARGED_BALL_STATUS_ID = "chevreuse-overcharged-ball";
@@ -58,65 +87,88 @@ const waiveHoldCooldown = ({ activeCombatant: combatant, kitEffectState, party }
   const { skillCooldownSeconds } = getPartyMember(party, combatant.characterId);
   changeKitSkillCooldown(party, combatant.characterId, -skillCooldownSeconds);
 };
-// Chevreuse's behaviour: an Overloaded reaction sets the Overcharged Ball going, and the hold casts the ball in place
-// Of Its own shot while it is going, spending it. Constellation 4 is built: Ring of Bursting Grenades sets a status
-// That the Next two holds spend, and a hold it lets through starts with no cooldown. Constellation 1 needs the
-// Coordinated Tactics status on other members, which the kit does not apply. Constellation 2 needs the chain explosions
-// After the Hold hits a target, and Constellation 6 needs the hold's 12-second healing effect and the team heals it
-// Triggers
-export const createChevreuseKitBehaviour = (): KitBehaviour => ({
-  // Ring of Bursting Grenades sets the Constellation 4 waiver going, its two shots and six seconds restarted by each
-  // Ring
-  burst: {
-    onStart: ({ activeCombatant: combatant, kitEffectState }) => {
-      // Constellation 4: Ring of Bursting Grenades lets the next two holds within six seconds start with no cooldown.
-      // Each hold it lets through spends one of the status's two shots.
-      // The gcsim (MIT) chevreuse/burst.go and skill.go give it that way.
-      // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/skill.go`
-      if (combatant.constellationCount < CONSTELLATION_4) return;
-      addKitStatus(kitEffectState, combatant.characterId, {
-        id: CONSTELLATION_4_STATUS_ID,
-        secondsRemaining: CONSTELLATION_4_SECONDS,
-        stacks: CONSTELLATION_4_SHOTS,
-      });
-    },
-  },
-  // Overloaded from any source sets the ball going on the team's Chevreuse, as gcsim's subscription does, until a hold
-  // Casts it. The status has no end, so it stands until a hold spends it
-  onKitEvent: (event, { kitEffectState }, combatant) => {
-    if (
-      event.kind !== KitEventKind.ReactionTriggered ||
-      !event.reactions.some(({ reactionType }) => reactionType === ReactionType.Overloaded)
-    )
-      return;
-    if (checkHasKitStatus(kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID)) return;
-    addKitStatus(kitEffectState, combatant.characterId, {
-      id: OVERCHARGED_BALL_STATUS_ID,
-      secondsRemaining: Number.POSITIVE_INFINITY,
+// Constellation 2's two explosions, from a hold's hit on an enemy, bursting 1.5 metres either side of the body's facing
+const onHoldStrike = ({ kitEffectState, random }: KitContext, { body, combatant }: KitStrike, enemy: Enemy): void => {
+  if (
+    combatant.constellationCount < CONSTELLATION_2 ||
+    !startKitCooldown(kitEffectState, combatant.characterId, CONSTELLATION_2_ICD_ID, CONSTELLATION_2_ICD_SECONDS)
+  )
+    return;
+  for (const lateral of [-CONSTELLATION_2_BOMB_OFFSET, CONSTELLATION_2_BOMB_OFFSET]) {
+    const hitbox: KitHitbox = {
+      offset: { x: Math.cos(body.facing) * lateral, z: -Math.sin(body.facing) * lateral },
+      shape: { kind: "circle", radius: CONSTELLATION_2_BOMB_RADIUS },
+    };
+    const delaySeconds = CONSTELLATION_2_BOMB_MIN_DELAY_SECONDS + random() * CONSTELLATION_2_BOMB_DELAY_RANGE_SECONDS;
+    scheduleKitTask(kitEffectState, combatant.characterId, delaySeconds, (tickContext) => {
+      queueKitPassiveHit(tickContext, combatant, CONSTELLATION_2_BOMB_HIT, enemy, hitbox);
     });
-  },
-  skillHolds: [
-    {
-      onStart: waiveHoldCooldown,
-      variant: {
-        checkIsActive: ({ activeCombatant: combatant, kitEffectState }) =>
-          checkHasKitStatus(kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID),
-        // The Overcharged Ball's hold spends the ball as it starts, so the next hold is a plain one again, and from
-        // Ascension 4 the ball's firing gives the Pyro and Electro members their ATK. Constellation 4 waives its
-        // Cooldown As it does a plain hold's
-        onStart: (context) => {
-          removeKitEffects(
-            context.kitEffectState,
-            (effect) => effect.kind === KitEffectKind.Status && effect.id === OVERCHARGED_BALL_STATUS_ID,
-          );
-          // Vertical Force Coordination, from Ascension 4, gives the Pyro and Electro members of the party 1% ATK for
-          // Every 1,000 of Chevreuse's Max HP, up to 40%, for 30 seconds when the Overcharged Ball is fired,
-          // As gcsim (MIT) chevreuse/asc.go does
-          // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/asc.go
-          if (context.activeCombatant.ascension >= ASCENSION_4) grantVerticalForce(context);
-          waiveHoldCooldown(context);
-        },
+  }
+};
+// Chevreuse's behaviour: an Overloaded reaction sets the Overcharged Ball going, and the hold casts the ball in place
+// Of Its own shot while it is going, spending it. Constellation 2 is built: a hold's hit on an enemy sets off two Pyro
+// Explosions, from the plain hold's and the Overcharged Ball's hits alike. Constellation 4 is built: Ring of Bursting
+// Grenades sets a status that the next two holds spend, and a hold it lets through starts with no cooldown.
+// Constellation 1 needs the Coordinated Tactics status on other members, which the kit does not apply. Constellation 6
+// Needs the hold's 12-second healing effect and the team heals it triggers
+export const createChevreuseKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => {
+  const hold = takeOne(kit.elementalSkillHolds ?? []);
+  return {
+    // Ring of Bursting Grenades sets the Constellation 4 waiver going, its two shots and six seconds restarted by each
+    // Ring
+    burst: {
+      onStart: ({ activeCombatant: combatant, kitEffectState }) => {
+        // Constellation 4: Ring of Bursting Grenades lets the next two holds within six seconds start with no cooldown.
+        // Each hold it lets through spends one of the status's two shots.
+        // The gcsim (MIT) chevreuse/burst.go and skill.go give it that way.
+        // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/skill.go`
+        if (combatant.constellationCount < CONSTELLATION_4) return;
+        addKitStatus(kitEffectState, combatant.characterId, {
+          id: CONSTELLATION_4_STATUS_ID,
+          secondsRemaining: CONSTELLATION_4_SECONDS,
+          stacks: CONSTELLATION_4_SHOTS,
+        });
       },
     },
-  ],
-});
+    // Overloaded from any source sets the ball going on the team's Chevreuse, as gcsim's subscription does, until a
+    // Hold casts it. The status has no end, so it stands until a hold spends it
+    onKitEvent: (event, { kitEffectState }, combatant) => {
+      if (
+        event.kind !== KitEventKind.ReactionTriggered ||
+        !event.reactions.some(({ reactionType }) => reactionType === ReactionType.Overloaded)
+      )
+        return;
+      if (checkHasKitStatus(kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID)) return;
+      addKitStatus(kitEffectState, combatant.characterId, {
+        id: OVERCHARGED_BALL_STATUS_ID,
+        secondsRemaining: Number.POSITIVE_INFINITY,
+      });
+    },
+    skillHolds: [
+      {
+        hits: hold.action.hits.map(() => ({ onStrike: onHoldStrike })),
+        onStart: waiveHoldCooldown,
+        variant: {
+          checkIsActive: ({ activeCombatant: combatant, kitEffectState }) =>
+            checkHasKitStatus(kitEffectState.effects, combatant.characterId, OVERCHARGED_BALL_STATUS_ID),
+          hits: (hold.variant?.action.hits ?? []).map(() => ({ onStrike: onHoldStrike })),
+          // The Overcharged Ball's hold spends the ball as it starts, so the next hold is a plain one again, and from
+          // Ascension 4 the ball's firing gives the Pyro and Electro members their ATK. Constellation 4 waives its
+          // Cooldown As it does a plain hold's
+          onStart: (context) => {
+            removeKitEffects(
+              context.kitEffectState,
+              (effect) => effect.kind === KitEffectKind.Status && effect.id === OVERCHARGED_BALL_STATUS_ID,
+            );
+            // Vertical Force Coordination, from Ascension 4, gives the Pyro and Electro members of the party 1% ATK for
+            // Every 1,000 of Chevreuse's Max HP, up to 40%, for 30 seconds when the Overcharged Ball is fired,
+            // As gcsim (MIT) chevreuse/asc.go does
+            // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/asc.go
+            if (context.activeCombatant.ascension >= ASCENSION_4) grantVerticalForce(context);
+            waiveHoldCooldown(context);
+          },
+        },
+      },
+    ],
+  };
+};
