@@ -9,6 +9,8 @@ import { readGameDataLock } from "#src/services/gameData/readGameDataLock";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
 import { readLiveHostedAssetLocks } from "#src/services/hostedAssets/readLiveHostedAssetLocks";
+import { toHostedAssetNames } from "#src/services/hostedAssets/toHostedAssetNames";
+import { toHostedAssetPaths } from "#src/services/hostedAssets/toHostedAssetPaths";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
 import { runGit } from "#src/services/shared/runGit";
 import { CloudflareEnvironment } from "@esposter/db-schema";
@@ -37,17 +39,23 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
       process.exitCode = 1;
       return;
     }
-    const { historyLocks, locks } = readLiveHostedAssetLocks(GAME_DATA_PRODUCT, await readGameDataLock());
+    const { branches, history, locks } = readLiveHostedAssetLocks(GAME_DATA_PRODUCT, await readGameDataLock());
     const bucketClientMap = createGameDataBucketClientMap();
     for (const environment of Object.values(CloudflareEnvironment)) {
       const bucketClient = bucketClientMap[environment];
-      // A missing index aborts the walk, unless only a past revision names it and the listing confirms it absent
-      const { objects: liveObjects, skippedIndexCount } = await readHostedAssetReachableObjects(
+      // A missing index aborts the walk only when the working tree or an origin head names it. Any other one the
+      // Listing confirms absent is skipped, since its revision cannot be restored
+      const { objects: liveObjects, skippedIndexPaths } = await readHostedAssetReachableObjects(
         bucketClient,
         locks,
         [],
-        historyLocks,
+        [...history, ...branches.map(({ lock }) => lock)],
       );
+      const skippedBranches = branches
+        .filter(({ lock }) =>
+          [...toHostedAssetPaths(toHostedAssetNames(lock.indexes))].some((path) => skippedIndexPaths.includes(path)),
+        )
+        .map(({ name }) => name);
       const result = await pruneHostedAssets({
         bucketClient,
         isDryRun: args["dry-run"],
@@ -56,7 +64,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
         scopes: GAME_DATA_PRODUCT.scopes,
       });
       console.log(
-        `${environment}: ${result.candidateCount} past retention, ${result.deletedCount} deleted, ${result.keptCount} kept by a write since the listing, ${skippedIndexCount} indexes of past revisions absent from the bucket skipped`,
+        `${environment}: ${result.candidateCount} past retention, ${result.deletedCount} deleted, ${result.keptCount} kept by a write since the listing, ${skippedIndexPaths.length} indexes absent from the bucket skipped${skippedBranches.length > 0 ? ` (named by branches ${skippedBranches.join(", ")})` : ""}`,
       );
     }
   },

@@ -30,8 +30,8 @@ describe(readHostedAssetReachableObjects, () => {
     );
   });
 
-  // Only a past revision may name a skipped index: one a live lock names aborts even when the listing confirms it
-  // Absent, while one only a past revision names is skipped and counted
+  // Only an index no live lock names may be skipped: one a live lock names aborts even when the listing confirms it
+  // Absent, while one only history or another branch names is skipped and listed
   test("aborts an index a live lock names, and skips an absent index only a past revision names", async () => {
     expect.hasAssertions();
 
@@ -46,7 +46,7 @@ describe(readHostedAssetReachableObjects, () => {
       readHostedAssetReachableObjects(bucketClient, [], [], [createLock("kits", OTHER_HASH)]),
     ).resolves.toStrictEqual({
       objects: [{ extension: ".json", scope: "kits", sha256: OTHER_HASH }],
-      skippedIndexCount: 1,
+      skippedIndexPaths: [`kits/${OTHER_HASH}.json`],
     });
   });
 });

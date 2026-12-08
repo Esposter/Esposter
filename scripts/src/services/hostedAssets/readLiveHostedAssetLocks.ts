@@ -8,26 +8,48 @@ import { readHistoryLockAt } from "#src/services/hostedAssets/readHistoryLockAt"
 import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
 import { runGit } from "#src/services/shared/runGit";
 
-// Every lock a stored object may still be reached by, in two lists: `locks` is the working tree's, HEAD's and each
-// Remote branch's head, and `historyLocks` is every version origin/main committed within the retention window and the
-// One in force when the window opened. The git history is the one place a revert's lock is still written, so a revert
-// Within the window still resolves
+// Whether a remote ref is one whose head aborts the walk when its index is missing
+const isPinned = (name: string) => name === "origin/main" || name === "origin/ai/queue";
+// The locks a stored object may still be reached by, in three lists. `locks` is the working tree's lock and the heads
+// Of origin/main and origin/ai/queue: an index one of them names and the bucket lacks aborts the walk. `branches` is
+// Each other remote branch's head, named so a skipped index can be reported against it. `history` is HEAD and every
+// Version origin/main committed within the retention window, and the one in force when the window opened. The git
+// History is the one place a revert's lock is still written, so a revert within the window still resolves
 export const readLiveHostedAssetLocks = (
   product: HostedAssetProduct,
   workingTreeLock: HostedAssetLock,
-): { historyLocks: HostedAssetLock[]; locks: HostedAssetLock[] } => {
+): { branches: { lock: HostedAssetLock; name: string }[]; history: HostedAssetLock[]; locks: HostedAssetLock[] } => {
   const cutoff = new Date(Date.now() - HOSTED_ASSET_RETENTION_MS).toISOString();
-  const liveRevisions = [
-    ...(checkHasLockAt(product, "HEAD") ? ["HEAD"] : []),
-    ...getNonEmptyLines(runGit(["for-each-ref", "--format=%(objectname)", "refs/remotes/origin"])),
-  ];
+  const remotes = getNonEmptyLines(
+    runGit(["for-each-ref", "--format=%(objectname) %(refname)", "refs/remotes/origin"]),
+  ).map((line) => {
+    const [revision = "", refname = ""] = line.split(" ");
+    return { name: refname.slice("refs/remotes/".length), revision };
+  });
+  const readLock = (revision: string) =>
+    checkHasLockAt(product, revision) ? readHistoryLockAt(product, revision) : undefined;
+  const pinnedLocks = remotes
+    .filter(({ name }) => isPinned(name))
+    .flatMap(({ revision }) => {
+      const lock = readLock(revision);
+      return lock === undefined ? [] : [lock];
+    });
   const historyRevisions = [
     ...getCommitsOf(product, ["origin/main", `--since=${cutoff}`]),
     ...getCommitsOf(product, ["-1", "origin/main", `--before=${cutoff}`]),
   ];
-  const readLocks = (revisions: string[]) =>
-    [...new Set(revisions)]
-      .filter((revision) => checkHasLockAt(product, revision))
-      .map((revision) => readHistoryLockAt(product, revision));
-  return { historyLocks: readLocks(historyRevisions), locks: [workingTreeLock, ...readLocks(liveRevisions)] };
+  const branches = remotes
+    .filter(({ name }) => !isPinned(name) && name !== "origin/HEAD")
+    .flatMap(({ name, revision }) => {
+      const lock = readLock(revision);
+      return lock === undefined ? [] : [{ lock, name }];
+    });
+  const history = [
+    ...(checkHasLockAt(product, "HEAD") ? [readHistoryLockAt(product, "HEAD")] : []),
+    ...[...new Set(historyRevisions)].flatMap((revision) => {
+      const lock = readLock(revision);
+      return lock === undefined ? [] : [lock];
+    }),
+  ];
+  return { branches, history, locks: [workingTreeLock, ...pinnedLocks] };
 };

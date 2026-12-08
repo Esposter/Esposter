@@ -16,29 +16,29 @@ const toIndexPaths = (locks: HostedAssetLock[]): Set<string> =>
   toHostedAssetPaths(toUniqueHostedAssetNames(locks.flatMap((lock) => toHostedAssetNames(lock.indexes))));
 // Every object the locks reach in one bucket: each lock's objects and indexes, and the entries each index names.
 // An index missing from the bucket aborts the read, since a prune that could not see one would take what it names.
-// Two exceptions skip one, and the result counts it. An index of a scope in `skippedScopes` is one a publish that
-// Replaces that scope stores again, so it reaches nothing. An index only a past revision in `historyLocks` names, which
-// The bucket's listing confirms absent, is one whose revision cannot be restored, so nothing is protected by it
+// Two exceptions skip one, and the result lists it. An index of a scope in `skippedScopes` is one a publish that
+// Replaces that scope stores again, so it reaches nothing. An index only `historyLocks` name, which the bucket's
+// Listing confirms absent, is one whose revision cannot be restored, so nothing is protected by it
 export const readHostedAssetReachableObjects = async (
   bucketClient: R2BucketClient,
   locks: HostedAssetLock[],
   skippedScopes: readonly string[],
   historyLocks: HostedAssetLock[] = [],
-): Promise<{ objects: HostedAssetName[]; skippedIndexCount: number }> => {
+): Promise<{ objects: HostedAssetName[]; skippedIndexPaths: string[] }> => {
   const livePaths = toIndexPaths(locks);
-  // An index a live lock names is never skipped, so a working tree, HEAD or branch whose index is gone still aborts
+  // An index a live lock names is never skipped, so a working tree or origin/main or origin/ai/queue head still aborts
   const historyOnlyPaths = new Set([...toIndexPaths(historyLocks)].filter((path) => !livePaths.has(path)));
-  let skippedIndexCount = 0;
+  const skippedIndexPaths: string[] = [];
   const { indexes, objects } = await getLockRefs([...locks, ...historyLocks], async (index) => {
     const path = getHostedAssetPath(index);
     const indexJson = await bucketClient.get(path);
     if (indexJson !== undefined) return parseMachineJson(indexJson.toString("utf8"));
     if (checkNamedByScopes(index.scope, skippedScopes)) return {};
     if (historyOnlyPaths.has(path) && !(await checkIsListedAt(bucketClient, path))) {
-      skippedIndexCount++;
+      skippedIndexPaths.push(path);
       return {};
     }
     throw new InvalidOperationError(Operation.Read, path, "is named by a lock but missing from its bucket");
   });
-  return { objects: [...objects, ...indexes], skippedIndexCount };
+  return { objects: [...objects, ...indexes], skippedIndexPaths };
 };
