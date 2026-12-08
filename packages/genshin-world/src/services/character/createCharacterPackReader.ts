@@ -9,8 +9,10 @@ import { readCharacterNames } from "#src/services/character/readCharacterNames";
 import { resolveCharacterPackTextures } from "#src/services/character/resolveCharacterPackTextures";
 import { getResult, ID_SEPARATOR, InvalidOperationError, Operation } from "@esposter/shared";
 import { parsePmx } from "genshin-engine";
+import { readHostedAssetFile } from "hosted-assets";
 
-// One avatar's pack, each file read from its hosted url, which the worker answers from the cache the preload filled.
+// One avatar's pack, each file read through the hosted cache the preload filled, as the game data objects are, so a
+// file the preload held is not fetched again, with or without the page's worker.
 // The model is the one its folder's rules choose, and the terms are the terms file those rules find.
 // So a pack keeps the names it was published under.
 // The model is chosen by the first read that needs it, so a folder of several models reads the names it is matched by
@@ -25,8 +27,7 @@ export const createCharacterPackReader = (
   const readListedFile = async (filePath: string) => {
     const file = files.find((indexFile) => indexFile.path === filePath);
     if (file === undefined) return undefined;
-    const response = await fetch(getCharacterPackCacheUrl(gameDataBaseUrl, avatarId, file.path, file.sha256));
-    return response.ok ? response.blob() : undefined;
+    return readHostedAssetFile(getCharacterPackCacheUrl(gameDataBaseUrl, avatarId, file.path, file.sha256));
   };
   const readModelName = async (filePath: string) => {
     const modelBlob = await readListedFile(filePath);

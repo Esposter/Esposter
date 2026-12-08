@@ -3,7 +3,8 @@ import type { CharacterPackIndex } from "#src/models/character/CharacterPackInde
 import { chooseCharacterPackModel } from "#src/services/character/chooseCharacterPackModel";
 import { CHARACTER_MODEL_PATH, CHARACTER_TERMS_PATH } from "#src/services/character/constants";
 import { createCharacterPackReader } from "#src/services/character/createCharacterPackReader";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { createMockCache } from "@esposter/db-mock/cache";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The real chooser, recorded, so a test sees when the model is chosen
 vi.mock(import("#src/services/character/chooseCharacterPackModel"), async (importOriginal) => {
@@ -43,8 +44,28 @@ describe(createCharacterPackReader, () => {
     name: "a",
   };
 
+  beforeEach(() => {
+    vi.stubGlobal("caches", { open: () => Promise.resolve(createMockCache()) });
+  });
+
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  test("a file the preload holds is read from the cache, not fetched again", async () => {
+    expect.hasAssertions();
+
+    const cache = createMockCache();
+    await cache.put(modelUrl, new Response(modelText));
+    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
+    const fetchSpy = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetchSpy);
+    const characterPackReader = createCharacterPackReader(gameDataBaseUrl, avatar);
+
+    const modelBlob = await characterPackReader.readFile(CHARACTER_MODEL_PATH);
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    await expect(modelBlob?.text()).resolves.toBe(modelText);
   });
 
   test("the model is chosen by the first read, not when the reader is made", async () => {
