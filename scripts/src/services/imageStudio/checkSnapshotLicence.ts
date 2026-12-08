@@ -12,6 +12,7 @@ import { join } from "node:path";
 // Missing file, or a licence that is not one of the permitted ones, stops the conversion before any weight is read
 export const checkSnapshotLicence = async (snapshot: string): Promise<string> => {
   const readme = await readFile(join(snapshot, "README.md"), "utf8");
+  // A README with no front matter declares no licence, which the check below refuses as the expected answer
   const frontMatter = FRONT_MATTER_REGEX.exec(readme)?.groups?.frontMatter ?? "";
   const licence = LICENCE_REGEX.exec(frontMatter)?.groups?.licence?.toLowerCase();
   if (licence === undefined || !PERMITTED_LICENCES.has(licence))
@@ -23,6 +24,7 @@ export const checkSnapshotLicence = async (snapshot: string): Promise<string> =>
 
   const presences = await Promise.all(
     SNAPSHOT_REQUIRED_RELATIVE_PATHS.map(async (relativePath) => ({
+      // A path that cannot be read is absent, which the missing-path check below refuses as the expected answer
       isPresent: await getResultAsync(() => access(join(snapshot, relativePath))).match(
         () => true,
         () => false,
