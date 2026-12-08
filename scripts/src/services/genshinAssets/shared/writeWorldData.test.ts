@@ -40,4 +40,15 @@ describe(writeWorldData, () => {
     expect(files).toStrictEqual([join(WORLD_DATA_DIRECTORY, "regions/liyue.json")]);
     expect(options.command).toBe("record regions/liyue.json");
   });
+
+  test("names a record by forward slashes whatever separators the caller's path carries", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(writeStampedFiles).mockClear();
+    await writeWorldData(String.raw`regions\liyue.landmarks.json`, { landmarks: [] });
+
+    const [, options] = takeOne(vi.mocked(writeStampedFiles).mock.calls, 0);
+
+    expect(options.command).toBe("record regions/liyue.landmarks.json");
+  });
 });

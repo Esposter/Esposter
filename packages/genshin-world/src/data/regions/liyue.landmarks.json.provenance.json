@@ -1,5 +1,5 @@
 {
-  "command": "record regions\\liyue.landmarks.json",
+  "command": "record regions/liyue.landmarks.json",
   "gameVersion": "7.2.0",
   "operatingSystem": { "platform": "win32", "release": "10.0.19045", "version": "Windows 10 Home" },
   "producer": {
