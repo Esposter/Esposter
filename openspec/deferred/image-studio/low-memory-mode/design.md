@@ -15,4 +15,4 @@ A visitor, or a machine with a smaller card, reports that a generation fails at 
 
 ## Cheaper interim
 
-A smaller size, which the failure message asks for.
+The standard size, with Detailed off, which the failure message asks for.

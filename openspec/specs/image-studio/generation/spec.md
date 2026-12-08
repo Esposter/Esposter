@@ -8,7 +8,7 @@ Turns a prompt into an image on the visitor's device, which the visitor can foll
 
 ### Requirement: A prompt becomes an image on the device
 
-The page SHALL turn a prompt, a seed, a size and a step count into an image on the device, sending no request that carries the prompt.
+The page SHALL turn a prompt into an image on the device at the size its Detailed switch chooses, taking eight steps and a new seed for each Create, sending no request that carries the prompt.
 
 #### Scenario: A prompt becomes an image
 
@@ -16,6 +16,12 @@ The page SHALL turn a prompt, a seed, a size and a step count into an image on t
 - **WHEN** the user generates from a prompt
 - **THEN** the pipeline runs the text encoder once, the denoiser once per step and the decoder once
 - **AND** an image of the chosen size is shown
+
+#### Scenario: Each Create draws its own seed
+
+- **GIVEN** a loaded model
+- **WHEN** the user creates two images from the same prompt
+- **THEN** the two generations carry different seeds
 
 #### Scenario: Generating sends no request
 
@@ -34,42 +40,29 @@ The pipeline SHALL stop a cancelled generation before its next denoising step an
 - **THEN** no fourth step runs
 - **AND** the cancelled generation shows no image, the one before it staying
 
-#### Scenario: Cancelling while LoRAs combine stops at once
-
-- **GIVEN** a generation whose LoRAs are still being combined
-- **WHEN** the user cancels it
-- **THEN** the combining stops without finishing
-
 #### Scenario: Leaving the page stops the generation
 
 - **GIVEN** a generation is running
 - **WHEN** the user leaves the page
 - **THEN** the generation is cancelled
 
-#### Scenario: A size the model cannot make is refused before it generates
-
-- **GIVEN** a size that is not a multiple of the model's step
-- **WHEN** the user enters it
-- **THEN** the form says what sizes it takes
-- **AND** no generation starts
-
 ### Requirement: A generation the GPU cannot hold fails with a way forward
 
-The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message suggesting a smaller size, and the next generation SHALL run on new sessions.
+The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message saying to try again, without Detailed if it was on, and the next generation SHALL run on new sessions.
 
 #### Scenario: A lost GPU device fails the generation with a message
 
 - **GIVEN** a generation in progress
 - **WHEN** the GPU device is lost
-- **THEN** the page shows a message suggesting a smaller size
+- **THEN** the page shows a message saying to try again, without Detailed if it was on
 - **AND** the next generation creates its sessions again
 
 ### Requirement: A saved image carries its settings
 
-A saved image SHALL carry its prompt, seed, size, steps, model and each LoRA's name and strength in the file.
+A saved image SHALL carry its prompt, seed, size, steps and model in the file.
 
 #### Scenario: A saved image carries its settings
 
-- **GIVEN** an image generated with one LoRA at a strength of one half
+- **GIVEN** an image generated at the detailed size
 - **WHEN** the user saves it
-- **THEN** the PNG's text chunk holds the prompt, the seed, the size, the steps, the model, and the LoRA's file name with its strength
+- **THEN** the PNG's text chunks hold the prompt, the seed, the size of 1024, the steps of 8 and the model

@@ -6,7 +6,7 @@ Anima and Qwen-Image 2.1 as further models in Image Studio, beside Z-Image Turbo
 
 Neither licence allows a public page. Anima's CircleStone Non-Commercial Licence says use in direct interaction with, or with an impact on, third-party end users is not a non-commercial purpose, whether or not anyone pays (section 1(c)), and it counts making the weights available on a hosted basis as distribution (section 1(b)). Images made with it may be used commercially (section 2(e)), but the page itself is the use the licence excludes. Qwen-Image 2.1's Qwen Research Licence allows use for research or evaluation purposes only (section 1(i)) and asks for a separate licence for any other use (section 9(a)).
 
-**Revisit when:** CircleStone Labs or Alibaba's Qwen team grants a licence for a free public page, or either model's licence changes to allow one. The slot export, the download dialog and the pipeline are the model's own data, so either model is a conversion and a catalogue entry once its licence allows.
+**Revisit when:** CircleStone Labs or Alibaba's Qwen team grants a licence for a free public page, or either model's licence changes to allow one. The export, the download card and the pipeline are the model's own data, so either model is a conversion and a catalogue entry once its licence allows.
 
 ## Sources
 
