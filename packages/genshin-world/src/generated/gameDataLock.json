@@ -3129,10 +3129,10 @@
       "sha256": "2e046f06a32db5b818986f6c5df74497d08b105d70cc05e256cc07531e0b6768"
     },
     "wishSchedule/eventBanners": {
-      "bytes": 58407,
+      "bytes": 59600,
       "extension": ".json",
       "scope": "wishSchedule/eventBanners",
-      "sha256": "02ee447d725f24168a99e79e9272a8ba798325f536569eb1fa58c611afa636cd"
+      "sha256": "ce176c0fdc9d9e72c98bb0826e84e221fbc42e7e06f6911e0f4c4e8cc7331262"
     }
   }
 }
