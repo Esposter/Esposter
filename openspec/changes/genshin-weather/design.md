@@ -11,7 +11,16 @@ The weathers, the blend between them, their particles and splashes, the lightnin
 
 ## Still to build
 
-1. **Each area's template**, once the weather areas' outlines are read from the client's scene. `WeatherExcelConfigData` is in the dump at the install's build, so it is read from there with no fetch step. Each catalogue area takes the template of the weather area covering it, and an area whose template is not `Weather_Standard` gets its own rows. This waits on the user, since the outlines are in no published table.
+1. **Each area's template**, once the weather areas' outlines are read from the client's scene. `WeatherExcelConfigData` is in the dump at the install's build, so it is read from there with no fetch step. Each catalogue area takes the template of the weather area covering it, and an area whose template is not `Weather_Standard` gets its own rows. This waits on the outlines, since they are in no published table.
+
+**Searched for the outlines, none found.** A weather area's profile is an environment profile, `ESP_Md_General` for Mondstadt's wild areas. No shape was found in the client's assets by any of the following, searched in this order:
+
+- **The asset map**, `{data-root}/genshin-parity/extracted/maps/index.tsv`, its `MonoBehaviour`, `Mesh` and `TextAsset` names for weather, climate, enviro, zone, volume and area. The matches are timeline tracks (`EnviroSystemTrackClip`, `WeatherControllerClip`, `WeatherControllerV2Track`), weather presets (`Weather_*`), streaming cells (`BigWorld_X_Y`, `BigWorld_X_Y_Index`) and the Mondstadt volumes `Volume_Md65_*`, several dozen objects that share script `-3749557831427214576` and carry no area id in their names.
+- **The raw `MonoBehaviour` exports** of blocks `00/10418262.blk` (the Mondstadt environment, its `EnviroProfile` objects), `00/00815597.blk`, `00/13842781.blk`, `00/11755697.blk` and `00/00010731.blk` (the streaming cells and their index), exported with AnimeStudio's `--game GI --types MonoBehaviour --export_type Raw --group_assets BySource`. No object's pointer holds `ESP_Md_General`'s path id, `-7307445535684156698`, and its name is text only in its three profile objects.
+- **The scene's Lua**, `Lua/Scene/3/scene3.lua` and `scene3_dummy_points.lua`, read from `{data-root}/genshin-parity/extracted/scene-groups-probe/`. Their strings name the scene's config, blocks, routes and dummy points, and no weather or region shape.
+- **The scene's binary output** in block `00/24230448.blk`. Its objects are named by the path digest, `getPathHash` in `scripts/src/services/genshinAssets/shared/getPathHash.ts`, of `Data/_BinOutput/<directory>/<file>` with no extension: the `BinOutput/...` form with `.json` matches nothing. The names hashed under `Scene/WeatherArea`, `Scene/Weather`, `Scene/Climate`, `Scene/Volume`, `Scene/Region`, `Scene/Zone`, `Scene/LevelLayout`, `Weather/ConfigWeather` and `Climate/ConfigClimate`, and a few dozen more, resolve only to `scene3_point`, `scene3_npcborn`, `scene3_worldArea`, `scene3_levelLayout` and `Climate/ConfigClimate`. None is a weather area's.
+
+Not read: the fields of the `Volume_Md65_*` objects (raw, with no field names) and the `Level_WindZone*_BSM_*` text assets. The windrise environment reference, `{data-root}/genshin-parity/references/windrise-environment/README.md`, reads the weather areas' shapes as the server's gadgets, not the client's, which disagrees with the premise of this change: that question comes first.
 
 ## Deferred compute
 

@@ -1,7 +1,7 @@
 ## 1. Area templates
 
 - [x] 1.1 Add the weather templates table to the game text dump's fetched tables and fetch it. Verify: the dump holds WeatherExcelConfigData after `pnpm -C scripts genshin:text fetch`. Done: the fetch lists every ExcelBinOutput table and replaces each that differs from the install's build, so the dump holds both weather tables (WeatherExcelConfigData and WeatherTemplateExcelConfigData).
-- [ ] 1.2 Give each catalogue area the template of the weather area covering it, with an area whose template is not the standard one turning by its own rows. Verify: a test named after the scenario 'An area with its own template turns by its own rows'. Blocked: the weather areas' outlines are held only in the client's own scene, which waits on the user, and no published table links an area to its template.
+- [ ] 1.2 Give each catalogue area the template of the weather area covering it, with an area whose template is not the standard one turning by its own rows. Verify: a test named after the scenario 'An area with its own template turns by its own rows'. Blocked: no weather area's outline was found in the installed client's assets, the search recorded in the design's "Searched for the outlines" paragraph, and no published table links an area to its template.
 
 ## 2. Standard and city chains
 
