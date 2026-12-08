@@ -1407,8 +1407,8 @@ useWorldSaveSync({
           @close="closeScreen()"
           @update:inventory="(nextInventory) => setInventory(nextInventory)"
         >
-          <template #scene="{ element, tab }">
-            <CharacterScene :element :tab />
+          <template #scene="{ characterId, element, tab }">
+            <CharacterScene :character-pack-reader="characterIdPackReaderMap.get(characterId)" :element :tab />
           </template>
           <template #default="{ characterId }">
             <CharacterTerms :key="characterId" :character-id :character-id-pack-reader-map />

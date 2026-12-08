@@ -1,28 +1,60 @@
 <script setup lang="ts">
+import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 import type { CharacterMenuTab } from "genshin-interface";
 
+import CharacterModel from "#src/components/Character/Model/Index.vue";
 import { Element } from "#src/models/shared/Element";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
+import { createTresRenderer } from "#src/services/scene/createTresRenderer";
+import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
+import { TresCanvas } from "@tresjs/core";
+import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "genshin-engine";
 
 interface Props {
+  // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no model
+  characterPackReader?: CharacterPackReader | undefined;
   // The element of the character the scene stands behind, Geo's when it has none
-  element?: Element | undefined;
+  element?: (typeof Element)[keyof typeof Element] | undefined;
   // The open tab, whose frame each Geo tint is sampled from
   tab: CharacterMenuTab;
 }
 
-const { element = Element.Geo } = defineProps<Props>();
+const { element = Element.Geo, characterPackReader } = defineProps<Props>();
+// The world's ramp and rim, which the model is shaded by in the world, so the model reads the same on the screen
+const rampTexture = createRampTexture(WINDRISE_RAMP_OPTIONS);
+const lightUniforms = createLightUniforms();
+lightUniforms.rimStrength.value = RIM_STRENGTH;
+// The model stands on its feet at the origin, its front turned to the camera, so the camera looks at its middle from
+// The front. Its height is in metres, which the model's character sets, so one camera frames every character alike
+const MODEL_CAMERA_FOV = 25;
+const MODEL_CAMERA_DISTANCE = 4.7;
+const MODEL_CAMERA_HEIGHT = 0.95;
 </script>
 
 <template>
-  <!-- The scene the game shows its character screen over, the element's nebula with the character standing in it, which
-       the world stands in for with a tint behind the screen's interface -->
+  <!-- The scene the game shows its character screen over, the element's nebula with the character standing in it. A
+       character with no pack draws no model, so the nebula alone stands behind the screen's interface -->
   <div
     class="scene"
     :data-element="element"
     :data-tab="tab"
     :style="{ '--nebula-centre': ElementNebulaMap[element].centre, '--nebula-edge': ElementNebulaMap[element].edge }"
-  />
+  >
+    <TresCanvas v-if="characterPackReader" :renderer="createTresRenderer" :tone-mapping="GENSHIN_TONE_MAPPING">
+      <TresPerspectiveCamera
+        :fov="MODEL_CAMERA_FOV"
+        :look-at="[0, MODEL_CAMERA_HEIGHT, 0]"
+        :position="[0, MODEL_CAMERA_HEIGHT, -MODEL_CAMERA_DISTANCE]"
+      />
+      <CharacterModel
+        :key="characterPackReader.key"
+        :character-id="characterPackReader.characterId"
+        :character-pack-reader="characterPackReader"
+        :light-uniforms="lightUniforms"
+        :ramp-texture="rampTexture"
+      />
+    </TresCanvas>
+  </div>
 </template>
 
 <style scoped>
@@ -34,6 +66,14 @@ const { element = Element.Geo } = defineProps<Props>();
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 55%, var(--nebula-centre), var(--nebula-edge));
+}
+
+/* The model's canvas fills the nebula, so the nebula shows wherever the model is not drawn */
+.scene :deep(canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .scene[data-element="Rock"][data-tab="Artifacts"] {

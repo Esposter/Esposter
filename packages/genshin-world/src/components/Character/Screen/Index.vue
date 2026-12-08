@@ -75,7 +75,7 @@ interface Props {
 // Outside the game's own screen
 defineSlots<{
   default?: (props: { characterId: number }) => unknown;
-  scene?: (props: { element?: Element | undefined; tab: CharacterMenuTab }) => unknown;
+  scene?: (props: { characterId: number; element?: Element | undefined; tab: CharacterMenuTab }) => unknown;
 }>();
 // The player's characters, across the screen's top in the order given, a character's activated constellation and a
 // Talent's raised level written back into them
@@ -117,7 +117,7 @@ const { characterElement, characterName, elementMarkPath, elementName, menuEntri
   <!-- The character screen, the C key's, a dialog over the world: the player's characters, the one on the field chosen
        First, the open tab's panel for the chosen one, the Profile's aside, and the way back -->
   <GameScreen class="character-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Character]">
-    <slot name="scene" :element="characterElement" :tab />
+    <slot name="scene" :character-id="characterId" :element="characterElement" :tab />
     <CharacterMenu
       v-model:character-id="characterId"
       v-model:tab="tab"
