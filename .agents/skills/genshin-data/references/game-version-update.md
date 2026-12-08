@@ -19,6 +19,10 @@ The rules are the requirement `openspec/changes/genshin-pipeline-provenance/spec
 7. **Commit the lock**, `packages/genshin-world/src/generated/gameDataLock.json`, by its path, with any `gameDataKeys.ts` the publish rewrote.
 8. **`pnpm -C scripts genshin:data verify`.** It follows the committed lock, since it fails on a lock on disk the commit does not hold, and must pass on both accounts.
 
+## Outside the plan
+
+The plan lists only outputs that carry a stamp, and the text and table outputs the community dump supplies carry none, so the plan is silent about the dump's pin, `ANIME_GAME_DATA_COMMIT` in `scripts/src/services/genshinText/constants.ts`. Check that the pin names a commit of the installed build before any fit runs: a fit reads those tables, and its stamp names the install's version whatever it read. Where the pin stands, and what moving it waits on, is the open item in `openspec/specs/genshin/game-text/design.md`.
+
 ## Copying from a peer
 
 A machine on an older game version updates its game before it copies from a peer. `pnpm ai:fleet:data` refuses every path a peer's stamp of another version covers, so an older install copies nothing from a newer peer until its own install matches.
