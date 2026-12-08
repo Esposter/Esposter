@@ -2,15 +2,16 @@
 
 ## Why
 
-Each character's official model is drawn at rest in the game's character shader and held by the character controller, so it stands and faces where the body does. It does not yet move, its scale is a reckoned figure rather than the game's, and its terms are not shown where a character is chosen. Without locomotion, a character in the world looks like a posed statue.
+No motion of the game plays in the world. A character breathes and swings its limbs by code, holds one frozen pose in the air, stands still while it climbs or swims, and does not move at all while it attacks, casts, is hit or falls. The game holds a clip set of a few hundred named motions for each playable character, so the gap is not a few animations but the way one is read and played.
 
 ## What Changes
 
-Characters move as the game's characters do, stand at the game's scale, and show their terms where they are chosen.
+Characters move as the game's characters do, and how far we are from that is measured.
 
-- The Traveler's standing, walk, run and sprint motion is fitted to the game's own locomotion clips, and other characters follow.
-- Each character's scale is measured from the game's own model, replacing the reckoned unit.
-- The Character screen shows the terms and credit of the character it shows, beside that character.
+- The game's muscle curves are converted to bone poses, solved against the clips' own foot and hand goals.
+- Every playable character plays its own motions: movement first, then combat, then the rest, over one standard list read from the game's clip names.
+- One generated record says which motion of which character plays and how close it is, and nothing in it may go backwards.
+- Scale and the terms beside a chosen character, already built, stay with this change.
 
 ## Capabilities
 
@@ -18,10 +19,10 @@ Characters move as the game's characters do, stand at the game's scale, and show
 
 ## Waiting on
 
-- `openspec/changes/genshin-recreation-passes/`: the motion pass that fits each character's locomotion.
+- `openspec/changes/genshin-recreation-passes/`: the motion pass that fits a loop.
 - Game install and game exports, which the clips and models are read from.
 
 ## Impact
 
-- The character model in the Genshin world, its locomotion under the character controller, and the Character screen's loader.
-- The asset tooling that exports the clips and the Traveler's model.
+- The character model in the Genshin world and its pose under the character controller and the kits.
+- The asset tooling that decodes, converts, fits and publishes motion.

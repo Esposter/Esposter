@@ -1,9 +1,9 @@
 schema: spec-driven
 affected_areas: [genshin]
 x-phase: 3
-x-model: claude-haiku-5-5
+x-model: claude-sonnet-5-5
 x-needs: [game-install, game-exports]
-x-waiting: "The Traveler's clips are ACL-compressed. Their transform tracks decode on Windows, their Animator float (muscle) tracks decode wrongly and are being fixed, and nothing is published, so the motion fit (2.2) and its playback (2.3) wait on those float tracks decoding correctly and publishing."
+x-waiting: "The muscle conversion (2.2) is the next task and everything that plays a body motion waits on it. The float curves decode on the PC through the patched decoder; the weapon and finger rotation change is still open."
 x-touches:
   [
     "scripts/src/models/genshinAssets/shared/DerivedAssetComponent.ts",

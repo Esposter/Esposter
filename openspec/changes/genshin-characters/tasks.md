@@ -5,10 +5,8 @@
 ## 2. Motion
 
 - [x] 2.1 Fix the form of the fitted parameters as each bone's track sampled over a short loop, the form the design's decisions name. Verify: the choice is written into the design before the motion pass fits anything.
-- [ ] 2.2 Fit the Traveler's standing, walk, run and sprint motion to the game's clips. Verify: the motion pass's measure passes for each of the Traveler's four clips, reported by the fit's own run.
-  - Waits on the clips' curves decoded: each clip is ACL-compressed. Their transform tracks decode on Windows. Their Animator float (muscle) tracks decode on the Windows PC through the patched CLI, with no denormal floats and unit quaternions; what is left open is the rotation tracks' change of up to 2.8 degrees on the weapon bones, not yet settled (see `openspec/specs/genshin/derived-assets/animestudio-upstream/design.md`). Nothing is published. The queue's Waiting list names it in `openspec/specs/genshin/compute/character/design.md`.
-- [ ] 2.3 Play the walk cycle while the Traveler walks and the standing motion while it is still, the body's state picking the clip, once 2.2 fits them. Verify: tests named after the scenarios 'the Traveler's walk cycle plays while it walks' and 'the Traveler's standing motion plays while it is still', written first and seen failing.
-  - The state-to-clip selection is built (`selectTravelerLocomotionClip`, its two scenario tests seen failing, then passing). Playing the clip waits on 2.2's fitted values, which change only what the Model poses with, not which clip a state picks.
+- [ ] 2.2 Solve the muscle conversion: fit each muscle's axis, sign and limit to the clips' foot and hand goals. Verify: a test named after the scenario 'a converted pose puts the feet and hands where the clip does', and the fit's own run printing the worst distance over clips it was not fitted on.
+- [ ] 2.3 Fit the Traveler's movement clips, publish them and play them by the body's state in place of the code pose. Verify: tests named after the scenarios 'the Traveler's walk cycle plays while it walks' and 'the Traveler's standing motion plays while it is still'.
 
 ## 3. Scale
 
@@ -17,3 +15,17 @@
 ## 4. Terms
 
 - [x] 4.1 Show the terms view beside the character the Character screen shows, in the loader at its foot, in place of its button and dialog. Verify: a test named after the scenario 'a chosen character's terms show beside it', seen failing first.
+
+## 5. Coverage
+
+- [ ] 5.1 Generate the coverage record and the command that prints its totals and worst motions. Verify: a test named after the scenario 'a motion that stops playing fails the coverage check', seen failing first.
+
+## 6. Combat
+
+- [ ] 6.1 Play each normal and charged attack's motion with the kit's own action and timing. Verify: a test named after the scenario 'each normal attack hit plays its own motion'.
+- [ ] 6.2 Play the plunge, skill, burst, hit and death motions. Verify: a test named after the scenario 'a plunge plays its start, its fall and its strike'.
+
+## 7. Every character
+
+- [ ] 7.1 Convert, fit and publish every character with a clip set of its own, finding the sets filed under another name. Verify: a test named after the scenario 'a character moves by its own clips'.
+- [ ] 7.2 Play the idle shows, climbing, swimming and sitting. Verify: a test named after the scenario 'a character left standing plays its idle show'.
