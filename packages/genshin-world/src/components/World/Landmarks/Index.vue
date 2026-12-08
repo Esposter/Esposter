@@ -5,9 +5,10 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
+import type { TreeGeometryCache } from "#src/models/world/TreeGeometryCache";
 import type { TreeImpostor } from "#src/models/world/TreeImpostor";
 import type { TreeSpecies } from "#src/models/world/TreeSpecies";
-import type { LandmarkCollider, LightUniforms, TreeGeometry, TreeOptions, WindUniforms } from "genshin-engine";
+import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
 import WorldLandmarkBuilding from "#src/components/World/Landmark/Building/Index.vue";
@@ -35,7 +36,6 @@ import {
   createLeafMaterial,
   createObjectFadeNode,
   createToonMaterial,
-  createTreeGeometry,
 } from "genshin-engine";
 import { Group } from "three";
 import { computed, onMounted, onUnmounted, watch } from "vue";
@@ -60,8 +60,8 @@ interface Props {
   statue: WindriseStatue;
   // The families' surfaces, the oak's painting the trees and the statue's the statues
   surfaces: WindriseSurfaces;
-  // Each species as the tree kit's parameters, which a tree is grown by
-  treeSpeciesOptionsMap: Record<TreeSpecies, TreeOptions>;
+  // The geometry each species is grown from, shared with the placed trees' impostor and disposed by its owner
+  treeGeometryCache: TreeGeometryCache;
   windUniforms: WindUniforms;
 }
 
@@ -73,7 +73,7 @@ const {
   regionDataMap,
   sceneExportMap,
   surfaces,
-  treeSpeciesOptionsMap,
+  treeGeometryCache,
   windUniforms,
 } = defineProps<Props>();
 // Every landmark of every region in reach, built by its kind's kit, so a region's landmarks appear as its data
@@ -121,16 +121,6 @@ const leafMaterial = createLeafMaterial(
   treeMeshMask,
 );
 const treeSpeciesImpostorMap = new Map<TreeSpecies, TreeImpostor>();
-// Each species' branch and leaf geometry, built once from its options and shared by every tree of the species
-const treeSpeciesGeometryMap = new Map<TreeSpecies, TreeGeometry>();
-const getTreeGeometry = (species: TreeSpecies): TreeGeometry => {
-  let geometry = treeSpeciesGeometryMap.get(species);
-  if (!geometry) {
-    geometry = createTreeGeometry(treeSpeciesOptionsMap[species]);
-    treeSpeciesGeometryMap.set(species, geometry);
-  }
-  return geometry;
-};
 // Each rock hull's geometry, built once from its boxes and shared by every place the hull stands in, in every load of
 // Every region: it is found by the hull's name, since a region read again makes its boxes anew
 const rockHullGeometryMap = new Map<string, BufferGeometry>();
@@ -161,10 +151,6 @@ onUnmounted(() => {
   barkMaterial.dispose();
   leafMaterial.dispose();
   for (const geometry of rockHullGeometryMap.values()) geometry.dispose();
-  for (const { branchGeometry, leafGeometry } of treeSpeciesGeometryMap.values()) {
-    branchGeometry.dispose();
-    leafGeometry.dispose();
-  }
   for (const { geometry, impostor, material } of treeSpeciesImpostorMap.values()) {
     geometry.dispose();
     material.dispose();
@@ -191,7 +177,7 @@ onUnmounted(() => {
         :light-uniforms
         :ramp-texture
         :surfaces
-        :tree-geometry="getTreeGeometry(landmark.species)"
+        :tree-geometry="treeGeometryCache.get(landmark.species)"
         :tree-species-impostor-map
       />
       <WorldLandmarkStatue

@@ -102,6 +102,7 @@ import {
 import { createWindrisePavingGeometry } from "#src/services/windrise/createWindrisePavingGeometry";
 import { createWindriseTerrainOptions } from "#src/services/windrise/createWindriseTerrainOptions";
 import { LandmarkKindWindrisePartFamilyMap } from "#src/services/windrise/LandmarkKindWindrisePartFamilyMap";
+import { createTreeGeometryCache } from "#src/services/world/createTreeGeometryCache";
 import { createTreeSpeciesOptionsMap } from "#src/services/world/createTreeSpeciesOptionsMap";
 import { WorldSceneExportFamilyMeshRegexMap } from "#src/services/world/WorldSceneExportFamilyMeshRegexMap";
 import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
@@ -289,8 +290,9 @@ const { baseGrounds, groundLayers, oak, paving, plants, statue, surfaces, water 
 // Each region's ground laid over it stand between, and the records each terrain worker computes its tiles over
 const terrainOptions = reactive(createWindriseTerrainOptions(baseGrounds, []));
 const terrainWorkerGround: TerrainWorkerGround = { baseGrounds, groundLayers, surfaces, waterLevel: water.level };
-// The trees the landmarks grow and the plants' impostor is baked from
+// The trees the landmarks grow and the plants' impostor is baked from, each species' geometry built once for both
 const treeSpeciesOptionsMap = createTreeSpeciesOptionsMap(oak);
+const treeGeometryCache = createTreeGeometryCache(treeSpeciesOptionsMap);
 // The paving stones round the statue, cut from the stone the statue is made of
 const pavingGeometry = createWindrisePavingGeometry(paving);
 const pavingMaterial = createToonMaterial({
@@ -472,6 +474,7 @@ defineExpose({
 });
 onUnmounted(() => {
   rampTexture.dispose();
+  treeGeometryCache.dispose();
   pavingGeometry.dispose();
   pavingMaterial.dispose();
   gradeLutTexture.dispose();
@@ -566,21 +569,13 @@ onUnmounted(() => {
       :scene-export-map
       :statue
       :surfaces
-      :tree-species-options-map
+      :tree-geometry-cache
       :wind-uniforms
     />
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
     <TresGroup :visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
-      <WorldPlants
-        :get-ground-height
-        :light-uniforms
-        :origin
-        :plants
-        :ramp-texture
-        :surfaces
-        :tree-species-options-map
-      />
+      <WorldPlants :get-ground-height :light-uniforms :origin :plants :ramp-texture :surfaces :tree-geometry-cache />
     </TresGroup>
     <!-- Enemies wander where the references show none, so a witness render, judged against them, draws none -->
     <WorldEnemies

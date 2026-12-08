@@ -1,14 +1,8 @@
 <script setup lang="ts">
 import type { WindrisePlant } from "#src/models/windrise/WindrisePlant";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
-import type {
-  Impostor,
-  InstanceCulling,
-  LightUniforms,
-  PlantCullingOptions,
-  ToonNodeMaterial,
-  TreeOptions,
-} from "genshin-engine";
+import type { TreeGeometryCache } from "#src/models/world/TreeGeometryCache";
+import type { Impostor, InstanceCulling, LightUniforms, PlantCullingOptions, ToonNodeMaterial } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 import type { Node, Renderer, StorageBufferAttribute, UniformNode } from "three/webgpu";
 
@@ -20,10 +14,10 @@ import {
   PLANT_DRAW_DISTANCE,
   TREE_PREFAB_NAME_PART,
 } from "#src/services/windrise/constants";
+import { getScatteredPlants } from "#src/services/windrise/getScatteredPlants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { bakeTreeImpostor } from "#src/services/world/bakeTreeImpostor";
 import { composePlantPlaceMatrix } from "#src/services/world/composePlantPlaceMatrix";
-import { withFinalizer } from "@esposter/shared";
 import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import {
   createImpostorMaterial,
@@ -32,7 +26,6 @@ import {
   createInstanceMatrixNode,
   createPlantCulling,
   createToonMaterial,
-  createTreeGeometry,
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
@@ -58,11 +51,11 @@ interface Props {
   rampTexture: DataTexture;
   // The families' surfaces, the oak's painting its impostor and the ground's the domes
   surfaces: WindriseSurfaces;
-  // Each species as the tree kit's parameters, the great oak's baked into the trees' impostor
-  treeSpeciesOptionsMap: Record<TreeSpecies, TreeOptions>;
+  // The geometry each species is grown from, the great oak's baked into the trees' impostor
+  treeGeometryCache: TreeGeometryCache;
 }
 
-const { getGroundHeight, lightUniforms, origin, plants, rampTexture, surfaces, treeSpeciesOptionsMap } =
+const { getGroundHeight, lightUniforms, origin, plants, rampTexture, surfaces, treeGeometryCache } =
   defineProps<Props>();
 const { camera, renderer } = useTres();
 const { onBeforeRender } = useLoop();
@@ -109,8 +102,9 @@ const addPlantBatch = (
   batches.push({ attribute, clipFromModel, culling, material, mesh });
 };
 
+const scatteredPlants = getScatteredPlants(plants);
 const domeMatrices = placeMatrices(
-  plants.filter((prefab) => !checkIsTreePrefab(prefab)),
+  scatteredPlants.filter((prefab) => !checkIsTreePrefab(prefab)),
   domeFactor,
 );
 if (domeMatrices.length > 0)
@@ -125,27 +119,20 @@ if (domeMatrices.length > 0)
   );
 // The oak's impostor is baked once from its mesh on the first frame the renderer can draw, then each tree is one card
 const bakeOakImpostor = (webGPURenderer: Renderer): void => {
-  const { branchGeometry, leafGeometry } = createTreeGeometry(treeSpeciesOptionsMap[TreeSpecies.GreatOak]);
-  const impostor = withFinalizer(
-    () =>
-      bakeTreeImpostor(
-        webGPURenderer,
-        branchGeometry,
-        leafGeometry,
-        getWindrisePartColor(surfaces.Oak, OAK_BARK_PART),
-        getWindrisePartColor(surfaces.Oak, OAK_LEAF_PART),
-      ),
-    () => {
-      branchGeometry.dispose();
-      leafGeometry.dispose();
-    },
+  const { branchGeometry, leafGeometry } = treeGeometryCache.get(TreeSpecies.GreatOak);
+  const impostor = bakeTreeImpostor(
+    webGPURenderer,
+    branchGeometry,
+    leafGeometry,
+    getWindrisePartColor(surfaces.Oak, OAK_BARK_PART),
+    getWindrisePartColor(surfaces.Oak, OAK_LEAF_PART),
   );
   oakImpostor = impostor;
   const { bottom, height, width } = impostor;
   const cardGeometry = new PlaneGeometry(width, height).translate(0, bottom + height / 2, 0);
   treeGeometry = cardGeometry;
   const treeMatrices = placeMatrices(
-    plants.filter((prefab) => checkIsTreePrefab(prefab)),
+    scatteredPlants.filter((prefab) => checkIsTreePrefab(prefab)),
     new Vector3(1, 1, 1),
   );
   if (treeMatrices.length > 0)

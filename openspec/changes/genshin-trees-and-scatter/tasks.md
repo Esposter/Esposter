@@ -5,8 +5,8 @@
 - [ ] 1.3 Bend grass away from the character as it passes. Verify: a test named after the scenario 'Grass bends where the character walks'.
 - [ ] 1.4 Write the trail texture around the viewer from the character controller, and bend only the grass it records. Verify: tests named after the scenarios 'Grass beyond the trail stands upright' and 'The trail follows the character', seen failing first. The trail's size, resolution and fade stay provisional, as the design records.
 - [ ] 1.5 Cull grass on its bent tip as well as its unbent root and top, so a tip the trail or wind bends into view is drawn. Verify: a test named after the scenario 'Grass whose bent tip enters view is drawn'.
-- [ ] 1.6 Leave the oak out of the scattered plants, its landmark standing it once. Verify: a test named after the scenario 'The oak stands only as its landmark', written first and seen failing.
-- [ ] 1.7 Share the oak's branch and leaf geometry between its landmark's cache and the placed trees' impostor bake, choosing one owner to dispose it (Landmarks disposes its cache on unmount and Plants disposes its own in a finalizer, so sharing changes who disposes). Verify: a test named after the scenario 'The oak's geometry is built once for its landmark and its impostor', written first and seen failing.
+- [x] 1.6 Leave the oak out of the scattered plants, its landmark standing it once. Verify: a test named after the scenario 'The oak stands only as its landmark', written first and seen failing.
+- [x] 1.7 Share the oak's branch and leaf geometry between its landmark's cache and the placed trees' impostor bake, choosing one owner to dispose it (Landmarks disposes its cache on unmount and Plants disposes its own in a finalizer, so sharing changes who disposes). Verify: a test named after the scenario 'The oak's geometry is built once for its landmark and its impostor', written first and seen failing.
 
 ## 2. Species
 
