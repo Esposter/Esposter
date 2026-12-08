@@ -1,6 +1,12 @@
 import type { RestrictedGlobal } from "#oxlint/models/RestrictedGlobal";
 
-import { BROWSER_GLOBAL_MESSAGE, CONTEXT_MESSAGE, POLLING_MESSAGE, USE_ROUTE_MESSAGE } from "#oxlint/messages";
+import {
+  BROWSER_GLOBAL_MESSAGE,
+  CONTEXT_MESSAGE,
+  POLLING_MESSAGE,
+  SHARED_COMPOSABLE_MESSAGE,
+  USE_ROUTE_MESSAGE,
+} from "#oxlint/messages";
 
 // An override replaces a rule's options wholesale, so each scope's list is the root's entries with its own lifted or
 // Added by identity, and a ban added here reaches every scope that does not lift it
@@ -29,6 +35,7 @@ export const RESTRICTED_GLOBALS: RestrictedGlobal[] = [
   ...BROWSER_GLOBALS,
   { message: CONTEXT_MESSAGE, name: "inject" },
   { message: CONTEXT_MESSAGE, name: "provide" },
+  { message: SHARED_COMPOSABLE_MESSAGE, name: "createSharedComposable" },
   USE_ROUTE_GLOBAL,
   { message: POLLING_MESSAGE, name: "waitFor" },
   { message: POLLING_MESSAGE, name: "waitUntil" },

@@ -114,7 +114,6 @@ describe("scriptRestrictedSyntaxes", () => {
         source: "export const a = ({ b }: A) => b;",
         violations: 0,
       },
-      { filePath: "nativeEnum.ts", name: "nativeEnum", source: "export const a = z.nativeEnum(A);", violations: 1 },
       {
         filePath: "chainedEmail.ts",
         name: "chainedEmail",
@@ -232,20 +231,6 @@ describe("scriptRestrictedSyntaxes", () => {
         name: "loggingMatch",
         source: "export const a = b.match(noop, console.error);",
         violations: 0,
-      },
-      {
-        filePath: "fromThrowable.ts",
-        name: "fromThrowable",
-        source: "export const a = ResultAsync.fromThrowable(b)();",
-        violations: 1,
-      },
-      { filePath: "fromPromise.ts", name: "fromPromise", source: "export const a = fromPromise(b, c);", violations: 1 },
-      // A bare reference passed on uncalled is no call, and the member branch is what catches it
-      {
-        filePath: "bareNeverthrowReference.ts",
-        name: "bareNeverthrowReference",
-        source: "export const a = items.map(Result.fromPromise);",
-        violations: 1,
       },
       {
         filePath: "getResult.ts",

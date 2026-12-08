@@ -42,8 +42,6 @@ const UNANNOTATED_BOOLEAN_BLOCK_RETURN = `:matches(ArrowFunctionExpression, Func
 const CALLABLE_VARIABLE_SELECTOR = `VariableDeclarator[id.name=${CALLABLE_NAME_REGEX}]`;
 const CALLABLE_FUNCTION_SELECTOR = `FunctionDeclaration[id.name=${CALLABLE_NAME_REGEX}]`;
 const CALLABLE_MEMBER_SELECTOR = `:matches(Property, PropertyDefinition, MethodDefinition, TSAbstractMethodDefinition)[key.name=${CALLABLE_NAME_REGEX}]`;
-// The neverthrow constructors `getResult`/`getResultAsync` wrap, named bare or off `Result`/`ResultAsync`
-const NEVERTHROW_WRAPPER_REGEX = "/^(fromAsyncThrowable|fromPromise|fromThrowable)$/";
 // A `.refine`/`.superRefine` call, whose second argument carries the refinement's text
 const REFINE_CALL = "CallExpression[callee.property.name=/^(refine|superRefine)$/]";
 // The script bans with no list of their own: each runs over every script, whatever its path
@@ -245,7 +243,7 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "Use the Zod 4 top-level builder — `z.email()`, `z.url()`, `z.uuidv7()`, `z.int()`, `z.iso.datetime()`, `z.strictObject()`, `z.looseObject()`, `z.enum(SomeEnum)` — never the Zod 3 chain or `z.nativeEnum`. See the zod skill.",
       selector:
-        "CallExpression[callee.object.name='z'][callee.property.name='nativeEnum'], CallExpression[callee.property.name=/^(base64|base64url|cidr|cuid|cuid2|date|datetime|duration|email|emoji|guid|ip|ipv4|ipv6|nanoid|time|ulid|url|uuid)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='string'], CallExpression[callee.property.name='int'] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='number'], CallExpression[callee.property.name=/^(passthrough|strict)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='object']",
+        "CallExpression[callee.property.name=/^(base64|base64url|cidr|cuid|cuid2|date|datetime|duration|email|emoji|guid|ip|ipv4|ipv6|nanoid|time|ulid|url|uuid)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='string'], CallExpression[callee.property.name='int'] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='number'], CallExpression[callee.property.name=/^(passthrough|strict)$/] > MemberExpression.callee CallExpression[callee.object.name='z'][callee.property.name='object']",
     },
     {
       // `z.int().min(1)` and `z.int().positive()` parse alike, so a count could be written either way and the tree
@@ -284,16 +282,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
         "`.match(noop, noop)` is a silent swallow — the err handler names what was lost and what it costs (`.match(noop, console.error)` at the least). See the error-handling skill.",
       selector:
         "CallExpression[callee.property.name='match'][arguments.length=2][arguments.0.type='Identifier'][arguments.0.name='noop'][arguments.1.type='Identifier'][arguments.1.name='noop']",
-    },
-    {
-      // `getResult`/`getResultAsync` are the one wrapping, so every Result carries the same `toAppError` mapping; a
-      // Direct constructor is a second mapping of its own. The two helpers are its definition sites, and Nuxt's own
-      // Configuration, which loads before any workspace package is built, is the one caller that cannot import them
-      message:
-        "Wrap with `getResult`/`getResultAsync` from `@esposter/shared`, never neverthrow's `fromThrowable`/`fromPromise` directly. See the error-handling skill.",
-      // The member branch stays a `MemberExpression`: a bare `Result.fromPromise` passed on uncalled is no call, so a
-      // `CallExpression` branch would let it through
-      selector: `CallExpression[callee.name=${NEVERTHROW_WRAPPER_REGEX}], MemberExpression[object.name=/^(Result|ResultAsync)$/][property.name=${NEVERTHROW_WRAPPER_REGEX}]`,
     },
     {
       // A no-op ok handler is `noop`, so every terminator reads the same. `() => undefined` is matched only where the

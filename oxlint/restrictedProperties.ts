@@ -1,6 +1,6 @@
 import type { RestrictedProperty } from "#oxlint/models/RestrictedProperty";
 
-import { LOCAL_STORAGE_MESSAGE, POLLING_MESSAGE } from "#oxlint/messages";
+import { LOCAL_STORAGE_MESSAGE, NEVERTHROW_MESSAGE, POLLING_MESSAGE } from "#oxlint/messages";
 
 const DURABLE_OBJECT_NAME_MESSAGE =
   "Name a Durable Object through `getObjectStub` (`@esposter/db`), so its invoke records each call's reads and publishes its writes. See openspec/changes/archive/2026-11-20-architecture-inferred-live-topics/design.md (Object invocations).";
@@ -67,6 +67,16 @@ export const RESTRICTED_PROPERTIES: RestrictedProperty[] = [
   // It would validate more than the data is, and nothing else would fail. The drizzle-zod mapping of an id column is a
   // Plain string, which no ban sees, and `id-validation`'s design names it
   { message: "Validate an id with `z.uuidv7()`, never `z.uuid()`. See the zod skill.", object: "z", property: "uuid" },
+  { message: "Use `z.enum(SomeEnum)`, never `z.nativeEnum`. See the zod skill.", object: "z", property: "nativeEnum" },
+  // `getResult`/`getResultAsync` are the one wrapping, so every Result carries the same `toAppError` mapping; a direct
+  // Constructor is a second mapping of its own. The bare import is banned beside it in `importRestrictions.ts`
+  ...["Result", "ResultAsync"].flatMap((object) =>
+    ["fromAsyncThrowable", "fromPromise", "fromThrowable"].map((property) => ({
+      message: NEVERTHROW_MESSAGE,
+      object,
+      property,
+    })),
+  ),
   // `.nonempty()` parses like `.min(1)`, which every other non-empty string and array in the tree is written with
   {
     message: "A non-empty string or array is `.min(1)`, never `.nonempty()`. See the zod skill.",

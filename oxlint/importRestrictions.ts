@@ -1,7 +1,13 @@
 import type { RestrictedImportPath } from "#oxlint/models/RestrictedImportPath";
 import type { RestrictedImportPattern } from "#oxlint/models/RestrictedImportPattern";
 
-import { CONTEXT_MESSAGE, USE_ROUTE_MESSAGE, VUETIFY_MESSAGE } from "#oxlint/messages";
+import {
+  CONTEXT_MESSAGE,
+  NEVERTHROW_MESSAGE,
+  SHARED_COMPOSABLE_MESSAGE,
+  USE_ROUTE_MESSAGE,
+  VUETIFY_MESSAGE,
+} from "#oxlint/messages";
 import { createIdMintMessage } from "#oxlint/services/createIdMintMessage";
 import { getAutoImportedPaths } from "#oxlint/services/getAutoImportedPaths";
 import { existsSync, readdirSync } from "node:fs";
@@ -46,6 +52,12 @@ export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
   },
   { importNames: ["useRoute"], message: USE_ROUTE_MESSAGE, name: "vue-router" },
   { importNames: ["inject", "provide"], message: CONTEXT_MESSAGE, name: "vue" },
+  { importNames: ["createSharedComposable"], message: SHARED_COMPOSABLE_MESSAGE, name: "@vueuse/core" },
+  {
+    importNames: ["fromAsyncThrowable", "fromPromise", "fromThrowable"],
+    message: NEVERTHROW_MESSAGE,
+    name: "neverthrow",
+  },
   {
     importNames: ["Editor"],
     message:

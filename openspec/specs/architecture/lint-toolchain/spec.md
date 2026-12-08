@@ -250,7 +250,13 @@ Every entry of the root lint configuration SHALL differ from what the enabled ca
 
 ### Requirement: A selector ban a native rule expresses is replaced by it
 
-A selector ban SHALL be replaced by a native rule only when both report the same planted cases.
+A selector ban SHALL be replaced by a native rule only when the native rule reports every planted case the selector reports. A native rule that also reports a correct case the selector misses, such as a destructured form of the same read, replaces it.
+
+#### Scenario: A native rule that reports more
+
+- **GIVEN** a native rule that reports every case a selector reports and a further case that breaks the same convention
+- **WHEN** the entry is audited
+- **THEN** the native rule replaces the selector
 
 #### Scenario: A native rule now expresses a ban
 
@@ -261,10 +267,27 @@ A selector ban SHALL be replaced by a native rule only when both report the same
 
 #### Scenario: A native rule that disagrees with the ban
 
-- **GIVEN** a selector entry and a native rule that report different planted cases
+- **GIVEN** a selector entry and a native rule that misses a case the selector reports
 - **WHEN** the entry is audited after a bump
 - **THEN** the entry stays
 - **AND** the difference is recorded
+
+### Requirement: Every native restriction entry is held by a planted violation
+
+Every entry of the native property, global and import lists SHALL be planted by a suite that fails by name when the entry reports nothing.
+
+#### Scenario: An entry the backend does not read
+
+- **GIVEN** a native restriction entry the backend reports nothing for
+- **WHEN** the native restriction suite runs
+- **THEN** the suite fails
+- **AND** the failure names the entry
+
+#### Scenario: A new entry
+
+- **GIVEN** an entry added to a native restriction list
+- **WHEN** the native restriction suite runs
+- **THEN** the entry is planted with no change to the suite
 
 ### Requirement: A selector runs only on nodes of a named type
 

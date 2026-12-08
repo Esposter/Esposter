@@ -135,24 +135,6 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
         "CallExpression:matches([callee.name=/^(execFile|execFileSync|spawn|spawnSync)$/], [callee.property.name=/^(execFile|execFileSync|spawn|spawnSync)$/])[arguments.length>=3] > ObjectExpression.arguments > Property[key.name='shell']:not([value.value=false])",
     },
     {
-      // A singleton with a name: it bypasses Pinia devtools, HMR and reactive reset, so shared reactive state is a
-      // Pinia store instead (vue-composable-patterns).
-      message:
-        "`createSharedComposable` is banned — shared reactive state lives in a Pinia store. See the vue-composable-patterns skill.",
-      selector: "CallExpression[callee.name='createSharedComposable']",
-    },
-    {
-      // An array method hands its callback the index or accumulator as well as the item, so a bare reference forwards
-      // Arguments its own signature never asked for. The three native coercion functions read one argument and ignore
-      // The rest, which is why `unicorn/prefer-native-coercion-functions` requires them bare and they are
-      // Excepted here. No array method takes a third argument, so a call with one is some other object's method of the
-      // Same name.
-      message:
-        "Wrap a function passed to an array method — `(item) => fn(item)`, or `(accumulator, item) => fn(accumulator, item)` for `reduce`. A bare reference forwards the index. See the typescript skill's callbacks reference.",
-      selector:
-        "CallExpression[callee.property.name=/^(every|filter|find|findIndex|findLast|findLastIndex|flatMap|forEach|map|reduce|reduceRight|some)$/][arguments.0.type=/^(Identifier|MemberExpression)$/]:not([arguments.0.name=/^(Boolean|Number|String)$/]):not([arguments.2])",
-    },
-    {
       // Focus on appearing has one route, which the library's components give a call site as `is-autofocus`: a native
       // `autofocus` is ignored for what is added after the page loaded, and does not look at who is typing. The
       // Plugin's own `no-autofocus` is off for this, since it sees only a DOM element's attribute and this sees a

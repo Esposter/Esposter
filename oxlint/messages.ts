@@ -12,3 +12,7 @@ export const USE_ROUTE_MESSAGE =
   "Use `useRouter().currentRoute` instead of `useRoute()` — the injected page route freezes when its page is swapped out, so anything outliving that page reads a stale route.";
 export const VUETIFY_MESSAGE =
   "Only the UI library imports Vuetify 0 — use a component from `app/components/Ui`, or add the behaviour to the library. See openspec/specs/architecture/ui-library/design.md.";
+export const NEVERTHROW_MESSAGE =
+  "Wrap with `getResult`/`getResultAsync` from `@esposter/shared`, never neverthrow's `fromThrowable`/`fromPromise` directly. See the error-handling skill.";
+export const SHARED_COMPOSABLE_MESSAGE =
+  "`createSharedComposable` is banned — shared reactive state lives in a Pinia store. See the vue-composable-patterns skill.";

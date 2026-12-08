@@ -52,7 +52,7 @@ import { getResult, getResultAsync, noop, withFinalizer, withFinalizerAsync } fr
 // withFinalizerAsync: async/sync fn + async/sync finalizer — for all async operations
 ```
 
-- Always use `getResult(() => expr)` / `getResultAsync(() => asyncExpr)` — neverthrow's `fromThrowable`/`fromPromise` called directly is a `no-restricted-syntax` error, disabled only where `@esposter/shared` cannot be imported (`references/no-shared-import.md`).
+- Always use `getResult(() => expr)` / `getResultAsync(() => asyncExpr)` — neverthrow's `fromThrowable`/`fromPromise` called directly is a `no-restricted-properties`/`no-restricted-imports` error (`oxlint/restrictedProperties.ts`, `oxlint/importRestrictions.ts`), disabled only where `@esposter/shared` cannot be imported (`references/no-shared-import.md`).
 - **Wrap only what can actually fail** — a pure step is called bare (`references/wrapping.md`).
 - **A fallback that becomes `undefined`, `false` or an empty list names its failure** — log it, or comment beside it why the failure is the expected answer (`references/logging-sinks.md`); `error-handling/no-uncommented-fallback`.
 - **Never leave a `Result` unterminated** — `.match` or `.unwrapOr`; no lint rule can see it, so it is a review catch and `pnpm ai:sweep:unterminated-results` a scan (`references/wrapping.md`).
