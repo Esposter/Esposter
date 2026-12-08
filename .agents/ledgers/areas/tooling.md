@@ -218,7 +218,7 @@
 - `scripts/src/globeLandMask`, `scripts/src/identifiers`, `scripts/src/land`, `scripts/src/machine`, `scripts/src/models/genshinAssets/kits/gcsim/GcsimGravityRipple.ts`, `scripts/src/models/genshinParity/radiance`, `scripts/src/package`, `scripts/src/precheck`, `scripts/src/proposals`, `scripts/src/realtimeKit`, `scripts/src/recreation`, `scripts/src/refreshLockfile`, `scripts/src/resume`
 - `scripts/src/imageStudio`
 - `scripts/src/services/imageStudio`
-- `scripts/src/services/shared`
+- `scripts/src/services/shared` — the rest
 - `scripts/src` — the rest
 - `scripts/src/services` — `benchTypes`, `bundleSizes`, `ci`
 - `scripts/src/derived`
