@@ -166,9 +166,9 @@ const emit = defineEmits<{
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];
-  error: [];
+  error: [error: Error];
   leaveCombat: [];
-  loop: [];
+  loop: [context: { delta: number; elapsed: number }];
   ready: [];
   respawn: [spawnKey: string];
   saveBossDefeat: [spawnKey: string, defeatedAt: string];
@@ -193,8 +193,8 @@ const emit = defineEmits<{
     shadows
     :shadow-map-type="PCFShadowMap"
     @before-loop="(context) => emit('beforeLoop', context)"
-    @loop="emit('loop')"
-    @error="emit('error')"
+    @loop="(context) => emit('loop', context)"
+    @error="(error) => emit('error', error)"
   >
     <TresPerspectiveCamera
       v-if="cameraPose && cameraRotation"
