@@ -4,6 +4,7 @@ import type { WildlifeKind } from "#src/models/wildlife/WildlifeKind";
 import type { GroundPoint, LightUniforms, SilhouetteSize } from "genshin-engine";
 import type { DataTexture, InstancedMesh } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { WildlifeKinds } from "#src/models/wildlife/WildlifeKind";
 import { WildlifeShape } from "#src/models/wildlife/WildlifeShape";
 import { WildlifeState } from "#src/models/wildlife/WildlifeState";
@@ -20,7 +21,6 @@ import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { useLoop } from "@tresjs/core";
 import { createFixedStepLoop, createInstancedMesh, createSilhouetteGeometry, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Matrix4, Vector3 } from "three";
-import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each animal stands on
@@ -54,20 +54,22 @@ const fixedStepLoop = createFixedStepLoop(WILDLIFE_STEP_SECONDS, () => {
   for (const wildlife of wildlifeList)
     if (checkWildlifeStepHit(wildlife, target, WILDLIFE_STEP_SECONDS)) emit("charge");
 });
-const material = createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture });
+const { own } = useOwnedResources();
+const material = own(createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture }));
 // Every animal without a silhouette is one capsule of one instanced draw, and each kind with one is an instanced draw
 // Of its silhouette. Each is stood on the ground and turned to its heading, as a stand-in until its model lands. The
 // Animals move, so each mesh's bounds, measured once, would cull them where they once stood
-const capsuleMesh = createInstancedMesh(
+const capsuleGeometry = own(
   new CapsuleGeometry(WILDLIFE_CAPSULE_RADIUS, WILDLIFE_CAPSULE_HEIGHT - WILDLIFE_CAPSULE_RADIUS * 2),
-  material,
-  WILDLIFE_CAPACITY,
 );
+const capsuleMesh = own(createInstancedMesh(capsuleGeometry, material, WILDLIFE_CAPACITY));
 const silhouetteMeshes = new Map<WildlifeKind, InstancedMesh>();
 for (const kind of WildlifeKinds) {
   const size = silhouetteSizes[kind];
-  if (size)
-    silhouetteMeshes.set(kind, createInstancedMesh(createSilhouetteGeometry(size), material, WILDLIFE_CAPACITY));
+  if (size) {
+    const silhouetteGeometry = own(createSilhouetteGeometry(size));
+    silhouetteMeshes.set(kind, own(createInstancedMesh(silhouetteGeometry, material, WILDLIFE_CAPACITY)));
+  }
 }
 const meshes: InstancedMesh[] = [capsuleMesh, ...silhouetteMeshes.values()];
 for (const mesh of meshes) mesh.frustumCulled = false;
@@ -90,15 +92,6 @@ onBeforeRender(({ delta }) => {
   }
 
   for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
-});
-
-onUnmounted(() => {
-  for (const mesh of meshes) {
-    mesh.geometry.dispose();
-    mesh.dispose();
-  }
-
-  material.dispose();
 });
 </script>
 

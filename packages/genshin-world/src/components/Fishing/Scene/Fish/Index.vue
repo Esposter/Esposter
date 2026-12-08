@@ -3,6 +3,7 @@ import type { FishingFish } from "#src/models/fishing/FishingFish";
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_FISH_COLOR, FISHING_FISH_LIFT } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishGeometry, createToonMaterial } from "genshin-engine";
@@ -19,7 +20,8 @@ interface Props {
 }
 
 const { fish, getGroundHeight, lightUniforms, rampTexture } = defineProps<Props>();
-const material = createToonMaterial({ color: FISHING_FISH_COLOR, lightUniforms, rampTexture });
+const { own } = useOwnedResources();
+const material = own(createToonMaterial({ color: FISHING_FISH_COLOR, lightUniforms, rampTexture }));
 const mesh = new Mesh(createFishGeometry(fish.shape), material);
 // A fish's body changes with its stand-in, so the geometry is rebuilt when the body does, and the one it replaces freed
 watch(
@@ -36,9 +38,10 @@ watchImmediate(
   },
 );
 
+// The geometry stays disposed here: it is replaced mid-life above, so the one the mesh holds at teardown is the last
+// Of several, and owning each would free a replaced one twice
 onUnmounted(() => {
   mesh.geometry.dispose();
-  material.dispose();
 });
 </script>
 

@@ -2,12 +2,12 @@
 import type { FishingPointPlace } from "#src/models/fishing/FishingPointPlace";
 import type { LightUniforms } from "genshin-engine";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_POINT_CAPACITY, FISHING_POINT_RING_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createInstancedMesh, createRippleRingGeometry } from "genshin-engine";
 import { Matrix4 } from "three";
 import { float } from "three/tsl";
-import { onUnmounted } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water each ring lies on stands at
@@ -18,9 +18,10 @@ interface Props {
 }
 
 const { getGroundHeight, lightUniforms, points } = defineProps<Props>();
-const geometry = createRippleRingGeometry(FISHING_POINT_RING_OPTIONS);
-const material = createFishingRippleMaterial({ age: float(0), lightUniforms });
-const ringMesh = createInstancedMesh(geometry, material, FISHING_POINT_CAPACITY);
+const { own } = useOwnedResources();
+const geometry = own(createRippleRingGeometry(FISHING_POINT_RING_OPTIONS));
+const material = own(createFishingRippleMaterial({ age: float(0), lightUniforms }));
+const ringMesh = own(createInstancedMesh(geometry, material, FISHING_POINT_CAPACITY));
 // The rings sit where the points are placed, so the mesh's bounds, measured once at its origin, would cull them
 ringMesh.frustumCulled = false;
 const matrix = new Matrix4();
@@ -34,12 +35,6 @@ watchImmediate(
     ringMesh.instanceMatrix.needsUpdate = true;
   },
 );
-
-onUnmounted(() => {
-  geometry.dispose();
-  material.dispose();
-  ringMesh.dispose();
-});
 </script>
 
 <template>

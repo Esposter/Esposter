@@ -3,6 +3,7 @@ import type { Interactable } from "#src/models/interaction/Interactable";
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture, InstancedMesh, Scene } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { createSightProxy } from "#src/services/elementalSight/createSightProxy";
 import {
   CHEST_STAND_IN_CAPACITY,
@@ -31,35 +32,35 @@ interface Props {
 }
 
 const { interactables, lightUniforms, rampTexture, sightScene } = defineProps<Props>();
+const { own } = useOwnedResources();
 // A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
-const dropMesh = createInstancedMesh(
-  new SphereGeometry(DROP_STAND_IN_RADIUS),
-  createToonMaterial({ color: DROP_STAND_IN_COLOR, lightUniforms, rampTexture }),
-  INTERACTABLE_CAPACITY,
-);
-const chestMesh = createInstancedMesh(
-  new BoxGeometry(CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE),
-  createToonMaterial({ color: CHEST_STAND_IN_COLOR, lightUniforms, rampTexture }),
-  CHEST_STAND_IN_CAPACITY,
-);
+const dropGeometry = own(new SphereGeometry(DROP_STAND_IN_RADIUS));
+const dropMaterial = own(createToonMaterial({ color: DROP_STAND_IN_COLOR, lightUniforms, rampTexture }));
+const dropMesh = own(createInstancedMesh(dropGeometry, dropMaterial, INTERACTABLE_CAPACITY));
+const chestGeometry = own(new BoxGeometry(CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE));
+const chestMaterial = own(createToonMaterial({ color: CHEST_STAND_IN_COLOR, lightUniforms, rampTexture }));
+const chestMesh = own(createInstancedMesh(chestGeometry, chestMaterial, CHEST_STAND_IN_CAPACITY));
 // Every resident is this one capsule scaled to its shape, so the body types share one instanced draw
-const residentMesh = createInstancedMesh(
+const residentGeometry = own(
   new CapsuleGeometry(
     PROVISIONAL_LOCOMOTION.capsuleRadius,
     PROVISIONAL_LOCOMOTION.capsuleHeight - PROVISIONAL_LOCOMOTION.capsuleRadius * 2,
   ),
-  createToonMaterial({ color: RESIDENT_STAND_IN_COLOR, lightUniforms, rampTexture }),
-  INTERACTABLE_CAPACITY,
 );
+const residentMaterial = own(createToonMaterial({ color: RESIDENT_STAND_IN_COLOR, lightUniforms, rampTexture }));
+const residentMesh = own(createInstancedMesh(residentGeometry, residentMaterial, INTERACTABLE_CAPACITY));
 // The stand-ins are placed anywhere in the world, so the mesh's bounds, measured from its geometry alone, would cull
 // Them
 dropMesh.frustumCulled = false;
 residentMesh.frustumCulled = false;
 chestMesh.frustumCulled = false;
 // The sight's stand-ins of both, drawn from the same points and lit white, since no element is on a drop or a resident
-const dropSightProxy = createSightProxy(dropMesh);
-const chestSightProxy = createSightProxy(chestMesh);
-const residentSightProxy = createSightProxy(residentMesh);
+const dropSightProxy = own(createSightProxy(dropMesh));
+own(dropSightProxy.material);
+const chestSightProxy = own(createSightProxy(chestMesh));
+own(chestSightProxy.material);
+const residentSightProxy = own(createSightProxy(residentMesh));
+own(residentSightProxy.material);
 sightScene.add(dropSightProxy, chestSightProxy, residentSightProxy);
 const matrix = new Matrix4();
 const point = new Vector3();
@@ -110,16 +111,7 @@ watchImmediate(
 );
 
 onUnmounted(() => {
-  for (const sightProxy of [dropSightProxy, chestSightProxy, residentSightProxy]) {
-    sightScene.remove(sightProxy);
-    sightProxy.material.dispose();
-    sightProxy.dispose();
-  }
-  for (const mesh of [dropMesh, chestMesh, residentMesh]) {
-    mesh.geometry.dispose();
-    mesh.material.dispose();
-    mesh.dispose();
-  }
+  for (const sightProxy of [dropSightProxy, chestSightProxy, residentSightProxy]) sightScene.remove(sightProxy);
 });
 </script>
 
