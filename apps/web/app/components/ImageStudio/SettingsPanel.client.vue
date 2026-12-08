@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// @TODO: https://github.com/unjs/env-runner/issues/110 — drop the .client suffix once the dev server parses the JSON ajv requires
+// @TODO: https://github.com/unjs/env-runner/issues/110
+// Drop the .client suffix once the dev server parses the JSON ajv requires
 import { imageStudioSettingsFormSchema } from "#src/models/imageStudio/ImageStudioSettingsForm";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";

@@ -8,9 +8,9 @@ import { toImageStudioGraph } from "#src/services/imageStudio/toImageStudioGraph
 import { getHostedAssetFileKey } from "hosted-assets";
 
 const TOKENIZER_KEY = `${Z_IMAGE_TURBO_FOLDER}tokenizer.json`;
-// The runtime's wasm is published as parts named `<name>.part<n>of<total>.wasm`, where n counts from zero and total is how
-// Many parts the runtime is cut into. The parts join in part order into the installed file, and the total in each name is
-// What refuses a lock that names only some of them
+// The runtime's wasm is published as parts named `<name>.part<n>of<total>.wasm`, where n counts from zero.
+// The parts join in part order into the installed file, and the total in each name is how many parts there are.
+// What refuses a lock that names only some of them is that total
 const ORT_WASM_PART_REGEX = /\.part(?<index>\d+)of(?<total>\d+)\.wasm$/u;
 // The runtime's parts in the order they join, or none unless the lock names every part the total in their names gives
 const readOrtWasmParts = (origin: string, lock: HostedAssetLock, keys: readonly string[]): ImageStudioFile[] => {
