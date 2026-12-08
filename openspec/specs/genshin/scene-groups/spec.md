@@ -105,4 +105,4 @@ A service keeper with no NPC birth SHALL be absent from the record while the poi
 
 ## Open
 
-- [ ] **The camp keeps its stand-in** — no source yet: no game source places Windrise's camp, as a search of `{data-root}/genshin-dump-backup-6.6/BinOutput/Scene` for "camp" finds no file; the enemies page and the authored record `mondstadt-camp-1` are repo records, cited on the design page, and a monster group at Windrise's bounds in the dump would settle it.
+- [ ] **The camp keeps its stand-in** — no source yet: no game source places Windrise's camp, as a search of `{data-root}/genshin-dump-backup-6.6/BinOutput/Scene` for "camp" finds no file; the enemies page and the authored record `mondstadt-camp-enemy-99085` are repo records, cited on the design page, and a monster group at Windrise's bounds in the dump would settle it.
