@@ -16,12 +16,6 @@ export const DOWNLOAD_CLOCK_INTERVAL_MS: number = Temporal.Duration.from({ secon
 // The folder under the scope holding the model's build as the converter writes it: each graph, the weight shards it
 // Reads by bare file name, and the tokenizer
 export const Z_IMAGE_TURBO_FOLDER = "z-image-turbo/";
-// The parts ONNX Runtime Web's asyncify wasm is cut into, each under the hosted object cap, in the order they join into
-// The installed file, which `pnpm -C scripts image-studio runtime` cuts them from
-export const ORT_WASM_PART_KEYS: readonly string[] = [
-  "ort-wasm-simd-threaded.asyncify.part0.wasm",
-  "ort-wasm-simd-threaded.asyncify.part1.wasm",
-];
 // The model's name, as the page and a saved image's settings give it
 export const MODEL_NAME = "Z-Image Turbo";
 // The way to a first image, which the page shows while the model is not yet ready

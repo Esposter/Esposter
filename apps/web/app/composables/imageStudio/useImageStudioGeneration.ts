@@ -1,12 +1,14 @@
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { cancelGeneration } from "#src/services/imageStudio/cancelGeneration";
 import { GENERATION_STEP_COUNT, MODEL_NAME } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { getResultAsync, takeOne } from "@esposter/shared";
 
+const cancelGeneration = () => {
+  getImageStudioClient().cancel();
+};
 // The finished image is encoded once, with its settings written into it, so the preview and the saved file are one PNG
 export const useImageStudioGeneration = () => {
   const isGenerating = ref(false);

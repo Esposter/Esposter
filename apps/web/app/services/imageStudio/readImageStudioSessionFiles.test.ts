@@ -1,6 +1,6 @@
 import type { HostedAssetLock } from "hosted-assets";
 
-import { IMAGE_STUDIO_SCOPE, ORT_WASM_PART_KEYS } from "#src/services/imageStudio/constants";
+import { IMAGE_STUDIO_SCOPE } from "#src/services/imageStudio/constants";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
 import { createHash } from "node:crypto";
@@ -20,10 +20,13 @@ describe(readImageStudioSessionFiles, () => {
     "text_encoder-0000.bin",
     "tokenizer.json",
   ].map((name) => `z-image-turbo/${name}`);
+  // The runtime's wasm parts, in the order they join into the installed file
+  const ortWasmParts = ["ort-wasm-simd-threaded.asyncify.part0.wasm", "ort-wasm-simd-threaded.asyncify.part1.wasm"];
+  // Listed backwards, so the order the reader hands the parts over is its own and not the lock's
   const lock: HostedAssetLock = {
     indexes: {},
     objects: Object.fromEntries(
-      [...modelFiles, ...ORT_WASM_PART_KEYS].map((key) => [
+      [...modelFiles, ...ortWasmParts.toReversed()].map((key) => [
         `image-studio/${key}`,
         { bytes: 1, extension: ".bin", scope: "image-studio", sha256: "0".repeat(64) },
       ]),
@@ -38,6 +41,14 @@ describe(readImageStudioSessionFiles, () => {
     expect(
       [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => graph?.externalData.map(({ path }) => path)),
     ).toStrictEqual([["decoder-0000.bin"], ["denoiser-0000.bin"], ["text_encoder-0000.bin"]]);
+  });
+
+  test("hands the runtime's wasm parts over in the order they join", () => {
+    expect.hasAssertions();
+
+    const files = readImageStudioSessionFiles(origin, lock);
+
+    expect(files?.wasmParts.map(({ path }) => path)).toStrictEqual(ortWasmParts);
   });
 
   // The converter's names and the page's meet only in the published lock, which no other test reads
@@ -59,12 +70,10 @@ describe(readImageStudioSessionFiles, () => {
     const wasm = await readFile(
       createRequire(import.meta.url).resolve("onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm"),
     );
-    const partBytes = Math.ceil(wasm.byteLength / ORT_WASM_PART_KEYS.length);
+    const partBytes = Math.ceil(wasm.byteLength / ortWasmParts.length);
 
-    expect(
-      ORT_WASM_PART_KEYS.map((key) => imageStudioLock.objects[`${IMAGE_STUDIO_SCOPE}/${key}`]?.sha256),
-    ).toStrictEqual(
-      ORT_WASM_PART_KEYS.map((_key, index) =>
+    expect(ortWasmParts.map((key) => imageStudioLock.objects[`${IMAGE_STUDIO_SCOPE}/${key}`]?.sha256)).toStrictEqual(
+      ortWasmParts.map((_key, index) =>
         createHash("sha256")
           .update(wasm.subarray(index * partBytes, (index + 1) * partBytes))
           .digest("hex"),
