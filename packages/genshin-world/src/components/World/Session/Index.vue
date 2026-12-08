@@ -54,6 +54,7 @@ import TipPopup from "#src/components/World/Tip/Index.vue";
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSettings";
 import { useWorldBagUse } from "#src/composables/useWorldBagUse";
 import { useWorldCamera } from "#src/composables/useWorldCamera";
@@ -223,7 +224,8 @@ const grassTrail = createGrassTrail();
 // A witness render's tools set the camera themselves, which the controls would move off the pose they set
 const witness = inject(SceneWitnessKey, null);
 // The keys, pointer and gamepad, read once a frame ahead of everything the frame moves, which reads the same state
-const input = createInput(createWindowInputTarget(window));
+const { own } = useOwnedResources();
+const input = own(createInput(createWindowInputTarget(window)));
 const inputState = input.readInput(0);
 // What is open over the world, one screen at a time, and what it does to the world under it
 const worldScreenStore = useWorldScreenStore();
@@ -443,9 +445,6 @@ const { screenBehaviour, showCursor } = useWorldScreenBehaviour({ closeFishing, 
 // The world's root, which a menu's controls are walked within, so the pad's focus never leaves the menu over the world
 const worldScreen = useTemplateRef("worldScreen");
 const { stepMenuNavigation } = useMenuNavigation({ inputState, root: worldScreen });
-onUnmounted(() => {
-  input.dispose();
-});
 // The world's origin, owned here so the cameras read the ground through it before the floating origin shifts it
 const origin = new Vector3();
 // The Serenitea Pot on the open world and the realm the player goes into from it

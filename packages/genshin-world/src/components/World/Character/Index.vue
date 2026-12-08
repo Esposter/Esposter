@@ -19,6 +19,7 @@ import type {
 import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
@@ -135,7 +136,8 @@ let poser: CharacterPoser | undefined;
 let posedMesh: SkinnedMesh | undefined;
 // The seconds the body has been drawn for, which times its blink
 let elapsed = 0;
-const skinnedMeshFinder = createSkinnedMeshFinder(body);
+const { own } = useOwnedResources();
+const skinnedMeshFinder = own(createSkinnedMeshFinder(body));
 // The kit of the character on the field, which starts over when a switch brings another on
 let kitState = createKitState();
 let kitCharacterId: number | undefined;
@@ -264,7 +266,6 @@ onBeforeRender(({ delta }) => {
 // The effects are the screen's, and they stop with the character that steps them, so none outlives its unmount
 onBeforeUnmount(() => {
   emit("clearKitEffects");
-  skinnedMeshFinder.dispose();
 });
 useCanvasPointerLock(renderer.domElement);
 const placedPosition = new Vector3();

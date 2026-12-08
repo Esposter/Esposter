@@ -59,6 +59,7 @@ import { useAreaWeather } from "#src/composables/useAreaWeather";
 import { useCharacterAvatar } from "#src/composables/useCharacterAvatar";
 import { useFloatingOrigin } from "#src/composables/useFloatingOrigin";
 import { useGenshinTuning } from "#src/composables/useGenshinTuning";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { usePostChain } from "#src/composables/usePostChain";
 import { useRegionData } from "#src/composables/useRegionData";
 import { useResidentSpots } from "#src/composables/useResidentSpots";
@@ -126,7 +127,7 @@ import { HemisphereLight, Scene } from "three";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, inject, onUnmounted, reactive, ref, shallowRef, watch } from "vue";
+import { computed, inject, reactive, ref, shallowRef, watch } from "vue";
 
 interface Props {
   // The character on the field, whose game model the host's exports draw in place of the pack's when it is the Traveler
@@ -281,7 +282,8 @@ const hiddenLandmarkKinds = computed(() => [
   ...(checkIsWitnessed(WindrisePartFamily.Oak) ? [LandmarkKind.Tree] : []),
   ...(checkIsWitnessed(WindrisePartFamily.Statue) ? [LandmarkKind.StatueOfTheSeven] : []),
 ]);
-const rampTexture = createRampTexture(WINDRISE_RAMP_OPTIONS);
+const { own } = useOwnedResources();
+const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = RIM_STRENGTH;
 const drawnCharacterAvatar = useCharacterAvatar(sceneExportBaseUrl, () => activeCharacterId, {
@@ -295,15 +297,16 @@ const terrainOptions = reactive(createWindriseTerrainOptions(baseGrounds, []));
 const terrainWorkerGround: TerrainWorkerGround = { baseGrounds, groundLayers, surfaces, waterLevel: water.level };
 // The trees the landmarks grow and the plants' impostor is baked from, each species' geometry built once for both
 const treeSpeciesOptionsMap = createTreeSpeciesOptionsMap(oak);
-const treeGeometryCache = createTreeGeometryCache(treeSpeciesOptionsMap);
+const treeGeometryCache = own(createTreeGeometryCache(treeSpeciesOptionsMap));
 // The paving stones round the statue, cut from the stone the statue is made of
-const pavingGeometry = createWindrisePavingGeometry(paving);
+const pavingGeometry = own(createWindrisePavingGeometry(paving));
 const pavingMaterial = createToonMaterial({
   color: surfaces.Paving.color,
   detail: surfaces.Paving.detail,
   lightUniforms,
   rampTexture,
 });
+own(pavingMaterial);
 // The families the ground, paving and grass groups mark themselves as, held once so each group is handed the same
 // Object
 const groundUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Ground };
@@ -316,8 +319,10 @@ const windUniforms = createMondstadtWindUniforms();
 // The tier is read once: its cascades are built with the sun, and the scene is remounted to change it
 const { cascadeCount, shadowMapSize } = QualityTierSettingsMap[qualityTier];
 const { cascadedShadowNode, light: sun } = createSunLight({ cascadeCount, maxFar: SHADOW_MAX_FAR, shadowMapSize });
+own(cascadedShadowNode);
+own(sun);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
-const hemisphere = new HemisphereLight();
+const hemisphere = own(new HemisphereLight());
 const worldOffset = useFloatingOrigin(origin);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
@@ -418,6 +423,8 @@ const terrainDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
 // The ground under the camera from above, which the grass redraws as the camera moves and grows on, and the rain's
 // Splashes stand on
 const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESOLUTION);
+own(groundCapture.renderTarget);
+own(groundCapture.material);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
 const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored);
 useSheerColdGauge({
@@ -430,7 +437,7 @@ useSheerColdGauge({
   onColdDamage: (damage) => emit("coldDamage", damage),
   onSheerCold: (value) => emit("sheerCold", value),
 });
-const gradeLutTexture = createGradeLutTexture(WINDRISE_GRADE_OPTIONS);
+const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));
 const { isTemporalAntialiasingOn, postPipeline } = usePostChain({
   fogUniforms,
   getQualityTier: () => qualityTier,
@@ -482,18 +489,6 @@ defineExpose({
   regionGroundMap,
   regionPuzzlePlaceMap,
   residentSpots,
-});
-onUnmounted(() => {
-  rampTexture.dispose();
-  treeGeometryCache.dispose();
-  pavingGeometry.dispose();
-  pavingMaterial.dispose();
-  gradeLutTexture.dispose();
-  groundCapture.renderTarget.dispose();
-  groundCapture.material.dispose();
-  cascadedShadowNode.dispose();
-  sun.dispose();
-  hemisphere.dispose();
 });
 </script>
 
