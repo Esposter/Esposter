@@ -302,7 +302,11 @@
 - `scripts/src/services/genshinAssets` — `forging`
 - `scripts/src/services/genshinAssets` — `friendship`
 - `scripts/src/services/genshinAssets` — `gadgets`, `gathering`
-- `scripts/src/services/genshinAssets` — `gcg`, `home`
+- `scripts/src/services/genshinAssets` — `gcg`
+- `scripts/src/services/genshinAssets` — `home`
+- `scripts/src/services/genshinAssets/home/buildHomePonds.ts`
+- `scripts/src/services/genshinAssets/home/buildHomePonds.test.ts`
+- `scripts/src/services/genshinAssets/home/buildHomeFurnishings.test.ts`
 - `scripts/src/services/genshinAssets` — `imaginarium`, `items`
 - `scripts/src/services/genshinAssets/kits` — `buildKitPublication.test.ts`, `buildKitPublication.ts`, `buildKitRecordWithDonors.ts`, `candidates`, `checkIsGcsimValueGiven.test.ts`, `checkIsGcsimValueGiven.ts`, `compareKits.ts`, `compareQueuedDelays.ts`, `constants.test.ts`, `constants.ts`, `countBy.ts`, `formatCounts.ts`
 - `scripts/src/services/genshinAssets/kits/gcsim` — `GcsimAttackTagLunarReactionTypeMap.ts`, `GcsimAttackTagMap.test.ts`, `GcsimAttackTagMap.ts`, `GcsimCharacterMappingMap.ts`, `GcsimElementMap.test.ts`, `GcsimElementMap.ts`, `GcsimFolderSubfoldersMap.ts`, `GcsimInternalCooldownTagMap.test.ts`, `GcsimInternalCooldownTagMap.ts`, `GcsimTalentTypeCombatTalentMap.ts`, `addFallbackPlungeCandidates.ts`, `addGcsimBladeRollerCandidates.ts`, `addGcsimChargedAttackCandidates.test.ts`, `addGcsimChargedAttackCandidates.ts`, `addGcsimChargedAttackVariantCandidates.ts`, `addGcsimCloudCandidates.ts`, `addGcsimFieryPassionCandidates.ts`, `addGcsimFrameListCandidates.test.ts`, `addGcsimFrameListCandidates.ts`, `addGcsimGravityRippleCandidates.test.ts`, `addGcsimGravityRippleCandidates.ts`, `addGcsimHitmarkHits.ts`, `addGcsimLoopShotCandidates.ts`, `addGcsimMoondewCleanseCandidates.test.ts`, `addGcsimMoondewCleanseCandidates.ts`, `addGcsimNamedConstantCandidates.ts`, `addGcsimNormalAttackCandidates.ts`, `addGcsimPlungeCandidates.ts`, `addGcsimQueuedHits.ts`, `addGcsimShellCandidates.ts`, `addGcsimShieldRegenerationCandidates.test.ts`, `addGcsimShieldRegenerationCandidates.ts`, `addGcsimSkillAndBurstCandidates.ts`, `addGcsimSkillHoldCandidates.ts`, `applyOperator.ts`, `checkGcsimConfigs.ts`, `checkIsAfterTakenReturn.ts`, `checkIsCaseClause.ts`, `checkIsChargedAttackVariantAttack.ts`, `checkIsFieldSet.ts`
