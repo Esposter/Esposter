@@ -51,9 +51,12 @@ export const GATHER_EXCLUDED_ITEM_IDS: ReadonlySet<number> = new Set([
   101010,
   // Its official label is the singular, "Rukkhashava Mushroom", which the name match does not reach
   101213,
+  // Fairy Wormwood, a 7.2.0 ground item the official map's label tree names no label for
+  101273,
+  // Kristallfold, a 7.2.0 ground item the official map's label tree names no label for
+  101274,
+  // Lanternberry, a 7.2.0 ground item the official map's label tree names no label for
+  101285,
   // A Quest Item, which the world holds no material type for, and which the official map labels no point of
   121183,
-  // Fairy Wormwood, Kristallfold and Lanternberry, ground items the 7.2.0 tables give, which the official map's label
-  // Tree names no label for, so no point of them is placed
-  101273, 101274, 101285,
 ]);
