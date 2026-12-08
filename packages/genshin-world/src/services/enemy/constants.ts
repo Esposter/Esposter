@@ -106,3 +106,9 @@ export const ENEMY_HIT_TINT_SECONDS = 0.15;
 export const ENEMY_HIT_FLASH_SECONDS = 0.1;
 export const ENEMY_HIT_FLASH_RADIUS = 0.3;
 export const HIT_TINT_COLOR = 0xff_ff_ff;
+// Provisional: the telegraph of an enemy's windup is a disc of its attack's reach, lifted this far off the ground so it
+// Is not drawn into it, in metres, and tinted this colour at this opacity. Until the windup's effect is matched to the
+// Game, the colour and opacity are our own
+export const ENEMY_TELEGRAPH_LIFT = 0.02;
+export const ENEMY_TELEGRAPH_COLOR = 0xff_5a_3c;
+export const ENEMY_TELEGRAPH_OPACITY = 0.35;

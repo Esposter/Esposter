@@ -25,15 +25,18 @@ import {
   ENEMY_HIT_FLASH_RADIUS,
   ENEMY_HIT_FLASH_SECONDS,
   ENEMY_HIT_TINT_SECONDS,
+  ENEMY_TELEGRAPH_COLOR,
+  ENEMY_TELEGRAPH_OPACITY,
   HIT_TINT_COLOR,
 } from "#src/services/enemy/constants";
 import { EnemyStateColorMap } from "#src/services/enemy/EnemyStateColorMap";
 import { selectDrawnEnemies } from "#src/services/enemy/selectDrawnEnemies";
+import { writeTelegraphs } from "#src/services/enemy/writeTelegraphs";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { takeOne } from "@esposter/shared";
 import { useLoop } from "@tresjs/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
-import { CapsuleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
+import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
 import { onUnmounted } from "vue";
 
 interface Props {
@@ -171,6 +174,18 @@ const hitFlashMesh = createInstancedMesh(
   ENEMY_CAPACITY,
 );
 hitFlashMesh.frustumCulled = false;
+// Each windup's telegraph is a flat disc of its attack's reach, translucent so the ground still reads beneath it
+const telegraphMesh = createInstancedMesh(
+  new CircleGeometry(1, 32),
+  new MeshBasicMaterial({
+    color: ENEMY_TELEGRAPH_COLOR,
+    depthWrite: false,
+    opacity: ENEMY_TELEGRAPH_OPACITY,
+    transparent: true,
+  }),
+  ENEMY_CAPACITY,
+);
+telegraphMesh.frustumCulled = false;
 // The sight's stand-in of the capsules, drawn from the same matrices and lit in each enemy's colour under the sight
 const sightProxy = createSightProxy(enemyMesh);
 sightScene.add(sightProxy);
@@ -208,10 +223,12 @@ onBeforeRender(({ delta }) => {
   enemyMesh.count = drawnCount;
   sightProxy.count = drawnCount;
   hitFlashMesh.count = flashCount;
+  telegraphMesh.count = writeTelegraphs(telegraphMesh, drawnEnemies, drawnCount, getGroundHeight);
   enemyMesh.instanceMatrix.needsUpdate = true;
   if (enemyMesh.instanceColor) enemyMesh.instanceColor.needsUpdate = true;
   if (sightProxy.instanceColor) sightProxy.instanceColor.needsUpdate = true;
   hitFlashMesh.instanceMatrix.needsUpdate = true;
+  telegraphMesh.instanceMatrix.needsUpdate = true;
 });
 
 onUnmounted(() => {
@@ -224,6 +241,9 @@ onUnmounted(() => {
   hitFlashMesh.geometry.dispose();
   hitFlashMesh.material.dispose();
   hitFlashMesh.dispose();
+  telegraphMesh.geometry.dispose();
+  telegraphMesh.material.dispose();
+  telegraphMesh.dispose();
 });
 </script>
 
