@@ -83,8 +83,8 @@ const countConstellation6Plunge = ({ kitEffectState, party }: KitContext, charac
 // Heaven Fall's stacks of the dashes before it. Bane of All Evil is an Anemo infusion converting his attacks with its
 // DMG Bonus, ended as he leaves the field, which drains his HP each second and from Ascension 1 gives Tamer of Demons'
 // Anemo DMG Bonus while it stands
-// Constellation 6 is built: a second plunge hit on an enemy under Bane of All Evil resets the skill's cooldown.
-// Constellation 2 needs an Energy Recharge buff while he is off the field, which a swap must start and end
+// Constellations 1, 2, 4 and 6 are built: a second plunge hit on an enemy under Bane of All Evil resets the skill's
+// Cooldown, and Constellation 2's Energy Recharge reads whether he is on the field, as a swap leaves it
 export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const baneOfAllEvilDamageBonus = readParameter("baneOfAllEvilDamageBonus");
   const drainShare = readParameter("drainShare");

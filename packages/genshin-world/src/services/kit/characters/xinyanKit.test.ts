@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -19,6 +20,7 @@ import { createXinyanKitBehaviour, XINYAN_CHARACTER_ID } from "#src/services/kit
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -154,6 +156,37 @@ describe("\"...Now That's Rock 'N' Roll!\"", () => {
     expect.hasAssertions();
 
     expect(readPhysicalDamageBuffs(3)).toStrictEqual([]);
+  });
+
+  test("constellation 1's CRIT hit gives her 12% Normal Attack SPD for five seconds, and no CRIT hit gives it", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createXinyanCombatant(), constellationCount: 1 };
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const readSpeedBonusAfterCrit = (isCritical: boolean, seconds: number): number => {
+      const context = createKitTestContext(combatant);
+      XINYAN_KIT.onKitEvent?.(
+        {
+          attackTag: AttackTag.NormalAttack,
+          enemy,
+          hit: takeOne(takeOne(XINYAN_KIT.normalAttacks).hits),
+          isCritical,
+          isDefeated: false,
+          kind: KitEventKind.DamageTaken,
+          striker: combatant,
+        },
+        context,
+        combatant,
+      );
+      stepKitSeconds(context, seconds);
+      return XINYAN_KIT.getNormalAttackSpeedBonus?.(context) ?? 0;
+    };
+
+    expect([
+      readSpeedBonusAfterCrit(true, 0),
+      readSpeedBonusAfterCrit(false, 0),
+      readSpeedBonusAfterCrit(true, 5),
+    ]).toStrictEqual([0.12, 0, 0]);
   });
 
   test("the Physical DMG Bonus ends as her shield breaks", () => {

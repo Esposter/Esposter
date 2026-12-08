@@ -13,7 +13,8 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { SHIELD_LEVEL_ONE, SHIELD_LEVEL_STATUS_ID } from "#src/services/kit/characters/xinyan/constants";
 import { findShieldLevel } from "#src/services/kit/characters/xinyan/findShieldLevel";
-import { CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
+import { CONSTELLATION_1, CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -22,8 +23,10 @@ import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
+import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { takeOne } from "@esposter/shared";
 
 // The count Sweeping Fervor keeps as it strikes lasts this long past the press, long enough for its one hit to strike
@@ -61,6 +64,14 @@ const CHARGED_ATTACK_STAMINA_MULTIPLIER_CONSTELLATION_6 = 0.7;
 const CHARGED_ATTACK_DEFENSE_SHARE_CONSTELLATION_6 = 0.5;
 const RIFF_CRITICAL_RATE_BONUS = 1;
 const RIFF_CRITICAL_RATE_SOURCE = "xinyan-riff-revolution";
+// Constellation 1, Fatal Acceleration, as gcsim (MIT, v2.47.2) xinyan/cons.go gives it: a CRIT hit of hers raises her
+// Normal Attack SPD by 12% for 5 seconds, once every 5 seconds. Her Charged Attack's SPD is not built, as the engine
+// Does not change a charged attack's speed
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xinyan/cons.go
+const FATAL_ACCELERATION_ATTACK_SPEED_BONUS = 0.12;
+const FATAL_ACCELERATION_SECONDS = 5;
+const FATAL_ACCELERATION_STATUS_ID = "xinyan-fatal-acceleration";
+const FATAL_ACCELERATION_COOLDOWN_ID = "xinyan-c1-icd";
 const PHYSICAL_RESISTANCE_REDUCTION = 0.15;
 const PHYSICAL_RESISTANCE_SECONDS = 12;
 const PHYSICAL_RESISTANCE_STATUS: EnemyStatus = {
@@ -85,9 +96,9 @@ export const XINYAN_CHARACTER_ID = 10_000_044;
 // Field striking every 2 seconds while it stands at level 3. Riff Revolution casts its Pyro DoT, a summon that follows
 // The body. Constellation 2 gives its Physical hit CRIT Rate and sets Rave's shield as it is cast, its DoT striking
 // Rave's two pulses besides, and Constellation 4's skill hit cuts Physical RES. From Ascension 4 the team deals more
-// Physical DMG while her shield stands. Her Constellation 1 is not built, as the kit's normal attack speed reads only
-// An infusion's. Constellation 6's Charged Attack stamina cut and DEF-based ATK bonus are built, from the game's table
-// Constellation 1 needs an ATK SPD bonus on her normal and charged attacks, which no attribute carries
+// Physical DMG while her shield stands. Constellation 1's Normal Attack SPD is built from a CRIT hit, and its Charged
+// Attack SPD is not, as the engine does not change a charged attack's speed. Constellation 6's Charged Attack stamina
+// Cut and DEF-based ATK bonus are built, from the game's table
 export const createXinyanKitBehaviour = ({
   kit,
   readHitFields,
@@ -183,8 +194,30 @@ export const createXinyanKitBehaviour = ({
     // Constellation 6: her Charged Attacks cost 30% less stamina as they start
     getChargedAttackStaminaMultiplier: ({ activeCombatant }) =>
       activeCombatant.constellationCount >= CONSTELLATION_6 ? CHARGED_ATTACK_STAMINA_MULTIPLIER_CONSTELLATION_6 : 1,
-    // Her shield's Physical DMG Bonus ends as the shield breaks, unless a shield of hers was set over it
+    // Constellation 1: her Normal Attack SPD while Fatal Acceleration stands
+    getNormalAttackSpeedBonus: ({ activeCombatant, kitEffectState }) =>
+      activeCombatant.constellationCount >= CONSTELLATION_1 &&
+      checkIsKitStatusActive(kitEffectState.effects, activeCombatant.characterId, FATAL_ACCELERATION_STATUS_ID)
+        ? FATAL_ACCELERATION_ATTACK_SPEED_BONUS
+        : 0,
+    // Her shield's Physical DMG Bonus ends as the shield breaks, unless a shield of hers was set over it. Constellation
+    // 1's Fatal Acceleration starts on her CRIT hit, once every 5 seconds
     onKitEvent: (event, { kitEffectState }, combatant) => {
+      if (
+        checkIsOwnDamageTaken(event, combatant) &&
+        event.isCritical &&
+        combatant.constellationCount >= CONSTELLATION_1 &&
+        startKitCooldown(
+          kitEffectState,
+          combatant.characterId,
+          FATAL_ACCELERATION_COOLDOWN_ID,
+          FATAL_ACCELERATION_SECONDS,
+        )
+      )
+        addKitStatus(kitEffectState, combatant.characterId, {
+          id: FATAL_ACCELERATION_STATUS_ID,
+          secondsRemaining: FATAL_ACCELERATION_SECONDS,
+        });
       if (
         event.kind !== KitEventKind.EffectExpired ||
         event.effect.kind !== KitEffectKind.Shield ||
