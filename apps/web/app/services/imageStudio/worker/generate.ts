@@ -1,7 +1,7 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
+import { GPU_STOPPED_MESSAGE, NEGATIVE_PROMPT } from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
@@ -20,6 +20,7 @@ export const generate = async (
     return getResultAsync(() =>
       generateImage({
         height,
+        negativePrompt: NEGATIVE_PROMPT,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });
         },

@@ -6,7 +6,7 @@ import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudi
 import { configureOrtRuntime } from "#src/services/imageStudio/worker/configureOrtRuntime";
 import { createPromptTokenizer } from "#src/services/imageStudio/worker/createPromptTokenizer";
 import { createSession } from "#src/services/imageStudio/worker/createSession";
-import { readHeldBlob } from "#src/services/imageStudio/worker/readHeldBlob";
+import { readGzippedText } from "#src/services/imageStudio/worker/readGzippedText";
 import { releaseSessions } from "#src/services/imageStudio/worker/releaseSessions";
 import { getResultAsync, noop } from "@esposter/shared";
 
@@ -28,7 +28,7 @@ export const loadModel = async (
     const decoder = await openSession(files.decoder);
     const denoiser = await openSession(files.denoiser);
     const textEncoder = await openSession(files.textEncoder);
-    const tokenize = createPromptTokenizer(await (await readHeldBlob(files.tokenizer.url)).text());
+    const tokenize = createPromptTokenizer(await readGzippedText(files.tokenizer.url));
     return { release: () => releaseSessions(openedSessions), sessions: { decoder, denoiser, textEncoder }, tokenize };
   }).match(
     (model) => model,

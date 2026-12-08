@@ -22,6 +22,9 @@ vi.mock(import("#src/services/imageStudio/worker/createImageStudioSession"), () 
 vi.mock(import("#src/services/imageStudio/worker/createPromptTokenizer"), () => ({
   createPromptTokenizer: () => () => [0],
 }));
+vi.mock(import("#src/services/imageStudio/worker/readGzippedText"), () => ({
+  readGzippedText: () => Promise.resolve("{}"),
+}));
 
 // Holds every file of the model in a cache, as a visit that downloaded it leaves the device
 const holdFiles = async () => {
