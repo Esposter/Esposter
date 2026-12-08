@@ -1,6 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
+import type { KitStrike } from "#src/models/kit/KitStrike";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -8,10 +9,15 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { COLLEI_CHARACTER_ID, createColleiKitBehaviour } from "#src/services/kit/characters/colleiKit";
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { tickBurstFieldAfterMove } from "#src/services/kit/tickBurstFieldAfterMove.test";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
@@ -20,6 +26,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const COLLEI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, COLLEI_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createColleiCombatant = (constellationCount = 0): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -171,5 +178,26 @@ describe(createColleiKitBehaviour, () => {
     expect(
       COLLEI_KIT.getPassiveBonuses?.(combatant, 1, [createDeployedCombatant(combatant, { isOnField: false })], []),
     ).toStrictEqual([]);
+  });
+
+  test("a Constellation 6 Floral Brush summons one miniature Cuilein-Anbar, on the first enemy it hits, 22 frames later", () => {
+    expect.hasAssertions();
+
+    const combatant = createColleiCombatant(6);
+    const context = createKitTestContext(combatant);
+    const hit = takeOne(COLLEI_KIT.elementalSkill.hits);
+    const strike = { body: context.body, combatant, hit } satisfies KitStrike;
+    const first = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const second = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    hit.onStrike?.(context, strike, first);
+    hit.onStrike?.(context, strike, second);
+
+    const strikes: KitStrike[] = [];
+    for (let frame = 0; frame < 60; frame++) {
+      stepKitEffects(FIXED_STEP_SECONDS, context);
+      strikes.push(...context.strikes);
+    }
+
+    expect(strikes.map((landed) => [landed.hit.talentMultiplier, landed.target === first])).toStrictEqual([[2, true]]);
   });
 });
