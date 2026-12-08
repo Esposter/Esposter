@@ -26,6 +26,7 @@ Read when writing or reviewing a selector-ban entry or a JS plugin rule, or when
 
 ## JS plugin rules
 
+- **Every JS plugin pays the whole-tree floor, whatever its visitors visit.** oxlint deserializes and walks the whole tree for any non-empty visitor, `Program` alone included (oxc#28886), so a rule cannot lower it by visiting fewer nodes. Only a file where every visitor is empty skips the tree, which is the other reason to return `{}` from `create`.
 - **Return `{}` from `create` when the file cannot report.** When a rule can only fire on a name written in the file, test `context.sourceCode.text.includes(name)` first (`pinia/no-return-global-properties`). The gate must be exact: a name that escapes can hide in a string (`naming/no-site-name-literal`) is checked per string instead.
 - **Rule out a node by its own fields before a scope lookup.** `sourceCode.getScope(node).references.find(…)` scans a scope per call. Compare names first, and only read the scope for a node that can still match (`sequential-loops/no-async-self-call`).
 - **State kept across files is indexed by its key, never scanned per node.** A module-level map from the key to its files answers in one lookup, where a walk over every file read so far grows with the run (`pinia/no-duplicate-store-ids`).
