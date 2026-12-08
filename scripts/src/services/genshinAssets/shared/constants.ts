@@ -347,9 +347,7 @@ export const DECOMPILER_BATCH_SIZE = 200;
 export const CATALOGUE_FILE = "catalogue.json";
 // The catalogue read from the world data, its file joined to the directory every reader of it shares
 export const CATALOGUE_PATH: string = join(WORLD_DATA_DIRECTORY, CATALOGUE_FILE);
-// The game's own area table in the community's dump, each area's id and the text id of its name, and the field a scene
-// Point files the area it stands in under, as the dump obfuscates it: Windrise's statue's holds 201, which the table
-// Names Windrise. The dump leaves it out of a point at its default, 0, which names no area
+// The game's own area table in the community's dump, each area's id and the text id of its name
 export const WORLD_AREAS_TABLE_NAME = "WorldAreaConfigData";
 // The open world's areas' outlines in the community's dump, the game's own polygon for each of its areas
 export const WORLD_AREA_POLYGONS_PATH: string = join(
@@ -360,7 +358,10 @@ export const WORLD_AREA_POLYGONS_PATH: string = join(
 // The key the open world's subarea labels are published under, one record of every level-two area's name and label
 // Point
 export const MAP_LABELS_KEY: string = `${GameDataset.MapLabels}/subareas`;
-export const SCENE_POINT_AREA_FIELD = "EABBCMGNLEL";
+// The field a scene point files the level-two area it stands in under, as the dump obfuscates it: Windrise's statue's
+// Holds 201, which the table names Windrise. The point's `areaId` is its level-one area, so it is not this field. The
+// Dump leaves the field out of a point at its default, 0, which names no area
+export const SCENE_POINT_AREA_FIELD = "OAHHFDEDOML";
 // The open world's scene, whose groups, points, NPC births and transport points the world is placed from
 export const OPEN_WORLD_SCENE_ID = 3;
 // The open world's scene point file in the community's dump, relative to its folder, and the category its points are
