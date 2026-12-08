@@ -145,6 +145,13 @@ export const doorSoundTopic: ReferenceTopic = {
       result:
         "JbeX36MCels is another test build of the scene, watermarked as a test version, with no door in view, so it cannot carry the door sound. ePHvdeOp3-c is the opening cutscene, not the login. The evening and night uploads wait on START GAME for their first 90 seconds and show no door. None of the four holds the door forming, so no second take exists to compare residuals with: the English recording (yt-rBnfA4pXw6U) is the only one",
     },
+    {
+      method:
+        "The game's audio packages under StreamingAssets/AudioAssets, listed by family and size from the installed files (read offline): Minimum.pck, Banks0 to Banks31, Music0 to Music31, Streamed0 to Streamed31, and the voice and other families English(US), Chinese, Japanese, BeyondUGC and MusicGame, against what the earlier searches read",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "Searched before: Minimum.pck and Banks0 to Banks31, 4.8 gigabytes. Not searched: Music0 to Music31 and Streamed0 to Streamed31, 16.8 gigabytes together, against the earlier note's 15.9. The other families hold about 56 gigabytes more: English(US) 18.8 in 178 files, Japanese 17.2, Chinese 14.5, BeyondUGC 4.5 and MusicGame 1.1. A decode of all of it is hours of work, so no search of these was run in this sitting, and the layer's source is not found",
+    },
   ],
   openQuestions: [
     "The shared mixer's low-pass of 20 and high-pass of 15 on Wwise's scale, whose cutoffs sit behind Audiokinetic's documentation's captcha, and the compressor's detector, unpublished, so the browser's own stands in: each measured from a recording whose music is the login's own, or from the cutoff table",
