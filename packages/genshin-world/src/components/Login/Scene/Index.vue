@@ -138,7 +138,7 @@ import { MeshBasicNodeMaterial } from "three/webgpu";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, inject, onUnmounted, shallowRef } from "vue";
+import { computed, inject, onUnmounted } from "vue";
 
 interface Props {
   // The shape of the bloom's chain, where a reference tests one of the game's other shapes, the game's own by default
@@ -249,7 +249,7 @@ const checkIsOwnFamilyDrawn = (family: LoginPartFamily): boolean => !checkIsExpo
 const isWalkwayDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Walkway));
 const isTowersDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Towers));
 const isBridgesDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Bridges));
-const { scene, sizes } = useTres();
+const { camera, scene, sizes } = useTres();
 const cameraFov = computed(() => getLoginCameraFov(sizes.aspectRatio.value));
 const { onRender } = useLoop();
 const lightUniforms = createLightUniforms();
@@ -397,6 +397,12 @@ doorPieceGroup.userData[SCENE_FAMILY_KEY] = LoginPartFamily.Door;
 // Our door's turn, and where it stands so once it has risen, which the exported door's pieces are placed from
 const doorRotation: [number, number, number] = [0, Math.PI, 0];
 const doorRest = new Matrix4().makeRotationFromEuler(new Euler(...doorRotation)).setPosition(...doorRestPosition);
+// The door's group, turned to face the camera and set where it stands; drawn at no size until it is due and has come
+// Within the walkway's far end, when its rise scales it in
+const doorGroup = new Group().add(doorPieceGroup);
+doorGroup.rotation.set(...doorRotation);
+doorGroup.position.set(...doorRestPosition);
+doorGroup.scale.setScalar(0);
 // The exported door rises in our door's place: its pieces ride ours, which are drawn only while it is not exported
 watchImmediate(
   () => [exportedParts.value, checkIsExported(LoginPartFamily.Door)] as const,
@@ -445,15 +451,15 @@ let isReadyEmitted = false;
 let isDoorForming = false;
 let isDoorFormed = false;
 // How long the door has been lit, which the rush toward it follows, and how long it has been rising into place
-const rushMs = shallowRef(0);
+let rushMs = 0;
 let riseMs = 0;
 const checkIsDoorDue = (): boolean => stage === LoginStage.Door || stage === LoginStage.Entering;
 // The door rises once it is due and has come within the walkway's far end, as its last blocks settle
-const isDoorRising = shallowRef(false);
+let isDoorRising = false;
 // The world glides toward the camera at the stage's pace and wraps each row by its length, the camera holding its one
-// Pose, from the moment of the loop the title opens at; a scene mounted at the door starts at rest there. The glide is
-// Kept off Vue's reactivity, and only the numbers the template places by, which stand still when it does, are refs. A
-// Held glide stands where it is held and never moves
+// Pose, from the moment of the loop the title opens at; a scene mounted at the door starts at rest there. The glide,
+// The door and the camera are placed in the render loop, off Vue's reactivity, so no template reads a value that moves.
+// A held glide stands where it is held and never moves
 const getStartGlide = (): LoginGlide => {
   if (heldScrolled !== undefined) return { scrolled: heldScrolled, speed: 0 };
   else if (checkIsDoorDue())
@@ -472,18 +478,12 @@ const towersCopyPositions: [number, number, number][] = Array.from({ length: tow
   index * towersRow.length,
 ]);
 // How far past its place of rest the door is, riding on the walkway's copy it comes to rest on
-const doorAhead = shallowRef(0);
-const doorPosition = computed((): [number, number, number] => {
-  const [x, y, z] = doorRestPosition;
-  return [x, y, z + doorAhead.value];
-});
-// The camera holds its pose, and on the click rushes on toward the door
-const cameraZ = computed(() => {
-  const share = Math.min(LOGIN_DOOR_RUSH_SHARE * (rushMs.value / LOGIN_DOOR_RUSH_MS) ** 2, LOGIN_DOOR_RUSH_LIMIT);
-  return cameraRestZ - share * (cameraRestZ - doorRestPosition[2]);
-});
-// The camera's place and turn, each kept as one value so the template's props keep their identity across renders
-const cameraPosition = computed((): [number, number, number] => [0, cameraHeight, cameraZ.value]);
+let doorAhead = 0;
+// Where the camera stands along the walkway: it holds its pose, and on the click rushes on toward the door. A frame reads
+// The camera's place the frame before wrote, as the frame's walkway and light reads always did
+let cameraZ = cameraRestZ;
+// The camera's place and turn at rest, kept as one value so the template's prop keeps its identity across renders
+const cameraRestPosition: [number, number, number] = [0, cameraHeight, cameraRestZ];
 const cameraRotation: [number, number, number, EulerOrder] = [LOGIN_CAMERA_PITCH, LOGIN_CAMERA_YAW, 0, "YXZ"];
 onRender(({ delta: frameDelta }) => {
   // A tool holding the witness's clock holds the scene's time too, so one view draws one frame
@@ -495,9 +495,10 @@ onRender(({ delta: frameDelta }) => {
   const walkwayScrolled = scrolled % walkwayRow.length;
   const [rowX, rowY, rowZ] = LOGIN_TOWERS_ROW_OFFSET;
   towersGroup.position.set(rowX, rowY, rowZ - (scrolled % towersRow.length));
-  doorAhead.value = stopAt - scrolled;
+  doorAhead = stopAt - scrolled;
+  doorGroup.position.setZ(doorRestPosition[2] + doorAhead);
   // Once the door is due the walkway ends at it, and nothing past it is built
-  const doorAheadOfCamera = doorRestPosition[2] + doorAhead.value - cameraZ.value;
+  const doorAheadOfCamera = doorRestPosition[2] + doorAhead - cameraZ;
   const dueDoorAheadOfCamera = isDoorDue ? doorAheadOfCamera : undefined;
   // The exported parts ride the glide with ours, off by whatever offset a witness tool sets them: their towers and
   // Bridges the row and their walkway the walkway's copies, assembling as ours does. Their door rides ours, its copies
@@ -510,13 +511,13 @@ onRender(({ delta: frameDelta }) => {
       group.position.add(towersGroup.position);
     else if (group.name === LoginPartFamily.Walkway) {
       group.position.z -= walkwayScrolled;
-      sinkLoginWitnessWalkway(walkwayRow, group, walkwayPieces, cameraZ.value, dueDoorAheadOfCamera);
+      sinkLoginWitnessWalkway(walkwayRow, group, walkwayPieces, cameraZ, dueDoorAheadOfCamera);
     } else if (group.name === LoginPartFamily.Door) followLoginWitnessDoor(group, doorPieces, doorRest);
   }
-  walkwayFacade.update(walkwayScrolled, cameraZ.value, dueDoorAheadOfCamera);
+  walkwayFacade.update(walkwayScrolled, cameraZ, dueDoorAheadOfCamera);
   cloudSeaScrolled.value = scrolled;
   loginClouds.scroll(scrolled);
-  light.target.position.set(0, 0, cameraZ.value + LOGIN_SHADOW_EXTENT / 2);
+  light.target.position.set(0, 0, cameraZ + LOGIN_SHADOW_EXTENT / 2);
   light.position
     .copy(light.target.position)
     .addScaledVector(LoginSkyStateMap[timeOfDay].lightDirection, LOGIN_LIGHT_DISTANCE);
@@ -524,9 +525,13 @@ onRender(({ delta: frameDelta }) => {
   fogUniforms.heightFalloff.value = LoginSkyStateMap[timeOfDay].fogHeightFalloff ?? 0;
   fogUniforms.maxOpacity.value = LoginSkyStateMap[timeOfDay].fogMaxOpacity ?? 1;
   doorGlow.value = isDoorLit ? Math.min(doorGlow.value + (delta * 1000) / LOGIN_DOOR_LIGHT_MS, 1) : 0;
-  rushMs.value = isDoorLit ? rushMs.value + delta * 1000 : 0;
-  isDoorRising.value = isDoorDue && (isDoorRising.value || doorAheadOfCamera <= LOGIN_WALKWAY_SUNK_DISTANCE);
-  riseMs = isDoorRising.value ? riseMs + delta * 1000 : 0;
+  rushMs = isDoorLit ? rushMs + delta * 1000 : 0;
+  const share = Math.min(LOGIN_DOOR_RUSH_SHARE * (rushMs / LOGIN_DOOR_RUSH_MS) ** 2, LOGIN_DOOR_RUSH_LIMIT);
+  cameraZ = cameraRestZ - share * (cameraRestZ - doorRestPosition[2]);
+  camera.value?.position.setZ(cameraZ);
+  isDoorRising = isDoorDue && (isDoorRising || doorAheadOfCamera <= LOGIN_WALKWAY_SUNK_DISTANCE);
+  doorGroup.scale.setScalar(isDoorRising ? 1 : 0);
+  riseMs = isDoorRising ? riseMs + delta * 1000 : 0;
   // The door begins to form a lead before it rises, once, with how much of that lead is left; the screen takes that as
   // The forming's start, and the login's music anchors the layer's envelope to the rise from it
   const formingLeftMs = isDoorDue ? getLoginDoorFormingLeftMs(doorAheadOfCamera, glide.speed) : undefined;
@@ -540,7 +545,7 @@ onRender(({ delta: frameDelta }) => {
       if (piece) applyLoginDoorLift(door, piece, door.pieces[pieceIndex]?.lift ?? LOGIN_NO_LIFT, riseMs);
     }
   // The door's own interface waits on the door, once its last piece has risen into place
-  if (!isDoorFormed && isDoorRising.value && riseMs >= doorLiftMs) {
+  if (!isDoorFormed && isDoorRising && riseMs >= doorLiftMs) {
     isDoorFormed = true;
     emit("doorFormed");
   }
@@ -588,7 +593,7 @@ onUnmounted(() => {
   <TresPerspectiveCamera
     :far="LOGIN_CAMERA_FAR"
     :fov="cameraFov"
-    :position="cameraPosition"
+    :position="cameraRestPosition"
     :rotation="cameraRotation"
   />
   <primitive :object="light" />
@@ -624,9 +629,7 @@ onUnmounted(() => {
     within the walkway's far end, on the copy the glide comes to rest on: the title's frames show no door at all. Until
     then it is drawn at no size and never culled, so its pipelines compile while the scene loads rather than stalling
     the frame it rises on -->
-  <TresGroup :position="doorPosition" :rotation="doorRotation" :scale="isDoorRising ? 1 : 0">
-    <primitive :object="doorPieceGroup" />
-  </TresGroup>
+  <primitive :object="doorGroup" />
   <TresMesh
     v-if="!witness?.isAlone.value"
     :material="cloudSeaMaterial"
