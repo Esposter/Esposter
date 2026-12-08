@@ -517,3 +517,32 @@ export const FETTER_CHARACTER_CARD_TABLE_NAME = "FetterCharacterCardExcelConfigD
 export const NAMECARD_MATERIAL_TYPE = "MATERIAL_NAMECARD";
 // The wiki's API, which each wiki reader queries under its own category or page
 export const WIKI_API_URL = "https://genshin-impact.fandom.com/api.php";
+// Unity's humanoid bone names in the order a rig's humanoid map indexes them, as Mecanim keeps them. The avatar's rig
+// reads them and the muscle fit pairs them with the muscles each one drives
+export const HUMANOID_BONE_NAMES: readonly string[] = [
+  "Hips",
+  "LeftUpperLeg",
+  "RightUpperLeg",
+  "LeftLowerLeg",
+  "RightLowerLeg",
+  "LeftFoot",
+  "RightFoot",
+  "Spine",
+  "Chest",
+  "UpperChest",
+  "Neck",
+  "Head",
+  "LeftShoulder",
+  "RightShoulder",
+  "LeftUpperArm",
+  "RightUpperArm",
+  "LeftLowerArm",
+  "RightLowerArm",
+  "LeftHand",
+  "RightHand",
+  "LeftToes",
+  "RightToes",
+  "LeftEye",
+  "RightEye",
+  "Jaw",
+];

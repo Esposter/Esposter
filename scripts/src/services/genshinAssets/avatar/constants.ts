@@ -9,31 +9,3 @@ export const AVATAR_SOURCE_MAP: Partial<Record<DerivedAssetComponent, AvatarSour
 };
 // The rig's root bone, the hips every path in a rig begins at, as the layout and the rig both name it
 export const RIG_ROOT_BONE_NAME = "Bip001";
-// Unity's humanoid bone names in the order a rig's humanoid map indexes them, as Mecanim keeps them
-export const HUMANOID_BONE_NAMES: readonly string[] = [
-  "Hips",
-  "LeftUpperLeg",
-  "RightUpperLeg",
-  "LeftLowerLeg",
-  "RightLowerLeg",
-  "LeftFoot",
-  "RightFoot",
-  "Spine",
-  "Chest",
-  "UpperChest",
-  "Neck",
-  "Head",
-  "LeftShoulder",
-  "RightShoulder",
-  "LeftUpperArm",
-  "RightUpperArm",
-  "LeftLowerArm",
-  "RightLowerArm",
-  "LeftHand",
-  "RightHand",
-  "LeftToes",
-  "RightToes",
-  "LeftEye",
-  "RightEye",
-  "Jaw",
-];

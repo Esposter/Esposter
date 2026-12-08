@@ -1,33 +1,5 @@
 import type { MuscleChoice } from "#src/models/genshinAssets/motion/MuscleConversion";
 
-// Unity's humanoid bones in the order the avatar's human bone index and mass arrays hold them
-export const HUMAN_BONE_NAMES: readonly string[] = [
-  "Hips",
-  "LeftUpperLeg",
-  "RightUpperLeg",
-  "LeftLowerLeg",
-  "RightLowerLeg",
-  "LeftFoot",
-  "RightFoot",
-  "Spine",
-  "Chest",
-  "UpperChest",
-  "Neck",
-  "Head",
-  "LeftShoulder",
-  "RightShoulder",
-  "LeftUpperArm",
-  "RightUpperArm",
-  "LeftLowerArm",
-  "RightLowerArm",
-  "LeftHand",
-  "RightHand",
-  "LeftToes",
-  "RightToes",
-  "LeftEye",
-  "RightEye",
-  "Jaw",
-];
 // The body muscles each bone drives, by Unity's muscle index (0 to 54)
 // The eyes and the jaw have no node in the rig, so their muscles drive nothing here
 export const BONE_MUSCLES: Record<string, number[]> = {

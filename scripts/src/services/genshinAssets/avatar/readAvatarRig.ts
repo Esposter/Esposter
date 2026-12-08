@@ -2,8 +2,8 @@ import type { AvatarRig } from "#src/models/genshinAssets/avatar/AvatarRig";
 import type { AvatarRigNode } from "#src/models/genshinAssets/avatar/AvatarRigNode";
 import type { DumpedAvatar } from "#src/models/genshinAssets/avatar/DumpedAvatar";
 
-import { HUMANOID_BONE_NAMES } from "#src/services/genshinAssets/avatar/constants";
 import { resolveRigPaths } from "#src/services/genshinAssets/avatar/resolveRigPaths";
+import { HUMANOID_BONE_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 

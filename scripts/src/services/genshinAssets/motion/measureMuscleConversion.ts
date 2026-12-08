@@ -14,6 +14,7 @@ import {
   MUSCLE_FIT_CLIP_NAMES,
   MUSCLE_JUDGE_CLIP_NAMES,
 } from "#src/services/genshinAssets/motion/constants";
+import { solveLinearSystem } from "#src/services/recreation/solve/solveLinearSystem";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { Vector3 } from "three";
 
@@ -76,26 +77,6 @@ const computeResiduals = (
     }
   return residuals;
 };
-// Solves a square linear system by Gaussian elimination with partial pivoting
-const solveLinearSystem = (matrix: number[][], vector: number[]): number[] => {
-  const size = vector.length;
-  const rows = matrix.map((row, index) => [...row, vector[index] ?? 0]);
-  for (let column = 0; column < size; column++) {
-    let pivot = column;
-    for (let row = column + 1; row < size; row++)
-      if (Math.abs(rows[row]?.[column] ?? 0) > Math.abs(rows[pivot]?.[column] ?? 0)) pivot = row;
-    const pivotRow = rows[pivot] ?? [];
-    rows[pivot] = rows[column] ?? [];
-    rows[column] = pivotRow;
-    for (let row = 0; row < size; row++) {
-      if (row === column) continue;
-      const target = rows[row] ?? [];
-      const factor = (target[column] ?? 0) / (pivotRow[column] ?? 1);
-      for (let key = column; key <= size; key++) target[key] = (target[key] ?? 0) - factor * (pivotRow[key] ?? 0);
-    }
-  }
-  return Array.from({ length: size }, (_value, index) => (rows[index]?.[size] ?? 0) / (rows[index]?.[index] ?? 1));
-};
 // Gauss-Newton on the continuous parameters, each Jacobian column taken by a finite difference
 const fitParameters = (samples: EffectorSample[], nodes: number[], humanScale: number): number[] => {
   let parameters: number[] = Array.from({ length: PARAMETER_COUNT }, (_value, index) =>
@@ -118,6 +99,8 @@ const fitParameters = (samples: EffectorSample[], nodes: number[], humanScale: n
       normal.map((row, index) => row.map((value, other) => (index === other ? value + 1e-9 : value))),
       gradient,
     );
+    // A singular normal matrix has no step to take, so the fit keeps the parameters it has
+    if (!step) break;
     parameters = current.map((value, index) => value + (step[index] ?? 0));
   }
   return parameters;

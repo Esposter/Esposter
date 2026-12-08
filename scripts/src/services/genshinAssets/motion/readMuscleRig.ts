@@ -1,7 +1,7 @@
 import type { ExportedMuscleAvatar } from "#src/models/genshinAssets/motion/ExportedMuscleAvatar";
 import type { MuscleBone, MuscleRig } from "#src/models/genshinAssets/motion/MuscleConversion";
 
-import { HUMAN_BONE_NAMES } from "#src/services/genshinAssets/motion/constants";
+import { HUMANOID_BONE_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readFile } from "node:fs/promises";
 
@@ -11,7 +11,7 @@ export const readMuscleRig = async (path: string): Promise<MuscleRig> => {
   const { m_Avatar } = parseMachineJson<ExportedMuscleAvatar>(await readFile(path, "utf8"));
   const { m_HumanBoneIndex, m_HumanBoneMass, m_Scale, m_Skeleton, m_SkeletonPose } = m_Avatar.m_Human;
   const bones: Record<string, MuscleBone> = {};
-  for (const [index, name] of HUMAN_BONE_NAMES.entries()) {
+  for (const [index, name] of HUMANOID_BONE_NAMES.entries()) {
     const node = m_HumanBoneIndex[index] ?? -1;
     const axesId = m_Skeleton.m_Node[node]?.m_AxesId ?? -1;
     const axes = m_Skeleton.m_AxesArray[axesId];

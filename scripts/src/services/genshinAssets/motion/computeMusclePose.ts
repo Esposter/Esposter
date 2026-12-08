@@ -1,6 +1,7 @@
 import type { MuscleChoice, MuscleRig } from "#src/models/genshinAssets/motion/MuscleConversion";
 
-import { BONE_MUSCLES, HUMAN_BONE_NAMES } from "#src/services/genshinAssets/motion/constants";
+import { BONE_MUSCLES } from "#src/services/genshinAssets/motion/constants";
+import { HUMANOID_BONE_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { Quaternion, Vector3 } from "three";
 
 // A muscle's angle on one axis: its value reaches the axis's maximum above zero and its minimum below, then the sign
@@ -84,7 +85,7 @@ export const computeMusclePose = (
   }
   const centre = new Vector3();
   let mass = 0;
-  for (const name of HUMAN_BONE_NAMES) {
+  for (const name of HUMANOID_BONE_NAMES) {
     const bone = rig.bones[name];
     const position = bone ? positions[bone.node] : undefined;
     if (!bone || !position) continue;
