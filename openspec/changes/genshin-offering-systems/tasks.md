@@ -6,7 +6,7 @@
 
 ## 2. Items
 
-- [ ] 2.1 [waits: genshin-spawned-places task 1.2] Place each offering's items at its spawned places, once the spawned places change exists. Verify: a test named after the scenario 'An item for an offering is found exploring its place'. Blocked: the spawned places change's fitted places do not reach the world yet (its task 1.2 is open, and nothing reads them), so there is no place for an offering's item to stand at, and no test or code places one. The items need definitions too: `buildItems` publishes only the Frostbearing Tree's items, so the bag cannot hold the other offerings' items until it reads every offering's levels.
+- [ ] 2.1 [waits: genshin-spawned-places task 1.2] Place each offering's items at its spawned places, once the spawned places change exists. Verify: a test named after the scenario 'An item for an offering is found exploring its place'. Blocked: the spawned places change's fitted places do not reach the world yet (its task 1.2 is open, and nothing reads them), so there is no place for an offering's item to stand at, and no test or code places one. The items need definitions too: `buildItems` now reads every offering's levels, fixed or pooled, so their items reach the materials. Its dry run still refuses the publish: 223303, 223304 and 223305, the rewards of Snezhnaya Offerings 01 to 03 at level 5, have no material type (`MATERIAL_NONE`), which the world holds no tab for, so the publish names them and waits on a decision of which bag tab (or none, as talent materials are held) they take. Nothing is published until that decision is recorded.
 
 ## 3. Rule check
 

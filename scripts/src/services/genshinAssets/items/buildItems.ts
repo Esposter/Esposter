@@ -24,6 +24,7 @@ import {
   gadgetRowSchema,
   GameDataset,
   MAX_ITEM_QUANTITY,
+  OfferingKind,
   offeringLevelItemSchema,
   offeringRewardSchema,
   reputationCitySchema,
@@ -33,7 +34,7 @@ import { z } from "zod";
 
 // The items every drop family's table names, every expedition's reward preview gives, every forge and crafting recipe
 // Takes or yields, every dish a cook recipe yields and every instruction that teaches it, every gadget of the gadgets
-// Slice, every offering the Frostbearing tree's levels take or pay, every item a Reputation level pays, every item the
+// Slice, every offering's levels take or pay, every item a Reputation level pays, every item the
 // Mondstadt grocery and the Good Hunter sell, each Fishing Association's goods and their fish, and every item a carried
 // Quest's finish pays, each read from the game's material table with its name's text id, which `genshin:text names`
 // Writes into the name-text chunks.
@@ -60,16 +61,24 @@ export const buildItems = async (): Promise<Record<string, unknown>> => {
   const enemyDropFamilies = z
     .array(enemyDropFamilyRowSchema)
     .parse(await readPublishedGameData("enemies/dropFamilies"));
-  // The published levels' shape: the items each level takes, and the fixed rewards it pays under `reward`, as the
-  // Offerings builder writes them
-  const frostbearingTreeLevels = z
-    .array(
-      z.object({
-        items: z.array(offeringLevelItemSchema),
-        reward: z.object({ kind: z.literal("fixed"), rewards: z.array(offeringRewardSchema) }),
-      }),
+  // The published levels' shape: the items each level takes, and the rewards it pays, fixed or drawn from pooled sets,
+  // As the Offerings builder writes them. Every offering's levels are read, each kind under its own key
+  const offeringLevelsSchema = z.array(
+    z.object({
+      items: z.array(offeringLevelItemSchema),
+      reward: z.discriminatedUnion("kind", [
+        z.object({ kind: z.literal("fixed"), rewards: z.array(offeringRewardSchema) }),
+        z.object({ kind: z.literal("pool"), sets: z.array(z.array(offeringRewardSchema)) }),
+      ]),
+    }),
+  );
+  const offeringLevelRows = (
+    await Promise.all(
+      Object.values(OfferingKind).map(async (kind) =>
+        offeringLevelsSchema.parse(await readPublishedGameData(`offerings/${kind}`)),
+      ),
     )
-    .parse(await readPublishedGameData("offerings/frostbearingTree"));
+  ).flat();
   const { levels: reputationLevels } = reputationCitySchema.parse(await readPublishedGameData("reputation/mondstadt"));
   const groceryGoods = z
     .array(z.object({ itemId: z.int() }))
@@ -104,8 +113,10 @@ export const buildItems = async (): Promise<Record<string, unknown>> => {
       ...gadgetRows.map(({ id }) => id),
       ...craftingRecipes.flatMap(({ materials }) => materials.map(({ id }) => id)),
       ...craftingRecipes.map(({ resultItemId }) => resultItemId),
-      ...frostbearingTreeLevels.flatMap(({ items }) => items.map(({ itemId }) => itemId)),
-      ...frostbearingTreeLevels.flatMap(({ reward }) => reward.rewards.map(({ itemId }) => itemId)),
+      ...offeringLevelRows.flatMap(({ items, reward }) => [
+        ...items.map(({ itemId }) => itemId),
+        ...(reward.kind === "fixed" ? reward.rewards : reward.sets.flat()).map(({ itemId }) => itemId),
+      ]),
       ...reputationLevels.flatMap(({ reward }) => reward.items.map(({ id }) => id)),
       ...groceryGoods.map(({ itemId }) => itemId),
       ...fishingGoodItemIds,

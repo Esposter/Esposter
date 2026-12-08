@@ -60,6 +60,10 @@ describe(buildItems, () => {
   const UNKNOWN_ITEM_ID = 99_999;
   const WEAPON_ITEM_ID = 11_426;
 
+  const OFFERING_TAKEN_ITEM_ID = 110_001;
+  const OFFERING_PAID_ITEM_ID = 110_002;
+  const POOL_PAID_ITEM_ID = 110_003;
+
   const createShopGood = (shopType: number, itemId: number): ExcelShopGoodsRow => ({
     beginTime: "1970-01-01 00:00:00",
     buyLimit: 0,
@@ -157,6 +161,36 @@ describe(buildItems, () => {
       rankLevel: 1,
       stackLimit: 99,
     },
+    {
+      foodQuality: "",
+      id: OFFERING_TAKEN_ITEM_ID,
+      itemUse: [],
+      materialType: "MATERIAL_ELEC_CRYSTAL",
+      nameTextMapHash: 7,
+      rank: 1,
+      rankLevel: 2,
+      stackLimit: 99,
+    },
+    {
+      foodQuality: "",
+      id: OFFERING_PAID_ITEM_ID,
+      itemUse: [],
+      materialType: "MATERIAL_ADSORBATE",
+      nameTextMapHash: 8,
+      rank: 1,
+      rankLevel: 3,
+      stackLimit: 99,
+    },
+    {
+      foodQuality: "",
+      id: POOL_PAID_ITEM_ID,
+      itemUse: [],
+      materialType: "MATERIAL_ADSORBATE",
+      nameTextMapHash: 9,
+      rank: 1,
+      rankLevel: 3,
+      stackLimit: 99,
+    },
   ] satisfies MaterialRow[];
 
   // The published drop families whose materials the items table takes, the Hilichurls' among them
@@ -195,6 +229,18 @@ describe(buildItems, () => {
             level: 2,
             reward: { kind: "fixed", rewards: [{ itemCount: 5, itemId: TREE_REWARD_ITEM_ID }] },
           },
+        ]);
+      if (key === "offerings/nordkalaiOffering01")
+        return Promise.resolve([
+          {
+            items: [{ itemCount: 2, itemId: OFFERING_TAKEN_ITEM_ID }],
+            level: 1,
+            reward: { kind: "fixed", rewards: [{ itemCount: 1, itemId: OFFERING_PAID_ITEM_ID }] },
+          },
+        ]);
+      if (key === "offerings/amritaPool")
+        return Promise.resolve([
+          { items: [], level: 1, reward: { kind: "pool", sets: [[{ itemCount: 1, itemId: POOL_PAID_ITEM_ID }]] } },
         ]);
       if (key === "gadgets/gadgets")
         return Promise.resolve([
@@ -251,12 +297,27 @@ describe(buildItems, () => {
         107010,
         108011,
         109101,
+        110001,
+        110002,
+        110003,
         112005,
         112006,
         112007,
         140004,
       ]
     `);
+  });
+
+  test("publishes the items every offering's levels take or pay, not only the Frostbearing Tree's", async () => {
+    expect.hasAssertions();
+
+    const built = await buildItems();
+
+    const itemIds = (built[`${GameDataset.Items}/materials`] as { id: number }[]).map(({ id }) => id);
+
+    expect(itemIds).toContain(OFFERING_TAKEN_ITEM_ID);
+    expect(itemIds).toContain(OFFERING_PAID_ITEM_ID);
+    expect(itemIds).toContain(POOL_PAID_ITEM_ID);
   });
 
   test("a gadget appears in the gadget tab", async () => {
