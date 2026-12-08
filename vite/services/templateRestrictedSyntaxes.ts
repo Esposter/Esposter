@@ -1,10 +1,18 @@
 import type { SelectorBan } from "#scripts/models/oxlint/selectorBan/SelectorBan";
 
+import { LOCAL_STORAGE_MESSAGE } from "#oxlint/messages";
 import { SELECTOR_BAN_LISTS } from "#scripts/services/oxlint/selectorBan/selectorBanLists";
 
 // The template's selector bans: every list that marks itself as one, and the bans only a template can break
 export const TEMPLATE_RESTRICTED_SYNTAXES: SelectorBan[] = [
   ...SELECTOR_BAN_LISTS.filter(({ isTemplate }) => isTemplate).flatMap(({ bans }) => bans),
+  {
+    // The native `no-restricted-properties` entry reads a component's script and not its template, so a template's
+    // `window.localStorage` is this entry's alone. The script's selector list leaves `localStorage` out, so a script
+    // Node is reported once
+    message: LOCAL_STORAGE_MESSAGE,
+    selector: "MemberExpression[object.name='window'][property.name='localStorage']",
+  },
   {
     // The `unicorn/no-array-for-each`, `no-array-sort` and `no-array-reverse` rules oxlint ships cover the script.
     // They cannot see template expressions, so the same three bans are restated for the half they do not read.

@@ -111,7 +111,8 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "A browser global at module scope is evaluated during SSR — move it into a phase (`onMounted`, `.client.ts`) or a ref — see openspec/specs/architecture/browser-execution/design.md.",
       // `localStorage` is excluded rather than left to match both: `no-restricted-properties` names the replacement for
-      // It wherever it is written, and a module-scope `window.localStorage` matching both would report the node twice
+      // It in a script, and a module-scope `window.localStorage` matching both would report the node twice. A template
+      // Has no such rule, so its entry is in `vite/services/templateRestrictedSyntaxes.ts`
       selector: "MemberExpression[object.name='window'][property.name!='localStorage']:not(:function *)",
     },
     {
