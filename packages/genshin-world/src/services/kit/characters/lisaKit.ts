@@ -3,12 +3,16 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
-import { CONSTELLATION_1, CONSTELLATION_6 } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
+import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
+import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
@@ -29,6 +33,8 @@ const CONDUCTIVE_STACK: EnemyStatus = {
 const LIGHTNING_ROSE_ASCENSION = 4;
 
 export const LISA_CHARACTER_ID = 10_000_006;
+const CONSTELLATION_2_DEFENSE_SHARE = 0.25;
+const CONSTELLATION_2_STATUS_ID = "lisa-constellation-2";
 const CONSTELLATION_6_COOLDOWN_ID = "lisa-constellation-6-cooldown";
 const CONSTELLATION_6_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_6_RADIUS = 5;
@@ -38,9 +44,9 @@ const CONSTELLATION_1_MAX_ENERGY = 10;
 // Lisa's behaviour: Violet Arc's press gives each enemy it strikes a stack of Conductive, as her charged attack does
 // From Ascension 1, and its hold strikes each enemy at the multiplier and poise of its stacks, consuming them.
 // Lightning Rose is a summon whose discharges land from her body, and from Ascension 4 each discharge lowers the DEF of
-// The enemy it hits. Constellations 1 and 6 are built. Constellation 2 needs a DEF buff for as long as the hold lasts,
-// Which the skill holds do not carry the length of. Constellation 4 needs the simultaneous bolt count of Lightning
-// Rose, which the kit does not read measured: gcsim v2.47.2 (MIT) lisa/burst.go lines 60 to 62: the discharges are
+// The enemy it hits. Constellations 1, 2 and 6 are built: Constellation 2's DEF lasts while the skill is held.
+// Constellation 4 needs the simultaneous bolt count of Lightning Rose, which the kit does not read measured: gcsim
+// V2.47.2 (MIT) lisa/burst.go lines 60 to 62: the discharges are
 // Queued from the cast, the first at 119 frames and one every 30 frames after it, thirty in all. The record's discharge
 // Hitmarks are that schedule
 export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
@@ -69,6 +75,12 @@ export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }:
     chargedAttack: {
       hits: [{ enemyStatus: (combatant) => (combatant.ascension >= 1 ? CONDUCTIVE_STACK : undefined) }],
     },
+    // Constellation 2, Electromagnetic Field: Holding Violet Arc raises Lisa's DEF by 25%. The status is renewed each
+    // Step the hold runs, and ends a moment after it is released
+    getPassiveBonuses: (combatant, _healthShare, _deployedCombatants, effects) =>
+      checkIsKitStatusActive(effects, combatant.characterId, CONSTELLATION_2_STATUS_ID)
+        ? [{ amount: CONSTELLATION_2_DEFENSE_SHARE, attribute: Attribute.DefensePercent }]
+        : [],
     // Constellation 6: when Lisa takes the field, each opponent near her gains three stacks of Conductive
     onKitEvent: (event, { body, enemyMap, kitEffectState }, combatant) => {
       // Measured: gcsim v2.47.2 (MIT) lisa/cons.go. Constellation 6: when
@@ -90,6 +102,21 @@ export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }:
       for (const enemy of enemyMap.values())
         if (checkIsInKitField({ centre: body.position, radius: CONSTELLATION_6_RADIUS }, enemy.position))
           addEnemyStatus(enemy, { ...CONDUCTIVE_STACK, stacks: CONSTELLATION_6_STACKS });
+    },
+    onStep: ({ activeCombatant, isSkillHeld, kitEffectState }, combatant) => {
+      if (
+        combatant.constellationCount < CONSTELLATION_2 ||
+        !isSkillHeld ||
+        activeCombatant.characterId !== combatant.characterId
+      )
+        return;
+      const status = findKitStatus(kitEffectState.effects, combatant.characterId, CONSTELLATION_2_STATUS_ID);
+      if (status) status.secondsRemaining = LINGER_SECONDS;
+      else
+        addKitStatus(kitEffectState, combatant.characterId, {
+          id: CONSTELLATION_2_STATUS_ID,
+          secondsRemaining: LINGER_SECONDS,
+        });
     },
     skill: { hits: [{ enemyStatus: () => CONDUCTIVE_STACK }] },
     skillHolds: [

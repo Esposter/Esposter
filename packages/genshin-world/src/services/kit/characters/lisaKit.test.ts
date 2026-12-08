@@ -11,6 +11,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -213,6 +214,21 @@ describe(createLisaKitBehaviour, () => {
     }
 
     expect(startedSteps).toStrictEqual([15]);
+  });
+
+  test("constellation 2 raises Lisa's DEF by 25% while Violet Arc is held, and ends a moment after its release", () => {
+    expect.hasAssertions();
+
+    const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 2 };
+    const context = createKitTestContext(combatant, { isSkillHeld: true });
+    const readDefenseBonuses = () => LISA_KIT.getPassiveBonuses?.(combatant, 1, [], context.kitEffectState.effects);
+
+    LISA_KIT.onStep?.(context, combatant, FIXED_STEP_SECONDS);
+    const held = readDefenseBonuses();
+    context.isSkillHeld = false;
+    stepKitSeconds(context, 1);
+
+    expect([held, readDefenseBonuses()]).toStrictEqual([[{ amount: 0.25, attribute: Attribute.DefensePercent }], []]);
   });
 
   test("constellation 6 gives each opponent within 5 metres of her three stacks of Conductive when she takes the field", () => {

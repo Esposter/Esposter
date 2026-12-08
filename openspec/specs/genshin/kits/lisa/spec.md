@@ -155,12 +155,22 @@ From Constellation 1, each opponent Violet Arc's hold strikes SHALL regenerate 2
 - **WHEN** a Violet Arc hold strikes an opponent
 - **THEN** Lisa regenerates no Energy
 
+### Requirement: Constellation 2 raises Lisa's DEF while Violet Arc is held
+
+Constellation 2 SHALL raise Lisa's DEF by 25% for as long as the skill is held, ending a moment after its release.
+
+#### Scenario: Holding Violet Arc
+
+- **GIVEN** Lisa has Constellation 2 and is the active character
+- **WHEN** the player holds her skill, then releases it
+- **THEN** her DEF is 25% higher while the skill is held, and back to its base a moment after the release
+
 ### Requirement: Unbuilt Lisa effects
 
-Lisa's Constellations 2 and 4 SHALL NOT take effect.
+Lisa's Constellation 4 SHALL NOT take effect.
 
 #### Scenario: Unbuilt effects do nothing
 
-- **GIVEN** Lisa has Constellation 2 or 4
+- **GIVEN** Lisa has Constellation 4
 - **WHEN** the player fights with Lisa
 - **THEN** that effect has no effect
