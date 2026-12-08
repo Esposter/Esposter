@@ -24,7 +24,7 @@ Every export, fit input and record the pipeline writes SHALL carry a provenance 
 
 ### Requirement: A consumer refuses an input whose stamp names another game version
 
-A fit SHALL refuse an input whose stamp names another game version than the install's, or that carries no stamp. The map SHALL be made again when its stamp names another game version. The fleet copy SHALL refuse each path a stamp of another game version covers, and SHALL copy every other path. A fit SHALL read a record only through its sidecar's refusal, and the fleet copy SHALL read a peer's stamps before it chooses the files a stamp covers.
+A fit SHALL refuse an input whose stamp names another game version than the install's, or that carries no stamp. The map SHALL be made again when its stamp names another game version. The fleet copy SHALL refuse each path a stamp of another game version covers, and SHALL copy every other path. A fit SHALL read a record only through its sidecar's refusal unless it rewrites the record, and the fleet copy SHALL read a peer's stamps before it chooses the files a stamp covers.
 
 #### Scenario: A fit refuses an export stamped with another game version
 
@@ -73,6 +73,22 @@ A fit SHALL refuse an input whose stamp names another game version than the inst
 - **GIVEN** a machine with no game install, so no game version to hold a stamp to
 - **WHEN** the fleet copy pulls a folder stamped with a game version
 - **THEN** it copies the folder's files
+
+### Requirement: A rewrite restamps a region record only where its data compares equal
+
+A command that rewrites a region record SHALL read it without the refusal of its sidecar, and SHALL restamp it for the install's game version only when the data it writes equals the record on disk. A record whose data differs SHALL keep the sidecar naming the older game version, so the readers keep refusing it.
+
+#### Scenario: A rewrite restamps an unchanged record stamped with another game version
+
+- **GIVEN** a region record whose sidecar names another game version, and a command whose data equals the record
+- **WHEN** the command rewrites the record
+- **THEN** the record's sidecar names the install's game version
+
+#### Scenario: A rewrite keeps the older stamp on a changed record
+
+- **GIVEN** a region record whose sidecar names another game version, and a command whose data differs from the record
+- **WHEN** the command rewrites the record
+- **THEN** the record holds the new data, and its sidecar still names the older game version
 
 ### Requirement: A fetched source is pinned to a commit
 

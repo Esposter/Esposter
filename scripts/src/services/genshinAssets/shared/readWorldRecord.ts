@@ -10,3 +10,7 @@ export const readWorldRecord = async (relativePath: string): Promise<string> => 
   await readVouchedFileProvenance(path, await readGameVersion());
   return readFile(path, "utf8");
 };
+// A fitted record as text for a command about to rewrite it, whose stamp may name an older game version: the rewrite
+// Stamps the record with the install's, so the older stamp is the one thing it replaces
+export const readWorldRecordToRewrite = (relativePath: string): Promise<string> =>
+  readFile(join(WORLD_DATA_DIRECTORY, relativePath), "utf8");

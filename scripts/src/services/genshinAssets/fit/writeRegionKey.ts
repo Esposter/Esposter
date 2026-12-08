@@ -1,7 +1,7 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 
-import { readWorldRecord } from "#src/services/genshinAssets/shared/readWorldRecord";
+import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { GameDataset } from "genshin-world/definitions";
@@ -17,7 +17,7 @@ export const writeRegionKey = async (
   { isDryRun }: DryRunOptions,
 ): Promise<string> => {
   const regionFile = join(GameDataset.Regions, `${component}.json`);
-  const regionData = parseMachineJson<{ landmarks: { kind?: string }[] }>(await readWorldRecord(regionFile));
+  const regionData = parseMachineJson<{ landmarks: { kind?: string }[] }>(await readWorldRecordToRewrite(regionFile));
   const path = await writeRegionData(regionFile, { ...regionData, [key]: value }, { isDryRun });
   return `${path}: ${summary}${isDryRun ? ", nothing written" : ""}`;
 };

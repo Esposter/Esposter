@@ -47,14 +47,14 @@ describe(readFittedRegions, () => {
     rmSync(WORLD_DATA_ROOT, { force: true, recursive: true });
   });
 
-  test("a fit refuses a region record whose sidecar names another game version", async () => {
+  test("a rewrite reads a region record whose sidecar names another game version", async () => {
     expect.hasAssertions();
 
     readGameVersion.mockResolvedValueOnce(OTHER_VERSION);
     await writeStampedFiles([REGION_PATH], { command: "fixture", producerPaths: [] }, () => {});
 
-    await expect(readFittedRegions()).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: liyue.json, is stamped with game b, not the install's a]`,
-    );
+    await expect(readFittedRegions()).resolves.toMatchObject({
+      regionFiles: [{ data: { landmarks: [] }, region: "liyue" }],
+    });
   });
 });

@@ -58,7 +58,11 @@ describe(writeResidents, () => {
 
     const report = await writeResidents({ isDryRun: true });
 
-    expect(writeRegionData).not.toHaveBeenCalled();
+    expect(writeRegionData).toHaveBeenCalledExactlyOnceWith(
+      REGION_FILE,
+      { ...region, residents: [] },
+      { isDryRun: true },
+    );
     expect(report).toStrictEqual(
       [
         `${REGION}: 0 placed with talks, 0 with a day spot only, 0 with a night spot`,
@@ -119,6 +123,7 @@ describe(writeResidents, () => {
             },
           ],
         },
+        { isDryRun: false },
       ],
     ]);
   });
@@ -179,6 +184,7 @@ describe(writeResidents, () => {
             },
           ],
         },
+        { isDryRun: false },
       ],
     ]);
   });
@@ -216,6 +222,7 @@ describe(writeResidents, () => {
             },
           ],
         },
+        { isDryRun: false },
       ],
     ]);
   });
@@ -232,7 +239,11 @@ describe(writeResidents, () => {
 
     const report = await writeResidents({ isDryRun: false });
 
-    expect(writeRegionData).toHaveBeenCalledExactlyOnceWith(REGION_FILE, { ...region, residents: [] });
+    expect(writeRegionData).toHaveBeenCalledExactlyOnceWith(
+      REGION_FILE,
+      { ...region, residents: [] },
+      { isDryRun: false },
+    );
     expect(report).toStrictEqual(
       [
         `${REGION}: 0 placed with talks, 0 with a day spot only, 0 with a night spot`,

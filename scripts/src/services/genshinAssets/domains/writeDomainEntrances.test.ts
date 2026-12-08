@@ -9,7 +9,7 @@ import { readFittedRegions } from "#src/services/genshinAssets/residents/readFit
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
 import { readCatalogueAreaPlaceMap } from "#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
-import { writeWorldData } from "#src/services/genshinAssets/shared/writeWorldData";
+import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { GameTextKey } from "genshin-text";
 import { DomainKind, LandmarkKind } from "genshin-world/definitions";
@@ -19,7 +19,7 @@ vi.mock(import("#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap"));
 vi.mock(import("#src/services/genshinAssets/domains/readDomainEntrancePoints"));
 vi.mock(import("#src/services/genshinAssets/residents/readFittedRegions"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldGroundHeight"));
-vi.mock(import("#src/services/genshinAssets/shared/writeWorldData"));
+vi.mock(import("#src/services/genshinAssets/shared/writeRegionData"));
 vi.mock(import("#src/services/genshinText/readExcelTable"));
 
 describe(writeDomainEntrances, () => {
@@ -74,7 +74,7 @@ describe(writeDomainEntrances, () => {
     vi.mocked(readDomainEntrancePoints).mockResolvedValue({ "282": point });
     vi.mocked(readCatalogueAreaPlaceMap).mockResolvedValue(new Map([[5, { areaId: "bishui-plain", region: "liyue" }]]));
     vi.mocked(readExcelTable).mockReturnValue([entry]);
-    vi.mocked(writeWorldData).mockResolvedValue("");
+    vi.mocked(writeRegionData).mockResolvedValue("");
   });
 
   test("an entrance in Bishui Plain is filed under Liyue's region and its own area, though the nearest official map point is Mondstadt's", async () => {
@@ -82,10 +82,7 @@ describe(writeDomainEntrances, () => {
 
     await writeDomainEntrances({ isDryRun: false });
 
-    expect(vi.mocked(writeWorldData).mock.calls).toStrictEqual([
-      ["regions/liyue.json", { landmarks: [entrance] }, { isDryRun: false }],
-      ["regions/liyue.landmarks.json", { landmarks: [entrance] }, { isDryRun: false }],
-    ]);
+    expect(writeRegionData).toHaveBeenCalledWith("regions/liyue.json", { landmarks: [entrance] }, { isDryRun: false });
   });
 
   test("an entrance in a region the fit did not place is counted and left out", async () => {
@@ -102,7 +99,7 @@ describe(writeDomainEntrances, () => {
 
     const report = await writeDomainEntrances({ isDryRun: false });
 
-    expect(writeWorldData).not.toHaveBeenCalled();
+    expect(writeRegionData).toHaveBeenCalledExactlyOnceWith(mondstadtFile.file, mondstadt, { isDryRun: false });
     expect(report).toStrictEqual(
       [
         "mondstadt: 0 domain entrances",

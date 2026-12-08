@@ -98,8 +98,7 @@ export const writeResidents = async ({ isDryRun }: DryRunOptions): Promise<strin
             }),
           ),
         );
-      if (!isDryRun && JSON.stringify(residents) !== JSON.stringify(data.residents ?? []))
-        await writeRegionData(file, { ...data, residents });
+      await writeRegionData(file, { ...data, residents }, { isDryRun });
       const withNight = residents.filter(({ night }) => night !== undefined).length;
       return `${region}: ${residents.length} placed with talks, ${residents.length - withNight} with a day spot only, ${withNight} with a night spot`;
     }),

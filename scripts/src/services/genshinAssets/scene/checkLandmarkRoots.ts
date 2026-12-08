@@ -3,6 +3,7 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 
 import { toRegionPlace } from "#src/services/genshinAssets/fit/toRegionPlace";
 import { readRegionLandmarkSources } from "#src/services/genshinAssets/shared/readRegionLandmarkSources";
+import { readWorldRecord } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
@@ -13,10 +14,10 @@ export const checkLandmarkRoots = async (
   component: DerivedAssetComponent,
   regionFile: string,
 ): Promise<{ distance: number; id: string }[]> => {
-  const { getWorldHeight, origin, placements, regionJson, regionLandmarks } = await readRegionLandmarkSources(
-    component,
-    regionFile,
-  );
+  const [{ getWorldHeight, origin, placements, regionLandmarks }, regionJson] = await Promise.all([
+    readRegionLandmarkSources(component),
+    readWorldRecord(regionFile),
+  ]);
   const [, originY] = origin;
   const { landmarks } = parseMachineJson<{ landmarks: RegionLandmarkData[] }>(regionJson);
   return regionLandmarks.map(({ id, pathId }) => {

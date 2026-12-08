@@ -12,7 +12,7 @@ import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { checkIsRegionGroundFitted } from "#src/services/genshinAssets/shared/checkIsRegionGroundFitted";
 import { WORLD_AREAS_TABLE_NAME } from "#src/services/genshinAssets/shared/constants";
 import { readWorldBaseGrounds } from "#src/services/genshinAssets/shared/readWorldBaseGrounds";
-import { readWorldRecord } from "#src/services/genshinAssets/shared/readWorldRecord";
+import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { writeWorldData } from "#src/services/genshinAssets/shared/writeWorldData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
@@ -51,7 +51,7 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
         const { landmarkId } = capital;
         const regionFile = join(GameDataset.Regions, `${region}.json`);
         const regionData = parseMachineJson<{ landmarks: { id: string; kind: string }[] }>(
-          await readWorldRecord(regionFile),
+          await readWorldRecordToRewrite(regionFile),
         );
         if (!regionData.landmarks.some(({ id }) => id === landmarkId))
           throw new InvalidOperationError(Operation.Read, regionFile, `has no landmark ${landmarkId}`);
@@ -83,7 +83,7 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
         const landmarkPath = await writeLandmark(position);
         if (!existsSync(join(WORLD_DATA_DIRECTORY, groundFile)) || (await checkIsRegionGroundFitted(region)))
           return { notes: [landmarkPath], objects: {} };
-        const regionGround = parseMachineJson<RegionGround>(await readWorldRecord(groundFile));
+        const regionGround = parseMachineJson<RegionGround>(await readWorldRecordToRewrite(groundFile));
         const features = regionGround.features.map((feature, index) =>
           index === 0 ? { ...feature, height, ...position } : feature,
         );

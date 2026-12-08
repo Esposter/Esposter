@@ -4,6 +4,7 @@ import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 import { toRegionPlace } from "#src/services/genshinAssets/fit/toRegionPlace";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
 import { readRegionLandmarkSources } from "#src/services/genshinAssets/shared/readRegionLandmarkSources";
+import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { toHeightOffset } from "#src/services/genshinAssets/shared/toHeightOffset";
 import { toLandmarkArrival } from "#src/services/genshinAssets/shared/toLandmarkArrival";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
@@ -23,10 +24,10 @@ export const fitRegionLandmarks = async (
   regionFile: string,
   { isDryRun }: DryRunOptions,
 ): Promise<string> => {
-  const { getWorldHeight, origin, placements, regionJson, regionLandmarks } = await readRegionLandmarkSources(
-    component,
-    regionFile,
-  );
+  const [{ getWorldHeight, origin, placements, regionLandmarks }, regionJson] = await Promise.all([
+    readRegionLandmarkSources(component),
+    readWorldRecordToRewrite(regionFile),
+  ]);
   const [, originY] = origin;
   // The world package's region data, whose fields beyond each landmark's id are carried through as the file holds them
   const regionData = parseMachineJson<{ landmarks: { id: string; kind: string }[] }>(regionJson);

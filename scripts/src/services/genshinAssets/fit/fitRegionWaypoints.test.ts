@@ -3,7 +3,7 @@ import type { SimilarityTransform } from "#src/models/genshinAssets/points/Simil
 import { fitRegionWaypoints } from "#src/services/genshinAssets/fit/fitRegionWaypoints";
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
-import { readWorldRecord } from "#src/services/genshinAssets/shared/readWorldRecord";
+import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
 import { LandmarkKind } from "genshin-world/definitions";
@@ -51,7 +51,7 @@ describe(fitRegionWaypoints, () => {
     });
     vi.mocked(readWorldGroundHeight).mockResolvedValue(() => 0);
     vi.mocked(readSceneTransportPoints).mockResolvedValue([]);
-    vi.mocked(readWorldRecord).mockImplementation((file) =>
+    vi.mocked(readWorldRecordToRewrite).mockImplementation((file) =>
       Promise.resolve(JSON.stringify({ landmarks: file === LIYUE_FILE ? [staleWaypoint] : [], residents: [] })),
     );
   });
@@ -61,6 +61,6 @@ describe(fitRegionWaypoints, () => {
 
     await fitRegionWaypoints({ isDryRun: false });
 
-    expect(writeRegionData).toHaveBeenCalledExactlyOnceWith(LIYUE_FILE, { landmarks: [], residents: [] });
+    expect(writeRegionData).toHaveBeenCalledWith(LIYUE_FILE, { landmarks: [], residents: [] }, { isDryRun: false });
   });
 });
