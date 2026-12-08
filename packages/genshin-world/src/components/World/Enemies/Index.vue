@@ -250,4 +250,5 @@ onUnmounted(() => {
 <template>
   <primitive :object="enemyMesh" />
   <primitive :object="hitFlashMesh" />
+  <primitive :object="telegraphMesh" />
 </template>
