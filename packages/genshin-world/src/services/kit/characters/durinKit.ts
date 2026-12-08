@@ -2,8 +2,10 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { createDragonOnStart } from "#src/services/kit/characters/durin/createDragonOnStart";
 import { endWindow } from "#src/services/kit/characters/durin/endWindow";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
@@ -19,16 +21,20 @@ const BLACK_STATUS_SECONDS = 30;
 const BLACK_STATUS_ID = "denial-of-darkness";
 const SKILL_ENERGY_ICD_SECONDS = 6;
 const SKILL_ENERGY_ICD_STATUS_ID = "durin-skill-energy-icd";
+// Constellation 6, Dual Birth: his Elemental Burst DMG ignores 30% of the enemy's DEF, as the table's paramList 0.3
+// Gives
+const CONSTELLATION_6_DEFENCE_IGNORED = 0.3;
 // Durin's behaviour: Tap E opens the window's stance, whose normal attack is Denial of Darkness, the black recast, and
 // Whose skill press is the chain's Confirmation of Purity, the white recast, each recast ending the window and giving
 // The skill's energy. Denial of Darkness sets the burst to its black variant, As the Stars Smolder, until Confirmation
-// Of Purity ends it, and each burst casts its Dragon on its target. Not built yet: his passives and constellations,
-// Which read the burst's state and the Burning and Pyro reactions the framework does not price for a passive yet, and
+// Of Purity ends it, and each burst casts its Dragon on its target. Not built yet: his passives and most
+// Constellations, which read the burst's state and the Burning and Pyro reactions the framework does not price for a
+// Passive yet, and
 // The Pyro particles of his recasts, which need a particle a hit drops with its own delay and internal cooldown, which
 // No hook gives a kit yet Constellation 1 needs the burst's Principle of Purity and As the Stars Smolder states to
 // Change what the burst does Constellation 2 needs the Vaporize, Melt, Burning and Pyro reactions of nearby members,
 // Which the kit does not price Constellation 4 needs the Cycle of Enlightenment's consuming effects and the burst's 40%
-// DMG, neither built Constellation 6 needs the burst's 30% DEF ignore and its two states' effects, neither built
+// DMG, neither built. Constellation 6's 30% DEF ignore is built, and its two states' effects are not
 export const createDurinKitBehaviour = ({
   kit,
   readHits,
@@ -62,6 +68,10 @@ export const createDurinKitBehaviour = ({
   });
   return {
     burst: { onStart: createDragonOnStart(readHits("whiteDragonTicks")) },
+    getStrikeDefenceIgnored: ({ attackTag, combatant }) =>
+      combatant.constellationCount >= CONSTELLATION_6 && attackTag === AttackTag.ElementalBurst
+        ? CONSTELLATION_6_DEFENCE_IGNORED
+        : 0,
     burstVariant: {
       checkIsActive: ({ activeCombatant: combatant, kitEffectState }) =>
         checkHasKitStatus(kitEffectState.effects, combatant.characterId, BLACK_STATUS_ID),

@@ -1,14 +1,41 @@
+import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
+import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CombatTalent } from "#src/models/character/CombatTalent";
+import { AttackTag } from "#src/models/combat/AttackTag";
+import { WeaponType } from "#src/models/weapon/WeaponType";
+import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TALENT_START_LEVELS } from "#src/services/character/constants";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createDurinKitBehaviour, DURIN_CHARACTER_ID } from "#src/services/kit/characters/durinKit";
+import { createKitBody } from "#src/services/kit/createKitBody";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const DURIN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DURIN_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+const createDurinCombatant = (constellationCount: number): Combatant => ({
+  ascension: 0,
+  attributes: computeCharacterAttributes([]),
+  characterId: DURIN_CHARACTER_ID,
+  constellationCount,
+  elementalResonances: [],
+  kit: DURIN_KIT,
+  level: 90,
+  weaponType: WeaponType.Sword,
+});
+const createDurinStrike = (constellationCount: number, attackTag: AttackTag): KitStrike => ({
+  attackTag,
+  body: createKitBody({ x: 0, z: 0 }),
+  combatant: createDurinCombatant(constellationCount),
+  hit: takeOne(DURIN_KIT.elementalBurst.hits),
+});
 // The white burst's three hits, then the black variant's three
 const readBurstMultipliers = ({ elementalBurst, elementalBurstVariant }: Kit): number[] =>
   [...elementalBurst.hits, ...(elementalBurstVariant?.action.hits ?? [])].map(
@@ -78,6 +105,20 @@ describe(createDurinKitBehaviour, () => {
       black: DURIN_KIT.elementalBurstVariant?.action.hits.map(({ talentMultiplier }) => talentMultiplier),
       white: DURIN_KIT.elementalBurst.hits.map(({ talentMultiplier }) => talentMultiplier),
     }).toStrictEqual({ black: [1.2544, 1.0176, 1.1184], white: [1.1896, 0.964, 1.1184] });
+  });
+
+  test("from Constellation 6 his Elemental Burst ignores 30% of DEF, and his other strikes ignore none", () => {
+    expect.hasAssertions();
+
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const readDefenceIgnored = (strike: KitStrike): number | undefined =>
+      DURIN_KIT.getStrikeDefenceIgnored?.(strike, enemy, createParty([DURIN_CHARACTER_ID]), []);
+
+    expect({
+      burstAtConstellation4: readDefenceIgnored(createDurinStrike(4, AttackTag.ElementalBurst)),
+      burstAtConstellation6: readDefenceIgnored(createDurinStrike(6, AttackTag.ElementalBurst)),
+      normalAttackAtConstellation6: readDefenceIgnored(createDurinStrike(6, AttackTag.NormalAttack)),
+    }).toStrictEqual({ burstAtConstellation4: 0, burstAtConstellation6: 0.3, normalAttackAtConstellation6: 0 });
   });
 
   test("his burst's hits scale with its level", async () => {
