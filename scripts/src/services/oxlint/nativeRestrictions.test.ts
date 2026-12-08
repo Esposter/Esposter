@@ -60,43 +60,43 @@ const { status, stderr, stdout } = spawnSync(
 if (!stdout)
   throw new InvalidOperationError(Operation.Read, "oxlint.config.ts", `no config (status ${status}): ${stderr}`);
 const { overrides = [], rules } = jsonDateParse<PrintedConfig>(stdout);
-const ruleSets = [rules, ...overrides.flatMap((override) => (override.rules ? [override.rules] : []))];
-const properties = getUnique(ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-properties"])));
-const globals = getUnique(ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-globals"])));
-const importOptions = ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-imports"]));
-const paths = getUnique(importOptions.flatMap((option) => option.paths ?? []));
-const patterns = getUnique(importOptions.flatMap((option) => option.patterns ?? []));
-// One planted violation per native entry, so a dead entry — a typo, a name the backend does not read — fails by name
-const PROBES = new Map<string, Probe>([
-  ...properties.map(({ object = "target", property }): [string, Probe] => [
-    `${object}.${property}`,
-    { rule: "no-restricted-properties", source: `export const probe = ${object}.${property};` },
-  ]),
-  ...globals.map(({ name }): [string, Probe] => [
-    name,
-    { rule: "no-restricted-globals", source: `export const probe = ${name};` },
-  ]),
-  ...paths.flatMap(({ importNames, name }): [string, Probe][] =>
-    importNames
-      ? importNames.map((importName) => [
-          `${importName} from ${name}`,
-          {
-            rule: "no-restricted-imports",
-            source: `import { ${importName} } from "${name}";\nexport { ${importName} };`,
-          },
-        ])
-      : [[name, { rule: "no-restricted-imports", source: `import * as probe from "${name}";\nexport { probe };` }]],
-  ),
-  ...patterns
-    .flatMap(({ group = [] }) => group.filter((glob) => !glob.startsWith("!")))
-    .map((glob) => getSpecifier(glob))
-    .map((specifier): [string, Probe] => [
-      specifier,
-      { rule: "no-restricted-imports", source: `import * as probe from "${specifier}";\nexport { probe };` },
-    ]),
-]);
 
 describe("nativeRestrictions", () => {
+  const ruleSets = [rules, ...overrides.flatMap((override) => (override.rules ? [override.rules] : []))];
+  const properties = getUnique(ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-properties"])));
+  const globals = getUnique(ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-globals"])));
+  const importOptions = ruleSets.flatMap((ruleSet) => getOptions(ruleSet["no-restricted-imports"]));
+  const paths = getUnique(importOptions.flatMap((option) => option.paths ?? []));
+  const patterns = getUnique(importOptions.flatMap((option) => option.patterns ?? []));
+  // One planted violation per native entry, so a dead entry — a typo, a name the backend does not read — fails by name
+  const PROBES = new Map<string, Probe>([
+    ...properties.map(({ object = "target", property }): [string, Probe] => [
+      `${object}.${property}`,
+      { rule: "no-restricted-properties", source: `export const probe = ${object}.${property};` },
+    ]),
+    ...globals.map(({ name }): [string, Probe] => [
+      name,
+      { rule: "no-restricted-globals", source: `export const probe = ${name};` },
+    ]),
+    ...paths.flatMap(({ importNames, name }): [string, Probe][] =>
+      importNames
+        ? importNames.map((importName) => [
+            `${importName} from ${name}`,
+            {
+              rule: "no-restricted-imports",
+              source: `import { ${importName} } from "${name}";\nexport { ${importName} };`,
+            },
+          ])
+        : [[name, { rule: "no-restricted-imports", source: `import * as probe from "${name}";\nexport { probe };` }]],
+    ),
+    ...patterns
+      .flatMap(({ group = [] }) => group.filter((glob) => !glob.startsWith("!")))
+      .map((glob) => getSpecifier(glob))
+      .map((specifier): [string, Probe] => [
+        specifier,
+        { rule: "no-restricted-imports", source: `import * as probe from "${specifier}";\nexport { probe };` },
+      ]),
+  ]);
   const reportedRulesMap = new Map<string, Set<string>>();
   let root = "";
 
