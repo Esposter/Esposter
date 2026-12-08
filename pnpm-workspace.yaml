@@ -19,8 +19,8 @@ allowBuilds:
 # Every non-frozen install dedupes as it resolves, so a hand bump and a Renovate branch leave the same lockfile a
 # `pnpm dedupe` would; a frozen install (CI) never rewrites it.
 # The lockfile records these settings, so a `pnpm run` after a frozen install does not start a second install
-# @TODO: https://github.com/orgs/pnpm/discussions/15370 — drop autoDedupe if pnpm 13 makes it true by default, which is
-# Undecided there
+# pnpm 13 may make this the default (https://github.com/orgs/pnpm/discussions/15370), so the value stays written here
+# Rather than relying on the default, which that discussion leaves undecided
 autoDedupe: true
 
 # A recursive run reports every project's result rather than stopping at the first failure and killing the rest,
