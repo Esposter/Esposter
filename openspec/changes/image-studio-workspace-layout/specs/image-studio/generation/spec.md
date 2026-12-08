@@ -35,3 +35,53 @@ The panel SHALL offer the image size, the seed and the step count, and an image 
 - **GIVEN** the reader has chosen a size, a seed and a step count
 - **WHEN** they create an image
 - **THEN** the image is made with those values
+
+#### Scenario: a new random seed replaces the panel's seed
+
+- **GIVEN** the panel holds a seed
+- **WHEN** the reader picks a new random seed
+- **THEN** the panel holds a different seed, and the next image is made with it
+
+### Requirement: A prompt becomes an image with the panel's settings
+
+The page SHALL turn a prompt into an image on the device at the size, with the seed and the steps the settings panel holds, sending no request that carries the prompt.
+
+#### Scenario: A prompt becomes an image
+
+- **GIVEN** a loaded model
+- **WHEN** the user generates from a prompt
+- **THEN** the pipeline runs the text encoder once, the denoiser once per step and the decoder once
+- **AND** an image of the chosen size is shown
+
+#### Scenario: Creates use the panel's seed
+
+- **GIVEN** a loaded model and a seed the panel holds
+- **WHEN** the user creates two images from the same prompt
+- **THEN** both generations carry that seed
+
+#### Scenario: Generating sends no request
+
+- **GIVEN** a loaded model
+- **WHEN** the user generates from a prompt
+- **THEN** no network request is made
+
+## MODIFIED Requirements
+
+### Requirement: A generation the GPU cannot hold fails with a way forward
+
+The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message saying to try again with a smaller image size or fewer steps, and the next generation SHALL run on new sessions.
+
+#### Scenario: A lost GPU device fails the generation with a message
+
+- **GIVEN** a generation in progress
+- **WHEN** the GPU device is lost
+- **THEN** the page shows a message saying to try again with a smaller image size or fewer steps
+- **AND** the next generation creates its sessions again
+
+## REMOVED Requirements
+
+### Requirement: A prompt becomes an image on the device
+
+**Reason**: the settings panel now holds the image size, the seed and the step count, so a generation takes them rather than a fixed eight steps and a new seed for each Create.
+
+**Migration**: the requirement "A prompt becomes an image with the panel's settings" replaces it, with the same scenarios and the seed the panel holds.

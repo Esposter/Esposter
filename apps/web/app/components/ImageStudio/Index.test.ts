@@ -5,7 +5,10 @@ import type { GeneratedImage } from "image-diffusion";
 import type { Mock } from "vitest";
 
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
+import ImageStudioPage from "#src/pages/image-studio.vue";
 import { useAlertStore } from "#src/store/alert";
+import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
+import { useLayoutStore } from "#src/store/layout";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -66,6 +69,13 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
   };
 });
 
+// The display says how small the window is before the page mounts, which decides whether the settings drawer docks
+const display = vi.hoisted(() => ({ isMobile: false }));
+vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return { ...actual, useUiDisplay: () => ({ ...actual.useUiDisplay(), isMobile: shallowRef(display.isMobile) }) };
+});
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
 // A finished image is encoded to a PNG the test does not read, so the encoder is replaced
 vi.mock(import("#src/services/imageStudio/encodeImageStudioPng"), () => ({
@@ -128,7 +138,7 @@ const findField = (component: VueWrapper, label: string) => {
 // Mounts the page on a browser with WebGPU, which is the only kind the download is offered on
 const mountImageStudio = async () => {
   stubWebGpu();
-  const component = await mountSuspended(ImageStudio);
+  const component = await mountSuspended(ImageStudioPage);
   await flushPromises();
   return component;
 };
@@ -155,6 +165,7 @@ describe("imageStudio", () => {
     vi.unstubAllGlobals();
     load.mockClear();
     generate.mockClear();
+    display.isMobile = false;
     Reflect.deleteProperty(window.navigator, "gpu");
     Reflect.deleteProperty(window.navigator, "storage");
   });
@@ -163,7 +174,7 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     // The test browser has no navigator.gpu, as a browser without WebGPU has none
-    const component = await mountSuspended(ImageStudio);
+    const component = await mountSuspended(ImageStudioPage);
     await flushPromises();
 
     expect(component.text()).toContain("WebGPU");
@@ -368,7 +379,70 @@ describe("imageStudio", () => {
     findButton(component, "Create");
   });
 
-  test("two Creates send two seeds, so the same prompt makes two images", async () => {
+  test("the page fills a wide window", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+
+    expect(component.findComponent(ImageStudio).classes()).not.toContain("max-w-3xl");
+  });
+
+  test("the settings sit in a panel beside the image on a wide window", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+
+    const layoutStore = useLayoutStore();
+
+    expect(storeToRefs(layoutStore).isRightDrawerOpen.value).toBe(true);
+    expect(component.text()).toContain("Image Size");
+    expect(component.text()).toContain("Steps");
+    expect(component.find('button[aria-label="Generation settings"]').exists()).toBe(false);
+  });
+
+  test("a narrow window opens the settings from a button", async () => {
+    expect.hasAssertions();
+
+    display.isMobile = true;
+    const component = await mountWithPrompt();
+    const layoutStore = useLayoutStore();
+    const { isRightDrawerOpen } = storeToRefs(layoutStore);
+
+    expect(isRightDrawerOpen.value).toBe(false);
+
+    await component.get('button[aria-label="Generation settings"]').trigger("click");
+
+    expect(isRightDrawerOpen.value).toBe(true);
+  });
+
+  test("an image is made with the panel's settings", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    const imageStudioSettingsStore = useImageStudioSettingsStore();
+    const { settings } = storeToRefs(imageStudioSettingsStore);
+    settings.value = { ...settings.value, seed: 42, size: 1024, steps: 4 };
+    await component.get("form").trigger("submit");
+    await flushPromises();
+
+    expect(generate.mock.calls.map(([request]) => request)).toStrictEqual([
+      { height: 1024, prompt: "a", seed: 42, steps: 4, width: 1024 },
+    ]);
+  });
+
+  test("a new random seed replaces the panel's seed", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    const imageStudioSettingsStore = useImageStudioSettingsStore();
+    const { settings } = storeToRefs(imageStudioSettingsStore);
+    const { seed } = settings.value;
+    await findButton(component, "New random seed").trigger("click");
+
+    expect(settings.value.seed).not.toBe(seed);
+  });
+
+  test("creates use the panel's seed", async () => {
     expect.hasAssertions();
 
     const image: GeneratedImage = { height: 16, pixels: new Uint8ClampedArray(16 * 16 * 4), width: 16 };
@@ -384,7 +458,7 @@ describe("imageStudio", () => {
     const seeds = generate.mock.calls.map(([request]) => request.seed);
 
     expect(seeds).toHaveLength(2);
-    expect(seeds[0]).not.toBe(seeds[1]);
+    expect(seeds[0]).toBe(seeds[1]);
 
     createObjectUrl.mockRestore();
   });

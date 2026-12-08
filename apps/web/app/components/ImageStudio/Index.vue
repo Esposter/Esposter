@@ -4,6 +4,12 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { MODEL_NAME } from "#src/services/imageStudio/constants";
 
+interface Props {
+  // The model the page holds, since its settings drawer is shown once the model is ready
+  imageStudioModel: ReturnType<typeof useImageStudioModel>;
+}
+
+const { imageStudioModel } = defineProps<Props>();
 const {
   cancelDownload,
   download,
@@ -15,13 +21,14 @@ const {
   retry,
   status: modelStatus,
   totalBytes,
-} = useImageStudioModel();
+} = imageStudioModel;
 const {
   cancelGeneration,
   generate,
   generatedSize,
   generationError,
   generationProgress,
+  generationSteps,
   isGenerating,
   previewUrl,
   saveImage,
@@ -46,8 +53,11 @@ const features = [
 ];
 </script>
 
+<!-- The studio fills the page, its image in the main column with the prompt under it. The landing page before the model
+  is ready keeps its centred reading column -->
 <template>
-  <div mx-a p-4 flex flex-col gap-6 max-w-3xl w-full ui-body>
+  <div p-4 flex flex-col gap-6 w-full ui-body :class="isStudio ? '' : 'mx-a max-w-3xl'">
+    <AppDrawerButton v-if="isStudio" is-end label="Generation settings" :meaning="UiIconMeaning.Settings" self-end />
     <header :class="{ 'py-6': !isStudio }" text-center flex flex-col gap-3 items-center>
       <h1 :class="isStudio ? 'ui-heading' : 'ui-display'">
         {{ isStudio ? "Image Studio" : "Make images on your own graphics card" }}
@@ -83,19 +93,22 @@ const features = [
       </div>
     </template>
     <template v-else-if="isStudio">
-      <ImageStudioPromptForm
-        :is-generating="status === ImageStudioStatus.Generating || undefined"
-        @cancel="cancelGeneration()"
-        @generate="(settings) => generate(settings)"
-      />
-      <UiAlert v-if="generationError" status="error">{{ generationError }}</UiAlert>
-      <ImageStudioCanvas
-        :is-generating="status === ImageStudioStatus.Generating || undefined"
-        :preview-url
-        :progress="generationProgress"
-        :size="generatedSize"
-        @save="saveImage()"
-      />
+      <div flex flex-col gap-3 mx-a max-w-3xl w-full>
+        <ImageStudioCanvas
+          :is-generating="status === ImageStudioStatus.Generating || undefined"
+          :preview-url
+          :progress="generationProgress"
+          :size="generatedSize"
+          :steps="generationSteps"
+          @save="saveImage()"
+        />
+        <ImageStudioPromptForm
+          :is-generating="status === ImageStudioStatus.Generating || undefined"
+          @cancel="cancelGeneration()"
+          @generate="(settings) => generate(settings)"
+        />
+        <UiAlert v-if="generationError" status="error">{{ generationError }}</UiAlert>
+      </div>
     </template>
     <template v-else-if="status === ImageStudioStatus.Failed">
       <UiAlert status="error">{{ failure }}</UiAlert>

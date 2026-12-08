@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { GENERATION_STEP_COUNT } from "#src/services/imageStudio/constants";
 
 interface Props {
   // Set while an image is being made, which draws the work in the image's place
@@ -12,20 +11,22 @@ interface Props {
   progress: number;
   // The image's side in pixels, since the image is square
   size: number;
+  // The denoising steps the image is made in, which the progress is counted against
+  steps: number;
 }
 
-const { progress } = defineProps<Props>();
+const { progress, steps } = defineProps<Props>();
 const emit = defineEmits<{ save: [] }>();
-const step = computed(() => Math.round(progress * GENERATION_STEP_COUNT));
+const step = computed(() => Math.round(progress * steps));
 </script>
 
 <template>
-  <figure mx-a p-3 flex flex-col gap-3 max-w-xl w-full ui-frame>
+  <figure mx-a p-3 flex flex-col gap-3 w-full ui-frame>
     <div :aria-busy="isGenerating" aspect-square w-full relative>
       <template v-if="isGenerating">
         <UiSkeleton size-full />
         <div p-6 flex flex-col gap-3 items-center inset-0 justify-center absolute>
-          <p ui-heading>{{ step ? `Step ${step} of ${GENERATION_STEP_COUNT}` : "Reading your prompt" }}</p>
+          <p ui-heading>{{ step ? `Step ${step} of ${steps}` : "Reading your prompt" }}</p>
           <UiLoadingBar label="Generating the image" :value="progress * 100" w-full />
         </div>
       </template>
