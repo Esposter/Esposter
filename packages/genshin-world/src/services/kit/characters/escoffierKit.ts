@@ -46,15 +46,12 @@ const CONSTELLATION_4_ENERGY = 2;
 const CONSTELLATION_4_MAXIMUM_HEALS = 7;
 
 export const ESCOFFIER_CHARACTER_ID = 10_000_112;
-// Escoffier's behaviour outside the passives and constellations that wait: Low-Temperature Cooking casts its Frosty
-// Parfait ticks and, outside the Aligned interval, its Surging Blade, and Scoring Cuts sets going its heal and, from
-// Ascension 1, Rehab Diet and the Cryo and Hydro RES shred of Ascension 4 are built. Her Constellations wait on the
-// Hooks the page names Constellation 1 is built: her skill and burst open its 15-second window, and its CRIT DMG
-// Reaches each deployed member's Cryo strikes Constellation 2 needs Cooking Mek's Cold Storage Mode, which the skill
-// Does not build yet
-// Constellation 4 is built: Rehab Diet's six more ticks, and each tick's roll on her CRIT Rate for the extra heal
-// And Energy
-// Constellation 6 needs Cooking Mek's Cold Storage Mode and the effects it sets, which are not built
+// Built here: Low-Temperature Cooking's Frosty Parfait ticks and, outside the Aligned interval, its Surging Blade;
+// Scoring Cuts' heal; and from Ascension 1, Rehab Diet and the Cryo and Hydro RES shred of Ascension 4.
+// Constellation 1 is built: her skill and burst open a 15-second window in which each deployed member's
+// Cryo strikes get her CRIT DMG. Constellation 4 is built: Rehab Diet gets six more ticks, and each tick's roll on her
+// CRIT Rate may add the extra heal, and it restores Energy. Constellations 2 and 6 wait on Cooking
+// Mek's Cold Storage Mode, which the skill does not build yet, and Constellation 6 also needs the effects it sets.
 export const createEscoffierKitBehaviour = ({
   kit,
   readHit,
