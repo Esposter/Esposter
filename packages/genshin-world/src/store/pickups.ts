@@ -46,7 +46,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   // Which numbers the next ones
   const worldDrops = shallowRef<WorldDrop[]>([]);
   let placedDropCount = 0;
-  // Mondstadt's gathering points and the items they give, read as the world opens. A point picked is kept with the
+  // Mondstadt's gathering points and the items they give, read once the world is ready. A point picked is kept with the
   // Instant it was picked, and stands again once its respawn has come, read each time the clock is looked at. A load
   // That fails is logged and left off, so no point is offered rather than a wrong one
   const gatheringItems = shallowRef<GatheringItem[]>([]);
@@ -213,32 +213,34 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     }
   };
   const start = () => {
-    getSynchronizedFunction(() =>
-      getResultAsync(() =>
-        Promise.all([
-          readMondstadtGatheringPlaces(worldSessionStore.gameDataBaseUrl),
-          readGatheringItems(worldSessionStore.gameDataBaseUrl),
-        ]),
-      ).match(
-        ([places, items]) => {
-          gatheringItems.value = items;
-          gatheringPlaces.value = places;
-        },
-        (error) => {
-          console.error(error);
-        },
-      ),
-    )();
-    getSynchronizedFunction(() =>
-      getResultAsync(() => readMondstadtMaterialSourcePlaces(worldSessionStore.gameDataBaseUrl)).match(
-        (places) => {
-          materialSources.value = places;
-        },
-        (error) => {
-          console.error(error);
-        },
-      ),
-    )();
+    worldSessionStore.onWorldReady(() => {
+      getSynchronizedFunction(() =>
+        getResultAsync(() =>
+          Promise.all([
+            readMondstadtGatheringPlaces(worldSessionStore.gameDataBaseUrl),
+            readGatheringItems(worldSessionStore.gameDataBaseUrl),
+          ]),
+        ).match(
+          ([places, items]) => {
+            gatheringItems.value = items;
+            gatheringPlaces.value = places;
+          },
+          (error) => {
+            console.error(error);
+          },
+        ),
+      )();
+      getSynchronizedFunction(() =>
+        getResultAsync(() => readMondstadtMaterialSourcePlaces(worldSessionStore.gameDataBaseUrl)).match(
+          (places) => {
+            materialSources.value = places;
+          },
+          (error) => {
+            console.error(error);
+          },
+        ),
+      )();
+    });
   };
   const stop = () => {
     bagFullHint.value = "";
