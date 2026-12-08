@@ -1,0 +1,22 @@
+import type { ConvertBuild } from "#src/models/imageStudio/ConvertBuild";
+
+import { selectBuild } from "#src/services/imageStudio/selectBuild";
+import { describe, expect, test } from "vitest";
+
+describe(selectBuild, () => {
+  const MEASURED_UNDER_THE_BAR: ConvertBuild = {
+    bits: 8,
+    bytes: 1,
+    decoderMaxRelativeDifference: 0,
+    denoiserMaxRelativeDifference: 0,
+    textEncoderMaxRelativeDifference: 0,
+  };
+
+  test("a build whose decoder measures over the bar is not selected", () => {
+    expect.hasAssertions();
+
+    const decoderOverBar = { ...MEASURED_UNDER_THE_BAR, decoderMaxRelativeDifference: 1 };
+
+    expect(selectBuild([decoderOverBar])).toBeUndefined();
+  });
+});
