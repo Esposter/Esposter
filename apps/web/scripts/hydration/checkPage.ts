@@ -1,11 +1,17 @@
 import type { Browser, BrowserContextOptions } from "playwright";
 
-import { HYDRATED_BINDING, HYDRATION_MESSAGE_REGEX, HYDRATION_TIMEOUT_MS } from "#scripts/hydration/constants";
+import { BUILD_ASSETS_DIRECTORY } from "#configuration/constants";
+import {
+  HYDRATED_BINDING,
+  HYDRATION_MESSAGE_REGEX,
+  HYDRATION_TIMEOUT_MS,
+  MISSING_BUILD_FILE_DELAY_MS,
+} from "#scripts/hydration/constants";
 import { observeHydration } from "#scripts/hydration/observeHydration";
 import { setTimeout } from "node:timers/promises";
 
-// One page in a context of its own, so pages run side by side: each awaits its own hydration event, never a timing
-export const checkPage = async (
+// One load of a page in a context of its own, so pages run side by side: each awaits its own hydration event
+const loadPage = async (
   browser: Browser,
   device: BrowserContextOptions,
   location: string,
@@ -29,7 +35,10 @@ export const checkPage = async (
   page.on("requestfailed", (request) => {
     diagnostics.push(`request failed: ${request.url()} ${request.failure()?.errorText ?? ""}`);
   });
+  let isBuildFileMissing = false;
   page.on("response", (response) => {
+    if (response.status() === 404 && new URL(response.url()).pathname.startsWith(`/${BUILD_ASSETS_DIRECTORY}/`))
+      isBuildFileMissing = true;
     if (response.status() >= 400) diagnostics.push(`answered ${response.status()}: ${response.url()}`);
   });
   const { promise, resolve } = Promise.withResolvers<boolean>();
@@ -46,10 +55,29 @@ export const checkPage = async (
   await context.close();
   const name = `${location} at ${device.viewport?.width}x${device.viewport?.height}${storageState ? " signed in" : ""}`;
   const isClean = isHydrated && messages.length === 0;
-  console.info(`${name}: ${isClean ? "clean" : "mismatched"}`);
-  return [
-    ...(isHydrated ? [] : [`${name}: never finished hydrating`]),
-    ...messages.map((message) => `${name}: ${message}`),
-    ...(isClean ? [] : diagnostics.map((diagnostic) => `${name}: ${diagnostic}`)),
-  ];
+  return {
+    failures: [
+      ...(isHydrated ? [] : [`${name}: never finished hydrating`]),
+      ...messages.map((message) => `${name}: ${message}`),
+      ...(isClean ? [] : diagnostics.map((diagnostic) => `${name}: ${diagnostic}`)),
+    ],
+    isStale: !isClean && isBuildFileMissing,
+    name,
+  };
+};
+
+export const checkPage = async (
+  browser: Browser,
+  device: BrowserContextOptions,
+  location: string,
+  storageState?: BrowserContextOptions["storageState"],
+) => {
+  let load = await loadPage(browser, device, location, storageState);
+  if (load.isStale) {
+    console.info(`${load.name}: a build file is missing, loading it once more`);
+    await setTimeout(MISSING_BUILD_FILE_DELAY_MS);
+    load = await loadPage(browser, device, location, storageState);
+  }
+  console.info(`${load.name}: ${load.failures.length === 0 ? "clean" : "mismatched"}`);
+  return load.failures;
 };

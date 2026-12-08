@@ -20,8 +20,9 @@ jobs:
     name: Deploy
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
-    # On the job, not the workflow: deploy jobs were measured running side by side under a workflow-level group, and a run
-    # whose deploy job is skipped never joins the group
+    # On the job, not the workflow, so a run whose deploy job is skipped never joins the group and takes a waiting
+    # deploy's place in it. A `workflow_run` run is listed under the default branch whichever branch it deploys, so
+    # `CLOUDFLARE_ENV`, never the listed branch, says which site a run shipped
     concurrency:
       group: deploy-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: false
