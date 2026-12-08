@@ -1,6 +1,6 @@
 import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { BoxGeometry, Mesh, MeshBasicMaterial } from "three";
-import { describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope } from "vue";
 
 describe(useOwnedResources, () => {
@@ -35,11 +35,27 @@ describe(useOwnedResources, () => {
       const material = own(new MeshBasicMaterial());
       // The piece draws the handed geometry, and owns only the material it made for it
       const mesh = new Mesh(handedGeometry, material);
+
       expect(mesh.geometry).toBe(handedGeometry);
     });
 
     scope.stop();
 
     expect(disposeHandedGeometry).not.toHaveBeenCalled();
+  });
+
+  test("a resource created after the scene piece has unmounted is disposed at once", () => {
+    expect.hasAssertions();
+
+    const geometry = new BoxGeometry();
+    const disposeGeometry = vi.spyOn(geometry, "dispose");
+    const scope = effectScope();
+    const resources = scope.run(() => useOwnedResources());
+    assert.exists(resources);
+
+    scope.stop();
+    resources.own(geometry);
+
+    expect(disposeGeometry).toHaveBeenCalledExactlyOnceWith();
   });
 });
