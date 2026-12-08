@@ -1,4 +1,5 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
@@ -8,13 +9,16 @@ import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/Elem
 import { addInfusion } from "#src/services/kit/characters/kazuha/addInfusion";
 import { castConstellation2Field } from "#src/services/kit/characters/kazuha/castConstellation2Field";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { ASCENSION_4, CONSTELLATION_2, LINGER_SECONDS } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_2, CONSTELLATION_4, LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
+import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
+import { getPartyMember } from "#src/services/party/getPartyMember";
+import { LocomotionState } from "genshin-engine/pure";
 
 // Measured: gcsim (MIT) kazuha/cons.go, Chihayaburu's and Kazuha Slash's cooldowns each drop by a tenth from
 // Constellation 1, which the table's 360 and 540 frames become 324 and 486 with
@@ -24,13 +28,28 @@ const COOLDOWN_CONSTELLATION_MULTIPLIER = 0.9;
 const POETICS_ELEMENTAL_DAMAGE_BONUS_SHARE = 0.0004;
 const POETICS_SECONDS = 8;
 const POETICS_SOURCE = "kazuha-poetics-of-fuubutsu";
+// Constellation 4's energy, as the game's text gives it: while his Energy is under 45, Chihayaburu's press regenerates
+// 3 Energy, its hold 4, and each second he glides regenerates 2
+const CONSTELLATION_4_ENERGY_CEILING = 45;
+const CONSTELLATION_4_PRESS_ENERGY = 3;
+const CONSTELLATION_4_HOLD_ENERGY = 4;
+const CONSTELLATION_4_GLIDE_ENERGY_PER_SECOND = 2;
 
 export const KAZUHA_CHARACTER_ID = 10_000_047;
+// Constellation 4's energy, given to him while his Energy is under its ceiling
+const regainConstellation4Energy = ({ activeCombatant, party }: KitContext, energy: number): void => {
+  if (
+    activeCombatant.constellationCount < CONSTELLATION_4 ||
+    getPartyMember(party, activeCombatant.characterId).energy >= CONSTELLATION_4_ENERGY_CEILING
+  )
+    return;
+  gainPartyMemberEnergy(party, activeCombatant, energy);
+};
 // Kazuha's behaviour: Chihayaburu's press and hold and Kazuha Slash each give him Constellation 6's infusion, and
 // Kazuha Slash casts its Autumn Whirlwind with its absorb check. Constellation 1 shortens his skill cooldowns, and
 // Constellation 2's field gives Elemental Mastery within the Autumn Whirlwind.
 // Poetics of Fuubutsu is built from Ascension 4. The absorption of the Chihayaburu from Ascension 1 is not built.
-// Constellation 4 needs his Energy under 45 effects, which the kit does not read, not built
+// Constellation 4's Energy under 45 effects are built: the press, the hold and each second of gliding restore Energy
 // Measured: gcsim (MIT) kazuha/cons.go, from Constellation 2 the Autumn Whirlwind's field, 9 metres round where he cast
 // It, checks every half second: the active member within it gains 200 Elemental Mastery for a second, and Kazuha too
 // When he is off the field. Its effects do not stack, so each check restarts the one before it
@@ -108,7 +127,27 @@ export const createKazuhaKitBehaviour = ({
         });
       }
     },
-    skill: { onStart: addInfusion },
-    skillHolds: [{ onStart: addInfusion }],
+    onStep: (context, combatant, stepSeconds) => {
+      if (
+        context.activeCombatant.characterId !== combatant.characterId ||
+        context.locomotionState !== LocomotionState.Glide
+      )
+        return;
+      regainConstellation4Energy(context, CONSTELLATION_4_GLIDE_ENERGY_PER_SECOND * stepSeconds);
+    },
+    skill: {
+      onStart: (context) => {
+        addInfusion(context);
+        regainConstellation4Energy(context, CONSTELLATION_4_PRESS_ENERGY);
+      },
+    },
+    skillHolds: [
+      {
+        onStart: (context) => {
+          addInfusion(context);
+          regainConstellation4Energy(context, CONSTELLATION_4_HOLD_ENERGY);
+        },
+      },
+    ],
   };
 };

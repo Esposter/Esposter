@@ -20,7 +20,9 @@ import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readBuffTuples } from "#src/services/kit/readBuffTuples.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
+import { LocomotionState } from "genshin-engine/pure";
 import { describe, expect, test } from "vitest";
 
 const KAZUHA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KAZUHA_CHARACTER_ID);
@@ -40,12 +42,39 @@ const getSkillCooldownSeconds = (constellationCount: number): number =>
   KAZUHA_KIT.skillCooldownSeconds *
   (KAZUHA_KIT.getSkillCooldownMultiplier?.(createKitTestContext(createKazuhaCombatant(constellationCount))) ?? 1);
 
+// Kazuha at Constellation 4 with the given Energy, as a press, a hold or a glide is read against it
+const createEnergyContext = (energy: number) => {
+  const party = createParty([KAZUHA_CHARACTER_ID]);
+  const member = party.characterIdMemberMap.get(KAZUHA_CHARACTER_ID);
+  if (member) party.characterIdMemberMap.set(KAZUHA_CHARACTER_ID, { ...member, energy });
+  return createKitTestContext(createKazuhaCombatant(4), { party });
+};
+const readEnergyAfter = (energy: number, act: (context: ReturnType<typeof createEnergyContext>) => void): number => {
+  const context = createEnergyContext(energy);
+  act(context);
+  return getPartyMember(context.party, KAZUHA_CHARACTER_ID).energy;
+};
+
 describe(createKazuhaKitBehaviour, () => {
   test("constellation 1 takes a tenth off Chihayaburu's cooldown", () => {
     expect.hasAssertions();
 
     expect(getSkillCooldownSeconds(0)).toBeCloseTo(6);
     expect(getSkillCooldownSeconds(1)).toBeCloseTo(5.4);
+  });
+
+  test("constellation 4 restores 3 Energy to a press, 4 to a hold and 2 a second of gliding, while his Energy is under 45", () => {
+    expect.hasAssertions();
+
+    expect([
+      readEnergyAfter(0, (context) => KAZUHA_KIT.elementalSkill.onStart?.(context)),
+      readEnergyAfter(45, (context) => KAZUHA_KIT.elementalSkill.onStart?.(context)),
+      readEnergyAfter(0, (context) => takeOne(KAZUHA_KIT.elementalSkillHolds ?? []).action.onStart?.(context)),
+      readEnergyAfter(0, (context) => {
+        context.locomotionState = LocomotionState.Glide;
+        KAZUHA_KIT.onStep?.(context, context.activeCombatant, 1);
+      }),
+    ]).toStrictEqual([3, 45, 4, 2]);
   });
 
   test("constellation 6 gives Anemo to Kazuha's attacks as Chihayaburu is cast", () => {
