@@ -6,7 +6,7 @@ import { readPublishedGameData } from "#src/services/gameData/readPublishedGameD
 import { WEAPON_TABLE_NAME } from "#src/services/genshinAssets/archive/constants";
 import { readCookingRecipes } from "#src/services/genshinAssets/cooking/readCookingRecipes";
 import { buildItems } from "#src/services/genshinAssets/items/buildItems";
-import { MATERIAL_TABLE_NAME } from "#src/services/genshinAssets/items/constants";
+import { MATERIAL_TABLE_NAME, UNLOCK_GADGET_APPEARANCE_USE_OP } from "#src/services/genshinAssets/items/constants";
 import { FISHING_ASSOCIATION_SHOPS, GOOD_HUNTER_SHOP_TYPE } from "#src/services/genshinAssets/shops/constants";
 import { SHOP_GOODS_TABLE_NAME } from "#src/services/genshinText/constants";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
@@ -488,6 +488,21 @@ describe(buildItems, () => {
         },
       ]
     `);
+  });
+
+  test("an appearance unlock with no type is left out of the bag", async () => {
+    expect.hasAssertions();
+
+    itemTables[MATERIAL_TABLE_NAME] = [
+      ...materialTable.filter(({ id }) => id !== TREE_ITEM_ID),
+      {
+        ...takeOne(materialRows, 1),
+        itemUse: [{ useOp: UNLOCK_GADGET_APPEARANCE_USE_OP, useParam: [] }],
+        materialType: undefined,
+      },
+    ];
+
+    await expect(buildItems()).resolves.toBeDefined();
   });
 
   test("a named item the material table gives no type fails the publish", async () => {
