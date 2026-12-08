@@ -153,7 +153,7 @@ catalog:
   mjml-preset-core: ^5.4.1
   mlly: ^1.8.2
   module-replacements: ^3.5.0
-  msw: ^3.0.9
+  msw: ^3.0.10
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
