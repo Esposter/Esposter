@@ -196,9 +196,9 @@ Better means each measure is better in aggregate, and no converted scene is wors
 
 | File                                                              | Role                                                                                   |
 | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/components/Login/Scene/Index.vue`     | the login scene whose door and camera refs phase 1 moves into the loop                 |
+| `packages/genshin-world/src/components/Login/Scene/Index.vue`     | the login scene, whose door and camera moved into the render loop in phase 1           |
 | `packages/genshin-world/src/components/World/Session/Index.vue`   | the world's composition root, split in phase 1                                         |
-| `packages/genshin-world/src/composables/useDisposedMesh.ts`       | the disposal helper that phase 1's one ownership composable replaces                   |
+| `packages/genshin-world/src/composables/useOwnedResources.ts`     | the one ownership-and-disposal composable phase 1 adds, in place of `useDisposedMesh`  |
 | `packages/genshin-world/src/services/scene/createTresRenderer.ts` | the custom renderer hook, removed with TresJS in phase 3                               |
 | `packages/genshin-world/scripts/tres/tresCustomElements.ts`       | the element list the Vize compiler reads for the TresJS tags, removed in phase 3       |
 | `packages/genshin-world/parity/main.ts`                           | the parity harness that provides the witness and the scene context the captures read   |

@@ -12,7 +12,7 @@ import type {
 } from "genshin-engine";
 import type { HemisphereLight, Vector3 } from "three";
 
-import { useDisposedMesh } from "#src/composables/useDisposedMesh";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getChillWeatherSettings } from "#src/services/snezhnaya/getChillWeatherSettings";
 import { useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
@@ -39,7 +39,7 @@ import {
   toSceneColor,
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
-import { Color, MathUtils } from "three";
+import { Color, MathUtils, Mesh } from "three";
 import { uniform } from "three/tsl";
 import { watch } from "vue";
 
@@ -84,20 +84,21 @@ const { camera } = useTres();
 const { onBeforeRender } = useLoop();
 const precipitationUniforms = createPrecipitationUniforms();
 const weatherTargets = { fogUniforms, lightUniforms, precipitationUniforms, skyUniforms };
-const precipitationMesh = useDisposedMesh(
-  createPrecipitationGeometry(PRECIPITATION_COUNT),
-  createPrecipitationMaterial({ lightUniforms, precipitationUniforms, windUniforms }),
+const { own } = useOwnedResources();
+const precipitationMesh = new Mesh(
+  own(createPrecipitationGeometry(PRECIPITATION_COUNT)),
+  own(createPrecipitationMaterial({ lightUniforms, precipitationUniforms, windUniforms })),
 );
 precipitationMesh.frustumCulled = false;
-const splashMesh = useDisposedMesh(
-  createPrecipitationGeometry(SPLASH_COUNT),
-  createSplashMaterial({ groundCapture, lightUniforms, precipitationUniforms, waterUniforms }),
+const splashMesh = new Mesh(
+  own(createPrecipitationGeometry(SPLASH_COUNT)),
+  own(createSplashMaterial({ groundCapture, lightUniforms, precipitationUniforms, waterUniforms })),
 );
 splashMesh.frustumCulled = false;
 const boltFlash = uniform(0);
-const boltMesh = useDisposedMesh(
-  createLightningBoltGeometry(computeLightningBolt({ ...LIGHTNING_BOLT_OPTIONS, seed: 0 })),
-  createLightningBoltMaterial(boltFlash),
+const boltMesh = new Mesh(
+  own(createLightningBoltGeometry(computeLightningBolt({ ...LIGHTNING_BOLT_OPTIONS, seed: 0 }))),
+  own(createLightningBoltMaterial(boltFlash)),
 );
 boltMesh.visible = false;
 const flashColor = toSceneColor(new Color(LIGHTNING_FLASH_COLOR));

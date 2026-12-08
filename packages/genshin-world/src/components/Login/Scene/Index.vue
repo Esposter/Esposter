@@ -14,6 +14,7 @@ import type { LoginWalkway } from "#src/models/login/LoginWalkway";
 import type { CloudLayerTextureProfiles, GameBloomStructure, QualityTier } from "genshin-engine";
 import type { EulerOrder } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { usePostPipeline } from "#src/composables/usePostPipeline";
 import { useSceneExports } from "#src/composables/useSceneExports";
 import { LoginPartFamily } from "#src/models/login/LoginPartFamily";
@@ -250,11 +251,12 @@ const isWalkwayDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Walk
 const isTowersDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Towers));
 const isBridgesDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Bridges));
 const { camera, scene, sizes } = useTres();
+const { own } = useOwnedResources();
 const cameraFov = computed(() => getLoginCameraFov(sizes.aspectRatio.value));
 const { onRender } = useLoop();
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = LOGIN_RIM_STRENGTH;
-const light = new DirectionalLight();
+const light = own(new DirectionalLight());
 // The light's shadow covers the walkway around the camera and follows it down the flight, as the moon's and the sun's
 // Shadows of the towers fall across the walkway in the references
 light.castShadow = true;
@@ -267,7 +269,7 @@ Object.assign(light.shadow.camera, {
   top: LOGIN_SHADOW_EXTENT,
 });
 light.shadow.normalBias = LOGIN_SHADOW_NORMAL_BIAS;
-const hemisphere = new HemisphereLight();
+const hemisphere = own(new HemisphereLight());
 const fogUniforms = createFogUniforms();
 fogUniforms.baseHeight.value = LOGIN_CLOUD_SEA_HEIGHT;
 fogUniforms.startDistance.value = LOGIN_FOG_START_DISTANCE;
@@ -286,12 +288,14 @@ const skyTargets = {
   skyUniforms,
 };
 // The sky's gradient, the game's own fitted, which its bottom colour and horizon halo ride up the sky
-const skyGradient = createSkyGradientTexture(sky.gradient);
+const skyGradient = own(createSkyGradientTexture(sky.gradient));
 // The game's cloud layer over the sky, on its own fitted dome, its curl and its wisps' opacity its material's, over
 // Textures of our own synthesized from the game's statistics into blank ones of their sizes an idle moment at a time
 // Once the scene mounts; it draws nothing until an hour's settings are solved
 const cloudLayerTextureMap = createCloudLayerTextures(cloudLayerTextures);
 const cloudLayer = createCloudLayerUniforms(sky.cloudLayer, cloudLayerTextureMap);
+for (const { value } of [cloudLayer.curl, cloudLayer.density, cloudLayer.normal, cloudLayer.profile, cloudLayer.wisps])
+  own(value);
 let isCloudLayerSynthesized = false;
 // A failure is thrown on unhandled, where the browser logs it and the parity page, whose scene would otherwise never be
 // Ready, fails with it
@@ -308,7 +312,7 @@ cloudLayer.curlSpeed.value = sky.cloudLayerMaterial.curlSpeed;
 cloudLayer.curlTiling.value = sky.cloudLayerMaterial.curlTiling;
 cloudLayer.wispsOpacity.value = sky.cloudLayerMaterial.wispsOpacity;
 scene.value.backgroundNode = createSkyNode(skyUniforms, skyGradient, cloudLayer);
-const loginClouds = createLoginClouds(clouds, walkway, skyUniforms);
+const loginClouds = own(createLoginClouds(clouds, walkway, skyUniforms));
 watchImmediate(
   () => timeOfDay,
   (newTimeOfDay) => {
@@ -327,11 +331,11 @@ watchImmediate(
 );
 // The stone each family of parts is carved from, as its game materials hold it, lit as the game's deferred pass lights
 // It and drawn with no outline: the towers', the bridges', the walkway's, and the door's frame and its panel
-const towersMaterial = createStoneMaterial(stone.towers, loginStoneLight);
+const towersMaterial = own(createStoneMaterial(stone.towers, loginStoneLight));
 // The towers' surfaces drawn over their lathes: each band's tone, its paint, its recesses and its gilding, and where a
 // Tower stands open its colonnade lets the sky through
 const towerAtlas = computeLoginTowerAtlas(towers);
-const towerFacade = createLoginTowerFacade(towers, towerAtlas);
+const towerFacade = own(createLoginTowerFacade(towers, towerAtlas));
 towersMaterial.colorNode = towerFacade.shade
   .mul(color(stone.towers.albedo))
   .mul(createSceneSurfaceDetail(towersMaterial, LoginPartFamily.Towers, LOGIN_TOWER_SURFACE_DETAIL));
@@ -343,7 +347,7 @@ towersMaterial.normalNode = createNormalDetailNode(
   LOGIN_TOWER_NORMAL_DETAIL_WAVELENGTH,
   LOGIN_TOWER_NORMAL_DETAIL_AMPLITUDE,
 );
-const bridgesMaterial = createStoneMaterial(stone.bridges, loginStoneLight);
+const bridgesMaterial = own(createStoneMaterial(stone.bridges, loginStoneLight));
 // The bridges' grain over their flat colour, its octaves fitted to their exports' structure
 // (`LOGIN_BRIDGE_SURFACE_DETAIL`)
 bridgesMaterial.colorNode = color(stone.bridges.albedo).mul(
@@ -353,8 +357,8 @@ bridgesMaterial.normalNode = createNormalDetailNode(
   LOGIN_BRIDGE_NORMAL_DETAIL_WAVELENGTH,
   LOGIN_BRIDGE_NORMAL_DETAIL_AMPLITUDE,
 );
-const doorFrameMaterial = createStoneMaterial(stone.door, loginStoneLight);
-const doorMaterial = createStoneMaterial(stone.doorPanel, loginStoneLight, doorLightNode);
+const doorFrameMaterial = own(createStoneMaterial(stone.door, loginStoneLight));
+const doorMaterial = own(createStoneMaterial(stone.doorPanel, loginStoneLight, doorLightNode));
 // The door's frame and panel lean their normals by the detail their exports' normal map gives them
 // (`LOGIN_DOOR_NORMAL_DETAIL_*`)
 const doorNormalNode = createNormalDetailNode(LOGIN_DOOR_NORMAL_DETAIL_WAVELENGTH, LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE);
@@ -369,14 +373,18 @@ doorMaterial.colorNode = doorAlbedo;
 // Each family's tag, one object per family so every copy's mesh keeps the same prop identity across renders
 const towersUserData = { [SCENE_FAMILY_KEY]: LoginPartFamily.Towers };
 const bridgesUserData = { [SCENE_FAMILY_KEY]: LoginPartFamily.Bridges };
-const towersGeometry = createLoginTowersGeometry(towers, towerAtlas);
-const hullsGeometry = createLoginHullsGeometry(hulls);
+const towersGeometry = own(createLoginTowersGeometry(towers, towerAtlas));
+const hullsGeometry = own(createLoginHullsGeometry(hulls));
 // The walkway's row as one batch its facade places each frame, and the pieces its witness copies are sunk from
-const walkwayFacade = createLoginWalkway(walkway, walkwayRow, paving, stone.walkway);
+const walkwayFacade = own(createLoginWalkway(walkway, walkwayRow, paving, stone.walkway));
 const { batch: walkwayBatch, pieces: walkwayPieces } = walkwayFacade;
 // The door's pieces, each carried along its own lift as the door rises, off Vue's reactivity: a part a piece holds none
 // Of is left out, and none is culled, as the door is not
 const doorPieceGeometries = createLoginDoorGeometry(door);
+for (const { frame, panel } of doorPieceGeometries) {
+  own(frame);
+  own(panel);
+}
 const doorPieces = doorPieceGeometries.map(({ frame, panel }) => {
   const piece = new Group();
   for (const [geometry, material] of [
@@ -422,7 +430,7 @@ watchImmediate(
 const cloudSeaScrolled = uniform(0);
 // The cloud sea as billows of the clouds' own two colours, lit tops over shaded hollows, which the fog then pales
 // Into the horizon as they recede
-const cloudSeaMaterial = new MeshBasicNodeMaterial();
+const cloudSeaMaterial = own(new MeshBasicNodeMaterial());
 cloudSeaMaterial.colorNode = mix(
   skyUniforms.cloudShadeColor,
   skyUniforms.cloudLitColor,
@@ -564,28 +572,6 @@ onRender(({ delta: frameDelta }) => {
 
 onUnmounted(() => {
   scene.value.backgroundNode = null;
-  skyGradient.dispose();
-  for (const { value } of [
-    cloudLayer.curl,
-    cloudLayer.density,
-    cloudLayer.normal,
-    cloudLayer.profile,
-    cloudLayer.wisps,
-  ])
-    value.dispose();
-  towerFacade.dispose();
-  for (const material of [towersMaterial, bridgesMaterial, doorFrameMaterial, doorMaterial]) material.dispose();
-  cloudSeaMaterial.dispose();
-  loginClouds.dispose();
-  walkwayFacade.dispose();
-  towersGeometry.dispose();
-  hullsGeometry.dispose();
-  for (const { frame, panel } of doorPieceGeometries) {
-    frame.dispose();
-    panel.dispose();
-  }
-  light.dispose();
-  hemisphere.dispose();
 });
 </script>
 

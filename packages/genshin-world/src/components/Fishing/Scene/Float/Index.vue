@@ -3,6 +3,7 @@ import type { GroundPoint, LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
 import { useLureMesh } from "#src/composables/useLureMesh";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_FLOAT_COLOR, FISHING_FLOAT_OPTIONS } from "#src/services/fishing/constants";
 import { createFloatGeometry, createToonMaterial } from "genshin-engine";
 
@@ -16,8 +17,9 @@ interface Props {
 }
 
 const { getGroundHeight, lightUniforms, lure, rampTexture } = defineProps<Props>();
-const material = createToonMaterial({ color: FISHING_FLOAT_COLOR, lightUniforms, rampTexture });
-const geometry = createFloatGeometry(FISHING_FLOAT_OPTIONS);
+const { own } = useOwnedResources();
+const material = own(createToonMaterial({ color: FISHING_FLOAT_COLOR, lightUniforms, rampTexture }));
+const geometry = own(createFloatGeometry(FISHING_FLOAT_OPTIONS));
 const mesh = useLureMesh(geometry, material, () => lure, getGroundHeight);
 </script>
 

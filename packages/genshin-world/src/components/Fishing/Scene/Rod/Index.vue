@@ -2,11 +2,11 @@
 import type { GroundPoint, LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
-import { useDisposedMesh } from "#src/composables/useDisposedMesh";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_ROD_COLOR, FISHING_ROD_HAND_HEIGHT, FISHING_ROD_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createRodGeometry, createToonMaterial } from "genshin-engine";
-import { Group, Vector3 } from "three";
+import { Group, Mesh, Vector3 } from "three";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the character stands on and the lure lies on
@@ -20,11 +20,12 @@ interface Props {
 }
 
 const { getGroundHeight, lightUniforms, lure, rampTexture, target } = defineProps<Props>();
-const material = createToonMaterial({ color: FISHING_ROD_COLOR, lightUniforms, rampTexture });
-const geometry = createRodGeometry(FISHING_ROD_OPTIONS);
+const { own } = useOwnedResources();
+const material = own(createToonMaterial({ color: FISHING_ROD_COLOR, lightUniforms, rampTexture }));
+const geometry = own(createRodGeometry(FISHING_ROD_OPTIONS));
 // The rod stands on its butt, so its group is set at the hand and turned to lie along the line toward the lure
 const rodGroup = new Group();
-rodGroup.add(useDisposedMesh(geometry, material));
+rodGroup.add(new Mesh(geometry, material));
 const up = new Vector3(0, 1, 0);
 watchImmediate(
   [
