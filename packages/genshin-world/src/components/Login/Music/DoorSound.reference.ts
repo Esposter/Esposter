@@ -103,6 +103,48 @@ export const doorSoundTopic: ReferenceTopic = {
       result:
         "The band covers 44.5 to 89 hertz, which holds the layer's excess at 40 to 80 hertz (15 to 26 decibels over the pre-door spectrum); the parts from 30 to 44 and from 89 to 100 hertz are left out. The envelope gives 2.9 seconds from the layer's 11.0-second onset to its fall by 13.9, and the level is the band's -27 decibels, which the layer holds at -27 to -30 from 12.0 to 13.5 seconds. The layer ships in no record, its levels being its envelope's own, so no publish is owed. The lead is 750 milliseconds before the rise, the onset at 11.0 seconds against the first piece's rise at 11.75. The glide holds its pace from the door being due until it rises, so the lead holds whenever the glide has that long to fly after the due; the walkway's copies are 16 metres, so a due within the lead of the rise starts the layer with the due. The layer's match is not measured here: the search above is its reference",
     },
+    {
+      method:
+        "The Genshin opening at the dev site, driven by Edge under --autoplay-policy=user-gesture-required, with an init script logging every AudioContext's state and every AudioBufferSourceNode's start with its gain chain: the title pressed, then the door pressed once the forming's layer had started (a one-off probe, not committed)",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "The autoplay policy is not what holds the layer back on this path. The context was created running at 15.3 seconds, before any press, and stayed running. The title press came at 20.1 seconds; the layer's source started at 46.0 seconds, 25.9 seconds after it, on the running context, its envelope's gain first in the chain and the effects bus's two compressors after it. The layer's buffer reads -27.0 decibels RMS and -17.2 peak. The door's sound started at its press, a 1.9-second buffer at -20.7 decibels RMS through the same compressors. Every visit reaches the forming through the title press, the gesture the context's resume listens for when it starts suspended, so no path to the layer runs without a gesture; this run did not exercise a suspended context, since the browser created it running",
+    },
+    {
+      method:
+        "The shipped layer rendered offline (computeNoiseSamples at -27 decibels, under the envelope from an 11.0-second onset: a 1.0-second attack, a 1.5-second hold, a 0.4-second release) and scored by the matcher's own functions, findSoundStart's cosine and computeSoundSetResidual, over the octave bands from 31.5 hertz up, the quarter second before the window taken out as the matcher does, the windows 11.0 to 13.6 and 11.0 to 13.9 seconds",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "Aligned to the window's first frame the layer scores 0.518 cosine (its best start 0.544 at 11.2 seconds), and 0.507 over 11.0 to 13.9, leaving 21.7 decibels unexplained after one gain. For comparison the best single bank sound scores 0.798 over 11.0 to 13.6, and the door's pair 0.91 at 3.07 decibels. The window holds the login music in every band, so this is a mixed-audio score with no floor measured, since the music cannot yet be taken out of it. The shipped layer is unchanged: nothing was changed by ear",
+    },
+    {
+      method:
+        "The recording's 10.5 to 14.5 seconds and the shipped layer's, both mono at 48 kilohertz, as spectrograms from ffmpeg's showspectrumpic over 20 to 400 hertz on a log axis with a 90-decibel range, read by eye",
+      outcome: InvestigationOutcome.Found,
+      result:
+        "The recording shows two blobs of 60 to 120 hertz, near 11.3 and 11.7 seconds, under the music's broader bass. The layer is one flat band from about 40 to 180 hertz from 11.0 to 13.9 seconds, with its attack visible from 11.0 and no blobs. By eye the layer's band is roughly right and its shape in time is not: the recording's low energy is shaped, the layer's is an envelope",
+    },
+    {
+      method:
+        "The extracted login data: every AnimationClip (the eight UI clips and the door's Ani_LogginScene_Door01_Liftting and _Idle) for animation events, and every clip and behaviour for an audio component or a Wwise name (AkEvent, AkBank, AudioSource, AudioClip, PostEvent, SoundEvent)",
+      outcome: InvestigationOutcome.DeadEnd,
+      result:
+        "No clip carries an animation event: every m_Events is empty, the lift clip's curves are compressed and not read, and no file names an audio component or a Wwise event. The trigger of the build-up sound is not in the extracted data, so no event id exists to hash (Wwise ids are FNV-1 of the lower-case name) and no bank can be searched from one. Where the trigger sits in the game's compiled scripts or its event table was not searched",
+    },
+    {
+      method:
+        "The login music's two extracted pieces (476352662, 104 seconds; 1045584607, 95 seconds) cross-correlated with the recording's 10 to 17 seconds at 4 kilohertz at every offset, normalised, by an FFT over both (a one-off script)",
+      outcome: InvestigationOutcome.DeadEnd,
+      result:
+        "The best normalised correlation is 0.060 at 33.5 seconds into the first piece and 0.051 at 6.7 seconds into the second, with the next peaks at 0.044 to 0.058. The recording's music is neither piece at any offset, so the music cannot be subtracted with the extracted files, and no floor for a subtracted residual exists from them",
+    },
+    {
+      method:
+        "The public recordings the search turned up, each clipped by genshin:parity recordings clip into the captures folder and read as a contact sheet of frames every five seconds: JbeX36MCels (the final closed beta's login opening, 0 to 150 seconds), ePHvdeOp3-c (PC opening gameplay, 0 to 150 seconds), eVo6eIbCM3w and u04ddJAt7ag (evening and night login, 0 to 90 seconds)",
+      outcome: InvestigationOutcome.DeadEnd,
+      result:
+        "JbeX36MCels is another test build of the scene, watermarked as a test version, with no door in view, so it cannot carry the door sound. ePHvdeOp3-c is the opening cutscene, not the login. The evening and night uploads wait on START GAME for their first 90 seconds and show no door. None of the four holds the door forming, so no second take exists to compare residuals with: the English recording (yt-rBnfA4pXw6U) is the only one",
+    },
   ],
   openQuestions: [
     "The shared mixer's low-pass of 20 and high-pass of 15 on Wwise's scale, whose cutoffs sit behind Audiokinetic's documentation's captcha, and the compressor's detector, unpublished, so the browser's own stands in: each measured from a recording whose music is the login's own, or from the cutoff table",
@@ -110,5 +152,6 @@ export const doorSoundTopic: ReferenceTopic = {
     "Whether the door's two sounds are one event of the game's: they start 75 milliseconds apart in the match, which the bank's own events would say",
     "The layer under the door's forming is built as a measured layer under the sound-effects spec, since no bank sound matches it over 11.0 to 13.6 seconds (the best scores 0.798 where the door clears 0.91, and the tail to 13.9 is unsearched): a sound that matched it would replace the built layer, and the music and streamed packages of the next question are where one could be",
     "The music and streamed packages, Music0 to Music31 and Streamed0 to Streamed31, are unsearched: 15.9 GB compressed, with 20,823 sounds that no bank or Minimum.pck holds across the packages the search pattern named. Many of those sounds run for minutes, and each decodes whole to a WAV of about 20 megabytes on average, so a full search would write several hundred gigabytes; a run over 917 of them was stopped before its results were written. A layer that lives in one of those tracks would be missed until a decode that stops after the window searches them",
+    "Whether the layer is part of the login music's own track or a transition stinger: the recording's music is not either extracted login piece (normalised correlation 0.060 and 0.051), so the track it plays in is not one of them; the Music and Streamed search above is the step that could name it, not yet run",
   ],
 };

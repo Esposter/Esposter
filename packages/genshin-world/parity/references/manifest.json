@@ -344,6 +344,15 @@
     },
     {
       "attribution": {},
+      "bytes": 68633910,
+      "name": "yt-JbeX36MCels-beta-login-opening.mp4",
+      "range": { "end": 150, "start": 0 },
+      "sha256": "e654121476c0752e1277d85e5b38581ebc4cad16a51adf02f91b21e0d5e8b02f",
+      "source": "https://www.youtube.com/watch?v=JbeX36MCels",
+      "sourceFormat": "mp4"
+    },
+    {
+      "attribution": {},
       "bytes": 10538894,
       "name": "yt-JeWZtXJ7cfM-exploration-steps.mp4",
       "sha256": "de2411ebc9b8b7e463a25f0488a1d058e81535c3d71baec2e9c93b03a092c0a1",
@@ -661,6 +670,24 @@
     },
     {
       "attribution": {},
+      "bytes": 39772393,
+      "name": "yt-ePHvdeOp3-c-pc-opening-gameplay.mp4",
+      "range": { "end": 150, "start": 0 },
+      "sha256": "4f584c4b9aa54eca4809c9c8f040440250637d957aad341c139bab480e1ddf1c",
+      "source": "https://www.youtube.com/watch?v=ePHvdeOp3-c",
+      "sourceFormat": "mp4"
+    },
+    {
+      "attribution": {},
+      "bytes": 29282110,
+      "name": "yt-eVo6eIbCM3w-login-evening.mp4",
+      "range": { "end": 90, "start": 0 },
+      "sha256": "358d727f093f4bc837bcaab3ec2b5f34e9560957b4f9efeecb637b77c168d9b3",
+      "source": "https://www.youtube.com/watch?v=eVo6eIbCM3w",
+      "sourceFormat": "mp4"
+    },
+    {
+      "attribution": {},
       "bytes": 30036073,
       "name": "yt-euqlLhowB_0-ongame-shakkei-domain.mp4",
       "range": { "end": 87, "start": 0 },
@@ -932,6 +959,15 @@
       "range": { "end": 22, "start": 6 },
       "sha256": "d93303d3162862c72ef6b0ea01dd0747a33508eaa18504ca89a88d8f23e2e031",
       "source": "https://www.youtube.com/watch?v=tFkGln8Q1y4",
+      "sourceFormat": "mp4"
+    },
+    {
+      "attribution": {},
+      "bytes": 25566702,
+      "name": "yt-u04ddJAt7ag-login-night.mp4",
+      "range": { "end": 90, "start": 0 },
+      "sha256": "af9df7229e9edd942d77d8dfdf880c845a27c2e81a05a1853f078bccda1b4f50",
+      "source": "https://www.youtube.com/watch?v=u04ddJAt7ag",
       "sourceFormat": "mp4"
     },
     {
