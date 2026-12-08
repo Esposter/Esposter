@@ -169,6 +169,31 @@ Game art the family can read from the install but cannot publish. Each row is a 
 - The Mac build's decode of these streams has no parity run recorded against the Windows build. Until one is, a Mac decode is a draft, and the reference record comes from the PC.
 - The community dump is older than the installed client. The join in G12 reads the dump at the commit `ANIME_GAME_DATA_COMMIT` names, and its publish report states that commit. The NPC table's git blob sha matches the copy at that commit.
 - The task list is longer than the openspec config's guideline of twelve tasks, and that size is accepted: each gap gets one task, or one per gate when it spans two, so splitting by phase is the way to cut it.
+- The muscle-to-bone conversion is not solved, so no converter lands, and task 2.2 of genshin-characters stays open. The bound is 5 cm worst over the frames of two clips the fit did not see. `pnpm -C scripts genshin:assets muscles "<avatar JSON>" "<clips JSON>"` fits each foot and hand goal's offset in its bone's frame and the goals' scale on Standby and Walk, then prints each effector's median and worst error in centimetres on those clips and on Run and Sprint. On the base form (the plain form, a Gauss-Newton fit, the rig's centre of mass as the reference) the fit's worst is 10.7 and the judge's median is 10.5 with a worst of 26.2 (right hand), the left foot at 22.0 and the right foot at 25.5. The fitted scale is 0.838, against the rig's human scale of 0.927, and the left foot's sole offset is (0.105, -0.087, 0.054) metres in its bone's frame.
+- The humanoid index is checked against the avatar's skeleton: each of the 22 bones the rig holds has its anatomical parent there, and the eyes and the jaw have no node, so their muscles drive nothing in this rig.
+- The variants tried, with the errors each printed, in centimetres unless the row says otherwise. The probes' settings were not all kept beyond their names, so each row gives the output as the probe printed it. Fit is Standby and Walk; judge is Run and Sprint.
+
+| Probe                             | Variant                                                            | Result                                                                                                                              |
+| :-------------------------------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| `full.mjs`                        | Root translation left in the body, then subtracted                 | About 100, then about 30                                                                                                            |
+| `heldout.mjs`                     | First held-out split                                               | Fit rms 11.8, max 20.7; judge median 34.9, worst 74.1                                                                               |
+| `heldout.mjs`                     | Second setting                                                     | Fit rms 10.4, max 20.9; judge median 34.8, worst 75.0                                                                               |
+| `offsetfit.mjs`                   | First setting                                                      | Fit rms 7.6, max 18.6; judge median 28.4, worst 65.8                                                                                |
+| `offsetfit.mjs`                   | Second setting                                                     | Fit rms 7.6, max 17.7; judge median 29.4, worst 66.2                                                                                |
+| `kneecheck.mjs`                   | Four knee-chain settings                                           | Fit rms 19 to 29; judge median 51 to 87, worst 85 to 121                                                                            |
+| `heldout2.mjs`                    | Split with the judge's p90 reported                                | Fit rms 10.4; judge median 34.5, p90 60.2, worst 74.2                                                                               |
+| `footoffset.mjs`                  | Two sole offsets                                                   | Fit median 4.1, worst 16 to 19; judge median 30 to 32, worst 51 to 68                                                               |
+| `coordsearch.mjs`                 | Coordinate descent over every bone's maps                          | Fit rms 32.7 at the start, 10.7 after; judge rms 29.4 (worst 70.4) at the start, 15.0 after (worst 30.7)                            |
+| `cosearch.mjs`                    | Upper-body maps descended on the clip's centre of mass, legs fixed | Fit rms 3.8 to 2.9; judge median 11.8 to 12.0, worst 17.7 to 17.8                                                                   |
+| `mscale.mjs`                      | One fitted global scale in place of the human scale                | Fit rms 5.4, median 3.5, worst 13.7; judge median 16.6, worst 32.0                                                                  |
+| `contfit.mjs`                     | Base form, continuous Gauss-Newton fit (the tool's result)         | Fit rms 4.5, median 3.0, worst 10.7; judge median 10.5, p90 17.6, worst 26.2; with zero offsets, judge median 12.2                  |
+| `solveup.mjs`                     | Per-frame solve of the left upper leg, compositions matched        | Worst solve residual 67.7; best composition rms 95.5 degrees                                                                        |
+| `solve2.mjs`                      | Per-frame solve with the fitted sole offset                        | Worst solve residual 21.5; best composition rms about 104 degrees                                                                   |
+| `reach.mjs`                       | Sole target against the leg's length                               | Median reach ratio 0.85 to 0.87; sole beyond reach on 121 of 121 frames in one setting, and on 16 to 65 of 29 to 81 in three others |
+| `legsearch.mjs`, `legsearch2.mjs` | Exhaustive leg maps, about 5,000 combinations                      | Median rms about 120 across the combinations                                                                                        |
+
+- Two families have no numbers kept. The alternative limb bases (L, R, O and OR) were each worse than the plain form on the held-out clips. The sign flips and the muscle-to-axis permutations closed nothing. The Euler and swing-twist figures are in the bullet above.
+- The next attempt is to decode a jump or attack clip as a third kind, held out of both sets, and check the foot and hand errors on it. Before that, settle the reach: `reach.mjs` puts the sole target beyond the leg on some frames under the current scale, and `solve2.mjs`'s 21.5 cm worst residual is either an unreachable target or a frame error in that probe. Until that is settled, its composition match does not count. The leg length should come from the reach rather than from the fitted scale.
 
 ## Key files
 
@@ -194,6 +219,7 @@ New files, named here as a tree and not as paths, are the motion fit in the fit 
 
 ```text
 scripts/src/services/genshinAssets/fit/        the motion fit module, one per the fit map's entries
+scripts/src/services/genshinAssets/motion/     the muscle conversion's measure, not landed (see the notes)
 scripts/src/services/genshinAssets/residents/  the body join and its record
 packages/genshin-world/src/services/character/ the motion reader
 packages/genshin-world/src/services/resident/  the body reader and the shape choice
