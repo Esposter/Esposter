@@ -1,0 +1,111 @@
+## ADDED Requirements
+
+### Requirement: Scene Pieces Attach To Their Parent
+
+A scene piece SHALL render no element of its own, and SHALL attach its three.js object to the parent object it is nested in, and SHALL remove that object when it leaves the page.
+
+#### Scenario: a scene piece attaches its object to the parent it is nested in
+
+- **GIVEN** a scene piece nested inside a group
+- **WHEN** the piece mounts
+- **THEN** its object is a child of the group's object
+- **AND** the piece renders no element
+
+#### Scenario: a scene piece detaches its object when its v-if turns false
+
+- **GIVEN** a scene piece under a `v-if` that is true
+- **WHEN** the condition turns false
+- **THEN** its object is no longer a child of the parent object
+
+#### Scenario: a keyed reorder keeps every scene piece's object
+
+- **GIVEN** keyed scene pieces in a `v-for`
+- **WHEN** the list is reordered
+- **THEN** each piece keeps the same object it had before the reorder
+
+#### Scenario: a scene piece mounted with no parent object throws
+
+- **GIVEN** a scene piece mounted with no parent object provided
+- **WHEN** the piece sets up
+- **THEN** setup throws a named error rather than attaching nowhere
+
+### Requirement: Ownership Decides Disposal
+
+A scene piece SHALL dispose only the geometries, materials and textures it created, and SHALL never dispose a resource handed to it by another owner.
+
+#### Scenario: a scene piece disposes the resources it created when it unmounts
+
+- **GIVEN** a scene piece that created its geometry and material
+- **WHEN** the piece unmounts
+- **THEN** its geometry and material are disposed exactly once
+
+#### Scenario: a scene piece never disposes a resource handed to it
+
+- **GIVEN** a scene piece handed a geometry that another owner created
+- **WHEN** the piece unmounts
+- **THEN** that geometry is not disposed
+
+### Requirement: Frame Values Stay Out Of Vue State
+
+A per-frame value SHALL be written to a three.js object or a uniform in the render loop, and SHALL NOT be read by a template.
+
+#### Scenario: a per-frame door move updates no template
+
+- **GIVEN** the login scene's door moving on every frame
+- **WHEN** the render loop runs for a number of frames
+- **THEN** the door's object moves on each frame
+- **AND** the login scene's template does not re-render for those frames
+
+### Requirement: The Engine Stays Free Of Vue
+
+The genshin-engine package SHALL depend on no Vue and no TresJS package.
+
+#### Scenario: the engine's published dependencies name no Vue or TresJS package
+
+- **GIVEN** the genshin-engine package manifest
+- **WHEN** its dependencies and peer dependencies are read
+- **THEN** no name is `vue`, a `@vue` scope or a `@tresjs` scope
+
+### Requirement: A Converted Scene Keeps Its Captures, Frame Time And Bundle
+
+A scene converted to scene pieces SHALL keep its parity captures unchanged, SHALL NOT raise its frame time, and SHALL NOT raise its bundle size.
+
+#### Scenario: a piloted scene's parity captures are unchanged
+
+- **GIVEN** a scene converted to scene pieces
+- **WHEN** its parity captures are compared with the captures before the conversion
+- **THEN** every capture is unchanged
+
+#### Scenario: a piloted scene's frame time is not worse
+
+- **GIVEN** a scene converted to scene pieces
+- **WHEN** its frame time is measured beside the scene before the conversion
+- **THEN** the measured frame time is not higher
+
+#### Scenario: a piloted scene's bundle is not larger
+
+- **GIVEN** a scene converted to scene pieces
+- **WHEN** the build's size record is read
+- **THEN** the scene's bundle is not larger than before the conversion
+
+#### Scenario: a pilot that misses a gate stops the conversion
+
+- **GIVEN** a pilot scene that fails one of its three gates
+- **WHEN** the gate's result is read
+- **THEN** the conversion of the remaining scenes does not start and the cause is recorded in the change's design
+
+### Requirement: TresJS Leaves The Repository
+
+The repository SHALL import no TresJS package once its last scene converts, and the published tresjs-nuxt package SHALL be deprecated on npm, never unpublished.
+
+#### Scenario: no file imports the TresJS packages once the last scene converts
+
+- **GIVEN** every scene converted to scene pieces
+- **WHEN** the repository's source is searched for TresJS package imports
+- **THEN** no file imports a TresJS package
+
+#### Scenario: the published tresjs-nuxt package is deprecated, never unpublished
+
+- **GIVEN** the tresjs-nuxt package removed from the repository
+- **WHEN** its npm listing is read
+- **THEN** the package carries a deprecation notice and no version is unpublished
