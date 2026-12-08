@@ -7,13 +7,8 @@ import type { BufferGeometry, DataTexture } from "three";
 import type { Node, Renderer, StorageBufferAttribute, UniformNode } from "three/webgpu";
 
 import { TreeSpecies } from "#src/models/world/TreeSpecies";
-import {
-  OAK_BARK_PART,
-  OAK_LEAF_PART,
-  PLANT_DOME_SCALE,
-  PLANT_DRAW_DISTANCE,
-  TREE_PREFAB_NAME_PART,
-} from "#src/services/windrise/constants";
+import { checkIsTreePrefab } from "#src/services/windrise/checkIsTreePrefab";
+import { OAK_BARK_PART, OAK_LEAF_PART, PLANT_DOME_SCALE, PLANT_DRAW_DISTANCE } from "#src/services/windrise/constants";
 import { getScatteredPlants } from "#src/services/windrise/getScatteredPlants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { bakeTreeImpostor } from "#src/services/world/bakeTreeImpostor";
@@ -69,7 +64,6 @@ const domeGeometry = new SphereGeometry(1, 6, 3, 0, Math.PI * 2, 0, Math.PI / 2)
 const domeBounds = { bottom: 0, halfWidth: 1, height: 1 };
 let oakImpostor: Impostor | undefined;
 let treeGeometry: PlaneGeometry | undefined;
-const checkIsTreePrefab = ({ name }: WindrisePlant): boolean => name.includes(TREE_PREFAB_NAME_PART);
 // Each place of a kind, composed where the game places it, the kind's prefabs' places flattened into one list
 const placeMatrices = (prefabs: WindrisePlant[], factor: Vector3): Matrix4[] =>
   prefabs.flatMap(({ places }) =>

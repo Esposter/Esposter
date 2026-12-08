@@ -27,6 +27,8 @@ export const OAK_LEAF_PART = "Stages_Unique_CyTree01_Leaf_Lod1";
 export const PLANT_DOME_SCALE: [number, number, number] = [0.4, 0.3, 0.4];
 // A plant prefab whose name holds this is a tree, drawn as the oak's impostor, and every other plant as a low dome
 export const TREE_PREFAB_NAME_PART = "Tree";
+// A tree's stump is named for its tree too, so a name holding this is a plant drawn as a dome rather than a tree
+export const TREE_STUMP_PREFAB_NAME_PART = "TreeStump";
 // How far from the eye a plant is drawn, past which it is culled whole, so its stand-in pops out there. Provisional
 // Until the valley's fog settles it
 export const PLANT_DRAW_DISTANCE = 120;
