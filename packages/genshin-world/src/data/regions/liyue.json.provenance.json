@@ -1,13 +1,9 @@
 {
-  "command": "record regions/liyue.json",
-  "gameVersion": "7.1.0",
-  "operatingSystem": {
-    "platform": "darwin",
-    "release": "27.0.0",
-    "version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:27 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8103"
-  },
+  "command": "record regions\\liyue.json",
+  "gameVersion": "7.2.0",
+  "operatingSystem": { "platform": "win32", "release": "10.0.19045", "version": "Windows 10 Home" },
   "producer": {
-    "commit": "a4d37cd1341e7a0bff683007785ba73653302ea3",
+    "commit": "56b0f3152494257e551cfd6676ceb32f9e44230a",
     "isDirty": true,
     "producerPaths": [
       "scripts/src/models/genshinAssets",

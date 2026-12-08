@@ -1,14 +1,10 @@
 {
-  "command": "record regions/nod-krai.json",
-  "gameVersion": "7.1.0",
-  "operatingSystem": {
-    "platform": "darwin",
-    "release": "27.0.0",
-    "version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:27 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8103"
-  },
+  "command": "record regions\\nod-krai.json",
+  "gameVersion": "7.2.0",
+  "operatingSystem": { "platform": "win32", "release": "10.0.19045", "version": "Windows 10 Home" },
   "producer": {
-    "commit": "631a0549ae27b49425630f9f1ff594f3fe64ffc4",
-    "isDirty": false,
+    "commit": "56b0f3152494257e551cfd6676ceb32f9e44230a",
+    "isDirty": true,
     "producerPaths": [
       "scripts/src/models/genshinAssets",
       "scripts/src/models/recreation/animeStudio",
