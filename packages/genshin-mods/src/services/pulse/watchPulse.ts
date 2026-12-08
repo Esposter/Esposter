@@ -2,7 +2,7 @@ import type { EngineInterface } from "claude-code";
 
 import { atom, read } from "claude-code";
 
-import { MACHINE_WATCHER_RETRY_MILLISECONDS, MACHINE_WATCHER_SCRIPT } from "../constants";
+import { MACHINE_WATCHER_SCRIPT, MINUTE_MILLISECONDS } from "../constants";
 import { InitialState } from "../InitialState";
 import { runDetached } from "../runDetached";
 
@@ -30,8 +30,9 @@ export async function watchPulse($: EngineInterface): Promise<void> {
   ]);
   // The pulse is off, or the watcher is not in this checkout, so there is nothing to start again
   if (outcome.status === "fulfilled" && !outcome.value) return;
-
-  $.clock.after(MACHINE_WATCHER_RETRY_MILLISECONDS, () => {
+  // The retry waits a minute, and the session that outlives the one watching
+  // Takes over once that watcher's session ends
+  $.clock.after(MINUTE_MILLISECONDS, () => {
     runDetached(() => watchPulse($));
   });
 }

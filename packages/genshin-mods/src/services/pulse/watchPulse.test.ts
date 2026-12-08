@@ -2,7 +2,7 @@ import type { EngineInterface } from "claude-code";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { MACHINE_WATCHER_RETRY_MILLISECONDS } from "../constants";
+import { MINUTE_MILLISECONDS } from "../constants";
 import { watchPulse } from "./watchPulse";
 
 vi.mock(import("claude-code"), () => ({
@@ -26,7 +26,7 @@ describe(watchPulse, () => {
 
     await watchPulse($);
 
-    expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MACHINE_WATCHER_RETRY_MILLISECONDS]);
+    expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MINUTE_MILLISECONDS]);
   });
 
   test("arms the retry when the engine refuses the check before the watcher starts", async () => {
@@ -41,6 +41,6 @@ describe(watchPulse, () => {
 
     await watchPulse($);
 
-    expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MACHINE_WATCHER_RETRY_MILLISECONDS]);
+    expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MINUTE_MILLISECONDS]);
   });
 });
