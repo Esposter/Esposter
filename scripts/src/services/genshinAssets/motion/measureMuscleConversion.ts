@@ -14,6 +14,7 @@ import {
   MUSCLE_FIT_CLIP_NAMES,
   MUSCLE_JUDGE_CLIP_NAMES,
 } from "#src/services/genshinAssets/motion/constants";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { Vector3 } from "three";
 
 // One frame's effectors: each bone's world position and rotation, the centre of mass and each goal in the body frame
@@ -34,8 +35,8 @@ const sampleClip = (rig: MuscleRig, clip: MuscleClip, step: number, choices: Rec
   for (let frame = 0; frame < clip.frames; frame += step) {
     const muscles = muscleCurves.map((curve) => curve[frame] ?? 0);
     const pose = computeMusclePose(rig, muscles, choices);
-    const goals = MUSCLE_EFFECTORS.map((effector) => {
-      const start = FLOAT_LAYOUT.goals[effector] ?? 0;
+    const goals = MUSCLE_EFFECTORS.map((_effector, effectorIndex) => {
+      const start = FLOAT_LAYOUT.goals + effectorIndex * FLOAT_LAYOUT.goalWidth;
       return new Vector3(...[0, 1, 2].map((axis) => clip.floats[start + axis]?.[frame] ?? 0));
     });
     samples.push({ centre: pose.centre, goals, positions: pose.positions, rotations: pose.rotations });
@@ -149,10 +150,17 @@ export const measureMuscleConversion = (
   choices: Record<string, MuscleChoice>,
 ): MuscleConversionMeasure => {
   const nodes = MUSCLE_EFFECTORS.map((effector) => rig.bones[effector]?.node ?? 0);
-  const samplesOf = (names: readonly string[], step: number) =>
-    clips.filter(({ name }) => names.includes(name)).flatMap((clip) => sampleClip(rig, clip, step, choices));
-  const fitSamples = samplesOf(MUSCLE_FIT_CLIP_NAMES, FIT_STEP);
-  const judgeSamples = samplesOf(MUSCLE_JUDGE_CLIP_NAMES, 1);
+  // A set with no frame would fit nothing and report a zero error, so a missing or empty clip fails here instead
+  const samplesOf = (names: readonly string[], step: number, role: string) => {
+    const samples = clips
+      .filter(({ name }) => names.includes(name))
+      .flatMap((clip) => sampleClip(rig, clip, step, choices));
+    if (samples.length === 0)
+      throw new InvalidOperationError(Operation.Read, role, `has no frame in the clips given, of ${names.join(", ")}`);
+    return samples;
+  };
+  const fitSamples = samplesOf(MUSCLE_FIT_CLIP_NAMES, FIT_STEP, "fit clips");
+  const judgeSamples = samplesOf(MUSCLE_JUDGE_CLIP_NAMES, 1, "judge clips");
   const parameters = fitParameters(fitSamples, nodes, rig.humanScale);
   return {
     fit: measureErrors(fitSamples, nodes, parameters, rig.humanScale),

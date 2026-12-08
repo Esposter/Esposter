@@ -82,12 +82,7 @@ export const MUSCLE_FIT_CLIP_NAMES: readonly string[] = ["Ani_Avatar_Girl_Standb
 export const MUSCLE_JUDGE_CLIP_NAMES: readonly string[] = ["Ani_Avatar_Girl_RunCycle", "Ani_Avatar_Girl_SprintCycle"];
 // The float curves' layout in a clip, by each curve's index: the root motion, the body transform and the goals
 // Each goal is a position then a quaternion, then the body's muscles, the fingers and the two hand TDoF curves
-export const FLOAT_LAYOUT = {
-  body: 7,
-  floatCount: 139,
-  goals: { LeftFoot: 14, LeftHand: 28, RightFoot: 21, RightHand: 35 } as Record<string, number>,
-  muscleCount: 55,
-  muscles: 42,
-};
+export const FLOAT_LAYOUT = { body: 7, floatCount: 139, goals: 14, goalWidth: 7, muscleCount: 55, muscles: 42 };
 // The effectors measured, each the bone its goal is for
+// The goals' curves follow this order, each goal FLOAT_LAYOUT.goalWidth curves wide
 export const MUSCLE_EFFECTORS: readonly string[] = ["LeftFoot", "RightFoot", "LeftHand", "RightHand"];
