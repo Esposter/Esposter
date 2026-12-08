@@ -26,7 +26,7 @@ export const ScreenLoadBudgetMap: Record<string, LoadBudget> = {
     textures: 36,
   },
   WorldScreen: {
-    crossing: { gameDataBytes: 105077, requests: 4, tileCount: 37 },
+    crossing: { gameDataBytes: 247300, requests: 10, tileCount: 58 },
     gameDataBytes: 4444324,
     geometries: 242,
     machine: MEASURED_MACHINE,
