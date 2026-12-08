@@ -14,7 +14,6 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
 import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
-import { useWorldSessionStore } from "#src/store/session";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { computed } from "vue";
@@ -83,13 +82,14 @@ describe(useWorldCommissions, () => {
   // The session an hour past the daily reset, at the given rank, with the day's commission slice read
   const startDaySession = (rank: number) => {
     const { getWorldNow, worldNow } = createWorldClock(afterReset);
-    startTestWorldSession({ getWorldNow, worldNow });
+    const worldSessionStore = startTestWorldSession({ getWorldNow, worldNow });
     startTestAdventureRank(rank);
     vi.mocked(readCommissionSlices).mockResolvedValue([createSlice()]);
+    return worldSessionStore;
   };
   // The four unfinished commissions of a kept day, with the given half points held, read at the given rank
   const useUnfinishedDay = (rank: number, halfPoints = 2) => {
-    startDaySession(rank);
+    const worldSessionStore = startDaySession(rank);
     const commissions = useWorldCommissions({
       ...baseCommissions,
       savedCommissionDay: {
@@ -100,14 +100,14 @@ describe(useWorldCommissions, () => {
       },
       savedEncounterPoints: { earnedOn: todayReset, halfPoints },
     });
-    useWorldSessionStore().markWorldReady();
+    worldSessionStore.markWorldReady();
     return commissions;
   };
 
   test("a day dealt before the daily reset is dealt again", async () => {
     expect.hasAssertions();
 
-    startDaySession(RANK);
+    const worldSessionStore = startDaySession(RANK);
     const { commissionDay } = useWorldCommissions({
       ...baseCommissions,
       savedCommissionDay: {
@@ -119,7 +119,7 @@ describe(useWorldCommissions, () => {
       savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
       savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: 0 },
     });
-    useWorldSessionStore().markWorldReady();
+    worldSessionStore.markWorldReady();
     await flushReads();
 
     expect(commissionDay.value.dealtCommissions).toHaveLength(4);

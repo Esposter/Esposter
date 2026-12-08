@@ -34,7 +34,7 @@ const useMondstadtTalks = async (adventureRank: number) => {
   vi.mocked(readGcgLevels).mockResolvedValue(await readRealGcgLevels(GAME_DATA_LOCAL_BASE_URL));
   vi.mocked(readStandingTalks).mockResolvedValue([]);
   const { residents } = await readRegionDataFile("mondstadt");
-  startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
+  const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
   startTestAdventureRank(adventureRank);
   finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
   startTestWorldGround();
@@ -43,7 +43,7 @@ const useMondstadtTalks = async (adventureRank: number) => {
     getResidents: () => residents,
     getResidentSpot: () => undefined,
   });
-  useWorldSessionStore().markWorldReady();
+  worldSessionStore.markWorldReady();
   await flushReads();
   return talks;
 };
@@ -76,7 +76,7 @@ describe(useWorldTalks, () => {
       playerLevels: PLAYER_LEVELS,
     });
     vi.mocked(readStandingTalks).mockResolvedValue(standingTalks);
-    startTestWorldSession();
+    const worldSessionStore = startTestWorldSession();
     startTestAdventureRank(GCG_OPEN_ADVENTURE_RANK);
     finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
     const worldScreenStore = useWorldScreenStore();
@@ -87,7 +87,7 @@ describe(useWorldTalks, () => {
       getResidents: () => [RESIDENT],
       getResidentSpot: () => undefined,
     });
-    useWorldSessionStore().markWorldReady();
+    worldSessionStore.markWorldReady();
     return talks;
   };
 
@@ -100,15 +100,21 @@ describe(useWorldTalks, () => {
 
   test("the standing talks are read once the world is ready, not as it opens", async () => {
     expect.hasAssertions();
+
     vi.mocked(readStandingTalks).mockClear();
     vi.mocked(readStandingTalks).mockResolvedValue([]);
-    startTestWorldSession();
+    const worldSessionStore = startTestWorldSession();
     useWorldTalks({ getCardGameExp: () => 0, getResidents: () => [RESIDENT], getResidentSpot: () => undefined });
+
     await flushReads();
+
     expect(readStandingTalks).not.toHaveBeenCalled();
-    useWorldSessionStore().markWorldReady();
+
+    worldSessionStore.markWorldReady();
+
     await flushReads();
-    expect(readStandingTalks).toHaveBeenCalledOnce();
+
+    expect(readStandingTalks).toHaveBeenCalledTimes(1);
   });
 
   test("a talk that ends is a talk-to for the quests in progress and returns to the world", async () => {

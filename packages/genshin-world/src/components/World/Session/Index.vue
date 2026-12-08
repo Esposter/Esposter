@@ -246,11 +246,11 @@ const { getWorldNow, worldNow } = useWorldClock(() => serverClockOffsetMs);
 // What the systems share and none owns: the context the world starts with, the one emitter they react through, and the
 // Bag and the wallet, which the session stops as it unmounts so a second session starts from nothing
 const worldSessionStore = useWorldSessionStore();
-const { events, setInventory, setWallet, start, stop } = worldSessionStore;
+const { events, markWorldReady, setInventory, setWallet, start, stop } = worldSessionStore;
 const { inventory, wallet } = storeToRefs(worldSessionStore);
 // The world's first frame is drawn, or cannot be drawn: the reads a first frame does not need are made from here on
 const onReady = () => {
-  worldSessionStore.markWorldReady();
+  markWorldReady();
   emit("ready");
 };
 start(
@@ -1091,7 +1091,7 @@ useWorldSaveSync({
         stepHolds(context.delta);
       }"
       @loop="liftTeleport()"
-      @error="onReady"
+      @error="onReady()"
     >
       <TresPerspectiveCamera
         v-if="cameraPose && cameraRotation"
@@ -1195,7 +1195,7 @@ useWorldSaveSync({
         @enter-combat="events.emit('enterCombat')"
         @leave-combat="events.emit('leaveCombat')"
         @shield-break="(enemy) => events.emit('shieldBreak', enemy)"
-        @ready="onReady"
+        @ready="onReady()"
         @respawn="(spawnKey) => {
           forgetTrounceBlossom(spawnKey);
           forgetBossDefeat(spawnKey);
