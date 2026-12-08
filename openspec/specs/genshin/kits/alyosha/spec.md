@@ -13,6 +13,15 @@ Alyosha's four strikes SHALL land on provisional timings on the enemies within r
 - **WHEN** the player uses normal attack four times in a row
 - **THEN** the four strikes land in order on provisional timings, the third with two hits
 
+### Requirement: Frostvale Thunderclap
+
+Constellation 1 SHALL give Alyosha 15 Energy when a nearby party member's Electro-related reaction lands on an enemy, once every 18 seconds.
+
+#### Scenario: A teammate's Electro-related reaction
+
+- **WHEN** a nearby party member triggers an Electro-related reaction on an enemy while Alyosha has Constellation 1
+- **THEN** Alyosha gains 15 Energy, and no further Energy comes for 18 seconds
+
 ### Requirement: Alyosha's charged attack and plunges
 
 Alyosha's charged attack and plunges SHALL land on the enemies within reach at provisional timings.

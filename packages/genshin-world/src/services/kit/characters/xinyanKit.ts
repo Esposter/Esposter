@@ -13,7 +13,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { SHIELD_LEVEL_ONE, SHIELD_LEVEL_STATUS_ID } from "#src/services/kit/characters/xinyan/constants";
 import { findShieldLevel } from "#src/services/kit/characters/xinyan/findShieldLevel";
-import { LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -50,12 +50,15 @@ const ROCK_N_ROLL_ASCENSION = 4;
 const ROCK_N_ROLL_PHYSICAL_DAMAGE_BONUS = 0.15;
 const ROCK_N_ROLL_SOURCE = "xinyan-a4";
 // Constellation gates, as gcsim v2.47.2 (MIT) gives them: 1's ATK SPD is not built, as the kit's normal attack speed
-// Reads only an infusion's, 2's Riff Revolution CRIT Rate and shield, and 4's Physical RES cut. Constellation 6 has no
-// Gcsim implementation, so it is not built
+// Reads only an infusion's, 2's Riff Revolution CRIT Rate and shield, and 4's Physical RES cut
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xinyan/cons.go
 const CRITICAL_RATE_CONSTELLATION = 2;
 const SHIELD_ON_BURST_CONSTELLATION = 2;
 const PHYSICAL_RESISTANCE_CONSTELLATION = 4;
+// Constellation 6, Rockin' in a Flaming World, as the game's table gives it: her Charged Attacks cost 30% less stamina,
+// And gain an ATK bonus of 50% of her DEF, which their multiplier scales as their ATK does
+const CHARGED_ATTACK_STAMINA_MULTIPLIER_CONSTELLATION_6 = 0.7;
+const CHARGED_ATTACK_DEFENSE_SHARE_CONSTELLATION_6 = 0.5;
 const RIFF_CRITICAL_RATE_BONUS = 1;
 const RIFF_CRITICAL_RATE_SOURCE = "xinyan-riff-revolution";
 const PHYSICAL_RESISTANCE_REDUCTION = 0.15;
@@ -83,9 +86,8 @@ export const XINYAN_CHARACTER_ID = 10_000_044;
 // The body. Constellation 2 gives its Physical hit CRIT Rate and sets Rave's shield as it is cast, its DoT striking
 // Rave's two pulses besides, and Constellation 4's skill hit cuts Physical RES. From Ascension 4 the team deals more
 // Physical DMG while her shield stands. Her Constellation 1 is not built, as the kit's normal attack speed reads only
-// An infusion's, and Constellation 6 is not, as gcsim has none
+// An infusion's. Constellation 6's Charged Attack stamina cut and DEF-based ATK bonus are built, from the game's table
 // Constellation 1 needs an ATK SPD bonus on her normal and charged attacks, which no attribute carries
-// Constellation 6 needs the Charged Attacks' stamina cut and ATK bonus, which the kit does not build
 export const createXinyanKitBehaviour = ({
   kit,
   readHitFields,
@@ -169,6 +171,18 @@ export const createXinyanKitBehaviour = ({
         });
       },
     },
+    // Constellation 6: her Charged Attack's ATK bonus is 50% of her DEF, which its multiplier scales as its ATK does
+    chargedAttack: {
+      hits: kit.chargedAttack.hits.map(({ talentMultiplier }) => ({
+        additiveBaseDamageBonus: ({ attributes, constellationCount }: Combatant) =>
+          constellationCount >= CONSTELLATION_6
+            ? attributes.defense * CHARGED_ATTACK_DEFENSE_SHARE_CONSTELLATION_6 * talentMultiplier
+            : 0,
+      })),
+    },
+    // Constellation 6: her Charged Attacks cost 30% less stamina as they start
+    getChargedAttackStaminaMultiplier: ({ activeCombatant }) =>
+      activeCombatant.constellationCount >= CONSTELLATION_6 ? CHARGED_ATTACK_STAMINA_MULTIPLIER_CONSTELLATION_6 : 1,
     // Her shield's Physical DMG Bonus ends as the shield breaks, unless a shield of hers was set over it
     onKitEvent: (event, { kitEffectState }, combatant) => {
       if (

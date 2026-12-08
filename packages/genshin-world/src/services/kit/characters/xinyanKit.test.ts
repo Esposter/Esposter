@@ -98,6 +98,19 @@ describe(createXinyanKitBehaviour, () => {
 
     expect(shield?.health).toBeCloseTo(692.8066 + 1.44 * combatant.attributes.defense);
   });
+
+  test("constellation 6 cuts her Charged Attacks' stamina by 30%, and adds half her DEF to their ATK, scaled by the attack", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createXinyanCombatant(), constellationCount: 6 };
+    const context = createKitTestContext(combatant);
+    const chargedAttackHit = takeOne(XINYAN_KIT.chargedAttack.hits);
+
+    expect(XINYAN_KIT.getChargedAttackStaminaMultiplier?.(context)).toBe(0.7);
+    expect(takeOne(XINYAN_KIT.chargedAttack.hits).additiveBaseDamageBonus?.(combatant)).toBeCloseTo(
+      0.5 * combatant.attributes.defense * chargedAttackHit.talentMultiplier,
+    );
+  });
 });
 
 describe("\"...Now That's Rock 'N' Roll!\"", () => {

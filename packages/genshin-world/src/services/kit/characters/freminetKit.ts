@@ -35,8 +35,9 @@ const PROC_REACTION_TYPES = new Set<ReactionType>([
 ]);
 // Freminet's behaviour: his strikes, charged attack, plunges, Pressurized Floe's Upward Thrust and Shadowhunter's
 // Ambush come from his record. Spiritbreath Thorn lands at its hitmark after a press of the skill, unless one queued it
-// Within the last nine seconds. Constellation 4 and 6 answer his own reactions that Shatter, freeze or conduct. What is
-// Not built is listed in openspec/specs/genshin/kits/freminet/design.md
+// Within the last nine seconds. Constellation 4 and 6 answer his own reactions that Shatter, freeze or conduct.
+// Constellations 1 and 2 are not built, as they act on Pressurized Floe's stance and its detonation, which the kit does
+// Not build. What else is not built is listed in openspec/specs/genshin/kits/freminet/design.md
 export const createFreminetKitBehaviour = ({ readHit }: KitRecordReader): KitBehaviour => {
   const spiritbreathThorn = readHit("spiritbreathThorn");
   return {

@@ -7,6 +7,7 @@ Alyosha's kit is its record and one behaviour module, `createAlyoshaKitBehaviour
 - **Alyosha borrows Candace's strikes and charged attack, provisional, and her tap has no donor.** Candace's four strikes have the shape of Alyosha's, one, one, two and one hits ([Candace's kit](../candace/design.md)), and Alyosha's own wiki rows have the same shape, her first, second and fourth strikes one value each and her third two (`hit3_1=34.23+31.82`, `{cache-root}/genshin-wiki/Category_Alyosha_Talents.json`), so her strikes take them whole, as the record's `BorrowedFromDonor` causes say. Her charged attack takes Candace's single hit (`{cache-root}/gcsim-v2.47.2/internal/characters/candace/charge.go`, one `QueueAttack` at line 42), and her wiki's charged row is one value (`charged_1=111.03`). Thunderbolt Strike's tap is not Candace's: its values carry the `NoGcsimUnit` cause, so its frames and area are the record's own, provisional.
 - **Alyosha's plunges take Bennett's hitmarks, as [a borrowed plunge](../README.md) does, and their areas and collision are the record's own.** Her low and high plunges strike at 36 and 38 frames, as Bennett's do (`{cache-root}/gcsim-v2.47.2/internal/characters/bennett/plunge.go:21` and `:22`), but her areas are 4 and 6 metres where Bennett's are 3 and 5 (`{cache-root}/gcsim-v2.47.2/internal/characters/bennett/plunge.go:28` and `:33`), so the areas are not Bennett's. The plunges' frames are open, as the last entry under Open says.
 - **Her burst has no hit yet, as `NamedHitList`.** Hunter's Advance's field and Tugarin hits are spawned by her module by name, and that module is not built, so the burst's hits list is empty until it is (the record's `burst.hits.length`, `NamedHitList` at 0).
+- **Constellation 1 is built from the game's table, and needs no burst.** Frostvale Thunderclap gives Alyosha 15 Energy when a nearby party member's Electro-related reaction lands, once every 18 seconds, as the table's text and paramList give it. Her own reactions do not count, as the text names nearby party members.
 - **Her action totals are read from her clips, as the [kits README](../README.md) states; her hitmark frames are not, since her clips hold no events.** Her strikes' totals come from `Attack_01` to `Attack_04`, her charged attack's from ExtraAttack, her tap's from ElementalArt_NoCharge_Attack and her burst's from `ElementalBurst`. Her plunges' clips, FallingAttack_Strike and FallingAttack_Strike_AS, hold no animation events, so their totals and frames are open.
 - **Her charged attack is Physical, as Candace's is, and her tap is Electro.** Candace's charged attack is Physical (`{cache-root}/gcsim-v2.47.2/internal/characters/candace/charge.go:35`), and the wiki's Thunderbolt Strike page gives its tap as Electro DMG (`{cache-root}/genshin-wiki/Category_Alyosha_Talents.json`, the Tapping text, "AoE Electro DMG"), which the record's `Electric` names.
 
@@ -14,13 +15,14 @@ Alyosha's kit is its record and one behaviour module, `createAlyoshaKitBehaviour
 
 - **Hunter's Advance is waiting on its module.** Her burst deals no damage until that module is built, as the Decisions section above sets out.
 - **Thunderbolt Strike's hold is not built.** Her skill's hold has no record, so the skill deals its tap alone.
+- **Constellations 2, 4 and 6 are not built.** Each reads Tugarin's attacks or Hunter's Mark, which the burst does not yet hold, so they wait on Hunter's Advance's module.
 
 ## Key files
 
-| File                                                               | Role                                                                |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------ |
-| `packages/genshin-world/src/services/kit/characters/alyoshaKit.ts` | `createAlyoshaKitBehaviour`, with no behaviour of Alyosha's own yet |
-| `packages/genshin-world/src/data/kits/alyosha.json`                | Alyosha's overlay: frames, hitmarks, areas and the Electro tap      |
+| File                                                               | Role                                                                                           |
+| :----------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/alyoshaKit.ts` | `createAlyoshaKitBehaviour`: Constellation 1's Energy, and no other behaviour of Alyosha's yet |
+| `packages/genshin-world/src/data/kits/alyosha.json`                | Alyosha's overlay: frames, hitmarks, areas and the Electro tap                                 |
 
 ## Sources
 
