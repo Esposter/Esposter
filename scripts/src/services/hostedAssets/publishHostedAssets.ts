@@ -53,7 +53,7 @@ export const publishHostedAssets = async ({
     getOrCreate(encodeMap, getHostedAssetPath(record), () => encodeStored(record));
   const publishBucket = async (bucketClient: (typeof bucketClientMap)[CloudflareEnvironment]) => {
     // A publish replaces its scopes, so an index of one of them that the bucket lacks is stored again rather than read
-    const reachableObjects = await readHostedAssetReachableObjects(bucketClient, [currentLock], scopes);
+    const { objects: reachableObjects } = await readHostedAssetReachableObjects(bucketClient, [currentLock], scopes);
     return publishHostedAssetsToBucket(bucketClient, plan.records, reachableObjects, getEncoded);
   };
   const [devCount, prodCount] = await Promise.all([

@@ -37,12 +37,17 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
       process.exitCode = 1;
       return;
     }
-    const locks = readLiveHostedAssetLocks(GAME_DATA_PRODUCT, await readGameDataLock());
+    const { historyLocks, locks } = readLiveHostedAssetLocks(GAME_DATA_PRODUCT, await readGameDataLock());
     const bucketClientMap = createGameDataBucketClientMap();
     for (const environment of Object.values(CloudflareEnvironment)) {
       const bucketClient = bucketClientMap[environment];
-      // A prune skips no missing index: each one it cannot read would take what it names
-      const liveObjects = await readHostedAssetReachableObjects(bucketClient, locks, []);
+      // A missing index aborts the walk, unless only a past revision names it and the listing confirms it absent
+      const { objects: liveObjects, skippedIndexCount } = await readHostedAssetReachableObjects(
+        bucketClient,
+        locks,
+        [],
+        historyLocks,
+      );
       const result = await pruneHostedAssets({
         bucketClient,
         isDryRun: args["dry-run"],
@@ -51,7 +56,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
         scopes: GAME_DATA_PRODUCT.scopes,
       });
       console.log(
-        `${environment}: ${result.candidateCount} past retention, ${result.deletedCount} deleted, ${result.keptCount} kept by a write since the listing`,
+        `${environment}: ${result.candidateCount} past retention, ${result.deletedCount} deleted, ${result.keptCount} kept by a write since the listing, ${skippedIndexCount} indexes of past revisions absent from the bucket skipped`,
       );
     }
   },

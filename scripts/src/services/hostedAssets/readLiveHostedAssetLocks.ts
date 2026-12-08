@@ -8,22 +8,26 @@ import { readHistoryLockAt } from "#src/services/hostedAssets/readHistoryLockAt"
 import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
 import { runGit } from "#src/services/shared/runGit";
 
-// Every lock a stored object may still be reached by: the working tree's, HEAD's, each remote branch's head, every
-// Version origin/main committed within the retention window, and the one in force when the window opened. The git
-// History is the one place a revert's lock is still written, so a revert within the window still resolves
+// Every lock a stored object may still be reached by, in two lists: `locks` is the working tree's, HEAD's and each
+// Remote branch's head, and `historyLocks` is every version origin/main committed within the retention window and the
+// One in force when the window opened. The git history is the one place a revert's lock is still written, so a revert
+// Within the window still resolves
 export const readLiveHostedAssetLocks = (
   product: HostedAssetProduct,
   workingTreeLock: HostedAssetLock,
-): HostedAssetLock[] => {
+): { historyLocks: HostedAssetLock[]; locks: HostedAssetLock[] } => {
   const cutoff = new Date(Date.now() - HOSTED_ASSET_RETENTION_MS).toISOString();
-  const revisions = [
+  const liveRevisions = [
     ...(checkHasLockAt(product, "HEAD") ? ["HEAD"] : []),
     ...getNonEmptyLines(runGit(["for-each-ref", "--format=%(objectname)", "refs/remotes/origin"])),
+  ];
+  const historyRevisions = [
     ...getCommitsOf(product, ["origin/main", `--since=${cutoff}`]),
     ...getCommitsOf(product, ["-1", "origin/main", `--before=${cutoff}`]),
   ];
-  const remoteLocks = [...new Set(revisions)]
-    .filter((revision) => checkHasLockAt(product, revision))
-    .map((revision) => readHistoryLockAt(product, revision));
-  return [workingTreeLock, ...remoteLocks];
+  const readLocks = (revisions: string[]) =>
+    [...new Set(revisions)]
+      .filter((revision) => checkHasLockAt(product, revision))
+      .map((revision) => readHistoryLockAt(product, revision));
+  return { historyLocks: readLocks(historyRevisions), locks: [workingTreeLock, ...readLocks(liveRevisions)] };
 };
