@@ -126,6 +126,39 @@ The Vue layer is `vue-threejs-headless`, named as the [headless package shape](.
 
 The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md). The pilot's first risk is the manual render mode with its owed frame, which the table names.
 
+#### Audit record
+
+The audit ran before any API was written. Its record is [upstream-audit.md](upstream-audit.md) beside this design: every item of the two trackers named once, the out-of-scope items grouped by reason, and a verdict with its evidence for each in-scope issue, about 250 in `Tresjs/tres` and about 25 in cientos. The table sits there because it runs to hundreds of rows. Reproductions were not run in the audit, so each in-scope defect's reproduction is its failing test in task 2.3. Pull requests that close no tracker item take no verdict of their own.
+
+The in-scope verdicts are about 60 cannot-happen-by-construction, about 100 must-handle and about 90 not applicable in `Tresjs/tres`. The package must satisfy these rules, ordered by how many issues each answers:
+
+1. Attach and detach a piece's object with its scope (about 25).
+2. Per-canvas context, provide and inject in setup, named errors for a missing parent or camera (about 20).
+3. One closed render policy, with owed frames (about 15).
+4. Explicit props per piece, no generic prop patch (about 15).
+5. Sizing from the parent's box, a resize that sets size and camera in one tick, ready after the first drawn frame (about 14).
+6. Renderer settings set once in one factory, WebGPU init awaited (about 11).
+7. One ordered per-frame list, one clock read per frame (about 10).
+8. A camera piece that registers itself as active and owns its frustum (about 10).
+9. Teardown releases the context, with remount and transition tests (about 10).
+10. Three objects held shallow, per-frame values plain and never read by a template (about 8).
+11. One owner per resource, disposed once (about 8).
+12. Loads outside setup, with a pending state (about 7).
+13. One three copy checked by the build, the bundle gate on built output (about 6).
+14. Frame cost measured per browser and on large scenes (about 5).
+15. A template edit keeps objects, a script edit re-creates each once (about 3).
+
+What the audit argues for the design:
+
+- It supports the renderless decision. About 45 answers are attach, ownership, HMR and reactivity rules that the renderless pieces meet by construction, and most context, fragment, unmount-order and `v-if` defects come from the custom renderer boundary the design does not have.
+- It argues against a generic prop layer. About 15 issues are answered by having no prop mapping at all, so task 2.2 adds none, and the API is not TresJS's shape with its names removed.
+- It qualifies what the package is. About 90 answers are the canvas's and the loop's contract (context, render policy, sizing, renderer, loop, camera, teardown). If task 2.2 designs only the attach composable, it misses most of what the audit asks for.
+- It qualifies "per-frame values are plain mutations". The reactive-and-imperative mix fails upstream, and a maintainer calls it fundamental, so the rule that no template reads a per-frame value needs a test in 2.3, not only this text.
+- It widens the pilot's first risk. The render policy answers about 15 issues, so the owed-frame, mode-switch and asset-load tests belong before the pilot's captures, not only the manual mode.
+- Pointer picking stays out. About 30 in-scope rows are not applicable because no scene picks an object. That holds only while it stays true, and a scene that picks owes its own event design first.
+
+Nothing in the audit argues against building the package. It argues that its scope is the canvas and the loop as well as the attach composable.
+
 ### Phase 3: convert the rest, then replace TresJS
 
 The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene among them, since it is the consumer outside `genshin-world` that gives the package its second consumer. The done gate below is read before anything is removed. Once it passes and no file imports a TresJS package, TresJS is replaced under the [dependency absorption flow](../../specs/architecture/dependency-admission/design.md) from its residue sweep onward: the audit already ran in phase 2, so the call sites are on the new form, no alias is left, and the verification runs.
