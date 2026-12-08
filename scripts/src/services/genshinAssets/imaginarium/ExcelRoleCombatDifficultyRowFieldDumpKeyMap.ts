@@ -2,13 +2,13 @@ import type { ExcelRoleCombatDifficultyRow } from "#src/models/genshinAssets/ima
 
 import { ExcelRoleCombatDifficultyRowFieldDumpKey } from "#src/models/genshinAssets/imaginarium/ExcelRoleCombatDifficultyRowFieldDumpKey";
 
-// Each field of a difficulty row under the key the 7.1 dump holds it at, the scrambled keys named by their evidence
+// Each field of a difficulty row under the key the 7.2 dump holds it at, the scrambled keys named by their evidence
 export const ExcelRoleCombatDifficultyRowFieldDumpKeyMap: Readonly<Record<keyof ExcelRoleCombatDifficultyRow, string>> =
   {
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.ActCount]: "GOMPDDJNDAE",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastExtra]: "ADJGFDEJKFN",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastMinimum]: "DKAOJONAPHB",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.ActCount]: "MOOOLJHAFPJ",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastExtra]: "BGINPDMDALC",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastMinimum]: "NHPLFGCGNEI",
     [ExcelRoleCombatDifficultyRowFieldDumpKey.DifficultyId]: "difficultyId",
     [ExcelRoleCombatDifficultyRowFieldDumpKey.DifficultyLevel]: "difficultyLevel",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.LevelFloor]: "OHDBPBMODLP",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.LevelFloor]: "EJMOGNAJKCG",
   };

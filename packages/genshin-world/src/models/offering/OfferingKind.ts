@@ -21,6 +21,8 @@ export const OfferingKind = {
   SnezhnayaOffering01: "snezhnayaOffering01",
   SnezhnayaOffering02: "snezhnayaOffering02",
   SnezhnayaOffering03: "snezhnayaOffering03",
+  SnezhnayaOffering04: "snezhnayaOffering04",
+  SnezhnayaOffering05: "snezhnayaOffering05",
   TonaFlame: "tonaFlame",
   TreeOfDreams: "treeOfDreams",
   VotiveRainjade: "votiveRainjade",

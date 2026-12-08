@@ -4,7 +4,7 @@
 // Them by the condition's kind and the value it holds. The table's default condition, the rank at zero, is written with
 // No fields, so each one may be absent and reads as its default
 export interface ExcelExpeditionCondition {
-  AOCOBPPBOOL?: number;
-  OLDPDBIPNHD?: number;
+  para?: number;
+  para2?: number;
   type?: string;
 }

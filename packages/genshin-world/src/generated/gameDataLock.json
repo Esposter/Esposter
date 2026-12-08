@@ -1,94 +1,94 @@
 {
   "indexes": {
     "bookBody/ChineseSimplified": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/ChineseSimplified",
-      "sha256": "fbbf322bcbd2a9cb340d1ef19a832b2663c36e54cf19b38ab7c35f2e1806c94a"
+      "sha256": "ea55c5b7cc8824274893287a3cc34cd4ea7094d9e803474b06df4c79140d387b"
     },
     "bookBody/ChineseTraditional": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/ChineseTraditional",
-      "sha256": "03b28dd32d348bae638265374e8fb7baf94865f3de9241661f6399263e152791"
+      "sha256": "23f86dca52e4c11c7c969c8d78c0dc72c0340a6f5cdc0aa6968ef384b7c464ff"
     },
     "bookBody/English": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/English",
-      "sha256": "8bf94d3fd2d87a6f0c0d3aabb3745526918b22457808a1f921795bb6b2449838"
+      "sha256": "2d33e5cbaf06aa97bd883be310c4dad7b3d1079a9a43dd507e07c661589d89f8"
     },
     "bookBody/French": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/French",
-      "sha256": "7788b0e75b52ca0adc55928c9712322eec99a3c9577e32aea79a74863f29e9b0"
+      "sha256": "943df7d61da53431e8ce6bb1dd94711534b6635905f9da75016df52b37904d45"
     },
     "bookBody/German": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/German",
-      "sha256": "d1908df195029637bc11628c499b5e3b3c2fe9aff784f841a8875ac2a726076d"
+      "sha256": "9dd666dbd9cf0ce2b2eae065c12351e6e19d04321322ad0425a50d1f1bfee6d3"
     },
     "bookBody/Indonesian": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Indonesian",
-      "sha256": "2fb6f18b616146c200d75a348afe898f4b90c40b007bedddb4ea6e9ed79e6d56"
+      "sha256": "cb4d02cdb57e003bee6ac4a19b008cb9e7c55c1001c2805aad34e569f4715c6a"
     },
     "bookBody/Italian": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Italian",
-      "sha256": "4b225de9d599c607cffd0b02a90dd9959d6b301cf696df558b367a9faf5cdb0c"
+      "sha256": "bdd4562aee0938d11d4cffd20bec48a48555a079088fc9894ed566d07a5aa784"
     },
     "bookBody/Japanese": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Japanese",
-      "sha256": "c2219f4668cc3048c8348d02917ecdde190ae5f8a778aa958aac4b6ae0d8f5c4"
+      "sha256": "82cc545e8e6adfd3b2e48f746ced58b6323614c692bb8ec47ad30c2640a97eec"
     },
     "bookBody/Korean": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Korean",
-      "sha256": "de1541fa3c901e70c3351df67793ec8104251131e6d433d2c235521cecbf508d"
+      "sha256": "0c117ea7b68b02491d408f2d391b737399962266f6cfa4132dcb6a9f97012141"
     },
     "bookBody/Portuguese": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Portuguese",
-      "sha256": "894e82135a1da448f0033aa030a5deda5b8b1e501d264715aa8df9abc78ed014"
+      "sha256": "220c628a114ba08bde065f99d18652156827bb31e5f4fe373c634b8be81b2398"
     },
     "bookBody/Russian": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Russian",
-      "sha256": "8bf9fb44b0217e89b3163379c6a52dbc3f5e9b9ea1ac14cc5b21678b10347d93"
+      "sha256": "ac45912fe30b0dfc25a0d833aaf5e454368e44b0a253460290c804c05a0b00ae"
     },
     "bookBody/Spanish": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Spanish",
-      "sha256": "8d4b69d47d70f3f6f6e9a1cc20afb1f8059b226a7f1512fd68ce03d4e4660872"
+      "sha256": "b09b665c19d4b660deeae916343eba1c6bb20db717bd95f0e5ea8d9ddfcb4de1"
     },
     "bookBody/Thai": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Thai",
-      "sha256": "042d357d241317ddb5fbf3c48f025e21d4049d78c39cb9ded6ae41bce87d0848"
+      "sha256": "2fb19bd77fcd627fcb03a2d3fac31776c90dc712a13443c5b7ef1ece742bde11"
     },
     "bookBody/Turkish": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Turkish",
-      "sha256": "1bdbbdd00f40eba3728bf179622b22f7c56d6a722764f9ef30ac512d24aef5b4"
+      "sha256": "2797988b676b45d9118a281bc3eb4ebda541f5584ec431933e9a06e7b5b7ef48"
     },
     "bookBody/Vietnamese": {
-      "bytes": 20901,
+      "bytes": 21281,
       "extension": ".json",
       "scope": "bookBody/Vietnamese",
-      "sha256": "39a31334f4e37396b79c18af5916f9284b1d4378a03352d421b1ec2e360b7497"
+      "sha256": "a54378a64cb0e9d680903ec46f54dfe40025c9c647972fe2c5f34fb533949adb"
     },
     "domains": {
       "bytes": 2730,
@@ -109,10 +109,10 @@
       "sha256": "3a1b188245e0e16353bad0ed4e87bd8a42ec20e84b15f400df242c45422c29c0"
     },
     "mail/mail": {
-      "bytes": 17934,
+      "bytes": 18226,
       "extension": ".json",
       "scope": "mail/mail",
-      "sha256": "d67c093b6817136f616529b17f164a09d2af94ef46fe895e7d267d5e683f58c3"
+      "sha256": "c76742fc5fa07717f43d469814c6e350b02ea84975d828fd3e6ccc0be311f6d1"
     },
     "profile/ChineseSimplified": {
       "bytes": 10141,
@@ -211,120 +211,120 @@
       "sha256": "63ffc6e6fe29659d55d4859aed0568d998f31af916c1d1df40fd49862a37de7b"
     },
     "talentLabels": {
-      "bytes": 9985,
+      "bytes": 10141,
       "extension": ".json",
       "scope": "talentLabels",
-      "sha256": "ba7798a45092aeaa23eb320c5378d1d99fbc69d7a68f2b8cf699174fbf651573"
+      "sha256": "504a574a76b80e61ad7d99511e22092757114e9fa7d02f4c72b31d880520e013"
     },
     "talentMultipliers": {
-      "bytes": 9985,
+      "bytes": 10141,
       "extension": ".json",
       "scope": "talentMultipliers",
-      "sha256": "010575ee4968a5f890043f199c998533c6a711e7aa4131a6228c99757b5e40e2"
+      "sha256": "d8413fa0505681f4a70c5374afa3fc66b0af4c2bfcc85a1c07cf029fe0cc0b38"
     }
   },
   "objects": {
     "achievementText/ChineseSimplified": {
-      "bytes": 194071,
+      "bytes": 200156,
       "extension": ".json",
       "scope": "achievementText/ChineseSimplified",
-      "sha256": "f87e886266ef519d30c8b630428087cb35f719a0ed84c105f8e16cae1e375d2e"
+      "sha256": "c31e44d4589d927fffe4dbddb183738a687d1fc9803f8d1d04bf40766277ef92"
     },
     "achievementText/ChineseTraditional": {
-      "bytes": 194110,
+      "bytes": 200213,
       "extension": ".json",
       "scope": "achievementText/ChineseTraditional",
-      "sha256": "2288cce3abc3b5bdf855c1a309d03b36303bb0b628e2904d2ddbe71a93744077"
+      "sha256": "8acfb101431ed14a2051b08d00c16fd7612d70a019cc0e146eec26df36a1c3fb"
     },
     "achievementText/English": {
-      "bytes": 219020,
+      "bytes": 226045,
       "extension": ".json",
       "scope": "achievementText/English",
-      "sha256": "090c8968209b7a8811b1c221e4fe57342dfe3b9d1a22702f4fda0857e34d3dd9"
+      "sha256": "14d428ca913da5244e551eefc7f4389c18b8d03625204c5217d78c6110991da9"
     },
     "achievementText/French": {
-      "bytes": 245661,
+      "bytes": 253649,
       "extension": ".json",
       "scope": "achievementText/French",
-      "sha256": "fa7d42e8e9e89d031bb80e453498d295a67b235d38e52a8b4ae65814795ce7f0"
+      "sha256": "f5685ca13e1f8f6024fb1ce51a64928a21cfccaf877c6416e40ec56a83b5373d"
     },
     "achievementText/German": {
-      "bytes": 244355,
+      "bytes": 252301,
       "extension": ".json",
       "scope": "achievementText/German",
-      "sha256": "79aacdb960adaa492bce61e1973148014c2a5ac9d80f5471f5cfbba6332bd418"
+      "sha256": "aa1b0250ba7ed5425a59faf18cf95888f8af9afdb828d976d01a5f3a5108bac8"
     },
     "achievementText/Indonesian": {
-      "bytes": 224588,
+      "bytes": 231783,
       "extension": ".json",
       "scope": "achievementText/Indonesian",
-      "sha256": "ca4b24bc92ac50982ca48c8daf28468864a754a3c2d83e79302db5a62ce30151"
+      "sha256": "a64895d5794b7170a393e741d36e89447b0c2fde4dc9ceb0e38e792a3f04720e"
     },
     "achievementText/Italian": {
-      "bytes": 235782,
+      "bytes": 243369,
       "extension": ".json",
       "scope": "achievementText/Italian",
-      "sha256": "08b0164eca7f31fc43b7d230f4790c430990409ba3541e4831e4395e7b1f5af2"
+      "sha256": "181e48abbfb808098c5a5131a0bd80afdee571bc4f111e9c4ebf3991dbd67193"
     },
     "achievementText/Japanese": {
-      "bytes": 237158,
+      "bytes": 244722,
       "extension": ".json",
       "scope": "achievementText/Japanese",
-      "sha256": "99e6ad8c5884cd3b121c1df5756ef479d9dd354724c07e94148cf8763cf6aaf0"
+      "sha256": "96f43909db4b6e5d9f16e06195c14ad30d7d1846ceb5ac3378ee45476e8704bb"
     },
     "achievementText/Korean": {
-      "bytes": 231615,
+      "bytes": 238637,
       "extension": ".json",
       "scope": "achievementText/Korean",
-      "sha256": "78bdf59da8c62e68886fef6d25ffb3b6d978989fd45f383e1bf56ecf3d33975f"
+      "sha256": "07e7f4c2ff076fff43769577418e52998303ddc12f0b0b870219f75b26e6b4ad"
     },
     "achievementText/Portuguese": {
-      "bytes": 231176,
+      "bytes": 238666,
       "extension": ".json",
       "scope": "achievementText/Portuguese",
-      "sha256": "16bdbc54a6c70a454ae28f1a0effe92f65b2d62bbf92729ed8de0d006053d407"
+      "sha256": "036c324058c2a445e65771f4c3114aa0de303035fa2555cbf0bf399b5876aab7"
     },
     "achievementText/Russian": {
-      "bytes": 343431,
+      "bytes": 354539,
       "extension": ".json",
       "scope": "achievementText/Russian",
-      "sha256": "81e7b6051987f9a58f4683c59ad45047ef6e6185fd9db587185f1b3ea08b17c0"
+      "sha256": "d2aab09f105e3633312b54c1df58d2b2fa47ea3e9d33c48b96dc40df3ed2ae57"
     },
     "achievementText/Spanish": {
-      "bytes": 237046,
+      "bytes": 244657,
       "extension": ".json",
       "scope": "achievementText/Spanish",
-      "sha256": "ade4314b6cceb000086751341742a7b822de9a04ac2c33729937a586a8882aaf"
+      "sha256": "2c96901a49db19c98586e1e7e70bd43f82c00efcb57125b83a2f6033f6527b4c"
     },
     "achievementText/Thai": {
-      "bytes": 429845,
+      "bytes": 443680,
       "extension": ".json",
       "scope": "achievementText/Thai",
-      "sha256": "c181669a762bf60a2e4919781ea7df4caa15806f497f687795e736654bd7120e"
+      "sha256": "0171e1692213503ddac3360cdc46e6713a621a00166ff1a9b1a9cb1036fc5ca5"
     },
     "achievementText/Turkish": {
-      "bytes": 228555,
+      "bytes": 235975,
       "extension": ".json",
       "scope": "achievementText/Turkish",
-      "sha256": "dc9cc8c43a61a3d90f8cfc6f56eb20cd10084542dc2dde60a68904334f2b31bb"
+      "sha256": "cf7d9b575028b2cc8cd01eb5fe183768ed6e1f70dd0c8574ee150531986a7cd4"
     },
     "achievementText/Vietnamese": {
-      "bytes": 264075,
+      "bytes": 272247,
       "extension": ".json",
       "scope": "achievementText/Vietnamese",
-      "sha256": "ed7acc05315f94aa1ed42aa7f99189a7b989c636dccde7d8defddb640c0d77b4"
+      "sha256": "9558f8b36f70ec5c2cec449e8eb7f342652c8ca11c1ee04b8a0d1ba550516627"
     },
     "achievements/achievements": {
-      "bytes": 562704,
+      "bytes": 581276,
       "extension": ".json",
       "scope": "achievements/achievements",
-      "sha256": "bc45bb269716a9da9a3b18352d00a9884c236494e16c9d2fe13ce01500708829"
+      "sha256": "94cc97b9a7b521487c7070e82e4b4e2ccce5482a8c795de06c48ce9ee2b5f688"
     },
     "achievements/categories": {
-      "bytes": 5279,
+      "bytes": 5425,
       "extension": ".json",
       "scope": "achievements/categories",
-      "sha256": "8673ff09f5573d3e7bd337c004f8fa42b53ad5f01b34ed2150a01ec35cd02312"
+      "sha256": "bf2293e9a4bbcfc034af09b197cf5d6edc788c86395c99db6afeded9a62f0a7b"
     },
     "adventureRank/levels": {
       "bytes": 10111,
@@ -345,136 +345,136 @@
       "sha256": "7fe55241a3074470bfe9303d17584eb861dee5aa1d550e1c78a452994bab198e"
     },
     "archive/books": {
-      "bytes": 21377,
+      "bytes": 21767,
       "extension": ".json",
       "scope": "archive/books",
-      "sha256": "30959c87d26877d9392703be88623337b1f8beeb51f05ba54a6b010d440da805"
+      "sha256": "ff98fc08940a49d94156d8ae87d828bc267b227ff27865b8b18bcd8d1adfe046"
     },
     "archive/equipment": {
-      "bytes": 20384,
+      "bytes": 20456,
       "extension": ".json",
       "scope": "archive/equipment",
-      "sha256": "6855caf084ec2a4c8489e6b66b52e487caf271714baa98caf52cfcae403e3746"
+      "sha256": "1a056ee1669d07af60f8dfdba9494ae0b3d29b8c7bc6dff92ecbd842c0b445a0"
     },
     "archive/geography": {
-      "bytes": 20940,
+      "bytes": 21816,
       "extension": ".json",
       "scope": "archive/geography",
-      "sha256": "78825b5c40f282779e0aff0eff606f36e1526010892e56abfc0a7823fe6a51cb"
+      "sha256": "1b62b0fbe1da49887ca2a8bcc398fad6f1fdb4d5616d990311dc6acea2e86fc9"
     },
     "archive/livingBeings": {
-      "bytes": 24077,
+      "bytes": 24328,
       "extension": ".json",
       "scope": "archive/livingBeings",
-      "sha256": "3c73ca0a0041efed43901ba423a38853fdaaacb21d173db85bcac69af4406574"
+      "sha256": "72758165f2f6ae19133f9e18cd7c782285303218824c2ef54d8b92ffeea21f22"
     },
     "archive/materials": {
-      "bytes": 46410,
+      "bytes": 47048,
       "extension": ".json",
       "scope": "archive/materials",
-      "sha256": "c2696da933939a90666ad493980f476df2f769cba02c4db7b4bb7ad912a81460"
+      "sha256": "59a2481490543fb5420d4fdb1b353568cd7d500de0a558c14ec5e7b29c73f682"
     },
     "archive/travelLog": {
-      "bytes": 27901,
+      "bytes": 28356,
       "extension": ".json",
       "scope": "archive/travelLog",
-      "sha256": "3dfa5d2afa759e88ef3665cfc2f4d848f5f4e4145fb2434c5e3dd8aa2a03268e"
+      "sha256": "19fc1c8ae0a4c2a48b2dd6d366e281fedaa75fe508bb7155feffe0dfcb5fe23c"
     },
     "archive/tutorials": {
-      "bytes": 24800,
+      "bytes": 25720,
       "extension": ".json",
       "scope": "archive/tutorials",
-      "sha256": "285a34e57e97d0aed0471ea45a7fe2947e4f349f879b2b6b75de17dba81ca34d"
+      "sha256": "61abba2e4e99e4b17cd878466f4380599b6daa98876e1872edef7d9dec4808e2"
     },
     "archiveText/ChineseSimplified": {
-      "bytes": 150555,
+      "bytes": 153088,
       "extension": ".json",
       "scope": "archiveText/ChineseSimplified",
-      "sha256": "6c63d5caa4d8f1cdf83ddfaadde7e1bd0d9b52f1f35d8caa809216a6e920ef36"
+      "sha256": "d8368602bb09ca68b21bc743b2133bb2a94eb3513c4b8164540d3c2b65d1f7fe"
     },
     "archiveText/ChineseTraditional": {
-      "bytes": 150564,
+      "bytes": 153097,
       "extension": ".json",
       "scope": "archiveText/ChineseTraditional",
-      "sha256": "fffd4da8f76fb1fc886392b5db97b9a7c3974fe307609564c04ca78429be4b4f"
+      "sha256": "0cc6faf5c81bad86ae724f12b77237a53013cecbbf1311906fa600d6ca3a04d5"
     },
     "archiveText/English": {
-      "bytes": 175124,
+      "bytes": 178070,
       "extension": ".json",
       "scope": "archiveText/English",
-      "sha256": "7bb50a1c071b2deb2e6e194f949a1f8be32efcd9da83d0ad6c35c851c579989d"
+      "sha256": "599b3b5c118544a6cb3770a87e2e1942886cf6724771f3af62d88a83961ddd59"
     },
     "archiveText/French": {
-      "bytes": 193629,
+      "bytes": 196993,
       "extension": ".json",
       "scope": "archiveText/French",
-      "sha256": "670ef85517f3ad01f12f976bcf0c9db551b5c87c58122d1afbab96c968ebc859"
+      "sha256": "03b77aba405109a922ebd9a5f11dde2497f5c484f308a980506bb0d0e7a5b504"
     },
     "archiveText/German": {
-      "bytes": 192904,
+      "bytes": 196215,
       "extension": ".json",
       "scope": "archiveText/German",
-      "sha256": "43dca8fe5b03b024ec1c6261b623bc9686292c78ab43b09d89c3fc6b17e4ea4e"
+      "sha256": "10b81a2db1911b5685c3e1a0b52753dc32e4e97363d3644211069b3562bbb4d9"
     },
     "archiveText/Indonesian": {
-      "bytes": 178230,
+      "bytes": 181295,
       "extension": ".json",
       "scope": "archiveText/Indonesian",
-      "sha256": "c043fe0e547248db86e66a4a9f955fd926d5263a35c2d499fa6e49261ec34d2f"
+      "sha256": "98d5a57e0a3755cfb96ba91c1f5c7a8c05de85919ac4e6b4169786438ddb51bd"
     },
     "archiveText/Italian": {
-      "bytes": 189810,
+      "bytes": 193076,
       "extension": ".json",
       "scope": "archiveText/Italian",
-      "sha256": "11def5569867f696a4ff64e5e04736c1d62c961f34ae4415d03f353346904460"
+      "sha256": "094255e968e179e9325deff5953cd6a6725f75cd2944514d5d9e91cef661a98c"
     },
     "archiveText/Japanese": {
-      "bytes": 180622,
+      "bytes": 183730,
       "extension": ".json",
       "scope": "archiveText/Japanese",
-      "sha256": "b739d1430e5cf30965ff6e130b872be08067be382b7ffc6edd7b3d187c472887"
+      "sha256": "4cfb349beff9196bdb0852de2f33bc7e97ddcb1b9988ae361b03f3c1a70c4609"
     },
     "archiveText/Korean": {
-      "bytes": 177589,
+      "bytes": 180348,
       "extension": ".json",
       "scope": "archiveText/Korean",
-      "sha256": "f7fefd6617db73e4dedc29d9e318e97e4b4fee563ed7fe3a5341576eb3fd6a37"
+      "sha256": "77ce43740ad269163ff7fde4aa621bc81358e61b800993b5e11388d4745f8648"
     },
     "archiveText/Portuguese": {
-      "bytes": 187079,
+      "bytes": 190327,
       "extension": ".json",
       "scope": "archiveText/Portuguese",
-      "sha256": "1bd5b190851390736e23aa3a28f7a21da5acecf52754f3a334e0bb6ea41fec92"
+      "sha256": "5a744253eeab9f8e913417c7505b030ff31fbba5d4ecc4ca2bc0b55b62f249e2"
     },
     "archiveText/Russian": {
-      "bytes": 269948,
+      "bytes": 274671,
       "extension": ".json",
       "scope": "archiveText/Russian",
-      "sha256": "c471515b08fd67be8a2680d0c472d59289bac285b2e5e25227a0c1c266dcac8b"
+      "sha256": "7f5f8f869672732c343a8d2b1292bbe17ba125117be9da5003b94058a1eaac99"
     },
     "archiveText/Spanish": {
-      "bytes": 190881,
+      "bytes": 194201,
       "extension": ".json",
       "scope": "archiveText/Spanish",
-      "sha256": "706166fda7ab8f01f75f48ffb919bb960230483d2624d5a9e8fe061bc4f7cd94"
+      "sha256": "eabf4f367de7733cc8b8f2a62ec94787aa4d94f6f4458b97eda40618ac12dcd0"
     },
     "archiveText/Thai": {
-      "bytes": 295626,
+      "bytes": 300837,
       "extension": ".json",
       "scope": "archiveText/Thai",
-      "sha256": "af22caae9c3e68777bd11795fe53255c6dc83d52c0ac334d1a250374ab372b7d"
+      "sha256": "7dad91c2a944c2c877de48ce4105f1ef1f2e095ec86a4ba44044d48bf4b9844d"
     },
     "archiveText/Turkish": {
-      "bytes": 183478,
+      "bytes": 186674,
       "extension": ".json",
       "scope": "archiveText/Turkish",
-      "sha256": "e3c6e186c53becdf305019d58a3001aa6d1450fe3fdf01d76b1f0bdd72ed98e4"
+      "sha256": "f1579bd7ffeee68755249df906005319f494132b55928c71f94871de45a5e75a"
     },
     "archiveText/Vietnamese": {
-      "bytes": 200133,
+      "bytes": 203576,
       "extension": ".json",
       "scope": "archiveText/Vietnamese",
-      "sha256": "fa1634eeff000ae9a84ea81cefd4b4ae2c683f780c7a6840d913a906800b9c38"
+      "sha256": "6a7d429a3a2a0785690ae3eba1731c31bdae677fc2fc85394bcf8544f0151719"
     },
     "catalogue/catalogue": {
       "bytes": 145781,
@@ -495,10 +495,10 @@
       "sha256": "a73caf35dbd9a925b28f9411a7ba8604d0add1ffe10a9e5fe99954587560c9e2"
     },
     "characterTrials/avatars": {
-      "bytes": 50334,
+      "bytes": 51766,
       "extension": ".json",
       "scope": "characterTrials/avatars",
-      "sha256": "60b443c55533ac145bd076ae262b8bb99ab19a44622d1454fa0173f5e1448066"
+      "sha256": "0dc8b552d4de8e6cf157e95bbcae9d399e4d45ef3493a8d01487f6bd866cdd57"
     },
     "characterTrials/builds": {
       "bytes": 6881,
@@ -519,10 +519,10 @@
       "sha256": "4365b6f1f74156014f46a855cf00a431cef5b1cbd5004e3688ec4c0e563e6000"
     },
     "characterTrials/stages": {
-      "bytes": 12133,
+      "bytes": 12337,
       "extension": ".json",
       "scope": "characterTrials/stages",
-      "sha256": "ff0c52598ad22c59ab912897b19ef6c808a67391b6516627b59ff4d6d9be9ba3"
+      "sha256": "911497bb9f9c6f678c8d1c98fd5500ad3b453881a864357cee36908aa5a04eae"
     },
     "characterTrials/templates": {
       "bytes": 599,
@@ -531,52 +531,52 @@
       "sha256": "4eb1d1405e238571f342d8f2264b0a1ea2fa5b0d50d30ffd178e3f35d6d0d80b"
     },
     "chests/fontaine": {
-      "bytes": 33950,
+      "bytes": 33973,
       "extension": ".json",
       "scope": "chests/fontaine",
-      "sha256": "57da4d580cad1dec6c32d46e628f40abd2f1e8e19c267630ddb77894602abd8c"
+      "sha256": "bbba44ac7c4cb653fe6bcbc6d6916db9d74d2065f2253013d88eee8ac4eed691"
     },
     "chests/inazuma": {
-      "bytes": 37491,
+      "bytes": 37521,
       "extension": ".json",
       "scope": "chests/inazuma",
-      "sha256": "ad01b01e9165e59848fd2d6a0c1bd0e5343b8124c79fd78bad5b1fa79db26d78"
+      "sha256": "96e54eadd3798e5ce4069213c9538da19f8016c905039b871e44c0e49ebc63b9"
     },
     "chests/liyue": {
-      "bytes": 84504,
+      "bytes": 84505,
       "extension": ".json",
       "scope": "chests/liyue",
-      "sha256": "656f207cfc0f5a699ba460bfb0e907041149c18b3db75962324aa1e993d1426a"
+      "sha256": "81a56f3516ed32e71de2dc9a57743802e38f2a6cfe675129cd987560f877a334"
     },
     "chests/mondstadt": {
-      "bytes": 40312,
+      "bytes": 40278,
       "extension": ".json",
       "scope": "chests/mondstadt",
-      "sha256": "a56863fdd11c918b79b2489a30f40c1c22e893c882b1d4c81f7dc1d670d74f8d"
+      "sha256": "325b2508c9f27b952ed5c6d5a1f1dbe48ffd2cb2ed093e5521913749b22a55c0"
     },
     "chests/natlan": {
-      "bytes": 37852,
+      "bytes": 37886,
       "extension": ".json",
       "scope": "chests/natlan",
-      "sha256": "027239b8d3985773e6359a51df6a9f8b244ecb7eee446f2a4749f34009a873c1"
+      "sha256": "2813bd4fd34473465c78ebb64b4f33a95cfa0def32ce6bed955d23ce485ea6d3"
     },
     "chests/nod-krai": {
-      "bytes": 23513,
+      "bytes": 23506,
       "extension": ".json",
       "scope": "chests/nod-krai",
-      "sha256": "94ed2527dbe0ed9c456ed41d3fbe5cf9151708c49d1a70dbcdbf2b1e1819abea"
+      "sha256": "5c9f55cf5013941c56aaf2146154c0d73f499e769ee2643088d3e4daa23704e7"
     },
     "chests/snezhnaya": {
-      "bytes": 14615,
+      "bytes": 14644,
       "extension": ".json",
       "scope": "chests/snezhnaya",
-      "sha256": "d662eabb7bf0491146164dad571f1e0bb691d3982533c09a7c40e26e79ce9be9"
+      "sha256": "0c513e6e4d55d146e56698f3dd742237001e2539922c1b794d16300b0a859b24"
     },
     "chests/sumeru": {
-      "bytes": 99138,
+      "bytes": 99125,
       "extension": ".json",
       "scope": "chests/sumeru",
-      "sha256": "a062ed1a2df1014112325ae18a1ed3ac283f76b58a48a7ab2d2499a14260af47"
+      "sha256": "bccb33a045383c1e4b956c6d5a909e8ae708ce43ec737b099014bbc7c11753cc"
     },
     "commissions/fontaine": {
       "bytes": 36915,
@@ -627,10 +627,10 @@
       "sha256": "789626395d6543165ec8cf8099f61dda7a2660c4f3935623db24f704bd67f258"
     },
     "cooking/dishes": {
-      "bytes": 71683,
+      "bytes": 72961,
       "extension": ".json",
       "scope": "cooking/dishes",
-      "sha256": "86d31b348da5814a3f3df0483e596752ac040998a6aabc948e2338a0cc23d586"
+      "sha256": "d9b70e77b1103c4000052408648819a8e426187360b591023261326e3417d052"
     },
     "cooking/processing": {
       "bytes": 12382,
@@ -639,10 +639,10 @@
       "sha256": "25dce6c195731e60148af5071791803d22a4c82575db7db86e8067944d007960"
     },
     "cooking/recipes": {
-      "bytes": 114223,
+      "bytes": 115876,
       "extension": ".json",
       "scope": "cooking/recipes",
-      "sha256": "cd50c97927be40a1bd590c840a67152741a5c585753a520cdc691a6fae9f880d"
+      "sha256": "91307f31ebdd8b710183722d1dda4c0ba6df153581d0a5246398668e8facc825"
     },
     "cooking/talents": {
       "bytes": 949,
@@ -651,10 +651,10 @@
       "sha256": "73ea11b5fcf9203aa134b30e50e2e5a77cd3d792ef1812af32b846fec8516a39"
     },
     "crafting/recipes": {
-      "bytes": 115920,
+      "bytes": 116302,
       "extension": ".json",
       "scope": "crafting/recipes",
-      "sha256": "347d4657d942540c83f5d76d97aad7fb906c9dc79f5541a1b3ed0ff6e752d547"
+      "sha256": "a7f9b9b124d42f471d64b2738e15aa6c6fbb3b3fa996acc49196d55aabae0317"
     },
     "crafting/strongboxes": {
       "bytes": 5627,
@@ -819,22 +819,22 @@
       "sha256": "3832e2a2a0a2cfff1c33517482f0413e954ad2f6ce579cfa8b947d8f3f373b70"
     },
     "friendship/friendship": {
-      "bytes": 9342,
+      "bytes": 9492,
       "extension": ".json",
       "scope": "friendship/friendship",
-      "sha256": "0ec37803aaaf6b30a1f17b1fd346c26b3cdeb0c9a821d9222c3a050e1a3aa00b"
+      "sha256": "8539da484a79f502ac3b9fafdf7d53e3c5380610945e94f7d6b95e7e5d299ca2"
     },
     "frostbearingTreePlaces/mondstadt": {
       "bytes": 83,
       "extension": ".json",
       "scope": "frostbearingTreePlaces/mondstadt",
-      "sha256": "9d59710b8f1e9ffc5d1aeadb3b29ea1a43193c837bd2d2747761f5adf8c2decf"
+      "sha256": "06b5f101bcff311a74a7a6e2cbe66fec2bb10ca62aeff54698028ab012e11779"
     },
     "gadgets/gadgets": {
-      "bytes": 2264,
+      "bytes": 2461,
       "extension": ".json",
       "scope": "gadgets/gadgets",
-      "sha256": "e250ac1efbe6eaa73dad41ac2bb977b1ab191b33faed9204df83d19b0ee9d101"
+      "sha256": "6d1286b7dc7eac53fdcbcca6cab407fe040b55fb0e02ddfe664149744f57cf52"
     },
     "gathering/fontaine": {
       "bytes": 257858,
@@ -1005,10 +1005,10 @@
       "sha256": "6607ab86ab1213b970b0d5109dd1619665130ebf5bfe9c2e334d210d09ab5df7"
     },
     "gcg/levels": {
-      "bytes": 15532,
+      "bytes": 15672,
       "extension": ".json",
       "scope": "gcg/levels",
-      "sha256": "0c65a418a783206546318c4b3e76eee95fc2b8ad8cd9d3d87c3145cff151ad97"
+      "sha256": "56ef400d6e92d526ce2d70ac04f2cf3325f86a7902b24b675791c6de3407df25"
     },
     "gcg/standardRule": {
       "bytes": 722,
@@ -1233,10 +1233,10 @@
       "sha256": "f7d8da3d464799a51759d1161d97bcfe9c65a1c9bdc9e32d260ab06504fa536e"
     },
     "home/blueprints": {
-      "bytes": 180405,
+      "bytes": 183184,
       "extension": ".json",
       "scope": "home/blueprints",
-      "sha256": "8580042f812afd3ac0d2b906643b74e01c10c1ec75e953d226f1215a2ca10a43"
+      "sha256": "c36ad17973d4283d2ee8bc8cb9c9a660c13b3f9c0696e9987262493019c153f2"
     },
     "home/events": {
       "bytes": 18627,
@@ -1245,16 +1245,16 @@
       "sha256": "42e5f1c834ca5419c7119f2dc6adc3a5f4439f0d501449413bf1df40b730a13a"
     },
     "home/furnishings": {
-      "bytes": 117417,
+      "bytes": 118729,
       "extension": ".json",
       "scope": "home/furnishings",
-      "sha256": "cd8223500a25104a341c4a0bf7a2f23a75091f8932983e3ed90ff27eeeaf33f0"
+      "sha256": "01ab8b08277923144b30ad290e7f199e71b917ee91c6cc1470bb466c18b1857c"
     },
     "home/gardens": {
-      "bytes": 3125,
+      "bytes": 3245,
       "extension": ".json",
       "scope": "home/gardens",
-      "sha256": "acc9258ab578ec48a029ea602062a02f21182392c2dd9827ce66831a9782060f"
+      "sha256": "0b7098e421325bb0fe6a92cc5e4a531b83808dd3a56d272707f94d0e06f37de8"
     },
     "home/levels": {
       "bytes": 1385,
@@ -1269,34 +1269,34 @@
       "sha256": "c5b05d58ec2de204b4a2cc488cb0cbabb2aedad4581601a183456df4e6cdd87e"
     },
     "imaginarium/difficulties": {
-      "bytes": 12550,
+      "bytes": 13045,
       "extension": ".json",
       "scope": "imaginarium/difficulties",
-      "sha256": "aa1565bc6f87c0f500a936aed049337ee7fb4cea3e79c22604f4718ed5c75d8a"
+      "sha256": "8e6e851558e31f1e79ba7675758d5d039c91aa205fa7ebbf15522f68e6e8ac23"
     },
     "imaginarium/seasons": {
-      "bytes": 20858,
+      "bytes": 21515,
       "extension": ".json",
       "scope": "imaginarium/seasons",
-      "sha256": "55290ca0d89c13a5fd110db50c24510bf2a1a2900168f6ee15ed6bef322e2d52"
+      "sha256": "8b2134c92f5e56e7d83092503e86aa9045ac5519418b961c7321e018a5b83569"
     },
     "imaginarium/stages": {
-      "bytes": 139721,
+      "bytes": 141774,
       "extension": ".json",
       "scope": "imaginarium/stages",
-      "sha256": "3fee7432ec79c70c1b9b737547bd4510ab1eb5dd761b17140b43b9577e040aba"
+      "sha256": "fe60e57e55c2c62edbeb95c66c71480fa86265d931b0fbe543dba2a0e2d48e1b"
     },
     "items/materials": {
-      "bytes": 527761,
+      "bytes": 535497,
       "extension": ".json",
       "scope": "items/materials",
-      "sha256": "5480cdd61e17b6802f07b73673dfadf19ae419ba1ede2b4102683252a27e72c5"
+      "sha256": "1042b7cd9ee7d62f4fad009f61b265146d5c6911a4405281f0a16387b6319722"
     },
     "items/reliquarySets": {
       "bytes": 464307,
       "extension": ".json",
       "scope": "items/reliquarySets",
-      "sha256": "72945739c7b2d0046a8f556df1192cc9371d4e2110351888e539239744b5b803"
+      "sha256": "2bfe2fe521d6b29f1ac2c74771f7a1a2ebf60ac327e85209450e50e57c19705d"
     },
     "leyLine/cities": {
       "bytes": 99,
@@ -1347,10 +1347,10 @@
       "sha256": "31e35c02faab2102b80fe2a5c5e7a7f636db75979541af38d91521b07b70b591"
     },
     "leyLine/regions/8": {
-      "bytes": 4253,
+      "bytes": 4847,
       "extension": ".json",
       "scope": "leyLine/regions/8",
-      "sha256": "794b5976a28eeca3cba0b7ec184a3027bf8d6081589da5489f7d725b284ef154"
+      "sha256": "2ac67202a8588c8a52b61a8ffe3ff7e34c12512a6bb66cc0865148ac9e00369a"
     },
     "login/ageRating": {
       "bytes": 5275,
@@ -1581,94 +1581,94 @@
       "sha256": "40510175845988f13f6162ed8526f0b09f73384467fa855e1e79b44a56562a58"
     },
     "mailText/ChineseSimplified": {
-      "bytes": 65166,
+      "bytes": 66246,
       "extension": ".json",
       "scope": "mailText/ChineseSimplified",
-      "sha256": "77e4c5c80860dad15fd86d0b30a89bc4da8f6a0ab8fd461f7e63be89fe0c5a19"
+      "sha256": "1dfd40639faf0a1b8f2bc23d0d9072f1c66f0e1998b0bb9a0442b7b9c320cdf9"
     },
     "mailText/ChineseTraditional": {
-      "bytes": 64481,
+      "bytes": 65562,
       "extension": ".json",
       "scope": "mailText/ChineseTraditional",
-      "sha256": "0682ec1dec0aacca76dcfbe73ca418d89f0b0ed3ec91dc96ad7f13c1db184cb8"
+      "sha256": "9ba45df1aa922208531281e705ac1f8d03123ff5dab59efd491eaac3296af5fe"
     },
     "mailText/English": {
-      "bytes": 70650,
+      "bytes": 71979,
       "extension": ".json",
       "scope": "mailText/English",
-      "sha256": "ea7c839f8b59505188728531abb5b847d9abbbca72a7a929add3d4ac6746a9c3"
+      "sha256": "6f3c7944cff86ba4cf15e2efcce8e6ab890f851c144216a452d5be99095677da"
     },
     "mailText/French": {
-      "bytes": 87407,
+      "bytes": 89139,
       "extension": ".json",
       "scope": "mailText/French",
-      "sha256": "e130bb2e6b72b1a71ce7dbcccab3d7bee759a62c57236cdcefbf1cf4556e4fa5"
+      "sha256": "19bae508ff8b22f1efc41967911c22b98f6e10032a0b4fd0fe425a063772ef92"
     },
     "mailText/German": {
-      "bytes": 87798,
+      "bytes": 89504,
       "extension": ".json",
       "scope": "mailText/German",
-      "sha256": "fc71b6a7fded212f117a4bb740a786f93d81598d29cca545815b8cac885acde1"
+      "sha256": "99b50f66615dc2141afa0ff8ded05ef2c8ff1007abacc51e4dae3b27c4d9a46c"
     },
     "mailText/Indonesian": {
-      "bytes": 74787,
+      "bytes": 76139,
       "extension": ".json",
       "scope": "mailText/Indonesian",
-      "sha256": "2d2e9df90ec607c02bff3d9c02148961b8b2e5e2d3e9d83e8b5a2236313377db"
+      "sha256": "88b2ac0b7cb0062ccb2d9369a28c807a6f5cb44d198ccfb62d9dee73ae696362"
     },
     "mailText/Italian": {
-      "bytes": 78849,
+      "bytes": 80324,
       "extension": ".json",
       "scope": "mailText/Italian",
-      "sha256": "a3fecfb4177811ffe736430c4dfc0ad7d7dba16ae29a69c47abc21e760c1c509"
+      "sha256": "50238e17c8d338923ccbcf6164f5e08e6124cec03c2b59e96fd39d5e3af82926"
     },
     "mailText/Japanese": {
-      "bytes": 88408,
+      "bytes": 89922,
       "extension": ".json",
       "scope": "mailText/Japanese",
-      "sha256": "57f19f24b32ae8c83ad6d05f258ce291578f470ce782c6405ab1a86104de47d2"
+      "sha256": "a3016392fb9583ee942165000af350faac86a8ddebc349e9d651f2e1bd5b43f7"
     },
     "mailText/Korean": {
-      "bytes": 74827,
+      "bytes": 76140,
       "extension": ".json",
       "scope": "mailText/Korean",
-      "sha256": "455f2783f29f2990edb7b6eb54bd678b47052575578c3168edb76d28dd181292"
+      "sha256": "cb6ebe7b9b4bbfe6f5b817dd0081325f2fdc3913f0fdb3a826ee78b6940337a3"
     },
     "mailText/Portuguese": {
-      "bytes": 79590,
+      "bytes": 81151,
       "extension": ".json",
       "scope": "mailText/Portuguese",
-      "sha256": "c462503a15c921c228c2e1c2f3e5e853ca78a207429f73ca8fec592431c7d7aa"
+      "sha256": "f58fd4c469fa9ae261bcf80be1dcb7b71087c50a3d54f857dc8bb3f54af0feb6"
     },
     "mailText/Russian": {
-      "bytes": 118220,
+      "bytes": 120576,
       "extension": ".json",
       "scope": "mailText/Russian",
-      "sha256": "0a02bccffe88d6da9427e43947b17d93c7e75f03ab2257ff3e16694569c30f24"
+      "sha256": "d88e3703c57c52774295cfc096d98bc846224376c3131d6185985c56ac8620e0"
     },
     "mailText/Spanish": {
-      "bytes": 75617,
+      "bytes": 77144,
       "extension": ".json",
       "scope": "mailText/Spanish",
-      "sha256": "321e91d13af406cf716ab87bbb2f5651eb3a32e15bf7fc1c8e63c10a7eee151c"
+      "sha256": "ebad34d698e33ee9b1c17227874f50c37102c452e2b1cc7c41316306a37b4333"
     },
     "mailText/Thai": {
-      "bytes": 174581,
+      "bytes": 177669,
       "extension": ".json",
       "scope": "mailText/Thai",
-      "sha256": "bfc1b9dc01a7ad48fe19d8e1883af6652c3ef4f463ee0289935aed6b6e4b657e"
+      "sha256": "007ef0b9885f8b6d82425396fddc72227515e4161b4b852b5822c6f66ff3b397"
     },
     "mailText/Turkish": {
-      "bytes": 75585,
+      "bytes": 76981,
       "extension": ".json",
       "scope": "mailText/Turkish",
-      "sha256": "9139420a7c768e80464323555a346e4563231b7984081805a5ae9ded48962e37"
+      "sha256": "08debe0ef18b7d2adcdaae74a48883e8319c1e607beb1640d30c493f0d6d4048"
     },
     "mailText/Vietnamese": {
-      "bytes": 88725,
+      "bytes": 90334,
       "extension": ".json",
       "scope": "mailText/Vietnamese",
-      "sha256": "6c99e7ef35ff20ab50aff55c6f3356a2f0702f3c756163ea560a29ce20b8c4fe"
+      "sha256": "5fb6c33808c863985a4256823b51710a2c808a85333ecd17ebaa4d14ab4cb80e"
     },
     "mapLabels/subareas": {
       "bytes": 29342,
@@ -1677,256 +1677,256 @@
       "sha256": "74c603cad1d55802e6bb570e16c2fb7df8cf6c2679db4ca3f05832eccfb5e1a7"
     },
     "materialSources/fontaine": {
-      "bytes": 31010,
+      "bytes": 30992,
       "extension": ".json",
       "scope": "materialSources/fontaine",
-      "sha256": "dd730a409e9305cc24f68413afc34378c3a753f95225af1b63463467afcf38c9"
+      "sha256": "9142b799908878a69e87fc345fafe03650423e402af1888fc1d5c74547ffd032"
     },
     "materialSources/inazuma": {
-      "bytes": 34754,
+      "bytes": 34733,
       "extension": ".json",
       "scope": "materialSources/inazuma",
-      "sha256": "5a105101f08ea684fe745bda7e7ac276074431cd0fe8f06e0a6e7cc4a75df6d9"
+      "sha256": "6fb4026f4190f41cfbc2c444ff2fb914f50a0c41ad969e22b0836c213307bba2"
     },
     "materialSources/liyue": {
-      "bytes": 38086,
+      "bytes": 38068,
       "extension": ".json",
       "scope": "materialSources/liyue",
-      "sha256": "fa07fc22e2c20ae060f5fd2eb4e07eb56c0cbfa9e42833944d9b4168892833fb"
+      "sha256": "135abccda778a62ed2d100f4063b76117ba9c05e64ce36a35622b420659beff3"
     },
     "materialSources/mondstadt": {
-      "bytes": 31983,
+      "bytes": 31976,
       "extension": ".json",
       "scope": "materialSources/mondstadt",
-      "sha256": "9d721b37369182ecdf1a7e50d529db5098caa2a16995d029610248e7352e24db"
+      "sha256": "b2881ebc45768e49a60202e04e0b9d773ab89572d8deb5ae9781b763e314bb78"
     },
     "materialSources/natlan": {
-      "bytes": 66176,
+      "bytes": 66173,
       "extension": ".json",
       "scope": "materialSources/natlan",
-      "sha256": "9fc885fb38a2b84c6057b7698e4da47eb73036751193ec9682b41c9ff9c71f96"
+      "sha256": "ee46dd26a03160caa2b3a08aaa7ee3e9a26c70552e439c7f10b155c59ff98766"
     },
     "materialSources/nod-krai": {
-      "bytes": 35676,
+      "bytes": 35682,
       "extension": ".json",
       "scope": "materialSources/nod-krai",
-      "sha256": "43b03cd81376d1b2266c4b1f1eca0bbeee32bfb2d276dcd0cff1f7b7ade1eed9"
+      "sha256": "f54f71111dcc99a9b977b7aaf1eabb47529cf9f1bc7ae1cb278b4941d304f3d7"
     },
     "materialSources/snezhnaya": {
-      "bytes": 33176,
+      "bytes": 31793,
       "extension": ".json",
       "scope": "materialSources/snezhnaya",
-      "sha256": "df1a92a20d45808a3ff128e14fa64bbd881f78e8b830349b1b37b222549c380b"
+      "sha256": "f8c4bf47513556ffc04d136c187b037d556d4eac7a2a48048a472f094ca9e0ee"
     },
     "materialSources/sumeru": {
-      "bytes": 32926,
+      "bytes": 32920,
       "extension": ".json",
       "scope": "materialSources/sumeru",
-      "sha256": "11f934951e0b48642d54f6540bbe8cdf41fd831cf5eba69325956b98c7f26b77"
+      "sha256": "e036869d8b01f4bbeff1c9a3d646a643675c36c3e7cf879d70a624ad945a4deb"
     },
     "miningOutcrops/fontaine": {
-      "bytes": 3258,
+      "bytes": 3260,
       "extension": ".json",
       "scope": "miningOutcrops/fontaine",
-      "sha256": "6fd4f377c1bc4c304da55397db3f8a35d58382bf15a7cf797cb2e816a3c46590"
+      "sha256": "551f3d885728a7bea43649c858d54ee2d62cc3ae34770de4d2c4cb3e34831201"
     },
     "miningOutcrops/inazuma": {
-      "bytes": 3835,
+      "bytes": 3841,
       "extension": ".json",
       "scope": "miningOutcrops/inazuma",
-      "sha256": "0bd4c62ce9e4321d23ea7f78404c79c19b8385b286a6575d7207d5415dd25427"
+      "sha256": "b5448e6f4bb4e386ce6dbee8177377818b87d1aa721c3907038e51cf2a89732a"
     },
     "miningOutcrops/liyue": {
-      "bytes": 5072,
+      "bytes": 5069,
       "extension": ".json",
       "scope": "miningOutcrops/liyue",
-      "sha256": "f3cbbd736d7f4f14368e6d115b03a3d85a9f215ead302f8417599662ed523c65"
+      "sha256": "789e093ae3d4a078d7ecc8d719c6f7298341e852c56a3868523ab12b0e8b934a"
     },
     "miningOutcrops/mondstadt": {
-      "bytes": 3818,
+      "bytes": 3824,
       "extension": ".json",
       "scope": "miningOutcrops/mondstadt",
-      "sha256": "19ab20dd0e4c96f8900ca1daac085a6cb835facf02715710aad5239413e08f85"
+      "sha256": "154dd9fc7489296709555738f4594f120213c3acee18e1a2548772b28df0292e"
     },
     "miningOutcrops/natlan": {
-      "bytes": 3091,
+      "bytes": 3086,
       "extension": ".json",
       "scope": "miningOutcrops/natlan",
-      "sha256": "b2cb34d71753188b6708142604b990ba4b4d8dce6b1bbb98fc06c347d3ccf8a3"
+      "sha256": "292e9eee7b5e20bd21bda590ea80a79bb1e0dcc4139cc18a1a99111f6498977f"
     },
     "miningOutcrops/nod-krai": {
-      "bytes": 2140,
+      "bytes": 2142,
       "extension": ".json",
       "scope": "miningOutcrops/nod-krai",
-      "sha256": "fe6f4238bb7d8342a192d471f0c507901474be0cc87724f8c0d93a62d6d531b4"
+      "sha256": "97c324ec866a970bc84659971dac415eddf700622c53b4c449e486a801908bce"
     },
     "miningOutcrops/snezhnaya": {
-      "bytes": 1321,
+      "bytes": 1328,
       "extension": ".json",
       "scope": "miningOutcrops/snezhnaya",
-      "sha256": "0a98db41f60142161955c172cdec0914b6438f7ba6a90688999d6c24f5d0a5d7"
+      "sha256": "8c93834e73e4c36279973f65a500401ca152e250334f462dd6f29a9162103ce7"
     },
     "miningOutcrops/sumeru": {
-      "bytes": 3145,
+      "bytes": 3144,
       "extension": ".json",
       "scope": "miningOutcrops/sumeru",
-      "sha256": "6c81e550b961784524938bcd8abfcb988fa76ea4659ff6a226e33a7c8f5b7569"
+      "sha256": "ff95ed670387b1daf8b0c2b793116046cc5ed96a1c0fb80795b0038930b492fb"
     },
     "nameText/ChineseSimplified": {
-      "bytes": 923420,
+      "bytes": 932978,
       "extension": ".json",
       "scope": "nameText/ChineseSimplified",
-      "sha256": "70463ced928d0c83966b251a1a4a5a8e9b49dd6bccd11bd9412e9b0246be05e2"
+      "sha256": "0c78ef4eefcdc3ccaf0c572bad71c40fff5b80a8e88eca067b157aa7da41c99b"
     },
     "nameText/ChineseTraditional": {
-      "bytes": 922666,
+      "bytes": 932228,
       "extension": ".json",
       "scope": "nameText/ChineseTraditional",
-      "sha256": "0382787a752a437768cbd64eee6e23baa20f0168654a5dd0a02ddee81ac17181"
+      "sha256": "2b9e4a54aad487ca08f7badb7e1975176d580deebfc2e979b881be745e23c4bd"
     },
     "nameText/English": {
-      "bytes": 1050898,
+      "bytes": 1061882,
       "extension": ".json",
       "scope": "nameText/English",
-      "sha256": "3cd552943654e295539a913fa074fc54e90c3aa444e03965bb8c3ab445904d22"
+      "sha256": "fb1717145ce1a84c0eb26a2a3592e220687bdce96451b7826bbd92edf5bae49c"
     },
     "nameText/French": {
-      "bytes": 1206071,
+      "bytes": 1219266,
       "extension": ".json",
       "scope": "nameText/French",
-      "sha256": "304c86d77f57f4bc8ab052c47e8d92d8f6dbf8e1b87c799ac788cb7ddee02cb0"
+      "sha256": "4ffea898ca3a04c3d1ce6d0b865f6c0a23c2e881034ae470588e3f89153a3324"
     },
     "nameText/German": {
-      "bytes": 1168784,
+      "bytes": 1181546,
       "extension": ".json",
       "scope": "nameText/German",
-      "sha256": "8ce27c8e6c7cd2cf72fcf787aca89d39ffb94e4d51671f164d044ab1c3211e38"
+      "sha256": "81eec1f363e32d78895be25630836d810d6b6ae4f611cd754811b9e81d3201b0"
     },
     "nameText/Indonesian": {
-      "bytes": 1104405,
+      "bytes": 1115960,
       "extension": ".json",
       "scope": "nameText/Indonesian",
-      "sha256": "04824cf5228e5bfe375f49e62f1b3ba1a3628e87f067480a98c76263b99da229"
+      "sha256": "b98faee6138db5f782a97633b7a046c8ce6e5426fd9932fdaa5f4ee04fa97965"
     },
     "nameText/Italian": {
-      "bytes": 1157981,
+      "bytes": 1170686,
       "extension": ".json",
       "scope": "nameText/Italian",
-      "sha256": "614edf16a77ff12fd754588f827bf2377b1af2f081710ceecff1c1401230d5a0"
+      "sha256": "e6903772cdcd2c1250e6b1d06afbb2fa0ccc6c23a20a07053deb38b8d6abac6b"
     },
     "nameText/Japanese": {
-      "bytes": 1083952,
+      "bytes": 1095585,
       "extension": ".json",
       "scope": "nameText/Japanese",
-      "sha256": "b35a9dbe8a83ccce688cffb4d0788d10f8ae2c0f15e39e40227c155522f6b79d"
+      "sha256": "ad3f5d2c715ada55fa9494d4e31bd0c7b793c73da59d3b1c55b4ca866fe30e48"
     },
     "nameText/Korean": {
-      "bytes": 1115864,
+      "bytes": 1127296,
       "extension": ".json",
       "scope": "nameText/Korean",
-      "sha256": "8ce6727f337efd83b08f72fcb38ad8367ee8f22da78fd3ef078f1e8de2c194ca"
+      "sha256": "41b20690475629d1810806f1e9d9e03c48876db60c4b3a39fcfe4a97d2409d95"
     },
     "nameText/Portuguese": {
-      "bytes": 1144484,
+      "bytes": 1156048,
       "extension": ".json",
       "scope": "nameText/Portuguese",
-      "sha256": "843866e00b6746911c398fab163c76dade231e1199bc8d279003ecf3651974fb"
+      "sha256": "fb476add22f70a014a1020e23bbd400678e1ac69bef7e4a57ec5ab94d9d1ebd5"
     },
     "nameText/Russian": {
-      "bytes": 1662716,
+      "bytes": 1681030,
       "extension": ".json",
       "scope": "nameText/Russian",
-      "sha256": "c4956e2a136847b234dfc6ab7ba1b6e3a7b3e5cb4c303cfd622495e2efdf78d2"
+      "sha256": "63b5285213070b4a8efb137123d414a233cf319b76c1e6ef539c9be86f7a2409"
     },
     "nameText/Spanish": {
-      "bytes": 1178372,
+      "bytes": 1191127,
       "extension": ".json",
       "scope": "nameText/Spanish",
-      "sha256": "a498248294ca957d253912aa03fb109a587a1b6be55d6bdf27a613466899cc2c"
+      "sha256": "ce179bd37e773ceaf9e040b7af02a43cbab8f07d1e896aa1acb4adc562734cc5"
     },
     "nameText/Thai": {
-      "bytes": 1951713,
+      "bytes": 1972590,
       "extension": ".json",
       "scope": "nameText/Thai",
-      "sha256": "5e971e944639505985d40417515aa3ab921a732b35f0b3293d1b341e28bcd80f"
+      "sha256": "6e4af74d33bed1170b0ad0cd96ebccdbddff44e7e6ea9d81073e6fda79946c5b"
     },
     "nameText/Turkish": {
-      "bytes": 1094212,
+      "bytes": 1105679,
       "extension": ".json",
       "scope": "nameText/Turkish",
-      "sha256": "f1b6bb723e92b829257a71fd300977415dad6d43f1133f4f790dccfb79a21d12"
+      "sha256": "1ff6583a90d669d67f1dc1f3ccbcd711606084d59b3be785e29954b213c5b573"
     },
     "nameText/Vietnamese": {
-      "bytes": 1230046,
+      "bytes": 1243448,
       "extension": ".json",
       "scope": "nameText/Vietnamese",
-      "sha256": "c8c3b9969391c5a03ef5a292a81321ce381934522f0f16748de4b7ba78187a3c"
+      "sha256": "1929387930dfc0f6c185fc7108473f492d23e16e087d2744d039da3db9176e9d"
     },
     "oculi/fontaine": {
-      "bytes": 15904,
+      "bytes": 15918,
       "extension": ".json",
       "scope": "oculi/fontaine",
-      "sha256": "d97ef5fdfc7d57bd9a77b16fa9b5be490faf915739376cb58fd5f57f053e3beb"
+      "sha256": "66d3eec9935cd4a213596f32507c8ef1a802ed13de7f7261746f4288173661fa"
     },
     "oculi/inazuma": {
-      "bytes": 14786,
+      "bytes": 14781,
       "extension": ".json",
       "scope": "oculi/inazuma",
-      "sha256": "c74d1ce0fa378cf61fa731acf4849c68348dba44cccb73ab738540a5c7ec5803"
+      "sha256": "a2adae5f9297520f2da3be8b57f07fe945ee724cd7da05de8ef6657b43c4cf39"
     },
     "oculi/liyue": {
-      "bytes": 10005,
+      "bytes": 9985,
       "extension": ".json",
       "scope": "oculi/liyue",
-      "sha256": "91e074cd95fcfe3607f121f69a42dc1096829d888df53874f34903069b90b29e"
+      "sha256": "6df0af9cdbfd2253504fb0cd350cdb61e1465918298ee346fe2a7df99c7e5d5f"
     },
     "oculi/mondstadt": {
-      "bytes": 4972,
+      "bytes": 4962,
       "extension": ".json",
       "scope": "oculi/mondstadt",
-      "sha256": "6835d33a90565b391af1fab194b16dc2bd02b8a0d6f9f355fee8842cdd4dda4b"
+      "sha256": "94aebab976d60450e69d44ebf179f26176f6dfe69c1be8434bd1eb79b6484742"
     },
     "oculi/natlan": {
-      "bytes": 19987,
+      "bytes": 19995,
       "extension": ".json",
       "scope": "oculi/natlan",
-      "sha256": "e215f9cc6939be2b6f229fe2f0e6f7d380cd45836d095dda358375ebd8672b54"
+      "sha256": "7ac66600c873bfde8fc66f62ade1115eae406390007acecccd7dcb8996c32068"
     },
     "oculi/nod-krai": {
-      "bytes": 15634,
+      "bytes": 15643,
       "extension": ".json",
       "scope": "oculi/nod-krai",
-      "sha256": "be39c23b585a63c3d1a9c954ca162dbfcf1bff00ba41ce5d7136129018b2ed86"
+      "sha256": "ed8e967d379f0561bc63ce3f85763dd435918649575127e981d8ea8b17ed52cc"
     },
     "oculi/snezhnaya": {
-      "bytes": 11167,
+      "bytes": 11164,
       "extension": ".json",
       "scope": "oculi/snezhnaya",
-      "sha256": "bbf624350c07fb18d7575b4216c10a7a76692e2584dc005986202f482d139f83"
+      "sha256": "c9ffcc01ba38475df05a05362fdf98e6692340a5c8b4eda4c98f465a0022edfc"
     },
     "oculi/sumeru": {
-      "bytes": 22147,
+      "bytes": 22142,
       "extension": ".json",
       "scope": "oculi/sumeru",
-      "sha256": "1cb234b54eee003ea72d95490e9df6fd9755110df5df4a9c67412cd226a0fabb"
+      "sha256": "a09870b872aa67507869c88bb71a19a99b83232eeeb610cc91e5244a01807820"
     },
     "offeringPlaces/inazuma": {
       "bytes": 85,
       "extension": ".json",
       "scope": "offeringPlaces/inazuma",
-      "sha256": "d51b6dd1d9b1e2b79ba2a75ac8638c5409985e0d358265f5c86890534d20a039"
+      "sha256": "87e1cafed80a128d9da63b656b4d237dd3771307fee5344fd06dfbed418d7787"
     },
     "offeringPlaces/natlan": {
       "bytes": 178,
       "extension": ".json",
       "scope": "offeringPlaces/natlan",
-      "sha256": "1ab78ed85568fa0da8064ca0a715e1381fd07d4ac9edafba32e8d2a8fbdb228c"
+      "sha256": "b5d6d429b8d7cfe66c57df254dbaa9d9fdd573e7f0826d10a084a41433358fec"
     },
     "offeringPlaces/sumeru": {
-      "bytes": 169,
+      "bytes": 168,
       "extension": ".json",
       "scope": "offeringPlaces/sumeru",
-      "sha256": "c2c27f2dba481cdb876136bcafb138794feba947e2c8ded2117194e166c7429c"
+      "sha256": "c30cf2fdf4e1e1cb24100693a19cbea3b8bd71af001275a0ddcc55a0be3e5d6e"
     },
     "offerings/amritaPool": {
       "bytes": 4807,
@@ -2042,6 +2042,18 @@
       "scope": "offerings/snezhnayaOffering03",
       "sha256": "30770fc3a921b44223032035fef65909e596a0073db43ab91320a73ff705d237"
     },
+    "offerings/snezhnayaOffering04": {
+      "bytes": 1103,
+      "extension": ".json",
+      "scope": "offerings/snezhnayaOffering04",
+      "sha256": "7a5d9696c09f91b7b2e849c6b79495a66736df94fcb5403da9fcfd150d063f60"
+    },
+    "offerings/snezhnayaOffering05": {
+      "bytes": 1103,
+      "extension": ".json",
+      "scope": "offerings/snezhnayaOffering05",
+      "sha256": "b351e10eba36c01a93861877b7849e9b47b9f7cdda290810a5b18ef77dd39058"
+    },
     "offerings/tonaFlame": {
       "bytes": 10733,
       "extension": ".json",
@@ -2061,52 +2073,52 @@
       "sha256": "91c49e0eae928d25760499635a36dfa4ac76657017c95ed02a770d6fe49ef142"
     },
     "puzzles/fontaine": {
-      "bytes": 17431,
+      "bytes": 17427,
       "extension": ".json",
       "scope": "puzzles/fontaine",
-      "sha256": "201bcec1bfce2b1e1e70aa2c192eb82a8929b0a6d3725bbaad725d3e95c6b2b5"
+      "sha256": "0c015b326e4858b0d63032d796f2628ad4569d31e028ac5cdd268ffe5fb996d2"
     },
     "puzzles/inazuma": {
-      "bytes": 25352,
+      "bytes": 25367,
       "extension": ".json",
       "scope": "puzzles/inazuma",
-      "sha256": "8045952760df4e4861401146a465d32eb5828d009a8f10270f673015c072b6ba"
+      "sha256": "78c3075594a46be720c3809a8041cd9ffab0ca2b77fa6d28b2214557a4c70c53"
     },
     "puzzles/liyue": {
-      "bytes": 28809,
+      "bytes": 28813,
       "extension": ".json",
       "scope": "puzzles/liyue",
-      "sha256": "84f66d76254be2ca7a8626796a8fe975577e2fc4ad6e4e54199ee1bbb0ea23a3"
+      "sha256": "3a6af5688a46085d8642a9db7cd96da120a35ba816f2e47b551ee91fe8237fe6"
     },
     "puzzles/mondstadt": {
-      "bytes": 18562,
+      "bytes": 18563,
       "extension": ".json",
       "scope": "puzzles/mondstadt",
-      "sha256": "fc46af71e3e82fef3d250c6972013e1daae9faed0870f76ddc5f65441c1a03d9"
+      "sha256": "b56a19578a7e238a9078f35908731c6b7644434290a28ba59060ddd259e9dd9b"
     },
     "puzzles/natlan": {
-      "bytes": 9099,
+      "bytes": 8998,
       "extension": ".json",
       "scope": "puzzles/natlan",
-      "sha256": "3925cc2bb3531f6750b4460f4b644af219410faf6bc8f022de9d0bd72f2d5a22"
+      "sha256": "3201fb2ca5b97ca71f8c098c4fd9287d4c9e3433d2a354bdd4c9e4004bd20252"
     },
     "puzzles/nod-krai": {
-      "bytes": 3071,
+      "bytes": 3051,
       "extension": ".json",
       "scope": "puzzles/nod-krai",
-      "sha256": "8ca0e6d92a3582b4220dfcc63926b19cd89986fcd991d97f047f244a27633dc9"
+      "sha256": "048e3554215274cc9804db241db1f92c56c4b43685dd053c7615b2609267b9ad"
     },
     "puzzles/snezhnaya": {
-      "bytes": 4150,
+      "bytes": 4145,
       "extension": ".json",
       "scope": "puzzles/snezhnaya",
-      "sha256": "506e317f1a52137b425825ebd93a8e69f7cb6e25cc50405e9f7cf16e99e0da37"
+      "sha256": "f1de146d9601c5e0f8c3c1715e7d92b980b721971d6d95df4936d39b31772313"
     },
     "puzzles/sumeru": {
-      "bytes": 46683,
+      "bytes": 46707,
       "extension": ".json",
       "scope": "puzzles/sumeru",
-      "sha256": "692e4c17698d750121ae86289bfb851d68ee4a92c1dd9f4d89598983c965350d"
+      "sha256": "33ce5d021ba07df4074e3e93f7b2cd5fc538088e1bd0875be89c6da2dc470f3d"
     },
     "questText/ChineseSimplified": {
       "bytes": 136325,
@@ -2649,10 +2661,10 @@
       "sha256": "f82f83b725ee77d840cde1ee71e00f55d941f935075a10e354c836dca9d452b4"
     },
     "shops/gcgCardShop": {
-      "bytes": 71321,
+      "bytes": 72619,
       "extension": ".json",
       "scope": "shops/gcgCardShop",
-      "sha256": "0c7963ae4d39f87f479d77c6e8a180293be07d256fd00f36c4967c29b7979d3b"
+      "sha256": "81c8df4500d00c5b424c324f8133ab263e7b2abaeff5398d525127ccfd6d481a"
     },
     "shops/goodHunter": {
       "bytes": 5844,
@@ -2757,10 +2769,10 @@
       "sha256": "a254495aee0beeba7f808e8333e8c29a7417eb7289446937efa4271c5fd2cee1"
     },
     "shops/realmDepotCreatures": {
-      "bytes": 10482,
+      "bytes": 10928,
       "extension": ".json",
       "scope": "shops/realmDepotCreatures",
-      "sha256": "f9a349f34533ea2a813801860e7499e92a18e67eafe7a05023b3c5f3e1fb9ee9"
+      "sha256": "d114f89b77e0288ce51a85904cfe3c635f3046eeec74d950be5a14d3e6ead2e8"
     },
     "shops/realmDepotFurnishings": {
       "bytes": 58875,
@@ -2859,10 +2871,10 @@
       "sha256": "266d5b8cc6f200c24eb83773226ee16d360ecb2e4c33369c9078b1ea48c9363a"
     },
     "spiralAbyss/benedictionChoices": {
-      "bytes": 655198,
+      "bytes": 674892,
       "extension": ".json",
       "scope": "spiralAbyss/benedictionChoices",
-      "sha256": "0c8c3a6b4748b7234c6a1009a638f62b6325405c4a560e0f6158c339c7ee4c2c"
+      "sha256": "f864c70e47dec9fc7643de18fbbb7f5f59dd8cb513574538dc5f4b9a358b124c"
     },
     "spiralAbyss/enemyKinds": {
       "bytes": 2890,
@@ -2871,16 +2883,16 @@
       "sha256": "6f43d30c32ede9ccc37b8688873ded8150b365e88046f4f8ef14457733b473da"
     },
     "spiralAbyss/floors": {
-      "bytes": 99859,
+      "bytes": 102431,
       "extension": ".json",
       "scope": "spiralAbyss/floors",
-      "sha256": "f3bb69a9e75ca9bd6360492ec5761c486a1c6df474f5df89e4765bd137ca64b1"
+      "sha256": "03adb178b0db57ce303a1005005aa424714ab124d2556899f40d4d8c84898c90"
     },
     "spiralAbyss/periods": {
-      "bytes": 28018,
+      "bytes": 28474,
       "extension": ".json",
       "scope": "spiralAbyss/periods",
-      "sha256": "7a5cd90ee481e801c268fef9707b09140c679c661141a2a25765c6457303a5f5"
+      "sha256": "baf970f3c37fceed42fe54801a03e45231262483fa6cf0fd4a6dc746fd703c3c"
     },
     "spiralAbyss/rewards": {
       "bytes": 59543,
@@ -2919,100 +2931,106 @@
       "sha256": "969eae242e84e8486054a4881a685749e20849d1329c31f62cc70bd1788bf234"
     },
     "standingTalkText/ChineseSimplified": {
-      "bytes": 104322,
+      "bytes": 165614,
       "extension": ".json",
       "scope": "standingTalkText/ChineseSimplified",
-      "sha256": "f70ac93946da4335162bc3584ef98937e5ea7ff33982a31513d2384e1a21d1e6"
+      "sha256": "f436c1bb98d0c1320565a5253de426544c50cad2769e14792033dd48005bc81c"
     },
     "standingTalkText/ChineseTraditional": {
-      "bytes": 104790,
+      "bytes": 168607,
       "extension": ".json",
       "scope": "standingTalkText/ChineseTraditional",
-      "sha256": "8b12e091192d6c589f30a16ee3aeb01f56ced4267866980b8b2be9f59b3da620"
+      "sha256": "9d563493fc101ab3f5e091b4e6f5ff63fc2a0a7376d7cc2145504683f46fef31"
     },
     "standingTalkText/English": {
-      "bytes": 124969,
+      "bytes": 195470,
       "extension": ".json",
       "scope": "standingTalkText/English",
-      "sha256": "29b41336a9cb07140a4fe61887a6182a3c240fd2ebb4c86ed5e494dcc31016db"
+      "sha256": "648e0b84109f2740b2b0894d6351f4fffc442df3921396705f21b027421801eb"
     },
     "standingTalkText/French": {
-      "bytes": 135121,
+      "bytes": 215751,
       "extension": ".json",
       "scope": "standingTalkText/French",
-      "sha256": "fdc5de74758905895cd2cf32f701763142c81d11de982e24b38b17ab606aeaad"
+      "sha256": "4b97008455de118c9d5ade13d667e88c2ec0cd07c1b891bd41664a2f3af785da"
     },
     "standingTalkText/German": {
-      "bytes": 135457,
+      "bytes": 213528,
       "extension": ".json",
       "scope": "standingTalkText/German",
-      "sha256": "dd266ac63640a236b44d6c07dc196cca4bcebb502e82a5f7b454393670caa572"
+      "sha256": "59a862e8965b3119bc32ec64c521059c7e97275ec11851fa60779094ecde2f8d"
     },
     "standingTalkText/Indonesian": {
-      "bytes": 126479,
+      "bytes": 198640,
       "extension": ".json",
       "scope": "standingTalkText/Indonesian",
-      "sha256": "f57c0a11ce7c391904dec7f2be3b52a0d0c44f1a0bd4a97a2b5d7e901873b7f1"
+      "sha256": "a72852763e03f520f81481df5180032d9fdf65f75be43394f22c33e913475549"
     },
     "standingTalkText/Italian": {
-      "bytes": 133832,
+      "bytes": 208921,
       "extension": ".json",
       "scope": "standingTalkText/Italian",
-      "sha256": "a241133be7fe212290d5cedc1371a543c7f6da2905f0b2f06b591e69f63d3019"
+      "sha256": "f6b2c6095a93504c3343671cf57e0ff8caf2cb4bbccf4f1ed0bf1c9f7f49f0f4"
     },
     "standingTalkText/Japanese": {
-      "bytes": 134512,
+      "bytes": 216463,
       "extension": ".json",
       "scope": "standingTalkText/Japanese",
-      "sha256": "4f3c2fe06609b652ff379f4dbd40c6c091995cdc5ace95707d28156fbfec3cfd"
+      "sha256": "5cc7b7f84735531a8f4045d50fd8719887bf4d17af950036cf6f1f468d3933ed"
     },
     "standingTalkText/Korean": {
-      "bytes": 126647,
+      "bytes": 192968,
       "extension": ".json",
       "scope": "standingTalkText/Korean",
-      "sha256": "29008b5ea1d8f352cd75e452b2a9e63aa0a64985e5c67936a5810c5d37026c01"
+      "sha256": "5e7be219af2b2fca690491037dc630ccb3bb74ec49d030168f9be9e6509f2daa"
     },
     "standingTalkText/Portuguese": {
-      "bytes": 129086,
+      "bytes": 202286,
       "extension": ".json",
       "scope": "standingTalkText/Portuguese",
-      "sha256": "9266743cf21f3c02e508a1eb9df8dac8957fcbab16664f464ddcc9026e71c651"
+      "sha256": "2aeb44cceb5a502dd2e51d80281e0b43c033046beb0cab994eeb9af57c05bca8"
     },
     "standingTalkText/Russian": {
-      "bytes": 193857,
+      "bytes": 299624,
       "extension": ".json",
       "scope": "standingTalkText/Russian",
-      "sha256": "d6aaf98355424eee3b0ac49baee316aa4d8b0ec4104dcd69c85671accac37f2a"
+      "sha256": "55d2e53635195e4a9a4d332426cec21b77c44cca111267e0b12a308ab43419ae"
     },
     "standingTalkText/Spanish": {
-      "bytes": 129489,
+      "bytes": 200539,
       "extension": ".json",
       "scope": "standingTalkText/Spanish",
-      "sha256": "813a5dd21a8cc834b6f90086955c91de33387adf787abb0c2f3a63edfe4f1f00"
+      "sha256": "af13d91a3262b742f26397e61b8a5f8f7446aa0fb3123750e8f82b885f2fd20a"
     },
     "standingTalkText/Thai": {
-      "bytes": 269897,
+      "bytes": 417579,
       "extension": ".json",
       "scope": "standingTalkText/Thai",
-      "sha256": "8ba9d225b73b71a8cbdc47cfc5d70edada312e7ac8a91f0620b36b48730634a2"
+      "sha256": "ddda1123eda9d0ebda7f89f84b3c73709d311100efbd654cffd9dc01b03ac246"
     },
     "standingTalkText/Turkish": {
-      "bytes": 126280,
+      "bytes": 196215,
       "extension": ".json",
       "scope": "standingTalkText/Turkish",
-      "sha256": "01ba246ca0bb66faa862f05b98018c97df4e0375293be434693e9403c615cc42"
+      "sha256": "93c4b3a7a0037548941a2add5a38d84892bf010ee24707209503b175710db3bf"
     },
     "standingTalkText/Vietnamese": {
-      "bytes": 146290,
+      "bytes": 229040,
       "extension": ".json",
       "scope": "standingTalkText/Vietnamese",
-      "sha256": "04ab02c52610ab1119a3489b24ade0b7558c11230d8fb31430e0d8e3747ea875"
+      "sha256": "a3d49db2c5c638591bfa1313ab1b9b258fa802508fb7dcc27e4ce37778d84512"
     },
     "standingTalks/favours": {
       "bytes": 68671,
       "extension": ".json",
       "scope": "standingTalks/favours",
       "sha256": "2cdce6ee1e672f94d2736bf207984a2b079c2e17133766037b03081ef981f46a"
+    },
+    "standingTalks/potCompanions": {
+      "bytes": 144688,
+      "extension": ".json",
+      "scope": "standingTalks/potCompanions",
+      "sha256": "2d15d9b241d7e15824d1c00007efe5a0b930f7f522f8f0cdd3a4ae5177ca5b00"
     },
     "standingTalks/residents": {
       "bytes": 99865,
@@ -3051,10 +3069,10 @@
       "sha256": "82a9c164a832d6ed1307b6467be09b94515a5abe3792df5ccf1de9b3b07b60d8"
     },
     "stats/characterConstellationKits": {
-      "bytes": 106216,
+      "bytes": 111119,
       "extension": ".json",
       "scope": "stats/characterConstellationKits",
-      "sha256": "8efc5cf1ddc805638dab3256bd5334a87383c5cb14edadfb554b0115bc52f288"
+      "sha256": "8269a1fa1a699534e0aba8fd02befc836d81aaa1d91fcdca20a97e5fdc3a3fc8"
     },
     "stats/characterExpMaterials": {
       "bytes": 98,
@@ -3075,22 +3093,22 @@
       "sha256": "5d5cde0b0c2f473f7375248e49c330b75653633aed5e72665b5bc454503ddfb4"
     },
     "stats/characterSkillKits": {
-      "bytes": 23576,
+      "bytes": 23906,
       "extension": ".json",
       "scope": "stats/characterSkillKits",
-      "sha256": "404b429135eda2094070935f8f6210fbc16ea3e31221da201c7414aafe03a9ef"
+      "sha256": "ee7abee6b76b539e85b62b5ebbc58956ae40c33e12c335e6bf44acaf666b71f7"
     },
     "stats/characterTalentKits": {
-      "bytes": 60462,
+      "bytes": 61516,
       "extension": ".json",
       "scope": "stats/characterTalentKits",
-      "sha256": "17181b710e44838a0a0daa867ab0f17a81486c46939379e8e9d8a155dcb817a3"
+      "sha256": "248e8cc9ea3bff9c1bb114f5892b7e8877dbcb54142f350e1ab069fa1389e52e"
     },
     "stats/characters": {
-      "bytes": 396010,
+      "bytes": 402211,
       "extension": ".json",
       "scope": "stats/characters",
-      "sha256": "89cd14b8dad3aca1be17fa24e745c8ab46ec1f5e740ccfa05cf9468bdcbe68ae"
+      "sha256": "c04956dd51a600e054512fb58b2c0df745ff860e8f7af9bb7bd634f91cbb4b2c"
     },
     "stats/forgeQueuePlayerLevels": {
       "bytes": 11,
@@ -3123,10 +3141,10 @@
       "sha256": "7162e78ca9a51f3be152f9c86fd8da7202ddd66546e98130ba212e67d049aaa9"
     },
     "stats/talentUpgrades": {
-      "bytes": 383981,
+      "bytes": 390263,
       "extension": ".json",
       "scope": "stats/talentUpgrades",
-      "sha256": "1f2f8851e839b34916b3d0e91bdc0168b0570ef081985c72f90d99df0ffdbced"
+      "sha256": "fbccdc7b06874f277ba4f9a8476a59f524039a45958cc8cd0e80e56980573578"
     },
     "stats/weaponEnhancementOres": {
       "bytes": 97,
@@ -3147,10 +3165,10 @@
       "sha256": "5eba0c9efb4af69a4defcb2ca4d54b8c6c90a8d0e0a9b3fd78971d5471d20cf2"
     },
     "stats/weapons": {
-      "bytes": 596157,
+      "bytes": 598637,
       "extension": ".json",
       "scope": "stats/weapons",
-      "sha256": "e6ca71652e3c23f85c47e3747aa43d2b1c8154900f10987c74c3b644f3f38045"
+      "sha256": "bc58311446241f2f06e1b694cc2ffd896db158892a642feaf6dfaa8e2c4f639c"
     },
     "statueLevels/liyue": {
       "bytes": 1905,
@@ -3165,100 +3183,100 @@
       "sha256": "7278dd3b97c7759b7306265d919a4de83ff851a835f0e68a2a3a73b39832d9eb"
     },
     "tipText/ChineseSimplified": {
-      "bytes": 102909,
+      "bytes": 105307,
       "extension": ".json",
       "scope": "tipText/ChineseSimplified",
-      "sha256": "badf22ecd0d5167b57293cc911c5fd4e547d45a8457149c19ded3b902cf925d4"
+      "sha256": "4f5cc4cb3281c3efebf0f68794e59e1c577dbb04ae8dfb6381d50a31cbbddfc9"
     },
     "tipText/ChineseTraditional": {
-      "bytes": 101730,
+      "bytes": 104128,
       "extension": ".json",
       "scope": "tipText/ChineseTraditional",
-      "sha256": "642c19c3d5eef1549f1fc3ec33c8ff832fc17101a1a2c82192c0b6135fd87a50"
+      "sha256": "26df4ab3504c7b004040e6c78054c4214f69b6f87c6e5b6b9d7b573b12314820"
     },
     "tipText/English": {
-      "bytes": 118588,
+      "bytes": 121334,
       "extension": ".json",
       "scope": "tipText/English",
-      "sha256": "171592578234d461b0c390f00dff92154d1ee1779b12c6bd54b097a4de4fa531"
+      "sha256": "abcf3b97d1a74d49cac6c28fc12ca7f7d0b6a660624185d24e94caeb78fbd50e"
     },
     "tipText/French": {
-      "bytes": 122757,
+      "bytes": 125723,
       "extension": ".json",
       "scope": "tipText/French",
-      "sha256": "6075b3875b5dd1c8204d117a8cd2e5cbac57bebe8b565ac208dc632ce4b7bd5d"
+      "sha256": "5037a51eefe490721beefbc66d183780a4e203fce7a3615ce6bc5439dc7d02f2"
     },
     "tipText/German": {
-      "bytes": 132613,
+      "bytes": 135690,
       "extension": ".json",
       "scope": "tipText/German",
-      "sha256": "d155647264042c42a0ab50bd58c725b208cfcfcbfb195e8ba84b8214a8653ce5"
+      "sha256": "833583d7330d8bd324146df239b3874a25be77849c2f09d1afa6a54f1f31ea44"
     },
     "tipText/Indonesian": {
-      "bytes": 118673,
+      "bytes": 121484,
       "extension": ".json",
       "scope": "tipText/Indonesian",
-      "sha256": "9f4d2a0bf1b02f72bbfe0b19e7007e281c6dcb2956c9aaf797f75ae059a3a11d"
+      "sha256": "caa8a950b49a625e68d0cf2e5d4647c78235f966e22922576b889967f9003a2a"
     },
     "tipText/Italian": {
-      "bytes": 125310,
+      "bytes": 128277,
       "extension": ".json",
       "scope": "tipText/Italian",
-      "sha256": "6e06cb738765cc9e70168eb5ccb738ce33ed245f834b21b9f5fa0e9b1f083d0d"
+      "sha256": "cd3890514c3cc1c16a7791ad9b52ec4f16bf8f28ef6cf79bf22449c3f51dadfb"
     },
     "tipText/Japanese": {
-      "bytes": 124654,
+      "bytes": 127643,
       "extension": ".json",
       "scope": "tipText/Japanese",
-      "sha256": "e502219cafc4270ac0715303c6b4056f57d83e242ccd5dc6044d2e18ee3e75eb"
+      "sha256": "0b26119a2d6f85d9c4c0f7f2230b645ba5b8875b1b95480927bfe79328510774"
     },
     "tipText/Korean": {
-      "bytes": 109245,
+      "bytes": 111753,
       "extension": ".json",
       "scope": "tipText/Korean",
-      "sha256": "2ed7d636760267f03ba2560d775a8769aab41e31f778b3661fd79891130cbc60"
+      "sha256": "ebce541028bff710e4b927c626dbc4c701d8b6a1e6a7974c502e5948deda6089"
     },
     "tipText/Portuguese": {
-      "bytes": 135714,
+      "bytes": 138904,
       "extension": ".json",
       "scope": "tipText/Portuguese",
-      "sha256": "459409c985e4d84b49185d21908ed51a234dbb9e2530762bc67507946fb2c205"
+      "sha256": "2b95e4a3a44f96dc6ffd392b5868a94f65ee3431cb1d7f855f34a29edf1b7e2c"
     },
     "tipText/Russian": {
-      "bytes": 173273,
+      "bytes": 177631,
       "extension": ".json",
       "scope": "tipText/Russian",
-      "sha256": "7066ae120962a220441ebbda8431f96bafd5e41dc0979196f5f11403e53f2b5d"
+      "sha256": "697a3d2477953426a531c833719b3957c0d7b2c77589f1c26e1321ddb3b77e19"
     },
     "tipText/Spanish": {
-      "bytes": 124808,
+      "bytes": 127789,
       "extension": ".json",
       "scope": "tipText/Spanish",
-      "sha256": "44df82466d03aa323507df37449d63d15ec7d8c022f23db052eb766322599df8"
+      "sha256": "7b4ad58876c510dcdce2e8d92d57d5775a04c67bbba01e3bdccbcb2689b8bcc0"
     },
     "tipText/Thai": {
-      "bytes": 214565,
+      "bytes": 219665,
       "extension": ".json",
       "scope": "tipText/Thai",
-      "sha256": "048c45fad6e58ca5c24deb4d632a9180e48e94c7dc6dbd72b1f6c4f2ea3bd25a"
+      "sha256": "cce88a4bf5784739a537ca7b4b574a73078b71e5d86a1e0235eb95aa58e77f18"
     },
     "tipText/Turkish": {
-      "bytes": 115987,
+      "bytes": 118698,
       "extension": ".json",
       "scope": "tipText/Turkish",
-      "sha256": "1b468a5e91c4e89c99cdc9af680fd69f720caf63844e16f3a9ba4ee22fd9131b"
+      "sha256": "d61a8f0b93573827b1fc1d45775845148b226471dac98178f4bb119392ada7b6"
     },
     "tipText/Vietnamese": {
-      "bytes": 141821,
+      "bytes": 145153,
       "extension": ".json",
       "scope": "tipText/Vietnamese",
-      "sha256": "fe1506aede04b323ae6f298d98111ce7a3fa9a7690521f8cd8d0b95d6f23a3d2"
+      "sha256": "b65d117374547d0cae2365d32c435991d735e35e66d7cfe6c8227750467ad162"
     },
     "tips": {
-      "bytes": 182281,
+      "bytes": 187300,
       "extension": ".json",
       "scope": "tips",
-      "sha256": "d1c285207bcb95dd070b386126e1c34893e401980443487e98d15f0f4fff4403"
+      "sha256": "6a70c4e4393496b002ac84446001677d65140e457ecb5e2edb0a5703386471e4"
     },
     "transPoints/scene3": {
       "bytes": 11854,
@@ -3267,10 +3285,10 @@
       "sha256": "d06ceab423d9696fde9641bd151a52c57530678213e1cb4b59f3ef58b546e284"
     },
     "transPoints/unlock": {
-      "bytes": 349,
+      "bytes": 378,
       "extension": ".json",
       "scope": "transPoints/unlock",
-      "sha256": "3baa034641790ace05c6109d5c81052c2ff604a008785fd8754a526fce2377c1"
+      "sha256": "9532cf1daeafac6ef93fedbdae5bc4cbfc36c098c733b5142f19cb2b77071151"
     },
     "weaponRoots/roots": {
       "bytes": 7790,
@@ -3285,52 +3303,52 @@
       "sha256": "4e77788a03cb4c5ddbf1f049c5414e7118dfb79807c64f37cf81dda8f358b181"
     },
     "wildlife/fontaine": {
-      "bytes": 4728,
+      "bytes": 4721,
       "extension": ".json",
       "scope": "wildlife/fontaine",
-      "sha256": "85341546cfe28835e54bad96a1ab170889018c5c9dcf1b70c1bec411e8561e79"
+      "sha256": "379a322c223c2ae109848c042ed6c4b2bd50549cbe36c2dc58ff5960d22f7e85"
     },
     "wildlife/inazuma": {
       "bytes": 322,
       "extension": ".json",
       "scope": "wildlife/inazuma",
-      "sha256": "a5e63192304279aeb58d19bf13ae874669266aa18c6ab1bac899d406a017feb0"
+      "sha256": "4c94f5c5825545ddde5bff3f942f0949bef3292637ee1fd77aab0f6cbfe73616"
     },
     "wildlife/liyue": {
       "bytes": 12088,
       "extension": ".json",
       "scope": "wildlife/liyue",
-      "sha256": "e0b839d2c227f4bac1dccf22e63c3d89eb4d2daac66b033c4b78cf5c0c6d1f8d"
+      "sha256": "e33214459f6c90500f95c4f9bfdab302732571b17fcfa08c0d2e5792597594f4"
     },
     "wildlife/mondstadt": {
-      "bytes": 10266,
+      "bytes": 10259,
       "extension": ".json",
       "scope": "wildlife/mondstadt",
-      "sha256": "e800444369052c37d2b60a44b8c69f81ce4699ee4e70d0bda21684f2ec6e520b"
+      "sha256": "7ff0dd544c4d608c4eb27a6ae38e8fde209fafcbdfed9daa3a9fea1c908bee0b"
     },
     "wildlife/natlan": {
       "bytes": 1093,
       "extension": ".json",
       "scope": "wildlife/natlan",
-      "sha256": "2092387714db253db162b113de39f476541077bc0cc984ac829a0c63a962075d"
+      "sha256": "62b242252e952bc75e5015f7e70f24112f467eeb65f48bda46f2f798169b3d7f"
     },
     "wildlife/nod-krai": {
-      "bytes": 1402,
+      "bytes": 1404,
       "extension": ".json",
       "scope": "wildlife/nod-krai",
-      "sha256": "923b9bf9c57319eb19f6210b904d18613f4a8399aa051b8d1730ab0512b78eb3"
+      "sha256": "50e1124ae38ee3ab1d2c04c6942f1446962c07ffc9e20df312f6153636207125"
     },
     "wildlife/snezhnaya": {
-      "bytes": 2023,
+      "bytes": 2022,
       "extension": ".json",
       "scope": "wildlife/snezhnaya",
-      "sha256": "d890bfa76738b934f25d332a8316f27df2717fe3caa86072288f5e8da514e9cd"
+      "sha256": "816a7100cf6393e308e00226eb04f3b34f6af5ee756b1b8241eecf56b9294301"
     },
     "wildlife/sumeru": {
-      "bytes": 1151,
+      "bytes": 1153,
       "extension": ".json",
       "scope": "wildlife/sumeru",
-      "sha256": "a9878f2570757364abebf79d774b1b62f11f5f7106dc4a0079d67dbac79b8a69"
+      "sha256": "3f50e2a193a19d2b97985e67d4da907017c4468492345936ff142e8c6927675c"
     },
     "windrise/ground-layers": {
       "bytes": 70065,

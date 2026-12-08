@@ -2,13 +2,13 @@ import type { ExcelRoleCombatAvatarConfigRow } from "#src/models/genshinAssets/i
 
 import { ExcelRoleCombatAvatarConfigRowFieldDumpKey } from "#src/models/genshinAssets/imaginarium/ExcelRoleCombatAvatarConfigRowFieldDumpKey";
 
-// Each field of an avatar config row under the key the 7.1 dump holds it at, the scrambled keys named by their evidence
+// Each field of an avatar config row under the key the 7.2 dump holds it at, the scrambled keys named by their evidence
 export const ExcelRoleCombatAvatarConfigRowFieldDumpKeyMap: Readonly<
   Record<keyof ExcelRoleCombatAvatarConfigRow, string>
 > = {
   [ExcelRoleCombatAvatarConfigRowFieldDumpKey.AvatarConfigId]: "avatarConfigId",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.ElementCodes]: "FMNCKJDCADH",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningCharacterIds]: "MFNFDFPOAMC",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningTrialIds]: "GCLLBFHCLFK",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.SpecialGuestIds]: "FKFHFHFGMEM",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.ElementCodes]: "PHGIBFDOKCF",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningCharacterIds]: "OMCLHELACMN",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningTrialIds]: "ENHOLEPEJOE",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.SpecialGuestIds]: "DJJFLFAGABA",
 };

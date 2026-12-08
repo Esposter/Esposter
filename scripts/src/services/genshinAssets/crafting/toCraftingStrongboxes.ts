@@ -25,7 +25,7 @@ export const toCraftingStrongboxes = ({
       const previewItemId = previewMap.get(decomposeRow.rewardPreviewId)?.previewItems[0]?.id;
       const displayItem = previewItemId === undefined ? undefined : displayItemMap.get(previewItemId);
       if (displayItem === undefined) return [];
-      const offerRow = offerRows.find((row) => row.EPLFOBEBPPG === displayItem.param);
+      const offerRow = offerRows.find((row) => row.LGEAPBPMCHD === displayItem.param);
       if (offerRow === undefined) return [];
       const pieceItemIds = Object.values(offerRow)
         .filter((value) => checkIsItemIdPair(value))

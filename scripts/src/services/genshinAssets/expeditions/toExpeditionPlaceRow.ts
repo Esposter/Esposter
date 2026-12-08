@@ -27,9 +27,9 @@ export const toExpeditionPlaceRow = (
   let rankLevel = 0;
   let statuePointId = 0;
   let questId = "";
-  for (const condition of row.MOOEHHLEOOB) {
+  for (const condition of row.openConditionVec) {
     // The table's default condition, the rank at zero, is written with no fields, and a rank is the default kind
-    const { AOCOBPPBOOL: value = 0, OLDPDBIPNHD: scene = 0, type = EXPEDITION_RANK_CONDITION } = condition;
+    const { para: value = 0, para2: scene = 0, type = EXPEDITION_RANK_CONDITION } = condition;
     if (type === EXPEDITION_RANK_CONDITION) rankLevel = Math.max(rankLevel, value);
     else if (type === EXPEDITION_POINT_CONDITION) {
       if (scene !== OPEN_WORLD_SCENE_ID)
@@ -40,7 +40,7 @@ export const toExpeditionPlaceRow = (
   }
   return {
     descriptionTextId: String(row.descriptionTextMapHash),
-    durations: row.PLLAFKOKDDE.map((duration) => {
+    durations: row.timeRewardVec.map((duration) => {
       const rewardPreview = rewardPreviews.get(duration.rewardPreview);
       if (!rewardPreview)
         throw new InvalidOperationError(
@@ -48,7 +48,7 @@ export const toExpeditionPlaceRow = (
           String(row.id),
           `has no reward preview ${duration.rewardPreview}`,
         );
-      return { hours: duration.AMICCHBIALF, items: toPreviewItems(rewardPreview) };
+      return { hours: duration.htime, items: toPreviewItems(rewardPreview) };
     }),
     id: row.id,
     nameTextId: String(row.nameTextMapHash),

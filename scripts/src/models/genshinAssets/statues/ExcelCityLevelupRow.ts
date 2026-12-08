@@ -6,7 +6,7 @@ export interface ExcelCityLevelupRow {
   actionVec: ExcelCityLevelupAction[];
   cityId: number;
   // Empty on level 1, which takes none: the dump writes an empty object for a default count and item
-  consumeItem: { itemId?: number; KMKNLDIOOND?: number };
+  consumeItem: { itemId?: number; itemNum?: number };
   level: number;
   rewardID: number;
   sceneId: number;

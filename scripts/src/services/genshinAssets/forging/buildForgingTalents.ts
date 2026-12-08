@@ -24,8 +24,8 @@ export const buildForgingTalents = (): Record<string, unknown> => {
     [`${GameDataset.Forging}/talents`]: readPlayableAvatarRows()
       .flatMap((avatarRow) => {
         const forgeTalent = getCharacterSkillDepotRows(avatarRow, skillDepotMap, skillMap)
-          .flatMap(({ LLEFDMDOMGG, talents }) =>
-            [...LLEFDMDOMGG.map(({ proudSkillGroupId }) => proudSkillGroupId), ...talents].flatMap(
+          .flatMap(({ inherentProudSkillOpens, talents }) =>
+            [...inherentProudSkillOpens.map(({ proudSkillGroupId }) => proudSkillGroupId), ...talents].flatMap(
               (groupId) => forgeTalentMap.get(groupId) ?? [],
             ),
           )

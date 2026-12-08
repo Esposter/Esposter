@@ -12,20 +12,20 @@ import { takeOne } from "@esposter/shared";
 
 // The kind rules a blossom refresh row opens: one for a ley line kind, none for a refresh that is not one
 export const toKindRules = (
-  { KNHAALNEMLL, OFGHJMOLMNA, refreshType }: ExcelBlossomRefreshRow,
+  { dropVec, refreshCondVec, refreshType }: ExcelBlossomRefreshRow,
   rewardPreviews: ReadonlyMap<number, ExcelRewardPreviewRow>,
 ): OutcropKindRule[] => {
   const kind = LeyLineRefreshKindMap[refreshType];
-  const playerLevelCondition = KNHAALNEMLL.find(({ type }) => type === PLAYER_LEVEL_CONDITION_TYPE);
+  const playerLevelCondition = refreshCondVec.find(({ type }) => type === PLAYER_LEVEL_CONDITION_TYPE);
   if (kind === undefined || playerLevelCondition === undefined) return [];
   return [
     {
       kind,
       playerLevel: takeOne(playerLevelCondition.param, 0),
-      unlockCityIds: KNHAALNEMLL.filter(({ type }) => type === AREA_UNLOCK_CONDITION_TYPE).map(({ param }) =>
-        takeOne(param, 0),
-      ),
-      worldLevelRewards: toWorldLevelRewards(OFGHJMOLMNA, refreshType, rewardPreviews),
+      unlockCityIds: refreshCondVec
+        .filter(({ type }) => type === AREA_UNLOCK_CONDITION_TYPE)
+        .map(({ param }) => takeOne(param, 0)),
+      worldLevelRewards: toWorldLevelRewards(dropVec, refreshType, rewardPreviews),
     },
   ];
 };

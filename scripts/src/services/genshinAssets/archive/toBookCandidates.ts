@@ -13,16 +13,16 @@ export const toBookCandidates = (
   codexRows: readonly ExcelBooksCodexRow[],
   materialRows: readonly Pick<MaterialRow, "id" | "nameTextMapHash">[],
   documentRows: readonly ExcelDocumentRow[],
-  localizationRows: readonly Pick<ExcelLocalizationRow, "id" | "unnamed84">[],
+  localizationRows: readonly Pick<ExcelLocalizationRow, "id" | "unnamed38">[],
 ): BookCandidate[] => {
   const nameTextMapHashMap = new Map(materialRows.map(({ id, nameTextMapHash }) => [id, nameTextMapHash]));
   const documentMap = new Map(documentRows.map((documentRow) => [documentRow.id, documentRow]));
   const bodyTextIds = new Set(
-    localizationRows.filter(({ unnamed84 }) => unnamed84 === LOC_TEXT_ASSET_TYPE).map(({ id }) => id),
+    localizationRows.filter(({ unnamed38 }) => unnamed38 === LOC_TEXT_ASSET_TYPE).map(({ id }) => id),
   );
   return codexRows.flatMap(({ id, isDisuse, materialId, sortOrder }) => {
     const nameTextMapHash = nameTextMapHashMap.get(materialId);
-    const bodyId = documentMap.get(materialId)?.questIDList[0];
+    const bodyId = documentMap.get(materialId)?.PLOJOMIPJGH[0];
     if (isDisuse || nameTextMapHash === undefined || bodyId === undefined || !bodyTextIds.has(bodyId)) return [];
     return [{ bodyId, id, materialId, nameTextMapHash, sortOrder }];
   });

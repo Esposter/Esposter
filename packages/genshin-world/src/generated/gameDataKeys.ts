@@ -384,6 +384,8 @@ export const GameDataKeys = {
     snezhnayaOffering01: "offerings/snezhnayaOffering01",
     snezhnayaOffering02: "offerings/snezhnayaOffering02",
     snezhnayaOffering03: "offerings/snezhnayaOffering03",
+    snezhnayaOffering04: "offerings/snezhnayaOffering04",
+    snezhnayaOffering05: "offerings/snezhnayaOffering05",
     tonaFlame: "offerings/tonaFlame",
     treeOfDreams: "offerings/treeOfDreams",
     votiveRainjade: "offerings/votiveRainjade",
@@ -547,7 +549,11 @@ export const GameDataKeys = {
       Korean: "splash/titleLogo/Korean",
     },
   },
-  standingTalks: { favours: "standingTalks/favours", residents: "standingTalks/residents" },
+  standingTalks: {
+    favours: "standingTalks/favours",
+    potCompanions: "standingTalks/potCompanions",
+    residents: "standingTalks/residents",
+  },
   standingTalkText: {
     ChineseSimplified: "standingTalkText/ChineseSimplified",
     ChineseTraditional: "standingTalkText/ChineseTraditional",

@@ -10,8 +10,8 @@ describe(toBookCandidates, () => {
   const BODY_ID = 20;
   const NAME_TEXT_MAP_HASH = 30;
   const materialRows = [{ id: MATERIAL_ID, nameTextMapHash: NAME_TEXT_MAP_HASH }];
-  const documentRows: ExcelDocumentRow[] = [{ documentType: "Book", id: MATERIAL_ID, questIDList: [BODY_ID] }];
-  const localizationRows = [{ id: BODY_ID, unnamed84: LOC_TEXT_ASSET_TYPE }];
+  const documentRows: ExcelDocumentRow[] = [{ documentType: "Book", id: MATERIAL_ID, PLOJOMIPJGH: [BODY_ID] }];
+  const localizationRows = [{ id: BODY_ID, unnamed38: LOC_TEXT_ASSET_TYPE }];
 
   test("joins a codex row to its material's name and its document's body, keeping the codex's order", () => {
     expect.hasAssertions();

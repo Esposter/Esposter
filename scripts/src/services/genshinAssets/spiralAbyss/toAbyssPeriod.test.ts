@@ -15,9 +15,9 @@ describe(toAbyssPeriod, () => {
     closeTime: "1970-02-01 03:59:59",
     descTextMapHash: BLESSING_DESCRIPTION_HASH,
     icon: BLESSING_ICON,
-    LHOGNLPBILP: [{ EFPMEPJHIKD: FLOOR_IDS, EHNDJIHDENA: "1970-01-01 00:00:00" }, {}],
     rewardGroup: REWARD_GROUP,
     scheduleId: SCHEDULE_ID,
+    schedules: [{ floorList: FLOOR_IDS, openTime: "1970-01-01 00:00:00" }, {}],
   };
 
   test("should open the period at its first set's moment and close it at its close time, with its blessing, reading the empty later set as none", () => {
@@ -39,7 +39,7 @@ describe(toAbyssPeriod, () => {
   test("should refuse a first set with no moment rather than start the period at an empty time", () => {
     expect.hasAssertions();
 
-    const momentless: ExcelTowerScheduleRow = { ...row, LHOGNLPBILP: [{ EFPMEPJHIKD: FLOOR_IDS }] };
+    const momentless: ExcelTowerScheduleRow = { ...row, schedules: [{ floorList: FLOOR_IDS }] };
 
     expect(() => toAbyssPeriod(momentless)).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: 1, has a first set with no floors or no start]`,

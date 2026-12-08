@@ -11,8 +11,8 @@ import { masterlessLevelLiftSchema } from "genshin-world/definitions";
 export const getMasterlessLevelLifts = (): MasterlessLevelLift[] =>
   readExcelTable<ExcelAvatarExtraLevelRow>(AVATAR_EXTRA_LEVEL_TABLE_NAME, {
     costItems: "costItems",
-    fromLevel: "DEJBOJMHHJB",
-    level: "BBPEGJLEEEC",
+    fromLevel: "DEBJGHMLJKG",
+    level: "IICJAJNFIOC",
   }).map(({ costItems, fromLevel, level }) =>
     masterlessLevelLiftSchema.parse({ count: takeOne(costItems, 0).count, fromLevel, level }),
   );

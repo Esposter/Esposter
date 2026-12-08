@@ -24,7 +24,7 @@ describe(toMails, () => {
     contentTextMapHash: 1,
     expireDays: 365,
     id: 9,
-    isStar: true,
+    OAOJAGPMNPM: true,
     senderTextMapHash: 2,
     titleTextMapHash: 3,
   };

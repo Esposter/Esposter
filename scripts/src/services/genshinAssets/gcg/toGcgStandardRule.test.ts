@@ -22,7 +22,7 @@ describe(toGcgStandardRule, () => {
     const ruleRow: ExcelGcgRuleRow = {
       drawCardNum: DRAW_COUNT,
       elementReactionList: [CRYO_PYRO_REACTION_ID, ANEMO_CRYO_REACTION_ID],
-      handCardLimit: HAND_CARD_LIMIT,
+      GGMHGAOOLCH: HAND_CARD_LIMIT,
       id: 2,
     };
 
@@ -42,7 +42,7 @@ describe(toGcgStandardRule, () => {
     const ruleRow: ExcelGcgRuleRow = {
       drawCardNum: DRAW_COUNT,
       elementReactionList: [CRYO_PYRO_REACTION_ID, MISSING_REACTION_ID],
-      handCardLimit: HAND_CARD_LIMIT,
+      GGMHGAOOLCH: HAND_CARD_LIMIT,
       id: 2,
     };
 

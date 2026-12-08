@@ -53,8 +53,8 @@ describe(toCraftingStrongboxes, () => {
     AAAAAAAAAAA: [FIRST_PIECE_ID + 1, FIRST_PIECE_ID],
     BBBBBBBBBBB: [OTHER_SET_PIECE_ID, OTHER_SET_PIECE_ID],
     CCCCCCCCCCC: [6600, 3400],
-    EPLFOBEBPPG: SET_ID,
     id: 1,
+    LGEAPBPMCHD: SET_ID,
   };
 
   test("a strongbox takes its set and pieces from its display item and offer row", () => {

@@ -3,6 +3,6 @@
 export interface ExcelGcgRuleRow {
   drawCardNum: number;
   elementReactionList: number[];
-  handCardLimit: number;
+  GGMHGAOOLCH: number;
   id: number;
 }

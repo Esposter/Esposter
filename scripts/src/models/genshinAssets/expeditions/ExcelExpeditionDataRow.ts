@@ -7,7 +7,7 @@ export interface ExcelExpeditionDataRow {
   cityId: number;
   descriptionTextMapHash: number;
   id: number;
-  MOOEHHLEOOB: ExcelExpeditionCondition[];
   nameTextMapHash: number;
-  PLLAFKOKDDE: ExcelExpeditionDuration[];
+  openConditionVec: ExcelExpeditionCondition[];
+  timeRewardVec: ExcelExpeditionDuration[];
 }

@@ -35,18 +35,18 @@ describe(getCharacterSkillDepotRows, () => {
       },
     ],
   ]);
-  const OWN_DEPOT: ExcelSkillDepotRow = { energySkill: 0, id: 1, LLEFDMDOMGG: [], skills: [], talents: [] };
+  const OWN_DEPOT: ExcelSkillDepotRow = { energySkill: 0, id: 1, inherentProudSkillOpens: [], skills: [], talents: [] };
   const FIRE_DEPOT: ExcelSkillDepotRow = {
     energySkill: FIRE_BURST_ID,
     id: 2,
-    LLEFDMDOMGG: [],
+    inherentProudSkillOpens: [],
     skills: [],
     talents: [],
   };
   const WIND_DEPOT: ExcelSkillDepotRow = {
     energySkill: WIND_BURST_ID,
     id: 3,
-    LLEFDMDOMGG: [],
+    inherentProudSkillOpens: [],
     skills: [],
     talents: [],
   };

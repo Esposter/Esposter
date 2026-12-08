@@ -6,8 +6,8 @@ describe(renameDumpKeys, () => {
     expect.hasAssertions();
 
     expect(
-      renameDumpKeys<{ endTimeStr: number; scheduleId: number }>([{ IENPIBICGCC: 2, scheduleId: 1 }], {
-        endTimeStr: "IENPIBICGCC",
+      renameDumpKeys<{ endTimeStr: number; scheduleId: number }>([{ LDIDGKJFPFA: 2, scheduleId: 1 }], {
+        endTimeStr: "LDIDGKJFPFA",
         scheduleId: "scheduleId",
       }),
     ).toStrictEqual([{ endTimeStr: 2, scheduleId: 1 }]);

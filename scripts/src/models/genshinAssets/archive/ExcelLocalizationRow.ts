@@ -11,12 +11,12 @@ export interface ExcelLocalizationRow {
   itPath: string;
   jpPath: string;
   krPath: string;
-  MBOPLLJEHCJ: string;
+  OKIHBKFCDND: string;
   ptPath: string;
   ruPath: string;
   tcPath: string;
   thPath: string;
   trPath: string;
-  unnamed84: number;
+  unnamed38: number;
   viPath: string;
 }

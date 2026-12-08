@@ -26,7 +26,7 @@ export const buildQuestChapters = (): QuestChapter[] => {
     readExcelTable<DumpedChapter>(CHAPTER_TABLE_NAME).map((chapter) => [chapter.id, chapter] as const),
   );
   const cityIdNameMap = new Map(
-    readExcelTable<DumpedCity>(CITY_TABLE_NAME).map((city) => [city.cityId, city.cityNameTextMapHash] as const),
+    readExcelTable<DumpedCity>(CITY_TABLE_NAME).map((city) => [city.cityId, city.CCOHMABLMMK] as const),
   );
   const mainQuests = readExcelTable<DumpedMainQuest>(MAIN_QUEST_TABLE_NAME);
   const itemIdRankLevelMap = new Map(

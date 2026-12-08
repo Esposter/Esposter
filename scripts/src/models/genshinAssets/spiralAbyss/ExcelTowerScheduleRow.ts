@@ -6,7 +6,7 @@ export interface ExcelTowerScheduleRow {
   closeTime: string;
   descTextMapHash: number;
   icon: string;
-  LHOGNLPBILP: { EFPMEPJHIKD?: number[]; EHNDJIHDENA?: string }[];
   rewardGroup: number;
   scheduleId: number;
+  schedules: { floorList?: number[]; openTime?: string }[];
 }

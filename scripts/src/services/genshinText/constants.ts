@@ -173,7 +173,7 @@ export const GameLanguageSdkFileMap: Record<GameLanguage, string> = {
 // With other content, at the one commit the install's build is read from. A branch moves with each patch, so a run
 // Names a commit and never a branch. Its directories' trees give each file's git blob sha, which decides whether a file
 // Held is replaced, and list every file, where the contents API stops at a thousand
-export const ANIME_GAME_DATA_COMMIT = "792978e5503ecfba73dcb3562ed44a0d35a2abe2";
+export const ANIME_GAME_DATA_COMMIT = "a311cd77d7dafbd2bedc7d3cac4e986c6125b586";
 export const ANIME_GAME_DATA_URL: string = `https://raw.githubusercontent.com/DimbreathBot/AnimeGameData/${ANIME_GAME_DATA_COMMIT}`;
 export const ANIME_GAME_DATA_TREES_URL = "https://api.github.com/repos/DimbreathBot/AnimeGameData/git/trees";
 // The text source as a provenance stamp names it, and the code the dump's outputs depend on, whose commits the stamp

@@ -21,7 +21,7 @@ export const toCharacterTalentKit = (
     const nameTextMapHash = skillMap.get(skillId)?.nameTextMapHash;
     return nameTextMapHash ? String(nameTextMapHash) : "";
   };
-  for (const { energySkill, LLEFDMDOMGG, skills } of depotRows) {
+  for (const { energySkill, inherentProudSkillOpens, skills } of depotRows) {
     const [normalAttackSkillId, elementalSkillId] = skills;
     const talentGroupIds = {
       [CombatTalent.ElementalBurst]: getProudSkillGroupId(energySkill),
@@ -36,9 +36,11 @@ export const toCharacterTalentKit = (
     if (Object.values(talentGroupIds).every((groupId) => groupId > 0))
       return characterTalentKitSchema.parse({
         characterId,
-        passives: LLEFDMDOMGG.flatMap(({ DHIEHDPAFGI, proudSkillGroupId }) => {
+        passives: inherentProudSkillOpens.flatMap(({ needAvatarPromoteLevel, proudSkillGroupId }) => {
           const nameTextId = proudSkillNameTextIdMap.get(proudSkillGroupId);
-          return proudSkillGroupId > 0 && nameTextId ? [{ nameTextId, phase: DHIEHDPAFGI, proudSkillGroupId }] : [];
+          return proudSkillGroupId > 0 && nameTextId
+            ? [{ nameTextId, phase: needAvatarPromoteLevel, proudSkillGroupId }]
+            : [];
         }),
         talentGroupIds,
         talentNames: Object.fromEntries(

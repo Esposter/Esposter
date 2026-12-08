@@ -26,4 +26,6 @@ export const OfferingIdKindMap: Partial<Record<number, OfferingKind>> = {
   20: OfferingKind.SnezhnayaOffering01,
   21: OfferingKind.SnezhnayaOffering02,
   22: OfferingKind.SnezhnayaOffering03,
+  23: OfferingKind.SnezhnayaOffering04,
+  24: OfferingKind.SnezhnayaOffering05,
 };

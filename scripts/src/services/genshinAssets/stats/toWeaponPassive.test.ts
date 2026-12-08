@@ -56,7 +56,7 @@ describe(toWeaponPassive, () => {
       toWeaponPassive(
         [
           {
-            addProps: [{ GGKIEIJLCJJ: 0.2, propType: "FIGHT_PROP_ATTACK_PERCENT" }, {}, {}],
+            addProps: [{ propType: "FIGHT_PROP_ATTACK_PERCENT", value: 0.2 }, {}, {}],
             descTextMapHash: 1,
             id: AFFIX_ID,
             level: 0,
@@ -64,7 +64,7 @@ describe(toWeaponPassive, () => {
             paramList: [0.2, 0, 0, 0],
           },
           {
-            addProps: [{ GGKIEIJLCJJ: 0.1, propType: "FIGHT_PROP_NAMES_NO_ATTRIBUTE" }, {}, {}],
+            addProps: [{ propType: "FIGHT_PROP_NAMES_NO_ATTRIBUTE", value: 0.1 }, {}, {}],
             descTextMapHash: 2,
             id: AFFIX_ID,
             level: 1,

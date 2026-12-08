@@ -2,6 +2,6 @@
 // Text hash and the areas it holds, which are the game's own level-one areas its region is read off
 export interface DumpedCity {
   areaIdVec: number[];
+  CCOHMABLMMK: number;
   cityId: number;
-  cityNameTextMapHash: number;
 }

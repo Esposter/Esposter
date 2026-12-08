@@ -132,6 +132,8 @@ export const TalentMultiplierLoaderMap: Readonly<
   10000131: readTalentMultiplierEntry("10000131"),
   10000132: readTalentMultiplierEntry("10000132"),
   10000133: readTalentMultiplierEntry("10000133"),
+  10000136: readTalentMultiplierEntry("10000136"),
+  10000137: readTalentMultiplierEntry("10000137"),
   10000140: readTalentMultiplierEntry("10000140"),
   10000143: readTalentMultiplierEntry("10000143"),
   10000148: readTalentMultiplierEntry("10000148"),

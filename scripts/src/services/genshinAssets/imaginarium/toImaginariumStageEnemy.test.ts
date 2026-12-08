@@ -8,17 +8,17 @@ describe(toImaginariumStageEnemy, () => {
   const monsterCurveRows: MonsterCurveRow[] = [
     {
       curveInfos: [
-        { GGKIEIJLCJJ: 1, type: "GROW_CURVE_HP_S4" },
-        { GGKIEIJLCJJ: 1, type: "GROW_CURVE_ATTACK_S4" },
-        { GGKIEIJLCJJ: 1, type: "GROW_CURVE_DEFENSE_S4" },
+        { type: "GROW_CURVE_HP_S4", value: 1 },
+        { type: "GROW_CURVE_ATTACK_S4", value: 1 },
+        { type: "GROW_CURVE_DEFENSE_S4", value: 1 },
       ],
       level: 1,
     },
     {
       curveInfos: [
-        { GGKIEIJLCJJ: 2.5, type: "GROW_CURVE_HP_S4" },
-        { GGKIEIJLCJJ: 2, type: "GROW_CURVE_ATTACK_S4" },
-        { GGKIEIJLCJJ: 1.25, type: "GROW_CURVE_DEFENSE_S4" },
+        { type: "GROW_CURVE_HP_S4", value: 2.5 },
+        { type: "GROW_CURVE_ATTACK_S4", value: 2 },
+        { type: "GROW_CURVE_DEFENSE_S4", value: 1.25 },
       ],
       level: 2,
     },

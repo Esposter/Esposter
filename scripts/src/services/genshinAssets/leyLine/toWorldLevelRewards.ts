@@ -11,7 +11,7 @@ export const toWorldLevelRewards = (
   refreshType: string,
   rewardPreviews: ReadonlyMap<number, ExcelRewardPreviewRow>,
 ): OutcropKindRule["worldLevelRewards"] =>
-  rewards.map(({ DANEGNOIKLH: previewId }) => {
+  rewards.map(({ previewReward: previewId }) => {
     const rewardPreview = rewardPreviews.get(previewId);
     if (!rewardPreview)
       throw new InvalidOperationError(Operation.Read, refreshType, `has no reward preview ${previewId}`);

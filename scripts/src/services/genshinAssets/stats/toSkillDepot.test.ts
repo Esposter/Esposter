@@ -56,7 +56,7 @@ describe(toSkillDepot, () => {
     const row: ExcelSkillDepotRow = {
       energySkill: BURST_ID,
       id: DEPOT_ID,
-      LLEFDMDOMGG: [],
+      inherentProudSkillOpens: [],
       skills: [0, SKILL_ID, 0, 0],
       talents: [],
     };
@@ -74,7 +74,7 @@ describe(toSkillDepot, () => {
     const row: ExcelSkillDepotRow = {
       energySkill: ELEMENTLESS_BURST_ID,
       id: DEPOT_ID,
-      LLEFDMDOMGG: [],
+      inherentProudSkillOpens: [],
       skills: [0, 0, 0, 0],
       talents: [],
     };
@@ -91,7 +91,7 @@ describe(toSkillDepot, () => {
     const row: ExcelSkillDepotRow = {
       energySkill: 0,
       id: DEPOT_ID,
-      LLEFDMDOMGG: [],
+      inherentProudSkillOpens: [],
       skills: [0, SKILL_ID, 0, 0],
       talents: [],
     };
@@ -105,7 +105,7 @@ describe(toSkillDepot, () => {
     const row: ExcelSkillDepotRow = {
       energySkill: 0,
       id: DEPOT_ID,
-      LLEFDMDOMGG: [],
+      inherentProudSkillOpens: [],
       skills: [0, 0, 0, 0],
       talents: [],
     };

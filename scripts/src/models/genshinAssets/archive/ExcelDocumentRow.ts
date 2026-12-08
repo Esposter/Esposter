@@ -3,5 +3,5 @@
 export interface ExcelDocumentRow {
   documentType: string;
   id: number;
-  questIDList: number[];
+  PLOJOMIPJGH: number[];
 }

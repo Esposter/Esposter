@@ -14,7 +14,7 @@ export const toGcgStandardRule = (
   reactionRows: ExcelGcgElementReactionRow[],
 ): GcgStandardRule => ({
   drawCount: ruleRow.drawCardNum,
-  handCardLimit: ruleRow.handCardLimit,
+  handCardLimit: ruleRow.GGMHGAOOLCH,
   reactions: ruleRow.elementReactionList.map((reactionId) => {
     const reactionRow = reactionRows.find(({ id }) => id === reactionId);
     if (!reactionRow)

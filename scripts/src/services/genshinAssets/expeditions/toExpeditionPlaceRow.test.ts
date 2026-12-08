@@ -31,13 +31,13 @@ describe(toExpeditionPlaceRow, () => {
     cityId: 1,
     descriptionTextMapHash: DESCRIPTION_TEXT_HASH,
     id: PLACE_ID,
-    MOOEHHLEOOB: [
-      { AOCOBPPBOOL: RANK_LEVEL, OLDPDBIPNHD: 0, type: "EXP_OPEN_COND_LEVEL" },
-      { AOCOBPPBOOL: STATUE_POINT_ID, OLDPDBIPNHD: OPEN_WORLD_SCENE_ID, type: "EXP_OPEN_COND_POINT" },
-      { AOCOBPPBOOL: 0, OLDPDBIPNHD: 0, type: "EXP_OPEN_COND_LEVEL" },
-    ],
     nameTextMapHash: NAME_TEXT_HASH,
-    PLLAFKOKDDE: [{ AEJAMHLHEIE: 205_010_100, AMICCHBIALF: HOURS, rewardPreview: REWARD_PREVIEW_ID }],
+    openConditionVec: [
+      { para: RANK_LEVEL, para2: 0, type: "EXP_OPEN_COND_LEVEL" },
+      { para: STATUE_POINT_ID, para2: OPEN_WORLD_SCENE_ID, type: "EXP_OPEN_COND_POINT" },
+      { para: 0, para2: 0, type: "EXP_OPEN_COND_LEVEL" },
+    ],
+    timeRewardVec: [{ htime: HOURS, rewardDropId: 205_010_100, rewardPreview: REWARD_PREVIEW_ID }],
   };
 
   test("should read the rank, statue and durations of a place with its reward preview's items", () => {
@@ -57,7 +57,7 @@ describe(toExpeditionPlaceRow, () => {
   test("should read a rank condition the dump leaves untyped as the rank", () => {
     expect.hasAssertions();
 
-    const untypedRow: ExcelExpeditionDataRow = { ...row, MOOEHHLEOOB: [{ AOCOBPPBOOL: RANK_LEVEL, OLDPDBIPNHD: 0 }] };
+    const untypedRow: ExcelExpeditionDataRow = { ...row, openConditionVec: [{ para: RANK_LEVEL, para2: 0 }] };
 
     expect(toExpeditionPlaceRow(untypedRow, previews, ExpeditionRegion.Mondstadt).rankLevel).toBe(RANK_LEVEL);
   });
@@ -65,7 +65,7 @@ describe(toExpeditionPlaceRow, () => {
   test("should read an empty condition as the rank at zero, so a rank beside it stays a number", () => {
     expect.hasAssertions();
 
-    const emptyRow: ExcelExpeditionDataRow = { ...row, MOOEHHLEOOB: [{ AOCOBPPBOOL: RANK_LEVEL }, {}] };
+    const emptyRow: ExcelExpeditionDataRow = { ...row, openConditionVec: [{ para: RANK_LEVEL }, {}] };
 
     expect(toExpeditionPlaceRow(emptyRow, previews, ExpeditionRegion.Mondstadt).rankLevel).toBe(RANK_LEVEL);
   });
@@ -75,7 +75,7 @@ describe(toExpeditionPlaceRow, () => {
 
     const otherSceneRow: ExcelExpeditionDataRow = {
       ...row,
-      MOOEHHLEOOB: [{ AOCOBPPBOOL: STATUE_POINT_ID, OLDPDBIPNHD: 4, type: "EXP_OPEN_COND_POINT" }],
+      openConditionVec: [{ para: STATUE_POINT_ID, para2: 4, type: "EXP_OPEN_COND_POINT" }],
     };
 
     expect(() =>

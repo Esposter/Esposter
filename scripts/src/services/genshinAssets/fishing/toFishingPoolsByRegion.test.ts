@@ -16,7 +16,7 @@ describe(toFishingPoolsByRegion, () => {
     [DAY_STOCK_ID, { fishWeight: { "1": 300 }, id: DAY_STOCK_ID, type: FishingStockType.Day }],
   ]);
   const cityRegionMap = toCityRegionMap(
-    [{ areaIdVec: [NOD_KRAI_AREA_ID], cityId: NOD_KRAI_CITY_ID, cityNameTextMapHash: 1 }],
+    [{ areaIdVec: [NOD_KRAI_AREA_ID], CCOHMABLMMK: 1, cityId: NOD_KRAI_CITY_ID }],
     new Map([[NOD_KRAI_AREA_ID, { areaId: "paha-isle", region: "nod-krai" }]]),
   );
 

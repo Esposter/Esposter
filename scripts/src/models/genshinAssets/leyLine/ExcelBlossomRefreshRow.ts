@@ -5,7 +5,7 @@ import type { ExcelBlossomRefreshReward } from "#src/models/genshinAssets/leyLin
 // Opens by and the reward each World Level's claim gives, the dump's own names for those lists kept
 export interface ExcelBlossomRefreshRow {
   cityId: number;
-  KNHAALNEMLL: ExcelBlossomRefreshCondition[];
-  OFGHJMOLMNA: ExcelBlossomRefreshReward[];
+  dropVec: ExcelBlossomRefreshReward[];
+  refreshCondVec: ExcelBlossomRefreshCondition[];
   refreshType: string;
 }

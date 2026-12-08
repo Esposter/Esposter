@@ -22,26 +22,26 @@ describe(toLeyLineRegions, () => {
   const refreshRows: ExcelBlossomRefreshRow[] = [
     {
       cityId: FIRST_CITY_ID,
-      KNHAALNEMLL: [{ param: [8], type: PLAYER_LEVEL_CONDITION_TYPE }],
-      OFGHJMOLMNA: [
-        { DANEGNOIKLH: FIRST_PREVIEW_ID, EPOBLCBBIMB: 1 },
-        { DANEGNOIKLH: SECOND_PREVIEW_ID, EPOBLCBBIMB: 2 },
+      dropVec: [
+        { dropId: 1, previewReward: FIRST_PREVIEW_ID },
+        { dropId: 2, previewReward: SECOND_PREVIEW_ID },
       ],
+      refreshCondVec: [{ param: [8], type: PLAYER_LEVEL_CONDITION_TYPE }],
       refreshType: "BLOSSOM_REFRESH_EXP",
     },
     {
       cityId: FIRST_CITY_ID,
-      KNHAALNEMLL: [{ param: [2], type: PLAYER_LEVEL_CONDITION_TYPE }],
-      OFGHJMOLMNA: [],
+      dropVec: [],
+      refreshCondVec: [{ param: [2], type: PLAYER_LEVEL_CONDITION_TYPE }],
       refreshType: "BLOSSOM_REFRESH_CRYSTAL",
     },
     {
       cityId: SECOND_CITY_ID,
-      KNHAALNEMLL: [
+      dropVec: [{ dropId: 3, previewReward: SECOND_PREVIEW_ID }],
+      refreshCondVec: [
         { param: [18], type: PLAYER_LEVEL_CONDITION_TYPE },
         { param: [SECOND_CITY_ID], type: AREA_UNLOCK_CONDITION_TYPE },
       ],
-      OFGHJMOLMNA: [{ DANEGNOIKLH: SECOND_PREVIEW_ID, EPOBLCBBIMB: 3 }],
       refreshType: "BLOSSOM_REFRESH_SCOIN",
     },
   ];

@@ -11,7 +11,7 @@ export const toStatueLevelRow = (
   { actionVec, consumeItem, level }: ExcelCityLevelupRow,
   rewardRow: ExcelRewardRow,
 ): StatueLevelRow => ({
-  itemCount: consumeItem.KMKNLDIOOND ?? 0,
+  itemCount: consumeItem.itemNum ?? 0,
   itemId: consumeItem.itemId ?? 0,
   level,
   rewards: toRewardItems(rewardRow),

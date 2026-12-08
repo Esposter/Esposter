@@ -11,7 +11,7 @@ export const toLevelCurves = (monsterCurveRows: readonly MonsterCurveRow[]): Map
     Array.from(curves, (curve) => [
       curve,
       monsterCurveRows.map(({ curveInfos, level }) => {
-        const value = curveInfos.find(({ type }) => type === curve)?.GGKIEIJLCJJ;
+        const value = curveInfos.find(({ type }) => type === curve)?.value;
         if (value === undefined) throw new InvalidOperationError(Operation.Read, curve, `has no level ${level}`);
         return value;
       }),

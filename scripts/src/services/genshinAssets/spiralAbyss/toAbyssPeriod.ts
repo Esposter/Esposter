@@ -9,10 +9,10 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // So an absent list reads as empty there, while a first set missing its floors or its moment is refused, since a period
 // Cannot start at no time
 export const toAbyssPeriod = (row: ExcelTowerScheduleRow): AbyssPeriod => {
-  const firstSet = row.LHOGNLPBILP.at(0);
-  if (firstSet === undefined || row.LHOGNLPBILP.slice(1).some(({ EFPMEPJHIKD = [] }) => EFPMEPJHIKD.length > 0))
+  const firstSet = row.schedules.at(0);
+  if (firstSet === undefined || row.schedules.slice(1).some(({ floorList = [] }) => floorList.length > 0))
     throw new InvalidOperationError(Operation.Read, String(row.scheduleId), "has more than one set of floors");
-  if (firstSet.EFPMEPJHIKD === undefined || firstSet.EHNDJIHDENA === undefined)
+  if (firstSet.floorList === undefined || firstSet.openTime === undefined)
     throw new InvalidOperationError(
       Operation.Read,
       String(row.scheduleId),
@@ -21,9 +21,9 @@ export const toAbyssPeriod = (row: ExcelTowerScheduleRow): AbyssPeriod => {
   return {
     blessing: { descriptionTextHash: row.descTextMapHash, icon: row.icon, nameTextHash: row.buffnameTextMapHash },
     closesAt: row.closeTime.replace(" ", "T"),
-    floorIds: firstSet.EFPMEPJHIKD,
+    floorIds: firstSet.floorList,
     id: row.scheduleId,
     rewardGroup: row.rewardGroup,
-    startsAt: firstSet.EHNDJIHDENA.replace(" ", "T"),
+    startsAt: firstSet.openTime.replace(" ", "T"),
   };
 };
