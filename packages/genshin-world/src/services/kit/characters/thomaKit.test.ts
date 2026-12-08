@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitShieldAbsorbedEvent } from "#src/models/kit/KitShieldAbsorbedEvent";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -28,6 +29,7 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const THOMA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, THOMA_CHARACTER_ID);
+const ALLY_CHARACTER_ID = 10_000_021;
 const createThomaCombatant = (): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -94,6 +96,15 @@ const readFieryCollapseAdditiveBaseDamage = (ascension: number): number | undefi
     ? fieryCollapse.hits[0]?.additiveBaseDamageBonus?.(combatant)
     : undefined;
 };
+
+// The shield absorb Thoma's shield takes from a strike on the character it struck
+const absorbed = (struckCharacterId: number): KitShieldAbsorbedEvent => ({
+  amount: 100,
+  characterId: THOMA_CHARACTER_ID,
+  health: 500,
+  kind: KitEventKind.ShieldAbsorbed,
+  struckCharacterId,
+});
 
 const readOoyoroiSeconds = (constellationCount: number): number | undefined => {
   const combatant = { ...createThomaCombatant(), constellationCount };
@@ -258,6 +269,25 @@ describe(createThomaKitBehaviour, () => {
       [0, 0],
       [0, 0],
     ]);
+  });
+
+  test("constellation 1 cuts Blazing Blessing's and Crimson Ooyoroi's cooldowns by 3 seconds when a protected ally is attacked, once every 20 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createThomaCombatant(), constellationCount: 1 };
+    const context = createKitTestContext(combatant);
+    const member = getPartyMember(context.party, THOMA_CHARACTER_ID);
+    member.skillCooldownSeconds = 10;
+    member.burstCooldownSeconds = 10;
+
+    THOMA_KIT.onKitEvent?.(absorbed(THOMA_CHARACTER_ID), context, combatant);
+
+    expect([member.skillCooldownSeconds, member.burstCooldownSeconds]).toStrictEqual([10, 10]);
+
+    THOMA_KIT.onKitEvent?.(absorbed(ALLY_CHARACTER_ID), context, combatant);
+    THOMA_KIT.onKitEvent?.(absorbed(ALLY_CHARACTER_ID), context, combatant);
+
+    expect([member.skillCooldownSeconds, member.burstCooldownSeconds]).toStrictEqual([7, 7]);
   });
 });
 

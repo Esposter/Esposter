@@ -90,10 +90,20 @@ From Constellation 6, each Blazing Blessing SHALL give the team 15% DMG on norma
 
 ### Requirement: Unbuilt Thoma effects
 
-Thoma's Ascension 1 passive, Constellation 1 and Fiery Collapse on a shielded character's damage SHALL NOT take effect.
+Thoma's Ascension 1 passive and Fiery Collapse on a shielded character's damage SHALL NOT take effect.
 
 #### Scenario: Unbuilt effects do nothing
 
-- **GIVEN** Thoma has his Ascension 1 passive or Constellation 1 unlocked
+- **GIVEN** Thoma has his Ascension 1 passive unlocked
 - **WHEN** the player fights with Thoma
 - **THEN** that effect has no effect
+
+### Requirement: Constellation 1 cuts Thoma's cooldowns when a protected ally is attacked
+
+Constellation 1 SHALL cut Blazing Blessing's and Crimson Ooyoroi's cooldowns by 3 seconds when a character Blazing Barrier protects, other than Thoma, is attacked, once every 20 seconds.
+
+#### Scenario: A protected ally is attacked
+
+- **GIVEN** Thoma has Constellation 1 and his Blazing Barrier protects an ally
+- **WHEN** the ally is attacked and the shield takes part of the strike
+- **THEN** both cooldowns drop by 3 seconds, and no further cut comes for 20 seconds

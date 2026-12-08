@@ -8,19 +8,22 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitShieldInfusion } from "#src/services/kit/effects/castKitShieldInfusion";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { collectDelayedKitEnergy } from "#src/services/kit/effects/collectDelayedKitEnergy";
 import { delayKitEnergy } from "#src/services/kit/effects/delayKitEnergy";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 
 // Measured: gcsim v2.47.2 (MIT) thoma/burst.go, thoma.go and shield.go, Fiery Collapse: for the burst's seconds, a
 // Normal attack the character on the field starts sets one off from its body, at most once in the table's seconds. The
@@ -35,6 +38,11 @@ const FIERY_COLLAPSE_COOLDOWN_STATUS_ID = "thoma-fiery-collapse-cooldown";
 const FLAMING_ASSAULT_ASCENSION = 4;
 const FLAMING_ASSAULT_MAX_HEALTH_SHARE = 0.022;
 const CONSTELLATION_2_OOYOROI_EXTRA_SECONDS = 3;
+// Constellation 1, A Comrade's Duty: a character Blazing Barrier protects, other than Thoma, being attacked cuts
+// Blazing Blessing's and Crimson Ooyoroi's cooldowns by 3 seconds, once every 20 seconds
+const CONSTELLATION_1_COOLDOWN_CUT_SECONDS = 3;
+const CONSTELLATION_1_ICD_ID = "thoma-c1-icd";
+const CONSTELLATION_1_ICD_SECONDS = 20;
 const CONSTELLATION_4_ENERGY = 15;
 const CONSTELLATION_4_ENERGY_SECONDS = 8 * FIXED_STEP_SECONDS;
 export const CONSTELLATION_4_ENERGY_STATUS_ID = "thoma-c4-energy";
@@ -63,9 +71,8 @@ const getConstellation6DamageBonus = (
 // Ooyoroi stands for its seconds, setting off a Fiery Collapse from each normal attack the character on the field
 // Starts, at most once in the table's seconds, whose first strike stacks Thoma's shield up to the most Blazing
 // Blessing's may hold. From Ascension 4 a Fiery Collapse adds a share of his Max HP to its DMG. His Ascension 1 passive
-// Is not built yet. Constellations 2, 4 and 6 are built, as the burst's seconds, its energy and the Blazing Barrier's
-// Party DMG Bonus Constellation 1 needs the Blazing Barrier's protected-ally attacks and the cooldown cuts they give,
-// Not built
+// Is not built yet. Constellations 1, 2, 4 and 6 are built: Constellation 1's cooldown cuts follow a protected ally
+// Being attacked, and the others set the burst's seconds, its energy and the Blazing Barrier's Party DMG Bonus
 export const createThomaKitBehaviour = ({ readHit, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const blazingBlessingShieldMaxHealthShare = readParameter("blazingBlessingShieldMaxHealthShare");
   const blazingBlessingShieldFlatHealth = readParameter("blazingBlessingShieldFlatHealth");
@@ -158,9 +165,29 @@ export const createThomaKitBehaviour = ({ readHit, readParameter, readSeconds }:
     }),
     getStrikeDamageBonus: (strike, _enemy, _party, effects) =>
       getConstellation6DamageBonus(strike.combatant.characterId, strike, effects),
-    // Constellation 4's energy goes to Thoma when its delay runs out
+    // Constellation 4's energy goes to Thoma when its delay runs out, and Constellation 1 cuts his cooldowns when a
+    // Character his Blazing Barrier protects is attacked
     onKitEvent: (event, context, combatant) => {
       collectDelayedKitEnergy(event, context, combatant, CONSTELLATION_4_ENERGY_STATUS_ID);
+      if (
+        combatant.constellationCount < CONSTELLATION_1 ||
+        event.kind !== KitEventKind.ShieldAbsorbed ||
+        event.characterId !== combatant.characterId ||
+        event.struckCharacterId === combatant.characterId ||
+        !startKitCooldown(
+          context.kitEffectState,
+          combatant.characterId,
+          CONSTELLATION_1_ICD_ID,
+          CONSTELLATION_1_ICD_SECONDS,
+        )
+      )
+        return;
+      changeKitSkillCooldown(context.party, combatant.characterId, -CONSTELLATION_1_COOLDOWN_CUT_SECONDS);
+      const partyMember = getPartyMember(context.party, combatant.characterId);
+      partyMember.burstCooldownSeconds = Math.max(
+        0,
+        partyMember.burstCooldownSeconds - CONSTELLATION_1_COOLDOWN_CUT_SECONDS,
+      );
     },
     // Blazing Blessing sets its shield as it starts, from Thoma's Max HP and the table's share and flat HP, for its
     // Seconds. It also infuses his own attacks with Pyro for the infusion's seconds
