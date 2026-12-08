@@ -4,16 +4,11 @@ import type { HostedAssetLock, HostedAssetName } from "hosted-assets";
 import { checkIsListedAt } from "#src/services/hostedAssets/checkIsListedAt";
 import { checkNamedByScopes } from "#src/services/hostedAssets/checkNamedByScopes";
 import { getLockRefs } from "#src/services/hostedAssets/getLockRefs";
-import { toHostedAssetNames } from "#src/services/hostedAssets/toHostedAssetNames";
-import { toHostedAssetPaths } from "#src/services/hostedAssets/toHostedAssetPaths";
-import { toUniqueHostedAssetNames } from "#src/services/hostedAssets/toUniqueHostedAssetNames";
+import { toIndexPaths } from "#src/services/hostedAssets/toIndexPaths";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { getHostedAssetPath } from "hosted-assets";
 
-// The paths of the indexes the locks name
-const toIndexPaths = (locks: HostedAssetLock[]): Set<string> =>
-  toHostedAssetPaths(toUniqueHostedAssetNames(locks.flatMap((lock) => toHostedAssetNames(lock.indexes))));
 // Every object the locks reach in one bucket: each lock's objects and indexes, and the entries each index names.
 // An index missing from the bucket aborts the read, since a prune that could not see one would take what it names.
 // Two exceptions skip one, and the result lists it. An index of a scope in `skippedScopes` is one a publish that

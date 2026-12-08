@@ -9,8 +9,7 @@ import { readGameDataLock } from "#src/services/gameData/readGameDataLock";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
 import { readLiveHostedAssetLocks } from "#src/services/hostedAssets/readLiveHostedAssetLocks";
-import { toHostedAssetNames } from "#src/services/hostedAssets/toHostedAssetNames";
-import { toHostedAssetPaths } from "#src/services/hostedAssets/toHostedAssetPaths";
+import { toIndexPaths } from "#src/services/hostedAssets/toIndexPaths";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
 import { runGit } from "#src/services/shared/runGit";
 import { CloudflareEnvironment } from "@esposter/db-schema";
@@ -52,9 +51,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
         [...history, ...branches.map(({ lock }) => lock)],
       );
       const skippedBranches = branches
-        .filter(({ lock }) =>
-          [...toHostedAssetPaths(toHostedAssetNames(lock.indexes))].some((path) => skippedIndexPaths.includes(path)),
-        )
+        .filter(({ lock }) => [...toIndexPaths([lock])].some((path) => skippedIndexPaths.includes(path)))
         .map(({ name }) => name);
       const result = await pruneHostedAssets({
         bucketClient,
