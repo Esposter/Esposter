@@ -682,7 +682,7 @@ overrides:
   vite-plus>@vitest/utils: ^5.1.2
   vite-plus>vitest: ^5.1.2
 
-packageExtensionsChecksum: sha256-UmGml4kneNNKc/BwAORVOR6lIEUtbegsk51xaXV5VO0=
+packageExtensionsChecksum: sha256-HMoFqGZwKLImiTNpWoDL+cMm+kSIAtSNtJNzgUevOnw=
 
 importers:
 
@@ -5041,6 +5041,7 @@ packages:
     resolution: {integrity: sha512-ziow8WQach6AF3fB8XGfmxmjLH6iUKPDJsw5RzxU7oxhfpn4uQZKzq50U1LFywroMZ45JhCqxE+p7IM8MHRsFg==}
     peerDependencies:
       '@types/three': '*'
+      three: '*'
 
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
@@ -14608,9 +14609,10 @@ snapshots:
       - rolldown
       - unplugin
 
-  '@pmndrs/pointer-events@6.6.32(@types/three@0.187.0)':
+  '@pmndrs/pointer-events@6.6.32(@types/three@0.187.0)(three@0.187.0)':
     dependencies:
       '@types/three': 0.187.0
+      three: 0.187.0
 
   '@polka/url@1.0.0-next.29': {}
 
@@ -15113,7 +15115,7 @@ snapshots:
 
   '@tresjs/core@5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.5.47(typescript@6.0.3))':
     dependencies:
-      '@pmndrs/pointer-events': 6.6.32(@types/three@0.187.0)
+      '@pmndrs/pointer-events': 6.6.32(@types/three@0.187.0)(three@0.187.0)
       '@types/three': 0.187.0
       '@vue/devtools-api': 8.2.1
       '@vueuse/core': 15.1.0(vue@3.5.47(typescript@6.0.3))

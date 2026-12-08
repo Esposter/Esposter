@@ -304,9 +304,12 @@ packageExtensions:
     peerDependencies:
       nitro: "*"
   # Three ships no types, and its add-ons leave `@types/three` to the app, as three's own docs ask the app to install it
+  # Pointer-events imports `three` at runtime and declares no dependency on it, so the global virtual store links none
+  # Beside it, and a plain Node load of its built files, as an editor extension does, fails to resolve it
   "@pmndrs/pointer-events":
     peerDependencies:
       "@types/three": "*"
+      three: "*"
   "@tresjs/cientos":
     peerDependencies:
       "@types/three": "*"
