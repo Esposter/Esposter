@@ -1,8 +1,13 @@
+import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { ARLECCHINO_CHARACTER_ID, createArlecchinoKitBehaviour } from "#src/services/kit/characters/arlecchinoKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
@@ -144,5 +149,98 @@ describe(createArlecchinoKitBehaviour, () => {
     stepKitSeconds(context, toKitSeconds(2));
 
     expect(getPartyMember(context.party, ARLECCHINO_CHARACTER_ID).skillCooldownSeconds).toBe(0);
+  });
+});
+
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+
+// The directive the cleave's final hit gives an enemy it strikes, from the striker's constellation and ascension
+const readDirectiveStatus = (combatant: Combatant) =>
+  ARLECCHINO_KIT.elementalSkill.hits[1]?.enemyStatus?.(combatant, combatant.attributes.maxHealth);
+
+// An enemy the cleave has marked on the ground x metres along, which the burst's area reaches at zero
+const createMarkedEnemy = (x: number, combatant: Combatant): Enemy => {
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  enemy.position = { x, z: 0 };
+  enemy.statuses = [readDirectiveStatus(combatant)].filter((status) => status !== undefined);
+  return enemy;
+};
+
+describe("blood-debt directives", () => {
+  test("the cleave marks an enemy with a 30 second directive, at level 2 from constellation 2 on ascension 1", () => {
+    expect.hasAssertions();
+
+    const level1 = readDirectiveStatus(createArlecchinoCombatant(0));
+    const belowAscension = readDirectiveStatus({ ...createArlecchinoCombatant(0), constellationCount: 2 });
+    const level2 = readDirectiveStatus({ ...createArlecchinoCombatant(1), constellationCount: 2 });
+
+    expect(level1?.secondsRemaining).toBe(30);
+    expect(belowAscension?.id).toBe(level1?.id);
+    expect(level2?.id).not.toBe(level1?.id);
+  });
+
+  test("the burst absorbs a directive in its area 22 frames on, and leaves one outside it", () => {
+    expect.hasAssertions();
+
+    const combatant = createArlecchinoCombatant(0);
+    const inside = createMarkedEnemy(0, combatant);
+    const outside = createMarkedEnemy(50, combatant);
+    const context = createKitTestContext(combatant, {
+      enemyMap: new Map([
+        ["inside", inside],
+        ["outside", outside],
+      ]),
+    });
+    ARLECCHINO_KIT.elementalBurst.onStart?.(context);
+    stepKitSeconds(context, toKitSeconds(21));
+
+    expect(inside.statuses).toHaveLength(1);
+
+    stepKitSeconds(context, toKitSeconds(1));
+
+    expect([inside.statuses, outside.statuses]).toStrictEqual([[], [expect.anything()]]);
+  });
+
+  test("from constellation 4, an absorb gives 15 Energy and cuts 2 seconds from the burst's cooldown, once every 10 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createArlecchinoCombatant(0), constellationCount: 4 };
+    const context = createKitTestContext(combatant, {
+      enemyMap: new Map([
+        ["first", createMarkedEnemy(0, combatant)],
+        ["second", createMarkedEnemy(0, combatant)],
+      ]),
+    });
+    const member = getPartyMember(context.party, ARLECCHINO_CHARACTER_ID);
+    member.burstCooldownSeconds = 10;
+    ARLECCHINO_KIT.elementalBurst.onStart?.(context);
+    stepKitSeconds(context, toKitSeconds(22));
+
+    expect([member.energy, member.burstCooldownSeconds]).toStrictEqual([15, 8]);
+  });
+
+  test("from constellation 2 on ascension 1, a level 2 absorb queues Balemoon Bloodfire once every 10 seconds, and a level 1 one queues none", () => {
+    expect.hasAssertions();
+
+    const level2Combatant = { ...createArlecchinoCombatant(1), constellationCount: 2 };
+    const level2Context = createKitTestContext(level2Combatant, {
+      enemyMap: new Map([
+        ["first", createMarkedEnemy(0, level2Combatant)],
+        ["second", createMarkedEnemy(0, level2Combatant)],
+      ]),
+    });
+    ARLECCHINO_KIT.elementalBurst.onStart?.(level2Context);
+    stepKitSeconds(level2Context, toKitSeconds(22));
+    const level1Combatant = createArlecchinoCombatant(0);
+    const level1Context = createKitTestContext(level1Combatant, {
+      enemyMap: new Map([["marked", createMarkedEnemy(0, level1Combatant)]]),
+    });
+    ARLECCHINO_KIT.elementalBurst.onStart?.(level1Context);
+    stepKitSeconds(level1Context, toKitSeconds(22));
+
+    expect([
+      level2Context.strikes.map(({ hit }) => [hit.element, hit.talentMultiplier]),
+      level1Context.strikes,
+    ]).toStrictEqual([[[Element.Pyro, 9]], []]);
   });
 });
