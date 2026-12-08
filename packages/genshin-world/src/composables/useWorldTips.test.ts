@@ -216,4 +216,29 @@ describe(useWorldTips, () => {
 
     expect(showingTip.value).toStrictEqual(tip(1, entryTrigger));
   });
+
+  test("a tip-table read that fails is read again by the next event, so one transient failure does not silence the tips", async () => {
+    expect.hasAssertions();
+
+    const { events } = startTestWorldSession();
+    const queuedTipIds = shallowRef<readonly number[]>([]);
+    const shownTipIds = shallowRef<ReadonlySet<number>>(new Set());
+    const loadTipTables = vi
+      .fn<() => Promise<{ tips: Tip[]; tipText: Record<string, string> }>>()
+      .mockRejectedValueOnce(new Error("network"))
+      .mockResolvedValue({ tips: [tip(1)], tipText: {} });
+    const { showingTip } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
+
+    events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
+
+    expect(showingTip.value).toBeUndefined();
+
+    events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
+
+    expect(showingTip.value?.id).toBe(1);
+    expect(loadTipTables).toHaveBeenCalledTimes(2);
+    expect(shownTipIds.value.has(1)).toBe(true);
+  });
 });

@@ -59,7 +59,7 @@ export const useWorldTips = ({
     if (!showingTip.value) showNextTip();
   };
   // Each event's tips are queued once the tables have arrived, in the order the events fired. A read that fails is
-  // Logged, and the event triggers nothing
+  // Logged, the event triggers nothing, and the next event reads the tables again
   const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) =>
     getResultAsync(getTipTables).match(
       ({ tips: nextTips, tipText: nextTipText }) => {
@@ -68,6 +68,7 @@ export const useWorldTips = ({
         queueTips(getTriggeredTips(nextTips));
       },
       (error) => {
+        tipTablesRequest = undefined;
         console.error(error);
       },
     ),
