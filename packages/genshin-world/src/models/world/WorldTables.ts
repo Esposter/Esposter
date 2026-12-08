@@ -4,7 +4,6 @@ import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 import type { CharacterTalentKit } from "#src/models/character/CharacterTalentKit";
 import type { StatTables } from "#src/models/character/StatTables";
-import type { TalentUpgradeMap } from "#src/models/character/TalentUpgradeMap";
 import type { CraftingBenchPlace } from "#src/models/crafting/CraftingBenchPlace";
 import type { EnemyTables } from "#src/models/enemy/EnemyTables";
 import type { HudInterfaceRects } from "#src/models/hud/HudInterfaceRects";
@@ -88,9 +87,6 @@ export interface WorldTables {
   startingCharacterIdKitMap: ReadonlyMap<number, Kit>;
   // The game's stat tables a character is made and summed from
   statTables: StatTables;
-  // The game's talent upgrades by proud skill group, the level and phase and Mora and items each combat talent's next
-  // Level takes
-  talentUpgradeMap: TalentUpgradeMap;
   // The Time Trial Challenges of Mondstadt, each started from its marker in the world
   timeTrialPlaces: PuzzlePlace[];
   // The Mondstadt animals the official map marks

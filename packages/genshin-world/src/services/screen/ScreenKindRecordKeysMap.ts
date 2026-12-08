@@ -3,6 +3,7 @@ import { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
 
 // The records each screen reads as it opens. A screen with none is not listed
 export const ScreenKindRecordKeysMap: Partial<Record<ScreenKind, readonly ScreenRecordKey[]>> = {
+  [ScreenKind.Character]: [ScreenRecordKey.TalentUpgradeMap],
   [ScreenKind.Cooking]: [ScreenRecordKey.CookingTalents],
   [ScreenKind.Crafting]: [ScreenRecordKey.CraftingRecipes, ScreenRecordKey.CraftingStrongboxes],
   [ScreenKind.Domain]: [ScreenRecordKey.DomainChallengeLevels],

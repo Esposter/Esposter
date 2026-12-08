@@ -17,9 +17,9 @@ import { getCharacterIdConstellationsMap } from "#src/services/character/getChar
 import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLevels";
 import { NameTextLoaderMap } from "#src/services/character/NameTextLoaderMap";
 import { readCharacterPackReaders } from "#src/services/character/readCharacterPackReaders";
+import { readCharacterTalentKits } from "#src/services/character/readCharacterTalentKits";
 import { readConstellationTables } from "#src/services/character/readConstellationTables";
 import { readStatTables } from "#src/services/character/readStatTables";
-import { readTalentTables } from "#src/services/character/readTalentTables";
 import { readMondstadtCraftingBenchPlace } from "#src/services/crafting/readMondstadtCraftingBenchPlace";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readHudInterfaceRects } from "#src/services/hud/readHudInterfaceRects";
@@ -101,7 +101,7 @@ getResultAsync(() =>
     Promise.all([
       measureLoadStep("name-text", NameTextLoaderMap[props.language](props.gameDataBaseUrl)),
       measureLoadStep("stat-tables", readStatTables(props.gameDataBaseUrl)),
-      measureLoadStep("talent-tables", readTalentTables(props.gameDataBaseUrl)),
+      measureLoadStep("character-talent-kits", readCharacterTalentKits(props.gameDataBaseUrl)),
       measureLoadStep("constellation-tables", constellationKitsRequest),
       measureLoadStep("enemy-tables", readEnemyTables(props.gameDataBaseUrl)),
       measureLoadStep("adventure-rank-tables", readAdventureRankTables(props.gameDataBaseUrl)),
@@ -129,7 +129,7 @@ getResultAsync(() =>
   ([
     nameText,
     statTables,
-    talentTables,
+    characterTalentKits,
     ,
     enemyTables,
     adventureRankTables,
@@ -158,7 +158,7 @@ getResultAsync(() =>
       artifactRarityDataMap: createArtifactRarityDataMap(artifactRarities),
       catalogue,
       characterIdPackReaderMap,
-      characterTalentKits: talentTables.characterTalentKits,
+      characterTalentKits,
       craftingBenchPlace,
       enemyTables,
       frostbearingTreeLevels,
@@ -181,7 +181,6 @@ getResultAsync(() =>
       shrinePlaces: puzzlePlaces.filter(({ kind }) => kind === PuzzleKind.ShrineOfDepths),
       startingCharacterIdKitMap,
       statTables,
-      talentUpgradeMap: talentTables.talentUpgradeMap,
       timeTrialPlaces: puzzlePlaces.filter(({ kind }) => kind === PuzzleKind.TimeTrialChallenge),
       wildlifePlaces,
       windriseData,

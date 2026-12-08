@@ -1,6 +1,7 @@
 import type { ScreenRecords } from "#src/models/screen/ScreenRecords";
 
 import { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
+import { readTalentUpgradeMap } from "#src/services/character/readTalentUpgradeMap";
 import { readCookingTalents } from "#src/services/cooking/readCookingTalents";
 import { readDishes } from "#src/services/cooking/readDishes";
 import { readProcessingRecipes } from "#src/services/cooking/readProcessingRecipes";
@@ -33,5 +34,6 @@ export const ScreenRecordLoaderMap: {
   [ScreenRecordKey.PaimonsBargainsRotation]: readPaimonsBargainsRotation,
   [ScreenRecordKey.ProcessingRecipes]: readProcessingRecipes,
   [ScreenRecordKey.ShopIdShopGoodMap]: readShopGoodMap,
+  [ScreenRecordKey.TalentUpgradeMap]: readTalentUpgradeMap,
   [ScreenRecordKey.WishSchedule]: readWishSchedule,
 };

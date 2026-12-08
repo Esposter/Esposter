@@ -10,8 +10,9 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
+import { readCharacterTalentKits } from "#src/services/character/readCharacterTalentKits";
 import { readStatTables } from "#src/services/character/readStatTables";
-import { readTalentTables } from "#src/services/character/readTalentTables";
+import { readTalentUpgradeMap } from "#src/services/character/readTalentUpgradeMap";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { readReliquarySets } from "#src/services/reliquary/readReliquarySets";
@@ -23,7 +24,8 @@ import { ENGLISH_GAME_TEXT } from "genshin-text";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const reliquarySets = await readReliquarySets(GAME_DATA_LOCAL_BASE_URL);
-const { characterTalentKits, talentUpgradeMap } = await readTalentTables(GAME_DATA_LOCAL_BASE_URL);
+const characterTalentKits = await readCharacterTalentKits(GAME_DATA_LOCAL_BASE_URL);
+const talentUpgradeMap = await readTalentUpgradeMap(GAME_DATA_LOCAL_BASE_URL);
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
 // Xilonen on the Attributes tab at level 90, the English PC client's character screen as the 21:9 recording shows her
 // Beside fourteen of the player's other characters, the Traveler among them, their weapons held at the first level

@@ -1412,6 +1412,7 @@ useWorldSaveSync({
       </template>
       <template #[ScreenKind.Character]>
         <CharacterScreen
+          v-if="records.talentUpgradeMap"
           v-model:characters="characters"
           v-model:wallet="wallet"
           :active-character-id
@@ -1431,7 +1432,7 @@ useWorldSaveSync({
           :name-text
           :reliquary-sets
           :stat-tables
-          :talent-upgrade-map
+          :talent-upgrade-map="records.talentUpgradeMap"
           :traveler-bonus-lines
           :traveler-element
           @close="closeScreen()"

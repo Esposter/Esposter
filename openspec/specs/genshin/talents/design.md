@@ -1,6 +1,6 @@
 # Talents
 
-A character's three combat talents, the normal attack, the Elemental Skill and the Elemental Burst, are levelled up from `TALENT_START_LEVEL` by the game's own rule: each level costs Mora and talent materials, and needs an ascension phase the character has reached. The table side is built, published by the stats run beside the other stat tables, and the upgrade as a pure rule over the character, its wallet and its bag. The passives are read as the phases open them. The Talents tab lists each talent's level, next phase and cost, and presses an upgrade through `upgradeCharacterTalent`, which calls `upgradeTalent`; the world screen reads `readTalentTables` beside the stat tables. A constellation's extra levels are added by the [constellations](../constellations/design.md) page, and a kit reads each talent at its own level plus those levels as its character joins the party.
+A character's three combat talents, the normal attack, the Elemental Skill and the Elemental Burst, are levelled up from `TALENT_START_LEVEL` by the game's own rule: each level costs Mora and talent materials, and needs an ascension phase the character has reached. The table side is built, published by the stats run beside the other stat tables, and the upgrade as a pure rule over the character, its wallet and its bag. The passives are read as the phases open them. The Talents tab lists each talent's level, next phase and cost, and presses an upgrade through `upgradeCharacterTalent`, which calls `upgradeTalent`; the character screen reads `readTalentUpgradeMap` as it opens, as a screen record (`ScreenKindRecordKeysMap`), so the world's first frame reads none of the upgrades. A constellation's extra levels are added by the [constellations](../constellations/design.md) page, and a kit reads each talent at its own level plus those levels as its character joins the party.
 
 ## The tables
 
@@ -16,7 +16,7 @@ flowchart LR
   P["ProudSkillExcelConfigData: each group's levels"] -->|"stats run, levels 2 to 10"| U["stats/talentUpgrades, keyed by group"]
   D["AvatarSkillDepot and AvatarSkill: each set's talent groups and passives"] -->|"stats run, the first complete set"| K["stats/characterTalentKits"]
   K -->|"the groups it names"| U
-  U -->|"readTalentTables, on demand"| UP{"upgradeTalent: the next level's phase, Mora and items held?"}
+  U -->|"readTalentUpgradeMap, on demand"| UP{"upgradeTalent: the next level's phase, Mora and items held?"}
   UP -->|"yes"| C["Character: the talent one level higher, Mora and items taken"]
   UP -->|"no"| R["Refused, the state as it was"]
 ```
@@ -54,23 +54,23 @@ A passive has no level. It is open where the character's ascension phase has rea
 
 ## Key files
 
-| File                                                                      | Role                                                                                          |
-| :------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/models/character/Character.ts`                | Each combat talent's level, kept with the character                                           |
-| `packages/genshin-world/src/models/character/CombatTalent.ts`             | The three combat talents                                                                      |
-| `packages/genshin-world/src/models/character/TalentUpgrade.ts`            | A level's phase, Mora and items                                                               |
-| `packages/genshin-world/src/models/character/TalentUpgradeMap.ts`         | Each proud skill group's upgrades, from the second level                                      |
-| `packages/genshin-world/src/models/character/CharacterTalentKit.ts`       | A character's talent groups, talent names and passives                                        |
-| `packages/genshin-world/src/models/character/Passive.ts`                  | A passive's group, its name and the phase it opens at                                         |
-| `packages/genshin-world/src/services/character/upgradeTalent.ts`          | The upgrade rule: phase, Mora and items checked before any is taken                           |
-| `packages/genshin-world/src/services/character/upgradeCharacterTalent.ts` | The press: a character's talent raised, the roster, bag and wallet it leaves                  |
-| `packages/genshin-world/src/services/character/getTalentRows.ts`          | Each combat talent's row on the Talents tab: its level, next upgrade and refusal              |
-| `packages/genshin-world/src/services/character/readTalentTables.ts`       | The two tables, fetched by their keys and checked against their shapes                        |
-| `packages/genshin-world/src/services/character/createCharacter.ts`        | Every combat talent at level 1                                                                |
-| `scripts/src/services/genshinAssets/stats/toCharacterTalentKit.ts`        | A character's talents, their names and passives from the first skill set that names all three |
-| `scripts/src/services/genshinAssets/stats/toProudSkillNameTextIdMap.ts`   | Each proud skill group's name, from its first level's row                                     |
-| `scripts/src/services/genshinAssets/stats/toTalentUpgradeMap.ts`          | Each named group's levels from the second to the tenth, costs as the table has them           |
-| `scripts/src/services/genshinAssets/stats/buildStatTables.ts`             | Builds both tables with the other stat tables, published under their `stats/` keys            |
+| File                                                                      | Role                                                                                                 |
+| :------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/models/character/Character.ts`                | Each combat talent's level, kept with the character                                                  |
+| `packages/genshin-world/src/models/character/CombatTalent.ts`             | The three combat talents                                                                             |
+| `packages/genshin-world/src/models/character/TalentUpgrade.ts`            | A level's phase, Mora and items                                                                      |
+| `packages/genshin-world/src/models/character/TalentUpgradeMap.ts`         | Each proud skill group's upgrades, from the second level                                             |
+| `packages/genshin-world/src/models/character/CharacterTalentKit.ts`       | A character's talent groups, talent names and passives                                               |
+| `packages/genshin-world/src/models/character/Passive.ts`                  | A passive's group, its name and the phase it opens at                                                |
+| `packages/genshin-world/src/services/character/upgradeTalent.ts`          | The upgrade rule: phase, Mora and items checked before any is taken                                  |
+| `packages/genshin-world/src/services/character/upgradeCharacterTalent.ts` | The press: a character's talent raised, the roster, bag and wallet it leaves                         |
+| `packages/genshin-world/src/services/character/getTalentRows.ts`          | Each combat talent's row on the Talents tab: its level, next upgrade and refusal                     |
+| `packages/genshin-world/src/services/character/readTalentUpgradeMap.ts`   | The upgrade table, fetched by its key and checked against its shape, when the character screen opens |
+| `packages/genshin-world/src/services/character/createCharacter.ts`        | Every combat talent at level 1                                                                       |
+| `scripts/src/services/genshinAssets/stats/toCharacterTalentKit.ts`        | A character's talents, their names and passives from the first skill set that names all three        |
+| `scripts/src/services/genshinAssets/stats/toProudSkillNameTextIdMap.ts`   | Each proud skill group's name, from its first level's row                                            |
+| `scripts/src/services/genshinAssets/stats/toTalentUpgradeMap.ts`          | Each named group's levels from the second to the tenth, costs as the table has them                  |
+| `scripts/src/services/genshinAssets/stats/buildStatTables.ts`             | Builds both tables with the other stat tables, published under their `stats/` keys                   |
 
 ## Sources
 

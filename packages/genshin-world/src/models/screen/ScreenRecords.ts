@@ -1,3 +1,4 @@
+import type { TalentUpgradeMap } from "#src/models/character/TalentUpgradeMap";
 import type { CookingTalent } from "#src/models/cooking/CookingTalent";
 import type { DishUse } from "#src/models/cooking/DishUse";
 import type { ProcessingRecipe } from "#src/models/cooking/ProcessingRecipe";
@@ -43,6 +44,9 @@ export interface ScreenRecords {
   processingRecipes: ProcessingRecipe[];
   // Each city vendor's shop's goods, by the shop's id, which a vendor's talk opens the shop of
   shopIdShopGoodMap: ReadonlyMap<number, ShopGood[]>;
+  // The game's talent upgrades by proud skill group, the level and phase and Mora and items each combat talent's next
+  // Level takes, which the character screen levels its talents up by
+  talentUpgradeMap: TalentUpgradeMap;
   // The wish schedule's event banners, each offered by the wish screen only inside its window
   wishSchedule: WishScheduleEvent[];
 }
