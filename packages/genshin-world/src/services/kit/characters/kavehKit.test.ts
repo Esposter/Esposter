@@ -1,11 +1,16 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitDendroCore } from "#src/models/kit/KitDendroCore";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitStance } from "#src/models/kit/KitStance";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -15,6 +20,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKavehKitBehaviour, KAVEH_CHARACTER_ID } from "#src/services/kit/characters/kavehKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const KAVEH_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KAVEH_CHARACTER_ID);
@@ -173,5 +179,42 @@ describe(createKavehKitBehaviour, () => {
     KAVEH_KIT.elementalSkill.onStart?.(createKitTestContext(createKavehCombatant(), { kitEffectState }));
 
     expect(kitEffectState.effects).toStrictEqual([]);
+  });
+
+  test("a Constellation 6 Kaveh's normal attack in Painted Dome queues Pairidaeza's Light once every 3 seconds, and bursts the Dendro Cores within 4 metres", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createKavehCombatant(), constellationCount: 6 };
+    const kitEffectState = castBurst();
+    const context = createKitTestContext(combatant, { kitEffectState });
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const core = (x: number): KitDendroCore => ({
+      characterId: KAVEH_CHARACTER_ID,
+      coreKind: DendroCoreKind.Bloom,
+      kind: KitEffectKind.DendroCore,
+      position: { x: enemy.position.x + x, z: enemy.position.z },
+      reactionType: TransformativeReactionType.Bloom,
+      secondsRemaining: 5,
+    });
+    kitEffectState.effects.push(core(1), core(5));
+    const event: KitEvent = {
+      attackTag: AttackTag.NormalAttack,
+      enemy,
+      hit: takeOne(takeOne(KAVEH_KIT.normalAttacks).hits),
+      isCritical: false,
+      isDefeated: false,
+      kind: KitEventKind.DamageTaken,
+      striker: combatant,
+    };
+
+    KAVEH_KIT.onKitEvent?.(event, context, combatant);
+    KAVEH_KIT.onKitEvent?.(event, context, combatant);
+
+    expect({
+      coreSeconds: kitEffectState.effects.flatMap((effect) =>
+        effect.kind === KitEffectKind.DendroCore ? [effect.secondsRemaining] : [],
+      ),
+      strikes: context.strikes.map(({ hit, target }) => [hit.element, hit.talentMultiplier, target === enemy]),
+    }).toStrictEqual({ coreSeconds: [0, 5], strikes: [[Element.Dendro, 0.618, true]] });
   });
 });
