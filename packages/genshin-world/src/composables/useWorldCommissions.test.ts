@@ -14,6 +14,7 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
 import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
+import { useWorldSessionStore } from "#src/store/session";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { computed } from "vue";
@@ -63,21 +64,20 @@ describe(useWorldCommissions, () => {
     savedEncounterPoints: EncounterPoints = { earnedOn: todayReset, halfPoints: 0 },
     { getWorldNow, worldNow } = createWorldClock(afterReset),
   ) => {
-    const { events } = startTestWorldSession({ gameDataBaseUrl: "", getWorldNow, worldNow });
+    const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: "", getWorldNow, worldNow });
     startTestAdventureRank(RANK);
-    return {
-      ...useWorldCommissions({
-        ...baseCommissions,
-        savedCommissionDay: {
-          claimedCommissionIds: [],
-          dealtAt: todayReset,
-          dealtCommissions: [],
-          isBonusClaimed: false,
-        },
-        savedEncounterPoints,
-      }),
-      events,
-    };
+    const commissions = useWorldCommissions({
+      ...baseCommissions,
+      savedCommissionDay: {
+        claimedCommissionIds: [],
+        dealtAt: todayReset,
+        dealtCommissions: [],
+        isBonusClaimed: false,
+      },
+      savedEncounterPoints,
+    });
+    worldSessionStore.markWorldReady();
+    return { ...commissions, events: worldSessionStore.events };
   };
 
   // The session an hour past the daily reset, at the given rank, with the day's commission slice read
@@ -90,7 +90,7 @@ describe(useWorldCommissions, () => {
   // The four unfinished commissions of a kept day, with the given half points held, read at the given rank
   const useUnfinishedDay = (rank: number, halfPoints = 2) => {
     startDaySession(rank);
-    return useWorldCommissions({
+    const commissions = useWorldCommissions({
       ...baseCommissions,
       savedCommissionDay: {
         claimedCommissionIds: [],
@@ -100,6 +100,8 @@ describe(useWorldCommissions, () => {
       },
       savedEncounterPoints: { earnedOn: todayReset, halfPoints },
     });
+    useWorldSessionStore().markWorldReady();
+    return commissions;
   };
 
   test("a day dealt before the daily reset is dealt again", async () => {
@@ -117,6 +119,7 @@ describe(useWorldCommissions, () => {
       savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
       savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: 0 },
     });
+    useWorldSessionStore().markWorldReady();
     await flushReads();
 
     expect(commissionDay.value.dealtCommissions).toHaveLength(4);

@@ -63,26 +63,29 @@ export const useWorldCommissions = ({
       tasks: commissionSlices.value.flatMap(({ tasks }) => tasks),
     };
   });
-  getSynchronizedFunction(() =>
-    getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
-      (slices) => {
-        commissionSlices.value = slices;
-        const now = getWorldNow();
-        const heldPlaces = new Set(questTargetIds.value);
-        commissionDay.value = computeCommissionDay(
-          savedCommissionDay,
-          now,
-          joinCommissionPool(slices, finishedMainQuestIds.value),
-          heldPlaces,
-          rank.value,
-          Math.random,
-        );
-      },
-      (error) => {
-        console.error(error);
-      },
-    ),
-  )();
+  // The slices are read, and the day dealt from them, once the world is ready, since the first frame shows no commission
+  worldSessionStore.onWorldReady(() => {
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
+        (slices) => {
+          commissionSlices.value = slices;
+          const now = getWorldNow();
+          const heldPlaces = new Set(questTargetIds.value);
+          commissionDay.value = computeCommissionDay(
+            savedCommissionDay,
+            now,
+            joinCommissionPool(slices, finishedMainQuestIds.value),
+            heldPlaces,
+            rank.value,
+            Math.random,
+          );
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+  });
   // Earns half points, held up to the storage the day's finished commissions leave, which is read here so a commission
   // Finished by The same event counts, and the points past the storage are kept as Long-Term Encounter Points in the
   // Major version the game is in now
