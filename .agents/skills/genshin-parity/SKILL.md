@@ -55,6 +55,8 @@ Each direction's full statement, with the pointers it carries, is `references/se
 - **A screen's load is held to its budget by the load bench**, `pnpm -C scripts genshin:parity load <screen>` (`openspec/specs/genshin/load-budget/design.md`).
 - **A landmark or area missing from the extract is looked up in the dump before it is called missing** — its name is searched in `extracted/maps/index.tsv` first, and a mesh the index holds is a name-pattern gap (`references/data-sources.md`).
 - **What a screen draws** — the rule is `openspec/specs/genshin/parity/screens/design.md`'s ("What a screen draws"): before a new element ships, its game reference is cited in its spec, and `scripts/src/workspace/genshin/genshinComponentReference.test.ts` names any component it cannot place.
+- **A reference is taken from the game's files first, then several published videos compared, then an estimate; whatever rests on an estimate is marked a stand-in and claims no score** — a stand-in that reads as built is found by the owner's ear or eye instead of by a number.
+- **A task for something a player sees or hears is ticked only once it plays or draws in the world** — a clip registered or a selector built that nothing calls is not the thing.
 
 ## Reference pages
 
