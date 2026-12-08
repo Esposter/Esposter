@@ -13,6 +13,7 @@ import {
   INTERACTABLE_CAPACITY,
   RESIDENT_STAND_IN_COLOR,
 } from "#src/services/interaction/constants";
+import { getResidentShape } from "#src/services/resident/getResidentShape";
 import { PROVISIONAL_LOCOMOTION } from "#src/services/world/locomotion/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
@@ -30,8 +31,7 @@ interface Props {
 }
 
 const { interactables, lightUniforms, rampTexture, sightScene } = defineProps<Props>();
-// A drop is a small sphere on the ground, a chest a box, and a resident the capsule every body stands in as until it is
-// Measured
+// A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
 const dropMesh = createInstancedMesh(
   new SphereGeometry(DROP_STAND_IN_RADIUS),
   createToonMaterial({ color: DROP_STAND_IN_COLOR, lightUniforms, rampTexture }),
@@ -42,6 +42,7 @@ const chestMesh = createInstancedMesh(
   createToonMaterial({ color: CHEST_STAND_IN_COLOR, lightUniforms, rampTexture }),
   CHEST_STAND_IN_CAPACITY,
 );
+// Every resident is this one capsule scaled to its shape, so the body types share one instanced draw
 const residentMesh = createInstancedMesh(
   new CapsuleGeometry(
     PROVISIONAL_LOCOMOTION.capsuleRadius,
@@ -63,6 +64,7 @@ sightScene.add(dropSightProxy, chestSightProxy, residentSightProxy);
 const matrix = new Matrix4();
 const point = new Vector3();
 const scale = new Vector3(1, 1, 1);
+const residentScale = new Vector3();
 const rotation = new Quaternion();
 // Each stand-in stands on its row's ground point, lifted by the half of its own height
 const writeStandIns = (mesh: InstancedMesh, sightProxy: InstancedMesh, rows: Interactable[], lift: number) => {
@@ -73,6 +75,19 @@ const writeStandIns = (mesh: InstancedMesh, sightProxy: InstancedMesh, rows: Int
     mesh.setMatrixAt(index, matrix.compose(point, rotation, scale));
   }
   mesh.instanceMatrix.needsUpdate = true;
+};
+// Each resident stands on its ground point, lifted by the half of its shape's height and scaled from the capsule to it
+const writeResidentStandIns = (rows: Interactable[]) => {
+  residentMesh.count = rows.length;
+  residentSightProxy.count = rows.length;
+  for (const [index, { bodyType, position }] of rows.entries()) {
+    const shape = getResidentShape(bodyType);
+    point.set(position.x, position.y + shape.height / 2, position.z);
+    const radiusScale = shape.radius / PROVISIONAL_LOCOMOTION.capsuleRadius;
+    residentScale.set(radiusScale, shape.height / PROVISIONAL_LOCOMOTION.capsuleHeight, radiusScale);
+    residentMesh.setMatrixAt(index, matrix.compose(point, rotation, residentScale));
+  }
+  residentMesh.instanceMatrix.needsUpdate = true;
 };
 
 watchImmediate(
@@ -90,12 +105,7 @@ watchImmediate(
       rows.filter(({ kind }) => kind === InteractionKind.Open).slice(0, CHEST_STAND_IN_CAPACITY),
       CHEST_STAND_IN_SIZE / 2,
     );
-    writeStandIns(
-      residentMesh,
-      residentSightProxy,
-      rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY),
-      PROVISIONAL_LOCOMOTION.capsuleHeight / 2,
-    );
+    writeResidentStandIns(rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY));
   },
 );
 

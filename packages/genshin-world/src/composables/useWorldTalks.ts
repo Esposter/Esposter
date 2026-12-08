@@ -2,12 +2,14 @@ import type { Talk } from "#src/models/dialogue/Talk";
 import type { GcgLevels } from "#src/models/gcg/GcgLevels";
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { Resident } from "#src/models/world/Resident";
+import type { ResidentBodies } from "#src/models/world/ResidentBodies";
 import type { ResidentSpot } from "#src/models/world/ResidentSpot";
 import type { findGcgTalkDuelGameId } from "#src/services/gcg/findGcgTalkDuelGameId";
 
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { getTalkOffers } from "#src/services/dialogue/getTalkOffers";
 import { mergeTalks } from "#src/services/dialogue/mergeTalks";
+import { readResidentBodies } from "#src/services/resident/readResidentBodies";
 import { readStandingTalks } from "#src/services/resident/readStandingTalks";
 import { StandingTalkTextLoaderMap } from "#src/services/resident/StandingTalkTextLoaderMap";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
@@ -49,6 +51,7 @@ export const useWorldTalks = ({
   const gcgGameId = shallowRef<number>();
   const standingTalks = shallowRef<Talk[]>([]);
   const standingTalkTextMap = shallowRef<Readonly<Record<string, string>>>({});
+  const residentBodies = shallowRef<ResidentBodies>({});
   // The card game's levels, which open each challenger's duels by the Player Level, and the rule that opens a talk's
   // Duel from them. Both are imported as the levels are read, so the card game's services stay out of the first
   // Screen's static Graph. Until they arrive, or if they cannot be read, no duel is offered
@@ -65,6 +68,16 @@ export const useWorldTalks = ({
     }).match(
       (newGcgLevels) => {
         gcgLevels.value = newGcgLevels;
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  )();
+  getSynchronizedFunction(() =>
+    getResultAsync(() => readResidentBodies(worldSessionStore.gameDataBaseUrl)).match(
+      (newResidentBodies) => {
+        residentBodies.value = newResidentBodies;
       },
       (error) => {
         console.error(error);
@@ -139,6 +152,7 @@ export const useWorldTalks = ({
       const { x, z } = spot.position;
       return [
         {
+          bodyType: residentBodies.value[id] || undefined,
           id: residentTalkId,
           kind: InteractionKind.Talk,
           name: worldSessionStore.nameText[nameTextId] ?? "",
