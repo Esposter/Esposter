@@ -34,14 +34,14 @@ ONNX Runtime Web's asyncify wasm is over both the size Cloudflare accepts for a 
 
 ### The weights
 
-`pnpm -C scripts image-studio convert` reads the official release, checks that the licence the release declares is Apache-2.0 or MIT and that each component is there, and exports the denoiser, the text encoder and the decoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, measures each against the PyTorch reference on fixed prompts and seeds, and names the smaller build under `MAX_RELATIVE_DIFFERENCE`. The int4 denoiser measured far over that bar, so the published build is int8. The command then stages the named build, with its licence and notice, into the folder that is published, and deletes its exports and builds. A run that stops or names none keeps them, to resume from.
+`pnpm -C scripts image-studio convert` reads the official release, checks that the licence the release declares is Apache-2.0 or MIT and that each component is there, and exports the denoiser, the text encoder and the decoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, measures each against the PyTorch reference on fixed prompts and seeds, and names the smaller build under `MAX_RELATIVE_DIFFERENCE`. The int4 build measured over that bar on its denoiser and its text encoder, so the published build is int8, whose largest difference is under it. The command then stages the named build, with its licence and notice, into the folder that is published, and deletes its exports and builds. A run that stops or names none keeps them, to resume from.
 
 The export is Python run by `uv`, each entry script pinning its dependencies inline, so the repository keeps no Python environment. What the export had to change:
 
-- **Object size.** Weights are written as data files under `HOSTED_OBJECT_MAX_BYTES`. The denoiser's large matrices are split along their output dimension and joined again, and the text encoder's vocabulary table is held in row chunks.
-- **Real arithmetic for the rotary embedding.** ONNX has no complex tensors, so the export computes it as cosine and sine pairs and restores diffusers' code afterwards.
-- **Layers with a bias** are written by the exporter as a Gemm, which the quantizer turns into a quantized multiply and an add.
-- **Prompt length** is read from the tensor's shape, so one graph takes any prompt and any image size.
+- **Object size.** Weights are written as data files under `HOSTED_OBJECT_MAX_BYTES`. The quantizer splits a weight whose quantized form is over the cap along its output channels, and the text encoder's vocabulary table is held in row chunks.
+- **Real arithmetic for the rotary embedding.** ONNX has no complex tensors, so the denoiser takes each position's cosine and sine tables and rotates the query and key with them.
+- **Linear layers** are read by the quantizer through their Gemm, bias included, and each becomes a MatMulNBits.
+- **Dynamic shapes.** The denoiser's height, width and prompt length are dynamic, so one graph takes any prompt length and any image size a multiple of the step.
 
 Publishing is `hosted-assets publish image-studio`, which takes that git-ignored folder as it is. A file the folder lacks leaves the lock, so a machine that did not stage both the model and the runtime restores it with `hosted-assets pull image-studio --all` first.
 
@@ -62,17 +62,18 @@ Publishing is `hosted-assets publish image-studio`, which takes that git-ignored
 ## Notes
 
 - A model update that changes every weight file costs every returning visitor the whole download again, so a converter change ships only when it improves the images or their speed.
-- The browser's storage partitioning gives each site its own copy, so a visitor who used another Z-Image demo still downloads ours.
+- The browser's storage partitioning gives each site its own copy, so a visitor who used another copy of the model still downloads ours.
 
 ## Decisions
 
-- **Z-Image Turbo.** It is the strongest open model whose licence allows a public page, at the cost of a larger download and a slower step than Anima. Models whose licences do not allow one wait in [licensed models](../../../deferred/image-studio/licensed-models/design.md).
+- **Neta Lumina.** It is an anime model whose licence allows a public page: Apache-2.0 for the denoiser and the autoencoder, and the Gemma terms for the text encoder, which the setup card states. Z-Image Turbo, a general model, does not know anime tags. Anima knows them, but its licence excludes a public page, so it waits in [licensed models](../../../deferred/image-studio/licensed-models/design.md).
 - **Our bucket over Hugging Face at run time.** A third party's uptime and rate limits would sit in front of every first visit, and a build's quantization could not be pinned. Apache-2.0 allows redistribution with its licence and notice kept beside the weights.
 - **A button beside its cost over a dialog.** Downloading on page load was rejected because a visitor who only looks would pay for the model. The Download button sits beside the size, time and free space it states, so pressing it is the consent and a second dialog would only ask again. A browser permission prompt is not used because it states no size or time.
 
 ## Sources
 
-- [anima-webgpu](https://github.com/joykst96/anima-webgpu) — the ONNX export of its DiT, which the denoiser export adapts; its code is MIT.
-- [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/blame/main/README.md) — the model, its distillation and its licence.
-- [diffusers' Z-Image transformer](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_z_image.py) — the class the denoiser export wraps and patches; its code is Apache-2.0.
+- [Neta Lumina](https://huggingface.co/neta-art/Neta-Lumina) — the model, its model card and its Apache-2.0 licence.
+- [Lumina-Image 2.0](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) — the base model: the Lumina2 denoiser the export writes out, and its Gemma 2 text encoder.
+- [FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) — the autoencoder, under its Apache-2.0 licence.
+- [Gemma Terms of Use](https://gemma.ai/resources/terms/) and [Gemma Prohibited Use Policy](https://gemma.ai/resources/prohibited-use/) — the text encoder's terms, copied into the notices.
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) — the WebGPU execution provider and external data loading.

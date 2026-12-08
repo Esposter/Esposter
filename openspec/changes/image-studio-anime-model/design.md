@@ -16,6 +16,32 @@ Neta Lumina replaces Z-Image Turbo. It is a fine-tune of [Lumina-Image 2.0](http
 - **Autoencoder.** The VAE is FLUX.1-schnell's `ae.safetensors`, under its [Apache-2.0 licence](https://huggingface.co/black-forest-labs/FLUX.1-schnell). The file Neta Lumina publishes is byte-identical to it. FLUX.1-dev is not used.
 - **Text encoder.** Gemma 2 2B, under the [Gemma Terms of Use](https://gemma.ai/resources/terms/) and the [Gemma Prohibited Use Policy](https://gemma.ai/resources/prohibited-use/). Both are copied whole into the notices, and the setup card shows the policy on Download with links to both.
 
+## Measurements
+
+Each graph against its PyTorch module, as the largest relative difference at the reference size. The bar is 0.03, and the selected build is the smallest one under it.
+
+| Graph                                |   fp32 |                  int8, selected | int4, over the bar |
+| :----------------------------------- | -----: | ------------------------------: | -----------------: |
+| Decoder (FLUX.1-schnell autoencoder) | 1.4e-6 | 1.4e-6 (sharded, not quantized) |             1.4e-6 |
+| Denoiser (Lumina2 NextDiT)           | 8.4e-7 |                          9.2e-3 |              0.161 |
+| Text encoder (Gemma 2 2B)            | 5.5e-7 |                          7.0e-3 |              0.134 |
+
+The browser gate ran the int8 build in Chrome's WebGPU, one page load per row, with the pipeline's guidance on the first half of the steps and seed 1. Load is the page's own, and seconds are per image after the first:
+
+| Size    | Steps | Load | Seconds per image |
+| :------ | ----: | ---: | ----------------: |
+| 512 px  |    10 | 23 s |              10 s |
+| 512 px  |    20 | 21 s |              22 s |
+| 512 px  |    30 | 25 s |              31 s |
+| 1024 px |    20 | 45 s |             107 s |
+
+Two comparisons at 512 px with the same seed decide the sampler and the guidance:
+
+- **The sampler.** At 10 steps DPM-Solver++ (2M) washes the image out with artefacts, while Euler keeps the figure recognisable. At 20 steps DPM-Solver++ is clean and sharp and Euler is soft with a textured ground, so the sampler is kept and the default is 20 steps.
+- **The guidance.** Euler over 20 steps took 28.6 s with guidance on every step and 21.6 s with it on the first half, so limited-interval guidance saves about a quarter of the time. At the same seed full guidance changed the composition, and the limited run is the reference workflow's, so it is kept.
+
+The steps setting now defaults to 20 and reaches 30, which keeps a 512 px image to about half a minute.
+
 ## Rejected
 
 - **Searching for references when an image is asked for.** The pipeline takes no picture as input, so what a search finds cannot reach the model, and rewriting jargon into plain words does not teach it a character.
