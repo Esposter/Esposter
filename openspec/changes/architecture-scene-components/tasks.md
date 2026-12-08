@@ -12,7 +12,7 @@
 
 ## 2. Headless package pilot
 
-- [ ] 2.1 Create `vue-three-headless` with `pnpm ai:package:new` and write its attach-and-dispose composable over provide and inject. Write first the tests 'a scene piece attaches its object to the parent it is nested in', 'a scene piece detaches its object when its v-if turns false', 'a keyed reorder keeps every scene piece's object' and 'a scene piece mounted with no parent object throws', and see them fail. Verify: all four pass, and 'the engine's published dependencies name no Vue or TresJS package' holds for `packages/genshin-engine/package.json`.
+- [ ] 2.1 Create `vue-threejs-headless` with `pnpm ai:package:new` and write its attach-and-dispose composable over provide and inject. Write first the tests 'a scene piece attaches its object to the parent it is nested in', 'a scene piece detaches its object when its v-if turns false', 'a keyed reorder keeps every scene piece's object' and 'a scene piece mounted with no parent object throws', and see them fail. Verify: all four pass, and 'the engine's published dependencies name no Vue or TresJS package' holds for `packages/genshin-engine/package.json`.
 - [ ] 2.2 Pilot one small scene on the package and apply the gate. Verify: 'a piloted scene's parity captures are unchanged', 'a piloted scene's frame time is not worse' and 'a piloted scene's bundle is not larger' each hold on the measurement, and 'a pilot that misses a gate stops the conversion' is the path taken when one does not, with its cause recorded in the design.
 
 ## 3. Convert the rest, then remove TresJS

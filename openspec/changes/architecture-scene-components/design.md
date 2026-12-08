@@ -57,7 +57,7 @@ Each part keeps the touched suites green and its parity captures unchanged.
 
 ### Phase 2: the headless package
 
-The Vue layer is `vue-three-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. It is created with `pnpm ai:package:new`. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
+The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
 
 The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md).
 
@@ -75,7 +75,7 @@ The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene amon
 - **Not moving to SolidJS with solid-three.** Rejected: a rewrite of the scene in another framework, and solid-three's own README says it is early development and not yet ready for production use.
 - **Not imperative-only scene code.** Rejected: dropping the markup, because the declarative tree is the form that reads and writes best, for people and for AI agents, and every scene piece already maps to one part of it.
 - **Per-frame values are plain mutations.** A frame writes to three.js objects and uniforms in the loop. A template never reads a value written per frame, so a frame does not re-render a component.
-- **The engine stays free of Vue.** `genshin-engine` imports no Vue and no TresJS package, and the Vue layer lives in `vue-three-headless`. Rejected: the scene pieces inside `genshin-engine`, which would break that rule, and inside `genshin-world` alone, which would leave the attach rule without a second consumer to hold it to.
+- **The engine stays free of Vue.** `genshin-engine` imports no Vue and no TresJS package, and the Vue layer lives in `vue-threejs-headless`. Rejected: the scene pieces inside `genshin-engine`, which would break that rule, and inside `genshin-world` alone, which would leave the attach rule without a second consumer to hold it to.
 - **Disposal follows ownership.** A piece disposes what it created and never a resource handed to it. Rejected: the current pattern of each component disposing whatever it touches, which is how a shared geometry gets disposed under a live user.
 - **A missing parent throws.** A piece mounted with no parent object throws a named error. Rejected: attaching to nothing, which fails silently, the same way a null instance did in the Vapor work this change builds on.
 
