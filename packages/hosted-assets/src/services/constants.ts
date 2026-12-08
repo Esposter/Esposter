@@ -15,6 +15,7 @@ export const HOSTED_ASSETS_LOCAL_BASE_URL = "/hosted-assets";
 // Declares
 export const HOSTED_ASSET_CONTENT_TYPES: Readonly<Record<string, string>> = {
   ".bin": "application/octet-stream",
+  ".gz": "application/gzip",
   ".json": "application/json",
   ".mp3": "audio/mpeg",
   ".ogg": "audio/ogg",
