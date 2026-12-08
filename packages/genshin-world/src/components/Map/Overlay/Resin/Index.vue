@@ -9,7 +9,7 @@ import { regenerateOriginalResin } from "#src/services/originalResin/regenerateO
 import { ConfirmDialog, DiscButton } from "genshin-interface";
 import { GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
-import { computed, shallowRef } from "vue";
+import { computed, shallowRef, watch } from "vue";
 
 interface Props {
   gameText: GameText;
@@ -34,6 +34,11 @@ const refill = computed(() => {
   return { price: wallet[Currency.Primogem] - refilledWallet[Currency.Primogem], wallet: refilledWallet };
 });
 const isRefillOpen = shallowRef(false);
+// A refill the game refuses closes its dialog for real, so the dialog does not reappear unasked
+// Once one is offered again
+watch(refill, (nextRefill) => {
+  if (nextRefill === undefined) isRefillOpen.value = false;
+});
 // The dialog opens only over a refill the game allows, so the guard narrows the type for the wallet it emits
 const confirmRefill = () => {
   if (!refill.value) return;

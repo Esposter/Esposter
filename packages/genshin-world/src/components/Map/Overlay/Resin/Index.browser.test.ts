@@ -50,6 +50,20 @@ describe("mapOverlayResin", () => {
     ]);
   });
 
+  test("a refill the game refuses closes the dialog, which stays closed once one is offered again", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = await render(MapOverlayResin, {
+      props: { gameText: ENGLISH_GAME_TEXT, now, resinParam, wallet },
+    });
+    document.querySelector<HTMLButtonElement>(".plus")?.click();
+    await nextTick();
+    await rerender({ wallet: { ...wallet, [Currency.Primogem]: 0 } });
+    await rerender({ wallet });
+
+    expect(document.querySelector(".confirm-text")).toBeNull();
+  });
+
   test("a refill the game refuses leaves the plus disabled", async () => {
     expect.hasAssertions();
 
