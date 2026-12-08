@@ -226,6 +226,33 @@ describe("song of Pearls", () => {
   });
 });
 
+describe("constellation 1", () => {
+  test("the garment's final normal attack adds a Hydro hit of 30% of her Max HP, and no earlier one does", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createKokomiCombatant(), constellationCount: 1 };
+    const context = createKitTestContext(combatant);
+    KOKOMI_KIT.elementalBurst.onStart?.(context);
+    const { combatant: garmentCombatant } = readGarment(context.kitEffectState.effects);
+    const lastIndex = garmentCombatant.kit.normalAttacks.length - 1;
+    const hit = garmentCombatant.kit.normalAttacks[lastIndex]?.hits[0];
+    if (hit === undefined) throw new Error("The garment has no normal attack hit");
+    const extraHit = KOKOMI_KIT.getNormalAttackExtraHit?.(context, hit, lastIndex);
+
+    expect({
+      earlierHit: KOKOMI_KIT.getNormalAttackExtraHit?.(context, hit, 0),
+      element: extraHit?.element,
+      healthBonus: extraHit?.additiveBaseDamageBonus?.(combatant),
+      isNormalAttackDamage: extraHit?.attackTag === AttackTag.NormalAttack,
+    }).toStrictEqual({
+      earlierHit: undefined,
+      element: Element.Hydro,
+      healthBonus: 0.3 * combatant.attributes.maxHealth,
+      isNormalAttackDamage: false,
+    });
+  });
+});
+
 describe("constellation 6", () => {
   test("a Normal or Charged Attack's heal on a member at 80% HP or at maximum gives Kokomi a 40% Hydro DMG Bonus", () => {
     expect.hasAssertions();
