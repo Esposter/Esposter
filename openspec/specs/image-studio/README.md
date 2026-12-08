@@ -13,7 +13,7 @@ Image Studio is the Labs route where a prompt becomes an image on the visitor's 
 - [Models](models/design.md) — the device check, the download beside its cost, the runtime's wasm and the converted weights.
 - [Generation](generation/design.md) — the worker, the pipeline over three sessions and the saved image.
 
-Open work: [the studio's workspace layout](../../changes/image-studio-workspace-layout/proposal.md) and [an anime model](../../changes/image-studio-anime-model/proposal.md), then [reference images](../../changes/image-studio-reference-images/proposal.md), which waits on an owner's choice. Decided ideas: [deferred](../../deferred/image-studio/), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
+Open work: [the studio's workspace layout](../../changes/image-studio-workspace-layout/proposal.md) and [an anime model](../../changes/image-studio-anime-model/proposal.md), then [reference images](../../changes/image-studio-reference-images/proposal.md), which waits on the anime model's swap. Decided ideas: [deferred](../../deferred/image-studio/), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
 
 ## Shipped log
 
