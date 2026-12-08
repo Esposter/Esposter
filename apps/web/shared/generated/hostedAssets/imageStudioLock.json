@@ -2810,10 +2810,10 @@
       "sha256": "6b06d7d28c73eb5454b6cee68e582663c3aacc2a6f5dc8175f42187f1163b09d"
     },
     "image-studio/z-image-turbo/denoiser.onnx": {
-      "bytes": 1812362,
+      "bytes": 1546652,
       "extension": ".onnx",
       "scope": "image-studio",
-      "sha256": "f137e33a9effede60e0f3fe53d004e17da58e3466d4b37e8f0115cae23edde17"
+      "sha256": "4203c31c7f0ebb4a4a310bf8e4641f1fee259c6927bf318c9665b32cf3a8c876"
     },
     "image-studio/z-image-turbo/text_encoder-0000.bin": {
       "bytes": 716800,
