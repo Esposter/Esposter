@@ -45,7 +45,7 @@ Until the model is ready the page is a landing page: what it does, the way to a 
 | `apps/web/app/components/ImageStudio/Index.vue`                    | the landing page, the loading states and the studio            |
 | `apps/web/app/composables/imageStudio/useImageStudioGeneration.ts` | the page's side of a generation                                |
 | `apps/web/app/components/ImageStudio/PromptForm.vue`               | the prompt, its examples and Create                            |
-| `apps/web/app/components/ImageStudio/SettingsPanel.vue`            | the drawer's fields, drawn from the settings schema            |
+| `apps/web/app/components/ImageStudio/SettingsPanel.client.vue`     | the drawer's fields, drawn from the settings schema            |
 | `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`       | the settings schema, each field with its default               |
 | `apps/web/app/components/ImageStudio/Canvas.vue`                   | the image, its progress while it is made, and its save button  |
 
