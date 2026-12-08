@@ -1,16 +1,22 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
+import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const DAHLIA_CHARACTER_ID = 10_000_115;
@@ -23,6 +29,14 @@ const BENISON_HITS_PER_STACK = 4;
 const BENISON_MAX_STACKS = 4;
 const BENISON_HIT_ICD_SECONDS = toKitSeconds(3);
 const FAVONIAN_FAVOR_STATUS_ID = "dahlia-favonian-favor";
+// Constellation 6, as gcsim (MIT, v2.47.2) dahlia/cons.go quotes its text: the active character under Favonian
+// Favor has its ATK SPD raised 10%, and when that character falls it is revived to 100% HP, once every 15 minutes
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dahlia/cons.go
+const CONSTELLATION_6_ATTACK_SPEED_BONUS = 0.1;
+const CONSTELLATION_6_ATTACK_SPEED_SOURCE = "dahlia-constellation-6";
+const CONSTELLATION_6_REVIVE_ICD_ID = "dahlia-constellation-6-revive-icd";
+const CONSTELLATION_6_REVIVE_ICD_SECONDS = 15 * 60;
+const CONSTELLATION_6_REVIVED_HEALTH_SHARE = 1;
 const BENISON_GENERATED_STATUS_ID = "dahlia-benison-generated";
 const BENISON_HITS_STATUS_ID = "dahlia-benison-hits";
 const BENISON_HIT_ICD_STATUS_ID = "dahlia-benison-hit-icd";
@@ -31,8 +45,9 @@ const BENISON_HIT_ICD_STATUS_ID = "dahlia-benison-hit-icd";
 // Are counted, and a broken shield is made again from them. That regeneration is not built yet; its two delays are in
 // The records: 26 frames after a broken shield, and 31 after a stack is gained with none up (gcsim's burst.go gives
 // Them) https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dahlia/burst.go
-// Constellation 2 needs the 25% Shield Strength a consumed Benison stack adds, which waits on that regeneration
-// Constellation 6 needs the ATK SPD of the active member under Favonian Favor, which no own-kit hook reads
+// Constellation 2 needs the 25% Shield Strength a consumed Benison stack adds, which waits on that regeneration.
+// Ascension 4's ATK SPD on the active member is not built: gcsim gives it up to 20%, from the Max HP of Dahlia.
+// Constellations 1, 4 and 6 are built
 export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const shieldSeconds = readSeconds("radiantPsalterShield");
   const burstShieldFlat = readParameter("radiantPsalterShieldFlatHealth");
@@ -81,6 +96,25 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
     // A normal attack hit by the active member counts toward a Benison stack while Favonian Favor holds
     // Each stack gained returns Constellation 1's Energy
     onKitEvent: (event, { activeCombatant, kitEffectState, party }, combatant) => {
+      // Constellation 6: the active member under Favonian Favor, once it falls, is revived to 100% HP, once every 15
+      // Minutes
+      if (
+        event.kind === KitEventKind.HealthChanged &&
+        event.isFall === true &&
+        event.characterId === activeCombatant.characterId &&
+        combatant.constellationCount >= CONSTELLATION_6 &&
+        findKitStatus(kitEffectState.effects, combatant.characterId, FAVONIAN_FAVOR_STATUS_ID) !== undefined &&
+        startKitCooldown(
+          kitEffectState,
+          combatant.characterId,
+          CONSTELLATION_6_REVIVE_ICD_ID,
+          CONSTELLATION_6_REVIVE_ICD_SECONDS,
+        )
+      ) {
+        getPartyMember(party, event.characterId).healthShare = CONSTELLATION_6_REVIVED_HEALTH_SHARE;
+        party.step.fallSecondsRemaining = 0;
+        return;
+      }
       if (
         event.kind !== KitEventKind.EnemyHit ||
         event.attackTag !== AttackTag.NormalAttack ||
@@ -111,6 +145,29 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
       // Constellation page gives it
       if (combatant.constellationCount >= CONSTELLATION_1)
         gainPartyMemberEnergy(party, combatant, INFALLIBLE_PROCESSION_ENERGY);
+    },
+    // Constellation 6: the active member under Favonian Favor has its Normal Attack SPD raised by a buff, renewed each
+    // Step the favour holds, so it ends a moment after a swap or the favour's end
+    onStep: ({ activeCombatant, kitEffectState }, combatant) => {
+      if (
+        combatant.constellationCount < CONSTELLATION_6 ||
+        findKitStatus(kitEffectState.effects, combatant.characterId, FAVONIAN_FAVOR_STATUS_ID) === undefined
+      )
+        return;
+      const speedBuff = kitEffectState.effects.find(
+        (effect): effect is KitBuff =>
+          effect.kind === KitEffectKind.Buff &&
+          effect.characterId === activeCombatant.characterId &&
+          effect.source === CONSTELLATION_6_ATTACK_SPEED_SOURCE,
+      );
+      if (speedBuff) speedBuff.secondsRemaining = LINGER_SECONDS;
+      else
+        buffKitMember(kitEffectState, activeCombatant.characterId, {
+          amount: CONSTELLATION_6_ATTACK_SPEED_BONUS,
+          attribute: Attribute.NormalAttackSpeed,
+          secondsRemaining: LINGER_SECONDS,
+          source: CONSTELLATION_6_ATTACK_SPEED_SOURCE,
+        });
     },
   };
 };

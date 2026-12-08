@@ -13,6 +13,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -238,5 +239,56 @@ describe("benison stacks", () => {
     for (let hit = 0; hit < 4; hit++) landNormalAttackHit(context, combatant);
 
     expect(readEnergy(party)).toBe(0);
+  });
+});
+
+// The buffs a Favonian Favor's first step leaves on the team, at the constellation given
+const readBuffsAfterStep = (constellationCount: number) => {
+  const { combatant, context } = startFavonianFavor(constellationCount);
+  DAHLIA_KIT.onStep?.(context, combatant, FIXED_STEP_SECONDS);
+  return context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff);
+};
+
+describe("constellation 6", () => {
+  test("the active member under Favonian Favor has its Normal Attack SPD raised 10% from constellation 6, and nothing below it", () => {
+    expect.hasAssertions();
+
+    expect([readBuffsAfterStep(5), readBuffsAfterStep(6)]).toStrictEqual([
+      [],
+      [
+        {
+          amount: 0.1,
+          attribute: Attribute.NormalAttackSpeed,
+          characterId: DAHLIA_CHARACTER_ID,
+          kind: KitEffectKind.Buff,
+          secondsRemaining: 0.1,
+          source: "dahlia-constellation-6",
+        },
+      ],
+    ]);
+  });
+
+  test("a fall of the active member under Favonian Favor is revived to all its HP, and a second fall is not for 15 minutes", () => {
+    expect.hasAssertions();
+
+    const { combatant, context, party } = startFavonianFavor(6);
+    const member = getPartyMember(party, DAHLIA_CHARACTER_ID);
+    const fall: KitEvent = {
+      bondOfLifeShare: 0,
+      characterId: DAHLIA_CHARACTER_ID,
+      healthShare: -1,
+      healthShareBefore: 1,
+      isFall: true,
+      isFallRefused: false,
+      kind: KitEventKind.HealthChanged,
+      overflowHealthShare: 0,
+    };
+    member.healthShare = 0;
+    DAHLIA_KIT.onKitEvent?.(fall, context, combatant);
+    const revivedHealthShare = member.healthShare;
+    member.healthShare = 0;
+    DAHLIA_KIT.onKitEvent?.(fall, context, combatant);
+
+    expect([revivedHealthShare, member.healthShare]).toStrictEqual([1, 0]);
   });
 });

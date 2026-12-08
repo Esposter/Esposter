@@ -1,6 +1,6 @@
 ## Purpose
 
-Dahlia's kit as built: her four strikes, charged attack, Immersive Ordinance's tap and hold, Radiant Psalter's shield, the Benison stacks her normal attacks gain, and Constellations 1 and 4. The shield's regeneration from the stacks, Constellation 2, Favonian Favor's attack speed and her passives wait on the delays, the attack-speed hook and the passives' own hooks.
+Dahlia's kit as built: her four strikes, charged attack, Immersive Ordinance's tap and hold, Radiant Psalter's shield, the Benison stacks her normal attacks gain, and Constellations 1, 4 and 6. The shield's regeneration from the stacks, Constellation 2, Ascension 4's attack speed and her passives wait on the delays, the attack-speed hook and the passives' own hooks.
 
 ## Requirements
 
@@ -130,3 +130,19 @@ From constellation 4, Radiant Psalter's shield SHALL hold for three seconds long
 - **GIVEN** Dahlia is at constellation 3
 - **WHEN** the burst places Radiant Psalter's shield
 - **THEN** the shield holds 12 seconds
+
+### Requirement: Sixth constellation raises the active member's attack speed and revives it
+
+From constellation 6, the active member under Favonian Favor SHALL have its Normal Attack SPD raised 10%, and a fall of that member while the favour holds SHALL revive it to all its HP, once every 15 minutes.
+
+#### Scenario: The active member's attack speed rises while the favour holds
+
+- **GIVEN** Dahlia is at constellation 6 and Favonian Favor holds
+- **WHEN** the active member is any character
+- **THEN** that member's Normal Attack SPD is 10% higher
+
+#### Scenario: A fall under the favour is revived once every 15 minutes
+
+- **GIVEN** Dahlia is at constellation 6 and Favonian Favor holds
+- **WHEN** the active member falls
+- **THEN** it is revived to all its HP, and a second fall within 15 minutes is not revived
