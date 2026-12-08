@@ -20,7 +20,7 @@ const step = computed(() => Math.round(progress * GENERATION_STEP_COUNT));
 </script>
 
 <template>
-  <figure p-3 flex flex-col gap-3 ui-frame>
+  <figure mx-a p-3 flex flex-col gap-3 max-w-xl w-full ui-frame>
     <div :aria-busy="isGenerating" aspect-square w-full relative>
       <template v-if="isGenerating">
         <UiSkeleton size-full />

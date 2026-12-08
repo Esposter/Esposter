@@ -53,11 +53,6 @@ const features = [
         {{ isStudio ? "Image Studio" : "Make images on your own graphics card" }}
       </h1>
       <p ui-lede>{{ MODEL_NAME }} runs in your browser. Nothing you type leaves this device.</p>
-      <div v-if="!isStudio" flex flex-wrap gap-2 justify-center>
-        <UiChip>{{ MODEL_NAME }}</UiChip>
-        <UiChip>Apache-2.0</UiChip>
-        <UiChip>WebGPU</UiChip>
-      </div>
     </header>
     <UiAlert v-if="status === ImageStudioStatus.Unsupported" status="warning">
       Image Studio needs WebGPU, which Chrome and Edge run. It makes each image on your own graphics card, so a browser

@@ -24,7 +24,7 @@ defineProps<Props>();
       items-center
     >
       <span
-        :class="index <= currentStep ? 'bg-accent text-background' : 'ui-field text-muted'"
+        :class="index <= currentStep ? 'bg-accent text-background' : 'bg-border text-muted'"
         flex
         size-8
         items-center
