@@ -22,6 +22,8 @@ export const MaterialTypeItemCategoryMap = {
   [MaterialType.FurnitureFormula]: ItemCategory.Furnishing,
   [MaterialType.Namecard]: ItemCategory.PreciousItem,
   [MaterialType.NoticeAddHp]: ItemCategory.Food,
+  // The artifacts' enhancement materials stay among the Materials, as the weapons' ores do
+  [MaterialType.ReliquaryMaterial]: ItemCategory.Material,
   // The material table files a talent material on no bag page, so the bag holds it and draws it in no tab
   [MaterialType.Talent]: undefined,
   [MaterialType.WeaponExpStone]: ItemCategory.Material,

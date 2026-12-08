@@ -1287,10 +1287,10 @@
       "sha256": "3fee7432ec79c70c1b9b737547bd4510ab1eb5dd761b17140b43b9577e040aba"
     },
     "items/materials": {
-      "bytes": 526260,
+      "bytes": 527761,
       "extension": ".json",
       "scope": "items/materials",
-      "sha256": "335e7d97a732fc00f61c2b5a2a7dd72fe2d61a81c12dc6a24baa7b2f67b502cf"
+      "sha256": "5480cdd61e17b6802f07b73673dfadf19ae419ba1ede2b4102683252a27e72c5"
     },
     "items/reliquarySets": {
       "bytes": 464307,

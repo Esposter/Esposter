@@ -15,7 +15,9 @@ export const ITEM_TABLE_NAMES: readonly string[] = [
 // The bag's tab for a table type the bag has no tab of its own for: the batch-use consumables are filed with the
 // Consume
 export const TABLE_TYPE_BAG_TAB_MAP: Partial<Record<string, MaterialType>> = {
+  MATERIAL_CHEST_BATCH_USE: MaterialType.Consume,
   MATERIAL_CONSUME_BATCH_USE: MaterialType.Consume,
+  MATERIAL_FIRE_MASTER_AVATAR_TALENT_ITEM: MaterialType.Talent,
 };
 // The bag's tabs, each a material type the bag shows a tab for
 export const BAG_MATERIAL_TYPES: string[] = Object.values(MaterialType);
