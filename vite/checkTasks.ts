@@ -37,6 +37,7 @@ export const CHECK_TASKS: RunTasks = {
   "lint:packages:vue": createTask('vize lint "packages/**/*.vue"'),
   "lint:unused": createTask("knip"),
   // The template pass: oxlint reads only a component's script, so vize lints each component's template
+  // @TODO: https://github.com/ubugeeei-prod/vize/issues/7005 — fold this pass into oxlint once oxlint-plugin-vize lints a component with no script and a pass through it is no slower
   "lint:vue": createTask('vize lint "**/*.vue"'),
   "lint:workflows": createTask("actionlint -shellcheck= -pyflakes="),
   typecheck: {
