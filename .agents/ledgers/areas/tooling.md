@@ -323,7 +323,9 @@
 - `scripts/src/services/genshinAssets/kits/record`
 - `scripts/src/services/genshinAssets/kits` — `tables`
 - `scripts/src/services/genshinAssets/kits` — `wiki`
-- `scripts/src/services/genshinAssets` — `leyLine`, `locomotion`, `lua`, `mail`, `materialSources`, `measure`, `miningOutcrops`, `motion`, `namecards`, `oculi`
+- `scripts/src/services/genshinAssets` — `leyLine`, `locomotion`, `lua`, `mail`, `materialSources`, `measure`, `miningOutcrops`, `namecards`, `oculi`
+- `scripts/src/services/genshinAssets/motion` — `computeClipMotion.test.ts`, `computeClipMotion.ts`, `computeMusclePose.ts`, `constants.ts`, `measureMuscleConversion.ts`, `readClipMotions.ts`, `readMuscleClips.ts`, `readMuscleRig.ts`
+- `scripts/src/services/genshinAssets/commands` — `musclesCommand.ts`
 - `scripts/src/services/genshinAssets` — `offerings`, `palette`, `particles`
 - `scripts/src/services/genshinAssets` — `points`, `profile`
 - `scripts/src/services/genshinAssets` — `props`, `puzzles`, `reputation`
