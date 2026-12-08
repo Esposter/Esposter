@@ -102,13 +102,23 @@ From Constellation 4, each Loop Shot in the blessing SHALL restore 5 Energy, onc
 
 ### Requirement: Unbuilt effects
 
-Kinich's Scalespiker Cannon, his Ascension 1 and 4, Constellations 1, 2 and 6, and Constellation 4's Scalespiker Energy SHALL NOT take effect.
+Kinich's Scalespiker Cannon, his Ascension 1 and 4, Constellations 1 and 6, and Constellation 4's Scalespiker Energy SHALL NOT take effect.
 
 #### Scenario: Unbuilt effects do nothing
 
-- **GIVEN** Kinich has Constellation 1, 2 or 6, or his Ascension 1 or 4 is unlocked
+- **GIVEN** Kinich has Constellation 1 or 6, or his Ascension 1 or 4 is unlocked
 - **WHEN** the player fights with Kinich
 - **THEN** none of those effects is applied
+
+### Requirement: Constellation 2 cuts Dendro RES on his skill's hits
+
+Constellation 2 SHALL cut the Dendro RES of each enemy his Elemental Skill hits by 30% for six seconds. The record gives his Elemental Skill no hits, so for now the cut reaches no enemy.
+
+#### Scenario: Constellation 2 cuts the Dendro RES of an enemy the skill hits
+
+- **GIVEN** Kinich has Constellation 2 and his Elemental Skill has a hit that reaches an enemy
+- **WHEN** that hit lands
+- **THEN** that enemy's Dendro RES is cut by 30% for six seconds
 
 #### Scenario: Constellation 4 gives no Scalespiker Energy
 
