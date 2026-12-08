@@ -70,7 +70,6 @@ describe("imageStudio", () => {
   const generateRequest = (id: number) => ({
     height: SIZE,
     id,
-    loras: [],
     method: ImageStudioMethod.Generate,
     prompt: PROMPT,
     seed: 0,

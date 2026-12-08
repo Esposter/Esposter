@@ -67,7 +67,7 @@ export const ProductGroups = [
         title: "Fluid Simulator",
       },
       {
-        description: "Turn a prompt into an image on your own graphics card, with your own LoRAs.",
+        description: "Turn a prompt into an image on your own graphics card.",
         href: RoutePath.ImageStudio,
         icon: "i-mdi:image-auto-adjust",
         title: "Image Studio",

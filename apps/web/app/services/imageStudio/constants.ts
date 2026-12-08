@@ -1,10 +1,13 @@
-// The strength a LoRA is added at, a half of its full effect, until the reader moves its slider
-export const LORA_DEFAULT_STRENGTH = 0.5;
 // The scope the image studio's hosted files sit under, which its files product declares in `scripts`
 export const IMAGE_STUDIO_SCOPE = "image-studio";
 // What a reader is told when the worker fails to start or dies, and when the device fails a generation
 export const IMAGE_WORKER_STOPPED_MESSAGE = "the image worker stopped, so reload the page and try again";
-export const GPU_STOPPED_MESSAGE = "the GPU stopped the generation, so try a smaller size and generate again";
+export const GPU_STOPPED_MESSAGE = "the GPU stopped the generation, so try again, without Detailed if it was on";
+// The sides of the square image a prompt makes, in pixels: standard is the default, detailed is about four times slower
+export const STANDARD_IMAGE_SIZE = 512;
+export const DETAILED_IMAGE_SIZE = 1024;
+// The denoising steps every image takes, which the page does not ask the reader for
+export const GENERATION_STEP_COUNT = 8;
 // The connection speed a download's time is quoted at, in megabits a second, so a reader can scale it to their own
 export const REFERENCE_DOWNLINK_MBPS = 100;
 // How often a download's time left is read again while no bytes arrive

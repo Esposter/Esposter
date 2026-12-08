@@ -4,25 +4,21 @@ import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResp
 import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
-import { readLoraFeeds } from "#src/services/imageStudio/worker/readLoraFeeds";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync, noop } from "@esposter/shared";
 import { generateImage } from "image-diffusion";
 
 export const generate = async (
-  { height, id, loras, prompt, seed, steps, width }: ImageStudioGenerateRequest,
+  { height, id, prompt, seed, steps, width }: ImageStudioGenerateRequest,
   controller: AbortController,
 ): Promise<void> => {
   await getResultAsync(async () => {
     // Cancelled while it waited its turn
     controller.signal.throwIfAborted();
     const model = await readLoadedModel();
-    // Before the GPU's own failures are caught below, since a cancel or a stopped helper here is neither
-    const denoiserFeeds = await readLoraFeeds(loras, controller.signal);
     return getResultAsync(() =>
       generateImage({
-        denoiserFeeds,
         height,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });

@@ -1,14 +1,14 @@
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
-import type { ImageStudioLora } from "#src/models/imageStudio/ImageStudioLora";
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { cancelGeneration } from "#src/services/imageStudio/cancelGeneration";
+import { GENERATION_STEP_COUNT } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, takeOne } from "@esposter/shared";
 
 // The finished image is encoded once, with its settings written into it, so the preview and the saved file are one PNG
-export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) => {
+export const useImageStudioGeneration = () => {
   const isGenerating = ref(false);
   const generationProgress = ref(0);
   const generationError = ref("");
@@ -22,21 +22,19 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
   });
   const exportFile = useExportFile();
 
+  const clearGenerationError = () => {
+    generationError.value = "";
+  };
+
   const generate = async (settings: ImageStudioGenerateSettings) => {
-    const loraSnapshot = loras.value;
     isGenerating.value = true;
     generationProgress.value = 0;
     generationError.value = "";
+    // Each Create draws its own seed, so the same prompt twice makes two images
+    const seed = takeOne(crypto.getRandomValues(new Uint32Array(1)), 0);
     const image = await getResultAsync(() =>
       getImageStudioClient().generate(
-        {
-          height: settings.size,
-          loras: loraSnapshot.map(({ id, layers, strength }) => ({ id, layers, strength })),
-          prompt: settings.prompt,
-          seed: settings.seed,
-          steps: settings.steps,
-          width: settings.size,
-        },
+        { height: settings.size, prompt: settings.prompt, seed, steps: GENERATION_STEP_COUNT, width: settings.size },
         (step, steps) => {
           generationProgress.value = step / steps;
         },
@@ -53,13 +51,11 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
     // The settings are written into the saved file, so a reader can tell what made the image
     await getResultAsync(() =>
       encodeImageStudioPng(image, {
-        height: String(settings.size),
-        loras: loraSnapshot.map(({ name, strength }) => `${name} at ${strength}`).join(", "),
         model: "Z-Image Turbo",
         prompt: settings.prompt,
-        seed: String(settings.seed),
-        steps: String(settings.steps),
-        width: String(settings.size),
+        seed: String(seed),
+        size: String(settings.size),
+        steps: String(GENERATION_STEP_COUNT),
       }),
     ).match(
       (png) => {
@@ -81,6 +77,7 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
 
   return {
     cancelGeneration,
+    clearGenerationError,
     generate,
     generatedSize,
     generationError,

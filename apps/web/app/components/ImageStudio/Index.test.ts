@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 import type { VueWrapper } from "@vue/test-utils";
+import type { GeneratedImage } from "image-diffusion";
 import type { Mock } from "vitest";
 
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
@@ -17,7 +18,9 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
     cancel: vi.fn<() => void>(),
     fileBytes: size,
     // Never settles, as a generation still running
-    generate: vi.fn<() => Promise<undefined>>(() => new Promise<undefined>(() => {})),
+    generate: vi.fn<(request: { seed: number }) => Promise<GeneratedImage | undefined>>(
+      () => new Promise<GeneratedImage | undefined>(() => {}),
+    ),
     imageStudioLock: {
       indexes: {},
       objects: {
@@ -64,11 +67,12 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
 });
 
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
+// A finished image is encoded to a PNG the test does not read, so the encoder is replaced
+vi.mock(import("#src/services/imageStudio/encodeImageStudioPng"), () => ({
+  encodeImageStudioPng: () => Promise.resolve(new Blob()),
+}));
 vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
   getImageStudioClient: () => ({ cancel, generate, load }),
-}));
-vi.mock(import("#src/services/imageStudio/imageStudioLoraSlots"), () => ({
-  imageStudioLoraSlots: [{ inputDimension: 2, outputDimension: 2, slotName: "blocks.0.attn" }],
 }));
 
 type FetchSpy = Mock<(url: string, init?: RequestInit) => Promise<Response>>;
@@ -109,11 +113,11 @@ const findButton = (scope: Pick<VueWrapper, "findAll">, label: string) => {
   assert.exists(button);
   return button;
 };
-// The model card's button, which names the size it downloads, opens the confirmation
-const openConfirm = async (component: VueWrapper) => {
+// The setup card's button, which names the size it downloads
+const findDownloadButton = (component: VueWrapper) => {
   const button = component.findAll("button").find((candidate) => candidate.text().startsWith("Download "));
   assert.exists(button);
-  await button.trigger("click");
+  return button;
 };
 // The text field its label names
 const findField = (component: VueWrapper, label: string) => {
@@ -129,34 +133,7 @@ const mountImageStudio = async () => {
   return component;
 };
 const startDownload = async (component: VueWrapper) => {
-  await openConfirm(component);
-  await findButton(component.get("dialog"), "Download").trigger("click");
-  await flushPromises();
-};
-
-// A LoRA file of one slot at a rank: float32 matrices under kohya's key names, behind the safetensors header
-const createLoraFile = (name: string, rank: number) => {
-  const tensors: [string, number[], Float32Array<ArrayBuffer>][] = [
-    ["lora_unet_blocks_0_attn.lora_down.weight", [rank, 2], new Float32Array(rank * 2)],
-    ["lora_unet_blocks_0_attn.lora_up.weight", [2, rank], new Float32Array(2 * rank)],
-    ["lora_unet_blocks_0_attn.alpha", [], new Float32Array([rank])],
-  ];
-  const header: Record<string, unknown> = {};
-  let offset = 0;
-  for (const [key, shape, data] of tensors) {
-    header[key] = { data_offsets: [offset, offset + data.byteLength], dtype: "F32", shape };
-    offset += data.byteLength;
-  }
-  const headerBytes = new TextEncoder().encode(JSON.stringify(header));
-  const headerLength = new Uint8Array(8);
-  new DataView(headerLength.buffer).setBigUint64(0, BigInt(headerBytes.byteLength), true);
-  return new File([headerLength, headerBytes, ...tensors.map((tensor) => tensor[2])], name);
-};
-// Hands files to the LoRA field's picker, as the reader does by choosing them
-const addLoraFiles = async (component: VueWrapper, files: File[]) => {
-  const input = component.get('input[type="file"]');
-  Object.defineProperty(input.element, "files", { configurable: true, value: files });
-  await input.trigger("change");
+  await findDownloadButton(component).trigger("click");
   await flushPromises();
 };
 
@@ -177,6 +154,7 @@ describe("imageStudio", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     load.mockClear();
+    generate.mockClear();
     Reflect.deleteProperty(window.navigator, "gpu");
     Reflect.deleteProperty(window.navigator, "storage");
   });
@@ -230,17 +208,6 @@ describe("imageStudio", () => {
     return component;
   };
 
-  test("a size the model cannot make is refused before it generates", async () => {
-    expect.hasAssertions();
-
-    const component = await mountWithPrompt();
-    await findField(component, "Size in pixels").setValue("500");
-    await flushPromises();
-
-    expect(component.text()).toContain("You must enter a multiple of 16");
-    expect(findButton(component, "Generate").attributes("disabled")).toBeDefined();
-  });
-
   test("leaving the page stops the generation", async () => {
     expect.hasAssertions();
 
@@ -271,48 +238,24 @@ describe("imageStudio", () => {
     expect(load).toHaveBeenCalledTimes(2);
   });
 
-  test("the confirmation dialog states the download's cost", async () => {
-    expect.hasAssertions();
-
-    const component = await mountImageStudio();
-    await openConfirm(component);
-
-    expect(component.get("dialog").text()).toContain(MODEL_SIZE);
-    expect(component.get("dialog").text()).toContain("minute");
-    expect(component.get("dialog").text()).toContain("1.0 GB is free");
-    expect(component.get("dialog").text()).toContain("Apache-2.0");
-  });
-
-  test("dismissing the confirmation downloads nothing", async () => {
-    expect.hasAssertions();
-
-    const component = await mountImageStudio();
-    await openConfirm(component);
-    await findButton(component.get("dialog"), "Cancel").trigger("click");
-
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  test("a device without room for the model cannot confirm", async () => {
+  test("a device without room for the model cannot download", async () => {
     expect.hasAssertions();
 
     stubStorageEstimate(FREE_BYTES, 0);
     const component = await mountImageStudio();
-    await openConfirm(component);
 
-    expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeDefined();
-    expect(component.get("dialog").text()).toContain("so free 2.0 MB more");
+    expect(findDownloadButton(component).attributes("disabled")).toBeDefined();
+    expect(component.text()).toContain("so free 2.0 MB more");
   });
 
-  test("a browser that does not say its free space still lets the user confirm", async () => {
+  test("a browser that does not say its free space still lets the user download", async () => {
     expect.hasAssertions();
 
     stubStorageEstimate(10 * 2 ** 30, 0);
     const component = await mountImageStudio();
-    await openConfirm(component);
 
-    expect(component.get("dialog").text()).toContain("does not say how much space is free");
-    expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeUndefined();
+    expect(component.text()).toContain("does not say how much space is free");
+    expect(findDownloadButton(component).attributes("disabled")).toBeUndefined();
   });
 
   test("a download shows its progress", async () => {
@@ -333,7 +276,7 @@ describe("imageStudio", () => {
     await findButton(component, "Cancel download").trigger("click");
   });
 
-  test("confirming asks the browser to keep the model through storage pressure", async () => {
+  test("pressing Download asks the browser to keep the model through storage pressure", async () => {
     expect.hasAssertions();
 
     const persist = vi.fn<() => Promise<boolean>>(() => Promise.resolve(true));
@@ -385,33 +328,66 @@ describe("imageStudio", () => {
     ]);
   });
 
-  test("adding a LoRA sends no request", async () => {
+  test("the page holds one status at a time, from a download to a generation", async () => {
     expect.hasAssertions();
 
+    // Every file is answered, so the download completes and the model loads from the cache it is held in
+    const { baseUrl } = useRuntimeConfig().public.hostedAssets;
+    fetchSpy = stubFetch(Object.values(imageStudioLock.objects).map((object) => getHostedAssetUrl(baseUrl, object)));
     const component = await mountImageStudio();
-    await addLoraFiles(component, [createLoraFile("style.safetensors", 4)]);
 
-    expect(component.text()).toContain("style.safetensors");
-    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(component.text()).toContain("to download");
+
+    await startDownload(component);
+    await flushPromises();
+
+    expect(component.text()).not.toContain("to download");
+
+    findButton(component, "Create");
+
+    await findField(component, "Prompt").setValue("a");
+    await component.get("form").trigger("submit");
+    await flushPromises();
+
+    expect(generate).toHaveBeenCalledTimes(1);
+    expect(component.text()).toContain("Cancel generation");
+    expect(component.findAll("button").some((candidate) => candidate.text() === "Create")).toBe(false);
   });
 
-  test("a file that is not safetensors is refused with the reason it was read", async () => {
+  test("a generation the GPU stops says why, and Try again returns to the prompt", async () => {
     expect.hasAssertions();
 
-    const component = await mountImageStudio();
-    await addLoraFiles(component, [new File(["not safetensors"], "notes.safetensors")]);
+    generate.mockRejectedValueOnce(new Error("the GPU stopped the generation, so try again"));
+    const component = await mountWithPrompt();
+    await component.get("form").trigger("submit");
+    await flushPromises();
 
-    expect(component.text()).toContain("its header runs past the end of the file");
+    expect(component.text()).toContain("the GPU stopped the generation, so try again");
+
+    await findButton(component, "Try again").trigger("click");
+    await flushPromises();
+
+    findButton(component, "Create");
   });
 
-  test("the LoRA panel says a combination over the slot's rank was truncated", async () => {
+  test("two Creates send two seeds, so the same prompt makes two images", async () => {
     expect.hasAssertions();
 
-    // Two LoRAs of rank forty on one slot sum to eighty, over the slot's rank of forty-eight
-    const component = await mountImageStudio();
-    await addLoraFiles(component, [createLoraFile("first.safetensors", 40)]);
-    await addLoraFiles(component, [createLoraFile("second.safetensors", 40)]);
+    const image: GeneratedImage = { height: 16, pixels: new Uint8ClampedArray(16 * 16 * 4), width: 16 };
+    generate.mockResolvedValueOnce(image).mockResolvedValueOnce(image);
+    // The encoder's stand-in Blob is not one the browser's object URL takes, so the URL is stood in for too
+    const createObjectUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:image");
+    const component = await mountWithPrompt();
+    await component.get("form").trigger("submit");
+    await flushPromises();
+    await component.get("form").trigger("submit");
+    await flushPromises();
 
-    expect(component.text()).toContain("truncated");
+    const seeds = generate.mock.calls.map(([request]) => request.seed);
+
+    expect(seeds).toHaveLength(2);
+    expect(seeds[0]).not.toBe(seeds[1]);
+
+    createObjectUrl.mockRestore();
   });
 });

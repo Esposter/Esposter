@@ -1,4 +1,3 @@
-import type { ImageStudioAppliedLora } from "#src/models/imageStudio/ImageStudioAppliedLora";
 import type { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 
@@ -8,7 +7,6 @@ export type ImageStudioRequest =
   | {
       height: number;
       id: number;
-      loras: ImageStudioAppliedLora[];
       method: typeof ImageStudioMethod.Generate;
       prompt: string;
       seed: number;

@@ -1,3 +1,4 @@
+import { ImageStudioStatus } from "#src/models/imageStudio/ImageStudioStatus";
 import { checkWebGpuSupport } from "#src/services/imageStudio/checkWebGpuSupport";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
@@ -7,10 +8,10 @@ import { readImageStudioPlan } from "#src/services/imageStudio/readImageStudioPl
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
-import { getHostedAssetPreloadSet, useHostedAssetsPreload } from "hosted-assets";
+import { getHostedAssetPreloadSet, HostedAssetPreloadStatus, useHostedAssetsPreload } from "hosted-assets";
 
 // The model on this device: whether the device can run it, what of it is still to download, and whether the worker
-// Holds it
+// Holds it. Its status is the one value the page shows
 export const useImageStudioModel = () => {
   const origin = useRuntimeConfig().public.hostedAssets.baseUrl;
   const preloadSet = getHostedAssetPreloadSet(origin, Object.values(imageStudioLock.objects));
@@ -21,7 +22,7 @@ export const useImageStudioModel = () => {
   // Undefined until the plan is read, so a plan that cannot be read is never taken for a model with nothing to download
   const pendingBytes = ref<number>();
   const freeBytes = ref<number>();
-  // A prompt waits for the worker to hold the model's sessions
+  // Whether the worker holds the model's sessions, which a prompt waits for
   const isModelLoaded = ref(false);
   // The plan or the load failed, which the reader can try again
   const hasFailed = ref(false);
@@ -32,7 +33,12 @@ export const useImageStudioModel = () => {
     createErrorAlert(error);
   };
   // Once every file is held, the model is handed to the worker, which loads it from the cache rather than the network
-  const { downloadProgress, isDownloading, preload, status } = useHostedAssetsPreload(
+  const {
+    downloadProgress,
+    isDownloading,
+    preload,
+    status: preloadStatus,
+  } = useHostedAssetsPreload(
     () => Promise.resolve(preloadSet),
     getSynchronizedFunction(async () => {
       if (sessionFiles)
@@ -60,6 +66,25 @@ export const useImageStudioModel = () => {
   const cancelDownload = () => {
     downloadController?.abort();
   };
+  // A download that failed is tried again as a download, and anything else is tried again by reading the plan
+  const retry = () => (preloadStatus.value === HostedAssetPreloadStatus.Failed ? download() : start());
+  // What stopped the model, in the words the page shows, or nothing while it has not
+  const failure = computed(() => {
+    if (hasFailed.value) return "The model could not be loaded on this device.";
+    if (preloadStatus.value === HostedAssetPreloadStatus.Failed)
+      return "The download failed. Check the connection, then try again.";
+    return "";
+  });
+  const status = computed(() => {
+    if (isWebGpuSupported.value === undefined) return ImageStudioStatus.Checking;
+    if (!isWebGpuSupported.value) return ImageStudioStatus.Unsupported;
+    if (!sessionFiles) return ImageStudioStatus.Unavailable;
+    if (failure.value) return ImageStudioStatus.Failed;
+    if (pendingBytes.value === undefined) return ImageStudioStatus.Checking;
+    if (pendingBytes.value > 0)
+      return isDownloading.value ? ImageStudioStatus.Downloading : ImageStudioStatus.NeedsDownload;
+    return isModelLoaded.value ? ImageStudioStatus.Ready : ImageStudioStatus.Loading;
+  });
 
   onUnmounted(cancelDownload);
   onMounted(async () => {
@@ -70,19 +95,5 @@ export const useImageStudioModel = () => {
     freeBytes.value = storageBytes;
   });
 
-  return {
-    cancelDownload,
-    download,
-    downloadProgress,
-    freeBytes,
-    hasFailed,
-    isDownloading,
-    isModelLoaded,
-    isUnavailable: !sessionFiles,
-    isWebGpuSupported,
-    pendingBytes,
-    start,
-    status,
-    totalBytes,
-  };
+  return { cancelDownload, download, downloadProgress, failure, freeBytes, pendingBytes, retry, status, totalBytes };
 };
