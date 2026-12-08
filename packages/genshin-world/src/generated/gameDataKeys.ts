@@ -210,6 +210,7 @@ export const GameDataKeys = {
     furnishings: "home/furnishings",
     gardens: "home/gardens",
     levels: "home/levels",
+    ponds: "home/ponds",
   },
   hud: { interfaceRects: "hud/interfaceRects" },
   imaginarium: {

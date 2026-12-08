@@ -1262,6 +1262,12 @@
       "scope": "home/levels",
       "sha256": "ef2801f4ad2be2af8d9eaade9f8a4c9c0f0dcd7e456b3e34cf982269f9314410"
     },
+    "home/ponds": {
+      "bytes": 97,
+      "extension": ".json",
+      "scope": "home/ponds",
+      "sha256": "6cedf48c01a1904bb75cc9965fa4ae77a1b9fa2e0262aa4d1398ecd6ef63e7f6"
+    },
     "hud/interfaceRects": {
       "bytes": 18308,
       "extension": ".json",
