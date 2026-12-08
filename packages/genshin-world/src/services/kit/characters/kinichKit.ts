@@ -1,8 +1,11 @@
+import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
+import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { Element } from "#src/models/shared/Element";
 import { castBlindSpot } from "#src/services/kit/characters/kinich/castBlindSpot";
 import {
   NIGHTSOUL_BLESSING_SECONDS,
@@ -10,7 +13,7 @@ import {
   NIGHTSOUL_POINTS_PER_SECOND,
 } from "#src/services/kit/characters/kinich/constants";
 import { gainLoopShotPoints } from "#src/services/kit/characters/kinich/gainLoopShotPoints";
-import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
+import { CONSTELLATION_2, NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
@@ -21,6 +24,18 @@ import { takeRandom } from "@esposter/shared";
 // Measured: gcsim (MIT) kinich/burst.go, the Ajaw's Dragon Breath is six lasers
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kinich/burst.go
 const DRAGON_BREATH_COUNT = 6;
+// Constellation 2, Tiger Beetle's Palm: each enemy his Elemental Skill hits has its Dendro RES cut by 30% for 6
+// Seconds, as the table's paramList 0.3 and 6 give
+const CONSTELLATION_2_DENDRO_RESISTANCE_REDUCTION = 0.3;
+const CONSTELLATION_2_SECONDS = 6;
+const CONSTELLATION_2_STATUS: EnemyStatus = {
+  damageTakenBonus: 0,
+  id: "kinich-constellation-2",
+  resistanceReduction: { [Element.Dendro]: CONSTELLATION_2_DENDRO_RESISTANCE_REDUCTION },
+  secondsRemaining: CONSTELLATION_2_SECONDS,
+};
+const getConstellation2Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
+  constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_STATUS : undefined;
 
 export const KINICH_CHARACTER_ID = 10_000_101;
 // Kinich's behaviour: the burst calls the Ajaw as it is cast, a summon at the body whose lasers' intervals are drawn
@@ -31,10 +46,11 @@ export const KINICH_CHARACTER_ID = 10_000_101;
 // Points to.
 // Not built: the press inside the blessing, the Scalespiker Cannon, which spends the points and deals the blessing's
 // Hits, and waits on the cooldown bypass and the points gate. Constellation 1 needs Movement SPD after a mid-air swing,
-// Which no attribute carries, and Cannon CRIT DMG. Constellation 2 needs the Dendro RES cut on his skill's hits, and
-// The first Scalespiker shot after the blessing. Constellation 4 needs the Nightsoul's Blessing, its Loop Shots and
-// Scalespiker's energy, which wait on it. Constellation 6 needs its bounce hit, which the kit does not build
+// Which no attribute carries, and Cannon CRIT DMG. Constellation 2's Dendro RES cut on his skill's hits is built, and
+// Its first Scalespiker shot after the blessing is not. Constellation 4 needs the Nightsoul's Blessing, its Loop Shots
+// And Scalespiker's energy, which wait on it. Constellation 6 needs its bounce hit, which the kit does not build
 export const createKinichKitBehaviour = ({
+  kit,
   readFramesList,
   readHitFields,
   readStance,
@@ -63,6 +79,7 @@ export const createKinichKitBehaviour = ({
       },
     },
     skill: {
+      hits: kit.elementalSkill.hits.map(() => ({ enemyStatus: getConstellation2Status })),
       // In the blessing the press is the Scalespiker Cannon, not built, so it does nothing there
       onStart: (context, target) => {
         const { activeCombatant: combatant, kitEffectState } = context;

@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKinichKitBehaviour, KINICH_CHARACTER_ID } from "#src/services/kit/characters/kinichKit";
@@ -132,6 +133,25 @@ describe(createKinichKitBehaviour, () => {
       [toKitSeconds(30), toKitSeconds(38)],
       [toKitSeconds(31), toKitSeconds(38)],
     ]);
+  });
+
+  test("from Constellation 2 each enemy his Elemental Skill hits loses 30% Dendro RES for 6 seconds, and below it none", () => {
+    expect.hasAssertions();
+
+    const statusesAt = (constellationCount: number) =>
+      KINICH_KIT.elementalSkill.hits.map(({ enemyStatus }) =>
+        enemyStatus?.({ ...createKinichCombatant(), constellationCount }, 1),
+      );
+
+    expect({ below: statusesAt(1), from: statusesAt(2) }).toStrictEqual({
+      below: KINICH_KIT.elementalSkill.hits.map(() => undefined),
+      from: KINICH_KIT.elementalSkill.hits.map(() => ({
+        damageTakenBonus: 0,
+        id: "kinich-constellation-2",
+        resistanceReduction: { [Element.Dendro]: 0.3 },
+        secondsRemaining: 6,
+      })),
+    });
   });
 
   test("each Loop Shot gains three Nightsoul points as it starts", () => {
