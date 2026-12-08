@@ -517,6 +517,7 @@
 - `packages/genshin-world/src/services/kit/characters` — `ventiKit.ts`, `vesnaKit.ts`, `vodyanitsaKit.ts`, `wandererKit.test.ts`, `wandererKit.ts`, `wriothesleyKit.test.ts`, `wriothesleyKit.ts`, `xianglingKit.test.ts`, `xianglingKit.ts`, `xianyunKit.test.ts`, `xianyunKit.ts`, `xianyunSkyladder.test.ts`, `xiaoKit.test.ts`, `xiaoKit.ts`, `xilonenKit.test.ts`, `xilonenKit.ts`, `xingqiuKit.test.ts`, `xingqiuKit.ts`, `xinyanKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `xinyanKit.ts`, `yaeMikoKit.test.ts`, `yaeMikoKit.ts`, `yanfeiKit.test.ts`, `yanfeiKit.ts`, `yaoyaoKit.test.ts`, `yaoyaoKit.ts`, `yelanKit.test.ts`, `yelanKit.ts`, `yoimiyaKit.test.ts`, `yoimiyaKit.ts`
 - `packages/genshin-world/src/services/kit/characters` — `yunjinKit.test.ts`, `yunjinKit.ts`, `zhongliKit.test.ts`, `zhongliKit.ts`, `zibaiKit.test.ts`, `zibaiKit.ts`
+- `packages/genshin-world/src/services/kit/characters` — `alyoshaKit.test.ts`, `alyoshaKit.ts`
 - `packages/genshin-world/src/services/kit/characters/albedo`
 - `packages/genshin-world/src/services/kit/characters/alhaitham`
 - `packages/genshin-world/src/services/kit/characters/aloy`
