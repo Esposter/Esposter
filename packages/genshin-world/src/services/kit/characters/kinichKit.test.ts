@@ -18,6 +18,8 @@ import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
+import { createParty } from "#src/services/party/createParty";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
@@ -165,6 +167,43 @@ describe(createKinichKitBehaviour, () => {
     loopShot?.onStart?.(context);
 
     expect(countKinichPoints(context)).toBe(3);
+  });
+
+  test("from Constellation 4 a Loop Shot restores 5 Energy once every 2.8 seconds, and his burst deals 70% more DMG", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createKinichCombatant(), constellationCount: 4 };
+    const context = createKitTestContext(combatant, { party: createParty([KINICH_CHARACTER_ID]) });
+    KINICH_KIT.elementalSkill.onStart?.(context);
+    const stance = findKitStance(context.kitEffectState.effects, KINICH_CHARACTER_ID);
+    assert.exists(stance);
+    const [loopShot] = stance.combatant.kit.normalAttacks;
+    const readEnergy = () => getPartyMember(context.party, KINICH_CHARACTER_ID).energy;
+    const energies = [readEnergy()];
+    loopShot?.onStart?.(context);
+    energies.push(readEnergy());
+    loopShot?.onStart?.(context);
+    energies.push(readEnergy());
+    stepKitSeconds(context, 2.8);
+    loopShot?.onStart?.(context);
+    energies.push(readEnergy());
+    const enemy = createKitEnemy(enemyTables, { x: 0, z: 0 });
+    const burstBonus = KINICH_KIT.getStrikeDamageBonus?.(
+      {
+        attackTag: AttackTag.ElementalBurst,
+        body: createKitBody({ x: 0, z: 0 }),
+        combatant,
+        hit: takeOne(KINICH_KIT.elementalBurst.hits),
+      },
+      enemy,
+      context.party,
+      context.kitEffectState.effects,
+    );
+
+    expect({
+      burstBonus,
+      energyGained: energies.slice(1).map((energy, index) => energy - takeOne(energies, index)),
+    }).toStrictEqual({ burstBonus: 0.7, energyGained: [5, 0, 5] });
   });
 
   test("kinich standing in the blind spot at its thirtieth frame gains four points on top of the Blessing's", () => {

@@ -1,6 +1,7 @@
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
@@ -13,11 +14,13 @@ import {
   NIGHTSOUL_POINTS_PER_SECOND,
 } from "#src/services/kit/characters/kinich/constants";
 import { gainLoopShotPoints } from "#src/services/kit/characters/kinich/gainLoopShotPoints";
-import { CONSTELLATION_2, NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
+import { CONSTELLATION_2, CONSTELLATION_4, NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeRandom } from "@esposter/shared";
 
@@ -36,6 +39,27 @@ const CONSTELLATION_2_STATUS: EnemyStatus = {
 };
 const getConstellation2Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_STATUS : undefined;
+// Constellation 4, Hummingbird's Feather: in the blessing each Loop Shot restores 5 Energy, once every 2.8 seconds, and
+// The Ajaw's Dragon Breath deals 70% more DMG, as the table's paramList 5, 2.8 and 0.7 give
+const CONSTELLATION_4_ENERGY = 5;
+const CONSTELLATION_4_ENERGY_SECONDS = 2.8;
+const CONSTELLATION_4_ENERGY_STATUS_ID = "kinich-constellation-4-energy";
+const CONSTELLATION_4_DAMAGE_BONUS = 0.7;
+// A Loop Shot's start, which the blessing's two Loop Shots both share, with Constellation 4's energy on top
+const startLoopShot = (context: KitContext): void => {
+  gainLoopShotPoints(context);
+  const { activeCombatant: combatant, kitEffectState, party } = context;
+  if (
+    combatant.constellationCount >= CONSTELLATION_4 &&
+    startKitCooldown(
+      kitEffectState,
+      combatant.characterId,
+      CONSTELLATION_4_ENERGY_STATUS_ID,
+      CONSTELLATION_4_ENERGY_SECONDS,
+    )
+  )
+    gainPartyMemberEnergy(party, combatant, CONSTELLATION_4_ENERGY);
+};
 
 export const KINICH_CHARACTER_ID = 10_000_101;
 // Kinich's behaviour: the burst calls the Ajaw as it is cast, a summon at the body whose lasers' intervals are drawn
@@ -47,8 +71,8 @@ export const KINICH_CHARACTER_ID = 10_000_101;
 // Not built: the press inside the blessing, the Scalespiker Cannon, which spends the points and deals the blessing's
 // Hits, and waits on the cooldown bypass and the points gate. Constellation 1 needs Movement SPD after a mid-air swing,
 // Which no attribute carries, and Cannon CRIT DMG. Constellation 2's Dendro RES cut on his skill's hits is built, and
-// Its first Scalespiker shot after the blessing is not. Constellation 4 needs the Nightsoul's Blessing, its Loop Shots
-// And Scalespiker's energy, which wait on it. Constellation 6 needs its bounce hit, which the kit does not build
+// Its first Scalespiker shot after the blessing is not. Constellation 4's Loop Shot energy and burst DMG are built, and
+// Its Scalespiker energy is not. Constellation 6 needs its bounce hit, which the kit does not build
 export const createKinichKitBehaviour = ({
   kit,
   readFramesList,
@@ -68,7 +92,7 @@ export const createKinichKitBehaviour = ({
   };
   // The blessing's two Loop Shots, which take the place of his normal attacks while it lasts
   const blessingStance = readStance("blessing", {
-    normalAttacks: [{ onStart: gainLoopShotPoints }, { onStart: gainLoopShotPoints }],
+    normalAttacks: [{ onStart: startLoopShot }, { onStart: startLoopShot }],
   });
   return {
     burst: {
@@ -78,6 +102,10 @@ export const createKinichKitBehaviour = ({
         });
       },
     },
+    getStrikeDamageBonus: ({ attackTag, combatant }) =>
+      combatant.constellationCount >= CONSTELLATION_4 && attackTag === AttackTag.ElementalBurst
+        ? CONSTELLATION_4_DAMAGE_BONUS
+        : 0,
     skill: {
       hits: kit.elementalSkill.hits.map(() => ({ enemyStatus: getConstellation2Status })),
       // In the blessing the press is the Scalespiker Cannon, not built, so it does nothing there
