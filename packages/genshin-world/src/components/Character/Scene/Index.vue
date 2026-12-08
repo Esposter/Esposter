@@ -49,9 +49,9 @@ const MODEL_CAMERA_HEIGHT = 0.95;
       <CharacterModel
         :key="characterPackReader.key"
         :character-id="characterPackReader.characterId"
-        :character-pack-reader="characterPackReader"
-        :light-uniforms="lightUniforms"
-        :ramp-texture="rampTexture"
+        :character-pack-reader
+        :light-uniforms
+        :ramp-texture
       />
     </TresCanvas>
   </div>

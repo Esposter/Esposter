@@ -117,7 +117,7 @@ const { characterElement, characterName, elementMarkPath, elementName, menuEntri
   <!-- The character screen, the C key's, a dialog over the world: the player's characters, the one on the field chosen
        First, the open tab's panel for the chosen one, the Profile's aside, and the way back -->
   <GameScreen class="character-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Character]">
-    <slot name="scene" :character-id="characterId" :element="characterElement" :tab />
+    <slot name="scene" :character-id :element="characterElement" :tab />
     <CharacterMenu
       v-model:character-id="characterId"
       v-model:tab="tab"
