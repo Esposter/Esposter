@@ -58,15 +58,15 @@ const STONE_THE_CRADLE_OF_JADE_CONSTELLATION = 2;
 const TOPAZ_UNBREAKABLE_AND_FEARLESS_CONSTELLATION = 4;
 
 export const ZHONGLI_CHARACTER_ID = 10_000_030;
-// Zhongli's behaviour: Dominance of Earth's share of his Max HP on his attacks, steles, hold and meteor from Ascension
-// 4. Dominus Lapidis' press casts a Stone Stele ahead of him, replacing the newest once the most stand, and its hold
-// Casts one unless the most stand and its Jade Shield at its hitmark. Planet Befall casts its meteor ahead of him,
-// Wider from four constellations, and from two a Jade Shield, whose damage Constellation 6 converts to HP
 // Constellation 6, Chrysos, Bounty of Dominator: 40% of the damage the Jade Shield takes is converted to HP for the
 // Current character, and one regeneration cannot exceed 8% of that character's Max HP, as the table's paramList
 // 0.4 and 0.08 give
 const CHRYSOS_DAMAGE_CONVERSION_SHARE = 0.4;
 const CHRYSOS_MAXIMUM_HEALTH_SHARE = 0.08;
+// Zhongli's behaviour: Dominance of Earth's share of his Max HP on his attacks, steles, hold and meteor from Ascension
+// 4. Dominus Lapidis' press casts a Stone Stele ahead of him, replacing the newest once the most stand, and its hold
+// Casts one unless the most stand and its Jade Shield at its hitmark. Planet Befall casts its meteor ahead of him,
+// Wider from four constellations, and from two a Jade Shield, whose damage Constellation 6 converts to HP
 export const createZhongliKitBehaviour = ({
   kit,
   readHit,
@@ -153,7 +153,6 @@ export const createZhongliKitBehaviour = ({
         });
       },
     },
-    // A hold casts a Stone Stele unless the most stand, and its Jade Shield at its hitmark, through a task run then
     // Constellation 6: the Jade Shield's damage, for the shield Zhongli owns, heals the active character, as the
     // Converted share, capped at the regeneration limit of its Max HP
     onKitEvent: (event, context, combatant) => {
@@ -173,6 +172,7 @@ export const createZhongliKitBehaviour = ({
         Math.min(converted, maximumHealing * CHRYSOS_MAXIMUM_HEALTH_SHARE),
       );
     },
+    // A hold casts a Stone Stele unless the most stand, and its Jade Shield at its hitmark, through a task run then
     skillHolds: [
       {
         hits: [skillHitBehaviour],
