@@ -1,0 +1,3 @@
+schema: spec-driven
+affected_areas: [image-studio]
+x-touches: ["apps/web/app/services/imageStudio/readImageStudioSessionFiles.ts"]
