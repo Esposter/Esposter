@@ -5,7 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { CONSTELLATION_6 } from "#src/services/kit/constants";
+import { CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -18,6 +18,11 @@ export const CLORINDE_CHARACTER_ID = 10_000_098;
 const HUNTERS_VIGIL_CRIT_DAMAGE = 0.7;
 const HUNTERS_VIGIL_CRIT_RATE = 0.1;
 const HUNTERS_VIGIL_CRIT_SECONDS = 12;
+// Constellation 4's DMG Bonus on her burst: 2 for each share of Max HP she holds as Bond of Life, at most 200%, as
+// Gcsim v2.47.2 (MIT) clorinde/cons.go's c4 takes 2% for each 1% of her HP debt ratio, capped at 2
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/clorinde/cons.go
+const CONSTELLATION_4_DAMAGE_BONUS_PER_SHARE = 2;
+const CONSTELLATION_4_DAMAGE_BONUS_CAP = 2;
 // Night Vigil's Bond of Life thresholds, as gcsim v2.47.2 (MIT) clorinde/skill.go and attack.go read her HP debt ratio:
 // A full share is 100%, and Impale the Night takes its no-share variant within gcsim's tolerance of zero
 // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/clorinde/skill.go`
@@ -27,10 +32,11 @@ const BOND_OF_LIFE_TOLERANCE = 0.0000001;
 // Field, and its Constellation 6 buffs her CRIT. Night Vigil's Swift Hunt steps cast their entry of the piercing shot
 // Below a full Bond of Life share, which gains Bond of Life as it strikes, and of the normal shot otherwise, and its
 // Impale the Night press casts the variant the share picks, each where her body stands, and the low and full ones heal
-// Her by the share they clear of her Bond of Life. Not built: Last Lightfall's Bond of Life and her passives.
-// Constellation 1 needs the Nightvigil Shade's coordinated attacks, whose multiplier and hitmarks the record does not
-// Hold; Constellation 2 needs the Ascension talent Dark-Shattering Flame, a passive; Constellation 4 needs Last
-// Lightfall's Bond of Life
+// Her by the share they clear of her Bond of Life. Not built: the Bond of Life Last Lightfall gives, which the record
+// Does not hold, and her passives. Constellation 4's DMG Bonus on her burst is built, reading the Bond of Life she
+// Holds, so it grows once Last Lightfall grants its share. Constellation 1 needs the Nightvigil Shade's coordinated
+// Attacks, whose multiplier and hitmarks the record does not hold; Constellation 2 needs the Ascension talent
+// Dark-Shattering Flame, a passive
 export const createClorindeKitBehaviour = ({
   readHit,
   readHits,
@@ -90,6 +96,11 @@ export const createClorindeKitBehaviour = ({
     skill: { onStart: impaleTheNight },
   });
   return {
+    getStrikeDamageBonus: ({ attackTag, combatant }, _enemy, party) => {
+      if (combatant.constellationCount < CONSTELLATION_4 || attackTag !== AttackTag.ElementalBurst) return 0;
+      const { bondOfLifeShare } = getPartyMember(party, combatant.characterId);
+      return Math.min(bondOfLifeShare * CONSTELLATION_4_DAMAGE_BONUS_PER_SHARE, CONSTELLATION_4_DAMAGE_BONUS_CAP);
+    },
     skill: {
       onStart: (context) => {
         const { activeCombatant: combatant, kitEffectState } = context;

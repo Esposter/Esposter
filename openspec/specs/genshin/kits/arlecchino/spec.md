@@ -1,6 +1,6 @@
 ## Purpose
 
-Arlecchino's kit as built: her six strikes, charged attack, collision and two plunges, All Is Ash's Spike and Cleave, Balemoon Rising, the Blood-Debt Directive that the Cleave marks and the burst absorbs, and Constellations 2, 4 and 6's CRIT on her Normal Attacks and Balemoon Rising. Bond of Life, her HP-debt heal, Constellation 1 and Constellation 6's added DMG are not built.
+Arlecchino's kit as built: her six strikes, charged attack, collision and two plunges, All Is Ash's Spike and Cleave, Balemoon Rising, the Blood-Debt Directive that the Cleave marks and the burst absorbs, Constellations 2 and 4 on the absorb, Constellation 6's CRIT on her Normal Attacks and Balemoon Rising, and its added damage on Balemoon Rising. Her Bond of Life strikes, her HP-debt heal and Constellation 1 are not built.
 
 ## Requirements
 
@@ -138,6 +138,28 @@ The Constellation 6 bonus SHALL start at most once every 15 seconds.
 - **WHEN** Arlecchino uses All Is Ash again
 - **THEN** the bonus is not restarted, and runs out 20 seconds after it first started
 
+### Requirement: Constellation 6 adds damage to Balemoon Rising from her HP debt
+
+From Constellation 6, Balemoon Rising SHALL add to its base damage 7 times Arlecchino's ATK times her HP debt as a share of her Max HP, read as the strike lands.
+
+#### Scenario: Balemoon Rising gains from her HP debt at Constellation 6
+
+- **GIVEN** Arlecchino has Constellation 6 and HP debt of half her Max HP
+- **WHEN** Balemoon Rising strikes an enemy
+- **THEN** the strike gains 3.5 times her ATK in base damage
+
+#### Scenario: Balemoon Rising gains nothing without HP debt
+
+- **GIVEN** Arlecchino has Constellation 6 and no HP debt
+- **WHEN** Balemoon Rising strikes an enemy
+- **THEN** the strike gains no base damage from Constellation 6
+
+#### Scenario: Balemoon Rising gains nothing below Constellation 6
+
+- **GIVEN** Arlecchino has Constellation 5 and HP debt of half her Max HP
+- **WHEN** Balemoon Rising strikes an enemy
+- **THEN** the strike gains no base damage from Constellation 6
+
 ### Requirement: Constellation 2 queues Balemoon Bloodfire when a level 2 directive is absorbed
 
 From Constellation 2 on Ascension 1 or above, a Blood-Debt Directive is level 2, and absorbing a level 2 directive SHALL queue Balemoon Bloodfire, a Pyro hit of 900% on the primary target within a circle of radius 6.5 metres about it, at most once every 10 seconds.
@@ -178,16 +200,10 @@ From Constellation 4, absorbing a Blood-Debt Directive SHALL give Arlecchino 15 
 
 ### Requirement: Unbuilt effects
 
-Constellation 1 and Constellation 6's added damage to Balemoon Rising SHALL NOT take effect.
+Constellation 1 SHALL NOT take effect.
 
 #### Scenario: Constellation 1 changes no strike
 
 - **GIVEN** Arlecchino has Constellation 1
 - **WHEN** she strikes an enemy with any of her attacks
 - **THEN** the strike carries no Masque of the Red Death damage
-
-#### Scenario: Constellation 6 adds no damage to Balemoon Rising
-
-- **GIVEN** Arlecchino has Constellation 6 and her Constellation 6 bonus is running
-- **WHEN** Balemoon Rising strikes
-- **THEN** the strike gains no damage from Constellation 6 beyond its CRIT

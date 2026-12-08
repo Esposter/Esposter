@@ -7,6 +7,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitbox } from "#src/models/kit/KitHitbox";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { checkIsConstellation6Strike } from "#src/services/kit/characters/arlecchino/checkIsConstellation6Strike";
 import { CONSTELLATION_6_STATUS_ID } from "#src/services/kit/characters/arlecchino/constants";
@@ -28,6 +29,10 @@ const PYRO_DAMAGE_BONUS = 0.4;
 // Queues ResetActionCooldown(action.ActionSkill) at that frame
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/burst.go
 const BURST_SKILL_RESET_FRAMES = 107;
+// Constellation 6's added damage on Balemoon Rising: 7 times her ATK, times her HP debt's share of her Max HP, as
+// Gcsim v2.47.2 (MIT) arlecchino/cons.go's c6Amount gives it, and burst.go adds it to the burst's hit as the hit lands
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/cons.go
+const CONSTELLATION_6_ATTACK_MULTIPLIER = 7;
 const CONSTELLATION_6_CRITICAL_RATE = 0.1;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.7;
 const CONSTELLATION_6_SECONDS = 20;
@@ -63,14 +68,14 @@ const CONSTELLATION_4_ENERGY = 15;
 const CONSTELLATION_4_BURST_CUT_SECONDS = 2;
 export const ARLECCHINO_CHARACTER_ID = 10_000_096;
 // Arlecchino's behaviour: her passive, Balemoon Rising's reset of her skill's cooldown, Constellation 6's CRIT on her
-// Normal attacks and Balemoon Rising for 20 seconds after All Is Ash, and the Blood-Debt Directives, which the cleave
-// Marks and the burst absorbs, where Constellations 2 and 4 answer the absorb. Her six strikes, charged attack,
-// Plunges, All Is Ash's spike and Cleave are her record's alone. Not built: the Bond of Life's Pyro variant of each
-// Strike, the Directives' two Pyro ticks, and the HP debt an absorb adds, since the framework holds no HP-debt state
-// For a kit to read or change. Her Ascension 1 passive waits on that hook too, and so does the Masque of the Red Death
-// Of Constellation 1, whose state reads the Bond of Life an absorb gives. Her Ascension 4 passive's RES, which gcsim
-// Does not model at v2.47.2, is not built. Constellation 6's added DMG to Balemoon Rising needs Bond of Life's
-// Percentage, which the kit does not hold
+// Normal attacks and Balemoon Rising for 20 seconds after All Is Ash, and Constellation 6's added damage on Balemoon
+// Rising, which reads her HP debt as the Bond of Life share the party member holds. The Blood-Debt Directives,
+// Which the Cleave marks and the burst absorbs, where Constellations 2 and 4 answer the absorb. Her six strikes,
+// Charged attack, Plunges, All Is Ash's spike and Cleave are her record's alone. Not built: the Bond of Life's Pyro
+// Variant of each Strike, the Directives' two Pyro ticks, and the HP debt an absorb adds, which needs the directive's
+// Debt values the record does not hold. Her Ascension 1 passive and the Masque of the Red Death wait on that same
+// Debt, and Constellation 1 raises the Masque's debt damage, so it waits with them. Her Ascension 4 passive's RES,
+// Which gcsim does not model at v2.47.2, is not built.
 // The directive a cleave's hit marks each enemy with: level 2 from Constellation 2 on Ascension 1, level 1 below that
 const getBloodDebtDirectiveStatus = (combatant: Combatant): EnemyStatus => ({
   damageTakenBonus: 0,
@@ -135,6 +140,12 @@ export const createArlecchinoKitBehaviour = (): KitBehaviour => ({
     },
   },
   getPassiveBonuses: () => [{ amount: PYRO_DAMAGE_BONUS, attribute: Attribute.PyroDamageBonus }],
+  getStrikeAdditiveBaseDamageBonus: (strike, _enemy, party) => {
+    if (strike.combatant.constellationCount < CONSTELLATION_6 || strike.attackTag !== AttackTag.ElementalBurst)
+      return 0;
+    const { bondOfLifeShare } = getPartyMember(party, strike.combatant.characterId);
+    return CONSTELLATION_6_ATTACK_MULTIPLIER * strike.combatant.attributes.attack * bondOfLifeShare;
+  },
   getStrikeCriticalDamageBonus: (strike, _enemy, _party, effects) =>
     checkIsConstellation6Strike(strike, effects) ? CONSTELLATION_6_CRITICAL_DAMAGE : 0,
   getStrikeCriticalRateBonus: (strike, _enemy, _party, effects) =>

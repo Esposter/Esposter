@@ -1,6 +1,6 @@
 ## Purpose
 
-Clorinde's kit as built, with her five strikes, her charged attack, Last Lightfall's five strikes and her plunges, and what is left of Hunter's Vigil's Night Vigil stance, her Bond of Life and her constellations, the sixth's crit buff included, with Constellations 1, 2 and 4 not built.
+Clorinde's kit as built, with her five strikes, her charged attack, Last Lightfall's five strikes and her plunges, and what is left of Hunter's Vigil's Night Vigil stance, her Bond of Life, her sixth constellation's crit buff and her fourth constellation's burst bonus. Constellations 1 and 2, and the Bond of Life Last Lightfall gives, are not built.
 
 ## Requirements
 
@@ -98,11 +98,33 @@ From her sixth constellation, Hunter's Vigil SHALL raise Clorinde's CRIT Rate by
 - **WHEN** the player uses Hunter's Vigil
 - **THEN** her CRIT Rate and CRIT DMG are unchanged
 
+### Requirement: Constellation 4 adds to her burst from her Bond of Life
+
+From Constellation 4, Clorinde's burst SHALL gain a DMG Bonus of 2 for each share of Max HP she holds as Bond of Life, up to 200%.
+
+#### Scenario: A burst gains 2 DMG Bonus for each share of Bond of Life
+
+- **GIVEN** Clorinde has Constellation 4 and holds a Bond of Life share of a quarter of her Max HP
+- **WHEN** her burst strikes an enemy
+- **THEN** the burst gains a 50% DMG Bonus
+
+#### Scenario: The burst's DMG Bonus from Bond of Life is capped at 200%
+
+- **GIVEN** Clorinde has Constellation 4 and holds a Bond of Life share of 150% of her Max HP
+- **WHEN** her burst strikes an enemy
+- **THEN** the burst gains a 200% DMG Bonus
+
+#### Scenario: A normal attack gains no burst bonus from Bond of Life
+
+- **GIVEN** Clorinde has Constellation 4 and holds a Bond of Life share
+- **WHEN** her normal attack strikes an enemy
+- **THEN** the strike gains no DMG Bonus from Constellation 4
+
 ### Requirement: Unbuilt effects
 
-Clorinde's Constellations 1, 2 and 4 SHALL have no effect yet.
+Clorinde's Constellations 1 and 2, and the Bond of Life Last Lightfall gives, SHALL have no effect yet.
 
-#### Scenario: Constellations 1, 2 and 4 add nothing
+#### Scenario: Constellations 1 and 2 and Last Lightfall's Bond of Life add nothing
 
-- **WHEN** the player fights with Clorinde while she has Constellation 1, 2 or 4
-- **THEN** none of those constellations' effects take place
+- **WHEN** the player fights with Clorinde while she has Constellation 1 or 2, or casts Last Lightfall
+- **THEN** none of those effects take place, and the burst grants no Bond of Life

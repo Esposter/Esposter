@@ -6,11 +6,16 @@ import type { Party } from "#src/models/party/Party";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { CLORINDE_CHARACTER_ID, createClorindeKitBehaviour } from "#src/services/kit/characters/clorindeKit";
+import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -20,6 +25,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const CLORINDE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CLORINDE_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 const createClorindeCombatant = (constellationCount: number): Combatant => ({
   ascension: 0,
@@ -200,5 +206,53 @@ describe(createClorindeKitBehaviour, () => {
     expect(getPartyMember(buffed, CLORINDE_CHARACTER_ID).healthShare).toBeCloseTo(
       getPartyMember(unbuffed, CLORINDE_CHARACTER_ID).healthShare,
     );
+  });
+});
+
+describe("constellation 4's burst bonus", () => {
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+  test("adds 2 DMG Bonus for each share of Bond of Life she holds to her burst, up to 200%", () => {
+    expect.hasAssertions();
+
+    expect(
+      CLORINDE_KIT.getStrikeDamageBonus?.(
+        createKitStrike(createClorindeCombatant(4), AttackTag.ElementalBurst),
+        enemy,
+        createClorindeParty(0.25),
+        [],
+      ),
+    ).toBeCloseTo(0.5);
+    expect(
+      CLORINDE_KIT.getStrikeDamageBonus?.(
+        createKitStrike(createClorindeCombatant(4), AttackTag.ElementalBurst),
+        enemy,
+        createClorindeParty(1.5),
+        [],
+      ),
+    ).toBeCloseTo(2);
+  });
+
+  test("adds nothing below constellation 4 or to a normal attack", () => {
+    expect.hasAssertions();
+
+    const party = createClorindeParty(1);
+
+    expect(
+      CLORINDE_KIT.getStrikeDamageBonus?.(
+        createKitStrike(createClorindeCombatant(3), AttackTag.ElementalBurst),
+        enemy,
+        party,
+        [],
+      ),
+    ).toBe(0);
+    expect(
+      CLORINDE_KIT.getStrikeDamageBonus?.(
+        createKitStrike(createClorindeCombatant(4), AttackTag.NormalAttack),
+        enemy,
+        party,
+        [],
+      ),
+    ).toBe(0);
   });
 });

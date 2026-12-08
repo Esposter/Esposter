@@ -3,16 +3,19 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { ARLECCHINO_CHARACTER_ID, createArlecchinoKitBehaviour } from "#src/services/kit/characters/arlecchinoKit";
+import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
+import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
@@ -27,6 +30,11 @@ const createArlecchinoCombatant = (ascension: number): Combatant => ({
   elementalResonances: [],
   kit: ARLECCHINO_KIT,
   level: 90,
+});
+const createConstellationCombatant = (constellationCount: number): Combatant => ({
+  ...createArlecchinoCombatant(0),
+  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 1000 }]),
+  constellationCount,
 });
 const toFrames = (seconds: number) => Math.round(seconds * 60);
 
@@ -242,5 +250,52 @@ describe("blood-debt directives", () => {
       level2Context.strikes.map(({ hit }) => [hit.element, hit.talentMultiplier]),
       level1Context.strikes,
     ]).toStrictEqual([[[Element.Pyro, 9]], []]);
+  });
+});
+
+describe("constellation 6's added damage", () => {
+  test("adds 7 times her ATK times her Bond of Life share to Balemoon Rising", () => {
+    expect.hasAssertions();
+
+    const party = createParty([ARLECCHINO_CHARACTER_ID]);
+    getPartyMember(party, ARLECCHINO_CHARACTER_ID).bondOfLifeShare = 0.5;
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    expect(
+      ARLECCHINO_KIT.getStrikeAdditiveBaseDamageBonus?.(
+        createKitStrike(createConstellationCombatant(6), AttackTag.ElementalBurst),
+        enemy,
+        party,
+        [],
+        new Map(),
+      ),
+    ).toBeCloseTo(3500);
+  });
+
+  test("adds nothing below constellation 6 or to a normal attack", () => {
+    expect.hasAssertions();
+
+    const party = createParty([ARLECCHINO_CHARACTER_ID]);
+    getPartyMember(party, ARLECCHINO_CHARACTER_ID).bondOfLifeShare = 0.5;
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    expect(
+      ARLECCHINO_KIT.getStrikeAdditiveBaseDamageBonus?.(
+        createKitStrike(createConstellationCombatant(5), AttackTag.ElementalBurst),
+        enemy,
+        party,
+        [],
+        new Map(),
+      ),
+    ).toBe(0);
+    expect(
+      ARLECCHINO_KIT.getStrikeAdditiveBaseDamageBonus?.(
+        createKitStrike(createConstellationCombatant(6), AttackTag.NormalAttack),
+        enemy,
+        party,
+        [],
+        new Map(),
+      ),
+    ).toBe(0);
   });
 });
