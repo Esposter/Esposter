@@ -43,7 +43,7 @@ catalog:
   "@dxup/unimport": ^0.1.2
   "@fission-ai/openspec": ^2.3.0
   "@fontsource/signika": ^5.3.1
-  "@hpcc-js/wasm-graphviz": ^1.32.0
+  "@hpcc-js/wasm-graphviz": ^1.32.1
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
   "@iconify-json/lucide": ^1.2.165
