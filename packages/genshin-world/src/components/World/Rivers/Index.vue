@@ -28,12 +28,16 @@ const riverGeometries = computed(() =>
     rivers.map((course) => createRiverGeometry(course)),
   ),
 );
+// The ribbons on screen, which teardown frees. Not the computed, which a region changed in the same flush leaves dirty
+// Reading it would build ribbons only to free them
+let drawnRiverGeometries = riverGeometries.value;
 
-watch(riverGeometries, (_geometries, oldRiverGeometries) => {
+watch(riverGeometries, (geometries, oldRiverGeometries) => {
   for (const geometry of oldRiverGeometries) geometry.dispose();
+  drawnRiverGeometries = geometries;
 });
 onUnmounted(() => {
-  for (const geometry of riverGeometries.value) geometry.dispose();
+  for (const geometry of drawnRiverGeometries) geometry.dispose();
 });
 </script>
 

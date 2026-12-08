@@ -27,12 +27,16 @@ const waterfallGeometries = computed(() => {
   const drawnWaterfalls = getDrawnWaterfalls(regionWaterfalls);
   return drawnWaterfalls.map((waterfall) => createWaterfallGeometry(waterfall));
 });
+// The sheets on screen, which teardown frees. Not the computed, which a region changed in the same flush leaves dirty
+// Reading it would build sheets only to free them
+let drawnWaterfallGeometries = waterfallGeometries.value;
 
-watch(waterfallGeometries, (_geometries, oldWaterfallGeometries) => {
+watch(waterfallGeometries, (geometries, oldWaterfallGeometries) => {
   for (const geometry of oldWaterfallGeometries) geometry.dispose();
+  drawnWaterfallGeometries = geometries;
 });
 onUnmounted(() => {
-  for (const geometry of waterfallGeometries.value) geometry.dispose();
+  for (const geometry of drawnWaterfallGeometries) geometry.dispose();
 });
 </script>
 
