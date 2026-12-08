@@ -32,7 +32,7 @@ describe(writeRegionData, () => {
     rmSync(WORLD_DATA_ROOT, { force: true, recursive: true });
   });
 
-  test("rewrites a record whose data is unchanged but whose stamp names another game version", async () => {
+  test("a rewrite restamps an unchanged record stamped with another game version", async () => {
     expect.hasAssertions();
 
     readGameVersion.mockResolvedValue(OTHER_VERSION);
@@ -43,7 +43,7 @@ describe(writeRegionData, () => {
     expect((await readFileProvenance(RECORD_PATH))?.gameVersion).toBe(INSTALL_VERSION);
   });
 
-  test("keeps the stamp of another game version on a record whose data changed", async () => {
+  test("a rewrite keeps the older stamp on a changed record", async () => {
     expect.hasAssertions();
 
     readGameVersion.mockResolvedValue(OTHER_VERSION);
