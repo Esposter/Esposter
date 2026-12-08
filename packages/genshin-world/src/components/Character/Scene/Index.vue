@@ -9,6 +9,7 @@ import { createTresRenderer } from "#src/services/scene/createTresRenderer";
 import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
 import { TresCanvas } from "@tresjs/core";
 import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "genshin-engine";
+import { onUnmounted } from "vue";
 
 interface Props {
   // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no model
@@ -29,6 +30,10 @@ lightUniforms.rimStrength.value = RIM_STRENGTH;
 const MODEL_CAMERA_FOV = 25;
 const MODEL_CAMERA_DISTANCE = 4.7;
 const MODEL_CAMERA_HEIGHT = 0.95;
+// The ramp is the scene's own, released with it each time the character screen closes
+onUnmounted(() => {
+  rampTexture.dispose();
+});
 </script>
 
 <template>
