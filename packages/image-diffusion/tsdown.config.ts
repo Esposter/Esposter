@@ -1,6 +1,6 @@
 import type { UserConfig } from "tsdown";
 
-import { FLOW_MATCHING_SHIFT, LATENT_CHANNELS } from "#src/constants";
+import { LATENT_CHANNELS, LINEAR_QUADRATIC_THRESHOLD_NOISE } from "#src/constants";
 import { SessionTensor } from "#src/models/SessionTensor";
 import { getTsdownConfiguration } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
@@ -14,8 +14,8 @@ const writeContract = (packageDirectory: string): void => {
   const directory = join(packageDirectory, "src", "generated", "contract");
   mkdirSync(directory, { recursive: true });
   const contract = {
-    flowMatchingShift: FLOW_MATCHING_SHIFT,
     latentChannels: LATENT_CHANNELS,
+    linearQuadraticThresholdNoise: LINEAR_QUADRATIC_THRESHOLD_NOISE,
     tensorNames: SessionTensor,
   };
   writeFileSync(join(directory, "contract.json"), `${JSON.stringify(contract, null, 2)}\n`);

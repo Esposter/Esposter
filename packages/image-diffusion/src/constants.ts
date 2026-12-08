@@ -1,5 +1,14 @@
-// The shift Z-Image Turbo's scheduler config applies to its linear sigmas, which it never changes per image
-export const FLOW_MATCHING_SHIFT = 3;
+// The noise level the linear_quadratic schedule's ramp ends at, which ComfyUI's default sets it to
+export const LINEAR_QUADRATIC_THRESHOLD_NOISE = 0.025;
+// The longest prompt the text encoder reads, in tokens, with the text beyond it left out
+export const MAX_PROMPT_TOKENS = 256;
+// The line Neta Lumina's prompts begin with, which its text encoder reads before the prompt
+export const PROMPT_PREFIX =
+  "You are an assistant designed to generate anime images based on textual prompts. <Prompt Start> ";
+// The scale classifier-free guidance applies, and the share of the steps from the first that it is applied to, since
+// the later steps change the picture too little to be worth a second denoiser call
+export const GUIDANCE_SCALE = 4.5;
+export const GUIDANCE_STEP_FRACTION = 0.5;
 // The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's
 export const LATENT_CHANNELS = 16;
 export const LATENT_DOWNSCALE = 8;

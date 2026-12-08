@@ -1,6 +1,6 @@
 {
-  "flowMatchingShift": 3,
   "latentChannels": 16,
+  "linearQuadraticThresholdNoise": 0.025,
   "tensorNames": {
     "AttentionMask": "attention_mask",
     "Image": "image",
