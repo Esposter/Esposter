@@ -16,14 +16,14 @@ const FLUTTER = 0.06;
 // One (a tree's fade). The cut is a mask node, which the shadow pass cuts by too where it reads no opacity, so a card
 // Casts its leaf rather than its quad. The card's normals are the crown's, bent outward by the generator, so the
 // Lighting reads a soft mass rather than each card. In a wind the crown leans downwind, more the higher it is, and each
-// Patch of cards flutters on its own phase; the lean is the position node, so the crown's shadow sways with it. The
-// Outline pass cuts a card's outline by the same mask and takes its position, so the outline is the card's edge
+// Patch of cards flutters on its own phase; the lean is the position node, so the crown's shadow sways with it
 export const createLeafMaterial = (
   toonMaterialOptions: ToonMaterialOptions,
   windUniforms?: WindUniforms,
   maskNode?: Node<"bool">,
 ): ToonNodeMaterial => {
-  const leafMaterial = createToonMaterial(toonMaterialOptions);
+  // Not outlined: the outline pass draws a card's back face inflated and unmasked, a solid patch in the outline colour
+  const leafMaterial = createToonMaterial({ ...toonMaterialOptions, isOutlined: false });
   const leafShape = createLeafShapeNode();
   leafMaterial.maskNode = maskNode ? leafShape.and(maskNode) : leafShape;
   leafMaterial.side = DoubleSide;

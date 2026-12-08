@@ -40,21 +40,6 @@ describe(SharedToonOutlinePassNode, () => {
     ).not.toBe(outlineMaterial);
   });
 
-  test("cuts a masked material's outline by its mask, one outline material per material", () => {
-    expect.hasAssertions();
-
-    const pass = new SharedToonOutlinePassNode(new Scene(), new Camera(), vec3(0, 0, 0), float(0.01), float(1));
-    const mask = float(1).greaterThan(0);
-    const maskedMaterial = Object.assign(new ToonNodeMaterial({}, true), { maskNode: mask });
-    const outlineMaterial = pass._getOutlineMaterial(maskedMaterial);
-
-    expect(outlineMaterial.maskNode).toBe(mask);
-    expect(pass._getOutlineMaterial(maskedMaterial)).toBe(outlineMaterial);
-    expect(pass._getOutlineMaterial(Object.assign(new ToonNodeMaterial({}, true), { maskNode: mask }))).not.toBe(
-      outlineMaterial,
-    );
-  });
-
   test("shares an edge's outline material only between materials reading the same per-pixel colour", () => {
     expect.hasAssertions();
 

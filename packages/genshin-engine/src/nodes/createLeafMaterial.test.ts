@@ -7,13 +7,13 @@ import { describe, expect, test } from "vitest";
 describe(createLeafMaterial, () => {
   const leafMaterial = createLeafMaterial({ lightUniforms: createLightUniforms(), rampTexture: new DataTexture() });
 
-  test("is outlined through its card's mask, so its outline is the card's edge and not a solid patch", () => {
+  test("is never outlined, since the outline pass would draw a card's unmasked back face as a solid patch", () => {
     expect.hasAssertions();
 
     expect({
       toonFlag: leafMaterial.isMeshToonMaterial,
       toonNodeFlag: leafMaterial.isMeshToonNodeMaterial,
-    }).toStrictEqual({ toonFlag: true, toonNodeFlag: true });
+    }).toStrictEqual({ toonFlag: false, toonNodeFlag: false });
   });
 
   test("cuts its card by a mask, which the shadow pass reads where it ignores an opacity", () => {
