@@ -10,13 +10,13 @@ import { ref } from "vue";
 interface SceneReadyOptions {
   // Whether the world is paused under a cover, its canvas drawing only the frames it is asked for
   checkIsPaused: () => boolean;
-  // Whether the regions in reach of the view have arrived, with their grounds
+  // Whether the region the camera stands in has arrived, with its ground
   isRegionDataSettled: Ref<boolean>;
   onReady: () => void;
   postPipeline: Ref<PostPipeline | undefined>;
 }
-// The world is ready once the ground of its first view and the regions in reach of it have arrived, so what shows it
-// Never shows the bare water under a ground still streaming in. The settle function is handed back for the terrain's
+// The world is ready once the ground of its first view and the region the camera stands in have arrived, so what shows
+// It never shows the bare water under a ground still streaming in. The settle function is handed back for the terrain's
 // Ready event to call
 export const useSceneReady = ({ checkIsPaused, isRegionDataSettled, onReady, postPipeline }: SceneReadyOptions) => {
   const { advance } = useTres();

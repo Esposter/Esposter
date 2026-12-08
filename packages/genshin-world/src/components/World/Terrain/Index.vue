@@ -29,7 +29,7 @@ interface Props {
   devRegistry?: DevRegistry | undefined;
   // Written each frame with the tiles drawn, for whatever else reads the ground, such as the grass's capture
   draws: TerrainSelection;
-  // Whether every region in reach has arrived or failed, so no ground to lay over the terrain is still coming. The
+  // Whether the region the camera stands in has arrived or failed, so no ground under the view is still coming. The
   // Terrain is not ready before then, since a ground arriving after would rebuild the tiles its first view waited on
   isGroundSettled: boolean;
   // The regions' grounds laid over Windrise's so far, each as its region first comes within reach, with the domain its

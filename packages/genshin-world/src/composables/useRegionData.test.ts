@@ -1,4 +1,5 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { useLoop, useTres } from "@tresjs/core";
 import type { GroundPoint } from "genshin-engine";
 
@@ -91,7 +92,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -122,7 +123,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -140,7 +141,7 @@ describe(useRegionData, () => {
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
     vi.mocked(readRegionPuzzlePlaces).mockResolvedValue([PUZZLE_PLACE]);
-    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
+    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -153,5 +154,34 @@ describe(useRegionData, () => {
       nearPlaces: [PUZZLE_PLACE],
       noRecordPlaces: false,
     });
+  });
+
+  test("the world is ready without a region in reach that the camera does not stand in", async () => {
+    expect.hasAssertions();
+
+    // Liyue's square lies 150 metres past the camera's, within reach, and its read never arrives
+    vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
+      id === NEAR_REGION_ID ? Promise.resolve(createLoadedRegion(id)) : new Promise<LoadedRegion>(() => {}),
+    );
+    const neighbourCatalogue: Catalogue = {
+      regions: [
+        { areas: [createArea("made-up-area", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
+        { areas: [createArea("made-up-neighbour-area", createSquare(200, 0))], id: FAR_REGION_ID, name: FAR_REGION_ID },
+      ],
+    };
+    const { isRegionDataSettled } = useRegionData(
+      new Vector3(),
+      "regions",
+      "game-data",
+      neighbourCatalogue,
+      ref(false),
+    );
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    expect({
+      isSettled: isRegionDataSettled.value,
+      reads: vi.mocked(readLoadedRegion).mock.calls.map(([_regionDataBaseUrl, _gameDataBaseUrl, id]) => id),
+    }).toStrictEqual({ isSettled: true, reads: [NEAR_REGION_ID] });
   });
 });

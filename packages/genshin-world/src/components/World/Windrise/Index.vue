@@ -126,7 +126,7 @@ import { HemisphereLight, Scene } from "three";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, inject, onUnmounted, reactive, shallowRef, watch } from "vue";
+import { computed, inject, onUnmounted, reactive, ref, shallowRef, watch } from "vue";
 
 interface Props {
   // The character on the field, whose game model the host's exports draw in place of the pack's when it is the Traveler
@@ -319,11 +319,14 @@ const { cascadedShadowNode, light: sun } = createSunLight({ cascadeCount, maxFar
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = new HemisphereLight();
 const worldOffset = useFloatingOrigin(origin);
+// Set once the world is ready, from which the regions in reach that the camera does not stand in are read
+const isWorldReady = ref(false);
 const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap } = useRegionData(
   origin,
   regionDataBaseUrl,
   gameDataBaseUrl,
   catalogue,
+  isWorldReady,
 );
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
@@ -437,11 +440,15 @@ const { isTemporalAntialiasingOn, postPipeline } = usePostChain({
   sightUniforms,
   skyUniforms,
 });
-// The terrain's ready event settles the ground, and the world is ready once the regions in reach have arrived too
+// The terrain's ready event settles the ground, and the world is ready once the region the camera stands in has arrived
+// Too
 const settleTerrain = useSceneReady({
   checkIsPaused: () => isPaused,
   isRegionDataSettled,
-  onReady: () => emit("ready"),
+  onReady: () => {
+    isWorldReady.value = true;
+    emit("ready");
+  },
   postPipeline,
 });
 if (devRegistry)

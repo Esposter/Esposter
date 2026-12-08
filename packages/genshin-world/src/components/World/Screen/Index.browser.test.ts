@@ -61,12 +61,13 @@ describe("worldScreen", () => {
   const timeoutMs = 60_000;
   // A second of frames, past what the ground of one view takes to stream in
   const settleFrameCount = 60;
-  // Just inside Liyue's reach, toward its heart from the oak, so Liyue's region and its ground are read at the start
-  const liyueReachPose = {
+  // Inside Liyue's outline at Bishui Plain, so Liyue is the region the start stands in and its data and ground are
+  // Awaited
+  const liyueStandPose = {
     fov: 45,
     heading: 56.9,
     pitch: -8,
-    position: [-711.8, 192, -464.6] as [number, number, number],
+    position: [-423.8, 192, -1961.5] as [number, number, number],
   };
   // Past what the first view's ground takes to stream in here without a region's
   const holdMs = 15_000;
@@ -175,7 +176,7 @@ describe("worldScreen", () => {
   );
 
   test(
-    "is ready only once the grounds in reach of its start have arrived, however late",
+    "is ready only once the region its start stands in has arrived, however late",
     async () => {
       expect.hasAssertions();
 
@@ -205,7 +206,7 @@ describe("worldScreen", () => {
       await render(WorldScreen, {
         attrs: { onReady: readiness.resolve },
         global: globalOptions,
-        props: { ...props, cameraPose: liyueReachPose },
+        props: { ...props, cameraPose: liyueStandPose },
       });
       await readiness.promise;
 

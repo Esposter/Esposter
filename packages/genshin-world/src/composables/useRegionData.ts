@@ -5,6 +5,7 @@ import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { Vector3 } from "three";
+import type { Ref } from "vue";
 
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
@@ -14,6 +15,7 @@ import { readGameData } from "#src/services/data/readGameData";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
+import { GROUND_KEY_SEPARATOR } from "#src/services/world/constants";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
@@ -21,8 +23,14 @@ import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useLoop, useTres } from "@tresjs/core";
+import { computeOutlineDistance } from "genshin-engine/pure";
 import { ref, shallowReactive } from "vue";
 
+// The region a laid ground key belongs to, the second part of its key
+const getGroundRegionId = (key: string): string => {
+  const [, regionId = ""] = key.split(GROUND_KEY_SEPARATOR);
+  return regionId;
+};
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
 // Of its areas' outlines, and released when it leaves. Each region's ground, its own record or its areas' pieces, is
 // Fetched as the region or that area comes within reach and kept once it arrives, since it is drawn past the reach a
@@ -30,12 +38,15 @@ import { ref, shallowReactive } from "vue";
 // Of the page, so an imported region could never be released.
 // Reach is rechecked only once the camera has moved a stretch, and a region whose data fails its schema or does not
 // Arrive in time is logged and left undrawn while the rest of the world loads. The data is settled whenever every
-// Region in reach has arrived or failed, which the first view's settling marks as the world ready to be shown
+// Region the camera stands in has arrived or failed, which the first view's settling marks as the world ready to be
+// Shown. A region in reach that the camera does not stand in is fetched only once the world is ready, so a neighbour's
+// Data never holds the world back, and the reach loads it as the camera comes near it from then on
 export const useRegionData = (
   origin: Vector3,
   regionDataBaseUrl: string,
   gameDataBaseUrl: string,
   catalogue: Catalogue,
+  isWorldReady: Ref<boolean>,
 ) => {
   const { camera } = useTres();
   const { onBeforeRender } = useLoop();
@@ -56,10 +67,19 @@ export const useRegionData = (
   const puzzleKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.puzzles;
   const pendingRegionIds = new Set<string>();
   const wantedRegionIds = new Set<string>();
+  // The regions the camera stands in as of the last check, the only ones the world waits on
+  const ownRegionIds = new Set<string>();
+  // Whether the last check ran before the world was ready, so the first check once it is ready makes the held reads
+  let isCheckedBeforeReady = false;
   const isRegionDataSettled = ref(false);
   const settle = () => {
-    isRegionDataSettled.value = pendingRegionIds.size === 0 && pendingGroundKeys.size === 0;
+    isRegionDataSettled.value =
+      [...pendingRegionIds].every((id) => !ownRegionIds.has(id)) &&
+      [...pendingGroundKeys].every((key) => !ownRegionIds.has(getGroundRegionId(key)));
   };
+  // Whether a region's reads are made now: the region the camera stands in at once, and a neighbour once the world is
+  // Ready
+  const checkIsReadNow = (regionId: string): boolean => isWorldReady.value || ownRegionIds.has(regionId);
   // A load is requested once and held pending until it settles. One that fails leaves its id out of both, so the next
   // Check requests it again
   const requestLoad = <TLoaded>(
@@ -111,9 +131,14 @@ export const useRegionData = (
     if (!activeCamera) return;
     const x = activeCamera.position.x + origin.x;
     const z = activeCamera.position.z + origin.z;
-    if (!checkIsRecheckDue(x, z)) return;
+    // A check made before the world is ready is made again once it is, so the neighbours it held are read then
+    if (!checkIsRecheckDue(x, z) && !(isCheckedBeforeReady && isWorldReady.value)) return;
+    isCheckedBeforeReady = !isWorldReady.value;
+    ownRegionIds.clear();
+    for (const { areas, id } of catalogue.regions)
+      if (areas.some(({ outline }) => computeOutlineDistance(outline, x, z) === 0)) ownRegionIds.add(id);
     for (const key of selectGroundKeysInReach(catalogue.regions, groundKeys, x, z)) {
-      if (regionGroundMap.has(key) || pendingGroundKeys.has(key)) continue;
+      if (regionGroundMap.has(key) || pendingGroundKeys.has(key) || !checkIsReadNow(getGroundRegionId(key))) continue;
       requestLoad(
         pendingGroundKeys,
         key,
@@ -132,6 +157,7 @@ export const useRegionData = (
       }
 
       wantedRegionIds.add(id);
+      if (!checkIsReadNow(id)) continue;
       requestRegionRecord(chestKeys, pendingChestRegionIds, regionChestMap, id, (key) =>
         readRegionChestPlaces(gameDataBaseUrl, key),
       );

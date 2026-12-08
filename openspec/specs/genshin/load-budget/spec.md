@@ -106,12 +106,17 @@ A change that lowers a measured load SHALL lower its budget in the same change, 
 
 ### Requirement: World ready waits on the finest terrain
 
-The world SHALL signal ready only once every region in reach has arrived or failed and every finest terrain tile the view wants is held or given up.
+The world SHALL signal ready only once the region the camera stands in has arrived or failed, with its ground, and every finest terrain tile the view wants is held or given up. A region in reach that the camera does not stand in SHALL NOT hold ready, and SHALL be read once the world is ready.
 
 #### Scenario: Ready after the tiles settle
 
-- **WHEN** the finest terrain tiles the view wants are held and the regions in reach have arrived or failed
+- **WHEN** the finest terrain tiles the view wants are held and the region the camera stands in has arrived or failed
 - **THEN** the world signals ready
+
+#### Scenario: Neighbour in reach does not hold ready
+
+- **WHEN** a region in reach that the camera does not stand in has not arrived
+- **THEN** ready does not wait on it
 
 #### Scenario: Coarser rings keep streaming
 
