@@ -5,6 +5,7 @@ import { buildHomeAreas } from "#src/services/genshinAssets/home/buildHomeAreas"
 import { buildHomeEvents } from "#src/services/genshinAssets/home/buildHomeEvents";
 import { buildHomeFurnishings } from "#src/services/genshinAssets/home/buildHomeFurnishings";
 import { buildHomeGardens } from "#src/services/genshinAssets/home/buildHomeGardens";
+import { buildHomePonds } from "#src/services/genshinAssets/home/buildHomePonds";
 import { buildHomeRules } from "#src/services/genshinAssets/home/buildHomeRules";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
 import { defineCommand } from "citty";
@@ -14,7 +15,7 @@ export const homeCommand: SubCommandsDef[string] = defineCommand({
   args: { ...dryRunArgs },
   meta: {
     description:
-      "Publish the Serenitea Pot's furnishing blueprints, the diagrams that open them, the Trust and Adeptal Energy ranks, the garden's fields and plants, the companions' favoured furnishing sets with their rewards, and the load each realm area holds and each furnishing takes from the dump to the game data",
+      "Publish the Serenitea Pot's furnishing blueprints, the diagrams that open them, the Trust and Adeptal Energy ranks, the garden's fields and plants, the companions' favoured furnishing sets with their rewards, the load each realm area holds and each furnishing takes, and the fish each pond holds, from the dump to the game data",
     name: "home",
   },
   run: async ({ args }) => {
@@ -29,6 +30,7 @@ export const homeCommand: SubCommandsDef[string] = defineCommand({
             ...buildHomeAreas(),
             ...buildHomeEvents(),
             ...buildHomeFurnishings(),
+            ...buildHomePonds(),
           },
         },
         scopes: [GameDataset.Home],

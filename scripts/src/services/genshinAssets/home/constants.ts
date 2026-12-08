@@ -22,3 +22,9 @@ export const HOME_AVATAR_SUMMON_EVENT_TYPE = "HOME_AVATAR_SUMMON_EVENT";
 // Each furnishing takes up in its area
 export const AREA_COMFORT_TABLE_NAME = "HomeWorldAreaComfortExcelConfigData";
 export const FURNITURE_TABLE_NAME = "HomeWorldFurnitureExcelConfigData";
+// The special types a fish and a lava fish carry in the furnishing table, whose components take no load of their own
+export const FISH_FURNITURE_TYPES: readonly string[] = ["Fish", "LavaFish"];
+// The fish each pond holds at most, by the special type the furnishing table gives it: up to five Ornamental Fish in
+// The Pool of Sapphire Grace and three in the Shaded Clarity fish tank, as the wiki's pages give them. The Molten Lava
+// Pool names no count there, so it is left out until a source gives one
+export const POND_FISH_LIMIT_MAP: Readonly<Record<string, number>> = { Fishpond: 5, Fishtank: 3 };
