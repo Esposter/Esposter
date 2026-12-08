@@ -1,4 +1,4 @@
 schema: spec-driven
 affected_areas: [architecture]
 x-model: claude-haiku-5-5
-x-touches: ["packages/genshin-world/src/**", "apps/web/app/components/Visual/**"]
+x-touches: ["packages/genshin-world/src/**", "apps/web/app/components/Visual/**", "packages/vue-threejs-headless/**"]
