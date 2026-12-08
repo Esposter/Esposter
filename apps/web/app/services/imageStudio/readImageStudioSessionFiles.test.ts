@@ -21,7 +21,10 @@ describe(readImageStudioSessionFiles, () => {
     "tokenizer.json",
   ].map((name) => `z-image-turbo/${name}`);
   // The runtime's wasm parts, in the order they join into the installed file
-  const ortWasmParts = ["ort-wasm-simd-threaded.asyncify.part0.wasm", "ort-wasm-simd-threaded.asyncify.part1.wasm"];
+  const ortWasmParts = [
+    "ort-wasm-simd-threaded.asyncify.part0of2.wasm",
+    "ort-wasm-simd-threaded.asyncify.part1of2.wasm",
+  ];
   // Listed backwards, so the order the reader hands the parts over is its own and not the lock's
   const lock: HostedAssetLock = {
     indexes: {},
@@ -49,6 +52,22 @@ describe(readImageStudioSessionFiles, () => {
     const files = readImageStudioSessionFiles(origin, lock);
 
     expect(files?.wasmParts.map(({ path }) => path)).toStrictEqual(ortWasmParts);
+  });
+
+  test("the page refuses a partial runtime", () => {
+    expect.hasAssertions();
+
+    const partialLock: HostedAssetLock = {
+      indexes: {},
+      objects: Object.fromEntries(
+        [...modelFiles, ...ortWasmParts.slice(0, 1)].map((key) => [
+          `image-studio/${key}`,
+          { bytes: 1, extension: ".bin", scope: "image-studio", sha256: "0".repeat(64) },
+        ]),
+      ),
+    };
+
+    expect(readImageStudioSessionFiles(origin, partialLock)).toBeUndefined();
   });
 
   // The converter's names and the page's meet only in the published lock, which no other test reads

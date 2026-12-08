@@ -13,9 +13,13 @@ Restoring the check needs the expected part count somewhere the page can read it
 
 The recommendation is the first: the lock already carries the parts, so the count written with them cannot drift from them.
 
+## Decision
+
+The owner chose to carry the count with the parts, so the page refuses a lock naming only some of them. The lock format is hosted-assets' generic one, which records each object's bytes, extension, scope and hash and holds no count, so the count goes in each part's name: `<name>.part<n>of<total>.wasm`. Both options above are therefore set aside: a count in the lock would change the generic package, and a shared constant would bring back the duplicate the commit removed.
+
 ## What changes
 
-Once the owner picks an option, the reader refuses a lock that names fewer parts than the runtime is cut into, and the lock records that count.
+The runtime's parts are named with their index and the total, the converter stages them under those names, and the reader refuses a lock that does not name every part of the total the names give.
 
 ## Not in this change
 

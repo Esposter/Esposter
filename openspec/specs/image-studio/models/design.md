@@ -30,7 +30,7 @@ Pressing Download asks the browser to persist the storage, beside the download r
 
 ### The runtime's wasm
 
-ONNX Runtime Web's asyncify wasm is over both the size Cloudflare accepts for a static asset and the size a hosted object may be. The Vite config resolves `onnxruntime-web` through its extern-wasm export condition, so the bundle emits only the glue module. `pnpm -C scripts image-studio runtime` cuts the installed wasm in two parts, published in the `image-studio` scope beside the model. `configureOrtRuntime` joins them from the cache before the first session, and a part the cache lacks fails the load. The names carry no version, and a test holds the committed lock to the installed runtime's bytes, so a runtime bump cannot ship ahead of its parts.
+ONNX Runtime Web's asyncify wasm is over both the size Cloudflare accepts for a static asset and the size a hosted object may be. The Vite config resolves `onnxruntime-web` through its extern-wasm export condition, so the bundle emits only the glue module. `pnpm -C scripts image-studio runtime` cuts the installed wasm in two parts, published in the `image-studio` scope beside the model. Each part's name carries its index and the total, as `<name>.part<n>of<total>.wasm`, so the count travels with the parts: the hosted-assets lock records only each object's bytes and hash, so the page takes the total from the names and refuses a lock that names fewer parts than the total. `configureOrtRuntime` joins them from the cache before the first session, and a part the cache lacks fails the load. The names carry no version, and a test holds the committed lock to the installed runtime's bytes, so a runtime bump cannot ship ahead of its parts.
 
 ### The weights
 

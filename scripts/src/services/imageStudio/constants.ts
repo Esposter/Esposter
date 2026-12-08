@@ -24,12 +24,14 @@ const IMAGE_STUDIO_FOLDER = "apps/web/shared/generated/hostedAssets/imageStudio"
 export const IMAGE_STUDIO_PRODUCT_DIRECTORY: string = join(REPOSITORY_ROOT, IMAGE_STUDIO_FOLDER);
 // The model's folder in it, which the page reads the graphs, weights and tokenizer from
 export const MODEL_DIRECTORY: string = join(IMAGE_STUDIO_PRODUCT_DIRECTORY, "z-image-turbo");
-// The installed runtime's wasm and the names of the parts it is published as, which the page's list matches
+// The installed runtime's wasm and the names of the parts it is published as. Each name carries its index and the part
+// Count, which the page reads to refuse a lock that names only some of the parts
 export const ORT_WASM_SPECIFIER = "onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm";
-export const ORT_WASM_PART_NAMES: readonly string[] = [
-  "ort-wasm-simd-threaded.asyncify.part0.wasm",
-  "ort-wasm-simd-threaded.asyncify.part1.wasm",
-];
+const ORT_WASM_PART_COUNT = 2;
+export const ORT_WASM_PART_NAMES: readonly string[] = Array.from(
+  { length: ORT_WASM_PART_COUNT },
+  (_value, index) => `ort-wasm-simd-threaded.asyncify.part${index}of${ORT_WASM_PART_COUNT}.wasm`,
+);
 // The Python scripts a conversion runs under uv, each a single-file script with its own dependency block
 export const CONVERT_DIRECTORY: string = join(REPOSITORY_ROOT, "scripts", "src", "imageStudio", "convert");
 // The licence and notice published beside the weights
