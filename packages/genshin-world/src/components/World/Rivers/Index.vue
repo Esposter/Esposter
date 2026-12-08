@@ -3,6 +3,7 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createRiverGeometry, createRiverMaterial } from "genshin-engine";
 import { computed, onUnmounted, watch } from "vue";
@@ -19,7 +20,8 @@ interface Props {
 }
 
 const { lightUniforms, regionDataMap, sceneExportMap, skyUniforms, waterUniforms } = defineProps<Props>();
-const riverMaterial = createRiverMaterial(lightUniforms, skyUniforms, waterUniforms);
+const { own } = useOwnedResources();
+const riverMaterial = own(createRiverMaterial(lightUniforms, skyUniforms, waterUniforms));
 // Rebuilt as the regions in reach arrive or go, so the ribbons of a region that leaves are freed with it
 const riverGeometries = computed(() =>
   getOwnRegionData(regionDataMap, sceneExportMap).flatMap(({ rivers }) =>
@@ -32,7 +34,6 @@ watch(riverGeometries, (_geometries, oldRiverGeometries) => {
 });
 onUnmounted(() => {
   for (const geometry of riverGeometries.value) geometry.dispose();
-  riverMaterial.dispose();
 });
 </script>
 

@@ -18,6 +18,7 @@ import WorldLandmarkPillar from "#src/components/World/Landmark/Pillar/Index.vue
 import WorldLandmarkRock from "#src/components/World/Landmark/Rock/Index.vue";
 import WorldLandmarkStatue from "#src/components/World/Landmark/Statue/Index.vue";
 import WorldLandmarkTree from "#src/components/World/Landmark/Tree/Index.vue";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import {
@@ -97,27 +98,32 @@ const regionPalettes = computed(() => {
 // Once the scene holds its meshes, and lets go of each as it goes. The collider reads the group's matrices, so it is
 // Made here rather than reached through a template ref's readonly proxy
 const landmarksGroup = new Group();
+const { own } = useOwnedResources();
 // One material for each kind of landmark, made once and shared by every landmark of it, each mesh carrying what tells
 // It from the rest: a building's or a statue's part its surface, a tree's mesh how far its impostor has faded in over
 // It
-const partMaterial = createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture });
+const partMaterial = own(createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture }));
 const treeMeshMask = createDitherFadeNode(createObjectFadeNode()).not();
-const barkMaterial = createToonMaterial({
-  color: getWindrisePartColor(surfaces.Oak, OAK_BARK_PART),
-  detail: getWindrisePartDetail(surfaces.Oak, OAK_BARK_PART),
-  lightUniforms,
-  rampTexture,
-});
-barkMaterial.maskNode = treeMeshMask;
-const leafMaterial = createLeafMaterial(
-  {
-    color: getWindrisePartColor(surfaces.Oak, OAK_LEAF_PART),
-    detail: getWindrisePartDetail(surfaces.Oak, OAK_LEAF_PART),
+const barkMaterial = own(
+  createToonMaterial({
+    color: getWindrisePartColor(surfaces.Oak, OAK_BARK_PART),
+    detail: getWindrisePartDetail(surfaces.Oak, OAK_BARK_PART),
     lightUniforms,
     rampTexture,
-  },
-  windUniforms,
-  treeMeshMask,
+  }),
+);
+barkMaterial.maskNode = treeMeshMask;
+const leafMaterial = own(
+  createLeafMaterial(
+    {
+      color: getWindrisePartColor(surfaces.Oak, OAK_LEAF_PART),
+      detail: getWindrisePartDetail(surfaces.Oak, OAK_LEAF_PART),
+      lightUniforms,
+      rampTexture,
+    },
+    windUniforms,
+    treeMeshMask,
+  ),
 );
 const treeSpeciesImpostorMap = new Map<TreeSpecies, TreeImpostor>();
 // Each rock hull's geometry, built once from its boxes and shared by every place the hull stands in, in every load of
@@ -126,7 +132,7 @@ const rockHullGeometryMap = new Map<string, BufferGeometry>();
 const getRockGeometry = ({ boxes, hull }: RockLandmark): BufferGeometry => {
   let geometry = rockHullGeometryMap.get(hull);
   if (!geometry) {
-    geometry = createBoxesGeometry(boxes);
+    geometry = own(createBoxesGeometry(boxes));
     rockHullGeometryMap.set(hull, geometry);
   }
   return geometry;
@@ -145,11 +151,9 @@ onMounted(() => {
 
 watch(regionLandmarks, () => syncLandmarkColliders(), { flush: "post" });
 
+// The impostors are baked by the trees, which share them by species through this map, so the map frees them. They are
+// Not owned by the tree that bakes one, since the other trees of its species keep drawing it
 onUnmounted(() => {
-  partMaterial.dispose();
-  barkMaterial.dispose();
-  leafMaterial.dispose();
-  for (const geometry of rockHullGeometryMap.values()) geometry.dispose();
   for (const { geometry, impostor, material } of treeSpeciesImpostorMap.values()) {
     geometry.dispose();
     material.dispose();

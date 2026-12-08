@@ -6,6 +6,7 @@ import type { Group, Material } from "three";
 import type { MaybeRefOrGetter } from "vue";
 
 import { useDevRegistration } from "#src/composables/useDevRegistration";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { TerrainWorkerMessageKind } from "#src/models/world/TerrainWorkerMessageKind";
 import { MAX_PENDING_TILE_COUNT, TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { createSettledCommand } from "#src/services/dev/commands/createSettledCommand";
@@ -49,6 +50,7 @@ export const useTerrainResidency = ({
   tileIndices: Uint16Array | Uint32Array;
 }) => {
   const { cellsPerSide, finestTileSize } = terrainOptions;
+  const { own } = useOwnedResources();
   // The rings past the shadows' reach are one mesh a level, made as the level's first tile arrives: a far tile is
   // Written into its level's ring as it arrives and freed from it as it leaves, so the frame never rebuilds a ring, and
   // The streamer holds the far tile by its key alone. Beside each ring, the tiles the view draws in it this frame
@@ -57,7 +59,7 @@ export const useTerrainResidency = ({
   const getRing = (level: number): TerrainRing => {
     const heldRing = ringMap.get(level);
     if (heldRing) return heldRing;
-    const ring = createTerrainRing(terrainOptions, tileIndices, terrainMaterial);
+    const ring = own(createTerrainRing(terrainOptions, tileIndices, terrainMaterial));
     ring.mesh.receiveShadow = true;
     ring.mesh.layers.enable(TERRAIN_LAYER);
     ringMap.set(level, ring);
@@ -91,6 +93,7 @@ export const useTerrainResidency = ({
       postTile(key, message);
     },
   });
+  own(tileStreamer);
   // A region's ground arrives after the tiles over it may have been built, so each worker is sent the grounds so far
   // Ahead of any tile asked of it after, and every tile held or generating whose heights an arriving ground reaches is
   // Asked for again over them, each held one drawn until its replacement arrives. A tile past every arriving ground's

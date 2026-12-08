@@ -5,6 +5,7 @@ import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround"
 import type { LightUniforms, TerrainOptions, TerrainSelection, WaterUniforms, WindUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { useTerrainReceive } from "#src/composables/useTerrainReceive";
 import { useTerrainResidency } from "#src/composables/useTerrainResidency";
 import { useTerrainSelection } from "#src/composables/useTerrainSelection";
@@ -77,6 +78,7 @@ watch([() => terrainOptions.maxHeight, () => terrainOptions.minHeight], ([maxHei
   terrainBox.maxHeight.value = maxHeight;
   terrainBox.minHeight.value = minHeight;
 });
+const { own } = useOwnedResources();
 const terrainMaterial = createTerrainMaterial(
   terrainOptions,
   terrainBox,
@@ -84,11 +86,12 @@ const terrainMaterial = createTerrainMaterial(
   { lightUniforms, rampTexture },
   waterUniforms,
 );
+own(terrainMaterial);
 const tileIndices = computeTerrainIndices(cellsPerSide);
 const index = new BufferAttribute(tileIndices, 1);
 // Every finest tile's flowers are one instanced draw of the one flower in the one flower material, a child of its
 // Tile's mesh, so they show, hide and go with the tile
-const flowerMaterial = createFlowerMaterial({ lightUniforms, rampTexture }, windUniforms);
+const flowerMaterial = own(createFlowerMaterial({ lightUniforms, rampTexture }, windUniforms));
 // Every held tile is a mesh in this group, shown only while it is drawn, so a tile coming back into range costs a flag
 const tileGroup = new Group();
 const checkIsNear = (key: number): boolean => checkTerrainTileCasts(terrainOptions, key, shadowReach);
@@ -163,10 +166,6 @@ onBeforeRender(() => {
 
 onUnmounted(() => {
   workers.terminate();
-  tileStreamer.dispose();
-  for (const ring of ringMap.values()) ring.dispose();
-  terrainMaterial.dispose();
-  flowerMaterial.dispose();
 });
 </script>
 

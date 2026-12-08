@@ -3,6 +3,7 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WaterUniforms } from "genshin-engine";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
@@ -18,7 +19,8 @@ interface Props {
 }
 
 const { regionDataMap, sceneExportMap, waterUniforms } = defineProps<Props>();
-const waterfallMaterial = createWaterfallMaterial(waterUniforms);
+const { own } = useOwnedResources();
+const waterfallMaterial = own(createWaterfallMaterial(waterUniforms));
 // Rebuilt as the regions in reach arrive or go, so the sheets of a region that leaves are freed with it
 const waterfallGeometries = computed(() => {
   const regionWaterfalls = getOwnRegionData(regionDataMap, sceneExportMap).flatMap(({ waterfalls }) => waterfalls);
@@ -31,7 +33,6 @@ watch(waterfallGeometries, (_geometries, oldWaterfallGeometries) => {
 });
 onUnmounted(() => {
   for (const geometry of waterfallGeometries.value) geometry.dispose();
-  waterfallMaterial.dispose();
 });
 </script>
 
