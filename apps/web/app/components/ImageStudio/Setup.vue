@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
-import { DOWNLOAD_CLOCK_INTERVAL_MS, REFERENCE_DOWNLINK_MBPS } from "#src/services/imageStudio/constants";
+import {
+  DOWNLOAD_CLOCK_INTERVAL_MS,
+  GEMMA_PROHIBITED_USE_POLICY_URL,
+  GEMMA_TERMS_URL,
+  REFERENCE_DOWNLINK_MBPS,
+} from "#src/services/imageStudio/constants";
 import { estimateDownloadMinutes } from "#src/services/imageStudio/estimateDownloadMinutes";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
 import { pluralize } from "@esposter/shared";
@@ -71,6 +76,14 @@ const download = () => {
         Only {{ formatBytes(freeBytes) }} is free on this device, and the model needs {{ formatBytes(pendingBytes) }}, so
         free {{ formatBytes(pendingBytes - freeBytes) }} more.
       </UiAlert>
+      <p text-sm text-muted>
+        Downloading accepts the
+        <NuxtLink :to="GEMMA_PROHIBITED_USE_POLICY_URL" external target="_blank" text-info hover:underline
+        >Gemma Prohibited Use Policy</NuxtLink
+        >, which forbids sexually explicit content. The model's text encoder is Gemma 2, under the
+        <NuxtLink :to="GEMMA_TERMS_URL" external target="_blank" text-info hover:underline>Gemma Terms of Use</NuxtLink
+        >.
+      </p>
       <UiButton :disabled="!hasRoom" :variant="UiButtonVariant.Accent" w-full @click="download()">
         Download {{ formatBytes(pendingBytes) }}
       </UiButton>

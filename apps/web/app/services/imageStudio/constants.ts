@@ -8,9 +8,9 @@ export const GPU_STOPPED_MESSAGE =
 export const STANDARD_IMAGE_SIZE = 512;
 export const DETAILED_IMAGE_SIZE = 1024;
 // The denoising steps an image takes unless the settings panel says otherwise, and the fewest and most it takes
-export const DEFAULT_GENERATION_STEP_COUNT = 8;
+export const DEFAULT_GENERATION_STEP_COUNT = 20;
 export const MIN_GENERATION_STEP_COUNT = 1;
-export const MAX_GENERATION_STEP_COUNT = 20;
+export const MAX_GENERATION_STEP_COUNT = 30;
 // The largest seed, a 32-bit unsigned integer, since a seed is drawn from one
 export const MAX_IMAGE_STUDIO_SEED = 2 ** 32 - 1;
 // The connection speed a download's time is quoted at, in megabits a second, so a reader can scale it to their own
@@ -19,14 +19,19 @@ export const REFERENCE_DOWNLINK_MBPS = 100;
 export const DOWNLOAD_CLOCK_INTERVAL_MS: number = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");
 // The folder under the scope holding the model's build as the converter writes it: each graph, the weight shards it
 // Reads by bare file name, and the tokenizer
-export const Z_IMAGE_TURBO_FOLDER = "z-image-turbo/";
+export const NETA_LUMINA_FOLDER = "neta-lumina/";
 // The model's name, as the page and a saved image's settings give it
-export const MODEL_NAME = "Z-Image Turbo";
+export const MODEL_NAME = "Neta Lumina";
+// The quality tags the image is steered away from, as the reference workflow's negative prompt carries them
+export const NEGATIVE_PROMPT = "ai generated image.blurry, worst quality, low quality";
 // The way to a first image, which the page shows while the model is not yet ready
 export const IMAGE_STUDIO_STEPS: readonly string[] = ["Get the model", "Load it on your graphics card", "Create"];
-// Prompts a visitor can start from, each put in the field to be edited
+// Prompts a visitor can start from, each put in the field to be edited: anime tags, as the model was trained on them
 export const EXAMPLE_PROMPTS: readonly string[] = [
-  "A red fox sitting in fresh snow, soft morning light",
-  "A lighthouse on a cliff at dusk, oil painting",
-  "A cosy isometric library lit by one lamp",
+  "1girl, long hair, cherry blossoms, school uniform, masterpiece, best quality",
+  "1boy, short hair, rainy street, holding an umbrella, night",
+  "1girl, white dress, beach, sunset, looking at viewer",
 ];
+// The pages the setup card links to, where the Gemma terms and its Prohibited Use Policy are read in full
+export const GEMMA_TERMS_URL = "https://gemma.ai/resources/terms/";
+export const GEMMA_PROHIBITED_USE_POLICY_URL = "https://gemma.ai/resources/prohibited-use/";

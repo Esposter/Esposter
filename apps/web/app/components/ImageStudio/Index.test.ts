@@ -27,25 +27,25 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
     imageStudioLock: {
       indexes: {},
       objects: {
-        "image-studio/z-image-turbo/decoder.onnx": {
+        "image-studio/neta-lumina/decoder.onnx": {
           bytes: size,
           extension: ".onnx",
           scope: "image-studio",
           sha256: "1".repeat(64),
         },
-        "image-studio/z-image-turbo/denoiser.onnx": {
+        "image-studio/neta-lumina/denoiser.onnx": {
           bytes: size,
           extension: ".onnx",
           scope: "image-studio",
           sha256: "2".repeat(64),
         },
-        "image-studio/z-image-turbo/text_encoder.onnx": {
+        "image-studio/neta-lumina/text_encoder.onnx": {
           bytes: size,
           extension: ".onnx",
           scope: "image-studio",
           sha256: "3".repeat(64),
         },
-        "image-studio/z-image-turbo/tokenizer.json": {
+        "image-studio/neta-lumina/tokenizer.json.gz": {
           bytes: size,
           extension: ".json",
           scope: "image-studio",
@@ -274,8 +274,8 @@ describe("imageStudio", () => {
 
     // Two of the six files arrive, so a third of the model is held
     fetchSpy = stubFetch([
-      urlOf("image-studio/z-image-turbo/decoder.onnx"),
-      urlOf("image-studio/z-image-turbo/denoiser.onnx"),
+      urlOf("image-studio/neta-lumina/decoder.onnx"),
+      urlOf("image-studio/neta-lumina/denoiser.onnx"),
     ]);
     const component = await mountImageStudio();
     await startDownload(component);
@@ -316,15 +316,15 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     fetchSpy = stubFetch([
-      urlOf("image-studio/z-image-turbo/decoder.onnx"),
-      urlOf("image-studio/z-image-turbo/denoiser.onnx"),
-      urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
-      urlOf("image-studio/z-image-turbo/tokenizer.json"),
+      urlOf("image-studio/neta-lumina/decoder.onnx"),
+      urlOf("image-studio/neta-lumina/denoiser.onnx"),
+      urlOf("image-studio/neta-lumina/text_encoder.onnx"),
+      urlOf("image-studio/neta-lumina/tokenizer.json.gz"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1of2.wasm"),
     ]);
     await Promise.all(
-      [urlOf("image-studio/z-image-turbo/decoder.onnx"), urlOf("image-studio/z-image-turbo/denoiser.onnx")].map((url) =>
+      [urlOf("image-studio/neta-lumina/decoder.onnx"), urlOf("image-studio/neta-lumina/denoiser.onnx")].map((url) =>
         cache.put(url, new Response()),
       ),
     );
@@ -332,8 +332,8 @@ describe("imageStudio", () => {
     await startDownload(component);
 
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
-      urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
-      urlOf("image-studio/z-image-turbo/tokenizer.json"),
+      urlOf("image-studio/neta-lumina/text_encoder.onnx"),
+      urlOf("image-studio/neta-lumina/tokenizer.json.gz"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1of2.wasm"),
     ]);

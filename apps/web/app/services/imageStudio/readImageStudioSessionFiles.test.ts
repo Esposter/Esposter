@@ -18,8 +18,8 @@ describe(readImageStudioSessionFiles, () => {
     "denoiser-0000.bin",
     "text_encoder.onnx",
     "text_encoder-0000.bin",
-    "tokenizer.json",
-  ].map((name) => `z-image-turbo/${name}`);
+    "tokenizer.json.gz",
+  ].map((name) => `neta-lumina/${name}`);
   // The runtime's wasm parts, in the order they join into the installed file
   const ortWasmParts = [
     "ort-wasm-simd-threaded.asyncify.part0of2.wasm",

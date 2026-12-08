@@ -2,12 +2,12 @@ import type { ImageStudioFile } from "#src/models/imageStudio/ImageStudioFile";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 import type { HostedAssetLock } from "hosted-assets";
 
-import { IMAGE_STUDIO_SCOPE, Z_IMAGE_TURBO_FOLDER } from "#src/services/imageStudio/constants";
+import { IMAGE_STUDIO_SCOPE, NETA_LUMINA_FOLDER } from "#src/services/imageStudio/constants";
 import { toImageStudioFile } from "#src/services/imageStudio/toImageStudioFile";
 import { toImageStudioGraph } from "#src/services/imageStudio/toImageStudioGraph";
 import { getHostedAssetFileKey } from "hosted-assets";
 
-const TOKENIZER_KEY = `${Z_IMAGE_TURBO_FOLDER}tokenizer.json`;
+const TOKENIZER_KEY = `${NETA_LUMINA_FOLDER}tokenizer.json.gz`;
 // The runtime's wasm is published as parts named `<name>.part<n>of<total>.wasm`, where n counts from zero.
 // The parts join in part order into the installed file, and the total in each name is how many parts there are.
 // What refuses a lock that names only some of them is that total

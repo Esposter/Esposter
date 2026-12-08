@@ -1,7 +1,7 @@
 import type { ImageStudioGraphFiles } from "#src/models/imageStudio/ImageStudioGraphFiles";
 import type { HostedAssetLock } from "hosted-assets";
 
-import { IMAGE_STUDIO_SCOPE, Z_IMAGE_TURBO_FOLDER } from "#src/services/imageStudio/constants";
+import { IMAGE_STUDIO_SCOPE, NETA_LUMINA_FOLDER } from "#src/services/imageStudio/constants";
 import { toImageStudioFile } from "#src/services/imageStudio/toImageStudioFile";
 import { getHostedAssetFileKey } from "hosted-assets";
 
@@ -12,15 +12,15 @@ export const toImageStudioGraph = (
   lock: HostedAssetLock,
   name: string,
 ): ImageStudioGraphFiles | undefined => {
-  const graph = toImageStudioFile(origin, lock, `${Z_IMAGE_TURBO_FOLDER}${name}.onnx`);
+  const graph = toImageStudioFile(origin, lock, `${NETA_LUMINA_FOLDER}${name}.onnx`);
   if (graph === undefined) return undefined;
 
   const externalData = Object.keys(lock.objects)
     .map((lockKey) => getHostedAssetFileKey(IMAGE_STUDIO_SCOPE, lockKey))
-    .filter((key) => key.startsWith(`${Z_IMAGE_TURBO_FOLDER}${name}-`))
+    .filter((key) => key.startsWith(`${NETA_LUMINA_FOLDER}${name}-`))
     .flatMap((key) => {
       const file = toImageStudioFile(origin, lock, key);
-      return file ? [{ path: key.slice(Z_IMAGE_TURBO_FOLDER.length), url: file.url }] : [];
+      return file ? [{ path: key.slice(NETA_LUMINA_FOLDER.length), url: file.url }] : [];
     });
   return { externalData, graph };
 };
