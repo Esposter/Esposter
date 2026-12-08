@@ -9,7 +9,8 @@ import { schedulePeriodicKitTask } from "#src/services/kit/effects/schedulePerio
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
-// The robots are Jahoda's burst's, and her Constellation 1, which is not built, has its reason stated in jahodaKit.ts
+// The robots are Jahoda's burst's. Constellations 2 and 4 reach them through their settings, as Ascension 1 does, and
+// Constellations 1 and 6 act on the Meowball and the flask, which jahodaKit.ts builds
 // Starts each robot's checks for an aura at the burst's cast, which the burst's seconds end. A robot checks until it
 // Absorbs one, the one its circle holds with the highest priority, and never checks again after
 export const startJahodaRobots = (

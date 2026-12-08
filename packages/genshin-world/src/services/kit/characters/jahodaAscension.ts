@@ -17,7 +17,8 @@ export const JAHODA_ASCENSION_4 = 4;
 export const JAHODA_ASCENSION_4_ELEMENTAL_MASTERY = 100;
 export const JAHODA_ASCENSION_4_SECONDS = 6;
 export const JAHODA_ASCENSION_4_SOURCE = "jahoda-ascension-4";
-// Constellations 2 and 4 are read here. Constellation 1 is not built, and its reason is stated in jahodaKit.ts
+// Constellations 2 and 4 are read here. Constellation 1's bounce is a Meowball's own hit, built in jahodaKit.ts, and
+// Constellation 6 is built there too
 const JAHODA_CONSTELLATION_2 = 2;
 const JAHODA_CONSTELLATION_4 = 4;
 export const JAHODA_CONSTELLATION_6_SOURCE = "jahoda-constellation-6";

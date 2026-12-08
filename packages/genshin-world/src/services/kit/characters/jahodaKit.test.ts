@@ -56,6 +56,13 @@ const fillFlaskUntilDrained = (
   throw new Error("The flask never drains");
 };
 
+// A strike of Constellation 1's bounce, whose circle is 4 metres, as a Meowball's own hit's is not
+const checkIsBounceStrike = ({
+  hitbox,
+}: {
+  hitbox?: { shape: { kind: string; radius?: number } } | undefined;
+}): boolean => hitbox?.shape.kind === "circle" && hitbox.shape.radius === 4;
+
 describe(createJahodaKitBehaviour, () => {
   // A made-up character who holds a Moonsign Benediction, so the team reads as Ascendant Gleam with Jahoda's own
   const MOONSIGN_PARTNER_CHARACTER_ID = 1;
@@ -393,6 +400,25 @@ describe(createJahodaKitBehaviour, () => {
     // Five Meowballs fall 3.5 seconds or more after the last that gave energy: those on the 129th, 361st, 593rd, 825th
     // And 1057th frames
     expect(getPartyMember(context.party, JAHODA_CHARACTER_ID).energy - energyBefore).toBe(10);
+  });
+
+  // The frames on which Constellation 1's bounce lands, from a Meowball drain on a roll of the given value
+  const readBounceFrames = (roll: number): number[] => {
+    const { context, pursuit } = createConstellation6Context(1, true);
+    context.random = () => roll;
+    fillFlaskUntilDrained(pursuit, context);
+    const frames: number[] = [];
+    for (let frame = 1; frame <= 1300; frame++)
+      if (stepKitTestEffects(FIXED_STEP_SECONDS, context).some((strike) => checkIsBounceStrike(strike)))
+        frames.push(frame);
+    return frames;
+  };
+
+  test("constellation 1 bounces each Meowball 32 frames after it lands, on half of its rolls", () => {
+    expect.hasAssertions();
+
+    expect(readBounceFrames(0.9)).toStrictEqual([161, 277, 393, 509, 625, 741, 857, 973, 1089, 1205]);
+    expect(readBounceFrames(0.1)).toStrictEqual([]);
   });
 
   test("a full flask drained again at Ascendant Gleam replaces the Meowballs still running", () => {

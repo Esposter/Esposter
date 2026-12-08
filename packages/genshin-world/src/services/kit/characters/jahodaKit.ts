@@ -32,7 +32,7 @@ import {
 } from "#src/services/kit/characters/jahodaAscension";
 import { startJahodaRobots } from "#src/services/kit/characters/jahodaRobots";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -41,15 +41,18 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getBuffedAttack } from "#src/services/kit/effects/getBuffedAttack";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { schedulePeriodicKitTask } from "#src/services/kit/effects/schedulePeriodicKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 import { getNearestLivingEnemies } from "#src/services/kit/getNearestLivingEnemies";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
+import { selectRandomKitEnemy } from "#src/services/kit/selectRandomKitEnemy";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 // Savvy Strategy's flask fills to 100 over the pursuit, as gcsim (MIT, v2.47.2) jahoda/skill.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/jahoda/skill.go
@@ -66,6 +69,14 @@ const PURSUIT_TICK_EXTRA_SECONDS = 0.1;
 const CONSTELLATION_6_CRITICAL_RATE = 0.05;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.4;
 const CONSTELLATION_6_SECONDS = 20;
+// Constellation 1, as gcsim (MIT, v2.47.2) jahoda/cons.go and skill.go give it: a Meowball bounces with a 50% chance,
+// 32 frames after it lands, onto a random enemy within 8 metres of the one it struck, or onto that one, and reaches
+// The enemies within a circle of four metres about the bounce's target
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/jahoda/cons.go
+const CONSTELLATION_1_BOUNCE_CHANCE = 0.5;
+const CONSTELLATION_1_BOUNCE_RADIUS = 4;
+const CONSTELLATION_1_BOUNCE_SECONDS = toKitSeconds(32);
+const CONSTELLATION_1_NEARBY_RADIUS = 8;
 const MEOWBALL_ENERGY_ICD_STATUS_ID = "jahoda-meowball-energy-icd";
 // A full flask's drain gives ten Meowballs, one for each tenth of its gauge, as gcsim (MIT, v2.47.2) jahoda/skill.go
 // Does
@@ -83,9 +94,9 @@ export const JAHODA_CHARACTER_ID = 10_000_124;
 // Ascendant Gleam: each absorbs the aura its circle holds first, then strikes the three nearest enemies with it, under
 // The internal cooldown gcsim gives their strikes. Ascension 1 and Constellation 2 adjust them and her heals, and
 // Ascension 4 gives her Elemental Mastery on each heal above 70% health, from jahodaAscension. Her Meowball is built
-// From her hit fields, frames and areas, and Constellation 1 is not built yet. Her Moonsign Benediction, Rooftop Dash
-// (TextMap 801500603), raises the party's Moonsign a level and names no lunar reaction, so its record carries no lunar
-// Reaction types. Constellation 6 is built: a full flask's drain at Ascendant Gleam buffs each Moonsign member
+// From her hit fields, frames and areas, with Constellation 1's bounce on each one. Her Moonsign Benediction, Rooftop
+// Dash (TextMap 801500603), raises the party's Moonsign a level and names no lunar reaction, so its record carries no
+// Lunar Reaction types. Constellation 6 is built: a full flask's drain at Ascendant Gleam buffs each Moonsign member
 export const createJahodaKitBehaviour = ({
   readArea,
   readHitFields,
@@ -123,13 +134,13 @@ export const createJahodaKitBehaviour = ({
   // Each Meowball reaches the enemies within its circle about the enemy it strikes, as gcsim's circle on the primary
   // Target does
   const meowballHitbox: KitHitbox = { offset: { x: 0, z: 0 }, shape: { kind: "circle", radius: meowballArea.radius } };
+  // The circle the hitbox above gives, as the record holds no area for the hit. Constellation 1's bounce is this hit
+  // Without the energy callback, which gcsim gives only the Meowball itself
+  const meowballBounceHit: KitHit = { ...meowballHitFields, hitArea: meowballArea, hitmarkSeconds: 0 };
   // A Meowball's hit gives her energy on each enemy it strikes, at most once per 3.5 seconds, as gcsim's energy
   // Callback does
   const meowballHit: KitHit = {
-    ...meowballHitFields,
-    // The circle the hitbox above gives, as the record holds no area for the hit
-    hitArea: meowballArea,
-    hitmarkSeconds: 0,
+    ...meowballBounceHit,
     onStrike: ({ kitEffectState, party }, { combatant }) => {
       if (
         startKitCooldown(
@@ -151,8 +162,24 @@ export const createJahodaKitBehaviour = ({
   // No default target as gcsim does
   const strikeMeowball = (context: KitContext, combatant: Combatant, element: Element): void => {
     const [primary] = getNearestLivingEnemies(context.enemyMap.values(), context.body.position, 1);
-    if (primary !== undefined)
-      queueKitPassiveHit(context, combatant, { ...meowballHit, element }, primary, meowballHitbox);
+    if (primary === undefined) return;
+    queueKitPassiveHit(context, combatant, { ...meowballHit, element }, primary, meowballHitbox);
+    if (combatant.constellationCount < CONSTELLATION_1 || context.random() < CONSTELLATION_1_BOUNCE_CHANCE) return;
+    // Constellation 1: the Meowball bounces onto a random living enemy within 8 metres of the one it struck, or onto
+    // That one when there is none, as gcsim's bounce does
+    scheduleKitTask(context.kitEffectState, combatant.characterId, CONSTELLATION_1_BOUNCE_SECONDS, (bounceContext) => {
+      const target =
+        selectRandomKitEnemy(
+          primary.position,
+          CONSTELLATION_1_NEARBY_RADIUS,
+          [...bounceContext.enemyMap.values()].filter((enemy) => enemy !== primary),
+          bounceContext.random,
+        ) ?? primary;
+      queueKitPassiveHit(bounceContext, combatant, { ...meowballBounceHit, element }, target, {
+        offset: { x: 0, z: 0 },
+        shape: { kind: "circle", radius: CONSTELLATION_1_BOUNCE_RADIUS },
+      });
+    });
   };
   // A full flask's drain starts ten Meowballs, the first after its first seconds and each after the interval, replacing
   // Those an earlier drain started and still run, as gcsim's drain stops them
