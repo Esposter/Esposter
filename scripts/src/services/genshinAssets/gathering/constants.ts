@@ -53,4 +53,7 @@ export const GATHER_EXCLUDED_ITEM_IDS: ReadonlySet<number> = new Set([
   101213,
   // A Quest Item, which the world holds no material type for, and which the official map labels no point of
   121183,
+  // Fairy Wormwood, Kristallfold and Lanternberry, ground items the 7.2.0 tables give, which the official map's label
+  // Tree names no label for, so no point of them is placed
+  101273, 101274, 101285,
 ]);
