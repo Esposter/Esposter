@@ -1,4 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
@@ -290,5 +291,128 @@ describe("constellation 6", () => {
     DAHLIA_KIT.onKitEvent?.(fall, context, combatant);
 
     expect([revivedHealthShare, member.healthShare]).toStrictEqual([1, 0]);
+  });
+});
+
+// The shields in the kit's effects, and the ones still standing
+const readShields = (context: KitContext): KitShield[] =>
+  context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
+const readLiveShields = (context: KitContext): KitShield[] =>
+  readShields(context).filter((shield) => shield.secondsRemaining > 0);
+// The field a regeneration is held in, read off its delay: the last one, since a later task is appended after any
+// Earlier one
+const readRegenerationField = (context: KitContext, seconds: number): KitField | undefined =>
+  context.kitEffectState.effects.findLast(
+    (effect): effect is KitField =>
+      effect.kind === KitEffectKind.Field && Math.abs(effect.nextTickSeconds - seconds) < 1e-9,
+  );
+
+// Breaks her shield as a strike does: it is spent, and the kit hears the strike's ShieldAbsorbed with no health left
+const breakShield = (context: KitContext, combatant: Combatant): void => {
+  for (const shield of readShields(context)) {
+    shield.health = 0;
+    shield.secondsRemaining = 0;
+  }
+  const absorbed: KitEvent = {
+    amount: 1,
+    characterId: DAHLIA_CHARACTER_ID,
+    health: 0,
+    kind: KitEventKind.ShieldAbsorbed,
+    struckCharacterId: DAHLIA_CHARACTER_ID,
+  };
+  DAHLIA_KIT.onKitEvent?.(absorbed, context, combatant);
+};
+
+describe("shield regeneration", () => {
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const BROKEN_SHIELD_SECONDS = 26 / 60;
+  const NO_SHIELD_SECONDS = 31 / 60;
+
+  // A normal attack hit by the active member, past the three frames its hit has a cooldown for. The step comes before
+  // The hit, so no task is stepped past the moment it is read
+  const landNormalAttackHit = (context: KitContext, combatant: Combatant): void => {
+    stepKitSeconds(context, 0.05);
+    DAHLIA_KIT.onKitEvent?.(
+      {
+        attackTag: AttackTag.NormalAttack,
+        element: Element.Hydro,
+        enemy,
+        kind: KitEventKind.EnemyHit,
+        striker: combatant,
+      },
+      context,
+      combatant,
+    );
+  };
+  // The four hits that gain one Benison stack
+  const gainBenisonStack = (context: KitContext, combatant: Combatant): void => {
+    for (let hit = 0; hit < 4; hit++) landNormalAttackHit(context, combatant);
+  };
+  // The Shield Strength buff on the member after a shield is made from a stack, at the constellation given
+  const readShieldStrengthBuff = (constellationCount: number): KitBuff | undefined => {
+    const { combatant, context } = startFavonianFavor(constellationCount);
+    gainBenisonStack(context, combatant);
+    breakShield(context, combatant);
+    readRegenerationField(context, BROKEN_SHIELD_SECONDS)?.onTick(context, 0);
+    return context.kitEffectState.effects.find(
+      (effect): effect is KitBuff =>
+        effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ShieldStrength,
+    );
+  };
+
+  test("a broken shield is made again 26 frames on from a Benison stack, at the health the first was placed at", () => {
+    expect.hasAssertions();
+
+    const { combatant, context } = startFavonianFavor(0);
+    const placedHealth = takeOne(readShields(context)).health;
+    gainBenisonStack(context, combatant);
+    breakShield(context, combatant);
+    const field = readRegenerationField(context, BROKEN_SHIELD_SECONDS);
+
+    expect(field).toBeDefined();
+
+    field?.onTick(context, 0);
+
+    expect(readLiveShields(context).map((shield) => shield.health)).toStrictEqual([placedHealth]);
+  });
+
+  test("a broken shield is not made again without a Benison stack to spend", () => {
+    expect.hasAssertions();
+
+    const { combatant, context } = startFavonianFavor(0);
+    breakShield(context, combatant);
+
+    expect(readRegenerationField(context, BROKEN_SHIELD_SECONDS)).toBeUndefined();
+  });
+
+  test("a stack gained with no shield up makes one 31 frames on, and the stack it makes is spent", () => {
+    expect.hasAssertions();
+
+    const { combatant, context } = startFavonianFavor(0);
+    breakShield(context, combatant);
+    gainBenisonStack(context, combatant);
+    readRegenerationField(context, NO_SHIELD_SECONDS)?.onTick(context, 0);
+
+    expect(readLiveShields(context)).toHaveLength(1);
+
+    breakShield(context, combatant);
+
+    expect(readRegenerationField(context, BROKEN_SHIELD_SECONDS)).toBeUndefined();
+  });
+
+  test("from constellation 2, a shield made from a stack gives the member on the field 25% Shield Strength for 12 seconds", () => {
+    expect.hasAssertions();
+
+    const buff = readShieldStrengthBuff(2);
+
+    expect(buff?.amount).toBe(0.25);
+
+    expect(buff?.secondsRemaining).toBe(12);
+  });
+
+  test("below constellation 2, a shield made from a stack gives no Shield Strength", () => {
+    expect.hasAssertions();
+
+    expect(readShieldStrengthBuff(1)).toBeUndefined();
   });
 });
