@@ -19,6 +19,7 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
@@ -109,6 +110,28 @@ describe(createEulaKitBehaviour, () => {
         (effect) => effect.kind === KitEffectKind.Status && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
       ),
     ).toBe(false);
+  });
+
+  test("her constellation 2 sets Holding Mode's cooldown to the tap's, and leaves the hold's own without it", () => {
+    expect.hasAssertions();
+
+    const holdCooldownSeconds = takeOne(EULA_KIT.elementalSkillHolds ?? []).cooldownSeconds;
+
+    expect({
+      holdDiffersFromTap: holdCooldownSeconds !== EULA_KIT.skillCooldownSeconds,
+      withConstellation1: EULA_KIT.getSkillHoldCooldownSeconds?.(
+        createKitTestContext(createEulaCombatant(1)),
+        holdCooldownSeconds,
+      ),
+      withConstellation2: EULA_KIT.getSkillHoldCooldownSeconds?.(
+        createKitTestContext(createEulaCombatant(2)),
+        holdCooldownSeconds,
+      ),
+    }).toStrictEqual({
+      holdDiffersFromTap: true,
+      withConstellation1: holdCooldownSeconds,
+      withConstellation2: EULA_KIT.skillCooldownSeconds,
+    });
   });
 
   test("a swap of characters ends the Lightfall Sword early, its explosion landing 35 frames on", () => {

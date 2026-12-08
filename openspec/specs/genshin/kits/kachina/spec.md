@@ -1,6 +1,6 @@
 ## Purpose
 
-Kachina's kit as built: her four strikes, charged attack, plunges and burst's Geo hit, with her skill's Turbo Twirly left unbuilt and most timings provisional.
+Kachina's kit as built: her four strikes, charged attack, plunges and burst's Geo hit, with her Constellation 1 Energy built, her skill's Turbo Twirly left unbuilt and most timings provisional.
 
 ## Requirements
 
@@ -15,6 +15,16 @@ Kachina's four normal attacks SHALL play in order from the attack button, with o
 - **THEN** the attacks play in order, dealing one, two, one and one hits
 - **AND** they run 160, 186, 198 and 206 frames
 - **AND** their hit frames and areas stay provisional until a recording settles them
+
+### Requirement: Constellation 1 Energy from a shard or a Lunar-Crystallize
+
+From constellation 1, a Crystallize shard any member picks up, or a Lunar-Crystallize any member triggers, SHALL give Kachina 3 Energy, once every 5 seconds. Her absorb of nearby shards on mounting or dismounting Turbo Twirly SHALL NOT take effect yet.
+
+#### Scenario: A second shard pickup within 5 seconds gives no Energy
+
+- **GIVEN** Kachina has constellation 1
+- **WHEN** a party member picks up a Crystallize shard, and another within 5 seconds
+- **THEN** Kachina gains 3 Energy once
 
 ### Requirement: Charged attack and plunges with provisional timings
 

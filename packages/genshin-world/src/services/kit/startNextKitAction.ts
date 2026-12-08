@@ -113,7 +113,9 @@ export const startNextKitAction = (
     const skillAction = holdAction ?? kit.elementalSkill;
     if (checkCanStartKitAction(skillAction, context)) {
       clearKitSkillCharge(kitEffectState, activeCombatant.characterId);
-      const cooldownSeconds = hold?.cooldownSeconds ?? kit.skillCooldownSeconds;
+      const cooldownSeconds = hold
+        ? (kit.getSkillHoldCooldownSeconds?.(context, hold.cooldownSeconds) ?? hold.cooldownSeconds)
+        : kit.skillCooldownSeconds;
       partyMember.skillCooldownSeconds +=
         cooldownSeconds *
         (kit.getSkillCooldownMultiplier?.(context) ?? 1) *

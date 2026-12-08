@@ -9,7 +9,9 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createWandererKitBehaviour, WANDERER_CHARACTER_ID } from "#src/services/kit/characters/wandererKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const WANDERER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, WANDERER_CHARACTER_ID);
@@ -67,6 +69,28 @@ describe(createWandererKitBehaviour, () => {
       firstStrikeMultiplier: stance?.combatant.kit.normalAttacks[0]?.hits[0]?.talentMultiplier,
       secondsRemaining: stance?.secondsRemaining,
     }).toStrictEqual({ firstStrikeMultiplier: 1.329825 * 0.68714, secondsRemaining: 10 });
+  });
+
+  test("his constellations 1 and 6 speed Kuugo: Fushoudan and add its instance only while Windfavored", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createWandererCombatant(), constellationCount: 6 };
+    const hit = takeOne(takeOne(WANDERER_KIT.normalAttacks).hits);
+    const { effects } = castKitAction(WANDERER_KIT.elementalSkill, combatant);
+    const windfavoredContext = createKitTestContext(combatant, { kitEffectState: { effects } });
+    const outsideContext = createKitTestContext(combatant);
+
+    expect({
+      extraInstance: WANDERER_KIT.getNormalAttackExtraHit?.(windfavoredContext, hit, 0)?.talentMultiplier,
+      outsideExtraInstance: WANDERER_KIT.getNormalAttackExtraHit?.(outsideContext, hit, 0),
+      outsideSpeed: WANDERER_KIT.getNormalAttackSpeedBonus?.(outsideContext),
+      speed: WANDERER_KIT.getNormalAttackSpeedBonus?.(windfavoredContext),
+    }).toStrictEqual({
+      extraInstance: hit.talentMultiplier * 0.4,
+      outsideExtraInstance: undefined,
+      outsideSpeed: 0,
+      speed: 0.1,
+    });
   });
 
   test("kyougen: Five Ceremonial Plays strikes five times from 92 frames, every 6 frames", () => {

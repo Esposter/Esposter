@@ -15,7 +15,7 @@ import { clearGrimheartStacks } from "#src/services/kit/characters/eula/clearGri
 import { GRIMHEART_MAX_STACKS } from "#src/services/kit/characters/eula/constants";
 import { countGrimheartStacks } from "#src/services/kit/characters/eula/countGrimheartStacks";
 import { gainGrimheartStack } from "#src/services/kit/characters/eula/gainGrimheartStack";
-import { ASCENSION_1, ASCENSION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
+import { ASCENSION_1, ASCENSION_4, CONSTELLATION_2, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -55,9 +55,8 @@ export const EULA_CHARACTER_ID = 10_000_051;
 // Icewhirl each, shredding the RES of the enemies they strike. Glacial Illumination lights the Lightfall Sword, which
 // Gains a stack from each of her strikes and explodes priced by them, early on a swap of characters. Her Ascension 1
 // Shattered Lightfall sword, Ascension 4's stack, Constellation 1's Physical DMG Bonus, Constellation 4's Glacial
-// Illumination bonus and Constellation 6's starting stacks and its extra stack roll are built, as is Ascension 4's
-// Reset of Icetide Vortex's cooldown. Her Constellation 2 Hold cooldown, which the kit model cannot set per hold, is
-// Not
+// Illumination bonus and Constellation 6's starting stacks and its extra stack roll are built, as are Ascension 4's
+// Reset of Icetide Vortex's cooldown and Constellation 2's Holding Mode cooldown, which is the tap's
 export const createEulaKitBehaviour = ({
   kit,
   readArea,
@@ -152,6 +151,9 @@ export const createEulaKitBehaviour = ({
         );
       },
     },
+    // Constellation 2: Holding Mode's cooldown is identical to the tap's, as the table's description gives it
+    getSkillHoldCooldownSeconds: ({ activeCombatant }, cooldownSeconds) =>
+      activeCombatant.constellationCount >= CONSTELLATION_2 ? kit.skillCooldownSeconds : cooldownSeconds,
     getStrikeDamageBonus: ({ combatant, hit }, enemy) =>
       combatant.constellationCount >= 4 &&
       hit === burstInitialHit &&

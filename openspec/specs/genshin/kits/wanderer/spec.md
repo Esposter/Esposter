@@ -57,9 +57,25 @@ Kyougen: Five Ceremonial Plays SHALL land five strikes on the target, beginning 
 - **WHEN** the player casts Kyougen: Five Ceremonial Plays
 - **THEN** five strikes land on the target from 92 frames
 
+### Requirement: Constellation 1 and 6 while Windfavored
+
+While Windfavored, Constellation 1 SHALL make Kuugo: Fushoudan 10% faster, and Constellation 6 SHALL give each of its hits an extra instance of 40% of its DMG, as Normal Attack DMG. Kuugo: Toufukai, the charged attack, SHALL NOT be sped, and Constellation 6's Kuugoryoku restoration SHALL NOT take effect.
+
+#### Scenario: Constellation 6 adds an instance on a Windfavored Fushoudan hit
+
+- **GIVEN** Wanderer has Constellation 6 and is Windfavored
+- **WHEN** Kuugo: Fushoudan hits an opponent
+- **THEN** an extra instance of 40% of its DMG lands at the hit's position
+
+#### Scenario: Constellation 1 changes nothing outside Windfavored
+
+- **GIVEN** Wanderer has Constellation 1 and is not Windfavored
+- **WHEN** he attacks with Kuugo: Fushoudan
+- **THEN** its speed is unchanged
+
 ### Requirement: Unbuilt Wanderer effects
 
-Wanderer's Dash, Jump, the skydweller swap lock, his passives and his Ascension and constellation effects SHALL NOT take effect.
+Wanderer's Dash, Jump, the skydweller swap lock, his passives, his Ascension effects and the constellation effects the kit does not build SHALL NOT take effect.
 
 #### Scenario: Unbuilt effects do nothing
 

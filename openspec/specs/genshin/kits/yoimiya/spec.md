@@ -1,6 +1,6 @@
 ## Purpose
 
-Yoimiya's kit as built, with Niwabi Fire-Dance's Blazing Arrows and Ryuukin Saxifrage's initial hit with Aurous Blaze and its explosion, her Constellation 1 extension and defeat ATK, her Constellation 2 Pyro CRIT bonus, her Constellation 4 cooldown cut on each explosion, and her Ascension 4 ATK share and Constellation 6 left unbuilt.
+Yoimiya's kit as built, with Niwabi Fire-Dance's Blazing Arrows and Ryuukin Saxifrage's initial hit with Aurous Blaze and its explosion, her Constellation 1 extension and defeat ATK, her Constellation 2 Pyro CRIT bonus, her Constellation 4 cooldown cut on each explosion, her Constellation 6 extra Blazing Arrow, and her Ascension 4 ATK share left unbuilt.
 
 ## Requirements
 
@@ -128,11 +128,27 @@ From Constellation 4, each Aurous Blaze explosion SHALL cut Niwabi Fire-Dance's 
 - **WHEN** an Aurous Blaze explosion sets off
 - **THEN** Niwabi Fire-Dance's cooldown is unchanged
 
-### Requirement: Unbuilt Ascension 4 passive and Constellation 6
+### Requirement: Unbuilt Ascension 4 passive
 
-Yoimiya's Ascension 4 passive and Constellation 6 SHALL have no effect in the world yet.
+Yoimiya's Ascension 4 passive SHALL have no effect in the world yet.
 
-#### Scenario: Constellation 6 has no effect
+#### Scenario: Ascension 4 passive has no effect
 
-- **WHEN** Yoimiya holds Constellation 6
-- **THEN** no effect of that constellation is applied
+- **WHEN** Yoimiya holds Ascension 4
+- **THEN** no effect of that passive is applied
+
+### Requirement: Constellation 6 extra Blazing Arrow in Niwabi Fire-Dance
+
+From Constellation 6, each Blazing Arrow that lands during Niwabi Fire-Dance SHALL have a 50% chance of an extra Blazing Arrow dealing 60% of its DMG, as Normal Attack DMG.
+
+#### Scenario: Constellation 6 adds an arrow on a passing roll
+
+- **GIVEN** Yoimiya has Constellation 6 and is in Niwabi Fire-Dance
+- **WHEN** a Blazing Arrow lands and its roll falls under 50%
+- **THEN** an extra Blazing Arrow of 60% of its DMG lands with it
+
+#### Scenario: Constellation 6 adds nothing outside Niwabi Fire-Dance
+
+- **GIVEN** Yoimiya has Constellation 6 and is not in Niwabi Fire-Dance
+- **WHEN** a normal attack lands
+- **THEN** no extra Blazing Arrow lands

@@ -117,6 +117,9 @@ export interface Kit {
   getSkillChargeBonus?: ((combatant: Combatant) => number) | undefined;
   // The factor a skill's cooldown is multiplied by as it starts, if a passive or a field lowers it
   getSkillCooldownMultiplier?: ((context: KitContext) => number) | undefined;
+  // The cooldown a skill's hold sets for its party member, given the hold's own, which the hook may replace, as a
+  // Constellation does
+  getSkillHoldCooldownSeconds?: ((context: KitContext, cooldownSeconds: number) => number) | undefined;
   // The flat base damage a strike of the kit's own adds as it lands on an enemy, if a passive adds one from the
   // Striker's stats, given the enemy as it stands, the deployed team, the effects on it and the team's built combatants
   // By id, which A share of the team's elements is read from

@@ -39,6 +39,7 @@ const KIT_FUNCTION_KEYS: readonly (keyof Kit & keyof KitBehaviour)[] = [
   "getPassiveBonuses",
   "getSkillChargeBonus",
   "getSkillCooldownMultiplier",
+  "getSkillHoldCooldownSeconds",
   "getStrikeAdditiveBaseDamageBonus",
   "getStrikeCriticalDamageBonus",
   "getStrikeCriticalRateBonus",

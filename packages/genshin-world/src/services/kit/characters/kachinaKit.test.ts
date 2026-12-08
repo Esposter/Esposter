@@ -1,17 +1,46 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createKachinaKitBehaviour, KACHINA_CHARACTER_ID } from "#src/services/kit/characters/kachinaKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const KACHINA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KACHINA_CHARACTER_ID);
 
 describe(createKachinaKitBehaviour, () => {
+  test("her constellation 1 gives her 3 Energy for a shard pickup, once every 5 seconds", () => {
+    expect.hasAssertions();
+
+    const combatant = {
+      ...createKitCombatant(KACHINA_CHARACTER_ID, KACHINA_KIT, { level: 90, weaponType: WeaponType.Catalyst }),
+      constellationCount: 1,
+    };
+    const context = createKitTestContext(combatant);
+    const pickUp: KitEvent = {
+      characterId: combatant.characterId,
+      element: Element.Geo,
+      kind: KitEventKind.CrystallizeShardPickedUp,
+    };
+    KACHINA_KIT.onKitEvent?.(pickUp, context, combatant);
+    const energyAfterFirstPickUp = getPartyMember(context.party, combatant.characterId).energy;
+    KACHINA_KIT.onKitEvent?.(pickUp, context, combatant);
+
+    expect({
+      afterFirstPickUp: energyAfterFirstPickUp,
+      afterSecondPickUp: getPartyMember(context.party, combatant.characterId).energy,
+    }).toStrictEqual({ afterFirstPickUp: 3, afterSecondPickUp: 3 });
+  });
+
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
     expect([

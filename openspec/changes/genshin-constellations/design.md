@@ -24,18 +24,19 @@ The table, the activation, the talent levels the third and fifth add, and the St
 
 A switch its kit's engine cannot express is skipped, and the primitive it needs is named here. A primitive is built only once four or more switches need the same one. Each entry is the kit module's own comment on the constellation.
 
-| Kit                         | Constellation | Primitive the engine lacks                                                             |
-| :-------------------------- | :------------ | :------------------------------------------------------------------------------------- |
-| `amberKit.ts`               | 2             | A charged attack that reports the Bunny it lands on (`ChargedAttackLanded` names none) |
-| `eulaKit.ts`                | 2             | A cooldown set per hold (the kit model holds one cooldown for the skill)               |
-| `chevreuseKit.ts`           | 1             | The Coordinated Tactics status applied to other members                                |
-| `kazuhaKit.ts`              | 4             | Reading the character's Energy under 45 effects                                        |
-| `naviaKit.ts`, `mikaKit.ts` | 6, 6          | A strike's CRIT DMG hook (two switches so far, below the four that build one)          |
-| `kiraraKit.ts`              | 4             | The energy or shield a shield-protected member's hit gives                             |
-| `ineffaKit.ts`              | 6             | The Lunar-Charged reaction's own attack, which the kit does not hear                   |
-| `kachinaKit.ts`             | 2, 6          | The Nightsoul points hook; a shield replaced or destroyed, and an AoE Geo hit          |
-| `illugaKit.ts`              | 1             | The Lunar-Crystallize enhancement                                                      |
-| `mavuikaKit.ts`             | 4, 6          | The Kiongozi talent; the All-Fire Armaments of The Named Moment                        |
+| Kit               | Constellation | Primitive the engine lacks                                                                                                                                                                  |
+| :---------------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `amberKit.ts`     | 2             | A charged attack that reports the Bunny it lands on (`ChargedAttackLanded` names none)                                                                                                      |
+| `chevreuseKit.ts` | 1             | The Coordinated Tactics status applied to other members                                                                                                                                     |
+| `kazuhaKit.ts`    | 4             | Reading the character's Energy under 45 effects                                                                                                                                             |
+| `mikaKit.ts`      | 6             | A strike's CRIT DMG hook (one switch so far, below the four that build one)                                                                                                                 |
+| `kiraraKit.ts`    | 4             | The energy or shield a shield-protected member's hit gives                                                                                                                                  |
+| `ineffaKit.ts`    | 6             | The Lunar-Charged reaction's own attack, which the kit does not hear                                                                                                                        |
+| `kachinaKit.ts`   | 1, 2, 4, 6    | A Turbo Twirly mount or dismount, for Constellation 1's shard absorb; the Nightsoul points hook; the Turbo Drill Field's opponent count; a shield replaced or destroyed, and an AoE Geo hit |
+| `illugaKit.ts`    | 1             | The Lunar-Crystallize enhancement                                                                                                                                                           |
+| `mavuikaKit.ts`   | 2, 4, 6       | The Nightsoul effect (2); the Kiongozi talent (4); the All-Fire Armaments of The Named Moment (6)                                                                                           |
+
+Gorou's second and Lisa's second constellations are not built, and are not named in the table: their `paramList` holds no number for the effect their descriptions give (the seconds and the 25% DEF), so the kit has nothing to read.
 
 ## How it works
 
@@ -50,7 +51,7 @@ flowchart LR
 
 ## Scope and order
 
-**Today:** what is built is on the [constellations](../../specs/genshin/constellations/design.md) page. Nothing yet reads a constellation's effect, and the Traveler has no set chosen.
+**Today:** what is built is on the [constellations](../../specs/genshin/constellations/design.md) page. The kit modules read the switches built so far, and the Traveler has no set chosen.
 
 **This adds, in order:**
 
@@ -93,7 +94,8 @@ Each character's constellation effect is a module of its own under the kit folde
 | `packages/genshin-world/src/services/kit/effects/changeKitSkillCooldown.ts`          | Cuts a party member's running skill cooldown                                                                               |
 | `packages/genshin-world/src/services/kit/getSkillReadySeconds.ts`                    | A skill's seconds until ready, with a constellation's added charge                                                         |
 | `packages/genshin-world/src/services/kit/stepKit.ts`                                 | Lands a normal attack's extra hit and reads its speed bonus                                                                |
-| `packages/genshin-world/src/models/kit/KitBehaviour.ts`                              | The hooks a character's kit sets for a constellation's charge, speed, extra hit and CRIT roll                              |
+| `packages/genshin-world/src/services/kit/startNextKitAction.ts`                      | A skill's hold cooldown, given a constellation's hook in place of the hold's                                               |
+| `packages/genshin-world/src/models/kit/KitBehaviour.ts`                              | The hooks a character's kit sets for a constellation's charge, speed, extra hit, hold cooldown and CRIT roll               |
 
 ## Sources
 

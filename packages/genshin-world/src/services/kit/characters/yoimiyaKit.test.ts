@@ -1,5 +1,6 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitHit } from "#src/models/kit/KitHit";
@@ -15,6 +16,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createYoimiyaKitBehaviour, YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -61,6 +63,26 @@ const readCriticalBuffs = (constellationCount: number, isCritical: boolean) => {
 };
 
 describe(createYoimiyaKitBehaviour, () => {
+  test("her constellation 6 adds a Blazing Arrow of 60% DMG on a roll under 50%, only during Niwabi Fire-Dance", () => {
+    expect.hasAssertions();
+
+    const combatant = { ...createYoimiyaCombatant(), constellationCount: 6 };
+    const hit = takeOne(takeOne(YOIMIYA_KIT.normalAttacks).hits);
+    const { effects } = castKitAction(YOIMIYA_KIT.elementalSkill, combatant);
+    const getExtraHit = (random: number, effectsHeld: KitEffect[]) =>
+      YOIMIYA_KIT.getNormalAttackExtraHit?.(
+        createKitTestContext(combatant, { kitEffectState: { effects: effectsHeld }, random: () => random }),
+        hit,
+        0,
+      );
+
+    expect({
+      failedRoll: getExtraHit(0.5, effects)?.talentMultiplier,
+      outsideStance: getExtraHit(0, [])?.talentMultiplier,
+      passedRoll: getExtraHit(0.49, effects)?.talentMultiplier,
+    }).toStrictEqual({ failedRoll: undefined, outsideStance: undefined, passedRoll: hit.talentMultiplier * 0.6 });
+  });
+
   const OTHER_CHARACTER_ID = 10_000_003;
 
   test("niwabi Fire-Dance is a stance for the table's seconds whose strikes deal Pyro at the skill's multiplier", () => {

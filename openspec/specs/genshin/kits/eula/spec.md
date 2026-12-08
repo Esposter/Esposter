@@ -1,6 +1,6 @@
 ## Purpose
 
-Eula's kit as built: her strikes, charged attack and plunges, Icetide Vortex's press and hold, and Glacial Illumination with the Lightfall Sword and its Grimheart stacks, with both passives built, Ascension 4's stack and its reset of Icetide Vortex's cooldown among them, and Constellation 2's hold cooldown left unbuilt.
+Eula's kit as built: her strikes, charged attack and plunges, Icetide Vortex's press and hold, and Glacial Illumination with the Lightfall Sword and its Grimheart stacks, with both passives built, Ascension 4's stack and its reset of Icetide Vortex's cooldown among them, and Constellation 2's hold cooldown among them.
 
 ## Requirements
 
@@ -93,6 +93,16 @@ From Ascension 1, two Grimheart stacks SHALL raise a Shattered Lightfall Sword.
 - **GIVEN** Eula is at Ascension 1
 - **WHEN** she has two Grimheart stacks
 - **THEN** a Shattered Lightfall Sword is raised
+
+### Requirement: Constellation 2 hold cooldown
+
+From constellation 2, Icetide Vortex's hold SHALL cool down for the same seconds as its press.
+
+#### Scenario: Constellation 2 sets the hold's cooldown to the press's
+
+- **GIVEN** Eula is at constellation 2
+- **WHEN** Icetide Vortex's hold is released
+- **THEN** its cooldown is the press's
 
 ### Requirement: Constellation 1 Physical DMG Bonus
 

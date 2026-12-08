@@ -8,7 +8,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { addAscension1PyroDamageBonus } from "#src/services/kit/characters/yoimiya/addAscension1PyroDamageBonus";
-import { ASCENSION_1, CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -38,12 +44,14 @@ const CONSTELLATION_2_SOURCE = "yoimiya-constellation-2";
 // Each Aurous Blaze explosion cuts Niwabi Fire-Dance's cooldown by 72 frames, as gcsim (MIT) yoimiya/burst.go does
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yoimiya/burst.go
 const CONSTELLATION_4_SKILL_COOLDOWN_CUT_SECONDS = 1.2;
+const CONSTELLATION_6_EXTRA_ARROW_CHANCE = 0.5;
+const CONSTELLATION_6_EXTRA_ARROW_MULTIPLIER = 0.6;
 // Yoimiya's behaviour: Niwabi Fire-Dance's stance of Blazing Arrows for the table's seconds, ending as she leaves the
 // Field, and Ryuukin Saxifrage marking the first enemy its hit strikes with Aurous Blaze, whose explosion another
 // Member's hits set off, and Constellation 1 extends it and raises her ATK on a defeat. Constellation 2 raises her
 // Pyro DMG on a CRIT, and Constellation 4 cuts Niwabi Fire-Dance's cooldown on each explosion. Ascension 1's Pyro DMG
-// Bonus count is built. Her Ascension 4 passive and Constellation 6 are not built yet
-// Constellation 6 needs the Niwabi Fire-Dance Normal Attacks' extra arrow chance, which the kit does not build
+// Bonus count is built, and Constellation 6's extra Blazing Arrow during Niwabi Fire-Dance is too. Her Ascension 4
+// Passive is not built yet
 export const createYoimiyaKitBehaviour = ({
   kit,
   readHit,
@@ -67,6 +75,14 @@ export const createYoimiyaKitBehaviour = ({
         });
       },
     },
+    // Constellation 6: during Niwabi Fire-Dance each Blazing Arrow that lands has a 50% chance of an extra one, of 60%
+    // Of its DMG, which stays Normal Attack DMG as the arrow's own kind of attack is
+    getNormalAttackExtraHit: ({ activeCombatant, kitEffectState, random }, hit) =>
+      activeCombatant.constellationCount >= CONSTELLATION_6 &&
+      findKitStance(kitEffectState.effects, activeCombatant.characterId) !== undefined &&
+      random() < CONSTELLATION_6_EXTRA_ARROW_CHANCE
+        ? { ...hit, talentMultiplier: hit.talentMultiplier * CONSTELLATION_6_EXTRA_ARROW_MULTIPLIER }
+        : undefined,
     // The burst's hit marks the first enemy it strikes with Aurous Blaze, and a hit another member deals a marked enemy
     // As a kind of attack off its cooldown sets off the explosion on it
     onKitEvent: (event, { activeCombatant, kitEffectState, party }, combatant) => {

@@ -24,6 +24,7 @@ export interface KitBehaviour extends Partial<
     | "getPassiveBonuses"
     | "getSkillChargeBonus"
     | "getSkillCooldownMultiplier"
+    | "getSkillHoldCooldownSeconds"
     | "getStrikeAdditiveBaseDamageBonus"
     | "getStrikeCriticalDamageBonus"
     | "getStrikeCriticalRateBonus"
