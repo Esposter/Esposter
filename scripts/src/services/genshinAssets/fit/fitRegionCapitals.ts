@@ -50,7 +50,6 @@ const writeCapitalGround = async (
     objects: { [`${GameDataset.Ground}/${region}`]: ground },
   };
 };
-
 // Each region's first landmark stood at its capital, round the world's origin at the oak's foot: the median place of
 // The waypoints the game's area table files under the capital's areas, a waypoint being a point of the kind
 // Windrise's statue is. Where the region's ground is its own file and no fit has drawn it, its first plateau, the
