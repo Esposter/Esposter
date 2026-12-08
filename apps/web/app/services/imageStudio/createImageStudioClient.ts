@@ -54,8 +54,11 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
     return promise;
   };
   // Settles once the worker holds the model's sessions, or fails with the message it could not load them with
-  const load = async (files: ImageStudioSessionFiles): Promise<void> => {
-    const response = await send((id) => ({ files, id, method: ImageStudioMethod.Load }));
+  const load = async (
+    files: ImageStudioSessionFiles,
+    onProgress?: (step: number, steps: number) => void,
+  ): Promise<void> => {
+    const response = await send((id) => ({ files, id, method: ImageStudioMethod.Load }), onProgress);
     if (response.type === ImageStudioResponseType.Error)
       throw new InvalidOperationError(Operation.Create, load.name, response.errorMessage);
   };

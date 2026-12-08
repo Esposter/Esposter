@@ -115,7 +115,12 @@ describe("imageStudio", () => {
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(create).toHaveBeenCalledTimes(3);
-    expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({ id: 1, type: ImageStudioResponseType.Loaded });
+    expect(scope.postMessage.mock.calls).toStrictEqual([
+      [{ id: 1, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, type: ImageStudioResponseType.Loaded }],
+    ]);
   });
 
   test("generating sends no request", async () => {
@@ -174,7 +179,7 @@ describe("imageStudio", () => {
       .mockRejectedValueOnce(new Error("out of memory"));
     await post({ files, id: 1, method: ImageStudioMethod.Load });
 
-    expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({
+    expect(scope.postMessage).toHaveBeenLastCalledWith({
       errorMessage: "out of memory",
       id: 1,
       type: ImageStudioResponseType.Error,
@@ -194,7 +199,7 @@ describe("imageStudio", () => {
     await post({ files, id: 1, method: ImageStudioMethod.Load });
 
     expect(release).toHaveBeenCalledExactlyOnceWith();
-    expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({
+    expect(scope.postMessage).toHaveBeenLastCalledWith({
       errorMessage: "out of memory",
       id: 1,
       type: ImageStudioResponseType.Error,
@@ -223,10 +228,16 @@ describe("imageStudio", () => {
     await waitForSynchronizedFunctions();
 
     expect(scope.postMessage.mock.calls).toStrictEqual([
+      [{ id: 1, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
       [{ id: 1, type: ImageStudioResponseType.Loaded }],
       [{ id: 2, step: 1, steps: STEPS, type: ImageStudioResponseType.Progress }],
       [{ id: 2, step: 2, steps: STEPS, type: ImageStudioResponseType.Progress }],
       [{ id: 2, image: expect.anything(), type: ImageStudioResponseType.Image }],
+      [{ id: 3, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
       [{ id: 3, type: ImageStudioResponseType.Loaded }],
     ]);
   });

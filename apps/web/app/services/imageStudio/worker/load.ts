@@ -12,7 +12,9 @@ export const load = async ({ files, id }: ImageStudioLoadRequest): Promise<void>
     // A page opened again names the files already loaded, whose sessions are kept rather than made over
     if (JSON.stringify(imageStudioWorkerState.loadedFiles) !== JSON.stringify(files)) await releaseLoadedModel();
     imageStudioWorkerState.loadedFiles = files;
-    await readLoadedModel();
+    await readLoadedModel((step, steps) => {
+      respond({ id, step, steps, type: ImageStudioResponseType.Progress });
+    });
   }).match(
     () => {
       respond({ id, type: ImageStudioResponseType.Loaded });

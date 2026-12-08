@@ -29,6 +29,10 @@ The tokenizer is the caller's, since the package does not carry Qwen's. After ea
 
 A saved PNG carries the prompt, seed, size, steps and model in `iTXt` chunks.
 
+## The page
+
+Until the model is ready the page is a landing page: what it does, the way to a first image in three steps, and the one thing to do next. A download shows its share, its size and the time left, and a load fills a bar as each of the three sessions reaches the graphics card, since both are waits long enough to be watched. Once ready the page is a studio: the prompt with a few examples to start from, and the image's own place under it.
+
 ## Key files
 
 | File                                                               | Role                                                           |
@@ -37,9 +41,10 @@ A saved PNG carries the prompt, seed, size, steps and model in `iTXt` chunks.
 | `packages/image-diffusion/src/png/writePngParameters.ts`           | the settings written into the PNG                              |
 | `apps/web/app/workers/imageStudio.ts`                              | the worker's entry                                             |
 | `apps/web/app/services/imageStudio/worker/generate.ts`             | one generation, and the release after a GPU failure            |
+| `apps/web/app/components/ImageStudio/Index.vue`                    | the landing page, the loading states and the studio            |
 | `apps/web/app/composables/imageStudio/useImageStudioGeneration.ts` | the page's side of a generation                                |
 | `apps/web/app/components/ImageStudio/PromptForm.vue`               | the prompt, the Detailed switch and Create                     |
-| `apps/web/app/components/ImageStudio/Result.vue`                   | the image and its save button                                  |
+| `apps/web/app/components/ImageStudio/Canvas.vue`                   | the image, its progress while it is made, and its save button  |
 
 ## Notes
 

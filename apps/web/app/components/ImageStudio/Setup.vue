@@ -45,30 +45,33 @@ const download = () => {
 </script>
 
 <template>
-  <div p-3 flex flex-col gap-2 ui-card>
+  <div text-center p-6 flex flex-col gap-4 items-center ui-frame>
     <template v-if="isDownloading">
-      <UiLoadingBar label="Downloading the image model" :value="percentage" />
-      <div flex items-center justify-between gap-2>
-        <span>
-          {{ formatBytes(heldBytes) }} of {{ formatBytes(totalBytes) }}, about {{ minutesLeft }}
-          {{ pluralize("minute", minutesLeft) }} left
-        </span>
-        <UiButton :variant="UiButtonVariant.Quiet" @click="emit('cancel')">Cancel download</UiButton>
-      </div>
+      <p ui-display>{{ percentage }}%</p>
+      <UiLoadingBar label="Downloading the image model" :value="percentage" w-full />
+      <p>
+        {{ formatBytes(heldBytes) }} of {{ formatBytes(totalBytes) }}, about {{ minutesLeft }}
+        {{ pluralize("minute", minutesLeft) }} left
+      </p>
+      <p text-sm text-muted>Keep this tab open. What has arrived is kept, so a later try takes only the rest.</p>
+      <UiButton :variant="UiButtonVariant.Quiet" @click="emit('cancel')">Cancel download</UiButton>
     </template>
     <template v-else>
+      <div>
+        <p ui-display>{{ formatBytes(pendingBytes) }}</p>
+        <p text-muted>to download, one time</p>
+      </div>
       <p>
-        {{ formatBytes(pendingBytes) }} to download, about {{ minutes }} {{ pluralize("minute", minutes) }} at
-        {{ REFERENCE_DOWNLINK_MBPS }} Mbps. It stays on this device, so a later visit loads it without downloading it
-        again.
+        About {{ minutes }} {{ pluralize("minute", minutes) }} at {{ REFERENCE_DOWNLINK_MBPS }} Mbps. Every later visit
+        loads it from this device.
       </p>
-      <p v-if="Number.isFinite(freeBytes)">{{ formatBytes(freeBytes) }} is free on this device.</p>
-      <p v-else>Your browser does not say how much space is free, so check that the model fits.</p>
+      <p v-if="Number.isFinite(freeBytes)" text-sm text-muted>{{ formatBytes(freeBytes) }} is free on this device.</p>
+      <p v-else text-sm text-muted>Your browser does not say how much space is free, so check that the model fits.</p>
       <UiAlert v-if="!hasRoom" status="error">
         Only {{ formatBytes(freeBytes) }} is free on this device, and the model needs {{ formatBytes(pendingBytes) }}, so
         free {{ formatBytes(pendingBytes - freeBytes) }} more.
       </UiAlert>
-      <UiButton :disabled="!hasRoom" :variant="UiButtonVariant.Accent" @click="download()">
+      <UiButton :disabled="!hasRoom" :variant="UiButtonVariant.Accent" w-full @click="download()">
         Download {{ formatBytes(pendingBytes) }}
       </UiButton>
     </template>

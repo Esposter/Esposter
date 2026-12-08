@@ -2,7 +2,7 @@ import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageS
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { cancelGeneration } from "#src/services/imageStudio/cancelGeneration";
-import { GENERATION_STEP_COUNT } from "#src/services/imageStudio/constants";
+import { GENERATION_STEP_COUNT, MODEL_NAME } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { getResultAsync, takeOne } from "@esposter/shared";
@@ -50,7 +50,7 @@ export const useImageStudioGeneration = () => {
     // The settings are written into the saved file, so a reader can tell what made the image
     await getResultAsync(() =>
       encodeImageStudioPng(image, {
-        model: "Z-Image Turbo",
+        model: MODEL_NAME,
         prompt: settings.prompt,
         seed: String(seed),
         size: String(settings.size),

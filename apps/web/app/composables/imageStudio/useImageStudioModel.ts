@@ -24,6 +24,8 @@ export const useImageStudioModel = () => {
   const freeBytes = ref<number>();
   // Whether the worker holds the model's sessions, which a prompt waits for
   const isModelLoaded = ref(false);
+  // The share of the model on the graphics card, from nothing to all of it
+  const loadProgress = ref(0);
   // The plan or the load failed, which the reader can try again
   const hasFailed = ref(false);
   let downloadController: AbortController | undefined;
@@ -41,10 +43,16 @@ export const useImageStudioModel = () => {
   } = useHostedAssetsPreload(
     () => Promise.resolve(preloadSet),
     getSynchronizedFunction(async () => {
-      if (sessionFiles)
-        await getResultAsync(() => getImageStudioClient().load(sessionFiles)).match(() => {
-          isModelLoaded.value = true;
-        }, fail);
+      if (!sessionFiles) return;
+
+      loadProgress.value = 0;
+      await getResultAsync(() =>
+        getImageStudioClient().load(sessionFiles, (step, steps) => {
+          loadProgress.value = step / steps;
+        }),
+      ).match(() => {
+        isModelLoaded.value = true;
+      }, fail);
     }),
   );
   const refreshPlan = () =>
@@ -95,5 +103,16 @@ export const useImageStudioModel = () => {
     freeBytes.value = storageBytes;
   });
 
-  return { cancelDownload, download, downloadProgress, failure, freeBytes, pendingBytes, retry, status, totalBytes };
+  return {
+    cancelDownload,
+    download,
+    downloadProgress,
+    failure,
+    freeBytes,
+    loadProgress,
+    pendingBytes,
+    retry,
+    status,
+    totalBytes,
+  };
 };

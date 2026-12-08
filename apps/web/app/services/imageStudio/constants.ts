@@ -22,3 +22,13 @@ export const ORT_WASM_PART_KEYS: readonly string[] = [
   "ort-wasm-simd-threaded.asyncify.part0.wasm",
   "ort-wasm-simd-threaded.asyncify.part1.wasm",
 ];
+// The model's name, as the page and a saved image's settings give it
+export const MODEL_NAME = "Z-Image Turbo";
+// The way to a first image, which the page shows while the model is not yet ready
+export const IMAGE_STUDIO_STEPS: readonly string[] = ["Get the model", "Load it on your graphics card", "Create"];
+// Prompts a visitor can start from, each put in the field to be edited
+export const EXAMPLE_PROMPTS: readonly string[] = [
+  "A red fox sitting in fresh snow, soft morning light",
+  "A lighthouse on a cliff at dusk, oil painting",
+  "A cosy isometric library lit by one lamp",
+];
