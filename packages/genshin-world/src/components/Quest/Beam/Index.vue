@@ -2,6 +2,7 @@
 import type { GroundPoint } from "genshin-engine";
 import type { Vector3 } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import {
   QUEST_BEAM_BOTTOM,
   QUEST_BEAM_COLOR,
@@ -11,7 +12,7 @@ import {
 } from "#src/services/quest/constants";
 import { useLoop, useTres } from "@tresjs/core";
 import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial } from "three";
-import { computed, onUnmounted, ref } from "vue";
+import { computed, ref } from "vue";
 
 interface Props {
   // The world coordinate the scene's origin stands on, which the camera's distance from the objective is read through
@@ -23,20 +24,17 @@ interface Props {
 const { origin, position } = defineProps<Props>();
 const { camera } = useTres();
 const { onBeforeRender } = useLoop();
-const beamGeometry = new CylinderGeometry(
-  QUEST_BEAM_RADIUS,
-  QUEST_BEAM_RADIUS,
-  QUEST_BEAM_TOP - QUEST_BEAM_BOTTOM,
-  16,
-  1,
-  true,
-).translate(0, (QUEST_BEAM_TOP + QUEST_BEAM_BOTTOM) / 2, 0);
-const beamMaterial = new MeshBasicMaterial({
-  blending: AdditiveBlending,
-  color: QUEST_BEAM_COLOR,
-  depthWrite: false,
-  transparent: true,
-});
+const { own } = useOwnedResources();
+const beamGeometry = own(
+  new CylinderGeometry(QUEST_BEAM_RADIUS, QUEST_BEAM_RADIUS, QUEST_BEAM_TOP - QUEST_BEAM_BOTTOM, 16, 1, true).translate(
+    0,
+    (QUEST_BEAM_TOP + QUEST_BEAM_BOTTOM) / 2,
+    0,
+  ),
+);
+const beamMaterial = own(
+  new MeshBasicMaterial({ blending: AdditiveBlending, color: QUEST_BEAM_COLOR, depthWrite: false, transparent: true }),
+);
 const isVisible = ref(false);
 // The beam's place, held as a computed so the mesh keeps its prop identity across renders
 const beamPosition = computed((): [number, number, number] => [position.x, 0, position.z]);
@@ -49,11 +47,6 @@ onBeforeRender(() => {
     activeCamera.position.z + origin.z - position.z,
   );
   isVisible.value = distance >= QUEST_BEAM_MIN_DISTANCE;
-});
-
-onUnmounted(() => {
-  beamGeometry.dispose();
-  beamMaterial.dispose();
 });
 </script>
 

@@ -3,13 +3,14 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { WILDLIFE_CAPACITY, WILDLIFE_COLOR } from "#src/services/wildlife/constants";
 import { getCritterStandInPlaces } from "#src/services/wildlife/getCritterStandInPlaces";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { useLoop } from "@tresjs/core";
 import { createCritterGeometry, createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
-import { computed, onUnmounted } from "vue";
+import { computed } from "vue";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on
@@ -25,8 +26,10 @@ const { onBeforeRender } = useLoop();
 // Every critter point is one stand-in of one instanced draw, stood on the ground until its species is fitted. The
 // Points are filtered when the material sources change, not each frame, and the critters stand still
 const standInPlaces = computed(() => getCritterStandInPlaces(materialSources));
-const critterMaterial = createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture });
-const critterMesh = createInstancedMesh(createCritterGeometry(), critterMaterial, WILDLIFE_CAPACITY);
+const { own } = useOwnedResources();
+const critterMaterial = own(createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture }));
+const critterGeometry = own(createCritterGeometry());
+const critterMesh = own(createInstancedMesh(critterGeometry, critterMaterial, WILDLIFE_CAPACITY));
 critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
@@ -42,12 +45,6 @@ onBeforeRender(() => {
 
   critterMesh.count = count;
   critterMesh.instanceMatrix.needsUpdate = true;
-});
-
-onUnmounted(() => {
-  critterMesh.geometry.dispose();
-  critterMaterial.dispose();
-  critterMesh.dispose();
 });
 </script>
 
