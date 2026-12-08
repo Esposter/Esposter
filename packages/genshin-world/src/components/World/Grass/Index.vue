@@ -12,6 +12,7 @@ import type {
 } from "genshin-engine";
 import type { DataTexture } from "three";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import {
   GRASS_BLADE_SEGMENT_COUNT,
   GRASS_CAPTURE_SIZE,
@@ -31,7 +32,6 @@ import {
 } from "genshin-engine";
 import { Matrix4, Mesh, Vector2, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { onUnmounted } from "vue";
 
 interface Props {
   bladeHeight: number;
@@ -70,28 +70,30 @@ const {
 } = defineProps<Props>();
 const { camera, renderer, scene } = useTres();
 const { onBeforeRender } = useLoop();
+const { own } = useOwnedResources();
 const cameraGround = uniform(new Vector2());
 const density = uniform(QualityTierSettingsMap[qualityTier].grassDensity);
 // One mesh a ring, each a single draw of the blades its culling pass keeps, the pass's indirect count sizing the draw.
 // Its matrix to clip space is refreshed each frame from the camera, so the pass tests the blades in view
 const grassRings = rings.map((ring) => {
   const clipFromModel = uniform(new Matrix4());
-  const culling = createGrassCulling({
-    bladeHeight,
-    cameraGround,
-    clipFromModel,
-    density,
-    grassTrail,
-    groundCapture,
-    ring,
-    segmentCount: GRASS_BLADE_SEGMENT_COUNT,
-    waterUniforms,
-    windUniforms,
-  });
-  const grassGeometry = createGrassGeometry(GRASS_BLADE_SEGMENT_COUNT, ring.cellsPerSide * ring.cellsPerSide);
+  const culling = own(
+    createGrassCulling({
+      bladeHeight,
+      cameraGround,
+      clipFromModel,
+      density,
+      grassTrail,
+      groundCapture,
+      ring,
+      segmentCount: GRASS_BLADE_SEGMENT_COUNT,
+      waterUniforms,
+      windUniforms,
+    }),
+  );
+  const grassGeometry = own(createGrassGeometry(GRASS_BLADE_SEGMENT_COUNT, ring.cellsPerSide * ring.cellsPerSide));
   grassGeometry.setIndirect(culling.indirect);
-  const grassMesh = new Mesh(
-    grassGeometry,
+  const grassMaterial = own(
     createGrassMaterial({
       bladeHeight,
       bladeWidth,
@@ -107,6 +109,7 @@ const grassRings = rings.map((ring) => {
       windUniforms,
     }),
   );
+  const grassMesh = new Mesh(grassGeometry, grassMaterial);
   grassMesh.frustumCulled = false;
   grassMesh.receiveShadow = true;
   return { clipFromModel, culling, grassMesh };
@@ -137,14 +140,6 @@ onBeforeRender(() => {
   capturedDraws.keys.set(terrainDraws.keys.subarray(0, terrainDraws.count));
   capturedDraws.count = terrainDraws.count;
   renderGroundCapture(renderer, scene.value, groundCapture, terrainOptions, captureCenter, origin);
-});
-
-onUnmounted(() => {
-  for (const { culling, grassMesh } of grassRings) {
-    grassMesh.geometry.dispose();
-    grassMesh.material.dispose();
-    culling.dispose();
-  }
 });
 </script>
 

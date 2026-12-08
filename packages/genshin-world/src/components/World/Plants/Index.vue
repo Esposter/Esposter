@@ -4,8 +4,9 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { TreeGeometryCache } from "#src/models/world/TreeGeometryCache";
 import type { Impostor, InstanceCulling, LightUniforms, PlantCullingOptions, ToonNodeMaterial } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
-import type { Node, Renderer, StorageBufferAttribute, UniformNode } from "three/webgpu";
+import type { Node, Renderer, UniformNode } from "three/webgpu";
 
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { TreeSpecies } from "#src/models/world/TreeSpecies";
 import { checkIsTreePrefab } from "#src/services/windrise/checkIsTreePrefab";
 import { OAK_BARK_PART, OAK_LEAF_PART, PLANT_DOME_SCALE, PLANT_DRAW_DISTANCE } from "#src/services/windrise/constants";
@@ -24,14 +25,11 @@ import {
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { onUnmounted } from "vue";
 
 // Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view
 interface PlantBatch {
-  attribute: StorageBufferAttribute;
   clipFromModel: UniformNode<"mat4", Matrix4>;
   culling: InstanceCulling;
-  material: ToonNodeMaterial;
   mesh: Mesh;
 }
 
@@ -54,16 +52,16 @@ const { getGroundHeight, lightUniforms, origin, plants, rampTexture, surfaces, t
   defineProps<Props>();
 const { camera, renderer } = useTres();
 const { onBeforeRender } = useLoop();
+const { own } = useOwnedResources();
 const plantsGroup = new Group();
 const batches: PlantBatch[] = [];
 // The eye in the world's own coordinates, which the plants' places are in, so the draw distance is measured in them
 const eye = uniform(new Vector3());
 const domeFactor = new Vector3(...PLANT_DOME_SCALE);
-const domeGeometry = new SphereGeometry(1, 6, 3, 0, Math.PI * 2, 0, Math.PI / 2);
+const domeGeometry = own(new SphereGeometry(1, 6, 3, 0, Math.PI * 2, 0, Math.PI / 2));
 // The unit dome's box: its base on the ground, its top at its height, and its radius to each side
 const domeBounds = { bottom: 0, halfWidth: 1, height: 1 };
 let oakImpostor: Impostor | undefined;
-let treeGeometry: PlaneGeometry | undefined;
 // Each place of a kind, composed where the game places it, the kind's prefabs' places flattened into one list
 const placeMatrices = (prefabs: WindrisePlant[], factor: Vector3): Matrix4[] =>
   prefabs.flatMap(({ places }) =>
@@ -76,24 +74,26 @@ const addPlantBatch = (
   bounds: PlantCullingOptions["bounds"],
   createMaterial: (instanceMatrix: Node<"mat4">) => ToonNodeMaterial,
 ): void => {
-  const attribute = createInstanceMatrixBuffer(matrices);
+  const attribute = own(createInstanceMatrixBuffer(matrices));
   const clipFromModel = uniform(new Matrix4());
-  const culling = createPlantCulling({
-    attribute,
-    bounds,
-    clipFromModel,
-    drawDistance: PLANT_DRAW_DISTANCE,
-    eye,
-    indexCount: geometry.getIndex()?.count ?? 0,
-  });
+  const culling = own(
+    createPlantCulling({
+      attribute,
+      bounds,
+      clipFromModel,
+      drawDistance: PLANT_DRAW_DISTANCE,
+      eye,
+      indexCount: geometry.getIndex()?.count ?? 0,
+    }),
+  );
   // Drawn once for every place, so a draw that runs no pass, as on WebGL, takes them all
-  const instancedGeometry = createInstancedGeometry(geometry, matrices.length);
+  const instancedGeometry = own(createInstancedGeometry(geometry, matrices.length));
   instancedGeometry.setIndirect(culling.indirect);
-  const material = createMaterial(createInstanceMatrixNode(attribute, culling.survivor));
+  const material = own(createMaterial(createInstanceMatrixNode(attribute, culling.survivor)));
   const mesh = new Mesh(instancedGeometry, material);
   mesh.frustumCulled = false;
   plantsGroup.add(mesh);
-  batches.push({ attribute, clipFromModel, culling, material, mesh });
+  batches.push({ clipFromModel, culling, mesh });
 };
 
 const scatteredPlants = getScatteredPlants(plants);
@@ -122,9 +122,10 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
     getWindrisePartColor(surfaces.Oak, OAK_LEAF_PART),
   );
   oakImpostor = impostor;
+  own(impostor.albedoTarget);
+  own(impostor.normalTarget);
   const { bottom, height, width } = impostor;
-  const cardGeometry = new PlaneGeometry(width, height).translate(0, bottom + height / 2, 0);
-  treeGeometry = cardGeometry;
+  const cardGeometry = own(new PlaneGeometry(width, height).translate(0, bottom + height / 2, 0));
   const treeMatrices = placeMatrices(
     scatteredPlants.filter((prefab) => checkIsTreePrefab(prefab)),
     new Vector3(1, 1, 1),
@@ -147,19 +148,6 @@ onBeforeRender(() => {
       .multiply(mesh.matrixWorld);
     culling.cull(renderer);
   }
-});
-
-onUnmounted(() => {
-  for (const { attribute, culling, material, mesh } of batches) {
-    mesh.geometry.dispose();
-    attribute.dispose();
-    culling.dispose();
-    material.dispose();
-  }
-  domeGeometry.dispose();
-  treeGeometry?.dispose();
-  oakImpostor?.albedoTarget.dispose();
-  oakImpostor?.normalTarget.dispose();
 });
 </script>
 

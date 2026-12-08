@@ -16,6 +16,7 @@ import type { DataTexture, Scene } from "three";
 import { useEnemyCampLocks } from "#src/composables/useEnemyCampLocks";
 import { useEnemySimulation } from "#src/composables/useEnemySimulation";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
+import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { computeEnemySightColor } from "#src/services/elementalSight/computeEnemySightColor";
 import { createSightProxy } from "#src/services/elementalSight/createSightProxy";
 import {
@@ -123,6 +124,7 @@ const emit = defineEmits<{
   strike: [enemy: Enemy, taunt: KitTaunt | undefined];
 }>();
 const { onBeforeRender } = useLoop();
+const { own } = useOwnedResources();
 const campLocks = useEnemyCampLocks((locks) => emit("campLocks", locks));
 const { getCampEnemyTypes, getEnemyCamps, spawnKeyDefeatedAtMap } = useEnemySpawns({
   bossDefeatMap,
@@ -160,34 +162,31 @@ const fixedStepLoop = useEnemySimulation({
 });
 // Every enemy is one capsule of one instanced draw, stood on the ground, turned to its heading and tinted by its state,
 // And one that was hit in the last moments is tinted by the hit, with a small flash drawn at its middle
-const enemyMesh = createInstancedMesh(
-  new CapsuleGeometry(ENEMY_CAPSULE_RADIUS, ENEMY_CAPSULE_HEIGHT - ENEMY_CAPSULE_RADIUS * 2),
-  createToonMaterial({ color: "#ffffff", lightUniforms, rampTexture }),
-  ENEMY_CAPACITY,
-);
+const enemyGeometry = own(new CapsuleGeometry(ENEMY_CAPSULE_RADIUS, ENEMY_CAPSULE_HEIGHT - ENEMY_CAPSULE_RADIUS * 2));
+const enemyMaterial = own(createToonMaterial({ color: "#ffffff", lightUniforms, rampTexture }));
+const enemyMesh = own(createInstancedMesh(enemyGeometry, enemyMaterial, ENEMY_CAPACITY));
 enemyMesh.castShadow = true;
 // The capsules move, so the mesh's bounds, measured once, would cull them where they once stood
 enemyMesh.frustumCulled = false;
-const hitFlashMesh = createInstancedMesh(
-  new SphereGeometry(ENEMY_HIT_FLASH_RADIUS),
-  new MeshBasicMaterial({ color: HIT_TINT_COLOR }),
-  ENEMY_CAPACITY,
-);
+const hitFlashGeometry = own(new SphereGeometry(ENEMY_HIT_FLASH_RADIUS));
+const hitFlashMaterial = own(new MeshBasicMaterial({ color: HIT_TINT_COLOR }));
+const hitFlashMesh = own(createInstancedMesh(hitFlashGeometry, hitFlashMaterial, ENEMY_CAPACITY));
 hitFlashMesh.frustumCulled = false;
 // Each windup's telegraph is a flat disc of its attack's reach, translucent so the ground still reads beneath it
-const telegraphMesh = createInstancedMesh(
-  new CircleGeometry(1, 32),
+const telegraphGeometry = own(new CircleGeometry(1, 32));
+const telegraphMaterial = own(
   new MeshBasicMaterial({
     color: ENEMY_TELEGRAPH_COLOR,
     depthWrite: false,
     opacity: ENEMY_TELEGRAPH_OPACITY,
     transparent: true,
   }),
-  ENEMY_CAPACITY,
 );
+const telegraphMesh = own(createInstancedMesh(telegraphGeometry, telegraphMaterial, ENEMY_CAPACITY));
 telegraphMesh.frustumCulled = false;
 // The sight's stand-in of the capsules, drawn from the same matrices and lit in each enemy's colour under the sight
-const sightProxy = createSightProxy(enemyMesh);
+const sightProxy = own(createSightProxy(enemyMesh));
+own(sightProxy.material);
 sightScene.add(sightProxy);
 const color = new Color();
 const sightColor = new Color();
@@ -233,17 +232,6 @@ onBeforeRender(({ delta }) => {
 
 onUnmounted(() => {
   sightScene.remove(sightProxy);
-  sightProxy.material.dispose();
-  sightProxy.dispose();
-  enemyMesh.geometry.dispose();
-  enemyMesh.material.dispose();
-  enemyMesh.dispose();
-  hitFlashMesh.geometry.dispose();
-  hitFlashMesh.material.dispose();
-  hitFlashMesh.dispose();
-  telegraphMesh.geometry.dispose();
-  telegraphMesh.material.dispose();
-  telegraphMesh.dispose();
 });
 </script>
 
