@@ -3,10 +3,12 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEvent } from "#src/models/kit/KitEvent";
+import type { KitReactionTriggeredEvent } from "#src/models/kit/KitReactionTriggeredEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
@@ -311,5 +313,23 @@ describe(createIllugaKitBehaviour, () => {
     ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 6), 0.1);
 
     expect(elementalMastery()?.amount).toBe(80);
+  });
+
+  test("constellation 1 gives Illuga 12 energy for a Geo-related reaction he triggers on the field, once within 15 seconds", () => {
+    expect.hasAssertions();
+
+    const illuga = { ...createIllugaCombatant(), constellationCount: 1 };
+    const party = createParty([ILLUGA_CHARACTER_ID]);
+    const context = createKitTestContext(illuga, { party });
+    const event: KitReactionTriggeredEvent = {
+      enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+      kind: KitEventKind.ReactionTriggered,
+      reactions: [{ element: Element.Geo, reactionType: ReactionType.Crystallize }],
+      striker: illuga,
+    };
+    ILLUGA_KIT.onKitEvent?.(event, context, illuga);
+    ILLUGA_KIT.onKitEvent?.(event, context, illuga);
+
+    expect(party.characterIdMemberMap.get(ILLUGA_CHARACTER_ID)?.energy).toBe(12);
   });
 });

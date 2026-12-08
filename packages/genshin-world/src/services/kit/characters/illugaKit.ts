@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
@@ -15,7 +16,9 @@ import {
 } from "#src/services/kit/characters/illuga/constants";
 import { createAedonHit } from "#src/services/kit/characters/illuga/createAedonHit";
 import { giveLightkeepersOath } from "#src/services/kit/characters/illuga/giveLightkeepersOath";
+import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import {
+  CONSTELLATION_1,
   CONSTELLATION_2,
   CONSTELLATION_4,
   CONSTELLATION_6,
@@ -30,8 +33,10 @@ import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { setKitNightingaleCount } from "#src/services/kit/effects/setKitNightingaleCount";
+import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { startKitHauntedNight } from "#src/services/kit/effects/startKitHauntedNight";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
+import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";
@@ -60,9 +65,16 @@ const LIGHTKEEPERS_OATH_MOONSIGN_SOURCE = "illuga-lightkeepers-oath-moonsign";
 // Torchforger's Covenant gives each other member Lightkeeper's Oath after his skill or burst, and Constellation 6
 // Enhances that Oath. Constellation 2 summons Aedon's hit for every 7 stacks consumed, and Constellation 4 gives the
 // Active party member 200 DEF while Haunted Night holds. Nearby and active are read as the deployed team and the member
-// On the field. Not built: the stacks from Geo Constructs; the Lunar-Crystallize enhancement Constellation 1 needs,
-// Which the kit does not read; Vigilant Sentinel, the passive that restores 12 Elemental Energy after a Geo-related
-// Reaction on the field
+// On the field. Constellation 1, Vigilant Sentinel, gives him Energy for a Geo-related reaction he triggers on the
+// Field. Not built: the stacks from Geo Constructs, which the kit does not model
+const CONSTELLATION_1_ENERGY = 12;
+const CONSTELLATION_1_ICD_ID = "illuga-c1-icd";
+const CONSTELLATION_1_ICD_SECONDS = 15;
+// The reactions the game's text counts as Geo-related: every Crystallize, whose shard is Geo, and Lunar-Crystallize
+const GEO_REACTION_TYPES: ReadonlySet<ReactionType> = new Set([
+  ReactionType.Crystallize,
+  ReactionType.LunarCrystallize,
+]);
 export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): KitBehaviour => {
   const nightingaleSongGeoDamageBonus = readParameter("nightingaleSongGeoDamageBonus");
   return {
@@ -98,7 +110,17 @@ export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): Ki
       };
     },
     onKitEvent: (event, context, combatant) => {
-      const { activeCombatant, kitEffectState } = context;
+      const { activeCombatant, kitEffectState, party } = context;
+      // Constellation 1, Vigilant Sentinel: a Geo-related reaction Illuga triggers on the field gives him 12 Energy
+      // Once every 15 seconds
+      if (
+        combatant.constellationCount >= CONSTELLATION_1 &&
+        checkIsOwnReactionTriggered(event, combatant) &&
+        activeCombatant.characterId === combatant.characterId &&
+        event.reactions.some(({ reactionType }) => GEO_REACTION_TYPES.has(reactionType)) &&
+        startKitCooldown(kitEffectState, combatant.characterId, CONSTELLATION_1_ICD_ID, CONSTELLATION_1_ICD_SECONDS)
+      )
+        gainPartyMemberEnergy(party, combatant, CONSTELLATION_1_ENERGY);
       if (
         event.kind !== KitEventKind.EnemyHit ||
         event.element !== Element.Geo ||
