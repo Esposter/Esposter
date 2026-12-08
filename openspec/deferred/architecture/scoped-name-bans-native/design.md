@@ -6,7 +6,7 @@ They are selector entries in `scripts/src/services/oxlint/selectorBan/syntaxes/`
 
 ## What stops it
 
-- **An override replaces a rule's options.** Each matching override removes the rule and inserts its own (`apply_overrides` in oxlint's `config_store.rs`), so a file sees only the last matching override's list. A native ban scoped to some packages is therefore built into every override that already sets the global and import lists inside the app, by spreading the shared lists in `oxlint.config.ts`, which is what the oxc maintainers advise on [oxc#20881](https://github.com/oxc-project/oxc/issues/20881). A scope that forgot it loses the ban with no report.
+- **An override replaces a rule's options.** Each matching override removes the rule and inserts its own (`apply_overrides` in oxlint's `config_store.rs`), so a file sees only the last matching override's list. What that costs a scoped native ban is stated beside the selectors in `openspec/specs/architecture/lint-toolchain/design.md`, and the oxc maintainers answer it by sharing the lists ([oxc#20881](https://github.com/oxc-project/oxc/issues/20881)).
 - **The names are not repository-wide.** `defineComponent` is used by `tresjs-nuxt`, and the instance and watch conventions are scoped by spec to the Vue packages, so a root-wide entry would be a policy change and not a speed-up.
 - **The emitter ban excludes four implementing files.** An override takes `excludeFiles`, so that is expressible, and it is one more override to keep in step with the list.
 - **No stock rule covers them**: oxlint ships no Vue rule for these names.
