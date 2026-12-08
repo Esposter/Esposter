@@ -1,6 +1,6 @@
 # Licensed models
 
-Anima and Qwen-Image 2.1 as further models in Image Studio, beside Z-Image Turbo. Anima is an anime model of about two billion parameters whose runtime LoRA path is already proven in a browser by anima-webgpu, at about twelve seconds per 1024×1024 image on a 16 GB card. Qwen-Image 2.1 has a seven-billion-parameter visual transformer and an int4 browser build of 7.4 GB.
+Anima and Qwen-Image 2.1 as further models in Image Studio, beside Neta Lumina. Anima is an anime model of about two billion parameters whose runtime LoRA path is already proven in a browser by anima-webgpu, at about twelve seconds per 1024×1024 image on a 16 GB card. Qwen-Image 2.1 has a seven-billion-parameter visual transformer and an int4 browser build of 7.4 GB.
 
 ## Why deferred
 

@@ -8,6 +8,14 @@
 
 The first route is checked before it is chosen, since a licence or a speed can rule it out.
 
+## Chosen route: Neta Lumina
+
+Neta Lumina replaces Z-Image Turbo. It is a fine-tune of [Lumina-Image 2.0](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) for anime pictures, by [neta-art](https://huggingface.co/neta-art/Neta-Lumina). Each licence is read from its own page:
+
+- **Denoiser.** The model card declares `license: apache-2.0`, and the converter reads that front matter and refuses any licence but Apache-2.0 or MIT (`checkSnapshotLicence`).
+- **Autoencoder.** The VAE is FLUX.1-schnell's `ae.safetensors`, under its [Apache-2.0 licence](https://huggingface.co/black-forest-labs/FLUX.1-schnell). The file Neta Lumina publishes is byte-identical to it. FLUX.1-dev is not used.
+- **Text encoder.** Gemma 2 2B, under the [Gemma Terms of Use](https://gemma.ai/resources/terms/) and the [Gemma Prohibited Use Policy](https://gemma.ai/resources/prohibited-use/). Both are copied whole into the notices, and the setup card shows the policy on Download with links to both.
+
 ## Rejected
 
 - **Searching for references when an image is asked for.** The pipeline takes no picture as input, so what a search finds cannot reach the model, and rewriting jargon into plain words does not teach it a character.

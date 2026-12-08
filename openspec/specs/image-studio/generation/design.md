@@ -1,13 +1,13 @@
 # Image Studio generation
 
-A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold, eight steps unless the reader picks more or fewer.
+A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold: twenty steps unless the reader picks more, up to thirty.
 
 ## How it works
 
 ```mermaid
 flowchart TD
   prompt["Prompt, seed, size, steps"] --> encode["Text encoder"]
-  encode --> step["One denoiser call"]
+  encode --> step["One denoising step"]
   step --> cancel{"Cancelled?"}
   cancel -->|yes| stopped["Stops, the last image stays"]
   cancel -->|no| more{"Steps left?"}
@@ -17,7 +17,7 @@ flowchart TD
   step -->|the GPU fails| release["Sessions released<br/>the message says to try again with a smaller size or fewer steps"]
 ```
 
-The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them: it encodes the prompt, draws the starting noise from the seed so a seed reproduces an image on the same device, runs the flow-matching sampler and decodes the latent. Z-Image Turbo needs no classifier-free guidance, so a step is one denoiser call.
+The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them: it encodes the prompt, draws the starting noise from the seed so a seed reproduces an image on the same device, runs a DPM-Solver++ (2M) sampler over ComfyUI's linear_quadratic noise levels and decodes the latent. Classifier-free guidance applies to the first half of the steps, so those steps call the denoiser twice and the rest once. Each prompt, and the negative prompt, takes the reference workflow's system prefix before it is tokenized.
 
 The sessions speak one contract, which the converter matches, its tensor names being `SessionTensor`'s:
 
@@ -25,7 +25,7 @@ The sessions speak one contract, which the converter matches, its tensor names b
 - the denoiser takes the latent, the time (one minus the step's sigma) and the embeddings, and returns the velocity, which is the reference transformer's output with its sign flipped;
 - the decoder takes the final latent and returns the image in [-1, 1], its graph holding the VAE's scaling and shift.
 
-The tokenizer is the caller's, since the package does not carry Qwen's. After each step, and once more after decoding, the pipeline reads the cancel signal, and leaving the page raises it. The worker runs one load or generation at a time, so a page opened again waits its turn rather than releasing sessions in use. Each side of an image is a multiple of `IMAGE_SIZE_STEP`. A lost device or a refused allocation releases the sessions, and the next generation creates them again. WebGPU tells a page nothing about a card's memory, so the page offers a standard size, 512 pixels, and a larger one, 1024 pixels, that is about four times slower; fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
+The tokenizer is the caller's, since the package does not carry Gemma's. After each step, and once more after decoding, the pipeline reads the cancel signal, and leaving the page raises it. The worker runs one load or generation at a time, so a page opened again waits its turn rather than releasing sessions in use. Each side of an image is a multiple of `IMAGE_SIZE_STEP`. A lost device or a refused allocation releases the sessions, and the next generation creates them again. WebGPU tells a page nothing about a card's memory, so the page offers a standard size, 512 pixels, and a larger one, 1024 pixels, that is about four times slower; fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
 
 A saved PNG carries the prompt, seed, size, steps and model in `iTXt` chunks.
 
@@ -64,5 +64,4 @@ Until the model is ready the page is a landing page: what it does, the way to a 
 
 ## Sources
 
-- [webnn/Z-Image-Turbo](https://huggingface.co/webnn/Z-Image-Turbo/blob/main/README.md) — an ONNX port run in a browser, showing the model's graphs export and run there.
 - [onnxruntime-web](https://www.npmjs.com/package/onnxruntime-web) — the browsers its WebGPU backend lists.
