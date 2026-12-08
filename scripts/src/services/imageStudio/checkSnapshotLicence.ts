@@ -2,14 +2,14 @@ import {
   FRONT_MATTER_REGEX,
   LICENCE_REGEX,
   PERMITTED_LICENCES,
-  SNAPSHOT_COMPONENT_DIRECTORIES,
+  SNAPSHOT_REQUIRED_RELATIVE_PATHS,
 } from "#src/services/imageStudio/constants";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// The licence the snapshot's README front matter declares, which covers every component the snapshot holds. A component
-// With no config, or a licence that is not one of the permitted ones, stops the conversion before any weight is read.
+// The licence the snapshot's README front matter declares, which covers the Neta Lumina files the snapshot holds. A
+// Missing file, or a licence that is not one of the permitted ones, stops the conversion before any weight is read
 export const checkSnapshotLicence = async (snapshot: string): Promise<string> => {
   const readme = await readFile(join(snapshot, "README.md"), "utf8");
   const frontMatter = FRONT_MATTER_REGEX.exec(readme)?.groups?.frontMatter ?? "";
@@ -21,18 +21,17 @@ export const checkSnapshotLicence = async (snapshot: string): Promise<string> =>
       `declares the licence ${licence ?? "none"}, and only ${[...PERMITTED_LICENCES].join(" or ")} is permitted`,
     );
 
-  const componentPresences = await Promise.all(
-    SNAPSHOT_COMPONENT_DIRECTORIES.map(async (component) => ({
-      component,
-      // A failed access is the absence this check reports, and the throw below names the component that lacks it
-      isPresent: await getResultAsync(() => access(join(snapshot, component, "config.json"))).match(
+  const presences = await Promise.all(
+    SNAPSHOT_REQUIRED_RELATIVE_PATHS.map(async (relativePath) => ({
+      isPresent: await getResultAsync(() => access(join(snapshot, relativePath))).match(
         () => true,
         () => false,
       ),
+      relativePath,
     })),
   );
-  const missingComponent = componentPresences.find(({ isPresent }) => !isPresent)?.component;
-  if (missingComponent !== undefined)
-    throw new InvalidOperationError(Operation.Read, snapshot, `has no ${missingComponent}/config.json to convert`);
+  const missingPath = presences.find(({ isPresent }) => !isPresent)?.relativePath;
+  if (missingPath !== undefined)
+    throw new InvalidOperationError(Operation.Read, snapshot, `has no ${missingPath} to convert`);
   return licence;
 };

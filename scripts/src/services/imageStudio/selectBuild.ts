@@ -7,6 +7,10 @@ export const selectBuild = (builds: readonly ConvertBuild[]): ConvertBuild | und
   builds
     .filter(
       (build) =>
-        Math.max(build.denoiserMaxRelativeDifference, build.textEncoderMaxRelativeDifference) < MAX_RELATIVE_DIFFERENCE,
+        Math.max(
+          build.decoderMaxRelativeDifference,
+          build.denoiserMaxRelativeDifference,
+          build.textEncoderMaxRelativeDifference,
+        ) < MAX_RELATIVE_DIFFERENCE,
     )
     .toSorted((firstBuild, secondBuild) => firstBuild.bytes - secondBuild.bytes)[0];

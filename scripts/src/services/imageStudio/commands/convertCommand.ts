@@ -1,6 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
-import { Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY } from "#src/services/imageStudio/constants";
+import { NETA_LUMINA_SNAPSHOT_DIRECTORY } from "#src/services/imageStudio/constants";
 import { convertImageStudioModel } from "#src/services/imageStudio/convertImageStudioModel";
 import { formatConversionReport } from "#src/services/imageStudio/formatConversionReport";
 import { defineCommand } from "citty";
@@ -15,16 +15,16 @@ export const convertCommand: SubCommandsDef[string] = defineCommand({
       type: "boolean",
     },
     snapshot: {
-      default: Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY,
+      default: NETA_LUMINA_SNAPSHOT_DIRECTORY,
       description:
-        "The Z-Image Turbo snapshot the conversion reads, which must hold its transformer, text encoder and VAE",
+        "The Neta Lumina snapshot the conversion reads: its unet, text encoder, tokenizer and FLUX.1-schnell autoencoder (vae), with the README of its Neta Lumina release",
       required: false,
       type: "string",
     },
   },
   meta: {
     description:
-      "Convert Z-Image Turbo to int4 and int8 ONNX builds, measure each against PyTorch, and stage the smallest under the bar as the model to publish; needs uv on PATH",
+      "Convert Neta Lumina to int4 and int8 ONNX builds, measure each against PyTorch, and stage the smallest under the bar as the model to publish; needs uv on PATH",
     name: "convert",
   },
   async run({ args }) {

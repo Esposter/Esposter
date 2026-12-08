@@ -9,21 +9,40 @@ import { join } from "node:path";
 
 // Where the converter keeps what a machine can fetch again: the model's snapshot, one conversion's work and its builds
 const IMAGE_STUDIO_CACHE_DIRECTORY: string = join(CACHE_ROOT, "image-studio");
-export const Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "z-image-turbo");
+export const NETA_LUMINA_SNAPSHOT_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "neta-lumina");
 export const BUILDS_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "builds");
-// The fp32 graphs one conversion exports, and the PyTorch reference it measures the builds against
+// The fp32 graphs one conversion exports into one folder, so the measuring step runs all three from it
 const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
-export const DENOISER_DIRECTORY: string = join(WORK_DIRECTORY, "denoiser");
-export const TEXT_ENCODER_DIRECTORY: string = join(WORK_DIRECTORY, "text-encoder");
-export const DECODER_DIRECTORY: string = join(WORK_DIRECTORY, "decoder");
+export const FP32_DIRECTORY: string = join(WORK_DIRECTORY, "fp32");
 export const MEASURE_DIRECTORY: string = join(WORK_DIRECTORY, "measure");
+// The PyTorch reference, built one component at a time: the text encoder's embeddings, the denoiser's velocities on
+// Them, then the decoder's image, which is the complete reference every measurement reads
 export const TEXT_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "text-reference.npz");
+export const DENOISER_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "denoiser-reference.npz");
 export const REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "reference.npz");
+// The snapshot's files, relative to its folder, each the converter reads
+export const UNET_RELATIVE_PATH = join("unet", "neta-lumina-v1.0.safetensors");
+export const TEXT_ENCODER_RELATIVE_PATH = join("text_encoder", "gemma_2_2b_fp16.safetensors");
+export const TEXT_ENCODER_CONFIG_RELATIVE_PATH = join("text_encoder", "config.json");
+export const TOKENIZER_RELATIVE_PATH = join("tokenizer", "tokenizer.json");
+export const VAE_RELATIVE_PATH = join("vae", "ae.safetensors");
+export const VAE_CONFIG_RELATIVE_PATH = join("vae", "config.json");
+// Every file the snapshot must hold for a conversion to read it, each checked before any weight is read
+export const SNAPSHOT_REQUIRED_RELATIVE_PATHS: readonly string[] = [
+  UNET_RELATIVE_PATH,
+  TEXT_ENCODER_RELATIVE_PATH,
+  TEXT_ENCODER_CONFIG_RELATIVE_PATH,
+  TOKENIZER_RELATIVE_PATH,
+  VAE_RELATIVE_PATH,
+  VAE_CONFIG_RELATIVE_PATH,
+];
+// The tokenizer is gzipped in the build, since its JSON is larger than one hosted object may be, and the page unzips it
+export const TOKENIZER_FILE_NAME = "tokenizer.json.gz";
 // The folder the published files are staged in, which git ignores, so the lock is the only committed record of them
 const IMAGE_STUDIO_FOLDER = "apps/web/shared/generated/hostedAssets/imageStudio";
 export const IMAGE_STUDIO_PRODUCT_DIRECTORY: string = join(REPOSITORY_ROOT, IMAGE_STUDIO_FOLDER);
 // The model's folder in it, which the page reads the graphs, weights and tokenizer from
-export const MODEL_DIRECTORY: string = join(IMAGE_STUDIO_PRODUCT_DIRECTORY, "z-image-turbo");
+export const MODEL_DIRECTORY: string = join(IMAGE_STUDIO_PRODUCT_DIRECTORY, "neta-lumina");
 // The installed runtime's wasm and the names of the parts it is published as. Each name carries its index and the part
 // Count, which the page reads to refuse a lock that names only some of the parts
 export const ORT_WASM_SPECIFIER = "onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm";
@@ -42,13 +61,11 @@ export const UV_COMMAND = "uv";
 export const BUILD_BITS: readonly number[] = [4, 8];
 // The largest relative difference against the PyTorch reference that a build's calls may show and still be selected
 export const MAX_RELATIVE_DIFFERENCE = 0.03;
-// The licences a converted component may carry, as the snapshot's README front matter names them in lower case
+// The licences the snapshot's README may declare, as its front matter names them in lower case
 export const PERMITTED_LICENCES: ReadonlySet<string> = new Set(["apache-2.0", "mit"]);
 // The README front matter between its fences, and the licence line inside it, which the licence check reads
 export const FRONT_MATTER_REGEX = /^---\r?\n(?<frontMatter>[\s\S]*?)\r?\n---/u;
 export const LICENCE_REGEX = /^license:\s*(?<licence>\S+)\s*$/mu;
-// Each component's own folder in the snapshot, which must hold its config for the conversion to read it
-export const SNAPSHOT_COMPONENT_DIRECTORIES: readonly string[] = ["text_encoder", "transformer", "vae"];
 // The object cap every converted file must fit, the same one the hosted-assets publish refuses files over
 export const CONVERT_CAP_BYTES: number = HOSTED_OBJECT_MAX_BYTES;
 // The lock the image studio's hosted files are committed under, from the repository root as git names it
