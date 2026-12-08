@@ -8,11 +8,11 @@ Windrise, the first scene: the great oak's shape, the surface's pass list and th
 
 The great oak's outline, depth and normal SHALL each stay within the floor the exports' own halves read beside it.
 
-#### Scenario: An oak whose crown outline is not drawn cannot reach the floor
+#### Scenario: An oak whose crown outline is cut by its cards
 
-- **GIVEN** the crown of the great oak is not outlined
+- **GIVEN** the crown of the great oak is outlined through its cards' mask
 - **WHEN** the oak's envelope is compared against its export
-- **THEN** the outline does not reach its floor
+- **THEN** the outline is measured against its floor, and a crown drawn without an outline cannot reach it
 
 ### Requirement: The Windrise statue's outline
 

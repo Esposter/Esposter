@@ -23,14 +23,16 @@ export class SharedToonOutlinePassNode extends ToonOutlinePassNode {
   #drawn?: PromiseWithResolvers<void> | undefined;
   readonly #edgeOutlineMaterials = new Map<string, NodeMaterial>();
   readonly #instancedOutlineMaterials = new WeakMap<Node<"mat4">, NodeMaterial>();
+  readonly #maskedOutlineMaterials = new WeakMap<ToonNodeMaterial, NodeMaterial>();
   #outlineMaterial?: NodeMaterial;
   readonly #pixelEdgeOutlineMaterials = new WeakMap<Node<"vec4">, Map<string, NodeMaterial>>();
-  // A placed copy is outlined through the matrix its fill reads, a material with its own edge in that edge, and every
-  // Other toon material by the one shared material
+  // A placed copy is outlined through the matrix its fill reads, a material with its own edge in that edge, a masked
+  // Material through its mask, and every other toon material by the one shared material
   _getOutlineMaterial(originalMaterial: Material): NodeMaterial {
     if (originalMaterial instanceof ToonNodeMaterial) {
       if (originalMaterial.instanceMatrix) return this.#getInstancedOutlineMaterial(originalMaterial.instanceMatrix);
       if (originalMaterial.edge) return this.#getEdgeOutlineMaterial(originalMaterial.edge);
+      if (originalMaterial.maskNode) return this.#getMaskedOutlineMaterial(originalMaterial);
     }
     return this.#getSharedOutlineMaterial();
   }
@@ -93,14 +95,25 @@ export class SharedToonOutlinePassNode extends ToonOutlinePassNode {
   #getInstancedOutlineMaterial(instanceMatrix: Node<"mat4">): NodeMaterial {
     let instancedOutlineMaterial = this.#instancedOutlineMaterials.get(instanceMatrix);
     if (instancedOutlineMaterial === undefined) {
-      instancedOutlineMaterial = createOutlineMaterial(
-        vec4(this.colorNode, this.alphaNode),
-        this.thicknessNode,
+      instancedOutlineMaterial = createOutlineMaterial(vec4(this.colorNode, this.alphaNode), this.thicknessNode, {
         instanceMatrix,
-      );
+      });
       this.#instancedOutlineMaterials.set(instanceMatrix, instancedOutlineMaterial);
     }
     return instancedOutlineMaterial;
+  }
+  // One outline material per masked material, which takes the mask and the position its fill is drawn through, so a
+  // Leaf card's outline is cut and moved as the card is
+  #getMaskedOutlineMaterial(originalMaterial: ToonNodeMaterial): NodeMaterial {
+    let maskedOutlineMaterial = this.#maskedOutlineMaterials.get(originalMaterial);
+    if (maskedOutlineMaterial === undefined) {
+      maskedOutlineMaterial = createOutlineMaterial(vec4(this.colorNode, this.alphaNode), this.thicknessNode, {
+        maskNode: originalMaterial.maskNode,
+        positionNode: originalMaterial.positionNode,
+      });
+      this.#maskedOutlineMaterials.set(originalMaterial, maskedOutlineMaterial);
+    }
+    return maskedOutlineMaterial;
   }
 
   #getSharedOutlineMaterial(): NodeMaterial {
