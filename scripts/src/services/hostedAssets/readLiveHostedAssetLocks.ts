@@ -28,12 +28,12 @@ export const readLiveHostedAssetLocks = (
   });
   const readLock = (revision: string) =>
     checkHasLockAt(product, revision) ? readHistoryLockAt(product, revision) : undefined;
-  const pinnedLocks = remotes
-    .filter(({ name }) => isPinned(name))
-    .flatMap(({ revision }) => {
+  const readLocksAt = (revisions: string[]) =>
+    revisions.flatMap((revision) => {
       const lock = readLock(revision);
       return lock === undefined ? [] : [lock];
     });
+  const pinnedLocks = readLocksAt(remotes.filter(({ name }) => isPinned(name)).map(({ revision }) => revision));
   const historyRevisions = [
     ...getCommitsOf(product, ["origin/main", `--since=${cutoff}`]),
     ...getCommitsOf(product, ["-1", "origin/main", `--before=${cutoff}`]),
@@ -46,10 +46,7 @@ export const readLiveHostedAssetLocks = (
     });
   const history = [
     ...(checkHasLockAt(product, "HEAD") ? [readHistoryLockAt(product, "HEAD")] : []),
-    ...[...new Set(historyRevisions)].flatMap((revision) => {
-      const lock = readLock(revision);
-      return lock === undefined ? [] : [lock];
-    }),
+    ...readLocksAt([...new Set(historyRevisions)]),
   ];
   return { branches, history, locks: [workingTreeLock, ...pinnedLocks] };
 };
