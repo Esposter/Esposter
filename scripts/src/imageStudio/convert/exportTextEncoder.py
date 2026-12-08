@@ -1,11 +1,11 @@
 # /// script
 # requires-python = ">=3.12,<3.13"
 # dependencies = [
-#   "diffusers==0.43.0",
 #   "numpy==2.5.5",
 #   "onnx==1.23.2",
 #   "onnxruntime==1.32.0",
 #   "onnxscript==0.7.2",
+#   "safetensors==0.8.0",
 #   "torch==2.15.0",
 #   "transformers==5.24.1",
 # ]
@@ -16,39 +16,11 @@
 # url = "https://download.pytorch.org/whl/cpu"
 # explicit = true
 # ///
-# Adapted from anima-webgpu (https://github.com/joykst96/anima-webgpu), export/export_text_encoder.py, which is
-# MIT-licensed. The notice below is the one that licence requires in every copy or substantial portion of the work.
-#
-# MIT License
-#
-# Copyright (c) 2026 joykst96
-#
-# Permission is hereby granted, free of charge, to any person obtaining a copy
-# of this software and associated documentation files (the "Software"), to deal
-# in the Software without restriction, including without limitation the rights
-# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-# copies of the Software, and to permit persons to whom the Software is
-# furnished to do so, subject to the following conditions:
-#
-# The above copyright notice and this permission notice shall be included in all
-# copies or substantial portions of the Software.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-# SOFTWARE.
-"""Exports Z-Image Turbo's text encoder, Qwen3, to ONNX, returning the penultimate hidden state the pipeline conditions on.
-
-The anima-webgpu exporter loads the encoder through transformers and exports its last hidden state. Z-Image conditions on
-the state one layer before the last, as the reference pipeline's encode step reads it, so the wrapper returns that.
-
-The vocabulary table is the one tensor the object cap cannot hold whole: at fp32 it is 1.5 GB. The lookup is rebuilt
-over fp16 row chunks, each no larger than the cap, that a lookup gathers from and sums, so each chunk is one hosted
-object. Its rows are the same numbers the table holds, rounded to fp16.
-"""
+# Exports Neta Lumina's text encoder, Gemma 2 2B, to ONNX, returning the penultimate hidden state the Lumina2 pipeline
+# conditions on (diffusers' pipeline_lumina2.py reads hidden_states[-2]). The vocabulary table is the one tensor the object
+# cap cannot hold whole, so it is held in fp16 row chunks, each no larger than the cap, that a lookup gathers from and
+# sums. Its rows are the checkpoint's own numbers. The weights are the checkpoint's, renamed only by dropping model.
+"""Exports Neta Lumina's Gemma 2 text encoder to ONNX, with the vocabulary table held in row chunks under the object cap."""
 import os
 
 import torch
@@ -61,9 +33,9 @@ FP16_BYTES = 2
 
 
 class ChunkedEmbedding(nn.Module):
-    """A vocabulary lookup over fp16 row chunks, each at most cap_bytes, that keeps the rows each chunk holds."""
+    """A vocabulary lookup over fp16 row chunks, each at most cap_bytes, scaled as the embedding it replaces scales."""
 
-    def __init__(self, table: torch.Tensor, cap_bytes: int):
+    def __init__(self, table: torch.Tensor, scale: float, cap_bytes: int):
         super().__init__()
         vocabulary, width = table.shape
         rows_per_chunk = cap_bytes // (width * FP16_BYTES)
@@ -71,6 +43,8 @@ class ChunkedEmbedding(nn.Module):
         self.chunks = nn.ParameterList(
             [nn.Parameter(table[start:stop].half(), requires_grad=False) for start, stop in self.bounds],
         )
+        # Gemma 2 multiplies its embeddings by the square root of the width inside the embedding module, so the lookup must too
+        self.scale = scale
 
     def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
         embedded = torch.zeros(*input_ids.shape, self.chunks[0].shape[1])
@@ -78,17 +52,23 @@ class ChunkedEmbedding(nn.Module):
             held = ((input_ids >= start) & (input_ids < stop)).unsqueeze(-1).float()
             local = (input_ids - start).clamp(0, stop - start - 1)
             embedded = embedded + chunk[local].float() * held
-        return embedded
+        return embedded * self.scale
 
 
 class TextEncoderGraph(nn.Module):
     def __init__(self, model: nn.Module, cap_bytes: int):
         super().__init__()
         self.model = model
-        self.model.embed_tokens = ChunkedEmbedding(model.embed_tokens.weight.detach(), cap_bytes)
+        embedding = model.embed_tokens
+        self.model.embed_tokens = ChunkedEmbedding(embedding.weight.detach(), float(embedding.embed_scale), cap_bytes)
 
     def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor) -> torch.Tensor:
-        hidden_states = self.model(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=True).hidden_states
+        hidden_states = self.model(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            output_hidden_states=True,
+            use_cache=False,
+        ).hidden_states
         return hidden_states[-2]
 
 
@@ -100,33 +80,36 @@ def export_text_encoder(model: nn.Module, out_dir: str, cap_bytes: int) -> str:
     attention_mask = torch.ones(1, TRACE_TEXT_LENGTH, dtype=torch.long)
     sequence = {1: Dim.DYNAMIC}
     path = os.path.join(out_dir, TEXT_ENCODER_FILE_NAME)
-    export_onnx(
-        graph,
-        (input_ids, attention_mask),
-        [INPUT_IDS, ATTENTION_MASK],
-        [PROMPT_EMBEDS],
-        (sequence, sequence),
-        path,
-    )
+    export_onnx(graph, (input_ids, attention_mask), [INPUT_IDS, ATTENTION_MASK], [PROMPT_EMBEDS], (sequence, sequence), path)
     return path
 
 
-def load_text_encoder(snapshot: str) -> nn.Module:
-    from transformers import Qwen3Model
+def load_text_encoder(checkpoint: str, config_path: str) -> nn.Module:
+    """Builds Gemma2Model from the config and loads the checkpoint's float16 weights into it as float32, checking every name."""
+    from safetensors.torch import load_file
+    from transformers import AutoConfig, AutoModel
 
-    return Qwen3Model.from_pretrained(
-        os.path.join(snapshot, "text_encoder"),
-        dtype=torch.float32,
-        attn_implementation="eager",
-    )
+    # Eager attention, since the soft capping the Gemma 2 layers apply is only in the eager path
+    config = AutoConfig.from_pretrained(os.path.dirname(config_path))
+    model = AutoModel.from_config(config, attn_implementation="eager")
+    state = {
+        name.removeprefix("model."): tensor.float()
+        for name, tensor in load_file(checkpoint).items()
+        if name.startswith("model.")
+    }
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    if missing or unexpected:
+        raise ValueError(f"checkpoint does not match Gemma2Model: missing {missing}, unexpected {unexpected}")
+    return model.eval()
 
 
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Export Z-Image Turbo's Qwen3 text encoder to ONNX")
-    parser.add_argument("--snapshot", required=True, help="The Z-Image Turbo snapshot folder")
+    parser = argparse.ArgumentParser(description="Export Neta Lumina's Gemma 2 text encoder to ONNX")
+    parser.add_argument("--checkpoint", required=True, help="The text encoder's safetensors checkpoint")
+    parser.add_argument("--config", required=True, help="The text encoder's config.json")
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--cap-bytes", type=int, required=True, help="The hosted object cap each weight must fit")
     arguments = parser.parse_args()
-    print(export_text_encoder(load_text_encoder(arguments.snapshot), arguments.out_dir, arguments.cap_bytes))
+    print(export_text_encoder(load_text_encoder(arguments.checkpoint, arguments.config), arguments.out_dir, arguments.cap_bytes))

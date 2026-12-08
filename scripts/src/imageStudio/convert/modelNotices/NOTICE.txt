@@ -1,6 +1,15 @@
-Z-Image Turbo, ONNX build
+Neta Lumina, ONNX build
 
-The denoiser, text encoder and decoder in this folder are the weights of Z-Image Turbo
-(https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), released by Tongyi-MAI under the Apache License, Version 2.0, whose
-text is the LICENSE file beside this one. They are converted to ONNX and quantized to int8 weights. The denoiser export is adapted from anima-webgpu
-(https://github.com/joykst96/anima-webgpu), export/export_dit.py, which is MIT-licensed.
+The denoiser and the text encoder in this folder are weights of Neta Lumina (https://huggingface.co/neta-art/Neta-Lumina),
+released under the Apache License, Version 2.0, whose text is the LICENSE file beside this one. The VAE decoder is the
+autoencoder of FLUX.1-schnell (https://huggingface.co/black-forest-labs/FLUX.1-schnell), whose weights are Apache-2.0: its
+file is FLUX.1-schnell's ae.safetensors, the same file Neta Lumina publishes. These files are converted to ONNX, and the
+denoiser and the text encoder quantized, so they are modified versions of the released weights.
+
+The text encoder in this folder is Gemma 2 2B, the encoder Neta Lumina publishes, and its tokenizer is the Gemma tokenizer.
+It is modified, converted to ONNX and quantized.
+
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+The full Gemma Terms of Use are in gemma/GEMMA_TERMS_OF_USE.txt. Downloading these files accepts the Gemma Prohibited Use
+Policy, which is in gemma/GEMMA_PROHIBITED_USE_POLICY.txt and applies to every use of them.

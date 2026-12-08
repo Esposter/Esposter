@@ -16,72 +16,55 @@
 # url = "https://download.pytorch.org/whl/cpu"
 # explicit = true
 # ///
-"""Runs the converter end to end on tiny diffusers, transformers and VAE models built from the real classes' configs.
-
-The models have the real layers' names and call signatures, so the export, the chunked vocabulary, the
-quantizer's N-split, the sharding and the measurement all run on the code the full conversion runs, in seconds. It prints
-one JSON line, the last line of its output, and exits non-zero when a check fails.
+"""Runs the converter end to end on tiny models built from the real classes: a one-layer denoiser, a two-layer Gemma 2 and a
+small VAE. The export, the chunked vocabulary, the quantizer, the sharding and the measurement all run on the code the full
+conversion runs, in seconds. It prints one JSON line, the last line of its output, and exits non-zero when a check fails.
 """
 import copy
 import json
 import os
 import tempfile
+from types import SimpleNamespace
 
 import numpy as np
 import onnxruntime as ort
 import torch
-from constants import (
-    ATTENTION_MASK,
-    INPUT_IDS,
-    LATENT,
-    LATENT_CHANNELS,
-    MEASURE_PROMPTS,
-    PROMPT_EMBEDS,
-    SEQ_MULTI_OF,
-    TIMESTEP,
-)
-from diffusers import AutoencoderKL, ZImageTransformer2DModel
+from constants import ATTENTION_MASK, INPUT_IDS, LATENT, LATENT_CHANNELS, MEASURE_PROMPTS, PROMPT_EMBEDS, TIMESTEP
+from diffusers import AutoencoderKL
 from exportDecoder import DecoderGraph, export_decoder
-from exportDenoiser import DenoiserGraph, export_denoiser
+from exportDenoiser import NetaDenoiser, export_denoiser
 from exportTextEncoder import export_text_encoder
-from measure import measure_build, record_text_reference, reference_velocities, relative_difference
+from measure import measure_build, reference_decoded, reference_text, reference_velocities, relative_difference
 from quantize import quantize_file
 from shardOnnxData import shard_file
-from transformers import Qwen3Config, Qwen3Model
+from transformers import Gemma2Config, Gemma2Model
 
-# Small enough that the tiny weights split as the real ones do; the tiny graph structure is larger than any tiny weight,
-# so it takes its own cap, far above the real graph's size as the hosted object cap is far above the real graph
-CAP_BYTES = 8192
+# Above the largest constant the tiny denoiser holds, its rope tables, so the graphs are not split
+CAP_BYTES = 262144
+# Small enough that the tiny vocabulary splits into chunks, so the chunked lookup is what the check runs
+TEXT_CHUNK_CAP_BYTES = 16384
 GRAPH_CAP_BYTES = 1 << 20
 TINY_SIDE = 8
+TINY_PROMPT_LENGTH = 9
 TINY_TEXT_LENGTH = 12
 VOCABULARY = 300
+TINY_TEXT_DIM = 32
 TOLERANCE_EXPORT = 1e-3
 TOLERANCE_TEXT_CHUNKS = 1e-2
 TOLERANCE_QUANTIZED = 0.03
-# The int4 builds round far more than int8, and on the tiny model's random weights an int4 build measures about 0.12
-# from rounding alone. This bound is a sanity check that catches a packing or unpacking error, which shows as far larger
-# than the rounding alone.
 TOLERANCE_INT4_PACKING = 0.25
 
 
-def tiny_transformer() -> ZImageTransformer2DModel:
-    return ZImageTransformer2DModel(
-        dim=96,
-        n_heads=3,
-        n_kv_heads=3,
-        n_layers=2,
-        n_refiner_layers=1,
-        in_channels=16,
-        cap_feat_dim=32,
-        axes_dims=[8, 12, 12],
-        axes_lens=[64, 32, 32],
-    )
+class TinyTokenizer:
+    """Stands in for the tokenizer the measurement reads: each character is a token, so every prompt has ids in range."""
+
+    def encode(self, text: str) -> SimpleNamespace:
+        return SimpleNamespace(ids=[ord(character) % VOCABULARY for character in text])
 
 
-def tiny_text_model() -> Qwen3Model:
-    return Qwen3Model(
-        Qwen3Config(
+def tiny_text_model() -> Gemma2Model:
+    return Gemma2Model(
+        Gemma2Config(
             vocab_size=VOCABULARY,
             hidden_size=32,
             intermediate_size=64,
@@ -91,14 +74,14 @@ def tiny_text_model() -> Qwen3Model:
             head_dim=16,
             max_position_embeddings=128,
         ),
-    )
+    ).eval()
 
 
 def tiny_vae() -> AutoencoderKL:
     return AutoencoderKL(
         in_channels=3,
         out_channels=3,
-        latent_channels=16,
+        latent_channels=LATENT_CHANNELS,
         block_out_channels=(8, 8),
         layers_per_block=1,
         norm_num_groups=4,
@@ -118,48 +101,34 @@ def denoiser_feeds(latent: torch.Tensor, timestep: torch.Tensor, embeds: torch.T
 
 def self_test(work: str) -> None:
     torch.manual_seed(0)
-    transformer = tiny_transformer().eval()
-    text_model = tiny_text_model().eval()
+    denoiser = NetaDenoiser(layer_count=1, refiner_count=1, text_dim=TINY_TEXT_DIM).eval()
+    text_model = tiny_text_model()
     vae = tiny_vae().eval()
     # Exporting may change the modules it is given, so the plain models are kept for the references
-    plain_transformer = copy.deepcopy(transformer)
+    plain_denoiser = copy.deepcopy(denoiser)
     plain_text_model = copy.deepcopy(text_model)
     plain_vae = copy.deepcopy(vae)
 
-    denoiser_graph = DenoiserGraph(transformer)
-    denoiser_path = export_denoiser(denoiser_graph, os.path.join(work, "denoiser"))
-    text_path = export_text_encoder(text_model, os.path.join(work, "text_encoder"), CAP_BYTES)
+    denoiser_path = export_denoiser(denoiser, os.path.join(work, "denoiser"))
+    text_path = export_text_encoder(text_model, os.path.join(work, "text_encoder"), TEXT_CHUNK_CAP_BYTES)
     decoder_path = export_decoder(vae, os.path.join(work, "decoder"))
 
     # The graphs match their PyTorch modules at a size other than the traced one
     session = ort.InferenceSession(denoiser_path, providers=["CPUExecutionProvider"])
     timestep = torch.tensor([0.4])
     latent = torch.randn(1, LATENT_CHANNELS, 6, 10)
-    embeds = torch.randn(1, 9, 32)
+    embeds = torch.randn(1, TINY_PROMPT_LENGTH, TINY_TEXT_DIM)
     with torch.no_grad():
-        expected = denoiser_graph(latent, timestep, embeds).numpy()
-    export_difference = relative_difference(
-        run(session, denoiser_feeds(latent, timestep, embeds)),
-        expected,
-    )
+        expected = denoiser(latent, timestep, embeds).numpy()
+    export_difference = relative_difference(run(session, denoiser_feeds(latent, timestep, embeds)), expected)
     assert export_difference < TOLERANCE_EXPORT, f"denoiser export differs by {export_difference}"
-
-    # A latent and a prompt whose lengths are already multiples of the padding multiple take the branch that pads
-    # nothing
-    aligned_latent = torch.randn(1, LATENT_CHANNELS, 16, 16)
-    aligned_embeds = torch.randn(1, SEQ_MULTI_OF, 32)
-    with torch.no_grad():
-        aligned_expected = denoiser_graph(aligned_latent, timestep, aligned_embeds).numpy()
-    aligned_difference = relative_difference(
-        run(session, denoiser_feeds(aligned_latent, timestep, aligned_embeds)),
-        aligned_expected,
-    )
-    assert aligned_difference < TOLERANCE_EXPORT, f"denoiser export at aligned sizes differs by {aligned_difference}"
 
     # The chunked vocabulary is the table within fp16 rounding, and the text graph is its module
     input_ids = torch.randint(0, VOCABULARY, (1, TINY_TEXT_LENGTH))
     with torch.no_grad():
-        plain_embeds = plain_text_model(input_ids=input_ids, output_hidden_states=True).hidden_states[-2].numpy()
+        plain_embeds = plain_text_model(
+            input_ids=input_ids, attention_mask=torch.ones_like(input_ids), output_hidden_states=True
+        ).hidden_states[-2].numpy()
     text_session = ort.InferenceSession(text_path, providers=["CPUExecutionProvider"])
     text_difference = relative_difference(
         run(text_session, {INPUT_IDS: input_ids.numpy(), ATTENTION_MASK: np.ones_like(input_ids.numpy())}),
@@ -185,18 +154,22 @@ def self_test(work: str) -> None:
         ]
         builds[bits] = (build, files)
 
-    # The reference is the plain PyTorch transformer, on the prompts and seeds the measurement fixes
-    reference = {}
-    for prompt_index in range(len(MEASURE_PROMPTS)):
-        prompt_ids = torch.randint(0, VOCABULARY, (1, TINY_TEXT_LENGTH))
-        record_text_reference(reference, prompt_index, plain_text_model, prompt_ids)
-    reference.update(reference_velocities(plain_transformer, reference, TINY_SIDE))
+    # The reference is the plain PyTorch modules, on the prompts and seeds the measurement fixes
+    reference = reference_text(plain_text_model, TinyTokenizer(), MEASURE_PROMPTS)
+    reference.update(reference_velocities(plain_denoiser, reference, TINY_SIDE))
+    reference.update(reference_decoded(plain_vae, TINY_SIDE))
 
-    report = {"exportRelativeDifference": export_difference, "textChunkRelativeDifference": text_difference, "decoderRelativeDifference": decoder_difference, "builds": {}}
+    report = {
+        "exportRelativeDifference": export_difference,
+        "textChunkRelativeDifference": text_difference,
+        "decoderRelativeDifference": decoder_difference,
+        "builds": {},
+    }
     for bits, (build, files) in builds.items():
         measured = measure_build(build, reference, TINY_SIDE)
         report["builds"][f"int{bits}"] = {"files": len(files), "measured": measured}
     int8 = report["builds"]["int8"]["measured"]
+    assert int8["decoderMaxRelativeDifference"] < TOLERANCE_EXPORT, f"int8 decoder differs by {int8}"
     assert int8["denoiserMaxRelativeDifference"] < TOLERANCE_QUANTIZED, f"int8 denoiser differs by {int8}"
     assert int8["textEncoderMaxRelativeDifference"] < TOLERANCE_QUANTIZED, f"int8 text encoder differs by {int8}"
     int4 = report["builds"]["int4"]["measured"]
@@ -208,7 +181,8 @@ def self_test(work: str) -> None:
 
 
 def main() -> None:
-    with tempfile.TemporaryDirectory(prefix="image-studio-convert-selftest-") as work:
+    # Windows keeps a file open while an ONNX Runtime session holds it, so a folder it cannot empty is left for the system
+    with tempfile.TemporaryDirectory(prefix="image-studio-convert-selftest-", ignore_cleanup_errors=True) as work:
         self_test(work)
 
 

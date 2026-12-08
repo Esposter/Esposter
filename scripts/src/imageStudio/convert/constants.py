@@ -1,6 +1,6 @@
 # The names, shapes and measurement inputs the converter's steps share, so each step reads them from one place.
-# The tensor names, the latent channels and the flow-matching shift are image-diffusion's, written
-# by its build into the contract file below, so the converter and the package read the same numbers and names.
+# The tensor names, the latent channels and the linear_quadratic threshold are image-diffusion's, written by its build into
+# the contract file below, so the converter and the package read the same numbers and names.
 import json
 from pathlib import Path
 
@@ -22,20 +22,20 @@ TIMESTEP = CONTRACT["tensorNames"]["Timestep"]
 VELOCITY = CONTRACT["tensorNames"]["Velocity"]
 IMAGE = CONTRACT["tensorNames"]["Image"]
 
-
 # The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's
 LATENT_CHANNELS = CONTRACT["latentChannels"]
-# The multiple diffusers pads each caption and image to before attention, which a prompt of any length is padded to
-SEQ_MULTI_OF = 32
-# The flow-matching schedule the sampler steps through, which Z-Image Turbo's scheduler config defines
-FLOW_MATCHING_STEPS = 8
-FLOW_MATCHING_SHIFT = float(CONTRACT["flowMatchingShift"])
+# The threshold of the linear_quadratic schedule the sampler steps through
+LINEAR_QUADRATIC_THRESHOLD_NOISE = float(CONTRACT["linearQuadraticThresholdNoise"])
 
 # The fixed inputs the measurement runs both the PyTorch reference and each build on: two prompts, a seed each, and the
-# schedule's steps (by index) whose denoiser call is compared
-MEASURE_PROMPTS = ["a red fox in a snowy forest at dawn", "a paper lantern floating over a quiet harbour"]
+# schedule's steps (by index) whose denoiser call is compared, on a schedule of the page's step count
+MEASURE_PROMPTS = [
+    "1girl, long hair, beautiful detailed eyes, sitting under cherry blossom tree",
+    "1boy, short hair, school uniform, holding an umbrella, rainy street",
+]
 MEASURE_SEEDS = [1, 2]
-MEASURE_STEP_INDICES = [0, 4, 7]
+MEASURE_SCHEDULE_STEPS = 20
+MEASURE_STEP_INDICES = [0, 5, 10, 15, 19]
 # The latent side the measurement runs at, which is 256 pixels square
 MEASURE_LATENT_SIDE = 32
 
