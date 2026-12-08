@@ -17,8 +17,8 @@ const AIR_OF_PROSPERITY_INCOMING_HEALING_BONUS = 0.2;
 // Air of Prosperity's Incoming Healing Bonus under half his HP is built from Ascension 4, as a passive bonus; its
 // Plunge clause waits on that plunge Variant, and the bonus reads his HP share as the party holds it
 // Constellation 1 needs the Man Chai's heal on meeting his special plunge, which waits on the plunge variant
-// Constellation 4 needs the energy each plunge hit restores, on a 0.2-second cooldown, not built
-// Constellation 6 needs the Charmed Cloudstrider plunge's CRIT Rate, CRIT DMG and radius, not built
+// Constellation 4's energy on each Charmed Cloudstrider hit and Constellation 6's CRIT Rate, CRIT DMG and radius wait
+// On that plunge's variant, which the record holds none of (its plungeVariants, as Xianyun's record holds)
 export const createGamingKitBehaviour = (): KitBehaviour => ({
   getPassiveBonuses: (combatant, healthShare) =>
     combatant.ascension >= ASCENSION_4 && healthShare < AIR_OF_PROSPERITY_HEALTH_SHARE

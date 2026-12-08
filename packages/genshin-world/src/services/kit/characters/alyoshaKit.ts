@@ -13,8 +13,10 @@ const CONSTELLATION_1_ICD_SECONDS = 18;
 // Alyosha's behaviour: her Constellation 1 alone, since her four strikes, charged attack, plunges and Thunderbolt
 // Strike's Tap are her record's alone. Hunter's Advance's field and Tugarin hits are not built, nor is the hold of
 // Thunderbolt Strike, so her burst deals no hit yet, and her record's hitmarks and areas are provisional, borrowed from
-// Donors' records. Constellations 2, 4 and 6 are not built, as each one reads Tugarin's attacks or Hunter's Mark,
-// Which the burst does not yet hold
+// Donors' records. Constellation 2 extends Hunter's Advance and has Tugarin's attacks apply Hunter's Mark,
+// Constellation 4 has them restore Alyosha's ATK as HP, and Constellation 6 stacks Hunter's Precision from the Mark:
+// Each waits on Tugarin, whose attacks the burst's unbuilt field does not yet make, and on Hunter's Mark, which the
+// Burst does not apply
 export const createAlyoshaKitBehaviour = (): KitBehaviour => ({
   // Constellation 1, Frostvale Thunderclap: an Electro-related reaction a nearby party member triggers gives Alyosha 15
   // Energy, once every 18 seconds

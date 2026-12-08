@@ -91,7 +91,8 @@ const healTeam = (context: KitContext, caster: Combatant, flatHealth: number, at
 // The character on the field within the circle it was cast at. Constellations 1, 2 and 4 are built, each on the press's
 // Marks or hits and the heals her own heals land on. Constellation 4 reads the press's marks alone, as the hold's
 // Focused Impression is not built, and Constellation 2 counts the press's hits alone for the same reason. Constellation
-// 6 needs the hold's focused Impression mark, which is not built, and the active character's hits on it
+// 6 needs the Focused Impression mark the hold puts on an enemy, which the kit does not apply: the hold's hit falls a
+// Held duration after the press, which a skill's fixed hold levels cannot give, so no mark is ever on the enemy to hit
 export const createCharlotteKitBehaviour = ({
   kit,
   readHit,

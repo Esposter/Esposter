@@ -14,7 +14,7 @@ flowchart LR
   GATE -->|"passes at Constellation 6"| CRIT["CRIT DMG stacks, up to three"]
 ```
 
-Not built: Pressurized Floe's Pers Time stance, which holds the frost of each strike and the stacks it gains, and the detonation that replaces the skill on its next press; Shadowhunter's Ambush's stalking state, which lowers the skill's cooldown to three seconds and resets it (`burst.go:16`, `skill.go:92-95`); his ascension passives (`asc.go:21`, `:28`); and Constellations 1 and 2, which act on the detonation's hits and the stance's stacks (`cons.go:24-35` for the 15% CRIT Rate on pressure attacks, `:43-50` for the stacks).
+Not built: Pressurized Floe's Pers Time stance, which holds the frost of each strike and the stacks it gains, and the detonation that replaces the skill on its next press; Shadowhunter's Ambush's stalking state, which lowers the skill's cooldown to three seconds and resets it (`burst.go:16`, `skill.go:92-95`); his ascension passives (`asc.go:21`, `:28`); and Constellations 1 and 2, which act on the stance's pressure attacks (`cons.go:24-35`, the 15% CRIT Rate) and on the Energy each unleashed Shattering Pressure restores.
 
 ## Decisions
 

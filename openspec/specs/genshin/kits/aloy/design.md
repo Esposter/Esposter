@@ -21,7 +21,7 @@ flowchart LR
 ## Not built
 
 - **Her coil stacks are not cleared 30 seconds after she leaves the field.** A kit's status holds no field state, so the clearing is not built.
-- **The constellations are not built, and the reason is open.** The kit's code says the game cannot activate them, but the dump's talents `621` to `626` carry no parameters, and the cached wiki holds no constellation text, so no source confirms the reason.
+- **The constellations are placeholders, so the game gives them no effect.** The depot's six talents, `621` to `626`, carry no parameters, and each one's name is Star of Another World and its description is the time not yet having come for its corner of the night sky to light up, in the TextMap. There is no effect to build.
 - **The Coil and Rushing Ice normal attack bonuses are not built.** gcsim's `{cache-root}/gcsim-v2.47.2/internal/characters/aloy/skill.go:161` to `:163` gives the Rushing Ice bonus at the skill's level, and the kit has no normal attack damage bonus to hold it.
 
 ## Key files

@@ -27,8 +27,10 @@ const BOND_OF_LIFE_TOLERANCE = 0.0000001;
 // Field, and its Constellation 6 buffs her CRIT. Night Vigil's Swift Hunt steps cast their entry of the piercing shot
 // Below a full Bond of Life share, which gains Bond of Life as it strikes, and of the normal shot otherwise, and its
 // Impale the Night press casts the variant the share picks, each where her body stands, and the low and full ones heal
-// Her by the share they clear of her Bond of Life. Not built: Last Lightfall's Bond of Life, her passives,
-// Constellations 1, 2, 4
+// Her by the share they clear of her Bond of Life. Not built: Last Lightfall's Bond of Life and her passives.
+// Constellation 1 needs the Nightvigil Shade's coordinated attacks, whose multiplier and hitmarks the record does not
+// Hold; Constellation 2 needs the Ascension talent Dark-Shattering Flame, a passive; Constellation 4 needs Last
+// Lightfall's Bond of Life
 export const createClorindeKitBehaviour = ({
   readHit,
   readHits,

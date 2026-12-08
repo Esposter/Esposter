@@ -35,8 +35,8 @@ export const ALOY_CHARACTER_ID = 10_000_062;
 // Give Cryo infusion for the table's seconds of Rushing Ice. From Ascension 1, Rushing Ice raises the ATK of the
 // Deployed team, and Aloy's own by 8% more, and from Ascension 4 it raises her Cryo DMG Bonus a step each second. Her
 // Coil and Rushing Ice normal attack bonuses are not built, as no kit step reads a normal attack's DMG bonus from the
-// Team's effects. Her constellations are not built: the game's constellation table holds no depot for her, so there is
-// None to activate
+// Team's effects. Her six constellations are placeholders in the game's text, each named Star of Another World and
+// Described only as the time not yet having come for its corner of the night sky, so the game gives none an effect
 export const createAloyKitBehaviour = ({ readSeconds }: KitRecordReader): KitBehaviour => {
   const rushingIceSeconds = readSeconds("rushingIceDuration");
   // The bomblets' landings that have counted their coil stack. A landing runs its onStrike once for each enemy it

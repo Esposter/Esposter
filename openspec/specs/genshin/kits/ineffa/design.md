@@ -18,7 +18,7 @@ flowchart TD
 
 ## Not yet built
 
-- **Her Ascension 1 passive and Constellation 6 are not built.** Ascension 1 and Constellation 6 read Lunar-Charged: a bonus Lunar-Charged attack on Birgitta's discharge while Lunar-Charged holds, and a bonus attack. Lunar-Charged and the direct Lunar hit are built ([combat](../../combat/design.md#lunar-reactions)), and the discharge gcsim places on its primary target lands on `KitContext.primaryTarget`, so they wait only on her kit's next pass. gcsim's Constellation 6 gate is the Lunar-Charged reaction's own attack, which the kit does not hear (`{cache-root}/gcsim-v2.47.2/internal/characters/ineffa/cons.go` line 174, "c6IcdKey").
+- **Her Ascension 1 passive and Constellation 6 are not built.** Ascension 1 and Constellation 6 read Lunar-Charged: a bonus Lunar-Charged attack on Birgitta's discharge while Lunar-Charged holds, and a bonus attack. Lunar-Charged and the direct Lunar hit are built ([combat](../../combat/design.md#lunar-reactions)), and the discharge gcsim places on its primary target lands on `KitContext.primaryTarget`, so they wait only on her kit's next pass. gcsim's Constellation 6 gate is the Lunar-Charged reaction's own attack, which the kit does not hear (`{cache-root}/gcsim-v2.47.2/internal/characters/ineffa/cons.go` line 174, "c6IcdKey"), and the record holds none of its 135% hit or its 3.5-second cooldown.
 
 ## Decisions
 
