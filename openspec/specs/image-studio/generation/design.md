@@ -31,7 +31,7 @@ A saved PNG carries the prompt, seed, size, steps and model in `iTXt` chunks.
 
 ## The page
 
-Until the model is ready the page is a landing page: what it does, the way to a first image in three steps, and the one thing to do next. A download shows its share, its size and the time left, and a load fills a bar as each of the three sessions reaches the graphics card, since both are waits long enough to be watched. Once ready the page is a studio: the image fills the main column with the prompt, its examples and Create under it, and a settings drawer on the right holds the image size, the seed and the step count. A narrow window opens that drawer from a button. The drawer's fields come from one Zod schema, so a setting is one field there with its default, and the seed's new-random button sits beneath the form. Create waits while a drawer value is out of its range.
+Until the model is ready the page is a landing page: what it does, the way to a first image in three steps, and the one thing to do next. A download shows its share, its size and the time left, and a load fills a bar as each of the three sessions reaches the graphics card, since both are waits long enough to be watched. Once ready the page is a studio: the image fills the main column with the prompt, its examples and Create under it, and a settings drawer on the right holds the image size, the seed and the step count. A narrow window opens that drawer from a button. The drawer's fields come from one Zod schema, each setting a field with its default, and the seed's new-random button sits beneath the form. Create waits while a drawer value is out of its range or cleared, since a cleared value is refused rather than filled with its default.
 
 ## Key files
 

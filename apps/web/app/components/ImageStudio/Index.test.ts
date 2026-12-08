@@ -51,13 +51,13 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
           scope: "image-studio",
           sha256: "4".repeat(64),
         },
-        "image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm": {
+        "image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm": {
           bytes: size,
           extension: ".wasm",
           scope: "image-studio",
           sha256: "5".repeat(64),
         },
-        "image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm": {
+        "image-studio/ort-wasm-simd-threaded.asyncify.part1of2.wasm": {
           bytes: size,
           extension: ".wasm",
           scope: "image-studio",
@@ -320,8 +320,8 @@ describe("imageStudio", () => {
       urlOf("image-studio/z-image-turbo/denoiser.onnx"),
       urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
       urlOf("image-studio/z-image-turbo/tokenizer.json"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1of2.wasm"),
     ]);
     await Promise.all(
       [urlOf("image-studio/z-image-turbo/decoder.onnx"), urlOf("image-studio/z-image-turbo/denoiser.onnx")].map((url) =>
@@ -334,8 +334,8 @@ describe("imageStudio", () => {
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
       urlOf("image-studio/z-image-turbo/text_encoder.onnx"),
       urlOf("image-studio/z-image-turbo/tokenizer.json"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0.wasm"),
-      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part1of2.wasm"),
     ]);
   });
 
@@ -428,6 +428,21 @@ describe("imageStudio", () => {
     expect(generate.mock.calls.map(([request]) => request)).toStrictEqual([
       { height: 1024, prompt: "a", seed: 42, steps: 4, width: 1024 },
     ]);
+  });
+
+  // A cleared field is written as undefined, which the schema's default would fill in, so Create holds back instead
+  test.each(["Seed", "Steps"])("clearing %s holds the generation back", async (label) => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    await findField(component, label).setValue("");
+
+    expect(findButton(component, "Create").attributes("disabled")).toBeDefined();
+
+    await component.get("form").trigger("submit");
+    await flushPromises();
+
+    expect(generate).not.toHaveBeenCalled();
   });
 
   test("a new random seed replaces the panel's seed", async () => {

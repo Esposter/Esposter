@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
 
-import { imageStudioSettingsFormSchema } from "#src/models/imageStudio/ImageStudioSettingsForm";
+import { imageStudioSettingsSchema } from "#src/models/imageStudio/ImageStudioSettingsForm";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { EXAMPLE_PROMPTS } from "#src/services/imageStudio/constants";
 import { UiRules } from "#src/services/ui/UiRules";
@@ -20,8 +20,8 @@ const { settings } = storeToRefs(imageStudioSettingsStore);
 const prompt = ref("");
 const isValid = ref(true);
 const promptRules = [UiRules.required()];
-// The drawer's values are checked by the schema they are drawn by, so Create waits until every one holds a valid value
-const isSettingsValid = computed(() => imageStudioSettingsFormSchema.safeParse(settings.value).success);
+// The drawer's values are checked without their defaults, so Create waits until every one holds a valid value
+const isSettingsValid = computed(() => imageStudioSettingsSchema.safeParse(settings.value).success);
 const submit = () => {
   if (isSettingsValid.value) emit("generate", { ...settings.value, prompt: prompt.value });
 };

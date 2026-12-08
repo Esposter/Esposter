@@ -17,7 +17,7 @@ The screens' own screenshots could not be read, so what the middle, the bottom a
 - **Work in the middle, settings on the right.** The image fills the main column, the prompt and Create sit together under it, and the settings sit in a right drawer. Rejected: the one stacked column, where each new setting pushes the image further down.
 - **The page fills its width, and its work column is capped.** The studio's root takes the full width of its parent, so the drawer and the main column share the window. The image and the prompt sit in one column of the page's largest reading width, centred in the main column, since a 1024 image at the full width of a wide window is taller than the window. Rejected: the centred column of the landing page, which the studio no longer uses.
 - **The panel is the app's own drawer.** It is the default layout's right drawer, opened on a narrow window by `AppDrawerButton` as the `ui-library` skill's app shell page says. The layout reads its drawers once, as it mounts, so the page keys the layout on whether the model is ready: the drawer appears with the studio, and the landing page keeps no drawer. Rejected: a panel of the page's own, a second way for a drawer to behave.
-- **The settings are one Zod schema drawn by `UiSchemaForm`.** Each setting is one field of `imageStudioSettingsFormSchema` with its default, so a new setting is one field, and the generate settings type is inferred from that schema with the prompt added. The schema form draws the size as a choice, the step count and the seed as number fields. The one control the schema form cannot draw is a button, so the new-seed button sits beneath the form as a plain library button rather than a second form mechanism.
+- **The settings are one Zod schema drawn by `UiSchemaForm`.** Each setting is one field of `imageStudioSettingsFormSchema` with its default, so a new setting is one field, and the generate settings type is a plain interface extending the settings interface with the prompt added. The schema form draws the size as a choice, the step count and the seed as number fields. The one control the schema form cannot draw is a button, so the new-seed button sits beneath the form as a plain library button rather than a second form mechanism.
 - **No library was added.** The drawer uses the schema form, the default layout's drawer, `AppDrawerButton` and `UiButton`, all already in the app, and the seed comes from the platform's Web Crypto random source.
 - **A setting appears only if the pipeline honours it.** `generateImage` takes a width and a height, a seed and a step count, so the drawer offers the size as a square, the seed and the steps, and nothing it does not take. Another shape than square is offered only once the model is shown to draw it well.
 - **A seed is held until the reader picks another.** Each Create uses the seed the drawer holds, so the same prompt and settings make the same image, and the new-seed button draws a random one. The drawer's values are kept for the session. Rejected: a fresh seed on every Create, which would leave the seed field showing a value no image was made from.
@@ -25,12 +25,12 @@ The screens' own screenshots could not be read, so what the middle, the bottom a
 
 ## Key files
 
-| File                                                             | Role after the change                                                 |
-| :--------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| `apps/web/app/pages/image-studio.vue`                            | The default layout, keyed on the model's readiness, with the drawer   |
-| `apps/web/app/components/ImageStudio/Index.vue`                  | The landing page, the loading states, and the studio's work column    |
-| `apps/web/app/components/ImageStudio/SettingsPanel.vue`          | The drawer's schema form and the new-seed button beneath it           |
-| `apps/web/app/components/ImageStudio/PromptForm.vue`             | The prompt, its examples and Create                                   |
-| `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`     | The settings schema: each field with its default                      |
-| `apps/web/app/models/imageStudio/ImageStudioGenerateSettings.ts` | The generate settings, inferred from the schema with the prompt added |
-| `apps/web/app/store/imageStudioSettings.ts`                      | The drawer's values, held for the session                             |
+| File                                                             | Role after the change                                               |
+| :--------------------------------------------------------------- | :------------------------------------------------------------------ |
+| `apps/web/app/pages/image-studio.vue`                            | The default layout, keyed on the model's readiness, with the drawer |
+| `apps/web/app/components/ImageStudio/Index.vue`                  | The landing page, the loading states, and the studio's work column  |
+| `apps/web/app/components/ImageStudio/SettingsPanel.vue`          | The drawer's schema form and the new-seed button beneath it         |
+| `apps/web/app/components/ImageStudio/PromptForm.vue`             | The prompt, its examples and Create                                 |
+| `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`     | The settings schema: each field with its default                    |
+| `apps/web/app/models/imageStudio/ImageStudioGenerateSettings.ts` | The generate settings: the settings interface with the prompt added |
+| `apps/web/app/store/imageStudioSettings.ts`                      | The drawer's values, held for the session                           |
