@@ -19,7 +19,6 @@ export const RESTRICTED_WATCH_SYNTAXES: SelectorBanList = {
         "CallExpression[callee.name='watch'] > ObjectExpression > Property[key.name=/^(deep|immediate)$/][value.value=true]",
     },
     {
-      // @TODO: no upstream issue — oxc-project/oxc: no-restricted-globals and no-restricted-properties take no per-folder additions (oxc#20881 asks it of no-restricted-imports); this ban becomes a native entry once they do
       // An effect tracks whatever its body happens to read, so what re-runs it is only found by reading every branch,
       // And a read added later for another reason silently becomes a trigger. A `watch` names its sources.
       message:

@@ -6,9 +6,9 @@ They are selector entries in `scripts/src/services/oxlint/selectorBan/syntaxes/`
 
 ## What stops it
 
-- **An override replaces a rule's options.** A file sees only the innermost matching override's list, so a native ban scoped to some packages has to be repeated in every override that already replaces the global and import lists inside the app, or a scope that forgot it loses the ban with no report.
+- **An override replaces a rule's options.** Each matching override removes the rule and inserts its own (`apply_overrides` in oxlint's `config_store.rs`), so a file sees only the last matching override's list. A native ban scoped to some packages is therefore built into every override that already sets the global and import lists inside the app, by spreading the shared lists in `oxlint.config.ts`, which is what the oxc maintainers advise on [oxc#20881](https://github.com/oxc-project/oxc/issues/20881). A scope that forgot it loses the ban with no report.
 - **The names are not repository-wide.** `defineComponent` is used by `tresjs-nuxt`, and the instance and watch conventions are scoped by spec to the Vue packages, so a root-wide entry would be a policy change and not a speed-up.
-- **The emitter ban excludes four implementing files**, and native overrides have no exclude list.
+- **The emitter ban excludes four implementing files.** An override takes `excludeFiles`, so that is expressible, and it is one more override to keep in step with the list.
 - **No stock rule covers them**: oxlint ships no Vue rule for these names.
 
 ## Other hosts, probed
@@ -24,12 +24,12 @@ They are selector entries in `scripts/src/services/oxlint/selectorBan/syntaxes/`
 
 ## Why deferred
 
-The saving is a few selector keys, well under a second of one pass, against a ban that can silently stop applying in a scope that forgot it. The restating is what [oxc#20881](https://github.com/oxc-project/oxc/issues/20881) asks oxlint to remove for `no-restricted-imports` — a rule that takes per-folder instances — and the globals and properties rules have the same shape.
+The saving is a few selector keys, well under a second of one pass, against a ban that can silently stop applying in a scope that forgot it. Nothing outside the repository is missing: oxlint already does this through overrides and a TypeScript config. [oxc#20881](https://github.com/oxc-project/oxc/issues/20881) asks for a per-folder form of `no-restricted-imports`, and its maintainers answered with that spread; the globals and properties rules have the same shape, and no issue is filed for them.
 
 ## Revisit when
 
-oxlint can add a restriction in one folder without restating the common list, for the imports, globals and properties rules alike. Then each ban becomes one native entry in its package scope, `defineComponent` included, and the four selector lists are deleted with their fixtures; `nativeRestrictions.test.ts` already plants each new entry.
+A profile of the pass shows these four lists' selector keys costing real time, or oxlint gains a per-folder addition for the restriction rules. Then each ban becomes one native entry in its package scope, `defineComponent` included, and the four selector lists are deleted with their fixtures; `nativeRestrictions.test.ts` already plants each new entry.
 
 ## Cheaper interim
 
-The selector lists, each carrying an unfiled `@TODO` (no upstream issue exists for the globals and properties rules; oxc#20881 names only `no-restricted-imports`) so `pnpm ai:todos:report` lists them until one is filed.
+The selector lists. They carry no `@TODO`: no upstream fix is waited on, and a marker for our own work is a finding.

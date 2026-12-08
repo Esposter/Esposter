@@ -1,4 +1,3 @@
-// @TODO: no upstream issue — oxc-project/oxc: no-restricted-globals and no-restricted-properties take no per-folder additions (oxc#20881 asks it of no-restricted-imports); this scoped ban becomes a native entry once they do
 import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBanList";
 
 import { VUE_PACKAGES } from "#src/services/oxlint/selectorBan/constants";

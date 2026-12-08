@@ -17,13 +17,11 @@ export const RESTRICTED_LISTENER_SYNTAXES: SelectorBanList = {
       selector: `${BUS_LISTENER_CALL} > ${LISTENER_FUNCTION} > BlockStatement > ExpressionStatement > ${REF_ASSIGNMENT}, ${BUS_LISTENER_CALL} > ${LISTENER_FUNCTION} > ${REF_ASSIGNMENT}`,
     },
     {
-      // @TODO: no upstream issue — oxc-project/oxc: no-restricted-globals and no-restricted-properties take no per-folder additions (oxc#20881 asks it of no-restricted-imports); this ban becomes a native entry once they do
       message:
         "Send a command with `sendPhaserCommand`, which refuses to lose one, or tell a waiter with `notifyPhaser`, which says it may be no one: a raw `emit` returns false when nothing hears it and says nothing. See the store-owned-ui-state page.",
       selector: "CallExpression[callee.object.name='phaserEventEmitter'][callee.property.name='emit']",
     },
     {
-      // @TODO: no upstream issue — oxc-project/oxc: no-restricted-globals and no-restricted-properties take no per-folder additions (oxc#20881 asks it of no-restricted-imports); this ban becomes a native entry once they do
       message:
         "Listen with `createPhaserSubscriptions` in a state or `usePhaserListener` in a component: a raw `on` is a listener nothing removes when its owner goes, and the next battle or scene hears it. See the store-owned-ui-state page.",
       selector: "CallExpression[callee.object.name='phaserEventEmitter'][callee.property.name=/^(on|off)$/]",
