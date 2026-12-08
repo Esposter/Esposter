@@ -118,7 +118,7 @@ The scene layer SHALL be designed from the upstream audit of TresJS and the phas
 
 - **GIVEN** the start of phase 2
 - **WHEN** the package's first export is written
-- **THEN** every TresJS issue, open and closed, already has one typed verdict with its evidence in this change's design
+- **THEN** every TresJS issue, open and closed, already has one typed verdict with its evidence in the audit's Upstream table, which `pnpm ai:package:new` has moved into the new package's own spec area
 
 #### Scenario: the package exposes no TresJS name
 
