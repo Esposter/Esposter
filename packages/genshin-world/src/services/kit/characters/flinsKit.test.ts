@@ -4,8 +4,12 @@ import type { KitHit } from "#src/models/kit/KitHit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { ReactionType } from "#src/models/combat/ReactionType";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { createEnemy } from "#src/services/enemy/createEnemy";
+import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createFlinsKitBehaviour, FLINS_CHARACTER_ID } from "#src/services/kit/characters/flinsKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -16,6 +20,8 @@ import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 
 const FLINS_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FLINS_CHARACTER_ID);
+const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+const TEAMMATE_CHARACTER_ID = 10_000_021;
 const createFlinsCombatant = (constellationCount: number): Combatant =>
   createKitCombatant(FLINS_CHARACTER_ID, FLINS_KIT, {
     attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
@@ -160,5 +166,32 @@ describe(createFlinsKitBehaviour, () => {
     expect.hasAssertions();
 
     expect(FLINS_KIT.getPassiveBonuses?.(createFlinsCombatant(3), 1, [], [])).toStrictEqual([]);
+  });
+
+  test("constellation 6 elevates Flins's Lunar-Charged reactions by 35%, and a teammate's by 10% at Ascendant Gleam", () => {
+    expect.hasAssertions();
+
+    const flins = withMoonsignBenediction(createFlinsCombatant(6));
+    const teammate = withMoonsignBenediction({ ...createFlinsCombatant(0), characterId: TEAMMATE_CHARACTER_ID });
+    const context = createKitTestContext(flins, {
+      characterIdCombatantMap: new Map([
+        [FLINS_CHARACTER_ID, flins],
+        [TEAMMATE_CHARACTER_ID, teammate],
+      ]),
+      party: createParty([FLINS_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
+    });
+    const getElevation = (combatant: Combatant) =>
+      FLINS_KIT.getPartyReactionBonus?.(
+        flins,
+        {
+          combatant,
+          enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+          reactionType: ReactionType.LunarCharged,
+        },
+        context,
+      )?.elevationBonus;
+
+    expect(getElevation(flins)).toBeCloseTo(0.45);
+    expect(getElevation(teammate)).toBeCloseTo(0.1);
   });
 });
