@@ -1,3 +1,4 @@
 schema: spec-driven
 affected_areas: [image-studio, styling]
+x-model: claude-sonnet-5-5
 x-touches: ["apps/web/app/components/ImageStudio", "apps/web/app/models/imageStudio"]

@@ -1,4 +1,5 @@
 schema: spec-driven
 affected_areas: [image-studio]
+x-model: claude-sonnet-5-5
 x-touches: ["apps/web/app/services/imageStudio", "packages/image-diffusion"]
 x-waiting: "The owner's choice of route: an anime model whose licence allows a public page, Anima for the owner alone, or Anima's permission."

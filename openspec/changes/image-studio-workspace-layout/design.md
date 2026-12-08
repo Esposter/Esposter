@@ -29,7 +29,7 @@ The screens' own screenshots could not be read, so what the middle, the bottom a
 | :--------------------------------------------------------------- | :------------------------------------------------------------------ |
 | `apps/web/app/pages/image-studio.vue`                            | The default layout, keyed on the model's readiness, with the drawer |
 | `apps/web/app/components/ImageStudio/Index.vue`                  | The landing page, the loading states, and the studio's work column  |
-| `apps/web/app/components/ImageStudio/SettingsPanel.vue`          | The drawer's schema form and the new-seed button beneath it         |
+| `apps/web/app/components/ImageStudio/SettingsPanel.client.vue`   | The drawer's schema form and the new-seed button beneath it         |
 | `apps/web/app/components/ImageStudio/PromptForm.vue`             | The prompt, its examples and Create                                 |
 | `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`     | The settings schema: each field with its default                    |
 | `apps/web/app/models/imageStudio/ImageStudioGenerateSettings.ts` | The generate settings: the settings interface with the prompt added |
