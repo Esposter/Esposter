@@ -4,14 +4,13 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { createSessionDriver } from "#src/components/World/Session/createSessionDriver.fixture";
 import { Currency } from "#src/models/inventory/Currency";
-import { questSchema } from "#src/models/quest/Quest";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
-import { readGameData } from "#src/services/data/readGameData";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { readQuests } from "#src/services/quest/readQuests";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { useWorldSessionStore } from "#src/store/session";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -69,9 +68,8 @@ describe("worldSession", () => {
         wallet: MORA_WALLET,
       };
       // The quest's own record, read as the world reads it, so the total the quest reading gives is the record's
-      const quest = questSchema.parse(
-        await readGameData(GAME_DATA_LOCAL_BASE_URL, `quests/${QuestId.WanderersTrail}`, z.unknown()),
-      );
+      const quest = (await readQuests(GAME_DATA_LOCAL_BASE_URL)).find(({ id }) => id === QuestId.WanderersTrail);
+      assert(quest);
       const mounted = await sessionDriver.mount(seededSave);
       const readingsBeforeSave = readHolds(devRegistry);
       const saved = await sessionDriver.save();

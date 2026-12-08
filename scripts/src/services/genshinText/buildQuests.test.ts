@@ -51,19 +51,21 @@ describe(buildQuests, () => {
 
     const { objects } = await buildQuests();
 
-    expect(objects[`${GameDataset.Quests}/11019`]).toStrictEqual({
-      descriptionTextId: "2",
-      id: "11019",
-      kind: QuestKind.World,
-      mainId: "1101",
-      offerTalkIds: [],
-      parentQuestIds: [],
-      rewards: [],
-      steps: [
-        { id: "11019", objectives: [{ count: 1, kind: QuestObjectiveKind.Collect, targetIds: ["1"] }], textId: "3" },
-      ],
-      talks: [],
-      titleTextId: "1",
-    });
+    expect(objects[`${GameDataset.Quests}/carried`]).toStrictEqual([
+      {
+        descriptionTextId: "2",
+        id: "11019",
+        kind: QuestKind.World,
+        mainId: "1101",
+        offerTalkIds: [],
+        parentQuestIds: [],
+        rewards: [],
+        steps: [
+          { id: "11019", objectives: [{ count: 1, kind: QuestObjectiveKind.Collect, targetIds: ["1"] }], textId: "3" },
+        ],
+        talks: [],
+        titleTextId: "1",
+      },
+    ]);
   });
 });
