@@ -14,14 +14,9 @@ import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeDetectorTarget, () => {
-  const seelie = (id: string, x: number, z: number): PuzzlePlace => ({
-    id,
-    kind: PuzzleKind.Seelie,
-    position: { x, z },
-  });
-  const nearest = seelie("nearest", 10, 10);
-  const farther = seelie("farther", 50, 50);
-  const settled = seelie("settled", 1, 1);
+  const nearest: PuzzlePlace = { id: "nearest", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+  const farther: PuzzlePlace = { id: "farther", kind: PuzzleKind.Seelie, position: { x: 50, z: 50 } };
+  const settled: PuzzlePlace = { id: "settled", kind: PuzzleKind.Seelie, position: { x: 1, z: 1 } };
   const puzzlePlaces = [nearest, farther, settled];
 
   test("a compass points to the nearest box in its city", () => {

@@ -73,7 +73,6 @@ const {
   regionDataMap,
   sceneExportMap,
   surfaces,
-  treeGeometryCache,
   windUniforms,
 } = defineProps<Props>();
 // Every landmark of every region in reach, built by its kind's kit, so a region's landmarks appear as its data

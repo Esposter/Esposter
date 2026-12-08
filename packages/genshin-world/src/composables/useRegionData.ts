@@ -85,7 +85,7 @@ export const useRegionData = (
     )();
   };
   // A region's record, by the lock's key for it, fetched once it comes within reach and kept after. A region the lock
-  // holds no key for has none
+  // Holds no key for has none
   const requestRegionRecord = <TRecord>(
     keys: Partial<Record<string, GameDataKey>>,
     pendingIds: Set<string>,

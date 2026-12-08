@@ -12,13 +12,11 @@ import { parsePmx } from "genshin-engine";
 import { readHostedAssetFile } from "hosted-assets";
 
 // One avatar's pack, each file read through the hosted cache the preload filled, as the game data objects are, so a
-// file the preload held is not fetched again, with or without the page's worker.
-// The model is the one its folder's rules choose, and the terms are the terms file those rules find.
-// So a pack keeps the names it was published under.
+// File the preload held is not fetched again, with or without the page's worker. The model is the one its folder's
+// Rules choose, and the terms are the terms file those rules find. So a pack keeps the names it was published under.
 // The model is chosen by the first read that needs it, so a folder of several models reads the names it is matched by
-// Only when its character is read, not as the world starts.
-// Any other path is read as the model names it, beside the model's own folder.
-// A path the pack does not list is none
+// Only when its character is read, not as the world starts. Any other path is read as the model names it, beside the
+// Model's own folder. A path the pack does not list is none
 export const createCharacterPackReader = (
   gameDataBaseUrl: string,
   { avatarId, files }: CharacterPackIndex["avatars"][number],

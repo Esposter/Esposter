@@ -12,7 +12,7 @@ describe("characterScene", () => {
   const characterPackReader: CharacterPackReader = {
     characterId: CHARACTER_ID,
     key: "xilonen",
-    readFile: async () => undefined,
+    readFile: () => Promise.resolve(undefined),
   };
 
   test("the chosen character stands in the middle over its element's background", async () => {

@@ -11,11 +11,11 @@ export class ToonNodeMaterial extends MeshToonNodeMaterial {
   edge?: ToonEdge | undefined;
   // The matrix a placed copy is drawn by, read by its outline as by its fill, so the two stay in one place
   instanceMatrix?: Node<"mat4">;
+  readonly isMeshToonMaterial: boolean;
+  override readonly isMeshToonNodeMaterial: boolean;
   // The position a fill is drawn at, which three types untyped and every toon material sets as a vec3, so an outline
   // Reads it as one
   declare positionNode: Node<"vec3"> | null;
-  readonly isMeshToonMaterial: boolean;
-  override readonly isMeshToonNodeMaterial: boolean;
   sphereMap?: Texture;
 
   constructor(parameters: MeshToonNodeMaterialParameters, isOutlined: boolean, edge?: ToonEdge) {

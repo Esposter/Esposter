@@ -120,3 +120,9 @@ export const WHOLE_ATTRIBUTES: readonly Attribute[] = [
   Attribute.Health,
   Attribute.ElementalMastery,
 ];
+// The character screen's model stands on its feet at the origin, its front turned to the camera, which looks at its
+// Middle from the front. Its height is in metres, which the model's character sets, so one camera frames every
+// Character alike. Provisional: no game reference shows the screen's middle on its own
+export const MODEL_CAMERA_DISTANCE = 4.7;
+export const MODEL_CAMERA_FOV = 25;
+export const MODEL_CAMERA_HEIGHT = 0.95;

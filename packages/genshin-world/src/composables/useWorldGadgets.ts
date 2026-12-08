@@ -18,8 +18,8 @@ import { computed, shallowRef } from "vue";
 
 // The widget config's gadgets, fetched by their key as the world opens, and the gadget equipped to the quick-use slot,
 // Which Z uses once its cooldown group is ready. A load that fails is logged and left off, so no gadget is used rather
-// Than a wrong one. A used detector's target is read from the places of the region it names, or of the region the player
-// Stands in when it names none, which the world holds once the region is in reach
+// Than a wrong one. A used detector's target is read from the places of the region it names, or of the region the
+// Player Stands in when it names none, which the world holds once the region is in reach
 export const useWorldGadgets = ({
   getRegionChestPlaces,
   getRegionIdAt,
@@ -65,8 +65,8 @@ export const useWorldGadgets = ({
   // Hold opens the quick swap instead. A frame outside the world drops the hold, so a release there is never a use
   let quickUseHeldSeconds = 0;
   const isQuickSwapOpen = shallowRef(false);
-  // The chest or Seelie the last used gadget points to, from the position it was used at, the pointer the HUD draws once
-  // Its look is read. A use that points to nothing, as a gadget but a detector does, clears it
+  // The chest or Seelie the last used gadget points to, from the position it was used at, the pointer the HUD draws
+  // Once Its look is read. A use that points to nothing, as a gadget but a detector does, clears it
   const detectorTarget = shallowRef<ChestPlace | PuzzlePlace>();
   const stepQuickUse = ({
     isActive,

@@ -3,7 +3,7 @@ import { createTreeGeometryCache } from "#src/services/world/createTreeGeometryC
 import { describe, expect, test } from "vitest";
 
 describe(createTreeGeometryCache, () => {
-  test("The oak's geometry is built once for its landmark and its impostor", () => {
+  test("the oak's geometry is built once for its landmark and its impostor", () => {
     expect.hasAssertions();
 
     const treeSpeciesOptionsMap = {

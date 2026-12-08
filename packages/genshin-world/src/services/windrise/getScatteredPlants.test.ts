@@ -2,7 +2,7 @@ import { getScatteredPlants } from "#src/services/windrise/getScatteredPlants";
 import { describe, expect, test } from "vitest";
 
 describe(getScatteredPlants, () => {
-  test("The oak stands only as its landmark", () => {
+  test("the oak stands only as its landmark", () => {
     expect.hasAssertions();
 
     const places = [{ position: { x: 4, z: -2 }, rotation: 0.5, scale: [1, 1, 1] }];

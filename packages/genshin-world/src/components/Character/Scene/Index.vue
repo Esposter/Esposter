@@ -4,6 +4,7 @@ import type { CharacterMenuTab } from "genshin-interface";
 
 import CharacterModel from "#src/components/Character/Model/Index.vue";
 import { Element } from "#src/models/shared/Element";
+import { MODEL_CAMERA_DISTANCE, MODEL_CAMERA_FOV, MODEL_CAMERA_HEIGHT } from "#src/services/character/constants";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 import { createTresRenderer } from "#src/services/scene/createTresRenderer";
 import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
@@ -12,7 +13,8 @@ import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "ge
 import { onUnmounted } from "vue";
 
 interface Props {
-  // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no model
+  // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no
+  // Model
   characterPackReader?: CharacterPackReader | undefined;
   // The element of the character the scene stands behind, Geo's when it has none
   element?: (typeof Element)[keyof typeof Element] | undefined;
@@ -20,16 +22,11 @@ interface Props {
   tab: CharacterMenuTab;
 }
 
-const { element = Element.Geo, characterPackReader } = defineProps<Props>();
+const { element = Element.Geo } = defineProps<Props>();
 // The world's ramp and rim, which the model is shaded by in the world, so the model reads the same on the screen
 const rampTexture = createRampTexture(WINDRISE_RAMP_OPTIONS);
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = RIM_STRENGTH;
-// The model stands on its feet at the origin, its front turned to the camera, so the camera looks at its middle from
-// The front. Its height is in metres, which the model's character sets, so one camera frames every character alike
-const MODEL_CAMERA_FOV = 25;
-const MODEL_CAMERA_DISTANCE = 4.7;
-const MODEL_CAMERA_HEIGHT = 0.95;
 // The ramp is the scene's own, released with it each time the character screen closes
 onUnmounted(() => {
   rampTexture.dispose();
