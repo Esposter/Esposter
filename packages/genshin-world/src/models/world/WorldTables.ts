@@ -27,6 +27,12 @@ import type { Catalogue } from "#src/models/world/Catalogue";
 
 // The game's names and tables and the world's own records, read from the hosted game data before the world's screen
 // Opens its session
+export interface TipTables {
+  // The tutorial tips the game's tables hold, each shown when its trigger's quest finishes
+  tips: Tip[];
+  // The tutorial tips' titles and subtitles in the reader's language, by their text ids, which the tip popup reads from
+  tipText: Readonly<Record<string, string>>;
+}
 export interface WorldTables {
   // The game's rank, lock and world level tables, which the rank, the World Level and the camps' levels are read from
   adventureRankTables: AdventureRankTables;
@@ -54,6 +60,8 @@ export interface WorldTables {
   hudInterfaceRects: HudInterfaceRects;
   // The tabs the bag counts on their own and their rooms in the game, which an item's add is checked against
   itemRooms: ItemCategoryRoomMap;
+  // The tutorial tips and their text, read at the first event that can trigger one rather than as the world opens
+  loadTipTables: () => Promise<TipTables>;
   // The game's material table by item id, which every item the bag takes in is defined from
   materialDataMap: ReadonlyMap<number, MaterialData>;
   // The Elemental Monuments of Mondstadt, each lit by its element in the world
@@ -85,10 +93,6 @@ export interface WorldTables {
   talentUpgradeMap: TalentUpgradeMap;
   // The Time Trial Challenges of Mondstadt, each started from its marker in the world
   timeTrialPlaces: PuzzlePlace[];
-  // The tutorial tips the game's tables hold, each shown when its trigger's quest finishes
-  tips: Tip[];
-  // The tutorial tips' titles and subtitles in the reader's language, by their text ids, which the tip popup reads from
-  tipText: Readonly<Record<string, string>>;
   // The Mondstadt animals the official map marks
   wildlifePlaces: WildlifePlace[];
   // Windrise's records and the regions' grounds, which the world's one ground and everything drawn on it are built from

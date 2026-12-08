@@ -1,27 +1,37 @@
 import type { Tip } from "#src/models/tip/Tip";
+import type { TipTables } from "#src/models/world/WorldTables";
 import type { ShallowRef } from "vue";
 
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
 import { useWorldSessionStore } from "#src/store/session";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { shallowRef } from "vue";
 
 // The tips the world shows: each tip a world event triggers and the save has not shown is shown in turn, the next only
 // Once the one on screen is closed. A tip is kept in the save once it is shown, so it is shown once per save. A tip
 // Still waiting in the queue is kept in the save too, so a reload shows it on the next event, as the save left it
+// The tip tables are read once, at the first event that can trigger a tip, since no tip is shown before one fires
 export const useWorldTips = ({
+  loadTipTables,
   queuedTipIds,
   shownTipIds,
-  tips,
 }: {
+  loadTipTables: () => Promise<TipTables>;
   queuedTipIds: ShallowRef<readonly number[]>;
   shownTipIds: ShallowRef<ReadonlySet<number>>;
-  tips: readonly Tip[];
 }) => {
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
   const showingTip = shallowRef<Tip>();
+  const tipText = shallowRef<Readonly<Record<string, string>>>({});
+  let tipTablesRequest: Promise<TipTables> | undefined;
+  let tips: readonly Tip[] = [];
+  const getTipTables = () => {
+    tipTablesRequest ??= loadTipTables();
+    return tipTablesRequest;
+  };
   const showTip = (tip: Tip) => {
     shownTipIds.value = new Set(shownTipIds.value).add(tip.id);
     showingTip.value = tip;
@@ -48,15 +58,29 @@ export const useWorldTips = ({
     ];
     if (!showingTip.value) showNextTip();
   };
+  // Each event's tips are queued once the tables have arrived, in the order the events fired. A read that fails is
+  // Logged, and the event triggers nothing
+  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) =>
+    getResultAsync(getTipTables).match(
+      ({ tips: nextTips, tipText: nextTipText }) => {
+        tips = nextTips;
+        tipText.value = nextTipText;
+        queueTips(getTriggeredTips(nextTips));
+      },
+      (error) => {
+        console.error(error);
+      },
+    ),
+  );
   // A finished quest triggers the quest-or tips naming it, and the quest-all tips naming only it: a quest-all tip
   // Naming several quests never fires, since the world reads one finished quest at a time
   events.on("finishQuest", ({ id: questId }) => {
-    queueTips([
-      ...getTipsTriggered(tips, shownTipIds.value, TipTriggerType.FinishQuestOr, (paramList) =>
+    queueEventTips((tipList) => [
+      ...getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.FinishQuestOr, (paramList) =>
         paramList.includes(questId),
       ),
       ...getTipsTriggered(
-        tips,
+        tipList,
         shownTipIds.value,
         TipTriggerType.FinishQuestAnd,
         (paramList) => paramList.length === 1 && paramList[0] === questId,
@@ -65,8 +89,8 @@ export const useWorldTips = ({
   });
   // A main quest finished triggers the parent-quest tips naming it
   events.on("parentQuestFinish", (mainId) => {
-    queueTips(
-      getTipsTriggered(tips, shownTipIds.value, TipTriggerType.FinishParentQuestOr, (paramList) =>
+    queueEventTips((tipList) =>
+      getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.FinishParentQuestOr, (paramList) =>
         paramList.includes(mainId),
       ),
     );
@@ -74,8 +98,8 @@ export const useWorldTips = ({
   // A change to the bag triggers the obtain tips whose item the bag holds one of. A parameter names items by their ids
   // Joined by ';'
   events.on("bagChange", (inventory) => {
-    queueTips(
-      getTipsTriggered(tips, shownTipIds.value, TipTriggerType.ObtainMaterialNum, (paramList) =>
+    queueEventTips((tipList) =>
+      getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.ObtainMaterialNum, (paramList) =>
         paramList.some((param) =>
           param.split(";").some((itemId) => countInventoryItem(inventory.items, Number(itemId)) > 0),
         ),
@@ -85,15 +109,17 @@ export const useWorldTips = ({
   // The first unlock of a domain entrance triggers the dungeon-entry tips. Their parameter names a dungeon entry whose
   // Meaning is not read yet, so any entry's first unlock fires them, and the save keeps each shown once
   events.on("domainEntryUnlocked", () => {
-    queueTips(getTipsTriggered(tips, shownTipIds.value, TipTriggerType.DungeonEntryToBeExplored, () => true));
+    queueEventTips((tipList) =>
+      getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.DungeonEntryToBeExplored, () => true),
+    );
   });
   // A World Level reached triggers the tips naming that level
   events.on("worldLevelUp", (worldLevel) => {
-    queueTips(
-      getTipsTriggered(tips, shownTipIds.value, TipTriggerType.WorldLevelUp, (paramList) =>
+    queueEventTips((tipList) =>
+      getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.WorldLevelUp, (paramList) =>
         paramList.includes(String(worldLevel)),
       ),
     );
   });
-  return { closeTip, showingTip };
+  return { closeTip, showingTip, tipText };
 };

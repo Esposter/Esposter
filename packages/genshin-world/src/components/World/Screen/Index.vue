@@ -3,7 +3,7 @@ import type { CharacterConstellationKit } from "#src/models/character/CharacterC
 import type { TalentLevels } from "#src/models/character/TalentLevels";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
-import type { WorldTables } from "#src/models/world/WorldTables";
+import type { TipTables, WorldTables } from "#src/models/world/WorldTables";
 
 import WorldSession from "#src/components/World/Session/Index.vue";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
@@ -57,6 +57,14 @@ interface Props extends WorldScreenProps {
 // Is, so a host waiting on it moves on. A host that holds the screen has the tables read and the session not yet made
 const props = defineProps<Props>();
 const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
+// The tips and their text, read at the first event that can trigger a tip rather than as the world opens
+const loadTipTables = async (): Promise<TipTables> => {
+  const [tips, tipText] = await Promise.all([
+    measureLoadStep("tips", readTips(props.gameDataBaseUrl)),
+    measureLoadStep("tip-text", TipTextLoaderMap[props.language](props.gameDataBaseUrl)),
+  ]);
+  return { tips, tipText };
+};
 // The props the session is mounted with: every one the screen takes but its own hold, which only the screen reads
 const sessionProps = computed(() => {
   const { isHeld: _isHeld, ...rest } = props;
@@ -112,8 +120,6 @@ getResultAsync(() =>
       measureLoadStep("reliquary-sets", readReliquarySets(props.gameDataBaseUrl)),
       measureLoadStep("artifact-main-affix-pools", readArtifactMainAffixPools(props.gameDataBaseUrl)),
       measureLoadStep("artifact-rarities", readArtifactRarities(props.gameDataBaseUrl)),
-      measureLoadStep("tip-text", TipTextLoaderMap[props.language](props.gameDataBaseUrl)),
-      measureLoadStep("tips", readTips(props.gameDataBaseUrl)),
       measureLoadStep("character-pack-readers", readCharacterPackReaders(props.gameDataBaseUrl)),
       measureLoadStep("item-rooms", readItemCategoryRoomMap(props.gameDataBaseUrl)),
       measureLoadStep("resin-param", readResinParam(props.gameDataBaseUrl)),
@@ -142,8 +148,6 @@ getResultAsync(() =>
     reliquarySets,
     artifactMainAffixPools,
     artifactRarities,
-    tipText,
-    tips,
     characterIdPackReaderMap,
     itemRooms,
     resinParam,
@@ -161,6 +165,7 @@ getResultAsync(() =>
       frostbearingTreePlaces,
       hudInterfaceRects,
       itemRooms,
+      loadTipTables,
       materialDataMap,
       monumentPlaces: puzzlePlaces.filter(({ kind }) => kind === PuzzleKind.ElementalMonument),
       nameText,
@@ -178,8 +183,6 @@ getResultAsync(() =>
       statTables,
       talentUpgradeMap: talentTables.talentUpgradeMap,
       timeTrialPlaces: puzzlePlaces.filter(({ kind }) => kind === PuzzleKind.TimeTrialChallenge),
-      tips,
-      tipText,
       wildlifePlaces,
       windriseData,
     };

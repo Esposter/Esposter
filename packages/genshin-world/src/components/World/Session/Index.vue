@@ -175,6 +175,7 @@ const {
   isPaused,
   itemRooms,
   language,
+  loadTipTables,
   materialDataMap,
   monumentPlaces,
   nameText,
@@ -192,7 +193,6 @@ const {
   startingCharacterIdKitMap,
   statTables,
   timeTrialPlaces,
-  tips,
   wildlifePlaces,
   windriseData,
 } = defineProps<Props>();
@@ -344,7 +344,7 @@ const {
   wishPityMap,
 } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
 // The tips the world shows, each once per save, in the order the quests that trigger them finish
-const { closeTip, showingTip } = useWorldTips({ queuedTipIds, shownTipIds, tips });
+const { closeTip, showingTip, tipText } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
 // The copies of each character the player holds, from the save's counts and as the wish screen grants them
 const characterCopyCountMap = shallowRef<ReadonlyMap<number, number>>(savedState.characterCopyCountMap);
 // The carried quests, read as the world starts with their words in the reader's language, and how far each has come

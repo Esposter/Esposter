@@ -7,6 +7,7 @@ import { useWorldTips } from "#src/composables/useWorldTips";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
@@ -36,7 +37,8 @@ const createWorldTips = (tips: Tip[], shown: ReadonlySet<number> = new Set(), qu
   const { events } = startTestWorldSession();
   const queuedTipIds = shallowRef<readonly number[]>(queued);
   const shownTipIds = shallowRef<ReadonlySet<number>>(shown);
-  return { events, queuedTipIds, shownTipIds, ...useWorldTips({ queuedTipIds, shownTipIds, tips }) };
+  const loadTipTables = () => Promise.resolve({ tips, tipText: {} });
+  return { events, queuedTipIds, shownTipIds, ...useWorldTips({ loadTipTables, queuedTipIds, shownTipIds }) };
 };
 
 describe(useWorldTips, () => {
@@ -48,33 +50,36 @@ describe(useWorldTips, () => {
     trigger: TipTrigger = { paramList: [QUEST_ID], triggerType: TipTriggerType.FinishQuestOr },
   ): Tip => ({ id, subtitleTextId: "", titleTextId: "", trigger });
 
-  test("a triggered tip is shown once when its quest finishes and is kept shown in the save", () => {
+  test("a triggered tip is shown once when its quest finishes and is kept shown in the save", async () => {
     expect.hasAssertions();
 
     const tipShown = vi.fn<(tip: Tip) => void>();
     const { events, showingTip, shownTipIds } = createWorldTips([tip(1)]);
     events.on("tipShown", tipShown);
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toStrictEqual(tip(1));
     expect(shownTipIds.value.has(1)).toBe(true);
     expect(tipShown).toHaveBeenCalledExactlyOnceWith(tip(1));
   });
 
-  test("a tip the save has shown is not shown again", () => {
+  test("a tip the save has shown is not shown again", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([tip(1)], new Set([1]));
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toBeUndefined();
   });
 
-  test("a second tip waits until the one on screen is closed", () => {
+  test("a second tip waits until the one on screen is closed", async () => {
     expect.hasAssertions();
 
     const { closeTip, events, showingTip } = createWorldTips([tip(1), tip(2)]);
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toStrictEqual(tip(1));
 
@@ -87,11 +92,12 @@ describe(useWorldTips, () => {
     expect(showingTip.value).toBeUndefined();
   });
 
-  test("a tip waiting behind the one on screen is kept in the save until it is shown", () => {
+  test("a tip waiting behind the one on screen is kept in the save until it is shown", async () => {
     expect.hasAssertions();
 
     const { closeTip, events, queuedTipIds, shownTipIds } = createWorldTips([tip(1), tip(2)]);
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(queuedTipIds.value).toStrictEqual([2]);
     expect(shownTipIds.value).toStrictEqual(new Set([1]));
@@ -102,7 +108,7 @@ describe(useWorldTips, () => {
     expect(shownTipIds.value).toStrictEqual(new Set([1, 2]));
   });
 
-  test("a tip the save left waiting is shown on the next world event after the save is read back", () => {
+  test("a tip the save left waiting is shown on the next world event after the save is read back", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([tip(1)], new Set(), [1]);
@@ -111,89 +117,102 @@ describe(useWorldTips, () => {
 
     events.emit("worldLevelUp", 99);
 
+    await waitForSynchronizedFunctions();
+
     expect(showingTip.value).toStrictEqual(tip(1));
   });
 
-  test("a quest-all tip naming the quest that finishes is shown", () => {
+  test("a quest-all tip naming the quest that finishes is shown", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: [QUEST_ID], triggerType: TipTriggerType.FinishQuestAnd }),
     ]);
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value?.id).toBe(1);
   });
 
-  test("a quest-all tip naming several quests is not shown for one of them", () => {
+  test("a quest-all tip naming several quests is not shown for one of them", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: [QUEST_ID, "2"], triggerType: TipTriggerType.FinishQuestAnd }),
     ]);
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toBeUndefined();
   });
 
-  test("an obtain tip is shown once the bag holds one of its items", () => {
+  test("an obtain tip is shown once the bag holds one of its items", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: [`${ITEM_ID};${ITEM_ID + 1}`], triggerType: TipTriggerType.ObtainMaterialNum }),
     ]);
     events.emit("bagChange", inventoryOf([ITEM_ID + 1]));
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value?.id).toBe(1);
   });
 
-  test("an obtain tip is not shown while the bag holds none of its items", () => {
+  test("an obtain tip is not shown while the bag holds none of its items", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: [String(ITEM_ID)], triggerType: TipTriggerType.ObtainMaterialNum }),
     ]);
     events.emit("bagChange", inventoryOf([ITEM_ID + 1]));
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toBeUndefined();
   });
 
-  test("a parent-quest tip is shown when the main quest it names finishes", () => {
+  test("a parent-quest tip is shown when the main quest it names finishes", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: [QUEST_ID], triggerType: TipTriggerType.FinishParentQuestOr }),
     ]);
     events.emit("parentQuestFinish", "2");
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toBeUndefined();
 
     events.emit("parentQuestFinish", QUEST_ID);
 
+    await waitForSynchronizedFunctions();
+
     expect(showingTip.value?.id).toBe(1);
   });
 
-  test("a world level tip is shown when the world level reaches its level", () => {
+  test("a world level tip is shown when the world level reaches its level", async () => {
     expect.hasAssertions();
 
     const { events, showingTip } = createWorldTips([
       tip(1, { paramList: ["2"], triggerType: TipTriggerType.WorldLevelUp }),
     ]);
     events.emit("worldLevelUp", 1);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toBeUndefined();
 
     events.emit("worldLevelUp", 2);
 
+    await waitForSynchronizedFunctions();
+
     expect(showingTip.value?.id).toBe(1);
   });
 
-  test("the first unlock of a domain entrance shows the tip on the dungeon entry to be explored, whatever entry it enters", () => {
+  test("the first unlock of a domain entrance shows the tip on the dungeon entry to be explored, whatever entry it enters", async () => {
     expect.hasAssertions();
 
     const entryTrigger: TipTrigger = { paramList: ["50"], triggerType: TipTriggerType.DungeonEntryToBeExplored };
     const { events, showingTip } = createWorldTips([tip(1, entryTrigger)]);
     events.emit("domainEntryUnlocked", 2);
+    await waitForSynchronizedFunctions();
 
     expect(showingTip.value).toStrictEqual(tip(1, entryTrigger));
   });
