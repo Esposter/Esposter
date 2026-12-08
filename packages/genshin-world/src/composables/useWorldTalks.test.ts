@@ -43,6 +43,7 @@ const useMondstadtTalks = async (adventureRank: number) => {
     getResidents: () => residents,
     getResidentSpot: () => undefined,
   });
+  useWorldSessionStore().markWorldReady();
   await flushReads();
   return talks;
 };
@@ -81,11 +82,13 @@ describe(useWorldTalks, () => {
     const worldScreenStore = useWorldScreenStore();
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
     startTestWorldGround();
-    return useWorldTalks({
+    const talks = useWorldTalks({
       getCardGameExp: () => cardGameExp,
       getResidents: () => [RESIDENT],
       getResidentSpot: () => undefined,
     });
+    useWorldSessionStore().markWorldReady();
+    return talks;
   };
 
   // Marjorie and Ellin, seated on Mondstadt's residents by their talks, and the duel each seat is at. Their games are
@@ -94,6 +97,19 @@ describe(useWorldTalks, () => {
   const MARJORIE_DUEL_GAME_ID = 1021;
   const ELLIN_TALK_ID = "6970401";
   const ELLIN_DUEL_GAME_ID = 1031;
+
+  test("the standing talks are read once the world is ready, not as it opens", async () => {
+    expect.hasAssertions();
+    vi.mocked(readStandingTalks).mockClear();
+    vi.mocked(readStandingTalks).mockResolvedValue([]);
+    startTestWorldSession();
+    useWorldTalks({ getCardGameExp: () => 0, getResidents: () => [RESIDENT], getResidentSpot: () => undefined });
+    await flushReads();
+    expect(readStandingTalks).not.toHaveBeenCalled();
+    useWorldSessionStore().markWorldReady();
+    await flushReads();
+    expect(readStandingTalks).toHaveBeenCalledOnce();
+  });
 
   test("a talk that ends is a talk-to for the quests in progress and returns to the world", async () => {
     expect.hasAssertions();

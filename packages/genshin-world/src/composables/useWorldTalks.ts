@@ -57,49 +57,53 @@ export const useWorldTalks = ({
   // Screen's static Graph. Until they arrive, or if they cannot be read, no duel is offered
   const gcgLevels = shallowRef<GcgLevels>();
   const gcgDuelRule = shallowRef<typeof findGcgTalkDuelGameId>();
-  getSynchronizedFunction(() =>
-    getResultAsync(async () => {
-      const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
-        import("#src/services/gcg/findGcgTalkDuelGameId"),
-        import("#src/services/gcg/readGcgLevels"),
-      ]);
-      gcgDuelRule.value = findDuelGameId;
-      return readGcgLevels(worldSessionStore.gameDataBaseUrl);
-    }).match(
-      (newGcgLevels) => {
-        gcgLevels.value = newGcgLevels;
-      },
-      (error) => {
-        console.error(error);
-      },
-    ),
-  )();
+  // The standing talks, their words and the card game's levels are read once the world is ready: a resident's row and
+  // A talk need them only once the player is in the world, so the first frame does not wait on them
+  worldSessionStore.onWorldReady(() => {
+    getSynchronizedFunction(() =>
+      getResultAsync(async () => {
+        const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
+          import("#src/services/gcg/findGcgTalkDuelGameId"),
+          import("#src/services/gcg/readGcgLevels"),
+        ]);
+        gcgDuelRule.value = findDuelGameId;
+        return readGcgLevels(worldSessionStore.gameDataBaseUrl);
+      }).match(
+        (newGcgLevels) => {
+          gcgLevels.value = newGcgLevels;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readStandingTalks(worldSessionStore.gameDataBaseUrl)).match(
+        (newStandingTalks) => {
+          standingTalks.value = newStandingTalks;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+    getSynchronizedFunction(() =>
+      getResultAsync(() =>
+        StandingTalkTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
+      ).match(
+        (newStandingTalkTextMap) => {
+          standingTalkTextMap.value = newStandingTalkTextMap;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+  });
   getSynchronizedFunction(() =>
     getResultAsync(() => readResidentBodies(worldSessionStore.gameDataBaseUrl)).match(
       (newResidentBodies) => {
         residentBodies.value = newResidentBodies;
-      },
-      (error) => {
-        console.error(error);
-      },
-    ),
-  )();
-  getSynchronizedFunction(() =>
-    getResultAsync(() => readStandingTalks(worldSessionStore.gameDataBaseUrl)).match(
-      (newStandingTalks) => {
-        standingTalks.value = newStandingTalks;
-      },
-      (error) => {
-        console.error(error);
-      },
-    ),
-  )();
-  getSynchronizedFunction(() =>
-    getResultAsync(() =>
-      StandingTalkTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
-    ).match(
-      (newStandingTalkTextMap) => {
-        standingTalkTextMap.value = newStandingTalkTextMap;
       },
       (error) => {
         console.error(error);

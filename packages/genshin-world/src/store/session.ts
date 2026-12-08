@@ -36,6 +36,17 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const weaponDataMap = computed(() => getContext().weaponDataMap);
   const worldNow = computed(() => getContext().worldNow.value);
   const getWorldNow = () => getContext().getWorldNow();
+  // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
+  const isWorldReady = ref(false);
+  const readyCallbacks: (() => void)[] = [];
+  const onWorldReady = (callback: () => void) => {
+    if (isWorldReady.value) callback();
+    else readyCallbacks.push(callback);
+  };
+  const markWorldReady = () => {
+    isWorldReady.value = true;
+    for (const callback of readyCallbacks.splice(0)) callback();
+  };
   const start = (nextContext: WorldSessionContext, savedBag: { inventory: Inventory; wallet: Wallet }) => {
     events.clear();
     context.value = nextContext;
@@ -47,6 +58,8 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     context.value = undefined;
     inventory.value = structuredClone(EMPTY_INVENTORY);
     wallet.value = { ...EMPTY_WALLET };
+    isWorldReady.value = false;
+    readyCallbacks.splice(0);
   };
   // Every change to the bag goes through here, so the Archive opens the entries of what the bag takes in, and the
   // Achievements count what it takes in as their obtain doings
@@ -69,8 +82,10 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     inventory,
     itemRooms,
     language,
+    markWorldReady,
     materialDataMap,
     nameText,
+    onWorldReady,
     reliquaryPieceEntryMap,
     reliquarySets,
     resinParam,

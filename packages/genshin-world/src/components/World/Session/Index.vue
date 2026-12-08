@@ -248,6 +248,11 @@ const { getWorldNow, worldNow } = useWorldClock(() => serverClockOffsetMs);
 const worldSessionStore = useWorldSessionStore();
 const { events, setInventory, setWallet, start, stop } = worldSessionStore;
 const { inventory, wallet } = storeToRefs(worldSessionStore);
+// The world's first frame is drawn, or cannot be drawn: the reads a first frame does not need are made from here on
+const onReady = () => {
+  worldSessionStore.markWorldReady();
+  emit("ready");
+};
 start(
   {
     artifactMainAffixPools,
@@ -1086,7 +1091,7 @@ useWorldSaveSync({
         stepHolds(context.delta);
       }"
       @loop="liftTeleport()"
-      @error="emit('ready')"
+      @error="onReady"
     >
       <TresPerspectiveCamera
         v-if="cameraPose && cameraRotation"
@@ -1190,7 +1195,7 @@ useWorldSaveSync({
         @enter-combat="events.emit('enterCombat')"
         @leave-combat="events.emit('leaveCombat')"
         @shield-break="(enemy) => events.emit('shieldBreak', enemy)"
-        @ready="emit('ready')"
+        @ready="onReady"
         @respawn="(spawnKey) => {
           forgetTrounceBlossom(spawnKey);
           forgetBossDefeat(spawnKey);
