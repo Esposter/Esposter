@@ -43,18 +43,15 @@
     "access": "public"
   },
   "scripts": {
-    "bench": "vitest bench --run",
     "build": "tsdown",
     "test": "vitest",
     "typecheck": "tsrs --fast"
   },
   "dependencies": {
-    "@esposter/shared": "workspace:*",
-    "zod": "catalog:"
+    "@esposter/shared": "workspace:*"
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
-    "@esposter/shared-node": "workspace:*",
     "tsdown": "catalog:"
   },
   "peerDependencies": {
