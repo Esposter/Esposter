@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type WorldCharacter from "#src/components/World/Character/Index.vue";
+import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
@@ -44,14 +46,11 @@ import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue"
 import StatueScreen from "#src/components/Statue/Screen/Index.vue";
 import StatueWorshipScreen from "#src/components/Statue/Worship/Index.vue";
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
-import WorldCharacter from "#src/components/World/Character/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
-import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
-import WorldRealm from "#src/components/World/Realm/Index.vue";
+import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
-import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
 import { useOwnedResources } from "#src/composables/useOwnedResources";
@@ -116,7 +115,6 @@ import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
-import { createTresRenderer } from "#src/services/scene/createTresRenderer";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { getTeamAntiColdRatio } from "#src/services/sheerCold/getTeamAntiColdRatio";
@@ -140,19 +138,12 @@ import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
-import { TresCanvas } from "@tresjs/core";
 import { useMediaQuery } from "@vueuse/core";
-import {
-  createGrassTrail,
-  createInput,
-  createLandmarkCollider,
-  GENSHIN_TONE_MAPPING,
-  QualityTierSettingsMap,
-} from "genshin-engine";
+import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
 import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
-import { Group, PCFShadowMap, Vector3 } from "three";
+import { Group, Vector3 } from "three";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -217,12 +208,13 @@ const canvasDpr: [number, number] = [1, maxPixelRatio];
 // The world on its own canvas: the camera circling Windrise's oak, and the scene it looks at. It is ready once the
 // Scene has the ground and the landmarks of its first view, which keep loading while the world is paused. A world that
 // Cannot start, where neither WebGPU nor WebGL 2 is available, is ready all the same, so a host waiting on it moves on
-const canvas = useTemplateRef<TresCanvasInstance>("canvas");
-const windrise = useTemplateRef<InstanceType<typeof WorldWindrise>>("windrise");
+const canvas = shallowRef<TresCanvasInstance | null>(null);
+const windrise = shallowRef<InstanceType<typeof WorldWindrise> | null>(null);
 // The bends the character leaves as it walks through the grass, written by the character and read by the grass
 const grassTrail = createGrassTrail();
 // A witness render's tools set the camera themselves, which the controls would move off the pose they set
 const witness = inject(SceneWitnessKey, null);
+const isWitnessed = witness !== null;
 // The keys, pointer and gamepad, read once a frame ahead of everything the frame moves, which reads the same state
 const { own } = useOwnedResources();
 const input = own(createInput(createWindowInputTarget(window)));
@@ -905,7 +897,9 @@ const { interactables, interactionPrompts, pressInteractable, readInteraction } 
   trounceBlossomInteractables,
   unlockedDomainEntrances,
 });
-const character = useTemplateRef("character");
+const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
+// The scene's parts by their refs, which the canvas binds to them and the session reads through
+const sceneRefs = { canvas, character, windrise };
 // Entering combat returns the camera to its default distance, keeping the look it has
 events.on("enterCombat", () => character.value?.returnToDefaultDistance());
 // Whether the world is paused, read as the HUD's visibility and the frame step
@@ -1077,136 +1071,94 @@ useWorldSaveSync({
 
 <template>
   <div ref="worldScreen" class="world-screen">
-    <TresCanvas
-      ref="canvas"
-      :dpr="canvasDpr"
-      :renderer="createTresRenderer"
-      :render-mode="isPaused ? 'manual' : 'always'"
-      :tone-mapping="GENSHIN_TONE_MAPPING"
-      shadows
-      :shadow-map-type="PCFShadowMap"
+    <WorldSessionCanvas
+      :active-character-id
+      :adventure-rank-tables="adventureRankTables"
+      :boss-defeat-map="bossDefeatMap"
+      :bounty-trail-ends
+      :camera-pose="cameraPose"
+      :camera-rotation="cameraRotation"
+      :canvas-dpr
+      :catalogue
+      :character-body="characterBody"
+      :character-id-pack-reader-map="characterIdPackReaderMap"
+      :create-terrain-worker="createTerrainWorker"
+      :dev-registry="devRegistry"
+      :elemental-sight
+      :enemy-respawn-map
+      :enemy-tables="enemyTables"
+      :fighting-camps="fightingCamps"
+      :fishing-props
+      :fishing-scene
+      :frostbearing-tree-places="frostbearingTreePlaces"
+      :game-data-base-url="gameDataBaseUrl"
+      :get-anti-cold-ratio="getAntiColdRatio"
+      :get-ground-height
+      :get-max-health="getMaxHealth"
+      :get-phase
+      :get-world-now="getWorldNow"
+      :grass-trail="grassTrail"
+      :held-minutes="heldMinutes"
+      :home-realm-visit="homeRealmVisit"
+      :input-state="inputState"
+      :interactables
+      :is-paused="isPaused"
+      :is-screen-held="screenBehaviour.isHeld"
+      :is-shortcut-wheel-open="isShortcutWheelOpen"
+      :is-storm-restored="isStormRestored"
+      :is-tuning="isTuning"
+      :is-witnessed="isWitnessed"
+      :kit-context="kitContext"
+      :landmark-collider="landmarkCollider"
+      :last-teleport-ats="lastTeleportAts"
+      :locomotion
+      :origin
+      :quest-target-id="questTargetId"
+      :quest-target-ids="questTargetIds"
+      :region-data-base-url="regionDataBaseUrl"
+      :scene-export-base-url="sceneExportBaseUrl"
+      :scene-refs="sceneRefs"
+      :screen-kind="screenKind"
+      :seelies="puzzleSeelies"
+      :standing-mining-outcrops="standingMiningOutcrops"
+      :trounce-blossoms
+      :unfound-oculus-places="unfoundOculusPlaces"
+      :windrise-data="windriseData"
+      :world-level
+      :world-quality-tier="worldQualityTier"
       @before-loop="(context) => {
         stepFrame(context);
         stepHolds(context.delta);
       }"
-      @loop="liftTeleport()"
+      @camp-locks="(locks) => (campLockSources = locks)"
+      @charge="chargeParty()"
+      @clear-camp="(camp) => events.emit('clearCamp', camp)"
+      @clear-kit-effects="clearKitEffects()"
+      @cold-damage="(damage) => coldDamageParty(damage)"
+      @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
+      @drown="respawnParty()"
+      @enter-combat="events.emit('enterCombat')"
       @error="onReady()"
-    >
-      <TresPerspectiveCamera
-        v-if="cameraPose && cameraRotation"
-        :far="2000"
-        :fov="cameraPose.fov"
-        :position="cameraPose.position"
-        :rotation="cameraRotation"
-      />
-      <template v-else>
-        <TresPerspectiveCamera :far="2000" :fov="45" :look-at="[0, 14, 0]" :position="[62, 26, 58]" />
-        <!-- The character walks the world with the camera behind it, held under any screen but the world, as a
-          menu, photo mode or a talk holds it. Photo mode's camera orbits the held character, and under the tuning
-          panel it flies free from where the orbit left it -->
-        <WorldCharacter
-          v-if="!witness && locomotion"
-          ref="character"
-          :body="characterBody"
-          :get-ground-height
-          :grass-trail
-          :input-state
-          :is-held="screenKind !== ScreenKind.World"
-          :is-move-held="isShortcutWheelOpen"
-          :is-orbiting="screenKind === ScreenKind.PhotoMode && !isTuning"
-          :kit-context
-          :landmark-collider
-          :locomotion
-          :origin
-          :water-level="windriseData.water.level"
-          @clear-kit-effects="clearKitEffects()"
-          @drown="respawnParty()"
-          @strike-ore="(body, hit) => {
-            strikeGatheringOres(body, hit, kitContext.random);
-            strikeMiningOutcrops(body, hit, kitContext.random);
-          }"
-          @strike-puzzle="(body, hit) => strikeWorldPuzzles(body, hit)"
-          @trigger-health-change="(change) => events.emit('partyHealthChanged', change)"
-          @trigger-reaction="(enemy, reactions) => events.emit('reactionTriggered', enemy, reactions)"
-        />
-        <WorldFreeCamera
-          v-if="!witness && screenKind === ScreenKind.PhotoMode && isTuning"
-          :get-ground-height
-          :input-state
-          :is-held="screenBehaviour.isHeld"
-          :origin
-          :water-level="windriseData.water.level"
-        />
-      </template>
-      <WorldWindrise
-        v-if="!homeRealmVisit"
-        ref="windrise"
-        :last-teleport-ats
-        :trounce-blossoms
-        :mining-outcrop-places="standingMiningOutcrops"
-        :oculus-places="unfoundOculusPlaces"
-        :active-character-id
-        :catalogue
-        :character-body="cameraPose || witness || !locomotion ? undefined : characterBody"
-        :character-locomotion="locomotion"
-        :get-phase
-        :get-max-health
-        :get-anti-cold-ratio
-        :character-id-pack-reader-map
-        :create-terrain-worker
-        :dev-registry
-        :kit-effect-state="kitContext.kitEffectState"
-        :elemental-sight
-        :enemy-map="kitContext.enemyMap"
-        :enemy-respawn-map
-        :boss-defeat-map
-        :enemy-tables
-        :grass-trail
-        :game-data-base-url
-        :get-ground-height
-        :get-world-now
-        :held-minutes
-        :is-held="screenBehaviour.isHeld"
-        :interactables
-        :outcrop-camps="fightingCamps"
-        :is-paused
-        :is-storm-restored
-        :landmark-collider
-        :origin
-        :quality-tier="worldQualityTier"
-        :quest-clue-target-ids="questTargetIds"
-        :quest-target-id
-        :region-data-base-url
-        :scene-export-base-url
-        :frostbearing-tree-places
-        :bounty-trail-ends
-        :seelies="puzzleSeelies"
-        :fishing-props
-        :fishing-scene
-        :wildlife-list="kitContext.wildlifeList"
-        :windrise-data
-        :world-level
-        :world-level-rows="adventureRankTables.worldLevelRows"
-        @charge="chargeParty()"
-        @clear-camp="(camp) => events.emit('clearCamp', camp)"
-        @camp-locks="(locks) => (campLockSources = locks)"
-        @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
-        @enter-combat="events.emit('enterCombat')"
-        @leave-combat="events.emit('leaveCombat')"
-        @shield-break="(enemy) => events.emit('shieldBreak', enemy)"
-        @ready="onReady()"
-        @respawn="(spawnKey) => {
-          forgetTrounceBlossom(spawnKey);
-          forgetBossDefeat(spawnKey);
-        }"
-        @save-boss-defeat="(spawnKey, defeatedAt) => setBossDefeatAt(spawnKey, defeatedAt)"
-        @save-respawn="(spawnKey, respawnAt) => setEnemyRespawnAt(spawnKey, respawnAt)"
-        @sheer-cold="(value) => (hudFrame.sheerCold = value)"
-        @cold-damage="(damage) => coldDamageParty(damage)"
-        @strike="(enemy, taunt) => strikeParty(enemy, taunt)"
-      />
-      <WorldRealm v-else />
-    </TresCanvas>
+      @leave-combat="events.emit('leaveCombat')"
+      @loop="liftTeleport()"
+      @ready="onReady()"
+      @respawn="(spawnKey) => {
+        forgetTrounceBlossom(spawnKey);
+        forgetBossDefeat(spawnKey);
+      }"
+      @save-boss-defeat="(spawnKey, defeatedAt) => setBossDefeatAt(spawnKey, defeatedAt)"
+      @save-respawn="(spawnKey, respawnAt) => setEnemyRespawnAt(spawnKey, respawnAt)"
+      @shield-break="(enemy) => events.emit('shieldBreak', enemy)"
+      @sheer-cold="(value) => (hudFrame.sheerCold = value)"
+      @strike="(enemy, taunt) => strikeParty(enemy, taunt)"
+      @strike-ore="(body, hit) => {
+        strikeGatheringOres(body, hit, kitContext.random);
+        strikeMiningOutcrops(body, hit, kitContext.random);
+      }"
+      @strike-puzzle="(body, hit) => strikeWorldPuzzles(body, hit)"
+      @trigger-health-change="(change) => events.emit('partyHealthChanged', change)"
+      @trigger-reaction="(enemy, reactions) => events.emit('reactionTriggered', enemy, reactions)"
+    />
     <WorldEnemyNameTags
       :elemental-sight
       :enemy-kind-map="enemyTables.enemyKindMap"
