@@ -24,9 +24,9 @@ Each phase is a gate. Phase 4 is not part of this change: it is the existing def
 flowchart TD
   P0["Phase 0: probes<br/>nothing committed"] --> G0{"Feature table within<br/>renderer, loop, sizing, camera, attach?"}
   G0 -->|"larger"| R0["Record why, in this design"]
-  G0 -->|"within"| P1
-  R0 --> P1["Phase 1: cleanup<br/>door and camera in the loop, one disposal composable, Session split"]
-  P1 --> P2A["Phase 2, first: audit<br/>every TresJS issue, open and closed"]
+  G0 -->|"within"| R0
+  R0 --> P2A["Phase 2, first: audit<br/>every TresJS issue, open and closed"]
+  P1["Phase 1: cleanup, not gated on phase 0<br/>door and camera in the loop, one disposal composable, Session split"] --> P2A
   P2A --> P2["Phase 2: API from the audit and the probes, Vapor-first, pilot on one small scene"]
   P2 --> G2{"Pilot gate<br/>captures, frame time, bundle"}
   G2 -->|"any gate fails"| S["Stop, record the cause here"]
@@ -40,11 +40,11 @@ flowchart TD
 
 ### Phase 0: probes
 
-Phase 0 commits nothing. It runs three throwaway probes and records their results in this design before phase 1 starts.
+Phase 0 commits nothing. It runs three throwaway probes and records their results in this design. Phase 1 does not wait on them: it pays with or without the rest, and only phase 2 draws on the phase 0 record.
 
 - **The renderless pattern on the 3.5 line.** A parent group, a piece under `v-if`, a keyed `v-for` that reorders, a hot module reload and a scope teardown, observed for each.
 - **The same piece compiled as Vapor on the 3.6 release candidate.** A throwaway project, so the attach and dispose behaviour under Vapor is seen before any scene depends on it.
-- **The TresJS feature table.** Every TresJS feature the repo uses, including pointer events, the `useTres` fields, the `useLoop` order, any loader, and anything from another `@tresjs` package, plus every consumer of TresJS outside `genshin-world`. The gate: if the table is larger than renderer, loop, sizing, camera and attach, the probe stops and records why each extra item is in or out of scope before phase 1 starts.
+- **The TresJS feature table.** Every TresJS feature the repo uses, including pointer events, the `useTres` fields, the `useLoop` order, any loader, and anything from another `@tresjs` package, plus every consumer of TresJS outside `genshin-world`. The gate: if the table is larger than renderer, loop, sizing, camera and attach, the probe stops and records why each extra item is in or out of scope in this design.
 
 The reading that wrote this design already finds more than those five. Canvas props and events (the ready and before-loop events, tone mapping, clear alpha, shadows), the render-mode flag, the canvas instance type, the `OrbitControls` component from `@tresjs/cientos` in a consumer outside the world, and the Vize element list are all in use. Two cientos loaders, `useGLTF` and `useTexture`, are used in that same outside consumer's scene. No pointer picking on scene objects was found in app code. The phase 0 record decides each extra item.
 

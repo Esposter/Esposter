@@ -2,7 +2,7 @@
 
 - [x] 0.1 Probe the renderless pattern on the 3.5 line in a throwaway project: a parent group, a piece under `v-if`, a keyed `v-for` that reorders, a hot module reload and a scope teardown. Verify: the observed behaviour is recorded in the design's Phase 0 section and matches the scenarios 'a scene piece detaches its object when its v-if turns false' and 'a keyed reorder keeps every scene piece's object', and nothing from the probe is committed.
 - [x] 0.2 Probe the same piece compiled as Vapor on the 3.6 release candidate in a throwaway project. Verify: the attach and detach result matches 'a scene piece attaches its object to the parent it is nested in' under Vapor, recorded in the design, and nothing from the probe is committed.
-- [x] 0.3 Build the TresJS feature table and the list of consumers outside `genshin-world`, and apply the gate. Verify: the table is recorded in the design, each feature beyond renderer, loop, sizing, camera and attach carries its in-or-out reason, and phase 1 starts only after that record is written.
+- [x] 0.3 Build the TresJS feature table and the list of consumers outside `genshin-world`, and apply the gate. Verify: the table is recorded in the design, each feature beyond renderer, loop, sizing, camera and attach carries its in-or-out reason, and phase 2 reads that record before it picks its pilot scene; phase 1 does not wait on it.
 
 ## 1. Cleanup that pays alone
 
