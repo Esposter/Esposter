@@ -272,6 +272,10 @@ overrides:
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
   "@vue/compiler-sfc": ^3.6.0-rc.18
   "@vue/compiler-dom": ^3.6.0-rc.18
+  # `@nuxt/schema@4.7.1` declares `@vue/shared` as `^3.5.46`, a range a prerelease never satisfies, so the lockfile held a 3.5
+  # shared beside the candidate's. Drop once no package declares or resolves a range below the candidate
+  # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
+  "@vue/shared": ^3.6.0-rc.18
 
 packageExtensions:
   # Each package below has types that import a package it does not declare. The hoisted layout hid that; in the global
