@@ -152,7 +152,7 @@ Task 1.5 measured the root on `ai/queue` at `49054ffa73`, before any concern mov
 | Bag slice                                                                           |           25 |              0 | not counted (its screen is in the menu template) |
 | Shop slice                                                                          |            7 |              1 | not counted                                      |
 | Other screens: cooking, crafting, forge, statue, game over, card duel, teleport     |            0 |             34 | not counted                                      |
-| Store starts, session start, screen store, quests, rank, mail, puzzles, party, glue |          399 |              5 | not counted                                      |
+| Store starts, session start, screen store, quests, rank, mail, puzzles, party, glue |          399 |              4 | not counted                                      |
 | Imports                                                                             |          144 |              0 | not counted                                      |
 | Total                                                                               |        1,007 |            512 | 59 in the save sync                              |
 
