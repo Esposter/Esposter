@@ -1,11 +1,10 @@
 import type { ESTree, Rule } from "@oxlint/plugins";
 
 import { buildGlobalPropertyMessage, GLOBAL_CALLEE_NAMES } from "#src/services/oxlint/pinia/constants";
+import { checkIsFunction } from "#src/services/oxlint/sequentialLoops/checkIsFunction";
 import { getBoundNames } from "#src/services/oxlint/shared/getBoundNames";
 import { defineRule } from "@oxlint/plugins";
 
-const checkIsFunction = (node: ESTree.Node): boolean =>
-  node.type === "ArrowFunctionExpression" || node.type === "FunctionDeclaration" || node.type === "FunctionExpression";
 // The nodes that hold the `let`, `const` and destructured bindings written directly in them
 const SCOPE_TYPES: ReadonlySet<string> = new Set([
   "ArrowFunctionExpression",
