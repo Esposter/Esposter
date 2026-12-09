@@ -60,7 +60,16 @@ watch(dataset, (newDataset) => {
     <template v-if="modelValue">
       <div flex flex-col gap-1 w-64>
         <UiFieldLabel label="X column" />
-        <UiSelect v-model="modelValue.query.xColumn" :items="columnItems" label="X column" />
+        <UiSelect
+          :model-value="modelValue.query.xColumn"
+          :items="columnItems"
+          label="X column"
+          @update:model-value="(xColumn) => {
+            if (!modelValue) return;
+
+            modelValue.query.xColumn = xColumn;
+          }"
+        />
       </div>
       <!-- A row edits its series in place, so the bound query holds each change without a write back -->
       <!-- oxlint-disable vue/no-restricted-syntax -- exception: removes a series from the binding draft the form edits,
@@ -85,8 +94,13 @@ watch(dataset, (newDataset) => {
         Add series
       </UiButton>
       <DashboardVisualPreviewDatasetBindingFormOrder
-        v-model="modelValue.query.order"
+        :model-value="modelValue.query.order"
         :series="modelValue.query.series"
+        @update:model-value="(order) => {
+          if (!modelValue) return;
+
+          modelValue.query.order = order;
+        }"
       />
     </template>
   </template>
