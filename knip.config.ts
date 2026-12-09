@@ -49,6 +49,8 @@ const knipConfiguration: KnipConfig = {
         // The PWA engine's register code is a virtual module that imports it, which Vite resolves from the app's root,
         // So the app declares it and nothing in the app imports it (vite-pwa/unplugin-pwa#48)
         "@vite-pwa/workbox-window",
+        // `useRouteQuery` and the other route helpers are auto-imported from this package by `@vueuse/nuxt`, which knip
+        // Does not follow
         "@vueuse/router",
         // The app's Nuxt stylesheet list names the package's stylesheet as a string in `configuration/css.ts`, which
         // Knip does not read as a use, and Nuxt resolves it from the app, so the app declares the package and nothing
