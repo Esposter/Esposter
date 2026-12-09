@@ -28,7 +28,7 @@ const trigger = useTemplateRef("trigger");
 const content = useTemplateRef("content");
 const triggerElement = computed(() => trigger.value?.element);
 const popover = usePopover({ isOpen: isOpenModel, positionArea, positionTry: POPOVER_POSITION_TRY });
-const { anchorStyles, attach, attachAnchor, contentAttrs, contentStyles, id, isOpen, open } = popover;
+const { anchorStyles, attach, attachAnchor, contentAttrs, contentStyles, id, isOpen: isPopoverOpen, open } = popover;
 const { checkIsTabbable, choose, getItemId, onMenuKeydown, openAtEnd, rows } = useMenu(() => items, popover, {
   onSelect: (value, event) => {
     emit("select", value, event);
@@ -41,12 +41,12 @@ attach(content);
 </script>
 
 <template>
-  <UiTooltip #default="{ activatorProps }" :is-disabled="isOpen || isLabelVisible" :label>
+  <UiTooltip #default="{ activatorProps }" :is-disabled="isPopoverOpen || isLabelVisible" :label>
     <UiButton
       ref="trigger"
       :="mergeProps(activatorProps, $attrs)"
       :aria-controls="id"
-      :aria-expanded="isOpen"
+      :aria-expanded="isPopoverOpen"
       aria-haspopup="menu"
       :aria-label="label"
       :popovertarget="id"

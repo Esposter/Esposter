@@ -166,6 +166,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/no-deprecated-model-definition": "error",
       "script/no-deprecated-props-default-this": "error",
       "script/no-deprecated-vue-config-keycodes": "error",
+      "script/no-dupe-keys": "error",
       "script/no-duplicate-attr-inheritance": "error",
       "script/no-export-in-script-setup": "error",
       "script/no-expose-after-await": "error",
