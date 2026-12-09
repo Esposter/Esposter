@@ -12,7 +12,6 @@ import {
   SRI_PLUGIN_FILENAME,
 } from "#src/constants";
 import { MODULE_NAME } from "#src/runtime/constants";
-import { checkIsRecord } from "#src/runtime/services/checkIsRecord";
 import { computeSubresourceIntegrityHashes } from "#src/services/computeSubresourceIntegrityHashes";
 import { SERVER_MIDDLEWARE_OPTIONS } from "#src/services/constants";
 import { getDefaultModuleOptions } from "#src/services/getDefaultModuleOptions";
@@ -63,21 +62,11 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
     if (!options.enabled) return;
 
     const resolver = createResolver(import.meta.url);
-    const { basicAuth, ...publicOptions } = options;
-    // The credentials stay on the server, and the route rules every request matches are the options without them.
-    // Only configured credentials are written: Nuxt types the private config from the values it holds at prepare time,
-    // So a `false` would be typed `boolean` and refuse the options' `BasicAuthOptions | false` shape
-    if (basicAuth) {
-      const { private: privateRuntimeConfig } = nuxt.options.runtimeConfig;
-      nuxt.options.runtimeConfig.private = defu(checkIsRecord(privateRuntimeConfig) ? privateRuntimeConfig : {}, {
-        basicAuth,
-      });
-    }
     // Validated here, at build time, so a bad route rule stops the build before any request is served
     const routeSecurityRules = getRouteSecurityRules(nuxt.options.routeRules ?? {}, options);
     addServerTemplate({
       filename: ROUTE_RULES_TEMPLATE_FILENAME,
-      getContents: () => getRouteRulesTemplate({ "/**": publicOptions, ...routeSecurityRules }),
+      getContents: () => getRouteRulesTemplate({ "/**": options, ...routeSecurityRules }),
     });
     addServerTemplate({
       filename: ROUTE_RULES_PLUGIN_FILENAME,
@@ -120,8 +109,6 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
       if (options[option])
         addServerHandler({ handler: resolver.resolve(`./runtime/server/middleware/${option}`), middleware: true });
 
-    if (basicAuth)
-      addServerHandler({ handler: resolver.resolve("./runtime/server/middleware/basicAuth"), middleware: true });
     // The client bundles are written before Nitro copies the public assets, and Nitro's own build:before runs ahead of
     // Them, so the hashes wait for the public-assets hook. That hook runs before the server is built, and it is not
     // Called in development, where the bundles are served from memory and the page carries no integrity attributes

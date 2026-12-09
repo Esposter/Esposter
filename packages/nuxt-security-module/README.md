@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-This package is a Nuxt security module for [Nitro 3](https://nitro.build) and h3 2 that sets security headers on rendered pages. It also provides a per-request nonce Content Security Policy, subresource integrity, CORS, allowed methods, basic auth and a request size limit.
+This package is a Nuxt security module for [Nitro 3](https://nitro.build) and h3 2 that sets security headers on rendered pages. It also provides a per-request nonce Content Security Policy, subresource integrity, CORS and a request size limit.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs/nuxt-security-module).
 
@@ -36,21 +36,11 @@ export default defineNuxtConfig({ modules: ["nuxt-security-module"] });
 | `createRouteRulesPlugin` | function  | Exported from `./runtime/nitro/plugins/routeRules`: the plugin that matches each request against the build's route rules |
 | `default`                | const     | The Nuxt module, set up from the `security` config key; each feature registers only when its option is on                |
 | `ModuleOptions`          | interface | The module's options, one key per feature, each on or off; the `security` config key takes a partial of them             |
-| `rateLimiter`            | const     | Default export of `./runtime/server/middleware/rateLimiter`: refuses a request with `429` once its key's window is spent |
 
 ## <a name="usage">📝 Usage</a>
 
-```ts
+````ts
 // nuxt.config.ts
-export default defineNuxtConfig({
-  modules: ["nuxt-security-module"],
-  security: {
-    // Refuses a client with 429 after 100 requests in each minute-long window
-    rateLimiter: { intervalInMilliseconds: 60000, tokensPerInterval: 100 },
-  },
-});
-```
-
 A request's body limit is the one its route sets, whatever its `Content-Type` claims, since a client writes that header. A route that takes a larger body names its own limit in its route rule:
 
 ```ts
@@ -61,7 +51,7 @@ export default defineNuxtConfig({
     "/api/import/**": { security: { requestSizeLimiter: { maxRequestSizeInBytes: 10_000_000 } } },
   },
 });
-```
+````
 
 ## <a name="license">⚖️ License</a>
 

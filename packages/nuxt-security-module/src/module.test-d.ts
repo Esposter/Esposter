@@ -10,9 +10,9 @@ describe("route rules security key", () => {
   test("a consumer's typed routeRules entry accepts the security key", () => {
     expect.hasAssertions();
 
-    const routeRules: NuxtConfig["routeRules"] = { "/admin/**": { security: { csrf: false } } };
+    const routeRules: NuxtConfig["routeRules"] = { "/admin/**": { security: { nonce: false } } };
 
-    expect(routeRules).toStrictEqual({ "/admin/**": { security: { csrf: false } } });
+    expect(routeRules).toStrictEqual({ "/admin/**": { security: { nonce: false } } });
   });
 
   test("a security key with an option the module does not have is refused", () => {

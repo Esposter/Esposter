@@ -38,15 +38,10 @@ export const APP_SECURITY_OPTIONS: Partial<ModuleOptions> = {
     },
     permissionsPolicy: { camera: ["self"], "display-capture": ["self"], fullscreen: ["self"], microphone: ["self"] },
   },
-  rateLimiter: false,
   requestSizeLimiter: REQUEST_SIZE_LIMITER,
 };
 // The same app with most features off: only the request size limit stays on, so a chain of one handler is measured
 export const MINIMAL_SECURITY_OPTIONS: Partial<ModuleOptions> = {
-  allowedMethodsRestricter: false,
-  basicAuth: false,
   corsHandler: false,
-  csrf: false,
-  rateLimiter: false,
   requestSizeLimiter: REQUEST_SIZE_LIMITER,
 };

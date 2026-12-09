@@ -1,10 +1,7 @@
 import type { ModuleOptions } from "#src/models/ModuleOptions";
 import type { Middleware } from "nitro/h3";
 
-import allowedMethodsRestricter from "#src/runtime/server/middleware/allowedMethodsRestricter";
 import corsHandler from "#src/runtime/server/middleware/corsHandler";
-import csrf from "#src/runtime/server/middleware/csrf";
-import rateLimiter from "#src/runtime/server/middleware/rateLimiter";
 import requestSizeLimiter from "#src/runtime/server/middleware/requestSizeLimiter";
 import { APP_SECURITY_OPTIONS, MINIMAL_SECURITY_OPTIONS } from "#src/runtime/server/middleware/serverChain.fixture";
 import { setSecurityRouteMatcher } from "#src/runtime/services/securityRouteMatcher";
@@ -21,16 +18,12 @@ const REQUEST_URL = `${DEV_SERVER_URL}/docs/section-1`;
 const RUN_OPTIONS = { ...BENCHMARK_RUN_OPTIONS, iterations: 2000, warmupIterations: 200 };
 
 const SERVER_MIDDLEWARE: Record<(typeof SERVER_MIDDLEWARE_OPTIONS)[number], Middleware> = {
-  allowedMethodsRestricter,
   corsHandler,
-  csrf,
-  rateLimiter,
   requestSizeLimiter,
 };
 
 // The handlers module.ts registers for these options, in the order it registers them.
 // Each sits behind the option that enables it, so a disabled feature adds nothing to the chain.
-// Basic auth is left out: it is registered only with credentials, which neither configuration sets.
 const getServerChain = (options: ModuleOptions): Middleware[] =>
   SERVER_MIDDLEWARE_OPTIONS.filter((option) => options[option]).map((option) => SERVER_MIDDLEWARE[option]);
 

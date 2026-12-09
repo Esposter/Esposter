@@ -7,34 +7,34 @@ import { describe, expect, test } from "vitest";
 describe(getRouteSecurityRules, () => {
   const DEV_SERVER_URL = "http://localhost:3000";
   const ROUTE = "/api/**";
-  const RATE_LIMITER = { intervalInMilliseconds: 60_000, tokensPerInterval: 10 };
+  const REQUEST_SIZE_LIMITER = { maxRequestSizeInBytes: 10_000_000 };
   const options = getDefaultModuleOptions(false, DEV_SERVER_URL, false);
 
   test("a route rule's security key is kept under its route, and a route with none adds no entry", () => {
     expect.hasAssertions();
 
     expect(
-      getRouteSecurityRules({ "/": {}, [ROUTE]: { security: { rateLimiter: RATE_LIMITER } } }, options),
-    ).toStrictEqual({ [ROUTE]: { rateLimiter: RATE_LIMITER } });
+      getRouteSecurityRules({ "/": {}, [ROUTE]: { security: { requestSizeLimiter: REQUEST_SIZE_LIMITER } } }, options),
+    ).toStrictEqual({ [ROUTE]: { requestSizeLimiter: REQUEST_SIZE_LIMITER } });
   });
 
-  test("basicAuth is refused in a route rule, so no credential is written into a route the requests read", () => {
+  test("a key the module does not have is refused in a route rule, naming the route it is on", () => {
     expect.hasAssertions();
 
-    const security: SecurityRules = { basicAuth: { name: "user", pass: "secret" } };
+    const security = { basicAuth: { name: "user", pass: "secret" } } as SecurityRules;
 
     expect(() => getRouteSecurityRules({ [ROUTE]: { security } }, options)).toThrowErrorMatchingInlineSnapshot(
-      `[TypeError: nuxt-security-module: route /api/**: basicAuth cannot be set in a route rule]`,
+      `[TypeError: nuxt-security-module: route /api/**: (options): Unrecognized key: "basicAuth"]`,
     );
   });
 
   test("a route's option that breaks its schema is refused with the route it is on", () => {
     expect.hasAssertions();
 
-    const security = { rateLimiter: { intervalInMilliseconds: 0, tokensPerInterval: 10 } };
+    const security = { requestSizeLimiter: { maxRequestSizeInBytes: 0 } };
 
     expect(() => getRouteSecurityRules({ [ROUTE]: { security } }, options)).toThrowErrorMatchingInlineSnapshot(
-      `[TypeError: nuxt-security-module: route /api/**: rateLimiter.intervalInMilliseconds: must be more than zero milliseconds]`,
+      `[TypeError: nuxt-security-module: route /api/**: requestSizeLimiter.maxRequestSizeInBytes: must be more than zero bytes]`,
     );
   });
 });

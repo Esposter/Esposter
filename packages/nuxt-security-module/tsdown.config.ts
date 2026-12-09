@@ -11,10 +11,7 @@ const tsdownConfiguration: UserConfig = getTsdownConfigurationNuxtModule([
   "runtime/nitro/plugins/securityHeaders",
   "runtime/nitro/plugins/ssgHashes",
   "runtime/nitro/plugins/subresourceIntegrity",
-  "runtime/server/middleware/allowedMethodsRestricter",
-  "runtime/server/middleware/basicAuth",
   "runtime/server/middleware/corsHandler",
-  "runtime/server/middleware/csrf",
   "runtime/server/middleware/requestSizeLimiter",
 ]);
 

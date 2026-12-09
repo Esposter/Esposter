@@ -32,9 +32,9 @@ This file is an **index and a process**, never a reference. Anything explaining 
 | `packages/keyframe-store`             | `keyframe-store`             | Content-addressed version store: zstd keyframes and deltas              |
 | `packages/math-expression-compiler`   | `math-expression-compiler`   | Math expressions compiled to plain-number functions, mathjs-compatible  |
 | `packages/mjml-blocks`                | `mjml-blocks`                | MJML components as block types on the headless block editor             |
-| `packages/nuxt-security-module`       | `nuxt-security-module`       | Nuxt security module: headers, CSP, SRI, CORS, rate limit               |
+| `packages/nuxt-security-module`       | `nuxt-security-module`       | Nuxt security module: headers, CSP, SRI, CORS                           |
 | `packages/parse-tmx`                  | `parse-tmx`                  | Parser for Tiled Map Editor .tmx files                                  |
-| `packages/pitch-transcription`        | `pitch-transcription`        | Notes from a recording: Basic Pitch on ONNX Runtime, to MIDI            |
+| `packages/pitch-transcription`        | `pitch-transcription`        | Notes from a recording: Basic Pitch on ONNX Runtime                     |
 | `packages/shared`                     | `@esposter/shared`           | Shared TypeScript types, utilities and error classes                    |
 | `packages/shared-node`                | `@esposter/shared-node`      | Node-only tooling: download cache, child processes, bench reports       |
 | `packages/survey-expression`          | `survey-expression`          | Survey expression language: conditions, calculated values, validators   |

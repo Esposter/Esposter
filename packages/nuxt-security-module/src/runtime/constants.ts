@@ -22,14 +22,6 @@ export const SECURITY_HEADER_NAMES: Readonly<Record<keyof SecurityHeaders, strin
 };
 // The header that holds a route's Content-Security-Policy when the policy is reported rather than enforced
 export const CONTENT_SECURITY_POLICY_REPORT_ONLY_HEADER_NAME = "Content-Security-Policy-Report-Only";
-// The most keys the in-memory rate limiter counts at once, and the key every request with no address is counted under
-export const MAX_RATE_LIMIT_ENTRIES = 10_000;
-export const UNKNOWN_CLIENT_KEY = "unknown";
-// The methods that change state and carry a body, declared once for the CSRF check and the size limit that read it
-const STATE_CHANGING_METHODS: readonly string[] = ["DELETE", "PATCH", "POST", "PUT"];
-// The methods that change state, which a CSRF check guards, and the random bytes behind a CSRF token
-export const CSRF_UNSAFE_METHODS: readonly string[] = STATE_CHANGING_METHODS;
-export const CSRF_TOKEN_BYTE_LENGTH = 32;
 // The number of random bytes behind a nonce, which base64 encodes to a value no guess reproduces
 export const NONCE_BYTE_LENGTH = 18;
 // The placeholder a policy writes where the request's nonce goes
@@ -53,9 +45,5 @@ export const HTML_TAG_REGEX: RegExp = new RegExp(
 export const NONCE_TAG_NAMES: readonly string[] = ["link", "script", "style"];
 // The sections of a rendered page's HTML, in the order the document holds them
 export const HTML_SECTIONS = ["head", "bodyPrepend", "body", "bodyAppend"] as const;
-// The methods that carry a body the request size limit measures
-export const SIZE_LIMITED_METHODS: readonly string[] = STATE_CHANGING_METHODS;
-// The realm a basic auth challenge names when the configuration sets no message
-export const DEFAULT_BASIC_AUTH_REALM = "Please enter username and password";
-// The scheme an authorization header takes for name and password credentials
-export const BASIC_AUTHORIZATION_SCHEME = "Basic";
+// The methods that change state and carry a body, which the request size limit measures
+export const SIZE_LIMITED_METHODS: readonly string[] = ["DELETE", "PATCH", "POST", "PUT"];

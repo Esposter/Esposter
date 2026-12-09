@@ -108,7 +108,6 @@ export const security: NonNullable<NuxtConfig["security"]> = {
     // The header form of `frame-ancestors`, for a browser that reads only the older one
     xFrameOptions: "DENY",
   },
-  rateLimiter: false,
   // No route takes a larger body, since files travel to R2 by presigned url. Any route that takes one
   // Names its own limit in a route rule
   requestSizeLimiter: { maxRequestSizeInBytes: MAX_REQUEST_SIZE },

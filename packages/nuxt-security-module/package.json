@@ -1,7 +1,7 @@
 {
   "name": "nuxt-security-module",
   "version": "4.22.0",
-  "description": "Nuxt security module for Nitro 3 and h3 2 — security headers, a per-request nonce Content Security Policy, subresource integrity, CORS, allowed methods, basic auth and a request size limit.",
+  "description": "Nuxt security module for Nitro 3 and h3 2 — security headers, a per-request nonce Content Security Policy, subresource integrity, CORS and a request size limit.",
   "keywords": [
     "basic-auth",
     "content-security-policy",
@@ -42,17 +42,12 @@
       "source": "./src/runtime/nitro/plugins/routeRules.ts",
       "default": "./dist/runtime/nitro/plugins/routeRules.js"
     },
-    "./runtime/server/middleware/rateLimiter": {
-      "source": "./src/runtime/server/middleware/rateLimiter.ts",
-      "default": "./dist/runtime/server/middleware/rateLimiter.js"
-    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
       "./runtime/nitro/plugins/routeRules": "./dist/runtime/nitro/plugins/routeRules.js",
-      "./runtime/server/middleware/rateLimiter": "./dist/runtime/server/middleware/rateLimiter.js",
       "./package.json": "./package.json"
     }
   },

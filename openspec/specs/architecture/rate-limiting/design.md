@@ -58,10 +58,6 @@ A route answers a refusal with its own 429 (`/api/webhooks/{id}/{token}`, `/api/
 
 The API key plugin keeps its own per-key budget (`server/services/auth/apiKeyPlugin.ts`), sized from the standard points and window. It is better-auth's, its counts are kept in the key's row through the adapter, and it answers a different question from the user budgets: a key's calls, not a user's. It is the one limiter in the app that is not a binding, and whether it moves onto one is an open question for the owner.
 
-## Notes
-
-- `nuxt-security-module` ships a rate limiter and it is explicitly turned off (`rateLimiter: false`) — see [security posture](../security-posture/design.md).
-
 ## Key files
 
 Paths relative to `apps/web`; `packages/` ones to the repo root.
