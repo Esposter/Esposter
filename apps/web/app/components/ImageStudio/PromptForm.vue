@@ -33,7 +33,7 @@ const submit = () => {
 
 <!-- Enter creates and Shift+Enter starts a new line, so the box is the one place a prompt is written -->
 <template>
-  <UiForm v-model:is-valid="isValid" flex flex-col gap-2 w-full max-w-xl mx-a @submit="submit()">
+  <UiForm v-model:is-valid="isValid" flex flex-col gap-2 w-full @submit="submit()">
     <UiAlert v-if="error" status="error">{{ error }}</UiAlert>
     <!-- The box is the one field: its text is borderless inside it, and the button that makes the image sits in its
       corner, as a chat composer's does. Its focus ring is the box's, drawn once around it -->
