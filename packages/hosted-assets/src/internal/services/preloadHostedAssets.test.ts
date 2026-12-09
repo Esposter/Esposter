@@ -3,7 +3,6 @@ import type { MockInstance } from "vitest";
 
 import { HostedAssetStorageError } from "#src/internal/models/HostedAssetStorageError";
 import { preloadHostedAssets } from "#src/internal/services/preloadHostedAssets";
-import { HOSTED_ASSETS_CACHE_NAME } from "#src/services/constants";
 import { TEST_MODEL_URL, TEST_TERMS_URL } from "#src/services/constants.test";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
 import { createMockCache } from "@esposter/db-mock/cache";
@@ -60,6 +59,6 @@ describe(preloadHostedAssets, () => {
     expect(heldAfterFirstRun).toStrictEqual(new Set([TEST_MODEL_URL]));
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([TEST_TERMS_URL]);
     expect(retryError).toBeUndefined();
-    expect(retryOnHeld).toHaveBeenCalledOnce();
+    expect(retryOnHeld).toHaveBeenCalledTimes(1);
   });
 });
