@@ -1,9 +1,8 @@
 import type { MathExpressionParserState } from "#src/models/parser/MathExpressionParserState";
 
 import { MathExpressionTokenType } from "#src/models/parser/MathExpressionTokenType";
-import { checkIsDigitCharacter } from "#src/services/parser/token/checkIsDigitCharacter";
 import { getMathExpressionCharacter } from "#src/services/parser/token/getMathExpressionCharacter";
-import { takeMathExpressionMatching } from "#src/services/parser/token/takeMathExpressionMatching";
+import { checkIsDigitCharacter, takeWhile } from "@esposter/shared";
 
 // A binary, octal or hexadecimal literal takes only the digits its radix has, as mathjs does.
 // It takes a radix point and a word size after them. A prefix with no digit after it is a zero.
@@ -11,7 +10,7 @@ import { takeMathExpressionMatching } from "#src/services/parser/token/takeMathE
 export const readRadixNumber = (state: MathExpressionParserState, prefix: string, baseDigits: RegExp): void => {
   const checkBaseDigit = (character: string): boolean => baseDigits.test(character);
   state.index += 2;
-  let digits = takeMathExpressionMatching(state, checkBaseDigit);
+  let digits = takeWhile(state, checkBaseDigit);
   if (!digits) {
     state.index--;
     state.token = "0";
@@ -21,12 +20,12 @@ export const readRadixNumber = (state: MathExpressionParserState, prefix: string
   // Mathjs takes a radix point after the digits even when no digit follows it, so 0x1. is 1
   if (getMathExpressionCharacter(state, 0) === ".") {
     state.index++;
-    digits += `.${takeMathExpressionMatching(state, checkBaseDigit)}`;
+    digits += `.${takeWhile(state, checkBaseDigit)}`;
   }
   let wordSize = "";
   if (getMathExpressionCharacter(state, 0) === "i" && checkIsDigitCharacter(getMathExpressionCharacter(state, 1))) {
     state.index++;
-    wordSize = `i${takeMathExpressionMatching(state, checkIsDigitCharacter)}`;
+    wordSize = `i${takeWhile(state, checkIsDigitCharacter)}`;
   }
   state.token = `0${prefix}${digits}${wordSize}`;
   state.tokenType = MathExpressionTokenType.Number;

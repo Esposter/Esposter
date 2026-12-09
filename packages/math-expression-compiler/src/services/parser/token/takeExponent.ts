@@ -1,10 +1,9 @@
 import type { MathExpressionParserState } from "#src/models/parser/MathExpressionParserState";
 
 import { checkIsDecimalMark } from "#src/services/parser/token/checkIsDecimalMark";
-import { checkIsDigitCharacter } from "#src/services/parser/token/checkIsDigitCharacter";
 import { failExponent } from "#src/services/parser/token/failExponent";
 import { getMathExpressionCharacter } from "#src/services/parser/token/getMathExpressionCharacter";
-import { takeMathExpressionMatching } from "#src/services/parser/token/takeMathExpressionMatching";
+import { checkIsDigitCharacter, takeWhile } from "@esposter/shared";
 
 // Takes the exponent after a number's digits, if it has one, and yields the number's text with it
 export const takeExponent = (state: MathExpressionParserState, text: string): string => {
@@ -31,7 +30,7 @@ export const takeExponent = (state: MathExpressionParserState, text: string): st
     return partial;
   }
 
-  const taken = text + exponent + takeMathExpressionMatching(state, checkIsDigitCharacter);
+  const taken = text + exponent + takeWhile(state, checkIsDigitCharacter);
   if (checkIsDecimalMark(getMathExpressionCharacter(state, 0), getMathExpressionCharacter(state, 1)))
     failExponent(state, taken);
   return taken;

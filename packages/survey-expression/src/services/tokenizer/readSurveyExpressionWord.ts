@@ -1,14 +1,14 @@
 import type { SurveyExpressionTokenizerState } from "#src/models/SurveyExpressionTokenizerState";
 
 import { SurveyExpressionTokenType } from "#src/models/SurveyExpressionTokenType";
-import { advanceSurveyExpressionWhile } from "#src/services/tokenizer/advanceSurveyExpressionWhile";
 import { checkIsSurveyExpressionKeyword } from "#src/services/tokenizer/checkIsSurveyExpressionKeyword";
 import { checkIsSurveyExpressionWordCharacter } from "#src/services/tokenizer/checkIsSurveyExpressionWordCharacter";
+import { takeWhile } from "@esposter/shared";
 
 // Keywords read in any case, so a keyword's text is lowercased, and `true` and `false` are literals rather than names
 export const readSurveyExpressionWord = (state: SurveyExpressionTokenizerState): void => {
   const start = state.index;
-  advanceSurveyExpressionWhile(state, checkIsSurveyExpressionWordCharacter);
+  takeWhile(state, checkIsSurveyExpressionWordCharacter);
   const word = state.source.slice(start, state.index);
   const lowercasedWord = word.toLowerCase();
   if (["false", "true"].includes(lowercasedWord))

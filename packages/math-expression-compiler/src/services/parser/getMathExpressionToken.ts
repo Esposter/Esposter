@@ -1,13 +1,13 @@
 import type { MathExpressionParserState } from "#src/models/parser/MathExpressionParserState";
 
 import { MathExpressionTokenType } from "#src/models/parser/MathExpressionTokenType";
-import { checkIsDigitCharacter } from "#src/services/parser/token/checkIsDigitCharacter";
 import { checkIsWordStartCharacter } from "#src/services/parser/token/checkIsWordStartCharacter";
 import { getMathExpressionCharacter } from "#src/services/parser/token/getMathExpressionCharacter";
 import { readMathExpressionDelimiter } from "#src/services/parser/token/readMathExpressionDelimiter";
 import { readMathExpressionNumber } from "#src/services/parser/token/readMathExpressionNumber";
 import { readMathExpressionWord } from "#src/services/parser/token/readMathExpressionWord";
 import { skipMathExpressionSpaces } from "#src/services/parser/token/skipMathExpressionSpaces";
+import { checkIsDigitCharacter } from "@esposter/shared";
 
 // Reads the next token into the state, leaving it empty at the end of the formula.
 // A token that starts with a digit, or a dot before one, is a number.
