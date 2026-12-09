@@ -3,6 +3,7 @@ import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageS
 
 import { imageStudioSettingsSchema } from "#src/models/imageStudio/ImageStudioSettingsForm";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { EXAMPLE_PROMPTS } from "#src/services/imageStudio/constants";
 import { UiRules } from "#src/services/ui/UiRules";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
@@ -32,34 +33,39 @@ const submit = () => {
 
 <!-- Enter creates and Shift+Enter starts a new line, so the box is the one place a prompt is written -->
 <template>
-  <UiForm v-model:is-valid="isValid" flex flex-col gap-2 @submit="submit()">
+  <UiForm v-model:is-valid="isValid" flex flex-col gap-2 w-full max-w-xl mx-a @submit="submit()">
     <UiAlert v-if="error" status="error">{{ error }}</UiAlert>
-    <div flex gap-2 items-end>
+    <!-- The box is the one field: its text is borderless inside it, and the button that makes the image sits in its
+      corner, as a chat composer's does. Its focus ring is the box's, drawn once around it -->
+    <div class="composer" ui-field flex flex-col gap-1 p-2>
       <UiTextField
         v-model="prompt"
-        :rows="3"
+        is-borderless
+        is-label-hidden
+        :rows="1"
         :rules="promptRules"
         is-autofocus
-        is-label-hidden
         label="Prompt"
         placeholder="Describe the image you want"
-        flex-1
         @keydown.enter.exact="(event: KeyboardEvent) => {
           if (event.isComposing) return;
           event.preventDefault();
           submit();
         }"
       />
-      <UiButton v-if="isGenerating" :variant="UiButtonVariant.Quiet" @click="emit('cancel')"
-      >Cancel generation</UiButton>
-      <UiButton
-        v-else
-        type="submit"
-        :disabled="!isValid || !isSettingsValid || checkIsBlankText(prompt)"
-        :variant="UiButtonVariant.Accent"
-      >
-        Create
-      </UiButton>
+      <div flex justify-end>
+        <UiButton v-if="isGenerating" :variant="UiButtonVariant.Quiet" @click="emit('cancel')"
+        >Cancel generation</UiButton>
+        <UiButton
+          v-else
+          type="submit"
+          :disabled="!isValid || !isSettingsValid || checkIsBlankText(prompt)"
+          :variant="UiButtonVariant.Accent"
+        >
+          <UiIcon :meaning="UiIconMeaning.Create" />
+          Create
+        </UiButton>
+      </div>
     </div>
     <div v-if="!prompt" flex flex-wrap gap-1>
       <UiButton v-for="example of EXAMPLE_PROMPTS" :key="example" text-xs @click="prompt = example">
@@ -68,3 +74,11 @@ const submit = () => {
     </div>
   </UiForm>
 </template>
+
+<style scoped>
+/* The box is one field, so its focus ring is drawn once around the whole of it, not on the text inside. Unlayered, so it
+  wins over the field's own outline, which the library draws in its layer */
+.composer:focus-within {
+  outline: var(--ui-focus-ring);
+}
+</style>

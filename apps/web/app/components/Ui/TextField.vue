@@ -19,6 +19,9 @@ interface Props {
   // Takes focus as it appears: the browser's own autofocus when a dialog opens onto it, and `useAutofocus` when it
   // Mounts into a page, which leaves a reader who is typing elsewhere alone
   isAutofocus?: true | undefined;
+  // Drawn without a field of its own, for a surface around it that is the field: its text sits borderless inside that
+  // Surface, and the text grows with what is typed up to a small cap, then scrolls
+  isBorderless?: true | undefined;
   // Shown at the disabled opacity and never focused or typed in, as a native disabled control is
   isDisabled?: true | undefined;
   // Marks the field invalid with no message of its own, where a message the field's group shows stands for it
@@ -113,14 +116,17 @@ defineExpose({ element });
             :aria-describedby="error && errors.length === 0 ? errorId : attrs['aria-describedby']"
             :aria-invalid="error || isInvalid ? true : attrs['aria-invalid']"
             :aria-required="isRequired || undefined"
-            :class="{ 'ui-pill pl-10 pr-10': isSearch, 'pr-10': $slots.trailingInner }"
+            :class="[
+              { 'ui-pill pl-10 pr-10': isSearch, 'pr-10': $slots.trailingInner },
+              isBorderless
+                ? 'bg-transparent [color:inherit] [font:inherit] outline-none resize-none field-sizing-content max-h-32'
+                : 'resize-y ui-field',
+            ]"
             class="control disabled:cursor-default disabled:op-disabled"
             px-2
             py-1
             min-h-8
             w-full
-            resize-y
-            ui-field
             @keydown.esc="() => {
               if (isSearch && modelValue) modelValue = '';
             }"
