@@ -42,7 +42,7 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 | 1   | Survey node kinds declared once                     | 1     | about 40 of 116 lines                       | low           |
 | 2   | Editor shell takes one declaration per editor       | 2     | about 15 to 25, net of the new declarations | low to medium |
 | 3   | Dashboard grid reads its options from the dashboard | 3     | about 10 to 15                              | low to medium |
-| 4   | PDF viewer parts read the viewer that provides them | 4     | about 20 consumer lines, net near zero      | medium        |
+| 4   | PDF viewer parts read the viewer that provides them | none  | about 20 consumer lines, net near zero      | medium        |
 | 5   | Tween on a changing value                           | none  | about 8                                     | low           |
 
 ### 1. Survey node kinds declared once (phase 1)
@@ -108,15 +108,9 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 
 **Risk and proof.** Low to medium, since the grid's behaviour is unchanged and only its source of the options moves. Proof: the two scenarios of phase 3, the dashboard suites (`apps/web/app/components/Dashboard/Index.test.ts`, `apps/web/app/components/Dashboard/Grid/Index.test.ts`, `apps/web/app/components/Dashboard/Visual/Index.test.ts`, `apps/web/app/components/Dashboard/Visual/Group.test.ts` and `apps/web/app/components/Dashboard/Visual/Preview/Container.test.ts`).
 
-### 4. PDF viewer parts read the viewer that provides them (phase 4)
+### 4. PDF viewer parts read the viewer they sit in (rejected)
 
-**The repetition.** The viewer's index builds the document state and the annotations state, then passes each to seven parts as a prop: the toolbar, the sidebar, the search bar, the outline, the comments, the watermark dialog and the thumbnail rail. Each part declares a prop typed to the state. The sidebar also assembles its own page-scoped viewer object, so it can hand a part a view of one page.
-
-**After.** `vue-pdfjs-headless` gains `providePdfViewer` and `injectPdfViewer` as composables in its entry, and the viewer's index provides once. Each part injects the state it reads, and a part mounted with no viewer above it throws a named error. The package change is additive, so it is not breaking.
-
-**Consumer redesign and feedback.** The sidebar's page-scoped object is the awkwardness. Phase 4 decides whether the page view becomes a field of the provided state or a second provider beneath it, and records the choice here, so the sidebar stops assembling an object by hand.
-
-**Risk and proof.** Medium: every part's test mounts it with a provider, and the lines saved are about the consumer side only, since the package side is new. It is last for that reason. Proof: the two scenarios of phase 4, the PDF viewer suites (`apps/web/app/components/Pdf/Viewer/Toolbar.test.ts`, `apps/web/app/components/Pdf/Viewer/Sidebar.test.ts` and the rest of that folder) and the package's index test.
+**Rejected.** Injecting the viewer's state would remove about 20 consumer lines and add provide and inject plumbing to the package and the viewer, so the net gain is near zero. It swaps the explicit props each part reads one level from its parent for state it reads from an ancestor it cannot see in its template, so it takes no mistake away. The seven parts keep their props, and the sidebar keeps its page-scoped object.
 
 ### 5. Tween on a changing value (not phased)
 
@@ -127,15 +121,13 @@ Two files tween a value that changes: the dungeons bar component keeps a tween r
 1. **Survey node kinds** (candidate 1). Probes first: the two tests fail on the five maps. Then the view map and the ten consumers, then the deletion of the five maps and the sweep of their names.
 2. **Editor shell declaration** (candidate 2). The shell tests fail on the current props. Then one declaration per editor and the five editors move, with the page builder's registry decided in the phase. Then the removed props are deleted.
 3. **Dashboard grid options** (candidate 3). The two tests fail on the prop chain. Then the grid reads from the dashboard, the preview case is recorded, and the props are deleted.
-4. **PDF viewer state** (candidate 4). The two tests fail on the props. Then the package's composables, the viewer's provide, the seven parts' inject, and the sidebar's decision, then the deletion of the props.
 
 Each phase's tasks each name the test written first, and the scenario that test carries is quoted in the phase's first task.
 
 ## Decisions
 
-- **Four phases in one change, not a program.** The change holds exactly twelve open tasks, the limit the proposal rule sets. Rejected: a program of four changes, which would split one pattern across four folders that each restate it.
+- **Phases in one change, not a program.** The change's open tasks stay within the task limit the proposal rule sets. Rejected: a program of one change per phase, which would split one pattern across folders that each restate it.
 - **Consumer redesign in the phase that changes the component.** Rejected: a call-for-call swap in a later sweep, which leaves the component with the old and the new shape at once, and the no-compatibility-debt rule refuses that.
-- **Provide and inject for the PDF viewer, not a prop object.** Rejected: one prop object passed to each part, which keeps seven declarations and seven bindings. Injection throws a named error where a part has no viewer, so a missing provider is visible.
 - **The survey view map in the app, not the engine.** Rejected: moving it into `vue-survey-engine-headless`, which would make a headless package import the app's icons and components.
 - **The editor declaration beside its layout, with the registry where it is built.** Rejected: moving every registry into `vue-editor-layout-headless`, which would make a headless package import the app's components.
 - **The context stays in each editor.** Rejected: a shell-computed context, since the selection an editor reports differs in kind, and a shell that knew all of them would be the editors' logic in one place.
@@ -186,13 +178,4 @@ Each phase's tasks each name the test written first, and the scenario that test 
 | `apps/web/app/components/Dashboard/Visual/Group.vue`                    | a component passing the grid options down, moved in phase 3                        |
 | `apps/web/app/components/Dashboard/Visual/Preview/Container.vue`        | the preview, whose draw of the open dashboard or another one decides phase 3       |
 | `apps/web/app/components/Dashboard/Editor/Content.vue`                  | the editor content binding the compact type, whose bindings are removed in phase 3 |
-| `apps/web/app/components/Pdf/Viewer/Index.vue`                          | the viewer, providing its state in phase 4                                         |
-| `apps/web/app/components/Pdf/Viewer/Toolbar.vue`                        | a viewer part, injecting its state in phase 4                                      |
-| `apps/web/app/components/Pdf/Viewer/Sidebar.vue`                        | a viewer part whose page-scoped object phase 4 decides, injecting its state        |
-| `apps/web/app/components/Pdf/Viewer/SearchBar.vue`                      | a viewer part, injecting its state in phase 4                                      |
-| `apps/web/app/components/Pdf/Viewer/Outline.vue`                        | a viewer part, injecting its state in phase 4                                      |
-| `apps/web/app/components/Pdf/Viewer/Comments.vue`                       | a viewer part, injecting its state in phase 4                                      |
-| `apps/web/app/components/Pdf/Viewer/WatermarkDialog.vue`                | a viewer part, injecting its state in phase 4                                      |
-| `apps/web/app/components/Pdf/Viewer/ThumbnailRail.vue`                  | a viewer part, injecting its state in phase 4                                      |
-| `packages/vue-pdfjs-headless/src/index.ts`                              | the package entry, exporting the provide and inject composables in phase 4         |
 | `openspec/changes/architecture-scene-components/design.md`              | the scene change, excluded here and named as the first instance of the pattern     |
