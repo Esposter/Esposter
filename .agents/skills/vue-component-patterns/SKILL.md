@@ -58,7 +58,7 @@ Emit names are **present-tense verbs**: `delete`, `update`, `create`, `save`, `s
 
 For state-sync emits, use the `update:x` form where `x` is the state name (`"update:copied": [boolean]`) — the verb stays present tense; the state name may be any shape.
 
-Emit names take **camelCase** segments (`startTrial`, `levelUp`), never a hyphen. A scoped name puts a colon between its scope and its event (`open:menu`, `upload:file`, `start:displayWidth`), and a template listener writes the same name (`@open:menu`); `script/custom-event-name-casing` and `vue/scoped-event-names` enforce both. No emit is hyphenated, so no listener is either.
+Emit names take **camelCase** segments (`startTrial`, `levelUp`), never a hyphen. A scoped name puts a colon between its scope and its event (`open:menu`, `upload:file`, `start:displayWidth`), and a template listener writes the same name (`@open:menu`); `script/custom-event-name-casing` and `vue/scoped-event-names` enforce both. A listener on a camelCase emit is written hyphenated (`@start-trial`), since `vue/v-on-event-hyphenation` requires it and autofixes a camelCase listener to that form; the declaration stays camelCase.
 
 ## Template Handlers Stay Inline
 
