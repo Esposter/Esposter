@@ -89,8 +89,8 @@ defineSlots<{
 }>();
 defineProps<Props>();
 const emit = defineEmits<{
-  openMap: [];
   "open:menu": [];
+  openMap: [];
   // A row of the prompts pressed itself, which acts on it as F acts on the selected row
   press: [id: string];
 }>();
