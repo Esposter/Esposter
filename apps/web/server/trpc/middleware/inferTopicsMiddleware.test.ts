@@ -12,8 +12,8 @@ import { createMockUser } from "#server/trpc/createMockUser.test";
 import { createCallerFactory, publicProcedure, router } from "#server/trpc/index";
 import { ROW_VERSIONS_HEADER } from "#shared/services/realtime/constants";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
-import { getWokenTopics, inJsonArray } from "@esposter/db";
-import { getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
+import { inJsonArray } from "@esposter/db";
+import { getMockPublishedTopics, getWokenTopics, MockPublishedTopics } from "@esposter/db-mock";
 import {
   getBlobTopic,
   getStorageBucketBindingName,

@@ -2,11 +2,10 @@ import type { RecordedStatement } from "#src/models/realtime/RecordedStatement";
 
 import { computeReadTopics } from "#src/services/realtime/computeReadTopics";
 import { computeWriteTopics } from "#src/services/realtime/computeWriteTopics";
-import { getWokenTopics } from "#src/services/realtime/getWokenTopics";
 import { insertUser } from "#src/services/realtime/insertUser.test";
 import { recordStatements } from "#src/services/realtime/recordStatements";
 import { inJsonArray } from "#src/services/shared/inJsonArray";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, getWokenTopics } from "@esposter/db-mock";
 import {
   bookmarksInApp,
   invitesInMessage,

@@ -13,8 +13,8 @@ import {
   WRITE_RETRY_DELAY_MS,
 } from "#src/services/room/constants";
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
-import { getWokenTopics, incrementMentionCounts, toMergedPage } from "@esposter/db";
-import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
+import { incrementMentionCounts, toMergedPage } from "@esposter/db";
+import { createMockDb, createMockObjectState, getWokenTopics, QueueJobMessagesMap } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import {
   AppNotificationType,

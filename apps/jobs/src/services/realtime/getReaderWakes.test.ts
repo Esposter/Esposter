@@ -1,7 +1,7 @@
 import type { Database, Topic } from "@esposter/db-schema";
 
-import { computeReadTopics, getWokenTopics, recordStatements } from "@esposter/db";
-import { MockPublishedTopics } from "@esposter/db-mock";
+import { computeReadTopics, recordStatements } from "@esposter/db";
+import { getWokenTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { describe } from "vitest";
 
 // The topics a reader watches that the publishes made so far wake. The reader's statements run through the recorder

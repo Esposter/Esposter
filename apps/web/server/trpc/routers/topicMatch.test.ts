@@ -14,9 +14,9 @@ import {
   computeStatementReadSet,
   computeWriteTopics,
   getSchemaTables,
-  getWokenTopics,
   recordStatements,
 } from "@esposter/db";
+import { getWokenTopics } from "@esposter/db-mock";
 import {
   bookmarksInApp,
   NotificationType,

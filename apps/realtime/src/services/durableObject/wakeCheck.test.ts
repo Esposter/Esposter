@@ -1,7 +1,7 @@
 import type { ColumnTopic } from "@esposter/db-schema";
 
 import { RealtimeObject } from "#src/durableObjects/RealtimeObject";
-import { getWokenTopics } from "@esposter/db";
+import { getWokenTopics } from "@esposter/db-mock";
 import { describe, expect } from "vitest";
 
 // The contract an observed object answers: each method answers a promise of its result, as the object's RPC stub does.

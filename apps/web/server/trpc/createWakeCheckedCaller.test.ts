@@ -6,8 +6,7 @@ import type { AnyRouter } from "@trpc/server";
 import { wakeCheck } from "#server/trpc/liveTopicWakeCheck.test";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { transformer } from "#shared/services/trpc/transformer";
-import { getWokenTopics } from "@esposter/db";
-import { MockPublishedTopics } from "@esposter/db-mock";
+import { getWokenTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { getResultAsync } from "@esposter/shared";
 import { describe } from "vitest";
 
