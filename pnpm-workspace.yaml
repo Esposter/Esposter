@@ -121,7 +121,7 @@ catalog:
   "@vizejs/nuxt": ^0.867.0
   "@vizejs/unplugin": ^0.867.0
   "@vizejs/vite-plugin": ^0.867.0
-  "@vue/compiler-core": ^3.5.47
+  "@vue/compiler-core": ^3.6.0-rc.18
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
   "@vueuse/core": ^15.1.0
@@ -206,7 +206,7 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.867.0
-  vue: ^3.5.47
+  vue: ^3.6.0-rc.18
   vue-router: ^5.6.1
   web-push: ^4.0.0
   wrangler: ^4.172.1
