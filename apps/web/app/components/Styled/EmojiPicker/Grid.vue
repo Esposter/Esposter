@@ -15,7 +15,7 @@ const { emojis } = defineProps<Props>();
 // Hover is reported with no emoji when the pointer leaves an emoji, because whatever is showing the preview has
 // Standing content of its own to put back — a preview that outlived the pointer would hold that space for good.
 // Crossing from one emoji to the next reports the leave before the enter, which Vue renders as one update
-defineEmits<{ hover: [emoji?: PickableEmoji]; select: [emoji: PickableEmoji] }>();
+const emit = defineEmits<{ hover: [emoji?: PickableEmoji]; select: [emoji: PickableEmoji] }>();
 const grid = useTemplateRef("grid");
 // The emoji holding the one tab stop, by its place in the grid. A new list starts its tab stop at its first emoji, so a
 // Search does not carry the stop over to whatever happens to sit at the same place in the results
@@ -100,12 +100,12 @@ const onGridKeydown = useGridKeyboard({
           px-0
           aspect-square
           ui-title
-          @blur="$emit('hover')"
-          @click="$emit('select', emoji)"
-          @focus="$emit('hover', emoji)"
-          @keydown.enter.prevent="$emit('select', emoji)"
-          @mouseenter="$emit('hover', emoji)"
-          @mouseleave="$emit('hover')"
+          @blur="emit('hover')"
+          @click="emit('select', emoji)"
+          @focus="emit('hover', emoji)"
+          @keydown.enter.prevent="emit('select', emoji)"
+          @mouseenter="emit('hover', emoji)"
+          @mouseleave="emit('hover')"
         >
           <StyledEmoji :emoji :skin-tone />
         </button>

@@ -200,6 +200,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/one-component-per-file": "error",
       "script/order-in-components": "error",
       "script/prefer-computed": "error",
+      "script/prefer-define-emits-binding": "error",
       "script/prefer-define-options": "error",
       "script/prefer-use-attrs": "error",
       "script/prefer-use-id": "error",
