@@ -44,7 +44,7 @@ const contextMenuProps = getContextMenuProps(emoji.emojiTag, () => [
 <template>
   <UiTooltip :label="description">
     <template #default="{ activatorProps }">
-      <!-- oxlint-disable vue/scoped-event-names -- limit: the browser fires contextmenu on this element, and no component emits it, so the rule cannot tell the native listener from an emitted event -->
+      <!-- oxlint-disable vue/scoped-event-names -- limit: a native contextmenu listener, not an emitted event -->
       <UiButton
         :="mergeProps(activatorProps, contextMenuProps)"
         :aria-pressed="isReacted"
