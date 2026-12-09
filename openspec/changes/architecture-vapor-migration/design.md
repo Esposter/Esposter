@@ -58,11 +58,10 @@ The headless packages the scope named (canvas frame, grid layout, editor layout,
 
 The pilot lands only when every gate passes, and each gate's numbers are recorded here with the commit that measured them. The thresholds below were fixed before the option was switched on, so the measurement cannot move them.
 
-- **Bundle threshold.** The consumer bundle's gzip size with the option on stays within 10% of its baseline, which is the gzip size of the package's entry bundled with Vue and three external, as measured on the virtual-DOM build.
 - **Render threshold.** The mean of each bench run with the option on does not exceed its baseline mean by more than the baseline's own margin of error.
 - **Test threshold.** The package's suite passes with the option on, and no assertion is edited to pass.
 
-- **Bundle size.** The package's built output, gzipped, before and after the option. The repository's bundle record is written by the review, so the number here is a local build, read only for the change.
+- **Bundle size, recorded and not gated.** The package's built output, gzipped, before and after the option. No threshold applies: the owner withdrew the bundle gate, and the program is judged on parity, frame time, no TresJS import left and the Vapor-only end state. The repository's bundle record is written by the review, so the number here is a local build, read only for the change.
 - **Render benchmark.** A `*.bench.ts` beside the source mounts a list of 1,000 scene pieces with the option off and on, following the bench skill. The committed `*.bench.md` is the number a session quotes.
 - **Package tests.** The package's own suite passes with the option on.
 - **Interop boundary.** The pilot's components mount inside the app's virtual-DOM harness, and a virtual-DOM parent passes its slots and provides to them, as the proof test checks.
@@ -72,7 +71,7 @@ The pilot lands only when every gate passes, and each gate's numbers are recorde
 
 ### Pilot measurements
 
-Recorded in the order the tasks name them. The baseline is the package on the virtual DOM, measured on the commit that adds the bench.
+Recorded in the order the tasks name them. The baseline is the package on the virtual DOM, measured on the commit that adds the bench. These baseline numbers are pre-reshape: the Vue packages design review's verdict is to reshape `vue-threejs-headless` (it has no consumers today), so the baseline is re-taken after that reshape, and the figures below stand as the pre-reshape record.
 
 - **Baseline, package build.** 38 emitted modules: 26,306 bytes raw and 11,977 bytes gzipped in sum.
 - **Baseline, consumer bundle.** The package's entry with every export kept, minified, Vue and three external: 8,697 bytes raw and 3,287 bytes gzipped.
@@ -109,6 +108,7 @@ The owner asked that the virtual-DOM renderer leave the client bundle once every
 - **The release candidate stays on its caret, with the Vue line held from automerge.** Rejected: a `followTag` pin for the Vue line, which the caret rule reserves for an exact pin, and a range that excludes the candidate, which would leave the Vapor API unreachable.
 - **The pilot is `vue-threejs-headless`.** Rejected: `genshin-world`, whose TresJS custom renderer has no Vapor form; `vue-phaserjs`, whose components wrap Phaser objects that render no DOM; and the composable-only headless packages, which have no component to switch.
 - **A Vapor-only check measures the renderer's modules, not its text.** Rejected: a grep over the output, which a comment or a string would trip, and a size ceiling, which the bundle record already is and which cannot say which code is present.
+- **The browser suites reach Vue's renderer through `@vue/test-utils`' own extension, not a package's devDependency.** `@vue/test-utils` imports `renderToString` from `@vue/server-renderer` when it loads, and declares that only as an optional peer, so the suites fail to import unless a package links it; the workspace's `packageExtensions` gives test-utils the dependency at the candidate's release. Rejected: a devDependency in each genshin package, which no source file imports, so knip reports it unused; and an alias in the browser configs, which points `vue/server-renderer`'s own re-export back at itself.
 
 ## Upstream gaps
 
