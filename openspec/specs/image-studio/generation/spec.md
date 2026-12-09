@@ -59,10 +59,10 @@ The page SHALL fail a generation whose GPU device is lost or whose allocation is
 
 ### Requirement: A saved image carries its settings
 
-A saved image SHALL carry its prompt, seed, size, steps and model in the file.
+A saved image SHALL carry its prompt, seed, size, steps, model, sampler, guidance and the hash of the lock that names the model's files in the file.
 
 #### Scenario: A saved image carries its settings
 
 - **GIVEN** an image generated at the detailed size
 - **WHEN** the user saves it
-- **THEN** the PNG's text chunks hold the prompt, the seed, the size of 1024, the steps of 8 and the model
+- **THEN** the PNG's text chunks hold the prompt, the seed, the size of 1024, the steps of 8, the model, the sampler, the guidance and the lock's hash

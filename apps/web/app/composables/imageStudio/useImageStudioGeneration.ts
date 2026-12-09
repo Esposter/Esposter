@@ -1,10 +1,13 @@
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { MODEL_NAME } from "#src/services/imageStudio/constants";
+import { MODEL_NAME, SAMPLER_NAME } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
+import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
+import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { getResultAsync } from "@esposter/shared";
+import { GUIDANCE_SCALE } from "image-diffusion";
 
 const cancelGeneration = () => {
   getImageStudioClient().cancel();
@@ -56,11 +59,15 @@ export const useImageStudioGeneration = () => {
     );
     isGenerating.value = false;
     if (image === undefined) return;
-    // The settings are written into the saved file, so a reader can tell what made the image
-    await getResultAsync(() =>
+    // The settings are written into the saved file, so a reader can tell what made the image, down to the build of the
+    // Model, which is the hash of the lock that names its files
+    await getResultAsync(async () =>
       encodeImageStudioPng(image, {
+        guidance: String(GUIDANCE_SCALE),
+        lockVersion: await getSha256Hex(new TextEncoder().encode(JSON.stringify(imageStudioLock))),
         model: MODEL_NAME,
         prompt: settings.prompt,
+        sampler: SAMPLER_NAME,
         seed: String(settings.seed),
         size: String(settings.size),
         steps: String(settings.steps),

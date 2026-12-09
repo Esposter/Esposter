@@ -22,7 +22,10 @@ export const DOWNLOAD_CLOCK_INTERVAL_MS: number = Temporal.Duration.from({ secon
 export const NETA_LUMINA_FOLDER = "neta-lumina/";
 // The model's name, as the page and a saved image's settings give it
 export const MODEL_NAME = "Neta Lumina";
-// The quality tags the image is steered away from, as the reference workflow's negative prompt carries them
+// The sampler the image is drawn with, as a saved image's settings name it
+export const SAMPLER_NAME = "DPM-Solver++ 2M";
+// The quality tags the image is steered away from, copied verbatim from the reference workflow's negative node after
+// Its prefix, missing separator after "image" included. That workflow's JSON is not in the repository
 export const NEGATIVE_PROMPT = "ai generated image.blurry, worst quality, low quality";
 // The way to a first image, which the page shows while the model is not yet ready
 export const IMAGE_STUDIO_STEPS: readonly string[] = ["Get the model", "Load it on your graphics card", "Create"];

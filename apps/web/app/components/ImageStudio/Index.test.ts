@@ -6,6 +6,13 @@ import type { Mock } from "vitest";
 
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
 import ImageStudioPage from "#src/pages/image-studio.vue";
+import {
+  DEFAULT_GENERATION_STEP_COUNT,
+  MODEL_NAME,
+  SAMPLER_NAME,
+  STANDARD_IMAGE_SIZE,
+} from "#src/services/imageStudio/constants";
+import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { useAlertStore } from "#src/store/alert";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 import { useLayoutStore } from "#src/store/layout";
@@ -13,6 +20,7 @@ import { createMockCache } from "@esposter/db-mock/cache";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { getHostedAssetUrl } from "hosted-assets";
+import { GUIDANCE_SCALE } from "image-diffusion";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => {
@@ -79,7 +87,9 @@ vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
 // A finished image is encoded to a PNG the test does not read, so the encoder is replaced
 vi.mock(import("#src/services/imageStudio/encodeImageStudioPng"), () => ({
-  encodeImageStudioPng: () => Promise.resolve(new Blob()),
+  encodeImageStudioPng: vi.fn<(image: GeneratedImage, parameters: Record<string, string>) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob()),
+  ),
 }));
 vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
   getImageStudioClient: () => ({ cancel, generate, load }),
@@ -455,6 +465,35 @@ describe("imageStudio", () => {
     await findButton(component, "New random seed").trigger("click");
 
     expect(settings.value.seed).not.toBe(seed);
+  });
+
+  test("a saved image's settings name its sampler, guidance and the build of the model it was made from", async () => {
+    expect.hasAssertions();
+
+    const image: GeneratedImage = { height: 16, pixels: new Uint8ClampedArray(16 * 16 * 4), width: 16 };
+    generate.mockResolvedValueOnce(image);
+    // The encoder's stand-in Blob is not one the browser's object URL takes, so the URL is stood in for too
+    const createObjectUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:image");
+    const encode = vi.mocked(encodeImageStudioPng);
+    encode.mockClear();
+    const component = await mountWithPrompt();
+    const imageStudioSettingsStore = useImageStudioSettingsStore();
+    const { settings } = storeToRefs(imageStudioSettingsStore);
+    await component.get("form").trigger("submit");
+    await flushPromises();
+
+    expect(encode).toHaveBeenCalledExactlyOnceWith(image, {
+      guidance: String(GUIDANCE_SCALE),
+      lockVersion: expect.stringMatching(/^[0-9a-f]{64}$/u),
+      model: MODEL_NAME,
+      prompt: "a",
+      sampler: SAMPLER_NAME,
+      seed: String(settings.value.seed),
+      size: String(STANDARD_IMAGE_SIZE),
+      steps: String(DEFAULT_GENERATION_STEP_COUNT),
+    });
+
+    createObjectUrl.mockRestore();
   });
 
   test("creates use the panel's seed", async () => {

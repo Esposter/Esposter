@@ -27,7 +27,7 @@ The sessions speak one contract, which the converter matches, its tensor names b
 
 The tokenizer is the caller's, since the package does not carry Gemma's. After each step, and once more after decoding, the pipeline reads the cancel signal, and leaving the page raises it. The worker runs one load or generation at a time, so a page opened again waits its turn rather than releasing sessions in use. Each side of an image is a multiple of `IMAGE_SIZE_STEP`. A lost device or a refused allocation releases the sessions, and the next generation creates them again. WebGPU tells a page nothing about a card's memory, so the page offers a standard size, 512 pixels, and a larger one, 1024 pixels, that is about four times slower; fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
 
-A saved PNG carries the prompt, seed, size, steps and model in `iTXt` chunks.
+A saved PNG carries the prompt, seed, size, steps, model, sampler, guidance and the hash of the lock that names the model's files in `iTXt` chunks. The hash names the build, so a saved image still says which files made it after the lock moves on.
 
 ## The page
 
