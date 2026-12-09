@@ -90,9 +90,9 @@ The API is one function, `checkContainsProfanity(text, { isWholeWord })`. It is 
 | `packages/shared/src/services/profanity/checkContainsProfanity.ts`       | The check: a whole-word or substring regex, built once         |
 | `packages/shared/src/services/profanity/checkContainsProfanity.test.ts`  | The tests of the check, named for the upstream issues they pin |
 | `packages/shared/src/internal/services/profanity/englishProfaneWords.ts` | The English word list, copied from the upstream package        |
-| `packages/shared/src/services/profanity/NOTICE`                          | The MIT notice for the copied word list                        |
+| `packages/shared/src/internal/services/profanity/NOTICE`                 | The MIT notice for the copied word list                        |
 
 ## Sources
 
 - [@2toad/profanity](https://github.com/2Toad/Profanity) — the upstream repository, its tests and its issue tracker.
-- `packages/shared/src/services/profanity/NOTICE` — the MIT notice for the copied word list.
+- `packages/shared/src/internal/services/profanity/NOTICE` — the MIT notice for the copied word list.
