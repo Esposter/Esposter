@@ -4,13 +4,15 @@ import { InitialBannerKindWishPityMap } from "#src/services/wish/InitialBannerKi
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
+// A copy of the initial pity, since a session writes the counters it holds and must never write the module's constant
+const createWishPityMap = (): GenshinSaveState["wishPityMap"] => structuredClone(InitialBannerKindWishPityMap);
 // The Wish counters the player holds: the copies of each character the wishes have granted, the pity each banner's
 // Wishes have built, and the wishes made. A Wish's spend and its pity are one save, and the session starts the store
 // With the save's and stops it as it unmounts
 export const useWorldWishStore = defineStore("world/wish", () => {
   const characterCopyCountMap = shallowRef<ReadonlyMap<number, number>>(new Map());
   const wishHistory = ref<GenshinSaveState["wishHistory"]>([]);
-  const wishPityMap = ref<GenshinSaveState["wishPityMap"]>(InitialBannerKindWishPityMap);
+  const wishPityMap = ref<GenshinSaveState["wishPityMap"]>(createWishPityMap());
   const start = (saved: Pick<GenshinSaveState, "characterCopyCountMap" | "wishHistory" | "wishPityMap">) => {
     characterCopyCountMap.value = saved.characterCopyCountMap;
     wishHistory.value = saved.wishHistory;
@@ -19,7 +21,7 @@ export const useWorldWishStore = defineStore("world/wish", () => {
   const stop = () => {
     characterCopyCountMap.value = new Map();
     wishHistory.value = [];
-    wishPityMap.value = InitialBannerKindWishPityMap;
+    wishPityMap.value = createWishPityMap();
   };
 
   return { characterCopyCountMap, start, stop, wishHistory, wishPityMap };

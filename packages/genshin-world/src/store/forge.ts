@@ -2,15 +2,18 @@ import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeForgeDefinitions } from "#src/services/forging/computeForgeDefinitions";
 import { computeForgeWeapons } from "#src/services/forging/computeForgeWeapons";
-import { FIRST_FORGE_RECIPE_ID } from "#src/services/forging/constants";
+import { FIRST_FORGE_RECIPE_ID, FORGE_CLOCK_INTERVAL_MS } from "#src/services/forging/constants";
 import { createForgeProgress } from "#src/services/forging/createForgeProgress";
 import { readMondstadtBlacksmithPlace } from "#src/services/forging/readMondstadtBlacksmithPlace";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { useWorldRecordsStore } from "#src/store/records";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { useIntervalFn } from "@vueuse/core";
 import { ForgeTab } from "genshin-interface";
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref, shallowRef } from "vue";
@@ -21,6 +24,8 @@ import { computed, ref, shallowRef } from "vue";
 export const useWorldForgeStore = defineStore("world/forge", () => {
   const worldRecordsStore = useWorldRecordsStore();
   const { records } = storeToRefs(worldRecordsStore);
+  const worldScreenStore = useWorldScreenStore();
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow, onWorldReady } = worldSessionStore;
   const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
@@ -40,9 +45,19 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   const setForgeNow = (nextNow: Temporal.Instant) => {
     forgeNow.value = nextNow;
   };
+  // The forge's clock is read again each interval while the forge screen is open, so its queues' time left moves. It
+  // Runs from the session's start to its stop
+  const forgeClock = useIntervalFn(
+    () => {
+      if (screenKind.value === ScreenKind.Forge) setForgeNow(getWorldNow());
+    },
+    FORGE_CLOCK_INTERVAL_MS,
+    { immediate: false },
+  );
   const start = (saved: Pick<GenshinSaveState, "forgeLearnedRecipeIds">) => {
     forgeNow.value = getWorldNow();
     forgeProgress.value = { ...createForgeProgress(getWorldNow()), learnedRecipeIds: saved.forgeLearnedRecipeIds };
+    forgeClock.resume();
     onWorldReady(() => {
       getSynchronizedFunction(() =>
         getResultAsync(() => readMondstadtBlacksmithPlace(worldSessionStore.gameDataBaseUrl)).match(
@@ -57,6 +72,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     });
   };
   const stop = () => {
+    forgeClock.pause();
     blacksmithPlace.value = undefined;
     forgeAmount.value = 1;
     forgeProgress.value = createForgeProgress(Temporal.Now.instant());

@@ -42,13 +42,13 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
   // After its Dwell
   const autoRecoverSetting = shallowRef<AutoRecoverSetting>(createAutoRecoverSetting());
   let autoRecoverDwell: AutoRecoverDwell = { isRecovered: false, seconds: 0 };
+  // The landmarks' watch, made by the session's start and stopped by its stop, so a session that has ended leaves
+  // No watch on the map behind
+  let stopLandmarkWatch: (() => void) | undefined;
   const travelerElement = computed(() => computeTravelerElement(resonatedRegionIds.value));
   const travelerBonusLines = computed(() =>
     getTravelerElementBonusLines(resonatedRegionIds.value, finishedMainQuestIds.value.has(TRAVELER_BONUS_QUEST_ID)),
   );
-  watch(unlockedLandmarkIds, (landmarkIds) => {
-    resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
-  });
   // Auto-recover runs once a stand by a statue's base reaches its dwell, with the switch on
   const stepAutoRecover = ({
     deltaSeconds,
@@ -81,8 +81,13 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
       amount: RESTORATIVE_POWER_PER_STATUE * resonatedRegionIds.value.length,
       changedAt: getWorldNow(),
     };
+    stopLandmarkWatch = watch(unlockedLandmarkIds, (landmarkIds) => {
+      resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
+    });
   };
   const stop = () => {
+    stopLandmarkWatch?.();
+    stopLandmarkWatch = undefined;
     resonatedRegionIds.value = [];
     restorativePower.value = { amount: 0, changedAt: Temporal.Now.instant() };
     autoRecoverSetting.value = createAutoRecoverSetting();
