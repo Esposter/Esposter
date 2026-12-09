@@ -78,11 +78,11 @@ const download = () => {
       </UiAlert>
       <p text-sm text-muted>
         Downloading accepts the
+        <NuxtLink :to="GEMMA_TERMS_URL" external target="_blank" text-info hover:underline>Gemma Terms of Use</NuxtLink>
+        and the
         <NuxtLink :to="GEMMA_PROHIBITED_USE_POLICY_URL" external target="_blank" text-info hover:underline
         >Gemma Prohibited Use Policy</NuxtLink
-        >, which forbids sexually explicit content. The model's text encoder is Gemma 2, under the
-        <NuxtLink :to="GEMMA_TERMS_URL" external target="_blank" text-info hover:underline>Gemma Terms of Use</NuxtLink
-        >.
+        >, which forbids sexually explicit content. The model's text encoder is Gemma 2, under those terms.
       </p>
       <UiButton :disabled="!hasRoom" :variant="UiButtonVariant.Accent" w-full @click="download()">
         Download {{ formatBytes(pendingBytes) }}
