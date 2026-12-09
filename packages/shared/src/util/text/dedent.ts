@@ -1,6 +1,3 @@
-import type { Dedent } from "#src/internal/models/text/Dedent";
-import type { DedentOptions } from "#src/internal/models/text/DedentOptions";
-
 interface Character {
   escapable: boolean;
   value: string;
@@ -39,13 +36,6 @@ const toCharacters = (text: string, escapable: boolean): Character[] =>
   text.split("").map((value) => ({ escapable, value }));
 
 const isWhitespace = (character: Character) => WHITESPACE_REGEX.test(character.value);
-
-const alignValue = (value: string, precedingText: string) => {
-  const currentLine = precedingText.slice(precedingText.lastIndexOf(LINE_FEED) + 1);
-  const indentation = /^\s+/u.exec(currentLine)?.[0];
-
-  return indentation ? value.replaceAll(LINE_FEED, `${LINE_FEED}${indentation}`) : value;
-};
 // A backslash only escapes what the template wrote itself, so a backslash inside a value is never one
 const isEscapeStart = (characters: Character[], index: number) => {
   const character = characters[index];
@@ -201,41 +191,22 @@ const cookCharacters = (characters: Character[]) => {
 
   return result;
 };
+// A template's escapes are its own to cook; a plain string is taken as typed, so only a template escapes
+export const dedent = (strings: string | TemplateStringsArray, ...values: unknown[]): string => {
+  const isTemplate = typeof strings !== "string";
+  const raws = isTemplate ? strings.raw : [strings];
 
-const createDedent = (options: DedentOptions): Dedent => {
-  const dedent = (strings: string | TemplateStringsArray, ...values: unknown[]) => {
-    const isTemplate = typeof strings !== "string";
-    const raws = isTemplate ? strings.raw : [strings];
-    const { alignValues = false, escapeSpecialCharacters = isTemplate, trimWhitespace = true } = options;
+  const parts: Character[][] = [];
+  for (const [index, raw] of raws.entries()) {
+    parts.push(toCharacters(raw, true));
 
-    let precedingText = "";
-    const parts: Character[][] = [];
-    for (const [index, raw] of raws.entries()) {
-      parts.push(toCharacters(raw, true));
-      precedingText += raw;
+    if (index < values.length) parts.push(toCharacters(String(values[index]), false));
+  }
 
-      if (index < values.length) {
-        const value = String(values[index]);
-        const alignedValue = alignValues ? alignValue(value, precedingText) : value;
-        parts.push(toCharacters(alignedValue, false));
-        precedingText += alignedValue;
-      }
-    }
+  let characters = parts.flat();
+  if (isTemplate) characters = removeLineContinuations(characters);
 
-    let characters = parts.flat();
-    if (escapeSpecialCharacters) characters = removeLineContinuations(characters);
+  characters = trimCharacters(dedentCharacters(characters));
 
-    characters = dedentCharacters(characters);
-    if (trimWhitespace) characters = trimCharacters(characters);
-
-    return escapeSpecialCharacters
-      ? cookCharacters(characters)
-      : characters.map((character) => character.value).join("");
-  };
-
-  dedent.withOptions = (newOptions: DedentOptions) => createDedent({ ...options, ...newOptions });
-
-  return dedent;
+  return isTemplate ? cookCharacters(characters) : characters.map((character) => character.value).join("");
 };
-
-export const dedent: Dedent = createDedent({});

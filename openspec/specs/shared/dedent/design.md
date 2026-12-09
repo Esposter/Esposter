@@ -8,33 +8,25 @@
 flowchart TD
   input["Template or string"]
   insertValues["Interpolate values"]
-  continuations["Remove line continuations, when escaping"]
+  continuations["Remove line continuations, template only"]
   dedent["Strip the common indentation"]
-  trim{"trimWhitespace?"}
   trimmed["Trim the result"]
-  cook{"escapeSpecialCharacters?"}
+  cook{"Template?"}
   cookEscapes["Cook escapes on static text"]
   output["Result"]
-  input --> insertValues --> continuations --> dedent --> trim
-  trim -->|yes| trimmed --> cook
-  trim -->|no| cook
+  input --> insertValues --> continuations --> dedent --> trimmed --> cook
   cook -->|yes| cookEscapes --> output
   cook -->|no| output
 ```
 
 - **Escapes apply to the template's own text only.** The escape pass runs over the static parts of a template, after the indentation is stripped and the whitespace trimmed, so an escaped newline at the end survives the trim and a backslash inside an interpolated value is never read as an escape. That is the part a hand-rolled version gets wrong, and the table's defects are the cases it got wrong upstream.
 - **Escapes are the ones a template author writes on purpose.** The cooked forms are the backslash, backtick, dollar and opening-brace escapes, the single-letter escapes n, t, r, v, b, f and 0, and the hex and Unicode forms. Anything else, such as an escaped closing brace, is kept as typed, as upstream keeps it. A code point past 10FFFF is kept as typed rather than thrown.
-- **A string call is not a template.** `dedent("…")` takes its argument as raw text, so its escapes are kept unless `escapeSpecialCharacters` is set.
+- **A string call is not a template.** `dedent("…")` takes its argument as raw text, so its escapes are kept as typed, and only a template cooks them.
 
-## Options
+## Fixed behaviour
 
-| Option                    | Default                                     | Effect                                                                                                |
-| :------------------------ | :------------------------------------------ | :---------------------------------------------------------------------------------------------------- |
-| `escapeSpecialCharacters` | `true` for a template, `false` for a string | Cook the escapes described above                                                                      |
-| `trimWhitespace`          | `true`                                      | Trim the leading and trailing whitespace of the result                                                |
-| `alignValues`             | `false`                                     | Indent each line of an interpolated multi-line value to the indentation of the line it is inserted on |
-
-`dedent.withOptions({ … })` returns a new tag with the options merged over the current ones.
+The tag takes no options. A template cooks its escapes; a string call keeps them as typed. Both strip the common
+indentation and trim the result. An interpolated multi-line value is inserted as typed, not re-indented.
 
 ## Upstream
 
@@ -53,8 +45,8 @@ Every issue and pull request in `dmnd/dedent` has one verdict, and the [dependen
 | [#9](https://github.com/dmnd/dedent/issues/9)     | False positive — fixed upstream, pinned      | works with removing same number of spaces                                          |
 | [#10](https://github.com/dmnd/dedent/issues/10)   | False positive — fixed upstream, pinned      | works with tabs for indentation                                                    |
 | [#11](https://github.com/dmnd/dedent/issues/11)   | Out of scope                                 | owner: the caller; a tag function is composed by the caller, not by dedent         |
-| [#12](https://github.com/dmnd/dedent/issues/12)   | In scope — feature                           | with alignValues                                                                   |
-| [#13](https://github.com/dmnd/dedent/issues/13)   | In scope — feature                           | with alignValues                                                                   |
+| [#12](https://github.com/dmnd/dedent/issues/12)   | Out of scope — option removed                | no caller of alignValues                                                           |
+| [#13](https://github.com/dmnd/dedent/issues/13)   | Out of scope — option removed                | no caller of alignValues                                                           |
 | [#14](https://github.com/dmnd/dedent/issues/14)   | Out of scope                                 | a default indent option; no caller indents its output                              |
 | [#15](https://github.com/dmnd/dedent/issues/15)   | False positive — usage                       | works with blank first line                                                        |
 | [#16](https://github.com/dmnd/dedent/issues/16)   | False positive — release                     | npm publish                                                                        |
@@ -104,9 +96,9 @@ Every issue and pull request in `dmnd/dedent` has one verdict, and the [dependen
 | [#60](https://github.com/dmnd/dedent/issues/60)   | Out of scope — packaging (superseded by ESM) | owner: `packages/shared` build; no babel plugin                                    |
 | [#61](https://github.com/dmnd/dedent/issues/61)   | False positive — release                     | release PR                                                                         |
 | [#62](https://github.com/dmnd/dedent/issues/62)   | Out of scope — packaging (superseded by ESM) | owner: `packages/shared` build; no babel plugin                                    |
-| [#63](https://github.com/dmnd/dedent/issues/63)   | In scope — feature                           | with escapeSpecialCharacters                                                       |
+| [#63](https://github.com/dmnd/dedent/issues/63)   | Out of scope — option removed                | no caller of escapeSpecialCharacters                                               |
 | [#64](https://github.com/dmnd/dedent/issues/64)   | False positive — release                     | release PR                                                                         |
-| [#65](https://github.com/dmnd/dedent/issues/65)   | In scope — feature                           | with escapeSpecialCharacters                                                       |
+| [#65](https://github.com/dmnd/dedent/issues/65)   | Out of scope — option removed                | no caller of escapeSpecialCharacters                                               |
 | [#66](https://github.com/dmnd/dedent/issues/66)   | False positive — docs                        | changelog, no behaviour                                                            |
 | [#67](https://github.com/dmnd/dedent/issues/67)   | Out of scope — packaging (superseded by ESM) | owner: `packages/shared` build (declarations)                                      |
 | [#68](https://github.com/dmnd/dedent/issues/68)   | False positive — release                     | release PR                                                                         |
@@ -143,7 +135,7 @@ Every issue and pull request in `dmnd/dedent` has one verdict, and the [dependen
 | [#99](https://github.com/dmnd/dedent/issues/99)   | False positive — docs                        | badges, no behaviour                                                               |
 | [#100](https://github.com/dmnd/dedent/issues/100) | False positive — docs                        | badges, no behaviour                                                               |
 | [#101](https://github.com/dmnd/dedent/issues/101) | Out of scope                                 | owner: Bun (oven-sh/bun#8745); the repo runs on Node, pinned by the non-ASCII test |
-| [#102](https://github.com/dmnd/dedent/issues/102) | In scope — feature                           | with alignValues                                                                   |
+| [#102](https://github.com/dmnd/dedent/issues/102) | Out of scope — option removed                | no caller of alignValues                                                           |
 | [#103](https://github.com/dmnd/dedent/issues/103) | False positive — release                     | release PR                                                                         |
 | [#104](https://github.com/dmnd/dedent/issues/104) | Out of scope                                 | owner: Bun (oven-sh/bun#8745); pinned by the non-ASCII test                        |
 | [#105](https://github.com/dmnd/dedent/issues/105) | False positive — maintenance                 | dependency bump, not ours                                                          |

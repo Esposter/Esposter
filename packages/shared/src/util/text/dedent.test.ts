@@ -124,66 +124,52 @@ describe(dedent, () => {
     expect(dedent(`}`)).toBe("}");
   });
 
-  describe.each([undefined, false, true])(
-    "function character escapes: with escapeSpecialCharacters %s",
-    (escapeSpecialCharacters) => {
-      const isEscaping = escapeSpecialCharacters === true;
-      const dedenter = dedent.withOptions({ escapeSpecialCharacters });
+  test("function character escapes: backticks", () => {
+    expect.hasAssertions();
 
-      test("backticks", () => {
-        expect.hasAssertions();
+    expect(dedent(`\``)).toBe("`");
+  });
 
-        expect(dedenter(`\``)).toBe("`");
-      });
+  test("function character escapes: dollar signs", () => {
+    expect.hasAssertions();
 
-      test("dollar signs", () => {
-        expect.hasAssertions();
+    expect(dedent(`$`)).toBe("$");
+  });
 
-        expect(dedenter(`$`)).toBe("$");
-      });
+  test("function character escapes: opening braces", () => {
+    expect.hasAssertions();
 
-      test("opening braces", () => {
-        expect.hasAssertions();
+    expect(dedent(`{`)).toBe("{");
+  });
 
-        expect(dedenter(`{`)).toBe("{");
-      });
+  test("function character escapes: double-escaped backticks", () => {
+    expect.hasAssertions();
 
-      test("double-escaped backticks", () => {
-        expect.hasAssertions();
+    expect(dedent(`\\\``)).toBe(String.raw`\``);
+  });
 
-        expect(dedenter(`\\\``)).toBe(isEscaping ? "`" : String.raw`\``);
-      });
+  test("function character escapes: double-escaped dollar signs", () => {
+    expect.hasAssertions();
 
-      test("double-escaped dollar signs", () => {
-        expect.hasAssertions();
+    expect(dedent(`\\$`)).toBe(String.raw`\$`);
+  });
 
-        expect(dedenter(`\\$`)).toBe(isEscaping ? "$" : String.raw`\$`);
-      });
+  test("function character escapes: double-escaped opening braces", () => {
+    expect.hasAssertions();
 
-      test("double-escaped opening braces", () => {
-        expect.hasAssertions();
+    expect(dedent(`\\{`)).toBe(String.raw`\{`);
+  });
 
-        expect(dedenter(`\\{`)).toBe(isEscaping ? "{" : String.raw`\{`);
-      });
-    },
-  );
+  test("trims trailing whitespace", () => {
+    expect.hasAssertions();
 
-  describe.each([undefined, false, true])("with trimWhitespace %s", (trimWhitespace) => {
-    test("with trailing whitespace", () => {
-      expect.hasAssertions();
+    expect(dedent("\n  foo   \n  bar   \n")).toBe("foo   \nbar");
+  });
 
-      expect(dedent.withOptions({ trimWhitespace })("\n  foo   \n  bar   \n")).toBe(
-        trimWhitespace === false ? "\nfoo   \nbar   \n" : "foo   \nbar",
-      );
-    });
+  test("trims leading whitespace", () => {
+    expect.hasAssertions();
 
-    test("with leading whitespace", () => {
-      expect.hasAssertions();
-
-      expect(dedent.withOptions({ trimWhitespace })("\n\n\n  foo\n")).toBe(
-        trimWhitespace === false ? "\n\n\nfoo\n" : "foo",
-      );
-    });
+    expect(dedent("\n\n\n  foo\n")).toBe("foo");
   });
 
   test("string tag character escapes: escapes backticks", () => {
@@ -209,35 +195,6 @@ describe(dedent, () => {
 
     expect(dedent`\}`).toBe(String.raw`\}`);
   });
-
-  describe.each([undefined, false, true])(
-    "string tag character escapes: with escapeSpecialCharacters %s",
-    (escapeSpecialCharacters) => {
-      test("backticks", () => {
-        expect.hasAssertions();
-
-        expect(dedent.withOptions({ escapeSpecialCharacters })`\``).toBe(
-          escapeSpecialCharacters === false ? String.raw`\`` : "`",
-        );
-      });
-
-      test("dollar signs", () => {
-        expect.hasAssertions();
-
-        expect(dedent.withOptions({ escapeSpecialCharacters })`\$`).toBe(
-          escapeSpecialCharacters === false ? String.raw`\$` : "$",
-        );
-      });
-
-      test("opening braces", () => {
-        expect.hasAssertions();
-
-        expect(dedent.withOptions({ escapeSpecialCharacters })`\{`).toBe(
-          escapeSpecialCharacters === false ? String.raw`\{` : "{",
-        );
-      });
-    },
-  );
 
   test("doesn't strip explicit newlines", () => {
     expect.hasAssertions();
@@ -279,26 +236,6 @@ describe(dedent, () => {
     expect.hasAssertions();
 
     expect(dedent`\u{110000}`).toBe(String.raw`\u{110000}`);
-  });
-
-  const dedenter = dedent.withOptions({ escapeSpecialCharacters: false });
-
-  test("escape sequences when escapeSpecialCharacters is false: keeps a hex escape", () => {
-    expect.hasAssertions();
-
-    expect(dedenter`\xa0\t`).toBe(String.raw`\xa0\t`);
-  });
-
-  test("escape sequences when escapeSpecialCharacters is false: keeps a fixed-length Unicode escape", () => {
-    expect.hasAssertions();
-
-    expect(dedenter`\u5F1F`).toBe(String.raw`\u5F1F`);
-  });
-
-  test("escape sequences when escapeSpecialCharacters is false: keeps a Unicode code point escape", () => {
-    expect.hasAssertions();
-
-    expect(dedenter`\u{1F60A}`).toBe(String.raw`\u{1F60A}`);
   });
 
   test("escapes in interpolated values: should escape when called with template strings (hex escape)", () => {
@@ -373,50 +310,5 @@ describe(dedent, () => {
 
     expect(dedent`😊`).toBe("😊");
     expect(dedent`弟気`).toBe("弟気");
-  });
-
-  describe.each([undefined, false, true])("with alignValues %s", (alignValues) => {
-    test("with nested text", () => {
-      expect.hasAssertions();
-
-      expect(
-        dedent.withOptions({ alignValues })`
-          Some nested items I want to dedent:
-            * first
-            ${dedent`
-              * second
-              * third`}
-            * fourth
-            ${dedent`
-              * fifth
-              * sixth`}
-          That's all!
-        `,
-      ).toBe(
-        alignValues === true
-          ? "Some nested items I want to dedent:\n  * first\n  * second\n  * third\n  * fourth\n  * fifth\n  * sixth\nThat's all!"
-          : "Some nested items I want to dedent:\n  * first\n  * second\n* third\n  * fourth\n  * fifth\n* sixth\nThat's all!",
-      );
-    });
-  });
-
-  test("#78 #12 keeps a multi-line JSON value's indentation when aligned", () => {
-    expect.hasAssertions();
-
-    expect(
-      dedent.withOptions({ alignValues: true })`
-        Foo
-        ${JSON.stringify({ a: "b" }, null, 2)}
-        Bar
-      `,
-    ).toBe('Foo\n{\n  "a": "b"\n}\nBar');
-  });
-
-  test("withOptions keeps the options it was given when extended", () => {
-    expect.hasAssertions();
-
-    expect(dedent.withOptions({ alignValues: true }).withOptions({ trimWhitespace: false })("\n  foo\n")).toBe(
-      "\nfoo\n",
-    );
   });
 });

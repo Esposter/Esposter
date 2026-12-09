@@ -99,7 +99,6 @@
 - `packages/shared/src/internal/models/sanitizeHtml` — `AttributesTransformer.ts`, `SanitizeHtmlOptions.ts`, `SanitizePolicy.ts`, `TextHtmlAllowance.ts`
 - `packages/shared/src/internal/models/shared` — `TakeOne.ts`
 - `packages/shared/src/internal/models/sigv4` — `SigV4Credentials.ts`, `SigV4Request.ts`
-- `packages/shared/src/internal/models/text` — `Dedent.ts`, `DedentOptions.ts`
 - `packages/shared/src/internal/models/zod` — `UniqueArraySchemaKey.ts`
 - `packages/shared/src/internal/services/error` — `reportFinalizerError.ts`
 - `packages/shared/src/internal/services/indexedDb` — `getTransactionDone.ts`, `getTransactionObjectStore.ts`, `requestToPromise.ts`, `wrapDatabase.ts`, `wrapIndex.ts`, `wrapObjectStore.ts`, `wrapTransaction.ts`, `wrapUpgradeDatabase.ts`, `wrapUpgradeTransaction.ts`
