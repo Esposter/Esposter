@@ -26,7 +26,7 @@ flowchart TD
   G0 -->|"larger"| R0["Record why, in this design"]
   G0 -->|"within"| R0
   R0 --> P2A["Phase 2, first: audit<br/>every TresJS issue, open and closed"]
-  P1["Phase 1: cleanup, not gated on phase 0<br/>door and camera in the loop, one disposal composable, Session split"] --> P2A
+  P1["Phase 1: cleanup, not gated on phase 0<br/>door, disposal and Session split"] --> P2A
   P2A --> P2["Phase 2: API from the audit and the probes, Vapor-first, pilot on one small scene"]
   P2 --> G2{"Pilot gate<br/>captures, frame time, bundle"}
   G2 -->|"any gate fails"| S["Stop, record the cause here"]
@@ -124,7 +124,7 @@ The package is a redesign, not a port. Its API is designed from the audit and th
 
 Its scope is what the monorepo's own scenes use, no more: the rows of the phase 0 table that name a consumer here, in `genshin-world` or an app. The package is small and working rather than complete. A feature with no consumer in the repo is not built, however many upstream issues ask for it, and an audit rule applies only where it touches a feature that is in. A scene that later needs one more brings it with its own change.
 
-The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`, and its spec area, `openspec/specs/vue-threejs-headless/`, carries the audit's Upstream table, moved out of this design when the package is created. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
+The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`, and its spec area, named for the package under the specs folder, carries the audit's Upstream table, moved out of this design when the package is created. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
 
 The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md). The pilot's first risk is the manual render mode with its owed frame, which the table names.
 
