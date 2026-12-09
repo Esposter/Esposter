@@ -8,6 +8,7 @@ import {
   STORE_REGEX,
   ZOD_IMPORT_REGEX,
 } from "#src/services/sweeps/folderLayering/constants";
+import { getFunctionValueNames } from "#src/services/sweeps/folderLayering/getFunctionValueNames";
 import { getNamedExports } from "#src/services/sweeps/getNamedExports";
 
 // The kind a file is, read off its top-level exports. A value set is an object its own same-named type reads off, so
@@ -20,20 +21,28 @@ export const getFileKind = (path: string, text: string): FolderLayeringKind => {
   if (namedExports.length === 0) return FolderLayeringKind.Other;
   if (SCHEMA_DEFINITION_REGEX.test(text)) return FolderLayeringKind.Schema;
 
+  const functionValueNames = new Set(getFunctionValueNames(text));
   const typeNames = new Set(
     namedExports
       .filter(({ kind }) => kind === NamedExportKind.Type || kind === NamedExportKind.Interface)
       .map(({ name }) => name),
   );
   const valueExports = namedExports.filter(
-    ({ kind }) => kind === NamedExportKind.Const || kind === NamedExportKind.Let,
+    ({ kind, name }) =>
+      (kind === NamedExportKind.Const || kind === NamedExportKind.Let) && !functionValueNames.has(name),
   );
-  const functionExports = namedExports.filter(({ kind }) => kind === NamedExportKind.Function);
+  const functionExports = namedExports.filter(
+    ({ kind, name }) =>
+      kind === NamedExportKind.Function ||
+      ((kind === NamedExportKind.Const || kind === NamedExportKind.Let) && functionValueNames.has(name)),
+  );
   if (namedExports.some(({ kind }) => kind === NamedExportKind.Class || kind === NamedExportKind.Enum))
     return FolderLayeringKind.Model;
   if (valueExports.some(({ name }) => typeNames.has(name))) return FolderLayeringKind.Model;
+  // A schema colocated with a function is that function's argument schema, so only a file of schemas alone is a model
   if (
     ZOD_IMPORT_REGEX.test(text) &&
+    functionExports.length === 0 &&
     valueExports.length > 0 &&
     valueExports.every(({ name }) => SCHEMA_NAME_REGEX.test(name))
   )

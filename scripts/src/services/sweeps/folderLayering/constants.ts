@@ -24,3 +24,6 @@ export const SCHEMA_DEFINITION_REGEX: RegExp = /\b(?:sqlite|pg|mysql)Table\s*\(|
 export const ZOD_IMPORT_REGEX: RegExp = /from ["']zod["']/u;
 export const SCHEMA_NAME_REGEX: RegExp = /Schema$/u;
 export const COMPOSABLE_NAME_REGEX: RegExp = /^use[A-Z]/u;
+// An exported const whose value is a function, `export const x = (…) =>` or `export const x = <T>(…)`, read by its name
+export const FUNCTION_VALUE_REGEX: RegExp =
+  /^export const (?<name>\w+)\s*(?::[^=\n]+)?=\s*(?:async\s+)?(?:\(|<|function\b)/gmu;
