@@ -11,7 +11,7 @@ describe(getStartingStep, () => {
   });
 
   // The schedule's noise levels for eight steps are one, 0.99375 ... 0.725, 0.421875 and zero. A strength of 0.8 is
-  // noised to the first level at or under it, which is 0.725, the sixth step's
+  // Noised to the first level at or under it, which is 0.725, the sixth step's
   test("a strength starts at the first step whose noise level is at or under it", () => {
     expect.hasAssertions();
 
