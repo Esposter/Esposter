@@ -178,6 +178,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/no-potential-component-option-typo": "error",
       "script/no-reactive-destructure": "error",
       "script/no-ref-as-operand": "error",
+      "script/no-required-prop-with-default": "error",
       "script/no-reserved-identifiers": "error",
       "script/no-reserved-keys": "error",
       "script/no-reserved-props": "error",
