@@ -27,6 +27,7 @@ export const SCHEMA_NAME_REGEX: RegExp = /Schema$/u;
 export const SHAPE_NAME_REGEX: RegExp = /Shape$/u;
 export const ZOD_BUILDER_REGEX: RegExp = /\bz\.\w+/u;
 export const COMPOSABLE_NAME_REGEX: RegExp = /^use[A-Z]/u;
-// An exported const whose value is a function, `export const x = (…) =>` or `export const x = <T>(…)`, read by its name
+// An exported const whose value is a function, `export const x = (…) =>`, `export const x = <T>(…) =>` or
+// `export const x = function`, read by its name. A parenthesis alone is not one: `(1024 * 1024)` is a constant
 export const FUNCTION_VALUE_REGEX: RegExp =
-  /^export const (?<name>\w+)\s*(?::[^=\n]+)?=\s*(?:async\s+)?(?:\(|<|function\b)/gmu;
+  /^export const (?<name>\w+)\s*(?::[^=\n]+)?=\s*(?:async\s+)?(?:<[\s\S]*?>\s*)?(?:\((?:[^()]|\([^()]*\))*\)\s*(?::[^=]*?)?=>|function\b)/gmu;

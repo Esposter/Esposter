@@ -14,6 +14,16 @@ describe(getFileKind, () => {
     ],
     ["a zod schema value", `${ZOD_IMPORT}export const itemSchema = z.object({});\n`, FolderLayeringKind.Model],
     [
+      "a factory with a multi-line generic named for a schema",
+      `${ZOD_IMPORT}export const createItemSchema = <\n  TShape extends Record<string, z.ZodType>,\n>(\n  shape: TShape,\n): TShape => shape;\n`,
+      FolderLayeringKind.Service,
+    ],
+    [
+      "a parenthesised constant is not a function beside a schema",
+      `${ZOD_IMPORT}export const itemSchema = z.object({});\nexport const MAX_BYTES = (1024 * 1024);\n`,
+      FolderLayeringKind.Model,
+    ],
+    [
       "a value set its own type reads off",
       "export const Kind = { A: 'A' } as const;\nexport type Kind = (typeof Kind)[keyof typeof Kind];\n",
       FolderLayeringKind.Model,
