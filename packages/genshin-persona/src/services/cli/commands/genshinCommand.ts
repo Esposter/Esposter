@@ -1,5 +1,6 @@
 import type { CommandDef } from "citty";
 
+import { useCommand } from "#src/composables/cli/commands/useCommand";
 import { GenshinVerb } from "#src/models/GenshinVerb";
 import { languageCommand } from "#src/services/cli/commands/languageCommand";
 import { linesCommand } from "#src/services/cli/commands/linesCommand";
@@ -15,7 +16,6 @@ import { unmuteCommand } from "#src/services/cli/commands/unmuteCommand";
 import { unpinCommand } from "#src/services/cli/commands/unpinCommand";
 import { untranslatedCommand } from "#src/services/cli/commands/untranslatedCommand";
 import { unverbedCommand } from "#src/services/cli/commands/unverbedCommand";
-import { useCommand } from "#src/services/cli/commands/useCommand";
 import { voiceCommand } from "#src/services/cli/commands/voiceCommand";
 import { volumeCommand } from "#src/services/cli/commands/volumeCommand";
 import { defineCommand } from "citty";
