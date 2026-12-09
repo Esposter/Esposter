@@ -5,7 +5,7 @@ import { StorageBucket } from "@esposter/db-schema";
 
 // The dungeons game's lock, the one committed file that names each object the game reads, from the repository root as
 // Git names it. It sits beside the folder of the game's generated key map, which is gitignored
-export const DUNGEONS_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/dungeonsLock.json";
+const DUNGEONS_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/dungeonsLock.json";
 // The dungeons game's files as one product: its asset folder's files, stored under its scope in the shared
 // Hosted bucket. The Tiled authoring files and the code beside them are unhosted, since the bundle or Tiled reads them,
 // Never the game

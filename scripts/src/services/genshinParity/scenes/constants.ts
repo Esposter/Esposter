@@ -12,7 +12,7 @@ export const SCENE_WIDTH = 1920;
 export const SCENE_HEIGHT = 1080;
 // The captures stay outside the repository, in the parity folder: the baseline is written once from a build and every
 // Compare shoots the current build into the second folder, beside it
-export const SCENE_CAPTURES_DIRECTORY: string = join(PARITY_DIRECTORY, "scene-captures");
+const SCENE_CAPTURES_DIRECTORY: string = join(PARITY_DIRECTORY, "scene-captures");
 export const SCENE_BASELINE_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "baseline");
 export const SCENE_CURRENT_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "current");
 // The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass. The

@@ -25,7 +25,7 @@ export const GAME_DATA_PRODUCT: HostedAssetProduct = {
 // The lock is the one committed file that names every published object, and the only one a publish rewrites
 export const GAME_DATA_LOCK_PATH: string = getHostedAssetLockFilePath(GAME_DATA_PRODUCT);
 // The nested keys a publish writes beside the lock, which code imports in place of the lock's own key strings
-export const GAME_DATA_KEYS_FILE_NAME = "gameDataKeys.ts";
+const GAME_DATA_KEYS_FILE_NAME = "gameDataKeys.ts";
 export const GAME_DATA_KEYS_PATH: string = join(dirname(GAME_DATA_LOCK_PATH), GAME_DATA_KEYS_FILE_NAME);
 // The names of the two nested constants that file exports, which its readers find them by
 export const GAME_DATA_KEYS_NAME = `${GAME_DATA_PRODUCT_NAME}Keys`;

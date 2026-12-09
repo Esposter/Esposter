@@ -39,7 +39,7 @@ export const CHUNK_BYTES: number = 64 * KIBIBYTE;
  * A camel hump: a lowercase letter or digit meeting a capital. The one boundary both the name segment rule and a
  * component's path split on, so it is written once here and composed into each.
  */
-export const CAMEL_HUMP_REGEX: RegExp = /(?<=[a-z\d])(?=[A-Z])/u;
+const CAMEL_HUMP_REGEX = /(?<=[a-z\d])(?=[A-Z])/u;
 /**
  * A camel hump, a snake underscore or a member dot — where one segment of a name ends and the next begins. An acronym
  * runs into the word after it without a hump (`aHTMLFoo`), so its last capital is a boundary of its own.

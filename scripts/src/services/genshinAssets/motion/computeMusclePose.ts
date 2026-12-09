@@ -32,12 +32,7 @@ const composeAngles = (angles: number[], order: string): Quaternion => {
 };
 // A humanoid bone's local rotation for the values of its muscles, in the slot order of BONE_MUSCLES: the pre rotation,
 // The composition of the angles, then the inverse of the post rotation
-export const computeBoneRotation = (
-  rig: MuscleRig,
-  name: string,
-  values: number[],
-  choice: MuscleChoice,
-): Quaternion => {
+const computeBoneRotation = (rig: MuscleRig, name: string, values: number[], choice: MuscleChoice): Quaternion => {
   const bone = rig.bones[name];
   if (!bone) return new Quaternion();
   const angles = [0, 0, 0];

@@ -26,7 +26,7 @@ export const DIRECTIVE_REASON_MESSAGE =
 export const DIRECTIVE_REASON_TEXT_REGEX: RegExp = /\s--\s+(?<reason>\S[\s\S]*)$/u;
 export const DIRECTIVE_REASON_SEPARATOR_REGEX: RegExp = /\s--\s/u;
 // The closed set of kinds a reason opens with: what forces the code, and how long the force lasts
-export const DIRECTIVE_KINDS = ["runtime", "upstream", "exception", "limit"] as const;
+const DIRECTIVE_KINDS = ["runtime", "upstream", "exception", "limit"] as const;
 export const UPSTREAM_KIND = "upstream";
 // A kind, then a colon and the text of the reason after it, so a word the reason merely starts with is not a kind
 export const DIRECTIVE_KIND_REGEX: RegExp = new RegExp(`^(?<kind>${DIRECTIVE_KINDS.join("|")}): \\S`, "u");
