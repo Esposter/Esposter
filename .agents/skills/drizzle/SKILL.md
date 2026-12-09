@@ -1,6 +1,6 @@
 ---
 name: drizzle
-description: Apply when writing or modifying DB schema files in packages/db-schema (including src/objects) or tRPC routers.
+description: Apply when writing or modifying DB schema files (SQLite, D1) in packages/db-schema (including src/objects) or tRPC routers.
 ---
 
 # Drizzle ORM Conventions

@@ -1,6 +1,6 @@
 ---
 name: security
-description: Apply when a change crosses a trust boundary (procedure or server route, rendered HTML, upload, url or id from input, secret or credential, new dependency or workflow), reviewing one for security, or running the security sweep.
+description: Apply when a change crosses a trust boundary (procedure or server route, rendered HTML, upload, url or id from input, secret or credential, new dependency or workflow), reviewing one for security, or running the OWASP Top 10 security sweep.
 ---
 
 # Security

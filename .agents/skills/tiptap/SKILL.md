@@ -1,6 +1,6 @@
 ---
 name: tiptap
-description: Apply when writing or modifying Tiptap extensions, suggestion lists, or editor composables.
+description: Apply when writing or modifying Tiptap or ProseMirror extensions, suggestion lists, or editor composables.
 ---
 
 # Tiptap Conventions

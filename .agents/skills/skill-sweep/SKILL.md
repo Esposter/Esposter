@@ -1,6 +1,6 @@
 ---
 name: skill-sweep
-description: Apply when asked to re-sweep, re-read or clean up every repo skill, or when `pnpm ai:sweep:status docs/skills` has open units.
+description: Apply when asked to re-sweep, re-read or clean up every repo skill in .agents/skills, or when `pnpm ai:sweep:status docs/skills` has open units.
 ---
 
 # Skill Sweep — Every Skill, Until A Pass Finds Nothing

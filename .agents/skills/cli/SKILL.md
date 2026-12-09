@@ -1,6 +1,6 @@
 ---
 name: cli
-description: Apply when writing or changing a command-line tool, such as a package's `bin`, a `scripts` tool behind a pnpm script, a plugin's script verbs, or reading `process.argv`.
+description: Apply when writing or changing a command-line tool (a citty command), such as a package's `bin`, a `scripts` tool behind a pnpm script, a plugin's script verbs, or reading `process.argv`.
 ---
 
 # CLI

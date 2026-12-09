@@ -1,6 +1,6 @@
 ---
 name: genshin-engine
-description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, components/Genshin, or any TSL material, post pass, generator or kit for it.
+description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, TresJS components under components/Genshin, or any TSL material, post pass, generator or kit for it.
 ---
 
 # Genshin Engine

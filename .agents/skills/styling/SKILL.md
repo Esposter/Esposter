@@ -1,6 +1,6 @@
 ---
 name: styling
-description: Apply when writing or reviewing styles in .vue or .css files, or laying out a page, panel, sidebar or border.
+description: Apply when writing or reviewing UnoCSS styles in .vue or .css files, or laying out a page, panel, sidebar or border.
 ---
 
 # Styling — UnoCSS Attributify Mode
