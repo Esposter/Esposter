@@ -1,9 +1,9 @@
 import type { HostedAssetPreload } from "#src/models/HostedAssetPreload";
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
+import { HostedAssetStorageError } from "#src/internal/models/HostedAssetStorageError";
+import { preloadHostedAssets } from "#src/internal/services/preloadHostedAssets";
 import { HostedAssetPreloadStatus } from "#src/models/HostedAssetPreloadStatus";
-import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
-import { preloadHostedAssets } from "#src/services/preloadHostedAssets";
 import { getResultAsync, noop } from "@esposter/shared";
 import { computed, ref } from "vue";
 

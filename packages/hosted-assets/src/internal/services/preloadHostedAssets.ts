@@ -1,8 +1,8 @@
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
+import { downloadHostedAssetFiles } from "#src/internal/services/downloadHostedAssetFiles";
+import { evictStaleHostedAssets } from "#src/internal/services/evictStaleHostedAssets";
 import { HOSTED_ASSETS_CACHE_NAME } from "#src/services/constants";
-import { downloadHostedAssetFiles } from "#src/services/downloadHostedAssetFiles";
-import { evictStaleHostedAssets } from "#src/services/evictStaleHostedAssets";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
 import { planHostedAssetDownload } from "#src/services/planHostedAssetDownload";
 import { getResultAsync, noop } from "@esposter/shared";

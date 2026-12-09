@@ -1,5 +1,5 @@
+import { holdHostedAssetFile } from "#src/internal/services/holdHostedAssetFile";
 import { HOSTED_ASSETS_CACHE_NAME } from "#src/services/constants";
-import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { noop } from "@esposter/shared";
 
 // The read a product makes of one of its hosted objects, through the cache the preloader fills: the store answers a

@@ -1,5 +1,5 @@
+import { holdHostedAssetFile } from "#src/internal/services/holdHostedAssetFile";
 import { TEST_MODEL_URL } from "#src/services/constants.test";
-import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { noop } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";

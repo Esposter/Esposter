@@ -1,8 +1,8 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 
-import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
+import { HostedAssetStorageError } from "#src/internal/models/HostedAssetStorageError";
+import { downloadHostedAssetFile } from "#src/internal/services/downloadHostedAssetFile";
 import { HOSTED_ASSETS_DOWNLOAD_CONCURRENCY } from "#src/services/constants";
-import { downloadHostedAssetFile } from "#src/services/downloadHostedAssetFile";
 import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
 
 // The planned files are fetched a few at a time into the cache.

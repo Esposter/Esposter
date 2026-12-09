@@ -1,10 +1,10 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 import type { MockInstance } from "vitest";
 
-import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
+import { HostedAssetStorageError } from "#src/internal/models/HostedAssetStorageError";
+import { downloadHostedAssetFiles } from "#src/internal/services/downloadHostedAssetFiles";
 import { HOSTED_ASSETS_DOWNLOAD_ATTEMPTS } from "#src/services/constants";
 import { TEST_MODEL_URL, TEST_TERMS_URL } from "#src/services/constants.test";
-import { downloadHostedAssetFiles } from "#src/services/downloadHostedAssetFiles";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
 import { planHostedAssetDownload } from "#src/services/planHostedAssetDownload";
 import { createMockCache } from "@esposter/db-mock/cache";

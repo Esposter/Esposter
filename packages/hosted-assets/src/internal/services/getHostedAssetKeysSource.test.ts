@@ -1,4 +1,4 @@
-import { getHostedAssetKeysSource } from "#src/services/getHostedAssetKeysSource";
+import { getHostedAssetKeysSource } from "#src/internal/services/getHostedAssetKeysSource";
 import { describe, expect, test } from "vitest";
 
 describe(getHostedAssetKeysSource, () => {

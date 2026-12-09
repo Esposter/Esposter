@@ -1,6 +1,6 @@
-import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
+import { HostedAssetStorageError } from "#src/internal/models/HostedAssetStorageError";
+import { readStreamedBlob } from "#src/internal/services/readStreamedBlob";
 import { HOSTED_ASSETS_FETCH_TIMEOUT_MS } from "#src/services/constants";
-import { readStreamedBlob } from "#src/services/readStreamedBlob";
 import { getResultAsync, noop, readFileResponse, withFinalizerAsync } from "@esposter/shared";
 
 interface StoreInFlight {

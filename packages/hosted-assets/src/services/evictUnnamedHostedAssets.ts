@@ -1,7 +1,7 @@
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
+import { evictStaleHostedAssets } from "#src/internal/services/evictStaleHostedAssets";
 import { HOSTED_ASSETS_CACHE_NAME } from "#src/services/constants";
-import { evictStaleHostedAssets } from "#src/services/evictStaleHostedAssets";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
 
 // Evicts the held entries under the set's scope prefixes that the set does not name, without a download first. A cache

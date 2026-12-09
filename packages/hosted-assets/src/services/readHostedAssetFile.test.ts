@@ -1,7 +1,7 @@
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
+import { preloadHostedAssets } from "#src/internal/services/preloadHostedAssets";
 import { TEST_MODEL_URL, TEST_ORIGIN } from "#src/services/constants.test";
-import { preloadHostedAssets } from "#src/services/preloadHostedAssets";
 import { readHostedAssetFile } from "#src/services/readHostedAssetFile";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { noop } from "@esposter/shared";

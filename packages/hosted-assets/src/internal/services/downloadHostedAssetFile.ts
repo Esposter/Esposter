@@ -1,11 +1,11 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 
+import { holdHostedAssetFile } from "#src/internal/services/holdHostedAssetFile";
 import {
   HOSTED_ASSETS_DOWNLOAD_ATTEMPTS,
   HOSTED_ASSETS_RETRY_BASE_MS,
   HOSTED_ASSETS_RETRY_MAX_MS,
 } from "#src/services/constants";
-import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { createExponentialBackoff, getResultAsync } from "@esposter/shared";
 
 // A file kept in the cache within its attempts: each attempt counts the bytes it reads and gives them back when it
