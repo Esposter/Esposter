@@ -5,20 +5,9 @@ import type { AnyTRPCRouter } from "@trpc/server";
 import type { Unsubscribable } from "@trpc/server/observable";
 import type { MaybeRefOrGetter } from "vue";
 
-import { ConnectionStateSubscriptionStatus } from "#src/runtime/client/models/ConnectionStateSubscriptionStatus";
 import { SubscriptionStatus } from "#src/runtime/client/models/SubscriptionStatus";
 import { checkIsServer } from "@esposter/shared";
 import { getCurrentScope, onScopeDispose, shallowRef, toValue, watch } from "vue";
-
-type ConnectionState = Parameters<
-  NonNullable<UseSubscriptionOptions<TRPCResolverDef>["onConnectionStateChange"]>
->[0]["state"];
-
-const ConnectionStateSubscriptionStatusMap = {
-  [ConnectionStateSubscriptionStatus.Connecting]: SubscriptionStatus.Connecting,
-  [ConnectionStateSubscriptionStatus.Idle]: SubscriptionStatus.Idle,
-  [ConnectionStateSubscriptionStatus.Pending]: SubscriptionStatus.Pending,
-} as const satisfies Record<ConnectionState, SubscriptionStatus>;
 
 export const useProcedureSubscription = (
   client: TRPCUntypedClient<AnyTRPCRouter>,
@@ -46,7 +35,7 @@ export const useProcedureSubscription = (
         options.onComplete?.();
       },
       onConnectionStateChange: (state) => {
-        status.value = state.error ? SubscriptionStatus.Error : ConnectionStateSubscriptionStatusMap[state.state];
+        status.value = state.error ? SubscriptionStatus.Error : state.state;
         options.onConnectionStateChange?.(state);
       },
       onData: (value) => {
