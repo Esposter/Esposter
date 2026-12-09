@@ -36,11 +36,6 @@
       "matchPackageNames": ["vize", "@vizejs/native", "@vizejs/nuxt", "@vizejs/unplugin", "@vizejs/vite-plugin"]
     },
     {
-      "allowedVersions": "<1.10.0",
-      "description": "Vize's config loader (`Resolved loader escapes selected project Vite+`) skips the checkout's own `node_modules` once `pnpm exec` puts it in NODE_PATH, and climbs to an enclosing project's vite-plus. A checkout nested under the repo on a different vite-plus version then fails `vize lint` and the selector-ban suite. The root alone on the new version loads its config. The line holds until Vize searches from the nearest project; then the repo and each checkout move to one version together, and the catalog's tilde holds the same line for pnpm.",
-      "matchPackageNames": ["vite-plus"]
-    },
-    {
       "automerge": false,
       "description": "`vue` and `@vue/compiler-core` move as one, and the 3.6 line rewrites the reactivity core and carries Vapor, so each release on it is read before it merges: the bot's green check does not show a change in what a component compiles to. The catalog keeps its caret, so the stable 3.6.0 release reaches the pin through this branch and not by a second rule.",
       "groupName": "vue",

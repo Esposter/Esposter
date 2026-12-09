@@ -197,13 +197,10 @@ catalog:
   uuid: ^14.0.3
   vite: ^8.4.2
   vite-plugin-glsl: ^1.6.4
-  # @TODO: no upstream issue yet — ubugeeei-prod/vize: its config loader's engine search
-  # (crates/vize_carton/src/config/loader/module-runtime.mjs) drops every NODE_PATH entry, and `pnpm exec` sets NODE_PATH
-  # to the checkout's own node_modules, so a checkout nested under another project (a `.agents/worktrees` checkout)
-  # loads the enclosing project's vite-plus and rejects its own when their store paths differ (`Resolved loader escapes
-  # selected project Vite+`). The hold waits for Vize to search from the nearest project; until then the repo and every
-  # checkout move to one vite-plus version together
-  vite-plus: ~1.9.0
+  # Until Vize searches from the nearest project, a checkout nested under another must run the same vite-plus, or its
+  # `vize lint` fails with `Resolved loader escapes selected project Vite+`; every checkout moves to one version together
+  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14646 — drop once Vize searches from the nearest project
+  vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.867.0
@@ -249,18 +246,17 @@ overrides:
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
   # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
-  # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core@8.4.0`, beside the catalog's
-  # vite. Drop once vite-plus stops aliasing `vite` onto that core
+  # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core`, beside the catalog's vite.
+  # Drop once vite-plus stops aliasing `vite` onto that core
   vite: "catalog:"
-  # vite-plus 1.9.0 pins these exactly; without these the lockfile holds its copies beside the catalog's. Drop each once
+  # vite-plus pins these exactly; without these the lockfile holds its copies beside the catalog's. Drop each once
   # vite-plus stops pinning it exactly
   vite-plus>@oxlint/plugins: "catalog:"
   vite-plus>oxfmt: "catalog:"
   vite-plus>oxlint: "catalog:"
   vite-plus>tsrs: "catalog:"
-  # vite-plus 1.9.0 pins vitest and the @vitest/* packages at 5.1.2 exactly. The catalog resolves 5.1.2 too today, so the
-  # lockfile is unchanged without these; a catalog move past 5.1.2 would leave vite-plus's copies beside it. Drop once
-  # vite-plus stops pinning them exactly
+  # vite-plus pins vitest and the @vitest/* packages exactly, at the catalog's version. Without these a catalog move past
+  # that version would leave vite-plus's copies beside it. Drop once vite-plus stops pinning them exactly
   "vite-plus>@vitest/browser": "catalog:"
   "vite-plus>@vitest/browser-preview": "catalog:"
   "vite-plus>@vitest/mocker": "catalog:"
