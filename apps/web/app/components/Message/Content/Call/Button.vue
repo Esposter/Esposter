@@ -24,7 +24,7 @@ const roomParticipantMap = useCallRoomParticipantMap();
       <UiIcon text-success :meaning="UiIconMeaning.Call" />
       <span text-success>{{ roomParticipantMap.size }}</span>
     </template>
-    <template #default="{ close }">
+    <template #default>
       <div flex flex-col>
         <p text-sm text-muted>In call</p>
         <div v-for="{ id, image, isMuted, name } of roomParticipantMap.values()" :key="id" ui-row>
