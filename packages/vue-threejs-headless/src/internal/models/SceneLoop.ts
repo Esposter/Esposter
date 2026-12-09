@@ -5,6 +5,7 @@ export interface SceneLoop {
   advance: () => void;
   begin: () => Promise<void>;
   redraw: () => void;
-  resize: (box: { height: number; width: number }) => void;
+  reportNoArea: () => void;
+  resize: (box: { height: number; width: number }) => boolean;
   setMode: (mode: SceneRenderMode) => void;
 }

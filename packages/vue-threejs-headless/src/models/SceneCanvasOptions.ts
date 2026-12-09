@@ -9,7 +9,8 @@ export interface SceneCanvasOptions {
   clearAlpha?: number | undefined;
   // Called once, in the host's mount, with the canvas. Absent, the package's default renderer is made
   createRenderer?: ((canvas: HTMLCanvasElement) => WebGPURenderer) | undefined;
-  // Every failure: a failed init, a throwing frame, a missing camera, a canvas that never mounted. Absent, logged
+  // Every failure: a failed init, a throwing frame, a missing camera, a canvas that never mounted, a box with no area
+  // after layout (reported once). Absent, logged
   onError?: ((error: unknown) => void) | undefined;
   // Once, after the first drawn frame
   onReady?: (() => void) | undefined;

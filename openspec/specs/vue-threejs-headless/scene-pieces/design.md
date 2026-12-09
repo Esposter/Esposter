@@ -42,7 +42,7 @@ A host's frame does not re-render any component, since a frame writes no reactiv
 
 ## Sizing and cameras
 
-A resize observer on the canvas's parent sets the renderer's size, its pixel ratio and every mounted camera's aspect in one callback, with no debounce. The same callback draws, so a resized canvas shows its new frame at once. A camera piece makes its camera the active one while mounted, and the previous camera is active again after it unmounts.
+A resize observer on the canvas's parent sets the renderer's size, its pixel ratio and every mounted camera's aspect in one callback, with no debounce. The same callback draws, so a resized canvas shows its new frame at once. A box with no area is reported once, from that callback, which runs after layout: a hidden canvas is reported, and the size at mount is not, since it is read before layout. A camera piece makes its camera the active one while mounted, and the previous camera is active again after it unmounts.
 
 ## Ownership and teardown
 

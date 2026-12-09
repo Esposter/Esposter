@@ -9,6 +9,7 @@ import { MILLISECONDS_PER_SECOND } from "#src/internal/services/constants";
 import { getPixelRatio } from "#src/internal/services/getPixelRatio";
 import { setCameraAspect } from "#src/internal/services/setCameraAspect";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
+import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { toValue } from "vue";
@@ -66,9 +67,9 @@ export const createSceneLoop = (
     getResult(run).match(noop, report);
   };
   // A resize sets the renderer's size and every mounted camera's aspect, with no debounce. A box with no area
-  // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN
-  const resize = ({ height, width }: { height: number; width: number }): void => {
-    if (!(height > 0 && width > 0)) return;
+  // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN, and reports false for the observer to report
+  const resize = ({ height, width }: { height: number; width: number }): boolean => {
+    if (!(height > 0 && width > 0)) return false;
 
     size.height = height;
     size.width = width;
@@ -76,6 +77,7 @@ export const createSceneLoop = (
     renderer.setPixelRatio(size.pixelRatio);
     renderer.setSize(width, height, false);
     for (const camera of registry.cameras) setCameraAspect(camera, { height, width });
+    return true;
   };
   // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
   const runFrame = (): void => {
@@ -130,5 +132,10 @@ export const createSceneLoop = (
     getResult(draw).match(noop, report);
   };
 
-  return { advance, begin, redraw, resize, setMode };
+  // A box with no area is reported once, after layout, by the observer that sized the canvas; a mount-time box is not
+  const reportNoArea = (): void => {
+    report(new SceneNoAreaError());
+  };
+
+  return { advance, begin, redraw, reportNoArea, resize, setMode };
 };

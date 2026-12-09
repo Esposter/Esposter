@@ -10,6 +10,7 @@ import { useSceneContext } from "#src/composables/useSceneContext";
 import { useSceneFrame } from "#src/composables/useSceneFrame";
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
+import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
@@ -552,7 +553,27 @@ describe(useSceneCanvas, () => {
     expect(renderer.setSize).toHaveBeenLastCalledWith(640, 480, false);
   });
 
-  // Upstream: tres #1574.
+  test("a box with no area is reported once after layout, and not at mount", async () => {
+    expect.hasAssertions();
+
+    const resizeObserver = createResizeObserverStub();
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    const onError = vi.fn<(error: unknown) => void>();
+    mountSceneHost(createFakeRenderer(), { onError, renderMode: SceneRenderMode.Always });
+    await flushPromises();
+
+    expect(onError).not.toHaveBeenCalled();
+
+    const empty = { contentRect: { height: 0, width: 0 } } as ResizeObserverEntry;
+    resizeObserver.report([empty]);
+    resizeObserver.report([empty]);
+
+    expect(onError).toHaveBeenCalledExactlyOnceWith(expect.any(SceneNoAreaError));
+  });
+
+  // Teardown disconnects the observer the canvas is sized by, so no later resize reaches a disposed canvas
   test("teardown disconnects the resize observer", async () => {
     expect.hasAssertions();
 
