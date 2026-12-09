@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { VaporComponent } from "vue";
 
-import { mount } from "@vue/test-utils";
+import { config, mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import {
   createComponent,
@@ -45,5 +45,20 @@ describe("vaporInteropPlugin", () => {
     createVaporApp(VaporRoot).use(vaporInteropPlugin).mount(container);
 
     expect(container.querySelector("b")?.textContent).toBe("vdom");
+  });
+
+  // The setup file installs the plugin on every mount, so it is taken out of the global plugins for this one mount and
+  // put back after it. Without it the renderer finds no Vapor interface for the component and the mount throws. The
+  // test sits last, so no other test runs without the plugin
+  test("a Vapor component fails to render without the interop plugin", () => {
+    expect.hasAssertions();
+
+    const pluginIndex = config.global.plugins.indexOf(vaporInteropPlugin);
+    expect(pluginIndex).not.toBe(-1);
+    config.global.plugins.splice(pluginIndex, 1);
+    const mountWithoutInterop = () => mount(defineComponent({ render: () => h("main", [h(VaporMessage)]) }));
+
+    expect(mountWithoutInterop).toThrow(TypeError);
+    config.global.plugins.splice(pluginIndex, 0, vaporInteropPlugin);
   });
 });
