@@ -2,7 +2,7 @@ import { parseListBucketResult } from "#src/services/storage/parseListBucketResu
 import { describe, expect, test } from "vitest";
 
 describe(parseListBucketResult, () => {
-  const LAST_MODIFIED = "1970-01-02T00:00:00.000Z";
+  const LAST_MODIFIED = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds")).toISOString();
   const TRUNCATED_LISTING = `<?xml version="1.0" encoding="UTF-8"?>
 <ListBucketResult><IsTruncated>true</IsTruncated><NextContinuationToken>token-2</NextContinuationToken><Contents><Key>object/a&amp;b.json</Key><LastModified>${LAST_MODIFIED}</LastModified></Contents></ListBucketResult>`;
 

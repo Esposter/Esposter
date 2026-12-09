@@ -1,13 +1,14 @@
 import { deleteDirectory } from "#src/services/storage/deleteDirectory";
 import { listBlobNames } from "#src/services/storage/listBlobNames";
 import { setupMockBucket } from "@esposter/db-mock/vitest";
+import { StorageBucket } from "@esposter/db-schema";
 import { beforeAll, describe, expect, test } from "vitest";
 
 describe(deleteDirectory, () => {
-  const prefix = "prefix";
+  const prefix = "a";
   // Five objects under pages of two: the listing takes three pages, the last one holding the odd object
   const blobNames = Array.from({ length: 5 }, (_value, index) => `${prefix}/${index}`);
-  const { getBucket } = setupMockBucket("resource-assets");
+  const { getBucket } = setupMockBucket(StorageBucket.ResourceAssets);
 
   beforeAll(async () => {
     const bucket = getBucket();
@@ -19,7 +20,7 @@ describe(deleteDirectory, () => {
     expect.hasAssertions();
 
     const bucket = getBucket();
-    await bucket.put("other/kept", "");
+    await bucket.put("b/a", "");
     // Counts the listing's pages through the bucket it is given, since the mock's methods do not take a spy
     const pages: unknown[][] = [];
     const countingBucket = new Proxy(bucket, {
@@ -38,6 +39,6 @@ describe(deleteDirectory, () => {
 
     expect(pages).toHaveLength(3);
     await expect(listBlobNames(bucket, prefix)).resolves.toStrictEqual([]);
-    await expect(listBlobNames(bucket, "other")).resolves.toStrictEqual(["other/kept"]);
+    await expect(listBlobNames(bucket, "b")).resolves.toStrictEqual(["b/a"]);
   });
 });

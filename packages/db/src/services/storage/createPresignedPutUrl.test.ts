@@ -18,11 +18,11 @@ describe(createPresignedPutUrl, () => {
   });
 
   const credentials = {
-    accessKeyId: "accessKeyId",
+    accessKeyId: "a",
     // Lowercase, as a host is: a URL's origin lowercases its host, so a mixed-case account id is never the origin
     accountId: "accountid",
     environment: CloudflareEnvironment.Production,
-    secretAccessKey: "secretAccessKey",
+    secretAccessKey: "b",
   };
 
   test("signs a PUT for the write window on the account's S3 endpoint, encoding each key segment", async () => {
@@ -49,13 +49,13 @@ describe(createPresignedPutUrl, () => {
       await createPresignedPutUrl(
         { ...credentials, environment: CloudflareEnvironment.Development },
         StorageBucket.MessageAssets,
-        "key",
+        "a",
         "image/png",
       ),
     );
 
     expect(url.pathname).toBe(
-      `/${getCloudflareResourceName(CloudflareEnvironment.Development, CloudflareAssetType.R2Bucket, StorageBucket.MessageAssets)}/key`,
+      `/${getCloudflareResourceName(CloudflareEnvironment.Development, CloudflareAssetType.R2Bucket, StorageBucket.MessageAssets)}/a`,
     );
   });
 
@@ -63,8 +63,8 @@ describe(createPresignedPutUrl, () => {
   test("signs the content type it is given, so a url signed for one type carries another signature for a different one", async () => {
     expect.hasAssertions();
 
-    const pngUrl = new URL(await createPresignedPutUrl(credentials, StorageBucket.MessageAssets, "key", "image/png"));
-    const jpegUrl = new URL(await createPresignedPutUrl(credentials, StorageBucket.MessageAssets, "key", "image/jpeg"));
+    const pngUrl = new URL(await createPresignedPutUrl(credentials, StorageBucket.MessageAssets, "a", "image/png"));
+    const jpegUrl = new URL(await createPresignedPutUrl(credentials, StorageBucket.MessageAssets, "a", "image/jpeg"));
 
     expect(jpegUrl.searchParams.get("X-Amz-Signature")).not.toBe(pngUrl.searchParams.get("X-Amz-Signature"));
   });

@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 
 describe(listBucketObjects, () => {
   const BUCKET_URL = "https://bucket.example.com/";
-  const LAST_MODIFIED = "1970-01-01T00:00:00.000Z";
+  const LAST_MODIFIED = new Date(0).toISOString();
   const createListing = (key: string, nextToken?: string) =>
     `<ListBucketResult><IsTruncated>${nextToken !== undefined}</IsTruncated>${nextToken === undefined ? "" : `<NextContinuationToken>${nextToken}</NextContinuationToken>`}<Contents><Key>${key}</Key><LastModified>${LAST_MODIFIED}</LastModified></Contents></ListBucketResult>`;
 

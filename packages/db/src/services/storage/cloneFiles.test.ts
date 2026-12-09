@@ -37,8 +37,8 @@ describe(cloneFiles, () => {
     const destinationPrefix = v7();
     const id = v7();
     const { blobName, thumbnailBlobName } = getFileBlobNames(sourcePrefix, id, filename);
-    await bucket.put(blobName, "original");
-    await bucket.put(thumbnailBlobName, "thumbnail");
+    await bucket.put(blobName, "a");
+    await bucket.put(thumbnailBlobName, "b");
 
     const [clonedFile] = await cloneFiles(
       db,
@@ -52,8 +52,8 @@ describe(cloneFiles, () => {
     const clonedBlobNames = getFileBlobNames(destinationPrefix, clonedFile?.id ?? "", filename);
 
     expect(clonedFile?.hasThumbnail).toBe(true);
-    await expect((await bucket.get(clonedBlobNames.blobName))?.text()).resolves.toBe("original");
-    await expect((await bucket.get(clonedBlobNames.thumbnailBlobName))?.text()).resolves.toBe("thumbnail");
+    await expect((await bucket.get(clonedBlobNames.blobName))?.text()).resolves.toBe("a");
+    await expect((await bucket.get(clonedBlobNames.thumbnailBlobName))?.text()).resolves.toBe("b");
   });
 
   // A clone is all-or-nothing to its caller, so what landed before the failure is deleted and its charge given back
@@ -65,7 +65,7 @@ describe(cloneFiles, () => {
     const destinationPrefix = v7();
     const id = v7();
     // The original is there and the thumbnail the entity claims is not
-    await bucket.put(getFileBlobNames(sourcePrefix, id, filename).blobName, "original");
+    await bucket.put(getFileBlobNames(sourcePrefix, id, filename).blobName, "a");
 
     await expect(
       cloneFiles(
