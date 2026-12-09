@@ -18,7 +18,7 @@ Each survey node kind SHALL be declared once, with the icon, the field component
 
 ### Requirement: An Editor Mounts Its Shell From One Declaration
 
-An editor SHALL declare its editor type, layout, registry and panel and region names once, beside its layout, and its shell SHALL take that declaration and the editor's context as its only inputs.
+An editor SHALL declare its editor type, layout, and panel and region names once, beside its layout, and its shell SHALL take that declaration and the editor's context as its only inputs. An editor whose registry closes over its open resource keeps that registry where it builds it, until phase 2 of this change decides its declaration.
 
 #### Scenario: an editor's shell draws the regions its declaration names
 
