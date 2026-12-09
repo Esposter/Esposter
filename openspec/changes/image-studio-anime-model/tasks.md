@@ -14,3 +14,8 @@
 ## Open
 
 1.2 has its download sizes and seconds per image in the design. Its memory is not recorded, since no browser run has measured the int8 build's peak memory.
+
+Known, not fixed here:
+
+- A publish reads each file again when it stores it, so a file edited between its hash and its store fails the read back before the lock is committed, rather than publishing other bytes.
+- A prompt with its system prefix over 256 tokens is cut at `MAX_PROMPT_TOKENS`, so the end of a long prompt is lost without a warning.
