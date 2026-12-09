@@ -116,6 +116,20 @@ Three changes, each valid and worth keeping with or without the rest.
 
 Each part keeps the touched suites green and its parity captures unchanged.
 
+#### The LoginScreen capture's variance
+
+The login title's still (`genshin:parity` `scenes`, and the shot behind it) moved with the machine's speed in three places, each of which the harness or the login fixture now holds still. The scene itself is unchanged.
+
+- **The frames were stepped without the scene's requests.** A faked clock moves one frame per step, but the scene asks the browser for its next frame only once the last has drawn, which takes real time. A step taken before that request fired nothing, and the frame after it covered two steps, so the still came out different by how the steps fell. Each step now waits, up to two seconds, for the request (`waitForRequestedFrame`).
+- **The walkway's glide ran through the title's frames.** A still shot later showed a further part of the glide, and a real-clock still showed it by several percent of full scale. The login fixture now holds the walkway at the title's opening moment (`computeLoginGlideTitleScrolled`), where the glide starts and a player first sees the title.
+- **The scene's random numbers were unseeded.** The scene draws its lightning and wildlife from `Math.random` each frame. The parity page seeds it with `PARITY_RANDOM_SEED`.
+
+Ready is reached at the scene's mount, which can come before its renderer has drawn anything. The shared loop gives up its frame wait for a page that asks for no frame, so a props still was shot blank that way in one of the compares. The scene captures now take `SETTLE_FRAMES` steps after ready, each waiting for its request, before the shot (`scenes/captureScene.ts`). The visual suite holds its scenes with its own `stillProps` and is unchanged. The motion pass (`measureMotion`) also runs on the faked clock and shares the frame wait, so its timing changed with this harness; its readings were not re-measured here.
+
+The cloud textures are written in idle callbacks, and the ready signal does not wait for them outside witness mode. That is a latent race, not the cause measured here: the faked clock runs idle callbacks with the steps, and the login's runs agree to the byte.
+
+Result: three consecutive `scenes compare` runs on the same build read the login and the props stills byte-identical to their baseline (equal sha256, 0.0000% mean difference), and the world within its bound. Task 1.4 rests on this.
+
 ### Phase 2: the headless package
 
 Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect's reproduction is its failing test in task 2.3, named by its issue number, and the audit records its verdict.
@@ -178,6 +192,18 @@ Better means each measure is better in aggregate, and no converted scene is wors
 
 `tresjs-nuxt` is published to npm. Its removal from the repository is a deprecation on npm, by the owner's hand, never an unpublish from a session, following the file-organization skill's npm lifecycle.
 
+### The scene set and the measures today
+
+Wave 1 records the TresJS build's numbers before any scene changes, so phases 2 and 3 read them against the same measures. The scenes are the three screens on the parity page that render through TresJS: `LoginScreen`, `PropsFixture` and `WorldScreen`. Two TresJS consumers have no parity screen and sit outside the set: `Character/Scene`, and the `apps/web` Visual/Gem scene.
+
+`genshin:parity scenes` runs three measures on them:
+
+- **Captures** (`scenes write`, `scenes compare`). Each scene is shot on the faked clock and compared with its own baseline, from the same build. `LoginScreen` and `PropsFixture` hold to 0 percent mean difference: no pixel differed from the baseline in any of the last three compares, and the last compare's files match the baseline byte for byte. `WorldScreen` holds to 0.5 percent: its runs differ by about one 8-bit level a pixel on average, 0.09 to 0.14 percent mean over 40 to 52 percent of pixels in those compares. Its cause is not found. Seeding the random source, with the frame wait already in place, narrowed its run-to-run difference from 0.26 to 0.08 percent mean. A wait for the terrain workers' answers made each capture several minutes long and did not reduce the difference, so it was removed. Untested candidates are time read outside the faked clock by the sky and clouds, and the order terrain tiles arrive in.
+- **Frame time** (`scenes bench`). The median of 600 frames on the real clock, at 1920 by 1080 on the parity page, after a three-second warm. `LoginScreen`: 4.4 to 4.5 ms (222 to 227 fps), its main thread busy 4.4 ms a frame. `WorldScreen`: 15.8 to 15.9 ms (63 fps), its main thread busy 16.1 ms a frame, so the world is held up on the CPU. `PropsFixture` is not benched, since the page's bench reads a scene context and the props fixture provides none. The world's streamed content is not settled after three seconds: one sample drew 121 calls where the settled samples draw 213 and read 30.7 ms, so phase 3 needs a settled warm before it compares the world's frame time.
+- **Bundle** (`scenes size`). The gzipped bytes of the built modules that import TresJS and what they reach, from `genshin-world`'s dist: 345,875 bytes in 798 modules, from 29 importers. The TresJS packages they reach add 34,524 bytes, so the scene code with TresJS is 380,399 bytes.
+
+The frame-time measure runs on the real clock, since a faked `performance.now` would zero its intervals, so its fixed inputs are the fixture's camera and the same warm for every run.
+
 ## Decisions
 
 - **Renderless single-file components, with a composable that attaches the object.** The piece keeps declarative markup, `v-if` and `v-for`, and the composable does the attach and the removal. Rejected: custom elements standing in for the three objects. Reading the 3.6 release candidate's source, a Vapor template clones its element from an inert template and sets each prop by `key in el`, so while the element has not upgraded an array prop becomes an attribute string; a move fires disconnect and connect; and delegated events reach the document, not the element. The upgrade timing was not tested in phase 0, since no custom element was built, so it stays unconfirmed.
@@ -197,19 +223,21 @@ Better means each measure is better in aggregate, and no converted scene is wors
 
 ## Key files
 
-| File                                                              | Role                                                                                   |
-| :---------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/components/Login/Scene/Index.vue`     | the login scene, whose door and camera moved into the render loop in phase 1           |
-| `packages/genshin-world/src/components/World/Session/Index.vue`   | the world's composition root, split in phase 1                                         |
-| `packages/genshin-world/src/composables/useOwnedResources.ts`     | the one ownership-and-disposal composable phase 1 adds, in place of `useDisposedMesh`  |
-| `packages/genshin-world/src/services/scene/createTresRenderer.ts` | the custom renderer hook, removed with TresJS in phase 3                               |
-| `packages/genshin-world/scripts/tres/tresCustomElements.ts`       | the element list the Vize compiler reads for the TresJS tags, removed in phase 3       |
-| `packages/genshin-world/parity/main.ts`                           | the parity harness that provides the witness and the scene context the captures read   |
-| `packages/genshin-engine/package.json`                            | the engine whose no-Vue rule this change keeps                                         |
-| `packages/tresjs-nuxt/src/module.ts`                              | the published Nuxt module that registers every TresJS component, deprecated in phase 3 |
-| `packages/tresjs-nuxt/src/runtime/TresCanvas.client.ts`           | the canvas wrapper the renderer is entered through, replaced by ours in phase 3        |
-| `apps/web/configuration/modules.ts`                               | the module list that registers `tresjs-nuxt` and the element list                      |
-| `apps/web/app/components/Visual/Gem/Index.client.vue`             | the consumer outside `genshin-world`, the headless package's second consumer           |
+| File                                                              | Role                                                                                                                     |
+| :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/components/Login/Scene/Index.vue`     | the login scene, whose door and camera moved into the render loop in phase 1                                             |
+| `packages/genshin-world/src/components/World/Session/Index.vue`   | the world's composition root, split in phase 1                                                                           |
+| `packages/genshin-world/src/composables/useOwnedResources.ts`     | the one ownership-and-disposal composable phase 1 adds, in place of `useDisposedMesh`                                    |
+| `packages/genshin-world/src/services/scene/createTresRenderer.ts` | the custom renderer hook, removed with TresJS in phase 3                                                                 |
+| `packages/genshin-world/scripts/tres/tresCustomElements.ts`       | the element list the Vize compiler reads for the TresJS tags, removed in phase 3                                         |
+| `packages/genshin-world/parity/main.ts`                           | the parity harness that provides the witness and the scene context the captures read                                     |
+| `scripts/src/services/genshinParity/scenes/`                      | the scene set: its captures against a baseline, the frame-time bench and the bundle size, run by `genshin:parity scenes` |
+| `scripts/src/services/genshinParity/shared/openParityPage.ts`     | the faked clock's frame wait and seeded random, shared with the motion pass                                              |
+| `packages/genshin-engine/package.json`                            | the engine whose no-Vue rule this change keeps                                                                           |
+| `packages/tresjs-nuxt/src/module.ts`                              | the published Nuxt module that registers every TresJS component, deprecated in phase 3                                   |
+| `packages/tresjs-nuxt/src/runtime/TresCanvas.client.ts`           | the canvas wrapper the renderer is entered through, replaced by ours in phase 3                                          |
+| `apps/web/configuration/modules.ts`                               | the module list that registers `tresjs-nuxt` and the element list                                                        |
+| `apps/web/app/components/Visual/Gem/Index.client.vue`             | the consumer outside `genshin-world`, the headless package's second consumer                                             |
 
 ## Notes
 
