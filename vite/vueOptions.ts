@@ -143,6 +143,7 @@ export const VUE_OPTIONS: VueOptions = {
       "html/no-dupe-style-properties": "error",
       "html/no-duplicate-class": "error",
       "html/no-duplicate-dt": "error",
+      "html/no-empty-palpable-content": "error",
       "html/require-datetime": "error",
       "nuxt/no-nuxt-config-test-key": "error",
       "nuxt/no-page-meta-runtime-values": "error",

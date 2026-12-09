@@ -420,7 +420,7 @@ const { onGridKeydown, tabStopCell } = useDataTableGrid<T, TSortKey>(
         </template>
         <tfoot v-if="$slots.foot && pageItems.length > 0">
           <tr>
-            <td v-if="isSelectable" class="cell" :class="selectionPinClass" />
+            <td v-if="isSelectable" class="cell" aria-label="Selection" :class="selectionPinClass" />
             <td
               v-for="(column, columnIndex) of columns"
               :key="column.key"
