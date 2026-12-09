@@ -10,9 +10,9 @@ interface Props extends SceneTransform {
   object: Object3D;
 }
 
-const props = withDefaults(defineProps<Props>(), { visible: true });
-useSceneObject(props.object);
-useSceneTransform(props.object, () => props);
+const { object, position, renderOrder, rotation, scale, visible = true } = defineProps<Props>();
+useSceneObject(object);
+useSceneTransform(object, () => ({ position, renderOrder, rotation, scale, visible }));
 </script>
 
 <template></template>

@@ -5,10 +5,10 @@ import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneTransform } from "#src/composables/useSceneTransform";
 import { Group } from "three/webgpu";
 
-const props = withDefaults(defineProps<SceneTransform>(), { visible: true });
+const { position, renderOrder, rotation, scale, visible = true } = defineProps<SceneTransform>();
 const group = new Group();
 useSceneGroup(group);
-useSceneTransform(group, () => props);
+useSceneTransform(group, () => ({ position, renderOrder, rotation, scale, visible }));
 </script>
 
 <template>

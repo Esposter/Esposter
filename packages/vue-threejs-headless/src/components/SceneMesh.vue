@@ -9,11 +9,11 @@ import { Mesh } from "three/webgpu";
 // oxlint-disable-next-line no-restricted-imports -- exception: a mesh provides itself to its parts
 import { provide } from "vue";
 
-const props = withDefaults(defineProps<SceneTransform>(), { visible: true });
+const { position, renderOrder, rotation, scale, visible = true } = defineProps<SceneTransform>();
 const mesh = new Mesh();
 provide(SCENE_MESH_KEY, mesh);
 useSceneObject(mesh);
-useSceneTransform(mesh, () => props);
+useSceneTransform(mesh, () => ({ position, renderOrder, rotation, scale, visible }));
 </script>
 
 <template>
