@@ -13,7 +13,7 @@
 
 ## Open
 
-1.2 has its download sizes and seconds per image in the design. Its memory is not recorded, since no browser run has measured the int8 build's peak memory.
+1.2 has its download size, seconds per image and the int8 build's peak memory in the design. The replaced build's peak memory was never measured, so the design's table has no comparison column.
 
 Known, not fixed here:
 
