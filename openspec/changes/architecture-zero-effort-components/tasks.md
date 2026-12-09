@@ -1,5 +1,7 @@
 ## 1. Survey node kinds declared once
 
+Stopped at measurement, not built: the merged map would not remove lines. See the design's Phase 1 record.
+
 - [ ] 1.1 Write first the tests 'a survey kind is drawn by its own declaration' and 'a survey kind with no extras draws none' in a `SurveyNodeViewMap.test.ts` beside the new map, and see them fail against the five maps. Verify: both fail on the current maps, and the line counts of the five map files and their ten consumers are recorded in the design's Phase 1 record.
 - [ ] 1.2 Replace the five maps with one `SurveyNodeViewMap` holding each kind's icon, field component and optional extras, and move the ten consumers to read it. Record in the design what each consumer found awkward and what the map took because of it. Verify: the two scenarios of phase 1 pass, and the survey field and creator suites pass.
 - [ ] 1.3 Delete the five old map files and their imports, and sweep their names across `openspec` and `.agents`. Verify: a search for the five old names finds nothing, the survey suites pass, and the net line count is recorded in the design.

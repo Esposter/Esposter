@@ -37,17 +37,17 @@ Counts are non-test files that import each headless package, read with ripgrep w
 
 Ranked by lines removed per risk. The line counts are estimates from the call sites read; each phase records the measured net count of the files it touched.
 
-| #   | Candidate                                           | Phase | Lines removed (estimate)                    | Risk          |
-| :-- | :-------------------------------------------------- | :---- | :------------------------------------------ | :------------ |
-| 1   | Survey node kinds declared once                     | 1     | about 40 of 116 lines                       | low           |
-| 2   | Editor shell takes one declaration per editor       | 2     | about 15 to 25, net of the new declarations | low to medium |
-| 3   | Dashboard grid reads its options from the dashboard | 3     | about 10 to 15                              | low to medium |
-| 4   | PDF viewer parts read the viewer that provides them | none  | about 20 consumer lines, net near zero      | medium        |
-| 5   | Tween on a changing value                           | none  | about 8                                     | low           |
+| #   | Candidate                                           | Phase | Lines removed (estimate)                     | Risk          |
+| :-- | :-------------------------------------------------- | :---- | :------------------------------------------- | :------------ |
+| 1   | Survey node kinds declared once                     | 1     | none: stopped at measurement, see its record | low           |
+| 2   | Editor shell takes one declaration per editor       | 2     | about 15 to 25, net of the new declarations  | low to medium |
+| 3   | Dashboard grid reads its options from the dashboard | 3     | about 10 to 15                               | low to medium |
+| 4   | PDF viewer parts read the viewer that provides them | none  | about 20 consumer lines, net near zero       | medium        |
+| 5   | Tween on a changing value                           | none  | about 8                                      | low           |
 
 ### 1. Survey node kinds declared once (phase 1)
 
-**The repetition.** Five maps in `apps/web/app/services/resource/survey` are keyed by the survey node kind: the icon of each kind, its field component, its extras component for the few kinds that have one, and the image extras, which two files share. A new kind is an entry in each. Ten consumer files read them: the survey field index, the creator's canvas and properties, and the kind-list and palette helpers. This is the registry a new case must remember to join.
+**The repetition.** Five maps in `apps/web/app/services/resource/survey` are keyed by the survey node kind: the icon of each kind, its field component, its extras component for the few kinds that have one, and the image extras, which two files share. A new kind is an entry in each. Five app files read them: the survey field index, the creator's canvas and properties, and the kind-list and palette helpers. This is the registry a new case must remember to join.
 
 **Before**, one kind across three maps:
 
@@ -58,7 +58,7 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 [SurveyNodeType.Boolean]: defineAsyncComponent(() => import("#src/components/Resource/Survey/Field/Boolean.vue")),
 ```
 
-**After**, one declaration per kind in a `SurveyNodeViewMap`, which the ten consumers read:
+**After**, one declaration per kind in a `SurveyNodeViewMap`, which the five consumers read:
 
 ```ts
 [SurveyNodeType.Boolean]: {
@@ -72,6 +72,15 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 **Risk and proof.** Low: no visible change, since every kind draws the same components. Proof: the two scenarios of phase 1, the survey field and creator suites, and the removal of the five old names.
 
 **Why not in the package.** The icons and components are the app's, so the view map stays in the app. `vue-survey-engine-headless` keeps its own `SurveyNodeDefinitionMap` for the engine's kinds, and importing the app's components from a headless package would break its rule.
+
+**Phase 1 record: stopped at measurement, nothing built.** The merged map was drafted to measure it, and it would not remove lines and it weakens a check the maps hold.
+
+- **Lines.** Before: the five maps are 116 lines (`SurveyNodeTypeIconMap.ts` 27, `SurveyFieldComponentMap.ts` 41, `SurveyNodeExtrasComponentMap.ts` 32, `SurveyImageExtras.ts` 10, `SurveyImageExtrasKeyMap.ts` 6). After: the drafted `SurveyNodeViewMap.ts` is 108 lines and its `SurveyNodeView.ts` type is 12, 120 in all, a net of +4 before the consumers. Each of the 21 kinds takes an opening and a closing brace line, 42 lines, which the five file headers do not pay back. Keeping the type inline in the map still leaves it above 116.
+- **Consumers.** Five app files, not the ten this design first counted: `Creator/Canvas/Index.vue`, `Creator/Properties.vue`, `Field/Index.vue`, `getSurveyKindItems.ts` and `getSurveyPaletteGroups.ts`. The canvas, the kind items and the palette each read `.icon` where a map was indexed, the same line count. Properties answers its three lookups from one view and saves two import lines, its best case, so the phase nets at least +2.
+- **What each consumer found awkward.** `Field/Index.vue`: `field` is optional on the view, so the `:is` binding takes `Component | undefined` and needs a guard. The `Record` over question kinds that `SurveyFieldComponentMap` holds is what makes every question kind carry a field, and the optional key loses it. Properties keeps its three `?? []` fallbacks. The canvas, the kind items and the palette found nothing awkward.
+- **Mistake hidden.** The merged map hides none. Its `satisfies Record<SurveyNodeType, SurveyNodeView>` keeps the icon's completeness, which the icon map held, and loses the field's, which the field map held. Extras and image extras are optional in the maps and in the view alike.
+- **Red.** The two scenario tests in `SurveyNodeViewMap.test.ts` were written first and failed on the missing module (`Missing "#src/services/resource/survey/SurveyNodeViewMap" specifier`), so no test body ran. They are not committed.
+- **Decision.** Phase 1 is not built. As written its gain is one place to read and one entry to add per kind, and the typecheck already gives icon and field completeness across the five maps. The phase is either dropped or reshaped by its owner, and the five maps stay as they are.
 
 ### 2. Editor shell takes one declaration per editor (phase 2)
 
