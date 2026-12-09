@@ -6,8 +6,8 @@ import { watchImmediate } from "@vueuse/core";
 import { Mesh } from "three";
 import { toValue } from "vue";
 
-// A mesh standing on the water at the lure, following the lure as it moves and the ground under it. The geometry and the
-// Material are the caller's to own, so this mesh draws them and never disposes them
+// A mesh standing on the water at the lure, following the lure as it moves and the ground under it.
+// The geometry and material are the caller's to own, so this mesh draws them and never disposes them
 export const useLureMesh = (
   geometry: BufferGeometry,
   material: Material,

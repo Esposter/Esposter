@@ -208,7 +208,7 @@ const canvasDpr: [number, number] = [1, maxPixelRatio];
 // The world on its own canvas: the camera circling Windrise's oak, and the scene it looks at. It is ready once the
 // Scene has the ground and the landmarks of its first view, which keep loading while the world is paused. A world that
 // Cannot start, where neither WebGPU nor WebGL 2 is available, is ready all the same, so a host waiting on it moves on
-const canvas = shallowRef<TresCanvasInstance | null>(null);
+const canvas = shallowRef<null | TresCanvasInstance>(null);
 const windrise = shallowRef<InstanceType<typeof WorldWindrise> | null>(null);
 // The bends the character leaves as it walks through the grass, written by the character and read by the grass
 const grassTrail = createGrassTrail();
@@ -1073,59 +1073,59 @@ useWorldSaveSync({
   <div ref="worldScreen" class="world-screen">
     <WorldSessionCanvas
       :active-character-id
-      :adventure-rank-tables="adventureRankTables"
-      :boss-defeat-map="bossDefeatMap"
+      :adventure-rank-tables
+      :boss-defeat-map
       :bounty-trail-ends
-      :camera-pose="cameraPose"
-      :camera-rotation="cameraRotation"
+      :camera-pose
+      :camera-rotation
       :canvas-dpr
       :catalogue
-      :character-body="characterBody"
-      :character-id-pack-reader-map="characterIdPackReaderMap"
-      :create-terrain-worker="createTerrainWorker"
-      :dev-registry="devRegistry"
+      :character-body
+      :character-id-pack-reader-map
+      :create-terrain-worker
+      :dev-registry
       :elemental-sight
       :enemy-respawn-map
-      :enemy-tables="enemyTables"
-      :fighting-camps="fightingCamps"
+      :enemy-tables
+      :fighting-camps
       :fishing-props
       :fishing-scene
-      :frostbearing-tree-places="frostbearingTreePlaces"
-      :game-data-base-url="gameDataBaseUrl"
-      :get-anti-cold-ratio="getAntiColdRatio"
+      :frostbearing-tree-places
+      :game-data-base-url
+      :get-anti-cold-ratio
       :get-ground-height
-      :get-max-health="getMaxHealth"
+      :get-max-health
       :get-phase
-      :get-world-now="getWorldNow"
-      :grass-trail="grassTrail"
-      :held-minutes="heldMinutes"
-      :home-realm-visit="homeRealmVisit"
-      :input-state="inputState"
+      :get-world-now
+      :grass-trail
+      :held-minutes
+      :home-realm-visit
+      :input-state
       :interactables
-      :is-paused="isPaused"
+      :is-paused
       :is-screen-held="screenBehaviour.isHeld"
-      :is-shortcut-wheel-open="isShortcutWheelOpen"
-      :is-storm-restored="isStormRestored"
-      :is-tuning="isTuning"
-      :is-witnessed="isWitnessed"
-      :kit-context="kitContext"
-      :landmark-collider="landmarkCollider"
-      :last-teleport-ats="lastTeleportAts"
+      :is-shortcut-wheel-open
+      :is-storm-restored
+      :is-tuning
+      :is-witnessed
+      :kit-context
+      :landmark-collider
+      :last-teleport-ats
       :locomotion
       :origin
-      :quest-target-id="questTargetId"
-      :quest-target-ids="questTargetIds"
-      :region-data-base-url="regionDataBaseUrl"
-      :scene-export-base-url="sceneExportBaseUrl"
-      :scene-refs="sceneRefs"
-      :screen-kind="screenKind"
+      :quest-target-id
+      :quest-target-ids
+      :region-data-base-url
+      :scene-export-base-url
+      :scene-refs
+      :screen-kind
       :seelies="puzzleSeelies"
-      :standing-mining-outcrops="standingMiningOutcrops"
+      :standing-mining-outcrops
       :trounce-blossoms
-      :unfound-oculus-places="unfoundOculusPlaces"
-      :windrise-data="windriseData"
+      :unfound-oculus-places
+      :windrise-data
       :world-level
-      :world-quality-tier="worldQualityTier"
+      :world-quality-tier
       @before-loop="(context) => {
         stepFrame(context);
         stepHolds(context.delta);

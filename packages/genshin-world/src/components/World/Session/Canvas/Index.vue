@@ -27,11 +27,10 @@ import { GENSHIN_TONE_MAPPING } from "genshin-engine";
 import { PCFShadowMap } from "three";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
-type WindriseProps = InstanceType<typeof WorldWindrise>["$props"];
-
-// The world on its canvas, the camera and the character the player walks, the free camera the tuning panel moves and the
-// Windrise scene the ground, landmarks and enemies are drawn in. Those children use the renderer's context, so they mount
-// Only inside it. Its refs are the session's, which reads the scene's parts through them
+// The world on its canvas: the camera and the character the player walks, and the free camera the tuning panel moves.
+// Windrise is the scene the ground, landmarks and enemies are drawn in.
+// Those children use the renderer's context, so they mount only inside it.
+// Its refs are the session's, which reads the scene's parts through them
 interface Props
   extends
     Pick<
@@ -58,8 +57,8 @@ interface Props
   activeCharacterId: WindriseProps["activeCharacterId"];
   bossDefeatMap: WindriseProps["bossDefeatMap"];
   bountyTrailEnds: WindriseProps["bountyTrailEnds"];
-  canvasDpr: [number, number];
   cameraRotation?: Euler | undefined;
+  canvasDpr: [number, number];
   characterBody: CharacterProps["body"];
   elementalSight: WindriseProps["elementalSight"];
   enemyRespawnMap: WindriseProps["enemyRespawnMap"];
@@ -86,13 +85,13 @@ interface Props
   origin: CharacterProps["origin"];
   questTargetId: WindriseProps["questTargetId"];
   questTargetIds: WindriseProps["questClueTargetIds"];
-  screenKind: ScreenKind;
   // The session holds the scene's parts by these refs, which the children are bound to here
   sceneRefs: {
-    canvas: ShallowRef<TresCanvasInstance | null>;
+    canvas: ShallowRef<null | TresCanvasInstance>;
     character: ShallowRef<InstanceType<typeof WorldCharacter> | null>;
     windrise: ShallowRef<InstanceType<typeof WorldWindrise> | null>;
   };
+  screenKind: ScreenKind;
   seelies: WindriseProps["seelies"];
   standingMiningOutcrops: WindriseProps["miningOutcropPlaces"];
   trounceBlossoms: WindriseProps["trounceBlossoms"];
@@ -100,62 +99,9 @@ interface Props
   worldLevel: WindriseProps["worldLevel"];
   worldQualityTier: WindriseProps["qualityTier"];
 }
-const {
-  activeCharacterId,
-  adventureRankTables,
-  bossDefeatMap,
-  bountyTrailEnds,
-  cameraPose,
-  cameraRotation,
-  canvasDpr,
-  catalogue,
-  characterBody,
-  characterIdPackReaderMap,
-  createTerrainWorker,
-  devRegistry,
-  elementalSight,
-  enemyRespawnMap,
-  enemyTables,
-  fightingCamps,
-  fishingProps,
-  fishingScene,
-  frostbearingTreePlaces,
-  gameDataBaseUrl,
-  getAntiColdRatio,
-  getGroundHeight,
-  getMaxHealth,
-  getPhase,
-  getWorldNow,
-  grassTrail,
-  heldMinutes,
-  homeRealmVisit,
-  inputState,
-  interactables,
-  isPaused,
-  isScreenHeld,
-  isShortcutWheelOpen,
-  isStormRestored,
-  isTuning,
-  isWitnessed,
-  kitContext,
-  landmarkCollider,
-  lastTeleportAts,
-  locomotion,
-  origin,
-  questTargetId,
-  questTargetIds,
-  regionDataBaseUrl,
-  sceneExportBaseUrl,
-  screenKind,
-  sceneRefs,
-  seelies,
-  standingMiningOutcrops,
-  trounceBlossoms,
-  unfoundOculusPlaces,
-  windriseData,
-  worldLevel,
-  worldQualityTier,
-} = defineProps<Props>();
+
+type WindriseProps = InstanceType<typeof WorldWindrise>["$props"];
+defineProps<Props>();
 const emit = defineEmits<{
   beforeLoop: [context: { delta: number; elapsed: number }];
   campLocks: [locks: ChestLockSource[]];
@@ -242,7 +188,7 @@ const emit = defineEmits<{
     <WorldWindrise
       v-if="!homeRealmVisit"
       :ref="sceneRefs.windrise"
-      :last-teleport-ats="lastTeleportAts"
+      :last-teleport-ats
       :trounce-blossoms
       :mining-outcrop-places="standingMiningOutcrops"
       :oculus-places="unfoundOculusPlaces"
@@ -253,40 +199,40 @@ const emit = defineEmits<{
       :get-phase
       :get-max-health
       :get-anti-cold-ratio
-      :character-id-pack-reader-map="characterIdPackReaderMap"
+      :character-id-pack-reader-map
       :create-terrain-worker
-      :dev-registry="devRegistry"
+      :dev-registry
       :kit-effect-state="kitContext.kitEffectState"
       :elemental-sight
       :enemy-map="kitContext.enemyMap"
       :enemy-respawn-map
-      :boss-defeat-map="bossDefeatMap"
+      :boss-defeat-map
       :enemy-tables
       :grass-trail
-      :game-data-base-url="gameDataBaseUrl"
+      :game-data-base-url
       :get-ground-height
       :get-world-now
-      :held-minutes="heldMinutes"
+      :held-minutes
       :is-held="isScreenHeld"
       :interactables
       :outcrop-camps="fightingCamps"
-      :is-paused="isPaused"
-      :is-storm-restored="isStormRestored"
+      :is-paused
+      :is-storm-restored
       :landmark-collider
       :origin
       :quality-tier="worldQualityTier"
       :quest-clue-target-ids="questTargetIds"
-      :quest-target-id="questTargetId"
-      :region-data-base-url="regionDataBaseUrl"
-      :scene-export-base-url="sceneExportBaseUrl"
-      :frostbearing-tree-places="frostbearingTreePlaces"
-      :bounty-trail-ends="bountyTrailEnds"
+      :quest-target-id
+      :region-data-base-url
+      :scene-export-base-url
+      :frostbearing-tree-places
+      :bounty-trail-ends
       :seelies
-      :fishing-props="fishingProps"
-      :fishing-scene="fishingScene"
+      :fishing-props
+      :fishing-scene
       :wildlife-list="kitContext.wildlifeList"
-      :windrise-data="windriseData"
-      :world-level="worldLevel"
+      :windrise-data
+      :world-level
       :world-level-rows="adventureRankTables.worldLevelRows"
       @charge="emit('charge')"
       @clear-camp="(camp) => emit('clearCamp', camp)"

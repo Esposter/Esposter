@@ -487,8 +487,8 @@ const towersCopyPositions: [number, number, number][] = Array.from({ length: tow
 ]);
 // How far past its place of rest the door is, riding on the walkway's copy it comes to rest on
 let doorAhead = 0;
-// Where the camera stands along the walkway: it holds its pose, and on the click rushes on toward the door. A frame reads
-// The camera's place the frame before wrote, as the frame's walkway and light reads always did
+// Where the camera stands along the walkway: it holds its pose, and on the click rushes on toward the door.
+// A frame reads the camera's place the frame before wrote, as the frame's walkway and light reads always did
 let cameraZ = cameraRestZ;
 // The camera's place and turn at rest, kept as one value so the template's prop keeps its identity across renders
 const cameraRestPosition: [number, number, number] = [0, cameraHeight, cameraRestZ];

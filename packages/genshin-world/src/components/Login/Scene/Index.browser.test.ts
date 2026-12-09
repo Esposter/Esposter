@@ -8,7 +8,7 @@ import { LoginStage } from "#src/models/login/LoginStage";
 import { LoginTimeOfDay } from "#src/models/login/LoginTimeOfDay";
 import { readLoginData } from "#src/services/login/readLoginData";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
-import { sleep } from "@esposter/shared";
+import { sleep, withFinalizerAsync } from "@esposter/shared";
 import { TresCanvas } from "@tresjs/core";
 import { QualityTier } from "genshin-engine";
 import { assert, describe, expect, test } from "vitest";
@@ -37,8 +37,9 @@ describe("loginScene", () => {
     async () => {
       expect.hasAssertions();
 
-      // The scene's compiled template, counted each time Vue renders it. The canvas renders its subtree through its own
-      // renderer, past the app's global hooks, so the count wraps the render function the scene is mounted with
+      // The scene's compiled template, counted each time Vue renders it.
+      // The canvas renders its subtree through its own renderer, past the app's global hooks.
+      // So the count wraps the render function the scene is mounted with
       let renderCount = 0;
       const sceneRender: unknown = Reflect.get(LoginScene, "render");
       if (typeof sceneRender !== "function") throw new TypeError("The login scene has no render function to count");
@@ -72,35 +73,38 @@ describe("loginScene", () => {
           h(
             TresCanvas,
             {
-              windowSize: true,
               onReady: (context) => {
                 scene = context.scene.value;
               },
+              windowSize: true,
             },
             { default: () => h(LoginScene, { ...sceneProps, onReady: resolveSceneReady, stage: props.stage }) },
           ),
       });
 
-      try {
-        const hostProps: { stage: LoginStage } = { stage: LoginStage.Title };
-        const { rerender } = await render(Host, { props: hostProps });
-        await isSceneReady;
-        assert.exists(scene);
-        const door = findDoorObject(scene);
-        assert.exists(door);
+      await withFinalizerAsync(
+        async () => {
+          const hostProps: { stage: LoginStage } = { stage: LoginStage.Title };
+          const { rerender } = await render(Host, { props: hostProps });
+          await isSceneReady;
+          assert.exists(scene);
+          const door = findDoorObject(scene);
+          assert.exists(door);
 
-        // The title's glide turns to the door's approach, which moves the door on every frame it runs
-        await rerender({ stage: LoginStage.Door });
-        await sleep(settleMs);
-        const doorZBefore = door.position.z;
-        const rendersBefore = renderCount;
-        await sleep(approachMs);
+          // The title's glide turns to the door's approach, which moves the door on every frame it runs
+          await rerender({ stage: LoginStage.Door });
+          await sleep(settleMs);
+          const doorZBefore = door.position.z;
+          const rendersBefore = renderCount;
+          await sleep(approachMs);
 
-        expect(door.position.z).not.toBe(doorZBefore);
-        expect(renderCount).toBe(rendersBefore);
-      } finally {
-        Reflect.set(LoginScene, "render", sceneRender);
-      }
+          expect(door.position.z).not.toBe(doorZBefore);
+          expect(renderCount).toBe(rendersBefore);
+        },
+        () => {
+          Reflect.set(LoginScene, "render", sceneRender);
+        },
+      );
     },
     timeoutMs,
   );
