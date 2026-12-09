@@ -8,11 +8,11 @@ import {
   MAX_PROMPT_TOKENS,
   PROMPT_PREFIX,
 } from "#src/constants";
-import { SessionTensor } from "#src/models/SessionTensor";
 import { generateImage } from "#src/pipeline/generateImage";
 import { createSeededNoise } from "#src/sampler/createSeededNoise";
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
 import { getStartingStep } from "#src/sampler/getStartingStep";
+import { SessionTensor } from "#src/services/SessionTensor";
 import { takeOne } from "@esposter/shared";
 import { Tensor } from "onnxruntime-common";
 import { describe, expect, test, vi } from "vitest";
