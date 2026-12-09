@@ -288,6 +288,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/no-unsandboxed-iframe": "error",
       "vue/no-unsupported-features": "error",
       "vue/no-unused-components": "error",
+      "vue/no-unused-refs": "error",
       "vue/no-unused-setup-bindings": "error",
       "vue/no-unused-vars": "error",
       "vue/no-use-v-else-with-v-for": "error",

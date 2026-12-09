@@ -144,7 +144,6 @@ useDestroyFocus(() => isConfirming);
         @use="(id, amount) => emit('use', id, amount)"
       />
       <GameButton
-        ref="trashButton"
         class="trash foot-disc"
         :aria-label="destroyLabel"
         :aria-pressed="isDestroying"
@@ -188,7 +187,6 @@ useDestroyFocus(() => isConfirming);
     </div>
     <Confirm
       v-if="isConfirming"
-      ref="confirm"
       :cancel-label
       :destroy-confirm-button-label
       :destroy-confirm-list-label

@@ -112,7 +112,6 @@ const registry: EditorRegistry = {
       <PageBuilderEmptyPage v-if="pageDocument.content.length === 0" />
       <PageBuilderCanvas
         v-else
-        ref="canvas"
         v-model:is-delete-open="isDeleteOpen"
         :announce
         :dragged-node-id
