@@ -4,9 +4,13 @@ export const IMAGE_STUDIO_SCOPE = "image-studio";
 export const IMAGE_WORKER_STOPPED_MESSAGE = "The image worker stopped, so reload the page and try again.";
 export const GPU_STOPPED_MESSAGE =
   "Your graphics card stopped the generation, so try again with a smaller image size or fewer steps.";
-// The sides of the square image a prompt makes, in pixels: standard is the default, detailed is about four times slower
+// The sides of the square image a prompt makes, in pixels: standard is the default, detailed is the larger one
 export const STANDARD_IMAGE_SIZE = 512;
 export const DETAILED_IMAGE_SIZE = 1024;
+// The graphics memory, in gigabytes, each size's peak takes as measured on a 20 GiB card: Standard needs about 9,
+// Detailed about 20
+export const STANDARD_IMAGE_GRAPHICS_MEMORY_GB = 9;
+export const DETAILED_IMAGE_GRAPHICS_MEMORY_GB = 20;
 // The denoising steps an image takes unless the settings panel says otherwise, and the fewest and most it takes
 export const DEFAULT_GENERATION_STEP_COUNT = 20;
 export const MIN_GENERATION_STEP_COUNT = 1;

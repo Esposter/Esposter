@@ -5,6 +5,7 @@ import {
   GEMMA_PROHIBITED_USE_POLICY_URL,
   GEMMA_TERMS_URL,
   REFERENCE_DOWNLINK_MBPS,
+  STANDARD_IMAGE_GRAPHICS_MEMORY_GB,
 } from "#src/services/imageStudio/constants";
 import { estimateDownloadMinutes } from "#src/services/imageStudio/estimateDownloadMinutes";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
@@ -70,6 +71,7 @@ const download = () => {
         About {{ minutes }} {{ pluralize("minute", minutes) }} at {{ REFERENCE_DOWNLINK_MBPS }} Mbps. Every later visit
         loads it from this device.
       </p>
+      <p>Standard images need a graphics card with about {{ STANDARD_IMAGE_GRAPHICS_MEMORY_GB }} GB of memory.</p>
       <p v-if="Number.isFinite(freeBytes)" text-sm text-muted>{{ formatBytes(freeBytes) }} is free on this device.</p>
       <p v-else text-sm text-muted>Your browser does not say how much space is free, so check that the model fits.</p>
       <UiAlert v-if="!hasRoom" status="error">

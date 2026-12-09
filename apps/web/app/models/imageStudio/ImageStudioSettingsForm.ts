@@ -1,5 +1,6 @@
 import {
   DEFAULT_GENERATION_STEP_COUNT,
+  DETAILED_IMAGE_GRAPHICS_MEMORY_GB,
   DETAILED_IMAGE_SIZE,
   MAX_GENERATION_STEP_COUNT,
   MAX_IMAGE_STUDIO_SEED,
@@ -17,7 +18,11 @@ export const imageStudioSettingsFormSchema = z.object({
   size: z
     .union([
       z.literal(STANDARD_IMAGE_SIZE).meta({ title: "Standard" }),
-      z.literal(DETAILED_IMAGE_SIZE).meta({ title: "Detailed, about four times slower" }),
+      z
+        .literal(DETAILED_IMAGE_SIZE)
+        .meta({
+          title: `Detailed, needs a graphics card with about ${DETAILED_IMAGE_GRAPHICS_MEMORY_GB} GB of memory`,
+        }),
     ])
     .meta({ title: "Image size" })
     .default(STANDARD_IMAGE_SIZE),

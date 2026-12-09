@@ -11,6 +11,10 @@
 
 - [ ] 3.1 `scripts/src/imageStudio/convert/measure.py` carries its own copy of `getLinearQuadraticSigmas`, so the timesteps the reference is measured at can drift from the ones the sampler uses. Choose between a shared schedule fixture both sides read and a parity test across TypeScript and Python, then make the measurement read the sampler's schedule. Verify: changing the TypeScript schedule fails a check until the Python side agrees.
 
+## 4. Peak memory at 1024 px
+
+- [ ] 4.1 Find which stage peaks at 1024 px: the load, or the denoiser or the decoder within a generation. If it is the decoder, decode in tiles, the established technique for a decoder whose single pass is larger than the card can hold. Verify: the design names the stage that holds the 1024 px peak with its measured figure, and when that stage is the decoder, a tiled decode's 1024 px card peak is measured against the 19.5 GiB in the design's memory table.
+
 ## Open
 
 1.2 has its download size, seconds per image and the int8 build's peak memory in the design. The replaced build's peak memory was never measured, so the design's table has no comparison column.
