@@ -17,9 +17,11 @@ import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 // Stores the record files named on the command line, each streamed from its own path and uploaded to the buckets that
 // Lack it, then records each in the manifest's records section under its path relative to the parity folder, which a
-// Restore writes it back to. Each record is copied into a snapshot folder before it is hashed, and the snapshot is what
-// Is hashed and uploaded, so an edit to the original after its hash cannot reach a bucket under that hash's name. A dry
-// Run hashes the originals and copies nothing
+// Restore writes it back to. Each record is copied into a snapshot folder under the system temp folder before it is
+// Hashed, and the snapshot is what is hashed and uploaded, so an edit to the original after its hash cannot reach a
+// Bucket under that hash's name. The temp folder holds at most REFERENCE_PACK_CONCURRENCY snapshots at once, each the
+// Size of its record, so a run needs that much free disk and no more memory than one stream chunk per copy. A dry run
+// Hashes the originals and copies nothing
 export const packRecordPaths = async (
   paths: string[],
   isDryRun: boolean,
@@ -49,7 +51,7 @@ export const packRecordPaths = async (
             const { bytes, extension, sha256 } = await packPathObject(absolutePath);
             return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads: 0 };
           }
-          // Each snapshot is removed once its own upload ends, so a run holds only the copies in flight
+          // Each snapshot is removed once its own upload ends, so the temp folder holds only the copies in flight
           const snapshotPath = join(snapshotDirectory, `${index}`);
           await copyFile(absolutePath, snapshotPath);
           return withFinalizerAsync(
