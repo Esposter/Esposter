@@ -87,7 +87,7 @@ Once the model is ready, the page SHALL use the full width of its parent, with t
 
 ### Requirement: Settings Panel
 
-The generation settings SHALL sit in a panel to the right of the image, holding every option and the model's details: its name, its download size, its licence links and the graphics memory each size needs. The image SHALL fill the middle column with the prompt composer pinned beneath it, and that column SHALL NOT scroll on a desktop window.
+The generation settings SHALL sit in a panel to the right of the image, holding every option and the model's details: its name, its download size, its licence links and the graphics memory each size needs. The middle column SHALL hold the image alone, as a square as large as the space the prompt composer leaves allows, with the composer pinned beneath it and always in view. The image's own actions SHALL sit on its corner, and that column and the document SHALL NOT scroll at any window size.
 
 #### Scenario: the settings sit in a panel beside the image on a wide window
 
@@ -115,7 +115,7 @@ The panel SHALL offer the image size, the seed and the step count, and under Adv
 #### Scenario: a new random seed replaces the panel's seed
 
 - **GIVEN** the panel holds a seed
-- **WHEN** the reader picks a new random seed
+- **WHEN** the reader presses the dice inside the seed field
 - **THEN** the panel holds a different seed, and the next image is made with it
 
 ### Requirement: A prompt becomes an image with the panel's settings

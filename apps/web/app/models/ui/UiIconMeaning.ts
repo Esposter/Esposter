@@ -49,6 +49,7 @@ export const UiIconMeaning = {
   Delete: "Delete",
   Deploy: "Deploy",
   Device: "Device",
+  Dice: "Dice",
   Disclosure: "Disclosure",
   DistributeHorizontally: "DistributeHorizontally",
   DistributeVertically: "DistributeVertically",

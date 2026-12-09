@@ -57,6 +57,7 @@ export const UiIconMap = {
     [UiIconMeaning.Delete]: "i-pixelarticons:trash",
     [UiIconMeaning.Deploy]: "i-mdi:rocket-launch",
     [UiIconMeaning.Device]: "i-pixelarticons:monitor",
+    [UiIconMeaning.Dice]: "i-pixelarticons:dice",
     [UiIconMeaning.Disclosure]: "i-pixelarticons:chevron-right",
     [UiIconMeaning.DistributeHorizontally]: "i-pixelarticons:align-horizontal-distribute-center",
     [UiIconMeaning.DistributeVertically]: "i-pixelarticons:align-vertical-distribute-center",

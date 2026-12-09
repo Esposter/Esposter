@@ -42,7 +42,8 @@ interface Props {
 // A control beside the input rides in its row, so it lines up with the input box, and the message under the field grows
 // Below the input without moving it. A control beside a field in the caller's own row would be bottom-aligned to a
 // Field whose message line comes and goes, and drift with it
-defineSlots<{ trailing?: () => VNode }>();
+// A control inside the field's box rides at its end, as `trailingInner`, and the text stops short of it
+defineSlots<{ trailing?: () => VNode; trailingInner?: () => VNode }>();
 const modelValue = defineModel<string>({ required: true });
 const { counter, isAutofocus, maxlength, rules = [], type } = defineProps<Props>();
 // The limit counted under the field, whether it only counts or also stops the typing
@@ -112,7 +113,7 @@ defineExpose({ element });
             :aria-describedby="error && errors.length === 0 ? errorId : attrs['aria-describedby']"
             :aria-invalid="error || isInvalid ? true : attrs['aria-invalid']"
             :aria-required="isRequired || undefined"
-            :class="{ 'ui-pill pl-10 pr-10': isSearch }"
+            :class="{ 'ui-pill pl-10 pr-10': isSearch, 'pr-10': $slots.trailingInner }"
             class="control disabled:cursor-default disabled:op-disabled"
             px-2
             py-1
@@ -126,6 +127,9 @@ defineExpose({ element });
           />
           <!-- oxlint-enable vue/no-restricted-syntax -->
         </Input.Control>
+        <div v-if="$slots.trailingInner" flex items-center right-0 top-0 bottom-0 absolute>
+          <slot name="trailingInner" />
+        </div>
         <UiIconButton
           v-if="isSearch && modelValue && !isDisabled"
           label="Clear search"

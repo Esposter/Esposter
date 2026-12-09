@@ -3,6 +3,7 @@ import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageS
 
 import { imageStudioSettingsSchema } from "#src/models/imageStudio/ImageStudioSettingsForm";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { EXAMPLE_PROMPTS } from "#src/services/imageStudio/constants";
 import { UiRules } from "#src/services/ui/UiRules";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 import { checkIsBlankText } from "@esposter/shared";
@@ -39,6 +40,7 @@ const submit = () => {
         :rows="3"
         :rules="promptRules"
         is-autofocus
+        is-label-hidden
         label="Prompt"
         placeholder="Describe the image you want"
         flex-1
@@ -57,6 +59,11 @@ const submit = () => {
         :variant="UiButtonVariant.Accent"
       >
         Create
+      </UiButton>
+    </div>
+    <div v-if="!prompt" flex flex-wrap gap-1>
+      <UiButton v-for="example of EXAMPLE_PROMPTS" :key="example" text-xs @click="prompt = example">
+        {{ example }}
       </UiButton>
     </div>
   </UiForm>

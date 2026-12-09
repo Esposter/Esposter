@@ -112,7 +112,6 @@ const reuseSeed = () => {
         :progress="generationProgress"
         :size="generatedSize"
         :steps="generationSteps"
-        @pick="(example) => (prompt = example)"
         @reuse="reuseSeed()"
         @save="saveImage()"
       />

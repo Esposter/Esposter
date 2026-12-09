@@ -53,6 +53,7 @@ export const LucideIconMap = {
   [UiIconMeaning.Delete]: "i-lucide:trash",
   [UiIconMeaning.Deploy]: "i-lucide:rocket",
   [UiIconMeaning.Device]: "i-lucide:monitor",
+  [UiIconMeaning.Dice]: "i-lucide:dices",
   [UiIconMeaning.Disclosure]: "i-lucide:chevron-right",
   [UiIconMeaning.DistributeHorizontally]: "i-lucide:align-horizontal-distribute-center",
   [UiIconMeaning.DistributeVertically]: "i-lucide:align-vertical-distribute-center",

@@ -487,7 +487,7 @@ describe("imageStudio", () => {
     const imageStudioSettingsStore = useImageStudioSettingsStore();
     const { settings } = storeToRefs(imageStudioSettingsStore);
     const { seed } = settings.value;
-    await findButton(component, "New random seed").trigger("click");
+    await component.get('button[aria-label="New random seed"]').trigger("click");
 
     expect(settings.value.seed).not.toBe(seed);
   });

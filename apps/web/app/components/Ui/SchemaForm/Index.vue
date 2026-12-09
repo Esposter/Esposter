@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T">
 import type { UiSchemaFormBinding } from "#src/models/ui/schemaForm/UiSchemaFormBinding";
 import type { UiSchemaFormConfiguration } from "#src/models/ui/schemaForm/UiSchemaFormConfiguration";
+import type { UiSchemaFormTrailingAction } from "#src/models/ui/schemaForm/UiSchemaFormTrailingAction";
 import type { CoreActions, Dispatch, JsonFormsCore, JsonFormsSubStates, JsonSchema } from "@jsonforms/core";
 import type { z } from "zod";
 
@@ -15,12 +16,14 @@ interface Props {
   // The form's Zod schema, which lays the form out through its JSON Schema and validates the whole value on every
   // Change; each issue is shown on the field at its path
   schema: z.ZodType;
+  // An icon button a text field draws inside its box, by the field's path, such as a seed's random pick
+  trailingActions?: Record<string, UiSchemaFormTrailingAction> | undefined;
 }
 // A form generated from a schema: JSON Forms' core lays it out and keeps every nested value in step, every component
 // Drawing it is the library's own, and the Zod schema the form came from is what validates it, so JSON Forms' own
 // Validation is off
 const modelValue = defineModel<T>({ required: true });
-const { context = {}, schema } = defineProps<Props>();
+const { context = {}, schema, trailingActions = {} } = defineProps<Props>();
 const uiSchemaFormConfiguration = computed<UiSchemaFormConfiguration>(() => {
   const pathIssueMap = new Map<string, string>();
   const result = schema.safeParse(modelValue.value);
@@ -52,7 +55,7 @@ const dispatch: Dispatch<CoreActions> = (action) => {
   if (!checkIsDeepEqual(jsonforms.core.data, modelValue.value)) modelValue.value = jsonforms.core.data;
   return action;
 };
-const form: UiSchemaFormBinding = { dispatch, state: { jsonforms } };
+const form: UiSchemaFormBinding = { dispatch, state: { jsonforms }, trailingActions };
 
 watch([modelValue, jsonFormsSchema, uischema], ([newModelValue, newJsonFormsSchema, newUischema]) => {
   dispatch(Actions.updateCore(newModelValue, newJsonFormsSchema, newUischema, options));
