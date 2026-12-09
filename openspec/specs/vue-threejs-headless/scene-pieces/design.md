@@ -1,0 +1,69 @@
+# Scene pieces
+
+A scene piece is an ordinary single-file component that renders no element of its own. Its setup calls one composable, which attaches the piece's three.js object to the parent object above it, and detaches and disposes that object when the piece's scope ends. The host is a component that calls `useSceneCanvas` once, and provides the canvas to every piece beneath it.
+
+## How it works
+
+```mermaid
+flowchart TD
+  HOST["host: calls useSceneCanvas in setup"] -->|"provides context, registry, scene root"| PIECE["piece: calls one composable in setup"]
+  HOST -->|"mounts <canvas ref>, then makes the renderer"| RENDERER["renderer: init awaited when WebGPU"]
+  RENDERER -->|"isReady true, after nextTick"| PIECE
+  PIECE -->|"attach, frame, draw or camera"| REGISTRY["per-canvas registry: frames, cameras, draw override"]
+  REGISTRY -->|"each tick, or advance() in manual mode"| LOOP["loop: clock once, frames, draw, after-draw frames"]
+```
+
+## The mount order
+
+`useSceneCanvas` runs in the host's setup, when the canvas ref is still null, so the renderer cannot exist there. It is made in the host's mounted hook instead, and the host mounts its pieces under `v-if="isReady"`. So every piece's setup sees a renderer, and a read of the renderer before the canvas is ready throws `SceneNotReadyError` rather than returning a renderer that does not exist yet.
+
+- The host's setup provides the context with `isReady` false, and its `renderer` getter throws until `isReady` is true.
+- In the mounted hook the renderer is made from the canvas. A WebGPU renderer's `init` is awaited, and a failed init goes to `onError`.
+- A host torn down while `init` is pending disposes the renderer once the init settles, and mounts no piece. A failed init or a torn-down host never reaches `isReady`.
+- Otherwise `isReady` becomes true, and after `nextTick` the pieces have set up. The canvas's parent gives the first size, the resize observer is attached, and the first frame runs.
+
+## The pieces-only rule
+
+`inject` cannot see a provide made in the same component, so a host cannot call a piece composable in its own setup. Every composable other than `useSceneCanvas` is called from a piece, a child component rendered under the host. A call from a host's own setup finds no provider and throws `SceneParentMissingError`, so the rule is enforced rather than written down.
+
+The rejected alternatives were an explicit `context` option on each composable, which gives a second way to bind a piece to a canvas, and a `parent` option for a host's own setup, which is the same escape under another name.
+
+## The render loop
+
+Each canvas has one loop. In always mode the renderer is handed the frame function, so the next animation tick runs it. In manual mode `advance()` runs it, and the renderer is not handed a loop at all.
+
+- A frame reads the clock once, then runs the frame callbacks in registration order, then draws, then runs the after-draw callbacks. Every callback gets the same clock.
+- A replaced draw from `useSceneDraw` stands in for the default draw while its piece is mounted. A draw that returns false leaves the frame owed.
+- The ready signal fires once, after the first frame that drew. A manual canvas draws its owed frame when it becomes ready, with no timer. Switching from manual to always hands the renderer the frame, so the next tick draws the owed frame by construction.
+- A frame with no active camera draws nothing and reports `SceneCameraMissingError` through `onError`, once until a frame draws.
+- A frame callback that throws goes to `onError`, and the loop keeps ticking.
+
+A host's frame does not re-render any component, since a frame writes no reactive state. The per-frame values are plain fields on the objects and the size, which a template never reads.
+
+## Sizing and cameras
+
+A resize observer on the canvas's parent sets the renderer's size, its pixel ratio and every mounted camera's aspect in one callback, with no debounce. The same callback draws, so a resized canvas shows its new frame at once. A camera piece makes its camera the active one while mounted, and the previous camera is active again after it unmounts.
+
+## Ownership and teardown
+
+A piece disposes the resources it owns, listed in its `owned` option, once when its scope ends, and an entry with no `dispose` is skipped. It never disposes a resource it was handed, and it never clones or rewrites the object it attaches.
+
+The host's teardown clears the frame lists, the cameras and the draw override, and releases the renderer: the loop is stopped and the renderer disposed, both started in one tick. A piece's teardown removes its object and disposes its owned resources. Each step is idempotent, so the two sides may run in either order. A piece's scope can end before the host's, or after it, and each resource is released once either way.
+
+## Errors
+
+- `SceneParentMissingError`: a piece has no canvas or group above it, or the host called a piece composable in its own setup.
+- `SceneCameraMissingError`: a frame drew with no camera mounted under the canvas.
+- `SceneNotReadyError`: a renderer was read before its canvas was ready or after the scene was torn down, or the canvas never mounted.
+
+## Decisions
+
+- **Renderless single-file components, with a composable that attaches the object.** Custom elements standing in for the objects were rejected: a Vapor template sets each prop by `key in el`, and an element that has not upgraded takes an array prop as an attribute string.
+- **Each canvas owns its registry.** Nothing lives at module scope, so two canvases share no frame, camera or draw.
+- **Done is measured, not declared.** The phase 3 gate compares the converted scenes with the TresJS build on the four named measures.
+
+## Not covered
+
+- The per-issue regression tests against TresJS, named by issue number, which the audit requires before the API is final.
+- Hot module reload behaviour (rule 15), which a Vite run checks, not a unit test.
+- Pointer events and raycasting, which no scene here uses, so the audit rows for them are not applicable.

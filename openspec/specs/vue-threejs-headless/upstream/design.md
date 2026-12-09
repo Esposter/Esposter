@@ -1,6 +1,6 @@
-# Upstream audit: TresJS and cientos
+# Upstream: TresJS and cientos
 
-The record of task 2.1 in `architecture-scene-components`, under the dependency absorption flow's upstream audit (`.agents/skills/dependency-absorption/references/upstream-audit.md`). It covers the issues of `Tresjs/tres` and `Tresjs/cientos`, read as of this audit, and the design inputs the audit gives to task 2.2. The design (`design.md`) carries the summary and the inputs; this file carries every item.
+The record of task 2.1 of the `architecture-scene-components` change, moved here by its task 2.3, which makes this the package's own spec area (`openspec/specs/vue-threejs-headless/`). It covers the issues of `Tresjs/tres` and `Tresjs/cientos`, read as of the audit, and the verdicts the package's API traces to. The package's [scene pieces](../scene-pieces/design.md) page carries the design that answers them.
 
 ## Method
 

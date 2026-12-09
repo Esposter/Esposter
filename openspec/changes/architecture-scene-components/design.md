@@ -130,7 +130,7 @@ The pilot passes three gates or the conversion stops, and the cause is recorded 
 
 #### Audit record
 
-The audit ran before any API was written. Its record is [upstream-audit.md](upstream-audit.md) beside this design: every item of the two trackers named once, the out-of-scope items grouped by reason, and a verdict with its evidence for each in-scope issue, about 250 in `Tresjs/tres` and about 25 in cientos. The table sits there because it runs to hundreds of rows. Reproductions were not run in the audit, so each in-scope defect's reproduction is its failing test in task 2.3. Pull requests that close no tracker item take no verdict of their own.
+The audit ran before any API was written. Its record is [the upstream audit](../../specs/vue-threejs-headless/upstream/design.md), moved there by task 2.3: every item of the two trackers named once, the out-of-scope items grouped by reason, and a verdict with its evidence for each in-scope issue, about 250 in `Tresjs/tres` and about 25 in cientos. The table sits there because it runs to hundreds of rows. Reproductions were not run in the audit, so each in-scope defect's reproduction is its failing test in task 2.3. Pull requests that close no tracker item take no verdict of their own.
 
 The in-scope verdicts are about 60 cannot-happen-by-construction, about 100 must-handle and about 90 not applicable in `Tresjs/tres`. The package must satisfy these rules, ordered by how many issues each answers:
 
