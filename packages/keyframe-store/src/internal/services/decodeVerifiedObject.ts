@@ -1,6 +1,6 @@
-import type { ParsedObject } from "#src/models/ParsedObject";
+import type { ParsedObject } from "#src/internal/models/ParsedObject";
 
-import { decodeObject } from "#src/services/decodeObject";
+import { decodeObject } from "#src/internal/services/decodeObject";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { getContentAddress } from "@esposter/shared-node/cache";
 

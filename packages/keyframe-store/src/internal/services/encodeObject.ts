@@ -9,7 +9,7 @@ import {
   OBJECT_MAGIC,
   OBJECT_VERSION_OFFSET,
   OBJECT_WINDOW_LOG_OFFSET,
-} from "#src/services/constants";
+} from "#src/internal/services/constants";
 import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";
 import { promisify } from "node:util";
 import { constants, zstdCompress } from "node:zlib";

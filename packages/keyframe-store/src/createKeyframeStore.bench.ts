@@ -1,7 +1,7 @@
 import type { VersionAnchor } from "#src/models/VersionAnchor";
 
 import { createKeyframeStore } from "#src/createKeyframeStore";
-import { EMPTY_ANCHOR } from "#src/services/constants.test";
+import { EMPTY_ANCHOR } from "#src/internal/services/constants.test";
 import { createDocumentVersions } from "#src/services/createDocumentVersions.test";
 import { createMemoryObjectStore } from "#src/services/createMemoryObjectStore.test";
 import { unwrap } from "#src/services/unwrap.test";

@@ -3,8 +3,8 @@ import type { ObjectStore } from "#src/models/ObjectStore";
 import type { WrittenVersion } from "#src/models/WrittenVersion";
 
 import { createKeyframeStore } from "#src/createKeyframeStore";
-import { DELTA_FLAG, OBJECT_FLAGS_OFFSET, OBJECT_MAGIC } from "#src/services/constants";
-import { EMPTY_ANCHOR } from "#src/services/constants.test";
+import { DELTA_FLAG, OBJECT_FLAGS_OFFSET, OBJECT_MAGIC } from "#src/internal/services/constants";
+import { EMPTY_ANCHOR } from "#src/internal/services/constants.test";
 import { createDocumentVersions } from "#src/services/createDocumentVersions.test";
 import { createMemoryObjectStore } from "#src/services/createMemoryObjectStore.test";
 import { unwrap } from "#src/services/unwrap.test";

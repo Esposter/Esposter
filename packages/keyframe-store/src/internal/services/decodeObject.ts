@@ -1,4 +1,4 @@
-import type { ParsedObject } from "#src/models/ParsedObject";
+import type { ParsedObject } from "#src/internal/models/ParsedObject";
 
 import { promisify } from "node:util";
 import { constants, zstdDecompress } from "node:zlib";

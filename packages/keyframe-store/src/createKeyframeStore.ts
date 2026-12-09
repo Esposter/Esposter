@@ -2,10 +2,10 @@ import type { KeyframeStore } from "#src/models/KeyframeStore";
 import type { ObjectStore } from "#src/models/ObjectStore";
 import type { WrittenVersion } from "#src/models/WrittenVersion";
 
+import { decodeVerifiedObject } from "#src/internal/services/decodeVerifiedObject";
+import { encodeObject } from "#src/internal/services/encodeObject";
+import { parseObject } from "#src/internal/services/parseObject";
 import { ObjectNotStoredError } from "#src/models/ObjectNotStoredError";
-import { decodeVerifiedObject } from "#src/services/decodeVerifiedObject";
-import { encodeObject } from "#src/services/encodeObject";
-import { parseObject } from "#src/services/parseObject";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
 import { getContentAddress } from "@esposter/shared-node/cache";
 
