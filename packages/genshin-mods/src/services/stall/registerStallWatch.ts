@@ -18,7 +18,7 @@ const backgroundWorkAtom = atom(
   InitialState.backgroundWork,
 );
 // The work a call launched in the background, read off its answer: an agent the Agent tool started in background,
-// Or a shell command the shell moved to the background. A command a subagent runs sends its end to that subagent and
+// Or a shell command the shell moved to the background. A launch a subagent makes sends its end to that subagent and
 // Not the session, so it is not followed; nor is a launch whose output file cannot be named
 export async function getLaunchedWork(
   $: EngineInterface,
@@ -27,7 +27,7 @@ export async function getLaunchedWork(
 ): Promise<BackgroundWork | undefined> {
   const launch = result.result;
   if (e.tool === AGENT_TOOL) {
-    if (!checkIsAgentLaunch(launch)) return undefined;
+    if (e.agentId !== undefined || !checkIsAgentLaunch(launch)) return undefined;
 
     const livenessPath = getAgentTranscriptPath(
       await readHome($),

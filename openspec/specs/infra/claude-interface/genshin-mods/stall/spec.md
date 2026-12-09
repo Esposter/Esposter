@@ -48,7 +48,7 @@ The stall watch SHALL NOT stop, kill, restart or alter any background agent or c
 
 ### Requirement: Finished work is never reported
 
-The stall watch SHALL NOT report a background agent or command that has finished.
+The stall watch SHALL NOT report a background agent or command that has finished, and SHALL stop following a command once its output has ended, including a command already reported as stalled.
 
 #### Scenario: An agent that has ended
 
@@ -61,6 +61,12 @@ The stall watch SHALL NOT report a background agent or command that has finished
 - **GIVEN** a background command, silent for the threshold, whose output file ends with the line the engine writes when it ends a command
 - **WHEN** the stall watch checks
 - **THEN** no prompt is sent for it and it is no longer followed
+
+#### Scenario: A command reported as stalled whose output later ends
+
+- **GIVEN** a background command the session has been told is stalled
+- **WHEN** its output file ends with the line the engine writes when it ends a command, and the stall watch checks again
+- **THEN** no further prompt is sent for it and it is no longer followed
 
 #### Scenario: A command whose output cannot be read
 

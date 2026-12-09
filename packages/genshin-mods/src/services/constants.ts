@@ -61,3 +61,5 @@ export const MACHINE_WATCHER_SCRIPT = "scripts/src/machine/watch/index.ts";
 export const MINUTE_MILLISECONDS: number = Temporal.Duration.from({ minutes: 1 }).total("milliseconds");
 // How long a background agent or command may go with no new output before the session is told it has stalled
 export const STALL_MILLISECONDS: number = Temporal.Duration.from({ minutes: 10 }).total("milliseconds");
+// The last bytes of a command's output read to see whether it has ended: a fixed tail, never the whole file
+export const OUTPUT_TAIL_BYTES = 64 * 1024;
