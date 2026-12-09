@@ -15,7 +15,8 @@ defineProps<Props>();
        Out of its middle over 250 ms as it mounts and folds back into it, so its diamonds meet as one: the English
        Recording's login screen at 60 frames -->
   <div
-    :class="['progress-bar', { folded: isFolded }]"
+    class="progress-bar"
+    :class="{ folded: isFolded }"
     role="progressbar"
     aria-valuemin="0"
     aria-valuemax="100"

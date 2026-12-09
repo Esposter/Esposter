@@ -37,7 +37,7 @@ const percentText = computed(() =>
 </script>
 
 <template>
-  <div :class="['login-status', { done: isDone }]" role="status">
+  <div class="login-status" :class="{ done: isDone }" role="status">
     <p class="text">{{ text }}</p>
     <GameButton v-if="isDownloadFailed" class="retry" :kind="GameButtonKind.Pill" tip="" @click="emit('retry')">
       {{ gameText[GameTextKey.Retry] }}

@@ -22,7 +22,8 @@ const steps = computed(() => [
   <button
     v-for="{ character, className } of steps"
     :key="className"
-    :class="['step', className]"
+    class="step"
+    :class="className"
     :aria-label="character?.name"
     type="button"
     @click="character && emit('step', character.id)"

@@ -86,7 +86,8 @@ onUnmounted(() => {
   <button
     v-for="{ code, glyphLayers, label, name } of buttons"
     :key="name"
-    :class="['action', 'lit-disc', name]"
+    class="action lit-disc"
+    :class="name"
     :aria-label="label"
     type="button"
     v-on="getHeldKeyListeners(input, code)"

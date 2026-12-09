@@ -24,7 +24,8 @@ const pinPath = computed(() => MapPinPathMap[landmark.kind]);
 <template>
   <path
     v-if="pinPath"
-    :class="['mark', 'mark-pin', { 'mark-statue': landmark.kind === LandmarkKind.StatueOfTheSeven }]"
+    class="mark mark-pin"
+    :class="{ 'mark-statue': landmark.kind === LandmarkKind.StatueOfTheSeven }"
     fill-rule="evenodd"
     :d="pinPath"
     :transform="

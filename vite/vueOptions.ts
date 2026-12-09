@@ -223,6 +223,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/valid-next-tick": "error",
       "vapor/no-inline-template": "error",
       "vapor/no-vue-lifecycle-events": "error",
+      "vapor/prefer-static-class": "error",
       "vapor/require-vapor-attribute": "error",
       "vue/attribute-hyphenation": "error",
       "vue/attribute-order": "error",

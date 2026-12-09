@@ -39,7 +39,7 @@ const emit = defineEmits<{ stepThreshold: [direction: -1 | 1]; toggleAutoRecover
     @click="emit('toggleAutoRecover')"
   >
     <span class="switch-label">{{ autoRecoverLabel }}</span>
-    <span :class="['toggle', { off: !isAutoRecoverOn }]" aria-hidden="true"><span class="knob" /></span>
+    <span class="toggle" :class="{ off: !isAutoRecoverOn }" aria-hidden="true"><span class="knob" /></span>
   </GameButton>
   <button
     class="step decrease ring-button"

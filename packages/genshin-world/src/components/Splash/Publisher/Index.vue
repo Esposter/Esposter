@@ -48,7 +48,7 @@ const ringBandStyles = PUBLISHER_RING_BANDS.map(({ colors, radius }, index) => {
         </g>
       </svg>
       <!-- The ring over a blurred copy of itself at half strength, its glow, as the logo draws it -->
-      <div v-for="isGlow of [true, false]" :key="String(isGlow)" :class="['ring-box', { glow: isGlow }]">
+      <div v-for="isGlow of [true, false]" :key="String(isGlow)" class="ring-box" :class="{ glow: isGlow }">
         <div class="ring">
           <div v-for="(style, index) of ringBandStyles" :key="index" class="band" :style />
         </div>

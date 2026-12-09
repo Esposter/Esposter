@@ -54,7 +54,8 @@ onMounted(() => {
     <svg
       v-for="position of TIME_DIAL_ORNAMENT_POSITIONS"
       :key="position"
-      :class="['ornament', position]"
+      class="ornament"
+      :class="position"
       viewBox="0 0 70 24"
       aria-hidden="true"
     >

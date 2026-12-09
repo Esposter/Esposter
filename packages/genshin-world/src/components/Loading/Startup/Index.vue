@@ -48,7 +48,8 @@ whenever(
     <div
       v-for="isLit of [false, true]"
       :key="String(isLit)"
-      :class="['marks', { complete: isComplete, lit: isLit }]"
+      class="marks"
+      :class="{ complete: isComplete, lit: isLit }"
       :style="isLit ? { clipPath: litInset } : undefined"
       @animationend="isFadedIn = true"
     >

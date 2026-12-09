@@ -127,7 +127,7 @@ const { isStartShown } = useLoginStageClips({
               :parent="switchServerRect"
               :rect="interfaceRects[LoginInterfaceRectName.PressStart]"
             >
-              <PromptBand :class="['prompt', { mainland: client === GameClient.Mainland }]">
+              <PromptBand class="prompt" :class="{ mainland: client === GameClient.Mainland }">
                 {{ gameText[GameTextKey.LoginBegin] }}
               </PromptBand>
             </GameRect>
@@ -170,7 +170,7 @@ const { isStartShown } = useLoginStageClips({
             </svg>
           </GameRect>
         </GameRect>
-        <ToastNotice :class="['welcome', { shown: isWelcomeShown }]">
+        <ToastNotice class="welcome" :class="{ shown: isWelcomeShown }">
           <template #mark>
             <span class="initial">{{ playerName.charAt(0).toUpperCase() }}</span>
           </template>
@@ -210,7 +210,7 @@ const { isStartShown } = useLoginStageClips({
             </GameRect>
           </GameRect>
           <GameRect class="column" :parent="bottomRect" :rect="interfaceRects[LoginInterfaceRectName.RightButtons]">
-            <div v-for="icon of cornerIcons" :key="icon" :class="['slot', { arriving: isAtDoor }]">
+            <div v-for="icon of cornerIcons" :key="icon" class="slot" :class="{ arriving: isAtDoor }">
               <RoundButton :icon :label="gameText[InterfaceIconGameTextKeyMap[icon]]" />
             </div>
           </GameRect>
