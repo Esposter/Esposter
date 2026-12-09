@@ -4,18 +4,18 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4397983 | 4294.9 |
-| genshin-world              | **/*.d.ts                     | 2878400 | 2810.9 |
+| genshin-world              | **/*.js                       | 4402099 | 4298.9 |
+| genshin-world              | **/*.d.ts                     | 2883737 | 2816.1 |
 | @esposter/db               | **/*.js                       |  846457 |  826.6 |
 | genshin-text               | **/*.js                       |  643682 |  628.6 |
 | genshin-engine             | **/*.js                       |  361211 |  352.7 |
 | genshin-interface          | **/*.d.ts                     |  350685 |  342.5 |
-| genshin-world              | index.d.ts                    |  296721 |  289.8 |
-| genshin-world              | style.css                     |  280244 |  273.7 |
+| genshin-world              | index.d.ts                    |  297024 |  290.1 |
+| genshin-world              | style.css                     |  280245 |  273.7 |
 | genshin-interface          | **/*.js                       |  271318 |  265.0 |
 | @esposter/db-schema        | **/*.js                       |  251446 |  245.6 |
 | vue-phaserjs               | **/*.d.ts                     |  244739 |  239.0 |
-| genshin-world              | index.js                      |  243811 |  238.1 |
+| genshin-world              | index.js                      |  244118 |  238.4 |
 | genshin-interface          | style.css                     |  199747 |  195.1 |
 | @esposter/shared           | **/*.js                       |  134826 |  131.7 |
 | genshin-engine             | **/*.d.ts                     |  134463 |  131.3 |
@@ -196,4 +196,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 191 files, 13611839 bytes, 13292.8 KiB, 12.98 MiB
+**Total:** 191 files, 13621903 bytes, 13302.6 KiB, 12.99 MiB
