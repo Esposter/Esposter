@@ -50,7 +50,8 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
   // Where its positive node reads "generate anime images", and the prefix kept here is the positive node's, for both
   const negativeIds = tokenize(PROMPT_PREFIX + negativePrompt);
   // A prompt past the encoder's length is refused before any encoder runs, rather than the end of it being dropped
-  if (promptIds.length > MAX_PROMPT_TOKENS || negativeIds.length > MAX_PROMPT_TOKENS) throw new PromptTooLongError();
+  if (promptIds.length > MAX_PROMPT_TOKENS) throw new PromptTooLongError(false);
+  if (negativeIds.length > MAX_PROMPT_TOKENS) throw new PromptTooLongError(true);
   const promptEmbeds = await encodePrompt(sessions.textEncoder, promptIds);
   const negativeEmbeds = await encodePrompt(sessions.textEncoder, negativeIds);
   const latentDimensions = [1, LATENT_CHANNELS, height / LATENT_DOWNSCALE, width / LATENT_DOWNSCALE];

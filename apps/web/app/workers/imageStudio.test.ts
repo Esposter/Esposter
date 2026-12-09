@@ -4,23 +4,32 @@ import type { Mock } from "vitest";
 
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { GPU_STOPPED_MESSAGE } from "#src/services/imageStudio/constants";
+import {
+  GPU_STOPPED_MESSAGE,
+  NEGATIVE_PROMPT,
+  NEGATIVE_PROMPT_TOO_LONG_MESSAGE,
+  PROMPT_TOO_LONG_MESSAGE,
+} from "#src/services/imageStudio/constants";
 import { stubGpuDevice } from "#src/services/imageStudio/worker/stubGpuDevice.test";
 import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { flushPromises } from "@vue/test-utils";
-import { IMAGE_SIZE_STEP } from "image-diffusion";
+import { GUIDANCE_SCALE, IMAGE_SIZE_STEP, MAX_PROMPT_TOKENS } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The sessions are fakes chosen by the graph's own bytes, which a suite writes as the graph's name
-const { create } = vi.hoisted(() => ({ create: vi.fn<(graph: Uint8Array) => Promise<ImageStudioSession>>() }));
+const { create, tokenCount } = vi.hoisted(() => ({
+  create: vi.fn<(graph: Uint8Array) => Promise<ImageStudioSession>>(),
+  // How many tokens the tokenizer makes of a text, a single one unless a test says otherwise
+  tokenCount: vi.fn<(text: string) => number>(() => 1),
+}));
 
 vi.mock(import("#src/services/imageStudio/worker/createImageStudioSession"), () => ({
   createImageStudioSession: create,
 }));
 vi.mock(import("#src/services/imageStudio/worker/createPromptTokenizer"), () => ({
-  createPromptTokenizer: () => () => [0],
+  createPromptTokenizer: () => (text: string) => Array.from({ length: tokenCount(text) }, () => 0),
 }));
 vi.mock(import("#src/services/imageStudio/worker/readGzippedText"), () => ({
   readGzippedText: () => Promise.resolve("{}"),
@@ -71,9 +80,11 @@ describe("imageStudio", () => {
     ],
   };
   const generateRequest = (id: number) => ({
+    guidanceScale: GUIDANCE_SCALE,
     height: SIZE,
     id,
     method: ImageStudioMethod.Generate,
+    negativePrompt: NEGATIVE_PROMPT,
     prompt: PROMPT,
     seed: 0,
     steps: STEPS,
@@ -166,6 +177,41 @@ describe("imageStudio", () => {
       id: 3,
       image: expect.anything(),
       type: ImageStudioResponseType.Image,
+    });
+  });
+
+  test("a prompt past the encoder's limit is refused with the prompt's message, and the model stays", async () => {
+    expect.hasAssertions();
+
+    await holdFiles();
+    const { post, scope } = await loadWorker();
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+    const createdBefore = create.mock.calls.length;
+    tokenCount.mockReturnValueOnce(MAX_PROMPT_TOKENS + 1);
+    await post(generateRequest(2));
+
+    expect(scope.postMessage).toHaveBeenLastCalledWith({
+      errorMessage: PROMPT_TOO_LONG_MESSAGE,
+      id: 2,
+      type: ImageStudioResponseType.Error,
+    });
+    expect(create).toHaveBeenCalledTimes(createdBefore);
+  });
+
+  test("a negative prompt past the encoder's limit is refused with the negative prompt's message", async () => {
+    expect.hasAssertions();
+
+    await holdFiles();
+    const { post, scope } = await loadWorker();
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+    // The prompt is counted first, then the negative prompt
+    tokenCount.mockReturnValueOnce(1).mockReturnValueOnce(MAX_PROMPT_TOKENS + 1);
+    await post(generateRequest(2));
+
+    expect(scope.postMessage).toHaveBeenLastCalledWith({
+      errorMessage: NEGATIVE_PROMPT_TOO_LONG_MESSAGE,
+      id: 2,
+      type: ImageStudioResponseType.Error,
     });
   });
 

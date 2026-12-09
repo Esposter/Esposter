@@ -1,7 +1,11 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { GPU_STOPPED_MESSAGE, PROMPT_TOO_LONG_MESSAGE } from "#src/services/imageStudio/constants";
+import {
+  GPU_STOPPED_MESSAGE,
+  NEGATIVE_PROMPT_TOO_LONG_MESSAGE,
+  PROMPT_TOO_LONG_MESSAGE,
+} from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
@@ -41,7 +45,11 @@ export const generate = async (
         // A prompt the encoder cannot read is refused before any model runs, so the model stays and the GPU
         // Is not blamed
         if (error instanceof PromptTooLongError) {
-          respond({ errorMessage: PROMPT_TOO_LONG_MESSAGE, id, type: ImageStudioResponseType.Error });
+          respond({
+            errorMessage: error.isNegative ? NEGATIVE_PROMPT_TOO_LONG_MESSAGE : PROMPT_TOO_LONG_MESSAGE,
+            id,
+            type: ImageStudioResponseType.Error,
+          });
           return undefined;
         }
         // A generation the GPU failed is the one a lost device or an allocation it refused leaves behind, so the

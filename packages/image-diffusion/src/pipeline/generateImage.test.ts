@@ -184,6 +184,26 @@ describe(generateImage, () => {
     expect(decoder.run).not.toHaveBeenCalled();
   });
 
+  test("a negative prompt one token over the limit is refused, and named as the negative prompt", async () => {
+    expect.hasAssertions();
+
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+    const encoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
+
+    await expect(
+      generateImage({
+        ...options,
+        sessions: { decoder, denoiser, textEncoder: encoder },
+        tokenize: (text) => Array.from({ length: text.endsWith(NEGATIVE_PROMPT) ? MAX_PROMPT_TOKENS + 1 : 1 }, () => 0),
+      }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[PromptTooLongError: A negative prompt is over the 256 tokens the text encoder reads]`,
+    );
+    expect(encoder.run).not.toHaveBeenCalled();
+    expect(denoiser.run).not.toHaveBeenCalled();
+    expect(decoder.run).not.toHaveBeenCalled();
+  });
+
   test("refuses a side the denoiser cannot cut into patches", async () => {
     expect.hasAssertions();
 

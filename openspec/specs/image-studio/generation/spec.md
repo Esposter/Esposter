@@ -36,7 +36,7 @@ The page SHALL fail a generation whose GPU device is lost or whose allocation is
 
 ### Requirement: A prompt longer than the text encoder reads is refused
 
-The pipeline SHALL refuse a prompt whose tokens, with the system prefix counted, are more than the text encoder reads, before any model runs, and SHALL NOT cut any of its text short. The page SHALL tell the reader in plain words to shorten the prompt, and the prompt SHALL stay in the form for the reader to edit.
+The pipeline SHALL refuse the prompt, or the negative prompt, whose tokens, with the system prefix counted, are more than the text encoder reads, before any model runs, and SHALL NOT cut any of its text short. The error SHALL name which of the two it was, and the page SHALL tell the reader in plain words to shorten that one, which SHALL stay in its field for the reader to edit.
 
 #### Scenario: A prompt of the token limit is generated
 
@@ -49,13 +49,21 @@ The pipeline SHALL refuse a prompt whose tokens, with the system prefix counted,
 - **GIVEN** a prompt whose tokens, prefix included, are one more than the encoder's limit
 - **WHEN** the user makes an image from it
 - **THEN** no text encoder, denoiser or decoder run
-- **AND** the page shows "This prompt is too long. Shorten it and try again."
+- **AND** the page shows "Your prompt is too long. Shorten it and try again."
 - **AND** the prompt is still in the form
 
-#### Scenario: The fixed negative prompt never trips the refusal
+#### Scenario: A negative prompt one token over the limit is refused
 
-- **GIVEN** the studio's fixed negative prompt, with the system prefix counted
-- **THEN** it is well under the encoder's limit, so only the reader's prompt can be refused
+- **GIVEN** a negative prompt whose tokens, prefix included, are one more than the encoder's limit
+- **WHEN** the user makes an image from it
+- **THEN** no text encoder, denoiser or decoder run
+- **AND** the page shows "Your negative prompt is too long. Shorten it and try again."
+- **AND** the negative prompt is still in the panel
+
+#### Scenario: The default negative prompt never trips the refusal
+
+- **GIVEN** the studio's default negative prompt, with the system prefix counted
+- **THEN** it is well under the encoder's limit, so a generation with the defaults is only refused for a prompt the reader wrote
 
 ### Requirement: A saved image carries its settings
 
