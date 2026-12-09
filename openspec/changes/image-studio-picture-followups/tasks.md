@@ -19,4 +19,4 @@
 
 ## 5. Name the picture start's test
 
-- [ ] 5.1 Task 1.1 of the reference-images change named a test 'an image is made from the visitor's picture', and no test carries that title. The worker test 'the worker draws a picture at the image's size, and the image starts from it' covers the start. Rename that test or add one with the scenario's title, whichever keeps the suite honest. Verify: a test carries the scenario's title, seen failing first if it is new.
+- [x] 5.1 Task 1.1 of the reference-images change named a test 'an image is made from the visitor's picture'. `packages/image-diffusion/src/pipeline/generateImage.test.ts` carries that title, so no test was renamed or added: it asserts the picture's encoder input and the text-only start beside it, and it fails with the picture ignored. Verify: a test carries the scenario's title, seen failing first if it is new.
