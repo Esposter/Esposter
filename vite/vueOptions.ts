@@ -159,6 +159,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/define-props-declaration": "error",
       "script/no-arrow-functions-in-watch": "error",
       "script/no-async-in-computed": "error",
+      "script/no-boolean-default": "error",
       "script/no-computed-properties-in-data": "error",
       "script/no-deep-destructure-in-props": "error",
       "script/no-deprecated-data-object-declaration": "error",

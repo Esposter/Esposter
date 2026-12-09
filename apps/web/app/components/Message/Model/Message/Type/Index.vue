@@ -5,7 +5,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getShortTimeLabel } from "#src/util/date/getShortTimeLabel";
 
 defineSlots<{ default?: () => VNode }>();
-const { isPreview = false, isSameBatch: baseIsSameBatch, message } = defineProps<MessageComponentProps>();
+const { isPreview, isSameBatch: baseIsSameBatch, message } = defineProps<MessageComponentProps>();
 const isSameBatch = computed(() => baseIsSameBatch && !isPreview);
 const messageHtml = useMessageHtml(
   () => message.message,

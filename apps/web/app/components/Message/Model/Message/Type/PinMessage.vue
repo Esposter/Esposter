@@ -5,7 +5,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 
 interface Props extends MessageComponentProps {}
 
-const { isPreview = false } = defineProps<Props>();
+const { isPreview } = defineProps<Props>();
 const scrollToMessage = useScrollToMessage();
 </script>
 
