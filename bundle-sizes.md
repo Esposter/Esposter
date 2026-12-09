@@ -44,7 +44,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/db-mock          | **/*.js                       |   26468 |   25.8 |
 | vue-survey-engine-headless | index.d.ts                    |   25193 |   24.6 |
 | vue-phaserjs               | index.d.ts                    |   24902 |   24.3 |
-| vue-threejs-headless       | **/*.js                       |   24227 |   23.7 |
+| vue-threejs-headless       | **/*.js                       |   24289 |   23.7 |
 | vue-grid-layout-headless   | **/*.js                       |   23626 |   23.1 |
 | @esposter/db               | index.js                      |   23601 |   23.0 |
 | math-expression-compiler   | index.d.ts                    |   20971 |   20.5 |
@@ -109,7 +109,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | image-diffusion            | index.d.ts                    |    2309 |    2.3 |
 | vue-pdfjs-headless         | index.js                      |    2284 |    2.2 |
 | pitch-transcription        | index.js                      |    2118 |    2.1 |
-| vue-threejs-headless       | index.js                      |    2079 |    2.0 |
+| vue-threejs-headless       | index.js                      |    2078 |    2.0 |
 | parse-tmx                  | index.d.ts                    |    1993 |    1.9 |
 | @esposter/db-mock          | workers.js                    |    1869 |    1.8 |
 | image-diffusion            | index.js                      |    1866 |    1.8 |
@@ -164,7 +164,6 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | trpc-nuxt-module           | index.d.ts                    |     314 |    0.3 |
 | parse-tmx                  | parseTmx.d.ts                 |     299 |    0.3 |
 | @esposter/db-schema        | createVersionSchema.js        |     286 |    0.3 |
-| vue-threejs-headless       | style.css                     |     271 |    0.3 |
 | @esposter/db-schema        | createDatabaseSchema.js       |     258 |    0.3 |
 | trpc-msw                   | index.js                      |     246 |    0.2 |
 | genshin-interface          | getFixtureImageName.js        |     232 |    0.2 |
@@ -192,4 +191,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 187 files, 13611079 bytes, 13292.1 KiB, 12.98 MiB
+**Total:** 186 files, 13610869 bytes, 13291.9 KiB, 12.98 MiB
