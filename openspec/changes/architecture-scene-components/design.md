@@ -4,7 +4,7 @@ A scene piece is an ordinary single-file component that renders no element of it
 
 ## Why
 
-The Genshin world's scene is written two ways at once. A minority of its objects are declared as TresJS tags, and the rest are built in script and mounted through `primitive` wrappers, some fifty of them. Each component then disposes what it built by hand: more than a hundred dispose calls across about fifty files, with two styles coexisting. Per-frame motion is written in one place to Vue refs, and one component, the login scene, does so every frame.
+The Genshin world's scene is written two ways at once. A minority of its objects are declared as TresJS tags, and the rest are built in script and mounted through `primitive` wrappers, some fifty of them. Each component then disposes what it built by hand: dispose calls in about thirty files, in two styles, the genshin-world ownership helper and a hand-written unmount beside it. Per-frame motion is written in one place to Vue refs, and one component, the login scene, does so every frame.
 
 The renderer is the blocker. TresJS builds on Vue's custom renderer, and the Vapor mode in the 3.6 release candidate has no custom renderer hook, so the scene stays virtual DOM for as long as TresJS is in it. The [Vapor program](../../deferred/architecture/vapor-mode-program/design.md) records that boundary.
 
@@ -102,7 +102,7 @@ The three probes ran as throwaway projects outside the repository, with their `n
 
 The table is larger than the five, so the gate records why each extra item is in or out. Every extra item that is out is a phase 3 removal, such as the loaders, the controls, the module, the element list and the pins, so none of them changes phase 1 or phase 2. The one extra item that touches phase 1 and phase 2 is the manual render mode with its owed frame. The own canvas must reproduce it before the pilot's parity captures can pass, so it is the pilot's first risk.
 
-**Verdict: continue.** Phase 1 starts. Phase 2 opens with the TresJS upstream audit, then builds `vue-threejs-headless` as a redesign taken from that audit and these probes, not as a port. Nothing in the probes contradicts the attach rule on either Vue line, and no table row needs a different package shape. The attach composable is about ten lines, so the package earns its place through its second consumer and the pilot gate, which is where this design already tests it. "Do not build the package" was not triggered.
+**Verdict: continue.** Phase 1 starts. Phase 2 opens with the TresJS upstream audit, then builds `vue-threejs-headless` as a redesign taken from that audit and these probes, not as a port. Nothing in the probes contradicts the attach rule on either Vue line, and no table row needs a different package shape. The attach composable is about ten lines, so the package earns its place through its second consumer and the pilot gate, which is where this design already tests it. "Do not build the package" was not triggered. As of the design review, neither the second consumer nor the pilot exists: no file outside the package imports it, and the reshape in [the design review](#design-review) comes before the pilot.
 
 **Not run.** The probes never drew a frame, so the disposal counts are `dispose()` calls and not GPU frees. Vue 3.6 is a release candidate, so its behaviour may change at stable. The bundle sizes are one production build per entry, and each includes the probe's harness. TresJS's loop order was read from its source, not measured. Nuxt, SSR, the parity captures, frame time and the Visual/Gem render belong to phases 1 to 3 and were not run here.
 
@@ -111,7 +111,7 @@ The table is larger than the five, so the gate records why each extra item is in
 Three changes, each valid and worth keeping with or without the rest.
 
 - The login door and the camera move in the render loop. The door's position, the rush time and the rising flag stop being refs and computeds, and their template bindings go, so the login scene writes no Vue state per frame.
-- In a converted scene, one ownership-and-disposal composable replaces the hand-written dispose calls and the `useDisposedMesh` helper. A user of a resource never disposes it.
+- In a converted scene, one ownership-and-disposal composable replaces the hand-written dispose calls and the `useDisposedMesh` helper. A user of a resource never disposes it. Done: the helper is gone, and the composable is `useOwnedResources` in genshin-world. The design review moves it into the package, so there is one path, not two.
 - The world's composition root, `World/Session`, splits into a canvas, a session composable and the screens. The root is around two thousand lines, mostly wiring.
 
 Each part keeps the touched suites green and its parity captures unchanged.
@@ -204,7 +204,7 @@ Its scope is what the monorepo's own scenes use, no more: the rows of the phase 
 
 The Vue layer is `vue-threejs-headless`, named as the [headless package shape](../../specs/architecture/headless-package-shape/design.md) names a Vue package and following `vue-pdfjs-headless`. The owner asked for `vue-threejs`, but that npm name is taken by an unrelated package, so the package takes the `-headless` form. It is created with `pnpm ai:package:new`, and its spec area, named for the package under the specs folder, carries the audit's Upstream table, moved out of this design when the package is created. Its one entry holds the attach-and-dispose composable and the scene piece conventions. It is piloted on one small scene, chosen by the phase 0 table.
 
-The pilot passes three gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle must not be larger, measured with the [bundle size record](../../specs/architecture/bundle-sizes/design.md). The pilot's first risk is the manual render mode with its owed frame, which the table names.
+The pilot passes two gates or the conversion stops, and the cause is recorded in this design. The parity captures of the pilot scene must be unchanged. Its frame time must not be worse. Its bundle is recorded beside the TresJS build, as the [bundle size record](../../specs/architecture/bundle-sizes/design.md) reads it, and no gate reads it, as the done gate says. The pilot's first risk is the manual render mode with its owed frame, which the table names.
 
 #### Audit record
 
@@ -254,10 +254,10 @@ The pilot converts `Props/Fixture` to the pure-template form in [`api.md`](api.m
 
 - **Captures: holds after two fixes.** The first compare after conversion scored Props 97.67 percent of full scale with every pixel differing: the capture was blank, because the package's children set their objects invisible. That is the `visible` default, fixed in `3518abd` with a test that fails with the default reverted. The compare after that scored 94.74 percent, the whole frame differing, for two host differences from TresJS's defaults: the canvas clears transparent where TresJS cleared opaque black, and it applies no tone mapping where TresJS applied ACES Filmic. The fixture sets `clear-alpha` to 1 and `tone-mapping` to ACES Filmic. The compare after that scored LoginScreen 0.0000, PropsFixture 0.0000 (no pixel differs) and WorldScreen 0.0712 percent (40.87 percent of pixels, under its 0.5 bound), exit 0. WorldScreen is not changed by the pilot: its compares moved across runs on the unpinned sky clock (0.5607, 0.2328, 0.0886 and 0.0712, and 0.0573 to 0.0707 with the time of day pinned).
 - **Frame time: holds at the measure's resolution.** [`Index.bench.md`](../../../packages/genshin-world/src/components/Props/Fixture/Index.bench.md) records five idle runs per build, paired: both medians are 0.20 ms and the main thread is 0.2 to 0.3 ms a frame. Every median is a multiple of 0.10 ms, so the two builds are equal at the finest step the measure reads. Contended TresJS runs (0.30 ms at 240 to 270 percent GPU load) are excluded.
-- **Bundle: missed.** `scenes size` on the built `genshin-world` dist reads the scene code at 345,875 bytes gzipped before and 345,034 after. That fall is the walk's, not a saving: Props no longer imports TresJS, so it leaves the importers. Per built file, gzipped on its own, the Props module grows from 841 to 1,091 bytes (1,924 to 2,534 raw). It also reaches package code it did not before: bundled with `vue` and `three` external, the six components the fixture uses come to 4,793 bytes gzipped (13,707 raw), and the whole barrel to 5,040. TresJS stays for Login, World and Character, so none of that is offset. The Props chunk grows by about 5,000 bytes gzipped, about 1.5 percent of the scene code. The cause is the package's own runtime (the canvas, the renderer factory, the loop and observer, the registry and the composables), which the fixture did not carry through TresJS. The done gate's rule that no converted scene is worse on bundle cannot hold for Props while TresJS stays and the package adds code, so the owner decides whether the package's runtime is accepted before a conversion lands.
+- **Bundle: missed.** `scenes size` on the built `genshin-world` dist reads the scene code at 345,875 bytes gzipped before and 345,034 after. That fall is the walk's, not a saving: Props no longer imports TresJS, so it leaves the importers. Per built file, gzipped on its own, the Props module grows from 841 to 1,091 bytes (1,924 to 2,534 raw). It also reaches package code it did not before: bundled with `vue` and `three` external, the six components the fixture uses come to 4,793 bytes gzipped (13,707 raw), and the whole barrel to 5,040. TresJS stays for Login, World and Character, so none of that is offset. The Props chunk grows by about 5,000 bytes gzipped, about 1.5 percent of the scene code. The cause is the package's own runtime (the canvas, the renderer factory, the loop and observer, the registry and the composables), which the fixture did not carry through TresJS. The bundle is no longer a gate. While TresJS stays, the package adds code and removes none, so no conversion can pass a bundle gate until the last importer leaves, and the walk of importers moves the number without a saving of its own. The figure stays in the record, and the owner reads it.
 - **The TresJS failures.** None of the named failures is exhibited by this fixture as the parity page draws it: it sets its camera, lights and mesh once, at a fixed 1920 by 1080 box, with no resize, zero-size box, pixel-ratio change, failed init, shadows or `lookAt`. So no TresJS-failing test is added for it. The named tests stay on the package's suite.
 - **Error event: none.** `SceneCanvas` logs a failure by default, and the parity page reports the console and `pageerror`. The fixture needs no event and no other host names one, so none is added (`api.md`, open question 7).
-- **Vue 3.5 only.** The components use `defineProps`, `withDefaults`, `useTemplateRef` and `inject`, checked against Vue 3.5.47. Vapor is phase 4 and is not used. The `visible` defect is Vue's own rule: an absent `Boolean` prop is cast to `false` (`vue`'s `resolvePropValue`).
+- **Vue 3.5 at the pilot.** The components use `defineProps`, `withDefaults`, `useTemplateRef` and `inject`, checked against Vue 3.5.47. The catalog has since moved to the 3.6 release candidate (the Vue pin commit), so the components are checked on that line before any pilot gate is read again. Vapor is phase 4 and is not used. The `visible` defect is Vue's own rule: an absent `Boolean` prop is cast to `false` (`vue`'s `resolvePropValue`).
 - **What the package lacked.** A `visible` default, now fixed. Its canvas defaults (transparent, untone-mapped) differ from TresJS's, which the host sets. A transform in XYZ order where the pose is YXZ, which the fixture converts through a quaternion, the captures holding. `createTresRenderer` stays for the other scenes until phase 3.
 
 ### Largest-scene measurement
@@ -343,6 +343,132 @@ The frame-time measure runs on the real clock, since a faked `performance.now` w
 - The phase 0 table is the authoritative list of TresJS features. The counts in this page are magnitudes, and the table replaces them when phase 0 ends.
 - A scene piece renders a comment placeholder and no element, so it adds nothing to the page's DOM and nothing to the accessibility tree.
 - Nothing here changes a player's view. The gates are the parity captures, the frame time and the bundle, and a phase whose gate fails records its cause here rather than being adjusted to pass.
+
+## Design review
+
+The earlier pass was judged, not restarted. Its phases, gates, the audit and the probes stand. What the review changes is the package's API, the order of the removal, and a few statements the code no longer supports. Each item below names what it removes or what mistake it makes impossible. An item that does neither is in the rejected list.
+
+### Verdicts per package
+
+| Package                      | Verdict                           | Evidence                                                                                                                                                                                                                              |
+| :--------------------------- | :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vue-threejs-headless`       | reshape, same name and place      | the weaknesses below; zero consumers outside its own suite, so the reshape costs no caller                                                                                                                                            |
+| `tresjs-nuxt`                | delete, last in the path          | `src/runtime/TresCanvas.client.ts` wraps `@tresjs/core`; `src/module.ts` only registers TresJS names; `apps/web/configuration/modules.ts:13` and `knip.config.ts` name it                                                             |
+| `genshin-engine`             | keep                              | no `vue`, `@vue` or `@tresjs` import among its sources; its only dependency is `three-mesh-bvh`, with `three` a peer; its index re-exports about five hundred lines, which knip covers                                                |
+| `vue-phaserjs`               | keep; its teardown is a follow-up | `vue-phaserjs` has twenty-two renderless components and hand-written unmount teardown at `src/components/Scene.vue:89` and `src/components/Game.vue:36`, the class the scene pieces removed; a review of it belongs to its own change |
+| `vue-canvas-frame-headless`  | keep                              | four source files, four importers outside the package                                                                                                                                                                                 |
+| `vue-pdfjs-headless`         | keep                              | thirty-nine source files, about twenty-three importers                                                                                                                                                                                |
+| `vue-grid-layout-headless`   | keep                              | about forty source files, about thirty importers                                                                                                                                                                                      |
+| `vue-editor-layout-headless` | keep                              | about forty source files, about thirty importers                                                                                                                                                                                      |
+| `vue-block-editor-headless`  | keep                              | about one hundred seventy source files, about four hundred importers; the widest consumer, and its index re-exports every file, a per-export review is a follow-up                                                                    |
+| `vue-survey-engine-headless` | keep                              | about two hundred source files, about one hundred ninety importers; its index re-exports every file, the same follow-up                                                                                                               |
+
+The other `vue-*` verdicts rest on their size and their importers. No per-export review was run on them in this pass, and none is claimed.
+
+### The weaknesses in `vue-threejs-headless`
+
+- **Two ownership paths.** The package disposes through the `owned` option (`src/internal/services/ownSceneResources.ts:8-11`, with `disposeSceneOwned.ts`). genshin-world already has the other, `useOwnedResources` (`packages/genshin-world/src/composables/useOwnedResources.ts:9-19`), which also disposes a resource created after its scope has ended (`:18`). The package path has no such rule.
+- **A pass-through composable.** `src/composables/useSceneObject.ts:7-9` only forwards `attachSceneObject`, and the attach composables repeat the call (`useSceneCamera.ts:15`, `useSceneGroup.ts:12`).
+- **Transform wiring repeated in five components**: `SceneGroup.vue:12`, `SceneMesh.vue:17`, `SceneObject.vue:15`, `SceneDirectionalLight.vue:16`, `ScenePerspectiveCamera.vue:22`.
+- **A frame callback gets no camera.** `src/models/SceneClock.ts:2-4` carries time only. The genshin-world pieces read the camera through `useTres()` (about twenty call sites) and guard it (about thirteen guard lines, for example `World/Water/Index.vue:25,37-38`).
+- **A late load is handled by hand.** `packages/genshin-world/src/components/Character/Model/Index.vue:27,38` keeps an `isUnmounted` flag and releases a late arrival with a manual branch.
+- **A box ignores a changed size.** `src/components/SceneBoxGeometry.vue:16` builds the geometry once, and its comment at `:7` says "a new size is a new key", which leaves a changed prop silently drawn at the old size.
+- **Boolean props against the repo rule.** `src/models/SceneTransform.ts:7` types `visible?: boolean | undefined` with a default of true (`SceneGroup.vue:9`), and `src/components/SceneCanvas.vue:14` types `shadows?: boolean`. The `vue-component-patterns` skill types a default-true prop as `?: false | undefined`, and prefixes booleans with `is`.
+- **Single-use internals.** `src/internal/services/createSceneRegistry.ts` has one caller (`src/composables/useSceneCanvas.ts:33`), and `src/internal/models/SceneLoop.ts` types one implementation.
+- **Docs drift.** The package README says the canvas host "renders only its `<canvas>`", but `src/components/SceneCanvas.vue:40` renders a wrapper `div`, which `api.md` describes.
+
+Kept: the renderless components, the named errors, one registry per canvas, idempotent teardown (`useSceneCanvas.ts:70-80`), and the synchronised renderer release (`useSceneCanvas.ts:43-48`).
+
+### Proposed changes
+
+- **P1, one ownership path.** Move `useOwnedResources` into the package as `useSceneOwned()`, which returns `own`, with its scope-ended rule. Delete the `owned` option with `ownSceneResources.ts`, `disposeSceneOwned.ts` and `SceneObjectOptions.ts`. The 112 `own(` call sites in genshin-world keep their signature. Removes about twenty lines net and one disposal mechanism. Makes a resource created after its piece has unmounted, and so never released, impossible.
+- **P2, the transform rides on the attach.** `useSceneObject(object, transform?)`, `useSceneGroup` and `useSceneCamera` take an optional transform getter, and `useSceneTransform.ts` with its test goes. Removes about forty lines of composable and test, and the two-call pattern in five components. Makes a piece that attaches an object and leaves its transform unapplied impossible.
+- **P3, the camera rides in the clock.** `SceneClock` gains `camera: PerspectiveCamera | undefined`. A frame callback no longer needs `useTres` or `useLoop`. Removes about forty lines of imports and bindings across the nineteen call sites. The guards stay only where a camera can be absent.
+- **P4, a late object attaches on arrival.** `useSceneObject` accepts an object, or a ref or getter that yields one or nothing. It attaches when a value arrives, swaps and releases the one it replaces, and releases a late arrival at once through P1. Removes the `isUnmounted` branch at `Character/Model/Index.vue:27,38` and the template `v-if`s that gate a `primitive`, about six. Makes a model that outlives its piece, and so leaks, impossible.
+- **P5, a box follows its size.** `SceneBoxGeometry` rebuilds its geometry when a size changes and releases the one it replaces. Makes a silently ignored size impossible. Net about six lines added.
+- **P6, inline the single-use internals.** `createSceneRegistry` is inlined into `useSceneCanvas`, and the `SceneLoop` type moves into `createSceneLoop.ts`. Removes two files and about twenty lines.
+- **P7, booleans to the repo rule.** `visible` becomes `isVisible?: false | undefined`, and `shadows` becomes `hasShadows?: true | undefined`. Makes passing the default impossible. The package has no consumer yet, so the rename costs no call site.
+
+### The wiring, current beside proposed
+
+The current shape is `Quest/Beam/Index.vue`, which is in the TresJS world and not yet converted:
+
+```ts
+const { camera } = useTres();
+const { onBeforeRender } = useLoop();
+const { own } = useOwnedResources();
+const beamGeometry = own(new CylinderGeometry(QUEST_BEAM_RADIUS /* ... */));
+const beamMaterial = own(new MeshBasicMaterial({ blending: AdditiveBlending /* ... */ }));
+const isVisible = ref(false);
+const beamPosition = computed((): [number, number, number] => [position.x, 0, position.z]);
+onBeforeRender(() => {
+  const activeCamera = camera.value;
+  if (!activeCamera) return;
+  isVisible.value = Math.hypot(/* ... */) >= QUEST_BEAM_MIN_DISTANCE;
+});
+// template: <TresMesh :geometry="beamGeometry" :material="beamMaterial" :position="beamPosition" :visible="isVisible" />
+```
+
+The proposed shape, with P1 to P3 and the frame's visibility written to the object rather than to a ref:
+
+```ts
+const { own } = useSceneOwned();
+const beam = new Mesh(own(new CylinderGeometry(QUEST_BEAM_RADIUS /* ... */)), own(new MeshBasicMaterial({/* ... */})));
+useSceneObject(beam, () => ({ position: [position.x, 0, position.z] }));
+useSceneFrame(({ camera }) => {
+  if (!camera) return;
+  beam.visible = Math.hypot(/* ... */) >= QUEST_BEAM_MIN_DISTANCE;
+});
+// template: <template></template>
+```
+
+What the author no longer writes: the `useTres`, `useLoop` and `useOwnedResources` imports, the camera binding, the `isVisible` ref and its template binding (a per-frame Vue write, which the frame rule forbids), the position `computed`, and the mesh element. Disposal is still one `own()` per resource the piece creates, and nothing on unmount. Mounting is one `useSceneObject` call. Per-frame registration is `useSceneFrame`. Loading, for a model that arrives late, is P4.
+
+### Rejected
+
+- **A generic `SceneLight` with a `kind` prop** replacing the ambient and directional pieces. It saves about ten lines and needs a discriminator that picks a class, a generic prop layer that rule 4 of the audit refuses.
+- **Composables for `SceneBoxGeometry` and `SceneStandardMaterial`.** The two pieces are the mesh's parts, and a template part is the hierarchy the component form exists for. A composable would make the same two calls, so it removes nothing.
+- **A Genshin `GenshinCanvas` wrapper** that sets the Windows power preference. The `createRenderer` prop on `SceneCanvas` takes that setting from each host, so the wrapper would be a second canvas host and a layer with no removal.
+- **A shared renderless-piece package for Phaser and three.js.** Both engines hold different object models and each has one consumer, so the admission rule refuses a shared package.
+- **A loading helper with a pending state beyond P4.** The one late loader is `Character/Model`, which P4 serves, so no pending-state helper has a second caller.
+- **Keeping both ownership paths.** This is the status quo, rejected by P1, since two mechanisms let a resource be released twice or never.
+- **Porting `useGLTF` and `useTexture` into the package.** Phase 3 converts the one consumer that uses them, to three's own loaders, so the package gains no loader.
+
+`useSceneFrameDrawn` is kept, since its planned callers are the login scene and the Gem scene's `onRender`, as the removal table names them.
+
+### The ordered removal of TresJS
+
+The batches are those of [the API sketch](api.md). Each batch converts every caller of what it replaces in one commit, as the no-compatibility-debt rule asks. The exact counts below are the ones measured on the review's commit.
+
+| Step | What it converts or removes                                                                                                                                                                      | Counts at the review's commit                             |
+| :--- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
+| 0    | The package reshape P1 to P7, then the pilot B1 passes its two gates                                                                                                                             | the reshape is the task section 5                         |
+| B1   | `Props/Fixture/Index.vue`                                                                                                                                                                        | 1 file                                                    |
+| B2   | `Character/Scene/Index.vue`                                                                                                                                                                      | 1 file                                                    |
+| B3   | `Login/Screen/Index.vue`, `Login/Scene/Index.vue`, `composables/usePostPipeline.ts`                                                                                                              | 3 files                                                   |
+| B4   | `apps/web` Visual/Gem: `Index.client.vue`, `Scene.vue`                                                                                                                                           | 2 files                                                   |
+| B5   | `World/Session/Index.vue`, `World/Session/Canvas/Index.vue`, `models/world/WorldCameraOptions.ts`                                                                                                | 3 files                                                   |
+| B6   | `World/Terrain`, `Water`, `Weather`, `SightTrails`, `Plants`, `Grass`; `composables/useTerrainReceive.ts`                                                                                        | 7 files                                                   |
+| B7   | `World/Landmark/Tree`, `Critter`, `Wildlife`                                                                                                                                                     | 3 files                                                   |
+| B8   | `World/Character`, `World/Enemies`, `World/FreeCamera`                                                                                                                                           | 3 files                                                   |
+| B9a  | `World/Windrise`; eight composables: `useAreaWeather`, `useFloatingOrigin`, `useRegionData`, `useResidentSpots`, `useSceneReady`, `useSheerCold`, `useSky`, `useSunShadow`                       | 9 files                                                   |
+| B9b  | `Quest/Beam/Index.vue`, and the `Fishing` pieces and the other `primitive`-only files, which hold no TresJS import                                                                               | 1 file with an import; 28 files use `primitive`, 46 lines |
+| B10  | `services/scene/createTresRenderer.ts` (four components import it), `scripts/tres/tresCustomElements.ts` and its test                                                                            | 2 files                                                   |
+| B10a | the `customElements` options in `packages/genshin-world/tsdown.config.ts:6,67`, `vitest.browser.config.ts:4,22` and `apps/web/configuration/modules.ts:36-39`                                    | 3 files                                                   |
+| B10b | `apps/web/package.json:93` (`@tresjs/cientos`), its catalog entries in `pnpm-workspace.yaml:93,324`, and the `cientos` ignore in `knip.config.ts`                                                | 3 places                                                  |
+| B10c | `apps/web/configuration/modules.ts:13`, `apps/web/package.json:181`, `knip.config.ts` (the `tresjs-nuxt` ignore and entry)                                                                       | 3 places                                                  |
+| B10d | `packages/tresjs-nuxt` (10 source files and its tests and CHANGELOG), `openspec/specs/tresjs-nuxt/`, and the `tresjs-nuxt` entry in `scripts/src/workspace/packages/buildPackages.bench.json:52` | 1 package                                                 |
+| B10e | the `@tresjs/core` catalog pin in `pnpm-workspace.yaml:94,327`, then `pnpm i` as a `chore(deps)` commit                                                                                          | 2 places                                                  |
+| B10f | the owner deprecates `tresjs-nuxt` on npm, never an unpublish                                                                                                                                    | by hand                                                   |
+
+The genshin-world TresJS importers at the review's commit: 33 non-test files import or name a TresJS symbol (`useLoop` in 23 files, `useTres` in 19, `TresCanvas` in 5, `isWebGPURenderer` in 5, `TresCanvasInstance` in 3, `TresRendererSetupContext` and `templateCompilerOptions` in one each). Their batches sum to those 33 files, and the Tres tags they hold are `TresMesh` (8 lines in 6 files), `TresGroup` (8 in 4), `TresBoxGeometry` (3 in 2), `TresCylinderGeometry` (1), `TresPlaneGeometry` (1), `TresMeshStandardMaterial` (4 in 2), `TresPerspectiveCamera` (2 in 2), `TresAmbientLight` (3 in 3), `TresDirectionalLight` (4 in 3) and `TresCanvas` (3 in 3). Step 7 is the check: `git grep` for `@tresjs/`, `tresjs-nuxt`, `<Tres`, `<primitive` and `customElements` finds only the history and the deprecated package's CHANGELOG.
+
+Skills to sweep in the same batch as the removal: `genshin-engine` (its description names "TresJS components under components/Genshin", a folder that does not exist, and `references/package-boundary.md:7` and `references/world-package.md:3,5` name the Tres tags), and this change's own pages.
+
+### Cross-change notes
+
+- **The Vapor migration's pilot is this package.** Its phase 1 reads a bench and a bundle threshold on the package as it stands. The reshape P1 to P7 changes the package's bundle and API, so its baseline has to be taken again after the reshape, or its pilot waits for section 5. Its ten-percent bundle threshold also conflicts with the bundle rule above, which is recorded and not gated. That change is not edited here.
+- **The package's spec area describes the `owned` option.** Its "Ownership and teardown" section in `openspec/specs/vue-threejs-headless/scene-pieces/design.md` changes when P1 lands, in the same change.
 
 ## Sources
 

@@ -2,6 +2,8 @@
 
 Task 2.2 of [the change](tasks.md). It designs the package from the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) and the phase 0 probes in [the design](design.md). No export is a TresJS name, and none re-exports or adapts one.
 
+The design review's reshape supersedes these signatures, and [its section](design.md#design-review) is the record: `useSceneOwned` replaces the `owned` option and its helpers, `useSceneTransform` is folded into `useSceneObject`, `useSceneGroup` and `useSceneCamera` (which take an optional transform getter), `SceneClock` carries `camera`, `useSceneObject` takes a late object by getter, `SceneBoxGeometry` rebuilds on a size change, and `visible` and `shadows` become `isVisible` and `hasShadows`. The sketch below is the pre-review API until those tasks land.
+
 The package is headless: it draws and styles nothing of its own. It ships single-file components as well as composables, since the template is where a scene's hierarchy is written. A scene piece renders no element. `SceneCanvas` renders one wrapper, a `div` with the class `scene-canvas`, around its `<canvas>`: the wrapper is the element the resize observer watches, and the renderer sizes to its box. The canvas fills the wrapper, which is `position: relative`, and a host sizes the scene by giving the wrapper a box, since the class and attributes on `<SceneCanvas>` land on the wrapper. The package is built the way `vue-phaserjs` builds its components: `getTsdownConfigurationVue`, the `#src/*.vue` import mapping, and a `components/index.ts` the entry re-exports. `vue` and `three` are peers.
 
 ## Scope
