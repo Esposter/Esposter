@@ -16,8 +16,6 @@ import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
-import ProcessingScreen from "#src/components/Cooking/Processing/Index.vue";
-import CookingScreen from "#src/components/Cooking/Screen/Index.vue";
 import CraftingScreen from "#src/components/Crafting/Screen/Index.vue";
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import DomainScreen from "#src/components/Domain/Screen/Index.vue";
@@ -49,6 +47,7 @@ import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
+import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
@@ -315,9 +314,8 @@ onUnmounted(stopAchievements);
 const worldCookingStore = useWorldCookingStore();
 const { start: startCooking, stop: stopCooking } = worldCookingStore;
 // The cooking recipes and the stove's place as the world starts. A used stove opens the cooking screen on a recipe,
-// Which is held here while the screen is open
-const { cookingProgress, cookingRecipe, instructionRecipeMap, openCookingRecipes, processingJobs } =
-  storeToRefs(worldCookingStore);
+// Which the cooking store holds while the screen is open
+const { cookingProgress, instructionRecipeMap, processingJobs } = storeToRefs(worldCookingStore);
 startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
 onUnmounted(stopCooking);
 const {
@@ -1642,35 +1640,7 @@ useWorldSaveSync({
       :name-text
       @choose="(towerBuffId) => chooseAbyssBenediction(towerBuffId)"
     />
-    <CookingScreen
-      v-if="screenKind === ScreenKind.Cooking && cookingRecipe && records.cookingTalents"
-      v-model:progress="cookingProgress"
-      v-model:recipe="cookingRecipe"
-      :avatar-id="activeCharacterId"
-      :game-text
-      :inventory
-      :item-rooms
-      :material-data-map
-      :name-text
-      :random="kitContext.random"
-      :recipes="openCookingRecipes"
-      :talent="records.cookingTalents[activeCharacterId]"
-      @close="closeScreen()"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-    />
-    <ProcessingScreen
-      v-if="screenKind === ScreenKind.Processing && records.processingRecipes"
-      v-model:jobs="processingJobs"
-      :game-text
-      :inventory
-      :item-rooms
-      :material-data-map
-      :name-text
-      :now="getWorldNow"
-      :recipes="records.processingRecipes"
-      @close="closeScreen()"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-    />
+    <WorldSessionCooking :random="kitContext.random" />
     <CraftingScreen
       v-if="screenKind === ScreenKind.Crafting && records.craftingRecipes && records.craftingStrongboxes"
       v-model:crafted-count-map="craftedCountMap"
