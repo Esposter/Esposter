@@ -62,6 +62,8 @@ After each step, and once more after the last step and after decoding, the pipel
 
 Each side of an image is a multiple of `IMAGE_SIZE_STEP`. WebGPU tells a page nothing about a card's memory, so the page offers a standard and a detailed size. Each needs its graphics memory, held as `STANDARD_IMAGE_GRAPHICS_MEMORY_GB` and `DETAILED_IMAGE_GRAPHICS_MEMORY_GB`. Fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).
 
+The encoder is downloaded and held with the model, so every visitor's load and resident memory include it. Measured on an AMD Radeon RX 7900 XT, a 20 GiB card, in Chrome 158, from the card's dedicated memory sampled about once a second: with the browser open and no model the card reads 1.99 GiB; the four sessions' load peaks at 8.47 GiB; and the model held with no generation reads 8.45 GiB, so a visitor who never chooses a picture holds about 6.5 GiB above idle. Against the 8.25 GiB load peak measured without the encoder over 1.9 GiB at idle, the difference is 0.13 GiB, matching the encoder's build size. The card budget a Detailed image is set against is `DETAILED_IMAGE_GRAPHICS_MEMORY_GB`, 20 GiB.
+
 ### GPU failures
 
 A lost device or a refused allocation releases the sessions, and the next generation creates them again. The reader sees `GPU_STOPPED_MESSAGE`.
