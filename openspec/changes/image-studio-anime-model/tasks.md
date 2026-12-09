@@ -9,7 +9,7 @@
 
 ## 3. Measure the sampler's own schedule
 
-- [ ] 3.1 `scripts/src/imageStudio/convert/measure.py` carries its own copy of `getLinearQuadraticSigmas`, so the timesteps the reference is measured at can drift from the ones the sampler uses. Choose between a shared schedule fixture both sides read and a parity test across TypeScript and Python, then make the measurement read the sampler's schedule. Verify: changing the TypeScript schedule fails a check until the Python side agrees.
+- [x] 3.1 `scripts/src/imageStudio/convert/measure.py` carries its own copy of `getLinearQuadraticSigmas`, so the timesteps the reference is measured at can drift from the ones the sampler uses. Choose between a shared schedule fixture both sides read and a parity test across TypeScript and Python, then make the measurement read the sampler's schedule. Verify: changing the TypeScript schedule fails a check until the Python side agrees.
 
 ## 4. Peak memory at 1024 px
 

@@ -33,10 +33,9 @@ from constants import (
     INPUT_IDS,
     LATENT,
     LATENT_CHANNELS,
-    LINEAR_QUADRATIC_THRESHOLD_NOISE,
+    LINEAR_QUADRATIC_SIGMAS,
     MEASURE_LATENT_SIDE,
     MEASURE_PROMPTS,
-    MEASURE_SCHEDULE_STEPS,
     MEASURE_SEEDS,
     MEASURE_STEP_INDICES,
     PROMPT_EMBEDS,
@@ -45,27 +44,9 @@ from constants import (
 )
 
 
-def linear_quadratic_sigmas(steps: int) -> list[float]:
-    """ComfyUI's linear_quadratic schedule, as image-diffusion's getLinearQuadraticSigmas computes it."""
-    if steps == 1:
-        return [1.0, 0.0]
-    linear_steps = steps // 2
-    linear = [i * LINEAR_QUADRATIC_THRESHOLD_NOISE / linear_steps for i in range(linear_steps)]
-    difference = linear_steps - LINEAR_QUADRATIC_THRESHOLD_NOISE * steps
-    quadratic_steps = steps - linear_steps
-    quadratic_coefficient = difference / (linear_steps * quadratic_steps**2)
-    linear_coefficient = LINEAR_QUADRATIC_THRESHOLD_NOISE / linear_steps - 2 * difference / quadratic_steps**2
-    constant = quadratic_coefficient * linear_steps**2
-    quadratic = [
-        quadratic_coefficient * index**2 + linear_coefficient * index + constant for index in range(linear_steps, steps)
-    ]
-    return [1.0 - value for value in linear + quadratic + [1.0]]
-
-
 def measured_timesteps() -> list[float]:
     """The timestep each measured step feeds the denoiser: one minus its sigma, the reference pipeline's normalised time."""
-    sigmas = linear_quadratic_sigmas(MEASURE_SCHEDULE_STEPS)
-    return [1.0 - sigmas[index] for index in MEASURE_STEP_INDICES]
+    return [1.0 - LINEAR_QUADRATIC_SIGMAS[index] for index in MEASURE_STEP_INDICES]
 
 
 def measured_latent(seed: int, side: int) -> np.ndarray:

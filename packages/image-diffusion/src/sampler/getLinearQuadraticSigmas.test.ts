@@ -1,4 +1,6 @@
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
 describe(getLinearQuadraticSigmas, () => {
@@ -10,5 +12,19 @@ describe(getLinearQuadraticSigmas, () => {
     expect(getLinearQuadraticSigmas(STEPS).map((sigma) => Number(sigma.toFixed(6)))).toStrictEqual([
       1, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0,
     ]);
+  });
+
+  // The converter's measurement reads its schedule from the committed contract, which a build writes from this function,
+  // so a changed schedule fails here until the build has rewritten the contract. A schedule of n steps has n + 1 sigmas
+  test("the contract the converter reads carries this schedule", () => {
+    expect.hasAssertions();
+
+    const contract: { linearQuadraticSigmas: number[] } = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, "../generated/contract/contract.json"), "utf8"),
+    );
+
+    expect(getLinearQuadraticSigmas(contract.linearQuadraticSigmas.length - 1)).toStrictEqual(
+      contract.linearQuadraticSigmas,
+    );
   });
 });

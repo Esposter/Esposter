@@ -1,5 +1,5 @@
 # The names, shapes and measurement inputs the converter's steps share, so each step reads them from one place.
-# The tensor names, the latent channels and the linear_quadratic threshold are image-diffusion's, written by its build into
+# The tensor names, the latent channels and the linear_quadratic schedule are image-diffusion's, written by its build into
 # the contract file below, so the converter and the package read the same numbers and names.
 import json
 from pathlib import Path
@@ -24,17 +24,16 @@ IMAGE = CONTRACT["tensorNames"]["Image"]
 
 # The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's
 LATENT_CHANNELS = CONTRACT["latentChannels"]
-# The threshold of the linear_quadratic schedule the sampler steps through
-LINEAR_QUADRATIC_THRESHOLD_NOISE = float(CONTRACT["linearQuadraticThresholdNoise"])
+# The noise levels of the sampler's linear_quadratic schedule at the measurement's step count, from one down to zero
+LINEAR_QUADRATIC_SIGMAS: list[float] = CONTRACT["linearQuadraticSigmas"]
 
 # The fixed inputs the measurement runs both the PyTorch reference and each build on: two prompts, a seed each, and the
-# schedule's steps (by index) whose denoiser call is compared, on a schedule of the page's step count
+# schedule's steps (by index into the sigmas above) whose denoiser call is compared
 MEASURE_PROMPTS = [
     "1girl, long hair, beautiful detailed eyes, sitting under cherry blossom tree",
     "1boy, short hair, school uniform, holding an umbrella, rainy street",
 ]
 MEASURE_SEEDS = [1, 2]
-MEASURE_SCHEDULE_STEPS = 20
 MEASURE_STEP_INDICES = [0, 5, 10, 15, 19]
 # The latent side the measurement runs at, which is 256 pixels square
 MEASURE_LATENT_SIDE = 32
