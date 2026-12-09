@@ -33,7 +33,7 @@ A configuration file states only what departs from the tool's default: the optio
 
 ## No dead code — owned here
 
-A feature with no caller is deleted, in published packages too, and added back when a caller needs it. An export, file, option key, constant or component that nothing reaches is removed in the change that makes it unreachable, never kept for a later use nobody has scheduled. Code whose caller is planned in an open change under `openspec/changes/` is pending, not dead: the open change that names the caller is the proof. A feature with no caller and no open change naming one is deleted. Read a caller search (`git grep` over the apps, the packages and the scripts) before the deletion, and delete with it the tests, models, option keys and spec lines that drew it.
+A feature with no caller is deleted, in published packages too, and added back when a caller needs it. A file, option key or component that nothing reaches is removed in the change that makes it unreachable, never kept for a later use nobody has scheduled. An export or constant with no call site is the `typescript` skill's rule ("Never declare what nothing uses"), not this page's. Code whose caller is planned in an open change under `openspec/changes/` is pending, not dead: the open change that names the caller is the proof. A feature with no caller and no open change naming one is deleted. Read a caller search (`git grep` over the apps, the packages and the scripts) before the deletion, and delete with it the tests, models, option keys and spec lines that drew it.
 
 ## The catalogue
 
