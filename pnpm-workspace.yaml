@@ -336,6 +336,18 @@ packageExtensions:
   "@huggingface/transformers":
     peerDependencies:
       onnxruntime-common: "*"
+  # Nuxt-ai-ready's MCP tools import zod and declare none, so the global virtual store links none beside them. The tools
+  # Run only where the MCP toolkit is installed, so the peer is optional
+  nuxt-ai-ready:
+    peerDependencies:
+      zod: "*"
+    peerDependenciesMeta:
+      zod:
+        optional: true
+  # Prosemirror-inputrules imports `prosemirror-model` at runtime and declares only its state and transform siblings
+  prosemirror-inputrules:
+    peerDependencies:
+      prosemirror-model: "*"
   "three-mesh-bvh":
     peerDependencies:
       "@types/three": "*"
