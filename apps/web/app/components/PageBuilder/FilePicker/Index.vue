@@ -34,7 +34,7 @@ const { data: items } = useQuery(async () => {
     :is-disabled="!items"
     :items="items ?? []"
     :label="`Choose ${category.toLowerCase()}`"
-    :model-value="''"
+    model-value=""
     @update:model-value="(src) => emit('update', src)"
   />
 </template>

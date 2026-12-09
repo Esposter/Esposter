@@ -295,6 +295,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/no-useless-concat": "error",
       "vue/no-useless-mustaches": "error",
       "vue/no-useless-template-attributes": "error",
+      "vue/no-useless-v-bind": "error",
       "vue/no-v-for-template-key-on-child": "error",
       "vue/no-v-text": "error",
       "vue/no-v-text-v-html-on-component": "error",

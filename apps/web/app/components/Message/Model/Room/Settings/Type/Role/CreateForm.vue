@@ -56,7 +56,7 @@ const memberItems = computed(() =>
   </UiForm>
   <UiSelect
     :items="memberItems"
-    :model-value="''"
+    model-value=""
     label="Add member"
     @update:model-value="(newUserId) => selectMember(newUserId)"
   />
