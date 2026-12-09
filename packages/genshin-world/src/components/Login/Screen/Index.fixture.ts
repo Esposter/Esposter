@@ -16,6 +16,8 @@ export const props = {
   // The walkway held at the title's opening moment, where the glide starts. A moving glide puts the walkway wherever
   // The frames of the shot happened to leave it, so a still holds it there
   heldScrolled: computeLoginGlideTitleScrolled(loginData.scroll.LoginScene_Bridge01_Vo),
+  isDownloadFailed: false,
+  isDownloading: false,
   isInterfaceHidden: false,
   language: GameLanguage.English,
   loginData,

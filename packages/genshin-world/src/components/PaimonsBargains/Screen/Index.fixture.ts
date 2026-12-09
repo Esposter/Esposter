@@ -9,6 +9,7 @@ import { getPaimonsBargainsGoods } from "#src/services/shop/getPaimonsBargainsGo
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
+import { itemRooms } from "#src/store/itemRooms.fixture";
 import { takeOne } from "@esposter/shared";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 
@@ -36,6 +37,7 @@ export const props = {
   getWorldNow: () => now,
   goods: shopGoodMap.get(PAIMON_BARGAINS_SHOP_ID) ?? [],
   inventory: EMPTY_INVENTORY,
+  itemRooms,
   materialDataMap,
   nameText: englishNameText,
   now,

@@ -7,6 +7,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { LIYUE_GENERAL_GOODS_SHOP_ID } from "#src/services/shop/constants";
+import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 import { z } from "zod";
 
@@ -32,6 +33,7 @@ export const props = {
     items: [{ definition: getItemDefinition(SALT_ITEM_ID, englishNameText, materialDataMap), id: 1, quantity: 10 }],
     nextId: 2,
   },
+  itemRooms,
   materialDataMap,
   nameText: englishNameText,
   now,
