@@ -1,8 +1,8 @@
 import type { BlockNodeProps, OwnProps } from "vue-block-editor-headless";
 
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { MAX_SURVEY_HTML_LENGTH } from "#src/services/constants";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
 import { z } from "zod";
 
 // The props of a text block: markup a reader sees between questions, which asks nothing and so holds no answer

@@ -1,6 +1,6 @@
+import { surveyDocumentSchema } from "#src/models/surveyDocumentSchema";
+import { surveyNodeSchema } from "#src/models/surveyNodeSchema";
 import { SurveyNodeType } from "#src/models/SurveyNodeType";
-import { surveyDocumentSchema } from "#src/services/surveyDocumentSchema";
-import { surveyNodeSchema } from "#src/services/surveyNodeSchema";
 import { surveyNodeTypeDefinitionMap } from "#src/services/surveyNodeTypeDefinitionMap";
 import { MAX_SURVEY_EXPRESSION_LENGTH } from "survey-expression";
 import { v7 } from "uuid";

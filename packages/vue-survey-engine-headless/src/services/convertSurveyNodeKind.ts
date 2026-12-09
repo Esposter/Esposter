@@ -2,7 +2,7 @@ import type { SurveyNode } from "#src/models/SurveyNode";
 import type { SurveyNodeKindChange } from "#src/models/SurveyNodeKindChange";
 import type { SurveyNodeType } from "#src/models/SurveyNodeType";
 
-import { surveyNodeSchema } from "#src/services/surveyNodeSchema";
+import { surveyNodeSchema } from "#src/models/surveyNodeSchema";
 import { surveyNodeTypeDefinitionMap } from "#src/services/surveyNodeTypeDefinitionMap";
 import { checkIsDeepEqual } from "@esposter/shared";
 

@@ -1,6 +1,6 @@
 import { SurveyMultipleTextItemInputType } from "#src/models/SurveyMultipleTextItemInputType";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { MAX_SURVEY_TEXT_LENGTH } from "#src/services/constants";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
 import { z } from "zod";
 
 // An item of a multiple text question: one input of the question, named and typed by the input it takes

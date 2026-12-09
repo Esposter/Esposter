@@ -1,10 +1,10 @@
 import type { SurveyImageBoxProps } from "#src/models/SurveyImageBoxProps";
 import type { BlockNodeProps, OwnProps } from "vue-block-editor-headless";
 
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
 import { surveyImageBoxPropsShape } from "#src/models/SurveyImageBoxProps";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { MAX_SURVEY_TEXT_LENGTH, MAX_SURVEY_URL_LENGTH } from "#src/services/constants";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
 import { z } from "zod";
 
 // The props of an image: the picture it loads from, the text a reader without it gets and the box it is drawn in

@@ -1,5 +1,5 @@
-import { surveyExpressionSchema } from "#src/services/surveyExpressionSchema";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
+import { surveyExpressionSchema } from "#src/models/surveyExpressionSchema";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { z } from "zod";
 
 // A value a survey computes from its answers, referred to by its name in an expression, and written into the saved

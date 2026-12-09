@@ -2,8 +2,8 @@ import type { SurveyChoice } from "#src/models/SurveyChoice";
 
 import { surveyChoiceSchema } from "#src/models/SurveyChoice";
 import { SurveyMatrixCellType } from "#src/models/SurveyMatrixCellType";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { MAX_SURVEY_CHOICE_COUNT, MAX_SURVEY_TEXT_LENGTH } from "#src/services/constants";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
 import { createUniqueArraySchema } from "@esposter/shared";
 import { z } from "zod";
 

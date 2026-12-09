@@ -1,4 +1,4 @@
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { RESERVED_RECORD_KEY } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

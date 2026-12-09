@@ -1,8 +1,8 @@
 import type { SurveyPlaceableNode } from "#src/models/SurveyPlaceableNode";
 import type { BlockNodeProps, OwnProps } from "vue-block-editor-headless";
 
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
 import { surveyContainerBasePropsShape } from "#src/models/SurveyContainerBaseProps";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
 import { z } from "zod";
 
 // The props of a panel: its heading, the conditions that show and enable it, and the nodes it holds

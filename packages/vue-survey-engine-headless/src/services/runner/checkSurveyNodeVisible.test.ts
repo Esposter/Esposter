@@ -1,6 +1,6 @@
+import { surveyNodeSchema } from "#src/models/surveyNodeSchema";
 import { SurveyNodeType } from "#src/models/SurveyNodeType";
 import { checkSurveyNodeVisible } from "#src/services/runner/checkSurveyNodeVisible";
-import { surveyNodeSchema } from "#src/services/surveyNodeSchema";
 import { describe, expect, test } from "vitest";
 
 // The condition's own matrix, faults included, lives in checkSurveyExpressionHolds.test.ts, so here only the

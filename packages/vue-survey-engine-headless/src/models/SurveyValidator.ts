@@ -1,5 +1,5 @@
+import { surveyExpressionSchema } from "#src/models/surveyExpressionSchema";
 import { MAX_SURVEY_TEXT_LENGTH } from "#src/services/constants";
-import { surveyExpressionSchema } from "#src/services/surveyExpressionSchema";
 import { z } from "zod";
 
 // A check on a question's answer: the expression it is checked by, and the text shown when the check fails

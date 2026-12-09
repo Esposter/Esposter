@@ -2,10 +2,10 @@ import type { SurveyPanelDynamicNode } from "#src/models/SurveyPanelDynamicNode"
 import type { SurveyTemplateNode } from "#src/models/SurveyTemplateNode";
 import type { SurveyLogicContext } from "survey-expression";
 
+import { surveyAnswerValueSchema } from "#src/models/runner/surveyAnswerValueSchema";
 import { createSurveyNamedAnswerSchema } from "#src/services/runner/answer/createSurveyNamedAnswerSchema";
 import { SURVEY_INVALID_ANSWER_MESSAGE, SURVEY_WRONG_COUNT_MESSAGE } from "#src/services/runner/constants";
 import { getSurveyPanelRowViews } from "#src/services/runner/getSurveyPanelRowViews";
-import { surveyAnswerValueSchema } from "#src/services/runner/surveyAnswerValueSchema";
 import { z } from "zod";
 
 // A dynamic panel's answer: a list of panels within the bounds its owner set, each one answering the template's

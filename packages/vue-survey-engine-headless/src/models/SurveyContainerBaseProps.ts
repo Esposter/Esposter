@@ -1,5 +1,5 @@
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
 import { MAX_SURVEY_TEXT_LENGTH } from "#src/services/constants";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
 import { z } from "zod";
 
 // The fields every container holds besides its id and its nodes, so each container's own schema spreads the shape below

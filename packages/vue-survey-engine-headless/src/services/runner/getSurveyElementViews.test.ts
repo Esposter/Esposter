@@ -1,6 +1,6 @@
+import { surveyPlaceableNodeSchema } from "#src/models/surveyNodeSchema";
 import { SurveyNodeType } from "#src/models/SurveyNodeType";
 import { getSurveyElementViews } from "#src/services/runner/getSurveyElementViews";
-import { surveyPlaceableNodeSchema } from "#src/services/surveyNodeSchema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

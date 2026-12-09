@@ -1,8 +1,8 @@
 import type { SurveyAnswerValue } from "#src/models/SurveyAnswerValue";
 
+import { surveyAnswerScalarSchema } from "#src/models/runner/surveyAnswerScalarSchema";
 import { MAX_SURVEY_ANSWER_ENTRY_COUNT, MAX_SURVEY_ANSWER_LENGTH } from "#src/services/constants";
 import { SURVEY_INVALID_ANSWER_MESSAGE } from "#src/services/runner/constants";
-import { surveyAnswerScalarSchema } from "#src/services/runner/surveyAnswerScalarSchema";
 import { createRecordSchema } from "@esposter/shared";
 import { z } from "zod";
 

@@ -1,6 +1,6 @@
 import type { SurveyDocument } from "#src/models/SurveyDocument";
 
-import { surveyDocumentSchema } from "#src/services/surveyDocumentSchema";
+import { surveyDocumentSchema } from "#src/models/surveyDocumentSchema";
 import { describe } from "vitest";
 
 // A survey document parsed from its pages and its root's calculated values, so a fixture is one the save accepts.

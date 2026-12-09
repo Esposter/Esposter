@@ -1,7 +1,7 @@
+import { surveyDocumentSchema } from "#src/models/surveyDocumentSchema";
 import { SurveyNodeType } from "#src/models/SurveyNodeType";
 import { checkSurveyDocument } from "#src/services/checkSurveyDocument";
 import { createSurveyDocument } from "#src/services/createSurveyDocument";
-import { surveyDocumentSchema } from "#src/services/surveyDocumentSchema";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

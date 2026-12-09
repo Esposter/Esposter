@@ -1,10 +1,10 @@
 import type { SurveyValidator } from "#src/models/SurveyValidator";
 import type { BlockNodeProps } from "vue-block-editor-headless";
 
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
+import { surveyNameSchema } from "#src/models/surveyNameSchema";
 import { surveyValidatorSchema } from "#src/models/SurveyValidator";
 import { MAX_SURVEY_TEXT_LENGTH, MAX_SURVEY_VALIDATOR_COUNT } from "#src/services/constants";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
-import { surveyNameSchema } from "#src/services/surveyNameSchema";
 import { z } from "zod";
 
 // The props every question holds besides its id, which the node schema adds last, so each kind's own schema spreads the

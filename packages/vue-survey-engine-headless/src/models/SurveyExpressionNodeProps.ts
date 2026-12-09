@@ -1,9 +1,9 @@
 import type { SurveyQuestionBaseProps } from "#src/models/SurveyQuestionBaseProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { surveyConditionSchema } from "#src/models/surveyConditionSchema";
 import { SurveyExpressionDisplayFormat } from "#src/models/SurveyExpressionDisplayFormat";
 import { surveyQuestionBasePropsShape } from "#src/models/SurveyQuestionBaseProps";
-import { surveyConditionSchema } from "#src/services/surveyConditionSchema";
 import { z } from "zod";
 
 const MIN_SURVEY_FRACTION_DIGITS = 0;

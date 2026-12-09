@@ -1,7 +1,7 @@
+import { surveyAnswerValueSchema } from "#src/models/runner/surveyAnswerValueSchema";
 import { MAX_SURVEY_ANSWER_LENGTH } from "#src/services/constants";
 import { SURVEY_INVALID_ANSWER_MESSAGE, SURVEY_TOO_LONG_MESSAGE } from "#src/services/runner/constants";
 import { getSurveyFirstMessage } from "#src/services/runner/getSurveyFirstMessage";
-import { surveyAnswerValueSchema } from "#src/services/runner/surveyAnswerValueSchema";
 import { describe, expect, test } from "vitest";
 
 describe("surveyAnswerValueSchema", () => {
