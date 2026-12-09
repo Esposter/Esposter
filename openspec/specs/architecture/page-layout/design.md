@@ -34,7 +34,7 @@ A wide screen docks every drawer the page has, open. A narrow one keeps each clo
 
 - **The button that opens a drawer is `AppDrawerButton`**, placed by the page in its own header — beside the title, in the toolbar — since where it reads naturally is the page's call. The component owns the rest: it exists only on a narrow screen and opens its side's drawer. A page with a drawer and no button leaves a phone no way to reach the drawer at all.
 - **A drawer is titled once.** A sheet draws a title bar with a close button over what the page put in it. Content that already draws its own — the room's side panes, each under one `MessageRightSideBarHeader` with its title and close — is hosted by a layout that passes `is-right-title-hidden`, and the sheet keeps its title only as the dialog's accessible name, so no screen shows two titles and two close buttons for one pane.
-- **A drawer's content pads and scrolls itself.** A docked drawer has no body of its own, since its column clips the content to the drawer's width. A sheet's body is bare, so the content takes its own padding and the sheet scrolls what it draws. Either way the content is what pads and scrolls.
+- **A drawer's content pads and scrolls itself.** A docked drawer has no body of its own: its column holds the content at the drawer's width and scrolls that content inside itself when it is taller than the window, since the column clips whatever overflows it. A sheet's body is bare, so the content takes its own padding and the sheet scrolls what it draws. Either way the content is what pads and scrolls.
 
 ## What the height changes
 

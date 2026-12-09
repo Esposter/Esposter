@@ -39,7 +39,8 @@ const { isDesktop } = storeToRefs(layoutStore);
     of-clip
     ui-frame
   >
-    <div :style="{ width: `${width}px` }" flex shrink-0 flex-col>
+    <!-- Its content scrolls inside the drawer, which clips it, so a drawer taller than the window reaches its last field -->
+    <div :style="{ width: `${width}px` }" flex shrink-0 flex-col of-y-auto>
       <slot />
     </div>
   </aside>
