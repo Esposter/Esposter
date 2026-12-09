@@ -71,7 +71,6 @@ import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
 import { useWorldHudFrame } from "#src/composables/useWorldHudFrame";
 import { useWorldHudVisibility } from "#src/composables/useWorldHudVisibility";
 import { useWorldInteractables } from "#src/composables/useWorldInteractables";
-import { useWorldInteractionDispatch } from "#src/composables/useWorldInteractionDispatch";
 import { useWorldOfferings } from "#src/composables/useWorldOfferings";
 import { useWorldOutcrops } from "#src/composables/useWorldOutcrops";
 import { useWorldPointedLandmark } from "#src/composables/useWorldPointedLandmark";
@@ -116,6 +115,7 @@ import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldMailStore } from "#src/store/mail";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
@@ -222,6 +222,9 @@ const worldFrameStore = useWorldFrameStore();
 const { start: startFrame, stepFrame, stop: stopFrame } = worldFrameStore;
 startFrame(input);
 onUnmounted(stopFrame);
+const worldInteractionStore = useWorldInteractionStore();
+const { stop: stopInteraction } = worldInteractionStore;
+onUnmounted(stopInteraction);
 // What is open over the world, one screen at a time, and what it does to the world under it
 const worldScreenStore = useWorldScreenStore();
 const { screenKind } = storeToRefs(worldScreenStore);
@@ -279,6 +282,7 @@ const { start: startChests, stop: stopChests } = worldChestsStore;
 startChests({
   getRegionChestMap: () => windrise.value?.regionChestMap,
   openedChestIds: savedState.openedChestIds,
+  random: () => kitContext.random(),
   waterLevel: windriseData.water.level,
 });
 onUnmounted(stopChests);
@@ -377,23 +381,14 @@ const { start: startQuests, stop: stopQuests } = worldQuestsStore;
 startQuests(savedState.quests);
 onUnmounted(stopQuests);
 // The fishing points in reach, whether fishing is open at them, and the cast held while a point is fished
-const {
-  castView,
-  checkIsFishingPoint,
-  closeFishing,
-  fishingCatchAts,
-  fishingPointPlaces,
-  fishingProps,
-  fishingScene,
-  isFishingOpen,
-  openFishingPoint,
-} = useWorldFishing({
-  checkIsPaused: () => isPaused,
-  getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
-  inputState,
-  random: () => kitContext.random(),
-  savedFishingCatchAts: savedState.fishingCatchAts,
-});
+const { castView, closeFishing, fishingCatchAts, fishingPointPlaces, fishingProps, fishingScene, isFishingOpen } =
+  useWorldFishing({
+    checkIsPaused: () => isPaused,
+    getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
+    inputState,
+    random: () => kitContext.random(),
+    savedFishingCatchAts: savedState.fishingCatchAts,
+  });
 // The Adventure EXP the session holds live, and the rank and the World Level the camps spawn at from it and the main
 // Quests
 const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -446,7 +441,7 @@ useMenuNavigation({ inputState, root: worldScreen });
 // The world's origin, owned here so the cameras read the ground through it before the floating origin shifts it
 const origin = new Vector3();
 // The Serenitea Pot on the open world and the realm the player goes into from it
-const { homePotPoint, homeRealmVisit, placeUsedGadget, teleport, toggleHomeRealm } = useWorldHomeRealm();
+const { homePotPoint, homeRealmVisit, placeUsedGadget, teleport } = useWorldHomeRealm({ characterBody });
 // The world's one ground, which everything in the world stands on
 const worldGroundStore = useWorldGroundStore();
 const { getGroundHeight, start: startGround, stop: stopGround } = worldGroundStore;
@@ -490,7 +485,7 @@ startPuzzles({
 });
 onUnmounted(stopPuzzles);
 // Each shut shrine is offered beneath its point while the bag holds a key of its region, and opened with that key
-const { openShrineById, shrineInteractables } = useWorldShrines({ shrineKeySources });
+const { shrineInteractables } = useWorldShrines({ shrineKeySources });
 const { campLockSources, openedChestIds } = storeToRefs(worldChestsStore);
 // The gadget equipped to the quick-use slot, which Z uses once its cooldown group is ready
 const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen } = useWorldGadgets({
@@ -513,7 +508,7 @@ const offeringLandmarks = computed(() =>
     landmarks.flatMap((landmark) => (landmark.kind === LandmarkKind.Offering ? [landmark] : [])),
   ),
 );
-const { offeringInteractables, offerOffering } = useWorldOfferings({ offeringLandmarks, offeringProgressMap });
+const { offeringInteractables } = useWorldOfferings({ frostbearingTreePlaces, offeringLandmarks, offeringProgressMap });
 // The Traveler's resonated regions, Restorative Power and auto-recover, and the element and bonuses they give it. They
 // Start over the landmarks the save unlocked, and stop as the session unmounts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
@@ -652,22 +647,17 @@ const { cardGameExp, cardGameRewardedGameIds, payCardGameReward } = useWorldCard
 });
 // The talks a resident begins and the talk the world runs, held by id, with their words, the quest talks a resident's
 // Standing talk offers and the duel a resident offers from each talk
-const {
-  beginTalk,
-  endTalk,
-  gcgGameId,
-  getTalkDuelGameId,
-  residentInteractables,
-  talk,
-  talkDuelGameId,
-  talkMap,
-  talkOffers,
-  talkTextMap,
-} = useWorldTalks({
-  getCardGameExp: () => cardGameExp.value,
-  getResidents,
-  getResidentSpot: (residentId) => windrise.value?.residentSpots.get(residentId),
-});
+const { beginTalk, endTalk, gcgGameId, residentInteractables, talk, talkDuelGameId, talkOffers, talkTextMap } =
+  useWorldTalks({
+    claimKatheryneBonus,
+    frostbearingTreeLevels,
+    getCardGameExp: () => cardGameExp.value,
+    getGameClockMinutes: () => windrise.value?.gameClock.minutes,
+    getResidents,
+    getResidentSpot: (residentId) => windrise.value?.residentSpots.get(residentId),
+    grantRewards,
+    offeringProgressMap,
+  });
 // The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches
 // Them, as the chests do
 const worldShopStore = useWorldShopStore();
@@ -686,7 +676,6 @@ const {
   abyssProgressMap,
   chooseAbyssBenediction,
   enterAbyssChamber,
-  openAbyssEntrance,
 } = useWorldSpiralAbyss({
   areaId: findAreaAt(catalogue, ABYSS_ENTRANCE_POSITION.x, ABYSS_ENTRANCE_POSITION.z)?.id ?? "",
   bonusLines: abyssBonusLines,
@@ -751,21 +740,14 @@ const { minedOutcrops, standingMiningOutcrops, strikeMiningOutcrops } = useMinin
   regionIds: loadedRegionIds,
   savedMinedOutcrops: savedState.minedOutcrops,
 });
-const {
-  chooseOutcropClaim,
-  claimPrompt,
-  closeOutcropClaim,
-  openOutcropClaim,
-  outcropCamps,
-  outcropInteractables,
-  restoreOutcropClaim,
-} = useWorldOutcrops({
-  characterBody,
-  enemyMap: kitContext.enemyMap,
-  kitRandom: () => kitContext.random(),
-  placesMap: outcropPlacesMap,
-  regionCityIds,
-});
+const { chooseOutcropClaim, claimPrompt, closeOutcropClaim, outcropCamps, outcropInteractables, restoreOutcropClaim } =
+  useWorldOutcrops({
+    characterBody,
+    enemyMap: kitContext.enemyMap,
+    kitRandom: () => kitContext.random(),
+    placesMap: outcropPlacesMap,
+    regionCityIds,
+  });
 // The Trounce Blossoms a defeated normal boss leaves, claimed at its place by F for the Original Resin its claim costs
 const {
   chooseTrounceBlossomClaim,
@@ -773,7 +755,6 @@ const {
   closeTrounceBlossomClaim,
   forgetTrounceBlossom,
   lastTeleportAts,
-  openTrounceBlossomClaim,
   trounceBlossomInteractables,
   trounceBlossoms,
 } = useWorldTrounceBlossoms({
@@ -795,8 +776,6 @@ const {
   handbookDomains,
   isDomainTreeRaised,
   leaveDomain,
-  openDomain,
-  openDomainTreeClaim,
   stepDomainChallenge,
   unlockedDomainEntrances,
 } = useWorldDomains({
@@ -818,16 +797,18 @@ const fightingCamps = computed(() => [
 // Whose talk the world holds, named by its text, each locked jump landmark, a domain entrance among them, which it
 // Resonates with, and the Crafting bench, named by its title. Each stands on the ground beneath its point
 // The prompts beside the character, joined from every source that offers one
-const { interactables, interactionPrompts, pressInteractable, readInteraction } = useWorldInteractables({
+const { interactables, interactionPrompts, pressInteractable } = useWorldInteractables({
   blacksmithPlace,
   characterBody,
   craftingBenchPlace,
   domainArena,
   fishingPointPlaces,
   frostbearingTreePlaces,
+  getMemberMaxHealth,
   homePotPoint,
   homeRealmVisit,
   input,
+  inputState,
   isDomainTreeRaised,
   isFishingOpen,
   offeringInteractables,
@@ -838,38 +819,6 @@ const { interactables, interactionPrompts, pressInteractable, readInteraction } 
   unlockedDomainEntrances,
 });
 // What using the interactable the player is prompted on does, joined from the features that act on it
-useWorldInteractionDispatch({
-  characterBody,
-  checkIsFishingPoint,
-  claimKatheryneBonus,
-  frostbearingTreeLevels,
-  frostbearingTreePlaces,
-  getGameClockMinutes: () => windrise.value?.gameClock.minutes,
-  getMemberMaxHealth,
-  getResidents,
-  getTalkDuelGameId,
-  grantRewards,
-  inputState,
-  interactionPrompts,
-  offeringLandmarks,
-  offeringProgressMap,
-  offerOffering,
-  openAbyssEntrance,
-  openDomain,
-  openDomainTreeClaim,
-  openFishingPoint,
-  openOutcropClaim,
-  openShrineById,
-  openTrounceBlossomClaim,
-  random: () => kitContext.random(),
-  readInteraction,
-  talk,
-  talkDuelGameId,
-  talkMap,
-  toggleHomeRealm,
-  trounceBlossoms,
-  unlockedDomainEntrances,
-});
 const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 // The scene's parts by their refs, which the canvas binds to them and the session reads through
 const sceneRefs = { canvas, character, windrise };

@@ -3,19 +3,21 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeForgeDefinitions } from "#src/services/forging/computeForgeDefinitions";
 import { computeForgeWeapons } from "#src/services/forging/computeForgeWeapons";
-import { FIRST_FORGE_RECIPE_ID, FORGE_CLOCK_INTERVAL_MS } from "#src/services/forging/constants";
+import { FIRST_FORGE_RECIPE_ID, FORGE_CLOCK_INTERVAL_MS, FORGE_INTERACTABLE_ID } from "#src/services/forging/constants";
 import { createForgeProgress } from "#src/services/forging/createForgeProgress";
 import { readMondstadtBlacksmithPlace } from "#src/services/forging/readMondstadtBlacksmithPlace";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useIntervalFn } from "@vueuse/core";
-import { ForgeTab } from "genshin-interface";
+import { ForgeTab, InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -23,6 +25,8 @@ import { computed, ref, shallowRef } from "vue";
 // Ready, and the amount, recipe and tab the player has picked. The progress holds the recipes learned, which the save
 // Keeps, while its queues start empty on each load. The session starts it with the save's learned recipes
 export const useWorldForgeStore = defineStore("world/forge", () => {
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldRecordsStore = useWorldRecordsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
@@ -54,6 +58,17 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     { immediate: false },
   );
   const start = (saved: Pick<GenshinSaveState, "forgeLearnedRecipeIds">) => {
+    // The blacksmith's place is a prompt of the use kind, which opens the forge, after the fishing point and ahead of
+    // The use kind's general case
+    registerInteraction({
+      kind: InteractionKind.Use,
+      matches: ({ id }) => id === FORGE_INTERACTABLE_ID,
+      order: InteractionDispatchOrder.UseForge,
+      run: () => {
+        setForgeNow(getWorldNow());
+        worldScreenStore.screenKind = ScreenKind.Forge;
+      },
+    });
     forgeNow.value = getWorldNow();
     forgeProgress.value = { ...createForgeProgress(getWorldNow()), learnedRecipeIds: saved.forgeLearnedRecipeIds };
     forgeClock.resume();

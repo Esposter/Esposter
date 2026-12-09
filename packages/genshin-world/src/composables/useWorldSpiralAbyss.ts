@@ -11,13 +11,19 @@ import type { AbyssTables } from "#src/models/spiralAbyss/AbyssTables";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
 import type { Ref } from "vue";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { applyAbyssBlessingReaction } from "#src/services/spiralAbyss/applyAbyssBlessingReaction";
 import { applyAbyssCarry } from "#src/services/spiralAbyss/applyAbyssCarry";
 import { checkIsAbyssChallengeCleared } from "#src/services/spiralAbyss/checkIsAbyssChallengeCleared";
 import { checkIsAbyssChallengeFailed } from "#src/services/spiralAbyss/checkIsAbyssChallengeFailed";
 import { checkIsAbyssCorridorFloor } from "#src/services/spiralAbyss/checkIsAbyssCorridorFloor";
-import { ABYSS_CORRIDOR_REWARD_GROUP, ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
+import {
+  ABYSS_CORRIDOR_REWARD_GROUP,
+  ABYSS_ENTRANCE_INTERACTABLE_ID,
+  ABYSS_ENTRANCE_POSITION,
+} from "#src/services/spiralAbyss/constants";
 import { createAbyssArena } from "#src/services/spiralAbyss/createAbyssArena";
 import { createInitialAbyssBlessingState } from "#src/services/spiralAbyss/createInitialAbyssBlessingState";
 import { defeatAbyssArenaEnemy } from "#src/services/spiralAbyss/defeatAbyssArenaEnemy";
@@ -31,10 +37,12 @@ import { readAbyssTables } from "#src/services/spiralAbyss/readAbyssTables";
 import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
 import { stepAbyssArena } from "#src/services/spiralAbyss/stepAbyssArena";
 import { useWorldFrameStore } from "#src/store/frame";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -62,6 +70,8 @@ export const useWorldSpiralAbyss = ({
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
@@ -268,7 +278,16 @@ export const useWorldSpiralAbyss = ({
       isPlaying: checkIsWorldInPlay() && abyssChoices.value === undefined,
     });
   });
-
+  // The Abyss's entrance opens its screen, with the entry begun
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => id === ABYSS_ENTRANCE_INTERACTABLE_ID,
+    order: InteractionDispatchOrder.ActivateAbyssEntrance,
+    run: () => {
+      openAbyssEntrance();
+      worldScreenStore.screenKind = ScreenKind.SpiralAbyss;
+    },
+  });
   return {
     abyssBlessing,
     abyssCamps,

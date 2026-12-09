@@ -2,15 +2,43 @@ import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { HomeRealmToggleOptions } from "#src/models/home/HomeRealmToggleOptions";
 import type { HomeRealmVisit } from "#src/models/home/HomeRealmVisit";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { Object3D } from "three";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeHomeRealmVisit } from "#src/services/home/computeHomeRealmVisit";
-import { HOME_POT_GADGET_ID, HOME_REALM_SPAWN, HOME_STAND_IN_POT_REGION_ID } from "#src/services/home/constants";
+import {
+  HOME_POT_GADGET_ID,
+  HOME_REALM_SPAWN,
+  HOME_STAND_IN_POT_REGION_ID,
+  HOME_TUBBY_NPC_ID,
+} from "#src/services/home/constants";
 import { leaveHomeRealm } from "#src/services/home/leaveHomeRealm";
 import { placeHomePot } from "#src/services/home/placeHomePot";
+import { VendorShopIdMap } from "#src/services/shop/VendorShopIdMap";
+import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
+import { useWorldMapStore } from "#src/store/map";
+import { useWorldReputationStore } from "#src/store/reputation";
+import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldShopStore } from "#src/store/shop";
+import { InteractionKind } from "genshin-interface";
+import { storeToRefs } from "pinia";
 import { shallowRef } from "vue";
 
 // The Serenitea Pot on the open world and the realm the player goes into from it
-export const useWorldHomeRealm = () => {
+export const useWorldHomeRealm = ({ characterBody }: { characterBody: Object3D }) => {
+  const worldGroundStore = useWorldGroundStore();
+  const { getGroundHeight } = worldGroundStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
+  const worldMapStore = useWorldMapStore();
+  const { jumpTo } = worldMapStore;
+  const worldReputationStore = useWorldReputationStore();
+  const { reputation, reputationLevel } = storeToRefs(worldReputationStore);
+  const worldScreenStore = useWorldScreenStore();
+  const worldShopStore = useWorldShopStore();
+  const { setShopId } = worldShopStore;
   // The realm the player is in, once they have gone into it from the pot: the place they went in from. While it is set
   // The realm's island is shown in place of the world, and the world's ground gives way to the realm's flat ground
   const homeRealmVisit = shallowRef<HomeRealmVisit>();
@@ -46,5 +74,28 @@ export const useWorldHomeRealm = () => {
     if (homeRealmVisit.value) leaveRealm(homeRealmVisit.value, jumpTo);
     else jumpTo(pose);
   };
+  // The pot's prompt takes the player into the realm from where they stand, and the Tubby's talk opens his shop
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => id === String(HOME_POT_GADGET_ID),
+    order: InteractionDispatchOrder.ActivateHomePot,
+    run: () => {
+      toggleHomeRealm({
+        getGroundHeight,
+        jumpTo,
+        standing: { position: characterBody.position, yaw: characterBody.rotation.y },
+      });
+    },
+  });
+  registerInteraction({
+    kind: InteractionKind.Talk,
+    matches: ({ id }) => id === String(HOME_TUBBY_NPC_ID),
+    order: InteractionDispatchOrder.TalkHomeTubby,
+    run: () => {
+      setShopId(VendorShopIdMap[String(HOME_TUBBY_NPC_ID)] ?? 0);
+      reputationLevel.value = reputation.value.level;
+      worldScreenStore.screenKind = ScreenKind.Shop;
+    },
+  });
   return { homePotPoint, homeRealmVisit, placeUsedGadget, teleport, toggleHomeRealm };
 };

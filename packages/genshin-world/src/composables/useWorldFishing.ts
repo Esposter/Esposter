@@ -11,6 +11,7 @@ import type { FishRod } from "#src/models/fishing/FishRod";
 import type { InputState } from "genshin-engine";
 
 import { FishingPhase } from "#src/models/fishing/FishingPhase";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { addFishingCatch } from "#src/services/fishing/addFishingCatch";
@@ -40,11 +41,13 @@ import { stepFishingCast } from "#src/services/fishing/stepFishingCast";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { computeGameHour } from "#src/services/time/computeGameHour";
 import { useWorldFrameStore } from "#src/store/frame";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -66,6 +69,8 @@ export const useWorldFishing = ({
 }) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
   const worldQuestsStore = useWorldQuestsStore();
@@ -260,7 +265,16 @@ export const useWorldFishing = ({
     pointId.value = "";
     cast.value = undefined;
   };
-
+  // A fishing point's prompt, which is a use, opens the fishing screen at the point
+  registerInteraction({
+    kind: InteractionKind.Use,
+    matches: ({ id }) => checkIsFishingPoint(id),
+    order: InteractionDispatchOrder.UseFishingPoint,
+    run: ({ id }) => {
+      openFishingPoint(id);
+      screenKind.value = ScreenKind.Fishing;
+    },
+  });
   return {
     castView,
     checkIsFishingPoint,

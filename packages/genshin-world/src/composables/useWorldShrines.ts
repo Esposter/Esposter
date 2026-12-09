@@ -1,10 +1,12 @@
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { ShrineKeySource } from "#src/models/puzzle/ShrineKeySource";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
 import { findShrineKeySource } from "#src/services/puzzle/findShrineKeySource";
 import { openShrineOfDepths } from "#src/services/puzzle/openShrineOfDepths";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldSessionStore } from "#src/store/session";
 import { InteractionKind } from "genshin-interface";
@@ -20,6 +22,8 @@ export const useWorldShrines = ({ shrineKeySources }: { shrineKeySources: readon
   const { shrineMarkers } = storeToRefs(worldPuzzlesStore);
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory } = storeToRefs(worldSessionStore);
   const { setInventory } = worldSessionStore;
@@ -41,5 +45,14 @@ export const useWorldShrines = ({ shrineKeySources }: { shrineKeySources: readon
     });
     openShrineOfDepths(marker.shrine, keySource.keyRegion);
   };
+  // A shrine is an open prompt that the chests' catch-all would also take, so the shrine's entry is ordered ahead of it
+  registerInteraction({
+    kind: InteractionKind.Open,
+    matches: ({ id }) => shrineMarkers.value.some((marker) => marker.id === id),
+    order: InteractionDispatchOrder.OpenShrine,
+    run: ({ id }) => {
+      openShrineById(id);
+    },
+  });
   return { openShrineById, shrineInteractables };
 };

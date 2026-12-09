@@ -1,22 +1,38 @@
 import type { Talk } from "#src/models/dialogue/Talk";
 import type { GcgLevels } from "#src/models/gcg/GcgLevels";
 import type { Interactable } from "#src/models/interaction/Interactable";
+import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
+import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
+import type { QuestRewardItem } from "#src/models/quest/QuestRewardItem";
 import type { Resident } from "#src/models/world/Resident";
 import type { ResidentBodies } from "#src/models/world/ResidentBodies";
 import type { ResidentSpot } from "#src/models/world/ResidentSpot";
 import type { findGcgTalkDuelGameId } from "#src/services/gcg/findGcgTalkDuelGameId";
+import type { Ref } from "vue";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
+import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { getTalkOffers } from "#src/services/dialogue/getTalkOffers";
+import { getTalkScreenKind } from "#src/services/dialogue/getTalkScreenKind";
+import { getTalkVendorShopId } from "#src/services/dialogue/getTalkVendorShopId";
 import { mergeTalks } from "#src/services/dialogue/mergeTalks";
+import { checkIsExpeditionTalk } from "#src/services/expedition/checkIsExpeditionTalk";
+import { getOfferingProgress } from "#src/services/offering/getOfferingProgress";
 import { readResidentBodies } from "#src/services/resident/readResidentBodies";
 import { readStandingTalks } from "#src/services/resident/readStandingTalks";
 import { StandingTalkTextLoaderMap } from "#src/services/resident/StandingTalkTextLoaderMap";
+import { checkIsVendorHourOpen } from "#src/services/shop/checkIsVendorHourOpen";
+import { checkIsVendorShopOpen } from "#src/services/shop/checkIsVendorShopOpen";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { useWorldShopStore } from "#src/store/shop";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -26,20 +42,43 @@ import { computed, shallowRef } from "vue";
 // Not Yet started the talks offering them, and the residents their standing talks, read with their words as the world
 // Starts. A quest's talk wins a shared id
 export const useWorldTalks = ({
+  claimKatheryneBonus,
+  frostbearingTreeLevels,
   getCardGameExp,
+  getGameClockMinutes,
   getResidents,
   getResidentSpot,
+  grantRewards,
+  offeringProgressMap,
 }: {
+  // The Katheryne bonus claimed once her expedition talk is had, which the commissions own
+  claimKatheryneBonus: () => void;
+  // The frostbearing tree's levels, which decide whether its shop is open
+  frostbearingTreeLevels: readonly OfferingLevel[];
   // The card game's EXP the player holds, which with the main quests they have finished sets their Player Level
   getCardGameExp: () => number;
+  // The world's clock in minutes, read once the world has one, before which no shop opens
+  getGameClockMinutes: () => number | undefined;
   getResidents: () => Resident[];
   getResidentSpot: (residentId: string) => ResidentSpot | undefined;
+  // What a talk's reward grants, which the quest rewards own
+  grantRewards: (rewards: QuestRewardItem[]) => void;
+  // The offerings' progress, which decides whether the Souvenir Shop of the frostbearing tree is open
+  offeringProgressMap: Readonly<Ref<ReadonlyMap<string, OfferingProgressSave>>>;
 }) => {
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
+  const worldReputationStore = useWorldReputationStore();
+  const { reputation, reputationLevel } = storeToRefs(worldReputationStore);
+  const { drawReputationOffer } = worldReputationStore;
+  const worldShopStore = useWorldShopStore();
+  const { setShopId } = worldShopStore;
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
+  const { claimKatheryneRewards } = worldAdventureRankStore;
   const { completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
   const worldQuestsStore = useWorldQuestsStore();
   const { questProgressMap, questsInProgress, questsOffered, questTextMap } = storeToRefs(worldQuestsStore);
@@ -175,6 +214,44 @@ export const useWorldTalks = ({
     if (talk.value) events.emit("questEvent", { kind: QuestObjectiveKind.TalkTo, targetId: talk.value.id });
     closeScreen();
   };
+  // A talk opens the screen its resident's talk is, and Katheryne's opens the expedition screen in place of the talk
+  // Once she stands in the world
+  const openTalk = (talkId: string) => {
+    talk.value = talkMap.value.get(talkId);
+    talkDuelGameId.value = getTalkDuelGameId(talkId);
+    worldScreenStore.screenKind = getTalkScreenKind(talkId, getResidents());
+    if (checkIsExpeditionTalk(talkId, getResidents())) {
+      grantRewards(claimKatheryneRewards());
+      claimKatheryneBonus();
+      worldScreenStore.screenKind = ScreenKind.Expedition;
+    }
+    const vendorShopId = getTalkVendorShopId(talkId, getResidents()) ?? 0;
+    setShopId(vendorShopId);
+    // A Souvenir Shop stays closed until its region's offering is at its last level, a day vendor's outside their
+    // Hours, and no shop opens before the world's clock is read, so its talk is a dialogue until then
+    const gameClockMinutes = getGameClockMinutes();
+    if (
+      worldScreenStore.screenKind === ScreenKind.Shop &&
+      (!checkIsVendorShopOpen(
+        vendorShopId,
+        getOfferingProgress(offeringProgressMap.value, OfferingKind.FrostbearingTree).level,
+        frostbearingTreeLevels,
+      ) ||
+        gameClockMinutes === undefined ||
+        !checkIsVendorHourOpen(vendorShopId, gameClockMinutes))
+    )
+      worldScreenStore.screenKind = ScreenKind.Dialogue;
+    reputationLevel.value = reputation.value.level;
+    if (worldScreenStore.screenKind === ScreenKind.Reputation) drawReputationOffer();
+  };
+  registerInteraction({
+    kind: InteractionKind.Talk,
+    matches: () => true,
+    order: InteractionDispatchOrder.Talk,
+    run: ({ id }) => {
+      openTalk(id);
+    },
+  });
   return {
     beginTalk,
     endTalk,

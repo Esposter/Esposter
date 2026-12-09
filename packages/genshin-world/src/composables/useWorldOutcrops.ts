@@ -13,6 +13,7 @@ import type { Object3D } from "three";
 import type { Ref } from "vue";
 
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { OutcropEvent } from "#src/models/leyLine/OutcropEvent";
 import { OutcropStage } from "#src/models/leyLine/OutcropStage";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
@@ -38,12 +39,14 @@ import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -82,6 +85,8 @@ export const useWorldOutcrops = ({
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { rank } = storeToRefs(worldAdventureRankStore);
   const { gainWorldAdventureExp } = worldAdventureRankStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { events, setInventory, setWallet } = worldSessionStore;
@@ -282,6 +287,15 @@ export const useWorldOutcrops = ({
     fightCamps.value = new Map([...fightCamps.value].filter(([id]) => id !== prompt.placeId));
     applyEvent(prompt.placeId, OutcropEvent.Claimed);
   };
+  // An outcrop is claimed from its prompt, the general claim, after the trounce blossoms, which match their own first
+  registerInteraction({
+    kind: InteractionKind.Claim,
+    matches: () => true,
+    order: InteractionDispatchOrder.ClaimOutcrop,
+    run: ({ id }) => {
+      openOutcropClaim(Number(id), getWorldNow());
+    },
+  });
   return {
     chooseOutcropClaim,
     claimPrompt,

@@ -8,6 +8,7 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { WorldDrop } from "#src/models/world/WorldDrop";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { checkIsGatheringPlaceStanding } from "#src/services/gathering/checkIsGatheringPlaceStanding";
 import { OreItemIdBreakPoiseMap } from "#src/services/gathering/OreItemIdBreakPoiseMap";
@@ -27,6 +28,7 @@ import { pickUpMaterialSource } from "#src/services/wildlife/pickUpMaterialSourc
 import { readMondstadtMaterialSourcePlaces } from "#src/services/wildlife/readMondstadtMaterialSourcePlaces";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -40,6 +42,8 @@ import { computed, ref, shallowRef } from "vue";
 export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const worldArchiveStore = useWorldArchiveStore();
   const worldGroundStore = useWorldGroundStore();
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   // The drops lying in the world, which each defeated enemy's are placed among, and how many drops the page has placed,
@@ -213,6 +217,32 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     }
   };
   const start = () => {
+    // A drop is taken first, then a material source, and a gathering point is the general case of a pick up
+    registerInteraction({
+      kind: InteractionKind.PickUp,
+      matches: ({ id }) => worldDrops.value.some((worldDrop) => worldDrop.id === id),
+      order: InteractionDispatchOrder.PickUpWorldDrop,
+      run: ({ id }) => {
+        const worldDrop = worldDrops.value.find((droppedWorldDrop) => droppedWorldDrop.id === id);
+        if (worldDrop) pickUpWorldDrop(worldDrop);
+      },
+    });
+    registerInteraction({
+      kind: InteractionKind.PickUp,
+      matches: ({ id }) => materialSources.value.some((materialSource) => materialSource.id === id),
+      order: InteractionDispatchOrder.PickUpMaterialSource,
+      run: ({ id }) => {
+        pickUpMaterialSourcePlace(id);
+      },
+    });
+    registerInteraction({
+      kind: InteractionKind.PickUp,
+      matches: () => true,
+      order: InteractionDispatchOrder.PickUpGatheringPlace,
+      run: ({ id }) => {
+        pickUpGatheringPlace(id);
+      },
+    });
     worldSessionStore.onWorldReady(() => {
       getSynchronizedFunction(() =>
         getResultAsync(() =>

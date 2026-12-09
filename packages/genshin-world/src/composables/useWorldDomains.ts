@@ -15,7 +15,9 @@ import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutco
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { domainScheduleSchema } from "#src/models/domains/DomainSchedule";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { checkIsWeeklyBossEntryOpen } from "#src/services/bosses/checkIsWeeklyBossEntryOpen";
 import { checkIsWeeklyBossFirstClaimable } from "#src/services/bosses/checkIsWeeklyBossFirstClaimable";
@@ -32,6 +34,7 @@ import { computeDomainChallengeElapsed } from "#src/services/domains/computeDoma
 import { computeDomainLevelRows } from "#src/services/domains/computeDomainLevelRows";
 import { computeDomainScenePose } from "#src/services/domains/computeDomainScenePose";
 import { computeDomainWaveAfterDefeat } from "#src/services/domains/computeDomainWaveAfterDefeat";
+import { DOMAIN_LEAVE_INTERACTABLE_ID, DOMAIN_TREE_INTERACTABLE_ID } from "#src/services/domains/constants";
 import { createDomainArenaCamp } from "#src/services/domains/createDomainArenaCamp";
 import { drawDomainArtifacts } from "#src/services/domains/drawDomainArtifacts";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
@@ -48,11 +51,13 @@ import { checkIsDomainEntranceLandmark } from "#src/services/world/DomainEntranc
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -81,6 +86,8 @@ export const useWorldDomains = ({
   const { party } = worldPartyStore;
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldMapStore = useWorldMapStore();
@@ -458,7 +465,34 @@ export const useWorldDomains = ({
     if (claim.adventureExp > 0) gainWorldAdventureExp(claim.adventureExp);
     isDomainTreeRaised.value = false;
   };
-
+  // The leave of a domain and each domain's entrance open the domain screen, and the tree's prompt opens its claim
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => id === DOMAIN_LEAVE_INTERACTABLE_ID,
+    order: InteractionDispatchOrder.ActivateDomainLeave,
+    run: () => {
+      worldScreenStore.screenKind = ScreenKind.Domain;
+    },
+  });
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => id === DOMAIN_TREE_INTERACTABLE_ID,
+    order: InteractionDispatchOrder.ActivateDomainTree,
+    run: () => {
+      openDomainTreeClaim(getWorldNow());
+    },
+  });
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => unlockedDomainEntrances.value.some((landmark) => landmark.id === id),
+    order: InteractionDispatchOrder.ActivateDomainEntrance,
+    run: ({ id }) => {
+      const domainEntranceLandmark = unlockedDomainEntrances.value.find((landmark) => landmark.id === id);
+      if (!domainEntranceLandmark) return;
+      openDomain(domainEntranceLandmark);
+      worldScreenStore.screenKind = ScreenKind.Domain;
+    },
+  });
   return {
     challengeWeeklyBoss,
     chooseDomainTreeClaim,

@@ -5,6 +5,7 @@ import type { Interactable } from "#src/models/interaction/Interactable";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { Currency } from "#src/models/inventory/Currency";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { computeChestInteractables } from "#src/services/chest/computeChestInteractables";
@@ -14,9 +15,11 @@ import { addDroppedItem } from "#src/services/inventory/addDroppedItem";
 import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItemDefinition";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldSessionStore } from "#src/store/session";
+import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -37,6 +40,8 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const { placeWorldDrops } = worldPickupsStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const { events, setInventory, setWallet } = worldSessionStore;
   // The scene's region chest map, read where the chests are derived, since the scene mounts after the session starts
@@ -125,11 +130,29 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const start = (starting: {
     getRegionChestMap: () => ReadonlyMap<string, ChestPlace[]> | undefined;
     openedChestIds: ReadonlySet<string>;
+    random: () => number;
     waterLevel: number;
   }) => {
     getRegionChestMap.value = starting.getRegionChestMap;
     openedChestIds.value = starting.openedChestIds;
     ({ waterLevel } = starting);
+    // A chest is opened from the prompt on it, and the ground over one is dug from the prompt that stands there
+    registerInteraction({
+      kind: InteractionKind.Open,
+      matches: () => true,
+      order: InteractionDispatchOrder.OpenChest,
+      run: ({ id }) => {
+        openChestById(id, starting.random);
+      },
+    });
+    registerInteraction({
+      kind: InteractionKind.Dig,
+      matches: () => true,
+      order: InteractionDispatchOrder.DigChest,
+      run: ({ id }) => {
+        digChestById(id);
+      },
+    });
   };
   const stop = () => {
     campLockSources.value = [];

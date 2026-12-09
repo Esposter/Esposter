@@ -61,6 +61,7 @@ describe(useWorldOfferings, () => {
       placedDrops.push([source, droppedItems]);
     });
     const { offerOffering } = useWorldOfferings({
+      frostbearingTreePlaces: [],
       offeringLandmarks: shallowRef<OfferingLandmark[]>([]),
       offeringProgressMap,
     });

@@ -6,6 +6,7 @@ import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOf
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { Catalogue } from "#src/models/world/Catalogue";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { checkIsTrounceBlossomClaimable } from "#src/services/bosses/checkIsTrounceBlossomClaimable";
 import { claimTrounceBlossom } from "#src/services/bosses/claimTrounceBlossom";
@@ -33,9 +34,11 @@ import { countWeeklyClaims } from "#src/services/weekly/countWeeklyClaims";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
 import { takeOne } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
@@ -60,6 +63,8 @@ export const useWorldTrounceBlossoms = ({
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
   const worldGroundStore = useWorldGroundStore();
@@ -181,6 +186,15 @@ export const useWorldTrounceBlossoms = ({
     grantBossExp(adventureExp, companionshipExp, friendshipLevels.value);
     writeTrounceBlossom(prompt.spawnKey, { ...trounceBlossom, claimedAts: [...trounceBlossom.claimedAts, now] });
   };
+  // A trounce blossom's claim is ordered ahead of the outcrops' claim, which matches every claim prompt
+  registerInteraction({
+    kind: InteractionKind.Claim,
+    matches: ({ id }) => trounceBlossoms.value.has(id),
+    order: InteractionDispatchOrder.ClaimTrounceBlossom,
+    run: ({ id }) => {
+      openTrounceBlossomClaim(id, getWorldNow());
+    },
+  });
   return {
     chooseTrounceBlossomClaim,
     claimPrompt,

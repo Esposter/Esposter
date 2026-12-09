@@ -51,7 +51,12 @@ const createChests = (puzzleOptions: Parameters<ReturnType<typeof useWorldPuzzle
   // The scene's region chest map, which the session hands in as a getter and each record enters as it arrives
   const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
   const worldChestsStore = useWorldChestsStore();
-  worldChestsStore.start({ getRegionChestMap: () => regionChestMap, openedChestIds: new Set(), waterLevel: -1 });
+  worldChestsStore.start({
+    getRegionChestMap: () => regionChestMap,
+    openedChestIds: new Set(),
+    random: () => 0,
+    waterLevel: -1,
+  });
   const { chestInteractables, openedChestIds } = storeToRefs(worldChestsStore);
   const { openChestById } = worldChestsStore;
   return { chestInteractables, openChestById, openedChestIds, regionChestMap };

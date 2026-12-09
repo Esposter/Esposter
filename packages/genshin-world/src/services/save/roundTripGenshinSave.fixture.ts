@@ -48,7 +48,12 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   });
   const worldChestsStore = useWorldChestsStore();
   const { start: startChests } = worldChestsStore;
-  startChests({ getRegionChestMap: () => undefined, openedChestIds: savedState.openedChestIds, waterLevel: 0 });
+  startChests({
+    getRegionChestMap: () => undefined,
+    openedChestIds: savedState.openedChestIds,
+    random: () => 0,
+    waterLevel: 0,
+  });
   const worldCookingStore = useWorldCookingStore();
   const { start: startCooking } = worldCookingStore;
   startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });

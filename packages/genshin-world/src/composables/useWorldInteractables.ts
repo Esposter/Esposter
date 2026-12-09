@@ -3,6 +3,7 @@ import type { WorldInteractablesOptions } from "#src/models/interaction/WorldInt
 import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { useInteraction } from "#src/composables/useInteraction";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { computeViewpointInteractables } from "#src/services/archive/computeViewpointInteractables";
 import { computeCookingStoveInteractables } from "#src/services/cooking/computeCookingStoveInteractables";
 import { CRAFTING_BENCH_INTERACTABLE_ID } from "#src/services/crafting/constants";
@@ -20,13 +21,21 @@ import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmar
 import { tapActionKey } from "#src/services/shared/tapActionKey";
 import { ABYSS_ENTRANCE_INTERACTABLE_ID, ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
 import { computeStatueInteractables } from "#src/services/statue/computeStatueInteractables";
+import { OCULUS_REGION_ID } from "#src/services/statue/constants";
+import { getStatueRegionId } from "#src/services/statue/getStatueRegionId";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldMapStore } from "#src/store/map";
+import { useWorldPartyStore } from "#src/store/party";
 import { useWorldPickupsStore } from "#src/store/pickups";
+import { useWorldRestorativePowerStore } from "#src/store/restorativePower";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { useWorldStatuesStore } from "#src/store/statues";
 import { InputAction } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -42,9 +51,11 @@ export const useWorldInteractables = ({
   domainArena,
   fishingPointPlaces,
   frostbearingTreePlaces,
+  getMemberMaxHealth,
   homePotPoint,
   homeRealmVisit,
   input,
+  inputState,
   isDomainTreeRaised,
   isFishingOpen,
   offeringInteractables,
@@ -64,7 +75,7 @@ export const useWorldInteractables = ({
   const worldArchiveStore = useWorldArchiveStore();
   const { archiveData, offeredViewpoints, viewpointPlaceMap } = storeToRefs(worldArchiveStore);
   const worldMapStore = useWorldMapStore();
-  const { lockedJumpLandmarks, unlockedLandmarks } = storeToRefs(worldMapStore);
+  const { lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
   const worldSessionStore = useWorldSessionStore();
   // The arena's leave prompt, and the Petrified Tree's prompt once a clear has raised it, both beside the arena's
   // Centre
@@ -185,5 +196,32 @@ export const useWorldInteractables = ({
     interaction.selectInteractable(id);
     tapActionKey(input, InputAction.Interact);
   };
+  const { interactionPrompts, readInteraction } = interaction;
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { dispatchInteraction } = worldInteractionStore;
+  const worldPartyStore = useWorldPartyStore();
+  const { party } = worldPartyStore;
+  const worldRestorativePowerStore = useWorldRestorativePowerStore();
+  const { stepAutoRecover } = worldRestorativePowerStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
+  const worldStatuesStore = useWorldStatuesStore();
+  const { collectOculus, findTouchedOculus } = worldStatuesStore;
+  // The player's reach in the world, read once a frame: the Oculus the body touches is collected, the statue in reach
+  // Restores the party, and the interactable the prompts select is acted on last, as it may open a screen
+  register(WorldFrameSlot.Interaction, ({ delta }) => {
+    if (!checkIsWorldInPlay()) return;
+    const interactable = readInteraction(inputState, delta);
+    const touchedOculus = findTouchedOculus();
+    if (touchedOculus) collectOculus(OCULUS_REGION_ID, touchedOculus);
+    const isNearStatue = interactionPrompts.value.interactables.some(
+      ({ id, kind }) =>
+        kind === InteractionKind.Activate && unlockedLandmarkIds.value.has(id) && getStatueRegionId(id) !== undefined,
+    );
+    stepAutoRecover({ deltaSeconds: delta, getMaxHealth: getMemberMaxHealth, isNearStatue, party });
+    dispatchInteraction(interactable);
+  });
   return { interactables, ...interaction, pressInteractable };
 };

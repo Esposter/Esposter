@@ -1,9 +1,11 @@
+import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
 import type { Ref, ShallowRef } from "vue";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { computeOfferingInteractables } from "#src/services/offering/computeOfferingInteractables";
 import { FROSTBEARING_TREE_OFFERING_ID } from "#src/services/offering/constants";
@@ -12,9 +14,11 @@ import { offerBagItems } from "#src/services/offering/offerBagItems";
 import { readOfferingLevels } from "#src/services/offering/readOfferingLevels";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldGroundStore } from "#src/store/ground";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
@@ -25,14 +29,18 @@ import { computed } from "vue";
 // Is read once they have arrived, so an offer made while another's levels are still arriving offers the bag that one
 // Left
 export const useWorldOfferings = ({
+  frostbearingTreePlaces,
   offeringLandmarks,
   offeringProgressMap,
 }: {
+  frostbearingTreePlaces: readonly FrostbearingTreePlace[];
   offeringLandmarks: Readonly<Ref<OfferingLandmark[]>>;
   offeringProgressMap: ShallowRef<ReadonlyMap<string, OfferingProgressSave>>;
 }) => {
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldPickupsStore = useWorldPickupsStore();
   const { placeWorldDrops } = worldPickupsStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -81,5 +89,24 @@ export const useWorldOfferings = ({
         console.error(error);
       },
     );
+  // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => frostbearingTreePlaces.some((place) => place.id === id),
+    order: InteractionDispatchOrder.ActivateFrostbearingTree,
+    run: ({ id }) => {
+      const frostbearingTreePlace = frostbearingTreePlaces.find((place) => place.id === id);
+      if (frostbearingTreePlace) offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace);
+    },
+  });
+  registerInteraction({
+    kind: InteractionKind.Activate,
+    matches: ({ id }) => offeringLandmarks.value.some((landmark) => landmark.id === id),
+    order: InteractionDispatchOrder.ActivateOfferingLandmark,
+    run: ({ id }) => {
+      const offeringLandmark = offeringLandmarks.value.find((landmark) => landmark.id === id);
+      if (offeringLandmark) offerOffering(offeringLandmark.offeringKind, offeringLandmark);
+    },
+  });
   return { offeringInteractables, offerOffering };
 };

@@ -7,6 +7,7 @@ import type { StatueRegionProgressSave } from "#src/models/statue/StatueProgress
 import type { WorldDrop } from "#src/models/world/WorldDrop";
 import type { GroundPoint } from "genshin-engine";
 
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { checkIsGameDataKey } from "#src/services/data/checkIsGameDataKey";
 import { payOfferingLevels } from "#src/services/offering/payOfferingLevels";
@@ -23,10 +24,13 @@ import { readStatueLevels } from "#src/services/statue/readStatueLevels";
 import { resonateRegion } from "#src/services/statue/resonateRegion";
 import { toStatueRegionProgress, toStatueRegionProgressSave } from "#src/services/statue/statueRegionProgress";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldInteractionStore } from "#src/store/interaction";
+import { useWorldMapStore } from "#src/store/map";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -38,6 +42,10 @@ import { computed, ref, shallowRef } from "vue";
 // And stops it as It unmounts
 export const useWorldStatuesStore = defineStore("world/statues", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
+  const worldMapStore = useWorldMapStore();
+  const { activateLandmark } = worldMapStore;
   const worldPickupsStore = useWorldPickupsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
@@ -207,6 +215,25 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     regionCityIds: RegionCityIds;
     regionStatueProgressMap: ReadonlyMap<string, StatueRegionProgressSave>;
   }) => {
+    // A resonated statue is worshipped from its prompt, and any other landmark is activated from its own, which
+    // Resonates the statue it is
+    registerInteraction({
+      kind: InteractionKind.Activate,
+      matches: ({ id }) => worldMapStore.unlockedLandmarkIds.has(id) && getStatueRegionId(id) !== undefined,
+      order: InteractionDispatchOrder.ActivateStatue,
+      run: ({ id }) => {
+        openWorship(id);
+      },
+    });
+    registerInteraction({
+      kind: InteractionKind.Activate,
+      matches: () => true,
+      order: InteractionDispatchOrder.ActivateLandmark,
+      run: ({ id }) => {
+        activateLandmark(id);
+        resonateStatue(id);
+      },
+    });
     ({ characterBody, getMapCamera, regionCityIds } = saved);
     foundOculusIds.value = saved.foundOculusIds;
     regionStatueProgressMap.value = saved.regionStatueProgressMap;

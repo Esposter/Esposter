@@ -20,6 +20,7 @@ import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { describe, expect, test, vi } from "vitest";
+import { shallowRef } from "vue";
 
 vi.mock(import("#src/services/gcg/readGcgLevels"));
 vi.mock(import("#src/services/resident/readStandingTalks"));
@@ -39,9 +40,14 @@ const useMondstadtTalks = async (adventureRank: number) => {
   finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
   startTestWorldGround();
   const talks = useWorldTalks({
+    claimKatheryneBonus: () => undefined,
+    frostbearingTreeLevels: [],
     getCardGameExp: () => 0,
+    getGameClockMinutes: () => undefined,
     getResidents: () => residents,
     getResidentSpot: () => undefined,
+    grantRewards: () => undefined,
+    offeringProgressMap: shallowRef(new Map()),
   });
   worldSessionStore.markWorldReady();
   await flushReads();
@@ -83,9 +89,14 @@ describe(useWorldTalks, () => {
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
     startTestWorldGround();
     const talks = useWorldTalks({
+      claimKatheryneBonus: () => undefined,
+      frostbearingTreeLevels: [],
       getCardGameExp: () => cardGameExp,
+      getGameClockMinutes: () => undefined,
       getResidents: () => [RESIDENT],
       getResidentSpot: () => undefined,
+      grantRewards: () => undefined,
+      offeringProgressMap: shallowRef(new Map()),
     });
     worldSessionStore.markWorldReady();
     return talks;
@@ -104,7 +115,16 @@ describe(useWorldTalks, () => {
     vi.mocked(readStandingTalks).mockClear();
     vi.mocked(readStandingTalks).mockResolvedValue([]);
     const worldSessionStore = startTestWorldSession();
-    useWorldTalks({ getCardGameExp: () => 0, getResidents: () => [RESIDENT], getResidentSpot: () => undefined });
+    useWorldTalks({
+      claimKatheryneBonus: () => undefined,
+      frostbearingTreeLevels: [],
+      getCardGameExp: () => 0,
+      getGameClockMinutes: () => undefined,
+      getResidents: () => [RESIDENT],
+      getResidentSpot: () => undefined,
+      grantRewards: () => undefined,
+      offeringProgressMap: shallowRef(new Map()),
+    });
 
     await flushReads();
 

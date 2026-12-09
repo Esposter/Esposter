@@ -9,12 +9,14 @@ import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 import { bookBodySchema } from "#src/models/archive/ArchiveBook";
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { GameDataset } from "#src/models/data/GameDataset";
+import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { ArchiveTextLoaderMap } from "#src/services/archive/ArchiveTextLoaderMap";
 import { computeOfferedViewpoints } from "#src/services/archive/computeOfferedViewpoints";
 import { ARCHIVE_UNLOCK_QUEST_ID } from "#src/services/archive/constants";
 import { countArchiveDefeat } from "#src/services/archive/countArchiveDefeat";
 import { getArchiveArtifacts } from "#src/services/archive/getArchiveArtifacts";
+import { getViewpointInteractableId } from "#src/services/archive/getViewpointInteractableId";
 import { getViewpointPlaces } from "#src/services/archive/getViewpointPlaces";
 import { openArchiveArtifactSets } from "#src/services/archive/openArchiveArtifactSets";
 import { openArchiveBook } from "#src/services/archive/openArchiveBook";
@@ -29,10 +31,12 @@ import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { toArchiveProgressSave } from "#src/services/save/toArchiveProgressSave";
 import { readSceneGroups } from "#src/services/sceneGroup/readSceneGroups";
+import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
@@ -40,6 +44,8 @@ import { computed, shallowRef, watch } from "vue";
 // After is done, as the game opens it, and its progress and defeats are the save's, the bag's items and the defeats
 // Opening its entries as they come in. The session starts it after the quests store and stops it as it unmounts
 export const useWorldArchiveStore = defineStore("world/archive", () => {
+  const worldInteractionStore = useWorldInteractionStore();
+  const { register: registerInteraction } = worldInteractionStore;
   const worldQuestsStore = useWorldQuestsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
@@ -135,6 +141,18 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     archiveProgressMap: ArchiveProgress;
     enemyKindMap: ReadonlyMap<number, EnemyKind>;
   }) => {
+    // A viewpoint offered in the world is read from its prompt, which carries the viewpoint's own id
+    registerInteraction({
+      kind: InteractionKind.Activate,
+      matches: ({ id }) => offeredViewpoints.value.some((viewpoint) => getViewpointInteractableId(viewpoint.id) === id),
+      order: InteractionDispatchOrder.ActivateViewpoint,
+      run: ({ id }) => {
+        const offeredViewpoint = offeredViewpoints.value.find(
+          (viewpoint) => getViewpointInteractableId(viewpoint.id) === id,
+        );
+        if (offeredViewpoint) viewViewpoint(offeredViewpoint.id);
+      },
+    });
     archiveKillsMap.value = saved.archiveKillsMap;
     archiveProgressMap.value = saved.archiveProgressMap;
     ({ enemyKindMap } = saved);

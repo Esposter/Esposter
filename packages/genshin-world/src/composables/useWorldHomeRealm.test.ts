@@ -4,9 +4,16 @@ import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { HOME_POT_GADGET_ID, HOME_REALM_SPAWN } from "#src/services/home/constants";
-import { describe, expect, test, vi } from "vitest";
+import { createPinia, setActivePinia } from "pinia";
+import { Object3D } from "three";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useWorldHomeRealm, () => {
+  const characterBody = new Object3D();
+  // The stores the composable reads are created over a fresh Pinia for each test
+  beforeEach(() => {
+    setActivePinia(createPinia());
+  });
   const POT: GadgetRow = {
     cooldownGroup: 0,
     cooldownOnFailSeconds: 0,
@@ -26,7 +33,7 @@ describe(useWorldHomeRealm, () => {
   test("the pot's gadget sets the pot down at the feet, and any other gadget sets nothing down", () => {
     expect.hasAssertions();
 
-    const { homePotPoint, placeUsedGadget } = useWorldHomeRealm();
+    const { homePotPoint, placeUsedGadget } = useWorldHomeRealm({ characterBody });
     placeUsedGadget({ ...POT, id: HOME_POT_GADGET_ID + 1 }, { x: 1, z: 1 });
 
     expect(homePotPoint.value).toBeUndefined();
@@ -40,7 +47,7 @@ describe(useWorldHomeRealm, () => {
     expect.hasAssertions();
 
     const jumpTo = vi.fn<(pose: WorldJumpPose) => void>();
-    const { homePotPoint, homeRealmVisit, placeUsedGadget, toggleHomeRealm } = useWorldHomeRealm();
+    const { homePotPoint, homeRealmVisit, placeUsedGadget, toggleHomeRealm } = useWorldHomeRealm({ characterBody });
     toggleHomeRealm({ getGroundHeight: () => 2, jumpTo, standing });
     const visit = homeRealmVisit.value;
 
@@ -61,7 +68,7 @@ describe(useWorldHomeRealm, () => {
     expect.hasAssertions();
 
     const jumpTo = vi.fn<(pose: WorldJumpPose) => void>();
-    const { homeRealmVisit, teleport, toggleHomeRealm } = useWorldHomeRealm();
+    const { homeRealmVisit, teleport, toggleHomeRealm } = useWorldHomeRealm({ characterBody });
     toggleHomeRealm({ getGroundHeight: () => 2, jumpTo, standing });
     const visit = homeRealmVisit.value;
 
@@ -75,7 +82,7 @@ describe(useWorldHomeRealm, () => {
     expect.hasAssertions();
 
     const jumpTo = vi.fn<(pose: WorldJumpPose) => void>();
-    const { homeRealmVisit, teleport } = useWorldHomeRealm();
+    const { homeRealmVisit, teleport } = useWorldHomeRealm({ characterBody });
     teleport(destination, jumpTo);
 
     expect(homeRealmVisit.value).toBeUndefined();
