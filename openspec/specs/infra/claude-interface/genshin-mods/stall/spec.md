@@ -56,9 +56,15 @@ The stall watch SHALL NOT report a background agent or command that has finished
 - **WHEN** the stall watch checks
 - **THEN** no prompt is sent for it and it is no longer followed
 
-#### Scenario: A command whose completion arrived
+#### Scenario: A command whose output has ended
 
-- **GIVEN** a background command whose task notification has been submitted to the session
+- **GIVEN** a background command, silent for the threshold, whose output file ends with the line the engine writes when it ends a command
+- **WHEN** the stall watch checks
+- **THEN** no prompt is sent for it and it is no longer followed
+
+#### Scenario: A command whose output cannot be read
+
+- **GIVEN** a background command, silent for the threshold, whose output file cannot be read
 - **WHEN** the stall watch checks
 - **THEN** no prompt is sent for it and it is no longer followed
 

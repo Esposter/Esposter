@@ -1,6 +1,6 @@
 import { MINUTE_MILLISECONDS, STALL_MILLISECONDS } from "../constants";
 
-interface StalledWork {
+export interface StalledWork {
   id: string;
   isAgent: boolean;
   label: string;

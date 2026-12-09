@@ -18,9 +18,9 @@ const backgroundWorkAtom = atom(
   InitialState.backgroundWork,
 );
 // The work a call launched in the background, read off its answer: an agent the Agent tool started in background,
-// Or a shell command the shell moved to the background. A command a subagent owns, ended by that subagent's final
-// Response, sends no completion, so it is not followed; nor is a launch whose output file cannot be named
-async function getLaunchedWork(
+// Or a shell command the shell moved to the background. A command a subagent runs sends its end to that subagent and
+// Not the session, so it is not followed; nor is a launch whose output file cannot be named
+export async function getLaunchedWork(
   $: EngineInterface,
   e: ToolCallInput,
   result: ToolCallResult,
@@ -45,10 +45,11 @@ async function getLaunchedWork(
     };
   }
 
-  if (!SHELL_TOOLS.some((tool) => tool === e.tool) || !checkIsCommandLaunch(launch)) return undefined;
+  if (!SHELL_TOOLS.some((tool) => tool === e.tool) || e.agentId !== undefined || !checkIsCommandLaunch(launch))
+    return undefined;
 
   const livenessPath = getOutputPath(result.text || "");
-  if (livenessPath === undefined || launch.backgroundEndsWithFinalResponse === true) return undefined;
+  if (livenessPath === undefined) return undefined;
 
   return {
     id: launch.backgroundTaskId,

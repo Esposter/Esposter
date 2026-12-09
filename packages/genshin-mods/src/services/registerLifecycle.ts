@@ -14,7 +14,6 @@ import { armCacheWarning } from "./resin/armCacheWarning";
 import { runDetached } from "./runDetached";
 import { readTypeSafeKey } from "./sins/readTypeSafeKey";
 import { scoreSins } from "./sins/scoreSins";
-import { forgetNotifiedWork } from "./stall/forgetNotifiedWork";
 import { watchStalls } from "./stall/watchStalls";
 import { turnState } from "./turnState";
 import { suggestWaypoints } from "./waypoints/suggestWaypoints";
@@ -95,7 +94,6 @@ export const registerLifecycle = (on: On, typeSafeKey: string): void => {
     await update($, waypointsAtom, () => InitialState.waypoints);
     await update($, lookupStreakAtom, () => InitialState.lookupStreak);
     await update($, lastPromptAtom, () => e.text);
-    await forgetNotifiedWork($, e);
     const { tasks } = await read($, commissionAtom);
     if (tasks.length > 0 && tasks.every(({ status }) => status === TaskStatus.Completed)) await closeCommission($);
     $.clock.after(0, () => {
