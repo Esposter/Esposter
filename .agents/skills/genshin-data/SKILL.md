@@ -1,6 +1,6 @@
 ---
 name: genshin-data
-description: Apply when adding or changing a dataset genshin-world reads (game table, word list, fitted scene record, authored world file), its builder or reader, a genshin:assets, genshin:text or genshin:data publish, gameDataLock.json, or code reading game data.
+description: Apply when adding or changing a dataset genshin-world reads (game table, word list, fitted scene record, authored world file), its builder or reader, a genshin:assets, genshin:text or genshin:data publish, gameDataLock.json, scripts/src/services/gameData or packages/genshin-world/scripts, testing anything that reads the game data, or code reading game data.
 ---
 
 # Genshin Data
