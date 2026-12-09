@@ -1,8 +1,8 @@
 import type { Controls } from "#src/models/dungeons/input/Controls";
 
-import { getInitialSettings } from "#shared/models/dungeons/data/settings/Settings";
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
 import { TextSpeedSetting } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
+import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
 import { useSettingsOnGridClick } from "#src/composables/dungeons/scene/settings/useSettingsOnGridClick";
 import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialInput";
 import { useControlsStore } from "#src/store/dungeons/controls";

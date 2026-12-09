@@ -1,11 +1,11 @@
 import type { ButtonNode } from "#shared/models/pageBuilder/ButtonNode";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { buttonNodeType } from "#shared/services/pageBuilder/buttonNodeType";
 import { TEST_ID, TEST_LABEL, TEST_ROOT, TEST_URL } from "#shared/services/pageBuilder/constants.test";
 import { serializeHtml } from "#shared/services/pageBuilder/serializeHtml";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { describe, expect, test } from "vitest";
 
 describe("buttonNodeType", () => {

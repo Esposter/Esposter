@@ -1,7 +1,7 @@
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { MAX_WEBPAGE_NODES } from "#shared/services/pageBuilder/constants";
 import { TEST_EDIT_OPERATION } from "#shared/services/pageBuilder/constants.test";
 import { createTestTextDocument } from "#shared/services/pageBuilder/createTestTextDocument.test";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { applyPatches, noop } from "@esposter/shared";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { describe, test } from "vitest";

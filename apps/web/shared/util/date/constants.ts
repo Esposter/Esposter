@@ -1,4 +1,4 @@
-import { DateTokens } from "#shared/util/date/DateToken";
+import { DateTokens } from "#shared/models/date/DateToken";
 
 // The ISO 8601 calendar date, which is what a date means everywhere it is not being displayed to a choice the
 // User made: `<input type="date">` reads and writes it, a query param serializes to it, a JSON round trip keeps

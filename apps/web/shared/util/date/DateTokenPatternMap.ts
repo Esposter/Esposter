@@ -1,4 +1,4 @@
-import { DateToken } from "#shared/util/date/DateToken";
+import { DateToken } from "#shared/models/date/DateToken";
 
 // Only the numeric tokens and the offset can be read back out of a string. A month or weekday name is
 // Locale text, and the meridiem depends on an hour token that may not be there, so a format built from

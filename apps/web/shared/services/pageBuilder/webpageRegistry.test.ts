@@ -1,4 +1,4 @@
-import { webpageNodeSchema, webpagePlaceableNodeSchema } from "#shared/services/pageBuilder/webpageNodeSchema";
+import { webpageNodeSchema, webpagePlaceableNodeSchema } from "#shared/models/pageBuilder/webpageNodeSchema";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";

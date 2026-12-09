@@ -2,7 +2,6 @@
 import { AchievementCategory } from "#shared/models/achievement/AchievementCategory";
 import { createResourceInputSchema } from "#shared/models/db/resource/CreateResourceInput";
 import { resourceIdInputSchema } from "#shared/models/db/resource/ResourceIdInput";
-import { createSaveResourceContentInputSchema } from "#shared/models/db/resource/SaveResourceContentInput";
 import { updateResourceInputSchema } from "#shared/models/db/resource/UpdateResourceInput";
 import { createSurveyResponseInputSchema } from "#shared/models/db/survey/CreateSurveyResponseInput";
 import { updateSurveyResponseInputSchema } from "#shared/models/db/survey/UpdateSurveyResponseInput";
@@ -11,6 +10,7 @@ import {
   defineTriggerAchievementDefinition,
 } from "#shared/services/achievement/definitions/defineAchievementDefinition";
 import { defineAchievementDefinitionMap } from "#shared/services/achievement/definitions/defineAchievementDefinitionMap";
+import { createSaveResourceContentInputSchema } from "#shared/services/db/resource/SaveResourceContentInput";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
 import { ResourceType, SurveyAchievementName } from "@esposter/db-schema";
 

@@ -3,6 +3,7 @@ import type { RenderContext } from "#shared/models/pageBuilder/RenderContext";
 import type { WebpageDocument } from "#shared/models/pageBuilder/WebpageDocument";
 
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { checkIsHtmlElement } from "#shared/services/pageBuilder/checkIsHtmlElement";
 import { getNodeStyleClass } from "#shared/services/pageBuilder/getNodeStyleClass";
 import { getNodeStyleCss } from "#shared/services/pageBuilder/getNodeStyleCss";
@@ -10,7 +11,6 @@ import { getPresentDefinitions } from "#shared/services/pageBuilder/getPresentDe
 import { getWebpageCss } from "#shared/services/pageBuilder/getWebpageCss";
 import { renderWebpageNode } from "#shared/services/pageBuilder/renderWebpageNode";
 import { serializeHtml } from "#shared/services/pageBuilder/serializeHtml";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
 import { escapeAttribute } from "@esposter/shared";

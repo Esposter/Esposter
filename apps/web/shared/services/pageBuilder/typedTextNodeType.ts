@@ -3,13 +3,13 @@ import type { TypedTextNode } from "#shared/models/pageBuilder/TypedTextNode";
 import type { TypedTextNodeProps } from "#shared/models/pageBuilder/TypedTextNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { MAX_TYPED_TEXT_COUNT } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { takeOne } from "@esposter/shared";
 import { z } from "zod";
 

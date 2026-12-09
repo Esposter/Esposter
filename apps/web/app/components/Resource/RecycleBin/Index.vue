@@ -5,7 +5,7 @@ import type { Item } from "#src/models/shared/Item";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { ResourceListItemPropertyNames } from "#shared/models/resource/ResourceListItem";
-import { ItemMetadataPropertyNames } from "#shared/models/shared/ItemMetadataPropertyNames";
+import { ItemMetadataPropertyNames } from "#shared/services/shared/ItemMetadataPropertyNames";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import {

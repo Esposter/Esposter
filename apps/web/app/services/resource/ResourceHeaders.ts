@@ -2,7 +2,7 @@ import type { ResourceListItem } from "#shared/models/resource/ResourceListItem"
 import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 
 import { ResourceListItemPropertyNames } from "#shared/models/resource/ResourceListItem";
-import { ItemMetadataPropertyNames } from "#shared/models/shared/ItemMetadataPropertyNames";
+import { ItemMetadataPropertyNames } from "#shared/services/shared/ItemMetadataPropertyNames";
 import { formatDate } from "#shared/util/date/formatDate";
 import { RESOURCE_DATE_FORMAT } from "#src/services/resource/constants";
 

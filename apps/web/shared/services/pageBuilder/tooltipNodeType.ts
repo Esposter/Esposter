@@ -3,12 +3,12 @@ import type { TooltipNode } from "#shared/models/pageBuilder/TooltipNode";
 import type { TooltipNodeProps } from "#shared/models/pageBuilder/TooltipNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { z } from "zod";
 
 const tooltipFormSchema = z.strictObject({ elementId: elementIdSchema, label: nodeTextSchema, text: nodeTextSchema });

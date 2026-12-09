@@ -1,8 +1,8 @@
 import type { GameObjects } from "phaser";
 
 import { AnimationsSetting } from "#shared/models/dungeons/data/settings/AnimationsSetting";
-import { getInitialSettings } from "#shared/models/dungeons/data/settings/Settings";
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
+import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
 import { CaptureResult } from "#src/models/dungeons/item/CaptureResult";
 import { animateThrowBall } from "#src/services/dungeons/item/animateThrowBall";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";

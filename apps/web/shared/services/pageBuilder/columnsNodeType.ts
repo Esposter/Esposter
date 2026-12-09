@@ -1,11 +1,11 @@
 import type { ColumnsNode } from "#shared/models/pageBuilder/ColumnsNode";
 import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefinition";
 
+import { containerPropsSchema } from "#shared/models/pageBuilder/containerPropsSchema";
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { containerPropsSchema } from "#shared/services/pageBuilder/containerPropsSchema";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { z } from "zod";
 
 // A row of Column nodes, which holds nothing else

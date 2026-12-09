@@ -3,11 +3,11 @@ import type { SectionNode } from "#shared/models/pageBuilder/SectionNode";
 import type { SectionNodeProps } from "#shared/models/pageBuilder/SectionNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { SECTION_TAGS, WEBPAGE_PLACEABLE_NODE_TYPES } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { z } from "zod";
 
 const sectionFormSchema = z.strictObject({ elementId: elementIdSchema, tag: z.enum(SECTION_TAGS) });

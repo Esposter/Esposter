@@ -3,6 +3,7 @@ import type { CountdownNodeProps } from "#shared/models/pageBuilder/CountdownNod
 import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefinition";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
@@ -10,7 +11,6 @@ import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { checkIsRealEndsAt } from "#shared/services/pageBuilder/checkIsRealEndsAt";
 import { MAX_NODE_TEXT_LENGTH } from "#shared/services/pageBuilder/constants";
 import { createCountdownUnit } from "#shared/services/pageBuilder/createCountdownUnit";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { z } from "zod";
 
 // A date, or a date and a time, in the form the editor's inputs write

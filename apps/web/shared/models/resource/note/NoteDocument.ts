@@ -1,7 +1,7 @@
 import type { JSONContent } from "@tiptap/core";
 
+import { noteProseMirrorSchema } from "#shared/models/resource/note/noteProseMirrorSchema";
 import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
-import { noteProseMirrorSchema } from "#shared/services/resource/note/noteProseMirrorSchema";
 import { createRecordSchema, getResult, noop } from "@esposter/shared";
 import { z } from "zod";
 

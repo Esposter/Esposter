@@ -1,5 +1,5 @@
+import { emailSurveyInviteNodeSchema } from "#shared/models/pageBuilder/email/emailSurveyInviteNodeSchema";
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailSurveyInviteNodeSchema } from "#shared/services/pageBuilder/email/emailSurveyInviteNodeSchema";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { createMjmlNodeSchema } from "mjml-blocks";
 

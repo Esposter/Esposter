@@ -2,10 +2,10 @@ import type { EmailSurveyInviteNode } from "#shared/models/pageBuilder/EmailSurv
 import type { RenderContext } from "#shared/models/pageBuilder/RenderContext";
 import type { MjmlBlockTypeDefinition } from "mjml-blocks";
 
+import { emailSurveyInviteFormSchema } from "#shared/models/pageBuilder/email/emailSurveyInviteFormSchema";
+import { emailSurveyInvitePropsSchema } from "#shared/models/pageBuilder/email/emailSurveyInvitePropsSchema";
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
 import { SURVEY_INVITE_BUTTON_COLOR } from "#shared/services/pageBuilder/constants";
-import { emailSurveyInviteFormSchema } from "#shared/services/pageBuilder/email/emailSurveyInviteFormSchema";
-import { emailSurveyInvitePropsSchema } from "#shared/services/pageBuilder/email/emailSurveyInvitePropsSchema";
 import { getSurveyInviteUrl } from "#shared/services/pageBuilder/getSurveyInviteUrl";
 import { escapeAttribute, escapeText } from "@esposter/shared";
 

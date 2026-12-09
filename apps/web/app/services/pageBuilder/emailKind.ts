@@ -1,11 +1,11 @@
 import type { EmailKind } from "#src/models/pageBuilder/EmailKind";
 
+import { emailDocumentSchema } from "#shared/models/pageBuilder/email/emailDocumentSchema";
+import { emailRootFormSchema } from "#shared/models/pageBuilder/email/emailRootFormSchema";
 import { EMAIL_NODE_TYPE_TITLE_MAP } from "#shared/services/pageBuilder/email/constants";
 import { createEmailNode } from "#shared/services/pageBuilder/email/createEmailNode";
-import { emailDocumentSchema } from "#shared/services/pageBuilder/email/emailDocumentSchema";
 import { emailNodeChildren } from "#shared/services/pageBuilder/email/emailNodeChildren";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailRootFormSchema } from "#shared/services/pageBuilder/email/emailRootFormSchema";
 import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { PageBuilderEditor } from "#src/models/pageBuilder/PageBuilderEditor";
 import { EMAIL_NODE_TYPE_ICON_MAP, EMAIL_PALETTE_CATEGORIES } from "#src/services/pageBuilder/email/constants";

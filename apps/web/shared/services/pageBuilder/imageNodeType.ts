@@ -3,14 +3,14 @@ import type { ImageNodeProps } from "#shared/models/pageBuilder/ImageNodeProps";
 import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefinition";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
+import { webpageUrlSchema } from "#shared/models/pageBuilder/webpageUrlSchema";
 import { MAX_NODE_TEXT_LENGTH } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { refineImageAlternative } from "#shared/services/pageBuilder/refineImageAlternative";
-import { webpageUrlSchema } from "#shared/services/pageBuilder/webpageUrlSchema";
 import { z } from "zod";
 
 const imageShape = {

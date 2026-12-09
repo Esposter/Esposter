@@ -1,8 +1,8 @@
 // @unocss-include
 import { AchievementCategory } from "#shared/models/achievement/AchievementCategory";
-import { createSaveResourceContentInputSchema } from "#shared/models/db/resource/SaveResourceContentInput";
 import { defineAchievementDefinition } from "#shared/services/achievement/definitions/defineAchievementDefinition";
 import { defineAchievementDefinitionMap } from "#shared/services/achievement/definitions/defineAchievementDefinitionMap";
+import { createSaveResourceContentInputSchema } from "#shared/services/db/resource/SaveResourceContentInput";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
 import { EmailAchievementName, ResourceType } from "@esposter/db-schema";
 

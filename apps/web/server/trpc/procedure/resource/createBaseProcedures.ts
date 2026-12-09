@@ -26,11 +26,11 @@ import { generateUploadContentPresignedUrlInputSchema } from "#shared/models/db/
 import { readResourcesInputSchema } from "#shared/models/db/resource/ReadResourcesInput";
 import { resourceIdInputSchema } from "#shared/models/db/resource/ResourceIdInput";
 import { saveResourceContentDeltaInputSchema } from "#shared/models/db/resource/SaveResourceContentDeltaInput";
-import { createSaveResourceContentInputSchema } from "#shared/models/db/resource/SaveResourceContentInput";
 import { saveStagedResourceContentInputSchema } from "#shared/models/db/resource/SaveStagedResourceContentInput";
 import { updateResourceInputSchema } from "#shared/models/db/resource/UpdateResourceInput";
 import { ResourceOperationType } from "#shared/models/notification/ResourceOperationType";
 import { ResourceSortName } from "#shared/models/resource/ResourceSortName";
+import { createSaveResourceContentInputSchema } from "#shared/services/db/resource/SaveResourceContentInput";
 import { ResourceOperationTitleMap } from "#shared/services/notification/ResourceOperationTitleMap";
 import { getResourceContentSchema } from "#shared/services/resource/getResourceContentSchema";
 import { ResourceSortNamePageSortMap } from "#shared/services/resource/ResourceSortNamePageSortMap";

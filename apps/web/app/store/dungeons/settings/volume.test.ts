@@ -1,5 +1,5 @@
-import { getInitialSettings } from "#shared/models/dungeons/data/settings/Settings";
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
+import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
 import { saveDungeons } from "#src/store/dungeons/index.test";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useVolumeStore } from "#src/store/dungeons/settings/volume";

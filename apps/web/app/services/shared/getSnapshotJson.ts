@@ -1,6 +1,6 @@
 import type { ItemMetadata } from "#shared/models/shared/ItemMetadata";
 
-import { ItemMetadataPropertyNames } from "#shared/models/shared/ItemMetadataPropertyNames";
+import { ItemMetadataPropertyNames } from "#shared/services/shared/ItemMetadataPropertyNames";
 
 // `updatedAt` is bumped by saving itself (`saveItemMetadata`) so it never participates in the dirty check
 export const getSnapshotJson = (value: Pick<ItemMetadata, "updatedAt">) =>

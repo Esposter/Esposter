@@ -3,7 +3,7 @@ import type { WebpageRootProps } from "#shared/models/pageBuilder/WebpageRootPro
 import type { ToData } from "@esposter/shared";
 
 import { AItemEntity, aItemEntitySchema } from "#shared/models/entity/AItemEntity";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import {
   MAX_RESOURCE_CONTENT_SIZE,
   RESOURCE_ASSETS_URL_PREFIX,

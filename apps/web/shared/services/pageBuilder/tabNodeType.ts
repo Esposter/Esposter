@@ -3,15 +3,15 @@ import type { TabNode } from "#shared/models/pageBuilder/TabNode";
 import type { TabNodeProps } from "#shared/models/pageBuilder/TabNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { WEBPAGE_PLACEABLE_NODE_TYPES } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { getTabButtonId } from "#shared/services/pageBuilder/getTabButtonId";
 import { getTabPanelId } from "#shared/services/pageBuilder/getTabPanelId";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { z } from "zod";
 
 const tabFormSchema = z.strictObject({ elementId: elementIdSchema, label: nodeTextSchema });

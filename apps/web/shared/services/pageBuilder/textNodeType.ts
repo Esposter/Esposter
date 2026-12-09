@@ -3,12 +3,12 @@ import type { TextNode } from "#shared/models/pageBuilder/TextNode";
 import type { TextNodeProps } from "#shared/models/pageBuilder/TextNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { noteDocumentSchema } from "#shared/models/resource/note/NoteDocument";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { renderNoteHtml } from "#shared/services/resource/note/renderNoteHtml";
 import { z } from "zod";
 

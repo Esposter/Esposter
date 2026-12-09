@@ -3,12 +3,12 @@ import type { CustomHtmlNodeProps } from "#shared/models/pageBuilder/CustomHtmlN
 import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefinition";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { MAX_NODE_HTML_LENGTH } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { sanitizeHtml } from "@esposter/shared";
 import { z } from "zod";
 

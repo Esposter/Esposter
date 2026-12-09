@@ -1,6 +1,6 @@
 import type { CritiqueFinding } from "#shared/models/pageBuilder/CritiqueFinding";
+import type { emailDocumentSchema } from "#shared/models/pageBuilder/email/emailDocumentSchema";
 import type { EmailCritiqueSources } from "#shared/models/pageBuilder/EmailCritiqueSources";
-import type { emailDocumentSchema } from "#shared/services/pageBuilder/email/emailDocumentSchema";
 import type { z } from "zod";
 
 import { PAGE_BACKGROUND_COLOR } from "#shared/services/pageBuilder/critique/constants";

@@ -2,11 +2,11 @@ import type { HtmlElement } from "#shared/models/pageBuilder/HtmlElement";
 import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefinition";
 import type { TabsNode } from "#shared/models/pageBuilder/TabsNode";
 
+import { containerPropsSchema } from "#shared/models/pageBuilder/containerPropsSchema";
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { containerPropsSchema } from "#shared/services/pageBuilder/containerPropsSchema";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { getTabButtonId } from "#shared/services/pageBuilder/getTabButtonId";
 import { getTabPanelId } from "#shared/services/pageBuilder/getTabPanelId";
 import { hidePanel } from "#shared/services/pageBuilder/hidePanel";

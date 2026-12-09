@@ -16,7 +16,6 @@ Notes on a tree several units share:
 - `apps/web/shared/models/db` — the room family: `room`, `roomCategory`, `roomEmoji`, `role`, `moderation`, `webhook`
 - `apps/web/shared/models/db` — the rest: `blueprint`, `friend`, `notification`, `post`, `searchHistory`, `user`, `userSettings`, `userToRoom`
 - `apps/web/shared/models/resource/sheet`: the split transformation's form defaults stay on the shared schema — `zod` says why
-- `apps/web/shared/models` — the rest: `achievement`, `message`, `pagination`, `dataset`, `entity`, `compiler` and the singles
 - `apps/web/app/models`, `app/services/*` form schemas: the schema-form ones carry extra rules
 - `packages/db`, `packages/db-mock`: neither declares a table or a zod schema; the mock's snapshot is generated
 - `packages/shared`, `packages/parse-tmx`: `parse-tmx` depends on zod nowhere

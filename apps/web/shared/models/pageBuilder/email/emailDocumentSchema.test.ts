@@ -1,9 +1,9 @@
 import type { EmailSurveyInviteNode } from "#shared/models/pageBuilder/EmailSurveyInviteNode";
 import type { MjmlDocument, MjmlRawNode } from "mjml-blocks";
 
+import { emailDocumentSchema } from "#shared/models/pageBuilder/email/emailDocumentSchema";
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
 import { TEST_ID, TEST_LABEL, TEST_OTHER_ID, TEST_SURVEY_ID } from "#shared/services/pageBuilder/constants.test";
-import { emailDocumentSchema } from "#shared/services/pageBuilder/email/emailDocumentSchema";
 import { emailNodeChildren } from "#shared/services/pageBuilder/email/emailNodeChildren";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
 import { JsonPatchOperationType } from "@esposter/shared";

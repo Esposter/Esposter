@@ -1,5 +1,5 @@
+import { checkIsDateToken, DateToken } from "#shared/models/date/DateToken";
 import { DATE_TOKEN_REGEX } from "#shared/util/date/constants";
-import { checkIsDateToken, DateToken } from "#shared/util/date/DateToken";
 import { DateTokenPatternMap } from "#shared/util/date/DateTokenPatternMap";
 import { getResult, InvalidOperationError, Operation } from "@esposter/shared";
 

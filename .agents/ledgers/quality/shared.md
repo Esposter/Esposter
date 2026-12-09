@@ -10,4 +10,3 @@
 Notes on a tree several units share:
 
 - `apps/web/shared/models/db` — the rest: `user`, `userSettings`, `session`, `webhook`, `searchHistory`, `friend`, `notification`, `achievement`
-- `apps/web/shared/models` — the rest: `auth`, `entity`, `environment`, `file`, `notification`, `room`, `trpc`

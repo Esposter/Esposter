@@ -3,15 +3,15 @@ import type { SurveyInviteNode } from "#shared/models/pageBuilder/SurveyInviteNo
 import type { SurveyInviteNodeProps } from "#shared/models/pageBuilder/SurveyInviteNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { SURVEY_INVITE_BUTTON_COLOR } from "#shared/services/pageBuilder/constants";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
 import { getButtonCss } from "#shared/services/pageBuilder/getButtonCss";
 import { getSurveyInviteUrl } from "#shared/services/pageBuilder/getSurveyInviteUrl";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { ResourceLinkType } from "@esposter/db-schema";
 import { z } from "zod";

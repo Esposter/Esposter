@@ -1,10 +1,10 @@
 import type { ImageNode } from "#shared/models/pageBuilder/ImageNode";
 
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_LABEL, TEST_ROOT, TEST_URL } from "#shared/services/pageBuilder/constants.test";
 import { imageNodeType } from "#shared/services/pageBuilder/imageNodeType";
 import { serializeHtml } from "#shared/services/pageBuilder/serializeHtml";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { describe, expect, test } from "vitest";
 
 describe("imageNodeType", () => {

@@ -2,7 +2,7 @@ import type { ResourceListItem } from "#shared/models/resource/ResourceListItem"
 import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 
 import { ResourceListItemPropertyNames } from "#shared/models/resource/ResourceListItem";
-import { ItemMetadataPropertyNames } from "#shared/models/shared/ItemMetadataPropertyNames";
+import { ItemMetadataPropertyNames } from "#shared/services/shared/ItemMetadataPropertyNames";
 
 // The two columns that are not a property of the resource: the retention meter and the row's actions
 export const DeletedResourceColumnKey = { Actions: "actions", Retention: "retention" } as const;

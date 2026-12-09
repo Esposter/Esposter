@@ -15,7 +15,25 @@
 - `apps/web/shared/models/db` — the rest
 - `apps/web/shared/models/resource` — `CapabilityResourceType.ts`, `FileAssetsResourceType.ts`, `LinkedResource.ts`, `PublishableResourceType.ts`, `PublishedResourceContent.ts`, `ReadCritiqueResult.ts`, `ReadResourceContentResult.ts`, `ReadResourceContentSchemaResult.ts`, `ResourceAssetPath.ts`, `ResourceBinSortName.ts`, `ResourceCapabilities.ts`, `ResourceContent.ts`, `ResourceDefinition.ts`, `ResourceListItemWithFavorite.ts`, `ResourceFile.ts`, `ResourceFilePresignedUrlEntity.ts`, `ResourceListItem.ts`, `ResourceListPage.ts`, `ResourceListSortKey.ts`, `ResourceListSortName.ts`, `ResourceReferences.ts`, `ResourceSortName.ts`, `ResourceTagCount.ts`, `ResourceTypeCount.ts`, `ResourceWithState.ts`, `SnapshotChannelDefinition.ts`, `RestoreSnapshotVersionResult.ts`, `SnapshotVersion.ts`, `UpdateResourceContentResult.ts`
 - `apps/web/shared/models/resource` — `survey`, `program`, `blueprint`, `todoList`, `note`
-- `apps/web/shared/models` — the rest
+- `apps/web/shared/models/app` — `BookmarkPageLink.ts`, `PageLink.ts`, `PageMark.ts`, `PageMarkType.ts`, `ResourcePageMark.ts`, `RoomPageMark.ts`
+- `apps/web/shared/models/auth` — `SocialProvider.ts`
+- `apps/web/shared/models/date` — `DateToken.ts`
+- `apps/web/shared/models/entity` — `AItemEntity.ts`, `ANamedItemEntity.ts`, `Description.ts`, `TimeZone.ts`
+- `apps/web/shared/models/environment` — `Environment.ts`, `WebEnvironmentVariables.test.ts`, `WebEnvironmentVariables.ts`
+- `apps/web/shared/models/file` — `MimeType.ts`
+- `apps/web/shared/models/notification` — `ResourceOperationType.ts`
+- `apps/web/shared/models/pageBuilder` — `containerPropsSchema.ts`, `elementIdSchema.ts`, `nodeTextSchema.ts`, `webpageDocumentSchema.test.ts`, `webpageDocumentSchema.ts`, `webpageNodeSchema.test.ts`, `webpageNodeSchema.ts`, `webpageUrlSchema.ts`
+- `apps/web/shared/models/pageBuilder/email` — `emailDocumentSchema.test.ts`, `emailDocumentSchema.ts`, `emailRootFormSchema.ts`, `emailSurveyInviteFormSchema.ts`, `emailSurveyInviteNodeSchema.ts`, `emailSurveyInvitePropsSchema.ts`
+- `apps/web/shared/models/post` — `PostSortType.ts`
+- `apps/web/shared/models/realtime` — `DeviceId.ts`
+- `apps/web/shared/models/resource/whiteboard` — `WhiteboardElement.ts`, `WhiteboardResource.test.ts`, `WhiteboardResource.ts`
+- `apps/web/shared/models/room` — `RoomMemberAuthority.ts`
+- `apps/web/shared/models/room/call` — `JoinCallResult.ts`
+- `apps/web/shared/models/schemaForm` — `SchemaFormLayout.ts`
+- `apps/web/shared/models/shared` — `ItemMetadata.ts`, `Serializable.ts`, `SrgbColor.ts`
+- `apps/web/shared/models/trpc` — `TRPCProcedureInputs.test-d.ts`, `TRPCProcedureInputs.ts`
+- `apps/web/shared/models/util/date` — `OrdinalSuffix.ts`
+- `apps/web/shared/models/zstd` — `ZigArchitecture.ts`, `ZigPlatform.ts`
 - `apps/web/shared/services/achievement`, `apps/web/shared/services/app`, `apps/web/shared/services/auth`
 - `apps/web/shared/services/hydrationCheck`
 - `apps/web/shared/services/blobState`
@@ -31,9 +49,9 @@
 - `apps/web/shared/services/pageBuilder/critique`
 - `apps/web/shared/services/pageBuilder/email/critique`
 - `apps/web/shared/services/pageBuilder/email` — the rest
-- `apps/web/shared/services/pageBuilder` — `applyWebpageEdit.bench.json`, `applyWebpageEdit.bench.md`, `applyWebpageEdit.bench.ts`, `applyWebpageEdit.test.ts`, `buttonNodeType.test.ts`, `buttonNodeType.ts`, `checkIsHtmlElement.ts`, `checkIsRealEndsAt.ts`, `checkWebpageElementIds.ts`, `columnNodeType.test.ts`, `columnNodeType.ts`, `columnsNodeType.test.ts`, `columnsNodeType.ts`, `constants.test.ts`, `constants.ts`, `containerPropsSchema.ts`, `countdownNodeType.test.ts`, `countdownNodeType.ts`, `createButton.test.ts`, `createCountdownUnit.ts`, `createSurveyInviteProps.ts`, `createTestTextDocument.test.ts`, `customHtmlNodeType.test.ts`, `customHtmlNodeType.ts`, `elementIdSchema.ts`, `getNodeStyleClass.ts`, `getNodeStyleCss.test.ts`, `getNodeStyleCss.ts`, `getPresentDefinitions.test.ts`, `getPresentDefinitions.ts`, `getSurveyInviteUrl.ts`, `getTabPanelId.ts`, `getWebpageCss.test.ts`, `getWebpageCss.ts`, `getWebpageStyleCss.ts`, `hidePanel.ts`, `imageNodeType.test.ts`, `imageNodeType.ts`, `nodeTextSchema.ts`, `renderWebpageDocument.bench.json`
+- `apps/web/shared/services/pageBuilder` — `applyWebpageEdit.bench.json`, `applyWebpageEdit.bench.md`, `applyWebpageEdit.bench.ts`, `applyWebpageEdit.test.ts`, `buttonNodeType.test.ts`, `buttonNodeType.ts`, `checkIsHtmlElement.ts`, `checkIsRealEndsAt.ts`, `checkWebpageElementIds.ts`, `columnNodeType.test.ts`, `columnNodeType.ts`, `columnsNodeType.test.ts`, `columnsNodeType.ts`, `constants.test.ts`, `constants.ts`, `countdownNodeType.test.ts`, `countdownNodeType.ts`, `createButton.test.ts`, `createCountdownUnit.ts`, `createSurveyInviteProps.ts`, `createTestTextDocument.test.ts`, `customHtmlNodeType.test.ts`, `customHtmlNodeType.ts`, `getNodeStyleClass.ts`, `getNodeStyleCss.test.ts`, `getNodeStyleCss.ts`, `getPresentDefinitions.test.ts`, `getPresentDefinitions.ts`, `getSurveyInviteUrl.ts`, `getTabPanelId.ts`, `getWebpageCss.test.ts`, `getWebpageCss.ts`, `getWebpageStyleCss.ts`, `hidePanel.ts`, `imageNodeType.test.ts`, `imageNodeType.ts`, `renderWebpageDocument.bench.json`
 - `apps/web/shared/services/pageBuilder` — `renderWebpageDocument.bench.md`
-- `apps/web/shared/services/pageBuilder` — `renderWebpageDocument.bench.ts`, `renderWebpageDocument.test.ts`, `renderWebpageDocument.ts`, `renderWebpageNode.ts`, `sectionNodeType.test.ts`, `sectionNodeType.ts`, `serializeHtml.test.ts`, `serializeHtml.ts`, `surveyInviteNodeType.test.ts`, `surveyInviteNodeType.ts`, `tabNodeType.test.ts`, `tabNodeType.ts`, `tabsNodeType.test.ts`, `tabsNodeType.ts`, `textNodeType.test.ts`, `textNodeType.ts`, `tooltipNodeType.test.ts`, `tooltipNodeType.ts`, `typedTextNodeType.test.ts`, `typedTextNodeType.ts`, `videoNodeType.test.ts`, `videoNodeType.ts`, `webpageDocumentSchema.test.ts`, `webpageDocumentSchema.ts`, `webpageNodeChildren.test.ts`, `webpageNodeChildren.ts`, `webpageNodeSchema.test.ts`, `webpageNodeSchema.ts`, `webpageNodeTypeDefinitionMap.ts`, `webpageRegistry.test.ts`, `webpageRegistry.ts`, `webpageUrlSchema.ts`
+- `apps/web/shared/services/pageBuilder` — `renderWebpageDocument.bench.ts`, `renderWebpageDocument.test.ts`, `renderWebpageDocument.ts`, `renderWebpageNode.ts`, `sectionNodeType.test.ts`, `sectionNodeType.ts`, `serializeHtml.test.ts`, `serializeHtml.ts`, `surveyInviteNodeType.test.ts`, `surveyInviteNodeType.ts`, `tabNodeType.test.ts`, `tabNodeType.ts`, `tabsNodeType.test.ts`, `tabsNodeType.ts`, `textNodeType.test.ts`, `textNodeType.ts`, `tooltipNodeType.test.ts`, `tooltipNodeType.ts`, `typedTextNodeType.test.ts`, `typedTextNodeType.ts`, `videoNodeType.test.ts`, `videoNodeType.ts`, `webpageNodeChildren.test.ts`, `webpageNodeChildren.ts`, `webpageNodeTypeDefinitionMap.ts`, `webpageRegistry.test.ts`, `webpageRegistry.ts`
 - `apps/web/shared/services/pagination`, `apps/web/shared/services/post`, `apps/web/shared/services/realtime`, `apps/web/shared/services/room`, `apps/web/shared/services/searchHistory`, `apps/web/shared/services/serviceWorker`, `apps/web/shared/services/storage`, `apps/web/shared/services/superjson`, `apps/web/shared/services/survey`, `apps/web/shared/services/trpc`
 - `apps/web/shared/services` — the rest
 - `apps/web/shared/util`

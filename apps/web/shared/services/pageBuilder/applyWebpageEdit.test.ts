@@ -1,7 +1,7 @@
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { MAX_WEBPAGE_NODES } from "#shared/services/pageBuilder/constants";
 import { TEST_EDIT_CONTENT, TEST_EDIT_OPERATION } from "#shared/services/pageBuilder/constants.test";
 import { createTestTextDocument } from "#shared/services/pageBuilder/createTestTextDocument.test";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { describe, expect, test } from "vitest";
 import { applyBlockEdit } from "vue-block-editor-headless";
 

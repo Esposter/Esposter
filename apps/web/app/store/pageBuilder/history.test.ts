@@ -4,11 +4,11 @@ import type { TextNodeProps } from "#shared/models/pageBuilder/TextNodeProps";
 import type { WebpageDocument } from "#shared/models/pageBuilder/WebpageDocument";
 import type { JsonPatchOperation } from "@esposter/shared";
 
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { createButton } from "#shared/services/pageBuilder/createButton.test";
 import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
 import { MAX_PAGE_BUILDER_HISTORY_SIZE } from "#src/services/pageBuilder/constants";

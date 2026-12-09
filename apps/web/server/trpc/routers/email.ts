@@ -15,7 +15,7 @@ import { getOwnerProcedure } from "#server/trpc/procedure/resource/getOwnerProce
 import { standardAuthedProcedure } from "#server/trpc/procedure/standardAuthedProcedure";
 import { resourceIdInputSchema } from "#shared/models/db/resource/ResourceIdInput";
 import { emailEditorSchema } from "#shared/models/emailEditor/data/EmailEditor";
-import { emailDocumentSchema } from "#shared/services/pageBuilder/email/emailDocumentSchema";
+import { emailDocumentSchema } from "#shared/models/pageBuilder/email/emailDocumentSchema";
 import { DatabaseEntityType, ResourceType } from "@esposter/db-schema";
 import { Operation } from "@esposter/shared";
 

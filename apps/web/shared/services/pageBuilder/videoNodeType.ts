@@ -3,13 +3,13 @@ import type { VideoNode } from "#shared/models/pageBuilder/VideoNode";
 import type { VideoNodeProps } from "#shared/models/pageBuilder/VideoNodeProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
-import { webpageUrlSchema } from "#shared/services/pageBuilder/webpageUrlSchema";
+import { webpageUrlSchema } from "#shared/models/pageBuilder/webpageUrlSchema";
 import { z } from "zod";
 
 // An uploaded video with no default source, so a new video never points at a file its author did not choose

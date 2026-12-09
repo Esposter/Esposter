@@ -3,10 +3,10 @@ import type { WebpageNode } from "#shared/models/pageBuilder/WebpageNode";
 import type { WebpageRootProps } from "#shared/models/pageBuilder/WebpageRootProps";
 import type { z } from "zod";
 
+import { webpagePlaceableNodeSchema } from "#shared/models/pageBuilder/webpageNodeSchema";
 import { checkWebpageElementIds } from "#shared/services/pageBuilder/checkWebpageElementIds";
 import { MAX_WEBPAGE_NODES } from "#shared/services/pageBuilder/constants";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
-import { webpagePlaceableNodeSchema } from "#shared/services/pageBuilder/webpageNodeSchema";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
 import { createBlockDocumentSchema } from "vue-block-editor-headless";
 

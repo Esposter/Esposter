@@ -1,11 +1,11 @@
 // @unocss-include
 import { AchievementCategory } from "#shared/models/achievement/AchievementCategory";
-import { createSaveResourceContentInputSchema } from "#shared/models/db/resource/SaveResourceContentInput";
 import { isAtLeast } from "#shared/services/achievement/conditions/isAtLeast";
 import { length } from "#shared/services/achievement/conditions/length";
 import { property } from "#shared/services/achievement/conditions/property";
 import { defineTriggerAchievementDefinition } from "#shared/services/achievement/definitions/defineAchievementDefinition";
 import { defineAchievementDefinitionMap } from "#shared/services/achievement/definitions/defineAchievementDefinitionMap";
+import { createSaveResourceContentInputSchema } from "#shared/services/db/resource/SaveResourceContentInput";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
 import { ResourceType, TableAchievementName } from "@esposter/db-schema";
 

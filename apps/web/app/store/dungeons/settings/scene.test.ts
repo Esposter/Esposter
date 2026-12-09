@@ -1,7 +1,7 @@
 import { AnimationsSetting } from "#shared/models/dungeons/data/settings/AnimationsSetting";
-import { getInitialSettings } from "#shared/models/dungeons/data/settings/Settings";
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
 import { TextSpeedSetting } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
+import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { saveDungeons } from "#src/store/dungeons/index.test";
 import { getRowPosition } from "#src/store/dungeons/settings/getRowPosition.test";

@@ -1,4 +1,4 @@
-import type { Settings } from "#shared/models/dungeons/data/settings/Settings";
+import type { Settings } from "#shared/services/dungeons/data/settings/Settings";
 
 import { AnimationsSetting } from "#shared/models/dungeons/data/settings/AnimationsSetting";
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";

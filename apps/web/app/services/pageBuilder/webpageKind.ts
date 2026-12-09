@@ -1,9 +1,9 @@
 import type { WebpageKind } from "#src/models/pageBuilder/WebpageKind";
 
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
+import { webpageNodeSchema } from "#shared/models/pageBuilder/webpageNodeSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
-import { webpageNodeSchema } from "#shared/services/pageBuilder/webpageNodeSchema";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
 import { PageBuilderEditor } from "#src/models/pageBuilder/PageBuilderEditor";
 import { webpageRootFormSchema } from "#src/models/pageBuilder/WebpageRootForm";

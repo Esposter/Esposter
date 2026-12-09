@@ -2,8 +2,8 @@ import type { Save } from "#shared/models/dungeons/data/Save";
 import type { ToData } from "@esposter/shared";
 
 import { saveSchema } from "#shared/models/dungeons/data/Save";
-import { getInitialSettings, settingsSchema } from "#shared/models/dungeons/data/settings/Settings";
 import { AItemEntity, aItemEntitySchema } from "#shared/models/entity/AItemEntity";
+import { getInitialSettings, settingsSchema } from "#shared/services/dungeons/data/settings/Settings";
 import { z } from "zod";
 
 export class Dungeons extends AItemEntity {

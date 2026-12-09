@@ -4,14 +4,14 @@ import type { NodeTypeDefinition } from "#shared/models/pageBuilder/NodeTypeDefi
 import type { OwnProps } from "vue-block-editor-headless";
 
 import { ButtonTarget, buttonTargetSchema } from "#shared/models/pageBuilder/ButtonTarget";
+import { elementIdSchema } from "#shared/models/pageBuilder/elementIdSchema";
 import { HtmlAttributeName } from "#shared/models/pageBuilder/HtmlAttributeName";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
 import { nodeStyleSchema } from "#shared/models/pageBuilder/NodeStyle";
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { elementIdSchema } from "#shared/services/pageBuilder/elementIdSchema";
+import { webpageUrlSchema } from "#shared/models/pageBuilder/webpageUrlSchema";
 import { getButtonCss } from "#shared/services/pageBuilder/getButtonCss";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
-import { webpageUrlSchema } from "#shared/services/pageBuilder/webpageUrlSchema";
 import { z } from "zod";
 
 const buttonFormSchema = z.strictObject({

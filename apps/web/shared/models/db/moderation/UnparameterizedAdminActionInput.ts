@@ -1,8 +1,8 @@
-import type { UnparameterizedAdminActionType } from "#shared/models/db/moderation/UnparameterizedAdminActionType";
+import type { UnparameterizedAdminActionType } from "#shared/services/db/moderation/UnparameterizedAdminActionType";
 import type { BaseExecuteAdminActionInput } from "@esposter/db-schema";
 import type { ItemEntityType } from "@esposter/shared";
 
-import { UnparameterizedAdminActionTypes } from "#shared/models/db/moderation/UnparameterizedAdminActionType";
+import { UnparameterizedAdminActionTypes } from "#shared/services/db/moderation/UnparameterizedAdminActionType";
 import { baseExecuteAdminActionInputSchema } from "@esposter/db-schema";
 import { createItemEntityTypeSchema } from "@esposter/shared";
 import { z } from "zod";

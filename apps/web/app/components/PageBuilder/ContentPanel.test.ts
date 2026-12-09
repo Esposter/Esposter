@@ -9,6 +9,7 @@ import type { MjmlColumnNode } from "mjml-blocks";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
+import { webpageDocumentSchema } from "#shared/models/pageBuilder/webpageDocumentSchema";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { NO_SURVEY_ID, PLACEHOLDER_MEDIA_URL } from "#shared/services/pageBuilder/constants";
 import {
@@ -21,7 +22,6 @@ import {
   TEST_THIRD_ID,
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
-import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vue";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";

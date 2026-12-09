@@ -1,6 +1,6 @@
+import { nodeTextSchema } from "#shared/models/pageBuilder/nodeTextSchema";
 import { ColumnTransformationType } from "#shared/models/resource/sheet/column/transformation/ColumnTransformationType";
 import { MAX_NODE_TEXT_LENGTH } from "#shared/services/pageBuilder/constants";
-import { nodeTextSchema } from "#shared/services/pageBuilder/nodeTextSchema";
 import { RESOURCE_LINK_TYPE_KEYWORD } from "#shared/services/resource/link/constants";
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { ColumnFormContextPropertyNames } from "#src/models/resource/sheet/column/ColumnFormContext";
