@@ -10,11 +10,11 @@ import { getResultAsync, noop } from "@esposter/shared";
 
 // The preload of a set's files into the shared cache: the files the cache lacks are fetched, and the bytes held are
 // Reported as progress. Once the cache holds every file the set names, `onHeld` is called, and then the entries under
-// The set's scope Prefixes that it does not name are evicted. A file that fails, or that the cache does not hold once the
-// Downloads end, stops the preload before `onHeld` and any eviction, so
-// The cache keeps every entry it held. An eviction that fails leaves a stale entry for a later preload to remove, so it
-// Is logged and does not fail a set that is held. An aborted signal stops the preload before `onHeld` and any eviction,
-// So the files it finished stay held and nothing is evicted
+// The set's scope Prefixes that it does not name are evicted. A file that fails, or that the cache does not keep once
+// The downloads end, stops the preload before `onHeld` and any eviction, so the cache keeps every entry it held. An
+// Eviction that fails leaves a stale entry for a later preload to remove, so it is logged and does not fail a set that
+// Is held. An aborted signal stops the preload before `onHeld` and any eviction, so the files it finished stay held and
+// Nothing is evicted
 export const preloadHostedAssets = (
   { files, scopePrefixes }: HostedAssetPreloadSet,
   onProgress: (progress: { loadedBytes: number; pendingBytes: number }) => void,
@@ -40,7 +40,7 @@ export const preloadHostedAssets = (
     // The browser may drop a file it accepted, so the cache is read back against the lock before the set is held. A
     // File it does not hold fails the preload with how many are missing, and a retry plans only those
     const heldAfterUrls = await listHeldHostedAssetUrls(cache);
-    const missingFiles = files.filter(({ url }) => !heldAfterUrls.has(url));
+    const { files: missingFiles } = planHostedAssetDownload(files, heldAfterUrls);
     if (missingFiles.length > 0)
       throw new HostedAssetStorageError(
         missingFiles.map(({ path }) => path).join(", "),
