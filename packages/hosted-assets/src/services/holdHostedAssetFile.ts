@@ -1,6 +1,7 @@
+import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
 import { HOSTED_ASSETS_FETCH_TIMEOUT_MS } from "#src/services/constants";
 import { readStreamedBlob } from "#src/services/readStreamedBlob";
-import { readFileResponse, withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, noop, readFileResponse, withFinalizerAsync } from "@esposter/shared";
 
 interface StoreInFlight {
   // The signal of each caller waiting on the store, undefined for a caller that cannot cancel
@@ -55,7 +56,9 @@ const startStore = (
       }
       const response = await readFileResponse(url, HOSTED_ASSETS_FETCH_TIMEOUT_MS, controller.signal);
       const blob = await readStreamedBlob(response, reportChunk);
-      await cache.put(url, new Response(blob));
+      await getResultAsync(() => cache.put(url, new Response(blob))).match(noop, (error) => {
+        throw new HostedAssetStorageError(url, `could not be stored: ${error.message}`);
+      });
       return blob;
     },
     () => {

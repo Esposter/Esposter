@@ -1,5 +1,6 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 
+import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
 import { HOSTED_ASSETS_DOWNLOAD_CONCURRENCY } from "#src/services/constants";
 import { downloadHostedAssetFile } from "#src/services/downloadHostedAssetFile";
 import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
@@ -17,7 +18,7 @@ export const downloadHostedAssetFiles = (
 ): ReturnType<typeof getResultAsync<void>> =>
   getResultAsync(async () => {
     const fileIterator = files.values();
-    const failures: { message: string; path: string }[] = [];
+    const failures: { error: Error; path: string }[] = [];
     let loadedBytes = 0;
     const reportDeltaBytes = (deltaBytes: number): void => {
       loadedBytes += deltaBytes;
@@ -28,16 +29,17 @@ export const downloadHostedAssetFiles = (
         // The workers share one iterator, and each fetches one file at a time.
         /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency:
            HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers */
-        await downloadHostedAssetFile(cache, file, reportDeltaBytes, signal).match(noop, ({ message }) => {
-          failures.push({ message, path: file.path });
+        await downloadHostedAssetFile(cache, file, reportDeltaBytes, signal).match(noop, (error) => {
+          failures.push({ error, path: file.path });
         });
     };
     await Promise.all(Array.from({ length: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY }, () => readFiles()));
     const [firstFailure] = failures;
-    if (firstFailure)
-      throw new InvalidOperationError(
-        Operation.Read,
-        failures.map(({ path }) => path).join(", "),
-        `failed after its attempts, the first with: ${firstFailure.message}`,
-      );
+    if (firstFailure) {
+      const names = failures.map(({ path }) => path).join(", ");
+      const message = `failed after its attempts, the first with: ${firstFailure.error.message}`;
+      throw firstFailure.error instanceof HostedAssetStorageError
+        ? new HostedAssetStorageError(names, message)
+        : new InvalidOperationError(Operation.Read, names, message);
+    }
   });

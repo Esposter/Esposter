@@ -50,13 +50,36 @@ describe(useHostedAssetsPreload, () => {
 
     vi.stubGlobal("caches", { open: () => Promise.resolve(createMockCache()) });
     const onHeld = vi.fn<() => void>();
-    const { preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
+    const { isStorageFailed, preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
     const run = preload();
     await vi.runAllTimersAsync();
     await run;
 
     expect(status.value).toBe(HostedAssetPreloadStatus.Failed);
+    expect(isStorageFailed.value).toBe(false);
     expect(onHeld).not.toHaveBeenCalled();
+  });
+
+  test("a file the browser's storage refuses to keep fails the preload as a storage failure", async () => {
+    expect.hasAssertions();
+
+    const cache = createMockCache();
+    vi.spyOn(cache, "put").mockRejectedValue(new DOMException("Unexpected internal error.", "UnknownError"));
+    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(() => Promise.resolve(new Response("model"))),
+    );
+    const { isStorageFailed, preload, status } = useHostedAssetsPreload(
+      () => Promise.resolve(set),
+      vi.fn<() => void>(),
+    );
+    const run = preload();
+    await vi.runAllTimersAsync();
+    await run;
+
+    expect(status.value).toBe(HostedAssetPreloadStatus.Failed);
+    expect(isStorageFailed.value).toBe(true);
   });
 
   test("downloads are shown on the loading bar as the share held, whole once every file is held", async () => {

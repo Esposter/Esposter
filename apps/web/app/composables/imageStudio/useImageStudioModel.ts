@@ -43,6 +43,7 @@ export const useImageStudioModel = () => {
   const {
     downloadProgress,
     isDownloading,
+    isStorageFailed,
     preload,
     status: preloadStatus,
   } = useHostedAssetsPreload(
@@ -84,8 +85,13 @@ export const useImageStudioModel = () => {
   // What stopped the model, in the words the page shows, or nothing while it has not
   const failure = computed(() => {
     if (hasFailed.value) return "The model could not be loaded on this device.";
-    if (preloadStatus.value === HostedAssetPreloadStatus.Failed)
+    if (preloadStatus.value === HostedAssetPreloadStatus.Failed) {
+      // A retry plans only the files the cache lacks, so the files already kept are not fetched again
+      if (isStorageFailed.value)
+        return "The model could not be saved to this browser's storage. The browser may be out of space or having storage trouble. Trying again keeps what is already downloaded.";
+
       return "The download failed. Check the connection, then try again.";
+    }
     return "";
   });
   const status = computed(() => {

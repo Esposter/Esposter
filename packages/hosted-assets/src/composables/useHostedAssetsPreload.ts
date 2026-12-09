@@ -2,6 +2,7 @@ import type { HostedAssetPreload } from "#src/models/HostedAssetPreload";
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
 import { HostedAssetPreloadStatus } from "#src/models/HostedAssetPreloadStatus";
+import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
 import { preloadHostedAssets } from "#src/services/preloadHostedAssets";
 import { getResultAsync, noop } from "@esposter/shared";
 import { computed, ref } from "vue";
@@ -18,6 +19,8 @@ export const useHostedAssetsPreload = (
   onHeld: () => void,
 ): HostedAssetPreload => {
   const status = ref<HostedAssetPreloadStatus>(HostedAssetPreloadStatus.Idle);
+  // Whether the failure that stopped the preload was a file the browser's storage would not keep
+  const isStorageFailed = ref(false);
   const loadedBytes = ref(0);
   const pendingBytes = ref(0);
   const downloadProgress = computed(() => {
@@ -32,6 +35,7 @@ export const useHostedAssetsPreload = (
     latestPreload = preloadCall;
     const checkIsLatestPreload = (): boolean => latestPreload === preloadCall;
     status.value = HostedAssetPreloadStatus.Downloading;
+    isStorageFailed.value = false;
     loadedBytes.value = 0;
     pendingBytes.value = 0;
     await getResultAsync(readPreloadSet)
@@ -57,8 +61,11 @@ export const useHostedAssetsPreload = (
         }
 
         console.error(error);
-        if (checkIsLatestPreload()) status.value = HostedAssetPreloadStatus.Failed;
+        if (!checkIsLatestPreload()) return;
+
+        status.value = HostedAssetPreloadStatus.Failed;
+        isStorageFailed.value = error instanceof HostedAssetStorageError;
       });
   };
-  return { downloadProgress, isDownloading, preload, status };
+  return { downloadProgress, isDownloading, isStorageFailed, preload, status };
 };
