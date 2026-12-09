@@ -142,8 +142,8 @@ The scene layer SHALL be designed from the upstream audit of TresJS and the phas
 - **WHEN** its regression test runs against TresJS
 - **THEN** the test fails there, the test passes on the package, and its title names the issue
 
-#### Scenario: the layer is measurably better than TresJS when it is done
+#### Scenario: the layer is judged on parity, frame time, no TresJS import left and the Vapor-only end state, not on bytes
 
 - **GIVEN** every scene converted to scene pieces
 - **WHEN** the four done-gate measures are read against the TresJS build of the same scenes
-- **THEN** more audited defects are excluded by construction, the gzip bundle is smaller in aggregate, the median frame time and the bundle are not higher on any converted scene, and the lines at call sites are fewer
+- **THEN** every converted scene's parity captures are unchanged, the median frame time is lower in aggregate and not higher on any converted scene, no file imports a TresJS package, and the package and its scenes compile as Vapor with the client bundle held to the Vapor-only mode

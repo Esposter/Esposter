@@ -31,7 +31,7 @@ flowchart TD
   P2 --> G2{"Pilot gate<br/>captures, frame time, bundle"}
   G2 -->|"any gate fails"| S["Stop, record the cause here"]
   G2 -->|"all hold"| P3["Phase 3: convert the rest"]
-  P3 --> GD{"Done gate<br/>measurably better than TresJS"}
+  P3 --> GD{"Done gate<br/>parity, frame time, no TresJS, Vapor-only"}
   GD -->|"any measure worse"| S
   GD -->|"all measures better"| A["Replace TresJS under the absorption flow"]
   A --> G3{"Nothing imports TresJS"}
@@ -278,14 +278,14 @@ The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene amon
 
 ### The done gate
 
-The change is done when the layer is measurably better than the TresJS layer it replaces. Four named measures are read against the TresJS build of the same converted scenes:
+The change is done when the scene layer is judged on four measures, and not on bytes. Each is read against the TresJS build of the same converted scenes where a comparison applies:
 
-- **Audit defects excluded by construction.** The audited defects that the package's construction makes impossible, each named with its mechanism: a type, the ownership rule, the composable's scope, or the teardown the API fixes. Each in-scope defect the package fixes keeps a regression test whose title names its issue, which fails against TresJS.
-- **Bundle.** The gzip bytes of the converted scenes and the package, against the TresJS, `tresjs-nuxt` and Vize element list build, from the [bundle size record](../../specs/architecture/bundle-sizes/design.md).
+- **Parity.** Every converted scene's parity captures are unchanged against its baseline, as `genshin-parity` reads them.
 - **Frame time.** The median frame time of the converted scenes, measured beside the TresJS build on the same machine.
-- **Lines at call sites.** The lines of each converted scene's script and template, counted by one script before and after.
+- **No TresJS import left.** No file imports a TresJS package once the last scene converts.
+- **Vapor-only end state.** The package and every scene it hosts compile as Vapor, and the client bundle holds to the Vapor-only render mode (`vueRendererCheck.ts`).
 
-Better means each measure is better in aggregate, and no converted scene is worse on frame time or bundle. A measure that is not better stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
+Bundle size is recorded in the [bundle size record](../../specs/architecture/bundle-sizes/design.md) and is not a gate: the walk of TresJS importers moves it without a saving of its own. A measure that misses stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
 
 `tresjs-nuxt` is published to npm. Its removal from the repository is a deprecation on npm, by the owner's hand, never an unpublish from a session, following the file-organization skill's npm lifecycle.
 

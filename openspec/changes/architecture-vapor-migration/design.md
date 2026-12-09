@@ -1,6 +1,6 @@
 # Vapor migration
 
-This change moves the repository onto Vue's Vapor compilation mode in gated steps. It takes the 3.6 release candidate, keeps the virtual DOM running beside Vapor through Vue's interop, and switches one whole package to Vapor by its option only, measured before and after. The [deferred program](../../../deferred/architecture/vapor-mode-program/design.md) set out the reasons for the order; its revisit trigger is answered by taking the candidate as the accepted pre-release pin the repository already runs elsewhere.
+This change moves the repository onto Vue's Vapor compilation mode in gated steps. It takes the 3.6 release candidate, keeps the virtual DOM running beside Vapor through Vue's interop, and switches one whole package to Vapor by its option only, measured before and after. The [deferred program](../../deferred/architecture/vapor-mode-program/design.md) set out the reasons for the order; its revisit trigger is answered by taking the candidate as the accepted pre-release pin the repository already runs elsewhere.
 
 ```mermaid
 flowchart TD
@@ -113,7 +113,7 @@ The owner asked that the virtual-DOM renderer leave the client bundle once every
 ## Upstream gaps
 
 - The server interop: `@TODO` in `apps/web/configuration/vue.ts`, linking the closed Nuxt tracking issue. No open issue names it.
-- The test utilities' Vapor mount: [vuejs/test-utils#3054](https://github.com/vuejs/test-utils/issues/3054) is open, and its pull request is not merged. Until it lands, a Vapor component is mounted through the interop plugin inside a virtual-DOM wrapper and asserted through the DOM.
+- The test utilities' Vapor mount: [vuejs/test-utils#3054](https://github.com/vuejs/test-utils/issues/3054) is open, and its pull request is not merged. Until it lands, the suites wrap a Vapor component in a virtual-DOM tree under the interop plugin and read its rendered DOM.
 - The Vapor Suspense stub: a `TODO` in `@vue/runtime-vapor`'s `Suspense` component, so Suspense stays virtual DOM.
 - The compiler overrides: `@vue/compiler-sfc` and `@vue/compiler-dom` in `pnpm-workspace.yaml`, held for `@vue-macros/common`'s `^3.5.22` range and `@dxup/nuxt`'s exact pin. Their `@TODO` links the Vue releases index, since the stable 3.6 release is not yet tagged, and the overrides drop once no package resolves below the candidate.
 
