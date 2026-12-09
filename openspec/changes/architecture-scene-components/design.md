@@ -130,6 +130,28 @@ The cloud textures are written in idle callbacks, and the ready signal does not 
 
 Result: three consecutive `scenes compare` runs on the same build read the login and the props stills byte-identical to their baseline (equal sha256, 0.0000% mean difference), and the world within its bound. Task 1.4 rests on this.
 
+#### The WorldScreen capture's variance
+
+Task 1.6 measured what moves the WorldScreen still between runs of unchanged code. Nothing here is landed: the committed capture has no pin, so the bound stays at 0.5 and the five-run clause does not hold. A tenth of that bound is 0.05. Every figure is the mean difference between two runs, as a percentage of full scale, over every pair of the five runs.
+
+- **Sky held only** (`heldMinutes`, released at the settle window): runs 1 to 3 at 0.0001 to 0.0009; run 4 against runs 1 to 3 at 0.054, with 11.7 percent of pixels differing and a largest step of 205. The residual is time-driven animation that accumulated while the page loaded.
+- **Frame clock held through the load** (`performance.now` held, and moved by each settle frame; the sky runs from it): five runs, ten pairs. Two runs were identical (0.0000); the other nine ran 0.053 to 0.084. LoginScreen and PropsFixture were exact in all five runs.
+- **The same, with a counter on the load frames** (pre-ready frames 223, 227, 66, 104 and 245): ten pairs from 0.0049 (runs 1 and 3, 2.6 percent of pixels, largest step 60) to 0.084. Frame count does not sort the runs into their outcomes. LoginScreen was exact in three runs and 0.03 percent against its baseline in two (about 10 percent of pixels), so the hold is not yet clean for LoginScreen either.
+- **Frame clock held, plus 15 seconds of real-time frames before the settle window** with the clock not moved: ten pairs from 0.037 to 0.084. LoginScreen moved 0.03 to 0.05 percent against its baseline in every run, so the wait is rejected.
+
+Ruled out by measurement:
+
+- **A global offset.** A sub-pixel shift search finds zero the best match in the pairs tried, so the differences are per object, not the whole frame moving.
+- **Timers or wall-clock reads in the render path.** The engine's only `setInterval` is the music player's.
+- **Temporal jitter.** The parity page provides the witness, which switches the post chain to SMAA and keeps no temporal history.
+- **Frame-count parity.** Runs 1 and 3 differ in pre-ready frames by a factor of three and nearly agree.
+
+Not ruled out: the differences are edge-only, on the character, the statue and the foliage. That fits the toon outline pass. `SharedToonOutlinePassNode` builds its outline materials the first time a view meets them, and its `compileAsync` waits for the GPU to go idle, so a silhouette can draw before or after its pipeline exists. This is not measured.
+
+One batch run failed in `openParityPage` at `clock.pauseAt` with "Cannot fast-forward to the past". It was not reproduced, and its capture was excluded from the figures above.
+
+The held-clock diff is not in the repository. Its approach is the one described above: the page's `performance.now` held in an init script, and a step before each settle frame.
+
 #### Session root record
 
 Task 1.5 measured the root on `ai/queue` at `49054ffa73`, before any concern moved. The file is 1,573 lines: a script of 1,007 lines and `</script>`, a template of 512 lines, and a style block of 51. The script rows partition its 1,007 lines by the concern each run of statements serves, so each row is measured, not estimated. The key counts are the arguments each composable call takes.
@@ -269,7 +291,7 @@ Wave 1 records the TresJS build's numbers before any scene changes, so phases 2 
 
 `genshin:parity scenes` runs three measures on them:
 
-- **Captures** (`scenes write`, `scenes compare`). Each scene is shot on the faked clock and compared with its own baseline, from the same build. `LoginScreen` and `PropsFixture` hold to 0 percent mean difference: no pixel differed from the baseline in any of the last three compares, and the last compare's files match the baseline byte for byte. `WorldScreen` holds to 0.5 percent: its runs differ by about one 8-bit level a pixel on average, 0.09 to 0.14 percent mean over 40 to 52 percent of pixels in those compares. Its cause is not found. Seeding the random source, with the frame wait already in place, narrowed its run-to-run difference from 0.26 to 0.08 percent mean. A wait for the terrain workers' answers made each capture several minutes long and did not reduce the difference, so it was removed. Untested candidates are time read outside the faked clock by the sky and clouds, and the order terrain tiles arrive in. The bound is derived from the recorded runs: the seeded runs sit at 0.06 to 0.14 percent mean, the pinned runs at 0.057 to 0.071, but one unpinned run reached 0.56 when the sky's time of day moved. The bound therefore stays at 0.5 rather than tightening, and pinning the time of day is the owner's decision, since it changes the baseline.
+- **Captures** (`scenes write`, `scenes compare`). Each scene is shot on the faked clock and compared with its own baseline, from the same build. `LoginScreen` and `PropsFixture` hold to 0 percent mean difference: no pixel differed from the baseline in any of the last three compares, and the last compare's files match the baseline byte for byte. `WorldScreen` holds to 0.5 percent: its runs differ by about one 8-bit level a pixel on average, 0.09 to 0.14 percent mean over 40 to 52 percent of pixels in those compares. Its cause is not found. Seeding the random source, with the frame wait already in place, narrowed its run-to-run difference from 0.26 to 0.08 percent mean. A wait for the terrain workers' answers made each capture several minutes long and did not reduce the difference, so it was removed. Untested candidates are time read outside the faked clock by the sky and clouds, and the order terrain tiles arrive in. The bound is derived from the recorded runs: the seeded runs sit at 0.06 to 0.14 percent mean, the pinned runs at 0.057 to 0.071, but one unpinned run reached 0.56 when the sky's time of day moved. The bound therefore stays at 0.5 rather than tightening. Pinning the time of day changes the baseline, and the measured pins and what remains are in "The WorldScreen capture's variance" below.
 - **Frame time** (`scenes bench`). The median of 600 frames on the real clock, at 1920 by 1080 on the parity page, after a three-second warm. `LoginScreen`: 4.4 to 4.5 ms (222 to 227 fps), its main thread busy 4.4 ms a frame. `WorldScreen`: 15.8 to 15.9 ms (63 fps), its main thread busy 16.1 ms a frame, so the world is held up on the CPU. `PropsFixture` is benched on both builds, in its [`Index.bench.md`](../../../packages/genshin-world/src/components/Props/Fixture/Index.bench.md). The `LoginScreen` and `WorldScreen` figures are unrecorded: no `*.bench.md` holds their environment, so they are not a gate's reading until the bench is rerun and its record committed. The world's streamed content is not settled after three seconds: one sample drew 121 calls where the settled samples draw 213 and read 30.7 ms, so phase 3 needs a settled warm before it compares the world's frame time.
 - **Bundle** (`scenes size`). The gzipped bytes of the built modules that import TresJS and what they reach, from `genshin-world`'s dist: 345,875 bytes in 798 modules, from 29 importers. The TresJS packages they reach add 34,524 bytes, so the scene code with TresJS is 380,399 bytes.
 
