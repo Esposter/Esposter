@@ -1,0 +1,10 @@
+schema: spec-driven
+affected_areas: [architecture]
+x-model: claude-haiku-5-5
+x-touches:
+  [
+    "apps/web/app/test/**",
+    "scripts/src/services/vue/**",
+    "scripts/src/workspace/templates/**",
+    "packages/vue-threejs-headless/**",
+  ]
