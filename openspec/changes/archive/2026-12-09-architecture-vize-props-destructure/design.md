@@ -30,10 +30,21 @@ finding: the child takes the same props, and the parent names them.
 and the lint-toolchain ladder writes a ban in the first mechanism that can express it. Rejected: a local JS plugin,
 which would pay the plugin floor for one selector.
 
-**A whole props object forwarded to a native element takes a directive, not an exception.** The SVG group the icons
-render takes every attribute a parent passes, so its props object is spread onto the group as a whole, and a destructure
-would name each attribute the group accepts. That is a limit of the type system, so the directive's kind is `limit`.
-Rejected: a file-level exemption, which would also hide the next binding written in the same file.
+**A whole props object handed on as one value takes a directive, not an exception.** A component whose script does not
+read its props object, but passes the object on whole, keeps the binding under a `limit` directive. Four shapes meet it:
+the icon components and the item model spread the object onto a child group, which takes every attribute a parent passes;
+the dungeon scene and the file renderer forward it to a child that takes the same props; the SchemaForm renderers hand it
+to JSON Forms, whose state mappers take a renderer's whole props as the control's own props; and the world screen forwards
+every prop but its own hold to its session. A destructure would name each attribute the receiver accepts, which the type
+system cannot list, so the directive's kind is `limit`. Rejected: a file-level exemption, which would also hide the next
+binding written in the same file.
+
+**The SchemaForm composable keeps its whole-props contract.** `useSchemaFormControl` and the renderers that call JSON
+Forms' state mappers take the renderer's props whole, because JSON Forms' own-props contract is one object. Rejected:
+destructuring the named fields and rebuilding the object with a rest element in each renderer, which changes the
+composable's contract to a getter and repeats the undefined defaults of the boolean fields in every renderer, all for the
+same pass-through the directive already records. Rejected: destructuring from `withDefaults(...)`, which the Vue compiler refuses
+with reactive destructure disabled.
 
 **The enforced scope is every component.** The ban runs over `**/*.vue`, with no list of packages, so a new package is
 held without an edit (the `enforcement-ladder` rule against rosters of paths). The three genshin packages and the
@@ -52,10 +63,14 @@ headless package the props page covers are inside that scope.
 | `apps/web/app/components/Clicker/Icon/Mana.vue`                                    | A forwarded props object, kept under the `limit` directive                            |
 | `apps/web/app/components/Clicker/Icon/PinaColada.vue`                              | A forwarded props object, kept under the `limit` directive                            |
 | `apps/web/app/components/Clicker/Model/Item.vue`                                   | A forwarded props object, kept under the `limit` directive                            |
+| `apps/web/app/components/Ui/SchemaForm/Text.vue`                                   | A renderer's props object, kept under the `limit` directive (JSON Forms' own props)   |
+| `apps/web/app/composables/ui/useSchemaFormControl.ts`                              | The composable whose whole-props contract the SchemaForm decision keeps               |
+| `packages/genshin-world/src/components/World/Screen/Index.vue`                     | A forward of every prop but its hold, kept under the `limit` directive                |
 
 ## Notes
 
-- The sites already destructured by the phase that ships this change are the ones the script reads. A site the script
-  reads and the template reads both takes the destructure, and the template reads the bare name.
+- A site the script reads and the template reads both takes the destructure, and the template reads the bare name. A
+  prop only the template reads leaves the destructure, since the template still reads it by its bare name, and the
+  `props-interface` rule reports it when it stays bound.
 - A reactive destructure keeps reactivity in Vue 3.5, including inside a `watchEffect`, so the destructure changes no
   behaviour a caller sees.

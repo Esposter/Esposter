@@ -8,11 +8,11 @@ interface Props {
   color?: string;
 }
 
-const props = defineProps<Props>();
+const { color } = defineProps<Props>();
 const material = new MeshStandardMaterial();
 injectSceneMesh().material = material;
 watchEffect(() => {
-  if (props.color !== undefined) material.color.set(props.color);
+  if (color !== undefined) material.color.set(color);
 });
 ownSceneResources([material]);
 </script>

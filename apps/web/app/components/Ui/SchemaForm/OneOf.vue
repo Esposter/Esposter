@@ -9,6 +9,7 @@ import { omitUndefined } from "@esposter/shared";
 import { createCombinatorRenderInfos, mapDispatchToControlProps, mapStateToOneOfProps } from "@jsonforms/core";
 
 interface Props extends UiSchemaFormRendererProps {}
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const control = computed(() => ({ ...props, ...mapStateToOneOfProps(props.form.state, omitUndefined(props)) }));
 const { handleChange } = mapDispatchToControlProps(props.form.dispatch);

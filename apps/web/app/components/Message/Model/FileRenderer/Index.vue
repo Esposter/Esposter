@@ -8,6 +8,7 @@ import { TypeRendererMap } from "#src/services/message/file/TypeRendererMap";
 import { getMimeCategory } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: the whole props go to the renderer it picks
 const props = defineProps<FileRendererComponentProps>();
 const { file } = toRefs(props);
 const language = computed(() => getLanguage(file.value.filename));

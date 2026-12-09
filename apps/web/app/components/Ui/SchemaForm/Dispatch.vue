@@ -7,6 +7,7 @@ import { omitUndefined } from "@esposter/shared";
 import { mapStateToJsonFormsRendererProps, NOT_APPLICABLE } from "@jsonforms/core";
 
 interface Props extends UiSchemaFormRendererProps<UISchemaElement> {}
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const rawProps = computed(() => mapStateToJsonFormsRendererProps(props.form.state, omitUndefined(props)));
 // The renderer whose tester ranks this node highest draws it, and a node no renderer ranks draws nothing

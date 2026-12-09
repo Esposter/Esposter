@@ -10,12 +10,12 @@ interface Props extends SceneTransform {
   intensity?: number;
 }
 
-const props = withDefaults(defineProps<Props>(), { visible: true });
-const light = new DirectionalLight(undefined, props.intensity);
+const { intensity, position, renderOrder, rotation, scale, visible = true } = defineProps<Props>();
+const light = new DirectionalLight(undefined, intensity);
 useSceneObject(light, { owned: [light.shadow] });
-useSceneTransform(light, () => props);
+useSceneTransform(light, () => ({ position, renderOrder, rotation, scale, visible }));
 watchEffect(() => {
-  if (props.intensity !== undefined) light.intensity = props.intensity;
+  if (intensity !== undefined) light.intensity = intensity;
 });
 </script>
 

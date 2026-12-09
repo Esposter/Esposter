@@ -15,6 +15,7 @@ import {
 } from "@jsonforms/core";
 
 interface Props extends UiSchemaFormRendererProps {}
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const control = computed(() => ({ ...props, ...mapStateToArrayControlProps(props.form.state, omitUndefined(props)) }));
 const { addItem, moveDown, moveUp, removeItems } = mapDispatchToArrayControlProps(props.form.dispatch);

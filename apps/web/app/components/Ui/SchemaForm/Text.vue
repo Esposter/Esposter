@@ -6,6 +6,7 @@ import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
 import { unsetRendererState } from "#src/services/ui/schemaForm/unsetRendererState";
 
 interface Props extends UiSchemaFormRendererProps {}
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const { change, control, issue, layout } = useSchemaFormControl(props);
 const isNumber = computed(() => control.value.schema.type === "number" || control.value.schema.type === "integer");

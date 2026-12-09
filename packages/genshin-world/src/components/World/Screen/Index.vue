@@ -55,6 +55,7 @@ interface Props extends WorldScreenProps {
 // First frame draws. The bag's weapons, materials and names are read as the save loads, so the world is made only then.
 // A record that fails to arrive is logged and the world stays shut, ready all the same, as a world that cannot start
 // Is, so a host waiting on it moves on. A host that holds the screen has the tables read and the session not yet made
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: the session takes all props but its hold
 const props = defineProps<Props>();
 const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
 // The tips and their text, read at the first event that can trigger a tip rather than as the world opens

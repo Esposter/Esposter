@@ -6,6 +6,7 @@ import { omitUndefined } from "@esposter/shared";
 import { findUISchema, Generate, mapStateToControlWithDetailProps } from "@jsonforms/core";
 
 interface Props extends UiSchemaFormRendererProps {}
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const control = computed(() => ({
   ...props,

@@ -11,9 +11,9 @@ interface Props {
   width?: number;
 }
 
-const props = defineProps<Props>();
+const { depth, height, width } = defineProps<Props>();
 const mesh = injectSceneMesh();
-const geometry = new BoxGeometry(props.width, props.height, props.depth);
+const geometry = new BoxGeometry(width, height, depth);
 mesh.geometry = geometry;
 ownSceneResources([geometry]);
 // The mesh is left with an empty geometry, which draws nothing, rather than the one disposed here

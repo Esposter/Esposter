@@ -15,18 +15,21 @@ interface Props {
   toneMapping?: ToneMapping;
 }
 
-const props = defineProps<Props>();
+const { clearAlpha, createRenderer, pixelRatio, renderMode, shadows, toneMapping } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 // The renderer and the canvas's clear alpha, shadows and tone mapping are read at mount. The render mode and the pixel
 // Ratio are read on each change, so a changed range or mode reaches the next frame
 const context = useSceneCanvas(canvas, {
-  ...props,
+  clearAlpha,
+  createRenderer,
   onReady: () => {
     emit("ready");
   },
-  pixelRatio: () => props.pixelRatio,
-  renderMode: () => props.renderMode,
+  pixelRatio: () => pixelRatio,
+  renderMode: () => renderMode,
+  shadows,
+  toneMapping,
 });
 
 defineExpose({ context });
