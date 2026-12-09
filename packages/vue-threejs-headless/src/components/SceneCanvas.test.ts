@@ -5,8 +5,9 @@ import SceneCanvas from "#src/components/SceneCanvas.vue";
 import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
+import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
 import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 import { defineComponent, h } from "vue";
 
 describe("sceneCanvas", () => {
@@ -67,5 +68,28 @@ describe("sceneCanvas", () => {
 
     expect(renderer.render).toHaveBeenCalledTimes(3);
     expect(updates).toBe(0);
+  });
+
+  test("a changed pixel ratio range is followed on the next frame", async () => {
+    expect.hasAssertions();
+
+    const resizeObserver = createResizeObserverStub();
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    vi.stubGlobal("devicePixelRatio", 2);
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneCanvas, {
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, pixelRatio: [1, 4] },
+    });
+    await flushPromises();
+    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
+    renderer.tick();
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(2);
+
+    await wrapper.setProps({ pixelRatio: [1, 1] });
+    renderer.tick();
+
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(1);
   });
 });

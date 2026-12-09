@@ -9,7 +9,7 @@ import { useTemplateRef } from "vue";
 interface Props {
   clearAlpha?: SceneCanvasOptions["clearAlpha"];
   createRenderer?: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  pixelRatio?: SceneCanvasOptions["pixelRatio"];
+  pixelRatio?: readonly [min: number, max: number];
   renderMode?: SceneRenderMode;
   shadows?: boolean;
   toneMapping?: ToneMapping;
@@ -18,12 +18,14 @@ interface Props {
 const props = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
-// The renderer and the canvas settings are read at mount; the render mode is read on each change
+// The renderer and the canvas's clear alpha, shadows and tone mapping are read at mount. The render mode and the pixel
+// Ratio are read on each change, so a changed range or mode reaches the next frame
 const context = useSceneCanvas(canvas, {
   ...props,
   onReady: () => {
     emit("ready");
   },
+  pixelRatio: () => props.pixelRatio,
   renderMode: () => props.renderMode,
 });
 

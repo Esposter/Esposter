@@ -13,8 +13,8 @@ export interface SceneCanvasOptions {
   onError?: ((error: unknown) => void) | undefined;
   // Once, after the first drawn frame
   onReady?: (() => void) | undefined;
-  // The device pixel ratio clamped to this range; absent, the device's own
-  pixelRatio?: readonly [min: number, max: number] | undefined;
+  // The device pixel ratio clamped to this range, read on each frame so a change is followed; absent, the device's own
+  pixelRatio?: MaybeRefOrGetter<readonly [min: number, max: number] | undefined> | undefined;
   // Absent, always
   renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined;
   // Set after the renderer is made. Absent, the renderer's own

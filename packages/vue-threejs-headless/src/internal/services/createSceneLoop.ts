@@ -11,6 +11,7 @@ import { setCameraAspect } from "#src/internal/services/setCameraAspect";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import { toValue } from "vue";
 
 // The frame of one canvas: its clock, its callbacks in order, its draw and its sizing. Made once the renderer is ready
 export const createSceneLoop = (
@@ -22,6 +23,7 @@ export const createSceneLoop = (
   initialMode: SceneRenderMode,
 ): SceneLoop => {
   const { onError, onReady, pixelRatio } = options;
+  const readPixelRatio = (): number => getPixelRatio(window.devicePixelRatio, toValue(pixelRatio));
   let mode = initialMode;
   let start: number | undefined;
   let previous: number | undefined;
@@ -70,7 +72,7 @@ export const createSceneLoop = (
 
     size.height = height;
     size.width = width;
-    size.pixelRatio = getPixelRatio(window.devicePixelRatio, pixelRatio);
+    size.pixelRatio = readPixelRatio();
     renderer.setPixelRatio(size.pixelRatio);
     renderer.setSize(width, height, false);
     for (const camera of registry.cameras) setCameraAspect(camera, { height, width });
@@ -78,7 +80,7 @@ export const createSceneLoop = (
   // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
   const runFrame = (): void => {
     // A device pixel ratio that changed (a window moved to another screen) resizes the drawing buffer at the new ratio
-    if (getPixelRatio(window.devicePixelRatio, pixelRatio) !== size.pixelRatio)
+    if (readPixelRatio() !== size.pixelRatio)
       runIsolated(() => {
         resize(size);
       });
