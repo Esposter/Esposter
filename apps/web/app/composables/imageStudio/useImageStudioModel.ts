@@ -7,8 +7,13 @@ import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageB
 import { readImageStudioPlan } from "#src/services/imageStudio/readImageStudioPlan";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
-import { getHostedAssetPreloadSet, HostedAssetPreloadStatus, useHostedAssetsPreload } from "hosted-assets";
+import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import {
+  evictUnnamedHostedAssets,
+  getHostedAssetPreloadSet,
+  HostedAssetPreloadStatus,
+  useHostedAssetsPreload,
+} from "hosted-assets";
 
 // The model on this device: whether the device can run it, what of it is still to download, and whether the worker
 // Holds it. Its status is the one value the page shows
@@ -96,6 +101,10 @@ export const useImageStudioModel = () => {
 
   onUnmounted(cancelDownload);
   onMounted(async () => {
+    // Before the room is read, since the browser counts a model an earlier lock left in the cache against that room
+    await getResultAsync(() => evictUnnamedHostedAssets(preloadSet)).match(noop, (error) => {
+      console.error(error);
+    });
     isWebGpuSupported.value = await checkWebGpuSupport();
     if (!isWebGpuSupported.value) return;
 

@@ -127,6 +127,13 @@ A successful preload SHALL delete the cached objects under its own product's sco
 - **WHEN** product A's preload fails
 - **THEN** the stale object is kept
 
+#### Scenario: A page opened on its set evicts the stale objects before it reads its room
+
+- **GIVEN** a stale object of product A in the cache, which counts against the browser's room
+- **WHEN** product A's page opens, before any download
+- **THEN** the stale object is deleted before the page reads the room a download needs
+- **AND** the object of another product is kept
+
 ### Requirement: Tests read hosted objects from a local mirror
 
 A test SHALL read a hosted object through a local mirror keyed on the object's hash, and SHALL request it from the network only when the mirror lacks it.
