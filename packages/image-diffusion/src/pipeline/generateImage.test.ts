@@ -9,6 +9,7 @@ import {
   PROMPT_PREFIX,
 } from "#src/constants";
 import { generateImage } from "#src/pipeline/generateImage";
+import { toEncoderInput } from "#src/pipeline/toEncoderInput";
 import { createSeededNoise } from "#src/sampler/createSeededNoise";
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
 import { getStartingStep } from "#src/sampler/getStartingStep";
@@ -171,7 +172,8 @@ describe(generateImage, () => {
     const STRENGTH = 0.5;
     const encoder = createSession(() => Promise.resolve({ latent: createLatent(1) }));
     const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
-    const picture = { pixels: new Uint8ClampedArray(IMAGE_SIZE * IMAGE_SIZE * 4), strength: STRENGTH };
+    // White pixels encode to ones, so the encoder's input shows which picture it was given
+    const picture = { pixels: new Uint8ClampedArray(IMAGE_SIZE * IMAGE_SIZE * 4).fill(255), strength: STRENGTH };
 
     await generateImage({ ...options, picture, sessions: { decoder, denoiser, encoder, textEncoder } });
 
@@ -184,7 +186,9 @@ describe(generateImage, () => {
       (noise) => 1 - sigma + sigma * noise,
     );
 
-    expect(encoder.run).toHaveBeenCalledExactlyOnceWith({ [SessionTensor.Image]: expect.anything() });
+    expect(encoder.run).toHaveBeenCalledExactlyOnceWith({
+      [SessionTensor.Image]: toEncoderInput(picture.pixels, IMAGE_SIZE, IMAGE_SIZE),
+    });
     expect(denoiser.run).toHaveBeenCalledTimes(2 * (STEPS - startingStep));
     expect(denoiser.run).toHaveBeenNthCalledWith(1, {
       [SessionTensor.Latent]: new Tensor("float32", startingLatent, LATENT_DIMENSIONS),
@@ -192,6 +196,23 @@ describe(generateImage, () => {
       [SessionTensor.Timestep]: expect.anything(),
     });
     expect(decoder.run).toHaveBeenCalledTimes(1);
+
+    // Without a picture the steps run from the seed's noise, and the encoder never runs
+    const textOnlyEncoder = createSession(() => Promise.resolve({ latent: createLatent(1) }));
+    const textOnlyDenoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+
+    await generateImage({
+      ...options,
+      sessions: { decoder, denoiser: textOnlyDenoiser, encoder: textOnlyEncoder, textEncoder },
+    });
+
+    expect(textOnlyEncoder.run).not.toHaveBeenCalled();
+    expect(textOnlyDenoiser.run).toHaveBeenCalledTimes(DENOISER_CALLS);
+    expect(textOnlyDenoiser.run).toHaveBeenNthCalledWith(1, {
+      [SessionTensor.Latent]: new Tensor("float32", createSeededNoise(options.seed, LATENT_LENGTH), LATENT_DIMENSIONS),
+      [SessionTensor.PromptEmbeds]: expect.anything(),
+      [SessionTensor.Timestep]: expect.anything(),
+    });
   });
 
   // At a strength of one the picture is mixed in at a noise level of one, which keeps only the seed's noise. The start
