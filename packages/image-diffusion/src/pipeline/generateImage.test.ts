@@ -5,6 +5,7 @@ import {
   IMAGE_SIZE_STEP,
   LATENT_CHANNELS,
   LATENT_DOWNSCALE,
+  MAX_PROMPT_TOKENS,
   PROMPT_PREFIX,
 } from "#src/constants";
 import { generateImage } from "#src/pipeline/generateImage";
@@ -138,6 +139,47 @@ describe(generateImage, () => {
     expect.hasAssertions();
 
     await expectCancelledDuringCall(DENOISER_CALLS);
+  });
+
+  // A tokenizer whose user prompt is the given number of tokens long, its negative prompt one token
+  const tokenizeToLength =
+    (length: number) =>
+    (text: string): number[] =>
+      Array.from({ length: text.endsWith(PROMPT) ? length : 1 }, () => 0);
+
+  test("a prompt of the token limit is generated", async () => {
+    expect.hasAssertions();
+
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+
+    await generateImage({
+      ...options,
+      sessions: { decoder, denoiser, textEncoder },
+      tokenize: tokenizeToLength(MAX_PROMPT_TOKENS),
+    });
+
+    expect(textEncoder.run).toHaveBeenCalledTimes(2);
+    expect(decoder.run).toHaveBeenCalledTimes(1);
+  });
+
+  test("a prompt one token over the limit is refused before any model runs", async () => {
+    expect.hasAssertions();
+
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+    const encoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
+
+    await expect(
+      generateImage({
+        ...options,
+        sessions: { decoder, denoiser, textEncoder: encoder },
+        tokenize: tokenizeToLength(MAX_PROMPT_TOKENS + 1),
+      }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[PromptTooLongError: A prompt is over the 256 tokens the text encoder reads]`,
+    );
+    expect(encoder.run).not.toHaveBeenCalled();
+    expect(denoiser.run).not.toHaveBeenCalled();
+    expect(decoder.run).not.toHaveBeenCalled();
   });
 
   test("refuses a side the denoiser cannot cut into patches", async () => {

@@ -12,6 +12,7 @@ import {
   MAX_PROMPT_TOKENS,
   PROMPT_PREFIX,
 } from "#src/constants";
+import { PromptTooLongError } from "#src/models/PromptTooLongError";
 import { SessionTensor } from "#src/models/SessionTensor";
 import { getFloat32Tensor } from "#src/pipeline/getFloat32Tensor";
 import { toRgbaPixels } from "#src/pipeline/toRgbaPixels";
@@ -23,8 +24,7 @@ import { Tensor } from "onnxruntime-common";
 
 // Each prompt is encoded once, the denoiser runs once per step (twice on the steps the guidance covers),
 // And the decoder runs once on the final latent
-const encodePrompt = async (textEncoder: DiffusionSession, tokenIds: number[]): Promise<Tensor> => {
-  const ids = tokenIds.slice(0, MAX_PROMPT_TOKENS);
+const encodePrompt = async (textEncoder: DiffusionSession, ids: number[]): Promise<Tensor> => {
   const encoded = await textEncoder.run({
     [SessionTensor.InputIds]: new Tensor("int64", BigInt64Array.from(ids, BigInt), [1, ids.length]),
     [SessionTensor.AttentionMask]: new Tensor(
@@ -45,10 +45,14 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
       `each side of an image is a multiple of ${IMAGE_SIZE_STEP}`,
     );
 
-  const promptEmbeds = await encodePrompt(sessions.textEncoder, tokenize(PROMPT_PREFIX + prompt));
+  const promptIds = tokenize(PROMPT_PREFIX + prompt);
   // The negative prompt carries the same prefix. The reference workflow's negative node reads "generate images"
   // Where its positive node reads "generate anime images", and the prefix kept here is the positive node's, for both
-  const negativeEmbeds = await encodePrompt(sessions.textEncoder, tokenize(PROMPT_PREFIX + negativePrompt));
+  const negativeIds = tokenize(PROMPT_PREFIX + negativePrompt);
+  // A prompt past the encoder's length is refused before any encoder runs, rather than the end of it being dropped
+  if (promptIds.length > MAX_PROMPT_TOKENS || negativeIds.length > MAX_PROMPT_TOKENS) throw new PromptTooLongError();
+  const promptEmbeds = await encodePrompt(sessions.textEncoder, promptIds);
+  const negativeEmbeds = await encodePrompt(sessions.textEncoder, negativeIds);
   const latentDimensions = [1, LATENT_CHANNELS, height / LATENT_DOWNSCALE, width / LATENT_DOWNSCALE];
   const latentLength = latentDimensions.reduce((product, dimension) => product * dimension, 1);
   const sigmas = getLinearQuadraticSigmas(steps);

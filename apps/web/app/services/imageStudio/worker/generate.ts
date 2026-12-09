@@ -1,13 +1,13 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { GPU_STOPPED_MESSAGE, NEGATIVE_PROMPT } from "#src/services/imageStudio/constants";
+import { GPU_STOPPED_MESSAGE, NEGATIVE_PROMPT, PROMPT_TOO_LONG_MESSAGE } from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/worker/respond";
 import { getResultAsync, noop } from "@esposter/shared";
-import { generateImage } from "image-diffusion";
+import { generateImage, PromptTooLongError } from "image-diffusion";
 
 export const generate = async (
   { height, id, prompt, seed, steps, width }: ImageStudioGenerateRequest,
@@ -37,6 +37,12 @@ export const generate = async (
       async (error) => {
         // A cancelled generation keeps the model, since the reader stopped it and the device did nothing wrong
         if (controller.signal.aborted) throw error;
+        // A prompt the encoder cannot read is refused before any model runs, so the model stays and the GPU
+        // Is not blamed
+        if (error instanceof PromptTooLongError) {
+          respond({ errorMessage: PROMPT_TOO_LONG_MESSAGE, id, type: ImageStudioResponseType.Error });
+          return undefined;
+        }
         // A generation the GPU failed is the one a lost device or an allocation it refused leaves behind, so the
         // Sessions are dropped and the next generation creates them again
         // A release that fails here is logged rather than thrown, so the GPU message is the one the reader sees

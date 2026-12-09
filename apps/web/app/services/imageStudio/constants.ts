@@ -4,6 +4,8 @@ export const IMAGE_STUDIO_SCOPE = "image-studio";
 export const IMAGE_WORKER_STOPPED_MESSAGE = "The image worker stopped, so reload the page and try again.";
 export const GPU_STOPPED_MESSAGE =
   "Your graphics card stopped the generation, so try again with a smaller image size or fewer steps.";
+// What a reader is told when a prompt is longer than the text encoder reads, which is refused before any model runs
+export const PROMPT_TOO_LONG_MESSAGE = "This prompt is too long. Shorten it and try again.";
 // The sides of the square image a prompt makes, in pixels: standard is the default, detailed is the larger one
 export const STANDARD_IMAGE_SIZE = 512;
 export const DETAILED_IMAGE_SIZE = 1024;

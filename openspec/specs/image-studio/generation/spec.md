@@ -34,6 +34,29 @@ The page SHALL fail a generation whose GPU device is lost or whose allocation is
 - **THEN** the page shows a message saying to try again with a smaller image size or fewer steps
 - **AND** the next generation creates its sessions again
 
+### Requirement: A prompt longer than the text encoder reads is refused
+
+The pipeline SHALL refuse a prompt whose tokens, with the system prefix counted, are more than the text encoder reads, before any model runs, and SHALL NOT cut any of its text short. The page SHALL tell the reader in plain words to shorten the prompt, and the prompt SHALL stay in the form for the reader to edit.
+
+#### Scenario: A prompt of the token limit is generated
+
+- **GIVEN** a prompt whose tokens, prefix included, are exactly the encoder's limit
+- **WHEN** the user makes an image from it
+- **THEN** the image is generated from the whole prompt
+
+#### Scenario: A prompt one token over the limit is refused
+
+- **GIVEN** a prompt whose tokens, prefix included, are one more than the encoder's limit
+- **WHEN** the user makes an image from it
+- **THEN** no text encoder, denoiser or decoder run
+- **AND** the page shows "This prompt is too long. Shorten it and try again."
+- **AND** the prompt is still in the form
+
+#### Scenario: The fixed negative prompt never trips the refusal
+
+- **GIVEN** the studio's fixed negative prompt, with the system prefix counted
+- **THEN** it is well under the encoder's limit, so only the reader's prompt can be refused
+
 ### Requirement: A saved image carries its settings
 
 A saved image SHALL carry its prompt, seed, size, steps, model, sampler, guidance and the hash of the lock that names the model's files in the file.
