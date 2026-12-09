@@ -40,7 +40,7 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 | #   | Candidate                                           | Phase | Lines removed (estimate)                     | Risk          |
 | :-- | :-------------------------------------------------- | :---- | :------------------------------------------- | :------------ |
 | 1   | Survey node kinds declared once                     | 1     | none: stopped at measurement, see its record | low           |
-| 2   | Editor shell takes one declaration per editor       | 2     | about 15 to 25, net of the new declarations  | low to medium |
+| 2   | Editor shell takes one declaration per editor       | 2     | adds about 27, see the Phase 2 record        | low to medium |
 | 3   | Dashboard grid reads its options from the dashboard | none  | about 10 to 15                               | low to medium |
 | 4   | PDF viewer parts read the viewer that provides them | none  | about 20 consumer lines, net near zero       | medium        |
 | 5   | Tween on a changing value                           | none  | about 8                                      | low           |
@@ -109,6 +109,20 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 
 **Risk and proof.** Low to medium: the shell's props are typed, and the registry move is the only real change. Proof: the two scenarios of phase 2, the five editor suites (`apps/web/app/components/PageBuilder/Editor.test.ts`, `apps/web/app/components/Resource/Email/Editor.test.ts`, `apps/web/app/components/Resource/Dashboard/Editor.test.ts`, `apps/web/app/components/Resource/Whiteboard/Editor/Index.test.ts` and `apps/web/app/components/Resource/Survey/Creator/Shell.test.ts`), and one driven-browser look at each editor before and after, since the shell is what every editor's layout is drawn in.
 
+**Phase 2 record: stopped at measurement.** The phase was measured before it was built, and it stops there. As written it adds lines, and it hides no mistake the five consumers make today, so nothing is deleted and no name is swept.
+
+- **Before.** `Editor/Shell.vue` is 162 lines. The five editors are 608 lines: the page builder 136, the email editor 191, the dashboard editor 37, the whiteboard 147 and the survey creator shell 97.
+- **Net, projected from the written shape.** Each declaration sits beside its layout with the imports it needs and a `satisfies` line, and the shell takes one `definition` prop. The consumers lose 32 lines, the five declarations add 56, the shell loses 8 and the new `EditorDefinition` model file adds 11. The net is about +27. With every import left out on both sides it is about +22, so no reading of the count removes lines.
+- **Probes first.** The phase's two scenarios were written as tests against a `definition` prop and run against the current shell. Both fail: the shell reads no `layout` from a `definition` prop, so setup throws, and Vue reports the four old props as missing. The other fourteen suite tests pass, since the shell still takes its props. The probe tests are not landed, because the phase stops.
+- **Awkwardness, per editor.**
+  - Page builder: its registry closes over `announce`, `startPaletteDrag`, `getFrameGeometry`, `findings` and `resourceId`, which `usePageBuilderEditor` and the critique hold in the component. A declaration that is a function of the resource id alone cannot build it, so the registry stays in the component, which merges it into the declaration. **The registry cannot sit beside its layout.**
+  - Email: the design did not name it, but its registry also closes over the component's `view` ref, the dataset `error`, the findings and `getNodeTitle`. It cannot sit beside its layout either.
+  - Dashboard, whiteboard and survey: their registries already live in modules (`DashboardEditorRegistry`, `WhiteboardContentComponentMap`, `SurveyEditorRegistry`), so each declaration can sit beside its layout.
+  - Context: the design said four editors have no mode or tool. Two do, the dashboard (`getDashboardEditorContext` returns both empty) and the page builder. Email and survey have a mode and the whiteboard has a tool.
+  - Name maps: the dashboard and the whiteboard pass one map as both panel and region names. The declaration keeps both fields, each pointing at that map, so the one repeated pass the design named stays.
+- **Verdict.** Stop. The gain the phase promised, one declaration per editor, costs more lines in declaration files than the props it replaces. A missing prop is already a typecheck error, and the read found no wrong pair of maps, so there is no mistake for the declaration to hide. The consumers do read simpler, one binding for five, but the phase's stop rule is lines or a hidden mistake, and it meets neither.
+- **Spec requirement.** The requirement "An Editor Mounts Its Shell From One Declaration" stays in the spec delta as written, pending the owner's call. Its registry clause describes a registry this record found cannot sit beside its layout.
+
 ### 3. Dashboard grid reads its options from the dashboard (rejected)
 
 **Rejected.** The preview container draws the open dashboard, and across the seven files the chain runs through, 31 of 559 lines name a collision or compact type, so reading the options from the dashboard store would remove about 22 of them. The grid, the visual index and the group are also drawn by the published view (`apps/web/app/components/Resource/Dashboard/View.vue`), which holds its dashboard in its own instance rather than the store, so the store needs a bridge of 10 to 15 lines into the editor's state, a net of 7 to 12 lines removed. That is the trade of near-zero lines for state read from elsewhere that the PDF viewer was rejected for, so the props stay.
@@ -124,7 +138,7 @@ Two files tween a value that changes: the dungeons bar component keeps a tween r
 ## Phases
 
 1. **Survey node kinds** (candidate 1). Probes first: the two tests fail on the five maps. Then the view map and the ten consumers, then the deletion of the five maps and the sweep of their names.
-2. **Editor shell declaration** (candidate 2). The shell tests fail on the current props. Then one declaration per editor and the five editors move, with the page builder's registry decided in the phase. Then the removed props are deleted.
+2. **Editor shell declaration** (candidate 2). The shell tests fail on the current props. Then one declaration per editor and the five editors move, with the page builder's registry decided in the phase. Then the removed props are deleted. Stopped at measurement: the phase adds lines, so the Phase 2 record holds the numbers and the verdict.
 
 Each phase's tasks each name the test written first, and the scenario that test carries is quoted in the phase's first task.
 
@@ -135,6 +149,7 @@ Each phase's tasks each name the test written first, and the scenario that test 
 - **The survey view map in the app, not the engine.** Rejected: moving it into `vue-survey-engine-headless`, which would make a headless package import the app's icons and components.
 - **The editor declaration beside its layout, with the registry where it is built.** Rejected: moving every registry into `vue-editor-layout-headless`, which would make a headless package import the app's components.
 - **The context stays in each editor.** Rejected: a shell-computed context, since the selection an editor reports differs in kind, and a shell that knew all of them would be the editors' logic in one place.
+- **Phase 2 stops at measurement.** Rejected: building the editor declaration beside each layout as phase 2 was written, since it adds lines and cannot hold the two registries that close over their component (the Phase 2 record).
 
 ## Not carried
 
