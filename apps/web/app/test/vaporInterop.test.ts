@@ -1,4 +1,6 @@
 // @vitest-environment nuxt
+import type { VaporComponent } from "vue";
+
 import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import {
@@ -30,10 +32,12 @@ describe("vaporInteropPlugin", () => {
   test("a virtual-DOM component renders inside a Vapor app", () => {
     expect.hasAssertions();
 
+    // Vue types a Vapor child as a `VaporComponent`; a virtual-DOM component is one at run time, through the interop plugin
+    const VdomChild = VdomMessage as unknown as VaporComponent;
     const VaporRoot = defineVaporComponent({
       setup: () => {
-        const root = template("<div></div>")();
-        insert(createComponent(VdomMessage), root);
+        const root = document.createElement("div");
+        insert(createComponent(VdomChild), root);
         return root;
       },
     });
