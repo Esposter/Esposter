@@ -73,7 +73,7 @@ export const useSceneCanvas = (
     registry.framesDrawn.clear();
     registry.cameras.clear();
     registry.camera.value = undefined;
-    registry.draw = undefined;
+    registry.draws.clear();
     if (renderer && !isInitializing) releaseRenderer(renderer);
   });
 

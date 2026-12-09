@@ -56,6 +56,61 @@ describe(useSceneDraw, () => {
     expect(renderer.render).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.anything());
   });
 
+  test("a replaced draw torn down out of mount order leaves no unmounted draw running", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const firstVisible = shallowRef(true);
+    const secondVisible = shallowRef(true);
+    const first = vi.fn<() => boolean>(() => true);
+    const second = vi.fn<() => boolean>(() => true);
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      renderer,
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        h("div", [
+          h(
+            createScenePiece(() => {
+              useSceneCamera(new PerspectiveCamera());
+            }),
+          ),
+          firstVisible.value
+            ? h(
+                createScenePiece(() => {
+                  useSceneDraw(first);
+                }),
+              )
+            : null,
+          secondVisible.value
+            ? h(
+                createScenePiece(() => {
+                  useSceneDraw(second);
+                }),
+              )
+            : null,
+        ]),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    firstVisible.value = false;
+    await nextTick();
+    secondVisible.value = false;
+    await nextTick();
+    first.mockClear();
+    second.mockClear();
+    renderer.render.mockClear();
+    context.advance();
+
+    expect(first).not.toHaveBeenCalled();
+    expect(second).not.toHaveBeenCalled();
+    expect(renderer.render).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.anything());
+  });
+
   test("a replaced draw that draws nothing leaves the frame owed", async () => {
     expect.hasAssertions();
 

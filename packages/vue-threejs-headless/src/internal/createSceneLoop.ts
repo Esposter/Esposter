@@ -40,8 +40,8 @@ export const createSceneLoop = (
     }
     return false;
   };
-  // A piece's replaced draw stands in for the default one while the piece is mounted
-  const draw = (): boolean => (registry.draw ?? drawDefault)();
+  // The newest mounted piece's replaced draw stands in for the default one, so each piece's teardown restores the rest
+  const draw = (): boolean => ([...registry.draws].at(-1) ?? drawDefault)();
   // The clock is read once per frame and handed to every callback, so they all agree on the same delta
   const readClock = (time: number): SceneClock => {
     start ??= time;

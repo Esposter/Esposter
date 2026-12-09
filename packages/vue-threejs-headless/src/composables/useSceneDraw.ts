@@ -5,9 +5,8 @@ import { onScopeDispose } from "vue";
 // Frame stays owed
 export const useSceneDraw = (draw: () => boolean): void => {
   const registry = injectSceneRegistry();
-  const previous = registry.draw;
-  registry.draw = draw;
+  registry.draws.add(draw);
   onScopeDispose(() => {
-    if (registry.draw === draw) registry.draw = previous;
+    registry.draws.delete(draw);
   });
 };
