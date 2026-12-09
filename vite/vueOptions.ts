@@ -89,6 +89,8 @@ export const VUE_OPTIONS: VueOptions = {
         },
       ],
       "vue/no-restricted-syntax": TEMPLATE_RESTRICTED_SYNTAXES,
+      // Keys compare the way the oxlint sorting rules compare names: ignoring case, and numbers by value
+      "vue/sort-keys": { caseSensitive: false, natural: true },
       // A bind whose value is its own name is the shorthand: `:foo`, not `:foo="foo"`
       "vue/v-bind-style": ["shorthand", { sameNameShorthand: "always" }],
       "vue/v-on-event-hyphenation": { autofix: true, style: "always" },
