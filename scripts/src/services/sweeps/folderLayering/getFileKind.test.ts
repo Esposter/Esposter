@@ -20,7 +20,7 @@ describe(getFileKind, () => {
     ],
     [
       "a parenthesised constant is not a function beside a schema",
-      `${ZOD_IMPORT}export const itemSchema = z.object({});\nexport const MAX_BYTES = 0;\n`,
+      `${ZOD_IMPORT}export const itemSchema = z.object({});\nexport const MAX_BYTES = (0);\n`,
       FolderLayeringKind.Model,
     ],
     [
