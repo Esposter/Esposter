@@ -8,10 +8,10 @@ vi.mock(import("#src/services/genshinParity/shared/openParityPage"));
 vi.mock(import("#src/services/genshinParity/shared/waitForRequestedFrame"));
 vi.mock(import("node:fs/promises"));
 
-const SCREEN = "PropsFixture";
-const PATH = "scene.png";
-
 describe("captureScene", () => {
+  const SCREEN = "PropsFixture";
+  const PATH = "scene.png";
+
   test("a capture whose every frame wait is answered is shot", async () => {
     expect.hasAssertions();
 

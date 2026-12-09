@@ -21,9 +21,6 @@ const { directory, hashedPaths, snapshotRoot } = await vi.hoisted(async () => {
 });
 
 const EDITED_NAME = "edited.bin";
-const FAILING_NAME = "failing.bin";
-const DRY_RUN_NAME = "dry.bin";
-const ORIGINAL = "a";
 const EDITED = "b";
 
 vi.mock(import("node:os"), async (importOriginal) => ({ ...(await importOriginal()), tmpdir: () => snapshotRoot }));
@@ -56,6 +53,10 @@ vi.mock(import("#src/services/genshinParity/reference/packPathObject"), async (i
 const sha256Of = (text: string): string => createHash("sha256").update(text).digest("hex");
 
 describe(packRecordPaths, () => {
+  const FAILING_NAME = "failing.bin";
+  const DRY_RUN_NAME = "dry.bin";
+  const ORIGINAL = "a";
+
   afterAll(() => {
     rmSync(directory, { force: true, recursive: true });
     rmSync(snapshotRoot, { force: true, recursive: true });
