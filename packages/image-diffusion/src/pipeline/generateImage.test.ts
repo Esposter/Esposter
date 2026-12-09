@@ -8,7 +8,12 @@ import {
   MAX_PROMPT_TOKENS,
   PROMPT_PREFIX,
 } from "#src/constants";
+import { SessionTensor } from "#src/models/SessionTensor";
 import { generateImage } from "#src/pipeline/generateImage";
+import { createSeededNoise } from "#src/sampler/createSeededNoise";
+import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
+import { getStartingStep } from "#src/sampler/getStartingStep";
+import { takeOne } from "@esposter/shared";
 import { Tensor } from "onnxruntime-common";
 import { describe, expect, test, vi } from "vitest";
 
@@ -24,15 +29,20 @@ describe(generateImage, () => {
   // The smallest image's latent is two positions square, sixteen channels deep
   const IMAGE_SIZE = IMAGE_SIZE_STEP;
   const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, IMAGE_SIZE / LATENT_DOWNSCALE, IMAGE_SIZE / LATENT_DOWNSCALE];
+  const LATENT_LENGTH = LATENT_CHANNELS * (IMAGE_SIZE / LATENT_DOWNSCALE) ** 2;
   const STEPS = 2;
   // Guidance covers every step, each of which calls the denoiser once for the prompt and once for the negative prompt
   const DENOISER_CALLS = STEPS * 2;
   const CANCEL_AT_CALL = 2;
   const PROMPT = "a";
   const NEGATIVE_PROMPT = "b";
+  const createLatent = (value: number): Tensor =>
+    new Tensor("float32", new Float32Array(LATENT_LENGTH).fill(value), LATENT_DIMENSIONS);
   const createVelocity = (): Tensor =>
     new Tensor("float32", new Float32Array(LATENT_CHANNELS * (IMAGE_SIZE / LATENT_DOWNSCALE) ** 2), LATENT_DIMENSIONS);
   const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
+  // A picture's encoder returns a latent of the picture's size, which the scenario below draws over
+  const pictureEncoder = createSession(() => Promise.resolve({ latent: createLatent(1) }));
   const decoder = createSession(() => Promise.resolve({ image: createImage(IMAGE_SIZE) }));
   const options = {
     guidanceScale: GUIDANCE_SCALE,
@@ -58,7 +68,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { decoder: cancellingDecoder, denoiser, textEncoder },
+        sessions: { encoder: pictureEncoder, decoder: cancellingDecoder, denoiser, textEncoder },
         signal: controller.signal,
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
@@ -69,7 +79,10 @@ describe(generateImage, () => {
 
     const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
 
-    const image = await generateImage({ ...options, sessions: { decoder, denoiser, textEncoder } });
+    const image = await generateImage({
+      ...options,
+      sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder },
+    });
 
     expect(textEncoder.run).toHaveBeenCalledTimes(2);
     expect(denoiser.run).toHaveBeenCalledTimes(DENOISER_CALLS);
@@ -95,7 +108,12 @@ describe(generateImage, () => {
     await generateImage({
       ...options,
       prompt: ANIME_TAGS,
-      sessions: { decoder: animeDecoder, denoiser: animeDenoiser, textEncoder: animeTextEncoder },
+      sessions: {
+        encoder: pictureEncoder,
+        decoder: animeDecoder,
+        denoiser: animeDenoiser,
+        textEncoder: animeTextEncoder,
+      },
       tokenize: tokenizeTags,
     });
 
@@ -120,7 +138,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { decoder: cancelDecoder, denoiser, textEncoder: cancelTextEncoder },
+        sessions: { encoder: pictureEncoder, decoder: cancelDecoder, denoiser, textEncoder: cancelTextEncoder },
         signal: controller.signal,
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
@@ -147,6 +165,35 @@ describe(generateImage, () => {
     (text: string): number[] =>
       Array.from({ length: text.endsWith(PROMPT) ? length : 1 }, () => 0);
 
+  test("an image is made from the visitor's picture", async () => {
+    expect.hasAssertions();
+
+    const STRENGTH = 0.5;
+    const encoder = createSession(() => Promise.resolve({ latent: createLatent(1) }));
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+    const picture = { pixels: new Uint8ClampedArray(IMAGE_SIZE * IMAGE_SIZE * 4), strength: STRENGTH };
+
+    await generateImage({ ...options, picture, sessions: { decoder, denoiser, encoder, textEncoder } });
+
+    // The picture is encoded once, and the denoiser starts at the schedule's noise level for the strength, from the
+    // picture's latent mixed with the seed's noise at that level, so only the steps from there on run
+    const startingStep = getStartingStep(STEPS, STRENGTH);
+    const sigma = takeOne(getLinearQuadraticSigmas(STEPS), startingStep);
+    const startingLatent = Float32Array.from(
+      createSeededNoise(options.seed, LATENT_LENGTH),
+      (noise) => 1 - sigma + sigma * noise,
+    );
+    expect(encoder.run).toHaveBeenCalledWith({
+      [SessionTensor.Image]: expect.objectContaining({ dims: [1, 3, IMAGE_SIZE, IMAGE_SIZE] }),
+    });
+    expect(denoiser.run).toHaveBeenCalledTimes(2 * (STEPS - startingStep));
+    expect(denoiser.run).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ [SessionTensor.Latent]: new Tensor("float32", startingLatent, LATENT_DIMENSIONS) }),
+    );
+    expect(decoder.run).toHaveBeenCalledTimes(1);
+  });
+
   test("a prompt of the token limit is generated", async () => {
     expect.hasAssertions();
 
@@ -154,7 +201,7 @@ describe(generateImage, () => {
 
     await generateImage({
       ...options,
-      sessions: { decoder, denoiser, textEncoder },
+      sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder },
       tokenize: tokenizeToLength(MAX_PROMPT_TOKENS),
     });
 
@@ -171,7 +218,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { decoder, denoiser, textEncoder: encoder },
+        sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder: encoder },
         tokenize: tokenizeToLength(MAX_PROMPT_TOKENS + 1),
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -191,7 +238,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { decoder, denoiser, textEncoder: encoder },
+        sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder: encoder },
         tokenize: (text) => Array.from({ length: text.endsWith(NEGATIVE_PROMPT) ? MAX_PROMPT_TOKENS + 1 : 1 }, () => 0),
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -209,7 +256,7 @@ describe(generateImage, () => {
       generateImage({
         ...options,
         height: IMAGE_SIZE + 1,
-        sessions: { decoder: textEncoder, denoiser: textEncoder, textEncoder },
+        sessions: { encoder: pictureEncoder, decoder: textEncoder, denoiser: textEncoder, textEncoder },
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: generateImage, each side of an image is a multiple of 16]`,
