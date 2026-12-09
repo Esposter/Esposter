@@ -7,7 +7,6 @@ import { CloudflareEnvironment } from "../../../packages/db-schema/src/models/cl
 import { CloudflareWorkerPurpose } from "../../../packages/db-schema/src/models/cloudflare/CloudflareWorkerPurpose.ts";
 import { RateLimiterBindings } from "../../../packages/db-schema/src/models/cloudflare/RateLimiterBinding.ts";
 import { QueueJobs } from "../../../packages/db-schema/src/models/queue/QueueJob.ts";
-import { QueueJobBindingNameMap } from "../../../packages/db-schema/src/models/queue/QueueJobBindingName.ts";
 import { StorageBuckets } from "../../../packages/db-schema/src/models/storage/StorageBucket.ts";
 import { CloudflareCoreDatabaseIdMap } from "../../../packages/db-schema/src/services/cloudflare/CloudflareCoreDatabaseIdMap.ts";
 import {
@@ -17,6 +16,7 @@ import {
 import { getCloudflareResourceName } from "../../../packages/db-schema/src/services/cloudflare/getCloudflareResourceName.ts";
 import { RateLimiterNamespaceIdMap } from "../../../packages/db-schema/src/services/cloudflare/RateLimiterNamespaceIdMap.ts";
 import { RateLimiterPointsMap } from "../../../packages/db-schema/src/services/cloudflare/RateLimiterPointsMap.ts";
+import { QueueJobBindingNameMap } from "../../../packages/db-schema/src/services/queue/QueueJobBindingName.ts";
 import { getStorageBucketBindingName } from "../../../packages/db-schema/src/services/storage/getStorageBucketBindingName.ts";
 
 // One environment's wrangler block. Wrangler does not inherit a binding, or a var, into an `env` block, so each carries
