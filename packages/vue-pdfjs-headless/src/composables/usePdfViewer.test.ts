@@ -450,7 +450,7 @@ describe(usePdfViewer, () => {
 
     matches = total;
     const { state } = mountViewer(createDocument(3));
-    state.searchQuery.value = "word";
+    state.searchQuery.value = "a";
     await nextTick();
 
     expect(state.matchesCount.value).toStrictEqual({ current, total });
@@ -484,7 +484,7 @@ describe(usePdfViewer, () => {
     matches = 2;
     const pdfDocument = shallowRef<PDFDocumentProxy | undefined>(createDocument(3));
     const { state } = mountViewer(pdfDocument);
-    state.searchQuery.value = "word";
+    state.searchQuery.value = "a";
     await flushPromises();
     pdfDocument.value = createDocument(3);
     await flushPromises();
@@ -538,7 +538,7 @@ describe(usePdfViewer, () => {
     const pdfDocument = createDocument(3);
     const { state } = mountViewer(pdfDocument);
     // The renderer keys a field's value by the field's id, which its input writes under that id
-    pdfDocument.annotationStorage.setValue("4R", { value: "Typed" });
+    pdfDocument.annotationStorage.setValue("4R", { value: "a" });
     state.download("report.pdf");
     await flushPromises();
     const [blob] = createObjectURL.mock.calls[0] ?? [];
@@ -563,7 +563,7 @@ describe(usePdfViewer, () => {
       return Promise.resolve(new Uint8Array([4, 5, 6]));
     });
     const { state } = mountViewer(pdfDocument);
-    state.download("report.pdf", "DRAFT");
+    state.download("report.pdf", "a");
     await flushPromises();
 
     // Each page's watermark is centred on the page's height, PAGE_WIDTH wide and the font size tall
@@ -584,7 +584,7 @@ describe(usePdfViewer, () => {
         pageIndex,
         rect: watermarkRect,
         rotation: 0,
-        value: "DRAFT",
+        value: "a",
       })),
     );
     expect(pdfDocument.annotationStorage.size).toBe(0);
@@ -651,7 +651,7 @@ describe(usePdfViewer, () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
     const { state } = mountViewer(createDocument(3));
     const manager = reportEditorManager([0]);
-    const error = new Error("The restore failed");
+    const error = new Error(" ");
     manager.findClonesForPage.mockRejectedValueOnce(error);
     state.drawStoredEditors();
     await flushPromises();
@@ -734,13 +734,13 @@ describe(usePdfViewer, () => {
   test("#24 highlighting the terms a document opens with", async () => {
     expect.hasAssertions();
 
-    const TERMS = ["word", "page"];
+    const TERMS = ["a", "b"];
     const { state } = mountViewer(createDocument(3), TERMS);
     await flushPromises();
     const [find] = stubs.findEvents;
 
     // The terms are the one query the search bar shows, so Next and Previous continue the search the highlight made
-    expect(state.searchQuery.value).toBe("word page");
+    expect(state.searchQuery.value).toBe("a b");
     expect(stubs.findEvents).toHaveLength(1);
     expect(find).toStrictEqual({
       caseSensitive: false,
@@ -748,7 +748,7 @@ describe(usePdfViewer, () => {
       findPrevious: false,
       highlightAll: true,
       matchDiacritics: false,
-      query: "word page",
+      query: "a b",
       type: "",
     });
   });
@@ -756,7 +756,7 @@ describe(usePdfViewer, () => {
   test("#44 following a bookmark", async () => {
     expect.hasAssertions();
 
-    const chapter = createOutlineNode("chapter", "Chapter");
+    const chapter = createOutlineNode("a", "a");
     const { state } = mountViewer(createDocument(3, createPage(), [chapter]));
     await flushPromises();
     assert(state.outline.value);
@@ -764,7 +764,7 @@ describe(usePdfViewer, () => {
     assert(item);
     state.followBookmark(item);
 
-    expect(stubs.linkService?.goToDestination).toHaveBeenCalledExactlyOnceWith("chapter");
+    expect(stubs.linkService?.goToDestination).toHaveBeenCalledExactlyOnceWith("a");
     expect(state.currentPageNumber.value).toBe(CHAPTER_PAGE);
   });
 
@@ -803,8 +803,8 @@ describe(usePdfViewer, () => {
   test("an outline that loads after a newer document is dropped", async () => {
     expect.hasAssertions();
 
-    const chapter = createOutlineNode("chapter", "Chapter");
-    const staleChapter = createOutlineNode("stale", "Stale");
+    const chapter = createOutlineNode("a", "a");
+    const staleChapter = createOutlineNode("b", "b");
     const staleOutline = Promise.withResolvers<null | PdfOutline>();
     const staleDocument = Object.assign(createDocument(3), { getOutline: () => staleOutline.promise });
     const pdfDocument = shallowRef<PDFDocumentProxy | undefined>(staleDocument);

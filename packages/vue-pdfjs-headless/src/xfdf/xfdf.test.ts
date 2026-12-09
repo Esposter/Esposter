@@ -10,8 +10,8 @@ import { describe, expect, test } from "vitest";
 const readIds = (xfdf: string) => readXfdf(xfdf, new Set()).map((freeTexts) => freeTexts.map(({ id }) => id));
 
 describe("xFDF", () => {
-  const FIRST_NOTE: PdfFreeText = { contents: "First note", id: "first", pageNumber: 1, rect: [72, 700, 300, 720] };
-  const SECOND_NOTE: PdfFreeText = { contents: "Second note", id: "second", pageNumber: 3, rect: [10, 20, 30, 40] };
+  const FIRST_NOTE: PdfFreeText = { contents: "a", id: "a", pageNumber: 1, rect: [72, 700, 300, 720] };
+  const SECOND_NOTE: PdfFreeText = { contents: "b", id: "b", pageNumber: 3, rect: [10, 20, 30, 40] };
 
   test("#69 An XFDF round trip", () => {
     expect.hasAssertions();
@@ -44,7 +44,7 @@ describe("xFDF", () => {
   test("a free text with no valid rect is named in the error", () => {
     expect.hasAssertions();
 
-    const xfdf = `<xfdf xmlns="http://ns.adobe.com/xfdf/"><annots><freetext name="a" page="0" rect="1,2,3"><contents>x</contents></freetext></annots></xfdf>`;
+    const xfdf = `<xfdf xmlns="http://ns.adobe.com/xfdf/"><annots><freetext name="a" page="0" rect="1,2,3"><contents>a</contents></freetext></annots></xfdf>`;
 
     expect(readXfdf(xfdf, new Set())).toStrictEqual(err("Free text 1 has no valid rect"));
   });

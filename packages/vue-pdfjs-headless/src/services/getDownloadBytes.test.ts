@@ -53,10 +53,10 @@ describe(getDownloadBytes, () => {
       expect.hasAssertions();
 
       const pdfDocument = await getDocument({ data: createFormPdf({ needAppearances }), verbosity: 0 }).promise;
-      pdfDocument.annotationStorage.setValue("4R", { value: "Typed" });
+      pdfDocument.annotationStorage.setValue("4R", { value: "a" });
       const bytes = await getDownloadBytes(pdfDocument, undefined);
 
-      await expect(readFieldValue(bytes)).resolves.toBe("Typed");
+      await expect(readFieldValue(bytes)).resolves.toBe("a");
     },
   );
 
@@ -90,7 +90,7 @@ describe(getDownloadBytes, () => {
     expect.hasAssertions();
 
     const { annotationStorage, pdfDocument } = createTurnedDocument();
-    await getDownloadBytes(pdfDocument, "DRAFT");
+    await getDownloadBytes(pdfDocument, "a");
     const [, entry] = annotationStorage.setValue.mock.calls[0] ?? [];
     assert(entry);
     const { rect } = entry as PdfFreeTextEntry;

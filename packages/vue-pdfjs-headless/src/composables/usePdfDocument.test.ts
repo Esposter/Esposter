@@ -19,9 +19,9 @@ const createTask = (promise: Promise<unknown>) =>
   }) as unknown as PDFDocumentLoadingTask;
 
 describe(usePdfDocument, () => {
-  const url = "/document.pdf";
-  const otherUrl = "/other.pdf";
-  const WORKER_SOURCE = "/worker.mjs";
+  const url = "a";
+  const otherUrl = "b";
+  const WORKER_SOURCE = "a";
   const NEED_PASSWORD = 1;
   const INCORRECT_PASSWORD = 2;
   const PASSWORD = " ";
