@@ -316,6 +316,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/prefer-pug-lang": "error",
       "vue/prefer-template": "error",
       "vue/prefer-true-attribute-shorthand": "error",
+      "vue/prefer-v-model": "error",
       "vue/prop-name-casing": "error",
       "vue/quote-props": "error",
       "vue/require-component-is": "error",

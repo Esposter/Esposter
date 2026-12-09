@@ -51,12 +51,7 @@ const directionItems = DatasetOrderDirections.map((value) => ({ title: value, va
     </div>
     <div v-if="order" flex flex-col gap-1 w-48>
       <UiFieldLabel label="Direction" />
-      <UiSelect
-        :model-value="order.direction"
-        :items="directionItems"
-        label="Direction"
-        @update:model-value="order.direction = $event"
-      />
+      <UiSelect v-model="order.direction" :items="directionItems" label="Direction" />
     </div>
   </div>
 </template>
