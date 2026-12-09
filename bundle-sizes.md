@@ -68,8 +68,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | nuxt-security-module       | **/*.d.ts                     |   13142 |   12.8 |
 | survey-expression          | index.js                      |   13119 |   12.8 |
 | vue-editor-layout-headless | **/*.js                       |   12877 |   12.6 |
+| image-diffusion            | **/*.js                       |   11163 |   10.9 |
 | vue-pdfjs-headless         | **/*.d.ts                     |   11117 |   10.9 |
-| image-diffusion            | **/*.js                       |   10998 |   10.7 |
 | unplugin-pwa-nuxt          | **/*.js                       |    9924 |    9.7 |
 | vue-editor-layout-headless | **/*.d.ts                     |    9910 |    9.7 |
 | genshin-interface          | constants.js                  |    9732 |    9.5 |
@@ -101,7 +101,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | tresjs-nuxt                | index.js                      |    2862 |    2.8 |
 | @esposter/db-mock          | index.js                      |    2786 |    2.7 |
 | vue-editor-layout-headless | index.js                      |    2743 |    2.7 |
-| image-diffusion            | **/*.d.ts                     |    2539 |    2.5 |
+| image-diffusion            | **/*.d.ts                     |    2615 |    2.6 |
 | keyframe-store             | **/*.d.ts                     |    2496 |    2.4 |
 | @esposter/shared-node      | **/*.d.ts                     |    2471 |    2.4 |
 | unplugin-pwa-nuxt          | index.js                      |    2328 |    2.3 |
@@ -192,4 +192,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 187 files, 13589115 bytes, 13270.6 KiB, 12.96 MiB
+**Total:** 187 files, 13589356 bytes, 13270.9 KiB, 12.96 MiB
