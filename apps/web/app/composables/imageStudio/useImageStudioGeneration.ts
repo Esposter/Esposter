@@ -49,14 +49,18 @@ export const useImageStudioGeneration = () => {
           guidanceScale: settings.guidanceScale,
           height: settings.size,
           negativePrompt: settings.negativePrompt,
-          picture:
-            pictureFile === undefined
-              ? undefined
-              : { pixels: await toPicturePixels(pictureFile, settings.size), strength: settings.pictureStrength },
           prompt: settings.prompt,
           seed: settings.seed,
           steps: settings.steps,
           width: settings.size,
+          ...(pictureFile === undefined
+            ? {}
+            : {
+                picture: {
+                  pixels: await toPicturePixels(pictureFile, settings.size),
+                  strength: settings.pictureStrength,
+                },
+              }),
         },
         (step, steps) => {
           generationProgress.value = step / steps;

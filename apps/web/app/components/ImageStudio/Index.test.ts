@@ -20,7 +20,7 @@ import { useLayoutStore } from "#src/store/layout";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { getHostedAssetUrl } from "hosted-assets";
+import { getHostedAssetUrl, HOSTED_ASSETS_DOWNLOAD_CONCURRENCY } from "hosted-assets";
 import { GUIDANCE_SCALE } from "image-diffusion";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -47,6 +47,12 @@ const { cancel, fileBytes, generate, imageStudioLock, load } = vi.hoisted(() => 
           extension: ".onnx",
           scope: "image-studio",
           sha256: "2".repeat(64),
+        },
+        "image-studio/neta-lumina/encoder.onnx": {
+          bytes: size,
+          extension: ".onnx",
+          scope: "image-studio",
+          sha256: "7".repeat(64),
         },
         "image-studio/neta-lumina/text_encoder.onnx": {
           bytes: size,
@@ -160,7 +166,7 @@ const startDownload = async (component: VueWrapper) => {
 
 describe("imageStudio", () => {
   // The model's files and the runtime's two wasm parts, which the page downloads with the model
-  const MODEL_SIZE = "3.0 MB";
+  const MODEL_SIZE = "3.5 MB";
   const FREE_BYTES = 1_000_000;
   let cache: ReturnType<typeof createMockCache>;
   let fetchSpy: FetchSpy;
@@ -267,7 +273,7 @@ describe("imageStudio", () => {
     const component = await mountImageStudio();
 
     expect(findDownloadButton(component).attributes("disabled")).toBeDefined();
-    expect(component.text()).toContain("so free 2.0 MB more");
+    expect(component.text()).toContain("so free 2.5 MB more");
   });
 
   test("a browser that does not say its free space still lets the user download", async () => {
@@ -283,7 +289,7 @@ describe("imageStudio", () => {
   test("a download shows its progress", async () => {
     expect.hasAssertions();
 
-    // Two of the six files arrive, so a third of the model is held
+    // Two of the seven files arrive, so 1.0 MB of the model is held
     fetchSpy = stubFetch([
       urlOf("image-studio/neta-lumina/decoder.onnx"),
       urlOf("image-studio/neta-lumina/denoiser.onnx"),
@@ -291,7 +297,7 @@ describe("imageStudio", () => {
     const component = await mountImageStudio();
     await startDownload(component);
 
-    expect(component.text()).toContain("1.0 MB of 3.0 MB");
+    expect(component.text()).toContain("1.0 MB of 3.5 MB");
     expect(component.text()).toContain("1 minute left");
 
     // Cancelled once its progress is seen, so the two files it still waits on are not left in flight for later tests
@@ -318,8 +324,8 @@ describe("imageStudio", () => {
     await startDownload(component);
     await findButton(component, "Cancel download").trigger("click");
 
-    // Every file was requested once and none again, since a cancelled file is not retried
-    expect(fetchSpy).toHaveBeenCalledTimes(6);
+    // Only the files in flight were requested, each once, and the file queued behind them is never requested
+    expect(fetchSpy).toHaveBeenCalledTimes(HOSTED_ASSETS_DOWNLOAD_CONCURRENCY);
     expect(fetchSpy.mock.calls.every(([, init]) => init?.signal?.aborted)).toBe(true);
   });
 
@@ -343,6 +349,7 @@ describe("imageStudio", () => {
     await startDownload(component);
 
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
+      urlOf("image-studio/neta-lumina/encoder.onnx"),
       urlOf("image-studio/neta-lumina/text_encoder.onnx"),
       urlOf("image-studio/neta-lumina/tokenizer.json.gz"),
       urlOf("image-studio/ort-wasm-simd-threaded.asyncify.part0of2.wasm"),
