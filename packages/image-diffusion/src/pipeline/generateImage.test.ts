@@ -194,6 +194,30 @@ describe(generateImage, () => {
     expect(decoder.run).toHaveBeenCalledTimes(1);
   });
 
+  // At a strength of one the picture's latent is mixed in at a noise level of one, which leaves only the seed's noise, so
+  // the start is the text-to-image one and the encoder has nothing to contribute
+  test("a picture at a strength of one starts from the seed's noise and runs no encoder", async () => {
+    expect.hasAssertions();
+
+    const encoder = createSession(() => Promise.resolve({ latent: createLatent(1) }));
+    const denoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
+    const picture = { pixels: new Uint8ClampedArray(IMAGE_SIZE * IMAGE_SIZE * 4), strength: 1 };
+
+    await generateImage({ ...options, picture, sessions: { decoder, denoiser, encoder, textEncoder } });
+
+    expect(encoder.run).not.toHaveBeenCalled();
+    expect(denoiser.run).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({
+        [SessionTensor.Latent]: new Tensor(
+          "float32",
+          createSeededNoise(options.seed, LATENT_LENGTH),
+          LATENT_DIMENSIONS,
+        ),
+      }),
+    );
+  });
+
   test("a prompt of the token limit is generated", async () => {
     expect.hasAssertions();
 
