@@ -7,8 +7,7 @@ Words alone are a poor way to say where things stand, how a figure is posed or w
 ## What Changes
 
 - A visitor can start from a picture of their own, or one the studio made, and choose how far to move from it.
-- A visitor can mark part of a picture and have only that part drawn again.
-- Both run in the browser on the studio's own model.
+- It runs in the browser on the studio's own model.
 
 ## Capabilities
 

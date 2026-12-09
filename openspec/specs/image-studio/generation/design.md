@@ -75,3 +75,4 @@ A lost device or a refused allocation releases the sessions, and the next genera
 ## Sources
 
 - [onnxruntime-web](https://www.npmjs.com/package/onnxruntime-web) — the browsers its WebGPU backend lists.
+- [Neta Lumina's model card](https://huggingface.co/neta-art/Neta-Lumina) — its recommended sampler, steps and CFG. The studio keeps the card's scheduler and guidance range and departs on the sampler and step count.

@@ -110,3 +110,13 @@ The page SHALL NOT load the runtime's wasm from a lock that names fewer parts th
 - **WHEN** the page reads the model's session files
 - **THEN** the page reports no session files
 - **AND** no part of the runtime is joined
+
+### Requirement: Anime Model
+
+The studio SHALL make its images with a model trained on anime pictures and their tags.
+
+#### Scenario: an image is made by the anime model
+
+- **GIVEN** a visitor who has loaded the studio's model
+- **WHEN** they create an image from anime tags
+- **THEN** the anime model draws it
