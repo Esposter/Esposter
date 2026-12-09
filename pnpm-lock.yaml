@@ -509,8 +509,8 @@ catalogs:
       specifier: ^1.54.0
       version: 1.54.0
     miniflare:
-      specifier: 5.20261207.0
-      version: 5.20261207.0
+      specifier: 5.20261207.1
+      version: 5.20261207.1
     minisearch:
       specifier: ^7.2.0
       version: 7.2.0
@@ -653,8 +653,8 @@ catalogs:
       specifier: ^4.0.0
       version: 4.0.0
     wrangler:
-      specifier: ^4.172.0
-      version: 4.172.0
+      specifier: ^4.172.1
+      version: 4.172.1
     write-excel-file:
       specifier: ^4.1.9
       version: 4.1.9
@@ -828,7 +828,7 @@ importers:
         version: 14.0.3
       wrangler:
         specifier: 'catalog:'
-        version: 4.172.0(@types/node@26.6.11)(vitest@5.1.2)
+        version: 4.172.1(@types/node@26.6.11)(vitest@5.1.2)
 
   apps/realtime:
     dependencies:
@@ -871,7 +871,7 @@ importers:
         version: 26.6.11
       wrangler:
         specifier: 'catalog:'
-        version: 4.172.0(@types/node@26.6.11)(vitest@5.1.2)
+        version: 4.172.1(@types/node@26.6.11)(vitest@5.1.2)
 
   apps/web:
     dependencies:
@@ -1253,7 +1253,7 @@ importers:
         version: 4.0.0(supports-color@10.2.2)
       wrangler:
         specifier: 'catalog:'
-        version: 4.172.0(@types/node@26.6.11)(vitest@5.1.2)
+        version: 4.172.1(@types/node@26.6.11)(vitest@5.1.2)
 
   packages/configuration:
     devDependencies:
@@ -1359,7 +1359,7 @@ importers:
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261207.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       miniflare:
         specifier: 'catalog:'
-        version: 5.20261207.0(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11)
+        version: 5.20261207.1(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11)
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.11)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -8706,8 +8706,8 @@ packages:
     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
     engines: {node: '>=18'}
 
-  miniflare@5.20261207.0:
-    resolution: {integrity: sha512-3y9//Uy7zv87kvpmaZ1uenv0lpKrohsoYNYo/yHshHwZcdII359NPcnir+9iKGrEm4/2X5e3Coh8EO4ptweXQQ==}
+  miniflare@5.20261207.1:
+    resolution: {integrity: sha512-GnsYrwst8LwY15YjhY5T0+v/cZeLeSwXqlzqjbjluFjhIhuSFnFggaTEb5xBUX5Oa5zd2GZORSOiro114WRXkA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@cloudflare/workers-types': '*'
@@ -11208,8 +11208,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  wrangler@4.172.0:
-    resolution: {integrity: sha512-H6eeAv+fcnzttejkg9Lovm7HyObVH8YDhrDCfFt1zzHHT7tqRMAER1MyV8uqRnTauCpuYuYG4vY1d4i58ongNA==}
+  wrangler@4.172.1:
+    resolution: {integrity: sha512-SbuDOa55HmlQp1f4WhAMYeswaQUcpdonZ7k1QxduwtP6HV/pve56VqodAiPAkbHEVqV9/ZWZbJI1ZN8CEGdWaQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -18346,7 +18346,7 @@ snapshots:
 
   mimic-function@5.0.1: {}
 
-  miniflare@5.20261207.0(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11):
+  miniflare@5.20261207.1(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11):
     dependencies:
       '@cloudflare/workers-types': 5.20261207.1
       '@cspotcode/source-map-support': 0.8.1
@@ -21737,7 +21737,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261207.1
       '@cloudflare/workerd-windows-64': 1.20261207.1
 
-  wrangler@4.172.0(@types/node@26.6.11)(vitest@5.1.2):
+  wrangler@4.172.1(@types/node@26.6.11)(vitest@5.1.2):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)
@@ -21748,7 +21748,7 @@ snapshots:
       cloudflare: 5.2.0
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261207.0(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11)
+      miniflare: 5.20261207.1(@cloudflare/workers-types@5.20261207.1)(@types/node@26.6.11)
       path-to-regexp: 6.3.0
       undici: 7.30.2
       unenv: 2.0.0-rc.24
