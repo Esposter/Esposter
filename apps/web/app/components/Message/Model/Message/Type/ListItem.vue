@@ -6,7 +6,7 @@ interface Props extends Pick<MessageComponentProps, "isPreview"> {
 }
 
 defineSlots<{ default: () => VNode; prepend?: () => VNode }>();
-const { isPreview } = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <!-- One message's row, as Discord lays one out: the author's column on the left, and the message beside it, never

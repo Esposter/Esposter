@@ -12,7 +12,7 @@ interface Props extends Pick<MessageComponentProps, "active" | "isPreview" | "me
 }
 
 defineSlots<{ default: () => VNode }>();
-const { isPreview } = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <template>

@@ -6,7 +6,7 @@ import { UiToken } from "#src/models/ui/UiToken";
 
 interface Props extends MessageComponentProps {}
 
-const { isPreview, message } = defineProps<Props>();
+const { message } = defineProps<Props>();
 const isCallEnded = computed(() => Boolean(message.message));
 const formattedDuration = computed(() => {
   if (!isCallEnded.value) return "";

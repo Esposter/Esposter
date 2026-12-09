@@ -5,7 +5,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 
 interface Props extends MessageComponentProps {}
 
-const { isPreview } = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <template>

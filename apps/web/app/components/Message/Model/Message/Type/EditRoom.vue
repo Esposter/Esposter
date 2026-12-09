@@ -6,7 +6,7 @@ import { useRoomDialogStore } from "#src/store/message/room/dialog";
 
 interface Props extends MessageComponentProps {}
 
-const { isPreview } = defineProps<Props>();
+defineProps<Props>();
 const roomDialogStore = useRoomDialogStore();
 const { isEditRoomDialogOpen } = storeToRefs(roomDialogStore);
 </script>
