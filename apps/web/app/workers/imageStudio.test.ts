@@ -19,8 +19,10 @@ import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The sessions are fakes chosen by the graph's own bytes, which a suite writes as the graph's name
-const { create, tokenCount } = vi.hoisted(() => ({
+const { create, picturePixels, tokenCount } = vi.hoisted(() => ({
   create: vi.fn<(graph: Uint8Array) => Promise<ImageStudioSession>>(),
+  // The picture's pixels, which the canvas draws; a suite sets what the draw resolves to
+  picturePixels: vi.fn<(file: File, size: number) => Promise<Uint8ClampedArray>>(),
   // How many tokens the tokenizer makes of a text, a single one unless a test says otherwise
   tokenCount: vi.fn<(text: string) => number>(() => 1),
 }));
@@ -34,6 +36,7 @@ vi.mock(import("#src/services/imageStudio/worker/createPromptTokenizer"), () => 
 vi.mock(import("#src/services/imageStudio/worker/readGzippedText"), () => ({
   readGzippedText: () => Promise.resolve("{}"),
 }));
+vi.mock(import("#src/services/imageStudio/toPicturePixels"), () => ({ toPicturePixels: picturePixels }));
 
 // Holds every file of the model in a cache, as a visit that downloaded it leaves the device
 const holdFiles = async () => {
@@ -104,6 +107,10 @@ describe("imageStudio", () => {
         if (name === "denoiser") return denoiserRun(feeds);
         if (name === "textEncoder")
           return Promise.resolve({ prompt_embeds: new Tensor("float32", new Float32Array(1), [1, 1, 1]) });
+        if (name === "encoder")
+          return Promise.resolve({
+            latent: new Tensor("float32", new Float32Array(LATENT_CHANNELS * 4), LATENT_DIMENSIONS),
+          });
         return Promise.resolve({
           image: new Tensor("float32", new Float32Array(3 * SIZE * SIZE).fill(-1), [1, 3, SIZE, SIZE]),
         });
@@ -179,6 +186,41 @@ describe("imageStudio", () => {
       image: expect.anything(),
       type: ImageStudioResponseType.Image,
     });
+  });
+
+  test("the worker draws a picture at the image's size, and the image starts from it", async () => {
+    expect.hasAssertions();
+
+    picturePixels.mockResolvedValue(new Uint8ClampedArray(SIZE * SIZE * 4));
+    await holdFiles();
+    const { post, scope } = await loadWorker();
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+    const file = new File([], "picture.png", { type: "image/png" });
+    await post({ ...generateRequest(2), picture: { file, strength: 0.5 } });
+
+    expect(picturePixels).toHaveBeenCalledExactlyOnceWith(file, SIZE);
+    expect(scope.postMessage).toHaveBeenLastCalledWith({
+      id: 2,
+      image: expect.anything(),
+      type: ImageStudioResponseType.Image,
+    });
+  });
+
+  // The picture is still being read when the cancel arrives, so the generation must stop before its first step
+  test("a cancel that arrives while the picture is read stops the generation before it runs", async () => {
+    expect.hasAssertions();
+
+    const pixels = Promise.withResolvers<Uint8ClampedArray>();
+    picturePixels.mockReturnValue(pixels.promise);
+    await holdFiles();
+    const { post, scope, send, waitForSynchronizedFunctions } = await loadWorker();
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+    send({ ...generateRequest(2), picture: { file: new File([], "picture.png"), strength: 0.5 } });
+    send({ id: 2, method: ImageStudioMethod.Cancel });
+    pixels.resolve(new Uint8ClampedArray(SIZE * SIZE * 4));
+    await waitForSynchronizedFunctions();
+
+    expect(scope.postMessage).toHaveBeenLastCalledWith({ id: 2, type: ImageStudioResponseType.Cancelled });
   });
 
   test("a prompt past the encoder's limit is refused with the prompt's message, and the model stays", async () => {

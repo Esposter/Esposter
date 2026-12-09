@@ -6,6 +6,7 @@ import {
   NEGATIVE_PROMPT_TOO_LONG_MESSAGE,
   PROMPT_TOO_LONG_MESSAGE,
 } from "#src/services/imageStudio/constants";
+import { toPicturePixels } from "#src/services/imageStudio/toPicturePixels";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
@@ -21,6 +22,12 @@ export const generate = async (
     // Cancelled while it waited its turn
     controller.signal.throwIfAborted();
     const model = await readLoadedModel();
+    // The picture is drawn here, after the generation is registered, so a cancel that arrives while it is read stops the
+    // generation rather than being lost on the page
+    const startingPicture =
+      picture === undefined
+        ? undefined
+        : { pixels: await toPicturePixels(picture.file, width), strength: picture.strength };
     return getResultAsync(() =>
       generateImage({
         guidanceScale,
@@ -29,7 +36,7 @@ export const generate = async (
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });
         },
-        picture,
+        picture: startingPicture,
         prompt,
         seed,
         sessions: model.sessions,

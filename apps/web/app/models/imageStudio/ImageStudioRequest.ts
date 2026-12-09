@@ -1,6 +1,6 @@
 import type { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
+import type { ImageStudioPicture } from "#src/models/imageStudio/ImageStudioPicture";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
-import type { Picture } from "image-diffusion";
 
 // What the page asks the worker to do: load the model's files, generate an image from a prompt, or cancel a generation
 export type ImageStudioRequest =
@@ -11,8 +11,9 @@ export type ImageStudioRequest =
       id: number;
       method: typeof ImageStudioMethod.Generate;
       negativePrompt: string;
-      // The picture the image starts from, already drawn at the image's size, or none to draw it from the seed's noise
-      picture?: Picture;
+      // The picture the image starts from, which the worker draws at the image's size, or none to draw it from the seed's
+      // noise
+      picture?: ImageStudioPicture;
       prompt: string;
       seed: number;
       steps: number;

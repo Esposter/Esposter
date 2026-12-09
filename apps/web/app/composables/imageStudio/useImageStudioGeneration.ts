@@ -5,7 +5,6 @@ import { MODEL_NAME, SAMPLER_NAME } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
-import { toPicturePixels } from "#src/services/imageStudio/toPicturePixels";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { useImageStudioPictureStore } from "#src/store/imageStudioPicture";
 import { getResultAsync } from "@esposter/shared";
@@ -41,9 +40,10 @@ export const useImageStudioGeneration = () => {
     generationProgress.value = 0;
     generationSteps.value = settings.steps;
     generationError.value = "";
-    // The picture, if one is chosen, is drawn at the image's size on this device, and only its pixels go to the worker
+    // The picture, if one is chosen, goes to the worker as its file, which the worker draws at the image's size on this
+    // device, so a cancel reaches the generation at once
     const pictureFile = pictureStore.files[0];
-    const image = await getResultAsync(async () =>
+    const image = await getResultAsync(() =>
       getImageStudioClient().generate(
         {
           guidanceScale: settings.guidanceScale,
@@ -53,14 +53,7 @@ export const useImageStudioGeneration = () => {
           seed: settings.seed,
           steps: settings.steps,
           width: settings.size,
-          ...(pictureFile === undefined
-            ? {}
-            : {
-                picture: {
-                  pixels: await toPicturePixels(pictureFile, settings.size),
-                  strength: settings.pictureStrength,
-                },
-              }),
+          ...(pictureFile === undefined ? {} : { picture: { file: pictureFile, strength: settings.pictureStrength } }),
         },
         (step, steps) => {
           generationProgress.value = step / steps;
