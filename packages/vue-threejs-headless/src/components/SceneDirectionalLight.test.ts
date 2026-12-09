@@ -13,8 +13,8 @@ describe("sceneDirectionalLight", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const intensity = shallowRef(1.4);
-    const position = shallowRef<readonly [number, number, number]>([4, 6, 5]);
+    const intensity = shallowRef(0);
+    const position = shallowRef<readonly [number, number, number]>([0, 0, 0]);
     mountSceneCanvas(renderer, () => [
       h(ScenePerspectiveCamera),
       h(SceneDirectionalLight, { intensity: intensity.value, position: position.value }),
@@ -27,12 +27,12 @@ describe("sceneDirectionalLight", () => {
     const light = scene.getObjectByProperty("type", "DirectionalLight");
     assert.instanceOf(light, DirectionalLight);
 
-    intensity.value = 0.5;
-    position.value = [1, 2, 3];
+    intensity.value = 0.1;
+    position.value = [0, 0, 0.1];
     await nextTick();
 
-    expect(light.intensity).toBe(0.5);
-    expect(light.position.toArray()).toStrictEqual([1, 2, 3]);
+    expect(light.intensity).toBe(0.1);
+    expect(light.position.toArray()).toStrictEqual([0, 0, 0.1]);
   });
 
   test("a light that unmounts disposes its shadow", async () => {
@@ -42,7 +42,7 @@ describe("sceneDirectionalLight", () => {
     const show = shallowRef(true);
     mountSceneCanvas(renderer, () => [
       h(ScenePerspectiveCamera),
-      show.value ? h(SceneDirectionalLight, { intensity: 1.4 }) : null,
+      show.value ? h(SceneDirectionalLight, { intensity: 0 }) : null,
     ]);
     await flushPromises();
 

@@ -12,8 +12,8 @@ describe("scenePerspectiveCamera", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const fov = shallowRef(50);
-    const far = shallowRef(2000);
+    const fov = shallowRef(0.1);
+    const far = shallowRef(0);
     mountSceneCanvas(renderer, () => [h(ScenePerspectiveCamera, { far: far.value, fov: fov.value })]);
     await flushPromises();
 
@@ -23,17 +23,17 @@ describe("scenePerspectiveCamera", () => {
     assert.instanceOf(camera, PerspectiveCamera);
 
     const drawn = camera.projectionMatrix.clone();
-    fov.value = 30;
+    fov.value = -1;
     await nextTick();
 
-    expect(camera.fov).toBe(30);
+    expect(camera.fov).toBe(-1);
     expect(camera.projectionMatrix.equals(drawn)).toBe(false);
 
     const rebuilt = camera.projectionMatrix.clone();
-    far.value = 500;
+    far.value = -1;
     await nextTick();
 
-    expect(camera.far).toBe(500);
+    expect(camera.far).toBe(-1);
     expect(camera.projectionMatrix.equals(rebuilt)).toBe(false);
   });
 
@@ -41,9 +41,9 @@ describe("scenePerspectiveCamera", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const rotation = shallowRef<readonly [number, number, number]>([0, 1.2, 0]);
+    const rotation = shallowRef<readonly [number, number, number]>([0, 0.1, 0]);
     mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera, { lookAt: [0, 0, 0], position: [0, 0, 5], rotation: rotation.value }),
+      h(ScenePerspectiveCamera, { lookAt: [0, 0, 0], position: [0, 0, 0.1], rotation: rotation.value }),
     ]);
     await flushPromises();
 
@@ -58,7 +58,7 @@ describe("scenePerspectiveCamera", () => {
     expect(direction.y).toBeCloseTo(0);
     expect(direction.z).toBeCloseTo(-1);
 
-    rotation.value = [0, -0.7, 0];
+    rotation.value = [0, -1, 0];
     await nextTick();
     camera.getWorldDirection(direction);
 

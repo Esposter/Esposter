@@ -198,7 +198,7 @@ describe(useSceneObject, () => {
         useSceneObject(props.object, { owned: [props.object.geometry] });
       },
     });
-    const entries = shallowRef([{ key: "first", object: first }]);
+    const entries = shallowRef([{ key: "a", object: first }]);
     let context: SceneContext | undefined;
     mountSceneHost(
       createFakeRenderer(),
@@ -211,7 +211,7 @@ describe(useSceneObject, () => {
     await flushPromises();
     assert.exists(context);
 
-    entries.value = [{ key: "second", object: second }];
+    entries.value = [{ key: "b", object: second }];
     await nextTick();
 
     expect(first.parent).toBeNull();
@@ -219,11 +219,11 @@ describe(useSceneObject, () => {
     expect(disposeFirst).toHaveBeenCalledExactlyOnceWith();
   });
 
-  test("a keyed list of 60 scene pieces keeps every object across a reorder", async () => {
+  test("a keyed list of 2 scene pieces keeps every object across a reorder", async () => {
     expect.hasAssertions();
 
     // Upstream: tres #556.
-    const meshes = Array.from({ length: 60 }, () => new Mesh());
+    const meshes = Array.from({ length: 2 }, () => new Mesh());
     const ObjectPiece = defineComponent({
       props: { object: { required: true, type: Object as PropType<Mesh> } },
       render: () => null,

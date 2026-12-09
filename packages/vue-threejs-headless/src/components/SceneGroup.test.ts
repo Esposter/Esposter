@@ -16,11 +16,11 @@ describe("sceneGroup", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const position = [1, 2, 3] as const;
+    const position = [0, 0, 0.1] as const;
     mountSceneCanvas(renderer, () => [
       h(ScenePerspectiveCamera),
       h(SceneGroup, { position }, () =>
-        h(SceneMesh, null, () => [h(SceneBoxGeometry, { width: 2 }), h(SceneStandardMaterial, { color: "#c9a25a" })]),
+        h(SceneMesh, null, () => [h(SceneBoxGeometry, { width: 0 }), h(SceneStandardMaterial, { color: "#c9a25a" })]),
       ),
     ]);
     await flushPromises();

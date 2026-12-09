@@ -107,7 +107,7 @@ describe(useSceneCanvas, () => {
   test("a createRenderer that throws goes to onError, and no piece mounts", () => {
     expect.hasAssertions();
 
-    const error = new Error("a");
+    const error = new Error(" ");
     const onError = vi.fn<(error: unknown) => void>();
     const pieceSetup = vi.fn<() => void>();
     const Host = defineComponent({
@@ -263,13 +263,13 @@ describe(useSceneCanvas, () => {
   test("the first size is the content box of the canvas's parent, as a later resize reports it", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(500);
-    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(660);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(3);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(4);
     vi.spyOn(window, "getComputedStyle").mockReturnValue({
-      paddingBottom: "10px",
-      paddingLeft: "10px",
-      paddingRight: "10px",
-      paddingTop: "10px",
+      paddingBottom: "1px",
+      paddingLeft: "1px",
+      paddingRight: "1px",
+      paddingTop: "1px",
     } as CSSStyleDeclaration);
     onTestFinished(() => {
       vi.restoreAllMocks();
@@ -284,7 +284,7 @@ describe(useSceneCanvas, () => {
     );
     await flushPromises();
 
-    expect(renderer.setSize).toHaveBeenCalledExactlyOnceWith(640, 480, false);
+    expect(renderer.setSize).toHaveBeenCalledExactlyOnceWith(2, 1, false);
   });
 
   // Upstream: tres #923.
@@ -337,7 +337,7 @@ describe(useSceneCanvas, () => {
         h(
           createScenePiece(() => {
             useSceneFrame(() => {
-              throw new Error("a");
+              throw new Error(" ");
             });
           }),
         ),
@@ -544,13 +544,13 @@ describe(useSceneCanvas, () => {
       ),
     );
     await flushPromises();
-    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
-    vi.stubGlobal("devicePixelRatio", 2);
+    resizeObserver.report([{ contentRect: { height: 1, width: 2 } } as ResizeObserverEntry]);
+    vi.stubGlobal("devicePixelRatio", 0.1);
 
     renderer.tick();
 
-    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(2);
-    expect(renderer.setSize).toHaveBeenLastCalledWith(640, 480, false);
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(0.1);
+    expect(renderer.setSize).toHaveBeenLastCalledWith(2, 1, false);
   });
 
   test("a box with no area is reported once after layout, and not at mount", async () => {

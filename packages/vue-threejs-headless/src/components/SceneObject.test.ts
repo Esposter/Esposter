@@ -79,7 +79,7 @@ describe("sceneObject", () => {
 
     // Upstream: tres #791.
     const mesh = new Mesh();
-    const position = shallowRef<readonly [number, number, number]>([1, 2, 3]);
+    const position = shallowRef<readonly [number, number, number]>([0, 0, 0.1]);
     const renderer = createFakeRenderer();
     mountSceneCanvas(renderer, () => [
       h(ScenePerspectiveCamera),
@@ -87,14 +87,14 @@ describe("sceneObject", () => {
     ]);
     await flushPromises();
 
-    expect(mesh.position.toArray()).toStrictEqual([1, 2, 3]);
+    expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
 
-    position.value = [4, 5, 6];
+    position.value = [0, 0, -1];
     await nextTick();
     await flushPromises();
 
     assert.exists(mesh.parent);
 
-    expect(mesh.position.toArray()).toStrictEqual([4, 5, 6]);
+    expect(mesh.position.toArray()).toStrictEqual([0, 0, -1]);
   });
 });

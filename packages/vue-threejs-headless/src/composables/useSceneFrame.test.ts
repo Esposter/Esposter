@@ -64,18 +64,18 @@ describe(useSceneFrame, () => {
     calls.length = 0;
 
     renderer.tick();
-    vi.advanceTimersByTime(500);
+    vi.advanceTimersByTime(1);
     renderer.tick();
 
     expect(calls).toStrictEqual(["first", "second", "draw", "first", "second", "draw"]);
     expect(clocks).toStrictEqual([
       [
         { delta: 0, elapsed: 0 },
-        { delta: 0.5, elapsed: 0.5 },
+        { delta: 0.001, elapsed: 0.001 },
       ],
       [
         { delta: 0, elapsed: 0 },
-        { delta: 0.5, elapsed: 0.5 },
+        { delta: 0.001, elapsed: 0.001 },
       ],
     ]);
   });
@@ -172,12 +172,12 @@ describe(useSceneFrame, () => {
     renderer.tick();
     renderMode.value = SceneRenderMode.Manual;
     await nextTick();
-    vi.advanceTimersByTime(10_000);
+    vi.advanceTimersByTime(1);
     context.advance();
 
     expect(clocks).toStrictEqual([
       { delta: 0, elapsed: 0 },
-      { delta: 0, elapsed: 10 },
+      { delta: 0, elapsed: 0.001 },
     ]);
   });
 });

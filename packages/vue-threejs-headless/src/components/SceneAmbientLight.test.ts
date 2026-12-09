@@ -13,7 +13,7 @@ describe("sceneAmbientLight", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const intensity = shallowRef(0.6);
+    const intensity = shallowRef(0);
     mountSceneCanvas(renderer, () => [h(ScenePerspectiveCamera), h(SceneAmbientLight, { intensity: intensity.value })]);
     await flushPromises();
 
@@ -23,11 +23,11 @@ describe("sceneAmbientLight", () => {
     const light = scene.getObjectByProperty("type", "AmbientLight");
     assert.instanceOf(light, AmbientLight);
 
-    expect(light.intensity).toBe(0.6);
+    expect(light.intensity).toBe(0);
 
-    intensity.value = 0.25;
+    intensity.value = 0.1;
     await nextTick();
 
-    expect(light.intensity).toBe(0.25);
+    expect(light.intensity).toBe(0.1);
   });
 });

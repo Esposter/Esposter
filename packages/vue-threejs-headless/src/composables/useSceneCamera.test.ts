@@ -79,12 +79,12 @@ describe(useSceneCamera, () => {
         ]),
     );
     await flushPromises();
-    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
+    resizeObserver.report([{ contentRect: { height: 1, width: 2 } } as ResizeObserverEntry]);
 
     cameraVisible.value = true;
     await flushPromises();
 
-    expect(camera.aspect).toBe(640 / 480);
+    expect(camera.aspect).toBe(2);
   });
 
   // Upstream: tres #127, #511, #848.
@@ -107,10 +107,10 @@ describe(useSceneCamera, () => {
     await flushPromises();
     const drawsBeforeResize = renderer.render.mock.calls.length;
 
-    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
+    resizeObserver.report([{ contentRect: { height: 1, width: 2 } } as ResizeObserverEntry]);
 
-    expect(renderer.setSize).toHaveBeenLastCalledWith(640, 480, false);
-    expect(camera.aspect).toBe(640 / 480);
+    expect(renderer.setSize).toHaveBeenLastCalledWith(2, 1, false);
+    expect(camera.aspect).toBe(2);
     expect(renderer.render).toHaveBeenCalledTimes(drawsBeforeResize + 1);
   });
 

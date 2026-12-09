@@ -12,9 +12,9 @@ describe("useSceneTransform", () => {
     const position = shallowRef<readonly [number, number, number]>([0, 0, 0]);
     useSceneTransform(mesh, () => ({ position: position.value }));
 
-    position.value = [1, 2, 3];
+    position.value = [0, 0, 0.1];
     await nextTick();
 
-    expect(mesh.position.toArray()).toStrictEqual([1, 2, 3]);
+    expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
   });
 });

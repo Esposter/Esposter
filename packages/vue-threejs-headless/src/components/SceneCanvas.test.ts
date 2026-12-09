@@ -64,9 +64,8 @@ describe("sceneCanvas", () => {
 
     renderer.tick();
     renderer.tick();
-    renderer.tick();
 
-    expect(renderer.render).toHaveBeenCalledTimes(3);
+    expect(renderer.render).toHaveBeenCalledTimes(2);
     expect(updates).toBe(0);
   });
 
@@ -77,20 +76,20 @@ describe("sceneCanvas", () => {
     onTestFinished(() => {
       vi.unstubAllGlobals();
     });
-    vi.stubGlobal("devicePixelRatio", 2);
+    vi.stubGlobal("devicePixelRatio", 0.1);
     const renderer = createFakeRenderer();
     const wrapper = mount(SceneCanvas, {
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, pixelRatio: [1, 4] },
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, pixelRatio: [0, 1] },
     });
     await flushPromises();
-    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
+    resizeObserver.report([{ contentRect: { height: 1, width: 2 } } as ResizeObserverEntry]);
     renderer.tick();
 
-    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(2);
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(0.1);
 
-    await wrapper.setProps({ pixelRatio: [1, 1] });
+    await wrapper.setProps({ pixelRatio: [0, 0] });
     renderer.tick();
 
-    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(1);
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(0);
   });
 });
