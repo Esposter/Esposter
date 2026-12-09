@@ -136,6 +136,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   watch(isArchiveUnlocked, (newIsArchiveUnlocked) => {
     if (newIsArchiveUnlocked) loadArchive();
   });
+  const findOfferedViewpoint = (id: string) =>
+    offeredViewpoints.value.find((viewpoint) => getViewpointInteractableId(viewpoint.id) === id);
   const start = (saved: {
     archiveKillsMap: ArchiveKills;
     archiveProgressMap: ArchiveProgress;
@@ -144,12 +146,10 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // A viewpoint offered in the world is read from its prompt, which carries the viewpoint's own id
     registerInteraction({
       kind: InteractionKind.Activate,
-      matches: ({ id }) => offeredViewpoints.value.some((viewpoint) => getViewpointInteractableId(viewpoint.id) === id),
+      matches: ({ id }) => findOfferedViewpoint(id) !== undefined,
       order: InteractionDispatchOrder.ActivateViewpoint,
       run: ({ id }) => {
-        const offeredViewpoint = offeredViewpoints.value.find(
-          (viewpoint) => getViewpointInteractableId(viewpoint.id) === id,
-        );
+        const offeredViewpoint = findOfferedViewpoint(id);
         if (offeredViewpoint) viewViewpoint(offeredViewpoint.id);
       },
     });
