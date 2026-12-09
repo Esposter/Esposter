@@ -27,37 +27,7 @@ const NuxtInvisibleLink = resolveComponent("NuxtInvisibleLink");
 </script>
 
 <template>
-  <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: the list's roving focus sets the option's
-    tabindex -->
-  <div
-    v-if="isSelected !== undefined"
-    :id
-    :="rowProps"
-    :class="{ 'text-error': item.isDanger }"
-    :aria-selected="isSelected"
-    role="option"
-    :tabindex="isTabbable ? 0 : -1"
-    ui-item
-    @click="emit('select', $event)"
-    @focus="emit('focus')"
-  >
-    <UiItemContent
-      :description="item.description"
-      :icon="item.icon"
-      :image="item.image"
-      :meaning="item.meaning"
-      :title="item.title"
-    >
-      <template v-if="$slots.mark" #mark><slot name="mark" /></template>
-      <template v-if="$slots.title" #title><slot name="title" /></template>
-      <template #append>
-        <slot name="append" />
-        <UiIcon v-if="isSelected" :meaning="UiIconMeaning.Selected" text-accent />
-      </template>
-    </UiItemContent>
-  </div>
-  <!-- oxlint-enable a11y/interactive-supports-focus -->
-  <div v-else role="listitem" flex items-center>
+  <div v-if="isSelected === undefined" role="listitem" flex items-center>
     <span v-if="item.hasLeadingSlot" pl-2 flex shrink-0 items-center><slot name="leading" /></span>
     <component
       :is="item.to ? NuxtInvisibleLink : 'button'"
@@ -87,4 +57,34 @@ const NuxtInvisibleLink = resolveComponent("NuxtInvisibleLink");
     </component>
     <slot name="actions" />
   </div>
+  <!-- oxlint-disable a11y/interactive-supports-focus -- runtime: the list's roving focus sets the option's
+    tabindex -->
+  <div
+    v-else
+    :id
+    :="rowProps"
+    :class="{ 'text-error': item.isDanger }"
+    :aria-selected="isSelected"
+    role="option"
+    :tabindex="isTabbable ? 0 : -1"
+    ui-item
+    @click="emit('select', $event)"
+    @focus="emit('focus')"
+  >
+    <UiItemContent
+      :description="item.description"
+      :icon="item.icon"
+      :image="item.image"
+      :meaning="item.meaning"
+      :title="item.title"
+    >
+      <template v-if="$slots.mark" #mark><slot name="mark" /></template>
+      <template v-if="$slots.title" #title><slot name="title" /></template>
+      <template #append>
+        <slot name="append" />
+        <UiIcon v-if="isSelected" :meaning="UiIconMeaning.Selected" text-accent />
+      </template>
+    </UiItemContent>
+  </div>
+  <!-- oxlint-enable a11y/interactive-supports-focus -->
 </template>

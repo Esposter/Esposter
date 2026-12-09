@@ -41,13 +41,13 @@ if (session.value) await readNotifications();
     <ul v-if="displayNotifications.length > 0" flex flex-col gap-3>
       <AppNotificationBellItem v-for="notification of displayNotifications" :key="notification.id" :notification />
     </ul>
-    <UiErrorState v-else-if="!isLoaded" error="Your notifications could not be loaded." @retry="readNotifications()" />
     <UiEmptyState
-      v-else
+      v-else-if="isLoaded"
       description="Whatever needs your attention lands here."
       :meaning="UiIconMeaning.Notifications"
       title="You're all caught up"
     />
+    <UiErrorState v-else error="Your notifications could not be loaded." @retry="readNotifications()" />
     <StyledWaypoint :is-active="hasMore" @change="(onComplete) => readMoreNotifications(onComplete)" />
   </UiPopover>
 </template>

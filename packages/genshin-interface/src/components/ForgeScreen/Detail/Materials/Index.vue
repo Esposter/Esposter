@@ -34,10 +34,10 @@ const emit = defineEmits<{ start: [] }>();
   <span class="amount-step amount-plus" aria-hidden="true">+</span>
   <p class="required-label">{{ requiredLabel }}</p>
   <p class="required">{{ requiredCoins }}</p>
-  <GameButton v-if="!refusalLabel" class="action" :kind="GameButtonKind.Row" tip="" @click="emit('start')">
+  <p v-if="refusalLabel" class="refusal">{{ refusalLabel }}</p>
+  <GameButton v-else class="action" :kind="GameButtonKind.Row" tip="" @click="emit('start')">
     {{ startLabel }}
   </GameButton>
-  <p v-else class="refusal">{{ refusalLabel }}</p>
 </template>
 
 <style scoped>

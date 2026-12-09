@@ -19,8 +19,7 @@ const { hasMore, isLoaded, items } = storeToRefs(pinStore);
     <template v-if="isPending">
       <MessageModelMessageListSkeletonItem v-for="i in DEFAULT_PAGE_LIMIT" :key="i" px-2 />
     </template>
-    <UiErrorState v-else-if="!isLoaded" error="The pinned messages could not be loaded." @retry="refresh()" />
-    <MessageModelMessageSearchList v-else :messages="items">
+    <MessageModelMessageSearchList v-else-if="isLoaded" :messages="items">
       <StyledWaypoint :is-active="hasMore" @change="(onComplete) => readMorePinnedMessages(onComplete)" />
       <template #noData>
         <UiEmptyState
@@ -30,5 +29,6 @@ const { hasMore, isLoaded, items } = storeToRefs(pinStore);
         />
       </template>
     </MessageModelMessageSearchList>
+    <UiErrorState v-else error="The pinned messages could not be loaded." @retry="refresh()" />
   </MessageRightSideBarPane>
 </template>

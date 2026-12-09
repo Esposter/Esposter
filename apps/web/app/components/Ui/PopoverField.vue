@@ -61,8 +61,8 @@ defineExpose({ element });
         <template #trigger>
           <UiIcon :meaning="UiIconMeaning.Date" text-muted />
           <span :id="valueId" :class="{ 'text-muted': isEmpty }" text-left flex-1 truncate>
-            <slot v-if="!isEmpty" name="value" />
-            <template v-else>{{ placeholder }}</template>
+            <template v-if="isEmpty">{{ placeholder }}</template>
+            <slot v-else name="value" />
           </span>
         </template>
         <slot />

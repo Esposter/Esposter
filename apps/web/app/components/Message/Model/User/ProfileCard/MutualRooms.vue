@@ -21,11 +21,11 @@ const items = computed(() =>
   <section flex flex-col gap-1>
     <h3 text-muted ui-title>Mutual rooms</h3>
     <UiErrorState v-if="error" :error @retry="emit('retry')" />
-    <ul v-else-if="!mutualRooms" aria-busy="true" flex flex-col>
+    <UiList v-else-if="mutualRooms" :items label="Mutual rooms" />
+    <ul v-else aria-busy="true" flex flex-col>
       <li v-for="index of 3" :key="index">
         <UiListRowSkeleton />
       </li>
     </ul>
-    <UiList v-else :items label="Mutual rooms" />
   </section>
 </template>

@@ -26,8 +26,7 @@ const json = computed(() => JSON.stringify(results.value, undefined, 2));
 </script>
 
 <template>
-  <ResourceSurveyRunner v-if="!results" :document @complete="(answers) => (results = answers)" />
-  <div v-else flex flex-col gap-4 ui-body>
+  <div v-if="results" flex flex-col gap-4 ui-body>
     <UiTabs v-model="view" :items="viewItems" label="How the results are shown">
       <template #default="{ value }">
         <div v-if="value === SurveyPreviewResultView.Table" of-x-auto>
@@ -55,4 +54,5 @@ const json = computed(() => JSON.stringify(results.value, undefined, 2));
       }"
     >Preview Survey Again</UiButton>
   </div>
+  <ResourceSurveyRunner v-else :document @complete="(answers) => (results = answers)" />
 </template>

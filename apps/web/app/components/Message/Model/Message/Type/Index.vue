@@ -27,12 +27,12 @@ const messageHtml = useMessageHtml(
         />
         <UiAvatar mt-6 :image="creator.image" :name="creator.name" />
       </div>
-      <UiAvatar v-else-if="!isSameBatch" :image="creator.image" :name="creator.name" />
       <!-- A message that continues its author's batch shows its time in the author's column, and only while it is the
            Row being acted on -->
-      <span v-else :class="{ 'op-0': !active }" text-sm text-muted text-center>
+      <span v-else-if="isSameBatch" :class="{ 'op-0': !active }" text-sm text-muted text-center>
         {{ getShortTimeLabel(message.createdAt) }}
       </span>
+      <UiAvatar v-else :image="creator.image" :name="creator.name" />
     </template>
     <MessageModelMessageReplyTitle v-if="message.replyToId || !isSameBatch" :creator :message />
     <!-- A forward only adds the quote rail and its label — the body underneath is the same one every other

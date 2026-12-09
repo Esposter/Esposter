@@ -102,8 +102,7 @@ watch(isDark, (newIsDark) => {
       absolute
       @retry="reloadNuxtApp()"
     />
-    <UiSkeleton v-else-if="!isDrawn" inset-0 absolute />
-    <template v-else>
+    <template v-else-if="isDrawn">
       <VisualDesmosAnimateButton v-if="!isAnimating" z-1 @click="animate()" />
       <VisualDesmosWindowControls
         z-1
@@ -111,6 +110,7 @@ watch(isDark, (newIsDark) => {
         @click-right="emit('clickRight', $event)"
       />
     </template>
+    <UiSkeleton v-else inset-0 absolute />
   </div>
 </template>
 

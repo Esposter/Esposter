@@ -44,7 +44,16 @@ const prompt = computed(() => getAssistantPrompt(resource, line.value));
       <template #loading>
         <UiSkeleton h-8 />
       </template>
-      <ol v-if="!hasResourcesKey" pl-6 list-decimal flex flex-col gap-2>
+      <template v-if="hasResourcesKey">
+        <UiForm>
+          <UiTextField v-model="line" label="Ask Claude" :rules="lineRules" is-autofocus />
+        </UiForm>
+        <div v-if="line" py-1 pl-3 pr-1 flex gap-2 items-center ui-field>
+          <code flex-1 break-all>{{ prompt }}</code>
+          <UiCopyButton label="Copy prompt" :source="prompt" />
+        </div>
+      </template>
+      <ol v-else pl-6 list-decimal flex flex-col gap-2>
         <li>
           Create an API key with the Resources scope for the agent to edit with, and keep it for its connection.
           <div mt-2>
@@ -54,15 +63,6 @@ const prompt = computed(() => getAssistantPrompt(resource, line.value));
           </div>
         </li>
       </ol>
-      <template v-else>
-        <UiForm>
-          <UiTextField v-model="line" label="Ask Claude" :rules="lineRules" is-autofocus />
-        </UiForm>
-        <div v-if="line" py-1 pl-3 pr-1 flex gap-2 items-center ui-field>
-          <code flex-1 break-all>{{ prompt }}</code>
-          <UiCopyButton label="Copy prompt" :source="prompt" />
-        </div>
-      </template>
     </UiAsyncBody>
     <template v-if="hasResourcesKey" #footer>
       <UiButton :variant="UiButtonVariant.Quiet" @click="isOpen = false">Close</UiButton>

@@ -185,8 +185,9 @@ const emit = defineEmits<{
         :water-level="windriseData.water.level"
       />
     </template>
+    <WorldRealm v-if="homeRealmVisit" />
     <WorldWindrise
-      v-if="!homeRealmVisit"
+      v-else
       :ref="sceneRefs.windrise"
       :last-teleport-ats
       :trounce-blossoms
@@ -249,6 +250,5 @@ const emit = defineEmits<{
       @cold-damage="(damage) => emit('coldDamage', damage)"
       @strike="(enemy, taunt) => emit('strike', enemy, taunt)"
     />
-    <WorldRealm v-else />
   </TresCanvas>
 </template>

@@ -282,8 +282,9 @@ const { onGridKeydown, tabStopCell } = useDataTableGrid<T, TSortKey>(
               text-left
               text-nowrap
             >
+              <template v-if="column.isSortable === false">{{ column.title }}</template>
               <button
-                v-if="column.isSortable !== false"
+                v-else
                 type="button"
                 flex
                 gap-1
@@ -300,7 +301,6 @@ const { onGridKeydown, tabStopCell } = useDataTableGrid<T, TSortKey>(
                   "
                 />
               </button>
-              <template v-else>{{ column.title }}</template>
               <slot name="header" :column />
               <UiResizeHandle
                 v-if="isResizable"
