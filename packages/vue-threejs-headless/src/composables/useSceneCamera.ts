@@ -2,9 +2,9 @@ import type { SceneObjectOptions } from "#src/models/SceneObjectOptions";
 import type { PerspectiveCamera } from "three/webgpu";
 
 import { useSceneContext } from "#src/composables/useSceneContext";
-import { attachSceneObject } from "#src/internal/attachSceneObject";
-import { injectSceneRegistry } from "#src/internal/injectSceneRegistry";
-import { setCameraAspect } from "#src/internal/setCameraAspect";
+import { attachSceneObject } from "#src/internal/services/attachSceneObject";
+import { injectSceneRegistry } from "#src/internal/services/injectSceneRegistry";
+import { setCameraAspect } from "#src/internal/services/setCameraAspect";
 import { onScopeDispose } from "vue";
 
 // A camera piece attaches its camera and makes it the canvas's active camera while mounted.

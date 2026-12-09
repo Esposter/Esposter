@@ -1,16 +1,16 @@
-import type { SceneLoop } from "#src/internal/SceneLoop";
+import type { SceneLoop } from "#src/internal/models/SceneLoop";
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneSize } from "#src/models/SceneSize";
 import type { WebGPURenderer } from "three/webgpu";
 import type { ShallowRef } from "vue";
 
-import { applySceneRendererOptions } from "#src/internal/applySceneRendererOptions";
-import { SCENE_CONTEXT_KEY, SCENE_PARENT_KEY, SCENE_REGISTRY_KEY } from "#src/internal/constants";
-import { createDefaultRenderer } from "#src/internal/createDefaultRenderer";
-import { createSceneLoop } from "#src/internal/createSceneLoop";
-import { createSceneRegistry } from "#src/internal/createSceneRegistry";
-import { getContentBox } from "#src/internal/getContentBox";
+import { applySceneRendererOptions } from "#src/internal/services/applySceneRendererOptions";
+import { SCENE_CONTEXT_KEY, SCENE_PARENT_KEY, SCENE_REGISTRY_KEY } from "#src/internal/services/constants";
+import { createDefaultRenderer } from "#src/internal/services/createDefaultRenderer";
+import { createSceneLoop } from "#src/internal/services/createSceneLoop";
+import { createSceneRegistry } from "#src/internal/services/createSceneRegistry";
+import { getContentBox } from "#src/internal/services/getContentBox";
 import { SceneNotReadyError } from "#src/models/SceneNotReadyError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";

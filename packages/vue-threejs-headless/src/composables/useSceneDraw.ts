@@ -1,4 +1,4 @@
-import { injectSceneRegistry } from "#src/internal/injectSceneRegistry";
+import { injectSceneRegistry } from "#src/internal/services/injectSceneRegistry";
 import { onScopeDispose } from "vue";
 
 // Replaces the canvas's default draw while the piece is mounted. Returning false says nothing was drawn, so the

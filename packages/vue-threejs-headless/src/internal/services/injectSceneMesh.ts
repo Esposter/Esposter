@@ -1,6 +1,6 @@
 import type { Mesh } from "three/webgpu";
 
-import { SCENE_MESH_KEY } from "#src/internal/constants";
+import { SCENE_MESH_KEY } from "#src/internal/services/constants";
 import { SceneParentMissingError } from "#src/models/SceneParentMissingError";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a geometry or material piece reads the mesh above it

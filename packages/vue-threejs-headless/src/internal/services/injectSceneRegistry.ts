@@ -1,6 +1,6 @@
-import type { SceneRegistry } from "#src/internal/SceneRegistry";
+import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
 
-import { SCENE_REGISTRY_KEY } from "#src/internal/constants";
+import { SCENE_REGISTRY_KEY } from "#src/internal/services/constants";
 import { SceneParentMissingError } from "#src/models/SceneParentMissingError";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a piece reads the canvas above it

@@ -1,8 +1,8 @@
 import type { SceneObjectOptions } from "#src/models/SceneObjectOptions";
 import type { Group } from "three/webgpu";
 
-import { attachSceneObject } from "#src/internal/attachSceneObject";
-import { SCENE_PARENT_KEY } from "#src/internal/constants";
+import { attachSceneObject } from "#src/internal/services/attachSceneObject";
+import { SCENE_PARENT_KEY } from "#src/internal/services/constants";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a group provides itself to the pieces beneath it
 import { provide } from "vue";

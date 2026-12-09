@@ -1,4 +1,4 @@
-import type { SceneRegistry } from "#src/internal/SceneRegistry";
+import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
 import type { PerspectiveCamera } from "three/webgpu";
 
 import { shallowRef } from "vue";

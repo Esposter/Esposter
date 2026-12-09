@@ -1,13 +1,13 @@
-import type { SceneLoop } from "#src/internal/SceneLoop";
-import type { SceneRegistry } from "#src/internal/SceneRegistry";
+import type { SceneLoop } from "#src/internal/models/SceneLoop";
+import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneSize } from "#src/models/SceneSize";
 import type { Scene, WebGPURenderer } from "three/webgpu";
 
-import { MILLISECONDS_PER_SECOND } from "#src/internal/constants";
-import { getPixelRatio } from "#src/internal/getPixelRatio";
-import { setCameraAspect } from "#src/internal/setCameraAspect";
+import { MILLISECONDS_PER_SECOND } from "#src/internal/services/constants";
+import { getPixelRatio } from "#src/internal/services/getPixelRatio";
+import { setCameraAspect } from "#src/internal/services/setCameraAspect";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";

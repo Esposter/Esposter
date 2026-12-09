@@ -1,6 +1,6 @@
 import type { Object3D } from "three/webgpu";
 
-import { SCENE_PARENT_KEY } from "#src/internal/constants";
+import { SCENE_PARENT_KEY } from "#src/internal/services/constants";
 import { SceneParentMissingError } from "#src/models/SceneParentMissingError";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a piece reads the canvas above it

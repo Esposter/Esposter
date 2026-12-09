@@ -3,7 +3,7 @@ import type { SceneTransform } from "#src/models/SceneTransform";
 
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { useSceneTransform } from "#src/composables/useSceneTransform";
-import { SCENE_MESH_KEY } from "#src/internal/constants";
+import { SCENE_MESH_KEY } from "#src/internal/services/constants";
 import { Mesh } from "three/webgpu";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a mesh provides itself to its parts

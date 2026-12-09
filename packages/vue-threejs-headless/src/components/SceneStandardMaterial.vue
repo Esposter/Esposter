@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { injectSceneMesh } from "#src/internal/injectSceneMesh";
+import { injectSceneMesh } from "#src/internal/services/injectSceneMesh";
 import { MeshStandardMaterial } from "three/webgpu";
 import { onScopeDispose, watchEffect } from "vue";
 

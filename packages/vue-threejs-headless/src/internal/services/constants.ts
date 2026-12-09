@@ -1,4 +1,4 @@
-import type { SceneRegistry } from "#src/internal/SceneRegistry";
+import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { Mesh, Object3D } from "three/webgpu";
 import type { InjectionKey } from "vue";
