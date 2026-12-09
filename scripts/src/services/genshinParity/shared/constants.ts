@@ -170,3 +170,9 @@ export const NUMBER_SOURCE: string = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]
 // Kind was hidden or shown again and the camera has come to rest after the walk
 export const RANGE_FRAMES = 120;
 export const SETTLE_FRAMES = 30;
+// A faked clock steps one frame at a time, and a step waits, in real time, for the page to ask for its next frame: how
+// Long it waits in all, and how often it looks. A page that asks for no frame at all is stepped on after the wait
+export const FRAME_REQUEST_WAIT_MS = 2000;
+export const FRAME_REQUEST_POLL_MS = 5;
+// The seed a faked clock's page draws its random numbers from, so a scene's lightning and wildlife are the same each run
+export const PARITY_RANDOM_SEED = 0x5e_ed_00_01;

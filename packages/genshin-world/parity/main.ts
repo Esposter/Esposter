@@ -180,6 +180,7 @@ if (screen && root) {
   app.use(createPinia());
   app.mount(root);
   Reflect.set(window, "setScreenProps", (screenProps: Record<string, unknown>) => Object.assign(props, screenProps));
+  Reflect.set(window, "isSceneRendered", () => sceneContext.value !== undefined);
   Reflect.set(window, "benchScene", (frameCount: number) => benchScene(sceneContext.value, frameCount));
   Reflect.set(window, "benchLoad", (since = 0) => benchLoad(sceneContext.value, longFrames, since));
   Reflect.set(window, "getSceneCamera", () => getSceneCamera(sceneContext.value));

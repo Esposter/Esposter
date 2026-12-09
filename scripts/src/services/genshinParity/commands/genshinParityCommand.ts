@@ -41,6 +41,7 @@ import { rankCommand } from "#src/services/genshinParity/commands/rankCommand";
 import { recordCommand } from "#src/services/genshinParity/commands/recordCommand";
 import { recordingsCommand } from "#src/services/genshinParity/commands/recordingsCommand";
 import { referencesCommand } from "#src/services/genshinParity/commands/referencesCommand";
+import { scenesCommand } from "#src/services/genshinParity/commands/scenesCommand";
 import { screensCommand } from "#src/services/genshinParity/commands/screensCommand";
 import { scrollCommand } from "#src/services/genshinParity/commands/scrollCommand";
 import { shadowsCommand } from "#src/services/genshinParity/commands/shadowsCommand";
@@ -107,6 +108,7 @@ export const genshinParityCommand: CommandDef = defineCommand({
     radiance: radianceCommand,
     rank: rankCommand,
     record: recordCommand,
+    scenes: scenesCommand,
     screens: screensCommand,
     fixtures: fixturesCommand,
     probe: probeCommand,

@@ -7,6 +7,7 @@ import {
   INTERFACE_HEIGHT,
   PARITY_BACKDROP_FILE,
   PARITY_FRAME_MS,
+  PARITY_RANDOM_SEED,
   PARITY_READY_TIMEOUT_MS,
   RESOURCE_TIMING_BUFFER_SIZE,
   WITNESS_LAYOUT_PATH,
@@ -14,6 +15,7 @@ import {
 } from "#src/services/genshinParity/shared/constants";
 import { reportConsoleError } from "#src/services/genshinParity/shared/reportConsoleError";
 import { resolveParityPageRoot } from "#src/services/genshinParity/shared/resolveParityPageRoot";
+import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
 import { WITNESS_LAYOUT_FILE_NAME } from "genshin-world/sceneExport";
@@ -22,6 +24,13 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import sharp from "sharp";
+
+declare global {
+  interface Window {
+    // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
+    parityFrameRequested?: boolean;
+  }
+}
 
 // The parity page on one screen, at the game's interface height and the reference's aspect, drawn at the reference's
 // Pixel Size, once it has drawn. It launches its own Edge, with the flags an unlimited frame rate needs, and closes it
@@ -139,6 +148,25 @@ export const openParityPage = async ({
     if (isClockFaked) {
       await page.clock.install({ time: 0 });
       await page.clock.pauseAt(0);
+      // A scene's loop asks for its next frame only once the last has drawn, which takes real time. A step taken before
+      // That request fires no frame, so the frame after it covers two steps and the scene's time differs by how the steps
+      // Fell, so each request is marked here and a step waits for the mark (`waitForRequestedFrame`)
+      // The page's random numbers are seeded with it, since a scene draws lightning and wildlife from them every frame,
+      // Which a run's frames would otherwise differ by
+      await page.addInitScript((seed: number) => {
+        const requestFrame = window.requestAnimationFrame;
+        window.requestAnimationFrame = (callback: FrameRequestCallback) => {
+          window.parityFrameRequested = true;
+          return requestFrame(callback);
+        };
+        let state = seed;
+        window.Math.random = () => {
+          state = (state + 0x6d_2b_79_f5) | 0;
+          let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+          mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+          return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
+        };
+      }, PARITY_RANDOM_SEED);
     }
     const pageUrl = pageRoot ?? (await resolveParityPageRoot());
     // Opened at its load event rather than once idle, so a fetch the page issues after ready is not in the readings the
@@ -157,9 +185,13 @@ export const openParityPage = async ({
         .locator("body[data-parity-ready], body[data-parity-error]")
         .waitFor({ timeout: PARITY_READY_TIMEOUT_MS });
     let { parityError, parityReady: readyScreen } = await readPageState();
+    // A faked clock's steps wait for the page's frame requests, until one comes in too late, which a page with no frames
+    // Does once, and it is stepped on without the wait after that
+    let isFrameAwaited = isClockFaked;
     while (parityError === undefined && readyScreen === undefined) {
       /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: the page draws one frame after
          another until it is ready, and its readiness is read after the frame it drew */
+      if (isFrameAwaited) isFrameAwaited = await waitForRequestedFrame(page);
       await page.clock.runFor(PARITY_FRAME_MS);
       ({ parityError, parityReady: readyScreen } = await readPageState());
       // oxlint-enable sequential-loops/no-await-in-loop

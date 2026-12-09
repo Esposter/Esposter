@@ -1,6 +1,7 @@
 import type { ShootOptions } from "#src/models/genshinParity/shared/ShootOptions";
 
 import { ParityMotion } from "#src/models/genshinParity/shared/ParityMotion";
+import { SCENE_SCREENS } from "#src/services/genshinParity/scenes/constants";
 import { SHOTS_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { getShotPath } from "#src/services/genshinParity/shared/getShotPath";
 import { openParityPage } from "#src/services/genshinParity/shared/openParityPage";
@@ -19,7 +20,15 @@ export const shootScreen = async ({
 }: ShootOptions): Promise<string[]> => {
   await mkdir(SHOTS_DIRECTORY, { recursive: true });
   // A still is the fixture's first state; shooting at times asks the page to hold the motion it names
-  const { close, page } = await openParityPage({ ...options, motion: timesMs.length > 0 ? motion : undefined, screen });
+  // A scene's still is drawn on the faked clock, moved a frame at a time, so its frames are the same on every run: on a
+  // Real clock the scene's glide, its temporal resolve and its idle work land on different frames each time. A motion is
+  // Shot at the moments the caller sets, on the page's own clock
+  const { close, page } = await openParityPage({
+    ...options,
+    isClockFaked: SCENE_SCREENS.includes(screen) && timesMs.length === 0,
+    motion: timesMs.length > 0 ? motion : undefined,
+    screen,
+  });
   const paths = await withFinalizerAsync(
     async () => {
       const shotPaths: string[] = [];
