@@ -58,8 +58,8 @@ export const publishHostedAssetsToBucket = async (
     const key = getHostedAssetPath(record);
     return writtenPaths.has(key) || !reachablePaths.has(key);
   });
-  // The read back throws when an object's bytes are other than its name's, so each one resolves to nothing and is released
-  // With its check, rather than every object's bytes being held until the run ends
+  // The read back throws when an object's bytes are other than its name's, so each one resolves to nothing
+  // Each is released with its check, rather than every object's bytes being held until the run ends
   await settleAll(
     readBackRecords.map((record) => async () => {
       await readHostedAssetBytes(bucketClient, toHostedAssetLockObject(record));

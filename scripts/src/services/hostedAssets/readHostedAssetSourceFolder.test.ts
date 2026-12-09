@@ -101,6 +101,7 @@ describe(readHostedAssetSourceFolder, () => {
       `${TEST_FILENAME}.json`,
       `${TEST_FILENAME}/${TEST_FILENAME}.png`,
     ]);
+
     const named = await Promise.all(files.map(async ({ read, sha256 }) => getContentAddress(await read()) === sha256));
 
     expect(named).toStrictEqual([true, true]);

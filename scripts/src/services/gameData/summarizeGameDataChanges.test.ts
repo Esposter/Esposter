@@ -29,7 +29,7 @@ describe(summarizeGameDataChanges, () => {
         byteLength: json.byteLength,
         extension: ".json",
         isIndex: false,
-        read: async () => json,
+        read: () => Promise.resolve(json),
         scope: "stats/weapons",
         sha256: "2".repeat(64),
       },

@@ -1,8 +1,8 @@
 import { LINEAR_QUADRATIC_THRESHOLD_NOISE } from "#src/constants";
 
-// The noise levels a flow-matching sampler steps through, from one (pure noise) to zero (the image), as ComfyUI's
-// linear_quadratic schedule spaces them: a ramp for the first half of the steps, then a quadratic that meets it at the
-// threshold, so the noise falls slowly where the detail forms
+// The noise levels a flow-matching sampler steps through, from one (pure noise) to zero (the image).
+// ComfyUI's linear_quadratic schedule spaces them: a ramp for the first half of the steps, then a quadratic
+// The quadratic meets the ramp at the threshold, so the noise falls slowly where the detail forms
 export const getLinearQuadraticSigmas = (steps: number): number[] => {
   if (steps === 1) return [1, 0];
   const linearSteps = Math.floor(steps / 2);

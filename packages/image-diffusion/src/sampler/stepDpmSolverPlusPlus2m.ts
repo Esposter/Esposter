@@ -11,11 +11,11 @@ const getLogSignalToNoise = (sigma: number): number => {
   if (sigma === 1) return Number.NEGATIVE_INFINITY;
   return Math.log((1 - sigma) / sigma);
 };
-
-// One DPM-Solver++ (2M) step on the flow, from the velocity the denoiser predicts. Each step predicts the image from the
-// latent and the velocity, then moves the latent to the next noise level along that prediction, correcting it with the
-// step before when there is one. The first step, which starts from pure noise, and the last, which has an infinite
-// log signal-to-noise ratio, are first order, since there is no history to correct them with
+// One DPM-Solver++ (2M) step on the flow, from the velocity the denoiser predicts.
+// Each step predicts the image from the latent and the velocity, then moves the latent to the next noise level.
+// The move follows that prediction, and is corrected with the step before when there is one.
+// The first step starts from pure noise, and the last has an infinite log signal-to-noise ratio.
+// Both are first order, since there is no history to correct them with
 export const stepDpmSolverPlusPlus2m = (
   latent: Float32Array,
   velocity: Float32Array,

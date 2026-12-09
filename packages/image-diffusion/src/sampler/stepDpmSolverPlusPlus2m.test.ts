@@ -12,7 +12,7 @@ describe(stepDpmSolverPlusPlus2m, () => {
 
     let latent = LATENT;
     let previous;
-    for (let step = 0; step < SIGMAS.length - 1; step++) {
+    for (let step = 0; step < SIGMAS.length - 1; step++)
       ({ latent, previous } = stepDpmSolverPlusPlus2m(
         latent,
         new Float32Array(LATENT.length),
@@ -20,7 +20,6 @@ describe(stepDpmSolverPlusPlus2m, () => {
         takeOne(SIGMAS, step + 1),
         previous,
       ));
-    }
 
     expect(Array.from(latent, (value) => Number(value.toFixed(5)))).toStrictEqual([0.5, -1, 2]);
   });

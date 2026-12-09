@@ -21,14 +21,14 @@ export const filesPair: HostedAssetSourceFile[] = [
     byteLength: bytesA.byteLength,
     extension: ".png",
     key: `${TEST_FILENAME}.png`,
-    read: async () => bytesA,
+    read: () => Promise.resolve(bytesA),
     sha256: getContentAddress(bytesA),
   },
   {
     byteLength: bytesB.byteLength,
     extension: ".png",
     key: `${TEST_FILENAME}/${TEST_FILENAME}.png`,
-    read: async () => bytesB,
+    read: () => Promise.resolve(bytesB),
     sha256: getContentAddress(bytesB),
   },
 ];

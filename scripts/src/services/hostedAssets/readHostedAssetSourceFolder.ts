@@ -39,7 +39,8 @@ export const readHostedAssetSourceFolder = async (
       const key = toKey(directory, path);
       const name = `${folder}/${key}`;
       assertHostedAssetSource({ bytes: (await stat(path)).size, path: name });
-      // Hashed here and then released, so no file's bytes outlive its task: a publish reads each again when it stores it
+      // Hashed here and then released, so no file's bytes outlive its task.
+      // A publish reads each again when it stores it
       const bytes = await readFile(path);
       return {
         byteLength: bytes.byteLength,

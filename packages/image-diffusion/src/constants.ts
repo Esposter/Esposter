@@ -5,8 +5,8 @@ export const MAX_PROMPT_TOKENS = 256;
 // The line Neta Lumina's prompts begin with, which its text encoder reads before the prompt
 export const PROMPT_PREFIX =
   "You are an assistant designed to generate anime images based on textual prompts. <Prompt Start> ";
-// The scale classifier-free guidance applies, and the share of the steps from the first that it is applied to, since
-// the later steps change the picture too little to be worth a second denoiser call
+// The scale classifier-free guidance applies, and the share of the steps from the first that it is applied to.
+// Guidance stops at that share, since the later steps change the picture too little to be worth a second denoiser call
 export const GUIDANCE_SCALE = 4.5;
 export const GUIDANCE_STEP_FRACTION = 0.5;
 // The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's

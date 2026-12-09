@@ -11,7 +11,7 @@ export const createHostedAssetRecord = (scope: string, value: unknown, isIndex: 
     byteLength: bytes.byteLength,
     extension: HOSTED_RECORD_EXTENSION,
     isIndex,
-    read: async () => bytes,
+    read: () => Promise.resolve(bytes),
     scope,
     sha256: getContentAddress(bytes),
   };
