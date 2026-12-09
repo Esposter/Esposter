@@ -101,7 +101,7 @@ A hosted object SHALL be served from the one hosted origin with an immutable one
 
 ### Requirement: The preloader downloads every object of a lock before a game starts
 
-A product's preloader SHALL download every object its lock names that the browser's cache lacks, before the product starts, and SHALL report the bytes downloaded as the progress its loading bar shows.
+A product's preloader SHALL download every object its lock names that the browser's cache lacks, before the product starts, and SHALL report the bytes downloaded as the progress its loading bar shows. Once the downloads end, it SHALL fail, naming how many of the lock's objects are missing, when the cache does not keep an object.
 
 #### Scenario: A second visit downloads nothing
 
@@ -109,6 +109,13 @@ A product's preloader SHALL download every object its lock names that the browse
 - **WHEN** the product preloads
 - **THEN** no object is requested from the network
 - **AND** the progress reads complete
+
+#### Scenario: An object the cache does not keep fails the preload with the count
+
+- **GIVEN** a product whose download ends with an object the cache does not hold
+- **WHEN** the product preloads
+- **THEN** the preload fails, naming how many of the lock's objects are missing
+- **AND** the product does not start, and no object is evicted
 
 ### Requirement: A successful preload evicts only its own product's stale objects
 
