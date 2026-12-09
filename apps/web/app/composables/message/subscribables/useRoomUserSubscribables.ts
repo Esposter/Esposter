@@ -1,4 +1,5 @@
 import { setRoomUsers } from "#src/services/message/room/setRoomUsers";
+import { getOnlineSubscribableContext } from "#src/services/shared/getOnlineSubscribableContext";
 import { useRoomStore } from "#src/store/message/room/index";
 import { getSynchronizedFunction } from "@esposter/shared";
 

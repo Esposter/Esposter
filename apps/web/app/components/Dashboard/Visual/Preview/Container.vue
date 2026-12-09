@@ -3,6 +3,7 @@ import type { Visual } from "#shared/models/dashboard/data/Visual";
 import type { DashboardVisualEmits } from "#src/models/dashboard/DashboardVisualEmits";
 import type { CollisionMode, CompactType } from "vue-grid-layout-headless";
 
+import { onClickExceptDrag } from "#src/services/onClickExceptDrag";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { getSynchronizedFunction } from "@esposter/shared";
 

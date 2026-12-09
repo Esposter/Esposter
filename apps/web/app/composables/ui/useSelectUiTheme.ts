@@ -1,5 +1,5 @@
-import type { ResolvedThemeMode } from "#src/models/ui/ResolvedThemeMode";
 import type { UiStyle } from "#src/models/ui/UiStyle";
+import type { ResolvedThemeMode } from "#src/services/ui/ResolvedThemeMode";
 
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
 import { ThemeMode } from "#src/models/ui/ThemeMode";

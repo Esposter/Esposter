@@ -1,5 +1,6 @@
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 
 // Hands the creator's document to `save` on the shared autosave cadence each time it changes. `save` writes at once and

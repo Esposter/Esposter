@@ -1,4 +1,4 @@
-import type { ResolvedThemeMode } from "#src/models/ui/ResolvedThemeMode";
+import type { ResolvedThemeMode } from "#src/services/ui/ResolvedThemeMode";
 
 import { ThemeMode } from "#src/models/ui/ThemeMode";
 import { UiStyle } from "#src/models/ui/UiStyle";

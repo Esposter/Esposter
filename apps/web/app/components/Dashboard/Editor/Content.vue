@@ -9,6 +9,7 @@ import {
   DASHBOARD_GRID_COMMANDS,
   DASHBOARD_NO_COLUMNS,
 } from "#src/services/dashboard/constants";
+import { onClickExceptDrag } from "#src/services/onClickExceptDrag";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 

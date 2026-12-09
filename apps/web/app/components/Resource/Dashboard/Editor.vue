@@ -5,6 +5,7 @@ import { DashboardEditorRegistry } from "#src/services/dashboard/editor/Dashboar
 import { DashboardLayout } from "#src/services/dashboard/editor/DashboardLayout";
 import { getDashboardEditorContext } from "#src/services/dashboard/editor/getDashboardEditorContext";
 import { findVisual } from "#src/services/dashboard/visual/findVisual";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 

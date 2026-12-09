@@ -3,6 +3,7 @@ import type { Point } from "vue-block-editor-headless";
 import type { Context } from "vue-editor-layout-headless";
 
 import { EditorType } from "#src/models/editor/EditorType";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { getHitElementId } from "#src/services/whiteboard/gesture/getHitElementId";
 import { getHitTolerance } from "#src/services/whiteboard/gesture/getHitTolerance";
 import { getWorldPoint } from "#src/services/whiteboard/gesture/getWorldPoint";

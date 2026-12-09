@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { createDefaultSheetSettings } from "#shared/services/resource/sheet/createDefaultSheetSettings";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { DataSourceConfigurationMap } from "#src/services/resource/sheet/dataSource/DataSourceConfigurationMap";
 import {
   DataSourceTypeItemCategoryDefinitionMap,

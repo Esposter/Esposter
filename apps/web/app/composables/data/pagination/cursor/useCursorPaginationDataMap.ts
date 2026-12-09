@@ -1,7 +1,10 @@
 import type { CursorPaginationSlice } from "#src/models/pagination/cursor/CursorPaginationSlice";
 import type { Except } from "type-fest";
 
-import { createCursorPaginationSlice } from "#src/composables/data/pagination/cursor/useCursorPaginationOperationData";
+import {
+  createCursorPaginationSlice,
+  useCursorPaginationOperationData,
+} from "#src/services/data/pagination/cursor/useCursorPaginationOperationData";
 import { createEmptyPage } from "@esposter/db-schema";
 
 export const useCursorPaginationDataMap = <TItem>(

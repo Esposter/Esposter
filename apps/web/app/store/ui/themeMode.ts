@@ -1,4 +1,4 @@
-import type { ResolvedThemeMode } from "#src/models/ui/ResolvedThemeMode";
+import type { ResolvedThemeMode } from "#src/services/ui/ResolvedThemeMode";
 
 import { ThemeMode, themeModeSchema } from "#src/models/ui/ThemeMode";
 import { THEME_COOKIE_NAME, THEME_COOKIE_OPTIONS } from "#src/services/ui/constants";

@@ -4,9 +4,9 @@ import { STANDARD_TONAL_MIX_PERCENTAGE } from "#configuration/constants";
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
 import { MIN_TEXT_CONTRAST_RATIO } from "#shared/services/pageBuilder/critique/constants";
 import { getContrastRatio } from "#shared/services/pageBuilder/critique/getContrastRatio";
-import { ResolvedThemeModes } from "#src/models/ui/ResolvedThemeMode";
 import { UiStyle, UiStyles } from "#src/models/ui/UiStyle";
 import { UiToken } from "#src/models/ui/UiToken";
+import { ResolvedThemeModes } from "#src/services/ui/ResolvedThemeMode";
 import { describe, expect, test } from "vitest";
 
 // A six-digit hex colour as its sRGB channels, each from 0 to 1

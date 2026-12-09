@@ -3,6 +3,7 @@ import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
 import type { Page } from "@esposter/db-schema";
 
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { readAllResourcePages } from "#src/services/resource/readAllResourcePages";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { prependNoneSelectItem } from "#src/services/ui/prependNoneSelectItem";

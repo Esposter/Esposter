@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
 import { PAGE_TITLE_SEPARATOR } from "#shared/services/app/constants";
-import { ResolvedThemeModes } from "#src/models/ui/ResolvedThemeMode";
 import { ThemeMode } from "#src/models/ui/ThemeMode";
 import { UiToken } from "#src/models/ui/UiToken";
+import { ResolvedThemeModes } from "#src/services/ui/ResolvedThemeMode";
 import { useUiStyleStore } from "#src/store/ui/style";
 import { useThemeModeStore } from "#src/store/ui/themeMode";
 import { SITE_DESCRIPTION, SITE_NAME } from "@esposter/shared";

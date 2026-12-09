@@ -3,6 +3,7 @@ import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { WEBPAGE_DESCRIPTION_MAX_LENGTH } from "#shared/services/resource/constants";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useResourceStore } from "#src/store/resource/index";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";

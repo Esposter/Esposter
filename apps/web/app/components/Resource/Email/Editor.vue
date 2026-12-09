@@ -22,6 +22,7 @@ import {
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { getNodeTitleById } from "#src/services/pageBuilder/getNodeTitleById";
 import { PAGE_BUILDER_SELECTION_KIND_MAP } from "#src/services/pageBuilder/pageBuilderLayout";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { useEmailExportDialogStore } from "#src/store/emailEditor/exportDialog";
 import { useEmailEditorStore } from "#src/store/emailEditor/index";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";

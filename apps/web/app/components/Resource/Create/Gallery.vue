@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { CreatableResourceTypes } from "#src/models/resource/CreatableResourceType";
+import { CreatableResourceTypes } from "#src/services/resource/CreatableResourceType";
 import { ResourceTypeDescriptionMap } from "#src/services/resource/ResourceTypeDescriptionMap";
 import { RoutePath } from "@esposter/shared";
 

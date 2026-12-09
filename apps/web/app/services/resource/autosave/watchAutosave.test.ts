@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

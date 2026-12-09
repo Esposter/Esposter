@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SheetResource } from "#shared/models/resource/sheet/SheetResource";
-import type { CreatableResourceType } from "#src/models/resource/CreatableResourceType";
+import type { CreatableResourceType } from "#src/services/resource/CreatableResourceType";
 
 import { ResourceBladeSlug } from "#src/models/resource/ResourceBladeSlug";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";

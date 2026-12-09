@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
+import { watchAutosave } from "#src/services/resource/autosave/watchAutosave";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { useResourceStore } from "#src/store/resource/index";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";

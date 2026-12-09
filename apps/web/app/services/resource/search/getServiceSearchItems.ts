@@ -1,8 +1,8 @@
 import type { ResourceSearchItem } from "#src/models/resource/search/ResourceSearchItem";
 
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { CreatableResourceTypes } from "#src/models/resource/CreatableResourceType";
 import { ResourceSearchGroup } from "#src/models/resource/search/ResourceSearchGroup";
+import { CreatableResourceTypes } from "#src/services/resource/CreatableResourceType";
 import { ResourceTypeDescriptionMap } from "#src/services/resource/ResourceTypeDescriptionMap";
 import { searchItems } from "#src/services/search/searchItems";
 import { ID_SEPARATOR, RoutePath } from "@esposter/shared";

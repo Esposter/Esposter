@@ -4,6 +4,7 @@ import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { checkIsGroupTooDeep } from "#src/services/dashboard/visual/checkIsGroupTooDeep";
+import { onClickExceptDrag } from "#src/services/onClickExceptDrag";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { startExternalDrag } from "vue-grid-layout-headless";
 

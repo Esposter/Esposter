@@ -1,4 +1,5 @@
 import { getNewestMessageId } from "#src/services/message/getNewestMessageId";
+import { getOnlineSubscribableContext } from "#src/services/shared/getOnlineSubscribableContext";
 import { useDataStore } from "#src/store/message/data";
 import { useRoomEmojiStore } from "#src/store/message/room/emoji";
 import { useRoomStore } from "#src/store/message/room/index";

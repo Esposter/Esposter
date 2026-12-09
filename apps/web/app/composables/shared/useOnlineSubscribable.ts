@@ -2,6 +2,7 @@ import type { OnlineSubscribableContext } from "#src/models/shared/OnlineSubscri
 import type { Promisable } from "type-fest";
 import type { WatchSource } from "vue";
 
+import { getOnlineSubscribableContext } from "#src/services/shared/getOnlineSubscribableContext";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 
 export const useOnlineSubscribable = <TSource>(

@@ -1,6 +1,6 @@
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { CreatableResourceTypes } from "#src/models/resource/CreatableResourceType";
 import { ResourceSearchGroup } from "#src/models/resource/search/ResourceSearchGroup";
+import { CreatableResourceTypes } from "#src/services/resource/CreatableResourceType";
 import { ResourceTypeDescriptionMap } from "#src/services/resource/ResourceTypeDescriptionMap";
 import { getServiceSearchItems } from "#src/services/resource/search/getServiceSearchItems";
 import { ResourceType } from "@esposter/db-schema";

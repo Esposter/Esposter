@@ -1,5 +1,6 @@
 import type { readPostsInputSchema } from "#shared/models/db/post/ReadPostsInput";
 import type { PostKey } from "#src/models/post/PostKey";
+import type { useCursorPaginationOperationData } from "#src/services/data/pagination/cursor/useCursorPaginationOperationData";
 import type { Page, PostInPostWithRelations } from "@esposter/db-schema";
 import type { Except } from "type-fest";
 import type { z } from "zod";

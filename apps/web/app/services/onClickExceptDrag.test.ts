@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { onClickExceptDrag } from "#src/composables/onClickExceptDrag";
+import { onClickExceptDrag } from "#src/services/onClickExceptDrag";
 import { describe, expect, test, vi } from "vitest";
 
 describe(onClickExceptDrag, () => {

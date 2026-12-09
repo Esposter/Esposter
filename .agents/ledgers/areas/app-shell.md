@@ -8,8 +8,14 @@ ledger of the feature that owns them.
 - `apps/web/app/middleware`
 - `apps/web/app/plugins`
 - `apps/web/app/store` — the rest
-- `apps/web/app/composables` — `onClickExceptDrag.ts`, `useAutoSearch.test.ts`, `useAutoSearch.ts`, `useConfirmBeforeNavigation.ts`, `useCountdown.ts`, `useCursorSearcher.test.ts`, `useCursorSearcher.ts`, `useDocumentPictureInPicture.test.ts`, `useDocumentPictureInPicture.ts`, `useLogoImageUrl.ts`, `useMediaRecorder.ts`, `usePushSubscription.test.ts`, `usePushSubscription.ts`, `useReadData.test.ts`, `useReadData.ts`, `useSingletonDialog.test.ts`, `useSingletonDialog.ts`, `useSound.ts`, `useVisibleSectionIds.ts`
-- `apps/web/app/composables` — `onClickExceptDrag.test.ts`, `useMediaRecorder.test.ts`
+- `apps/web/app/composables` — `useAutoSearch.test.ts`, `useAutoSearch.ts`, `useConfirmBeforeNavigation.ts`, `useCountdown.ts`, `useCursorSearcher.test.ts`, `useCursorSearcher.ts`, `useDocumentPictureInPicture.test.ts`, `useDocumentPictureInPicture.ts`, `useLogoImageUrl.ts`, `useMediaRecorder.ts`, `usePushSubscription.test.ts`, `usePushSubscription.ts`, `useReadData.test.ts`, `useReadData.ts`, `useSingletonDialog.test.ts`, `useSingletonDialog.ts`, `useSound.ts`, `useVisibleSectionIds.ts`
+- `apps/web/app/composables` — `useMediaRecorder.test.ts`
+- `apps/web/app/services` — `onClickExceptDrag.ts`, `onClickExceptDrag.test.ts`
+- `apps/web/app/services/data/pagination/cursor` — `useCursorPaginationOperationData.ts`, `useCursorPaginationOperationData.test.ts`
+- `apps/web/app/services/resource/autosave` — `watchAutosave.ts`, `watchAutosave.test.ts`
+- `apps/web/app/services/shared` — `getOnlineSubscribableContext.ts`
+- `apps/web/app/services/resource` — `CreatableResourceType.ts`
+- `apps/web/app/services/ui` — `ResolvedThemeMode.ts`
 - `apps/web/app/util/array`, `apps/web/app/util/console`, `apps/web/app/util/device`, `apps/web/app/util/dom`, `apps/web/app/util/file`, `apps/web/app/util/math`, `apps/web/app/util/router`
 - `apps/web/app/util/text`, `apps/web/app/util/types`, `apps/web/app/util/vue`
 - `apps/web/app/types`
@@ -20,7 +26,7 @@ ledger of the feature that owns them.
 - `apps/web/app/models/shared` — `TopicsWatch.ts`
 - `apps/web/app/models/shared` — `overlay`, `pagination`
 - `apps/web/app/models/trpc`, `apps/web/app/models/ui/dragReorder`, `apps/web/app/models/ui/palette`, `apps/web/app/models/ui/schemaForm`
-- `apps/web/app/models/ui` — `BaseUiDataTableColumn.ts`, `HistoryCommandOptions.ts`, `PressMoveOutcome.ts`, `ResolvedThemeMode.ts`, `ThemeMode.ts`, `UiBreadcrumb.ts`, `UiButtonVariant.ts`, `UiCalendarEvent.ts`, `UiCalendarSlotEmits.ts`, `UiCalendarView.ts`, `UiCollapsibleVariant.ts`, `UiCommand.ts`, `UiCommandScope.ts`, `UiContextMenu.ts`, `UiContextMenuPoint.ts`, `UiContextMenuPress.ts`, `UiDataTableCell.ts`, `UiDataTableColumn.ts`, `UiDataTableDensity.ts`, `UiDialogContext.ts`, `UiDialogPlacement.ts`, `UiDialogSize.ts`, `UiGridKeyboardOptions.ts`, `UiGridPosition.ts`, `UiGridSize.ts`, `UiIconMeaning.ts`, `UiListItem.ts`, `UiMenuItem.ts`, `UiMenuOptions.ts`, `UiRule.ts`, `UiSelectItem.ts`, `UiStatus.ts`, `UiStyle.ts`, `UiStyleToken.ts`, `UiTabItem.ts`, `UiTabLink.ts`, `UiTabsVariant.ts`, `UiTextFieldType.ts`, `UiTheme.ts`, `UiToggleGroupVariant.ts`
+- `apps/web/app/models/ui` — `BaseUiDataTableColumn.ts`, `HistoryCommandOptions.ts`, `PressMoveOutcome.ts`, `ThemeMode.ts`, `UiBreadcrumb.ts`, `UiButtonVariant.ts`, `UiCalendarEvent.ts`, `UiCalendarSlotEmits.ts`, `UiCalendarView.ts`, `UiCollapsibleVariant.ts`, `UiCommand.ts`, `UiCommandScope.ts`, `UiContextMenu.ts`, `UiContextMenuPoint.ts`, `UiContextMenuPress.ts`, `UiDataTableCell.ts`, `UiDataTableColumn.ts`, `UiDataTableDensity.ts`, `UiDialogContext.ts`, `UiDialogPlacement.ts`, `UiDialogSize.ts`, `UiGridKeyboardOptions.ts`, `UiGridPosition.ts`, `UiGridSize.ts`, `UiIconMeaning.ts`, `UiListItem.ts`, `UiMenuItem.ts`, `UiMenuOptions.ts`, `UiRule.ts`, `UiSelectItem.ts`, `UiStatus.ts`, `UiStyle.ts`, `UiStyleToken.ts`, `UiTabItem.ts`, `UiTabLink.ts`, `UiTabsVariant.ts`, `UiTextFieldType.ts`, `UiTheme.ts`, `UiToggleGroupVariant.ts`
 - `apps/web/app/models/ui` — `ChoiceCommandOptions.ts`
 - `apps/web/app/models/ui` — `UiToken.ts`, `UiTooltipActivatorProps.ts`, `UiTreeItem.ts`
 - `apps/web/app/models/user`, `apps/web/app/models/visual`
