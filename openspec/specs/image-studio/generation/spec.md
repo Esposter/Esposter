@@ -59,13 +59,13 @@ The pipeline SHALL refuse a prompt whose tokens, with the system prefix counted,
 
 ### Requirement: A saved image carries its settings
 
-A saved image SHALL carry its prompt, seed, size, steps, model, sampler, guidance and the hash of the lock that names the model's files in the file.
+A saved image SHALL carry its prompt, negative prompt, seed, size, steps, model, sampler, guidance and the hash of the lock that names the model's files in the file.
 
 #### Scenario: A saved image carries its settings
 
 - **GIVEN** an image generated at the detailed size
 - **WHEN** the user saves it
-- **THEN** the PNG's text chunks hold the prompt, the seed, the size of 1024, the steps of 8, the model, the sampler, the guidance and the lock's hash
+- **THEN** the PNG's text chunks hold the prompt, the negative prompt, the seed, the size of 1024, the steps of 8, the model, the sampler, the guidance and the lock's hash
 
 ### Requirement: Studio Fills The Page
 
@@ -79,13 +79,14 @@ Once the model is ready, the page SHALL use the full width of its parent, with t
 
 ### Requirement: Settings Panel
 
-The generation settings SHALL sit in a panel to the right of the image, apart from the prompt.
+The generation settings SHALL sit in a panel to the right of the image, holding every option and the model's details: its name, its download size, its licence links and the graphics memory each size needs. The image SHALL fill the middle column with the prompt composer pinned beneath it, and that column SHALL NOT scroll on a desktop window.
 
 #### Scenario: the settings sit in a panel beside the image on a wide window
 
 - **GIVEN** a wide window and a loaded model
 - **WHEN** the Image Studio page opens
 - **THEN** the settings show to the right of the image
+- **AND** the image, the composer and every control fit the window without a scrollbar
 
 #### Scenario: a narrow window opens the settings from a button
 
@@ -95,7 +96,7 @@ The generation settings SHALL sit in a panel to the right of the image, apart fr
 
 ### Requirement: Chosen Settings
 
-The panel SHALL offer the image size, the seed and the step count, and an image SHALL be made with the values shown.
+The panel SHALL offer the image size, the seed and the step count, and under Advanced the negative prompt and the guidance scale; an image SHALL be made with the values shown.
 
 #### Scenario: an image is made with the panel's settings
 

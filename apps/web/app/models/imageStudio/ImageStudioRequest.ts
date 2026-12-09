@@ -5,9 +5,11 @@ import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudi
 export type ImageStudioRequest =
   | { files: ImageStudioSessionFiles; id: number; method: typeof ImageStudioMethod.Load }
   | {
+      guidanceScale: number;
       height: number;
       id: number;
       method: typeof ImageStudioMethod.Generate;
+      negativePrompt: string;
       prompt: string;
       seed: number;
       steps: number;

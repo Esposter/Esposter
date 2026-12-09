@@ -3,17 +3,33 @@ import {
   DETAILED_IMAGE_GRAPHICS_MEMORY_GB,
   DETAILED_IMAGE_SIZE,
   MAX_GENERATION_STEP_COUNT,
+  MAX_GUIDANCE_SCALE,
   MAX_IMAGE_STUDIO_SEED,
+  MAX_NEGATIVE_PROMPT_LENGTH,
   MIN_GENERATION_STEP_COUNT,
+  MIN_GUIDANCE_SCALE,
+  NEGATIVE_PROMPT,
   STANDARD_IMAGE_SIZE,
 } from "#src/services/imageStudio/constants";
 import { drawImageStudioSeed } from "#src/services/imageStudio/drawImageStudioSeed";
 import { getKeys, typedFromEntries } from "@esposter/shared";
+import { GUIDANCE_SCALE } from "image-diffusion";
 import { z } from "zod";
 
 // The one record of the settings, each setting once as its field with its title and its default. The drawer draws it,
 // The store starts from it, and the seed's default is drawn anew each time it is read
 export const imageStudioSettingsFormSchema = z.object({
+  guidanceScale: z
+    .number()
+    .min(MIN_GUIDANCE_SCALE)
+    .max(MAX_GUIDANCE_SCALE)
+    .meta({ title: "Guidance scale" })
+    .default(GUIDANCE_SCALE),
+  negativePrompt: z
+    .string()
+    .max(MAX_NEGATIVE_PROMPT_LENGTH)
+    .meta({ layout: { isMultiline: true }, title: "Negative prompt" })
+    .default(NEGATIVE_PROMPT),
   seed: z.int().min(0).max(MAX_IMAGE_STUDIO_SEED).meta({ title: "Seed" }).default(drawImageStudioSeed),
   size: z
     .union([

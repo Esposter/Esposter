@@ -3,6 +3,7 @@ import { ImageStudioStatus } from "#src/models/imageStudio/ImageStudioStatus";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { MODEL_NAME } from "#src/services/imageStudio/constants";
+import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 
 interface Props {
   // The model the page holds, since its settings drawer is shown once the model is ready
@@ -25,6 +26,7 @@ const {
 const {
   cancelGeneration,
   generate,
+  generatedSeed,
   generatedSize,
   generationError,
   generationProgress,
@@ -33,6 +35,10 @@ const {
   previewUrl,
   saveImage,
 } = useImageStudioGeneration();
+const imageStudioSettingsStore = useImageStudioSettingsStore();
+const { settings } = storeToRefs(imageStudioSettingsStore);
+// The composer's prompt is held here, since the canvas's examples put one in it
+const prompt = ref("");
 // A generation the device stopped leaves the status Ready, so the prompt stays written for the next try
 const status = computed(() => (isGenerating.value ? ImageStudioStatus.Generating : modelStatus.value));
 // A device that gives no storage estimate leaves its room unknown, which must not block a download, so the room
@@ -51,17 +57,24 @@ const features = [
   },
   { description: `${MODEL_NAME} is an open model under Apache-2.0.`, meaning: UiIconMeaning.Image, title: "Open" },
 ];
+// The seed of the image on the canvas goes into the panel's seed, so the next image repeats its composition
+const reuseSeed = () => {
+  settings.value.seed = generatedSeed.value;
+};
 </script>
 
-<!-- The studio fills the page, its image in the main column with the prompt under it. The landing page before the model
-  is ready keeps its centred reading column -->
+<!-- The studio is the output alone in the middle, its composer pinned under it and every option in the panel. The
+  landing page before the model is ready keeps its centred reading column -->
 <template>
-  <div p-4 flex flex-col gap-6 w-full ui-body :class="isStudio ? '' : 'mx-a max-w-3xl'">
+  <div
+    :class="
+      isStudio ? 'p-3 flex flex-col gap-3 h-full min-h-0 w-full' : 'p-4 flex flex-col gap-6 w-full mx-a max-w-3xl'
+    "
+    ui-body
+  >
     <AppDrawerButton v-if="isStudio" is-end label="Generation settings" :meaning="UiIconMeaning.Settings" self-end />
-    <header :class="{ 'py-6': !isStudio }" text-center flex flex-col gap-3 items-center>
-      <h1 :class="isStudio ? 'ui-heading' : 'ui-display'">
-        {{ isStudio ? "Image Studio" : "Make images on your own graphics card" }}
-      </h1>
+    <header v-if="!isStudio" py-6 text-center flex flex-col gap-3 items-center>
+      <h1 ui-display>Make images on your own graphics card</h1>
       <p ui-lede>{{ MODEL_NAME }} runs in your browser. Nothing you type leaves this device.</p>
     </header>
     <UiAlert v-if="status === ImageStudioStatus.Unsupported" status="warning">
@@ -93,22 +106,23 @@ const features = [
       </div>
     </template>
     <template v-else-if="isStudio">
-      <div flex flex-col gap-3 mx-a max-w-3xl w-full>
-        <ImageStudioCanvas
-          :is-generating="status === ImageStudioStatus.Generating || undefined"
-          :preview-url
-          :progress="generationProgress"
-          :size="generatedSize"
-          :steps="generationSteps"
-          @save="saveImage()"
-        />
-        <ImageStudioPromptForm
-          :is-generating="status === ImageStudioStatus.Generating || undefined"
-          @cancel="cancelGeneration()"
-          @generate="(settings) => generate(settings)"
-        />
-        <UiAlert v-if="generationError" status="error">{{ generationError }}</UiAlert>
-      </div>
+      <ImageStudioCanvas
+        :is-generating="status === ImageStudioStatus.Generating || undefined"
+        :preview-url
+        :progress="generationProgress"
+        :size="generatedSize"
+        :steps="generationSteps"
+        @pick="(example) => (prompt = example)"
+        @reuse="reuseSeed()"
+        @save="saveImage()"
+      />
+      <ImageStudioPromptForm
+        v-model="prompt"
+        :error="generationError"
+        :is-generating="status === ImageStudioStatus.Generating || undefined"
+        @cancel="cancelGeneration()"
+        @generate="(generateSettings) => generate(generateSettings)"
+      />
     </template>
     <template v-else-if="status === ImageStudioStatus.Failed">
       <UiAlert status="error">{{ failure }}</UiAlert>

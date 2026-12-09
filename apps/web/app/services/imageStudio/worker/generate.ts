@@ -1,7 +1,7 @@
 import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageStudioGenerateRequest";
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
-import { GPU_STOPPED_MESSAGE, NEGATIVE_PROMPT, PROMPT_TOO_LONG_MESSAGE } from "#src/services/imageStudio/constants";
+import { GPU_STOPPED_MESSAGE, PROMPT_TOO_LONG_MESSAGE } from "#src/services/imageStudio/constants";
 import { imageStudioWorkerState } from "#src/services/imageStudio/worker/imageStudioWorkerState";
 import { readLoadedModel } from "#src/services/imageStudio/worker/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/worker/releaseLoadedModel";
@@ -10,7 +10,7 @@ import { getResultAsync, noop } from "@esposter/shared";
 import { generateImage, PromptTooLongError } from "image-diffusion";
 
 export const generate = async (
-  { height, id, prompt, seed, steps, width }: ImageStudioGenerateRequest,
+  { guidanceScale, height, id, negativePrompt, prompt, seed, steps, width }: ImageStudioGenerateRequest,
   controller: AbortController,
 ): Promise<void> => {
   await getResultAsync(async () => {
@@ -19,8 +19,9 @@ export const generate = async (
     const model = await readLoadedModel();
     return getResultAsync(() =>
       generateImage({
+        guidanceScale,
         height,
-        negativePrompt: NEGATIVE_PROMPT,
+        negativePrompt,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });
         },

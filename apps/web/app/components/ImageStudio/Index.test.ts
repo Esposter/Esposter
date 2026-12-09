@@ -9,6 +9,7 @@ import ImageStudioPage from "#src/pages/image-studio.vue";
 import {
   DEFAULT_GENERATION_STEP_COUNT,
   MODEL_NAME,
+  NEGATIVE_PROMPT,
   SAMPLER_NAME,
   STANDARD_IMAGE_SIZE,
 } from "#src/services/imageStudio/constants";
@@ -436,7 +437,15 @@ describe("imageStudio", () => {
     await flushPromises();
 
     expect(generate.mock.calls.map(([request]) => request)).toStrictEqual([
-      { height: 1024, prompt: "a", seed: 42, steps: 4, width: 1024 },
+      {
+        guidanceScale: GUIDANCE_SCALE,
+        height: 1024,
+        negativePrompt: NEGATIVE_PROMPT,
+        prompt: "a",
+        seed: 42,
+        steps: 4,
+        width: 1024,
+      },
     ]);
   });
 
@@ -486,6 +495,7 @@ describe("imageStudio", () => {
       guidance: String(GUIDANCE_SCALE),
       lockVersion: expect.stringMatching(/^[0-9a-f]{64}$/u),
       model: MODEL_NAME,
+      negativePrompt: NEGATIVE_PROMPT,
       prompt: "a",
       sampler: SAMPLER_NAME,
       seed: String(settings.value.seed),

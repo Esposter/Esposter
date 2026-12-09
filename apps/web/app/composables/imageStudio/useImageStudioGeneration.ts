@@ -7,7 +7,6 @@ import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioCl
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { getResultAsync } from "@esposter/shared";
-import { GUIDANCE_SCALE } from "image-diffusion";
 
 const cancelGeneration = () => {
   getImageStudioClient().cancel();
@@ -21,6 +20,8 @@ export const useImageStudioGeneration = () => {
   const generationError = ref("");
   const generatedPng = shallowRef<Blob>();
   const generatedSize = ref(0);
+  // The seed the image on the canvas was made from, which the reuse button writes into the panel
+  const generatedSeed = ref(0);
   // Revoked as the image changes and as the page leaves, an image that finishes after it left getting no URL at all
   const previewUrl = useObjectUrl(generatedPng);
   // A generation nothing can show or stop is stopped, rather than left running on the GPU
@@ -40,7 +41,9 @@ export const useImageStudioGeneration = () => {
     const image = await getResultAsync(() =>
       getImageStudioClient().generate(
         {
+          guidanceScale: settings.guidanceScale,
           height: settings.size,
+          negativePrompt: settings.negativePrompt,
           prompt: settings.prompt,
           seed: settings.seed,
           steps: settings.steps,
@@ -63,9 +66,10 @@ export const useImageStudioGeneration = () => {
     // Model, which is the hash of the lock that names its files
     await getResultAsync(async () =>
       encodeImageStudioPng(image, {
-        guidance: String(GUIDANCE_SCALE),
+        guidance: String(settings.guidanceScale),
         lockVersion: await getSha256Hex(new TextEncoder().encode(JSON.stringify(imageStudioLock))),
         model: MODEL_NAME,
+        negativePrompt: settings.negativePrompt,
         prompt: settings.prompt,
         sampler: SAMPLER_NAME,
         seed: String(settings.seed),
@@ -76,6 +80,7 @@ export const useImageStudioGeneration = () => {
       (png) => {
         generatedPng.value = png;
         generatedSize.value = settings.size;
+        generatedSeed.value = settings.seed;
       },
       (error) => {
         generationError.value = error.message;
@@ -93,6 +98,7 @@ export const useImageStudioGeneration = () => {
   return {
     cancelGeneration,
     generate,
+    generatedSeed,
     generatedSize,
     generationError,
     generationProgress,

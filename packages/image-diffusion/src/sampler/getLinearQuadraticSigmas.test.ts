@@ -1,4 +1,5 @@
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
+import { jsonDateParse } from "@esposter/shared";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
@@ -14,12 +15,13 @@ describe(getLinearQuadraticSigmas, () => {
     ]);
   });
 
-  // The converter's measurement reads its schedule from the committed contract, which a build writes from this function,
-  // so a changed schedule fails here until the build has rewritten the contract. A schedule of n steps has n + 1 sigmas
+  // The converter reads its schedule from the committed contract, which a build writes from this function.
+  // A changed schedule fails here until that build has rewritten the contract.
+  // A schedule of n steps has n + 1 sigmas.
   test("the contract the converter reads carries this schedule", () => {
     expect.hasAssertions();
 
-    const contract: { linearQuadraticSigmas: number[] } = JSON.parse(
+    const contract: { linearQuadraticSigmas: number[] } = jsonDateParse(
       readFileSync(resolve(import.meta.dirname, "../generated/contract/contract.json"), "utf8"),
     );
 

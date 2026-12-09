@@ -1,6 +1,7 @@
 import type { DiffusionSession } from "#src/models/DiffusionSession";
 
 import {
+  GUIDANCE_SCALE,
   GUIDANCE_STEP_FRACTION,
   IMAGE_SIZE_STEP,
   LATENT_CHANNELS,
@@ -36,6 +37,7 @@ describe(generateImage, () => {
   const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
   const decoder = createSession(() => Promise.resolve({ image: createImage(IMAGE_SIZE) }));
   const options = {
+    guidanceScale: GUIDANCE_SCALE,
     height: IMAGE_SIZE,
     negativePrompt: NEGATIVE_PROMPT,
     prompt: PROMPT,

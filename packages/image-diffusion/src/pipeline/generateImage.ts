@@ -4,7 +4,6 @@ import type { GenerateImageOptions } from "#src/models/GenerateImageOptions";
 import type { SolverPrevious } from "#src/sampler/stepDpmSolverPlusPlus2m";
 
 import {
-  GUIDANCE_SCALE,
   GUIDANCE_STEP_FRACTION,
   IMAGE_SIZE_STEP,
   LATENT_CHANNELS,
@@ -37,7 +36,8 @@ const encodePrompt = async (textEncoder: DiffusionSession, ids: number[]): Promi
 };
 
 export const generateImage = async (options: GenerateImageOptions): Promise<GeneratedImage> => {
-  const { height, negativePrompt, onProgress, prompt, seed, sessions, signal, steps, tokenize, width } = options;
+  const { guidanceScale, height, negativePrompt, onProgress, prompt, seed, sessions, signal, steps, tokenize, width } =
+    options;
   if (height % IMAGE_SIZE_STEP !== 0 || width % IMAGE_SIZE_STEP !== 0)
     throw new InvalidOperationError(
       Operation.Create,
@@ -76,7 +76,7 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     const conditional = await denoise(latent, timestep, promptEmbeds);
     const isGuided = step + 1 <= steps * GUIDANCE_STEP_FRACTION;
     const velocity = isGuided
-      ? applyGuidance(conditional, await denoise(latent, timestep, negativeEmbeds))
+      ? applyGuidance(conditional, await denoise(latent, timestep, negativeEmbeds), guidanceScale)
       : conditional;
     const stepped = stepDpmSolverPlusPlus2m(latent, velocity, sigma, nextSigma, previous);
     latent = stepped.latent;
@@ -94,8 +94,8 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
   return { height, pixels: toRgbaPixels(image, width, height), width };
 };
 // Classifier-free guidance: the unconditional velocity pushed toward the conditional one by the guidance scale
-const applyGuidance = (conditional: Float32Array, unconditional: Float32Array): Float32Array =>
+const applyGuidance = (conditional: Float32Array, unconditional: Float32Array, guidanceScale: number): Float32Array =>
   conditional.map((value, index) => {
     const unconditionalValue = takeOne(unconditional, index);
-    return unconditionalValue + GUIDANCE_SCALE * (value - unconditionalValue);
+    return unconditionalValue + guidanceScale * (value - unconditionalValue);
   });

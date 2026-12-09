@@ -7,6 +7,7 @@ import { ImageStudioStatus } from "#src/models/imageStudio/ImageStudioStatus";
 // And the studio draws with that same model
 const imageStudioModel = useImageStudioModel();
 const isStudioReady = computed(() => imageStudioModel.status.value === ImageStudioStatus.Ready);
+const { totalBytes } = imageStudioModel;
 </script>
 
 <!-- The layout reads its drawers once, as it mounts, so the settings drawer appearing when the model is ready remounts
@@ -17,7 +18,7 @@ const isStudioReady = computed(() => imageStudioModel.status.value === ImageStud
       <ImageStudioIndex :image-studio-model />
     </template>
     <template v-if="isStudioReady" #right>
-      <ImageStudioSettingsPanel />
+      <ImageStudioSettingsPanel :total-bytes />
     </template>
   </NuxtLayout>
 </template>
