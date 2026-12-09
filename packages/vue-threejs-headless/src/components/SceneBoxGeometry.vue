@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { injectSceneMesh } from "#src/internal/services/injectSceneMesh";
-import { BoxGeometry } from "three/webgpu";
+import { ownSceneResources } from "#src/internal/services/ownSceneResources";
+import { BoxGeometry, BufferGeometry } from "three/webgpu";
 import { onScopeDispose } from "vue";
 
 // The box the mesh above it draws. Its size is read when the piece mounts: a new size is a new key
@@ -11,10 +12,13 @@ interface Props {
 }
 
 const props = defineProps<Props>();
+const mesh = injectSceneMesh();
 const geometry = new BoxGeometry(props.width, props.height, props.depth);
-injectSceneMesh().geometry = geometry;
+mesh.geometry = geometry;
+ownSceneResources([geometry]);
+// The mesh is left with an empty geometry, which draws nothing, rather than the one disposed here
 onScopeDispose(() => {
-  geometry.dispose();
+  mesh.geometry = new BufferGeometry();
 });
 </script>
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { injectSceneMesh } from "#src/internal/services/injectSceneMesh";
+import { ownSceneResources } from "#src/internal/services/ownSceneResources";
 import { MeshStandardMaterial } from "three/webgpu";
-import { onScopeDispose, watchEffect } from "vue";
+import { watchEffect } from "vue";
 
 interface Props {
   color?: string;
@@ -13,9 +14,7 @@ injectSceneMesh().material = material;
 watchEffect(() => {
   if (props.color !== undefined) material.color.set(props.color);
 });
-onScopeDispose(() => {
-  material.dispose();
-});
+ownSceneResources([material]);
 </script>
 
 <template></template>

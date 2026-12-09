@@ -46,7 +46,7 @@ A resize observer on the canvas's parent sets the renderer's size, its pixel rat
 
 ## Ownership and teardown
 
-A piece disposes the resources it owns, listed in its `owned` option, once when its scope ends, and an entry with no `dispose` is skipped. It never disposes a resource it was handed, and it never clones or rewrites the object it attaches.
+A piece disposes the resources it owns once, when its scope ends, through one path: the entries of an object's `owned` option, and a geometry or material the piece makes for its mesh, which it hands to the same path. An entry with no `dispose` is skipped. A geometry piece also empties its mesh's geometry when it unmounts, so a mesh never draws a geometry that was disposed. A piece never disposes a resource it was handed, and it never clones or rewrites the object it attaches.
 
 The host's teardown clears the frame lists, the cameras and the draw override, and releases the renderer: the loop is stopped and the renderer disposed, both started in one tick. A piece's teardown removes its object and disposes its owned resources. Each step is idempotent, so the two sides may run in either order. A piece's scope can end before the host's, or after it, and each resource is released once either way.
 
