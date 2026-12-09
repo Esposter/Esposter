@@ -33,7 +33,7 @@ The sessions speak one contract, which the conversion matches, its tensor names 
 
 ### Starting from a picture
 
-A picture starts the image from its own latent, noised to a level the visitor chooses. The picture is cut to its centre square and drawn at the image's size on the device, and the encoder runs once on it. The strength is that noise level. The steps start at the first step of the schedule whose noise level is at or under it, and the steps before it are skipped. The starting latent is the picture's latent at one minus that level, mixed with the seed's noise at the level, which is the flow the sampler steps along. A strength of one starts from pure noise, which is the text-to-image path, and at least one step always runs.
+A picture starts the image from its own latent, noised to a level the visitor chooses. The worker cuts the picture to its centre square and draws it at the image's size on the device, over white where it is transparent, and the encoder runs once on it. The strength is that noise level. The steps start at the first step of the schedule whose noise level is at or under it, and the steps before it are skipped. The starting latent is the picture's latent at one minus that level, mixed with the seed's noise at the level, which is the flow the sampler steps along. A strength of one starts from pure noise, which is the text-to-image path, so the encoder does not run for it. At any other strength at least one step always runs.
 
 At the default thirty steps the strengths start where the table says, and the picture keeps one minus the noise level of its latent:
 
@@ -68,24 +68,24 @@ A lost device or a refused allocation releases the sessions, and the next genera
 
 ## Key files
 
-| File                                                               | Role                                                           |
-| :----------------------------------------------------------------- | :------------------------------------------------------------- |
-| `packages/image-diffusion/src/pipeline/generateImage.ts`           | the pipeline over the four sessions, with progress and cancel  |
-| `packages/image-diffusion/src/sampler/getStartingStep.ts`          | the first step whose noise level is at or under the strength   |
-| `packages/image-diffusion/src/pipeline/mixPictureWithNoise.ts`     | the starting latent: the picture's latent mixed with the noise |
-| `packages/image-diffusion/src/pipeline/toEncoderInput.ts`          | the picture's RGBA pixels as the encoder's values in [-1, 1]   |
-| `packages/image-diffusion/src/constants.ts`                        | the guidance scale, the token limit and the system prefix      |
-| `apps/web/app/workers/imageStudio.ts`                              | the worker's entry                                             |
-| `apps/web/app/services/imageStudio/worker/generate.ts`             | one generation, and the release after a GPU failure            |
-| `apps/web/app/services/imageStudio/constants.ts`                   | the sizes, the step count, and the refusal and GPU messages    |
-| `apps/web/app/composables/imageStudio/useImageStudioGeneration.ts` | the page's side of a generation, and the cancel on leaving     |
-| `apps/web/app/services/imageStudio/toPicturePixels.ts`             | the picture's centre square drawn at the image's size          |
-| `apps/web/app/store/imageStudioPicture.ts`                         | the picture file held for the session, never saved or sent     |
+| File                                                               | Role                                                                 |
+| :----------------------------------------------------------------- | :------------------------------------------------------------------- |
+| `packages/image-diffusion/src/pipeline/generateImage.ts`           | the pipeline over the four sessions, with progress and cancel        |
+| `packages/image-diffusion/src/sampler/getStartingStep.ts`          | the first step whose noise level is at or under the strength         |
+| `packages/image-diffusion/src/pipeline/mixPictureWithNoise.ts`     | the starting latent: the picture's latent mixed with the noise       |
+| `packages/image-diffusion/src/pipeline/toEncoderInput.ts`          | the picture's RGBA pixels as the encoder's values in [-1, 1]         |
+| `packages/image-diffusion/src/constants.ts`                        | the guidance scale, the token limit and the system prefix            |
+| `apps/web/app/workers/imageStudio.ts`                              | the worker's entry                                                   |
+| `apps/web/app/services/imageStudio/worker/generate.ts`             | one generation, and the release after a GPU failure                  |
+| `apps/web/app/services/imageStudio/constants.ts`                   | the sizes, the step count, and the refusal and GPU messages          |
+| `apps/web/app/composables/imageStudio/useImageStudioGeneration.ts` | the page's side of a generation, and the cancel on leaving           |
+| `apps/web/app/services/imageStudio/toPicturePixels.ts`             | the picture's centre square drawn at the image's size, in the worker |
+| `apps/web/app/store/imageStudioPicture.ts`                         | the picture file held for the session, never saved or sent           |
 
 ## Notes
 
 - No test turns a prompt into a recognisable image, because CI has no graphics card. A change to the contract, the conversion or the runtime is checked by driving the page on a machine that has one.
-- At thirty steps a 512 px image takes about 33 s and a 1024 px image about 223 s, one run each in Chrome on the machine that made the picture change's browser check. The archived anime-model design's table has the 512 px figure at thirty steps (31 s) and the 1024 px figure at twenty steps (107 s). A picture that starts at a later step runs fewer steps, so it takes less time.
+- At thirty steps a 512 px image takes about half a minute and a 1024 px image under four minutes, on a high-end desktop card in Chrome. A picture that starts at a later step runs fewer steps, so it takes less time.
 
 ## Decisions
 

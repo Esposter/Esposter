@@ -29,7 +29,7 @@ const readOrtWasmParts = (origin: string, lock: HostedAssetLock, keys: readonly 
     .toSorted((firstPart, secondPart) => firstPart.index - secondPart.index)
     .flatMap(({ key }) => toImageStudioFile(origin, lock, key) ?? []);
 };
-// The files the three sessions, the tokenizer and the runtime's wasm are created from, or nothing while the lock does
+// The files the four sessions, the tokenizer and the runtime's wasm are created from, or nothing while the lock does
 // Not name them all
 export const readImageStudioSessionFiles = (
   origin: string,

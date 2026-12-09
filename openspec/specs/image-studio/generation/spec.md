@@ -113,7 +113,7 @@ An image SHALL be made with the size, seed, steps, negative prompt and guidance 
 - **WHEN** the user creates two images from the same prompt
 - **THEN** both generations carry that seed
 
-### Requirement: A prompt becomes an image through the pipeline's three sessions
+### Requirement: A prompt becomes an image through the pipeline's four sessions
 
 The page SHALL turn a prompt into an image on the device at the chosen size.
 

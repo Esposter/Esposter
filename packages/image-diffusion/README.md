@@ -27,13 +27,13 @@ Peer requirement: `onnxruntime-common`, the same version the consumer's ONNX Run
 
 ## <a name="key-exports">📦 Key Exports</a>
 
-| Export                     | What it does                                                                                            |
-| :------------------------- | :------------------------------------------------------------------------------------------------------ |
-| `generateImage`            | Runs the text encoder, the guided denoiser per step and the decoder over the consumer's three sessions. |
-| `getLinearQuadraticSigmas` | The noise levels of ComfyUI's linear_quadratic schedule, which the anime model is run with.             |
-| `stepDpmSolverPlusPlus2m`  | One DPM-Solver++ (2M) step on the flow, correcting each step with the one before.                       |
-| `createSeededNoise`        | Standard normal noise from a seed, so the same seed draws the same latent on the same device.           |
-| `writePngParameters`       | Writes text settings into a PNG as `iTXt` chunks straight after its IHDR.                               |
+| Export                     | What it does                                                                                                                          |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `generateImage`            | Runs the text encoder, the guided denoiser per step and the decoder over the consumer's four sessions, and the encoder for a picture. |
+| `getLinearQuadraticSigmas` | The noise levels of ComfyUI's linear_quadratic schedule, which the anime model is run with.                                           |
+| `stepDpmSolverPlusPlus2m`  | One DPM-Solver++ (2M) step on the flow, correcting each step with the one before.                                                     |
+| `createSeededNoise`        | Standard normal noise from a seed, so the same seed draws the same latent on the same device.                                         |
+| `writePngParameters`       | Writes text settings into a PNG as `iTXt` chunks straight after its IHDR.                                                             |
 
 ## <a name="license">⚖️ License</a>
 
