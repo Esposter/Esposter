@@ -42,6 +42,7 @@ const fontFamily = `"GameNoticeCjk", ${GAME_FONT_FAMILY}`;
 
 /* The first of these local CJK faces the reader has, drawn at three quarters of the size its Latin text is set at */
 @font-face {
+  font-display: swap;
   font-family: "GameNoticeCjk";
   font-weight: 600;
   size-adjust: 75%;

@@ -129,6 +129,7 @@ export const VUE_OPTIONS: VueOptions = {
       "a11y/use-list": "error",
       "css/no-id-selectors": "error",
       "css/prefer-slotted": "error",
+      "css/require-font-display": "error",
       "ecosystem/nuxt-prefer-nuxt-link": "error",
       "ecosystem/router-link-require-to": "error",
       "ecosystem/void-link-require-href": "error",
