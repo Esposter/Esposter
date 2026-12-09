@@ -193,6 +193,31 @@ describe(openDatabase, () => {
     database.close();
   });
 
+  test("a failed write whose caller never reads done leaves no unhandled rejection", async () => {
+    expect.hasAssertions();
+
+    const unhandledRejection = vi.fn<() => void>();
+    process.on("unhandledRejection", unhandledRejection);
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    const database = await openDatabase<Schema>("unreadDone", 1, { upgrade: uniqueNameUpgrade });
+    await database.put("users", { id: 1, name: "a" });
+    const write = database.transaction("users", "readwrite").objectStore("users").put({ id: 2, name: "a" });
+
+    await expect(write).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[ConstraintError: A mutation operation in the transaction failed because a constraint was not satisfied. For example, an object such as an object store or index already exists and a request attempted to create a new one.]`,
+    );
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, 10);
+    });
+    process.off("unhandledRejection", unhandledRejection);
+
+    expect(unhandledRejection).not.toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledExactlyOnceWith(expect.anything());
+
+    database.close();
+  });
+
   test("#169 calls terminated when the browser closes the connection", async () => {
     expect.hasAssertions();
 
