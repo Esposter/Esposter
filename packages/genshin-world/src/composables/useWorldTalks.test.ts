@@ -26,6 +26,22 @@ vi.mock(import("#src/services/gcg/readGcgLevels"));
 vi.mock(import("#src/services/resident/readStandingTalks"));
 vi.mock(import("#src/services/resident/StandingTalkTextLoaderMap"));
 
+// The options the talks read, as fixtures of the world. A test overrides only the option it is about
+
+const talkOptions = (
+  overrides: Partial<Parameters<typeof useWorldTalks>[0]> = {},
+): Parameters<typeof useWorldTalks>[0] => ({
+  claimKatheryneBonus: () => undefined,
+  frostbearingTreeLevels: [],
+  getCardGameExp: () => 0,
+  getGameClockMinutes: () => undefined,
+  getResidents: () => [],
+  getResidentSpot: () => undefined,
+  grantRewards: () => undefined,
+  offeringProgressMap: shallowRef(new Map()),
+  ...overrides,
+});
+
 // Mondstadt's residents as its region file seats them, read with the real card game levels, at an Adventure Rank with
 // The tutorial finished
 const useMondstadtTalks = async (adventureRank: number) => {
@@ -39,16 +55,7 @@ const useMondstadtTalks = async (adventureRank: number) => {
   startTestAdventureRank(adventureRank);
   finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
   startTestWorldGround();
-  const talks = useWorldTalks({
-    claimKatheryneBonus: () => undefined,
-    frostbearingTreeLevels: [],
-    getCardGameExp: () => 0,
-    getGameClockMinutes: () => undefined,
-    getResidents: () => residents,
-    getResidentSpot: () => undefined,
-    grantRewards: () => undefined,
-    offeringProgressMap: shallowRef(new Map()),
-  });
+  const talks = useWorldTalks(talkOptions({ getResidents: () => residents }));
   worldSessionStore.markWorldReady();
   await flushReads();
   return talks;
@@ -88,16 +95,7 @@ describe(useWorldTalks, () => {
     const worldScreenStore = useWorldScreenStore();
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
     startTestWorldGround();
-    const talks = useWorldTalks({
-      claimKatheryneBonus: () => undefined,
-      frostbearingTreeLevels: [],
-      getCardGameExp: () => cardGameExp,
-      getGameClockMinutes: () => undefined,
-      getResidents: () => [RESIDENT],
-      getResidentSpot: () => undefined,
-      grantRewards: () => undefined,
-      offeringProgressMap: shallowRef(new Map()),
-    });
+    const talks = useWorldTalks(talkOptions({ getCardGameExp: () => cardGameExp, getResidents: () => [RESIDENT] }));
     worldSessionStore.markWorldReady();
     return talks;
   };
@@ -115,16 +113,7 @@ describe(useWorldTalks, () => {
     vi.mocked(readStandingTalks).mockClear();
     vi.mocked(readStandingTalks).mockResolvedValue([]);
     const worldSessionStore = startTestWorldSession();
-    useWorldTalks({
-      claimKatheryneBonus: () => undefined,
-      frostbearingTreeLevels: [],
-      getCardGameExp: () => 0,
-      getGameClockMinutes: () => undefined,
-      getResidents: () => [RESIDENT],
-      getResidentSpot: () => undefined,
-      grantRewards: () => undefined,
-      offeringProgressMap: shallowRef(new Map()),
-    });
+    useWorldTalks(talkOptions({ getResidents: () => [RESIDENT] }));
 
     await flushReads();
 
