@@ -9,6 +9,7 @@ describe(createImageStudioClient, () => {
   const files: ImageStudioSessionFiles = {
     decoder: graph,
     denoiser: graph,
+    encoder: graph,
     textEncoder: graph,
     tokenizer: file,
     wasmParts: [],
