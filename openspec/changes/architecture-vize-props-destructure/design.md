@@ -24,8 +24,7 @@ finding: the child takes the same props, and the parent names them.
 ## Decisions
 
 **The ban is a selector list, not the vize rule.** `script/define-props-destructuring` on vize cannot tell an unbound
-`defineProps` from a bound one, so its findings are the unbound form the props page keeps. Its rule stays off, as the
-all-preset change records. Rejected: turning the vize rule on, which would flag every template-only prop as unused.
+`defineProps` from a bound one, so its findings are the unbound form the props page keeps. Its rule is rejected in [the rule probe](../architecture-vize-rule-probe/design.md), since the assigned form is held here. Rejected: turning the vize rule on, which would flag every template-only prop as unused.
 
 **The ban is a selector list, not a JS plugin.** The ban is a shape in one node, which the selector mechanism expresses,
 and the lint-toolchain ladder writes a ban in the first mechanism that can express it. Rejected: a local JS plugin,
