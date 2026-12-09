@@ -1,10 +1,10 @@
 import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 
 import { Lifecycle } from "#src/models/lifecycle/Lifecycle";
+import { ExternalSceneStore } from "#src/services/ExternalSceneStore";
 import { runLifecycleListeners } from "#src/services/hooks/runLifecycleListeners";
 import { runSceneShutdown } from "#src/services/hooks/runSceneShutdown";
 import { createSceneClass } from "#src/services/shared/createSceneClass";
-import { ExternalSceneStore } from "#src/store/ExternalSceneStore";
 import { usePhaserStore } from "#src/store/index";
 import { NotInitializedError } from "@esposter/shared";
 import { Core, Game, HEADLESS, Scenes } from "phaser";

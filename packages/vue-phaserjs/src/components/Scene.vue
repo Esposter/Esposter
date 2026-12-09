@@ -4,13 +4,13 @@ import type { SceneProps } from "#src/models/scene/SceneProps";
 import type { VNode } from "vue";
 
 import { useGame } from "#src/composables/useGame";
+import { ExternalSceneStore } from "#src/services/ExternalSceneStore";
 import { runSceneShutdown } from "#src/services/hooks/runSceneShutdown";
 import { createSceneClass } from "#src/services/shared/createSceneClass";
 import { getScene } from "#src/services/shared/getScene";
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
 import { stopStartedScene } from "#src/services/shared/stopStartedScene";
 import { useCameraStore } from "#src/store/camera";
-import { ExternalSceneStore } from "#src/store/ExternalSceneStore";
 import { usePhaserStore } from "#src/store/index";
 import { useInputStore } from "#src/store/input";
 import { getResult } from "@esposter/shared";

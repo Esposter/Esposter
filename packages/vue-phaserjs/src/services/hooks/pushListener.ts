@@ -3,7 +3,7 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 
 import { useInjectSceneKey } from "#src/composables/useInjectSceneKey";
 import { Lifecycle } from "#src/models/lifecycle/Lifecycle";
-import { ExternalSceneStore } from "#src/store/ExternalSceneStore";
+import { ExternalSceneStore } from "#src/services/ExternalSceneStore";
 import { getOrCreate } from "@esposter/shared";
 import { getCurrentScope, onScopeDispose } from "vue";
 
