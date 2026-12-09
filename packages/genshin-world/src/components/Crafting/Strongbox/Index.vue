@@ -36,19 +36,19 @@ interface Props {
   weaponDataMap: ReadonlyMap<number, WeaponData>;
 }
 
-const props = defineProps<Props>();
+const { gameText, inventory, names, strongboxes } = defineProps<Props>();
 const emit = defineEmits<{ close: []; craft: [pickUp: DroppedItemPickUp] }>();
 
-const pickedStrongboxId = ref(props.strongboxes[0]?.id ?? 0);
+const pickedStrongboxId = ref(strongboxes[0]?.id ?? 0);
 const pickedIds = ref<number[]>([]);
 const isConfirming = ref(false);
-const pickedStrongbox = computed(() => props.strongboxes.find((strongbox) => strongbox.id === pickedStrongboxId.value));
+const pickedStrongbox = computed(() => strongboxes.find((strongbox) => strongbox.id === pickedStrongboxId.value));
 // The bag's entries the Mystic Offering lists for the picked strongbox, in the bag's order
 const candidates = computed(() => {
   const strongbox = pickedStrongbox.value;
   return strongbox === undefined
     ? []
-    : props.inventory.items.filter((item) => checkIsOfferableForStrongbox(item, strongbox.rarity));
+    : inventory.items.filter((item) => checkIsOfferableForStrongbox(item, strongbox.rarity));
 });
 const isReady = computed(
   () => pickedStrongbox.value !== undefined && pickedIds.value.length === pickedStrongbox.value.needCount,
@@ -59,12 +59,12 @@ const isOfferingFull = computed(
 );
 // The requirement is the game's own words, with the picked strongbox's count and name filled in
 const requirementText = computed(() =>
-  computeMysticOfferingText(props.gameText[GameTextKey.MysticOfferingRequirement], pickedStrongbox.value, props.names),
+  computeMysticOfferingText(gameText[GameTextKey.MysticOfferingRequirement], pickedStrongbox.value, names),
 );
 // The confirm is the game's own words, in the colours their tags give the counts and the strongbox's name
 const confirmSegments = computed(() =>
   splitGameTextColors(
-    computeMysticOfferingText(props.gameText[GameTextKey.MysticOfferingConfirm], pickedStrongbox.value, props.names),
+    computeMysticOfferingText(gameText[GameTextKey.MysticOfferingConfirm], pickedStrongbox.value, names),
   ),
 );
 </script>
@@ -124,19 +124,12 @@ const confirmSegments = computed(() =>
         @click="() => {
           if (pickedStrongbox === undefined) return;
           const pickUp = craftStrongbox(
-            props.inventory,
-            props.wallet,
+            inventory,
+            wallet,
             pickedStrongbox,
             pickedIds,
-            {
-              artifactDropTables: props.artifactDropTables,
-              materialDataMap: props.materialDataMap,
-              names: props.names,
-              random: props.random,
-              reliquaryPieceEntryMap: props.reliquaryPieceEntryMap,
-              weaponDataMap: props.weaponDataMap,
-            },
-            props.itemRooms,
+            { artifactDropTables, materialDataMap, names, random, reliquaryPieceEntryMap, weaponDataMap },
+            itemRooms,
           );
           isConfirming = false;
           if (pickUp === undefined) return;
