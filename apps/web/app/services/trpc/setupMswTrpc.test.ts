@@ -54,9 +54,10 @@ export const setupMswTrpc = () => {
   });
 
   beforeAll(() => {
-    // @TODO: https://github.com/nuxt/test-utils/issues/1891 — the Nuxt test environment's `fetch` hands a happy-dom
+    // @TODO: https://github.com/nuxt/test-utils/pull/1892 — the Nuxt test environment's `fetch` hands a happy-dom
     // `Request` to Node's `fetch` as is, which reads it as `[object Request]`, and msw 3 sends every request as one.
-    // Its parts are sent instead, before msw patches `fetch`
+    // Its parts are sent instead, before msw patches `fetch`. The pull request is merged on main, and issue 1891 closed
+    // with it, but no @nuxt/test-utils release carries it yet, so drop this once one does
     vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) =>
       input instanceof Request
         ? nuxtFetch(input.url, {
