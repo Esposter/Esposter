@@ -87,7 +87,7 @@ describe(getFolderLayeringFindings, () => {
 
     const files = [
       ...getServiceFiles(FEATURE_DIRECTORY, FLAT_FOLDER_LIMIT),
-      { path: `${FEATURE_DIRECTORY}/constants.ts`, text: "export const LIMIT = 1;\n" },
+      { path: `${FEATURE_DIRECTORY}/constants.ts`, text: "export const LIMIT = 0;\n" },
     ];
 
     expect(getFolderLayeringFindings(files)).toStrictEqual([]);

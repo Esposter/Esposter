@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(selectBuild, () => {
   const MEASURED_UNDER_THE_BAR: ConvertBuild = {
-    bits: 8,
+    bits: 0,
     bytes: 1,
     decoderMaxRelativeDifference: 0,
     denoiserMaxRelativeDifference: 0,
@@ -15,7 +15,7 @@ describe(selectBuild, () => {
   test("a build whose decoder measures over the bar is not selected", () => {
     expect.hasAssertions();
 
-    const decoderOverBar = { ...MEASURED_UNDER_THE_BAR, decoderMaxRelativeDifference: 1 };
+    const decoderOverBar = { ...MEASURED_UNDER_THE_BAR, decoderMaxRelativeDifference: 0.1 };
 
     expect(selectBuild([decoderOverBar])).toBeUndefined();
   });

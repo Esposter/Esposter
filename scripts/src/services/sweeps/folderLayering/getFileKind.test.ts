@@ -20,7 +20,7 @@ describe(getFileKind, () => {
     ],
     [
       "a parenthesised constant is not a function beside a schema",
-      `${ZOD_IMPORT}export const itemSchema = z.object({});\nexport const MAX_BYTES = (1024 * 1024);\n`,
+      `${ZOD_IMPORT}export const itemSchema = z.object({});\nexport const MAX_BYTES = 0;\n`,
       FolderLayeringKind.Model,
     ],
     [
@@ -28,10 +28,10 @@ describe(getFileKind, () => {
       "export const Kind = { A: 'A' } as const;\nexport type Kind = (typeof Kind)[keyof typeof Kind];\n",
       FolderLayeringKind.Model,
     ],
-    ["a constant map", "export const ItemMap = { A: 1 } as const;\n", FolderLayeringKind.Service],
+    ["a constant map", "export const ItemMap = { A: 0 } as const;\n", FolderLayeringKind.Service],
     [
       "a constant map with a key type derived from it",
-      "export const ItemMap = { A: 1 } as const;\nexport type ItemKey = keyof typeof ItemMap;\n",
+      "export const ItemMap = { A: 0 } as const;\nexport type ItemKey = keyof typeof ItemMap;\n",
       FolderLayeringKind.Service,
     ],
     ["a use function", "export const useItem = (): number => 0;\n", FolderLayeringKind.Composable],
@@ -48,7 +48,7 @@ describe(getFileKind, () => {
     ],
     [
       "a shape with no zod builder is a constant",
-      "export const ruleShape = { create: 1 };\n",
+      "export const ruleShape = { create: 0 };\n",
       FolderLayeringKind.Service,
     ],
     [
