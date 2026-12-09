@@ -35,6 +35,8 @@ The browser gate ran the int8 build in Chrome's WebGPU, one page load per row, w
 | 512 px  |    30 | 25 s |              31 s |
 | 1024 px |    20 | 45 s |             107 s |
 
+The model files the page downloads come to 6.07 GiB in 484 objects, against 11.08 GiB in 797 objects for the Z-Image Turbo build this replaces.
+
 Two comparisons at 512 px with the same seed decide the sampler and the guidance:
 
 - **The sampler.** At 10 steps DPM-Solver++ (2M) washes the image out with artefacts, while Euler keeps the figure recognisable. At 20 steps DPM-Solver++ is clean and sharp and Euler is soft with a textured ground, so the sampler is kept and the default is 20 steps.
