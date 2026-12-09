@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 describe(getRouteSecurityRules, () => {
   const DEV_SERVER_URL = "http://localhost:3000";
   const ROUTE = "/api/**";
-  const REQUEST_SIZE_LIMITER = { maxRequestSizeInBytes: 10_000_000 };
+  const REQUEST_SIZE_LIMITER = { maxRequestSizeInBytes: 1 };
   const options = getDefaultModuleOptions(false, DEV_SERVER_URL, false);
 
   test("a route rule's security key is kept under its route, and a route with none adds no entry", () => {
