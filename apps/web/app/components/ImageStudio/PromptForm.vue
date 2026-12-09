@@ -10,14 +10,14 @@ import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 import { checkIsBlankText } from "@esposter/shared";
 
 interface Props {
-  // The reason the last generation failed, which the composer shows until the next one starts
-  error?: string | undefined;
+  // The reason the last generation failed, which the composer shows until the next one starts, or "" for none
+  error: string;
   // Set while an image is being made, which takes the Create button's place with a cancel
   isGenerating?: true | undefined;
 }
 
 const prompt = defineModel<string>({ required: true });
-defineProps<Props>();
+withDefaults(defineProps<Props>(), { error: "" });
 const emit = defineEmits<{ cancel: []; generate: [settings: ImageStudioGenerateSettings] }>();
 const imageStudioSettingsStore = useImageStudioSettingsStore();
 const { settings } = storeToRefs(imageStudioSettingsStore);
