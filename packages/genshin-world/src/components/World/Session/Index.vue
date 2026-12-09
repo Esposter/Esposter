@@ -651,8 +651,8 @@ const {
   talkTextMap,
 } = useWorldTalks({
   getCardGameExp: () => cardGameExp.value,
-  getResidents,
   getResidentSpot: (residentId) => windrise.value?.residentSpots.get(residentId),
+  getResidents,
 });
 // The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches
 // Them, as the chests do
@@ -806,9 +806,9 @@ const { dispatchInteraction } = useWorldInteractionDispatch({
   getResidents,
   getTalkDuelGameId,
   grantRewards,
+  offerOffering,
   offeringLandmarks,
   offeringProgressMap,
-  offerOffering,
   openAbyssEntrance,
   openDomain,
   openDomainTreeClaim,
@@ -941,8 +941,8 @@ useWorldSaveSync({
     cardGameExp: cardGameExp.value,
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
     characterCopyCountMap: characterCopyCountMap.value,
-    characters: playerRoster.value?.characters ?? characters.value,
     characterTrialClaimedStageIds: trialClaimedStageIds.value,
+    characters: playerRoster.value?.characters ?? characters.value,
     clearedCamps: clearedCamps.value,
     clearedDomainIds: clearedDomainIds.value,
     commissionDay: commissionDay.value,

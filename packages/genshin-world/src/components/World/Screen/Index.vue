@@ -64,7 +64,7 @@ const loadTipTables = async (): Promise<TipTables> => {
     measureLoadStep("tips", readTips(props.gameDataBaseUrl)),
     measureLoadStep("tip-text", TipTextLoaderMap[props.language](props.gameDataBaseUrl)),
   ]);
-  return { tips, tipText };
+  return { tipText, tips };
 };
 // The props the session is mounted with: every one the screen takes but its own hold, which only the screen reads
 const sessionProps = computed(() => {

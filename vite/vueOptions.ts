@@ -334,6 +334,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/scoped-event-names": "error",
       "vue/sfc-element-order": "error",
       "vue/slot-name-casing": "error",
+      "vue/sort-keys": "error",
       "vue/this-in-template": "error",
       "vue/use-unique-element-ids": "error",
       "vue/use-v-on-exact": "error",
