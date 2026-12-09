@@ -108,7 +108,7 @@ Closing these needs a recompute that lists real object sizes per user. Worth doi
 | `packages/db-schema/src/schema/auth/usersInAuth.ts`                                                               | `storageTier` + `storageBytesUsed`                                          |
 | `packages/db-schema/src/schema/storage/storageLedgerInStorage.ts`                                                 | the ledger                                                                  |
 | `packages/db-schema/src/models/queue/R2ObjectCreatedQueueMessage.ts`                                              | the object-create notification body the reconcile handler reads             |
-| `packages/db-schema/src/models/storage/StorageTierQuotaMap.ts`                                                    | tier → quota bytes                                                          |
+| `packages/db-schema/src/services/storage/StorageTierQuotaMap.ts`                                                  | tier → quota bytes                                                          |
 | `packages/db/src/services/storage/chargeStorageLedgerEntry.ts`                                                    | ledgers and charges a server-written object                                 |
 | `packages/db/src/services/storage/chargeAndCopyBlob.ts`                                                           | the charge-then-copy step a clone and a forward share                       |
 | `packages/db/src/services/storage/cloneFiles.ts`                                                                  | copies a forwarded message's files, charging each copy                      |

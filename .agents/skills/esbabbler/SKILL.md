@@ -23,7 +23,7 @@ An opt-out is recorded on the row rather than deleting it, only the member's own
 
 ## A Realtime Event Names Its Class
 
-Each realtime event type names what its frame carries in `RealtimeEventClassMap` (`packages/db-schema/src/models/realtime/RealtimeEventClassMap.ts`), so a live read stays on its topic rather than on an event written for it (`openspec/specs/architecture/client-data/design.md`, "Live reads").
+Each realtime event type names what its frame carries in `RealtimeEventClassMap` (`packages/db-schema/src/services/realtime/RealtimeEventClassMap.ts`), so a live read stays on its topic rather than on an event written for it (`openspec/specs/architecture/client-data/design.md`, "Live reads").
 
 ## Deep Dives
 

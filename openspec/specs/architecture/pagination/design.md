@@ -79,7 +79,7 @@ The message list opens at a linked message and scrolls both ways. The cursor car
 | `packages/db/src/services/pagination/toMergedPage.ts`            | one page from several sources' rows after the cursor                                                                                    |
 | `packages/db-schema/src/models/pagination/PageLimit.ts`          | `pageLimitSchema`, the page size a read takes                                                                                           |
 | `packages/db-schema/src/models/pagination/EncodedPageCursor.ts`  | `encodedPageCursorSchema`, the cursor as it travels                                                                                     |
-| `packages/db-schema/src/models/pagination/PageInput.ts`          | `createPageInputSchema` and `createSortedPageInputSchema`: the cursor parsed for its sort at the boundary, a bad request when malformed |
+| `packages/db-schema/src/services/pagination/PageInput.ts`        | `createPageInputSchema` and `createSortedPageInputSchema`: the cursor parsed for its sort at the boundary, a bad request when malformed |
 | `packages/db-schema/src/services/pagination/encodePageCursor.ts` | the cursor on the wire                                                                                                                  |
 | `apps/web/app/composables/data/pagination/cursor/`               | the one client store, latest-wins                                                                                                       |
 | `apps/web/app/composables/cache/indexedDb/usePaginationCache.ts` | the offline list cache over a store's slices                                                                                            |

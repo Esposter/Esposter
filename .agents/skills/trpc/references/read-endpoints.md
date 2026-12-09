@@ -4,7 +4,7 @@ Read when writing a `read*` procedure, building its pagination input schema, or 
 
 ## Pagination inputs
 
-Two factories in `packages/db-schema/src/models/pagination/PageInput.ts` take a `PageSort`, `{ keys, order }`, whose last key is unique so the order is total:
+Two factories in `packages/db-schema/src/services/pagination/PageInput.ts` take a `PageSort`, `{ keys, order }`, whose last key is unique so the order is total:
 
 - **`createPageInputSchema(sort)`** — a read whose order is fixed. Its input is `{ cursor, limit }`: the cursor is decoded for that sort at the boundary, and `limit` defaults to `DEFAULT_PAGE_LIMIT` and is capped at `MAX_READ_LIMIT`. Add filters with `.extend({...})`, and chain `.prefault({})` on the outer object for an optional input.
 - **`createSortedPageInputSchema(sortNameSchema, sorts, defaultSortName)`** — a read where the caller names one of its own sorts. The input carries `sortName`, and the cursor is decoded for the sort it names. The client never sends an order, only the name of one.
