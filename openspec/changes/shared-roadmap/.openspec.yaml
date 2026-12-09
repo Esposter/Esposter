@@ -1,0 +1,3 @@
+schema: spec-driven
+affected_areas: [shared]
+skip_specs: true
