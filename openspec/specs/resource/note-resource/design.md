@@ -25,25 +25,25 @@ Note owns no tables. It is one `ResourceType` value set member (`Note`) and one 
 
 ## Key files
 
-| File                                                            | Role                                                                          |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `packages/db-schema/src/models/resource/ResourceType.ts`        | `Note` value set member                                                       |
-| `apps/web/shared/models/resource/note/NoteResource.ts`          | `{ doc }` content schema                                                      |
-| `apps/web/shared/services/resource/constants.ts`                | `EMPTY_NOTE_DOC`, the empty-document default                                  |
-| `apps/web/shared/services/resource/ResourceDefinitionMap.ts`    | Note definition entry                                                         |
-| `apps/web/shared/services/resource/note/getNoteExtensions.ts`   | shared Tiptap extension set (editor + published render + validation)          |
-| `apps/web/app/components/Resource/Note/Editor.vue`              | Tiptap editor blade                                                           |
-| `apps/web/app/components/Resource/Note/CountLine.vue`           | the word and character counts under the document                              |
-| `apps/web/app/services/resource/note/getNoteTextCounts.ts`      | the words, by the runtime's word segmentation, and the characters of a range  |
-| `apps/web/app/components/Resource/Note/EditorMenuBar.vue`       | writing-kit toolbar                                                           |
-| `apps/web/app/components/Resource/Note/TableMenuButton.vue`     | active-table row, column, header, and delete commands                         |
-| `apps/web/app/components/Resource/Note/View.vue`                | published render, through `renderNoteHtml`                                    |
-| `apps/web/shared/services/resource/note/renderNoteHtml.ts`      | the note's HTML render, with its one image allowance                          |
-| `apps/web/shared/models/resource/note/noteProseMirrorSchema.ts` | the writing kit's ProseMirror schema, built once for the check and the render |
-| `packages/shared/src/services/sanitizeHtml/sanitizeTextHtml.ts` | keeps a task item's checkbox, disabled, and takes the image allowance         |
-| `apps/web/app/assets/css/globals.css`                           | task-list and table rules in the rich-text typography                         |
-| `apps/web/app/store/resource/note/index.ts`                     | blade-scoped load/save store                                                  |
-| `apps/web/server/trpc/routers/note.ts`                          | `createResourceProcedures(Note)` router                                       |
+| File                                                              | Role                                                                          |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `packages/db-schema/src/models/resource/ResourceType.ts`          | `Note` value set member                                                       |
+| `apps/web/shared/models/resource/note/NoteResource.ts`            | `{ doc }` content schema                                                      |
+| `apps/web/shared/services/resource/constants.ts`                  | `EMPTY_NOTE_DOC`, the empty-document default                                  |
+| `apps/web/shared/services/resource/ResourceDefinitionMap.ts`      | Note definition entry                                                         |
+| `apps/web/shared/services/resource/note/getNoteExtensions.ts`     | shared Tiptap extension set (editor + published render + validation)          |
+| `apps/web/app/components/Resource/Note/Editor.vue`                | Tiptap editor blade                                                           |
+| `apps/web/app/components/Resource/Note/CountLine.vue`             | the word and character counts under the document                              |
+| `apps/web/app/services/resource/note/getNoteTextCounts.ts`        | the words, by the runtime's word segmentation, and the characters of a range  |
+| `apps/web/app/components/Resource/Note/EditorMenuBar.vue`         | writing-kit toolbar                                                           |
+| `apps/web/app/components/Resource/Note/TableMenuButton.vue`       | active-table row, column, header, and delete commands                         |
+| `apps/web/app/components/Resource/Note/View.vue`                  | published render, through `renderNoteHtml`                                    |
+| `apps/web/shared/services/resource/note/renderNoteHtml.ts`        | the note's HTML render, with its one image allowance                          |
+| `apps/web/shared/services/resource/note/noteProseMirrorSchema.ts` | the writing kit's ProseMirror schema, built once for the check and the render |
+| `packages/shared/src/services/sanitizeHtml/sanitizeTextHtml.ts`   | keeps a task item's checkbox, disabled, and takes the image allowance         |
+| `apps/web/app/assets/css/globals.css`                             | task-list and table rules in the rich-text typography                         |
+| `apps/web/app/store/resource/note/index.ts`                       | blade-scoped load/save store                                                  |
+| `apps/web/server/trpc/routers/note.ts`                            | `createResourceProcedures(Note)` router                                       |
 
 ## Notes
 

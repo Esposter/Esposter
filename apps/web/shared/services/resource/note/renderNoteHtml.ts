@@ -1,8 +1,8 @@
 import type { JSONContent } from "@tiptap/core";
 import type { Mark, Node } from "@tiptap/pm/model";
 
-import { noteExtensions, noteProseMirrorSchema } from "#shared/models/resource/note/noteProseMirrorSchema";
 import { NOTE_IMAGE_SOURCE_REGEX } from "#shared/services/resource/note/constants";
+import { noteExtensions, noteProseMirrorSchema } from "#shared/services/resource/note/noteProseMirrorSchema";
 import { sanitizeTextHtml } from "@esposter/shared";
 import { getAttributesFromExtensions, resolveExtensions, splitExtensions } from "@tiptap/core";
 import { escapeHTML, renderJSONContentToString } from "@tiptap/static-renderer/json/html-string";
