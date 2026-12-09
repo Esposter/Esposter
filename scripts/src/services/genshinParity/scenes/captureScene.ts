@@ -2,7 +2,7 @@ import { SCENE_HEIGHT, SCENE_WIDTH } from "#src/services/genshinParity/scenes/co
 import { PARITY_FRAME_MS, SETTLE_FRAMES } from "#src/services/genshinParity/shared/constants";
 import { openParityPage } from "#src/services/genshinParity/shared/openParityPage";
 import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
-import { withFinalizerAsync } from "@esposter/shared";
+import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
 import { mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 
@@ -20,12 +20,20 @@ export const captureScene = async (screen: string, path: string): Promise<void> 
   });
   await withFinalizerAsync(
     async () => {
+      let expiredWaits = 0;
       /* oxlint-disable sequential-loops/no-await-in-loop -- Each frame is moved after the last has drawn */
       for (let frame = 0; frame < SETTLE_FRAMES; frame++) {
-        await waitForRequestedFrame(page);
+        if (!(await waitForRequestedFrame(page))) expiredWaits++;
         await page.clock.runFor(PARITY_FRAME_MS);
       }
       /* oxlint-enable sequential-loops/no-await-in-loop */
+      // A wait that expired is a frame the scene never asked for, so the still would show a frame that was not drawn
+      if (expiredWaits > 0)
+        throw new InvalidOperationError(
+          Operation.Read,
+          screen,
+          `${expiredWaits} of ${SETTLE_FRAMES} frame waits expired before the scene asked for its frame`,
+        );
       await page.screenshot({ animations: "disabled", path });
     },
     () => close(),
