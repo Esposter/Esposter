@@ -1,4 +1,4 @@
-import type { FileProcedureNames } from "#server/models/resource/FileProcedureNames";
+import type { FileProcedureNames } from "#server/services/resource/FileProcedureNames";
 import type { ResourceFile } from "#shared/models/resource/ResourceFile";
 import type { ResourceFilePresignedUrlEntity } from "#shared/models/resource/ResourceFilePresignedUrlEntity";
 import type { ResourceType } from "@esposter/db-schema";

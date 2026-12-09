@@ -1,5 +1,5 @@
 import type { PublishableResourceProcedureOptions } from "#server/models/resource/PublishableResourceProcedureOptions";
-import type { PublishProcedureNames } from "#server/models/resource/PublishProcedureNames";
+import type { PublishProcedureNames } from "#server/services/resource/PublishProcedureNames";
 import type { Context } from "#server/trpc/context";
 import type { PublishedResourceContent } from "#shared/models/resource/PublishedResourceContent";
 import type { ResourceContent } from "#shared/models/resource/ResourceContent";

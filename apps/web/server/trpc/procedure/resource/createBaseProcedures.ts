@@ -1,4 +1,4 @@
-import type { BaseProcedureNames } from "#server/models/resource/BaseProcedureNames";
+import type { BaseProcedureNames } from "#server/services/resource/BaseProcedureNames";
 import type { ResourceContent } from "#shared/models/resource/ResourceContent";
 import type { ResourceListPage } from "#shared/models/resource/ResourceListPage";
 import type { ResourceInResource, ResourceType } from "@esposter/db-schema";

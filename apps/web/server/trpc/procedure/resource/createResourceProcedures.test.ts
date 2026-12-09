@@ -10,9 +10,9 @@ import type { R2Bucket, R2Object } from "@cloudflare/workers-types";
 import type { ResourceInResource, ResourcePublicationInResource } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { FileProcedureNames } from "#server/models/resource/FileProcedureNames";
-import { PublishProcedureNames } from "#server/models/resource/PublishProcedureNames";
+import { FileProcedureNames } from "#server/services/resource/FileProcedureNames";
 import { getStagingContentBlobName } from "#server/services/resource/getStagingContentBlobName";
+import { PublishProcedureNames } from "#server/services/resource/PublishProcedureNames";
 import { softDeleteResources } from "#server/services/resource/softDeleteResources";
 import { mockBuckets } from "#server/services/storage/getBucket.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";

@@ -1,8 +1,8 @@
 import type { ResourceType } from "@esposter/db-schema";
 
-import { BaseProcedureNames } from "#server/models/resource/BaseProcedureNames";
-import { FileProcedureNames } from "#server/models/resource/FileProcedureNames";
-import { PublishProcedureNames } from "#server/models/resource/PublishProcedureNames";
+import { BaseProcedureNames } from "#server/services/resource/BaseProcedureNames";
+import { FileProcedureNames } from "#server/services/resource/FileProcedureNames";
+import { PublishProcedureNames } from "#server/services/resource/PublishProcedureNames";
 import { trpcRouter } from "#server/trpc/routers/index";
 import { checkHasCapability } from "#shared/services/resource/checkHasCapability";
 import { ResourceTypes } from "@esposter/db-schema";
