@@ -21,17 +21,17 @@ Phases are ordered smallest high-value first, and each ships alone. The write-on
 
 Counts are non-test files that import each headless package, read with ripgrep when this design was written. They are magnitudes for deciding where to look, not a measure of any one candidate.
 
-| Package                      | Consumers                                                     | What the survey found                                                                                          |
-| :--------------------------- | :------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------- |
-| `vue-block-editor-headless`  | the largest set, several hundred files                        | not broken down by directory in this pass; no candidate carried (see Not carried)                              |
-| `vue-survey-engine-headless` | 49 app components                                             | candidate 1, the node kinds in five maps                                                                       |
-| `vue-editor-layout-headless` | about 20 files, five of them the editors that mount the shell | candidate 2, the editor shell's props and context                                                              |
-| `vue-grid-layout-headless`   | about 17 files, the dashboard's components and its stores     | candidate 3, the grid options passed down five components                                                      |
-| `vue-pdfjs-headless`         | 12 files, seven of them the viewer's parts                    | candidate 4, the viewer's state passed as a prop to seven parts                                                |
-| `vue-phaserjs`               | 137 files, the Dungeons game                                  | the scene objects are already declarative (`Image` takes a `configuration`); only candidate 5 repeats          |
-| `genshin-interface`          | 281 files, most of them in `genshin-world`                    | not carried: its top names are `GameScreen` and `GameButton`, but the wiring those files repeat was not read   |
-| `vue-canvas-frame-headless`  | two files, one component                                      | dropped: one consumer component, and the composable beside it uses only `getFrameScale`                        |
-| `vue-threejs-headless`       | no consumer                                                   | dropped: pure dead code, owned by the dead-code audit; the scene change names it, since its pilot builds on it |
+| Package                      | Consumers                                                     | What the survey found                                                                                        |
+| :--------------------------- | :------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------- |
+| `vue-block-editor-headless`  | the largest set, several hundred files                        | not broken down by directory in this pass; no candidate carried (see Not carried)                            |
+| `vue-survey-engine-headless` | 49 app components                                             | candidate 1, the node kinds in five maps                                                                     |
+| `vue-editor-layout-headless` | about 20 files, five of them the editors that mount the shell | candidate 2, the editor shell's props and context                                                            |
+| `vue-grid-layout-headless`   | about 17 files, the dashboard's components and its stores     | candidate 3, the grid options passed down five components                                                    |
+| `vue-pdfjs-headless`         | 12 files, seven of them the viewer's parts                    | candidate 4, the viewer's state passed as a prop to seven parts                                              |
+| `vue-phaserjs`               | 137 files, the Dungeons game                                  | the scene objects are already declarative (`Image` takes a `configuration`); only candidate 5 repeats        |
+| `genshin-interface`          | 281 files, most of them in `genshin-world`                    | not carried: its top names are `GameScreen` and `GameButton`, but the wiring those files repeat was not read |
+| `vue-canvas-frame-headless`  | two files, one component                                      | dropped: one consumer component, and the composable beside it uses only `getFrameScale`                      |
+| `vue-threejs-headless`       | no consumer                                                   | not a candidate, and not dead: the scene change wires it, since its pilot builds on it                       |
 
 ## Candidates, ranked
 
