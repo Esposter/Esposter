@@ -15,7 +15,7 @@ flowchart LR
   png --> save["Save PNG downloads it"]
 ```
 
-The keywords are `prompt`, `negativePrompt`, `seed`, `size`, `steps`, `model`, `sampler`, `guidance` and `lockVersion`, the last holding the hash. An image that started from a picture also carries `picture`, which reads `strength` and its value, such as `strength 0.60`. The picture itself is not in the file.
+The keywords are `prompt`, `negativePrompt`, `seed`, `size`, `steps`, `model`, `sampler`, `guidance` and `lockVersion`, the last holding the hash. An image that started from a picture also carries `strength`, its noise level to two places, such as `0.60`. The picture itself is not in the file.
 
 ## Key files
 

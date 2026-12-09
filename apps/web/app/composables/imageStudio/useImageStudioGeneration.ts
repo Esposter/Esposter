@@ -71,8 +71,7 @@ export const useImageStudioGeneration = () => {
     // The settings are written into the saved file, so a reader can tell what made the image, down to the build of the
     // Model, which is the hash of the lock that names its files
     // A picture the image started from is recorded by its strength alone, since the picture itself is not kept
-    const pictureParameters =
-      pictureFile === undefined ? {} : { picture: `strength ${settings.pictureStrength.toFixed(2)}` };
+    const pictureParameters = pictureFile === undefined ? {} : { strength: settings.pictureStrength.toFixed(2) };
     await getResultAsync(async () =>
       encodeImageStudioPng(image, {
         guidance: String(settings.guidanceScale),
