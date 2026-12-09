@@ -1,6 +1,6 @@
 import { SceneKey } from "#src/models/dungeons/keys/SceneKey";
 
-export const SceneComponentMap = {
+const SceneComponentMap = {
   [SceneKey.Battle]: defineAsyncComponent(() => import("#src/components/Dungeons/Battle/Scene.vue")),
   [SceneKey.Inventory]: defineAsyncComponent(() => import("#src/components/Dungeons/Inventory/Scene.vue")),
   [SceneKey.MobileJoystick]: defineAsyncComponent(() => import("#src/components/Dungeons/MobileJoystick/Scene.vue")),

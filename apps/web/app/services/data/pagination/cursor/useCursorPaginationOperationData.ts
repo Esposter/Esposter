@@ -21,7 +21,7 @@ import {
 // It: the rows it restores are the partition's own, so a read still in flight keeps landing on them
 const retiredCursorPaginationData = new WeakSet<object>();
 // Empties a partition, retiring the data it held so a read issued against that data is dropped when it lands
-export const emptyCursorPaginationData = <TItem>(data: Ref<Page<TItem>>, isLoaded: Ref<boolean>) => {
+const emptyCursorPaginationData = <TItem>(data: Ref<Page<TItem>>, isLoaded: Ref<boolean>) => {
   retiredCursorPaginationData.add(data.value);
   data.value = createEmptyPage<TItem>();
   isLoaded.value = false;

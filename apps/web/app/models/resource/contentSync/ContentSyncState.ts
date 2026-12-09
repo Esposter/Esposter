@@ -2,20 +2,6 @@ import type { ContentBase } from "#src/models/resource/contentSync/ContentBase";
 import type { ContentSnapshot } from "#src/models/resource/contentSync/ContentSnapshot";
 import type { ContentSyncKind } from "#src/models/resource/contentSync/ContentSyncKind";
 
-export interface AdoptingContentSync {
-  base: ContentBase;
-  kind: typeof ContentSyncKind.Adopting;
-  remoteVersion: number;
-}
-
-export interface ConflictContentSync {
-  base: ContentBase;
-  kind: typeof ContentSyncKind.Conflict;
-  // A save refused as stale proves the server is at least one version past the base, so the conflict starts there and
-  // The row it asks for moves it to the version the server holds
-  remoteVersion: number;
-}
-
 export type ContentSyncState =
   | AdoptingContentSync
   | ConflictContentSync
@@ -38,11 +24,25 @@ export interface SavingContentSync {
   sent: ContentSnapshot;
 }
 
-export interface SettledContentSync {
+interface AdoptingContentSync {
+  base: ContentBase;
+  kind: typeof ContentSyncKind.Adopting;
+  remoteVersion: number;
+}
+
+interface ConflictContentSync {
+  base: ContentBase;
+  kind: typeof ContentSyncKind.Conflict;
+  // A save refused as stale proves the server is at least one version past the base, so the conflict starts there and
+  // The row it asks for moves it to the version the server holds
+  remoteVersion: number;
+}
+
+interface SettledContentSync {
   base: ContentBase;
   kind: typeof ContentSyncKind.Dirty | typeof ContentSyncKind.Failed | typeof ContentSyncKind.Synced;
 }
 
-export interface UnreadContentSync {
+interface UnreadContentSync {
   kind: typeof ContentSyncKind.Unread;
 }

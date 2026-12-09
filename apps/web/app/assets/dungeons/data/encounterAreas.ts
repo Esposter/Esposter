@@ -6,7 +6,7 @@ import { Area } from "#shared/generated/tiled/propertyTypes/enum/Area";
 import { MonsterKey } from "#shared/models/dungeons/keys/MonsterKey";
 import { parseDictionaryToArray } from "#shared/util/object/parseDictionaryToArray";
 
-export const EncounterAreaMap = {
+const EncounterAreaMap = {
   [Area.Grass]: {
     // Common species spawn at their base level; rarer ones spawn levelled up so rarity feels rewarding
     encounterableMonsters: [

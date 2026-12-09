@@ -5,7 +5,7 @@ import { createRecordSchema } from "@esposter/shared";
 import { z } from "zod";
 
 // A map holds one chest for each chest object placed on it, so this is a generous count of those
-export const MAX_CHESTS = 256;
+const MAX_CHESTS = 256;
 // Two tile coordinates and the separator between them
 const CHEST_ID_MAX_LENGTH = 32;
 

@@ -13,7 +13,7 @@ export const WHITEBOARD_CONTENT_KEY = {
 } as const;
 // The regions of the whiteboard: the toolbar, the properties panel the selection opens and the view's zoom and history
 // Controls
-export const WHITEBOARD_REGION_ID = { Properties: "properties", Tools: "tools", View: "view" } as const;
+const WHITEBOARD_REGION_ID = { Properties: "properties", Tools: "tools", View: "view" } as const;
 // The selection kind of a selection of more than one element. A single element's kind is its type
 export const WHITEBOARD_SEVERAL_SELECTION_KIND = "several";
 export const WHITEBOARD_SELECTION_KINDS: string[] = [
