@@ -11,6 +11,8 @@ The one list of the shapes a change takes when it builds more than the problem n
 
 **An abstraction earns its place when it lowers the reader's cognitive burden, and for no other reason.** Duplicated business logic, a value reused across sites, a shape several callers have to agree on: naming one of those means a reader learns it once and recognises it everywhere, and a change to it lands in one place. That is the whole of what a refactor or a "simplification" is for, and it is the question every entry below is a failed answer to. Fewer lines is not the goal; fewer things a reader has to hold in their head is — and a name they have to chase is one more, not one fewer. The sharper form, for a helper, is the `file-organization` skill's (`references/extraction-and-duplication.md`): an extraction earns its existence only when a call site stops being able to get something wrong. "Might need it" is never that. A branch collapsed into a default is the same trade in a step's clothing: one step whose default selects everything asks the reader to know the equivalence, where two explicit steps say what each does. Fewer steps bought implicit behaviour; the two stay.
 
+A restructuring proposal is measured before it is built: one that removes no net lines and makes no mistake impossible is rejected, as the four candidates in `openspec/rejected/architecture/zero-effort-components/design.md` were.
+
 ## Write once — the other half of the goal
 
 The opposite failure, building the same mechanism again for every case, is the write-once standard's (`openspec/specs/architecture/write-once/design.md`).
