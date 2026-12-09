@@ -32,7 +32,6 @@ import MenuSettings from "#src/components/Menu/Settings/Index.vue";
 import MenuTime from "#src/components/Menu/Time/Index.vue";
 import PartyScreen from "#src/components/Party/Screen/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
-import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
 import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
 import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
@@ -42,6 +41,7 @@ import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
+import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
@@ -79,8 +79,6 @@ import { useWorldPointedLandmark } from "#src/composables/useWorldPointedLandmar
 import { useWorldProfileNamecards } from "#src/composables/useWorldProfileNamecards";
 import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
 import { useWorldQuestTargets } from "#src/composables/useWorldQuestTargets";
-import { useWorldReputationBounty } from "#src/composables/useWorldReputationBounty";
-import { useWorldReputationRequest } from "#src/composables/useWorldReputationRequest";
 import { useWorldSave } from "#src/composables/useWorldSave";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
@@ -97,11 +95,7 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
-import {
-  MAP_REFERENCE_ZOOM_METRES,
-  TELEPORT_FADE_IN_DURATION,
-  TELEPORT_FADE_OUT_DURATION,
-} from "#src/services/map/constants";
+import { TELEPORT_FADE_IN_DURATION, TELEPORT_FADE_OUT_DURATION } from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
@@ -118,6 +112,7 @@ import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
+import { useWorldExpeditionStore } from "#src/store/expedition";
 import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
@@ -134,6 +129,7 @@ import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldWeatherStore } from "#src/store/weather";
 import { useWorldWishStore } from "#src/store/wish";
 import { useMediaQuery } from "@vueuse/core";
 import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
@@ -196,8 +192,12 @@ const GcgSession = defineAsyncComponent(() => import("#src/components/Gcg/Sessio
 // Since its renderer and grass take the tier at setup, so a tier chosen in Settings is kept for the next start
 const settingsDefaults = { ...GENSHIN_SETTINGS_DEFAULTS, language, qualityTier };
 const settings = useStoredGenshinSettings(settingsDefaults);
-// Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted
-const isStormRestored = shallowRef(false);
+// Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted. Held by the
+// Weather store, which the session stops as it unmounts
+const worldWeatherStore = useWorldWeatherStore();
+const { isStormRestored } = storeToRefs(worldWeatherStore);
+const { stop: stopWeather } = worldWeatherStore;
+onUnmounted(stopWeather);
 const worldQualityTier = settings.value.qualityTier;
 const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier];
 // The canvas's pixel ratio, held as one value so the canvas keeps its prop identity across the root's renders
@@ -406,11 +406,18 @@ startAdventureRank(adventureRankTables, {
   worldLevelAdjustment: savedState.worldLevelAdjustment,
 });
 onUnmounted(stopAdventureRank);
-// The Mondstadt Reputation the player holds, which the exploration thresholds a statue's unlock crosses raise
+// The Mondstadt Reputation the player holds, which the exploration thresholds a statue's unlock crosses raise, and the
+// Bounty and the request it offers, which the Reputation screen is the store's to show
 const worldReputationStore = useWorldReputationStore();
-const { reputation, reputationCity, reputationFunctionTextIds, requestClaimedAts } = storeToRefs(worldReputationStore);
+const { bountyCamps, bountyClaimedAts, bountyHunt, bountyTrailEnds, reputation, requestClaimedAts } =
+  storeToRefs(worldReputationStore);
 const { start: startReputation, stop: stopReputation } = worldReputationStore;
-startReputation({ reputation: savedState.reputation, requestClaimedAts: savedState.reputationRequestClaimedAts });
+startReputation({
+  bountyClaimedAts: savedState.reputationBountyClaimedAts,
+  bountyHunt: savedState.reputationBountyHunt,
+  reputation: savedState.reputation,
+  requestClaimedAts: savedState.reputationRequestClaimedAts,
+});
 onUnmounted(stopReputation);
 // The day's commissions, dealt again as the world opens when the day saved was dealt before the daily reset, and
 // Finished by the quests in progress that finish
@@ -682,13 +689,12 @@ const {
   bonusLines: abyssBonusLines,
   savedProgressMap: savedState.spiralAbyssProgressMap,
 });
-const reputationLevel = shallowRef(reputation.value.level);
 // The doings the world places and the ids the save records of them as done, which each area's exploration counts
 const { placedDoings, recordedDoingIds } = useWorldDoings({ clearedCamps, monumentPlaces, timeTrialPlaces });
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();
-const { jumpPose, subareaLabels, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
+const { jumpPose, mapZoom, subareaLabels, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
 startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds);
 onUnmounted(stopMap);
@@ -698,20 +704,6 @@ const { explorationAreas } = useWorldExploration({
   placedDoings,
   recordedDoingIds,
   savedUnlockedLandmarkIds: savedState.unlockedLandmarkIds,
-});
-// The Mondstadt bounty the keeper offers from the level its bounties unlock at, and its claim once the taken one's
-// Target is defeated. A bounty's offer stands ahead of her request, which waits until the bounty is claimed
-const { bountyCamps, bountyClaimedAts, bountyHunt, bountyTrailEnds, claimBounty, reputationBountyOffer, takeBounty } =
-  useWorldReputationBounty({
-    random: () => kitContext.random(),
-    savedBountyClaimedAts: savedState.reputationBountyClaimedAts,
-    savedBountyHunt: savedState.reputationBountyHunt,
-  });
-const { acceptReputationOffer, drawReputationOffer, reputationOfferTitle } = useWorldReputationRequest({
-  bountyHunt,
-  claimBounty,
-  reputationBountyOffer,
-  takeBounty,
 });
 // A character's name in the reader's language, read from the game's text by its data's name
 const getCharacterName = (characterId: number) =>
@@ -727,8 +719,12 @@ const { stepHolds } = useWorldDevHandles({
   getWeather: () => windrise.value?.areaWeather,
   inputTarget: window,
 });
-// The expeditions out from the Adventurers' Guild and the roster the expedition picker lists
-const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions } = useWorldExpeditionRoster({
+// The expeditions out from the Adventurers' Guild, held by their store, and the roster the expedition picker lists
+const worldExpeditionStore = useWorldExpeditionStore();
+const { expeditions } = storeToRefs(worldExpeditionStore);
+const { stop: stopExpeditions } = worldExpeditionStore;
+onUnmounted(stopExpeditions);
+const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters } = useWorldExpeditionRoster({
   characterTalentKits,
   getCharacterName,
 });
@@ -814,7 +810,6 @@ const { dispatchInteraction } = useWorldInteractionDispatch({
   characterBody,
   checkIsFishingPoint,
   claimKatheryneBonus,
-  drawReputationOffer,
   frostbearingTreeLevels,
   frostbearingTreePlaces,
   getGameClockMinutes: () => windrise.value?.gameClock.minutes,
@@ -832,7 +827,6 @@ const { dispatchInteraction } = useWorldInteractionDispatch({
   openShrineById,
   openTrounceBlossomClaim,
   random: () => kitContext.random(),
-  reputationLevel,
   talk,
   talkDuelGameId,
   talkMap,
@@ -901,9 +895,6 @@ const { hudFrame, mapCamera } = useWorldHudFrame({
   origin,
   staminaMaximum,
 });
-// The zoom the open map is at, in metres across its width, which the map's slider and wheel change and the world keeps
-// From one opening of the map to the next
-const mapZoom = shallowRef(MAP_REFERENCE_ZOOM_METRES);
 // The frame run before each draw, which reads the input and steps each feature that moves on its own
 const { stepFrame } = useWorldFrame({
   abyssChoices,
@@ -1442,20 +1433,7 @@ useWorldSaveSync({
       "
       @end="endTalk()"
     />
-    <ReputationScreen
-      v-if="screenKind === ScreenKind.Reputation && reputationCity"
-      v-model:level="reputationLevel"
-      :game-text
-      :material-data-map
-      :name-text
-      :bounty-offer="reputationBountyOffer"
-      :function-text-ids="reputationFunctionTextIds"
-      :offer-title="reputationOfferTitle"
-      :progress="reputation"
-      :reputation="reputationCity"
-      @accept="acceptReputationOffer()"
-      @close="closeScreen()"
-    />
+    <WorldSessionReputation :random="kitContext.random" />
     <GcgSession
       v-if="screenKind === ScreenKind.GcgDuel && gcgGameId !== undefined"
       :game-data-base-url

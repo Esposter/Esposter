@@ -19,7 +19,6 @@ export interface WorldInteractionDispatchOptions {
   characterBody: Object3D;
   checkIsFishingPoint: (id: string) => boolean;
   claimKatheryneBonus: () => void;
-  drawReputationOffer: () => void;
   frostbearingTreeLevels: readonly OfferingLevel[];
   frostbearingTreePlaces: readonly FrostbearingTreePlace[];
   getGameClockMinutes: () => number | undefined;
@@ -37,7 +36,6 @@ export interface WorldInteractionDispatchOptions {
   openShrineById: (shrineId: string) => void;
   openTrounceBlossomClaim: (spawnKey: string, now: Temporal.Instant) => void;
   random: () => number;
-  reputationLevel: Ref<number>;
   talk: Ref<Talk | undefined>;
   talkDuelGameId: Ref<number | undefined>;
   talkMap: Readonly<Ref<ReadonlyMap<string, Talk>>>;

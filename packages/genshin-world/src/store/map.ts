@@ -10,6 +10,7 @@ import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { checkIsWeeklyBossEntrance } from "#src/services/map/checkIsWeeklyBossEntrance";
 import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJumpLandmarks";
+import { MAP_REFERENCE_ZOOM_METRES } from "#src/services/map/constants";
 import { readMapSubareaLabels } from "#src/services/map/readMapSubareaLabels";
 import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { computeHiddenTransPointIds } from "#src/services/transPoint/computeHiddenTransPointIds";
@@ -127,6 +128,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     transPointUnlocks.value = [];
     unlockedLandmarkIds.value = new Set();
     jumpPose.value = undefined;
+    mapZoom.value = MAP_REFERENCE_ZOOM_METRES;
   };
   // The Primogems and Adventure EXP a statue or a waypoint pays on its first unlock, from the open world's transport
   // Points by its scene point. A domain entrance has no point, so pays nothing
@@ -167,6 +169,9 @@ export const useWorldMapStore = defineStore("world/map", () => {
         { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(pointId) },
       ]);
   };
+  // The zoom the open map is at, in metres across its width, which the map's slider and wheel change and the world keeps
+  // From one opening of the map to the next
+  const mapZoom = shallowRef(MAP_REFERENCE_ZOOM_METRES);
   const jumpTo = (pose: WorldJumpPose) => {
     jumpPose.value = pose;
     events.emit("teleport", pose);
@@ -179,6 +184,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     jumpPose,
     jumpTo,
     lockedJumpLandmarks,
+    mapZoom,
     start,
     stop,
     subareaLabels,

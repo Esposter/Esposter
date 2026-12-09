@@ -42,7 +42,6 @@ export const useWorldInteractionDispatch = ({
   characterBody,
   checkIsFishingPoint,
   claimKatheryneBonus,
-  drawReputationOffer,
   frostbearingTreeLevels,
   frostbearingTreePlaces,
   getGameClockMinutes,
@@ -60,7 +59,6 @@ export const useWorldInteractionDispatch = ({
   openShrineById,
   openTrounceBlossomClaim,
   random,
-  reputationLevel,
   talk,
   talkDuelGameId,
   talkMap,
@@ -85,7 +83,8 @@ export const useWorldInteractionDispatch = ({
   const { offeredViewpoints } = storeToRefs(worldArchiveStore);
   const { viewViewpoint } = worldArchiveStore;
   const worldReputationStore = useWorldReputationStore();
-  const { reputation } = storeToRefs(worldReputationStore);
+  const { reputation, reputationLevel } = storeToRefs(worldReputationStore);
+  const { drawReputationOffer } = worldReputationStore;
   const worldStatuesStore = useWorldStatuesStore();
   const { openWorship, resonateStatue } = worldStatuesStore;
   const worldMapStore = useWorldMapStore();
