@@ -10,7 +10,7 @@ describe(stepDpmSolverPlusPlus2m, () => {
   test("a zero velocity holds the latent where it is at every noise level", () => {
     expect.hasAssertions();
 
-    let latent = LATENT;
+    let latent: Float32Array = LATENT;
     let previous;
     for (let step = 0; step < SIGMAS.length - 1; step++)
       ({ latent, previous } = stepDpmSolverPlusPlus2m(
