@@ -57,7 +57,6 @@ const features = [
   },
   { description: `${MODEL_NAME} is an open model under Apache-2.0.`, meaning: UiIconMeaning.Image, title: "Open" },
 ];
-// The seed of the image on the canvas goes into the panel's seed, so the next image repeats its composition
 </script>
 
 <!-- The studio is the output alone in the middle, its composer pinned under it and every option in the panel. The
@@ -98,6 +97,7 @@ const features = [
       </div>
     </template>
     <template v-else-if="isStudio">
+      <!-- The canvas image's seed goes into the panel's, so the next image repeats its composition -->
       <ImageStudioCanvas
         :is-generating="status === ImageStudioStatus.Generating || undefined"
         :preview-url
