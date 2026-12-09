@@ -1,6 +1,7 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 import type { MockInstance } from "vitest";
 
+import { HostedAssetStorageError } from "#src/models/HostedAssetStorageError";
 import { HOSTED_ASSETS_DOWNLOAD_ATTEMPTS } from "#src/services/constants";
 import { TEST_MODEL_URL, TEST_TERMS_URL } from "#src/services/constants.test";
 import { downloadHostedAssetFiles } from "#src/services/downloadHostedAssetFiles";
@@ -75,5 +76,22 @@ describe(downloadHostedAssetFiles, () => {
     expect(error?.message).toBe(failedMessage);
     expect(fetchSpy.mock.calls.filter(([url]) => url === termsUrl)).toHaveLength(HOSTED_ASSETS_DOWNLOAD_ATTEMPTS);
     await expect(cache.match(termsUrl)).resolves.toBeUndefined();
+  });
+
+  test("a storage failure is reported as storage when a connection failure came first", async () => {
+    expect.hasAssertions();
+
+    const cache = createMockCache();
+    vi.spyOn(cache, "put").mockRejectedValue(new Error("quota exceeded"));
+    const run = downloadHostedAssetFiles(cache, files.toReversed(), noop);
+    await vi.runAllTimersAsync();
+    const error = await run.match(noop, (runError) => runError);
+
+    expect(error).toStrictEqual(
+      new HostedAssetStorageError(
+        "terms.txt, model.pmx",
+        `failed after its attempts, the first with: Invalid operation: Read, name: ${termsUrl}, HTTP 500 `,
+      ),
+    );
   });
 });

@@ -38,7 +38,7 @@ export const downloadHostedAssetFiles = (
     if (firstFailure) {
       const names = failures.map(({ path }) => path).join(", ");
       const message = `failed after its attempts, the first with: ${firstFailure.error.message}`;
-      throw firstFailure.error instanceof HostedAssetStorageError
+      throw failures.some(({ error }) => error instanceof HostedAssetStorageError)
         ? new HostedAssetStorageError(names, message)
         : new InvalidOperationError(Operation.Read, names, message);
     }
