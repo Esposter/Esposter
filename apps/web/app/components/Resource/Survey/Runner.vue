@@ -37,7 +37,7 @@ const {
   previous,
   progress,
   questionNumbers,
-  seed,
+  seed: runnerSeed,
   setAnswer,
   state,
 } = useSurveyRunner(() => document, { answers: initialAnswers, pageIndex: initialPageIndex, seed: initialSeed });
@@ -86,7 +86,7 @@ const focusFirstError = () => {
         :error-by-pointer
         :get-row-views
         :question-numbers
-        :seed
+        :seed="runnerSeed"
         :view
         @answer="(name, value) => {
           setAnswer(name, value);

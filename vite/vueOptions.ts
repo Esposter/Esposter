@@ -270,6 +270,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/no-mutating-props": "error",
       "vue/no-non-component-keep-alive-child": "error",
       "vue/no-preprocessor-lang": "error",
+      "vue/no-props-shadow": "error",
       "vue/no-reserved-component-names": "error",
       "vue/no-restricted-html-elements": "error",
       "vue/no-restricted-syntax": "error",
