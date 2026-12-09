@@ -1,6 +1,6 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
-import { createMockDb } from "#src/createMockDb";
+import { createMockDb } from "#src/services/createMockDb";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { afterAll, afterEach, beforeAll } from "vitest";
 

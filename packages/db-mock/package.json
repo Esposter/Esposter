@@ -32,7 +32,7 @@
       "default": "./dist/cache.js"
     },
     "./cloudflare-workers": {
-      "source": "./src/cloudflareWorkers.ts",
+      "source": "./src/models/cloudflareWorkers.ts",
       "default": "./dist/cloudflare-workers.js"
     },
     "./global-setup": {

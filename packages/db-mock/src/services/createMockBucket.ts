@@ -1,6 +1,6 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
 
-import { createMockBuckets } from "#src/createMockBuckets";
+import { createMockBuckets } from "#src/services/createMockBuckets";
 import { takeOne } from "@esposter/shared";
 
 // An in-memory R2 bucket, the binding a Worker gets, served by Miniflare under the bucket's own name. The instance is

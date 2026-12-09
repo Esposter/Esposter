@@ -19,7 +19,7 @@ import { mergeConfig } from "tsdown";
 const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationNode(), {
   entry: {
     cache: "src/services/createMockCache.ts",
-    "cloudflare-workers": "src/cloudflareWorkers.ts",
+    "cloudflare-workers": "src/models/cloudflareWorkers.ts",
     "global-setup": "src/globalSetup.ts",
     index: "src/index.ts",
     vitest: "src/vitest/index.ts",

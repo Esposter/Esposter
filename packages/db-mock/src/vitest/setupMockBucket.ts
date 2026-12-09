@@ -1,6 +1,6 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
 
-import { createMockBucket } from "#src/createMockBucket";
+import { createMockBucket } from "#src/services/createMockBucket";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { afterAll, beforeAll } from "vitest";
 

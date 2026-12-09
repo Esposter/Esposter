@@ -1,6 +1,6 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
-import { createMockDb } from "#src/createMockDb";
+import { createMockDb } from "#src/services/createMockDb";
 import { setupMockDb } from "#src/vitest/setupMockDb";
 import { accountsInAuth, StorageBucket, usersInAuth } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";

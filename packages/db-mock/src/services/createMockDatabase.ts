@@ -1,6 +1,6 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
-import { env } from "#src/cloudflareWorkers";
+import { env } from "#src/models/cloudflareWorkers";
 import { MOCK_WORKER_MANIFEST } from "#src/services/constants";
 import { emptyD1Database } from "#src/services/emptyD1Database";
 import { emptyR2Bucket } from "#src/services/emptyR2Bucket";

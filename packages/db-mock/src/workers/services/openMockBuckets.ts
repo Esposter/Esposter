@@ -1,6 +1,6 @@
 import type { StorageBucket } from "@esposter/db-schema";
 
-import { createMockBuckets } from "#src/createMockBuckets";
+import { createMockBuckets } from "#src/services/createMockBuckets";
 import { mockBucketDisposers, mockBuckets } from "#src/workers/services/mockBuckets";
 
 export const openMockBuckets = async (storageBuckets: StorageBucket[]): Promise<void> => {
