@@ -13,8 +13,9 @@ Image Studio is the Labs route where a prompt becomes an image on the visitor's 
 - [Models](models/design.md) — the device check, the download beside its cost, the runtime's wasm and the converted weights.
 - [Generation](generation/design.md) — the worker, the pipeline over three sessions and the saved image.
 
-Open work: [the studio's workspace layout](../../changes/image-studio-workspace-layout/proposal.md), then [reference images](../../changes/image-studio-reference-images/proposal.md). Decided ideas: [deferred](../../deferred/image-studio/), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
+Open work: [reference images](../../changes/image-studio-reference-images/proposal.md). Decided ideas: [deferred](../../deferred/image-studio/), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
 
 ## Shipped log
 
 - **Image generation in the browser** — the route, the `image-diffusion` package, the converter and the published int8 build.
+- **The studio's workspace layout** — the image and prompt in the main column, the settings in a drawer, and a narrow window scrolling inside its own region.

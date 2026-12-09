@@ -233,7 +233,7 @@ export default defineConfig({
       // Below. Three steps either side, so a tonal fill reads as a button rather than a highlighted word. Under a
       // Finger, where a target is aimed less exactly, it is eleven steps square at the least, WCAG's enhanced
       // Target size
-      "px-3 py-1 min-h-8 min-w-8 inline-flex gap-2 items-center justify-center shrink-0 cursor-pointer ui-raised",
+      "px-3 py-1 min-h-8 min-w-8 max-w-full inline-flex gap-2 items-center justify-center shrink-0 cursor-pointer ui-raised",
       "[@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11",
       "hover:[filter:var(--ui-hover-filter)] hover:[background-image:var(--ui-hover-overlay)] active:[background-image:var(--ui-pressed-overlay)] disabled:cursor-default disabled:op-disabled",
       // A toggle while pressed, and the chosen one of a toggle group, which is a radio group

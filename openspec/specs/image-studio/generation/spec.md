@@ -6,29 +6,6 @@ Turns a prompt into an image on the visitor's device, which the visitor can foll
 
 ## Requirements
 
-### Requirement: A prompt becomes an image on the device
-
-The page SHALL turn a prompt into an image on the device at the size its Detailed switch chooses, taking the steps its settings hold, twenty unless the reader picks another count, and a new seed for each Create, sending no request that carries the prompt.
-
-#### Scenario: A prompt becomes an image
-
-- **GIVEN** a loaded model
-- **WHEN** the user generates from a prompt
-- **THEN** the pipeline runs the text encoder once, the denoiser once per step and the decoder once
-- **AND** an image of the chosen size is shown
-
-#### Scenario: Each Create draws its own seed
-
-- **GIVEN** a loaded model
-- **WHEN** the user creates two images from the same prompt
-- **THEN** the two generations carry different seeds
-
-#### Scenario: Generating sends no request
-
-- **GIVEN** a loaded model
-- **WHEN** the user generates from a prompt
-- **THEN** no network request is made
-
 ### Requirement: A generation can be cancelled between steps
 
 The pipeline SHALL stop a cancelled generation before its next denoising step and produce no image.
@@ -48,13 +25,13 @@ The pipeline SHALL stop a cancelled generation before its next denoising step an
 
 ### Requirement: A generation the GPU cannot hold fails with a way forward
 
-The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message saying to try again, without Detailed if it was on, and the next generation SHALL run on new sessions.
+The page SHALL fail a generation whose GPU device is lost or whose allocation is refused with a message saying to try again with a smaller image size or fewer steps, and the next generation SHALL run on new sessions.
 
 #### Scenario: A lost GPU device fails the generation with a message
 
 - **GIVEN** a generation in progress
 - **WHEN** the GPU device is lost
-- **THEN** the page shows a message saying to try again, without Detailed if it was on
+- **THEN** the page shows a message saying to try again with a smaller image size or fewer steps
 - **AND** the next generation creates its sessions again
 
 ### Requirement: A saved image carries its settings
@@ -66,3 +43,68 @@ A saved image SHALL carry its prompt, seed, size, steps, model, sampler, guidanc
 - **GIVEN** an image generated at the detailed size
 - **WHEN** the user saves it
 - **THEN** the PNG's text chunks hold the prompt, the seed, the size of 1024, the steps of 8, the model, the sampler, the guidance and the lock's hash
+
+### Requirement: Studio Fills The Page
+
+Once the model is ready, the page SHALL use the full width of its parent, with the image in the main column and the prompt beside the button that creates it.
+
+#### Scenario: the page fills a wide window
+
+- **GIVEN** a wide window and a loaded model
+- **WHEN** the Image Studio page opens
+- **THEN** the page is as wide as its parent
+
+### Requirement: Settings Panel
+
+The generation settings SHALL sit in a panel to the right of the image, apart from the prompt.
+
+#### Scenario: the settings sit in a panel beside the image on a wide window
+
+- **GIVEN** a wide window and a loaded model
+- **WHEN** the Image Studio page opens
+- **THEN** the settings show to the right of the image
+
+#### Scenario: a narrow window opens the settings from a button
+
+- **GIVEN** a narrow window
+- **WHEN** the reader presses the settings button
+- **THEN** the panel opens
+
+### Requirement: Chosen Settings
+
+The panel SHALL offer the image size, the seed and the step count, and an image SHALL be made with the values shown.
+
+#### Scenario: an image is made with the panel's settings
+
+- **GIVEN** the reader has chosen a size, a seed and a step count
+- **WHEN** they create an image
+- **THEN** the image is made with those values
+
+#### Scenario: a new random seed replaces the panel's seed
+
+- **GIVEN** the panel holds a seed
+- **WHEN** the reader picks a new random seed
+- **THEN** the panel holds a different seed, and the next image is made with it
+
+### Requirement: A prompt becomes an image with the panel's settings
+
+The page SHALL turn a prompt into an image on the device at the size, with the seed and the steps the settings panel holds, sending no request that carries the prompt.
+
+#### Scenario: A prompt becomes an image
+
+- **GIVEN** a loaded model
+- **WHEN** the user generates from a prompt
+- **THEN** the pipeline runs the text encoder once, the denoiser once per step and the decoder once
+- **AND** an image of the chosen size is shown
+
+#### Scenario: Creates use the panel's seed
+
+- **GIVEN** a loaded model and a seed the panel holds
+- **WHEN** the user creates two images from the same prompt
+- **THEN** both generations carry that seed
+
+#### Scenario: Generating sends no request
+
+- **GIVEN** a loaded model
+- **WHEN** the user generates from a prompt
+- **THEN** no network request is made

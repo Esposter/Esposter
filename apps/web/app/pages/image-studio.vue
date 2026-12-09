@@ -12,7 +12,7 @@ const isStudioReady = computed(() => imageStudioModel.status.value === ImageStud
 <!-- The layout reads its drawers once, as it mounts, so the settings drawer appearing when the model is ready remounts
   the layout rather than being left out of it -->
 <template>
-  <NuxtLayout :key="isStudioReady ? 'studio' : 'landing'" right-title="Settings">
+  <NuxtLayout :key="isStudioReady ? 'studio' : 'landing'" is-viewport-height right-title="Settings">
     <template #default>
       <ImageStudioIndex :image-studio-model />
     </template>
