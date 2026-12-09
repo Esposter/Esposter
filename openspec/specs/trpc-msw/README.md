@@ -36,7 +36,7 @@ flowchart TD
 
 ## Upstream
 
-Every `msw-trpc` issue and pull request, with its verdict, graded by the [triage](../architecture/dependency-admission/design.md). The proofs are in `packages/trpc-msw/src/createTRPCMsw.test.ts` and the type test `src/models/TRPCMswRouterRecord.test-d.ts`.
+Every `msw-trpc` issue and pull request, with its verdict, graded by the [triage](../architecture/dependency-admission/design.md). The proofs are in `packages/trpc-msw/src/createTRPCMsw.test.ts` and the type test `src/internal/models/TRPCMswRouterRecord.test-d.ts`.
 
 | Upstream                                                                                                                                                                                                                                | Verdict            | Proof                                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
