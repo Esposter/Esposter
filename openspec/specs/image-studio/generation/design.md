@@ -7,7 +7,7 @@ A prompt becomes an image in a worker, one denoising step at a time. Each image 
 ```mermaid
 flowchart TD
   prompt["Prompt, negative prompt, seed, size, steps"] --> encode["Text encoder on the prompt, then the negative prompt"]
-  encode --> start["Starting latent: the seed's noise, or with a picture, its encoded latent mixed with that noise at the strength's level"]
+  encode --> start["Starting latent: seed noise, or the picture's latent mixed with it at the strength"]
   start --> step["One denoising step: the denoiser for the prompt, then for the negative prompt"]
   step --> cancel{"Cancelled?"}
   cancel -->|yes| stopped["Stops, the last image stays"]
