@@ -1,6 +1,6 @@
 # Image Studio generation
 
-A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold: twenty steps unless the reader picks another count, from one to thirty.
+A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold: thirty steps unless the reader picks another count, from one to thirty.
 
 ## How it works
 
@@ -17,7 +17,7 @@ flowchart TD
   step -->|the GPU fails| release["Sessions released<br/>the message says to try again with a smaller size or fewer steps"]
 ```
 
-The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them: it encodes the prompt, draws the starting noise from the seed so a seed reproduces an image on the same device, runs a DPM-Solver++ (2M) sampler over ComfyUI's linear_quadratic noise levels and decodes the latent. Classifier-free guidance applies to the first half of the steps, so those steps call the denoiser twice and the rest once. Each prompt, and the negative prompt, takes the reference workflow's system prefix before it is tokenized.
+The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them: it encodes the prompt, draws the starting noise from the seed so a seed reproduces an image on the same device, runs a DPM-Solver++ (2M) sampler over ComfyUI's linear_quadratic noise levels and decodes the latent. Classifier-free guidance, at a scale of 5, applies to every step, so each step calls the denoiser twice. Guidance on the first half of the steps alone left the 1024 px image washed out with its face soft, and the model card recommends a scale of 4 to 5.5 at thirty steps. Each prompt, and the negative prompt, takes the reference workflow's system prefix before it is tokenized.
 
 The sessions speak one contract, which the converter matches, its tensor names being `SessionTensor`'s:
 

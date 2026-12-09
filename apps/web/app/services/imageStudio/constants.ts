@@ -16,7 +16,7 @@ export const DETAILED_IMAGE_SIZE = 1024;
 export const STANDARD_IMAGE_GRAPHICS_MEMORY_GB = 9;
 export const DETAILED_IMAGE_GRAPHICS_MEMORY_GB = 20;
 // The denoising steps an image takes unless the settings panel says otherwise, and the fewest and most it takes
-export const DEFAULT_GENERATION_STEP_COUNT = 20;
+export const DEFAULT_GENERATION_STEP_COUNT = 30;
 export const MIN_GENERATION_STEP_COUNT = 1;
 export const MAX_GENERATION_STEP_COUNT = 30;
 // The largest seed, a 32-bit unsigned integer, since a seed is drawn from one
