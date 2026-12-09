@@ -23,22 +23,22 @@ const createEngine = () =>
   }) as unknown as EngineInterface;
 
 describe(getLaunchedWork, () => {
-  const OUTPUT_PATH = "C:/tasks/byzxds616.output";
-  const COMMAND_TEXT = `Command was moved to the background (ID: byzxds616). Output is being written to: ${OUTPUT_PATH}`;
-  const TRANSCRIPT_PATH = "C:/Users/jimmy/.claude/projects/C--work-project/s1/subagents/agent-a1b2c3.jsonl";
+  const OUTPUT_PATH = "C:/tasks/a.output";
+  const COMMAND_TEXT = `Command was moved to the background (ID: a). Output is being written to: ${OUTPUT_PATH}`;
+  const TRANSCRIPT_PATH = "C:/Users/jimmy/.claude/projects/C--work-project/s1/subagents/agent-a.jsonl";
   const $ = createEngine();
 
   test("a command the session launches is followed by its output file", async () => {
     expect.hasAssertions();
 
-    const e = { description: "start the watcher", tool: "Bash" } as unknown as ToolCallInput;
-    const result = { result: { backgroundTaskId: "byzxds616" }, text: COMMAND_TEXT } as unknown as ToolCallResult;
+    const e = { description: "a", tool: "Bash" } as unknown as ToolCallInput;
+    const result = { result: { backgroundTaskId: "a" }, text: COMMAND_TEXT } as unknown as ToolCallResult;
 
     await expect(getLaunchedWork($, e, result)).resolves.toStrictEqual({
-      id: "byzxds616",
+      id: "a",
       isAgent: false,
       isTold: false,
-      label: "start the watcher",
+      label: "a",
       livenessPath: OUTPUT_PATH,
       startedAt: 0,
     });
@@ -47,8 +47,8 @@ describe(getLaunchedWork, () => {
   test("a command a subagent launches is not followed, since its end reaches the subagent", async () => {
     expect.hasAssertions();
 
-    const e = { agentId: "a1b2c3", description: "start the watcher", tool: "Bash" } as unknown as ToolCallInput;
-    const result = { result: { backgroundTaskId: "byzxds616" }, text: COMMAND_TEXT } as unknown as ToolCallResult;
+    const e = { agentId: "a", description: "a", tool: "Bash" } as unknown as ToolCallInput;
+    const result = { result: { backgroundTaskId: "a" }, text: COMMAND_TEXT } as unknown as ToolCallResult;
 
     await expect(getLaunchedWork($, e, result)).resolves.toBeUndefined();
   });
@@ -56,14 +56,14 @@ describe(getLaunchedWork, () => {
   test("an agent the session starts in the background is followed by its transcript", async () => {
     expect.hasAssertions();
 
-    const e = { description: "start the watcher", tool: "Agent" } as unknown as ToolCallInput;
-    const result = { result: { agentId: "a1b2c3", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
+    const e = { description: "a", tool: "Agent" } as unknown as ToolCallInput;
+    const result = { result: { agentId: "a", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
 
     await expect(getLaunchedWork($, e, result)).resolves.toStrictEqual({
-      id: "a1b2c3",
+      id: "a",
       isAgent: true,
       isTold: false,
-      label: "start the watcher",
+      label: "a",
       livenessPath: TRANSCRIPT_PATH,
       startedAt: 0,
     });
@@ -72,8 +72,8 @@ describe(getLaunchedWork, () => {
   test("an agent a subagent starts is not followed, since its end reaches the subagent", async () => {
     expect.hasAssertions();
 
-    const e = { agentId: "d4e5f6", description: "start the watcher", tool: "Agent" } as unknown as ToolCallInput;
-    const result = { result: { agentId: "a1b2c3", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
+    const e = { agentId: "b", description: "a", tool: "Agent" } as unknown as ToolCallInput;
+    const result = { result: { agentId: "a", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
 
     await expect(getLaunchedWork($, e, result)).resolves.toBeUndefined();
   });
@@ -87,8 +87,8 @@ describe(registerStallWatch, () => {
     const on = vi.fn<(..._args: unknown[]) => void>();
     registerStallWatch(on);
     const handler = on.mock.calls[0]?.[2] as Handler;
-    const e = { description: "start the watcher", tool: "Agent" } as unknown as ToolCallInput;
-    const result = { result: { agentId: "a1b2c3", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
+    const e = { description: "a", tool: "Agent" } as unknown as ToolCallInput;
+    const result = { result: { agentId: "a", status: "async_launched" }, text: "" } as unknown as ToolCallResult;
 
     await handler(createEngine(), e, () => Promise.resolve(result));
 

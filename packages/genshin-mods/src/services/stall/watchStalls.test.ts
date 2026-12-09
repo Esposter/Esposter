@@ -13,16 +13,16 @@ vi.mock(import("claude-code"), () => ({ atom: (ref: { key: string }) => ({ ref }
 describe(watchStalls, () => {
   const LAUNCHED_AT = 0;
   const SILENT_NOW = LAUNCHED_AT + STALL_MILLISECONDS;
-  const OUTPUT_PATH = "C:/tasks/byzxds616.output";
-  const AGENT_TRANSCRIPT_PATH = "C:/Users/jimmy/.claude/projects/session/subagents/agent-a1b2c3.jsonl";
-  const STILL_WRITING = "building\nstep 1 of 3\n";
-  const EXITED = "started\n[exited with code 0]\n";
+  const OUTPUT_PATH = "C:/tasks/a.output";
+  const AGENT_TRANSCRIPT_PATH = "C:/Users/jimmy/.claude/projects/session/subagents/agent-a.jsonl";
+  const STILL_WRITING = "a\na\n";
+  const EXITED = "a\n[exited with code 0]\n";
 
   const createCommand = (id: string, livenessPath: string): BackgroundWork => ({
     id,
     isAgent: false,
     isTold: false,
-    label: "start the watcher",
+    label: "a",
     livenessPath,
     startedAt: LAUNCHED_AT,
   });
@@ -54,7 +54,7 @@ describe(watchStalls, () => {
         run: () =>
           Promise.resolve(
             state.output === undefined
-              ? { exitCode: 1, stderr: "", stdout: "" }
+              ? { exitCode: -1, stderr: "", stdout: "" }
               : { exitCode: 0, stderr: "", stdout: state.output },
           ),
       },
@@ -69,7 +69,7 @@ describe(watchStalls, () => {
   test("a command whose output ends with its exit is dropped, not reported", async () => {
     expect.hasAssertions();
 
-    const { $, state, submit } = createSession({ output: EXITED, work: [createCommand("byzxds616", OUTPUT_PATH)] });
+    const { $, state, submit } = createSession({ output: EXITED, work: [createCommand("a", OUTPUT_PATH)] });
 
     await watchStalls($);
 
@@ -80,7 +80,7 @@ describe(watchStalls, () => {
   test("a command whose output cannot be read is not reported", async () => {
     expect.hasAssertions();
 
-    const { $, submit } = createSession({ work: [createCommand("byzxds616", OUTPUT_PATH)] });
+    const { $, submit } = createSession({ work: [createCommand("a", OUTPUT_PATH)] });
 
     await watchStalls($);
 
@@ -92,15 +92,15 @@ describe(watchStalls, () => {
 
     const { $, state, submit } = createSession({
       output: STILL_WRITING,
-      work: [createCommand("byzxds616", OUTPUT_PATH), createCommand("k2m9q7w1e", OUTPUT_PATH)],
+      work: [createCommand("a", OUTPUT_PATH), createCommand("b", OUTPUT_PATH)],
     });
 
     await watchStalls($);
     await watchStalls($);
 
     expect(submit).toHaveBeenCalledTimes(1);
-    expect(submit.mock.calls[0]?.[0].text).toContain('Command "start the watcher" (byzxds616)');
-    expect(submit.mock.calls[0]?.[0].text).toContain('Command "start the watcher" (k2m9q7w1e)');
+    expect(submit.mock.calls[0]?.[0].text).toContain('Command "a" (a)');
+    expect(submit.mock.calls[0]?.[0].text).toContain('Command "a" (b)');
     expect(state.backgroundWork.map(({ isTold }) => isTold)).toStrictEqual([true, true]);
   });
 
@@ -109,7 +109,7 @@ describe(watchStalls, () => {
 
     const { $, setOutput, state, submit } = createSession({
       output: STILL_WRITING,
-      work: [createCommand("byzxds616", OUTPUT_PATH)],
+      work: [createCommand("a", OUTPUT_PATH)],
     });
 
     await watchStalls($);
@@ -123,10 +123,7 @@ describe(watchStalls, () => {
   test("a prompt the engine refuses leaves its runs untold, so the next check owes them again", async () => {
     expect.hasAssertions();
 
-    const { $, state, submit } = createSession({
-      output: STILL_WRITING,
-      work: [createCommand("byzxds616", OUTPUT_PATH)],
-    });
+    const { $, state, submit } = createSession({ output: STILL_WRITING, work: [createCommand("a", OUTPUT_PATH)] });
     submit.mockRejectedValueOnce(new Error(" "));
 
     await watchStalls($);
@@ -142,28 +139,23 @@ describe(watchStalls, () => {
   test("a background agent still working, silent for ten minutes, is told once and named by its ID", async () => {
     expect.hasAssertions();
 
-    const agent: AgentInfo = {
-      description: "start the watcher",
-      id: "a1b2c3",
-      status: "running",
-      type: "general-purpose",
-    };
+    const agent: AgentInfo = { description: "a", id: "a", status: "running", type: "general-purpose" };
     const { $, submit } = createSession({
       agents: [agent],
-      work: [{ ...createCommand("a1b2c3", AGENT_TRANSCRIPT_PATH), isAgent: true }],
+      work: [{ ...createCommand("a", AGENT_TRANSCRIPT_PATH), isAgent: true }],
     });
 
     await watchStalls($);
     await watchStalls($);
 
     expect(submit).toHaveBeenCalledTimes(1);
-    expect(submit.mock.calls[0]?.[0].text).toContain('Agent "start the watcher" (a1b2c3)');
+    expect(submit.mock.calls[0]?.[0].text).toContain('Agent "a" (a)');
   });
 
   test("an agent the list no longer shows as working is dropped, not reported", async () => {
     expect.hasAssertions();
 
-    const { $, state, submit } = createSession({ work: [{ ...createCommand("a1b2c3", OUTPUT_PATH), isAgent: true }] });
+    const { $, state, submit } = createSession({ work: [{ ...createCommand("a", OUTPUT_PATH), isAgent: true }] });
 
     await watchStalls($);
 
