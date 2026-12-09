@@ -1,9 +1,9 @@
-import { ObjectMethod } from "#src/models/object/ObjectMethod";
-import { checkIsBinary } from "#src/util/object/checkIsBinary";
-import { checkIsCustomMethod } from "#src/util/object/checkIsCustomMethod";
-import { checkIsSameBytes } from "#src/util/object/checkIsSameBytes";
-import { checkIsSameValueZero } from "#src/util/object/checkIsSameValueZero";
-import { getEnumerableKeys } from "#src/util/object/getEnumerableKeys";
+import { ObjectMethod } from "#src/internal/models/object/ObjectMethod";
+import { checkIsBinary } from "#src/internal/util/object/checkIsBinary";
+import { checkIsCustomMethod } from "#src/internal/util/object/checkIsCustomMethod";
+import { checkIsSameBytes } from "#src/internal/util/object/checkIsSameBytes";
+import { checkIsSameValueZero } from "#src/internal/util/object/checkIsSameValueZero";
+import { getEnumerableKeys } from "#src/internal/util/object/getEnumerableKeys";
 
 export const checkIsDeepEqual = (first: unknown, second: unknown): boolean => {
   if (first === second) return true;

@@ -1,5 +1,5 @@
-import type { PanzoomBox } from "#src/models/panzoom/PanzoomBox";
-import type { PanzoomElement } from "#src/models/panzoom/PanzoomElement";
+import type { PanzoomBox } from "#src/internal/models/panzoom/PanzoomBox";
+import type { PanzoomElement } from "#src/internal/models/panzoom/PanzoomElement";
 
 import { describe, vi } from "vitest";
 

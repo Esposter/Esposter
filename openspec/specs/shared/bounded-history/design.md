@@ -22,15 +22,15 @@ flowchart TD
 
 ## Key files
 
-| File                                                    | Role                                                                            |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `packages/shared/src/models/history/History.ts`         | the history: the past, the future and the limit                                 |
-| `packages/shared/src/models/history/HistoryStep.ts`     | the entry a step moved, and the history after it                                |
-| `packages/shared/src/services/history/createHistory.ts` | an empty history bounded by the limit its consumer passes                       |
-| `packages/shared/src/services/history/pushHistory.ts`   | a new entry joins the past, the future cleared, the oldest past entry dropped   |
-| `packages/shared/src/services/history/undoHistory.ts`   | the newest past entry moves onto the future                                     |
-| `packages/shared/src/services/history/redoHistory.ts`   | the first future entry moves back onto the past, the rest of the future is kept |
-| `apps/web/app/store/resource/sheet/history/index.ts`    | the sheet's history store over this stack, with its command objects as entries  |
+| File                                                         | Role                                                                            |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `packages/shared/src/models/history/History.ts`              | the history: the past, the future and the limit                                 |
+| `packages/shared/src/internal/models/history/HistoryStep.ts` | the entry a step moved, and the history after it                                |
+| `packages/shared/src/services/history/createHistory.ts`      | an empty history bounded by the limit its consumer passes                       |
+| `packages/shared/src/services/history/pushHistory.ts`        | a new entry joins the past, the future cleared, the oldest past entry dropped   |
+| `packages/shared/src/services/history/undoHistory.ts`        | the newest past entry moves onto the future                                     |
+| `packages/shared/src/services/history/redoHistory.ts`        | the first future entry moves back onto the past, the rest of the future is kept |
+| `apps/web/app/store/resource/sheet/history/index.ts`         | the sheet's history store over this stack, with its command objects as entries  |
 
 ## Notes
 

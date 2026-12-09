@@ -1,8 +1,8 @@
-import type { UniqueArraySchemaKey } from "#src/models/zod/UniqueArraySchemaKey";
+import type { UniqueArraySchemaKey } from "#src/internal/models/zod/UniqueArraySchemaKey";
 import type { z } from "zod";
 
-import { createUniqueByKeyArraySchema } from "#src/services/zod/createUniqueByKeyArraySchema";
-import { getItemKey } from "#src/services/zod/getItemKey";
+import { createUniqueByKeyArraySchema } from "#src/internal/services/zod/createUniqueByKeyArraySchema";
+import { getItemKey } from "#src/internal/services/zod/getItemKey";
 
 // Items are told apart by a key, because a Set compares an object by reference: a schema of objects with no key would
 // Pass two equal objects as unique. An array of primitives takes `createUniquePrimitiveArraySchema` instead

@@ -1,4 +1,4 @@
-import { ALL_SPECIAL_VALUES } from "#src/test/constants";
+import { ALL_SPECIAL_VALUES } from "#src/internal/test/constants";
 import { checkIsPlainObject } from "#src/util/object/checkIsPlainObject";
 import { describe, expect, test } from "vitest";
 

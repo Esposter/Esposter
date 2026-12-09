@@ -1,7 +1,7 @@
-import type { SigV4Credentials } from "#src/models/sigv4/SigV4Credentials";
+import type { SigV4Credentials } from "#src/internal/models/sigv4/SigV4Credentials";
 
-import { SIGV4_FETCH_FIRST_RETRY_CEILING_MS, SIGV4_FETCH_RETRY_COUNT } from "#src/services/sigv4/constants";
-import { signSigV4Request } from "#src/services/sigv4/signSigV4Request";
+import { SIGV4_FETCH_FIRST_RETRY_CEILING_MS, SIGV4_FETCH_RETRY_COUNT } from "#src/internal/services/sigv4/constants";
+import { signSigV4Request } from "#src/internal/services/sigv4/signSigV4Request";
 import { sleep } from "#src/util/time/sleep";
 
 // A fetch that signs each request with the credentials. A 5xx or a 429 is sent again after a wait drawn at random below

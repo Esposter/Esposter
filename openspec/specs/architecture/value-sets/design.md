@@ -82,7 +82,7 @@ The dungeons' texture and sound keys are one generated set, `DungeonsKeys`, whic
 | `scripts/src/services/genshinText/getPersonaModuleSource.ts`                   | the persona copy: the source, its alias re-aimed                  |
 | `scripts/src/workspace/packages/packageScripts.test.ts`                        | strips every module a `node` script reaches                       |
 | `packages/shared/src/util/object/mergeObjectsStrict.ts`                        | the one merge, throwing on a repeated key                         |
-| `packages/shared/src/util/types/MergeObjectsStrict.ts`                         | its type, comparing every pair                                    |
+| `packages/shared/src/internal/util/types/MergeObjectsStrict.ts`                | its type, comparing every pair                                    |
 | `packages/shared/src/util/types/OrderedValueSet.ts`                            | the marker of a set whose declaration order is its meaning        |
 | `packages/shared/src/util/object/getKeys.ts`                                   | a set's keys in their declared order, typed as its keys           |
 | `scripts/src/services/oxlint/sorting/checkIsUnsortedObject.ts`                 | the sorting rule's scope for objects whose order is their meaning |

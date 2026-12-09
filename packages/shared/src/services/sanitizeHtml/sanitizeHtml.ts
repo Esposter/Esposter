@@ -1,15 +1,15 @@
-import type { SanitizeHtmlOptions } from "#src/models/sanitizeHtml/SanitizeHtmlOptions";
+import type { SanitizeHtmlOptions } from "#src/internal/models/sanitizeHtml/SanitizeHtmlOptions";
 
+import { filterHtml } from "#src/internal/services/sanitizeHtml/filterHtml";
+import { transformCellAlign } from "#src/internal/services/sanitizeHtml/transformCellAlign";
+import { transformLink } from "#src/internal/services/sanitizeHtml/transformLink";
+import { transformTable } from "#src/internal/services/sanitizeHtml/transformTable";
 import {
   DEFAULT_ALLOWED_ATTRIBUTES,
   DEFAULT_ALLOWED_SCHEMES,
   DEFAULT_ALLOWED_TAGS,
   DEFAULT_LINK_ATTRIBUTES,
 } from "#src/services/sanitizeHtml/constants";
-import { filterHtml } from "#src/services/sanitizeHtml/filterHtml";
-import { transformCellAlign } from "#src/services/sanitizeHtml/transformCellAlign";
-import { transformLink } from "#src/services/sanitizeHtml/transformLink";
-import { transformTable } from "#src/services/sanitizeHtml/transformTable";
 
 const TEXT_ALIGN_REGEXES = [/^(?:left|right|center|justify)$/u];
 // A table keeps only the layout this sanitiser writes onto it. Its style attribute is allowed so that layout survives,

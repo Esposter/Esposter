@@ -1,4 +1,4 @@
-import type { TextHtmlAllowance } from "#src/models/sanitizeHtml/TextHtmlAllowance";
+import type { TextHtmlAllowance } from "#src/internal/models/sanitizeHtml/TextHtmlAllowance";
 
 import {
   CUSTOM_EMOJI_ID_ATTRIBUTE,

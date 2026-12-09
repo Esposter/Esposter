@@ -1,3 +1,3 @@
-import type { DatabaseStoreSchema } from "#src/models/indexedDb/DatabaseStoreSchema";
+import type { DatabaseStoreSchema } from "#src/internal/models/indexedDb/DatabaseStoreSchema";
 
 export type DatabaseSchema = Record<string, DatabaseStoreSchema>;

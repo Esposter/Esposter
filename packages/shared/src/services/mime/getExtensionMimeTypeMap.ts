@@ -1,5 +1,5 @@
-import { getMimeScore } from "#src/services/mime/getMimeScore";
-import { getMimeTypeEntryMap } from "#src/services/mime/getMimeTypeEntryMap";
+import { getMimeScore } from "#src/internal/services/mime/getMimeScore";
+import { getMimeTypeEntryMap } from "#src/internal/services/mime/getMimeTypeEntryMap";
 
 let extensionMimeTypeMap: ReadonlyMap<string, string> | undefined;
 // Where several types claim one extension, the one scoring higher keeps it, and a tie goes to the type listed later,

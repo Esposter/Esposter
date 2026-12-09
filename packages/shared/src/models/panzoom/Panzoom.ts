@@ -1,8 +1,8 @@
-import type { PanzoomEventDetail } from "#src/models/panzoom/PanzoomEventDetail";
+import type { PanzoomEventDetail } from "#src/internal/models/panzoom/PanzoomEventDetail";
+import type { PanzoomPanOptions } from "#src/internal/models/panzoom/PanzoomPanOptions";
+import type { PanzoomPoint } from "#src/internal/models/panzoom/PanzoomPoint";
+import type { PanzoomZoomOptions } from "#src/internal/models/panzoom/PanzoomZoomOptions";
 import type { PanzoomOptions } from "#src/models/panzoom/PanzoomOptions";
-import type { PanzoomPanOptions } from "#src/models/panzoom/PanzoomPanOptions";
-import type { PanzoomPoint } from "#src/models/panzoom/PanzoomPoint";
-import type { PanzoomZoomOptions } from "#src/models/panzoom/PanzoomZoomOptions";
 
 // The object createPanzoom returns: the methods that move one element, read its state and change its options
 export interface Panzoom {

@@ -99,15 +99,15 @@ Pull requests the audit judged on their merits, rather than as issues:
 
 ## Key files
 
-| File                                                           | Role                                                  |
-| :------------------------------------------------------------- | :---------------------------------------------------- |
-| `packages/shared/src/services/mime/lookup.ts`                  | The media type an extension or a path names           |
-| `packages/shared/src/services/mime/extension.ts`               | The extension a media type is saved under             |
-| `packages/shared/src/services/mime/contentType.ts`             | The `Content-Type` header, with the charset attached  |
-| `packages/shared/src/services/mime/charset.ts`                 | The charset a media type carries                      |
-| `packages/shared/src/services/mime/getMimeScore.ts`            | The score that ranks the types claiming one extension |
-| `packages/shared/src/services/mime/getExtensionMimeTypeMap.ts` | The one media type per extension                      |
-| `packages/shared/src/services/mime/getMimeTypeEntryMap.ts`     | The dataset's media type entries, read on first use   |
+| File                                                                | Role                                                  |
+| :------------------------------------------------------------------ | :---------------------------------------------------- |
+| `packages/shared/src/services/mime/lookup.ts`                       | The media type an extension or a path names           |
+| `packages/shared/src/services/mime/extension.ts`                    | The extension a media type is saved under             |
+| `packages/shared/src/services/mime/contentType.ts`                  | The `Content-Type` header, with the charset attached  |
+| `packages/shared/src/services/mime/charset.ts`                      | The charset a media type carries                      |
+| `packages/shared/src/internal/services/mime/getMimeScore.ts`        | The score that ranks the types claiming one extension |
+| `packages/shared/src/services/mime/getExtensionMimeTypeMap.ts`      | The one media type per extension                      |
+| `packages/shared/src/internal/services/mime/getMimeTypeEntryMap.ts` | The dataset's media type entries, read on first use   |
 
 ## Sources
 

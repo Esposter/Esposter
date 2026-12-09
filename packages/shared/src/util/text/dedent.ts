@@ -1,5 +1,5 @@
-import type { Dedent } from "#src/models/text/Dedent";
-import type { DedentOptions } from "#src/models/text/DedentOptions";
+import type { Dedent } from "#src/internal/models/text/Dedent";
+import type { DedentOptions } from "#src/internal/models/text/DedentOptions";
 
 interface Character {
   escapable: boolean;

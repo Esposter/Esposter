@@ -1,6 +1,6 @@
-import type { ProfanityOptions } from "#src/models/profanity/ProfanityOptions";
+import type { ProfanityOptions } from "#src/internal/models/profanity/ProfanityOptions";
 
-import { englishProfaneWords } from "#src/services/profanity/englishProfaneWords";
+import { englishProfaneWords } from "#src/internal/services/profanity/englishProfaneWords";
 
 // A letter, a number or a combining mark is part of a word, so a profane word that touches one is not whole. An
 // Underscore, a hyphen, a space, punctuation and an emoji all end a word, which is why `butt_face` and `butt-head`

@@ -1,29 +1,29 @@
+import type { PanzoomContext } from "#src/internal/models/panzoom/PanzoomContext";
+import type { PanzoomElement } from "#src/internal/models/panzoom/PanzoomElement";
 import type { Panzoom } from "#src/models/panzoom/Panzoom";
-import type { PanzoomContext } from "#src/models/panzoom/PanzoomContext";
-import type { PanzoomElement } from "#src/models/panzoom/PanzoomElement";
 import type { PanzoomOptions } from "#src/models/panzoom/PanzoomOptions";
 
+import { PanzoomZoomDirection } from "#src/internal/models/panzoom/PanzoomZoomDirection";
+import { applyPanzoomStyles } from "#src/internal/services/panzoom/applyPanzoomStyles";
+import { bindPanzoom } from "#src/internal/services/panzoom/bindPanzoom";
+import { checkIsZoomRefused } from "#src/internal/services/panzoom/checkIsZoomRefused";
+import { PANZOOM_DEFAULT_OPTIONS, PANZOOM_TRANSFORM_ORIGIN } from "#src/internal/services/panzoom/constants";
+import { fitPanzoom } from "#src/internal/services/panzoom/fitPanzoom";
+import { getPanzoomCallOptions } from "#src/internal/services/panzoom/getPanzoomCallOptions";
+import { getPanzoomMeasure } from "#src/internal/services/panzoom/getPanzoomMeasure";
+import { getPanzoomParent } from "#src/internal/services/panzoom/getPanzoomParent";
+import { getPanzoomStartState } from "#src/internal/services/panzoom/getPanzoomStartState";
+import { getPanzoomTarget } from "#src/internal/services/panzoom/getPanzoomTarget";
+import { getPanzoomWheelScale } from "#src/internal/services/panzoom/getPanzoomWheelScale";
+import { panPanzoom } from "#src/internal/services/panzoom/panPanzoom";
+import { resetPanzoom } from "#src/internal/services/panzoom/resetPanzoom";
+import { restorePanzoomStyles } from "#src/internal/services/panzoom/restorePanzoomStyles";
+import { writePanzoomState } from "#src/internal/services/panzoom/writePanzoomState";
+import { writePanzoomStyle } from "#src/internal/services/panzoom/writePanzoomStyle";
+import { zoomPanzoom } from "#src/internal/services/panzoom/zoomPanzoom";
+import { zoomPanzoomStep } from "#src/internal/services/panzoom/zoomPanzoomStep";
 import { InvalidOperationError } from "#src/models/error/InvalidOperationError";
-import { PanzoomZoomDirection } from "#src/models/panzoom/PanzoomZoomDirection";
 import { Operation } from "#src/models/shared/Operation";
-import { applyPanzoomStyles } from "#src/services/panzoom/applyPanzoomStyles";
-import { bindPanzoom } from "#src/services/panzoom/bindPanzoom";
-import { checkIsZoomRefused } from "#src/services/panzoom/checkIsZoomRefused";
-import { PANZOOM_DEFAULT_OPTIONS, PANZOOM_TRANSFORM_ORIGIN } from "#src/services/panzoom/constants";
-import { fitPanzoom } from "#src/services/panzoom/fitPanzoom";
-import { getPanzoomCallOptions } from "#src/services/panzoom/getPanzoomCallOptions";
-import { getPanzoomMeasure } from "#src/services/panzoom/getPanzoomMeasure";
-import { getPanzoomParent } from "#src/services/panzoom/getPanzoomParent";
-import { getPanzoomStartState } from "#src/services/panzoom/getPanzoomStartState";
-import { getPanzoomTarget } from "#src/services/panzoom/getPanzoomTarget";
-import { getPanzoomWheelScale } from "#src/services/panzoom/getPanzoomWheelScale";
-import { panPanzoom } from "#src/services/panzoom/panPanzoom";
-import { resetPanzoom } from "#src/services/panzoom/resetPanzoom";
-import { restorePanzoomStyles } from "#src/services/panzoom/restorePanzoomStyles";
-import { writePanzoomState } from "#src/services/panzoom/writePanzoomState";
-import { writePanzoomStyle } from "#src/services/panzoom/writePanzoomStyle";
-import { zoomPanzoom } from "#src/services/panzoom/zoomPanzoom";
-import { zoomPanzoomStep } from "#src/services/panzoom/zoomPanzoomStep";
 
 // One panzoom on an element: it moves the element by writing its transform, and reads the element and its parent to
 // Contain it. Construction applies the start state synchronously and sends no event, so a pan made on the next line is

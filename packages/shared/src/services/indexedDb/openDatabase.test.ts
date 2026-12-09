@@ -1,4 +1,4 @@
-import type { DatabaseOpenOptions } from "#src/models/indexedDb/DatabaseOpenOptions";
+import type { DatabaseOpenOptions } from "#src/internal/models/indexedDb/DatabaseOpenOptions";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
 
 import { getResultAsync } from "#src/services/error/getResultAsync";

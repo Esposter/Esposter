@@ -1,6 +1,6 @@
+import type { DatabaseStoreName } from "#src/internal/models/indexedDb/DatabaseStoreName";
+import type { DatabaseTransaction } from "#src/internal/models/indexedDb/DatabaseTransaction";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
-import type { DatabaseStoreName } from "#src/models/indexedDb/DatabaseStoreName";
-import type { DatabaseTransaction } from "#src/models/indexedDb/DatabaseTransaction";
 
 // The one-request shortcuts each run in their own transaction, so a single call is atomic and nothing else is
 export interface Database<TSchema extends DatabaseSchema = DatabaseSchema> {

@@ -1,5 +1,5 @@
+import { reportFinalizerError } from "#src/internal/services/error/reportFinalizerError";
 import { getResult } from "#src/services/error/getResult";
-import { reportFinalizerError } from "#src/services/error/reportFinalizerError";
 import { noop } from "#src/util/function/noop";
 
 export const withFinalizer = <T>(callback: () => T, finalizer?: () => void): T => {

@@ -1,7 +1,7 @@
-import type { PanzoomContain } from "#src/models/panzoom/PanzoomContain";
-import type { PanzoomElement } from "#src/models/panzoom/PanzoomElement";
-import type { PanzoomEventDetail } from "#src/models/panzoom/PanzoomEventDetail";
-import type { PanzoomStartScale } from "#src/models/panzoom/PanzoomStartScale";
+import type { PanzoomContain } from "#src/internal/models/panzoom/PanzoomContain";
+import type { PanzoomElement } from "#src/internal/models/panzoom/PanzoomElement";
+import type { PanzoomEventDetail } from "#src/internal/models/panzoom/PanzoomEventDetail";
+import type { PanzoomStartScale } from "#src/internal/models/panzoom/PanzoomStartScale";
 
 // The options an instance is created with and changed by setOptions, with PANZOOM_DEFAULT_OPTIONS as the defaults
 export interface PanzoomOptions {

@@ -1,10 +1,10 @@
+import type { DatabaseIndex } from "#src/internal/models/indexedDb/DatabaseIndex";
+import type { DatabaseStoreName } from "#src/internal/models/indexedDb/DatabaseStoreName";
+import type { DatabaseTransaction } from "#src/internal/models/indexedDb/DatabaseTransaction";
 import type { Database } from "#src/models/indexedDb/Database";
-import type { DatabaseIndex } from "#src/models/indexedDb/DatabaseIndex";
 import type { DatabaseIndexKey } from "#src/models/indexedDb/DatabaseIndexKey";
 import type { DatabaseIndexName } from "#src/models/indexedDb/DatabaseIndexName";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
-import type { DatabaseStoreName } from "#src/models/indexedDb/DatabaseStoreName";
-import type { DatabaseTransaction } from "#src/models/indexedDb/DatabaseTransaction";
 
 import { describe, expect, expectTypeOf, test } from "vitest";
 

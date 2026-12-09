@@ -1,4 +1,4 @@
-import type { MergeObjectsStrict } from "#src/util/types/MergeObjectsStrict";
+import type { MergeObjectsStrict } from "#src/internal/util/types/MergeObjectsStrict";
 
 import { InvalidOperationError } from "#src/models/error/InvalidOperationError";
 import { Operation } from "#src/models/shared/Operation";

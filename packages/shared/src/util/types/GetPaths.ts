@@ -1,3 +1,3 @@
-import type { GetProperties } from "#src/util/types/GetProperties";
+import type { GetProperties } from "#src/internal/util/types/GetProperties";
 
 export type GetPaths<T> = GetProperties<T>["path"];

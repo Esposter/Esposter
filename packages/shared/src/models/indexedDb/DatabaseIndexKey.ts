@@ -1,6 +1,6 @@
+import type { DatabaseStoreName } from "#src/internal/models/indexedDb/DatabaseStoreName";
 import type { DatabaseIndexName } from "#src/models/indexedDb/DatabaseIndexName";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
-import type { DatabaseStoreName } from "#src/models/indexedDb/DatabaseStoreName";
 
 export type DatabaseIndexKey<
   TSchema extends DatabaseSchema,

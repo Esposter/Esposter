@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { PanzoomContain } from "#src/models/panzoom/PanzoomContain";
-import { PanzoomEventName } from "#src/models/panzoom/PanzoomEventName";
+import { PanzoomContain } from "#src/internal/models/panzoom/PanzoomContain";
+import { PanzoomEventName } from "#src/internal/models/panzoom/PanzoomEventName";
 import { createPanzoom } from "#src/services/panzoom/createPanzoom";
 import { setupPanzoomDom } from "#src/services/panzoom/setupPanzoomDom.test";
 import { stubPanzoomLayout } from "#src/services/panzoom/stubPanzoomLayout.test";

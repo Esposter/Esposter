@@ -1,5 +1,5 @@
-import type { PanzoomContext } from "#src/models/panzoom/PanzoomContext";
-import type { PanzoomElement } from "#src/models/panzoom/PanzoomElement";
+import type { PanzoomContext } from "#src/internal/models/panzoom/PanzoomContext";
+import type { PanzoomElement } from "#src/internal/models/panzoom/PanzoomElement";
 import type { PanzoomOptions } from "#src/models/panzoom/PanzoomOptions";
 
 import { describe } from "vitest";

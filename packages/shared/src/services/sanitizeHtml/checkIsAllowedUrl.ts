@@ -1,4 +1,4 @@
-import { checkIsUnsafeUrlCharacter } from "#src/services/sanitizeHtml/checkIsUnsafeUrlCharacter";
+import { checkIsUnsafeUrlCharacter } from "#src/internal/services/sanitizeHtml/checkIsUnsafeUrlCharacter";
 import { takeOne } from "#src/util/array/takeOne";
 
 const PATH_DELIMITER_REGEX = /[/?#]/u;

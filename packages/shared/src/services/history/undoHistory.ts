@@ -1,5 +1,5 @@
+import type { HistoryStep } from "#src/internal/models/history/HistoryStep";
 import type { History } from "#src/models/history/History";
-import type { HistoryStep } from "#src/models/history/HistoryStep";
 
 // The newest past entry moves onto the future, to be reapplied first; with an empty past nothing moves
 export const undoHistory = <T>(history: History<T>): HistoryStep<T> => {

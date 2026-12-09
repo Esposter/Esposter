@@ -1,19 +1,19 @@
-import type { SigV4Credentials } from "#src/models/sigv4/SigV4Credentials";
-import type { SigV4Request } from "#src/models/sigv4/SigV4Request";
+import type { SigV4Credentials } from "#src/internal/models/sigv4/SigV4Credentials";
+import type { SigV4Request } from "#src/internal/models/sigv4/SigV4Request";
 
-import { InvalidOperationError } from "#src/models/error/InvalidOperationError";
-import { Operation } from "#src/models/shared/Operation";
 import {
   MAX_PRESIGNED_URL_EXPIRES_MS,
   SIGV4_ALGORITHM,
   SIGV4_DATE_HEADER,
   UNSIGNED_PAYLOAD,
-} from "#src/services/sigv4/constants";
-import { getAmzDate } from "#src/services/sigv4/getAmzDate";
-import { getCanonicalRequest } from "#src/services/sigv4/getCanonicalRequest";
-import { getCredentialScope } from "#src/services/sigv4/getCredentialScope";
-import { getSignedHeaders } from "#src/services/sigv4/getSignedHeaders";
-import { getSigV4Signature } from "#src/services/sigv4/getSigV4Signature";
+} from "#src/internal/services/sigv4/constants";
+import { getAmzDate } from "#src/internal/services/sigv4/getAmzDate";
+import { getCanonicalRequest } from "#src/internal/services/sigv4/getCanonicalRequest";
+import { getCredentialScope } from "#src/internal/services/sigv4/getCredentialScope";
+import { getSignedHeaders } from "#src/internal/services/sigv4/getSignedHeaders";
+import { getSigV4Signature } from "#src/internal/services/sigv4/getSigV4Signature";
+import { InvalidOperationError } from "#src/models/error/InvalidOperationError";
+import { Operation } from "#src/models/shared/Operation";
 
 // A URL carrying its own SigV4 signature in the query, good for `expiresInMs` from now, so a browser can send the
 // Request with no credentials of its own. The headers given are signed, so the request must send them with those

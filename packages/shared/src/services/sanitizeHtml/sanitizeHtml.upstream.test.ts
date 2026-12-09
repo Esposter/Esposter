@@ -1,4 +1,4 @@
-import type { SanitizeHtmlOptions } from "#src/models/sanitizeHtml/SanitizeHtmlOptions";
+import type { SanitizeHtmlOptions } from "#src/internal/models/sanitizeHtml/SanitizeHtmlOptions";
 
 import { sanitizeHtml } from "#src/services/sanitizeHtml/sanitizeHtml";
 import { describe, expect, test } from "vitest";

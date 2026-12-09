@@ -1,12 +1,12 @@
+import type { DatabaseOpenOptions } from "#src/internal/models/indexedDb/DatabaseOpenOptions";
 import type { Database } from "#src/models/indexedDb/Database";
-import type { DatabaseOpenOptions } from "#src/models/indexedDb/DatabaseOpenOptions";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
 
+import { wrapDatabase } from "#src/internal/services/indexedDb/wrapDatabase";
+import { wrapUpgradeDatabase } from "#src/internal/services/indexedDb/wrapUpgradeDatabase";
+import { wrapUpgradeTransaction } from "#src/internal/services/indexedDb/wrapUpgradeTransaction";
 import { getResult } from "#src/services/error/getResult";
 import { getRequestError } from "#src/services/indexedDb/getRequestError";
-import { wrapDatabase } from "#src/services/indexedDb/wrapDatabase";
-import { wrapUpgradeDatabase } from "#src/services/indexedDb/wrapUpgradeDatabase";
-import { wrapUpgradeTransaction } from "#src/services/indexedDb/wrapUpgradeTransaction";
 import { noop } from "#src/util/function/noop";
 
 // Reads `indexedDB` only when called, so importing this module on the server or in a test without the global is

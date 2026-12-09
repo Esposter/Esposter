@@ -30,12 +30,12 @@ A listener removed during the emit still runs for that emit, and one added durin
 
 ## Key Files
 
-| Path                                                            | Role                                                           |
-| --------------------------------------------------------------- | -------------------------------------------------------------- |
-| `packages/shared/src/models/eventEmitter/TypedEventEmitter.ts`  | The emitter: `on`, `once`, `off`, `emit`, `removeAllListeners` |
-| `packages/shared/src/models/eventEmitter/EventListenerMap.ts`   | The constraint an event map satisfies: each key a listener     |
-| `packages/shared/src/models/eventEmitter/EventListenerEntry.ts` | One registered listener and whether it is a once listener      |
-| `apps/web/app/services/phaser/phaserEventEmitter.ts`            | The app's bus, typed by `PhaserEvents`                         |
+| Path                                                                     | Role                                                           |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| `packages/shared/src/models/eventEmitter/TypedEventEmitter.ts`           | The emitter: `on`, `once`, `off`, `emit`, `removeAllListeners` |
+| `packages/shared/src/internal/models/eventEmitter/EventListenerMap.ts`   | The constraint an event map satisfies: each key a listener     |
+| `packages/shared/src/internal/models/eventEmitter/EventListenerEntry.ts` | One registered listener and whether it is a once listener      |
+| `apps/web/app/services/phaser/phaserEventEmitter.ts`                     | The app's bus, typed by `PhaserEvents`                         |
 
 ## Upstream
 

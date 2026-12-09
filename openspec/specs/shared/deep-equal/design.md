@@ -172,14 +172,14 @@ A pull request carries the verdict of the issue it fixes, or its own verdict whe
 
 ## Key files
 
-| File                                                       | Role                                                                   |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `packages/shared/src/util/object/checkIsDeepEqual.ts`      | The comparison and its decision order                                  |
-| `packages/shared/src/util/object/checkIsDeepEqual.test.ts` | One case per upstream issue fixed, and the ES6 cases the upstream kept |
-| `packages/shared/src/util/object/checkIsSameBytes.ts`      | Buffers and typed arrays, byte for byte over the view's own range      |
-| `packages/shared/src/util/object/checkIsCustomMethod.ts`   | Whether a `valueOf` or `toString` is the value's own                   |
-| `packages/shared/src/util/object/getEnumerableKeys.ts`     | Own enumerable keys, symbols included                                  |
-| `packages/shared/src/util/object/checkIsSameValueZero.ts`  | Equality that treats two `NaN`s as equal                               |
+| File                                                               | Role                                                                   |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `packages/shared/src/util/object/checkIsDeepEqual.ts`              | The comparison and its decision order                                  |
+| `packages/shared/src/util/object/checkIsDeepEqual.test.ts`         | One case per upstream issue fixed, and the ES6 cases the upstream kept |
+| `packages/shared/src/internal/util/object/checkIsSameBytes.ts`     | Buffers and typed arrays, byte for byte over the view's own range      |
+| `packages/shared/src/internal/util/object/checkIsCustomMethod.ts`  | Whether a `valueOf` or `toString` is the value's own                   |
+| `packages/shared/src/internal/util/object/getEnumerableKeys.ts`    | Own enumerable keys, symbols included                                  |
+| `packages/shared/src/internal/util/object/checkIsSameValueZero.ts` | Equality that treats two `NaN`s as equal                               |
 
 ## Sources
 

@@ -1,4 +1,4 @@
-import { checkIsMaybeReactive } from "#src/util/reactivity/checkIsMaybeReactive";
+import { checkIsMaybeReactive } from "#src/internal/util/reactivity/checkIsMaybeReactive";
 
 // Mirrors vue's `toRaw` without importing it (`MaybeReactive` says why): the `__v_raw` flag is followed recursively —
 // Reactive, readonly, shallow and nested proxy wraps alike — until it reaches the raw target.

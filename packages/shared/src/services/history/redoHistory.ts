@@ -1,5 +1,5 @@
+import type { HistoryStep } from "#src/internal/models/history/HistoryStep";
 import type { History } from "#src/models/history/History";
-import type { HistoryStep } from "#src/models/history/HistoryStep";
 
 import { pushHistory } from "#src/services/history/pushHistory";
 

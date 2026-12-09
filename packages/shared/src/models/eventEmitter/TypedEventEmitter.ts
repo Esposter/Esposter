@@ -1,5 +1,5 @@
-import type { EventListenerEntry } from "#src/models/eventEmitter/EventListenerEntry";
-import type { EventListenerMap } from "#src/models/eventEmitter/EventListenerMap";
+import type { EventListenerEntry } from "#src/internal/models/eventEmitter/EventListenerEntry";
+import type { EventListenerMap } from "#src/internal/models/eventEmitter/EventListenerMap";
 
 import { InvalidOperationError } from "#src/models/error/InvalidOperationError";
 import { Operation } from "#src/models/shared/Operation";

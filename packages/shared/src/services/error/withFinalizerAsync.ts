@@ -1,7 +1,7 @@
 import type { Promisable } from "type-fest";
 
+import { reportFinalizerError } from "#src/internal/services/error/reportFinalizerError";
 import { getResultAsync } from "#src/services/error/getResultAsync";
-import { reportFinalizerError } from "#src/services/error/reportFinalizerError";
 import { noop } from "#src/util/function/noop";
 
 export const withFinalizerAsync = async <T>(
