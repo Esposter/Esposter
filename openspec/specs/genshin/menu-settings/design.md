@@ -65,7 +65,7 @@ flowchart TD
 | `packages/genshin-world/src/services/menu/SettingsTabSectionsMap.ts`        | Each tab's rows, backed or drawn disabled, with the recording's values                                              |
 | `packages/genshin-world/src/services/menu/constants.ts`                     | The tabs, ranges, storage key, defaults and the tiers the list offers                                               |
 | `packages/genshin-world/src/services/menu/readGenshinSettings.ts`           | Reads the stored text over the defaults                                                                             |
-| `packages/genshin-world/src/services/menu/genshinSettingsSchema.ts`         | The schema the stored object is checked against                                                                     |
+| `packages/genshin-world/src/models/menu/genshinSettingsSchema.ts`           | The schema the stored object is checked against                                                                     |
 | `packages/genshin-world/src/composables/useStoredGenshinSettings.ts`        | The reactive copy of the key, read through `readGenshinSettings`                                                    |
 | `packages/genshin-world/src/services/menu/getChannelGain.ts`                | The gain a music or sound-effect channel plays at                                                                   |
 | `packages/genshin-world/src/services/menu/getStoredChannelGain.ts`          | That gain read from the key, for sounds that start outside the screen                                               |

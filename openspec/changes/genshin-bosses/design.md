@@ -118,7 +118,7 @@ packages/genshin-world/src/services/bosses/
 | `packages/genshin-world/src/services/domains/readWeeklyBossDomains.ts`                     | The weekly bosses' trounce domains from the hosted data, none before a publish writes them                        |
 | `packages/genshin-world/src/models/domains/WeeklyBossDomain.ts`                            | A weekly boss domain's levels as the domains dataset writes them                                                  |
 | `packages/genshin-world/src/models/domains/DomainKind.ts`                                  | The challenge domains' kinds, with Trounce for a weekly boss's domain                                             |
-| `packages/genshin-world/src/models/world/DomainEntranceLandmark.ts`                        | A domain entrance's kind, its entry and the title its name is read from                                           |
+| `packages/genshin-world/src/services/world/DomainEntranceLandmark.ts`                      | A domain entrance's kind, its entry and the title its name is read from                                           |
 | `packages/genshin-world/src/services/map/computeJumpLandmarkTextKey.ts`                    | A domain entrance's jump name: its own title                                                                      |
 | `packages/genshin-world/src/services/map/checkIsWeeklyBossEntrance.ts`                     | Whether a landmark is a weekly boss's entrance, which opens by its quests, not resonance                          |
 | `packages/genshin-text/src/models/GameTextKey.ts`                                          | The 39 domain entrance titles, `DomainEntrance<N>` for `UI_DUNGEON_ENTRY_<N>`                                     |

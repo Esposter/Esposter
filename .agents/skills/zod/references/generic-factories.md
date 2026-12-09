@@ -41,7 +41,7 @@ Discriminant value-set members are short descriptive names matching the domain (
 
 ## Envelope schemas are factories, not copies
 
-When many payloads share one wrapper and differ only in an inner field, declare the wrapper once as a `create*Schema` factory parameterised on that field. Canonical: `createSaveResourceContentInputSchema(contentSchema)` in `apps/web/shared/models/db/resource/SaveResourceContentInput.ts` — each resource type's save input is one call over its own content schema, instead of restating `content`, `contentVersion` and `id` per type. The interface side is a generic over the part that varies, as `ItemEntityType<T>` is with `createItemEntityTypeSchema` (`packages/shared/src/models/shared/ItemEntityType.ts`).
+When many payloads share one wrapper and differ only in an inner field, declare the wrapper once as a `create*Schema` factory parameterised on that field. Canonical: `createSaveResourceContentInputSchema(contentSchema)` in `apps/web/shared/models/db/resource/SaveResourceContentInput.ts` — each resource type's save input is one call over its own content schema, instead of restating `content`, `contentVersion` and `id` per type. The interface side is a generic over the part that varies, as `ItemEntityType<T>` is with `createItemEntityTypeSchema` (`packages/shared/src/services/shared/ItemEntityType.ts`).
 
 ## Opt-in shared field schemas for union members
 

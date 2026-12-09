@@ -31,7 +31,7 @@ flowchart LR
 | File                                                             | Role                                                                                                                                           |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/mjml-blocks/src/services/components/`                  | one module per MJML component: its attribute table, its props schema, its defaults, its children and its content                               |
-| `packages/mjml-blocks/src/services/components/mjNavbar.ts`       | the navbar, its attribute table and its default icons                                                                                          |
+| `packages/mjml-blocks/src/models/components/mjNavbar.ts`         | the navbar, its attribute table and its default icons                                                                                          |
 | `packages/mjml-blocks/src/services/constants.ts`                 | MJML's component set, the body's children, the head's attribute maps and the colour names it accepts                                           |
 | `packages/mjml-blocks/src/services/createMjmlRegistry.ts`        | the registry: each component as a block type, with the consumer's leaf types and rich text beside them                                         |
 | `packages/mjml-blocks/src/services/createMjmlAttributeSchema.ts` | one attribute's schema, built from its grammar string                                                                                          |

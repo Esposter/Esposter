@@ -76,7 +76,7 @@ flowchart TD
 | `packages/genshin-interface/src/styles/ringButton.css`                       | The white ring a close, disc, tip, step or character button lights on hover and focus                                                  |
 | `packages/genshin-interface/src/styles/shopScreen.css`                       | The pieces the shop's grid and its list draw alike                                                                                     |
 | `packages/genshin-interface/src/components/ShopScreen/CloseButton/Index.vue` | The shop's close: a white disc with a cross                                                                                            |
-| `packages/genshin-interface/src/services/useShopGoodPick.ts`                 | The shop's picked good and its count, kept within the good's most                                                                      |
+| `packages/genshin-interface/src/composables/useShopGoodPick.ts`              | The shop's picked good and its count, kept within the good's most                                                                      |
 | `packages/genshin-world/src/styles/tabTint.css`                              | A tab's tint over its own box, for the Quest and Handbook tabs                                                                         |
 | `packages/genshin-world/src/styles/hudRowTint.css`                           | A HUD row's tint over its `::after`, lit as a row is, for the quest tracker and the party rows                                         |
 | `packages/genshin-world/src/styles/questPill.css`                            | The base of the quest screen's foot pills                                                                                              |

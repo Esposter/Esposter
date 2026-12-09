@@ -85,14 +85,14 @@ A choice is `{ value, text }`, where `value` is a string or a number and `text` 
 | `packages/vue-survey-engine-headless/src/models/SurveyChoiceOptionsProps.ts`      | the order, other answer and its text, which a choice question that lists its choices adds           |
 | `packages/vue-survey-engine-headless/src/models/SurveyNoneChoiceProps.ts`         | the none answer, which a radio group and a checkbox may offer                                       |
 | `packages/vue-survey-engine-headless/src/services/surveyTextNodeType.ts`          | a kind's node type, the worked example: its props schema, form, defaults and label                  |
-| `packages/vue-survey-engine-headless/src/services/surveyNodeSchema.ts`            | the node union, each kind's node schema with its strict props and its children                      |
+| `packages/vue-survey-engine-headless/src/models/surveyNodeSchema.ts`              | the node union, each kind's node schema with its strict props and its children                      |
 | `packages/vue-survey-engine-headless/src/services/surveyNodeTypeDefinitionMap.ts` | every kind's definition, which the typecheck holds to every kind                                    |
 | `packages/vue-survey-engine-headless/src/services/surveyNodeTypeLists.ts`         | the types the root, a page or panel, and a template accept                                          |
 | `packages/vue-survey-engine-headless/src/services/surveyNodeChildren.ts`          | the children port, each container's slots and the typed nodes they hold                             |
 | `packages/vue-survey-engine-headless/src/services/surveyRegistry.ts`              | the registry: the root's content types and props schema, and every kind's definition                |
-| `packages/vue-survey-engine-headless/src/services/surveyIdSchema.ts`              | a node's id: bounded, and restricted to the characters an HTML id takes                             |
-| `packages/vue-survey-engine-headless/src/services/surveyNameSchema.ts`            | a question's name: bounded, with no braces, and not `__proto__`                                     |
-| `packages/vue-survey-engine-headless/src/services/surveyDocumentSchema.ts`        | the document schema, built by the core's `createBlockDocumentSchema`                                |
+| `packages/vue-survey-engine-headless/src/models/surveyIdSchema.ts`                | a node's id: bounded, and restricted to the characters an HTML id takes                             |
+| `packages/vue-survey-engine-headless/src/models/surveyNameSchema.ts`              | a question's name: bounded, with no braces, and not `__proto__`                                     |
+| `packages/vue-survey-engine-headless/src/models/surveyDocumentSchema.ts`          | the document schema, built by the core's `createBlockDocumentSchema`                                |
 | `packages/vue-survey-engine-headless/src/services/checkSurveyDocument.ts`         | the save check, returning every issue                                                               |
 | `packages/vue-survey-engine-headless/src/services/createSurveyDocument.ts`        | the empty survey                                                                                    |
 | `packages/vue-survey-engine-headless/src/services/constants.ts`                   | the package's limits on names, counts and text                                                      |

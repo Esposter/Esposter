@@ -71,7 +71,7 @@ The quality weights the table gives each dish are all the Delicious weight in th
 | `packages/genshin-world/src/services/cooking/applyCampfireElement.ts`             | Pyro lights a campfire, the elements that put it out do                                     |
 | `packages/genshin-world/src/services/cooking/applyCampfireWeather.ts`             | Rain puts a campfire in the open out                                                        |
 | `packages/genshin-world/src/services/cooking/eatDish.ts`                          | Applies a dish's revive, heal and bonus when it is eaten                                    |
-| `packages/genshin-world/src/services/inventory/useInventoryEntry.ts`              | Routes a bag entry's use, a food to `eatDish` through its dish's use                        |
+| `packages/genshin-world/src/composables/inventory/useInventoryEntry.ts`           | Routes a bag entry's use, a food to `eatDish` through its dish's use                        |
 | `packages/genshin-world/src/services/cooking/getCookingStovePlace.ts`             | A city's stove place, read from its scene group record's building point                     |
 | `packages/genshin-world/src/services/cooking/computeCookingStoveInteractables.ts` | The stove as a prompt beneath its place, named by the game's text                           |
 | `packages/genshin-world/src/services/cooking/readCookingRecipes.ts`               | The dishes, fetched by their `cooking/recipes` key                                          |
