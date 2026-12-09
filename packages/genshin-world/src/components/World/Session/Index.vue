@@ -4,7 +4,6 @@ import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
-import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
@@ -33,11 +32,9 @@ import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
 import MenuSettings from "#src/components/Menu/Settings/Index.vue";
 import MenuTime from "#src/components/Menu/Time/Index.vue";
-import PaimonsBargainsScreen from "#src/components/PaimonsBargains/Screen/Index.vue";
 import PartyScreen from "#src/components/Party/Screen/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
-import ShopScreen from "#src/components/Shop/Screen/Index.vue";
 import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
 import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
 import StatueScreen from "#src/components/Statue/Screen/Index.vue";
@@ -48,6 +45,8 @@ import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
+import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
+import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
@@ -116,7 +115,6 @@ import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { getTeamAntiColdRatio } from "#src/services/sheerCold/getTeamAntiColdRatio";
-import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
 import { getResonatedRegionIds } from "#src/services/statue/getResonatedRegionIds";
 import { useWorldAchievementsStore } from "#src/store/achievements";
@@ -136,6 +134,7 @@ import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { useMediaQuery } from "@vueuse/core";
 import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
@@ -674,8 +673,13 @@ const {
   getResidents,
   getResidentSpot: (residentId) => windrise.value?.residentSpots.get(residentId),
 });
-const shopId = shallowRef(0);
-const shopPurchases = shallowRef<ShopPurchase[]>(savedState.shopPurchases);
+// The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches them,
+// As the chests do
+const worldShopStore = useWorldShopStore();
+const { shopPurchases } = storeToRefs(worldShopStore);
+const { start: startShop, stop: stopShop } = worldShopStore;
+startShop(savedState.shopPurchases);
+onUnmounted(stopShop);
 // The Spiral Abyss on the world: its entry, its chambers in the arena beside the entrance, and the Benediction a
 // Corridor chamber offers
 const {
@@ -868,7 +872,6 @@ const { dispatchInteraction } = useWorldInteractionDispatch({
   openTrounceBlossomClaim,
   random: () => kitContext.random(),
   reputationLevel,
-  shopId,
   talk,
   talkDuelGameId,
   talkMap,
@@ -1433,27 +1436,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.PaimonsBargains]>
-        <PaimonsBargainsScreen
-          v-if="records.shopIdShopGoodMap && records.paimonsBargainsRotation"
-          v-model:characters="characters"
-          v-model:purchases="shopPurchases"
-          :adventure-rank="rank"
-          :character-data-map="statTables.characterDataMap"
-          :game-text
-          :get-world-now
-          :goods="records.shopIdShopGoodMap?.get(PAIMON_BARGAINS_SHOP_ID) ?? []"
-          :inventory
-          :item-rooms
-          :material-data-map
-          :name-text
-          :now="worldNow"
-          :rotation="records.paimonsBargainsRotation"
-          :wallet
-          :weapon-data-map="statTables.weaponDataMap"
-          @close="closeScreen()"
-          @update:inventory="(nextInventory) => setInventory(nextInventory)"
-          @update:wallet="(nextWallet) => setWallet(nextWallet)"
-        />
+        <WorldSessionShopBargains :stat-tables="statTables" />
       </template>
       <!-- The Time screen dials the hour and confirming sets the world's clock to it, from which the world runs on -->
       <template v-if="windrise" #[ScreenKind.Time]>
@@ -1540,25 +1523,7 @@ useWorldSaveSync({
       }"
     />
     <FishingScreen v-if="screenKind === ScreenKind.Fishing" :game-text :view="castView" />
-    <ShopScreen
-      v-if="screenKind === ScreenKind.Shop && records.shopIdShopGoodMap"
-      v-model:purchases="shopPurchases"
-      :adventure-rank="rank"
-      :game-text
-      :get-world-now
-      :goods="records.shopIdShopGoodMap.get(shopId) ?? []"
-      :inventory
-      :item-rooms
-      :material-data-map
-      :name-text
-      :now="worldNow"
-      :reputation-level="reputation.level"
-      :shop-id
-      :wallet
-      @close="closeScreen()"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-      @update:wallet="(nextWallet) => setWallet(nextWallet)"
-    />
+    <WorldSessionShop />
     <ExpeditionLoader
       v-if="screenKind === ScreenKind.Expedition"
       v-model:expeditions="expeditions"

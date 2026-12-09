@@ -39,7 +39,6 @@ export interface WorldInteractionDispatchOptions {
   openTrounceBlossomClaim: (spawnKey: string, now: Temporal.Instant) => void;
   random: () => number;
   reputationLevel: Ref<number>;
-  shopId: Ref<number>;
   talk: Ref<Talk | undefined>;
   talkDuelGameId: Ref<number | undefined>;
   talkMap: Readonly<Ref<ReadonlyMap<string, Talk>>>;

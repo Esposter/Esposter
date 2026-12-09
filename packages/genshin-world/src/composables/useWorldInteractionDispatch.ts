@@ -29,6 +29,7 @@ import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -60,7 +61,6 @@ export const useWorldInteractionDispatch = ({
   openTrounceBlossomClaim,
   random,
   reputationLevel,
-  shopId,
   talk,
   talkDuelGameId,
   talkMap,
@@ -95,6 +95,8 @@ export const useWorldInteractionDispatch = ({
   const { claimKatheryneRewards } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
+  const worldShopStore = useWorldShopStore();
+  const { setShopId } = worldShopStore;
   // A talk opens the screen its resident's talk is, and Katheryne's opens the expedition screen in place of the talk
   // Once she stands in the world
   const openTalk = (talkId: string) => {
@@ -106,19 +108,20 @@ export const useWorldInteractionDispatch = ({
       claimKatheryneBonus();
       screenKind.value = ScreenKind.Expedition;
     }
-    shopId.value = getTalkVendorShopId(talkId, getResidents()) ?? 0;
+    const vendorShopId = getTalkVendorShopId(talkId, getResidents()) ?? 0;
+    setShopId(vendorShopId);
     // A Souvenir Shop stays closed until its region's offering is at its last level, a day vendor's outside their
     // Hours, and no shop opens before the world's clock is read, so its talk is a dialogue until then
     const gameClockMinutes = getGameClockMinutes();
     if (
       screenKind.value === ScreenKind.Shop &&
       (!checkIsVendorShopOpen(
-        shopId.value,
+        vendorShopId,
         getOfferingProgress(offeringProgressMap.value, OfferingKind.FrostbearingTree).level,
         frostbearingTreeLevels,
       ) ||
         gameClockMinutes === undefined ||
-        !checkIsVendorHourOpen(shopId.value, gameClockMinutes))
+        !checkIsVendorHourOpen(vendorShopId, gameClockMinutes))
     )
       screenKind.value = ScreenKind.Dialogue;
     reputationLevel.value = reputation.value.level;
@@ -184,7 +187,7 @@ export const useWorldInteractionDispatch = ({
         standing: { position: characterBody.position, yaw: characterBody.rotation.y },
       });
     else if (interactable?.kind === InteractionKind.Talk && interactable.id === String(HOME_TUBBY_NPC_ID)) {
-      shopId.value = VendorShopIdMap[String(HOME_TUBBY_NPC_ID)] ?? 0;
+      setShopId(VendorShopIdMap[String(HOME_TUBBY_NPC_ID)] ?? 0);
       reputationLevel.value = reputation.value.level;
       screenKind.value = ScreenKind.Shop;
     } else if (interactable?.kind === InteractionKind.Activate) {

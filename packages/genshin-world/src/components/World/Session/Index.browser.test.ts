@@ -6,13 +6,16 @@ import { createSessionDriver } from "#src/components/World/Session/createSession
 import { Currency } from "#src/models/inventory/Currency";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readQuests } from "#src/services/quest/readQuests";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
 
@@ -256,6 +259,52 @@ describe("worldSession", () => {
       expect(firstMounted).toStrictEqual({ ok: true });
       expect(secondMounted).toStrictEqual({ ok: true });
       expect(kills).toStrictEqual({ error: "not available here", ok: false, usage: "kills" });
+    },
+    timeoutMs,
+  );
+
+  test(
+    "opens the shop over the world as a dialog, with no vendor's goods to read",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.Shop;
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector('[role="dialog"][aria-label="Shop"]') ? true : undefined,
+      );
+      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
+    },
+    timeoutMs,
+  );
+
+  test(
+    "opens Paimon's Bargains from the menu over the world, once its goods have been read",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.PaimonsBargains;
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector(".paimons-bargains") ? true : undefined,
+      );
+      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
     },
     timeoutMs,
   );
