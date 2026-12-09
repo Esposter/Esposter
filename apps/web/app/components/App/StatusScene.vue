@@ -34,7 +34,7 @@ const digits = computed(() => {
         <span
           v-for="({ delay, isLit }, cellIndex) of cells"
           :key="cellIndex"
-          :class="{ 'block ui-raised': isLit }"
+          :class="{ 'voxel ui-raised': isLit }"
           :style="{ animationDelay: delay }"
           size-6
           md:size-8
@@ -42,7 +42,7 @@ const digits = computed(() => {
       </div>
       <span
         v-if="isMissingBlock"
-        class="fallen block"
+        class="fallen voxel"
         :style="{ animationDelay: `${digits.length * VOXEL_DIGIT_WIDTH * VOXEL_DROP_STAGGER_MS}ms` }"
         size-6
         bottom-0
@@ -62,7 +62,7 @@ const digits = computed(() => {
 
 <style scoped>
 /* A block drops from above, the way a voxel falls in a game, and lands where it stands */
-.block {
+.voxel {
   animation: drop var(--ui-motion-long) both;
 }
 
@@ -87,7 +87,7 @@ const digits = computed(() => {
 
 /* The timing already takes no time under reduced motion, but each block's stagger would still hold it back */
 @media (prefers-reduced-motion: reduce) {
-  .block {
+  .voxel {
     animation: none;
   }
 }

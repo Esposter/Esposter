@@ -109,7 +109,7 @@ const getAdjacentSection = (step: number): ArchiveSection =>
     <ArchiveScreenDecoration />
     <ScreenHeader :game-text :mark="CloseButtonMark.Back" :title="sectionTitle" @close="emit('close')" />
     <ArchiveScreenCounter :game-text :progress-map />
-    <div class="grid">
+    <div class="entry-grid">
       <ArchiveScreenTile
         v-for="entry of selectedEntries"
         :key="entry.id"
@@ -159,7 +159,7 @@ const getAdjacentSection = (step: number): ArchiveSection =>
 
 /* Its marks are measured off the Archive's still at 1920 by 1080, one of its pixels a unit. The grid's top and side
    padding keep a tile's "New" badge, which stands above and to the right of its tile, inside the scrolling box */
-.grid {
+.entry-grid {
   position: absolute;
   box-sizing: border-box;
   top: calc(var(--unit) * 120);

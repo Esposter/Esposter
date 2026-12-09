@@ -20,7 +20,7 @@ const fontFamily = `"GameNoticeCjk", ${GAME_FONT_FAMILY}`;
 
 <template>
   <GameScreen class="health-notice">
-    <div class="block" role="alert">
+    <div class="notice" role="alert">
       <!-- A heading to a screen reader, drawn as a paragraph so no host's own heading styles reach it -->
       <p class="title" role="heading" aria-level="2">{{ gameText[GameTextKey.HealthNoticeTitle] }}</p>
       <OrnamentDivider class="divider" />
@@ -51,7 +51,7 @@ const fontFamily = `"GameNoticeCjk", ${GAME_FONT_FAMILY}`;
   unicode-range: U+3000-303F, U+3040-30FF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
 }
 
-.block {
+.notice {
   font-family: v-bind(fontFamily);
   display: flex;
   flex-direction: column;

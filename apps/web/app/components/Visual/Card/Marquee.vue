@@ -9,13 +9,13 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div class="window">
+  <div class="marquee">
     <div class="scene" h-64>
       <!-- The row counts and each card's row come from the cards themselves, one layout for two columns and one for a
         Single column, so the stylesheet never counts the cards it lays out -->
       <div
         :style="{ '--column-rows': Math.ceil(cards.length / 2), '--single-column-rows': cards.length }"
-        class="grid"
+        class="cards"
         px-4
         list-none
         gap-x-4
@@ -38,7 +38,7 @@ defineProps<Props>();
 </template>
 
 <style scoped>
-.window {
+.marquee {
   --active: 0;
   --duration: 10s;
   container-type: inline-size;
@@ -55,7 +55,7 @@ defineProps<Props>();
   mask-composite: intersect;
 }
 
-.grid {
+.cards {
   --rows: var(--column-rows);
   --inset: 0;
   --outset: 1;
@@ -96,7 +96,7 @@ defineProps<Props>();
 }
 
 @container (width < 25rem) {
-  .grid {
+  .cards {
     --rows: var(--single-column-rows);
     grid-template-columns: 1fr;
   }

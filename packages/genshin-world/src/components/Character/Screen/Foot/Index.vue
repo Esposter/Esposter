@@ -17,7 +17,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <span class="grid" />
+  <span class="disc" />
   <p v-if="tab === CharacterMenuTab.Attributes" class="training-guide cream-pill">
     {{ gameText[GameTextKey.TrainingGuide] }}
   </p>
@@ -31,7 +31,7 @@ defineProps<Props>();
 <style scoped>
 /* The foot's pieces, measured off the same frame: the grid's disc centred 148 units from the left and 1006 from the top,
    and the Training Guide pill from 200 units, 49 high. Their colours are provisional */
-.grid {
+.disc {
   position: absolute;
   top: calc(var(--unit) * 978);
   left: calc(var(--unit) * 120);

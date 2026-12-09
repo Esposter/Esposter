@@ -128,6 +128,7 @@ export const VUE_OPTIONS: VueOptions = {
       "a11y/tabindex-no-positive": "error",
       "a11y/use-list": "error",
       "css/no-id-selectors": "error",
+      "css/no-utility-classes": "error",
       "css/prefer-slotted": "error",
       "css/require-font-display": "error",
       "ecosystem/nuxt-prefer-nuxt-link": "error",

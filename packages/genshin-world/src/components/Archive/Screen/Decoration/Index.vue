@@ -16,7 +16,7 @@
       d="M58.5 5h12l1 1 9 1 9 3 9 5 7 6h1.5v1.5l11 12 5 9 3 9 1 8 1 1v13l-1 1-1 9-5 13-5 8-9.5 10.5-8 6-12 6-6 2-9 1-1 1h-12l-5-2h-5l-15-6-15.5-12.5-5-6-6-10v-2l-4-9v-5l-1-1v-4.5l-2-.5v-11.5q3.67 1.35 2-4.5l1-1v-4l2-6 4-9 7-10 6.5-6.5 15-10h2l9-4h4l6-2zm42.5 19-4 5v4l-15 12-4 2-4-2-4-7h-3l-5 4 7 8v3l-6 6h-2v2l-8 8q-3-1-2 2h-2v2l-11 11h-2v2l-5 5-3 5-3 6-2 8 9-2 6-4h2l25-24h1q-1-3 3-4 2 1 1-1l3-2 8-9h3l8 7q4-2 3-9l-5-1-3-3v-5l9-10 3-4v-2l8-2q3-1 2-7l-3-4h-5zm-40 6-1 1h-6l-1 1h-11l-1 1h-6q-1 2-4 1v28l-1 1v9l1 1 1 7 2 1 8-7 11-12q2 1 1-2h2v-1l6-6v-2l-5-5q-1-5 1-7l7-5q6-1 10 1 3 1 2 6h2q1-3 6-4l2-3-1-2h-8l-6-2h-11zm35 22-3 3v3h5v-6h-2zm-14 20-5 5q-3-1-2 2l-13 12-11 12 7 5 7 3 12-6 9-7 8-10 4-10v-4l-2 2-5 2-3-1-6-5z"
     />
   </svg>
-  <span class="underline" aria-hidden="true" />
+  <span class="tab-mark" aria-hidden="true" />
   <svg class="diamond" viewBox="0 0 104 132" aria-hidden="true">
     <path
       fill="#d3d0c4"
@@ -63,7 +63,7 @@
 }
 
 /* The active tab's gold mark, under its icon */
-.underline {
+.tab-mark {
   position: absolute;
   top: calc(var(--unit) * 92);
   left: calc(var(--unit) * 864);

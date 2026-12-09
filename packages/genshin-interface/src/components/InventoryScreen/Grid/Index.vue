@@ -17,7 +17,7 @@ const emit = defineEmits<{ choose: [id: string]; select: [id: string] }>();
 </script>
 
 <template>
-  <ul class="grid">
+  <ul class="entries">
     <li v-for="cell of cells" :key="cell.id">
       <Cell
         :cell
@@ -31,7 +31,7 @@ const emit = defineEmits<{ choose: [id: string]; select: [id: string] }>();
 </template>
 
 <style scoped>
-.grid {
+.entries {
   position: absolute;
   top: calc(var(--unit) * 114);
   left: calc(var(--unit) * 207);
