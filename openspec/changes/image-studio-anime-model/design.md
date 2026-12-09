@@ -48,6 +48,10 @@ The same run measured the browser's memory, one fresh page load per size, on Chr
 
 The 1024 px generation takes the card to within half a gibibyte of its 20 GiB and leaves 3.2 GiB of system RAM free, so that size is the one that presses on a 32 GiB machine. The replaced build's memory was not measured, so this table has no comparison column.
 
+**Stage attribution at 1024 px is not settled.** Naming the stage that holds the peak needs a generation that runs to its image, and the two browser runs of this build on the same machine did not get there. Each held at 6.5 GiB of browser GPU memory and 8.45 GiB of card memory after its three sessions were created, and neither reported the studio ready in the minutes it was watched, so no stage peak was sampled.
+
+A tiled decode was built as diffusers' tiled VAE decode does: 64-position latent tiles, a quarter overlap, and a linear blend across each seam. The hosted decoder's latent axes are dynamic, so tiling needs no new conversion. Against the untiled decode of the same 1024 px latent, on ONNX Runtime's CPU backend, it does not match within any bound the page could use: 96.6% of pixels differ, the largest difference is 136 of 255 levels, the mean is 2.74 levels and the PSNR is 34.5 dB. The amplified difference has no straight line at the 384 or 768 px seams. It is a texture across the whole image, which points at the decoder's per-tile normalisation and per-tile attention rather than at the blend. The tiled decode is not landed, and its 1024 px card peak is not measured.
+
 Two comparisons at 512 px with the same seed decide the sampler and the guidance:
 
 - **The sampler.** At 10 steps DPM-Solver++ (2M) washes the image out with artefacts, while Euler keeps the figure recognisable. At 20 steps DPM-Solver++ is clean and sharp and Euler is soft with a textured ground, so the sampler is kept and the default is 20 steps.
