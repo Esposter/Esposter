@@ -243,7 +243,13 @@ The repository allows only the actions listed in `apps/infra/src/github/actionsP
 
 ## Stability: every published package is experimental
 
-Every published package is experimental. Its exports, build entries and files may change or be removed in any release, a minor one included, so a removal is a changelog line rather than a breaking change. The root README states it once. A package leaves this state only by a decision written into this spec, and from then on its exports are a contract that changes at a major version.
+Every published package is experimental. Its exports, build entries and files may change or be removed in any release, a minor one included. The root README states it once. A package leaves this state only by a decision written into this spec, and from then on its exports are a contract that changes at a major version.
+
+A removal is still a breaking change for a consumer that imports the export, so the changelog has to show it, and lerna-lite writes that changelog from the conventional-commit subjects (`conventionalCommits: true` in `lerna.json`). Its preset does not show a removal typed `refactor` or `fix`, so the line a consumer needs never reaches the changelog. **The commit that removes a published package's public export is typed `feat!`, or carries a `BREAKING CHANGE:` footer**, and the changelog lists it under the breaking changes. The removal's subject names the export it removed. A removal in an `apps/*` or `scripts` member is outside this rule, since nothing from those is published.
+
+Commits that removed a published export before this rule are the exceptions, noted here once and not rewritten: `368c6e8668` (`nuxt-security-module`), `d16d0ec8a3` (`vue-phaserjs`), `aead14f943` and `fd316b217d` (`shared`), `f4f55bf067` (`keyframe-store`), `f3fb2c1bdf` (`shared-node`) and `690d874465` (`genshin-world`). Their changelog entries stay as lerna wrote them.
+
+The rule is checked by the release gate, not by a commit hook. A commit hook sees the subject but not the diff, so it cannot tell a removal from an edit, and a lint or build rung reads one tree where a removal is a difference between two. The release is the one step whose publish a later commit cannot walk back, and its range is the one the changelog is written from: the commits since the last tag. The check is designed in [architecture-removal-changelog](../../../changes/architecture-removal-changelog/design.md) and is not built yet.
 
 ## Sources
 
