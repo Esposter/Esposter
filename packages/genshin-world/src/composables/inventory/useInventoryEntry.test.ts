@@ -100,7 +100,6 @@ describe(useInventoryEntry, () => {
     const use = useInventoryEntry(createInventory(DISH_ID, ItemCategory.Food, 3), ENTRY_ID, {
       ...createContext(new Map([[DISH_ID, dishUse]]), party),
       count: 2,
-      resinParam,
     });
 
     expect(use?.inventory.items.map(({ quantity }) => quantity)).toStrictEqual([1]);
