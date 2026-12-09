@@ -120,7 +120,7 @@ Each part keeps the touched suites green and its parity captures unchanged.
 
 Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect's reproduction is its failing test in task 2.3, named by its issue number, and the audit records its verdict.
 
-The package is a redesign, not a port. Its API is designed from the audit and the phase 0 probes, Vapor-first, with no TresJS name, alias or adapter. The call sites in the converted scenes move to the new form in the change that writes it.
+The package is a redesign, not a port. Its API is designed from the audit and the phase 0 probes, Vapor-first, with no TresJS name, alias or adapter. The call sites in the converted scenes move to the new form in the change that writes it. The API, its rule mapping, the pilot and the conversion batches are in [api.md](api.md).
 
 Its scope is what the monorepo's own scenes use, no more: the rows of the phase 0 table that name a consumer here, in `genshin-world` or an app. The package is small and working rather than complete. A feature with no consumer in the repo is not built, however many upstream issues ask for it, and an audit rule applies only where it touches a feature that is in. A scene that later needs one more brings it with its own change.
 
