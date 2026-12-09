@@ -37,24 +37,11 @@ defineExpose({ context });
 </script>
 
 <template>
-  <div class="scene-canvas">
-    <canvas ref="canvas" />
+  <div class="scene-canvas" :style="{ position: 'relative' }">
+    <!-- The canvas fills its parent and takes no space in it, so the parent's box is the one the renderer sizes to -->
+    <canvas ref="canvas" :style="{ height: '100%', inset: '0', position: 'absolute', width: '100%' }" />
     <template v-if="context.isReady.value">
       <slot />
     </template>
   </div>
 </template>
-
-<style scoped>
-/* The canvas fills its parent and takes no space in it, so the parent's box is the one the renderer sizes to */
-.scene-canvas {
-  position: relative;
-}
-
-.scene-canvas > canvas {
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-}
-</style>
