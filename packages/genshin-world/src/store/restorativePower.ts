@@ -15,36 +15,40 @@ import {
 import { getResonatedRegionIds } from "#src/services/statue/getResonatedRegionIds";
 import { getTravelerElementBonusLines } from "#src/services/statue/getTravelerElementBonusLines";
 import { regenerateRestorativePower } from "#src/services/statue/regenerateRestorativePower";
+import { useWorldMapStore } from "#src/store/map";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldSessionStore } from "#src/store/session";
-import { storeToRefs } from "pinia";
-import { computed, shallowRef } from "vue";
+import { defineStore, storeToRefs } from "pinia";
+import { computed, shallowRef, watch } from "vue";
 
-export const useWorldRestorativePower = ({ unlockedLandmarkIds }: { unlockedLandmarkIds: ReadonlySet<string> }) => {
+const createAutoRecoverSetting = (): AutoRecoverSetting => ({
+  isOn: false,
+  thresholdPercent: AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT,
+});
+// The Traveler's resonated regions, Restorative Power and auto-recover, which the statues' Blessing reads and the combat
+// And the frame take. The save holds no pool and no auto-recover setting, so they are kept for the session. The session
+// Starts it with the landmarks the save unlocked, and the landmarks set the resonated regions again as they change
+export const useWorldRestorativePowerStore = defineStore("world/restorativePower", () => {
+  const worldMapStore = useWorldMapStore();
+  const { unlockedLandmarkIds } = storeToRefs(worldMapStore);
   const worldQuestsStore = useWorldQuestsStore();
   const { finishedMainQuestIds } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
-  // The regions whose statues the Traveler resonated with, which give its element and, once Welkin Moon's Homecoming is
-  // Done, its bonuses. The unlocked landmarks, which hold the resonances, set them again as they change, below the map
-  const resonatedRegionIds = shallowRef(getResonatedRegionIds(unlockedLandmarkIds));
-  // The Restorative Power the Statue's Blessing holds, full to the statues resonated with.
-  // The save holds no pool, so it is kept for the session
-  const restorativePower = shallowRef<RestorativePower>({
-    amount: RESTORATIVE_POWER_PER_STATUE * resonatedRegionIds.value.length,
-    changedAt: getWorldNow(),
-  });
+  const resonatedRegionIds = shallowRef<string[]>([]);
+  // The Restorative Power the Statue's Blessing holds, full to the statues resonated with once the session starts
+  const restorativePower = shallowRef<RestorativePower>({ amount: 0, changedAt: Temporal.Now.instant() });
   // Auto-recover as the Blessing sets it, off at its starting threshold, and the stand by a statue's base it runs
-  // After its Dwell. Kept for the session as the pool is, since the save holds neither
-  const autoRecoverSetting = shallowRef<AutoRecoverSetting>({
-    isOn: false,
-    thresholdPercent: AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT,
-  });
+  // After its Dwell
+  const autoRecoverSetting = shallowRef<AutoRecoverSetting>(createAutoRecoverSetting());
   let autoRecoverDwell: AutoRecoverDwell = { isRecovered: false, seconds: 0 };
   const travelerElement = computed(() => computeTravelerElement(resonatedRegionIds.value));
   const travelerBonusLines = computed(() =>
     getTravelerElementBonusLines(resonatedRegionIds.value, finishedMainQuestIds.value.has(TRAVELER_BONUS_QUEST_ID)),
   );
+  watch(unlockedLandmarkIds, (landmarkIds) => {
+    resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
+  });
   // Auto-recover runs once a stand by a statue's base reaches its dwell, with the switch on
   const stepAutoRecover = ({
     deltaSeconds,
@@ -71,12 +75,28 @@ export const useWorldRestorativePower = ({ unlockedLandmarkIds }: { unlockedLand
         (characterId) => getMaxHealth(characterId) ?? 0,
       );
   };
+  const start = (unlockedLandmarkIdSet: ReadonlySet<string>) => {
+    resonatedRegionIds.value = getResonatedRegionIds(unlockedLandmarkIdSet);
+    restorativePower.value = {
+      amount: RESTORATIVE_POWER_PER_STATUE * resonatedRegionIds.value.length,
+      changedAt: getWorldNow(),
+    };
+  };
+  const stop = () => {
+    resonatedRegionIds.value = [];
+    restorativePower.value = { amount: 0, changedAt: Temporal.Now.instant() };
+    autoRecoverSetting.value = createAutoRecoverSetting();
+    autoRecoverDwell = { isRecovered: false, seconds: 0 };
+  };
+
   return {
     autoRecoverSetting,
     resonatedRegionIds,
     restorativePower,
+    start,
     stepAutoRecover,
+    stop,
     travelerBonusLines,
     travelerElement,
   };
-};
+});

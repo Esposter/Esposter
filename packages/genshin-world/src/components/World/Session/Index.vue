@@ -37,8 +37,6 @@ import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
 import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
 import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
-import StatueScreen from "#src/components/Statue/Screen/Index.vue";
-import StatueWorshipScreen from "#src/components/Statue/Worship/Index.vue";
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
@@ -47,6 +45,7 @@ import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
+import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
@@ -83,7 +82,6 @@ import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
 import { useWorldQuestTargets } from "#src/composables/useWorldQuestTargets";
 import { useWorldReputationBounty } from "#src/composables/useWorldReputationBounty";
 import { useWorldReputationRequest } from "#src/composables/useWorldReputationRequest";
-import { useWorldRestorativePower } from "#src/composables/useWorldRestorativePower";
 import { useWorldSave } from "#src/composables/useWorldSave";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
@@ -116,7 +114,6 @@ import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { getTeamAntiColdRatio } from "#src/services/sheerCold/getTeamAntiColdRatio";
 import { ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
-import { getResonatedRegionIds } from "#src/services/statue/getResonatedRegionIds";
 import { useWorldAchievementsStore } from "#src/store/achievements";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldArchiveStore } from "#src/store/archive";
@@ -132,6 +129,7 @@ import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldReputationStore } from "#src/store/reputation";
+import { useWorldRestorativePowerStore } from "#src/store/restorativePower";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
@@ -145,7 +143,7 @@ import { Group, Vector3 } from "three";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, defineAsyncComponent, inject, onUnmounted, shallowRef, useTemplateRef, watch } from "vue";
+import { computed, defineAsyncComponent, inject, onUnmounted, shallowRef, useTemplateRef } from "vue";
 
 interface Props extends WorldScreenProps, WorldTables {}
 
@@ -491,16 +489,8 @@ const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen, 
   settledSeelieIds,
 });
 // The Oculi not found, those near the camera and the one the body touches, with the levels the statues have reached
-const {
-  foundOculusIds,
-  nearOculusPlaces,
-  regionStatueProgressMap,
-  staminaMaximum,
-  unfoundOculusPlaces,
-  worshipLevels,
-  worshipRegionId,
-} = storeToRefs(worldStatuesStore);
-const { claimWorship, getRegionProgress, getWorshipItemName, offerWorship } = worldStatuesStore;
+const { foundOculusIds, nearOculusPlaces, regionStatueProgressMap, staminaMaximum, unfoundOculusPlaces } =
+  storeToRefs(worldStatuesStore);
 // The offerings the loaded regions stand in the world, each offered to from its point, whose levels are read from the
 // Game's table as it is offered to, and whose rewards the bag has no room for drop at the offering
 const offeringLandmarks = computed(() =>
@@ -509,15 +499,13 @@ const offeringLandmarks = computed(() =>
   ),
 );
 const { offeringInteractables, offerOffering } = useWorldOfferings({ offeringLandmarks, offeringProgressMap });
-// The Traveler's resonated regions, Restorative Power and auto-recover, and the element and bonuses they give it
-const {
-  autoRecoverSetting,
-  resonatedRegionIds,
-  restorativePower,
-  stepAutoRecover,
-  travelerBonusLines,
-  travelerElement,
-} = useWorldRestorativePower({ unlockedLandmarkIds: savedState.unlockedLandmarkIds });
+// The Traveler's resonated regions, Restorative Power and auto-recover, and the element and bonuses they give it. They
+// Start over the landmarks the save unlocked, and stop as the session unmounts
+const worldRestorativePowerStore = useWorldRestorativePowerStore();
+const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowerStore);
+const { start: startRestorativePower, stepAutoRecover, stop: stopRestorativePower } = worldRestorativePowerStore;
+startRestorativePower(savedState.unlockedLandmarkIds);
+onUnmounted(stopRestorativePower);
 // The bonus lines the Spiral Abyss's chamber gives the whole party, held here as the combat and the chamber both read
 // Them
 const abyssBonusLines = shallowRef<AttributeLine[]>([]);
@@ -730,14 +718,9 @@ const { acceptReputationOffer, drawReputationOffer, reputationOfferTitle } = use
   reputationBountyOffer,
   takeBounty,
 });
-watch(unlockedLandmarkIds, (landmarkIds) => {
-  resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
-});
 // A character's name in the reader's language, read from the game's text by its data's name
 const getCharacterName = (characterId: number) =>
   nameText[statTables.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
-// A character's level in the roster the player holds, which the Blessing's member cards show
-const getCharacterLevel = (characterId: number) => characters.value.find(({ id }) => id === characterId)?.level;
 // The world's developer commands, which read and change the state this session holds, and join the registry while it is
 // Mounted; the scene's clock and weather are read through the Windrise scene
 const { stepHolds } = useWorldDevHandles({
@@ -1546,32 +1529,7 @@ useWorldSaveSync({
       @update:inventory="(nextInventory) => setInventory(nextInventory)"
       @update:wallet="(nextWallet) => setWallet(nextWallet)"
     />
-    <StatueScreen
-      v-if="screenKind === ScreenKind.Blessing"
-      v-model:auto-recover="autoRecoverSetting"
-      v-model:power="restorativePower"
-      :game-text
-      :get-level="getCharacterLevel"
-      :get-max-health="getStatueMaxHealth"
-      :get-name="getCharacterName"
-      :get-now="getWorldNow"
-      :now="worldNow"
-      :party
-      :statue-count="resonatedRegionIds.length"
-      @close="closeScreen()"
-      @worship="screenKind = ScreenKind.Worship"
-    />
-    <StatueWorshipScreen
-      v-if="screenKind === ScreenKind.Worship && worshipRegionId"
-      :game-text
-      :get-item-name="getWorshipItemName"
-      :levels="worshipLevels"
-      :progress="getRegionProgress(worshipRegionId)"
-      @blessing="screenKind = ScreenKind.Blessing"
-      @claim="claimWorship()"
-      @close="closeScreen()"
-      @offer="offerWorship()"
-    />
+    <WorldSessionStatue :get-max-health="getStatueMaxHealth" :get-name="getCharacterName" />
     <DomainScreen
       v-if="screenKind === ScreenKind.Domain && records.domainChallengeLevels"
       :game-text

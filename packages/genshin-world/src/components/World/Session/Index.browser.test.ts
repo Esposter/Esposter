@@ -7,14 +7,17 @@ import { Currency } from "#src/models/inventory/Currency";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readQuests } from "#src/services/quest/readQuests";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
+import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
+import { useWorldStatuesStore } from "#src/store/statues";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
@@ -298,6 +301,55 @@ describe("worldSession", () => {
       screenKind.value = ScreenKind.PaimonsBargains;
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
         document.querySelector(".paimons-bargains") ? true : undefined,
+      );
+      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
+    },
+    timeoutMs,
+  );
+
+  test(
+    "opens the Statue of The Seven's blessing over the world, its restorative power held",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.Blessing;
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector('[role="dialog"]') ? true : undefined,
+      );
+      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
+    },
+    timeoutMs,
+  );
+
+  test(
+    "opens the worship of a statue over the world, once its region's levels have been read",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      // Mondstadt's statue, opened the way the world opens it: its levels are read, then the worship screen shows
+      const mondstadtStatueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
+      assert.exists(mondstadtStatueLandmarkId);
+      const worldStatuesStore = useWorldStatuesStore(sessionDriver.pinia);
+      const { openWorship } = worldStatuesStore;
+      openWorship(mondstadtStatueLandmarkId);
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector('[role="dialog"]') ? true : undefined,
       );
       // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
       const saved = await sessionDriver.save();
