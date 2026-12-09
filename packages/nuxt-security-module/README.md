@@ -39,8 +39,6 @@ export default defineNuxtConfig({ modules: ["nuxt-security-module"] });
 
 ## <a name="usage">📝 Usage</a>
 
-````ts
-// nuxt.config.ts
 A request's body limit is the one its route sets, whatever its `Content-Type` claims, since a client writes that header. A route that takes a larger body names its own limit in its route rule:
 
 ```ts
@@ -51,7 +49,7 @@ export default defineNuxtConfig({
     "/api/import/**": { security: { requestSizeLimiter: { maxRequestSizeInBytes: 10_000_000 } } },
   },
 });
-````
+```
 
 ## <a name="license">⚖️ License</a>
 
