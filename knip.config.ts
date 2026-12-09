@@ -1,9 +1,7 @@
 import type { KnipConfig } from "knip";
 
 const knipConfiguration: KnipConfig = {
-  exclude: ["types"],
   ignoreBinaries: ["pwsh"],
-  ignoreExportsUsedInFile: true,
   ignoreIssues: {
     // The persona's copy of genshin-text's models is held byte for byte to its source (getPersonaModuleSource), so it
     // Keeps the exports only the source's readers use

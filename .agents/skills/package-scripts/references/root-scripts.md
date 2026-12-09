@@ -22,7 +22,7 @@ Read when choosing which root script runs a build, the suite, a bench, a depende
 | `pnpm release`               | A manual release from `main`, on the owner's machine: the gates run first, then `lerna version --yes` bumps, commits, tags and pushes, then `lerna publish from-package`. The nightly `Release.yaml` runs its halves instead, `release:gate` then `release:version` (which pushes nothing), and its job graph is `openspec/specs/architecture/release-flow/design.md`. Versioning covers EVERY workspace member (`lerna.json`'s `packages` repeats the pnpm globs, or it silently defaults to `packages/*`), while the gates in front of it stay `packages/*`-scoped and publish skips the private ones — `openspec/specs/architecture/monorepo-tooling/design.md`. |
 
 `vp run lint:unused` is knip over the whole workspace — unused files, exports, value set members and dependencies, tuned in
-`knip.config.ts` (components and tool-loaded configs are entries, exported types are never reported, since the `zod` skill's interface-first rule exports them on purpose), and part of `lint`. A dependency only reached through an auto-import or another package's source is
+`knip.config.ts` (components and tool-loaded configs are entries; a published package's barrel is an entry, so its exports are its API and never reported; an exported type nothing imports is reported like any other export), and part of `lint`. A dependency only reached through an auto-import or another package's source is
 listed in `ignoreDependencies`, never kept by an import that exists to satisfy it; a component nothing renders is
 not something knip can see, and `apps/web`'s unrendered-component test is.
 
