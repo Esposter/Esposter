@@ -277,6 +277,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/no-restricted-syntax": "error",
       "vue/no-script-non-standard-lang": "error",
       "vue/no-sparse-arrays": "error",
+      "vue/no-static-inline-styles": "error",
       "vue/no-template-key": "error",
       "vue/no-template-lang": "error",
       "vue/no-template-shadow": "error",

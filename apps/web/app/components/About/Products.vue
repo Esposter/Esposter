@@ -5,15 +5,7 @@ import { ProductGroups } from "#src/services/app/ProductGroups";
 <!-- What there is to do here, in the launcher's own groups and words, each place one plain line on what it is for. The
      groups stand side by side as columns and wrap when the screen narrows, so a wide screen is used across -->
 <template>
-  <nav
-    aria-label="Places"
-    gap-4
-    grid
-    w-full
-    items-start
-    justify-center
-    :style="{ gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 20rem))' }"
-  >
+  <nav aria-label="Places" gap-4 grid w-full items-start justify-center cols="[repeat(auto-fit,minmax(14rem,20rem))]">
     <section v-for="{ items, title } of ProductGroups" :key="title" flex flex-col gap-2>
       <h2 ui-title>{{ title }}</h2>
       <ul list-none flex flex-col gap-2>
