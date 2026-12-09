@@ -268,6 +268,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/no-multi-spaces": "error",
       "vue/no-multiple-objects-in-class": "error",
       "vue/no-mutating-props": "error",
+      "vue/no-negated-condition": "error",
       "vue/no-non-component-keep-alive-child": "error",
       "vue/no-preprocessor-lang": "error",
       "vue/no-props-shadow": "error",

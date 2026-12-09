@@ -32,9 +32,11 @@ const link = () =>
 <template>
   <li ui-row>
     <UiItemContent
-      :description="
-        !isLinked ? 'Not linked' : linkedAccountCount === 1 ? 'Linked — your only way back into this account' : 'Linked'
-      "
+      :description="isLinked
+        ? linkedAccountCount === 1
+          ? 'Linked — your only way back into this account'
+          : 'Linked'
+        : 'Not linked'"
       :title="toTitleCase(provider)"
     >
       <template #mark>
