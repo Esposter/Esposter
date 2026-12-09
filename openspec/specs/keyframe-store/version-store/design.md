@@ -56,7 +56,6 @@ Collection is the caller's answer. The caller passes the hashes an eviction rele
 | `packages/keyframe-store/src/models/WrittenVersion.ts`       | the report a write returns                                                      |
 | `packages/keyframe-store/src/models/ObjectStore.ts`          | the backend contract                                                            |
 | `packages/keyframe-store/src/models/ObjectNotStoredError.ts` | the absent-version error, kept apart from corruption                            |
-| `packages/keyframe-store/src/models/KeyframeStoreOptions.ts` | the tunables a caller may set                                                   |
 | `packages/keyframe-store/src/createKeyframeStore.test.ts`    | the suite the scenarios name                                                    |
 
 ## Notes
