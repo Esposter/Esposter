@@ -464,6 +464,22 @@ describe("imageStudio", () => {
     expect(generate).not.toHaveBeenCalled();
   });
 
+  // Enter that confirms an IME candidate is composing, not submitting, so only the plain Enter after it creates
+  test("an Enter that commits an IME candidate does not create the image", async () => {
+    expect.hasAssertions();
+
+    const component = await mountWithPrompt();
+    await findField(component, "Prompt").trigger("keydown", { isComposing: true, key: "Enter" });
+    await flushPromises();
+
+    expect(generate).not.toHaveBeenCalled();
+
+    await findField(component, "Prompt").trigger("keydown", { key: "Enter" });
+    await flushPromises();
+
+    expect(generate).toHaveBeenCalledTimes(1);
+  });
+
   test("a new random seed replaces the panel's seed", async () => {
     expect.hasAssertions();
 

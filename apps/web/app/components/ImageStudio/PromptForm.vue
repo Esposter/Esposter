@@ -42,7 +42,11 @@ const submit = () => {
         label="Prompt"
         placeholder="Describe the image you want"
         flex-1
-        @keydown.enter.exact.prevent="submit()"
+        @keydown.enter.exact="(event: KeyboardEvent) => {
+          if (event.isComposing) return;
+          event.preventDefault();
+          submit();
+        }"
       />
       <UiButton v-if="isGenerating" :variant="UiButtonVariant.Quiet" @click="emit('cancel')"
       >Cancel generation</UiButton>
