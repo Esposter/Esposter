@@ -6,7 +6,7 @@ It stands in for `@spotify/basic-pitch`, which held its consumers to TensorFlow.
 
 ## How a recording becomes notes
 
-The network reads two-second windows of one channel at 22050 Hz, a hop of 256 samples to a frame, and gives three readings for every frame: how strongly each of a piano's 88 keys sounds (frames), how strongly each starts (onsets), and the pitch's finer contour at three bins to a semitone (contours). Everything after it is arithmetic over those arrays.
+The network reads two-second windows of one channel at 22050 Hz, a hop of 256 samples to a frame, and gives two readings for every frame: how strongly each of a piano's 88 keys sounds (frames), and how strongly each starts (onsets). Everything after it is arithmetic over those arrays.
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
   mix["mixDownChannels<br/>one channel at 22050 Hz"]
   windows["prepareAudioWindows<br/>overlapping two-second windows"]
   model["The network, one window at a time<br/>its outputs disposed once read"]
-  readings["readModel's readings<br/>frames, onsets, contours"]
+  readings["readModel's readings<br/>frames, onsets"]
   notes["createNotes<br/>onset peaks, then the melodia trick"]
   seconds["convertNotesToSeconds"]
   audio --> mix --> windows --> model --> readings

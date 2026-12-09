@@ -44,12 +44,12 @@ If a worker or a server already holds the readings, import note creation from `p
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-| Export                  | Kind     | Purpose                                                                                                            |
-| :---------------------- | :------- | :----------------------------------------------------------------------------------------------------------------- |
-| `convertNotesToSeconds` | function | Notes timed in seconds rather than the model's frames                                                              |
-| `createNotes`           | function | The readings turned into notes, with Basic Pitch's thresholds, inferred onsets, frequency range and melodia trick  |
-| `MODEL_URL`             | const    | The shipped model file, Basic Pitch's ONNX export                                                                  |
-| `readModel`             | function | The model's frame, onset and contour readings over a recording, a window at a time, each output disposed once read |
+| Export                  | Kind     | Purpose                                                                                                           |
+| :---------------------- | :------- | :---------------------------------------------------------------------------------------------------------------- |
+| `convertNotesToSeconds` | function | Notes timed in seconds rather than the model's frames                                                             |
+| `createNotes`           | function | The readings turned into notes, with Basic Pitch's thresholds, inferred onsets, frequency range and melodia trick |
+| `MODEL_URL`             | const    | The shipped model file, Basic Pitch's ONNX export                                                                 |
+| `readModel`             | function | The model's frame and onset readings over a recording, a window at a time, each output disposed once read         |
 
 ## <a name="license">⚖️ License</a>
 

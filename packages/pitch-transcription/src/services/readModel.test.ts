@@ -38,7 +38,7 @@ describe(readModel, () => {
     const dispose = vi.spyOn(Tensor.prototype, "dispose");
     await readModel(session, tone);
 
-    expect(dispose).toHaveBeenCalledTimes(run.mock.calls.length * 3);
+    expect(dispose).toHaveBeenCalledTimes(run.mock.calls.length * 2);
   });
 
   test("runs no window past the recording's last frame", async () => {

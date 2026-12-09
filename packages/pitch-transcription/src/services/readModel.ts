@@ -7,7 +7,7 @@ import { mixDownChannels } from "#src/services/mixDownChannels";
 import { prepareAudioWindows } from "#src/services/prepareAudioWindows";
 import { readWindow } from "#src/services/readModel/readWindow";
 
-// The model's readings over a recording, read a window at a time: each window's frame, onset and contour readings,
+// The model's readings over a recording, read a window at a time: each window's frame and onset readings,
 // Trimmed of their overlap and of anything past the recording's end, are handed to `onWindow` with the share of the
 // Recording read so far, and returned together. Each window's outputs are disposed once read, and no window past the
 // Recording's last frame is run
@@ -19,7 +19,7 @@ export const readModel = async (
   const samples = mixDownChannels(audio);
   const frameCount = Math.floor((samples.length * ANNOTATIONS_FPS) / AUDIO_SAMPLE_RATE);
   const windows = prepareAudioWindows(samples);
-  const readings: ModelReadings = { contours: [], frames: [], onsets: [] };
+  const readings: ModelReadings = { frames: [], onsets: [] };
 
   for (let index = 0; index < windows.count && readings.frames.length < frameCount; index++) {
     const remainingFrames = frameCount - readings.frames.length;
@@ -29,7 +29,6 @@ export const readModel = async (
     const windowReadings = await readWindow(session, windows.getWindow(index), remainingFrames);
     readings.frames.push(...windowReadings.frames);
     readings.onsets.push(...windowReadings.onsets);
-    readings.contours.push(...windowReadings.contours);
     onWindow?.(windowReadings, readings.frames.length / frameCount);
   }
   return readings;

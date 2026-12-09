@@ -14,16 +14,13 @@ export const WINDOW_HOP_SAMPLES: number = AUDIO_WINDOW_SAMPLES - OVERLAP_SAMPLES
 // Few milliseconds Basic Pitch adds to it so a note lines up with its onset
 export const WINDOW_OFFSET_SECONDS: number =
   (FFT_HOP / AUDIO_SAMPLE_RATE) * (ANNOTATIONS_FRAMES_PER_WINDOW - AUDIO_WINDOW_SAMPLES / FFT_HOP) + 0.0018;
-// The model's pitches are a piano's 88 keys from A0, MIDI note 21; its contour reads three bins to a semitone
+// The model's pitches are a piano's 88 keys from A0, MIDI note 21
 export const MIDI_OFFSET = 21;
 export const ANNOTATIONS_SEMITONES = 88;
-export const CONTOUR_BINS_PER_SEMITONE = 3;
-export const CONTOUR_BINS: number = ANNOTATIONS_SEMITONES * CONTOUR_BINS_PER_SEMITONE;
 // The ONNX export's input and output tensors by name, as Basic Pitch's model repository publishes them
 export const INPUT_TENSOR = "serving_default_input_2:0";
 export const FRAMES_TENSOR = "StatefulPartitionedCall:1";
 export const ONSETS_TENSOR = "StatefulPartitionedCall:2";
-export const CONTOURS_TENSOR = "StatefulPartitionedCall:0";
 // The trained model this package ships, from wherever the package is served or installed
 export const MODEL_URL: URL = new URL("../model/nmp.onnx", import.meta.url);
 // Note creation's defaults, Basic Pitch's own, with the shortest note its website uses
