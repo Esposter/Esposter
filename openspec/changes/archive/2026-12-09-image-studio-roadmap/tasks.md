@@ -1,6 +1,6 @@
 # Roadmap
 
-Open work only. What was decided against is in [deferred](../../deferred/image-studio/); read it before adding an item.
+Open work only. What was decided against is in [deferred](../../../deferred/image-studio/); read it before adding an item.
 
 ## Next
 

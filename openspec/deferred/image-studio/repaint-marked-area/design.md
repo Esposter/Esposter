@@ -4,7 +4,7 @@ A visitor marks part of a picture, and only that part is drawn again. It runs on
 
 ## Why deferred
 
-The owner takes reference techniques only if they are easy and extendable. Repainting needs two pieces the studio does not have. The first is a mask editor, a drawing surface the visitor paints the area on, and a surface of that kind is a screen of its own, which the reference-images rule refuses. The second is the latent blend at each step, a mechanism the studio would write itself rather than take from a maintained library.
+The reference-images change takes a technique only if it is established, small and one control in the panel, and it refuses a reference input that needs a screen of its own. Repainting needs two pieces the studio does not have. The first is a mask editor, a drawing surface the visitor paints the area on, and a surface of that kind is a screen of its own, which that rule refuses. The second is the latent blend at each step, a mechanism the studio would write itself rather than take from a maintained library.
 
 ## What it would be
 
