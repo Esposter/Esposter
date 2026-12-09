@@ -7,4 +7,3 @@ export const readMessagesAroundInputSchema = z.object({
   messageId: roomMessageSchema.shape.id,
   ...roomIdSchema.shape,
 });
-export type ReadMessagesAroundInput = z.input<typeof readMessagesAroundInputSchema>;

@@ -12,4 +12,3 @@ export const saveResourceContentDeltaInputSchema = z.object({
   delta: z.base64().max(MAX_REQUEST_SIZE),
   id: selectResourceInResourceSchema.shape.id,
 });
-export type SaveResourceContentDeltaInput = z.infer<typeof saveResourceContentDeltaInputSchema>;

@@ -27,4 +27,3 @@ export const readRoomsInputSchema = z
   })
   .and(createSortedPageInputSchema(roomSortNameSchema, readRoomsPageSorts, "lastMessageAt"))
   .prefault({});
-export type ReadRoomsInput = z.infer<typeof readRoomsInputSchema>;

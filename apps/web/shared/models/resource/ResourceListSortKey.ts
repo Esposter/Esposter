@@ -11,4 +11,3 @@ export const resourceListSortKeySchema = z.enum([
   ResourceListItemPropertyNames.resourceType,
   ResourceListItemPropertyNames.updatedAt,
 ]);
-export type ResourceListSortKey = z.infer<typeof resourceListSortKeySchema>;

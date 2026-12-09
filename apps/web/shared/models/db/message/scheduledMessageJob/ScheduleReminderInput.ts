@@ -8,4 +8,3 @@ export const scheduleReminderInputSchema = z.object({
   runAt: z.coerce.date(),
   text: nonEmptySanitizedMessageSchema,
 });
-export type ScheduleReminderInput = z.infer<typeof scheduleReminderInputSchema>;

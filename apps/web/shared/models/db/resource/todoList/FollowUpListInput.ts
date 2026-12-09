@@ -7,4 +7,3 @@ export const followUpListInputSchema = z.object({
     description: "The follow-up list's id, as this session's context gives it",
   }),
 });
-export type FollowUpListInput = z.infer<typeof followUpListInputSchema>;

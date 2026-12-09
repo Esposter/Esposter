@@ -9,4 +9,3 @@ export const restoreSnapshotVersionInputSchema = z.object({
   channel: z.enum(SnapshotChannel),
   version: z.int().positive(),
 });
-export type RestoreSnapshotVersionInput = z.infer<typeof restoreSnapshotVersionInputSchema>;

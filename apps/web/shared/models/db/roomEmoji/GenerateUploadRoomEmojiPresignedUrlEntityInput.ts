@@ -8,6 +8,3 @@ export const generateUploadRoomEmojiPresignedUrlEntityInputSchema = z.object({
   // Anything but the image kind it declared
   ...fileEntitySchema.pick({ mimetype: true, size: true }).shape,
 });
-export type GenerateUploadRoomEmojiPresignedUrlEntityInput = z.infer<
-  typeof generateUploadRoomEmojiPresignedUrlEntityInputSchema
->;

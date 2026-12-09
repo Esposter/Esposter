@@ -1,5 +1,4 @@
 import type { PageSort, RoomInMessage } from "@esposter/db-schema";
-import type { z } from "zod";
 
 import { createPageInputSchema, SortOrder } from "@esposter/db-schema";
 
@@ -9,4 +8,3 @@ export const DIRECT_MESSAGE_SORT = { keys: ["lastMessageAt", "id"], order: SortO
   keyof RoomInMessage
 >;
 export const readDirectMessagesInputSchema = createPageInputSchema(DIRECT_MESSAGE_SORT).prefault({});
-export type ReadDirectMessagesInput = z.infer<typeof readDirectMessagesInputSchema>;

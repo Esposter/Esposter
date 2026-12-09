@@ -12,4 +12,3 @@ export const readPostsInputSchema = z
   })
   .and(createSortedPageInputSchema(z.enum(PostSortType), PostSortTypePageSortMap, PostSortType.Hot))
   .prefault({});
-export type ReadPostsInput = z.infer<typeof readPostsInputSchema>;

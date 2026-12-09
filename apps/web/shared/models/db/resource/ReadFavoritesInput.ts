@@ -1,5 +1,4 @@
 import type { PageSort } from "@esposter/db-schema";
-import type { z } from "zod";
 
 import { createPageInputSchema, SortOrder } from "@esposter/db-schema";
 
@@ -10,4 +9,3 @@ export const FAVORITE_PAGE_SORT = {
 } as const satisfies PageSort;
 
 export const readFavoritesInputSchema = createPageInputSchema(FAVORITE_PAGE_SORT).prefault({});
-export type ReadFavoritesInput = z.infer<typeof readFavoritesInputSchema>;

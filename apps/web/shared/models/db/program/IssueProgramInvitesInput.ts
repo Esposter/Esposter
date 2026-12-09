@@ -6,4 +6,3 @@ export const issueProgramInvitesInputSchema = z.object({
   ...resourceIdInputSchema.shape,
   scope: z.enum(ProgramInviteScope),
 });
-export type IssueProgramInvitesInput = z.infer<typeof issueProgramInvitesInputSchema>;

@@ -1,5 +1,4 @@
 import type { PageSort } from "@esposter/db-schema";
-import type { z } from "zod";
 
 import { createPageInputSchema, selectUserInAuthSchema, SortOrder } from "@esposter/db-schema";
 
@@ -9,4 +8,3 @@ export const SEARCH_USERS_PAGE_SORT = { keys: ["name", "id"], order: SortOrder.A
 export const searchUsersInputSchema = createPageInputSchema(SEARCH_USERS_PAGE_SORT).extend({
   name: selectUserInAuthSchema.shape.name,
 });
-export type SearchUsersInput = z.infer<typeof searchUsersInputSchema>;

@@ -8,4 +8,3 @@ export const readFollowUpsInputSchema = z.object({
     description: "This repository as owner/name, as this session's context gives it",
   }),
 });
-export type ReadFollowUpsInput = z.infer<typeof readFollowUpsInputSchema>;

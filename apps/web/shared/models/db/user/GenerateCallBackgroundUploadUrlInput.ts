@@ -11,4 +11,3 @@ export const generateCallBackgroundUploadUrlInputSchema = z.object({
   // The declared mimetype and size, checked as the profile image's upload checks them
   ...fileEntitySchema.pick({ mimetype: true, size: true }).shape,
 });
-export type GenerateCallBackgroundUploadUrlInput = z.infer<typeof generateCallBackgroundUploadUrlInputSchema>;

@@ -14,4 +14,3 @@ export const completeFollowUpInputSchema = z.object({
     description: "This session's IANA time zone, as its context gives it, which a repeating follow-up rolls in",
   }),
 });
-export type CompleteFollowUpInput = z.infer<typeof completeFollowUpInputSchema>;

@@ -14,4 +14,3 @@ export const readModerationLogInputSchema = createPageInputSchema(MODERATION_LOG
   targetUserId: selectUserInAuthSchema.shape.id.or(z.literal("")),
   type: selectModerationLogInMessageSchema.shape.type.or(z.literal("")),
 });
-export type ReadModerationLogInput = z.infer<typeof readModerationLogInputSchema>;

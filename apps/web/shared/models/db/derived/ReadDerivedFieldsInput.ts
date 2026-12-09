@@ -11,4 +11,3 @@ export const readDerivedFieldsInputSchema = z.object({
   keys: createUniquePrimitiveArraySchema(z.uuidv7()).min(1).max(MAX_DERIVED_FIELDS_KEYS_PER_READ),
   table: z.enum(DERIVED_FIELDS_TABLE_NAMES),
 });
-export type ReadDerivedFieldsInput = z.infer<typeof readDerivedFieldsInputSchema>;

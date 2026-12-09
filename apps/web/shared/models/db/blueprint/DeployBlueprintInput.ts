@@ -14,4 +14,3 @@ export const deployBlueprintInputSchema = z.object({
     MAX_BLUEPRINT_PARAMETERS,
   ).default({}),
 });
-export type DeployBlueprintInput = z.infer<typeof deployBlueprintInputSchema>;

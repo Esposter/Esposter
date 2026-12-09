@@ -24,4 +24,3 @@ export const addFollowUpInputSchema = z.object({
     description: "This Claude Code session's id, as this session's context gives it",
   }),
 });
-export type AddFollowUpInput = z.infer<typeof addFollowUpInputSchema>;

@@ -7,4 +7,3 @@ export const followUpInputSchema = z.object({
   ...followUpListInputSchema.shape,
   itemId: aItemEntitySchema.shape.id.meta({ description: "The follow-up's id, as readFollowUps gave it" }),
 });
-export type FollowUpInput = z.infer<typeof followUpInputSchema>;

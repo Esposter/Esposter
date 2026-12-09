@@ -21,4 +21,3 @@ export const upsertRoomFilterInputSchema = z
     error: "A timeout duration is required when the action is Timeout.",
     path: ["timeoutDurationMs"],
   });
-export type UpsertRoomFilterInput = z.infer<typeof upsertRoomFilterInputSchema>;

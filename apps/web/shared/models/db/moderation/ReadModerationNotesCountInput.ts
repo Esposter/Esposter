@@ -5,4 +5,3 @@ export const readModerationNotesCountInputSchema = z.object({
   ...roomIdSchema.shape,
   targetUserId: selectUserInAuthSchema.shape.id,
 });
-export type ReadModerationNotesCountInput = z.infer<typeof readModerationNotesCountInputSchema>;

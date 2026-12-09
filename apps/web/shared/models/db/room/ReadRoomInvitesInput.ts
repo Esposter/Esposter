@@ -13,4 +13,3 @@ export const readRoomInvitesInputSchema = z.object({
   ...roomIdSchema.shape,
   ...createPageInputSchema(ROOM_INVITE_PAGE_SORT).shape,
 });
-export type ReadRoomInvitesInput = z.infer<typeof readRoomInvitesInputSchema>;

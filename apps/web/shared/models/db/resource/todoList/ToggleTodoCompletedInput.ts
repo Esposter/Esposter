@@ -10,4 +10,3 @@ export const toggleTodoCompletedInputSchema = z.object({
     description: "This session's IANA time zone, as its context gives it, which a repeating todo rolls in",
   }),
 });
-export type ToggleTodoCompletedInput = z.infer<typeof toggleTodoCompletedInputSchema>;

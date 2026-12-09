@@ -7,4 +7,3 @@ export const deleteSurveyResponseInputSchema = z.object({
   ...resourceIdInputSchema.shape,
   responseId: selectSurveyResponseInResourceSchema.shape.id,
 });
-export type DeleteSurveyResponseInput = z.infer<typeof deleteSurveyResponseInputSchema>;

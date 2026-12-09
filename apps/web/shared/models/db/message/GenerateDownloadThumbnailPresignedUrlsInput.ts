@@ -8,6 +8,3 @@ export const generateDownloadThumbnailPresignedUrlsInputSchema = z.object({
     .max(MAX_READ_LIMIT),
   ...roomIdSchema.shape,
 });
-export type GenerateDownloadThumbnailPresignedUrlsInput = z.infer<
-  typeof generateDownloadThumbnailPresignedUrlsInputSchema
->;

@@ -6,4 +6,3 @@ export const readReactionsInputSchema = z.object({
   ...roomIdSchema.shape,
   messageIds: createIdBatchSchema(roomReactionSchema.shape.messageId),
 });
-export type ReadReactionsInput = z.infer<typeof readReactionsInputSchema>;

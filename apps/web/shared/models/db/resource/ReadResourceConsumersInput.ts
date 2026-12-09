@@ -8,4 +8,3 @@ export const readResourceConsumersInputSchema = z.object({
     .min(1)
     .max(READ_RESOURCE_CONSUMERS_IDS_MAX_LENGTH),
 });
-export type ReadResourceConsumersInput = z.infer<typeof readResourceConsumersInputSchema>;

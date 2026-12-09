@@ -6,4 +6,3 @@ export const updateScheduledMessageInputSchema = z.object({
   ...createScheduledMessageInputSchema.shape,
   id: scheduledMessageIdentityInputSchema.shape.id,
 });
-export type UpdateScheduledMessageInput = z.infer<typeof updateScheduledMessageInputSchema>;

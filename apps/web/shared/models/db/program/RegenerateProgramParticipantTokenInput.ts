@@ -7,4 +7,3 @@ export const regenerateProgramParticipantTokenInputSchema = z.object({
   ...resourceIdInputSchema.shape,
   keyValue: selectProgramParticipantInResourceSchema.shape.keyValue,
 });
-export type RegenerateProgramParticipantTokenInput = z.infer<typeof regenerateProgramParticipantTokenInputSchema>;

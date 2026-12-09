@@ -16,4 +16,3 @@ export const readMembersInputSchema = z.object({
   filter: selectUserInAuthSchema.pick({ name: true }).optional(),
   ...createPageInputSchema(readMembersPageSort).shape,
 });
-export type ReadMembersInput = z.infer<typeof readMembersInputSchema>;

@@ -10,4 +10,3 @@ export const handBackFollowUpInputSchema = z.object({
     .max(TODO_LIST_ITEM_NOTES_MAX_LENGTH)
     .meta({ description: "What the owner has to decide or do before an agent can take it" }),
 });
-export type HandBackFollowUpInput = z.infer<typeof handBackFollowUpInputSchema>;

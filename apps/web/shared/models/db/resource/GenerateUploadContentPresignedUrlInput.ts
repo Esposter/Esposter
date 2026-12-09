@@ -11,4 +11,3 @@ export const generateUploadContentPresignedUrlInputSchema = z.object({
   // The commit measures the real bytes (openspec/specs/resource/storage-quotas/design.md)
   size: z.int().positive().max(MAX_RESOURCE_CONTENT_SIZE),
 });
-export type GenerateUploadContentPresignedUrlInput = z.infer<typeof generateUploadContentPresignedUrlInputSchema>;

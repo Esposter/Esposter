@@ -9,4 +9,3 @@ export const createScheduledMessageInputSchema = z.object({
   ...roomIdSchema.shape,
   runAt: z.coerce.date(),
 });
-export type CreateScheduledMessageInput = z.infer<typeof createScheduledMessageInputSchema>;

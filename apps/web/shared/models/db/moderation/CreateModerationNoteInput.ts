@@ -12,4 +12,3 @@ export const createModerationNoteInputSchema = z.object({
   note: createNameSchema(MODERATION_NOTE_MAX_LENGTH),
   targetUserId: selectUserInAuthSchema.shape.id,
 });
-export type CreateModerationNoteInput = z.infer<typeof createModerationNoteInputSchema>;

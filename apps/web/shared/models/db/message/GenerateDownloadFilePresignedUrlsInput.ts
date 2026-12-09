@@ -8,4 +8,3 @@ export const generateDownloadFilePresignedUrlsInputSchema = z.object({
     .max(MAX_READ_LIMIT),
   ...roomIdSchema.shape,
 });
-export type GenerateDownloadFilePresignedUrlsInput = z.infer<typeof generateDownloadFilePresignedUrlsInputSchema>;

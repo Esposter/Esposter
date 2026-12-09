@@ -6,4 +6,3 @@ export const readAppUsersInputSchema = z.object({
   ...roomIdSchema.shape,
   ids: createIdBatchSchema(selectAppUserInMessageSchema.shape.id),
 });
-export type ReadAppUsersInput = z.infer<typeof readAppUsersInputSchema>;

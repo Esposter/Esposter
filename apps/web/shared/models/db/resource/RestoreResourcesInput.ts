@@ -5,4 +5,3 @@ import { z } from "zod";
 export const restoreResourcesInputSchema = z.object({
   ids: createIdBatchSchema(selectResourceInResourceSchema.shape.id),
 });
-export type RestoreResourcesInput = z.infer<typeof restoreResourcesInputSchema>;

@@ -1,5 +1,3 @@
-import type { z } from "zod";
-
 import {
   createPageInputSchema,
   MODERATION_NOTE_PAGE_SORT,
@@ -11,4 +9,3 @@ export const readModerationNotesInputSchema = createPageInputSchema(MODERATION_N
   ...roomIdSchema.shape,
   targetUserId: selectUserInAuthSchema.shape.id,
 });
-export type ReadModerationNotesInput = z.infer<typeof readModerationNotesInputSchema>;

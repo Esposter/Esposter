@@ -13,4 +13,3 @@ export const updateResourceContentInputSchema = z.object({
   // In order, and an operation may repeat: two appends of one value are two rows
   operations: z.array(jsonPatchOperationSchema).min(1).max(MAX_PATCH_OPERATIONS),
 });
-export type UpdateResourceContentInput = z.infer<typeof updateResourceContentInputSchema>;

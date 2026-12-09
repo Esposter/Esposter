@@ -8,4 +8,3 @@ export const saveStagedResourceContentInputSchema = z.object({
   hash: z.string().regex(ASSET_HASH_REGEX),
   id: selectResourceInResourceSchema.shape.id,
 });
-export type SaveStagedResourceContentInput = z.infer<typeof saveStagedResourceContentInputSchema>;
