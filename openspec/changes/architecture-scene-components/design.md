@@ -130,6 +130,34 @@ The cloud textures are written in idle callbacks, and the ready signal does not 
 
 Result: three consecutive `scenes compare` runs on the same build read the login and the props stills byte-identical to their baseline (equal sha256, 0.0000% mean difference), and the world within its bound. Task 1.4 rests on this.
 
+#### Session root record
+
+Task 1.5 measured the root on `ai/queue` at `49054ffa73`, before any concern moved. The file is 1,573 lines: a script of 1,007 lines and `</script>`, a template of 512 lines, and a style block of 51. The script rows partition its 1,007 lines by the concern each run of statements serves, so each row is measured, not estimated. The key counts are the arguments each composable call takes.
+
+| Concern                                                                             | Script lines | Template lines | Keys fed                                         |
+| :---------------------------------------------------------------------------------- | -----------: | -------------: | :----------------------------------------------- |
+| Save sync: the save read, `useWorldSave`, `useWorldSaveSync`                        |           95 |              0 | 59 (57 state, 2 callbacks)                       |
+| Frame loop: `useWorldFrame`                                                         |           33 |              0 | 30                                               |
+| Interaction dispatch: `useWorldInteractionDispatch`                                 |           29 |              0 | 26                                               |
+| Interactables: `useWorldInteractables`                                              |           23 |              0 | 17                                               |
+| Combat: `useWorldCombat`                                                            |           44 |              0 | 9                                                |
+| Menu slice: commissions, map, expeditions; `MenuScreen` and the expedition loader   |           43 |            247 | not counted                                      |
+| HUD slice: HUD visibility, camera, HUD frame, pointed landmark; the HUD templates   |           45 |             88 | not counted                                      |
+| Canvas: refs, witness, input; the canvas template                                   |           19 |             88 | not counted                                      |
+| Dialogue slice                                                                      |           26 |             15 | not counted                                      |
+| Domain slice                                                                        |           24 |             12 | not counted                                      |
+| Abyss slice and doings                                                              |           21 |             21 | not counted                                      |
+| Fishing slice                                                                       |           17 |              1 | not counted                                      |
+| Reputation slice                                                                    |           13 |              1 | not counted                                      |
+| Bag slice                                                                           |           25 |              0 | not counted (its screen is in the menu template) |
+| Shop slice                                                                          |            7 |              1 | not counted                                      |
+| Other screens: cooking, crafting, forge, statue, game over, card duel, teleport     |            0 |             34 | not counted                                      |
+| Store starts, session start, screen store, quests, rank, mail, puzzles, party, glue |          399 |              5 | not counted                                      |
+| Imports                                                                             |          144 |              0 | not counted                                      |
+| Total                                                                               |        1,007 |            512 | 59 in the save sync                              |
+
+The brief named 28 keys for the dispatch call. The call takes 26, which is what the file holds. The save sync's 59 is 57 state values plus the emit and the getter the sync takes, so the keys a store must expose are 57. Two readings matter for the order. The save and the frame calls carry more state than any other concern, and the dispatch and interactables calls share most of their keys, so one owner for both takes the largest piece of the root in one change. The screen slices carry most of the template, so their move is the largest in lines.
+
 ### Phase 2: the headless package
 
 Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect's reproduction is its failing test in task 2.3, named by its issue number, and the audit records its verdict.
