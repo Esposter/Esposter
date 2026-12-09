@@ -2,6 +2,7 @@ import type { WorldFrameContext } from "#src/models/world/WorldFrameContext";
 import type { Input } from "genshin-engine";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import { insertByOrder } from "#src/services/shared/insertByOrder";
 import { defineStore } from "pinia";
 
 interface RegisteredFrameStep {
@@ -15,10 +16,7 @@ export const useWorldFrameStore = defineStore("world/frame", () => {
   // Replaced rather than pushed to, so a step registered while the frame runs waits for the next one
   let steps: RegisteredFrameStep[] = [];
   const register = (slot: number, run: (frame: WorldFrameContext) => void) => {
-    const index = steps.findIndex((step) => step.slot > slot);
-    const registeredStep = { run, slot };
-    steps =
-      index === -1 ? [...steps, registeredStep] : [...steps.slice(0, index), registeredStep, ...steps.slice(index)];
+    steps = insertByOrder(steps, { run, slot }, (step) => step.slot);
   };
   const stepFrame = (frame: WorldFrameContext) => {
     for (const { run } of steps) run(frame);
