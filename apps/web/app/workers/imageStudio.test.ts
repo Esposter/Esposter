@@ -39,7 +39,7 @@ vi.mock(import("#src/services/imageStudio/worker/readGzippedText"), () => ({
 const holdFiles = async () => {
   const cache = createMockCache();
   await Promise.all(
-    ["decoder", "denoiser", "textEncoder", "tokenizer", "wasmPart0", "wasmPart1"].map((name) =>
+    ["decoder", "denoiser", "encoder", "textEncoder", "tokenizer", "wasmPart0", "wasmPart1"].map((name) =>
       cache.put(`https://a/${name}`, new Response(name)),
     ),
   );
@@ -71,6 +71,7 @@ describe("imageStudio", () => {
   const files: ImageStudioSessionFiles = {
     decoder: { externalData: [], graph: { path: "decoder.onnx", url: "https://a/decoder" } },
     denoiser: { externalData: [], graph: { path: "denoiser.onnx", url: "https://a/denoiser" } },
+    encoder: { externalData: [], graph: { path: "encoder.onnx", url: "https://a/encoder" } },
     textEncoder: { externalData: [], graph: { path: "textEncoder.onnx", url: "https://a/textEncoder" } },
     tokenizer: { path: "tokenizer.json", url: "https://a/tokenizer" },
     wasmParts: [
@@ -127,11 +128,12 @@ describe("imageStudio", () => {
     await post({ files, id: 1, method: ImageStudioMethod.Load });
 
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(create).toHaveBeenCalledTimes(3);
+    expect(create).toHaveBeenCalledTimes(4);
     expect(scope.postMessage.mock.calls).toStrictEqual([
-      [{ id: 1, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 1, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 1, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 1, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 2, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 3, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 4, steps: 4, type: ImageStudioResponseType.Progress }],
       [{ id: 1, type: ImageStudioResponseType.Loaded }],
     ]);
   });
@@ -171,7 +173,7 @@ describe("imageStudio", () => {
     denoiserRun = () => Promise.resolve({ velocity: createVelocity() });
     await post(generateRequest(3));
 
-    expect(create).toHaveBeenCalledTimes(6);
+    expect(create).toHaveBeenCalledTimes(8);
     expect(scope.postMessage).toHaveBeenLastCalledWith({
       id: 3,
       image: expect.anything(),
@@ -276,16 +278,18 @@ describe("imageStudio", () => {
     await waitForSynchronizedFunctions();
 
     expect(scope.postMessage.mock.calls).toStrictEqual([
-      [{ id: 1, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 1, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 1, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 1, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 2, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 3, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 1, step: 4, steps: 4, type: ImageStudioResponseType.Progress }],
       [{ id: 1, type: ImageStudioResponseType.Loaded }],
       [{ id: 2, step: 1, steps: STEPS, type: ImageStudioResponseType.Progress }],
       [{ id: 2, step: 2, steps: STEPS, type: ImageStudioResponseType.Progress }],
       [{ id: 2, image: expect.anything(), type: ImageStudioResponseType.Image }],
-      [{ id: 3, step: 1, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 3, step: 2, steps: 3, type: ImageStudioResponseType.Progress }],
-      [{ id: 3, step: 3, steps: 3, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 1, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 2, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 3, steps: 4, type: ImageStudioResponseType.Progress }],
+      [{ id: 3, step: 4, steps: 4, type: ImageStudioResponseType.Progress }],
       [{ id: 3, type: ImageStudioResponseType.Loaded }],
     ]);
   });

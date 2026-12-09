@@ -1,13 +1,16 @@
 import {
   DEFAULT_GENERATION_STEP_COUNT,
+  DEFAULT_PICTURE_STRENGTH,
   DETAILED_IMAGE_GRAPHICS_MEMORY_GB,
   DETAILED_IMAGE_SIZE,
   MAX_GENERATION_STEP_COUNT,
   MAX_GUIDANCE_SCALE,
   MAX_IMAGE_STUDIO_SEED,
   MAX_NEGATIVE_PROMPT_LENGTH,
+  MAX_PICTURE_STRENGTH,
   MIN_GENERATION_STEP_COUNT,
   MIN_GUIDANCE_SCALE,
+  MIN_PICTURE_STRENGTH,
   NEGATIVE_PROMPT,
   STANDARD_IMAGE_SIZE,
 } from "#src/services/imageStudio/constants";
@@ -30,6 +33,12 @@ export const imageStudioSettingsFormSchema = z.object({
     .max(MAX_NEGATIVE_PROMPT_LENGTH)
     .meta({ layout: { isMultiline: true }, title: "Negative prompt" })
     .default(NEGATIVE_PROMPT),
+  pictureStrength: z
+    .number()
+    .min(MIN_PICTURE_STRENGTH)
+    .max(MAX_PICTURE_STRENGTH)
+    .meta({ title: "Picture strength" })
+    .default(DEFAULT_PICTURE_STRENGTH),
   seed: z.int().min(0).max(MAX_IMAGE_STUDIO_SEED).meta({ title: "Seed" }).default(drawImageStudioSeed),
   size: z
     .union([

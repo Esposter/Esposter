@@ -11,6 +11,7 @@ import {
   STANDARD_IMAGE_GRAPHICS_MEMORY_GB,
 } from "#src/services/imageStudio/constants";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
+import { useImageStudioPictureStore } from "#src/store/imageStudioPicture";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 
 interface Props {
@@ -22,9 +23,13 @@ defineProps<Props>();
 const imageStudioSettingsStore = useImageStudioSettingsStore();
 const { randomizeSeed } = imageStudioSettingsStore;
 const { settings } = storeToRefs(imageStudioSettingsStore);
+const imageStudioPictureStore = useImageStudioPictureStore();
+const { files: pictureFiles } = storeToRefs(imageStudioPictureStore);
 const isAdvancedOpen = ref(false);
 // The drawer's fields are the one schema's, split into the ones a reader changes first and the advanced ones.
-// The seed's dice sits inside its field, so the form is handed it by path
+// The seed's dice sits inside its field, so the form is handed it by path. The strength is asked only once a picture is
+// Chosen, since it sets how far the picture is kept
+const pictureSchema = imageStudioSettingsFormSchema.pick({ pictureStrength: true });
 const mainSchema = imageStudioSettingsFormSchema.pick({ seed: true, size: true, steps: true });
 const advancedSchema = imageStudioSettingsFormSchema.pick({ guidanceScale: true, negativePrompt: true });
 const trailingActions = { seed: { label: "New random seed", meaning: UiIconMeaning.Dice, onClick: randomizeSeed } };
@@ -46,6 +51,11 @@ const trailingActions = { seed: { label: "New random seed", meaning: UiIconMeani
         <NuxtLink :to="GEMMA_PROHIBITED_USE_POLICY_URL" external target="_blank" text-info hover:underline
         >Prohibited Use Policy</NuxtLink>.
       </p>
+    </section>
+    <section flex flex-col gap-2>
+      <UiFileField v-model="pictureFiles" accept="image/*" label="Picture to start from" />
+      <p text-muted text-sm>The picture is read on this device and never uploaded.</p>
+      <UiSchemaForm v-if="pictureFiles.length > 0" v-model="settings" :schema="pictureSchema" />
     </section>
     <UiSchemaForm v-model="settings" :schema="mainSchema" :trailing-actions />
     <UiCollapsible v-model="isAdvancedOpen">

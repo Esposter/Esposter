@@ -14,7 +14,7 @@ import { getResultAsync, noop } from "@esposter/shared";
 import { generateImage, PromptTooLongError } from "image-diffusion";
 
 export const generate = async (
-  { guidanceScale, height, id, negativePrompt, prompt, seed, steps, width }: ImageStudioGenerateRequest,
+  { guidanceScale, height, id, negativePrompt, picture, prompt, seed, steps, width }: ImageStudioGenerateRequest,
   controller: AbortController,
 ): Promise<void> => {
   await getResultAsync(async () => {
@@ -29,6 +29,7 @@ export const generate = async (
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });
         },
+        picture,
         prompt,
         seed,
         sessions: model.sessions,

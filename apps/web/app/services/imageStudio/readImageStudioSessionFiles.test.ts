@@ -16,6 +16,8 @@ describe(readImageStudioSessionFiles, () => {
     "decoder-0000.bin",
     "denoiser.onnx",
     "denoiser-0000.bin",
+    "encoder.onnx",
+    "encoder-0000.bin",
     "text_encoder.onnx",
     "text_encoder-0000.bin",
     "tokenizer.json.gz",
@@ -42,8 +44,10 @@ describe(readImageStudioSessionFiles, () => {
     const files = readImageStudioSessionFiles(origin, lock);
 
     expect(
-      [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => graph?.externalData.map(({ path }) => path)),
-    ).toStrictEqual([["decoder-0000.bin"], ["denoiser-0000.bin"], ["text_encoder-0000.bin"]]);
+      [files?.decoder, files?.denoiser, files?.encoder, files?.textEncoder].map((graph) =>
+        graph?.externalData.map(({ path }) => path),
+      ),
+    ).toStrictEqual([["decoder-0000.bin"], ["denoiser-0000.bin"], ["encoder-0000.bin"], ["text_encoder-0000.bin"]]);
   });
 
   test("hands the runtime's wasm parts over in the order they join", () => {
@@ -77,8 +81,10 @@ describe(readImageStudioSessionFiles, () => {
     const files = readImageStudioSessionFiles(origin, imageStudioLock);
 
     expect(
-      [files?.decoder, files?.denoiser, files?.textEncoder].map((graph) => (graph?.externalData.length ?? 0) > 0),
-    ).toStrictEqual([true, true, true]);
+      [files?.decoder, files?.denoiser, files?.encoder, files?.textEncoder].map(
+        (graph) => (graph?.externalData.length ?? 0) > 0,
+      ),
+    ).toStrictEqual([true, true, true, true]);
   });
 
   // A runtime bump leaves the published parts behind its bundled glue, which no page load survives. Restore the folder

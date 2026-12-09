@@ -10,7 +10,9 @@ import { readGzippedText } from "#src/services/imageStudio/worker/readGzippedTex
 import { releaseSessions } from "#src/services/imageStudio/worker/releaseSessions";
 import { getResultAsync, noop } from "@esposter/shared";
 
-// Reports each of the model's three sessions as it lands, since the load takes long enough to be watched
+// The model's sessions, one for each graph, which the load reports as each lands since it takes long enough to be watched
+const SESSION_COUNT = 4;
+
 export const loadModel = async (
   files: ImageStudioSessionFiles,
   onProgress?: (step: number, steps: number) => void,
@@ -20,16 +22,21 @@ export const loadModel = async (
   const openSession = async (graphFiles: ImageStudioGraphFiles) => {
     const session = await createSession(graphFiles);
     openedSessions.push(session);
-    onProgress?.(openedSessions.length, 3);
+    onProgress?.(openedSessions.length, SESSION_COUNT);
     return session;
   };
   return getResultAsync(async () => {
     await configureOrtRuntime(files.wasmParts);
     const decoder = await openSession(files.decoder);
     const denoiser = await openSession(files.denoiser);
+    const encoder = await openSession(files.encoder);
     const textEncoder = await openSession(files.textEncoder);
     const tokenize = createPromptTokenizer(await readGzippedText(files.tokenizer.url));
-    return { release: () => releaseSessions(openedSessions), sessions: { decoder, denoiser, textEncoder }, tokenize };
+    return {
+      release: () => releaseSessions(openedSessions),
+      sessions: { decoder, denoiser, encoder, textEncoder },
+      tokenize,
+    };
   }).match(
     (model) => model,
     async (error) => {

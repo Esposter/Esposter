@@ -37,6 +37,7 @@ export const readImageStudioSessionFiles = (
 ): ImageStudioSessionFiles | undefined => {
   const decoder = toImageStudioGraph(origin, lock, "decoder");
   const denoiser = toImageStudioGraph(origin, lock, "denoiser");
+  const encoder = toImageStudioGraph(origin, lock, "encoder");
   const textEncoder = toImageStudioGraph(origin, lock, "text_encoder");
   const tokenizer = toImageStudioFile(origin, lock, TOKENIZER_KEY);
   const wasmParts = readOrtWasmParts(
@@ -47,11 +48,12 @@ export const readImageStudioSessionFiles = (
   if (
     decoder === undefined ||
     denoiser === undefined ||
+    encoder === undefined ||
     textEncoder === undefined ||
     tokenizer === undefined ||
     wasmParts.length === 0
   )
     return undefined;
 
-  return { decoder, denoiser, textEncoder, tokenizer, wasmParts };
+  return { decoder, denoiser, encoder, textEncoder, tokenizer, wasmParts };
 };

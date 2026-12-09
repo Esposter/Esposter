@@ -5,7 +5,9 @@ import { MODEL_NAME, SAMPLER_NAME } from "#src/services/imageStudio/constants";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
 import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
+import { toPicturePixels } from "#src/services/imageStudio/toPicturePixels";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
+import { useImageStudioPictureStore } from "#src/store/imageStudioPicture";
 import { getResultAsync } from "@esposter/shared";
 
 const cancelGeneration = () => {
@@ -29,6 +31,7 @@ export const useImageStudioGeneration = () => {
     if (isGenerating.value) cancelGeneration();
   });
   const exportFile = useExportFile();
+  const pictureStore = useImageStudioPictureStore();
 
   const generate = async (settings: ImageStudioGenerateSettings) => {
     // Enter in the prompt submits the form while an image is still being made
@@ -38,12 +41,18 @@ export const useImageStudioGeneration = () => {
     generationProgress.value = 0;
     generationSteps.value = settings.steps;
     generationError.value = "";
-    const image = await getResultAsync(() =>
+    // The picture, if one is chosen, is drawn at the image's size on this device, and only its pixels go to the worker
+    const pictureFile = pictureStore.files[0];
+    const image = await getResultAsync(async () =>
       getImageStudioClient().generate(
         {
           guidanceScale: settings.guidanceScale,
           height: settings.size,
           negativePrompt: settings.negativePrompt,
+          picture:
+            pictureFile === undefined
+              ? undefined
+              : { pixels: await toPicturePixels(pictureFile, settings.size), strength: settings.pictureStrength },
           prompt: settings.prompt,
           seed: settings.seed,
           steps: settings.steps,
@@ -64,6 +73,9 @@ export const useImageStudioGeneration = () => {
     if (image === undefined) return;
     // The settings are written into the saved file, so a reader can tell what made the image, down to the build of the
     // Model, which is the hash of the lock that names its files
+    // A picture the image started from is recorded by its strength alone, since the picture itself is not kept
+    const pictureParameters =
+      pictureFile === undefined ? {} : { picture: `strength ${settings.pictureStrength.toFixed(2)}` };
     await getResultAsync(async () =>
       encodeImageStudioPng(image, {
         guidance: String(settings.guidanceScale),
@@ -75,6 +87,7 @@ export const useImageStudioGeneration = () => {
         seed: String(settings.seed),
         size: String(settings.size),
         steps: String(settings.steps),
+        ...pictureParameters,
       }),
     ).match(
       (png) => {
