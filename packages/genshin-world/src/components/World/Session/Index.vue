@@ -688,7 +688,7 @@ const { placedDoings, recordedDoingIds } = useWorldDoings({ clearedCamps, monume
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();
-const { jumpLandmarks, jumpPose, subareaLabels, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
+const { jumpPose, subareaLabels, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
 startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds);
 onUnmounted(stopMap);
@@ -716,7 +716,7 @@ const { acceptReputationOffer, drawReputationOffer, reputationOfferTitle } = use
 // A character's name in the reader's language, read from the game's text by its data's name
 const getCharacterName = (characterId: number) =>
   nameText[statTables.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
-// The world's developer commands, which read and change the state this session holds, and join the registry while it is
+// The world's developer commands, which read and change the state the stores hold, and join the registry while it is
 // Mounted; the scene's clock and weather are read through the Windrise scene
 const { stepHolds } = useWorldDevHandles({
   body: characterBody,
@@ -724,18 +724,8 @@ const { stepHolds } = useWorldDevHandles({
   devRegistry,
   getCharacterName,
   getGameClock: () => windrise.value?.gameClock,
-  getInventory: () => inventory.value,
-  getKills: () => archiveKillsMap.value,
-  getLandmarks: () => jumpLandmarks.value,
-  getQuestProgressMap: () => questProgressMap.value,
-  getQuests: () => quests.value,
-  getScreenKind: () => screenKind.value,
-  getWallet: () => wallet.value,
   getWeather: () => windrise.value?.areaWeather,
   inputTarget: window,
-  itemTables: { gameText, materialDataMap, nameText },
-  jumpTo,
-  party,
 });
 // The expeditions out from the Adventurers' Guild and the roster the expedition picker lists
 const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions } = useWorldExpeditionRoster({
@@ -884,7 +874,7 @@ const checkIsPaused = () => isPaused;
 const { isHudHidden, isHudShown } = useWorldHudVisibility({
   checkIsCameraHeld: () => cameraPose !== undefined,
   checkIsPaused,
-  checkIsWitnessed: () => witness !== null,
+  checkIsWitnessed: () => isWitnessed,
   screenBehaviour,
 });
 const {
@@ -960,8 +950,8 @@ const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(character
 const { questDistanceMap, questMark } = useWorldQuestTargets({ mapCamera, windrise });
 const { liftTeleport, placeTeleport } = useWorldTeleportPlacement({ character, windrise });
 defineExpose({ jumpTo, readCameraPosition });
-// The Companionship EXP, the day's commissions, the statues, the solved puzzles, the realm's placements and the
-// Traveler's name no source changes yet, so they are carried as they were saved
+// The Companionship EXP, the realm's placements and plantings, the investigation day and the Traveler's name have no
+// Source that changes them yet, so the save carries them as it was read. Every other system is read live
 useWorldSaveSync({
   emitSave: (newSave) => emit("save", newSave),
   getSaveState: () => ({

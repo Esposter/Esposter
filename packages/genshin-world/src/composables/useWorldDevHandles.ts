@@ -12,12 +12,61 @@ import { createTeleportCommand } from "#src/services/dev/commands/createTeleport
 import { createTimeCommand } from "#src/services/dev/commands/createTimeCommand";
 import { createTimescaleCommand } from "#src/services/dev/commands/createTimescaleCommand";
 import { DEV_SCENARIOS } from "#src/services/dev/scenarios/constants";
+import { useWorldArchiveStore } from "#src/store/archive";
+import { useWorldMapStore } from "#src/store/map";
+import { useWorldPartyStore } from "#src/store/party";
+import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldSessionStore } from "#src/store/session";
+import { storeToRefs } from "pinia";
 
 // The world's developer commands, joined to the registry by the session that holds the state they read and change: they
 // Register once it mounts and leave when it goes, so each command exists exactly while the state it changes does. The
-// Session steps the holds once a frame, after the frame has read the input, and returns that step
-export const useWorldDevHandles = ({ devRegistry, inputTarget, ...options }: WorldDevHandleOptions) => {
+// Session steps the holds once a frame, after the frame has read the input, and returns that step. The state the
+// Commands read and change is the stores' own, so the caller gives only what the scene and the host hold
+export const useWorldDevHandles = ({
+  body,
+  catalogue,
+  devRegistry,
+  getCharacterName,
+  getGameClock,
+  getWeather,
+  inputTarget,
+}: Pick<
+  WorldDevHandleOptions,
+  "body" | "catalogue" | "devRegistry" | "getCharacterName" | "getGameClock" | "getWeather" | "inputTarget"
+>) => {
   const frameListeners = new Set<(deltaSeconds: number) => void>();
+  const worldArchiveStore = useWorldArchiveStore();
+  const { archiveKillsMap } = storeToRefs(worldArchiveStore);
+  const worldMapStore = useWorldMapStore();
+  const { jumpLandmarks } = storeToRefs(worldMapStore);
+  const { jumpTo } = worldMapStore;
+  const worldPartyStore = useWorldPartyStore();
+  const { party } = worldPartyStore;
+  const worldQuestsStore = useWorldQuestsStore();
+  const { questProgressMap, quests } = storeToRefs(worldQuestsStore);
+  const worldScreenStore = useWorldScreenStore();
+  const { screenKind } = storeToRefs(worldScreenStore);
+  const worldSessionStore = useWorldSessionStore();
+  const { gameText, inventory, materialDataMap, nameText, wallet } = storeToRefs(worldSessionStore);
+  const options: Omit<WorldDevHandleOptions, "devRegistry" | "inputTarget"> = {
+    body,
+    catalogue,
+    getCharacterName,
+    getGameClock,
+    getInventory: () => inventory.value,
+    getKills: () => archiveKillsMap.value,
+    getLandmarks: () => jumpLandmarks.value,
+    getQuestProgressMap: () => questProgressMap.value,
+    getQuests: () => quests.value,
+    getScreenKind: () => screenKind.value,
+    getWallet: () => wallet.value,
+    getWeather,
+    itemTables: { gameText: gameText.value, materialDataMap: materialDataMap.value, nameText: nameText.value },
+    jumpTo,
+    party,
+  };
 
   useDevRegistration({
     createHandle: () => ({
