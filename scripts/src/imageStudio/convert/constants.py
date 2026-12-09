@@ -37,11 +37,16 @@ MEASURE_SEEDS = [1, 2]
 MEASURE_STEP_INDICES = [0, 5, 10, 15, 19]
 # The latent side the measurement runs at, which is 256 pixels square
 MEASURE_LATENT_SIDE = 32
+# The autoencoder's spatial downscale, so a picture is this many times its latent on each side
+VAE_DOWNSCALE = 8
+# The picture the encoder is measured on is drawn from its own seed, so its noise is the same on every run
+MEASURE_PICTURE_SEED = 3
 
 # The file each exported graph is written as, beside its weights; the export writes them and the measuring step reads
 # them
 DENOISER_FILE_NAME = "denoiser.onnx"
 TEXT_ENCODER_FILE_NAME = "text_encoder.onnx"
 DECODER_FILE_NAME = "decoder.onnx"
+ENCODER_FILE_NAME = "encoder.onnx"
 # The prompt length the text encoder and the denoiser are traced at: a dynamic export needs it to be representative only
 TRACE_TEXT_LENGTH = 16

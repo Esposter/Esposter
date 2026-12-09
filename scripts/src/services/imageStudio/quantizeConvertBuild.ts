@@ -3,7 +3,8 @@ import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-// The denoiser and the text encoder are quantized to the width. The decoder, which stays fp32, is sharded beside them
+// The denoiser and the text encoder are quantized to the width. The decoder and the encoder, which stay fp32, are
+// sharded beside them
 export const quantizeConvertBuild = async (buildDirectory: string, bits: number): Promise<void> => {
   // A build folder holds one run's files, so the shards an earlier run left are cleared rather than counted into
   // This build
@@ -33,6 +34,13 @@ export const quantizeConvertBuild = async (buildDirectory: string, bits: number)
     join(FP32_DIRECTORY, "decoder.onnx"),
     "--stem",
     "decoder",
+    ...outputArguments,
+  ]);
+  await runConvertStep("shardOnnxData.py", [
+    "--src",
+    join(FP32_DIRECTORY, "encoder.onnx"),
+    "--stem",
+    "encoder",
     ...outputArguments,
   ]);
 };

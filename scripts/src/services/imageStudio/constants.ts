@@ -16,10 +16,10 @@ const WORK_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "work");
 export const FP32_DIRECTORY: string = join(WORK_DIRECTORY, "fp32");
 export const MEASURE_DIRECTORY: string = join(WORK_DIRECTORY, "measure");
 // The PyTorch reference, built one component at a time: the text encoder's embeddings, the denoiser's velocities on
-// Them, then the decoder's image, which is the complete reference every measurement reads
+// Them, and the autoencoder's decoded image, encoded latent and round trip. Each measurement reads the part its graphs cover
 export const TEXT_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "text-reference.npz");
 export const DENOISER_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "denoiser-reference.npz");
-export const REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "reference.npz");
+export const VAE_REFERENCE_PATH: string = join(MEASURE_DIRECTORY, "vae-reference.npz");
 // The snapshot's files, relative to its folder, each the converter reads
 export const UNET_RELATIVE_PATH = join("unet", "neta-lumina-v1.0.safetensors");
 export const TEXT_ENCODER_RELATIVE_PATH = join("text_encoder", "gemma_2_2b_fp16.safetensors");

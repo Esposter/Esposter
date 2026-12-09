@@ -9,6 +9,8 @@ describe(selectBuild, () => {
     bytes: 1,
     decoderMaxRelativeDifference: 0,
     denoiserMaxRelativeDifference: 0,
+    encoderMaxRelativeDifference: 0,
+    encoderRoundTripMaxRelativeDifference: 0,
     textEncoderMaxRelativeDifference: 0,
   };
 
@@ -18,5 +20,13 @@ describe(selectBuild, () => {
     const decoderOverBar = { ...MEASURED_UNDER_THE_BAR, decoderMaxRelativeDifference: 0.1 };
 
     expect(selectBuild([decoderOverBar])).toBeUndefined();
+  });
+
+  test("a build whose encoder's round trip measures over the bar is not selected", () => {
+    expect.hasAssertions();
+
+    const roundTripOverBar = { ...MEASURED_UNDER_THE_BAR, encoderRoundTripMaxRelativeDifference: 1 };
+
+    expect(selectBuild([roundTripOverBar])).toBeUndefined();
   });
 });

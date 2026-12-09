@@ -6,15 +6,16 @@ import {
   MAX_RELATIVE_DIFFERENCE,
   MEASURE_DIRECTORY,
   MEASURE_SCRIPT,
-  REFERENCE_PATH,
   TEXT_ENCODER_CONFIG_RELATIVE_PATH,
   TEXT_ENCODER_RELATIVE_PATH,
   TEXT_REFERENCE_PATH,
   TOKENIZER_RELATIVE_PATH,
   UNET_RELATIVE_PATH,
   VAE_CONFIG_RELATIVE_PATH,
+  VAE_REFERENCE_PATH,
   VAE_RELATIVE_PATH,
 } from "#src/services/imageStudio/constants";
+import { getWorstRelativeDifference } from "#src/services/imageStudio/getWorstRelativeDifference";
 import { measureConvertBuild } from "#src/services/imageStudio/measureConvertBuild";
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
@@ -50,27 +51,20 @@ export const measureFp32Graphs = async (snapshot: string, isFresh: boolean): Pro
       DENOISER_REFERENCE_PATH,
     ]),
   );
-  await runUnfinishedStep(REFERENCE_PATH, isFresh, () =>
+  await runUnfinishedStep(VAE_REFERENCE_PATH, isFresh, () =>
     runConvertStep(MEASURE_SCRIPT, [
-      "decoder-reference",
+      "vae-reference",
       "--checkpoint",
       join(snapshot, VAE_RELATIVE_PATH),
       "--config",
       join(snapshot, VAE_CONFIG_RELATIVE_PATH),
-      "--reference",
-      DENOISER_REFERENCE_PATH,
       "--out",
-      REFERENCE_PATH,
+      VAE_REFERENCE_PATH,
     ]),
   );
 
   const measured = await measureConvertBuild(FP32_DIRECTORY);
-  const worst = Math.max(
-    measured.decoderMaxRelativeDifference,
-    measured.denoiserMaxRelativeDifference,
-    measured.textEncoderMaxRelativeDifference,
-  );
-  if (worst >= MAX_RELATIVE_DIFFERENCE)
+  if (getWorstRelativeDifference(measured) >= MAX_RELATIVE_DIFFERENCE)
     throw new InvalidOperationError(Operation.Update, FP32_DIRECTORY, "exports measure over the bar against PyTorch");
   return measured;
 };

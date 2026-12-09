@@ -16,12 +16,13 @@
 # url = "https://download.pytorch.org/whl/cpu"
 # explicit = true
 # ///
-"""Measures each build against the PyTorch reference on fixed prompts, seeds and steps.
+"""Measures each build against the PyTorch reference on fixed prompts, seeds, steps and pictures.
 
-The reference is computed in two runs of PyTorch, since the encoder and the denoiser each take most of a machine's
-memory at fp32: first the prompts' token ids and embeddings, then the denoiser's velocity at each measured step. A build
-is then run in ONNX Runtime on the same inputs, and the relative difference of each call is its ||candidate - reference||
-over ||reference||. The build's figure is the largest of its calls.
+The reference is computed in separate runs of PyTorch, since the text encoder and the denoiser each take most of a
+machine's memory at fp32: first the prompts' token ids and embeddings, then the denoiser's velocity at each measured
+step, and separately the autoencoder's decoded latent, encoded picture and round trip. A build is then run in ONNX
+Runtime on the same inputs, and the relative difference of each call is its ||candidate - reference|| over
+||reference||. The build's figure is the largest of its calls.
 """
 import json
 
@@ -30,17 +31,21 @@ from constants import (
     ATTENTION_MASK,
     DECODER_FILE_NAME,
     DENOISER_FILE_NAME,
+    ENCODER_FILE_NAME,
+    IMAGE,
     INPUT_IDS,
     LATENT,
     LATENT_CHANNELS,
     LINEAR_QUADRATIC_SIGMAS,
     MEASURE_LATENT_SIDE,
+    MEASURE_PICTURE_SEED,
     MEASURE_PROMPTS,
     MEASURE_SEEDS,
     MEASURE_STEP_INDICES,
     PROMPT_EMBEDS,
     TEXT_ENCODER_FILE_NAME,
     TIMESTEP,
+    VAE_DOWNSCALE,
 )
 
 
@@ -92,29 +97,42 @@ def reference_velocities(denoiser, reference: dict[str, np.ndarray], side: int) 
     return velocities
 
 
-def reference_decoded(vae, side: int) -> dict[str, np.ndarray]:
-    """The image the decoder makes from a fixed latent, from the module the export wraps, with the same scaling it bakes in."""
+def measured_picture(side: int) -> np.ndarray:
+    """The picture the encoder is measured on: uniform noise in [-1, 1], fixed by its seed."""
+    return np.random.default_rng(MEASURE_PICTURE_SEED).uniform(-1.0, 1.0, (1, 3, side, side)).astype(np.float32)
+
+
+def reference_vae(vae, latent_side: int) -> dict[str, np.ndarray]:
+    """The autoencoder's reference, from the module the exports wrap, with the scaling and shift they bake in: the image
+    the decoder makes from a fixed latent, the latent the encoder makes from a fixed picture, and that picture decoded
+    back from its latent."""
     import torch
 
-    latent = measured_latent(MEASURE_SEEDS[0], side)
+    latent = measured_latent(MEASURE_SEEDS[0], latent_side)
+    picture = measured_picture(latent_side * VAE_DOWNSCALE)
+    scaling, shift = vae.config.scaling_factor, vae.config.shift_factor
     with torch.no_grad():
-        image = vae.decode(
-            torch.from_numpy(latent) / vae.config.scaling_factor + vae.config.shift_factor, return_dict=False
-        )[0]
-    return {"decoder_latent": latent, "decoder_image": image.numpy()}
+        decoded = vae.decode(torch.from_numpy(latent) / scaling + shift, return_dict=False)[0]
+        (posterior,) = vae.encode(torch.from_numpy(picture), return_dict=False)
+        encoded = (posterior.mean - shift) * scaling
+        round_trip = vae.decode(encoded / scaling + shift, return_dict=False)[0]
+    return {
+        "decoder_latent": latent,
+        "decoder_image": decoded.numpy(),
+        "encoder_picture": picture,
+        "encoder_latent": encoded.numpy(),
+        "round_trip_image": round_trip.numpy(),
+    }
 
 
-def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -> dict[str, float]:
-    """Runs a build's text encoder, denoiser and decoder on the reference's inputs and returns each one's largest relative difference."""
+def measure_denoiser_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -> dict[str, float]:
+    """Runs a build's text encoder and denoiser on the reference's inputs and returns each one's largest relative difference."""
     import onnxruntime as ort
 
     text_session = ort.InferenceSession(
         f"{build_dir}/{TEXT_ENCODER_FILE_NAME}", providers=["CPUExecutionProvider"]
     )
     denoiser_session = ort.InferenceSession(f"{build_dir}/{DENOISER_FILE_NAME}", providers=["CPUExecutionProvider"])
-    decoder_session = ort.InferenceSession(f"{build_dir}/{DECODER_FILE_NAME}", providers=["CPUExecutionProvider"])
-    decoded = decoder_session.run(None, {LATENT: reference["decoder_latent"]})[0]
-    decoder_difference = relative_difference(decoded, reference["decoder_image"])
 
     timesteps = measured_timesteps()
     text_differences = []
@@ -139,9 +157,25 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
             )
 
     return {
-        "decoderMaxRelativeDifference": decoder_difference,
         "denoiserMaxRelativeDifference": max(denoiser_differences),
         "textEncoderMaxRelativeDifference": max(text_differences),
+    }
+
+
+def measure_vae_build(build_dir: str, reference: dict[str, np.ndarray]) -> dict[str, float]:
+    """Runs a build's decoder and encoder on the reference's latent and picture, and the picture's round trip through
+    both, returning each one's relative difference."""
+    import onnxruntime as ort
+
+    decoder_session = ort.InferenceSession(f"{build_dir}/{DECODER_FILE_NAME}", providers=["CPUExecutionProvider"])
+    encoder_session = ort.InferenceSession(f"{build_dir}/{ENCODER_FILE_NAME}", providers=["CPUExecutionProvider"])
+    decoded = decoder_session.run(None, {LATENT: reference["decoder_latent"]})[0]
+    encoded = encoder_session.run(None, {IMAGE: reference["encoder_picture"]})[0]
+    round_trip = decoder_session.run(None, {LATENT: encoded})[0]
+    return {
+        "decoderMaxRelativeDifference": relative_difference(decoded, reference["decoder_image"]),
+        "encoderMaxRelativeDifference": relative_difference(encoded, reference["encoder_latent"]),
+        "encoderRoundTripMaxRelativeDifference": relative_difference(round_trip, reference["round_trip_image"]),
     }
 
 
@@ -162,15 +196,18 @@ def main() -> None:
     denoiser.add_argument("--reference", required=True)
     denoiser.add_argument("--out", required=True)
 
-    decoder = commands.add_parser("decoder-reference", help="Decoded image from PyTorch")
-    decoder.add_argument("--checkpoint", required=True)
-    decoder.add_argument("--config", required=True)
-    decoder.add_argument("--reference", required=True)
-    decoder.add_argument("--out", required=True)
+    vae = commands.add_parser("vae-reference", help="Decoded image, encoded latent and round trip from PyTorch")
+    vae.add_argument("--checkpoint", required=True)
+    vae.add_argument("--config", required=True)
+    vae.add_argument("--out", required=True)
 
-    build = commands.add_parser("build", help="Measure one build's ONNX graphs")
+    build = commands.add_parser("build", help="Measure one build's text encoder and denoiser")
     build.add_argument("--build-dir", required=True)
     build.add_argument("--reference", required=True)
+
+    vae_build = commands.add_parser("vae-build", help="Measure one build's decoder and encoder")
+    vae_build.add_argument("--build-dir", required=True)
+    vae_build.add_argument("--reference", required=True)
 
     arguments = parser.parse_args()
     if arguments.command == "text-reference":
@@ -188,15 +225,17 @@ def main() -> None:
         reference = dict(np.load(arguments.reference))
         velocities = reference_velocities(load_denoiser(arguments.checkpoint), reference, MEASURE_LATENT_SIDE)
         np.savez(arguments.out, **reference, **velocities)
-    elif arguments.command == "decoder-reference":
+    elif arguments.command == "vae-reference":
         from exportDecoder import load_vae
 
+        vae = load_vae(arguments.checkpoint, arguments.config)
+        np.savez(arguments.out, **reference_vae(vae, MEASURE_LATENT_SIDE))
+    elif arguments.command == "build":
         reference = dict(np.load(arguments.reference))
-        decoded = reference_decoded(load_vae(arguments.checkpoint, arguments.config), MEASURE_LATENT_SIDE)
-        np.savez(arguments.out, **reference, **decoded)
+        print(json.dumps(measure_denoiser_build(arguments.build_dir, reference, MEASURE_LATENT_SIDE)))
     else:
         reference = dict(np.load(arguments.reference))
-        print(json.dumps(measure_build(arguments.build_dir, reference, MEASURE_LATENT_SIDE)))
+        print(json.dumps(measure_vae_build(arguments.build_dir, reference)))
 
 
 if __name__ == "__main__":

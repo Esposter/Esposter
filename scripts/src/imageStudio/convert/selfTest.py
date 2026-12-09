@@ -29,12 +29,29 @@ from types import SimpleNamespace
 import numpy as np
 import onnxruntime as ort
 import torch
-from constants import ATTENTION_MASK, INPUT_IDS, LATENT, LATENT_CHANNELS, MEASURE_PROMPTS, PROMPT_EMBEDS, TIMESTEP
+from constants import (
+    ATTENTION_MASK,
+    IMAGE,
+    INPUT_IDS,
+    LATENT,
+    LATENT_CHANNELS,
+    MEASURE_PROMPTS,
+    PROMPT_EMBEDS,
+    TIMESTEP,
+)
 from diffusers import AutoencoderKL
 from exportDecoder import DecoderGraph, export_decoder
 from exportDenoiser import NetaDenoiser, export_denoiser
+from exportEncoder import EncoderGraph, export_encoder
 from exportTextEncoder import export_text_encoder
-from measure import measure_build, reference_decoded, reference_text, reference_velocities, relative_difference
+from measure import (
+    measure_denoiser_build,
+    measure_vae_build,
+    reference_text,
+    reference_velocities,
+    reference_vae,
+    relative_difference,
+)
 from quantize import quantize_file
 from shardOnnxData import shard_file
 from transformers import Gemma2Config, Gemma2Model
@@ -50,6 +67,8 @@ TINY_TEXT_LENGTH = 12
 VOCABULARY = 300
 TINY_TEXT_DIM = 32
 TOLERANCE_EXPORT = 1e-3
+# The picture the encoder is checked on, at a size other than its traced one, so its dynamic size is what runs
+TINY_PICTURE_SHAPE = (1, 3, 48, 80)
 TOLERANCE_TEXT_CHUNKS = 1e-2
 TOLERANCE_QUANTIZED = 0.03
 TOLERANCE_INT4_PACKING = 0.25
@@ -112,6 +131,7 @@ def self_test(work: str) -> None:
     denoiser_path = export_denoiser(denoiser, os.path.join(work, "denoiser"))
     text_path = export_text_encoder(text_model, os.path.join(work, "text_encoder"), TEXT_CHUNK_CAP_BYTES)
     decoder_path = export_decoder(vae, os.path.join(work, "decoder"))
+    encoder_path = export_encoder(vae, os.path.join(work, "encoder"))
 
     # The graphs match their PyTorch modules at a size other than the traced one
     session = ort.InferenceSession(denoiser_path, providers=["CPUExecutionProvider"])
@@ -143,6 +163,13 @@ def self_test(work: str) -> None:
     decoder_difference = relative_difference(decoded, expected_image)
     assert decoder_difference < TOLERANCE_EXPORT, f"decoder export differs by {decoder_difference}"
 
+    encoder_session = ort.InferenceSession(encoder_path, providers=["CPUExecutionProvider"])
+    picture = torch.rand(TINY_PICTURE_SHAPE) * 2 - 1
+    with torch.no_grad():
+        expected_latent = EncoderGraph(plain_vae)(picture).numpy()
+    encoder_difference = relative_difference(run(encoder_session, {IMAGE: picture.numpy()}), expected_latent)
+    assert encoder_difference < TOLERANCE_EXPORT, f"encoder export differs by {encoder_difference}"
+
     # Each build quantizes both graphs and shards every file to the cap
     builds = {}
     for bits in (4, 8):
@@ -151,25 +178,29 @@ def self_test(work: str) -> None:
             *quantize_file(denoiser_path, build, "denoiser", bits, 32, CAP_BYTES, GRAPH_CAP_BYTES),
             *quantize_file(text_path, build, "text_encoder", bits, 32, CAP_BYTES, GRAPH_CAP_BYTES),
             *shard_file(decoder_path, build, "decoder", CAP_BYTES, GRAPH_CAP_BYTES),
+            *shard_file(encoder_path, build, "encoder", CAP_BYTES, GRAPH_CAP_BYTES),
         ]
         builds[bits] = (build, files)
 
     # The reference is the plain PyTorch modules, on the prompts and seeds the measurement fixes
     reference = reference_text(plain_text_model, TinyTokenizer(), MEASURE_PROMPTS)
     reference.update(reference_velocities(plain_denoiser, reference, TINY_SIDE))
-    reference.update(reference_decoded(plain_vae, TINY_SIDE))
+    vae_reference = reference_vae(plain_vae, TINY_SIDE)
 
     report = {
         "exportRelativeDifference": export_difference,
         "textChunkRelativeDifference": text_difference,
         "decoderRelativeDifference": decoder_difference,
+        "encoderRelativeDifference": encoder_difference,
         "builds": {},
     }
     for bits, (build, files) in builds.items():
-        measured = measure_build(build, reference, TINY_SIDE)
+        measured = {**measure_denoiser_build(build, reference, TINY_SIDE), **measure_vae_build(build, vae_reference)}
         report["builds"][f"int{bits}"] = {"files": len(files), "measured": measured}
     int8 = report["builds"]["int8"]["measured"]
     assert int8["decoderMaxRelativeDifference"] < TOLERANCE_EXPORT, f"int8 decoder differs by {int8}"
+    assert int8["encoderMaxRelativeDifference"] < TOLERANCE_EXPORT, f"int8 encoder differs by {int8}"
+    assert int8["encoderRoundTripMaxRelativeDifference"] < TOLERANCE_EXPORT, f"int8 round trip differs by {int8}"
     assert int8["denoiserMaxRelativeDifference"] < TOLERANCE_QUANTIZED, f"int8 denoiser differs by {int8}"
     assert int8["textEncoderMaxRelativeDifference"] < TOLERANCE_QUANTIZED, f"int8 text encoder differs by {int8}"
     int4 = report["builds"]["int4"]["measured"]
