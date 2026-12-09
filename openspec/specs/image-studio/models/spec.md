@@ -90,6 +90,17 @@ The page SHALL load a model whose files are all held on the device without reque
 - **WHEN** the page opens
 - **THEN** the model loads with no model file requested
 
+### Requirement: A download names the files the browser does not keep
+
+The page SHALL state how many of the model's files are missing when the browser does not keep a file of a download, and SHALL NOT load the model while any file is missing.
+
+#### Scenario: A file the browser does not keep fails the download with the count
+
+- **GIVEN** a download whose cache does not hold one of the model's files once the download ends
+- **WHEN** the download ends
+- **THEN** the page states how many of the model's files are missing
+- **AND** the model is not loaded
+
 ### Requirement: An interrupted download fetches only the missing files
 
 The page SHALL request only the files of a model that it does not hold when the user presses its Download button.

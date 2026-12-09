@@ -26,6 +26,8 @@ export const useImageStudioModel = () => {
   const isWebGpuSupported = ref<boolean>();
   // Undefined until the plan is read, so a plan that cannot be read is never taken for a model with nothing to download
   const pendingBytes = ref<number>();
+  // The files the cache lacks at the last read, so a storage failure says how many it could not keep
+  const missingFileCount = ref(0);
   const freeBytes = ref<number>();
   // Whether the worker holds the model's sessions, which a prompt waits for
   const isModelLoaded = ref(false);
@@ -64,12 +66,17 @@ export const useImageStudioModel = () => {
   const refreshPlan = () =>
     getResultAsync(() => readImageStudioPlan(preloadSet)).match((plan) => {
       pendingBytes.value = plan.pendingBytes;
+      missingFileCount.value = plan.files.length;
     }, fail);
-  // A visit that holds every file loads the model from the cache, which fetches nothing
+  // A visit that holds every file loads the model from the cache, which fetches nothing. The plan is read again after
+  // The preload, since the browser may drop a file it held and the preload then fails naming the files it lacks
   const start = async () => {
     hasFailed.value = false;
     await refreshPlan();
-    if (pendingBytes.value === 0 && sessionFiles) await preload();
+    if (pendingBytes.value === 0 && sessionFiles) {
+      await preload();
+      await refreshPlan();
+    }
   };
   const download = async () => {
     downloadController = new AbortController();
@@ -88,7 +95,7 @@ export const useImageStudioModel = () => {
     if (preloadStatus.value === HostedAssetPreloadStatus.Failed) {
       // A retry plans only the files the cache lacks, so the files already kept are not fetched again
       if (isStorageFailed.value)
-        return "The model could not be saved to this browser's storage. The browser may be out of space or having storage trouble. Trying again keeps what is already downloaded.";
+        return `The model could not be saved to this browser's storage: ${missingFileCount.value} of ${preloadSet.files.length} files are missing. The browser may be out of space or having storage trouble. Trying again downloads only the missing files.`;
 
       return "The download failed. Check the connection, then try again.";
     }

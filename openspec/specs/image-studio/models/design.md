@@ -26,7 +26,7 @@ The setup card states the size left to fetch, read from the lock, so files held 
 
 The free space comes from `navigator.storage.estimate()`. Chrome answers every site with the same ceiling whatever its disk holds, adding the site's usage on top, and the model is larger than that ceiling. A figure at or over it therefore reads as unknown, and the card says so rather than disabling the download.
 
-Pressing Download asks the browser to persist the storage, beside the download rather than before it, so a permission prompt cannot hold the transfer. Hosted assets plans the files the cache lacks, reports progress, takes an abort signal for the Cancel button and keeps what it finished. The progress bar shows the bytes held out of the total and the time left.
+Pressing Download asks the browser to persist the storage, beside the download rather than before it, so a permission prompt cannot hold the transfer. Hosted assets plans the files the cache lacks, reports progress, takes an abort signal for the Cancel button and keeps what it finished. Once the downloads end, the cache is read back against the lock, so a file the browser accepted but does not keep fails the download with how many files are missing, and a retry plans only those. The progress bar shows the bytes held out of the total and the time left.
 
 ### The load
 
