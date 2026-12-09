@@ -1,8 +1,7 @@
-import type { UnparameterizedAdminActionType } from "#shared/models/db/moderation/UnparameterizedAdminActionType";
 import type { BaseExecuteAdminActionInput } from "@esposter/db-schema";
 import type { ItemEntityType } from "@esposter/shared";
 
-import { UnparameterizedAdminActionTypes } from "#shared/models/db/moderation/UnparameterizedAdminActionType";
+import { UnparameterizedAdminActionType } from "#shared/models/db/moderation/UnparameterizedAdminActionType";
 import { baseExecuteAdminActionInputSchema } from "@esposter/db-schema";
 import { createItemEntityTypeSchema } from "@esposter/shared";
 import { z } from "zod";
@@ -12,5 +11,5 @@ export interface UnparameterizedAdminActionInput
 
 export const unparameterizedAdminActionInputSchema = z.object({
   ...baseExecuteAdminActionInputSchema.shape,
-  ...createItemEntityTypeSchema(z.enum(UnparameterizedAdminActionTypes)).shape,
+  ...createItemEntityTypeSchema(z.enum(UnparameterizedAdminActionType)).shape,
 }) satisfies z.ZodType<UnparameterizedAdminActionInput>;

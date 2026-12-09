@@ -2,7 +2,7 @@ import { AdminActionType } from "@esposter/db-schema";
 
 // The actions that take nothing past their target. The input's type and its schema both read this one list, so a
 // Member cannot sit in one of them and be missing from the other
-export const UnparameterizedAdminActionTypes = [
+export const UnparameterizedAdminActionType = [
   AdminActionType.CreateBan,
   AdminActionType.ForceMute,
   AdminActionType.ForceUnmute,
@@ -13,4 +13,4 @@ export const UnparameterizedAdminActionTypes = [
   AdminActionType.Warn,
 ] as const;
 
-export type UnparameterizedAdminActionType = (typeof UnparameterizedAdminActionTypes)[number];
+export type UnparameterizedAdminActionType = (typeof UnparameterizedAdminActionType)[number];
