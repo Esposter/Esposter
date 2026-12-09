@@ -3,9 +3,7 @@ import type { StatTables } from "#src/models/character/StatTables";
 import type { Trial } from "#src/models/trial/Trial";
 
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldRecordsStore } from "#src/store/records";
-import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldWishStore } from "#src/store/wish";
 import { storeToRefs } from "pinia";
@@ -24,12 +22,7 @@ const emit = defineEmits<{ startTrial: [trial: Trial] }>();
 // Schedule and the trials are read as the screen opens
 const worldWishStore = useWorldWishStore();
 const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
-const worldPartyStore = useWorldPartyStore();
-const { characters } = storeToRefs(worldPartyStore);
-const worldRecordsStore = useWorldRecordsStore();
-const { records } = storeToRefs(worldRecordsStore);
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
+const { characters, closeScreen, records } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const { getWorldNow, setInventory } = worldSessionStore;
 const { gameText, inventory, itemRooms, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
