@@ -3,10 +3,11 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
+import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
 import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createRiverGeometry, createRiverMaterial } from "genshin-engine";
-import { computed, onUnmounted, watch } from "vue";
+import { computed } from "vue";
 
 interface Props {
   lightUniforms: LightUniforms;
@@ -28,17 +29,7 @@ const riverGeometries = computed(() =>
     rivers.map((course) => createRiverGeometry(course)),
   ),
 );
-// The ribbons on screen, which teardown frees. Not the computed, which a region changed in the same flush leaves dirty
-// Reading it would build ribbons only to free them
-let drawnRiverGeometries = riverGeometries.value;
-
-watch(riverGeometries, (geometries, oldRiverGeometries) => {
-  for (const geometry of oldRiverGeometries) geometry.dispose();
-  drawnRiverGeometries = geometries;
-});
-onUnmounted(() => {
-  for (const geometry of drawnRiverGeometries) geometry.dispose();
-});
+useDrawnGeometries(riverGeometries);
 </script>
 
 <template>

@@ -3,11 +3,12 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WaterUniforms } from "genshin-engine";
 
+import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
 import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
-import { computed, onUnmounted, watch } from "vue";
+import { computed } from "vue";
 
 interface Props {
   // The regions in reach, each with the falls the game places in it
@@ -27,17 +28,7 @@ const waterfallGeometries = computed(() => {
   const drawnWaterfalls = getDrawnWaterfalls(regionWaterfalls);
   return drawnWaterfalls.map((waterfall) => createWaterfallGeometry(waterfall));
 });
-// The sheets on screen, which teardown frees. Not the computed, which a region changed in the same flush leaves dirty
-// Reading it would build sheets only to free them
-let drawnWaterfallGeometries = waterfallGeometries.value;
-
-watch(waterfallGeometries, (geometries, oldWaterfallGeometries) => {
-  for (const geometry of oldWaterfallGeometries) geometry.dispose();
-  drawnWaterfallGeometries = geometries;
-});
-onUnmounted(() => {
-  for (const geometry of drawnWaterfallGeometries) geometry.dispose();
-});
+useDrawnGeometries(waterfallGeometries);
 </script>
 
 <template>
