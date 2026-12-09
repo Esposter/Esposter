@@ -36,7 +36,13 @@ The page SHALL fail a generation whose GPU device is lost or whose allocation is
 
 ### Requirement: A prompt longer than the text encoder reads is refused
 
-The pipeline SHALL refuse the prompt, or the negative prompt, whose tokens, with the system prefix counted, are more than the text encoder reads, before the text encoder, the denoiser or the decoder runs on it, and SHALL NOT cut any of its text short. A cold worker MAY load the model's sessions before that check, but no session runs. The error SHALL name which of the two it was, and the page SHALL tell the reader in plain words to shorten that one, which SHALL stay in its field for the reader to edit.
+The pipeline SHALL refuse a prompt or negative prompt whose tokens, system prefix counted, are more than the text encoder reads, before the encoder, denoiser or decoder runs, and SHALL NOT cut its text short. The page SHALL say which of the two to shorten, and that text SHALL stay in its field.
+
+#### Scenario: A cold worker loads but runs nothing
+
+- **GIVEN** a worker that has not loaded the model
+- **WHEN** the user makes an image from a prompt over the limit
+- **THEN** the model's sessions may load, but none of them runs
 
 #### Scenario: A prompt of the token limit is generated
 
