@@ -18,12 +18,10 @@ export const createSceneClass = (key: string, hooks: SceneLifecycleHooks = {}): 
 
     init(this: SceneWithPlugins) {
       hooks.onInit?.(this);
-      runLifecycleListeners(this, Lifecycle.Init);
     }
 
     preload(this: SceneWithPlugins) {
       hooks.onPreload?.(this);
-      runLifecycleListeners(this, Lifecycle.Preload);
     }
 
     override update(this: SceneWithPlugins, time: number, delta: number) {

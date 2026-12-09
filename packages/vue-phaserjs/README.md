@@ -51,18 +51,18 @@ For a complete example, see [the dungeons page](https://github.com/Esposter/Espo
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-| Export                                                                    | Kind       | Purpose                                                                                              |
-| ------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------- |
-| `createSlider`                                                            | function   | Makes a game object a thumb dragged along a segment. Reports the value from 0 to 1 a drag sets.      |
-| `createVirtualJoystick`                                                   | function   | Makes a base and a thumb a four-way joystick that holds the four arrow keys as a keyboard would.     |
-| `Game`                                                                    | component  | Starts a Phaser game in its element. Renders its slot once the game is ready.                        |
-| `onCreate`, `onInit`, `onNextTick`, `onPreload`, `onShutdown`, `onUpdate` | function   | Runs a callback at one stage of a scene's lifecycle. Returns the function that removes the callback. |
-| `Scene`                                                                   | component  | Adds a Phaser scene. Starts it when `autoStart` is set. Renders its children while it is active.     |
-| `Sprite`                                                                  | component  | A sprite drawn in the enclosing scene from its configuration                                         |
-| `useAnimations`                                                           | composable | Creates a scene's animation frames. Removes them on shutdown or unmount.                             |
-| `useGame`                                                                 | composable | The Phaser game in the store. Throws until a Game component has created it.                          |
-| `useTween`                                                                | composable | Sets a tween on a ref. Clears the ref when the tween completes.                                      |
-| `useTweenAsync`                                                           | composable | Sets a tween on a ref and resolves once it completes, after the caller's own `onComplete`.           |
+| Export                                             | Kind       | Purpose                                                                                              |
+| -------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------- |
+| `createSlider`                                     | function   | Makes a game object a thumb dragged along a segment. Reports the value from 0 to 1 a drag sets.      |
+| `createVirtualJoystick`                            | function   | Makes a base and a thumb a four-way joystick that holds the four arrow keys as a keyboard would.     |
+| `Game`                                             | component  | Starts a Phaser game in its element. Renders its slot once the game is ready.                        |
+| `onCreate`, `onNextTick`, `onShutdown`, `onUpdate` | function   | Runs a callback at one stage of a scene's lifecycle. Returns the function that removes the callback. |
+| `Scene`                                            | component  | Adds a Phaser scene. Starts it when `autoStart` is set. Renders its children while it is active.     |
+| `Sprite`                                           | component  | A sprite drawn in the enclosing scene from its configuration                                         |
+| `useAnimations`                                    | composable | Creates a scene's animation frames. Removes them on shutdown or unmount.                             |
+| `useGame`                                          | composable | The Phaser game in the store. Throws until a Game component has created it.                          |
+| `useTween`                                         | composable | Sets a tween on a ref. Clears the ref when the tween completes.                                      |
+| `useTweenAsync`                                    | composable | Sets a tween on a ref and resolves once it completes, after the caller's own `onComplete`.           |
 
 ## <a name="license">⚖️ License</a>
 

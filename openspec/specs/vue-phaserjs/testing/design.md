@@ -32,4 +32,4 @@ Every suite mounts its components inside the real headless scene the fixture boo
 
 ## Notes
 
-- Asset loading (`onPreload` / `scene.load.*`) fails in headless mode without real files, so preload tests either skip asset assertions or stub the textures they need ([testing spec](spec.md)).
+- Asset loading (the scene's `onPreload` hook / `scene.load.*`) fails in headless mode without real files, so preload tests either skip asset assertions or stub the textures they need ([testing spec](spec.md)).
