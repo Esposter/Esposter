@@ -21,7 +21,14 @@ defineProps<Props>();
   >
     <UiTreeOpener />
     <Treeview.Activator #default="{ attrs }" renderless>
-      <button :="attrs" ui-item flex-1 min-w-0 :style="{ paddingInlineStart: `calc(var(--ui-step) * ${depth + 2})` }">
+      <button
+        :="attrs"
+        type="button"
+        ui-item
+        flex-1
+        min-w-0
+        :style="{ paddingInlineStart: `calc(var(--ui-step) * ${depth + 2})` }"
+      >
         <Treeview.Cue #default="{ attrs: cueAttrs }" renderless>
           <UiDisclosureIcon :="cueAttrs" />
         </Treeview.Cue>

@@ -21,7 +21,7 @@ defineProps<Props>();
   <Collapsible.Root v-model="isOpen" :disabled="isDisabled" renderless>
     <div :="headerAttrs" flex gap-2 items-center>
       <Collapsible.Activator #default="{ attrs }" renderless>
-        <button :="omitUndefined(attrs)" ui-header-trigger ui-item flex-1 :data-variant="variant">
+        <button :="omitUndefined(attrs)" type="button" ui-header-trigger ui-item flex-1 :data-variant="variant">
           <Collapsible.Cue #default="{ attrs: cueAttrs }" renderless>
             <UiDisclosureIcon :="cueAttrs" />
           </Collapsible.Cue>

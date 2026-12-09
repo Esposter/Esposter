@@ -64,6 +64,7 @@ const id = useId();
         <UiTooltip #default="{ activatorProps }" :is-disabled="!isIconOnly" :label="item.title">
           <button
             :="isIconOnly ? mergeProps(itemAttrs, activatorProps, { 'aria-label': item.title }) : itemAttrs"
+            type="button"
             :class="[{ 'px-0': isIconOnly }, variant ? 'ui-tab' : 'ui-button']"
             :data-variant="variant ?? UiButtonVariant.Quiet"
           >

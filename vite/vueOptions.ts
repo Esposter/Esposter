@@ -227,6 +227,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/dot-notation": "error",
       "vue/enforce-style-attribute": "error",
       "vue/eqeqeq": "error",
+      "vue/html-button-has-type": "error",
       "vue/html-end-tags": "error",
       "vue/html-quotes": "error",
       "vue/jsx-uses-vars": "error",
