@@ -1405,6 +1405,90 @@
       "scope": "image-studio",
       "sha256": "1da7fd38427bfb0dab2d5d269fb78c0ede1cbedd5f582585c7be61e71117c23c"
     },
+    "image-studio/neta-lumina/encoder-0000.bin": {
+      "bytes": 13710848,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "bd57e3574352672ad71e6ce233ccc32ba4a6eb1befd05fd7f4b5da3f471fb137"
+    },
+    "image-studio/neta-lumina/encoder-0001.bin": {
+      "bytes": 14686208,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "105f294e950f0b64164784a1733f363b07210fca255125cf639f92d8f4e3abf3"
+    },
+    "image-studio/neta-lumina/encoder-0002.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "63fd1f810fdefdc79afc9ebd49f2362253cefdf55c315c36004f046d1cd9c80b"
+    },
+    "image-studio/neta-lumina/encoder-0003.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "129b696d56e965c4332650847c341282e9d14a124477e9c4f97511034cc33bf4"
+    },
+    "image-studio/neta-lumina/encoder-0004.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "f1bc96e25f148df6d1caf954d4c71b7859ad3209e7c4070c780e1f22ec6fecfc"
+    },
+    "image-studio/neta-lumina/encoder-0005.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "f57c77b329c5f6a2f267895badcafdf0a82c792d28e312e1bc88b9cc3b32a82d"
+    },
+    "image-studio/neta-lumina/encoder-0006.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "5fb54a1c5131588df1ab93228e92e7da141e3fde63b828b7de810a3a83439a35"
+    },
+    "image-studio/neta-lumina/encoder-0007.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "1285caadf9cdd4c4aae66dc360e8378f50f268891bb4245dce805e734c8081c7"
+    },
+    "image-studio/neta-lumina/encoder-0008.bin": {
+      "bytes": 9447424,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "efb55da14e41e9f93aeba23be8ed0366cc889a81a5cf0b6c4231cdf11e895e2e"
+    },
+    "image-studio/neta-lumina/encoder-0009.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "92efbef358cfcdc401ad69c153938df2e27fc6e713c93da9e96e02bf630126bd"
+    },
+    "image-studio/neta-lumina/encoder-0010.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "f62e10947c5478bb300fcd76625903186d8da9d8ea735fe600a36b6776016afa"
+    },
+    "image-studio/neta-lumina/encoder-0011.bin": {
+      "bytes": 9439232,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "90f3e5b119820fc7ddcc1367303f776dcb453abfbbe09e9e09fef0b39a496e6c"
+    },
+    "image-studio/neta-lumina/encoder-0012.bin": {
+      "bytes": 14276608,
+      "extension": ".bin",
+      "scope": "image-studio",
+      "sha256": "b269eee287bd10a4ce3bc941462fc655ee11be62143873bfd159dbc7a56f0ded"
+    },
+    "image-studio/neta-lumina/encoder.onnx": {
+      "bytes": 118964,
+      "extension": ".onnx",
+      "scope": "image-studio",
+      "sha256": "11d324b3a7ec8cae840bf60494c106748de146b2c27dcf8be4856f98974cdb08"
+    },
     "image-studio/neta-lumina/gemma/GEMMA_PROHIBITED_USE_POLICY.txt": {
       "bytes": 3891,
       "extension": ".txt",
