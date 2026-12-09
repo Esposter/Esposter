@@ -268,6 +268,13 @@ overrides:
   "vite-plus>@vitest/spy": "catalog:"
   "vite-plus>@vitest/utils": "catalog:"
   vite-plus>vitest: "catalog:"
+  # `@vue-macros/common` declares `@vue/compiler-sfc` as `^3.5.22`, a range a prerelease never satisfies, and `nuxt-og-image`
+  # resolves the same stable compiler; `@dxup/nuxt` pins `@vue/compiler-dom` exactly at 3.5.47. The lockfile then held a 3.5
+  # compiler beside the 3.6 candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
+  # them declares or resolves a range below the candidate
+  # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
+  "@vue/compiler-sfc": ^3.6.0-rc.18
+  "@vue/compiler-dom": ^3.6.0-rc.18
 
 packageExtensions:
   # Each package below has types that import a package it does not declare. The hoisted layout hid that; in the global
