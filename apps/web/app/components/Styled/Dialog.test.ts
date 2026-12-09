@@ -66,13 +66,13 @@ describe("styledDialog", () => {
       description: "renders a third decision between cancel and confirm",
       expected: ["Cancel", "a", confirmLabel],
       props: { confirmLabel },
-      slots: { prependConfirm: prependConfirm },
+      slots: { prependConfirm },
     },
     {
       description: "renders the actions row for an action slot under an empty confirm label",
       expected: ["Cancel", "a"],
       props: { confirmLabel: "" },
-      slots: { prependConfirm: prependConfirm },
+      slots: { prependConfirm },
     },
   ])("$description", async ({ expected, props, slots }) => {
     expect.hasAssertions();
