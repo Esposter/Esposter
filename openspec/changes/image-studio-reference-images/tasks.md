@@ -8,4 +8,4 @@
 
 ## 3. Further references
 
-- [ ] 3.1 Check which control models, reference adapters or multi-reference models the page may serve and can run, and write the answer into this change's design. Verify: the design cites each one read.
+- [x] 3.1 Check which control models, reference adapters or multi-reference models the page may serve and can run, and write the answer into this change's design. Verify: the design cites each one read.
