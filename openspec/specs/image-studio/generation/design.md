@@ -21,6 +21,8 @@ flowchart TD
 
 The worker creates one ONNX Runtime Web session each for the text encoder, the denoiser and the decoder, with each graph's weights loaded as external data. `image-diffusion` drives them. It draws the starting noise from the seed, so a seed reproduces an image on the same device, and it runs a DPM-Solver++ (2M) sampler over ComfyUI's linear_quadratic noise levels.
 
+The model card's first sampler, ComfyUI's `res_multistep`, was measured against DPM-Solver++ (2M) at 1024 px, thirty steps and a guidance of 5, over two prompts and two seeds. It was at least as good in three pairs and softer in the face of the fourth, so the rule for replacing the sampler (at least as good in every pair) was not met and DPM-Solver++ (2M) stays.
+
 The sessions speak one contract, which the conversion matches, its tensor names being `SessionTensor`'s:
 
 - the text encoder takes the prompt's tokens and their mask and returns the prompt's embeddings;
@@ -29,7 +31,7 @@ The sessions speak one contract, which the conversion matches, its tensor names 
 
 ### Prompts
 
-Each prompt, and the negative prompt, takes the reference workflow's system prefix before it is tokenized, and the text encoder runs on each. A prompt past `MAX_PROMPT_TOKENS` is refused before any encoder runs. The tokenizer is the caller's, since the package does not carry Gemma's.
+Each prompt, and the negative prompt, takes the reference workflow's system prefix before it is tokenized, and the text encoder runs on each. A prompt past `MAX_PROMPT_TOKENS` is refused before any encoder runs. The tokenizer is the caller's, since the package does not carry Gemma's. The default negative prompt also names `signature, watermark, artist name, text`: without them the model drew an artist's signature in the corner of an image at one seed, and with them that corner is clear while the other seed's image is no worse.
 
 ### Guidance
 

@@ -36,9 +36,11 @@ export const NETA_LUMINA_FOLDER = "neta-lumina/";
 export const MODEL_NAME = "Neta Lumina";
 // The sampler the image is drawn with, as a saved image's settings name it
 export const SAMPLER_NAME = "DPM-Solver++ 2M";
-// The quality tags the image is steered away from, copied verbatim from the reference workflow's negative node after
-// Its prefix, missing separator after "image" included. That workflow's JSON is not in the repository
-export const NEGATIVE_PROMPT = "ai generated image.blurry, worst quality, low quality";
+// The tags the image is steered away from: the reference workflow's quality tags, copied after its negative node's
+// Prefix with the missing separator after "image" included, since that workflow's JSON is not in the repository
+// And the marks an artist leaves on a picture, which the model drew in the corner of an image without them
+export const NEGATIVE_PROMPT =
+  "ai generated image.blurry, worst quality, low quality, signature, watermark, artist name, text";
 // The way to a first image, which the page shows while the model is not yet ready
 export const IMAGE_STUDIO_STEPS: readonly string[] = ["Get the model", "Load it on your graphics card", "Create"];
 // Prompts a visitor can start from, each put in the field to be edited: anime tags, as the model was trained on them
