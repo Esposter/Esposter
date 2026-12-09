@@ -196,9 +196,12 @@ catalog:
   uuid: ^14.0.3
   vite: ^8.4.2
   vite-plugin-glsl: ^1.6.4
-  # @TODO: no upstream issue — voidzero-dev/vite-plus or ubugeeei-prod/vize: from the next minor, Vite+ resolves
-  # its loader into the pnpm store, which Vize's config loader rejects; `renovate.json`'s hold on this line waits
-  # for a release that loads it
+  # @TODO: no upstream issue yet — ubugeeei-prod/vize: its config loader's engine search
+  # (crates/vize_carton/src/config/loader/module-runtime.mjs) drops every NODE_PATH entry, and `pnpm exec` sets NODE_PATH
+  # to the checkout's own node_modules, so a checkout nested under another project (a `.agents/worktrees` checkout)
+  # loads the enclosing project's vite-plus and rejects its own when their store paths differ (`Resolved loader escapes
+  # selected project Vite+`). The hold waits for Vize to search from the nearest project; until then the repo and every
+  # checkout move to one vite-plus version together
   vite-plus: ~1.9.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0

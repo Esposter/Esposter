@@ -37,7 +37,7 @@
     },
     {
       "allowedVersions": "<1.10.0",
-      "description": "From the next minor, Vite+ resolves its own loader to a path in the pnpm store, outside the project's `node_modules`, and Vize's config loader rejects a `vite.config.ts` that loads through such a path (`Resolved loader escapes selected project Vite+`). So `vize lint` fails on every component, and the selector-ban suite with it. The line holds until a release loads from inside the project or Vize accepts the path, and the catalog's tilde holds the same line for pnpm.",
+      "description": "Vize's config loader (`Resolved loader escapes selected project Vite+`) skips the checkout's own `node_modules` once `pnpm exec` puts it in NODE_PATH, and climbs to an enclosing project's vite-plus. A checkout nested under the repo on a different vite-plus version then fails `vize lint` and the selector-ban suite. The root alone on the new version loads its config. The line holds until Vize searches from the nearest project; then the repo and each checkout move to one version together, and the catalog's tilde holds the same line for pnpm.",
       "matchPackageNames": ["vite-plus"]
     },
     {
