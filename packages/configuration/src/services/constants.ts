@@ -71,6 +71,11 @@ export const SOURCE_DIRECTORY_NAME = "src";
 // Convention: a module beside the folder, outside it, is listed as before
 export const INTERNAL_DIRECTORY = "internal";
 export const COMPONENTS_DIRECTORY = "components";
+// The separators and case humps a component's path splits into words on, as Nuxt's `splitByCase` splits it: a capital
+// Starts a word after any other character, and the last capital of an acronym starts one before a lowercase letter
+export const WORD_BOUNDARY_REGEX: RegExp = /[./_-]|(?<=[^A-Z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/u;
+// The `.client`, `.server`, `.global` and `.island` suffixes Nuxt drops from a component's file name before naming it
+export const COMPONENT_MODE_SUFFIX_REGEX: RegExp = /(?:\.(?:client|server))?(?:\.global|\.island)*$/u;
 // The app's migrations, one folder per database under it, from the repository root. The Drizzle config writes them
 // There, and the mock database and the dev seed read them from there, so the three cannot disagree on where a migration
 // Is
