@@ -6,6 +6,6 @@ defineProps<FileRendererComponentProps>();
 
 <template>
   <video controls size-full :class="isPreview ? 'object-cover' : 'object-contain'">
-    <source :src="url" />
+    <source :src="url">
   </video>
 </template>

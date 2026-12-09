@@ -75,7 +75,7 @@ const getCheckColor = (fill: string) => getContrastingColor(readHexColor(fill) ?
     <div flex gap-2 items-end>
       <label :for="id" flex flex-col gap-1>
         <span text-muted>{{ label }}</span>
-        <input :id v-model="pickerValue" type="color" p-1 size-8 cursor-pointer ui-field />
+        <input :id v-model="pickerValue" type="color" p-1 size-8 cursor-pointer ui-field>
       </label>
       <code text-muted flex h-8 items-center>{{ modelValue }}</code>
     </div>

@@ -25,5 +25,5 @@ defineExpose({
     tabindex="-1"
     hidden
     @change="emit('select', input?.files?.[0])"
-  />
+  >
 </template>

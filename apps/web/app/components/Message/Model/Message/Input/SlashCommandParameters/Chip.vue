@@ -63,7 +63,7 @@ useFocusWhenActive(input, () => Boolean(isFocused));
           emit('navigate:next');
         }
       }"
-    />
+    >
   </div>
 </template>
 

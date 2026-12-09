@@ -88,6 +88,6 @@ useFocusWhenActive(input, () => isFocused);
           }
         }
       }"
-    />
+    >
   </span>
 </template>

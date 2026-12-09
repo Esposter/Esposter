@@ -98,7 +98,7 @@ watch(isFocusWithin, (newIsFocusWithin) => {
           if (isOpen) isOpen = false;
           else input?.blur();
         }"
-      />
+      >
       <UiIconButton
         v-if="text || tokens.length > 0"
         label="Clear search"

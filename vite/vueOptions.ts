@@ -230,6 +230,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/html-button-has-type": "error",
       "vue/html-end-tags": "error",
       "vue/html-quotes": "error",
+      "vue/html-self-closing": "error",
       "vue/jsx-uses-vars": "error",
       "vue/max-lines-per-block": "error",
       "vue/max-props": "error",

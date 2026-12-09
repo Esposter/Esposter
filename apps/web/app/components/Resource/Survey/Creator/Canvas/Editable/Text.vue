@@ -57,7 +57,7 @@ onMounted(() => {
     @blur="commit()"
     @keydown.enter.prevent="submit()"
     @keydown.escape.prevent="restore()"
-  />
+  >
   <UiButton v-else :aria-label="label" :variant="UiButtonVariant.Quiet" @click="startEditing()">
     {{ checkIsBlankText(modelValue) ? label : modelValue }}
   </UiButton>

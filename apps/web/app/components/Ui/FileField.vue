@@ -92,7 +92,7 @@ const { isOverDropZone } = useDropZone(dropZone, {
       @change="() => {
         if (input?.files) takeAccepted([...input.files]);
       }"
-    />
+    >
   </div>
 </template>
 

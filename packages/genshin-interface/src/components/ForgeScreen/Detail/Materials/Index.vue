@@ -25,7 +25,7 @@ const emit = defineEmits<{ start: [] }>();
 </script>
 
 <template>
-  <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range" />
+  <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range">
   <p class="total-time">{{ totalTimeLabel }}</p>
   <p class="amount-label">{{ amountLabel }}</p>
   <span class="amount-step amount-minus" aria-hidden="true">−</span>

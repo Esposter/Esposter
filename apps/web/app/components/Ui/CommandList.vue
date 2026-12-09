@@ -74,7 +74,7 @@ watch(
         @keydown.down="handleKeyAction($event, next)"
         @keydown.up="handleKeyAction($event, prev)"
         @keydown.enter="handleKeyAction($event, clickHighlighted)"
-      />
+      >
     </div>
     <div :id="listboxId" :aria-label="label" role="listbox" pb-2 flex flex-col of-y-auto>
       <template v-for="(command, index) of commands" :key="command.id">

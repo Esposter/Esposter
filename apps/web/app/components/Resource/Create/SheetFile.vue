@@ -82,7 +82,7 @@ const onUpdateFile = async (newFile?: File | File[]) => {
         type="file"
         hidden
         @change="onUpdateFile(fileInput?.files?.[0])"
-      />
+      >
       <UiButton :disabled="isParsing" @click="fileInput?.click()">
         <UiIcon :meaning="UiIconMeaning.Attach" />
         {{ file ? "Choose another file" : "Choose a file" }}

@@ -41,7 +41,7 @@ const getDefinition = (itemId: number) => getItemDefinition(itemId, nameText, ma
       min="1"
       type="number"
       :max="recipe.queueSize - queuedCount"
-    />
+    >
     <GameButton :disabled="!isStartable" :kind="GameButtonKind.Row" tip="" @click="emit('start')">
       {{ gameText[GameTextKey.ProcessingStart] }}
     </GameButton>

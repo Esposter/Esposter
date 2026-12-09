@@ -12,7 +12,7 @@ defineProps<Props>();
 
 <template>
   <div class="amount-picker">
-    <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range" />
+    <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range">
     <p class="amount-value">{{ amount }}</p>
   </div>
 </template>

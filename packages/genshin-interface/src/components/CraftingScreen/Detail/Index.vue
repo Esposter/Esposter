@@ -55,7 +55,7 @@ const pickedRecipeName = computed(() => recipes.find((recipe) => recipe.id === r
         </GameButton>
       </li>
     </ul>
-    <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range" />
+    <input v-model.number="amount" :aria-label="amountLabel" class="amount" :max="amountMaximum" min="1" type="range">
     <p class="crafted">{{ craftedLabel }}</p>
     <p class="required">{{ requiredLabel }} {{ requiredCoins }}</p>
     <p class="materials-label">{{ craftingMaterialsLabel }}</p>

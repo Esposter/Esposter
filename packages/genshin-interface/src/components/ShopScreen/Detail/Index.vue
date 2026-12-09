@@ -46,7 +46,7 @@ const emit = defineEmits<{ buy: [good: ShopGoodCell, count: number]; close: [] }
       type="range"
       :value="pickedCount"
       @input="(event) => (count = Number((event.target as HTMLInputElement).value))"
-    />
+    >
     <p class="amount-value">{{ pickedCount }}</p>
     <GameButton class="cancel" :aria-label="closeLabel" :kind="GameButtonKind.Row" tip="" @click="emit('close')">
       <svg class="cross" viewBox="0 0 24 24" aria-hidden="true">

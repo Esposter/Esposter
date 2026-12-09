@@ -37,6 +37,6 @@ useFocusWhenActive(input, () => isFocused);
           navigateNext();
         }
       }"
-    />
+    >
   </div>
 </template>

@@ -70,7 +70,7 @@ const shownGood = computed(() => pickedGood.value ?? goods[0]);
         type="range"
         :value="pickedCount"
         @input="(event) => setCount(event)"
-      />
+      >
       <p class="amount-value">{{ pickedCount }}</p>
     </div>
     <p v-if="shownGood?.refreshLabel" class="refresh">{{ shownGood.refreshLabel }}</p>
