@@ -570,7 +570,9 @@ describe(useSceneCanvas, () => {
     resizeObserver.report([empty]);
     resizeObserver.report([empty]);
 
-    expect(onError).toHaveBeenCalledExactlyOnceWith(expect.any(SceneNoAreaError));
+    expect(onError).toHaveBeenCalledTimes(1);
+
+    assert.instanceOf(onError.mock.calls[0]?.[0], SceneNoAreaError);
   });
 
   // Teardown disconnects the observer the canvas is sized by, so no later resize reaches a disposed canvas

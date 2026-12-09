@@ -121,10 +121,9 @@ export const useSceneCanvas = (
     const container = element.parentElement ?? element;
     sceneLoop.resize(getContentBox(container));
     resizeObserver = new ResizeObserver((entries) => {
-      for (const { contentRect } of entries) {
+      for (const { contentRect } of entries)
         if (sceneLoop.resize(contentRect)) sceneLoop.redraw();
         else sceneLoop.reportNoArea();
-      }
     });
     resizeObserver.observe(container);
     await sceneLoop.begin();

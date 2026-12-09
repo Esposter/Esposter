@@ -67,7 +67,7 @@ export const createSceneLoop = (
     getResult(run).match(noop, report);
   };
   // A resize sets the renderer's size and every mounted camera's aspect, with no debounce. A box with no area
-  // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN, and reports false for the observer to report
+  // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN, and says so by returning false
   const resize = ({ height, width }: { height: number; width: number }): boolean => {
     if (!(height > 0 && width > 0)) return false;
 
@@ -131,7 +131,6 @@ export const createSceneLoop = (
   const redraw = (): void => {
     getResult(draw).match(noop, report);
   };
-
   // A box with no area is reported once, after layout, by the observer that sized the canvas; a mount-time box is not
   const reportNoArea = (): void => {
     report(new SceneNoAreaError());

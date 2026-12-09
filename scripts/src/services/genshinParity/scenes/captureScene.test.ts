@@ -4,9 +4,9 @@ import { openParityPage } from "#src/services/genshinParity/shared/openParityPag
 import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock("#src/services/genshinParity/shared/openParityPage");
-vi.mock("#src/services/genshinParity/shared/waitForRequestedFrame");
-vi.mock("node:fs/promises");
+vi.mock(import("#src/services/genshinParity/shared/openParityPage"));
+vi.mock(import("#src/services/genshinParity/shared/waitForRequestedFrame"));
+vi.mock(import("node:fs/promises"));
 
 const SCREEN = "PropsFixture";
 const PATH = "scene.png";
@@ -25,7 +25,7 @@ describe("captureScene", () => {
     await captureScene(SCREEN, PATH);
 
     expect(waitForRequestedFrame).toHaveBeenCalledTimes(SETTLE_FRAMES);
-    expect(screenshot).toHaveBeenCalledOnce();
+    expect(screenshot).toHaveBeenCalledTimes(1);
   });
 
   test("a capture with an expired frame wait fails rather than shoot a frame the scene never drew", async () => {
@@ -38,7 +38,9 @@ describe("captureScene", () => {
     });
     vi.mocked(waitForRequestedFrame).mockResolvedValueOnce(true).mockResolvedValue(false);
 
-    await expect(captureScene(SCREEN, PATH)).rejects.toThrow(SCREEN);
+    await expect(captureScene(SCREEN, PATH)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: PropsFixture, 29 of 30 frame waits expired before the scene asked for its frame]`,
+    );
     expect(screenshot).not.toHaveBeenCalled();
   });
 });

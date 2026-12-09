@@ -85,6 +85,7 @@ describe("sceneCanvas", () => {
     await flushPromises();
     resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
     renderer.tick();
+
     expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(2);
 
     await wrapper.setProps({ pixelRatio: [1, 1] });

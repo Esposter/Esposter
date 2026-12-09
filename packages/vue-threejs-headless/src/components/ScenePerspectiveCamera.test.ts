@@ -25,12 +25,14 @@ describe("scenePerspectiveCamera", () => {
     const drawn = camera.projectionMatrix.clone();
     fov.value = 30;
     await nextTick();
+
     expect(camera.fov).toBe(30);
     expect(camera.projectionMatrix.equals(drawn)).toBe(false);
 
     const rebuilt = camera.projectionMatrix.clone();
     far.value = 500;
     await nextTick();
+
     expect(camera.far).toBe(500);
     expect(camera.projectionMatrix.equals(rebuilt)).toBe(false);
   });
@@ -51,6 +53,7 @@ describe("scenePerspectiveCamera", () => {
     assert.instanceOf(camera, PerspectiveCamera);
     const direction = new Vector3();
     camera.getWorldDirection(direction);
+
     expect(direction.x).toBeCloseTo(0);
     expect(direction.y).toBeCloseTo(0);
     expect(direction.z).toBeCloseTo(-1);
@@ -58,6 +61,7 @@ describe("scenePerspectiveCamera", () => {
     rotation.value = [0, -0.7, 0];
     await nextTick();
     camera.getWorldDirection(direction);
+
     expect(direction.x).toBeCloseTo(0);
     expect(direction.y).toBeCloseTo(0);
     expect(direction.z).toBeCloseTo(-1);

@@ -8,8 +8,8 @@ import { dirname } from "node:path";
 
 // A scene's still on the parity page at the window's size, written to a file. It is drawn on the faked clock, moved a
 // Frame at a time, so every run draws the same frames. Ready is reached at the scene's mount, which can come before its
-// Renderer has drawn anything, so the still is shot after SETTLE_FRAMES frames each drawn in turn, and each waits for the
-// Scene to ask for its frame, so a renderer still starting is waited for rather than shot blank
+// Renderer has drawn anything, so the still is shot after SETTLE_FRAMES frames, each drawn in turn and each waiting
+// For the scene to ask for its frame, so a renderer still starting is waited for rather than shot blank
 export const captureScene = async (screen: string, path: string): Promise<void> => {
   await mkdir(dirname(path), { recursive: true });
   const { close, page } = await openParityPage({
@@ -21,7 +21,7 @@ export const captureScene = async (screen: string, path: string): Promise<void> 
   await withFinalizerAsync(
     async () => {
       let expiredWaits = 0;
-      /* oxlint-disable sequential-loops/no-await-in-loop -- Each frame is moved after the last has drawn */
+      /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: frames move in turn */
       for (let frame = 0; frame < SETTLE_FRAMES; frame++) {
         if (!(await waitForRequestedFrame(page))) expiredWaits++;
         await page.clock.runFor(PARITY_FRAME_MS);

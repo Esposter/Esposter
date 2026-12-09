@@ -22,6 +22,7 @@ describe("sceneAmbientLight", () => {
     const [scene] = call;
     const light = scene.getObjectByProperty("type", "AmbientLight");
     assert.instanceOf(light, AmbientLight);
+
     expect(light.intensity).toBe(0.6);
 
     intensity.value = 0.25;
