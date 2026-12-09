@@ -9,10 +9,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { mergeConfig } from "tsdown";
 
-// The steps the converter's measurement runs the sampler's schedule at. The converter takes its timesteps from the sigmas
-// the contract carries rather than computing them, so the schedule's one copy is this function
+// The steps the converter measures the schedule at. It takes its timesteps from the sigmas the contract carries rather
+// Than computing them, so the schedule has one copy, this package's function
 const MEASURE_SCHEDULE_STEPS = 20;
-
 // The values the converter reads beside the TypeScript constants, written by each build into the committed file the
 // Converter's constants read, so the two sides read the same numbers and tensor names
 const writeContract = (packageDirectory: string): void => {
