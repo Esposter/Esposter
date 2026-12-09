@@ -52,11 +52,13 @@ flowchart TD
 
 ## Key files
 
-| File                                            | Role                                                                    |
-| ----------------------------------------------- | ----------------------------------------------------------------------- |
-| `packages/shared/src/models/panzoom/`           | the options, the measure, the state, the event detail and the object    |
-| `packages/shared/src/services/panzoom/`         | the core's pure functions, the measure, the gesture and `createPanzoom` |
-| `apps/web/app/composables/shared/usePanZoom.ts` | the viewer's composable over it, mirroring the scale into a ref         |
+| File                                             | Role                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------ |
+| `packages/shared/src/models/panzoom/`            | the options and the object                                               |
+| `packages/shared/src/internal/models/panzoom/`   | the measure, the state, the event detail and the rest of the model types |
+| `packages/shared/src/services/panzoom/`          | `createPanzoom` and its tests                                            |
+| `packages/shared/src/internal/services/panzoom/` | the core's pure functions, the measure and the gesture                   |
+| `apps/web/app/composables/shared/usePanZoom.ts`  | the viewer's composable over it, mirroring the scale into a ref          |
 
 ## Upstream
 
