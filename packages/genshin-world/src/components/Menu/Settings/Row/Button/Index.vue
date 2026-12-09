@@ -9,6 +9,7 @@ interface Props {
 }
 // The aria attributes a row sets fall through to the button, so an absent aria-expanded is left off rather than set
 // False
+defineSlots<{ default: () => unknown }>();
 defineProps<Props>();
 const emit = defineEmits<{ click: [] }>();
 </script>

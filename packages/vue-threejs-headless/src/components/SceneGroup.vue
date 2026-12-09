@@ -5,6 +5,7 @@ import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneTransform } from "#src/composables/useSceneTransform";
 import { Group } from "three/webgpu";
 
+defineSlots<{ default: () => unknown }>();
 const { position, renderOrder, rotation, scale, visible = true } = defineProps<SceneTransform>();
 const group = new Group();
 useSceneGroup(group);

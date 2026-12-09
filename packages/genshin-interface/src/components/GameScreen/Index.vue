@@ -28,6 +28,7 @@ interface Props {
   isWorldBlurred?: true | undefined;
 }
 
+defineSlots<{ default: () => unknown }>();
 defineProps<Props>();
 </script>
 

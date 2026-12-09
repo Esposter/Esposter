@@ -4,6 +4,7 @@ interface Props {
   position: { left: number; top: number };
 }
 
+defineSlots<{ default: () => unknown }>();
 defineProps<Props>();
 </script>
 

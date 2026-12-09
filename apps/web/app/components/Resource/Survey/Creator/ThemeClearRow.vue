@@ -10,6 +10,7 @@ interface Props {
   name: SurveyRootStringPropName;
 }
 
+defineSlots<{ default: () => unknown }>();
 defineProps<Props>();
 const surveyCreatorStore = useSurveyCreatorStore();
 const { document: surveyDocument } = storeToRefs(surveyCreatorStore);

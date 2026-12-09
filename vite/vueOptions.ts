@@ -208,6 +208,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/prefer-use-slots": "error",
       "script/prefer-use-template-ref": "error",
       "script/require-explicit-emits": "error",
+      "script/require-explicit-slots": "error",
       "script/require-prop-type-constructor": "error",
       "script/require-prop-types": "error",
       "script/require-render-return": "error",

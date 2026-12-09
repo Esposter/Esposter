@@ -15,6 +15,7 @@ interface Props {
   toneMapping?: ToneMapping;
 }
 
+defineSlots<{ default: () => unknown }>();
 const { clearAlpha, createRenderer, pixelRatio, renderMode, shadows, toneMapping } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
