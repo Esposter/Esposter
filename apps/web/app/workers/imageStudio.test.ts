@@ -14,7 +14,7 @@ import { stubGpuDevice } from "#src/services/imageStudio/worker/stubGpuDevice.te
 import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { flushPromises } from "@vue/test-utils";
-import { GUIDANCE_SCALE, IMAGE_SIZE_STEP, MAX_PROMPT_TOKENS } from "image-diffusion";
+import { GUIDANCE_SCALE, IMAGE_SIZE_STEP, LATENT_CHANNELS, MAX_PROMPT_TOKENS } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -67,7 +67,6 @@ describe("imageStudio", () => {
   const SIZE = IMAGE_SIZE_STEP;
   const STEPS = 2;
   const PROMPT = "a";
-  const LATENT_CHANNELS = 16;
   const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, 2, 2];
   const files: ImageStudioSessionFiles = {
     decoder: { externalData: [], graph: { path: "decoder.onnx", url: "https://a/decoder" } },

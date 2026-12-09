@@ -4,7 +4,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(readGzippedText, () => {
   const TOKENIZER_URL = "https://a/tokenizer.json.gz";
-  const TOKENIZER_JSON = '{"version":"1.0"}';
+  const TOKENIZER_JSON = "a";
 
   afterEach(() => {
     vi.unstubAllGlobals();
