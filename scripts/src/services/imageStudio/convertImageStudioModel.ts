@@ -21,7 +21,7 @@ import { selectBuild } from "#src/services/imageStudio/selectBuild";
 import { stageImageStudioModel } from "#src/services/imageStudio/stageImageStudioModel";
 import { mkdir } from "node:fs/promises";
 
-// Exports the three graphs in fp32 and measures them against the PyTorch reference, then builds each weight width.
+// Exports the four graphs in fp32 and measures them against the PyTorch reference, then builds each weight width.
 // Each build is measured against that reference. The smallest one under the bar is staged as the model to publish.
 // What the run made is then deleted. A step an earlier run finished is not made again unless the run is fresh.
 // A run a low-memory stop killed carries on from the step it was in.

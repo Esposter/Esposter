@@ -1,6 +1,6 @@
 # Image Studio conversion
 
-The converter turns the official release of the model into the build the page downloads. It exports the three graphs to ONNX, quantizes two of them, measures each build against the PyTorch reference, and stages the one it names into the git-ignored folder that gets published.
+The converter turns the official release of the model into the build the page downloads. It exports the four graphs to ONNX, quantizes two of them, measures each build against the PyTorch reference, and stages the one it names into the git-ignored folder that gets published.
 
 ## How it works
 
