@@ -46,7 +46,7 @@ export const publishHostedAssets = async ({
   // A publish that changes the lock lists each bucket, and stores only the objects it lacks
   const bucketClientMap = createBucketClientMap();
   // Each bucket reads and encodes an object as it stores it, and keeps neither, so a publish holds one wave of bodies
-  // At a time rather than every object's encoded body until the run ends
+  // Per bucket at a time, the buckets running side by side, rather than every object's encoded body until the run ends
   const encodeStored = async (record: HostedAssetRecord) =>
     encodeStoredHostedAsset(product, { bytes: await record.read(), extension: record.extension });
   const publishBucket = async (bucketClient: (typeof bucketClientMap)[CloudflareEnvironment]) => {

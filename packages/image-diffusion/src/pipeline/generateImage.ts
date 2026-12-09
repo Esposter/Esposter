@@ -46,7 +46,8 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     );
 
   const promptEmbeds = await encodePrompt(sessions.textEncoder, tokenize(PROMPT_PREFIX + prompt));
-  // The negative prompt carries the same prefix, as the reference workflow's negative node does
+  // The negative prompt carries the same prefix. The reference workflow's negative node reads "generate images"
+  // Where its positive node reads "generate anime images", and the prefix kept here is the positive node's, for both
   const negativeEmbeds = await encodePrompt(sessions.textEncoder, tokenize(PROMPT_PREFIX + negativePrompt));
   const latentDimensions = [1, LATENT_CHANNELS, height / LATENT_DOWNSCALE, width / LATENT_DOWNSCALE];
   const latentLength = latentDimensions.reduce((product, dimension) => product * dimension, 1);
