@@ -9,7 +9,7 @@ import { getSlotSum } from "#parity/surfaceStatistics/services/getSlotSum";
 import { getSurfaceStatisticsDevice } from "#parity/surfaceStatistics/services/getSurfaceStatisticsDevice";
 import { submitAndReadBuffers } from "#parity/surfaceStatistics/services/submitAndReadBuffers";
 import { uploadStorageBuffer } from "#parity/surfaceStatistics/services/uploadStorageBuffer";
-import { getBlurWeights } from "#src/services/shared/getBlurWeights";
+import { getBlurRadius, getBlurWeights } from "#src/services/shared/getBlurWeights";
 import { takeOne } from "@esposter/shared";
 
 // The reductions a surface reads in its first submit, each a slot of the partial sums
@@ -61,7 +61,7 @@ export const computeSurfaceStatistics = async ({
   recorder.reduce(maskBuffer, partialBuffer, count, Slot.Count);
   recorder.reduce(weightedBuffer, partialBuffer, count, Slot.Sum);
   for (const [level, sigma] of sigmas.entries()) {
-    const radius = Math.ceil(3 * sigma);
+    const radius = getBlurRadius(sigma);
     const weights = takeOne(weightBuffers, level);
     const levelBuffer = takeOne(levelBuffers, level);
     recorder.blur(weightedBuffer, blurredValuesBuffer, temporaryBuffer, weights, width, height, radius);

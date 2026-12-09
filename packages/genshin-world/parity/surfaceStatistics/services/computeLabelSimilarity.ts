@@ -15,11 +15,11 @@ import { getSlotSum } from "#parity/surfaceStatistics/services/getSlotSum";
 import { getSurfaceStatisticsDevice } from "#parity/surfaceStatistics/services/getSurfaceStatisticsDevice";
 import { submitAndReadBuffers } from "#parity/surfaceStatistics/services/submitAndReadBuffers";
 import { uploadStorageBuffer } from "#parity/surfaceStatistics/services/uploadStorageBuffer";
-import { getBlurWeights } from "#src/services/shared/getBlurWeights";
+import { getBlurRadius, getBlurWeights } from "#src/services/shared/getBlurWeights";
 import { takeOne } from "@esposter/shared";
 
 // The Gaussian window's radius, out to three sigmas as the blur reads it
-const WINDOW_RADIUS = Math.ceil(3 * LABEL_SIMILARITY_WINDOW_SIGMA);
+const WINDOW_RADIUS = getBlurRadius(LABEL_SIMILARITY_WINDOW_SIGMA);
 // The buffers one scale of the image pyramid holds: a label's planes and their blurs, the scratch between them, the
 // Term, and the sums over every label
 interface ScaleBuffers {
