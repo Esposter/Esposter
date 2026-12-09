@@ -53,18 +53,18 @@ The magic, the version, the flag values and the byte offsets of each field are c
 
 ## Key files
 
-| File                                                           | Role                                                                       |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `packages/keyframe-store/src/services/constants.ts`            | the magic, the format version, the header layout, the flags and the ratios |
-| `packages/shared-node/src/services/cache/getContentAddress.ts` | the SHA-256 address of a plaintext                                         |
-| `packages/keyframe-store/src/services/encodeObject.ts`         | a keyframe or a delta, as bytes, with the window it recorded               |
-| `packages/keyframe-store/src/services/parseObject.ts`          | the header parse, which refuses bytes outside the format                   |
-| `packages/keyframe-store/src/services/decodeObject.ts`         | the decompression, with the base plaintext as the dictionary               |
-| `packages/keyframe-store/src/services/decodeVerifiedObject.ts` | the one decode, checked against the key it was read by                     |
-| `packages/keyframe-store/src/models/ParsedObject.ts`           | an object split at its header, before anything is decompressed             |
-| `packages/shared/src/services/zstd/getWindowLog.ts`            | the window a write's encoder uses, from the sizes it spans                 |
-| `packages/shared/src/services/zstd/constants.ts`               | the window ceiling and the default compression level                       |
-| `packages/keyframe-store/src/createKeyframeStore.bench.md`     | the committed codec figures for each shape of edit                         |
+| File                                                                    | Role                                                           |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `packages/keyframe-store/src/internal/services/constants.ts`            | the magic, the format version, the header layout and the flags |
+| `packages/shared-node/src/services/cache/getContentAddress.ts`          | the SHA-256 address of a plaintext                             |
+| `packages/keyframe-store/src/internal/services/encodeObject.ts`         | a keyframe or a delta, as bytes, with the window it recorded   |
+| `packages/keyframe-store/src/internal/services/parseObject.ts`          | the header parse, which refuses bytes outside the format       |
+| `packages/keyframe-store/src/internal/services/decodeObject.ts`         | the decompression, with the base plaintext as the dictionary   |
+| `packages/keyframe-store/src/internal/services/decodeVerifiedObject.ts` | the one decode, checked against the key it was read by         |
+| `packages/keyframe-store/src/internal/models/ParsedObject.ts`           | an object split at its header, before anything is decompressed |
+| `packages/shared/src/services/zstd/getWindowLog.ts`                     | the window a write's encoder uses, from the sizes it spans     |
+| `packages/shared/src/services/zstd/constants.ts`                        | the window ceiling and the default compression level           |
+| `packages/keyframe-store/src/createKeyframeStore.bench.md`              | the committed codec figures for each shape of edit             |
 
 ## Notes
 
