@@ -1,4 +1,3 @@
-import type { CraftingProgress } from "#src/models/crafting/CraftingProgress";
 import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { HomeProgress } from "#src/models/home/HomeProgress";
@@ -14,14 +13,15 @@ import { useWorldAchievementsStore } from "#src/store/achievements";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
+import { useWorldCraftingStore } from "#src/store/crafting";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { useWorldWishStore } from "#src/store/wish";
 import { storeToRefs } from "pinia";
 import { ref, shallowRef, watch } from "vue";
 
-// The bench's crafting the player holds, beside the bag and the wallet the session store holds, and the wish counters the
-// Wish store holds, and the progress and defeats the achievements', the cooking's, the Archive's, the chests' and statues'
+// The crafting and the wish counters the player holds, which their stores hold, beside the bag and the wallet the session
+// Store holds, and the progress and defeats the achievements', the cooking's, the Archive's, the chests' and statues'
 // Stores hold.
 // A change to any of them is a grant the host saves: the changes made in one tick are one grant, so a pickup is
 // One save, a Wish is one save with its spend and its pity, and an achievement's progress is saved with the Primogems
@@ -36,8 +36,6 @@ export const useWorldSave = ({
     | "bossDefeatMap"
     | "clearedCamps"
     | "clearedDomainIds"
-    | "craftedCountMap"
-    | "craftingProgress"
     | "enemyRespawnMap"
     | "forgeLearnedRecipeIds"
     | "homeProgress"
@@ -66,8 +64,8 @@ export const useWorldSave = ({
   // The camps cleared, each once: a camp whose last enemy falls is kept, and one cleared again is not added twice
   const clearedCamps = shallowRef<readonly ClearedCamp[]>(savedState.clearedCamps);
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
-  const craftedCountMap = shallowRef<ReadonlyMap<number, number>>(savedState.craftedCountMap);
-  const craftingProgress = shallowRef<CraftingProgress>(savedState.craftingProgress);
+  const worldCraftingStore = useWorldCraftingStore();
+  const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
   // The forge's progress for the session: the recipes learned from diagrams are the save's, and the queues and forge
   // Points start empty on each load, as the save does not hold them
   const forgeProgress = shallowRef<ForgeProgress>({
@@ -144,8 +142,6 @@ export const useWorldSave = ({
     chooseTravelerBirthday,
     clearedCamps,
     clearedDomainIds,
-    craftedCountMap,
-    craftingProgress,
     enemyRespawnMap,
     forgeProgress,
     forgetBossDefeat,

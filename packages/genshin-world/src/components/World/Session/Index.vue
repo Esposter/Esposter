@@ -15,7 +15,6 @@ import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
-import CraftingScreen from "#src/components/Crafting/Screen/Index.vue";
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import DomainScreen from "#src/components/Domain/Screen/Index.vue";
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
@@ -42,6 +41,7 @@ import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
+import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
@@ -95,7 +95,6 @@ import { useWorldTrials } from "#src/composables/useWorldTrials";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
-import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -119,6 +118,7 @@ import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
+import { useWorldCraftingStore } from "#src/store/crafting";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMailStore } from "#src/store/mail";
@@ -316,6 +316,12 @@ const { start: startCooking, stop: stopCooking } = worldCookingStore;
 const { cookingProgress, instructionRecipeMap, processingJobs } = storeToRefs(worldCookingStore);
 startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
 onUnmounted(stopCooking);
+// The bench's crafting, which the save grants and the bench changes, started before the save watches it
+const worldCraftingStore = useWorldCraftingStore();
+const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
+const { start: startCrafting, stop: stopCrafting } = worldCraftingStore;
+startCrafting(savedState);
+onUnmounted(stopCrafting);
 // The Wish counters the player holds, which the save grants and the wish screen changes, started before the save watches them
 const worldWishStore = useWorldWishStore();
 const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
@@ -328,8 +334,6 @@ const {
   chooseTravelerBirthday,
   clearedCamps,
   clearedDomainIds,
-  craftedCountMap,
-  craftingProgress,
   enemyRespawnMap,
   forgeProgress,
   forgetBossDefeat,
@@ -750,12 +754,6 @@ const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expe
   characterTalentKits,
   getCharacterName,
 });
-// The artifact tables the Mystic Offering rolls its strongbox's artifact from, the same ones the chests draw from
-const craftingArtifactDropTables = { artifactMainAffixPools, artifactRarityDataMap, reliquarySets };
-// The party's crafters, each named by the game's text, and the one on the field, who is picked as the bench opens
-const crafting = computed(() =>
-  computeCraftingCrafters(deployedCharacterIds.value, activeCharacterId.value, getCharacterName),
-);
 // The regions the world has loaded, which each region's outcrops are read for as it is entered
 const loadedRegionIds = computed(() => [...(windrise.value?.regionDataMap.keys() ?? [])]);
 // The ley line outcrops the world draws: a touch starts a blossom's fight, a camp's last enemy reveals it, and F claims
@@ -1552,32 +1550,15 @@ useWorldSaveSync({
       @choose="(towerBuffId) => chooseAbyssBenediction(towerBuffId)"
     />
     <WorldSessionCooking :random="kitContext.random" />
-    <CraftingScreen
-      v-if="screenKind === ScreenKind.Crafting && records.craftingRecipes && records.craftingStrongboxes"
-      v-model:crafted-count-map="craftedCountMap"
-      :adventure-rank="rank"
-      :artifact-drop-tables="craftingArtifactDropTables"
-      :crafters="crafting.crafters"
-      :game-text
-      :get-world-now
-      :initial-crafter-id="crafting.crafterId"
-      :inventory
-      :item-rooms
-      :material-data-map
-      :name-text
-      :now="worldNow"
-      :progress="craftingProgress"
+    <WorldSessionCrafting
+      :artifact-main-affix-pools="artifactMainAffixPools"
+      :artifact-rarity-data-map="artifactRarityDataMap"
+      :get-character-name="getCharacterName"
       :random="kitContext.random"
-      :recipes="records.craftingRecipes"
-      :reliquary-piece-entry-map
-      :resin-param
-      :strongboxes="records.craftingStrongboxes"
-      :wallet
-      :weapon-data-map="statTables.weaponDataMap"
-      @achievement-events="(achievementEvents) => events.emit('achievementEvents', achievementEvents)"
-      @close="closeScreen()"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-      @update:wallet="(nextWallet) => setWallet(nextWallet)"
+      :reliquary-piece-entry-map="reliquaryPieceEntryMap"
+      :reliquary-sets="reliquarySets"
+      :resin-param="resinParam"
+      :stat-tables="statTables"
     />
     <ForgeScreen
       v-if="
