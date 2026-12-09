@@ -16,7 +16,7 @@ interface Props {
   statTables: WorldTables["statTables"];
 }
 
-const { statTables } = defineProps<Props>();
+defineProps<Props>();
 // Paimon's Bargains, the one shop the menu opens. Its purchases are the shop's, its characters the party's, and the
 // Bag and the wallet are the session's
 const worldShopStore = useWorldShopStore();

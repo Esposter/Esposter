@@ -18,7 +18,7 @@ interface Props {
   trials: readonly Trial[];
 }
 
-const { characterIdStellaFortunaNameTextIdMap, statTables, trials } = defineProps<Props>();
+defineProps<Props>();
 const emit = defineEmits<{ "start-trial": [trial: Trial] }>();
 // The wish counters are the wish store's, the roster the party's, and the bag and the wallet the session's. The wish
 // Schedule and the trials are read as the screen opens

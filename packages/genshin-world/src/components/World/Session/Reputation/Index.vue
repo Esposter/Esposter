@@ -11,7 +11,7 @@ interface Props {
   random: () => number;
 }
 
-const { random } = defineProps<Props>();
+defineProps<Props>();
 const worldReputationStore = useWorldReputationStore();
 const {
   reputation,

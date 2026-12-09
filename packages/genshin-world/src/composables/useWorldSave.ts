@@ -20,8 +20,8 @@ import { storeToRefs } from "pinia";
 import { ref, shallowRef, watch } from "vue";
 
 // The crafting and forge recipes and the wish counters the player holds, which their stores hold, beside the bag and
-// the wallet the session Store holds, and the progress and defeats the achievements', the cooking's, the Archive's,
-// the chests' and statues' Stores hold.
+// The wallet the session Store holds, and the progress and defeats the achievements', the cooking's, the Archive's,
+// The chests' and statues' Stores hold.
 // A change to any of them is a grant the host saves: the changes made in one tick are one grant, so a pickup is
 // One save, a Wish is one save with its spend and its pity, and an achievement's progress is saved with the Primogems
 // It paid

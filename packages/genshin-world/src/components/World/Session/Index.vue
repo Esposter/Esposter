@@ -192,8 +192,8 @@ const GcgSession = defineAsyncComponent(() => import("#src/components/Gcg/Sessio
 // Since its renderer and grass take the tier at setup, so a tier chosen in Settings is kept for the next start
 const settingsDefaults = { ...GENSHIN_SETTINGS_DEFAULTS, language, qualityTier };
 const settings = useStoredGenshinSettings(settingsDefaults);
-// Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted. Held by the
-// Weather store, which the session stops as it unmounts
+// Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted. Held by
+// The weather store, which the session stops as it unmounts
 const worldWeatherStore = useWorldWeatherStore();
 const { isStormRestored } = storeToRefs(worldWeatherStore);
 const { stop: stopWeather } = worldWeatherStore;
@@ -322,7 +322,8 @@ const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
 const { start: startCrafting, stop: stopCrafting } = worldCraftingStore;
 startCrafting(savedState);
 onUnmounted(stopCrafting);
-// The Wish counters the player holds, which the save grants and the wish screen changes, started before the save watches them
+// The Wish counters the player holds, which the save grants and the wish screen changes, started before the save
+// Watches them
 const worldWishStore = useWorldWishStore();
 const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
 const { start: startWish, stop: stopWish } = worldWishStore;
@@ -358,7 +359,6 @@ const {
   finishedMainQuestIds,
   questChapters,
   questProgressMap,
-  quests,
   questsInProgress,
   questTargetId,
   questTargetIds,
@@ -663,8 +663,8 @@ const {
   getResidents,
   getResidentSpot: (residentId) => windrise.value?.residentSpots.get(residentId),
 });
-// The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches them,
-// As the chests do
+// The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches
+// Them, as the chests do
 const worldShopStore = useWorldShopStore();
 const { shopPurchases } = storeToRefs(worldShopStore);
 const { start: startShop, stop: stopShop } = worldShopStore;
@@ -1366,14 +1366,14 @@ useWorldSaveSync({
       </template>
       <template #[ScreenKind.Wish]>
         <WorldSessionWish
-          :character-id-stella-fortuna-name-text-id-map="characterIdStellaFortunaNameTextIdMap"
-          :stat-tables="statTables"
+          :character-id-stella-fortuna-name-text-id-map
+          :stat-tables
           :trials
           @start-trial="(trial) => openTrial(trial)"
         />
       </template>
       <template #[ScreenKind.PaimonsBargains]>
-        <WorldSessionShopBargains :stat-tables="statTables" />
+        <WorldSessionShopBargains :stat-tables />
       </template>
       <!-- The Time screen dials the hour and confirming sets the world's clock to it, from which the world runs on -->
       <template v-if="windrise" #[ScreenKind.Time]>
@@ -1506,16 +1506,16 @@ useWorldSaveSync({
     />
     <WorldSessionCooking :random="kitContext.random" />
     <WorldSessionCrafting
-      :artifact-main-affix-pools="artifactMainAffixPools"
-      :artifact-rarity-data-map="artifactRarityDataMap"
-      :get-character-name="getCharacterName"
+      :artifact-main-affix-pools
+      :artifact-rarity-data-map
+      :get-character-name
       :random="kitContext.random"
-      :reliquary-piece-entry-map="reliquaryPieceEntryMap"
-      :reliquary-sets="reliquarySets"
-      :resin-param="resinParam"
-      :stat-tables="statTables"
+      :reliquary-piece-entry-map
+      :reliquary-sets
+      :resin-param
+      :stat-tables
     />
-    <WorldSessionForge :random="kitContext.random" :resin-param="resinParam" :stat-tables="statTables" />
+    <WorldSessionForge :random="kitContext.random" :resin-param :stat-tables />
     <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
   </div>
 </template>

@@ -16,7 +16,7 @@ interface Props extends Pick<WorldTables, "resinParam" | "statTables"> {
   random: () => number;
 }
 
-const { random, resinParam, statTables } = defineProps<Props>();
+defineProps<Props>();
 const worldForgeStore = useWorldForgeStore();
 const { forgeAmount, forgeDefinitions, forgeNow, forgeProgress, forgeRecipeId, forgeRecipes, forgeTab, forgeWeapons } =
   storeToRefs(worldForgeStore);
@@ -57,7 +57,7 @@ const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet } = st
     :party-character-ids="deployedCharacterIds"
     :random
     :recipes="forgeRecipes"
-    :resin-param="resinParam"
+    :resin-param
     :wallet
     :weapons="forgeWeapons"
     @achievement-events="(achievementEvents) => events.emit('achievementEvents', achievementEvents)"

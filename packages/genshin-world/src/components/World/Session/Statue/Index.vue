@@ -16,7 +16,7 @@ interface Props {
   getName: (characterId: number) => string;
 }
 
-const { getMaxHealth, getName } = defineProps<Props>();
+defineProps<Props>();
 // The Blessing's Restorative Power and auto-recover, which the session's combat and frame read too, and the statues
 // Resonated with, which the Blessing counts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();

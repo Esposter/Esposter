@@ -14,10 +14,10 @@ interface Props {
   random: () => number;
 }
 
-const { random } = defineProps<Props>();
-// The stove's cooking screen and the processing bench's screen, opened over the world. The recipes, the progress and the
-// Jobs are the cooking store's, whose recipes are read once the world is ready, the talents are the records' read as the
-// Screens open, and the bag is the session's
+defineProps<Props>();
+// The stove's cooking screen and the processing bench's screen, opened over the world. The recipes, the progress
+// And the jobs are the cooking store's, whose recipes are read once the world is ready, the talents are the records'
+// Read as the screens open, and the bag is the session's
 const worldCookingStore = useWorldCookingStore();
 const { cookingProgress, cookingRecipe, openCookingRecipes, processingJobs } = storeToRefs(worldCookingStore);
 const worldPartyStore = useWorldPartyStore();

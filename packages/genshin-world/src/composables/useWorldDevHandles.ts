@@ -1,4 +1,5 @@
 import type { WorldDevHandleOptions } from "#src/models/world/WorldDevHandleOptions";
+import type { Except } from "type-fest";
 
 import { useDevRegistration } from "#src/composables/useDevRegistration";
 import { createBagCommand } from "#src/services/dev/commands/createBagCommand";
@@ -50,7 +51,7 @@ export const useWorldDevHandles = ({
   const { screenKind } = storeToRefs(worldScreenStore);
   const worldSessionStore = useWorldSessionStore();
   const { gameText, inventory, materialDataMap, nameText, wallet } = storeToRefs(worldSessionStore);
-  const options: Omit<WorldDevHandleOptions, "devRegistry" | "inputTarget"> = {
+  const options: Except<WorldDevHandleOptions, "devRegistry" | "inputTarget"> = {
     body,
     catalogue,
     getCharacterName,

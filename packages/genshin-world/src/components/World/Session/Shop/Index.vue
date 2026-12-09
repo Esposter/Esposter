@@ -10,7 +10,7 @@ import { useWorldShopStore } from "#src/store/shop";
 import { storeToRefs } from "pinia";
 
 // The vendor's shop, opened over the world by a talk with a vendor or the Tubby. Its goods are the records, the vendor
-// and the purchases are the shop's, and the bag and the wallet are the session's
+// And the purchases are the shop's, and the bag and the wallet are the session's
 const worldShopStore = useWorldShopStore();
 const { shopId, shopPurchases } = storeToRefs(worldShopStore);
 const worldAdventureRankStore = useWorldAdventureRankStore();

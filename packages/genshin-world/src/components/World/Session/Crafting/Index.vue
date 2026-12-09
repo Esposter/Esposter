@@ -28,16 +28,7 @@ interface Props extends Pick<
   random: () => number;
 }
 
-const {
-  artifactMainAffixPools,
-  artifactRarityDataMap,
-  getCharacterName,
-  random,
-  reliquaryPieceEntryMap,
-  reliquarySets,
-  resinParam,
-  statTables,
-} = defineProps<Props>();
+const { artifactMainAffixPools, artifactRarityDataMap, getCharacterName, reliquarySets } = defineProps<Props>();
 // The tables the Mystic Offering rolls its strongbox's artifact from, the same ones the chests draw from
 const artifactDropTables = { artifactMainAffixPools, artifactRarityDataMap, reliquarySets };
 // The bench's progress and its counts are the crafting store's, the party's crafters are the party's, and the rank, the
