@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import { allowedAddressSchema } from "#src/services/allowedAddressSchema";
+import { allowedAddressSchema } from "#src/models/allowedAddressSchema";
 import { checkIsMjmlAddressAttribute } from "#src/services/checkIsMjmlAddressAttribute";
 import { createTypeSchema } from "#src/services/createTypeSchema";
 import { parseMjmlAttributeType } from "#src/services/parseMjmlAttributeType";

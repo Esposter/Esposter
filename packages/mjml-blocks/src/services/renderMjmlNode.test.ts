@@ -3,8 +3,8 @@ import type { MjmlImageNode } from "#src/models/MjmlImageNode";
 import type { MjmlNavbarNode } from "#src/models/MjmlNavbarNode";
 import type { MjmlSocialElementNode } from "#src/models/MjmlSocialElementNode";
 
+import { mjmlNavbarType } from "#src/models/components/mjNavbar";
 import { MjmlNodeType } from "#src/models/MjmlNodeType";
-import { mjmlNavbarType } from "#src/services/components/mjNavbar";
 import { TEST_COLUMN_ID, TEST_IMAGE_ID, TEST_REGISTRY } from "#src/services/constants.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

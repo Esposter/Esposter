@@ -4,8 +4,8 @@ import type { MjmlWrapperNode } from "#src/models/MjmlWrapperNode";
 import type { MjmlWrapperProps } from "#src/models/MjmlWrapperProps";
 import type { OwnProps } from "vue-block-editor-headless";
 
+import { sectionPropsSchema } from "#src/models/components/mjSection";
 import { MjmlNodeType } from "#src/models/MjmlNodeType";
-import { sectionPropsSchema } from "#src/services/components/mjSection";
 import { sectionAttributes } from "#src/services/components/sectionAttributes";
 import { createMjmlAttributeShape } from "#src/services/createMjmlAttributeShape";
 import { renderMjmlNode } from "#src/services/renderMjmlNode";

@@ -1,11 +1,11 @@
 import type { MjmlBlockTypeDefinition } from "#src/models/MjmlBlockTypeDefinition";
 
-import { allowedAddressSchema } from "#src/services/allowedAddressSchema";
+import { allowedAddressSchema } from "#src/models/allowedAddressSchema";
+import { mjmlRootPropsSchema } from "#src/models/mjmlRootPropsSchema";
 import { checkMjmlAttributeValues } from "#src/services/checkMjmlAttributeValues";
 import { ALL_ATTRIBUTES_KEY, MJML_BODY_ATTRIBUTES, MJML_BREAKPOINT_ATTRIBUTES } from "#src/services/constants";
 import { getFilledMjmlAttributes } from "#src/services/getFilledMjmlAttributes";
 import { getMjmlAttributeSchema } from "#src/services/getMjmlAttributeSchema";
-import { mjmlRootPropsSchema } from "#src/services/mjmlRootPropsSchema";
 
 // The document's head and body, checked against the definitions it may name: each per-type attribute map is one the
 // Type takes
