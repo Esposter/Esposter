@@ -4,6 +4,7 @@ import type { Trial } from "#src/models/trial/Trial";
 
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldWishStore } from "#src/store/wish";
 import { storeToRefs } from "pinia";
@@ -22,7 +23,9 @@ const emit = defineEmits<{ startTrial: [trial: Trial] }>();
 // Schedule and the trials are read as the screen opens
 const worldWishStore = useWorldWishStore();
 const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
-const { characters, closeScreen, records } = useWorldScreenContext();
+const worldPartyStore = useWorldPartyStore();
+const { characters } = storeToRefs(worldPartyStore);
+const { closeScreen, records } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const { getWorldNow, setInventory } = worldSessionStore;
 const { gameText, inventory, itemRooms, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
