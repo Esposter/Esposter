@@ -13,7 +13,8 @@ import { Sprite } from "vue-phaserjs";
 const position = defineModel<Position>("position", { required: true });
 const direction = defineModel<Direction | undefined>("direction", { required: true });
 const isMoving = defineModel<boolean>("isMoving", { required: true });
-const props = defineProps<CharacterProps>();
+const { id, onComplete, onPositionChangeFinished, onPositionChangeStarted, speed, walkingAnimationMapping } =
+  defineProps<CharacterProps>();
 const worldSceneStore = useWorldSceneStore();
 const { characterIdSpriteWriterMap } = worldSceneStore;
 const { gridEngine, tilemap } = storeToRefs(worldSceneStore);
@@ -23,7 +24,7 @@ const unsubscribes: (() => void)[] = [];
 const releaseCharacter = () => {
   for (const unsubscribe of unsubscribes) unsubscribe();
   unsubscribes.length = 0;
-  characterIdSpriteWriterMap.delete(props.id);
+  characterIdSpriteWriterMap.delete(id);
 };
 // The engine emits for every character, so each listener checks the payload's id before it reads the event
 const subscribeToCharacter = <TEvent extends keyof GridEngineEvents>(
@@ -33,7 +34,7 @@ const subscribeToCharacter = <TEvent extends keyof GridEngineEvents>(
 ) => {
   unsubscribes.push(
     engine.on(event, (payload) => {
-      if (payload.id === props.id) onEvent(payload);
+      if (payload.id === id) onEvent(payload);
     }),
   );
 };
@@ -50,14 +51,14 @@ const attachSprite = (scene: SceneWithPlugins, sprite: GameObjects.Sprite) => {
   if (engine && tilemap.value)
     engine
       .addCharacter({
-        id: props.id,
+        id,
         startPosition: position.value,
-        ...omitUndefined({ facingDirection: direction.value, speed: props.speed }),
+        ...omitUndefined({ facingDirection: direction.value, speed }),
       })
       .match(() => {
         characterIdSpriteWriterMap.set(
-          props.id,
-          createCharacterSpriteWriter(engine, tilemap.value, props.id, sprite, props.walkingAnimationMapping),
+          id,
+          createCharacterSpriteWriter(engine, tilemap.value, id, sprite, walkingAnimationMapping),
         );
         subscribeToCharacter(engine, "movementStarted", () => {
           isMoving.value = true;
@@ -67,18 +68,18 @@ const attachSprite = (scene: SceneWithPlugins, sprite: GameObjects.Sprite) => {
         });
         subscribeToCharacter(engine, "positionChangeStarted", (positionChange) => {
           direction.value = positionChange.direction;
-          props.onPositionChangeStarted?.(scene, positionChange);
+          onPositionChangeStarted?.(scene, positionChange);
         });
         subscribeToCharacter(engine, "positionChangeFinished", (positionChange) => {
           position.value = positionChange.enterTile;
           direction.value = positionChange.direction;
-          props.onPositionChangeFinished?.(scene, positionChange);
+          onPositionChangeFinished?.(scene, positionChange);
         });
         subscribeToCharacter(engine, "directionChanged", ({ direction: newDirection }) => {
           direction.value = newDirection;
         });
       }, console.error);
-  props.onComplete?.(scene, sprite);
+  onComplete?.(scene, sprite);
 };
 
 onUnmounted(releaseCharacter);

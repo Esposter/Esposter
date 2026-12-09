@@ -11,19 +11,19 @@ interface Props {
   draftItem: DraftItem;
 }
 
-const props = defineProps<Props>();
+const { draftItem } = defineProps<Props>();
 const dataStore = useDataStore();
 const { sendMessage } = dataStore;
 const inputStore = useInputStore();
 const { clearComposer } = inputStore;
 // The draft is the composer's copy of its text until the send has its bubble, which then holds the text instead
 const sendDraft = () => {
-  const { room, threadRootId } = props.draftItem;
+  const { room, threadRootId } = draftItem;
   const target = { roomId: room.id, threadRootId };
   sendMessage(
     {
       files: [],
-      message: props.draftItem.content,
+      message: draftItem.content,
       replyToId: threadRootId || null,
       roomId: room.id,
       type: MessageType.Message,

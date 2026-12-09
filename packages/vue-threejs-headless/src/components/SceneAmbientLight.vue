@@ -7,11 +7,11 @@ interface Props {
   intensity?: number;
 }
 
-const props = defineProps<Props>();
-const light = new AmbientLight(undefined, props.intensity);
+const { intensity } = defineProps<Props>();
+const light = new AmbientLight(undefined, intensity);
 useSceneObject(light);
 watchEffect(() => {
-  if (props.intensity !== undefined) light.intensity = props.intensity;
+  if (intensity !== undefined) light.intensity = intensity;
 });
 </script>
 
