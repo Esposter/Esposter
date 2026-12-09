@@ -14,7 +14,6 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -30,6 +29,7 @@ import {
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";

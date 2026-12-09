@@ -1,12 +1,12 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { takeOne } from "@esposter/shared";
 
 const ADVENTURER_FIELD_ID = "adventurer";

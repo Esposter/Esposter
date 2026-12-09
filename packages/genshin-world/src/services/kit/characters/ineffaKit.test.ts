@@ -14,7 +14,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -30,6 +29,7 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSecondsStriking } from "#src/services/kit/stepKitSecondsStriking.test";
 import { createParty } from "#src/services/party/createParty";

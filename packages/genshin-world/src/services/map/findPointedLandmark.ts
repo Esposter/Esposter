@@ -1,4 +1,4 @@
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GroundPoint } from "genshin-engine";
 
 import { NAVIGATION_POINTER_HIDE_DISTANCE, NAVIGATION_POINTER_SHOW_DISTANCE } from "#src/services/map/constants";

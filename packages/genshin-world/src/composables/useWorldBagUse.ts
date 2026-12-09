@@ -1,7 +1,7 @@
 import type { InventoryUseContext } from "#src/models/inventory/InventoryUseContext";
 import type { WorldBagUseOptions } from "#src/models/inventory/WorldBagUseOptions";
 
-import { useInventoryEntry } from "#src/services/inventory/useInventoryEntry";
+import { useInventoryEntry } from "#src/composables/inventory/useInventoryEntry";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldPartyStore } from "#src/store/party";

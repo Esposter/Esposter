@@ -3,8 +3,8 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { createDodocoTalesPassiveModule } from "#src/services/weapon/passives/createDodocoTalesPassiveModule";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";

@@ -1,5 +1,5 @@
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { InvalidOperationError, Operation } from "@esposter/shared";
 

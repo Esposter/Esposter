@@ -2,7 +2,6 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -10,6 +9,7 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { takeOne } from "@esposter/shared";
 
 const HYMN_OF_THE_PURE_ID = "hymnOfThePure";

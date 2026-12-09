@@ -1,7 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { Element } from "#src/models/shared/Element";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The CRIT DMG a character's strikes of an element take from the effects on the field, summed over every effect that
 // Gives it. A strike of no element takes none

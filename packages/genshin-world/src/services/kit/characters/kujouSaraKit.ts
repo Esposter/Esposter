@@ -10,7 +10,6 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { C6_CRITICAL_DAMAGE, KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
 import { getMarkedElectroCriticalDamage } from "#src/services/kit/characters/kujouSara/getMarkedElectroCriticalDamage";
 import { ASCENSION_4 } from "#src/services/kit/constants";
@@ -22,6 +21,7 @@ import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkill
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";

@@ -8,8 +8,8 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { ScreenKind } from "#src/models/screen/ScreenKind";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GameClock, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
 

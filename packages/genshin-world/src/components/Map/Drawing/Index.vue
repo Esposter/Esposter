@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import MapDrawingMark from "#src/components/Map/Drawing/Mark/Index.vue";
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";

@@ -6,7 +6,6 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element } from "#src/models/shared/Element";
@@ -19,6 +18,7 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const MIZUKI_CHARACTER_ID = 10_000_109;
 // The summon her press casts for its clouds, the name it is found by among the team's effects

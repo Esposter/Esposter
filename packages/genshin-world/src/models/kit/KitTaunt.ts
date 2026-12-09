@@ -1,7 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBody } from "#src/models/kit/KitBody";
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // An entity placed where its character cast it that draws the enemies' strikes while it stands, with the health they
 // Take from it, and which explodes once, if it explodes, when its seconds run out or its health is gone. The explosion

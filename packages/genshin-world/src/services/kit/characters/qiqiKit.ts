@@ -8,7 +8,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
@@ -22,6 +21,7 @@ import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { reviveParty } from "#src/services/party/reviveParty";
 

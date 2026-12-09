@@ -5,7 +5,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -36,6 +35,7 @@ import { setKitNightingaleCount } from "#src/services/kit/effects/setKitNighting
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { startKitHauntedNight } from "#src/services/kit/effects/startKitHauntedNight";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";

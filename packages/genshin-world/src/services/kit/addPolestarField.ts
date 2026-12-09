@@ -5,7 +5,6 @@ import type { KitField } from "#src/models/kit/KitField";
 import type { GroundPoint } from "genshin-engine";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   POLESTAR_FIELD_ID,
   POLESTAR_FIELD_RADIUS,
@@ -15,6 +14,7 @@ import {
 import { createPolestarFieldHooks } from "#src/services/kit/createPolestarFieldHooks";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 const checkIsPolestarField = (effect: KitEffect): effect is KitField =>
   effect.kind === KitEffectKind.Field && effect.id === POLESTAR_FIELD_ID;

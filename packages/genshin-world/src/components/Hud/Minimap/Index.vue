@@ -3,7 +3,7 @@ import type { HudInterfaceRects } from "#src/models/hud/HudInterfaceRects";
 import type { MapCamera } from "#src/models/map/MapCamera";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { CanvasRect } from "genshin-interface";
 import type { GameText } from "genshin-text";
 

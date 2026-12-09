@@ -6,7 +6,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsInKitHitbox } from "#src/services/kit/checkIsInKitHitbox";
@@ -21,6 +20,7 @@ import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 
 export const KAVEH_CHARACTER_ID = 10_000_081;

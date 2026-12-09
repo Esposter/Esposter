@@ -7,7 +7,6 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { SHRAPNEL_STATUS_ID } from "#src/services/kit/characters/navia/constants";
 import { countShrapnel } from "#src/services/kit/characters/navia/countShrapnel";
@@ -25,6 +24,7 @@ import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { countDeployedElements } from "#src/services/party/countDeployedElements";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getPartyMember } from "#src/services/party/getPartyMember";

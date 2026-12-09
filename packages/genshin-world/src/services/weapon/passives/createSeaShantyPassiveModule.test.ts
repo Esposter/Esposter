@@ -1,9 +1,9 @@
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readBuffTuples } from "#src/services/kit/readBuffTuples.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";

@@ -1,7 +1,7 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
 // An event of combat sent to the kit of each member of the deployed team whose combatant is built, on the field or off

@@ -12,7 +12,7 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestMark } from "#src/models/quest/QuestMark";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { Input } from "genshin-engine";
 import type { GameText } from "genshin-text";
 import type { VNode } from "vue";

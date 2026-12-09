@@ -5,7 +5,6 @@ import type { KitField } from "#src/models/kit/KitField";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { EnemyState } from "#src/models/enemy/EnemyState";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { OCEAN_HUED_CLAM_FOAM_ID } from "#src/services/artifact/constants";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
@@ -15,6 +14,7 @@ import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusSt
 import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getKitHealedHp } from "#src/services/kit/getKitHealedHp";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { strikeReactionDamage } from "#src/services/kit/strikeReactionDamage";
 import { takeOne } from "@esposter/shared";
 

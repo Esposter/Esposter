@@ -1,6 +1,6 @@
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitEvent } from "#src/models/kit/KitEvent";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import type { GroundPoint } from "genshin-engine";
 
 // A circle placed in the world by a character for the seconds left of it, which ticks on a schedule while the body

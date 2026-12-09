@@ -1,8 +1,8 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { GroundPoint } from "genshin-engine";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { SOURCEWATER_DROPLET_FIELD_ID } from "#src/services/kit/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Ends up to `maximum` of a character's Sourcewater Droplets inside the area `checkIsInArea` takes, in the order they
 // Were left, each once, and returns how many it ended, as a charge does when its legal evaluation picks them up

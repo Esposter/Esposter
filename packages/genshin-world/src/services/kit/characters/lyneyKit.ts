@@ -9,13 +9,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { ASCENSION_4, CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { countDeployedElements } from "#src/services/party/countDeployedElements";
 
 export const LYNEY_CHARACTER_ID = 10_000_084;

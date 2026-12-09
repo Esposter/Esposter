@@ -5,8 +5,8 @@ import type { MapCamera } from "#src/models/map/MapCamera";
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GameText } from "genshin-text";
 
 import MapDrawing from "#src/components/Map/Drawing/Index.vue";

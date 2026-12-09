@@ -1,9 +1,9 @@
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { consumeKitResource } from "#src/services/kit/effects/consumeKitResource";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe, expect, test } from "vitest";
 
 describe(consumeKitResource, () => {

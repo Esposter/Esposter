@@ -1,7 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { getDomainDisorderSource } from "#src/services/domains/getDomainDisorderSource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The first stack of a disorder no buff of the team holds, or none where all of its stacks are given
 export const findFreeStack = (

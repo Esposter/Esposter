@@ -1,7 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { BOUNDLESS_BLESSING_CLOCK_ID, BOUNDLESS_BLESSING_ID } from "#src/services/weapon/passives/constants";
 
 // Drops the stacks, their buffs and the clock that adds them from the wielder, which a swap off the field or a fall

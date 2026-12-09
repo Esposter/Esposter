@@ -1,4 +1,4 @@
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GroundPoint } from "genshin-engine";
 
 import { computeGroundDistance } from "genshin-engine";

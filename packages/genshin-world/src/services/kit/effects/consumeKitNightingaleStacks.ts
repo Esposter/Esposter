@@ -1,6 +1,5 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   HAUNTED_NIGHT_STATUS_ID,
   NIGHTINGALE_SONG_EXTRA_STATUS_ID,
@@ -9,6 +8,7 @@ import {
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { setKitNightingaleCount } from "#src/services/kit/effects/setKitNightingaleCount";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Consumes a stack of Nightingale's Song for each opponent a Geo hit of the party strikes, up to what the character
 // Holds, and returns how many it consumed. Spending the last stack ends Haunted Night with its stacks and its cap

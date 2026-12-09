@@ -1,5 +1,5 @@
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GroundPoint } from "genshin-engine";
 
 import { LandmarkKind } from "#src/models/world/LandmarkKind";

@@ -2,10 +2,10 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { REPENTANCE_AND_REDEMPTION_SOURCE } from "#src/services/weapon/passives/constants";
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
 import { createRepentanceAndRedemptionPassiveModule } from "#src/services/weapon/passives/createRepentanceAndRedemptionPassiveModule";

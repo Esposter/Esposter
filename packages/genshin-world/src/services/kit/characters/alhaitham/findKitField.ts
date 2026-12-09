@@ -1,7 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitField } from "#src/models/kit/KitField";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The field of an id the team holds
 export const findKitField = (effects: readonly KitEffect[], id: string): KitField | undefined =>

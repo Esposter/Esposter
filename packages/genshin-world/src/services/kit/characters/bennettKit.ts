@@ -4,7 +4,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsFearnaughtActive } from "#src/services/kit/characters/bennett/checkIsFearnaughtActive";
 import { getPassiveBonuses } from "#src/services/kit/characters/bennett/getPassiveBonuses";
@@ -15,6 +14,7 @@ import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 // Measured: gcsim v2.47.2 (MIT) bennett/burst.go, the field's ticks every second to its end, its circle of radius 6,

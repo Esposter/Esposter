@@ -6,7 +6,6 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -21,6 +20,7 @@ import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { generateKitNightsoulPoints } from "#src/services/kit/effects/generateKitNightsoulPoints";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { triggerKitNightsoulBurst } from "#src/services/kit/triggerKitNightsoulBurst";

@@ -1,8 +1,8 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsRestartedBy } from "#src/services/kit/effects/checkIsRestartedBy";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Adds an effect to the field's list, the game restarting what it is given again rather than stacking it.
 // A shield is recast over the one a character holds, which ends there, so the earlier one is dropped on the next step.

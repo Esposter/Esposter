@@ -1,11 +1,11 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FLOAT_RESIDUE } from "#src/services/floatResidue";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { checkIsOppidanBuff } from "#src/services/weapon/passives/checkIsOppidanBuff";
 import { checkIsOppidanStatus } from "#src/services/weapon/passives/checkIsOppidanStatus";
 import { OPPIDAN_AMBUSH_DECAY_ID, OPPIDAN_AMBUSH_HOLD_ID } from "#src/services/weapon/passives/constants";

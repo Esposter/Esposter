@@ -2,8 +2,8 @@ import type { DomainChallengeLevel } from "#src/models/domains/DomainChallengeLe
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
 import type { DomainSchedule } from "#src/models/domains/DomainSchedule";
 import type { Enemy } from "#src/models/enemy/Enemy";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
 import { useWorldDomains } from "#src/composables/useWorldDomains";
 import { DomainKind } from "#src/models/domains/DomainKind";

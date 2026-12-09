@@ -1,10 +1,10 @@
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { AMBER_CHARACTER_ID } from "#src/services/kit/characters/amberKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe } from "vitest";
 

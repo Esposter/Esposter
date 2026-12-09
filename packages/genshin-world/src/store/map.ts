@@ -1,8 +1,8 @@
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { Currency } from "#src/models/inventory/Currency";

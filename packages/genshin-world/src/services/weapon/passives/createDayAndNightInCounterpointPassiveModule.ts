@@ -1,12 +1,12 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { checkIsStellarGlimmerReaction } from "#src/services/kit/checkIsStellarGlimmerReaction";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { takeOne } from "@esposter/shared";
 
 const HARMONIC_CLOCK_COOLDOWN_ID = "harmonicMovementCooldown";

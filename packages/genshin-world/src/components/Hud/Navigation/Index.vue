@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NavigationMark } from "#src/models/map/NavigationMark";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { Camera } from "three";
 
 import { computeNavigationMark } from "#src/services/map/computeNavigationMark";

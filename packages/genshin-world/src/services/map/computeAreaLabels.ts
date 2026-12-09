@@ -1,6 +1,6 @@
 import type { MapAreaLabel } from "#src/models/map/MapAreaLabel";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
 

@@ -7,8 +7,8 @@ import type { PartyMoonsign } from "#src/models/party/PartyMoonsign";
 import type { GroundPoint } from "genshin-engine";
 
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { ASCENDANT_GLEAM_STATUS_ID } from "#src/services/party/constants";
 import { getAscendantGleamBonus } from "#src/services/party/getAscendantGleamBonus";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";

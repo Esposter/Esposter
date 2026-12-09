@@ -1,6 +1,6 @@
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 import type { Element } from "#src/models/shared/Element";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // An infusion a character's normal attacks, charged attack and plunges deal the element of, for the seconds left of it
 export interface KitInfusion extends KitSwapEndable {

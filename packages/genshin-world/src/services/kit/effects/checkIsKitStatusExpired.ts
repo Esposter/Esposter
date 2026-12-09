@@ -2,8 +2,8 @@ import type { KitEffectExpiredEvent } from "#src/models/kit/KitEffectExpiredEven
 import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether an event is a status of an id on a character running out of the team's effects
 export const checkIsKitStatusExpired = (

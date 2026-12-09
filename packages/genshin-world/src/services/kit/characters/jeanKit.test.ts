@@ -8,7 +8,6 @@ import type { KitPartyMemberStruckEvent } from "#src/models/kit/KitPartyMemberSt
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -25,6 +24,7 @@ import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant
 import { healKitParty } from "#src/services/kit/effects/healKitParty";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKit } from "#src/services/kit/stepKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";

@@ -1,7 +1,6 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { GroundPoint } from "genshin-engine";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
   CRYSTALLIZE_SHARD_PICKUP_DELAY_SECONDS,
@@ -10,6 +9,7 @@ import {
   CRYSTALLIZE_SHIELD_SECONDS,
 } from "#src/services/combat/shield/constants";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { computeGroundDistance } from "genshin-engine";
 
 // The Crystallize shards the body of the character on the field stands within reach of, picked up once each may be:

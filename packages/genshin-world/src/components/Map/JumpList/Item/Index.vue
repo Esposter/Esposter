@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GameText } from "genshin-text";
 
 import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmarkTextKey";

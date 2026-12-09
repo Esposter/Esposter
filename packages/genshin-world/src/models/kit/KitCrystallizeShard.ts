@@ -1,5 +1,5 @@
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { Element } from "#src/models/shared/Element";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import type { GroundPoint } from "genshin-engine";
 
 // A Crystallize shard on the ground where a Crystallize dropped it, which the character on the field picks up by

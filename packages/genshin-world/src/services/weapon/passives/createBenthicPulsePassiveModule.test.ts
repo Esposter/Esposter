@@ -2,9 +2,9 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { createBenthicPulsePassiveModule } from "#src/services/weapon/passives/createBenthicPulsePassiveModule";
 import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";

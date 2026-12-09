@@ -1,6 +1,5 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -8,6 +7,7 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
 import { extendKitStatus } from "#src/services/kit/effects/extendKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import {
   DOLOROUS_STROKE_ATTACK_TAGS,

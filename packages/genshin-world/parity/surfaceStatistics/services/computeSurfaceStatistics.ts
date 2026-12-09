@@ -1,14 +1,14 @@
-import type { SurfaceStatisticsInput } from "#parity/surfaceStatistics/SurfaceStatisticsInput";
+import type { SurfaceStatisticsInput } from "#parity/surfaceStatistics/models/SurfaceStatisticsInput";
 
-import { CombineMode } from "#parity/surfaceStatistics/CombineMode";
-import { SURFACE_STATISTICS_PARTIAL_COUNT } from "#parity/surfaceStatistics/constants";
-import { createRecorder } from "#parity/surfaceStatistics/createRecorder";
-import { createStorageBuffer } from "#parity/surfaceStatistics/createStorageBuffer";
-import { destroyBuffers } from "#parity/surfaceStatistics/destroyBuffers";
-import { getSlotSum } from "#parity/surfaceStatistics/getSlotSum";
-import { getSurfaceStatisticsDevice } from "#parity/surfaceStatistics/getSurfaceStatisticsDevice";
-import { submitAndReadBuffers } from "#parity/surfaceStatistics/submitAndReadBuffers";
-import { uploadStorageBuffer } from "#parity/surfaceStatistics/uploadStorageBuffer";
+import { CombineMode } from "#parity/surfaceStatistics/models/CombineMode";
+import { SURFACE_STATISTICS_PARTIAL_COUNT } from "#parity/surfaceStatistics/services/constants";
+import { createRecorder } from "#parity/surfaceStatistics/services/createRecorder";
+import { createStorageBuffer } from "#parity/surfaceStatistics/services/createStorageBuffer";
+import { destroyBuffers } from "#parity/surfaceStatistics/services/destroyBuffers";
+import { getSlotSum } from "#parity/surfaceStatistics/services/getSlotSum";
+import { getSurfaceStatisticsDevice } from "#parity/surfaceStatistics/services/getSurfaceStatisticsDevice";
+import { submitAndReadBuffers } from "#parity/surfaceStatistics/services/submitAndReadBuffers";
+import { uploadStorageBuffer } from "#parity/surfaceStatistics/services/uploadStorageBuffer";
 import { getBlurWeights } from "#src/services/shared/getBlurWeights";
 import { takeOne } from "@esposter/shared";
 

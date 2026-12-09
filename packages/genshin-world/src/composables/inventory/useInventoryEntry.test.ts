@@ -8,6 +8,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { ShopGood } from "#src/models/shop/ShopGood";
 
+import { useInventoryEntry } from "#src/composables/inventory/useInventoryEntry";
 import { DishTarget } from "#src/models/cooking/DishTarget";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
@@ -29,7 +30,6 @@ import {
 import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
-import { useInventoryEntry } from "#src/services/inventory/useInventoryEntry";
 import { FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
 import { createParty } from "#src/services/party/createParty";

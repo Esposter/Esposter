@@ -1,8 +1,8 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { GroundPoint } from "genshin-engine";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The factor the cooldown of a skill or a burst cast at a point is multiplied by: each field standing over the point
 // That lowers cooldowns multiplies it, whichever character cast the field

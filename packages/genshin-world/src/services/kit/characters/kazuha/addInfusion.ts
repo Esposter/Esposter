@@ -1,9 +1,9 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { INFUSION_CONSTELLATION, INFUSION_SECONDS } from "#src/services/kit/characters/kazuha/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Kazuha's Anemo infusion from Constellation 6 lasts for the seconds after each press, hold or slash that gives it
 export const addInfusion = ({ activeCombatant: combatant, kitEffectState }: KitContext): void => {

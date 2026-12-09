@@ -4,7 +4,7 @@ import type { HomeRealmVisit } from "#src/models/home/HomeRealmVisit";
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { Input } from "genshin-engine";
 import type { Object3D } from "three";
 import type { Ref } from "vue";

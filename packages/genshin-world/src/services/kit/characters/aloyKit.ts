@@ -4,7 +4,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { addCryoStacks } from "#src/services/kit/characters/aloy/addCryoStacks";
 import { ASCENSION_4_MAX_STACKS } from "#src/services/kit/characters/aloy/constants";
@@ -17,6 +16,7 @@ import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The coil stacks a Chillwater Bomblet adds, and the stacks at which Rushing Ice takes them and infuses Aloy's attacks.
 // Provisional: gcsim gives the coils no end while Aloy is on the field, so they are a resource Rushing Ice spends

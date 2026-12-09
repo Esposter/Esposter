@@ -4,7 +4,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { addSearingEmberStack } from "#src/services/kit/characters/diluc/addSearingEmberStack";
 import { checkIsConstellation6Buffed } from "#src/services/kit/characters/diluc/checkIsConstellation6Buffed";
@@ -19,6 +18,7 @@ import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { takeOne } from "@esposter/shared";
 
 // Dawn's infusion lasts 8 seconds, and A4 extends it by 4 seconds and gives a 20% Pyro damage bonus for as long

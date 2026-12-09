@@ -7,7 +7,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   CRYSTALLIZE_EXCESS_SHARD_SECONDS,
   CRYSTALLIZE_SHARD_DROP_SECONDS,
@@ -18,6 +17,7 @@ import { getCrystallizeShieldHealth } from "#src/services/combat/shield/getCryst
 import { getEnemyDropPoint } from "#src/services/enemy/getEnemyDropPoint";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { capExcessKitEffects } from "#src/services/kit/effects/capExcessKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 const checkIsKitCrystallizeShard = (effect: KitEffect): effect is KitCrystallizeShard =>
   effect.kind === KitEffectKind.CrystallizeShard;

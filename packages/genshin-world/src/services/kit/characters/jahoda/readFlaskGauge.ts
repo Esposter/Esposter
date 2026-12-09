@@ -1,7 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { FLASK_GAUGE_STATUS_ID } from "#src/services/kit/characters/jahoda/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const readFlaskGauge = (kitEffectState: KitEffectState, characterId: number): number =>
   kitEffectState.effects.reduce(

@@ -1,4 +1,4 @@
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // An anti-cold a dish gives the team, which holds the Sheer Cold gauge's fill down by its ratio for the seconds left
 // Of it. The team holds one, so the next anti-cold a dish gives restarts it

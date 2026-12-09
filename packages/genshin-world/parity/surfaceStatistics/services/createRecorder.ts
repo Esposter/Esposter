@@ -1,15 +1,15 @@
-import type { CombineMode } from "#parity/surfaceStatistics/CombineMode";
-import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/SurfaceStatisticsParameters";
+import type { CombineMode } from "#parity/surfaceStatistics/models/CombineMode";
+import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/models/SurfaceStatisticsParameters";
 
 import {
   SURFACE_STATISTICS_PARAMETERS_BINDING,
   SURFACE_STATISTICS_PARTIAL_COUNT,
   SURFACE_STATISTICS_TILE_SIZE,
   SURFACE_STATISTICS_WORKGROUP_SIZE,
-} from "#parity/surfaceStatistics/constants";
-import { createParameterBuffer } from "#parity/surfaceStatistics/createParameterBuffer";
-import { getParameters } from "#parity/surfaceStatistics/getParameters";
-import { getSurfaceStatisticsPipelines } from "#parity/surfaceStatistics/getSurfaceStatisticsPipelines";
+} from "#parity/surfaceStatistics/services/constants";
+import { createParameterBuffer } from "#parity/surfaceStatistics/services/createParameterBuffer";
+import { getParameters } from "#parity/surfaceStatistics/services/getParameters";
+import { getSurfaceStatisticsPipelines } from "#parity/surfaceStatistics/services/getSurfaceStatisticsPipelines";
 
 // Every pass a statistic takes, recorded onto one encoder, each with its own uniform so no write waits on a pass
 export const createRecorder = (device: GPUDevice, encoder: GPUCommandEncoder) => {

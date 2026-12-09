@@ -3,7 +3,6 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsInLunarPhaseShift } from "#src/services/kit/characters/zibai/checkIsInLunarPhaseShift";
 import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
@@ -15,6 +14,7 @@ import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const ZIBAI_CHARACTER_ID = 10_000_126;
 // The Phase Shift Radiance the shift accrues and Spirit Steed's Stride spends, the cooldowns that let each gain come

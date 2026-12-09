@@ -9,7 +9,6 @@ import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
   ASCENSION_1,
@@ -27,6 +26,7 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";

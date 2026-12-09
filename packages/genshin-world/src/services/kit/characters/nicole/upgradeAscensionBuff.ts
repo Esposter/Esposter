@@ -3,7 +3,6 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   ASCENSION_1_AMOUNT,
   ASCENSION_1_SOURCE,
@@ -18,6 +17,7 @@ import { startC2Ticker } from "#src/services/kit/characters/nicole/startC2Ticker
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
 // Upgrades a member's ascension buff for the seconds given, or, when none is given, for as long as her skill's buff on

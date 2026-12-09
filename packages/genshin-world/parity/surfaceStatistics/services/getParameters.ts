@@ -1,4 +1,4 @@
-import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/SurfaceStatisticsParameters";
+import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/models/SurfaceStatisticsParameters";
 
 // The uniform's fields a pass does not read are left at zero
 export const getParameters = (overrides: Partial<SurfaceStatisticsParameters>): SurfaceStatisticsParameters => ({

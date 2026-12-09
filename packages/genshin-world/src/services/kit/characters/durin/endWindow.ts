@@ -1,6 +1,6 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The recasts end the window's stance, as gcsim deletes the window when either is cast
 export const endWindow = ({ activeCombatant: combatant, kitEffectState }: KitContext): void => {

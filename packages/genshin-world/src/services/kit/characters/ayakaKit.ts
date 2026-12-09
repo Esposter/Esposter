@@ -3,7 +3,6 @@ import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsUsurahiButouOn } from "#src/services/kit/characters/ayaka/checkIsUsurahiButouOn";
 import {
@@ -20,6 +19,7 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Blizzard Blade Seki no To, from two constellations, casts two smaller storms beside the storm, as the wiki's
 // Constellation page and gcsim v2.47.2 (MIT) ayaka/burst.go give it

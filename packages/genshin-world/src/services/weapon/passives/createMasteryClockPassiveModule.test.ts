@@ -3,10 +3,10 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createMasteryClockPassiveModule } from "#src/services/weapon/passives/createMasteryClockPassiveModule";
 import { createTeamContext } from "#src/services/weapon/passives/createTeamContext.test";

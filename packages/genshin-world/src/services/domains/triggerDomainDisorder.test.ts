@@ -2,10 +2,10 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { getDomainDisorderSource } from "#src/services/domains/getDomainDisorderSource";
 import { triggerDomainDisorder } from "#src/services/domains/triggerDomainDisorder";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 

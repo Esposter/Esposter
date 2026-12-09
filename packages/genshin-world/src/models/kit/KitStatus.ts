@@ -1,6 +1,6 @@
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitNightsoulRate } from "#src/models/kit/KitNightsoulRate";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // A status a character carries for the seconds left of it, as gcsim's character statuses are: a passive's or a
 // Constellation's own cooldown, or a mark a kit reads later. A second one of its id on the same character restarts it

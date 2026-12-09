@@ -1,6 +1,5 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   PRECISE_MOVEMENT_ARMED_ID,
   PRECISE_MOVEMENT_ARMED_POINTS,
@@ -9,6 +8,7 @@ import {
 } from "#src/services/kit/characters/iansan/constants";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The points a second's restore gives her, as gcsim's a1Points reads them: the armed four once, else one a second
 export const restorePreciseMovementPoints = (kitEffectState: KitEffectState, characterId: number): number => {

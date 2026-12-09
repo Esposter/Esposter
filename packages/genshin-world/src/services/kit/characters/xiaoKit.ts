@@ -7,7 +7,6 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -28,6 +27,7 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
 import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
 import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { damagePartyMember } from "#src/services/party/damagePartyMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";

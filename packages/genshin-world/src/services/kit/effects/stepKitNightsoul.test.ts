@@ -1,12 +1,12 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { stepKitNightsoul } from "#src/services/kit/effects/stepKitNightsoul";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe, expect, test } from "vitest";
 
 describe(stepKitNightsoul, () => {

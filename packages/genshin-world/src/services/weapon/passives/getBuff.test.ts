@@ -2,7 +2,7 @@ import type { Attribute } from "#src/models/character/Attribute";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe } from "vitest";
 
 // The buff an attribute has among a kit's effects, if it has one

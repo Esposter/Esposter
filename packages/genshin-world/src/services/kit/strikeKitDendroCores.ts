@@ -5,11 +5,11 @@ import type { Party } from "#src/models/party/Party";
 
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DENDRO_CORE_LIFETIME_SECONDS, HYPERBLOOM_FLIGHT_SECONDS } from "#src/services/combat/dendroCore/constants";
 import { DendroCoreElementReactionTypeMap } from "#src/services/combat/dendroCore/DendroCoreElementReactionTypeMap";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { addSprawlingGreeneryBuffs } from "#src/services/party/addSprawlingGreeneryBuffs";
 
 // The standing Dendro Cores a strike's Electro or Pyro reaches, written in place and priced from the combatant: Electro

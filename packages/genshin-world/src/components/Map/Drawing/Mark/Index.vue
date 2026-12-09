@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { MAP_MARK_RADIUS_PIXELS, MAP_PIN_CENTRE } from "#src/services/map/constants";

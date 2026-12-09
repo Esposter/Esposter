@@ -2,10 +2,10 @@ import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DRAGON_SUMMON_ID } from "#src/services/kit/characters/durin/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // A burst's Dragon, cast on its target, ends the one of the same character, and its DoT ticks on its schedule. The
 // Record holds gcsim's (MIT) durin/burst.go ticks: the white burst's 20 on the primary target and the black's 16, each

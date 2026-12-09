@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { JADE_SOURCE } from "#src/services/weapon/passives/constants";
 
 // Whether an effect is a buff of a character that Jade Circulation raised

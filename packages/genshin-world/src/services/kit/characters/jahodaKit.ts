@@ -11,7 +11,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   FLASK_ABSORBED_STATUS_PREFIX,
   FLASK_GAUGE_STATUS_ID,
@@ -46,6 +45,7 @@ import { schedulePeriodicKitTask } from "#src/services/kit/effects/schedulePerio
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 import { getNearestLivingEnemies } from "#src/services/kit/getNearestLivingEnemies";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { selectRandomKitEnemy } from "#src/services/kit/selectRandomKitEnemy";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";

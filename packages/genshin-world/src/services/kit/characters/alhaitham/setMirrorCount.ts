@@ -1,6 +1,5 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import {
   HELD_UNTIL_SWAP_SECONDS,
@@ -10,6 +9,7 @@ import {
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Sets the Mirrors a character holds, with the Dendro infusion of its normal attacks, charged attack and plunges while
 // It holds any. Zero ends the Mirrors, their decay and that infusion, as a swap or the burst's consumption does

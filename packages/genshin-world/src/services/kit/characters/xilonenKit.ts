@@ -4,7 +4,6 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { exitNightsoulBlessing } from "#src/services/kit/characters/xilonen/exitNightsoulBlessing";
 import { removeBladeRollerStance } from "#src/services/kit/characters/xilonen/removeBladeRollerStance";
@@ -18,6 +17,7 @@ import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNig
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitDefense } from "#src/services/kit/effects/getKitDefense";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
 export const XILONEN_CHARACTER_ID = 10_000_103;

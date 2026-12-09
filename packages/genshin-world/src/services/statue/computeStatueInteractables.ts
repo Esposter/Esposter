@@ -1,5 +1,5 @@
 import type { Interactable } from "#src/models/interaction/Interactable";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { getStatueRegionId } from "#src/services/statue/getStatueRegionId";
 import { InteractionKind } from "genshin-interface";

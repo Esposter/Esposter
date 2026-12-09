@@ -3,7 +3,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -11,6 +10,7 @@ import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusSt
 import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { takeOne } from "@esposter/shared";
 

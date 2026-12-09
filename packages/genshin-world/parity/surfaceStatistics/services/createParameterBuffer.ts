@@ -1,6 +1,6 @@
-import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/SurfaceStatisticsParameters";
+import type { SurfaceStatisticsParameters } from "#parity/surfaceStatistics/models/SurfaceStatisticsParameters";
 
-import { SURFACE_STATISTICS_PARAMETERS_BYTES } from "#parity/surfaceStatistics/constants";
+import { SURFACE_STATISTICS_PARAMETERS_BYTES } from "#parity/surfaceStatistics/services/constants";
 
 // A uniform buffer holding the parameters, in the layout the shader's struct declares
 export const createParameterBuffer = (device: GPUDevice, parameters: SurfaceStatisticsParameters): GPUBuffer => {

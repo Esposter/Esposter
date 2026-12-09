@@ -1,6 +1,6 @@
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { WorldInteractablesOptions } from "#src/models/interaction/WorldInteractablesOptions";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { useInteraction } from "#src/composables/useInteraction";
 import { computeViewpointInteractables } from "#src/services/archive/computeViewpointInteractables";

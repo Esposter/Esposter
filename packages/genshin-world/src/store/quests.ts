@@ -13,7 +13,7 @@ import { getQuestTargetId } from "#src/services/quest/getQuestTargetId";
 import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
 import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
-import { readQuestChaptersOrEmpty } from "#src/store/readQuestChaptersOrEmpty";
+import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";

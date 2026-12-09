@@ -1,7 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The status of an id a character carries among the team's effects, if it carries one
 export const findKitStatus = (effects: readonly KitEffect[], characterId: number, id: string): KitStatus | undefined =>

@@ -1,8 +1,8 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { Landmark } from "#src/models/world/Landmark";
 
-import { checkIsPlaceLandmark } from "#src/models/world/PlaceLandmark";
 import { LandmarkKindSceneExportFamilyMap } from "#src/services/world/LandmarkKindSceneExportFamilyMap";
+import { checkIsPlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 // The landmarks the game's exports draw in place of ours: each standing within the ground's extent of an exported
 // Family its kind stands in for, as the great oak stands within the exported oak's and a capital within its buildings'

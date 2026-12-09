@@ -1,12 +1,12 @@
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
+import { useGcgSkill } from "#src/composables/gcg/useGcgSkill";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { Element } from "#src/models/shared/Element";
 import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { playGcgCard } from "#src/services/gcg/playGcgCard";
 import { switchGcgCharacter } from "#src/services/gcg/switchGcgCharacter";
-import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

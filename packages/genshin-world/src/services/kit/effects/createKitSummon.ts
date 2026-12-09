@@ -4,9 +4,9 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 import type { Except } from "type-fest";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { copyKitBody } from "#src/services/kit/copyKitBody";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // A summon cast where its body stands, which lands its hits from there for its seconds, priced by the combatant that
 // Cast it as it stood then, with the fields its kit names beside them. It copies the body, so the summon stays where it

@@ -3,7 +3,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitField } from "#src/models/kit/KitField";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsLionsFangAfter } from "#src/services/kit/characters/jean/checkIsLionsFangAfter";
 import { checkIsLionsFangField } from "#src/services/kit/characters/jean/checkIsLionsFangField";
 import {
@@ -15,6 +14,7 @@ import { startLionsFangAfter } from "#src/services/kit/characters/jean/startLion
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Each step while Dandelion Breeze's field stands, from six constellations, holds the cut on the active character while
 // She stands inside the field. A character who held it and is now outside, or no longer active, has left it, so her

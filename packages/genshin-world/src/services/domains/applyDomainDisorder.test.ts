@@ -1,9 +1,9 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { applyDomainDisorder } from "#src/services/domains/applyDomainDisorder";
 import { getDomainDisorderSource } from "#src/services/domains/getDomainDisorderSource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 

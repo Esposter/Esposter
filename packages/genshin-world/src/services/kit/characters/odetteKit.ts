@@ -7,7 +7,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsStellarVortex } from "#src/services/kit/characters/odette/checkIsStellarVortex";
 import { STELLAR_VORTEX_ID } from "#src/services/kit/characters/odette/constants";
@@ -16,6 +15,7 @@ import { detonateStellarVortex } from "#src/services/kit/detonateStellarVortex";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { findStandingKitSummon } from "#src/services/kit/effects/findStandingKitSummon";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const ODETTE_CHARACTER_ID = 10_000_150;
 

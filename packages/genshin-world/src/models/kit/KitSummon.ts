@@ -3,9 +3,9 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // An entity placed where its character cast it, which lands its own hits on the seconds its hitmarks fall at, for the
 // Seconds left of it. It is priced by the combatant that cast it, as it stood then. A summon that travels moves its

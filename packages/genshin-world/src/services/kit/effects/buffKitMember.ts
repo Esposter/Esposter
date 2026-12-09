@@ -2,8 +2,8 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Except } from "type-fest";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const buffKitMember = (
   kitEffectState: KitEffectState,

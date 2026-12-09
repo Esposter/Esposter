@@ -7,7 +7,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementResistanceAttributes } from "#src/services/combat/damage/ElementResistanceAttributeMap";
 import { castShockEffect } from "#src/services/kit/characters/ningguang/castShockEffect";
@@ -30,6 +29,7 @@ import {
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { takeOne } from "@esposter/shared";
 
 export const NINGGUANG_CHARACTER_ID = 10_000_027;

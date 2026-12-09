@@ -1,5 +1,6 @@
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
+import { useGcgSkill } from "#src/composables/gcg/useGcgSkill";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
@@ -12,7 +13,6 @@ import { BURNING_ASSAULT_SKILL, pyroScorpion } from "#src/services/gcg/cards/spi
 import { sweepingTime } from "#src/services/gcg/cards/sweepingTime";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
-import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

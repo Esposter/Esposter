@@ -2,8 +2,8 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitField } from "#src/models/kit/KitField";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { MELODY_LOOP_TICK_INTERVAL_SECONDS } from "#src/services/kit/characters/barbara/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The Melody Loop the striker cast that stands on the team: a field it cast that ticks on the loop's interval, which
 // Its burst's single heal does not

@@ -1,12 +1,12 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
+import { useGcgSkill } from "#src/composables/gcg/useGcgSkill";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { declareGcgRoundEnd } from "#src/services/gcg/declareGcgRoundEnd";
 import { listGcgActiveSkills } from "#src/services/gcg/effects/listGcgActiveSkills";
 import { listGcgDiceSubsets } from "#src/services/gcg/listGcgDiceSubsets";
 import { playGcgCard } from "#src/services/gcg/playGcgCard";
-import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 
 // The greedy policy a side takes its turn by.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GameText } from "genshin-text";
 
 import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmarkTextKey";

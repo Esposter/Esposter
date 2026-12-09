@@ -3,9 +3,9 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitStanceActions } from "#src/models/kit/KitStanceActions";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { tagKitHits } from "#src/services/kit/tagKitHits";
 
 // A stance entered on a combatant's character for its seconds, restarting the one it holds: its combatant is built

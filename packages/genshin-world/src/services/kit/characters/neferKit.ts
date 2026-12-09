@@ -2,12 +2,12 @@ import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const NEFER_CHARACTER_ID = 10_000_122;
 // The Verdant Dew a Shadow Dance holds, and the Phantasm Performances it has played, which end the state at three

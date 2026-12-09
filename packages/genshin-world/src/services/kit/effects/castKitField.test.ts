@@ -2,8 +2,8 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { castKitField } from "#src/services/kit/effects/castKitField";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe, expect, test, vi } from "vitest";
 
 const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === KitEffectKind.Field;

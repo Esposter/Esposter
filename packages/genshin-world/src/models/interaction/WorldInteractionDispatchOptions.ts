@@ -5,10 +5,10 @@ import type { OfferingKind } from "#src/models/offering/OfferingKind";
 import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { QuestRewardItem } from "#src/models/quest/QuestRewardItem";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { Resident } from "#src/models/world/Resident";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 

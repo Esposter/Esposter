@@ -2,7 +2,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { stepKitBubble } from "#src/services/kit/effects/stepKitBubble";
 import { stepKitField } from "#src/services/kit/effects/stepKitField";
 import { stepKitNightsoul } from "#src/services/kit/effects/stepKitNightsoul";
@@ -10,6 +9,7 @@ import { stepKitShield } from "#src/services/kit/effects/stepKitShield";
 import { stepKitSummon } from "#src/services/kit/effects/stepKitSummon";
 import { stepKitTaunt } from "#src/services/kit/effects/stepKitTaunt";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { runDownSeconds } from "#src/services/runDownSeconds";
 
 // The strike an effect lands as it ends, if it lands one: a taunt's, a bubble's or a shield's explosion, a shield's

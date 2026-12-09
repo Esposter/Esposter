@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether a character has a field of an id standing, for a kit that casts one under its name once and reads it from
 // Then on

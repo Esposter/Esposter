@@ -4,12 +4,6 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
-import {
-  checkIsJumpKind,
-  JUMP_LANDMARK_KINDS,
-  REGION_LANDMARKS_SUFFIX,
-  regionLandmarksSchema,
-} from "#src/models/world/JumpLandmark";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { regionDataSchema } from "#src/models/world/RegionData";
 import { readGameData } from "#src/services/data/readGameData";
@@ -17,6 +11,12 @@ import { readGameDataIndex } from "#src/services/data/readGameDataIndex";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readResidentBodies } from "#src/services/resident/readResidentBodies";
+import {
+  checkIsJumpKind,
+  JUMP_LANDMARK_KINDS,
+  REGION_LANDMARKS_SUFFIX,
+  regionLandmarksSchema,
+} from "#src/services/world/JumpLandmark";
 import { jsonDateParse } from "@esposter/shared";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";

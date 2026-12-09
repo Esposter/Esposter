@@ -6,8 +6,8 @@ import type { DomainLevelRow } from "#src/models/domains/DomainLevelRow";
 import type { DomainSchedule } from "#src/models/domains/DomainSchedule";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { Ref } from "vue";
 
 import { GameDataset } from "#src/models/data/GameDataset";
@@ -16,7 +16,6 @@ import { DomainKind } from "#src/models/domains/DomainKind";
 import { domainScheduleSchema } from "#src/models/domains/DomainSchedule";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
-import { checkIsDomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import { checkIsWeeklyBossEntryOpen } from "#src/services/bosses/checkIsWeeklyBossEntryOpen";
 import { checkIsWeeklyBossFirstClaimable } from "#src/services/bosses/checkIsWeeklyBossFirstClaimable";
 import { claimWeeklyBossFirstClear } from "#src/services/bosses/claimWeeklyBossFirstClear";
@@ -44,6 +43,7 @@ import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItem
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { computeBlossomClaimPrompt } from "#src/services/originalResin/computeBlossomClaimPrompt";
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
+import { checkIsDomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldMapStore } from "#src/store/map";

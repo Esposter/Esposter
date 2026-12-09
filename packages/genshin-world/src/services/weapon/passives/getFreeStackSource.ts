@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The first source of a passive's stacks, named by its prefix and a count, that no buff of its character holds, so each
 // Stack runs on a timer of its own. None once every one of the passive's maximum stacks holds its source

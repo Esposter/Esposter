@@ -1,5 +1,5 @@
 import type { MapCamera } from "#src/models/map/MapCamera";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { Ref } from "vue";
 
 import { findPointedLandmark } from "#src/services/map/findPointedLandmark";

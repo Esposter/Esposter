@@ -1,8 +1,8 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe, expect, test } from "vitest";
 
 const createElementCriticalDamage = (characterId: number, element: Element, amount: number): KitEffect => ({

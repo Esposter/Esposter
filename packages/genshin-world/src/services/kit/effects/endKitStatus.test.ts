@@ -1,7 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe, expect, test } from "vitest";
 
 describe(endKitStatus, () => {

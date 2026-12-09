@@ -1,13 +1,13 @@
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNewMoonLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
-import { domainEntranceLandmarkSchema } from "#src/models/world/DomainEntranceLandmark";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { statueLandmarkSchema } from "#src/models/world/StatueLandmark";
 import { statueOfTheNewMoonLandmarkSchema } from "#src/models/world/StatueOfTheNewMoonLandmark";
 import { waypointLandmarkSchema } from "#src/models/world/WaypointLandmark";
+import { domainEntranceLandmarkSchema } from "#src/services/world/DomainEntranceLandmark";
 import { z } from "zod";
 
 // The landmarks a jump lands at, as the game teleports to its waypoints, statues and unlocked domain entrances and

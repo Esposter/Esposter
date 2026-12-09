@@ -7,7 +7,6 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { buffConstellation6CriticalRate } from "#src/services/kit/characters/huTao/buffConstellation6CriticalRate";
@@ -24,6 +23,7 @@ import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { healKitPerStrike } from "#src/services/kit/healKitPerStrike";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { damagePartyMember } from "#src/services/party/damagePartyMember";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";

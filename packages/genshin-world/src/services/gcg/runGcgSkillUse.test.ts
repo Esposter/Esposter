@@ -3,6 +3,7 @@ import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
+import { useGcgSkill } from "#src/composables/gcg/useGcgSkill";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
@@ -18,7 +19,6 @@ import { endGcgRound } from "#src/services/gcg/endGcgRound";
 import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
-import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 

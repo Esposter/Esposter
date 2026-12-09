@@ -4,11 +4,11 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { ReputationCity } from "#src/models/reputation/ReputationCity";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
-import type { RegionLandmarks } from "#src/models/world/JumpLandmark";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNewMoonLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
+import type { RegionLandmarks } from "#src/services/world/JumpLandmark";
 
 import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { DomainKind } from "#src/models/domains/DomainKind";

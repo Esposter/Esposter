@@ -1,9 +1,9 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { GcgNation } from "#src/models/gcg/GcgNation";
 import { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
+import { GcgNation } from "#src/services/gcg/GcgNation";
 import { takeOne } from "@esposter/shared";
 
 const LITHIC_SPEAR_MAX_SHIELD_POINTS = 3;

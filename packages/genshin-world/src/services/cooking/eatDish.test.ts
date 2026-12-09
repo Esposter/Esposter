@@ -5,10 +5,10 @@ import type { Party } from "#src/models/party/Party";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { eatDish } from "#src/services/cooking/eatDish";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { assert, beforeEach, describe, expect, test } from "vitest";

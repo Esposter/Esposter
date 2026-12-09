@@ -2,8 +2,8 @@ import type { RegionData } from "#src/models/world/RegionData";
 import type { ResidentSpot } from "#src/models/world/ResidentSpot";
 import type { GroundPoint } from "genshin-engine";
 
-import { checkIsPlaceLandmark } from "#src/models/world/PlaceLandmark";
 import { findGoToPlace } from "#src/services/quest/findGoToPlace";
+import { checkIsPlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 // Where an objective's target stands among the regions in reach, for the navigation marker to point at.
 // A go-to place names a resident or landmark, or the resident whose talk it names, at the spot they are shown at now.

@@ -1,7 +1,7 @@
 import type { Shield } from "#src/models/combat/Shield";
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
+import type { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // A shield a character casts onto the team, which absorbs the damage the character on the field takes, whoever cast it,
 // For the seconds left of it, until its health is spent. It is a combat shield, so its element and its health are

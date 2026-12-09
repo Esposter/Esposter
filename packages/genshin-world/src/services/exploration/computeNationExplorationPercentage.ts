@@ -1,5 +1,5 @@
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { computeDoneWeight } from "#src/services/exploration/computeDoneWeight";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";

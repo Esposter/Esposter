@@ -3,9 +3,9 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
 
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { ASCENDANT_GLEAM_SECONDS, ASCENDANT_GLEAM_STATUS_ID } from "#src/services/party/constants";
 import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";
 

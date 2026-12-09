@@ -1,7 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { LIONS_FANG_AFTER_ID } from "#src/services/kit/characters/jean/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether an effect is the cut that lasts after a character leaves the field, its buff or the strikes it has left
 export const checkIsLionsFangAfter = (effect: KitEffect, characterId: number): boolean =>

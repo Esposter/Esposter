@@ -1,6 +1,6 @@
 import type { GenshinSettings } from "#src/models/menu/GenshinSettings";
 
-import { genshinSettingsSchema } from "#src/services/menu/genshinSettingsSchema";
+import { genshinSettingsSchema } from "#src/models/menu/genshinSettingsSchema";
 import { getResult, jsonDateParse, omitUndefined } from "@esposter/shared";
 
 // The settings a device kept, read over its defaults. Text that does not parse is logged, and a stored value the schema

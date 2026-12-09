@@ -4,7 +4,6 @@ import type { KitCrystallizeShard } from "#src/models/kit/KitCrystallizeShard";
 import type { KitShield } from "#src/models/kit/KitShield";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -16,6 +15,7 @@ import {
   CRYSTALLIZE_SHIELD_SECONDS,
 } from "#src/services/combat/shield/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { pickUpCrystallizeShards } from "#src/services/kit/pickUpCrystallizeShards";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test, vi } from "vitest";

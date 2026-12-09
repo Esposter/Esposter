@@ -3,7 +3,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addFatalReckoningStack } from "#src/services/kit/characters/albedo/addFatalReckoningStack";
 import { SOLAR_ISOTOMA_ID } from "#src/services/kit/characters/albedo/constants";
@@ -19,6 +18,7 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { computeGroundDistance } from "genshin-engine/pure";
 

@@ -4,9 +4,9 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { Party } from "#src/models/party/Party";
 import type { GroundPoint } from "genshin-engine";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import { applyCombatantBonuses } from "#src/services/kit/effects/applyCombatantBonuses";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { checkIsEnduringRock } from "#src/services/party/checkIsEnduringRock";
 import { ENDURING_ROCK_DAMAGE_BONUS } from "#src/services/party/constants";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";

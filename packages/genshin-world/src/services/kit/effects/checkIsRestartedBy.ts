@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether an effect restarts an earlier one: a buff, an infusion, a status or a stance of the same kind on the same
 // Character, and for a buff the same attribute from the same source, for an infusion the same element, for a status the

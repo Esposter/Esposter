@@ -3,7 +3,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitNightsoulPointsConsumedEvent } from "#src/models/kit/KitNightsoulPointsConsumedEvent";
 import type { KitNightsoulPointsGainedEvent } from "#src/models/kit/KitNightsoulPointsGainedEvent";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -12,6 +11,7 @@ import { exitKitNightsoulBlessing } from "#src/services/kit/effects/exitKitNight
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { gainKitNightsoulPoints } from "#src/services/kit/effects/gainKitNightsoulPoints";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // The events a step raises for the points a blessing gains or drains, and for a blessing its points run out of
 type NightsoulStepEvent = KitEffectExpiredEvent | KitNightsoulPointsConsumedEvent | KitNightsoulPointsGainedEvent;

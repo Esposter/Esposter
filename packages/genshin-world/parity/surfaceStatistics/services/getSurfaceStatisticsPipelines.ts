@@ -1,4 +1,4 @@
-import { SURFACE_STATISTICS_SHADER } from "#parity/surfaceStatistics/surfaceStatisticsShader";
+import { SURFACE_STATISTICS_SHADER } from "#parity/surfaceStatistics/services/surfaceStatisticsShader";
 
 interface SurfaceStatisticsPipelines {
   blur: GPUComputePipeline;

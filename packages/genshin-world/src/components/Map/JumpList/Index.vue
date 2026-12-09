@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GameText } from "genshin-text";
 
 import MapJumpListItem from "#src/components/Map/JumpList/Item/Index.vue";

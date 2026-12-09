@@ -1,7 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether an effect is one of a character's Star Jades: a field of hers with no edge that ticks on every step
 export const checkIsStarJade = (effect: KitEffect, characterId: number): boolean =>

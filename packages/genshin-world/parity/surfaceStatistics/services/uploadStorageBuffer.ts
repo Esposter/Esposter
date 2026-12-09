@@ -1,4 +1,4 @@
-import { createStorageBuffer } from "#parity/surfaceStatistics/createStorageBuffer";
+import { createStorageBuffer } from "#parity/surfaceStatistics/services/createStorageBuffer";
 
 // A storage buffer holding the values given, written before any pass that reads it is submitted
 export const uploadStorageBuffer = (device: GPUDevice, values: Float32Array): GPUBuffer => {

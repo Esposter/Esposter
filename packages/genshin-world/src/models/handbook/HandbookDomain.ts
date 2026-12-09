@@ -1,4 +1,4 @@
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { GameTextKey } from "genshin-text";
 
 // One domain in the Adventurer Handbook's Domains tab: its entrance, the title its row shows, and what the player can

@@ -3,7 +3,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import {
@@ -19,6 +18,7 @@ import { addCrystallizeShards } from "#src/services/kit/addCrystallizeShards";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 

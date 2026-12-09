@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
-import { GcgNation } from "#src/models/gcg/GcgNation";
+import { GcgNation } from "#src/services/gcg/GcgNation";
 import { takeOne } from "@esposter/shared";
 
 const INAZUMA_CHARACTERS_NEEDED = 2;

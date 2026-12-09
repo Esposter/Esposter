@@ -2,8 +2,8 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { ENEMY_AGGRO_RANGE } from "#src/services/enemy/constants";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { computeGroundDistance } from "genshin-engine";
 
 // The taunt an enemy strikes instead of the character: the nearest live taunt within its aggro range, or none when no

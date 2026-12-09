@@ -4,6 +4,7 @@ import type { GcgActionRefusalGameTextKeyMap } from "#src/services/gcg/GcgAction
 import type { GameLanguage, GameText } from "genshin-text";
 
 import GcgScreen from "#src/components/Gcg/Screen/Index.vue";
+import { useGcgSkill } from "#src/composables/gcg/useGcgSkill";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { advanceGcgOpponent } from "#src/services/gcg/advanceGcgOpponent";
 import { GCG_OPPONENT_SIDE_INDEX, GCG_PLAYER_SIDE_INDEX } from "#src/services/gcg/constants";
@@ -19,7 +20,6 @@ import { replaceGcgCharacter } from "#src/services/gcg/replaceGcgCharacter";
 import { rerollGcgDice } from "#src/services/gcg/rerollGcgDice";
 import { switchGcgCharacter } from "#src/services/gcg/switchGcgCharacter";
 import { tuneGcgDie } from "#src/services/gcg/tuneGcgDie";
-import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { getResultAsync } from "@esposter/shared";
 import { ref, shallowRef } from "vue";
 

@@ -1,5 +1,5 @@
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { Landmark } from "#src/models/world/Landmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";

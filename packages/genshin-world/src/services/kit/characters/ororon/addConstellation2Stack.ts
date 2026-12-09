@@ -2,7 +2,6 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   CONSTELLATION_2_MAXIMUM,
   CONSTELLATION_2_SOURCE,
@@ -10,6 +9,7 @@ import {
 } from "#src/services/kit/characters/ororon/constants";
 import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 export const addConstellation2Stack = ({ kitEffectState }: KitContext, { combatant }: KitStrike): void => {
   if (combatant.constellationCount < CONSTELLATION_2) return;

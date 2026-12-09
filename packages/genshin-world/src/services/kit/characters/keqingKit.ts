@@ -3,7 +3,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -20,6 +19,7 @@ import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
 import { CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Thundering Penance, as the dump's Keqing_PermanentSkill_1 row (promote 1, param 5.0) and gcsim v2.47.2 (MIT)
 // "keqing/asc.go" give it: from Ascension 1, the Lightning Stiletto's recast infuses her attacks with Electro for

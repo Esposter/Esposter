@@ -2,10 +2,10 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitShield } from "#src/models/kit/KitShield";
 import type { Except } from "type-fest";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // A shield a character casts onto the team's effects, recast over the one it holds as addKitEffect recasts it, told to
 // The deployed team's kits once it stands, as gcsim's shield handler emits OnShielded from its Add

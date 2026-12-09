@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Ends each effect of a character leaving the field that its leaving ends, a summon's character being the one that cast
 // It: each runs out with the swap's step, so none of them acts in it

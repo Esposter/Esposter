@@ -2,7 +2,6 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitInfusion } from "#src/models/kit/KitInfusion";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import {
   MUST_BE_SPOTLESS_MAX_SECONDS,
@@ -12,6 +11,7 @@ import {
 } from "#src/services/kit/characters/noelle/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Must Be Spotless: an enemy Noelle defeats during Sweeping Time adds a second to its buff and its Geo infusion, and
 // The seconds added so far are counted on her status, which the burst's start clears, so the extension stops at 10

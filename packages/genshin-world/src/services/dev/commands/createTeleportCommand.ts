@@ -1,7 +1,7 @@
 import type { DevCommand } from "#src/models/dev/DevCommand";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { findTeleportLandmark } from "#src/services/dev/findTeleportLandmark";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";

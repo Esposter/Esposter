@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
 import WorldLandmarkPillar from "#src/components/World/Landmark/Pillar/Index.vue";

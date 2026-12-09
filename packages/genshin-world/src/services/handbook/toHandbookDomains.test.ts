@@ -1,5 +1,5 @@
 import type { HandbookDomain } from "#src/models/handbook/HandbookDomain";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";

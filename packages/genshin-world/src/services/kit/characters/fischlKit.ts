@@ -7,7 +7,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsElectroReaction } from "#src/services/kit/characters/fischl/checkIsElectroReaction";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -17,6 +16,7 @@ import { findStandingKitSummon } from "#src/services/kit/effects/findStandingKit
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Undone Be Thy Sinful Hex, from Ascension 4: an Electro-related reaction the character on the field triggers while Oz
 // Stands strikes the enemy with Thundering Retribution, as Oz snapshot it, at most once every 0.5 seconds for each

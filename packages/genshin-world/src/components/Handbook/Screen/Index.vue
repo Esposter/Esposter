@@ -3,7 +3,7 @@ import type { HandbookCommission } from "#src/models/handbook/HandbookCommission
 import type { HandbookDayCommission } from "#src/models/handbook/HandbookDayCommission";
 import type { HandbookDomain } from "#src/models/handbook/HandbookDomain";
 import type { HandbookReward } from "#src/models/handbook/HandbookReward";
-import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
+import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { GameText } from "genshin-text";
 
 import HandbookScreenClose from "#src/components/Handbook/Screen/Close/Index.vue";

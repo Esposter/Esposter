@@ -1,5 +1,5 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/models/world/PlaceLandmark";
+import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 
 import { createAreaNameMap } from "#src/services/dev/createAreaNameMap";
 

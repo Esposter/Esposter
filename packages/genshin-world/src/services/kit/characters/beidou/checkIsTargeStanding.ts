@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 
 // Whether an effect is the Thunderbeast's Targe of a character's, still standing: the Targe is her summon that follows
 // The body on the field

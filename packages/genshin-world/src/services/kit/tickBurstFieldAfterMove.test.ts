@@ -3,8 +3,8 @@ import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitField } from "#src/models/kit/KitField";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
-import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { describe } from "vitest";
 
 // Casts a burst, moves the body after the cast, and ticks the burst's field once, returning the summon the tick makes
