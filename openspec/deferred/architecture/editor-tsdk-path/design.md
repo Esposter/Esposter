@@ -6,7 +6,7 @@ The committed value is the Windows build's path, installed on Windows only; the 
 
 ## Why deferred
 
-- One committed settings file cannot name a different path per platform for the VS Code extension, so the choice is between platforms, and the Windows path is the only one that works today. Committing `tsrs/tsdk` instead would remove a working language server from Windows to give macOS and Linux a path that still starts no `tsgo` language server.
+- One committed settings file cannot name a different path per platform for the VS Code extension, so the choice is between platforms, and the Windows path is the only one that works today. Committing `tsrs/tsdk` instead would remove a working language server from Windows to give macOS and Linux a path that still starts no `tsrs` language server.
 - The setting is the same one-line replacement the day upstream ships one path, so designing a per-platform mechanism first buys nothing.
 
 ## Revisit when
