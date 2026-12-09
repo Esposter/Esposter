@@ -1,8 +1,8 @@
 import type { UserConfig } from "tsdown";
 
 import { LATENT_CHANNELS } from "#src/constants";
-import { SessionTensor } from "#src/models/SessionTensor";
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
+import { SessionTensor } from "#src/services/SessionTensor";
 import { getTsdownConfiguration } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
 import { mkdirSync, writeFileSync } from "node:fs";

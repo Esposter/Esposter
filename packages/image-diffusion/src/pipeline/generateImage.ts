@@ -5,12 +5,12 @@ import type { SolverPrevious } from "#src/sampler/stepDpmSolverPlusPlus2m";
 
 import { IMAGE_SIZE_STEP, LATENT_CHANNELS, LATENT_DOWNSCALE, MAX_PROMPT_TOKENS, PROMPT_PREFIX } from "#src/constants";
 import { PromptTooLongError } from "#src/models/PromptTooLongError";
-import { SessionTensor } from "#src/models/SessionTensor";
 import { getFloat32Tensor } from "#src/pipeline/getFloat32Tensor";
 import { toRgbaPixels } from "#src/pipeline/toRgbaPixels";
 import { createSeededNoise } from "#src/sampler/createSeededNoise";
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
 import { stepDpmSolverPlusPlus2m } from "#src/sampler/stepDpmSolverPlusPlus2m";
+import { SessionTensor } from "#src/services/SessionTensor";
 import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { Tensor } from "onnxruntime-common";
 
