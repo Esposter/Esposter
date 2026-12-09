@@ -2,6 +2,8 @@
 import type { NuxtConfig } from "nuxt/schema";
 
 import { BUILD_ASSETS_DIRECTORY, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
+import { VUE_RENDER_MODE } from "#configuration/vue";
+import { vueRendererCheckPlugin } from "#configuration/vueRendererCheck";
 
 interface BuildLog {
   code?: string;
@@ -62,6 +64,8 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     },
     ssr: { build: { rolldownOptions: { onLog: failOnUntoleratedWarning } } },
   },
+  // The render mode the app declares is held against its client bundle at build time (`vueRendererCheck.ts`)
+  plugins: [vueRendererCheckPlugin(VUE_RENDER_MODE)],
   // The extern-wasm build of onnxruntime-web emits no wasm: its binary is hosted as the image studio's parts
   // The runtime is joined from them, and its glue is the one file the bundle emits (image-studio-client-generation)
   resolve: { conditions: ["onnxruntime-web-use-extern-wasm"] },

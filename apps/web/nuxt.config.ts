@@ -22,6 +22,7 @@ import { site } from "#configuration/site";
 import { skewProtection } from "#configuration/skewProtection";
 import { typescript, typescriptHooks } from "#configuration/typescript";
 import { vite, viteHooks } from "#configuration/vite";
+import { vue } from "#configuration/vue";
 
 export default defineNuxtConfig({
   aiReady,
@@ -49,4 +50,5 @@ export default defineNuxtConfig({
   skewProtection,
   typescript,
   vite,
+  vue,
 });

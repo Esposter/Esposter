@@ -4,7 +4,9 @@ import type { Pinia } from "pinia";
 
 import { MOCK_ENVIRONMENT_VARIABLES } from "#shared/services/environment/constants.test";
 import { checkIsServer } from "@esposter/shared";
+import { config } from "@vue/test-utils";
 import { afterAll, afterEach, beforeEach, vi } from "vitest";
+import { vaporInteropPlugin } from "vue";
 
 // The node environment has no storage at all: the shared Vitest configuration switches node's own Web Storage
 // Off, so the `afterEach` clear below — which every file here runs, whichever environment it is in — would die
@@ -42,6 +44,9 @@ class MemoryStorage implements Storage {
 
 globalThis.localStorage ??= new MemoryStorage();
 globalThis.sessionStorage ??= new MemoryStorage();
+// Every mount a suite makes is a virtual-DOM tree, so Vue's interop plugin is installed on each one: a Vapor component
+// mounted in it renders, and a virtual-DOM component inside a Vapor one does too. A virtual-DOM component is unchanged.
+config.global.plugins.push(vaporInteropPlugin);
 vi.mock(import("#server/services/queue/getJobQueue"), () => import("#server/services/queue/getJobQueue.test"));
 // A topic's object lives in the realtime Worker, so a published topic is recorded where a test can read it. The binding
 // Is written into the db-mock env when the one module reading it loads, so a file that never publishes never loads the
