@@ -325,6 +325,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/require-component-is": "error",
       "vue/require-default-export": "error",
       "vue/require-expose": "error",
+      "vue/require-macro-variable-name": "error",
       "vue/require-scoped-style": "error",
       "vue/require-toggle-inside-transition": "error",
       "vue/require-v-for-key": "error",
