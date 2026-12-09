@@ -213,7 +213,7 @@
 - `packages/genshin-world/src/services/bosses` — `EnemyKindMovesLoaderMap.test.ts`
 - `packages/genshin-world/src/services/character` — `checkIsPackTexture.ts`, `getEncodings.ts`
 - `packages/genshin-world/src/services/data` — `getGameDataLockObject.ts`
-- `packages/genshin-world/src/services/enemy` — `createSturdyEnemy.test.ts`, `selectSightNameTags.bench.json`, `selectSightNameTags.bench.ts`, `selectSightNameTags.ts`
+- `packages/genshin-world/src/services/enemy` — `createSturdyEnemy.test.ts`, `selectSightNameTags.bench.json`, `selectSightNameTags.bench.md`, `selectSightNameTags.bench.ts`, `selectSightNameTags.ts`
 - `packages/genshin-world/src/services/forging` — `readForgeTalents.ts`
 - `packages/genshin-world/src/services/gcg` — `GcgNation.ts`
 - `packages/genshin-world/src/services/gcg/cards` — `createHyouka.test.ts`, `createKabuki.test.ts`
