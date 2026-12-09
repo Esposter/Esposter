@@ -6,8 +6,6 @@ import { InteractionKind } from "genshin-interface";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-const LANDMARK_ID = "landmark";
-const OTHER_ID = "other";
 const createInteractable = (id: string, kind: InteractionKind): Interactable => ({
   id,
   kind,
@@ -16,6 +14,9 @@ const createInteractable = (id: string, kind: InteractionKind): Interactable => 
 });
 
 describe(useWorldInteractionStore, () => {
+  const LANDMARK_ID = "landmark";
+  const OTHER_ID = "other";
+
   beforeEach(() => {
     setActivePinia(createPinia());
   });
@@ -25,8 +26,8 @@ describe(useWorldInteractionStore, () => {
 
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction, register } = worldInteractionStore;
-    const general = vi.fn();
-    const specific = vi.fn();
+    const general = vi.fn<(interactable: Interactable) => void>();
+    const specific = vi.fn<(interactable: Interactable) => void>();
     register({
       kind: InteractionKind.Activate,
       matches: () => true,
@@ -42,8 +43,8 @@ describe(useWorldInteractionStore, () => {
     dispatchInteraction(createInteractable(LANDMARK_ID, InteractionKind.Activate));
     dispatchInteraction(createInteractable(OTHER_ID, InteractionKind.Activate));
 
-    expect(specific).toHaveBeenCalledOnce();
-    expect(general).toHaveBeenCalledOnce();
+    expect(specific).toHaveBeenCalledTimes(1);
+    expect(general).toHaveBeenCalledTimes(1);
   });
 
   test("an entry of another kind does not run for the interactable", () => {
@@ -51,7 +52,7 @@ describe(useWorldInteractionStore, () => {
 
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction, register } = worldInteractionStore;
-    const open = vi.fn();
+    const open = vi.fn<(interactable: Interactable) => void>();
     register({ kind: InteractionKind.Open, matches: () => true, order: InteractionDispatchOrder.OpenChest, run: open });
     dispatchInteraction(createInteractable(LANDMARK_ID, InteractionKind.Activate));
 
@@ -63,15 +64,15 @@ describe(useWorldInteractionStore, () => {
 
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction, register } = worldInteractionStore;
-    const first = vi.fn();
-    const second = vi.fn();
+    const first = vi.fn<(interactable: Interactable) => void>();
+    const second = vi.fn<(interactable: Interactable) => void>();
     const entry = { kind: InteractionKind.Use, matches: () => true, order: InteractionDispatchOrder.Use };
     register({ ...entry, run: first });
     register({ ...entry, run: second });
     dispatchInteraction(createInteractable(LANDMARK_ID, InteractionKind.Use));
 
     expect(first).not.toHaveBeenCalled();
-    expect(second).toHaveBeenCalledOnce();
+    expect(second).toHaveBeenCalledTimes(1);
   });
 
   test("stop clears every entry, and an undefined interactable runs nothing", () => {
@@ -79,7 +80,7 @@ describe(useWorldInteractionStore, () => {
 
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction, register, stop } = worldInteractionStore;
-    const run = vi.fn();
+    const run = vi.fn<(interactable: Interactable) => void>();
     register({ kind: InteractionKind.Dig, matches: () => true, order: InteractionDispatchOrder.DigChest, run });
     dispatchInteraction(undefined);
     stop();

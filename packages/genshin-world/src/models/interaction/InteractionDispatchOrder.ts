@@ -27,3 +27,4 @@ export const InteractionDispatchOrder = {
   UseForge: 23,
   Use: 24,
 } as const;
+export type InteractionDispatchOrder = (typeof InteractionDispatchOrder)[keyof typeof InteractionDispatchOrder];

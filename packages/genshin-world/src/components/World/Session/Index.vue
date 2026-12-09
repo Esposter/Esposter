@@ -964,7 +964,7 @@ useWorldSaveSync({
       :windrise-data
       :world-level
       :world-quality-tier
-      @before-loop="stepFrame"
+      @before-loop="(frame) => stepFrame(frame)"
       @camp-locks="(locks) => (campLockSources = locks)"
       @charge="chargeParty()"
       @clear-camp="(camp) => events.emit('clearCamp', camp)"

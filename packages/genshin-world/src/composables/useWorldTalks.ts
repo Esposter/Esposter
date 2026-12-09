@@ -77,6 +77,7 @@ export const useWorldTalks = ({
   const { setShopId } = worldShopStore;
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { claimKatheryneRewards } = worldAdventureRankStore;
   const { completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
@@ -219,11 +220,11 @@ export const useWorldTalks = ({
   const openTalk = (talkId: string) => {
     talk.value = talkMap.value.get(talkId);
     talkDuelGameId.value = getTalkDuelGameId(talkId);
-    worldScreenStore.screenKind = getTalkScreenKind(talkId, getResidents());
+    screenKind.value = getTalkScreenKind(talkId, getResidents());
     if (checkIsExpeditionTalk(talkId, getResidents())) {
       grantRewards(claimKatheryneRewards());
       claimKatheryneBonus();
-      worldScreenStore.screenKind = ScreenKind.Expedition;
+      screenKind.value = ScreenKind.Expedition;
     }
     const vendorShopId = getTalkVendorShopId(talkId, getResidents()) ?? 0;
     setShopId(vendorShopId);
@@ -231,7 +232,7 @@ export const useWorldTalks = ({
     // Hours, and no shop opens before the world's clock is read, so its talk is a dialogue until then
     const gameClockMinutes = getGameClockMinutes();
     if (
-      worldScreenStore.screenKind === ScreenKind.Shop &&
+      screenKind.value === ScreenKind.Shop &&
       (!checkIsVendorShopOpen(
         vendorShopId,
         getOfferingProgress(offeringProgressMap.value, OfferingKind.FrostbearingTree).level,
@@ -240,9 +241,9 @@ export const useWorldTalks = ({
         gameClockMinutes === undefined ||
         !checkIsVendorHourOpen(vendorShopId, gameClockMinutes))
     )
-      worldScreenStore.screenKind = ScreenKind.Dialogue;
+      screenKind.value = ScreenKind.Dialogue;
     reputationLevel.value = reputation.value.level;
-    if (worldScreenStore.screenKind === ScreenKind.Reputation) drawReputationOffer();
+    if (screenKind.value === ScreenKind.Reputation) drawReputationOffer();
   };
   registerInteraction({
     kind: InteractionKind.Talk,

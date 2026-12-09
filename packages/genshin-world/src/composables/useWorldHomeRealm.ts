@@ -29,14 +29,15 @@ import { shallowRef } from "vue";
 // The Serenitea Pot on the open world and the realm the player goes into from it
 export const useWorldHomeRealm = ({ characterBody }: { characterBody: Object3D }) => {
   const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
+  const { getGroundHeight: getWorldGroundHeight } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldMapStore = useWorldMapStore();
-  const { jumpTo } = worldMapStore;
+  const { jumpTo: jumpWorldTo } = worldMapStore;
   const worldReputationStore = useWorldReputationStore();
   const { reputation, reputationLevel } = storeToRefs(worldReputationStore);
   const worldScreenStore = useWorldScreenStore();
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldShopStore = useWorldShopStore();
   const { setShopId } = worldShopStore;
   // The realm the player is in, once they have gone into it from the pot: the place they went in from. While it is set
@@ -81,8 +82,8 @@ export const useWorldHomeRealm = ({ characterBody }: { characterBody: Object3D }
     order: InteractionDispatchOrder.ActivateHomePot,
     run: () => {
       toggleHomeRealm({
-        getGroundHeight,
-        jumpTo,
+        getGroundHeight: getWorldGroundHeight,
+        jumpTo: jumpWorldTo,
         standing: { position: characterBody.position, yaw: characterBody.rotation.y },
       });
     },
@@ -94,7 +95,7 @@ export const useWorldHomeRealm = ({ characterBody }: { characterBody: Object3D }
     run: () => {
       setShopId(VendorShopIdMap[String(HOME_TUBBY_NPC_ID)] ?? 0);
       reputationLevel.value = reputation.value.level;
-      worldScreenStore.screenKind = ScreenKind.Shop;
+      screenKind.value = ScreenKind.Shop;
     },
   });
   return { homePotPoint, homeRealmVisit, placeUsedGadget, teleport, toggleHomeRealm };

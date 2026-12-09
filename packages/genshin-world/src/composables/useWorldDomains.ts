@@ -90,6 +90,7 @@ export const useWorldDomains = ({
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldMapStore = useWorldMapStore();
   const { jumpLandmarks, unlockedLandmarks } = storeToRefs(worldMapStore);
   const { jumpTo } = worldMapStore;
@@ -471,7 +472,7 @@ export const useWorldDomains = ({
     matches: ({ id }) => id === DOMAIN_LEAVE_INTERACTABLE_ID,
     order: InteractionDispatchOrder.ActivateDomainLeave,
     run: () => {
-      worldScreenStore.screenKind = ScreenKind.Domain;
+      screenKind.value = ScreenKind.Domain;
     },
   });
   registerInteraction({
@@ -490,7 +491,7 @@ export const useWorldDomains = ({
       const domainEntranceLandmark = unlockedDomainEntrances.value.find((landmark) => landmark.id === id);
       if (!domainEntranceLandmark) return;
       openDomain(domainEntranceLandmark);
-      worldScreenStore.screenKind = ScreenKind.Domain;
+      screenKind.value = ScreenKind.Domain;
     },
   });
   return {

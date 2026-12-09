@@ -70,6 +70,7 @@ export const useWorldSpiralAbyss = ({
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldPartyStore = useWorldPartyStore();
@@ -285,7 +286,7 @@ export const useWorldSpiralAbyss = ({
     order: InteractionDispatchOrder.ActivateAbyssEntrance,
     run: () => {
       openAbyssEntrance();
-      worldScreenStore.screenKind = ScreenKind.SpiralAbyss;
+      screenKind.value = ScreenKind.SpiralAbyss;
     },
   });
   return {
