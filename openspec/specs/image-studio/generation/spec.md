@@ -8,7 +8,7 @@ Turns a prompt into an image on the visitor's device, which the visitor can foll
 
 ### Requirement: A prompt becomes an image on the device
 
-The page SHALL turn a prompt into an image on the device at the size its Detailed switch chooses, taking eight steps and a new seed for each Create, sending no request that carries the prompt.
+The page SHALL turn a prompt into an image on the device at the size its Detailed switch chooses, taking the steps its settings hold, twenty unless the reader picks another count, and a new seed for each Create, sending no request that carries the prompt.
 
 #### Scenario: A prompt becomes an image
 

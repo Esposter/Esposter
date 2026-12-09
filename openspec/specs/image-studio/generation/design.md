@@ -1,6 +1,6 @@
 # Image Studio generation
 
-A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold: twenty steps unless the reader picks more, up to thirty.
+A prompt becomes an image in a worker, one denoising step at a time. Each image takes the seed, size and steps its settings hold: twenty steps unless the reader picks another count, from one to thirty.
 
 ## How it works
 
