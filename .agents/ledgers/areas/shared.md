@@ -70,6 +70,7 @@
 - `packages/shared/src/services/panzoom` — `setupPanzoomDom.test.ts`, `stubPanzoomLayout.test.ts`, `stubPanzoomParent.test.ts`
 - `packages/shared/src/services/post`, `packages/shared/src/services/prettier`, `packages/shared/src/services/profanity`, `packages/shared/src/services/search`
 - `packages/shared/src/services/sanitizeHtml`
+- `packages/shared/src/services/shared`
 - `packages/shared/src/services/sigv4`, `packages/shared/src/services/zod`, `packages/shared/src/services/zstd`
 - `packages/shared` — `src/util/types`
 - `packages/shared/src/util/array`, `packages/shared/src/util/date`, `packages/shared/src/util/dom`, `packages/shared/src/util/environment`, `packages/shared/src/util/function`, `packages/shared/src/util/id`, `packages/shared/src/util/map`
