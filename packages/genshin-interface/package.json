@@ -101,6 +101,7 @@
     "@fontsource/signika": "catalog:",
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
+    "@vue/server-renderer": "catalog:",
     "tsdown": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
