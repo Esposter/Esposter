@@ -1,16 +1,16 @@
-import type { ProcedureRegistration } from "#src/models/ProcedureRegistration";
+import type { ProcedureRegistration } from "#src/internal/models/ProcedureRegistration";
 import type { TRPCMsw } from "#src/models/TRPCMsw";
 import type { TRPCMswOptions } from "#src/models/TRPCMswOptions";
 import type { AnyTRPCRouter, TRPCProcedureType } from "@trpc/server";
 import type { HTTPErrorHandler } from "@trpc/server/http";
 import type { HttpHandler, WebSocketHandler } from "msw";
 
-import { WEBSOCKET_ROUTER_REPLACED_CLOSE_CODE } from "#src/constants";
-import { MswWebSocketAdapter } from "#src/models/MswWebSocketAdapter";
+import { WEBSOCKET_ROUTER_REPLACED_CLOSE_CODE } from "#src/internal/constants";
+import { MswWebSocketAdapter } from "#src/internal/models/MswWebSocketAdapter";
+import { checkIsProcedureType } from "#src/internal/services/checkIsProcedureType";
+import { createMockRouter } from "#src/internal/services/createMockRouter";
+import { getProcedurePaths } from "#src/internal/services/getProcedurePaths";
 import { UnhandledProcedureAction } from "#src/models/UnhandledProcedureAction";
-import { checkIsProcedureType } from "#src/services/checkIsProcedureType";
-import { createMockRouter } from "#src/services/createMockRouter";
-import { getProcedurePaths } from "#src/services/getProcedurePaths";
 import { omitUndefined } from "@esposter/shared";
 import { WebSocketServerAdapter } from "@esposter/shared-node/websocket";
 import { createTRPCRecursiveProxy } from "@trpc/server";

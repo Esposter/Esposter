@@ -1,9 +1,9 @@
-import type { ProcedureRegistration } from "#src/models/ProcedureRegistration";
-import type { ProcedureResolverOptions } from "#src/models/ProcedureResolverOptions";
-import type { TRPCMswRoot } from "#src/models/TRPCMswRoot";
+import type { ProcedureRegistration } from "#src/internal/models/ProcedureRegistration";
+import type { ProcedureResolverOptions } from "#src/internal/models/ProcedureResolverOptions";
+import type { TRPCMswRoot } from "#src/internal/models/TRPCMswRoot";
 import type { AnyTRPCRouter, TRPCProcedureType } from "@trpc/server";
 
-import { toResolverOptions } from "#src/services/toResolverOptions";
+import { toResolverOptions } from "#src/internal/services/toResolverOptions";
 import { exhaustiveGuard } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
 

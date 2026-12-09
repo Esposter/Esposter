@@ -1,5 +1,5 @@
-import type { CreateContextOptions } from "#src/models/CreateContextOptions";
-import type { TRPCMswRoot } from "#src/models/TRPCMswRoot";
+import type { CreateContextOptions } from "#src/internal/models/CreateContextOptions";
+import type { TRPCMswRoot } from "#src/internal/models/TRPCMswRoot";
 import type { UnhandledProcedureAction } from "#src/models/UnhandledProcedureAction";
 import type { AnyTRPCRouter } from "@trpc/server";
 import type { FetchHandlerRequestOptions } from "@trpc/server/adapters/fetch";

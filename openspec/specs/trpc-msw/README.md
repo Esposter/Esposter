@@ -74,14 +74,14 @@ Never ported: **observable subscriptions**. A subscription resolver here returns
 
 ## Key files
 
-| File                                                  | Role                                                                          |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `packages/trpc-msw/src/createTRPCMsw.ts`              | The factory — the HTTP and WebSocket handlers, the registry and the proxy     |
-| `packages/trpc-msw/src/services/createMockRouter.ts`  | The router over the registered paths, reading each resolver when it is called |
-| `packages/trpc-msw/src/models/TRPCMswRouterRecord.ts` | The registration proxy's type, walked from the router's record                |
-| `packages/trpc-msw/src/models/MswWebSocketAdapter.ts` | An msw client connection presented as the socket tRPC's handler drives        |
-| `apps/web/app/services/trpc/setupMswTrpc.test.ts`     | The app's wiring — its endpoint, its `rootConfig`, and the vitest lifecycle   |
-| `apps/web/server/trpc/rootConfig.ts`                  | The transformer and error formatter the server and the mock router share      |
+| File                                                           | Role                                                                          |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `packages/trpc-msw/src/createTRPCMsw.ts`                       | The factory — the HTTP and WebSocket handlers, the registry and the proxy     |
+| `packages/trpc-msw/src/internal/services/createMockRouter.ts`  | The router over the registered paths, reading each resolver when it is called |
+| `packages/trpc-msw/src/internal/models/TRPCMswRouterRecord.ts` | The registration proxy's type, walked from the router's record                |
+| `packages/trpc-msw/src/internal/models/MswWebSocketAdapter.ts` | An msw client connection presented as the socket tRPC's handler drives        |
+| `apps/web/app/services/trpc/setupMswTrpc.test.ts`              | The app's wiring — its endpoint, its `rootConfig`, and the vitest lifecycle   |
+| `apps/web/server/trpc/rootConfig.ts`                           | The transformer and error formatter the server and the mock router share      |
 
 ## Sources
 

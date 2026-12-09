@@ -1,4 +1,4 @@
-import type { TRPCMswRouterRecord } from "#src/models/TRPCMswRouterRecord";
+import type { TRPCMswRouterRecord } from "#src/internal/models/TRPCMswRouterRecord";
 
 import { initTRPC } from "@trpc/server";
 import { describe, expect, expectTypeOf, test } from "vitest";

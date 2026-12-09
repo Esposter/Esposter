@@ -1,4 +1,4 @@
-import type { ProcedureResolver } from "#src/models/ProcedureResolver";
+import type { ProcedureResolver } from "#src/internal/models/ProcedureResolver";
 import type { AnyTRPCProcedure, TRPCRouterRecord } from "@trpc/server";
 
 export type TRPCMswRouterRecord<TContext, TRecord extends TRPCRouterRecord> = {

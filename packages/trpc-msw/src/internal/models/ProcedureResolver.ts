@@ -1,4 +1,4 @@
-import type { ProcedureResolverOptions } from "#src/models/ProcedureResolverOptions";
+import type { ProcedureResolverOptions } from "#src/internal/models/ProcedureResolverOptions";
 import type { AnyTRPCProcedure, inferProcedureInput, inferProcedureOutput } from "@trpc/server";
 import type { Promisable } from "type-fest";
 

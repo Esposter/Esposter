@@ -1,4 +1,4 @@
-import type { TRPCMswRouterRecord } from "#src/models/TRPCMswRouterRecord";
+import type { TRPCMswRouterRecord } from "#src/internal/models/TRPCMswRouterRecord";
 import type { AnyTRPCRouter } from "@trpc/server";
 import type { HttpHandler, WebSocketHandler } from "msw";
 
