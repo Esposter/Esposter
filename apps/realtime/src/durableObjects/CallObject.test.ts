@@ -60,9 +60,7 @@ describe(CallObject, () => {
     vi.stubEnv("REALTIMEKIT_API_TOKEN", credentials.apiToken);
     vi.stubEnv("REALTIMEKIT_APP_ID", credentials.appId);
     const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>((input) =>
-      Promise.resolve(
-        respondWith(input.endsWith("/participants") ? { id: "rtk-participant", token: "rtk-token" } : null),
-      ),
+      Promise.resolve(respondWith(input.endsWith("/participants") ? { id: "a", token: "b" } : null)),
     );
     vi.stubGlobal("fetch", fetchMock);
     return fetchMock;
@@ -185,7 +183,7 @@ describe(CallObject, () => {
       "fetch",
       vi.fn(async (input: string) => {
         await addsReleased;
-        return respondWith(input.endsWith("/participants") ? { id: "rtk-participant", token: "rtk-token" } : null);
+        return respondWith(input.endsWith("/participants") ? { id: "a", token: "b" } : null);
       }),
     );
     const state = createMockObjectState(callSessionId);
@@ -680,9 +678,7 @@ describe(CallObject, () => {
       getSessionSocketTag(bystander.sessionId),
     ]);
     // The kick answers with no data, and the participant added back answers with the token it rejoins with
-    fetchMock
-      .mockResolvedValueOnce(respondWith(null))
-      .mockResolvedValueOnce(respondWith({ id: "rtk-rejoined-participant", token: "rtk-rejoined-token" }));
+    fetchMock.mockResolvedValueOnce(respondWith(null)).mockResolvedValueOnce(respondWith({ id: "c", token: "d" }));
 
     await callObject.updatePresets({
       callSessionId,
@@ -700,10 +696,7 @@ describe(CallObject, () => {
       `${meetingUrl}/participants`,
     ]);
     expect(readFrames(userSocket)).toStrictEqual([
-      {
-        data: { authToken: "rtk-rejoined-token", callSessionId, hasPublishMicrophone: true, type: "rejoin" },
-        type: "joinCall",
-      },
+      { data: { authToken: "d", callSessionId, hasPublishMicrophone: true, type: "rejoin" }, type: "joinCall" },
     ]);
     expect(bystanderSocket.send).not.toHaveBeenCalled();
   });
