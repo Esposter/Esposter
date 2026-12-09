@@ -152,6 +152,7 @@ The consumers of a dashboard read its groups through `listVisuals`. A published 
 - The Visuals region and the inspector are editor-only, so the viewer's page holds no control the editor would need.
 - The tests pin which tiles carry the editable marker, which handles each tile draws, which gestures a handle starts, and the name and role a published tile takes.
 - The package's collision and compaction names are its own (`CollisionMode`, `CompactType`); the labels a reader sees are the plain words in the Surface table. The stored packing and overlap values are those value set members, so the shared model imports them rather than keeping a second list, and renaming one needs a backfill of every stored dashboard.
+- The published view keeps its dashboard in its own instance rather than the dashboard store, which holds only the open resource, so the two settings reach the grid as props from the view drawing it; reading them from the store would need the published dashboard written into it.
 
 ## Key files
 

@@ -41,7 +41,7 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 | :-- | :-------------------------------------------------- | :---- | :------------------------------------------- | :------------ |
 | 1   | Survey node kinds declared once                     | 1     | none: stopped at measurement, see its record | low           |
 | 2   | Editor shell takes one declaration per editor       | 2     | about 15 to 25, net of the new declarations  | low to medium |
-| 3   | Dashboard grid reads its options from the dashboard | 3     | about 10 to 15                               | low to medium |
+| 3   | Dashboard grid reads its options from the dashboard | none  | about 10 to 15                               | low to medium |
 | 4   | PDF viewer parts read the viewer that provides them | none  | about 20 consumer lines, net near zero       | medium        |
 | 5   | Tween on a changing value                           | none  | about 8                                      | low           |
 
@@ -109,15 +109,9 @@ Ranked by lines removed per risk. The line counts are estimates from the call si
 
 **Risk and proof.** Low to medium: the shell's props are typed, and the registry move is the only real change. Proof: the two scenarios of phase 2, the five editor suites (`apps/web/app/components/PageBuilder/Editor.test.ts`, `apps/web/app/components/Resource/Email/Editor.test.ts`, `apps/web/app/components/Resource/Dashboard/Editor.test.ts`, `apps/web/app/components/Resource/Whiteboard/Editor/Index.test.ts` and `apps/web/app/components/Resource/Survey/Creator/Shell.test.ts`), and one driven-browser look at each editor before and after, since the shell is what every editor's layout is drawn in.
 
-### 3. Dashboard grid reads its options from the dashboard (phase 3)
+### 3. Dashboard grid reads its options from the dashboard (rejected)
 
-**The repetition.** The collision mode and the compact type are declared as props in five dashboard components and passed down: the dashboard index, the grid index, the visual index, the group and the preview container. The editor content binds the dashboard's compact type at two sites.
-
-**After.** The grid components read the two options from the dashboard that holds them. Phase 3 first records whether the preview container draws the open dashboard or another one. If it draws another, the options come from its data, and the awkwardness is that a preview needs the options as a prop only where it is not the open dashboard. That finding is fed back into the grid's API, not into the editor.
-
-**Risk and proof.** Low to medium, since the grid's behaviour is unchanged and only its source of the options moves. Proof: the two scenarios of phase 3, the dashboard suites (`apps/web/app/components/Dashboard/Index.test.ts`, `apps/web/app/components/Dashboard/Grid/Index.test.ts`, `apps/web/app/components/Dashboard/Visual/Index.test.ts`, `apps/web/app/components/Dashboard/Visual/Group.test.ts` and `apps/web/app/components/Dashboard/Visual/Preview/Container.test.ts`).
-
-**Phase record (stopped, not built).** Measured before any edit: the seven files the chain runs through hold 559 lines, and 31 of them name a collision or compact type. The preview container draws the open dashboard, so on its own it could read the dashboard store. The grid, the visual index and the group are also rendered by the published view (`apps/web/app/components/Resource/Dashboard/View.vue`), which holds its dashboard in its own instance, and the store holds only the open resource. No link in the chain is editor-only, so the props can go only if the published page reads its options from a store too. That takes one of three routes: writing the published dashboard into the editor's store, a second writer of the open resource's state; provide and inject, which the `vue` skill refuses; or keeping the props on the published path, the dual read the `no-compatibility-debt` rule refuses. By estimate the removal is about 22 lines, and the first route's bridge adds 10 to 15, a net of 7 to 12 lines, bought with the same trade of lines for state read from elsewhere that the PDF phase was dropped for. Nothing was changed, so the count after is 559 too, and tasks 3.1 to 3.3 stay open until the owner chooses between the bridge and dropping the phase.
+**Rejected.** The preview container draws the open dashboard, and across the seven files the chain runs through, 31 of 559 lines name a collision or compact type, so reading the options from the dashboard store would remove about 22 of them. The grid, the visual index and the group are also drawn by the published view (`apps/web/app/components/Resource/Dashboard/View.vue`), which holds its dashboard in its own instance rather than the store, so the store needs a bridge of 10 to 15 lines into the editor's state, a net of 7 to 12 lines removed. That is the trade of near-zero lines for state read from elsewhere that the PDF viewer was rejected for, so the props stay.
 
 ### 4. PDF viewer parts read the viewer they sit in (rejected)
 
@@ -131,7 +125,6 @@ Two files tween a value that changes: the dungeons bar component keeps a tween r
 
 1. **Survey node kinds** (candidate 1). Probes first: the two tests fail on the five maps. Then the view map and the ten consumers, then the deletion of the five maps and the sweep of their names.
 2. **Editor shell declaration** (candidate 2). The shell tests fail on the current props. Then one declaration per editor and the five editors move, with the page builder's registry decided in the phase. Then the removed props are deleted.
-3. **Dashboard grid options** (candidate 3). The two tests fail on the prop chain. Then the grid reads from the dashboard, the preview case is recorded, and the props are deleted.
 
 Each phase's tasks each name the test written first, and the scenario that test carries is quoted in the phase's first task.
 
@@ -159,34 +152,28 @@ Each phase's tasks each name the test written first, and the scenario that test 
 
 ## Key files
 
-| File                                                                    | Role                                                                               |
-| :---------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
-| `apps/web/app/services/resource/survey/SurveyNodeTypeIconMap.ts`        | the icon per kind, merged into the view map in phase 1                             |
-| `apps/web/app/services/resource/survey/SurveyFieldComponentMap.ts`      | the field component per kind, merged into the view map in phase 1                  |
-| `apps/web/app/services/resource/survey/SurveyNodeExtrasComponentMap.ts` | the extras component of the kinds that have one, merged in phase 1                 |
-| `apps/web/app/services/resource/survey/SurveyImageExtras.ts`            | the image extras, merged in phase 1                                                |
-| `apps/web/app/services/resource/survey/SurveyImageExtrasKeyMap.ts`      | the image extras keys, merged in phase 1                                           |
-| `apps/web/app/services/resource/survey/getSurveyKindItems.ts`           | a consumer of the kind maps, reading the view map in phase 1                       |
-| `apps/web/app/services/resource/survey/getSurveyPaletteGroups.ts`       | a consumer of the kind maps, reading the view map in phase 1                       |
-| `apps/web/app/components/Resource/Survey/Field/Index.vue`               | a consumer of the field map, reading the view map in phase 1                       |
-| `apps/web/app/components/Resource/Survey/Creator/Canvas/Index.vue`      | a consumer of the kind maps, reading the view map in phase 1                       |
-| `apps/web/app/components/Resource/Survey/Creator/Properties.vue`        | a consumer of the kind maps, reading the view map in phase 1                       |
-| `apps/web/app/components/Editor/Shell.vue`                              | the editor shell, taking one declaration and the context in phase 2                |
-| `apps/web/app/components/Editor/Shell.test.ts`                          | the shell's suite, holding the two phase 2 scenarios                               |
-| `apps/web/app/components/PageBuilder/Editor.vue`                        | an editor, moved onto its declaration in phase 2; its registry is built here       |
-| `apps/web/app/components/Resource/Email/Editor.vue`                     | an editor, moved onto its declaration in phase 2                                   |
-| `apps/web/app/components/Resource/Dashboard/Editor.vue`                 | an editor, moved onto its declaration in phase 2                                   |
-| `apps/web/app/components/Resource/Whiteboard/Editor/Index.vue`          | an editor, moved onto its declaration in phase 2                                   |
-| `apps/web/app/components/Resource/Survey/Creator/Shell.vue`             | an editor, moved onto its declaration in phase 2                                   |
-| `apps/web/app/services/pageBuilder/pageBuilderLayout.ts`                | the layout the page builder's declaration sits beside                              |
-| `apps/web/app/services/emailEditor/emailLayout.ts`                      | the layout the email editor's declaration sits beside                              |
-| `apps/web/app/services/dashboard/editor/DashboardLayout.ts`             | the layout the dashboard's declaration sits beside                                 |
-| `apps/web/app/services/resource/survey/SurveyEditorLayout.ts`           | the layout the survey's declaration sits beside                                    |
-| `apps/web/app/services/whiteboard/layout/constants.ts`                  | the layout the whiteboard's declaration sits beside                                |
-| `apps/web/app/components/Dashboard/Index.vue`                           | a component passing the grid options down, moved in phase 3                        |
-| `apps/web/app/components/Dashboard/Grid/Index.vue`                      | the grid, reading the options from the dashboard in phase 3                        |
-| `apps/web/app/components/Dashboard/Visual/Index.vue`                    | a component passing the grid options down, moved in phase 3                        |
-| `apps/web/app/components/Dashboard/Visual/Group.vue`                    | a component passing the grid options down, moved in phase 3                        |
-| `apps/web/app/components/Dashboard/Visual/Preview/Container.vue`        | the preview, whose draw of the open dashboard or another one decides phase 3       |
-| `apps/web/app/components/Dashboard/Editor/Content.vue`                  | the editor content binding the compact type, whose bindings are removed in phase 3 |
-| `openspec/changes/architecture-scene-components/design.md`              | the scene change, excluded here and named as the first instance of the pattern     |
+| File                                                                    | Role                                                                           |
+| :---------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| `apps/web/app/services/resource/survey/SurveyNodeTypeIconMap.ts`        | the icon per kind, merged into the view map in phase 1                         |
+| `apps/web/app/services/resource/survey/SurveyFieldComponentMap.ts`      | the field component per kind, merged into the view map in phase 1              |
+| `apps/web/app/services/resource/survey/SurveyNodeExtrasComponentMap.ts` | the extras component of the kinds that have one, merged in phase 1             |
+| `apps/web/app/services/resource/survey/SurveyImageExtras.ts`            | the image extras, merged in phase 1                                            |
+| `apps/web/app/services/resource/survey/SurveyImageExtrasKeyMap.ts`      | the image extras keys, merged in phase 1                                       |
+| `apps/web/app/services/resource/survey/getSurveyKindItems.ts`           | a consumer of the kind maps, reading the view map in phase 1                   |
+| `apps/web/app/services/resource/survey/getSurveyPaletteGroups.ts`       | a consumer of the kind maps, reading the view map in phase 1                   |
+| `apps/web/app/components/Resource/Survey/Field/Index.vue`               | a consumer of the field map, reading the view map in phase 1                   |
+| `apps/web/app/components/Resource/Survey/Creator/Canvas/Index.vue`      | a consumer of the kind maps, reading the view map in phase 1                   |
+| `apps/web/app/components/Resource/Survey/Creator/Properties.vue`        | a consumer of the kind maps, reading the view map in phase 1                   |
+| `apps/web/app/components/Editor/Shell.vue`                              | the editor shell, taking one declaration and the context in phase 2            |
+| `apps/web/app/components/Editor/Shell.test.ts`                          | the shell's suite, holding the two phase 2 scenarios                           |
+| `apps/web/app/components/PageBuilder/Editor.vue`                        | an editor, moved onto its declaration in phase 2; its registry is built here   |
+| `apps/web/app/components/Resource/Email/Editor.vue`                     | an editor, moved onto its declaration in phase 2                               |
+| `apps/web/app/components/Resource/Dashboard/Editor.vue`                 | an editor, moved onto its declaration in phase 2                               |
+| `apps/web/app/components/Resource/Whiteboard/Editor/Index.vue`          | an editor, moved onto its declaration in phase 2                               |
+| `apps/web/app/components/Resource/Survey/Creator/Shell.vue`             | an editor, moved onto its declaration in phase 2                               |
+| `apps/web/app/services/pageBuilder/pageBuilderLayout.ts`                | the layout the page builder's declaration sits beside                          |
+| `apps/web/app/services/emailEditor/emailLayout.ts`                      | the layout the email editor's declaration sits beside                          |
+| `apps/web/app/services/dashboard/editor/DashboardLayout.ts`             | the layout the dashboard's declaration sits beside                             |
+| `apps/web/app/services/resource/survey/SurveyEditorLayout.ts`           | the layout the survey's declaration sits beside                                |
+| `apps/web/app/services/whiteboard/layout/constants.ts`                  | the layout the whiteboard's declaration sits beside                            |
+| `openspec/changes/architecture-scene-components/design.md`              | the scene change, excluded here and named as the first instance of the pattern |
