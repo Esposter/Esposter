@@ -17,7 +17,7 @@ interface Props {
 }
 
 const prompt = defineModel<string>({ required: true });
-withDefaults(defineProps<Props>(), { error: "" });
+defineProps<Props>();
 const emit = defineEmits<{ cancel: []; generate: [settings: ImageStudioGenerateSettings] }>();
 const imageStudioSettingsStore = useImageStudioSettingsStore();
 const { settings } = storeToRefs(imageStudioSettingsStore);
