@@ -1,7 +1,7 @@
 import type { TestSpecification, Vitest } from "vitest/node";
 
+import { DurationSequencer } from "#src/models/DurationSequencer";
 import { TEST_TIMINGS_PATH } from "#src/services/constants";
-import { DurationSequencer } from "#src/services/DurationSequencer";
 import { TEST_FILENAME } from "#src/services/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
