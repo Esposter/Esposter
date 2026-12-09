@@ -64,7 +64,7 @@ export const measureSceneSize = async (): Promise<SceneSize> => {
     }
   }
   let gzipBytes = 0;
-  for (const path of reached) gzipBytes += gzipSync(await readFile(path)).length;
+  for (const path of reached) gzipBytes += gzipSync(sources.get(path) ?? "").length;
   // Each TresJS package the scene code imports is counted by its whole built output, since the scene code reaches it
   // Through the package's entry and the swap removes all of it
   const requireFromWorld = createRequire(join(GENSHIN_WORLD_DIRECTORY, "package.json"));
