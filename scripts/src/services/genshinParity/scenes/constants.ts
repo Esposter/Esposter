@@ -4,9 +4,9 @@ import { join } from "node:path";
 // The screens that draw a scene through TresJS, which the scene captures, the scene bench and the scene size cover. Each
 // Is named as the parity page names it (its fixture's screen)
 export const SCENE_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
-// The scenes the bench times: the page's bench reads the scene context a screen's scene provides, and the props fixture
-// Provides none, so it is captured and sized but not benched
-export const SCENE_BENCH_SCREENS: readonly string[] = ["LoginScreen", "WorldScreen"];
+// The scenes the bench times: the page's bench reads the scene context a screen's scene hands up once it has drawn, which
+// Every scene here does
+export const SCENE_BENCH_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
 // A scene is drawn at the window's full size, the one a screen is judged at
 export const SCENE_WIDTH = 1920;
 export const SCENE_HEIGHT = 1080;
