@@ -68,7 +68,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | nuxt-security-module       | **/*.d.ts                     |   13142 |   12.8 |
 | survey-expression          | index.js                      |   13119 |   12.8 |
 | vue-editor-layout-headless | **/*.js                       |   12877 |   12.6 |
-| vue-threejs-headless       | **/*.js                       |   11530 |   11.3 |
+| vue-threejs-headless       | **/*.js                       |   11540 |   11.3 |
 | image-diffusion            | **/*.js                       |   11124 |   10.9 |
 | vue-pdfjs-headless         | **/*.d.ts                     |   11117 |   10.9 |
 | unplugin-pwa-nuxt          | **/*.js                       |    9924 |    9.7 |
@@ -196,4 +196,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 191 files, 13611829 bytes, 13292.8 KiB, 12.98 MiB
+**Total:** 191 files, 13611839 bytes, 13292.8 KiB, 12.98 MiB
