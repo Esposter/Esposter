@@ -1,6 +1,6 @@
 import type { TRPCFetch } from "@trpc/client";
 
-import { useTrpcServerFetch } from "#src/runtime/client/services/useTrpcServerFetch";
+import { useTrpcServerFetch } from "#src/runtime/client/composables/useTrpcServerFetch";
 import { checkIsServer } from "@esposter/shared";
 import { fetchWithEvent, getProxyRequestHeaders } from "nitro/h3";
 import { useRequestEvent } from "nuxt/app";

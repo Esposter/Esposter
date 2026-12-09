@@ -36,6 +36,22 @@
       "source": "./src/module.ts",
       "default": "./dist/index.js"
     },
+    "./runtime/client/composables/useProcedureMutation": {
+      "source": "./src/runtime/client/composables/useProcedureMutation.ts",
+      "default": "./dist/runtime/client/composables/useProcedureMutation.js"
+    },
+    "./runtime/client/composables/useProcedureQuery": {
+      "source": "./src/runtime/client/composables/useProcedureQuery.ts",
+      "default": "./dist/runtime/client/composables/useProcedureQuery.js"
+    },
+    "./runtime/client/composables/useProcedureSubscription": {
+      "source": "./src/runtime/client/composables/useProcedureSubscription.ts",
+      "default": "./dist/runtime/client/composables/useProcedureSubscription.js"
+    },
+    "./runtime/client/composables/useTrpcServerFetch": {
+      "source": "./src/runtime/client/composables/useTrpcServerFetch.ts",
+      "default": "./dist/runtime/client/composables/useTrpcServerFetch.js"
+    },
     "./runtime/client/createTRPCNuxtClient": {
       "source": "./src/runtime/client/createTRPCNuxtClient.ts",
       "default": "./dist/runtime/client/createTRPCNuxtClient.js"
@@ -77,6 +93,10 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
+      "./runtime/client/composables/useProcedureMutation": "./dist/runtime/client/composables/useProcedureMutation.js",
+      "./runtime/client/composables/useProcedureQuery": "./dist/runtime/client/composables/useProcedureQuery.js",
+      "./runtime/client/composables/useProcedureSubscription": "./dist/runtime/client/composables/useProcedureSubscription.js",
+      "./runtime/client/composables/useTrpcServerFetch": "./dist/runtime/client/composables/useTrpcServerFetch.js",
       "./runtime/client/createTRPCNuxtClient": "./dist/runtime/client/createTRPCNuxtClient.js",
       "./runtime/client/getMutationKey": "./dist/runtime/client/getMutationKey.js",
       "./runtime/client/getQueryKey": "./dist/runtime/client/getQueryKey.js",

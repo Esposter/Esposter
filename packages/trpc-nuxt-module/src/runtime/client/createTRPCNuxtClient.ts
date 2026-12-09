@@ -5,10 +5,10 @@ import type { UseSubscriptionOptions } from "#src/runtime/client/models/UseSubsc
 import type { CreateTRPCClientOptions, TRPCRequestOptions, TRPCResolverDef } from "@trpc/client";
 import type { AnyTRPCRouter } from "@trpc/server";
 
+import { useProcedureMutation } from "#src/runtime/client/composables/useProcedureMutation";
+import { useProcedureQuery } from "#src/runtime/client/composables/useProcedureQuery";
+import { useProcedureSubscription } from "#src/runtime/client/composables/useProcedureSubscription";
 import { declaredArgument } from "#src/runtime/client/services/declaredArgument";
-import { useProcedureMutation } from "#src/runtime/client/services/useProcedureMutation";
-import { useProcedureQuery } from "#src/runtime/client/services/useProcedureQuery";
-import { useProcedureSubscription } from "#src/runtime/client/services/useProcedureSubscription";
 import { createTRPCUntypedClient } from "@trpc/client";
 import { createTRPCRecursiveProxy } from "@trpc/server";
 

@@ -13,7 +13,7 @@ const { useRequestEvent, useTrpcServerFetch } = vi.hoisted(() => ({
   useTrpcServerFetch: vi.fn<() => typeof baseServerFetch>(),
 }));
 vi.mock(import("nuxt/app"), () => ({ useRequestEvent }));
-vi.mock(import("#src/runtime/client/services/useTrpcServerFetch"), () => ({ useTrpcServerFetch }));
+vi.mock(import("#src/runtime/client/composables/useTrpcServerFetch"), () => ({ useTrpcServerFetch }));
 
 describe(httpLink, () => {
   const t = initTRPC.create();
