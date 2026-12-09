@@ -1,5 +1,6 @@
 {
   "latentChannels": 16,
+  "latentDownscale": 8,
   "linearQuadraticSigmas": [
     1,
     0.9975,

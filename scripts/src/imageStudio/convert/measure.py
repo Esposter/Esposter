@@ -36,6 +36,7 @@ from constants import (
     INPUT_IDS,
     LATENT,
     LATENT_CHANNELS,
+    LATENT_DOWNSCALE,
     LINEAR_QUADRATIC_SIGMAS,
     MEASURE_LATENT_SIDE,
     MEASURE_PICTURE_SEED,
@@ -45,7 +46,6 @@ from constants import (
     PROMPT_EMBEDS,
     TEXT_ENCODER_FILE_NAME,
     TIMESTEP,
-    VAE_DOWNSCALE,
 )
 
 
@@ -109,7 +109,7 @@ def reference_vae(vae, latent_side: int) -> dict[str, np.ndarray]:
     import torch
 
     latent = measured_latent(MEASURE_SEEDS[0], latent_side)
-    picture = measured_picture(latent_side * VAE_DOWNSCALE)
+    picture = measured_picture(latent_side * LATENT_DOWNSCALE)
     scaling, shift = vae.config.scaling_factor, vae.config.shift_factor
     with torch.no_grad():
         decoded = vae.decode(torch.from_numpy(latent) / scaling + shift, return_dict=False)[0]

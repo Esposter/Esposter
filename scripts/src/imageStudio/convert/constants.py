@@ -24,6 +24,8 @@ IMAGE = CONTRACT["tensorNames"]["Image"]
 
 # The latent the VAE encodes an image into: sixteen channels, each spatial side an eighth of the image's
 LATENT_CHANNELS = CONTRACT["latentChannels"]
+# The autoencoder's spatial downscale, so a picture is this many times its latent on each side
+LATENT_DOWNSCALE = CONTRACT["latentDownscale"]
 # The noise levels of the sampler's linear_quadratic schedule at the measurement's step count, from one down to zero
 LINEAR_QUADRATIC_SIGMAS: list[float] = CONTRACT["linearQuadraticSigmas"]
 
@@ -37,8 +39,6 @@ MEASURE_SEEDS = [1, 2]
 MEASURE_STEP_INDICES = [0, 5, 10, 15, 19]
 # The latent side the measurement runs at, which is 256 pixels square
 MEASURE_LATENT_SIDE = 32
-# The autoencoder's spatial downscale, so a picture is this many times its latent on each side
-VAE_DOWNSCALE = 8
 # The picture the encoder is measured on is drawn from its own seed, so its noise is the same on every run
 MEASURE_PICTURE_SEED = 3
 

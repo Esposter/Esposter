@@ -1,6 +1,6 @@
 import type { UserConfig } from "tsdown";
 
-import { LATENT_CHANNELS } from "#src/constants";
+import { LATENT_CHANNELS, LATENT_DOWNSCALE } from "#src/constants";
 import { getLinearQuadraticSigmas } from "#src/sampler/getLinearQuadraticSigmas";
 import { SessionTensor } from "#src/services/SessionTensor";
 import { getTsdownConfiguration } from "@esposter/configuration";
@@ -19,6 +19,7 @@ const writeContract = (packageDirectory: string): void => {
   mkdirSync(directory, { recursive: true });
   const contract = {
     latentChannels: LATENT_CHANNELS,
+    latentDownscale: LATENT_DOWNSCALE,
     linearQuadraticSigmas: getLinearQuadraticSigmas(MEASURE_SCHEDULE_STEPS),
     tensorNames: SessionTensor,
   };
