@@ -56,6 +56,53 @@ describe(useSceneDraw, () => {
     expect(renderer.render).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.anything());
   });
 
+  test("a draw registered twice is removed by the piece that unmounts, so the one below it stands in", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const firstVisible = shallowRef(true);
+    const middleVisible = shallowRef(true);
+    const secondVisible = shallowRef(true);
+    const shared = vi.fn<() => boolean>(() => true);
+    const other = vi.fn<() => boolean>(() => true);
+    // Defined once, so a re-render keeps each piece mounted rather than remounting it as a new component
+    const CameraPiece = createScenePiece(() => {
+      useSceneCamera(new PerspectiveCamera());
+    });
+    const SharedPiece = createScenePiece(() => {
+      useSceneDraw(shared);
+    });
+    const OtherPiece = createScenePiece(() => {
+      useSceneDraw(other);
+    });
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      renderer,
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        h("div", [
+          h(CameraPiece),
+          firstVisible.value ? h(SharedPiece) : null,
+          middleVisible.value ? h(OtherPiece) : null,
+          secondVisible.value ? h(SharedPiece) : null,
+        ]),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    secondVisible.value = false;
+    await nextTick();
+    shared.mockClear();
+    other.mockClear();
+    context.advance();
+
+    expect(other).toHaveBeenCalledWith();
+    expect(shared).not.toHaveBeenCalled();
+  });
+
   test("a replaced draw torn down out of mount order leaves no unmounted draw running", async () => {
     expect.hasAssertions();
 

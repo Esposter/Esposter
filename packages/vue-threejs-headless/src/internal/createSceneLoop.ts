@@ -51,7 +51,7 @@ export const createSceneLoop = (
     return false;
   };
   // The newest mounted piece's draw stands in for the default one while that piece is mounted
-  const draw = (): boolean => (registry.draws.at(-1) ?? drawDefault)();
+  const draw = (): boolean => (registry.draws.at(-1)?.draw ?? drawDefault)();
   // The timer is read once per frame and handed to every callback, so they all agree on one delta
   const readClock = (time: number): SceneClock => {
     start ??= time;

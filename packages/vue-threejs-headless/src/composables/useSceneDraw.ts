@@ -5,9 +5,11 @@ import { onScopeDispose } from "vue";
 // Frame stays owed. Draws stack: when a piece unmounts, the newest draw still mounted stands in, wherever it sits
 export const useSceneDraw = (draw: () => boolean): void => {
   const registry = injectSceneRegistry();
-  registry.draws = [...registry.draws, draw];
+  // Held in its own entry, so a draw registered twice is two entries and each scope removes its own
+  const entry = { draw };
+  registry.draws = [...registry.draws, entry];
   onScopeDispose(() => {
-    const index = registry.draws.indexOf(draw);
+    const index = registry.draws.indexOf(entry);
     if (index !== -1) registry.draws = registry.draws.toSpliced(index, 1);
   });
 };

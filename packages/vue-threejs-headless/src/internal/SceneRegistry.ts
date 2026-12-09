@@ -3,12 +3,12 @@ import type { PerspectiveCamera } from "three/webgpu";
 import type { ShallowRef } from "vue";
 
 // What a canvas keeps for the pieces under it: their frame callbacks, their cameras and the draws a piece may replace.
-// Each frame callback is held in its own entry, so a function registered twice is two entries,
+// Each frame callback and draw is held in its own entry, so a function registered twice is two entries,
 // And each scope removes its own
 export interface SceneRegistry {
   camera: ShallowRef<PerspectiveCamera | undefined>;
   cameras: Set<PerspectiveCamera>;
-  draws: (() => boolean)[];
+  draws: { draw: () => boolean }[];
   frames: Set<{ callback: SceneFrameCallback }>;
   framesDrawn: Set<{ callback: SceneFrameCallback }>;
 }
