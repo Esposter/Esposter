@@ -7,6 +7,10 @@
 
 - [x] 2.1 The owner picks a route, and the studio's model is converted, hosted and wired for it. Verify: a test named after the scenario 'an image is made by the anime model'.
 
+## 3. Measure the sampler's own schedule
+
+- [ ] 3.1 `scripts/src/imageStudio/convert/measure.py` carries its own copy of `getLinearQuadraticSigmas`, so the timesteps the reference is measured at can drift from the ones the sampler uses. Choose between a shared schedule fixture both sides read and a parity test across TypeScript and Python, then make the measurement read the sampler's schedule. Verify: changing the TypeScript schedule fails a check until the Python side agrees.
+
 ## Open
 
 1.2 has its download sizes and seconds per image in the design. Its memory is not recorded, since no browser run has measured the int8 build's peak memory.
