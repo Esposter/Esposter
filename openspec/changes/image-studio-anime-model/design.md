@@ -37,6 +37,17 @@ The browser gate ran the int8 build in Chrome's WebGPU, one page load per row, w
 
 The model files the page downloads come to 6.07 GiB in 484 objects, against 11.08 GiB in 797 objects for the Z-Image Turbo build this replaces.
 
+The same run measured the browser's memory, one fresh page load per size, on Chrome's WebGPU with an AMD RX 7900 XT (20 GiB of video memory) in a machine with 32 GiB of RAM. Load runs from the page's mount to the studio's Create button, and generation at 20 steps is the run's 17.6 s at 512 px and 103.4 s at 1024 px. Working set is summed over the browser's processes, GPU is their dedicated video memory, and the card column is the whole card's dedicated use, which was 2.05 GiB before the browser started. Each figure is the peak of samples taken about every four seconds, so a load's three or four samples are lower bounds:
+
+| Size    | Stage              | Working set | GPU, browser |     Card | Lowest free RAM |
+| :------ | :----------------- | ----------: | -----------: | -------: | --------------: |
+| 512 px  | load               |     8.6 GiB |      5.1 GiB |  8.6 GiB |         7.8 GiB |
+| 512 px  | generate, 20 steps |     7.6 GiB |      7.3 GiB |  9.4 GiB |        11.9 GiB |
+| 1024 px | load               |     7.8 GiB |     12.8 GiB | 14.9 GiB |         8.7 GiB |
+| 1024 px | generate, 20 steps |    18.1 GiB |     17.8 GiB | 19.5 GiB |         3.2 GiB |
+
+The 1024 px generation takes the card to within half a gibibyte of its 20 GiB and leaves 3.2 GiB of system RAM free, so that size is the one that presses on a 32 GiB machine. The replaced build's memory was not measured, so this table has no comparison column.
+
 Two comparisons at 512 px with the same seed decide the sampler and the guidance:
 
 - **The sampler.** At 10 steps DPM-Solver++ (2M) washes the image out with artefacts, while Euler keeps the figure recognisable. At 20 steps DPM-Solver++ is clean and sharp and Euler is soft with a textured ground, so the sampler is kept and the default is 20 steps.
