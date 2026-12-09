@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
+import type { SceneRenderMode } from "#src/models/SceneRenderMode";
+import type { ToneMapping, WebGPURenderer } from "three/webgpu";
+
+import { useSceneCanvas } from "#src/composables/useSceneCanvas";
+import { useTemplateRef } from "vue";
+
+interface Props {
+  clearAlpha?: SceneCanvasOptions["clearAlpha"];
+  createRenderer?: (canvas: HTMLCanvasElement) => WebGPURenderer;
+  pixelRatio?: SceneCanvasOptions["pixelRatio"];
+  renderMode?: SceneRenderMode;
+  shadows?: boolean;
+  toneMapping?: ToneMapping;
+}
+
+const props = defineProps<Props>();
+const emit = defineEmits<{ ready: [] }>();
+const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
+// The renderer and the canvas settings are read at mount; the render mode is read on each change
+const context = useSceneCanvas(canvas, {
+  ...props,
+  onReady: () => {
+    emit("ready");
+  },
+  renderMode: () => props.renderMode,
+});
+
+defineExpose({ context });
+</script>
+
+<template>
+  <div class="scene-canvas">
+    <canvas ref="canvas" />
+    <template v-if="context.isReady.value">
+      <slot />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+/* The canvas fills its parent and takes no space in it, so the parent's box is the one the renderer sizes to */
+.scene-canvas {
+  position: relative;
+}
+
+.scene-canvas > canvas {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+</style>

@@ -7,7 +7,7 @@ import { shallowRef } from "vue";
 export const createSceneRegistry = (): SceneRegistry => ({
   camera: shallowRef<PerspectiveCamera>(),
   cameras: new Set(),
-  draws: new Set(),
+  draws: [],
   frames: new Set(),
   framesDrawn: new Set(),
 });

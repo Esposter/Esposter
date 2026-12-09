@@ -1,7 +1,7 @@
 import type { UserConfig } from "tsdown";
 
-import { getTsdownConfiguration } from "@esposter/configuration";
+import { getTsdownConfigurationVue } from "@esposter/configuration";
 
-const tsdownConfiguration: UserConfig = getTsdownConfiguration();
+const tsdownConfiguration: UserConfig = getTsdownConfigurationVue();
 
 export default tsdownConfiguration;

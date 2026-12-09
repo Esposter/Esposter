@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
 import type { WebGPURenderer } from "three/webgpu";
@@ -11,11 +12,12 @@ import { useSceneObject } from "#src/composables/useSceneObject";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
+import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
 import { createScenePiece } from "#src/services/createScenePiece.test";
 import { mountSceneHost } from "#src/services/mountSceneHost.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, PerspectiveCamera } from "three/webgpu";
-import { assert, describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { defineComponent, effectScope, h, nextTick, shallowRef, useTemplateRef } from "vue";
 
 const cameraPiece = (camera: PerspectiveCamera) =>
@@ -24,6 +26,7 @@ const cameraPiece = (camera: PerspectiveCamera) =>
   });
 
 describe(useSceneCanvas, () => {
+  // Upstream: tres #572, #573.
   test("every piece sets up with the renderer, because no piece mounts before the canvas is ready", async () => {
     expect.hasAssertions();
 
@@ -63,6 +66,7 @@ describe(useSceneCanvas, () => {
     );
   });
 
+  // Upstream: tres #272, #883, #1216.
   test("awaits the WebGPU init before the first frame", async () => {
     expect.hasAssertions();
 
@@ -86,11 +90,39 @@ describe(useSceneCanvas, () => {
     const { promise, reject } = Promise.withResolvers<void>();
     const onError = vi.fn<(error: unknown) => void>();
     const pieceSetup = vi.fn<() => void>();
-    mountSceneHost(createFakeRenderer(promise), { onError, renderMode: SceneRenderMode.Always }, () =>
+    const renderer = createFakeRenderer(promise);
+    const wrapper = mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
       h(createScenePiece(pieceSetup)),
     );
     reject(error);
     await flushPromises();
+    wrapper.unmount();
+
+    expect(onError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(pieceSetup).not.toHaveBeenCalled();
+    expect(renderer.dispose).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  test("a createRenderer that throws goes to onError, and no piece mounts", () => {
+    expect.hasAssertions();
+
+    const error = new Error("a");
+    const onError = vi.fn<(error: unknown) => void>();
+    const pieceSetup = vi.fn<() => void>();
+    const Host = defineComponent({
+      setup() {
+        const context = useSceneCanvas(useTemplateRef<HTMLCanvasElement>("canvas"), {
+          createRenderer: () => {
+            throw error;
+          },
+          onError,
+          renderMode: SceneRenderMode.Always,
+        });
+        return () =>
+          h("div", [h("canvas", { ref: "canvas" }), context.isReady.value ? h(createScenePiece(pieceSetup)) : null]);
+      },
+    });
+    mount(Host);
 
     expect(onError).toHaveBeenCalledExactlyOnceWith(error);
     expect(pieceSetup).not.toHaveBeenCalled();
@@ -152,6 +184,7 @@ describe(useSceneCanvas, () => {
     expect(firstContext.scene).not.toBe(secondContext.scene);
   });
 
+  // Upstream: tres #697, #1065.
   test("teardown in parent-first order releases the loop, the renderer and each owned resource once", async () => {
     expect.hasAssertions();
 
@@ -177,6 +210,7 @@ describe(useSceneCanvas, () => {
     expect(disposeGeometry).toHaveBeenCalledExactlyOnceWith();
   });
 
+  // Upstream: tres #697, #1065.
   test("teardown in child-first order releases the loop, the renderer and each owned resource once", async () => {
     expect.hasAssertions();
 
@@ -224,6 +258,35 @@ describe(useSceneCanvas, () => {
     );
   });
 
+  // Upstream: tres #493, #595, #1075.
+  test("the first size is the content box of the canvas's parent, as a later resize reports it", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(500);
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(660);
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({
+      paddingBottom: "10px",
+      paddingLeft: "10px",
+      paddingRight: "10px",
+      paddingTop: "10px",
+    } as CSSStyleDeclaration);
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+    const renderer = createFakeRenderer();
+    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual }, () =>
+      h(
+        createScenePiece(() => {
+          useSceneCamera(new PerspectiveCamera());
+        }),
+      ),
+    );
+    await flushPromises();
+
+    expect(renderer.setSize).toHaveBeenCalledExactlyOnceWith(640, 480, false);
+  });
+
+  // Upstream: tres #923.
   test("a frame that throws goes to onError, and the loop keeps running", async () => {
     expect.hasAssertions();
 
@@ -249,13 +312,90 @@ describe(useSceneCanvas, () => {
     );
     await flushPromises();
 
-    renderer.tick(0);
-    renderer.tick(500);
+    renderer.tick();
+    renderer.tick();
 
     expect(onError).toHaveBeenCalledExactlyOnceWith(error);
     expect(frame).toHaveBeenCalledTimes(2);
+    expect(renderer.render).toHaveBeenCalledTimes(2);
   });
 
+  test("a throwing frame callback leaves the callbacks after it, and the draw, running on every frame", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const onError = vi.fn<(error: unknown) => void>();
+    const later = vi.fn<(clock: SceneClock) => void>();
+    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
+      h("div", [
+        h(
+          createScenePiece(() => {
+            useSceneCamera(new PerspectiveCamera());
+          }),
+        ),
+        h(
+          createScenePiece(() => {
+            useSceneFrame(() => {
+              throw new Error("a");
+            });
+          }),
+        ),
+        h(
+          createScenePiece(() => {
+            useSceneFrame(later);
+          }),
+        ),
+      ]),
+    );
+    await flushPromises();
+
+    renderer.tick();
+    renderer.tick();
+
+    expect(later).toHaveBeenCalledTimes(2);
+    expect(renderer.render).toHaveBeenCalledTimes(2);
+  });
+
+  test("an error that a frame throws again is reported once, and a distinct one is reported too", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const onError = vi.fn<(error: unknown) => void>();
+    const frame = vi
+      .fn<(clock: SceneClock) => void>()
+      .mockImplementationOnce(() => {
+        throw new Error("a");
+      })
+      .mockImplementationOnce(() => {
+        throw new Error("a");
+      })
+      .mockImplementationOnce(() => {
+        throw new Error("b");
+      });
+    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
+      h("div", [
+        h(
+          createScenePiece(() => {
+            useSceneCamera(new PerspectiveCamera());
+          }),
+        ),
+        h(
+          createScenePiece(() => {
+            useSceneFrame(frame);
+          }),
+        ),
+      ]),
+    );
+    await flushPromises();
+
+    renderer.tick();
+    renderer.tick();
+    renderer.tick();
+
+    expect(onError.mock.calls).toStrictEqual([[new Error("a")], [new Error("b")]]);
+  });
+
+  // Upstream: tres #190, #815, #872.
   test("a frame with no active camera draws nothing and reports SceneCameraMissingError once", async () => {
     expect.hasAssertions();
 
@@ -264,13 +404,14 @@ describe(useSceneCanvas, () => {
     mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always });
     await flushPromises();
 
-    renderer.tick(0);
-    renderer.tick(500);
+    renderer.tick();
+    renderer.tick();
 
     expect(renderer.render).not.toHaveBeenCalled();
     expect(onError.mock.calls).toStrictEqual([[new SceneCameraMissingError()]]);
   });
 
+  // Upstream: tres #408, #980, #1109, #1285, #1286.
   test("onReady is called once, after the first drawn frame", async () => {
     expect.hasAssertions();
 
@@ -304,6 +445,7 @@ describe(useSceneCanvas, () => {
     expect(calls).toStrictEqual(["draw", "ready", "draw"]);
   });
 
+  // Upstream: tres #140, #624, #639, #1078, #1139, #1331, #909; cientos #423.
   test("a manual canvas draws its owed frame on ready, and then only on advance", async () => {
     expect.hasAssertions();
 
@@ -333,6 +475,7 @@ describe(useSceneCanvas, () => {
     expect(renderer.render).toHaveBeenCalledTimes(2);
   });
 
+  // Upstream: tres #720, #1487.
   test("switching from manual to always owes a frame, which the loop draws", async () => {
     expect.hasAssertions();
 
@@ -349,31 +492,187 @@ describe(useSceneCanvas, () => {
 
     renderMode.value = SceneRenderMode.Always;
     await nextTick();
-    renderer.tick(0);
+    renderer.tick();
 
     expect(renderer.setAnimationLoop).toHaveBeenLastCalledWith(expect.anything());
     expect(renderer.render).toHaveBeenCalledTimes(2);
   });
 
-  test("a frame re-renders no component", async () => {
+  // Upstream: tres #33, #430, #1033.
+  test("a frame re-renders no piece", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    let hostRenders = 0;
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () => {
-      hostRenders += 1;
-      return h(
+    let pieceRenders = 0;
+    const Piece = defineComponent({
+      render: () => {
+        pieceRenders += 1;
+        return null;
+      },
+      setup() {
+        useSceneCamera(new PerspectiveCamera());
+      },
+    });
+    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
+      h(Piece),
+    );
+    await flushPromises();
+    const rendersBeforeFrames = pieceRenders;
+
+    renderer.tick();
+    renderer.tick();
+
+    expect(rendersBeforeFrames).toBe(1);
+    expect(pieceRenders).toBe(rendersBeforeFrames);
+  });
+
+  // Upstream: tres #765.
+  test("a device pixel ratio that changes is followed on the next frame", async () => {
+    expect.hasAssertions();
+
+    const resizeObserver = createResizeObserverStub();
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    const renderer = createFakeRenderer();
+    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
+      h(
         createScenePiece(() => {
           useSceneCamera(new PerspectiveCamera());
         }),
-      );
+      ),
+    );
+    await flushPromises();
+    resizeObserver.report([{ contentRect: { height: 480, width: 640 } } as ResizeObserverEntry]);
+    vi.stubGlobal("devicePixelRatio", 2);
+
+    renderer.tick();
+
+    expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(2);
+    expect(renderer.setSize).toHaveBeenLastCalledWith(640, 480, false);
+  });
+
+  // Upstream: tres #1574.
+  test("teardown disconnects the resize observer", async () => {
+    expect.hasAssertions();
+
+    const resizeObserver = createResizeObserverStub();
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    const wrapper = mountSceneHost(createFakeRenderer(), {
+      onError: vi.fn<(error: unknown) => void>(),
+      renderMode: SceneRenderMode.Always,
     });
     await flushPromises();
-    const rendersBeforeFrames = hostRenders;
 
-    renderer.tick(0);
-    renderer.tick(500);
+    wrapper.unmount();
 
-    expect(hostRenders).toBe(rendersBeforeFrames);
+    expect(resizeObserver.disconnect).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  test("a remounted canvas builds a renderer of its own, and releases the first one", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #302, #851, #1065; cientos #507.
+    const first = createFakeRenderer();
+    const second = createFakeRenderer();
+    const options = { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always };
+    const wrapper = mountSceneHost(first, options, () => h(cameraPiece(new PerspectiveCamera())));
+    await flushPromises();
+
+    wrapper.unmount();
+    mountSceneHost(second, options, () => h(cameraPiece(new PerspectiveCamera())));
+    await flushPromises();
+
+    expect(first.dispose).toHaveBeenCalledExactlyOnceWith();
+    expect(second.dispose).not.toHaveBeenCalled();
+    expect(second.setAnimationLoop).toHaveBeenLastCalledWith(expect.anything());
+  });
+
+  test("a frame after the host is torn down draws nothing and reports nothing", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #1002.
+    const renderer = createFakeRenderer();
+    const onError = vi.fn<(error: unknown) => void>();
+    const wrapper = mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
+      h(cameraPiece(new PerspectiveCamera())),
+    );
+    await flushPromises();
+
+    wrapper.unmount();
+    renderer.tick();
+
+    expect(renderer.render).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  test("mounting and unmounting a host and its pieces raises no Vue warning", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #784, #886, #905, #1180, #1228.
+    const warn = vi.spyOn(console, "warn");
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+    const wrapper = mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
+      () => h(cameraPiece(new PerspectiveCamera())),
+    );
+    await flushPromises();
+
+    wrapper.unmount();
+
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  test("the active camera is held without deep reactivity, so the camera stays the object it was given", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #33, #694, #778.
+    const camera = new PerspectiveCamera();
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () => h(cameraPiece(camera)),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    expect(context.camera.value).toBe(camera);
+  });
+
+  test("a pause taken in a frame callback stops the loop before its next tick", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #251.
+    const renderer = createFakeRenderer();
+    const renderMode = shallowRef<SceneRenderMode>(SceneRenderMode.Always);
+    const frame = vi.fn<SceneFrameCallback>(() => {
+      renderMode.value = SceneRenderMode.Manual;
+    });
+    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode }, () =>
+      h("div", [
+        h(cameraPiece(new PerspectiveCamera())),
+        h(
+          createScenePiece(() => {
+            useSceneFrame(frame);
+          }),
+        ),
+      ]),
+    );
+    await flushPromises();
+
+    renderer.tick();
+    await nextTick();
+    renderer.tick();
+
+    expect(frame).toHaveBeenCalledExactlyOnceWith(expect.anything());
   });
 });

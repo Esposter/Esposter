@@ -1,7 +1,7 @@
 {
   "name": "vue-threejs-headless",
   "version": "4.22.0",
-  "description": "Headless Vue composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no markup of its own.",
+  "description": "Headless Vue components and composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no styling of its own.",
   "keywords": [
     "headless",
     "scene",
@@ -26,26 +26,29 @@
   "sideEffects": false,
   "types": "dist/index.d.ts",
   "imports": {
-    "#src/*": "./src/*.ts"
+    "#src/*": "./src/*.ts",
+    "#src/*.vue": "./src/*.vue"
   },
   "exports": {
     ".": {
       "source": "./src/index.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./style.css": "./dist/style.css"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./style.css": "./dist/style.css"
     },
     "access": "public"
   },
   "scripts": {
     "build": "tsdown",
     "test": "vitest",
-    "typecheck": "tsrs --fast"
+    "typecheck": "tsrs --fast --runExternalCode"
   },
   "dependencies": {
     "@esposter/shared": "workspace:*"
@@ -60,5 +63,8 @@
   "peerDependencies": {
     "three": "catalog:",
     "vue": "catalog:"
+  },
+  "inlinedDependencies": {
+    "vize": "0.866.0"
   }
 }

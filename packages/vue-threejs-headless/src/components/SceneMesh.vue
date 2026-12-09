@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import type { SceneTransform } from "#src/models/SceneTransform";
+
+import { useSceneObject } from "#src/composables/useSceneObject";
+import { useSceneTransform } from "#src/composables/useSceneTransform";
+import { SCENE_MESH_KEY } from "#src/internal/constants";
+import { Mesh } from "three/webgpu";
+
+// oxlint-disable-next-line no-restricted-imports -- exception: a mesh provides itself to its parts
+import { provide } from "vue";
+
+const props = defineProps<SceneTransform>();
+const mesh = new Mesh();
+provide(SCENE_MESH_KEY, mesh);
+useSceneObject(mesh);
+useSceneTransform(mesh, () => props);
+</script>
+
+<template>
+  <slot />
+</template>

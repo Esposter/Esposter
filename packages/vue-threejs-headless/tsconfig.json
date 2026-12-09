@@ -1,1 +1,1 @@
-{ "extends": "../configuration/tsconfig.browser.json" }
+{ "extends": "../configuration/tsconfig.vue.json" }

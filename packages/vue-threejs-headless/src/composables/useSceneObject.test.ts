@@ -14,6 +14,7 @@ import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 describe(useSceneObject, () => {
+  // Upstream: tres #160, #706.
   test("a scene piece attaches its object to the parent it is nested in", async () => {
     expect.hasAssertions();
 
@@ -45,6 +46,7 @@ describe(useSceneObject, () => {
     expect(wrapper.element.children).toHaveLength(1);
   });
 
+  // Upstream: tres #188, #303.
   test("a scene piece detaches its object when its v-if turns false", async () => {
     expect.hasAssertions();
 
@@ -77,6 +79,7 @@ describe(useSceneObject, () => {
     expect(mesh.parent).toBeNull();
   });
 
+  // Upstream: tres #284, #413, #415.
   test("a keyed reorder keeps every scene piece's object", async () => {
     expect.hasAssertions();
 
@@ -106,6 +109,7 @@ describe(useSceneObject, () => {
     expect(context.scene.children).toStrictEqual(meshes);
   });
 
+  // Upstream: tres #107.
   test("a scene piece mounted with no parent object throws", () => {
     expect.hasAssertions();
 
@@ -118,6 +122,7 @@ describe(useSceneObject, () => {
     );
   });
 
+  // Upstream: tres #682, #1065.
   test("a scene piece disposes the resources it created when it unmounts", async () => {
     expect.hasAssertions();
 
@@ -177,5 +182,70 @@ describe(useSceneObject, () => {
 
     expect(disposeGeometry).not.toHaveBeenCalled();
     expect(disposeMaterial).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  test("a replaced object is detached and disposed, and the new one attached", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #23, #154, #271, #366, #503, #600, #746, #1142.
+    const first = new Mesh(new BoxGeometry());
+    const second = new Mesh(new BoxGeometry());
+    const disposeFirst = vi.spyOn(first.geometry, "dispose");
+    const ObjectPiece = defineComponent({
+      props: { object: { required: true, type: Object as PropType<Mesh> } },
+      render: () => null,
+      setup(props) {
+        useSceneObject(props.object, { owned: [props.object.geometry] });
+      },
+    });
+    const entries = shallowRef([{ key: "first", object: first }]);
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () => entries.value.map(({ key, object }) => h(ObjectPiece, { key, object })),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    entries.value = [{ key: "second", object: second }];
+    await nextTick();
+
+    expect(first.parent).toBeNull();
+    expect(second.parent).toBe(context.scene);
+    expect(disposeFirst).toHaveBeenCalledExactlyOnceWith();
+  });
+
+  test("a keyed list of 60 scene pieces keeps every object across a reorder", async () => {
+    expect.hasAssertions();
+
+    // Upstream: tres #556.
+    const meshes = Array.from({ length: 60 }, () => new Mesh());
+    const ObjectPiece = defineComponent({
+      props: { object: { required: true, type: Object as PropType<Mesh> } },
+      render: () => null,
+      setup(props) {
+        useSceneObject(props.object);
+      },
+    });
+    const entries = shallowRef(meshes.map((object, index) => ({ key: `${index}`, object })));
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () => entries.value.map(({ key, object }) => h(ObjectPiece, { key, object })),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    entries.value = entries.value.toReversed();
+    await nextTick();
+    assert.exists(context);
+
+    expect(context.scene.children).toStrictEqual(meshes);
   });
 });

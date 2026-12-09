@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-Headless Vue composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no markup of its own.
+Headless Vue components and composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no styling of its own.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 
@@ -19,9 +19,10 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-- `useSceneCanvas(canvas, options)` gives a host its canvas, renderer and loop, and returns the context its pieces read. Its `isReady` gates the pieces.
-- `useSceneContext()` lets a piece read the renderer, scene, size or camera of the canvas above it.
-- `useSceneObject`, `useSceneGroup` and `useSceneCamera` attach a piece's object to its parent, and detach and dispose it when the piece unmounts.
+- `SceneCanvas` is the canvas host: it renders its default slot once its renderer is ready, and every option it takes has a default, so a bare `<SceneCanvas>` draws with WebGPU.
+- `SceneGroup`, `SceneObject`, `SceneMesh`, `SceneBoxGeometry`, `SceneStandardMaterial`, `ScenePerspectiveCamera`, `SceneAmbientLight` and `SceneDirectionalLight` are the scene pieces. Each attaches its object to the one above it, and each takes the transform props `position`, `rotation`, `scale`, `visible` and `renderOrder`.
+- `useSceneCanvas(canvas, options)` is the composable under `SceneCanvas`, for a host written in script. It returns the context its pieces read.
+- `useSceneContext()`, `useSceneObject`, `useSceneGroup`, `useSceneCamera` and `useSceneTransform` are the composables the pieces call.
 - `useSceneFrame`, `useSceneFrameDrawn` and `useSceneDraw` run per-frame callbacks before or after the draw, or replace the draw.
 
 ## <a name="getting-started">🚀 Getting Started</a>

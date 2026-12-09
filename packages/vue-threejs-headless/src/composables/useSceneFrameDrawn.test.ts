@@ -41,7 +41,7 @@ describe(useSceneFrameDrawn, () => {
     await flushPromises();
     calls.length = 0;
 
-    renderer.tick(0);
+    renderer.tick();
 
     expect(calls).toStrictEqual(["draw", "drawn"]);
   });

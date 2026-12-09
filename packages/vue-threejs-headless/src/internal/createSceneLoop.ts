@@ -7,6 +7,7 @@ import type { Scene, WebGPURenderer } from "three/webgpu";
 
 import { MILLISECONDS_PER_SECOND } from "#src/internal/constants";
 import { getPixelRatio } from "#src/internal/getPixelRatio";
+import { setCameraAspect } from "#src/internal/setCameraAspect";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
@@ -17,7 +18,7 @@ export const createSceneLoop = (
   scene: Scene,
   registry: SceneRegistry,
   size: SceneSize,
-  options: Pick<SceneCanvasOptions, "onError" | "onReady" | "pixelRatio">,
+  options: { onError: (error: unknown) => void } & Pick<SceneCanvasOptions, "onReady" | "pixelRatio">,
   initialMode: SceneRenderMode,
 ): SceneLoop => {
   const { onError, onReady, pixelRatio } = options;
@@ -26,7 +27,16 @@ export const createSceneLoop = (
   let previous: number | undefined;
   let isReadyPending = true;
   let isCameraMissingReported = false;
+  // Keyed by name and message, so a callback that throws the same error on every frame is reported once
+  const reported = new Set<unknown>();
 
+  const report = (error: unknown): void => {
+    const key = error instanceof Error ? `${error.name}: ${error.message}` : error;
+    if (reported.has(key)) return;
+
+    reported.add(key);
+    onError(error);
+  };
   const drawDefault = (): boolean => {
     const camera = registry.camera.value;
     if (camera) {
@@ -40,65 +50,82 @@ export const createSceneLoop = (
     }
     return false;
   };
-  // The newest mounted piece's replaced draw stands in for the default one, so each piece's teardown restores the rest
-  const draw = (): boolean => ([...registry.draws].at(-1) ?? drawDefault)();
-  // The clock is read once per frame and handed to every callback, so they all agree on the same delta
+  // The newest mounted piece's draw stands in for the default one while that piece is mounted
+  const draw = (): boolean => (registry.draws.at(-1) ?? drawDefault)();
+  // The timer is read once per frame and handed to every callback, so they all agree on one delta
   const readClock = (time: number): SceneClock => {
     start ??= time;
     const delta = previous === undefined ? 0 : (time - previous) / MILLISECONDS_PER_SECOND;
     previous = time;
     return { delta, elapsed: (time - start) / MILLISECONDS_PER_SECOND };
   };
-  const runFrame = (time: number): void => {
-    const clock = readClock(time);
-    for (const callback of registry.frames) callback(clock);
-    const isDrawn = draw();
-    for (const callback of registry.framesDrawn) callback(clock);
-    if (isDrawn && isReadyPending) {
-      isReadyPending = false;
-      onReady?.();
-    }
+  // A failing step is reported and the frame goes on: the callbacks after it still run, and the draw still happens
+  const runIsolated = (run: () => void): void => {
+    getResult(run).match(noop, report);
   };
-  // A frame that throws goes to onError, and the loop it runs in keeps ticking
-  const runFrameSafely = (time: number): void => {
-    getResult(() => {
-      runFrame(time);
-    }).match(noop, onError);
-  };
-  // Sync for the watch that calls it. The renderer's promise is drained by getSynchronizedFunction, not left floating
-  const setMode = getSynchronizedFunction(async (nextMode: SceneRenderMode) => {
-    mode = nextMode;
-    await getResultAsync(() =>
-      renderer.setAnimationLoop(nextMode === SceneRenderMode.Always ? runFrameSafely : null),
-    ).match(noop, onError);
-  });
-  // Manual mode draws one frame on each call, and always mode has the loop for that, so the call does nothing there
-  const advance = (): void => {
-    if (mode === SceneRenderMode.Manual) runFrameSafely(performance.now());
-  };
-  // Start: always mode hands the renderer its frame, so the owed frame is the next tick; manual mode draws it now
-  const begin = async (): Promise<void> => {
-    if (mode === SceneRenderMode.Always)
-      await getResultAsync(() => renderer.setAnimationLoop(runFrameSafely)).match(noop, onError);
-    else advance();
-  };
-  // A resize sets the renderer's size and every mounted camera's aspect, with no debounce
+  // A resize sets the renderer's size and every mounted camera's aspect, with no debounce. A box with no area
+  // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN
   const resize = ({ height, width }: { height: number; width: number }): void => {
+    if (!(height > 0 && width > 0)) return;
+
     size.height = height;
     size.width = width;
     size.pixelRatio = getPixelRatio(window.devicePixelRatio, pixelRatio);
     renderer.setPixelRatio(size.pixelRatio);
     renderer.setSize(width, height, false);
-    // A collapsed box has no aspect to give, so the cameras keep theirs until it has a height
-    if (height > 0)
-      for (const camera of registry.cameras) {
-        camera.aspect = width / height;
-        camera.updateProjectionMatrix();
-      }
+    for (const camera of registry.cameras) setCameraAspect(camera, { height, width });
+  };
+  // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
+  const runFrame = (): void => {
+    // A device pixel ratio that changed (a window moved to another screen) resizes the drawing buffer at the new ratio
+    if (getPixelRatio(window.devicePixelRatio, pixelRatio) !== size.pixelRatio)
+      runIsolated(() => {
+        resize(size);
+      });
+    const clock = readClock(performance.now());
+    for (const { callback } of registry.frames)
+      runIsolated(() => {
+        callback(clock);
+      });
+    const isDrawn = getResult(draw).match(
+      (drawn) => drawn,
+      (error) => {
+        report(error);
+        return false;
+      },
+    );
+    for (const { callback } of registry.framesDrawn)
+      runIsolated(() => {
+        callback(clock);
+      });
+    if (isDrawn && isReadyPending) {
+      isReadyPending = false;
+      onReady?.();
+    }
+  };
+  // Sync for the watch that calls it. The renderer's promise is drained by getSynchronizedFunction, not left floating.
+  // A mode change ends the gap the timer ran through, so the first frame after it carries no delta
+  const setMode = getSynchronizedFunction(async (nextMode: SceneRenderMode) => {
+    mode = nextMode;
+    previous = undefined;
+    await getResultAsync(() => renderer.setAnimationLoop(nextMode === SceneRenderMode.Always ? runFrame : null)).match(
+      noop,
+      onError,
+    );
+  });
+  // Manual mode draws one frame on each call, and always mode has the loop for that, so the call does nothing there
+  const advance = (): void => {
+    if (mode === SceneRenderMode.Manual) runFrame();
+  };
+  // Start: always mode hands the renderer its frame, so the owed frame is the next tick; manual mode draws it now
+  const begin = async (): Promise<void> => {
+    if (mode === SceneRenderMode.Always)
+      await getResultAsync(() => renderer.setAnimationLoop(runFrame)).match(noop, onError);
+    else advance();
   };
   // The resize's own draw, in the same callback as the size, so a resized canvas shows its new frame at once
   const redraw = (): void => {
-    getResult(draw).match(noop, onError);
+    getResult(draw).match(noop, report);
   };
 
   return { advance, begin, redraw, resize, setMode };

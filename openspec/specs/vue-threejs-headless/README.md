@@ -1,12 +1,12 @@
 # vue-threejs-headless
 
-`packages/vue-threejs-headless` (npm `vue-threejs-headless`) is the Vue layer of the Genshin world's three.js scene. It gives a canvas its context and render loop, and it attaches each scene piece's object to the parent above it and disposes what the piece owns. It has no markup of its own: a scene piece is a single-file component that renders nothing and calls these composables.
+`packages/vue-threejs-headless` (npm `vue-threejs-headless`) is the Vue layer of the Genshin world's three.js scene. It gives a canvas its context and render loop, and it attaches each scene piece's object to the parent above it and disposes what the piece owns. It ships single-file components over these composables: a scene piece renders nothing and calls its composable, and the canvas host renders only its `<canvas>`.
 
 The package's capabilities, each with its own design page:
 
 - [Scene pieces](scene-pieces/design.md) covers the canvas and its mount order, the render loop and its owed frames, the attach-and-dispose of each piece's objects, and the teardown in either order.
 
-The change that builds the package, `architecture-scene-components`, converts the scenes to it and removes TresJS. Only the package and its suite exist so far.
+The change that builds the package, `architecture-scene-components`, converts the scenes to it and removes TresJS. The package, its components and its suite exist; the scenes are not yet converted.
 
 ## Upstream
 

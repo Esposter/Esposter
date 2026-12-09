@@ -48,7 +48,7 @@ This file is an **index and a process**, never a reference. Anything explaining 
 | `packages/vue-grid-layout-headless`   | `vue-grid-layout-headless`   | Headless grid: item placement and pointer move and resize gestures      |
 | `packages/vue-pdfjs-headless`         | `vue-pdfjs-headless`         | Headless Vue composables over pdfjs-dist                                |
 | `packages/vue-phaserjs`               | `vue-phaserjs`               | Phaser game engine integration for Vue                                  |
-| `packages/vue-threejs-headless`       | `vue-threejs-headless`       | Headless Vue composables over three.js: canvas, render loop, objects    |
+| `packages/vue-threejs-headless`       | `vue-threejs-headless`       | Headless Vue components over three.js: canvas, loop, scene pieces       |
 | `scripts`                             | `@esposter/scripts`          | The repo's own tooling: workspace graph, reports, sweeps                |
 
 ## Commands

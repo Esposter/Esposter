@@ -148,4 +148,51 @@ describe(useSceneDraw, () => {
 
     expect(onReady).toHaveBeenCalledExactlyOnceWith();
   });
+
+  test("when replacers unmount out of order, the newest one still mounted stands in, never one that is gone", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const firstVisible = shallowRef(true);
+    const secondVisible = shallowRef(true);
+    const first = vi.fn<() => boolean>(() => true);
+    const second = vi.fn<() => boolean>(() => true);
+    // Each piece is defined once, so toggling one piece does not remount the others
+    const cameraPiece = createScenePiece(() => {
+      useSceneCamera(new PerspectiveCamera());
+    });
+    const firstPiece = createScenePiece(() => {
+      useSceneDraw(first);
+    });
+    const secondPiece = createScenePiece(() => {
+      useSceneDraw(second);
+    });
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      renderer,
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        h("div", [
+          h(cameraPiece),
+          firstVisible.value ? h(firstPiece) : null,
+          secondVisible.value ? h(secondPiece) : null,
+        ]),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    firstVisible.value = false;
+    await nextTick();
+    secondVisible.value = false;
+    await nextTick();
+    context.advance();
+
+    // The one call of the newest replacer is the initial frame's, before either piece unmounted
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledExactlyOnceWith();
+    expect(renderer.render).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.anything());
+  });
 });

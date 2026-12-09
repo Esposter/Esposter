@@ -175,6 +175,15 @@ What the audit argues for the design:
 
 Nothing in the audit argues against building the package. It argues that its scope is the canvas and the loop as well as the attach composable.
 
+#### Shipped record
+
+- **Bundle.** The package's own JavaScript, as `dist` builds it with `three` and `vue` external: 36 files, 23,759 bytes raw and 11,003 bytes gzipped. The done gate compares the converted scenes against the TresJS build of the same scenes.
+- **Components.** The package ships nine single-file components over the composables (`api.md`), since the owner decided that the template is where a scene's hierarchy is written. Their suite covers nesting under a group, `v-if`, a keyed `v-for`, a prop update that moves the same object, and a static scene that re-renders no component on a frame.
+- **Defaults.** A bare `SceneCanvas` draws with WebGPU at the device's pixel ratio, in always mode, with its errors logged. The five hosts pass only what differs, so the renderer factory `createTresRenderer` has no remaining setting.
+- **MUST rows.** Each of the 104 `MUST` rows of the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) is named by a test or carries a reason there: 79 by a test, 25 by a reason.
+- **Regression proof.** Each fix is shown to fail its test with the fix reverted: the camera's attach aspect, the loop's isolation and report-once, the pause's delta, the zero-size box, the pixel ratio, the `createRenderer` error, the renderer cleared after a failed init, the draw stack, the content-box first size, the observer's disconnect, the camera's shallow reference, and the frame entry of a function registered twice.
+- **Conversion rule.** No tag-for-tag translation. Each batch redesigns its userland scene on the new components, since the Genshin scenes dogfood the package. An awkward spot is fixed in the package when a second caller would hit it, and the parity captures and the frame-time and bundle gates guard the behaviour.
+
 ### Phase 3: convert the rest, then replace TresJS
 
 The remaining scenes convert to scene pieces, the apps/web Visual/Gem scene among them, since it is the consumer outside `genshin-world` that gives the package its second consumer. The done gate below is read before anything is removed. Once it passes and no file imports a TresJS package, TresJS is replaced under the [dependency absorption flow](../../specs/architecture/dependency-admission/design.md) from its residue sweep onward: the audit already ran in phase 2, so the call sites are on the new form, no alias is left, and the verification runs.
@@ -206,6 +215,8 @@ The frame-time measure runs on the real clock, since a faked `performance.now` w
 
 ## Decisions
 
+- **The package ships components as well as composables.** A headless package that ships no component was the argument for composables alone, and the owner dropped it: the whole point of Vue is the template, where the hierarchy is written by nesting, so the scene pieces are single-file components over the composables. Renderless components are still headless.
+- **Every default is the best one for the common case.** A host states only what differs from the WebGPU renderer, always mode, the device's pixel ratio and console errors, the settings the five hosts share.
 - **Renderless single-file components, with a composable that attaches the object.** The piece keeps declarative markup, `v-if` and `v-for`, and the composable does the attach and the removal. Rejected: custom elements standing in for the three objects. Reading the 3.6 release candidate's source, a Vapor template clones its element from an inert template and sets each prop by `key in el`, so while the element has not upgraded an array prop becomes an attribute string; a move fires disconnect and connect; and delegated events reach the document, not the element. The upgrade timing was not tested in phase 0, since no custom element was built, so it stays unconfirmed.
 - **No custom compiler of our own.** Rejected: a compiler that emits the scene, because it would have to be kept in step with Vize's five jobs on every Vue release.
 - **Not waiting for a Vapor custom renderer.** Rejected: waiting, because the 3.6 release candidate has no renderer hook and no proposal for one was found in the Vue repository. The scene pieces need no renderer, so they do not wait on one.

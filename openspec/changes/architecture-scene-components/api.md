@@ -1,51 +1,58 @@
 # Scene API: vue-threejs-headless
 
-Task 2.2 of [the change](tasks.md). It designs the package's API from the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) (rules 1 to 15, and the MUST and CBC rows) and the phase 0 table in [the design](design.md). It is a redesign: no export is a TresJS name, and none re-exports or adapts one.
+Task 2.2 of [the change](tasks.md). It designs the package from the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) and the phase 0 probes in [the design](design.md). No export is a TresJS name, and none re-exports or adapts one.
 
-The package is composables and types with one entry, following the [headless package shape](../../specs/architecture/headless-package-shape/design.md). It ships no component, since no headless package in the repo does. A scene piece is an SFC in the app that renders nothing and calls a composable; `vue` and `three` are peers.
+The package is headless: it draws and styles nothing of its own. It ships single-file components as well as composables, since the template is where a scene's hierarchy is written. A component renders no element except the canvas host's own `<canvas>`. The package is built the way `vue-phaserjs` builds its components: `getTsdownConfigurationVue`, the `#src/*.vue` import mapping, and a `components/index.ts` the entry re-exports. `vue` and `three` are peers.
 
 ## Scope
 
-Built: only what a scene in this monorepo calls. Render modes `always` and `manual`, because `on-demand` has no call site. Perspective cameras, because no orthographic camera is used.
+Built: only what a scene in this monorepo uses. Render modes `always` and `manual`, because `on-demand` has no call site. Perspective cameras, because no orthographic camera is used. Lights and meshes only for the tags the scenes use: `TresGroup`, `TresMesh`, `TresBoxGeometry`, `TresMeshStandardMaterial`, `TresPerspectiveCamera`, `TresAmbientLight`, `TresDirectionalLight`, and `primitive`.
 
-Left out, no call site: on-demand render mode, orthographic cameras, pointer events and raycasting, `extend`, the `glsl` option, the cientos wrappers. Their audit rows are not applicable by scope, not by construction.
+Left out, no call site: on-demand render mode, orthographic cameras, pointer events and raycasting, `extend`, the `glsl` option, the cientos wrappers, and loaders (`Gem` is their only consumer, converted in phase 3). Their audit rows are not applicable by scope, and the table of rules below says where each is answered.
 
-## Exports
+## Components
 
-| Export                    | Signature                           | Replaces (call sites)                                                                                                                                                                                                       | Audit rules, by construction |
-| :------------------------ | :---------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------- |
-| `useSceneCanvas`          | `(canvas, options) => SceneContext` | `TresCanvas` in `Props/Fixture`, `Character/Scene`, `Login/Screen`, `World/Session/Canvas`, `apps/web` `Visual/Gem/Index.client.vue`; `useTres()` in 19 files; `TresCanvasInstance` in `models/world/WorldCameraOptions.ts` | 2, 3, 5, 6, 9, 10            |
-| `useSceneContext`         | `() => SceneContext`                | `useTres()` in 19 files: a piece reads the renderer, scene, size or camera of the canvas above it, which the host provides                                                                                                  | 2, 6, 10                     |
-| `useSceneFrame`           | `(callback) => void`                | `useLoop().onBeforeRender` in 21 files; the Session's `@before-loop`                                                                                                                                                        | 7, 9                         |
-| `useSceneFrameDrawn`      | `(callback) => void`                | `useLoop().onRender` in `Login/Scene` and `Gem/Scene`; the Session's `@loop`                                                                                                                                                | 7                            |
-| `useSceneDraw`            | `(draw) => void`                    | `useLoop().render` in `usePostPipeline.ts`                                                                                                                                                                                  | 3, 7                         |
-| `useSceneObject`          | `(object, options?) => void`        | `<primitive :object>` in about 30 files; the mesh, geometry, material and light tags in `Props/Fixture`, `Realm`, `Quest/Beam`, `Rivers`, `Waterfalls`, `Login/Scene`                                                       | 1, 4, 10, 11, 15             |
-| `useSceneGroup`           | `(group, options?) => void`         | `TresGroup` in `Landmark/Building`, `Offering`, `Pillar`, `Statue`, `Landmarks`, `Windrise`                                                                                                                                 | 1, 2                         |
-| `useSceneCamera`          | `(camera, options?) => void`        | `TresPerspectiveCamera` in `Props/Fixture`, `Character/Scene`, `Login/Screen`, `World/Session/Canvas`, `Gem`                                                                                                                | 1, 8                         |
-| `SceneParentMissingError` | `class extends Error`               | the silent `inject` miss of `TresJS` (issue 107)                                                                                                                                                                            | 2                            |
-| `SceneCameraMissingError` | `class extends Error`               | the blank page with no camera (issue 190), reported through `onError`                                                                                                                                                       | 2, 9                         |
-| `SceneNotReadyError`      | `class extends Error`               | a renderer read before its canvas is ready, where `useTres()` in setup read a context the TresJS canvas had not made yet; a read after teardown                                                                             | 2, 9                         |
+Every prop is optional, and an absent one is the package's default. The defaults are the ones the five real canvas hosts share, so a host states only what differs. The composable's defaults live in one place: `createDefaultRenderer`, the render mode and the error sink in `useSceneCanvas`.
 
-`SceneNotReadyError` is the third named error: a renderer read before its canvas is ready, or after the host is torn down, and a canvas that never mounted.
+| Component                | Props (default when absent)                                                                                                                                       | What it does                                                                                                |
+| :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `SceneCanvas`            | `renderMode` (`always`), `pixelRatio` (the device's), `clearAlpha` (the renderer's), `shadows` (off), `toneMapping` (none), `createRenderer` (the WebGPU default) | Owns the `<canvas>`, calls `useSceneCanvas`, renders its slot once ready, emits `ready`, exposes `context`. |
+| `SceneGroup`             | the transform props                                                                                                                                               | A group, provided to the pieces beneath it.                                                                 |
+| `SceneObject`            | `object` (required), the transform props                                                                                                                          | Attaches a host's own object, the replacement for `<primitive>`.                                            |
+| `SceneMesh`              | the transform props                                                                                                                                               | A mesh, provided to the geometry and material beneath it.                                                   |
+| `SceneBoxGeometry`       | `width`, `height`, `depth` (1)                                                                                                                                    | The box its mesh draws. Its size is read at mount: a new size is a new key.                                 |
+| `SceneStandardMaterial`  | `color`                                                                                                                                                           | The material its mesh draws with. The colour follows the prop on the same material.                         |
+| `ScenePerspectiveCamera` | `fov` (50), `near` (0.1), `far` (2000), `lookAt`, the transform props                                                                                             | A camera, active while mounted. Aimed once at `lookAt`, in setup.                                           |
+| `SceneAmbientLight`      | `intensity` (1)                                                                                                                                                   | An ambient light.                                                                                           |
+| `SceneDirectionalLight`  | `intensity` (1), the transform props                                                                                                                              | A directional light.                                                                                        |
 
-Types exported with them: `SceneCanvasOptions`, `SceneContext`, `SceneSize`, `SceneClock`, `SceneFrameCallback`, `SceneObjectOptions`, and the `SceneRenderMode` value set (`Always`, `Manual`), whose type is `"always" | "manual"`.
+The transform props are `position`, `rotation`, `scale`, `visible` and `renderOrder`. `useSceneTransform` applies them to the piece's own object, now and on each change, so a changed prop moves the same object and never makes another. Plain props follow the same rule: a colour or an intensity changes the object it set. Two inputs are read once, at mount, and a change to either is a new key: a geometry's size, and a camera's `lookAt`, which is aimed once so a controller that moves the camera is not overridden by a prop re-apply.
+
+Per-frame motion is never a template binding. A piece that moves each frame calls `useSceneFrame` and writes its object's fields, so a frame re-renders no component.
+
+`SceneCanvas` is the one component that calls `useSceneCanvas`, so it is the one that holds the context. It exposes it with `defineExpose({ context })`, which is how a parent that needs the camera or `advance` reads them. The canvas's settings are read at mount; `renderMode` is read on each change, so a host can switch between `always` and `manual`.
+
+Errors are logged to the console by default. A failure has no `error` event, since no host needs one, and a host that needs one adds it when it does.
+
+## Composables
+
+The composables under the components stay exported, since a host that is not a scene component (the Session's canvas and its pieces) needs them and a piece may be written in script.
 
 ```ts
 export interface SceneCanvasOptions {
-  // Called once, in the host's mount, with the canvas. The renderer's settings are set here and nowhere else
-  createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  // Every failure: a failed init, a throwing frame, a missing camera, a canvas that never mounted. Required, so none is dropped
-  onError: (error: unknown) => void;
-  // Once, after the first drawn frame
-  onReady?: () => void;
-  // The device pixel ratio clamped to this range; absent, the device's own
-  pixelRatio?: readonly [min: number, max: number];
-  renderMode: MaybeRefOrGetter<SceneRenderMode>;
+  createRenderer?: ((canvas: HTMLCanvasElement) => WebGPURenderer) | undefined; // absent: the WebGPU default
+  clearAlpha?: number | undefined; // set after the factory made the renderer; absent: the renderer's own
+  onError?: ((error: unknown) => void) | undefined; // absent: logged to the console
+  onReady?: (() => void) | undefined; // once, after the first drawn frame
+  pixelRatio?: readonly [min: number, max: number] | undefined; // clamped; absent: the device's own
+  renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined; // absent: always
+  shadows?: boolean | undefined; // turns the shadow map on; absent or false leaves the factory's
+  toneMapping?: ToneMapping | undefined; // set after the factory made the renderer; absent: the renderer's own
 }
 
 export interface SceneContext {
   advance: () => void; // manual mode: draws one frame once ready; ignored in always mode
-  camera: ShallowRef<PerspectiveCamera | undefined>; // the most recently mounted camera still mounted; the package builds perspective cameras only
+  camera: ShallowRef<PerspectiveCamera | undefined>; // the most recently mounted camera still mounted; perspective cameras only
   isReady: Readonly<ShallowRef<boolean>>; // true once the renderer has initialised; the host mounts its pieces under v-if="isReady"
   readonly renderer: WebGPURenderer; // a getter: throws SceneNotReadyError before isReady, and after the host is torn down
   scene: Scene; // the root every top-level piece attaches to
@@ -55,96 +62,83 @@ export interface SceneContext {
 export interface SceneSize { height: number; pixelRatio: number; width: number }
 export interface SceneClock { delta: number; elapsed: number } // seconds: the time since the last frame, and since the first
 export type SceneFrameCallback = (clock: SceneClock) => void;
-
 export interface SceneObjectOptions {
   owned?: { dispose?: () => void }[]; // resources this piece created; disposed once when its scope ends. An entry with no dispose is skipped
 }
 
-export const useSceneCanvas: (canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>, options: SceneCanvasOptions) => SceneContext;
-export const useSceneContext: () => SceneContext; // a piece reads the context the host provides, and throws SceneParentMissingError with no canvas above
+export const useSceneCanvas: (canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>, options?: SceneCanvasOptions) => SceneContext;
+export const useSceneContext: () => SceneContext; // throws SceneParentMissingError with no canvas above
 export const useSceneFrame: (callback: SceneFrameCallback) => void;
 export const useSceneFrameDrawn: (callback: SceneFrameCallback) => void;
 export const useSceneDraw: (draw: () => boolean) => void;
 export const useSceneObject: (object: Object3D, options?: SceneObjectOptions) => void;
 export const useSceneGroup: (group: Group, options?: SceneObjectOptions) => void;
 export const useSceneCamera: (camera: PerspectiveCamera, options?: SceneObjectOptions) => void;
+export const useSceneTransform: (object: Object3D, transform: () => SceneTransform) => void;
 ```
 
-### The mount order: why the renderer is never read early
+The errors are named classes: `SceneParentMissingError` (a piece with no canvas or group above it, the silent inject miss of issue 107), `SceneCameraMissingError` (a frame with no camera, reported once through `onError`, issue 190), and `SceneNotReadyError` (a renderer read before its canvas is ready, or after teardown).
 
-`useSceneCanvas` is called in the host's setup, when the canvas ref is still null, so it cannot create the renderer there. The construction is this, and it has no other path:
+## The mount order
 
-1. The host's setup provides the context with `isReady` false. Its `renderer` is a getter that throws `SceneNotReadyError`. No piece is mounted, since each sits under `v-if="isReady"`.
-2. The host mounts its `<canvas ref>`. In its mounted hook the composable creates the renderer from the canvas, and when `renderer.isWebGPURenderer` is true it awaits `renderer.init()`. A failed init goes to `onError`, and nothing else runs.
-3. A host torn down while `init()` is pending has its renderer disposed when `init()` settles, and no piece mounts and no frame runs. A host torn down while it is not pending disposes the renderer at once.
-4. Otherwise `isReady` becomes true, and after `nextTick` every piece has set up with a renderer. The size is read from the canvas's parent, the observer is attached, and the first frame runs: drawn once in manual mode (the owed frame, with no timer), or the loop starts in always mode.
+`useSceneCanvas` is called in `SceneCanvas`'s setup, when the canvas ref is still null, so it cannot create the renderer there. The construction has one path:
 
-So every piece's setup sees a renderer, and a piece that reads one earlier gets the named error, never a renderer that does not exist yet.
+1. The setup provides the context with `isReady` false. Its `renderer` getter throws `SceneNotReadyError`, and no piece is mounted, since each sits under `v-if="isReady"`.
+2. The canvas mounts. In its mounted hook the composable creates the renderer from the canvas, applies `clearAlpha`, `shadows` and `toneMapping` to it, and, for a WebGPU renderer, awaits `init()`. A failed init, or a `createRenderer` that throws, goes to `onError`, and nothing else runs.
+3. A host torn down while `init()` is pending has its renderer disposed when `init()` settles, and no piece mounts. A host torn down otherwise disposes the renderer at once.
+4. Otherwise `isReady` becomes true, and after `nextTick` every piece has set up with a renderer. The size is the canvas's parent's content box, the observer is attached, and the first frame runs: drawn once in manual mode, or the loop starts in always mode.
 
-### The pieces-only rule: why no composable runs in the host
+A manual canvas draws its owed frame on ready and on the first frame after a switch to always, and otherwise only on `advance()`. There is no timer.
 
-`inject` cannot see a provide made in the same component. So a host that calls `useSceneCanvas` cannot call `useSceneFrame`, `useSceneFrameDrawn`, `useSceneDraw`, `useSceneCamera`, `useSceneObject` or `useSceneGroup` in its own setup. The rule is that every one of them is called from a scene piece, a child component rendered under the host, and a host's setup calls only `useSceneCanvas`. A call from a host's own setup finds no provider, and it throws `SceneParentMissingError`, so the rule is enforced rather than documented.
+## The pieces are slot children
 
-Rejected: an explicit `context` option on each composable, which gives a second way to bind a piece to a canvas, and a `parent` option for a host's own setup, which is the same escape under another name. The `parent` option is removed from `SceneObjectOptions`. The pilot's and the Session's fixed sets are child pieces, as the pilot already is.
+`inject` cannot see a provide made in the same component, so a component cannot call a piece composable in its own setup. A piece is a child, rendered in the slot of the component above it, and a slot's children inherit the provides of the component that renders the slot. That is how the template hierarchy is the scene hierarchy: `SceneCanvas` provides the context and the scene root, `SceneGroup` provides its group, and `SceneMesh` provides its mesh. A piece composable called in the host's own setup finds no provider and throws `SceneParentMissingError`, so the rule is enforced rather than documented.
 
-### How each export is built
-
-- **`useSceneCanvas`** calls `provide` in its host's setup for the context and for the scene root, which top-level pieces attach to. It creates the renderer in the host's mounted hook (the mount order above), awaits `init()` for a WebGPU renderer through `getResultAsync`, and sets `isReady`. The first frame runs after `nextTick`. A `ResizeObserver` on the canvas's parent sets the renderer size, the pixel ratio and every mounted camera's aspect in one callback, with no debounce, and draws in that same callback. A manual canvas draws its owed frame on ready and then only on `advance()`. Switching from manual to always hands the renderer the frame function, so the next animation tick draws the owed frame by construction, with no `advance()` call and no timer, which is what removes `useWorldCamera`'s `advance()` call and its TresJS 1487 workaround. A frame with no active camera draws nothing, and `onError` gets one `SceneCameraMissingError` until a frame draws. Teardown, in either order against its pieces, stops the loop, disconnects the observer, clears the frame and camera lists, and disposes the renderer, or leaves that to the init's settle when init is pending. State lives in the context and its registry, never at module scope, so two canvases share nothing.
-- **`useSceneContext`** injects the context the host provides and returns it, so a piece reads the renderer, scene, size or camera of its canvas through it. With no canvas above, it throws `SceneParentMissingError`.
-- **`useSceneFrame`** adds to a per-canvas list that runs in registration order before the draw. The clock is read once per frame and handed to every callback. Each callback is removed when its scope ends.
-- **`useSceneFrameDrawn`** is the same list after the draw. It exists because two call sites read a frame that is already drawn (`Login/Scene`'s door, `Gem`'s spin).
-- **`useSceneDraw`** replaces the default draw while its scope lives. It returns `false` when it drew nothing, and the owed frame then stays owed. This keeps the post pipeline's frame accounting.
-- **`useSceneObject`** injects the parent object, the scene root under a canvas or the group above the piece, and throws `SceneParentMissingError` when there is none. It attaches the object in setup and detaches it in its scope's dispose, which then disposes each `owned` item that has a `dispose`, once. It never clones or rewrites the object it is handed, and it never disposes an object it does not own. A changed input re-creates the piece through a `key`, not through a patch.
-- **`useSceneGroup`** is `useSceneObject` plus a provide of the group as the parent of the pieces beneath it. The provide is made in the group piece's own setup, so the group piece is not its own parent.
-- **`useSceneCamera`** attaches the camera as `useSceneObject` does, adds it to the registry's camera list, and makes the last still-mounted camera the context's `camera`. At scope end it leaves the list and the previous camera becomes active again. Its frustum is set in its own script from its own props, and every mounted camera's aspect follows the canvas on resize.
+The rejected alternatives, an explicit `context` option and a `parent` option, are in the [scene pieces page](../../specs/vue-threejs-headless/scene-pieces/design.md), which owns that record.
 
 ## The audit rules, and what each construction does
 
-| Rule       | Issues | Construction                                                                                                                                                                                                                                                                                                                                                         |
-| :--------- | -----: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 ATTACH   |     25 | Attach in setup, detach in scope dispose, no clone, re-create by `key`, `renderOrder` set by the piece                                                                                                                                                                                                                                                               |
-| 2 CONTEXT  |     20 | Per-canvas provide, made by the host and injected only by pieces (the pieces-only rule); no module state; `SceneParentMissingError` for no parent or a host's own call; `SceneNotReadyError` before the renderer exists (the mount order); no active camera is `SceneCameraMissingError` through `onError`, never a blank page; `camera` is typed `PerspectiveCamera | undefined` |
-| 3 DEMAND   |     16 | Closed `always` or `manual`; a frame owed on ready and on unpause; `useSceneDraw` returns `false` when nothing drew; `onReady` after the first drawn frame                                                                                                                                                                                                           |
-| 4 PROPS    |     15 | No prop patch in the package; each piece maps its props, and an `on*` callback is assigned as a property                                                                                                                                                                                                                                                             |
-| 5 SIZE     |     14 | The canvas sets its own box from the parent by observer; size and camera aspect in one tick; no debounce; no mount-time zero-size warning; the pixel ratio in `size`                                                                                                                                                                                                 |
-| 6 RENDERER |     11 | `createRenderer` is the one settings site; `init()` is awaited before the first frame                                                                                                                                                                                                                                                                                |
-| 7 LOOP     |     10 | One ordered list by registration; the clock read once; the draw last; removal at scope end                                                                                                                                                                                                                                                                           |
-| 8 CAMERA   |     10 | Registers as active on mount; aspect follows the canvas; `lookAt` applied once in its own script                                                                                                                                                                                                                                                                     |
-| 9 LIFE     |     10 | Teardown releases the renderer and context in either parent-child order, each step idempotent; a pending init's renderer is disposed when the init settles; remount builds a fresh scope; a frame or init throw goes to `onError`; a canvas with a camera and no other piece clears and reports nothing                                                              |
-| 10 REACT   |      8 | Objects are plain, never `ref`; `size` is plain; the camera ref is `shallowRef`; no template reads a per-frame value (a test in 2.3)                                                                                                                                                                                                                                 |
-| 11 DISPOSE |      8 | Each owned resource disposed once; an object with no `dispose` skipped; the package's own listeners removed at scope end                                                                                                                                                                                                                                             |
-| 12 LOADER  |      7 | Not in the package: its one consumer is `Gem`, converted in phase 3 with its own loads                                                                                                                                                                                                                                                                               |
-| 13 BUNDLE  |      6 | `three` is a peer, one copy; the bundle record measures the gzip bytes                                                                                                                                                                                                                                                                                               |
-| 14 PERF    |      5 | No pointer pass in the package; frame time measured by the done gate                                                                                                                                                                                                                                                                                                 |
-| 15 HMR     |      3 | A template edit keeps each piece's object; a script edit re-creates it and disposes the old one once                                                                                                                                                                                                                                                                 |
+| Rule       | Issues | Construction                                                                                                                                                                                               |
+| :--------- | -----: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 ATTACH   |     25 | Attach in setup, detach in scope dispose, no clone, re-create by `key`, `renderOrder` a transform prop                                                                                                     |
+| 2 CONTEXT  |     20 | Per-canvas provide, injected only by pieces; no module state; the named errors for no parent, no camera and no renderer yet                                                                                |
+| 3 DEMAND   |     16 | Closed `always` or `manual`; a frame owed on ready and on a switch to always; `useSceneDraw` returns `false` when nothing drew; `onReady` after the first drawn frame                                      |
+| 4 PROPS    |     15 | Each component maps its props; the transform props are one composable; an `on*` callback is assigned as a property                                                                                         |
+| 5 SIZE     |     14 | The canvas sizes from its parent by observer, content box for both the first size and each later one; size and aspect in one tick; a zero-size box keeps the last size; the pixel ratio follows the device |
+| 6 RENDERER |     11 | The default renderer, or the host's `createRenderer`; the canvas settings applied after it; `init()` awaited before the first frame                                                                        |
+| 7 LOOP     |     10 | One ordered list by registration; the clock read once from the timer; the draw last; each callback isolated and each distinct error reported once                                                          |
+| 8 CAMERA   |     10 | Active while mounted; aspect set at attach and on each resize; `lookAt` applied once in setup                                                                                                              |
+| 9 LIFE     |     10 | Teardown releases the renderer and context in either order, each step idempotent; a remount builds a fresh renderer                                                                                        |
+| 10 REACT   |      8 | Objects are plain, never `ref`; `size` is plain; the camera ref is `shallowRef`; no template reads a per-frame value                                                                                       |
+| 11 DISPOSE |      8 | Each owned resource disposed once; an entry with no `dispose` skipped; the package's own observer disconnected at scope end                                                                                |
+| 12 LOADER  |      7 | Not in the package: `Gem` is its only consumer, and its loads are phase 3                                                                                                                                  |
+| 13 BUNDLE  |      6 | `three` is a peer, one copy; the bundle record measures the gzip bytes                                                                                                                                     |
+| 14 PERF    |      5 | No pointer pass in the package; frame time measured by the done gate                                                                                                                                       |
+| 15 HMR     |      3 | A template edit keeps each piece's object; a script edit re-creates it and disposes the old one once                                                                                                       |
 
-### The defects each construction excludes
+The issue numbers each rule answers are the audit's own rules section, the [upstream page](../../specs/vue-threejs-headless/upstream/design.md#rules-the-audit-gives-the-package-for-task-22), and each `MUST` row's test or reason is recorded there too. This page owns the construction column only.
 
-The issue numbers each rule answers, from the audit's rules section. The construction in the row excludes every one of them. A row with no issue number of its own in `Tresjs/tres` answers only `cientos` issues, which are named where they fall.
+## The five canvas hosts, restructured
 
-- **1 ATTACH**: #72 #120 #188 #199 #284 #303 #366 #413 #415 #446 #496 #503 #528 #556 #600 #615 #701 #706 #746 #751 #1005 #1142 #1245 #1271 #1283.
-- **2 CONTEXT**: #107 #153 #160 #173 #209 #297 #516 #537 #560 #572 #573 #591 #732 #784 #849 #886 #905 #1180 #1228, and `cientos` #249.
-- **3 DEMAND**: #140 #408 #624 #639 #689 #692 #720 #766 #909 #1078 #1109 #1139 #1220 #1331 #1487, and `cientos` #423.
-- **4 PROPS**: #5 #56 #100 #164 #198 #229 #360 #363 #445 #542 #605 #827 #1010 #1071, and `cientos` #80.
-- **5 SIZE**: #127 #263 #493 #511 #595 #765 #848 #980 #1024 #1047 #1075 #1226 #1285 #1286.
-- **6 RENDERER**: #124 #243 #272 #594 #679 #876 #883 #1051 #1096 #1216 #1563.
-- **7 LOOP**: #81 #202 #251 #252 #607 #633 #1043 #1045 #1305 #1365.
-- **8 CAMERA**: #190 #273 #383 #727 #760 #872 #978 #1020 #1027 #1392.
-- **9 LIFE**: #302 #475 #697 #796 #815 #851 #923 #1002, and `cientos` #316 and #507.
-- **10 REACT**: #33 #37 #430 #694 #778 #791 #1033 #1490.
-- **11 DISPOSE**: #449 #682 #721 #912 #1065 #1107 #1328 #1574.
-- **13 BUNDLE**: #1167 #1211 #1338, and `cientos` #98 #254 #653. Rule 12 (LOADER, #45 #444 #877 #1110 #1130 #1157 #1503) and rule 14 (PERF, #711 #797 #1175 #1323, and `cientos` #100) are answered in `Gem`'s own code and by the done gate, not by a construction in the package.
-- **15 HMR**: #23 #154 #271, by the Vite module edit and a test in phase 3, not by a unit test in the package.
+Each host's canvas props as it is written today, and what it becomes. The renderer factory `createTresRenderer` is not needed: its only settings are the power preference the default already sets and the tone mapping, which is a canvas prop.
 
-Pointer and raycasting rows (31 of the `NA` rows) are not applicable while no scene picks an object.
+| Host                    | Today                                                        | After                                                                                                                                                                                                                                                                                                |
+| :---------------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Props/Fixture`         | `TresCanvas` with `createTresRenderer`, `@ready`             | `<SceneCanvas @ready>` with the default renderer                                                                                                                                                                                                                                                     |
+| `Character/Scene`       | `createTresRenderer`, `GENSHIN_TONE_MAPPING`                 | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING">`                                                                                                                                                                                                                                                 |
+| `Login/Screen`          | `createTresRenderer`, `GENSHIN_TONE_MAPPING`, `shadows`      | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING" shadows>`                                                                                                                                                                                                                                         |
+| `World/Session/Canvas`  | `createTresRenderer`, `dpr`, the `sceneRefs.canvas` ref      | `<SceneCanvas :pixel-ratio="canvasPixelRatio" :render-mode="manual" ref="sceneRefs.canvas">`; a renderless clock piece is its first child, since frame order is registration order; `useWorldCamera` reads `context` from the ref and needs `camera` and `advance`                                   |
+| `apps/web` `Visual/Gem` | `clear-alpha="0"`, `shadows`, `OrbitControls` as a component | `<SceneCanvas :clear-alpha="0" shadows>`; `OrbitControls` becomes a piece under the canvas whose setup builds the controls over the camera and `context.renderer.domElement`, with its update in `useSceneFrame`. Its move from the camera's prop is a `useSceneFrame` write, not a template binding |
+
+The `cameraPose` prop of `Props/Fixture` and the camera props of `Character/Scene` are live: position, rotation and scale update the same camera through `useSceneTransform`. A `lookAt` that changes needs a `key`, since it is aimed once.
 
 ## The pilot: `Props/Fixture`
 
-It is the smallest scene: 47 lines, one canvas, one camera, two lights, one box. It has a parity fixture and a visual suite. It uses no loop, loader, shadow or render-mode switch. Its dependency on the package is the canvas, the camera, the object attach and the dispose, which is every rule the package has to satisfy in its first conversion.
+The smallest scene: one canvas, one camera, two lights and one box. It has a parity fixture and a visual suite. It uses no loop, loader, shadow or render-mode switch, and its dependency on the package is the canvas, the camera, the object attach and the dispose: every rule the package has to satisfy in its first conversion.
 
-Its first risk is not manual mode, which it never uses. The design named manual mode as the pilot's first risk, and that applies to the Session, which is the first manual user. So the manual-mode and owed-frame tests go into the package's suite (task 2.3) before the World batch, and the pilot's gate does not cover them.
+Its first risk is manual mode, which it never uses. That risk belongs to the Session, the first manual user, so the manual-mode and owed-frame tests are in the package's suite (task 2.3) before the World batch.
 
-Before (`Props/Fixture/Index.vue`, template):
+Before (`Props/Fixture/Index.vue`, TresJS, 47 lines):
 
 ```vue
 <TresCanvas :renderer="createTresRenderer" @ready="emit('ready')">
@@ -158,39 +152,48 @@ Before (`Props/Fixture/Index.vue`, template):
 </TresCanvas>
 ```
 
-After (the host, and the box as a piece in its folder):
+After, a pure template in form. The host's script keeps only the camera's rotation, which the pose derives; every piece is a component in the template:
 
 ```vue
 <!-- Props/Fixture/Index.vue -->
+<script setup lang="ts">
+import {
+  SceneAmbientLight,
+  SceneBoxGeometry,
+  SceneCanvas,
+  SceneDirectionalLight,
+  SceneMesh,
+  ScenePerspectiveCamera,
+  SceneStandardMaterial,
+} from "vue-threejs-headless";
+import { computed } from "vue";
+
+const props = defineProps<{ cameraPose: WorldCameraPose }>();
+const emit = defineEmits<{ ready: [] }>();
+const cameraRotation = computed(() => poseRotation(props.cameraPose));
+</script>
+
 <template>
-  <div class="props-fixture">
-    <canvas ref="canvas" />
-    <template v-if="isReady">
-      <PropsFixtureCamera :pose="cameraPose" />
-      <PropsFixtureLights />
-      <PropsFixtureBox />
-    </template>
-  </div>
+  <SceneCanvas class="props-fixture" @ready="emit('ready')">
+    <ScenePerspectiveCamera
+      :far="2000"
+      :fov="cameraPose.fov"
+      :position="cameraPose.position"
+      :rotation="cameraRotation"
+    />
+    <SceneAmbientLight :intensity="0.6" />
+    <SceneDirectionalLight :intensity="1.4" :position="[4, 6, 5]" />
+    <SceneMesh :scale="[1, 2, 1]">
+      <SceneBoxGeometry />
+      <SceneStandardMaterial color="#c9a25a" />
+    </SceneMesh>
+  </SceneCanvas>
 </template>
 ```
 
-```vue
-<!-- Props/Fixture/Box/Index.vue -->
-<script setup lang="ts">
-import { useSceneObject } from "vue-threejs-headless";
-import { BoxGeometry, Mesh, MeshStandardMaterial } from "three/webgpu";
+The template form is 21 lines, with the script and the template together, against the 47 of the file it replaces. The box is the one piece that sets three of its props on its object: a changed `scale` or `color` moves the same mesh.
 
-const geometry = new BoxGeometry(1, 1, 1);
-const material = new MeshStandardMaterial({ color: "#c9a25a" });
-const box = new Mesh(geometry, material);
-box.scale.set(1, 2, 1);
-useSceneObject(box, { owned: [geometry, material] });
-</script>
-
-<template></template>
-```
-
-The host's `<script setup>` calls `const { isReady } = useSceneCanvas(canvas, { createRenderer, onError, renderMode: "always", onReady: () => emit("ready") })`, which provides the context to the pieces beneath it and mounts them only once `isReady` is true. The host calls nothing else, so the three pieces above are the only place the frame, camera and object composables run.
+The pilot's `v-if="isReady"` is the canvas's own, so the host writes no `isReady` at all.
 
 ## Batches
 
@@ -209,17 +212,20 @@ Each batch lists the files it touches. Batches share no file, so they convert in
 | B8 actors              | `World/Character`, `World/Enemies`, `World/FreeCamera`                                                                                                                                                                                                                                                        | the same                                                         |
 | B9a Windrise           | `World/Windrise/Index.vue`; `composables/useSceneReady.ts`, `useAreaWeather.ts`, `useFloatingOrigin.ts`, `useRegionData.ts`, `useResidentSpots.ts`, `useSheerCold.ts`, `useSky.ts`, `useSunShadow.ts`; `useWindriseSky.ts`, `usePostChain.ts` and `useSheerColdGauge.ts` call these with unchanged signatures | the same                                                         |
 | B9b fishing and quest  | `Fishing/Props/Index.vue`, `Fishing/Scene/{Fish,Float,PointRing,Rod,Splash}/Index.vue`, `Quest/Beam/Index.vue`                                                                                                                                                                                                | the same                                                         |
-| B10 removal            | `createTresRenderer.ts`, `scripts/tres/tresCustomElements.ts`, `tresjs-nuxt`, `apps/web/configuration/modules.ts`, the catalog pins                                                                                                                                                                           | after every batch; the owner deprecates `tresjs-nuxt` on npm     |
+| B10 removal            | `createTresRenderer.ts`, `packages/genshin-world/scripts/tres/tresCustomElements.ts`, `tresjs-nuxt`, `apps/web/configuration/modules.ts`, the catalog pins                                                                                                                                                    | after every batch; the owner deprecates `tresjs-nuxt` on npm     |
 
-Order: B1 first, the smallest scene with a parity fixture, so the package's first real use is a gate that can fail cheaply. B2 and B4 are self-contained canvas hosts. B3 waits on phase 1 because the login door moves out of the refs first. The World batches B5 to B9b share one integration: a piece needs the new canvas's context, so the World canvas flips in the same change that converts its children. Their files are disjoint, so the edits run in parallel. The files are merged together.
+Order: B1 first, the smallest scene with a parity fixture, so the package's first real use is a gate that can fail cheaply. B2 and B4 are self-contained canvas hosts. B3 waits on phase 1 because the login door moves out of the refs first. The World batches B5 to B9b share one integration: a piece needs the new canvas's context, so the World canvas flips in the same change that converts its children. Their files are disjoint, so the edits run in parallel.
+
+The conversion rule, the owner's: no tag-for-tag translation. Each batch redesigns its userland scene code on the new components, since the Genshin scenes dogfood the package. An awkward spot is fixed in the package, not worked around in the scene, once a second caller would hit it. The parity captures and the frame-time and bundle gates guard the behaviour, so a redesign is free to change the code's shape.
 
 `createTresRenderer.ts` is touched only by B10, after its last importer converts. Until then the old file is a single consumer's import, not a second code path.
 
 ## Open questions
 
-1. **Canvas as a composable, or as a package component.** Recommendation: composable. The host writes one `<canvas>` and one call, and no package SFC is needed.
-2. **Pieces as child SFCs, or script in the host.** Decided: child SFCs for every piece, fixed set or not, since a host's own setup cannot inject its own provide (the pieces-only rule, above). The host's setup calls `useSceneCanvas` and nothing else.
-3. **The first manual frame.** TresJS draws it after a 100 ms timer. Recommendation: draw on ready, with no timer. A visible difference would show in the Session's parity captures, which the gate catches.
-4. **Keep `useSceneFrameDrawn`.** Two call sites read a drawn frame. Recommendation: keep it, since moving them before the draw costs one frame of lag on the door and the spin.
-5. **Loader in the package.** Recommendation: no. `Gem` is its only consumer, and rule 12 is met in `Gem`'s own code in phase 3.
-6. **Shadows in the factory.** `createSceneRenderer` takes `{ shadows }`, so the pilot stays shadow-free. Recommendation: yes, it is per canvas.
+1. **Canvas as a composable, or as a component.** Decided: both. `SceneCanvas` is the component every host uses; `useSceneCanvas` stays for a host written in script.
+2. **Pieces as child components, or script in the host.** Decided: child components for every piece, fixed set or not, since a host's own setup cannot inject its own provide.
+3. **The first manual frame.** Decided: drawn on ready, with no timer. A visible difference would show in the Session's parity captures, which the gate catches.
+4. **Keep `useSceneFrameDrawn`.** Decided: keep it, since moving the door and the spin before the draw costs one frame of lag.
+5. **A loader in the package.** Decided: no. `Gem` is its only consumer, and its loads are phase 3.
+6. **Shadows and tone mapping in the factory.** Decided: canvas props, applied after the factory, so the pilot stays shadow-free and a host's factory need not repeat them.
+7. **An error event on `SceneCanvas`.** Decided: no. No host listens to one; errors are logged by default and a host adds an event when it needs one.

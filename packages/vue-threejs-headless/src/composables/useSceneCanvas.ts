@@ -5,11 +5,15 @@ import type { SceneSize } from "#src/models/SceneSize";
 import type { WebGPURenderer } from "three/webgpu";
 import type { ShallowRef } from "vue";
 
+import { applySceneRendererOptions } from "#src/internal/applySceneRendererOptions";
 import { SCENE_CONTEXT_KEY, SCENE_PARENT_KEY, SCENE_REGISTRY_KEY } from "#src/internal/constants";
+import { createDefaultRenderer } from "#src/internal/createDefaultRenderer";
 import { createSceneLoop } from "#src/internal/createSceneLoop";
 import { createSceneRegistry } from "#src/internal/createSceneRegistry";
+import { getContentBox } from "#src/internal/getContentBox";
 import { SceneNotReadyError } from "#src/models/SceneNotReadyError";
-import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import { SceneRenderMode } from "#src/models/SceneRenderMode";
+import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { Scene } from "three/webgpu";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a canvas provides its context to the pieces under it
@@ -21,9 +25,10 @@ import { nextTick, onMounted, onScopeDispose, provide, shallowRef, toValue, watc
 // Reading one earlier throws SceneNotReadyError.
 export const useSceneCanvas = (
   canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>,
-  options: SceneCanvasOptions,
+  options: SceneCanvasOptions = {},
 ): SceneContext => {
-  const { createRenderer, onError, renderMode } = options;
+  const { createRenderer = createDefaultRenderer, onError = console.error, renderMode } = options;
+  const readRenderMode = (): SceneRenderMode => toValue(renderMode) ?? SceneRenderMode.Always;
   const isReady = shallowRef(false);
   const registry = createSceneRegistry();
   const scene = new Scene();
@@ -59,12 +64,9 @@ export const useSceneCanvas = (
   provide(SCENE_CONTEXT_KEY, context);
   provide(SCENE_REGISTRY_KEY, registry);
   provide(SCENE_PARENT_KEY, scene);
-  watch(
-    () => toValue(renderMode),
-    (mode) => {
-      loop?.setMode(mode);
-    },
-  );
+  watch(readRenderMode, (mode) => {
+    loop?.setMode(mode);
+  });
   // Either order against the pieces: each step is idempotent, so a piece torn down first leaves nothing to free twice
   onScopeDispose(() => {
     isDisposed = true;
@@ -73,7 +75,7 @@ export const useSceneCanvas = (
     registry.framesDrawn.clear();
     registry.cameras.clear();
     registry.camera.value = undefined;
-    registry.draws.clear();
+    registry.draws = [];
     if (renderer && !isInitializing) releaseRenderer(renderer);
   });
 
@@ -83,7 +85,13 @@ export const useSceneCanvas = (
       onError(new SceneNotReadyError());
       return;
     }
-    const sceneRenderer = createRenderer(element);
+    // A createRenderer that throws is the host's failure, reported like any other and no piece mounts
+    const sceneRenderer = getResult(() => createRenderer(element))
+      .orTee(onError)
+      .unwrapOr(undefined);
+    if (!sceneRenderer) return;
+
+    applySceneRendererOptions(sceneRenderer, options);
     renderer = sceneRenderer;
     if (sceneRenderer.isWebGPURenderer) {
       isInitializing = true;
@@ -96,6 +104,8 @@ export const useSceneCanvas = (
       );
       isInitializing = false;
       if (!isInitialized || isDisposed) {
+        // Cleared before the dispose, so the teardown that follows does not dispose the same renderer a second time
+        renderer = undefined;
         await getResultAsync(() => sceneRenderer.dispose()).match(noop, onError);
         return;
       }
@@ -104,11 +114,12 @@ export const useSceneCanvas = (
     await nextTick();
     if (isDisposed) return;
 
-    const sceneLoop = createSceneLoop(sceneRenderer, scene, registry, size, options, toValue(renderMode));
+    const sceneLoop = createSceneLoop(sceneRenderer, scene, registry, size, { ...options, onError }, readRenderMode());
     loop = sceneLoop;
-    // The canvas's parent sets its box. The first size is read now, so the first frame is drawn at it
+    // The canvas's parent sets its box. The first size is read now, so the first frame is drawn at it,
+    // As the observer reads it
     const container = element.parentElement ?? element;
-    sceneLoop.resize(container.getBoundingClientRect());
+    sceneLoop.resize(getContentBox(container));
     resizeObserver = new ResizeObserver((entries) => {
       for (const { contentRect } of entries) {
         sceneLoop.resize(contentRect);
