@@ -1,11 +1,10 @@
 {
   "name": "pitch-transcription",
   "version": "4.22.0",
-  "description": "The pitched notes in a recording — Spotify's Basic Pitch model on ONNX Runtime, its readings turned into notes with pitch bends and written as MIDI.",
+  "description": "The pitched notes in a recording — Spotify's Basic Pitch model on ONNX Runtime, its readings turned into notes.",
   "keywords": [
     "audio",
     "basic-pitch",
-    "midi",
     "music",
     "onnx",
     "onnxruntime",

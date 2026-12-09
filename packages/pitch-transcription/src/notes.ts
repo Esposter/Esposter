@@ -5,7 +5,5 @@ export type * from "#src/models/ModelReadings";
 export type * from "#src/models/NoteCreationOptions";
 export type * from "#src/models/NoteEvent";
 export type * from "#src/models/NoteEventTime";
-export * from "#src/services/addPitchBends";
 export * from "#src/services/convertNotesToSeconds";
 export * from "#src/services/createNotes";
-export * from "#src/services/writeMidi";

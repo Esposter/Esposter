@@ -30,9 +30,9 @@ describe("pitch-transcription", () => {
     const output = execFileSync(process.execPath, [
       "--input-type=module",
       "--eval",
-      `const { writeMidi } = await import(${JSON.stringify(pathToFileURL(distFile).href)}); console.log(String(writeMidi([]).length));`,
+      `const { convertNotesToSeconds } = await import(${JSON.stringify(pathToFileURL(distFile).href)}); console.log(JSON.stringify(convertNotesToSeconds([])));`,
     ]);
 
-    expect(output.toString().trim()).toBe("49");
+    expect(output.toString().trim()).toBe("[]");
   });
 });
