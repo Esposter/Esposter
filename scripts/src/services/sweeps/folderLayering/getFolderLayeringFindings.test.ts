@@ -45,6 +45,20 @@ describe(getFolderLayeringFindings, () => {
     ]);
   });
 
+  test("does not report a model beside its drizzle table in a models folder as mixed", () => {
+    expect.hasAssertions();
+
+    expect(
+      getFolderLayeringFindings([
+        { path: "packages/a/src/models/Thing.ts", text: "export interface Thing {}\n" },
+        {
+          path: "packages/a/src/models/thing.ts",
+          text: 'import { sqliteTable } from "drizzle-orm/sqlite-core";\nexport const things = sqliteTable("things", {});\n',
+        },
+      ]),
+    ).toStrictEqual([]);
+  });
+
   test("reports a folder holding more layered files than the flat limit", () => {
     expect.hasAssertions();
 
