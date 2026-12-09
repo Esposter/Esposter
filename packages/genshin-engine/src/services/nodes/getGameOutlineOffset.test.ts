@@ -1,4 +1,4 @@
-import { getGameOutlineOffset } from "#src/models/nodes/getGameOutlineOffset";
+import { getGameOutlineOffset } from "#src/services/nodes/getGameOutlineOffset";
 import { Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 

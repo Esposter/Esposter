@@ -2,8 +2,8 @@ import type { ToonEdge } from "#src/models/nodes/ToonEdge";
 import type { Material, Node, NodeFrame, NodeMaterial, Renderer } from "three/webgpu";
 
 import { createOutlineScaleNode } from "#src/character/shading/createOutlineScaleNode";
-import { createGameOutlineMaterial, createOutlineMaterial } from "#src/models/nodes/createOutlineMaterial";
 import { ToonNodeMaterial } from "#src/models/nodes/ToonNodeMaterial";
+import { createGameOutlineMaterial, createOutlineMaterial } from "#src/services/nodes/createOutlineMaterial";
 import { float, vec4, vertexColor } from "three/tsl";
 import { ToonOutlinePassNode } from "three/webgpu";
 
