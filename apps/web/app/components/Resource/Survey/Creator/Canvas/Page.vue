@@ -6,6 +6,7 @@ import { SURVEY_ANSWERING_PALETTE_TYPES } from "#src/services/resource/survey/co
 import { getSurveyKindItems } from "#src/services/resource/survey/getSurveyKindItems";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { checkIsBlankText } from "@esposter/shared";
+import { getSlotPointer } from "vue-block-editor-headless";
 import { SurveyNodeType } from "vue-survey-engine-headless";
 
 interface Props {
@@ -21,19 +22,18 @@ const { selectedPointer } = storeToRefs(surveyCreatorStore);
 const { getSelectionBindings } = useSurveyCanvasSelection();
 const { insertNodeAt, updateNodeProps } = useSurveyCreatorCommands();
 const getPagePointer = () => `/content/${pageIndex}`;
-const getSlotPointer = () => `${getPagePointer()}/props/children`;
 // The ellipsis beside a page's add control offers the kinds a question can be added as, each inserted at the end of
 // That page
 const getKindItems = (childrenCount: number) =>
   getSurveyKindItems(SURVEY_ANSWERING_PALETTE_TYPES, (type) => {
-    insertNodeAt(type, getSlotPointer(), childrenCount);
+    insertNodeAt(type, getSlotPointer(getPagePointer(), "children"), childrenCount);
   });
 </script>
 
 <template>
   <section
     :="getSelectionBindings(getPagePointer())"
-    :data-survey-slot="getSlotPointer()"
+    :data-survey-slot="getSlotPointer(getPagePointer(), 'children')"
     ui-ring-outside
     rd="[--ui-container-radius]"
     flex
@@ -54,9 +54,16 @@ const getKindItems = (childrenCount: number) =>
       />
     </template>
     <h2 v-else ui-title>{{ checkIsBlankText(page.props.title) ? `Page ${pageIndex + 1}` : page.props.title }}</h2>
-    <ResourceSurveyCreatorCanvasSlot :children="page.props.children" :slot-pointer="getSlotPointer()" />
+    <ResourceSurveyCreatorCanvasSlot
+      :children="page.props.children"
+      :slot-pointer="getSlotPointer(getPagePointer(), 'children')"
+    />
     <div flex gap-1 items-center>
-      <UiButton @click="insertNodeAt(SurveyNodeType.Text, getSlotPointer(), page.props.children.length)">
+      <UiButton
+        @click="
+          insertNodeAt(SurveyNodeType.Text, getSlotPointer(getPagePointer(), 'children'), page.props.children.length)
+        "
+      >
         Add question
       </UiButton>
       <UiOverflowMenu :items="getKindItems(page.props.children.length)" label="Other kinds of question" />
