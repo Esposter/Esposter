@@ -67,7 +67,7 @@ const crafting = computed(() =>
     v-if="screenKind === ScreenKind.Crafting && records.craftingRecipes && records.craftingStrongboxes"
     v-model:crafted-count-map="craftedCountMap"
     :adventure-rank="rank"
-    :artifact-drop-tables="artifactDropTables"
+    :artifact-drop-tables
     :crafters="crafting.crafters"
     :game-text
     :get-world-now
@@ -80,8 +80,8 @@ const crafting = computed(() =>
     :progress="craftingProgress"
     :random
     :recipes="records.craftingRecipes"
-    :reliquary-piece-entry-map="reliquaryPieceEntryMap"
-    :resin-param="resinParam"
+    :reliquary-piece-entry-map
+    :resin-param
     :strongboxes="records.craftingStrongboxes"
     :wallet
     :weapon-data-map="statTables.weaponDataMap"

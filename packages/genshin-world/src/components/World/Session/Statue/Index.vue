@@ -43,9 +43,9 @@ const getLevel = (characterId: number) => characters.value.find(({ id }) => id =
     v-model:auto-recover="autoRecoverSetting"
     v-model:power="restorativePower"
     :game-text
-    :get-level="getLevel"
-    :get-max-health="getMaxHealth"
-    :get-name="getName"
+    :get-level
+    :get-max-health
+    :get-name
     :get-now="getWorldNow"
     :now="worldNow"
     :party

@@ -43,14 +43,14 @@ const { gameText, inventory, itemRooms, nameText, wallet, worldNow } = storeToRe
     v-model:pity-map="wishPityMap"
     v-model:wish-history="wishHistory"
     v-model:wallet="wallet"
-    :character-id-stella-fortuna-name-text-id-map="characterIdStellaFortunaNameTextIdMap"
+    :character-id-stella-fortuna-name-text-id-map
     :game-text
     :get-world-now
     :inventory
     :item-rooms
-    :name-text="nameText"
+    :name-text
     :now="worldNow"
-    :stat-tables="statTables"
+    :stat-tables
     :trials
     :wish-schedule="records.wishSchedule"
     @close="closeScreen()"
