@@ -71,9 +71,9 @@ A saved image SHALL carry its prompt, negative prompt, seed, size, steps, model,
 
 #### Scenario: A saved image carries its settings
 
-- **GIVEN** an image generated at the detailed size
+- **GIVEN** an image generated at the detailed size in thirty steps
 - **WHEN** the user saves it
-- **THEN** the PNG's text chunks hold the prompt, the negative prompt, the seed, the size of 1024, the steps of 8, the model, the sampler, the guidance and the lock's hash
+- **THEN** the PNG's text chunks hold the prompt, the negative prompt, the seed, the size of 1024, the steps of 30, the model, the sampler, the guidance and the lock's hash
 
 ### Requirement: Studio Fills The Page
 
