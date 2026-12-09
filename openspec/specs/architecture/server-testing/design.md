@@ -19,7 +19,7 @@ flowchart LR
 
 ### 1. `@esposter/db-mock` — in-memory D1
 
-`createMockDb()` in `packages/db-mock/src/createMockDb.ts` returns one `MockDatabase` per test file, backed by one Miniflare instance:
+`createMockDb()` in `packages/db-mock/src/services/createMockDb.ts` returns one `MockDatabase` per test file, backed by one Miniflare instance:
 
 1. Opens a copy of the migrated core database: the first file applies the core migration folder through drizzle's D1 migrator, the same SQL production runs, into a template folder under the OS temporary directory, named by a hash of the lockfile, the migrations and the code that opens the database. Each file then copies that template into its own persistence root, where the migrator finds every migration applied. Applying the migrations once per file was most of a file's fixed cost, since each statement crosses Miniflare's binding one call at a time.
 2. Starts Miniflare on that copy, with one R2 bucket per storage bucket and one Queue per job.
@@ -97,7 +97,7 @@ All cleanup — the database and its buckets — lives in `afterEach`, never `be
 
 | File                                                              | Role                                                                                                                                                                                                                                               |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/db-mock/src/createMockDb.ts`                            | Miniflare setup, migrations and bindings                                                                                                                                                                                                           |
+| `packages/db-mock/src/services/createMockDb.ts`                   | Miniflare setup, migrations and bindings                                                                                                                                                                                                           |
 | `packages/db-mock/src/services/createMigratedMockDatabase.ts`     | The migrated template and each file's copy of it; its helpers are `copyTemplate.ts`, `getTemplateDirectory.ts`, `getTemplateKey.ts`, `removeAbandonedEntries.ts` beside it, and its not-found check is `@esposter/shared-node`'s `checkIsNotFound` |
 | `packages/db-mock/src/vitest/setupMockBucket.ts`                  | A suite's bucket, made before its hooks and disposed after them                                                                                                                                                                                    |
 | `packages/db-mock/src/vitest/setupMockDb.ts`                      | A suite's migrated database, made before its hooks, emptied after each test and disposed after the last                                                                                                                                            |

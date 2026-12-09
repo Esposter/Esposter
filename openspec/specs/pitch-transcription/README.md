@@ -32,7 +32,7 @@ flowchart TD
 - **The model repository is the reference.** Where the TypeScript port and the Python model repository disagree, the package follows Python: a frequency range rounds to its nearest key, the first and last frames are never an onset peak (SciPy's `argrelmax` clips them), and a tie between readings goes to the earliest frame and lowest key (NumPy's `argmax`).
 - **One sort for the melodia trick.** Energy is only ever zeroed, so the largest reading left is always the largest not yet claimed. The candidates are sorted once and walked, where the port rescanned every reading of the recording for each note. `createNotes.bench.md` prices the trick against the onset pass alone over one and five minutes of music. It adds a small share at both lengths, and the cost grows with the length rather than with its square.
 - **No inferred frame threshold.** The port infers the frame threshold from the frames' mean and deviation only when handed `null` against its own types; here the option is a number, defaulting to Basic Pitch's own.
-- **No MIDI writer and no pitch bends.** Nothing reads a MIDI file or a bend: no app, package or script calls `writeMidi` or `addPitchBends`, so both are removed with their tests and models. A caller that needs one adds it back from the commit that removed it.
+- **No MIDI writer and no pitch bends.** Nothing reads a MIDI file or a bend: no app, package or script needs either, so the package writes neither. A caller that needs one adds it with its own tests.
 - **No "adjustNoteStart".** It shifted every note's start by an offset, a one-line map, and returned the wrong field name besides; a caller maps its own notes.
 
 ## Upstream

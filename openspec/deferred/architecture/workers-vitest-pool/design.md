@@ -101,8 +101,8 @@ Any revival re-measures with the same method before a change is written. A reviv
 | File                                                                 | Role                                                                                     |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `packages/db-mock/src/services/createMockObjectState.ts`             | The hand-built object state the realtime suites run on, and the double the pool replaces |
-| `packages/db-mock/src/cloudflareWorkers.ts`                          | The `cloudflare:workers` stand-in the three apps alias to                                |
-| `packages/db-mock/src/createMockDb.ts`                               | The Miniflare boot every suite shares, for D1, R2 and Queues                             |
+| `packages/db-mock/src/models/cloudflareWorkers.ts`                   | The `cloudflare:workers` stand-in the three apps alias to                                |
+| `packages/db-mock/src/services/createMockDb.ts`                      | The Miniflare boot every suite shares, for D1, R2 and Queues                             |
 | `packages/db-mock/src/workers/services/createObjectStub.ts`          | The stand-in object stub the suites use for calls between objects                        |
 | `packages/db-mock/src/workers/services/roomObjectCalls.ts`           | The recorder of room-object calls, kept under the pool                                   |
 | `packages/db-mock/src/workers/services/getBucket.ts`                 | The bucket registry the pool would replace                                               |
