@@ -3,7 +3,6 @@ import type { LabelSimilarityOutput } from "#parity/surfaceStatistics/models/Lab
 import type { Except } from "type-fest";
 
 import { computeLabelSimilarity } from "#parity/surfaceStatistics/services/computeLabelSimilarity";
-import { decodeBase64 } from "#parity/surfaceStatistics/services/decodeBase64";
 
 // The host's form of the input: each float array's bytes as base64, beside the sizes and label count
 interface EncodedLabelSimilarityInput extends Except<LabelSimilarityInput, "labels" | "reference" | "shot"> {
@@ -23,16 +22,11 @@ export const computeLabelSimilarityFromBase64 = async ({
   shot,
   ...rest
 }: EncodedLabelSimilarityInput): Promise<EncodedLabelSimilarityOutput> => {
-  const [labelBytes, referenceBytes, shotBytes] = await Promise.all([
-    decodeBase64(labels),
-    decodeBase64(reference),
-    decodeBase64(shot),
-  ]);
   const { labelSimilarities, termMaps } = await computeLabelSimilarity({
     ...rest,
-    labels: new Float32Array(labelBytes),
-    reference: new Float32Array(referenceBytes),
-    shot: new Float32Array(shotBytes),
+    labels: new Float32Array(Uint8Array.fromBase64(labels).buffer),
+    reference: new Float32Array(Uint8Array.fromBase64(reference).buffer),
+    shot: new Float32Array(Uint8Array.fromBase64(shot).buffer),
   });
   return {
     labelSimilarities,
