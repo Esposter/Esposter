@@ -22,18 +22,20 @@ const { selectedPointer } = storeToRefs(surveyCreatorStore);
 const { getSelectionBindings } = useSurveyCanvasSelection();
 const { insertNodeAt, updateNodeProps } = useSurveyCreatorCommands();
 const getPagePointer = () => `/content/${pageIndex}`;
+// The package's pointer is typed by the node it is given, so the page's node names the slot the pointer is built for
+const getChildrenPointer = () => getSlotPointer<SurveyPageNode>(getPagePointer(), "children");
 // The ellipsis beside a page's add control offers the kinds a question can be added as, each inserted at the end of
 // That page
 const getKindItems = (childrenCount: number) =>
   getSurveyKindItems(SURVEY_ANSWERING_PALETTE_TYPES, (type) => {
-    insertNodeAt(type, getSlotPointer(getPagePointer(), "children"), childrenCount);
+    insertNodeAt(type, getChildrenPointer(), childrenCount);
   });
 </script>
 
 <template>
   <section
     :="getSelectionBindings(getPagePointer())"
-    :data-survey-slot="getSlotPointer(getPagePointer(), 'children')"
+    :data-survey-slot="getChildrenPointer()"
     ui-ring-outside
     rd="[--ui-container-radius]"
     flex
@@ -54,16 +56,9 @@ const getKindItems = (childrenCount: number) =>
       />
     </template>
     <h2 v-else ui-title>{{ checkIsBlankText(page.props.title) ? `Page ${pageIndex + 1}` : page.props.title }}</h2>
-    <ResourceSurveyCreatorCanvasSlot
-      :children="page.props.children"
-      :slot-pointer="getSlotPointer(getPagePointer(), 'children')"
-    />
+    <ResourceSurveyCreatorCanvasSlot :children="page.props.children" :slot-pointer="getChildrenPointer()" />
     <div flex gap-1 items-center>
-      <UiButton
-        @click="
-          insertNodeAt(SurveyNodeType.Text, getSlotPointer(getPagePointer(), 'children'), page.props.children.length)
-        "
-      >
+      <UiButton @click="insertNodeAt(SurveyNodeType.Text, getChildrenPointer(), page.props.children.length)">
         Add question
       </UiButton>
       <UiOverflowMenu :items="getKindItems(page.props.children.length)" label="Other kinds of question" />
