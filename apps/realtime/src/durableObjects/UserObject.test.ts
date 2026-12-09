@@ -117,7 +117,7 @@ describe(UserObject, () => {
   // The time a watch's read began, which its subscribe carries to the topic
   const readAt = 0;
   // The secret the Worker is given, and the signature the server makes over a read for the person it was read for
-  const topicWatchSecret = "topic-watch-secret";
+  const topicWatchSecret = "a";
   const signTopicWatch = (signedUserId: string, watchReadAt: number, topics: ColumnTopic[]) =>
     createHmac("sha256", topicWatchSecret)
       .update(getTopicWatchPayload(signedUserId, watchReadAt, topics))
@@ -340,8 +340,8 @@ describe(UserObject, () => {
     const roomId = v7();
     const dueAt = new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
     const laterRunAt = new Date(dueAt.getTime() + Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
-    await object.addReminder({ id: v7(), roomId, runAt: dueAt, text: "due" });
-    await object.addReminder({ id: v7(), roomId, runAt: laterRunAt, text: "later" });
+    await object.addReminder({ id: v7(), roomId, runAt: dueAt, text: "a" });
+    await object.addReminder({ id: v7(), roomId, runAt: laterRunAt, text: "b" });
 
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(dueAt.getTime());
 
@@ -350,7 +350,7 @@ describe(UserObject, () => {
     await object.alarm();
 
     expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
-      { roomId, text: "due", type: AppNotificationType.Reminder, userId },
+      { roomId, text: "a", type: AppNotificationType.Reminder, userId },
     ]);
     await expect(object.readReminders(firstPage)).resolves.toHaveLength(1);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(laterRunAt.getTime());
@@ -359,8 +359,8 @@ describe(UserObject, () => {
     await object.alarm();
 
     expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
-      { roomId, text: "due", type: AppNotificationType.Reminder, userId },
-      { roomId, text: "later", type: AppNotificationType.Reminder, userId },
+      { roomId, text: "a", type: AppNotificationType.Reminder, userId },
+      { roomId, text: "b", type: AppNotificationType.Reminder, userId },
     ]);
     // Both sent reminders are tombstones now, so no run is left and the alarm wakes at the oldest tombstone's purge
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(dueAt.getTime() + TOMBSTONE_RETENTION_MS);
@@ -374,7 +374,7 @@ describe(UserObject, () => {
       id: v7(),
       roomId: v7(),
       runAt: new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds")),
-      text: "text",
+      text: "a",
     };
     await object.addReminder(reminder);
     await object.addReminder(reminder);
@@ -392,9 +392,9 @@ describe(UserObject, () => {
       id: cancelledId,
       roomId: v7(),
       runAt: new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds")),
-      text: "cancelled",
+      text: "a",
     });
-    await object.addReminder({ id: v7(), roomId: v7(), runAt: laterRunAt, text: "later" });
+    await object.addReminder({ id: v7(), roomId: v7(), runAt: laterRunAt, text: "b" });
 
     await expect(object.removeReminder(cancelledId)).resolves.toMatchObject({
       deletedAt: new Date(0),
@@ -413,7 +413,7 @@ describe(UserObject, () => {
     const id = v7();
     const roomId = v7();
     const dueAt = new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
-    await object.addReminder({ id, roomId, runAt: dueAt, text: "cancelled" });
+    await object.addReminder({ id, roomId, runAt: dueAt, text: "a" });
 
     await expect(object.removeReminder(id)).resolves.toStrictEqual({
       deletedAt: new Date(0),
@@ -442,7 +442,7 @@ describe(UserObject, () => {
       id: v7(),
       roomId: v7(),
       runAt: new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds")),
-      text: "text",
+      text: "a",
     };
     await object.addReminder(reminder);
     await object.removeReminder(reminder.id);
@@ -463,7 +463,7 @@ describe(UserObject, () => {
       id: v7(),
       roomId: v7(),
       runAt: new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds")),
-      text: "text",
+      text: "a",
     };
     await object.addReminder(reminder);
     await object.removeReminder(reminder.id);
@@ -504,8 +504,8 @@ describe(UserObject, () => {
     const roomId = v7();
     const dueAt = new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
     const laterRunAt = new Date(dueAt.getTime() + Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
-    await object.addReminder({ id: v7(), roomId: leftRoomId, runAt: dueAt, text: "left" });
-    await object.addReminder({ id: v7(), roomId, runAt: laterRunAt, text: "kept" });
+    await object.addReminder({ id: v7(), roomId: leftRoomId, runAt: dueAt, text: "a" });
+    await object.addReminder({ id: v7(), roomId, runAt: laterRunAt, text: "b" });
     await object.addScheduledMessage({ roomId: leftRoomId, runAt: dueAt, scheduledId: v7() });
     await object.addScheduledMessage({ roomId, runAt: laterRunAt, scheduledId: v7() });
 
@@ -514,7 +514,7 @@ describe(UserObject, () => {
     const reminders = await object.readReminders(firstPage);
     const scheduledMessages = await object.readScheduledMessages(firstPage);
 
-    expect(reminders.map(({ text }) => text)).toStrictEqual(["kept"]);
+    expect(reminders.map(({ text }) => text)).toStrictEqual(["b"]);
     expect(scheduledMessages.map(({ roomId: messageRoomId }) => messageRoomId)).toStrictEqual([roomId]);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(laterRunAt.getTime());
 
@@ -522,7 +522,7 @@ describe(UserObject, () => {
     await object.alarm();
 
     expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
-      { roomId, text: "kept", type: AppNotificationType.Reminder, userId },
+      { roomId, text: "b", type: AppNotificationType.Reminder, userId },
     ]);
   });
 
@@ -666,10 +666,10 @@ describe(UserObject, () => {
     const topic: Topic = `post:${v7()}`;
     const firstSocket = await connect(object, { deviceId, sessionId });
     const secondSocket = await connect(object, { deviceId: otherDeviceId, sessionId });
-    getTopicStub(topic).subscribe.mockRejectedValueOnce(new Error("subscribe failed"));
+    getTopicStub(topic).subscribe.mockRejectedValueOnce(new Error(" "));
 
     await expect(sendFrame(object, firstSocket, signedWatch([{ topic }]))).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[Error: subscribe failed]`,
+      `[Error:  ]`,
     );
 
     await sendFrame(object, secondSocket, signedWatch([{ topic }]));
@@ -690,7 +690,7 @@ describe(UserObject, () => {
     const scheduledId = v7();
     const resourceId = v7();
     const dueAt = new Date(Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
-    await object.addReminder({ id: reminderId, roomId, runAt: dueAt, text: "text" });
+    await object.addReminder({ id: reminderId, roomId, runAt: dueAt, text: "a" });
     await object.addJoinedCall(v7());
     await object.addScheduledMessage({ roomId, runAt: dueAt, scheduledId });
     await object.addSentMessage({ createdAt: new Date(0), messageId: 1, roomId });
