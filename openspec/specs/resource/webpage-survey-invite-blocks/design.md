@@ -25,17 +25,17 @@ flowchart LR
 
 Paths relative to `apps/web`.
 
-| File                                                               | Role                                                                      |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `shared/services/pageBuilder/surveyInviteNodeType.ts`              | the node: its props schema, its anchor render and its css                 |
-| `shared/services/pageBuilder/getSurveyInviteUrl.ts`                | the absolute survey url the anchor and the email button link to           |
-| `shared/services/pageBuilder/webpageNodeTypeDefinitionMap.ts`      | the webpage registry entry                                                |
-| `shared/services/pageBuilder/email/emailSurveyInviteType.ts`       | the email node's `mj-button` render                                       |
-| `shared/services/pageBuilder/email/emailSurveyInviteNodeSchema.ts` | the email node's schema, the webpage props under the email tag            |
-| `app/services/pageBuilder/constants.ts`                            | the webpage palette's Survey category                                     |
-| `app/services/pageBuilder/webpageNodeDefaults.ts`                  | the node a palette drop creates                                           |
-| `server/services/resource/link/ResourceTypeGetLinkTargetsMap.ts`   | the link index, read off each type's content schema                       |
-| `app/components/Ui/SchemaForm/ResourceLink.vue`                    | the picker the `surveyId` is drawn by, over the owner's published surveys |
+| File                                                             | Role                                                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `shared/services/pageBuilder/surveyInviteNodeType.ts`            | the node: its props schema, its anchor render and its css                 |
+| `shared/services/pageBuilder/getSurveyInviteUrl.ts`              | the absolute survey url the anchor and the email button link to           |
+| `shared/services/pageBuilder/webpageNodeTypeDefinitionMap.ts`    | the webpage registry entry                                                |
+| `shared/services/pageBuilder/email/emailSurveyInviteType.ts`     | the email node's `mj-button` render                                       |
+| `shared/models/pageBuilder/email/emailSurveyInviteNodeSchema.ts` | the email node's schema, the webpage props under the email tag            |
+| `app/services/pageBuilder/constants.ts`                          | the webpage palette's Survey category                                     |
+| `app/services/pageBuilder/webpageNodeDefaults.ts`                | the node a palette drop creates                                           |
+| `server/services/resource/link/ResourceTypeGetLinkTargetsMap.ts` | the link index, read off each type's content schema                       |
+| `app/components/Ui/SchemaForm/ResourceLink.vue`                  | the picker the `surveyId` is drawn by, over the owner's published surveys |
 
 ## Notes
 

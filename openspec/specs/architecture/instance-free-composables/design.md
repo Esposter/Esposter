@@ -37,7 +37,7 @@ A selector ban refuses the instance getter in every Vue package, with the messag
 | File                                                                             | Role                                                                               |
 | :------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
 | `apps/web/app/composables/shared/useIsMounted.ts`                                | the flag a hook registered in the setup frame sets                                 |
-| `apps/web/app/composables/shared/getOnlineSubscribableContext.ts`                | pairs the flag with the captured scope                                             |
+| `apps/web/app/services/shared/getOnlineSubscribableContext.ts`                   | pairs the flag with the captured scope                                             |
 | `apps/web/app/models/shared/OnlineSubscribableContext.ts`                        | the context's shape, a flag and a scope with no instance                           |
 | `apps/web/app/composables/shared/useOnlineSubscribable.ts`                       | starts from the flag and stops with the scope                                      |
 | `apps/web/app/composables/useReadData.ts`                                        | registers its mount read through the flag and watches the session inside the scope |

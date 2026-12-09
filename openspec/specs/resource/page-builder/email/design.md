@@ -76,7 +76,7 @@ The kind's document type is the union of the two node types the registry holds, 
 | `apps/web/app/services/emailEditor/toMergeField.ts`                              | the `{{column}}` token a merge field renders as                                                                        |
 | `apps/web/app/services/emailEditor/substituteMergeFields.ts`                     | the one form of a merge token the compiled html is substituted at                                                      |
 | `apps/web/app/models/richTextEditor/RichTextSuggestion.ts`                       | the mention suggestion typing two braces opens                                                                         |
-| `apps/web/shared/services/pageBuilder/email/emailRootFormSchema.ts`              | the root form the Settings panel draws: the language, direction, title, font list, and the body's width and background |
+| `apps/web/shared/models/pageBuilder/email/emailRootFormSchema.ts`                | the root form the Settings panel draws: the language, direction, title, font list, and the body's width and background |
 | `apps/web/app/services/pageBuilder/email/getEmailColumnWidth.ts`                 | the column the canvas draws the email in, at the width its body sets                                                   |
 | `apps/web/shared/services/pageBuilder/email/createStarterEmail.ts`               | the starter email a new email begins from, filled where an email is created and never by a model constructor           |
 

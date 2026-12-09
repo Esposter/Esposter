@@ -19,5 +19,5 @@ The room list is not a subscription input any more: the person's own socket carr
 
 - Room and user events do not need a source at all: `use*Events` composables register their handlers with `onRoomEvent` or `onUserEvent` and dispose each one with its scope (`composables/message/events/`).
 - A plain getter `() => expr` is equivalent to `computed(() => expr)` as a watch source and is preferred — no extra ref allocation.
-- **`getOnlineSubscribableContext()`** (`apps/web/app/composables/shared/getOnlineSubscribableContext.ts`) captures the owner's `scope` and the `isMounted` flag for async subscribable composables — call it into a `const` BEFORE any `await` (context is lost after suspension); never inline the two calls.
+- **`getOnlineSubscribableContext()`** (`apps/web/app/services/shared/getOnlineSubscribableContext.ts`) captures the owner's `scope` and the `isMounted` flag for async subscribable composables — call it into a `const` BEFORE any `await` (context is lost after suspension); never inline the two calls.
 - **`requirePartitionKey(value, name)`** (`apps/web/app/services/message/requirePartitionKey.ts`) is the guard for room-scoped reads needing a non-empty current room id (or user id): `const roomId = requirePartitionKey(currentRoomId.value, readMessages.name);` — never hand-write the `InvalidOperationError` throw.

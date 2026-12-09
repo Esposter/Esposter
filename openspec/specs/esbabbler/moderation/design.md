@@ -82,7 +82,7 @@ The **Bans** tab searches by the banned user's name, over the join that already 
 | `apps/web/server/services/message/moderation/evictRoomCallParticipants.ts`         | a removal reaching the room's calls                                                       |
 | `apps/realtime/src/durableObjects/CallObject.ts`                                   | publish revokes: the preset update, kick and rejoin                                       |
 | `apps/web/shared/models/db/moderation/ExecuteAdminActionInput.ts`                  | discriminated union input                                                                 |
-| `apps/web/shared/models/db/moderation/UnparameterizedAdminActionType.ts`           | the actions that take nothing past their target                                           |
+| `apps/web/shared/services/db/moderation/UnparameterizedAdminActionType.ts`         | the actions that take nothing past their target                                           |
 | `apps/web/app/composables/message/moderation/useAdminActionMap.ts`                 | client-side per-action handlers                                                           |
 | `packages/db/src/services/message/moderation/getMessageCreationDecision.ts`        | shared message-creation gate                                                              |
 | `apps/web/server/services/message/moderation/assertCanCreateMessage.ts`            | tRPC face — applies + rejects                                                             |
