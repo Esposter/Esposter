@@ -9,8 +9,9 @@ import { getSynchronizedFunction } from "#src/util/function/getSynchronizedFunct
 import { noop } from "#src/util/function/noop";
 
 // A caller that throws from an earlier await, on the request that failed the transaction, never reads `done`, and
-// That rejection would be unhandled. So `done` is handled here, and a failure nobody reads is logged as the spec
-// Names. It logs only when the transaction carries an error of its own, as the upgrade's `done` does
+// That rejection would be unhandled. So `done` is handled here, and a failure carrying the transaction's own error
+// Is logged whether or not a caller reads `done`: the wrapper cannot tell a read `done` from an unread one, so a
+// Caller's handled failure is logged too, which is the cost the indexed-db spec's policy accepts
 export const wrapTransaction = <
   TSchema extends DatabaseSchema,
   TStoreName extends DatabaseStoreName<TSchema>,

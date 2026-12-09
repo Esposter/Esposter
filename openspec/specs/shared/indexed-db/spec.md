@@ -75,7 +75,7 @@ The wrapper SHALL write exactly one console error for each failed upgrade, namin
 
 ### Requirement: A transaction settles with its own outcome
 
-The wrapper SHALL settle a transaction's completion with the error that aborted it, and SHALL settle an abort that carries no error as an abort error.
+The wrapper SHALL settle a transaction's completion with the error that aborted it, SHALL settle an abort that carries no error as an abort error, and SHALL log each failure that carries the transaction's own error, whether or not a caller reads the completion.
 
 #### Scenario: A failed transaction rejects with the error that aborted it
 
@@ -94,6 +94,13 @@ The wrapper SHALL settle a transaction's completion with the error that aborted 
 - **GIVEN** a transaction that fails and whose completion no caller reads
 - **WHEN** the failure occurs
 - **THEN** the failure is logged rather than left unhandled
+
+#### Scenario: A failed write whose caller reads done is logged too
+
+- **GIVEN** a write that fails inside a transaction whose completion a caller reads
+- **WHEN** the failure occurs
+- **THEN** exactly one console error is written
+- **AND** the caller still receives the rejection
 
 ### Requirement: A single request reports its own error
 

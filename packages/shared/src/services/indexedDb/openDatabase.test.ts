@@ -218,6 +218,25 @@ describe(openDatabase, () => {
     database.close();
   });
 
+  test("a failed write whose caller reads done is logged too", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    const database = await openDatabase<Schema>("readDone", 1, { upgrade: uniqueNameUpgrade });
+    await database.put("users", { id: 1, name: "a" });
+    const transaction = database.transaction("users", "readwrite");
+    const write = transaction.objectStore("users").put({ id: 2, name: "a" });
+
+    await expect(write).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[ConstraintError: A mutation operation in the transaction failed because a constraint was not satisfied. For example, an object such as an object store or index already exists and a request attempted to create a new one.]`,
+    );
+    await expect(transaction.done).rejects.toThrowErrorMatchingInlineSnapshot(`[ConstraintError]`);
+
+    expect(console.error).toHaveBeenCalledExactlyOnceWith(expect.anything());
+
+    database.close();
+  });
+
   test("#169 calls terminated when the browser closes the connection", async () => {
     expect.hasAssertions();
 
