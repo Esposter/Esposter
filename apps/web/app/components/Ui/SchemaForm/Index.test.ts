@@ -108,6 +108,20 @@ describe("uiSchemaForm", () => {
       expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(1);
     });
 
+    test("draws the options a schema names as plain titles, with no mark the schema never gave them", async () => {
+      expect.hasAssertions();
+
+      const component = await mountSuspended(UiSchemaForm, {
+        props: { modelValue: { size: "standard" }, schema: z.object({ size: z.enum(["standard", "detailed"]) }) },
+      });
+      await flushPromises();
+
+      expect((component.findComponent(UiSelect).props() as { items: unknown }).items).toStrictEqual([
+        { title: "Standard", value: "standard" },
+        { title: "Detailed", value: "detailed" },
+      ]);
+    });
+
     test("draws the ranked fields of a schema with a node nothing draws, and no notice for that node", async () => {
       expect.hasAssertions();
 

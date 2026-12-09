@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { UiSchemaFormRendererProps } from "#src/models/ui/schemaForm/UiSchemaFormRendererProps";
-import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
+import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getSchemaFormVariantIndex } from "#src/services/ui/schemaForm/getSchemaFormVariantIndex";
 import { getSchemaFormVariantValue } from "#src/services/ui/schemaForm/getSchemaFormVariantValue";
 import { unsetRendererState } from "#src/services/ui/schemaForm/unsetRendererState";
@@ -28,12 +27,8 @@ const selectedIndex = computed(() =>
   getSchemaFormVariantIndex(control.value.data, variants.value, control.value.indexOfFittingSchema),
 );
 const selectedRenderInfo = computed(() => renderInfos.value[selectedIndex.value]);
-const items = computed<UiSelectItem<string>[]>(() =>
-  renderInfos.value.map(({ label }, index) => ({
-    meaning: UiIconMeaning.Settings,
-    title: label,
-    value: String(index),
-  })),
+const items = computed<UiMenuItem<string>[]>(() =>
+  renderInfos.value.map(({ label }, index) => ({ title: label, value: String(index) })),
 );
 </script>
 

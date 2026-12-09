@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { UiSchemaFormRendererProps } from "#src/models/ui/schemaForm/UiSchemaFormRendererProps";
+import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
 import type { JsonSchema } from "@jsonforms/core";
 
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { unsetRendererState } from "#src/services/ui/schemaForm/unsetRendererState";
 import { prettify } from "#src/util/text/prettify";
 import { toTitleCase } from "#src/util/text/toTitleCase";
@@ -23,8 +23,8 @@ const schemaValues = computed<unknown[]>(() => {
 const getPickedValue = (text: string): unknown => schemaValues.value.find((value) => String(value) === text) ?? text;
 // The items a field names from its dialog's context, or else its schema's own options: an enum's values, or the
 // Titled constants of an enum written as one of several literals. An option the schema names carries no mark of its
-// Own, so each takes the one mark an option does
-const items = computed<UiSelectItem<string>[]>(() => {
+// Own, so it is a plain menu item
+const items = computed<UiMenuItem<string>[]>(() => {
   // A context is the dialog's own interface, whose keys the schema names as strings
   if (layout.value.itemsKey)
     return (
@@ -33,14 +33,8 @@ const items = computed<UiSelectItem<string>[]>(() => {
         | undefined) ?? []
     );
   const { enum: values, oneOf } = control.value.schema;
-  if (values)
-    return values.map((value) => ({
-      meaning: UiIconMeaning.Settings,
-      title: toTitleCase(prettify(String(value))),
-      value: String(value),
-    }));
+  if (values) return values.map((value) => ({ title: toTitleCase(prettify(String(value))), value: String(value) }));
   return (oneOf ?? []).map((option: JsonSchema) => ({
-    meaning: UiIconMeaning.Settings,
     title: option.title ?? String(option.const),
     value: String(option.const),
   }));
