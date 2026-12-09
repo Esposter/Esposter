@@ -40,14 +40,25 @@ export const readHostedAssetSourceFolder = async (
       const name = `${folder}/${key}`;
       assertHostedAssetSource({ bytes: (await stat(path)).size, path: name });
       // Hashed here and then released, so no file's bytes outlive its task.
-      // A publish reads each again when it stores it
+      // A publish reads each again when it stores it, and that read is checked against this hash.
+      // A file edited in between is refused before it is stored under a name its bytes do not hash to
       const bytes = await readFile(path);
+      const sha256 = getContentAddress(bytes);
       return {
         byteLength: bytes.byteLength,
         extension: extname(name),
         key,
-        read: () => readFile(path),
-        sha256: getContentAddress(bytes),
+        read: async () => {
+          const again = await readFile(path);
+          if (getContentAddress(again) !== sha256)
+            throw new InvalidOperationError(
+              Operation.Read,
+              name,
+              "changed after it was hashed, so a publish refuses it",
+            );
+          return again;
+        },
+        sha256,
       };
     }),
     MAX_CONCURRENT_OBJECT_BODIES,

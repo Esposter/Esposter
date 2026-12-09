@@ -88,6 +88,19 @@ describe(readHostedAssetSourceFolder, () => {
     );
   });
 
+  test("a file edited after it is hashed is refused when it is read to publish", async () => {
+    expect.hasAssertions();
+
+    await writeFile(join(repositoryRoot, folder, `${TEST_FILENAME}.json`), "a");
+    const [file] = await readHostedAssetSourceFolder(repositoryRoot, folder, []);
+
+    await writeFile(join(repositoryRoot, folder, `${TEST_FILENAME}.json`), "b");
+
+    await expect(file?.read()).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a/a.json, changed after it was hashed, so a publish refuses it]`,
+    );
+  });
+
   test("every file is read in key order, named by the hash of its bytes", async () => {
     expect.hasAssertions();
 
