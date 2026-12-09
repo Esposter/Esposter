@@ -31,17 +31,17 @@ describe(createDurableObjectDatabase, () => {
       ).version;
     database
       .insert(remindersInUser)
-      .values({ id: reminderId, roomId, runAt: new Date(0), text: "created" })
+      .values({ id: reminderId, roomId, runAt: new Date(0), text: "" })
       .run();
     const initialVersion = readVersion();
 
-    database.update(remindersInUser).set({ text: "updated" }).where(eq(remindersInUser.id, reminderId)).run();
+    database.update(remindersInUser).set({ text: " " }).where(eq(remindersInUser.id, reminderId)).run();
     const updatedVersion = readVersion();
 
     database
       .insert(remindersInUser)
-      .values({ id: reminderId, roomId, runAt: new Date(0), text: "upserted" })
-      .onConflictDoUpdate({ set: { text: "upserted" }, target: remindersInUser.id })
+      .values({ id: reminderId, roomId, runAt: new Date(0), text: "a" })
+      .onConflictDoUpdate({ set: { text: "a" }, target: remindersInUser.id })
       .run();
 
     expect([initialVersion, updatedVersion, readVersion()]).toStrictEqual([0, 1, 2]);

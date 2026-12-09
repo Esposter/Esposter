@@ -2,7 +2,7 @@ import { getRealtimeKitCredentials } from "#src/services/realtimeKit/getRealtime
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(getRealtimeKitCredentials, () => {
-  const credentials = { apiToken: "apiToken", appId: "appId" };
+  const credentials = { apiToken: "a", appId: "b" };
 
   afterEach(() => {
     vi.unstubAllEnvs();

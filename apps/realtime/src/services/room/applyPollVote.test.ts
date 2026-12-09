@@ -29,13 +29,13 @@ describe(applyPollVote, () => {
         { id: optionId, label: "a" },
         { id: v7(), label: "b" },
       ],
-      question: " question ",
+      question: " a ",
       votes: {},
     });
 
     const result = applyPollVote(message, v7(), optionId);
 
-    expect(jsonDateParse(result ?? "null")).toHaveProperty("question", " question ");
+    expect(jsonDateParse(result ?? "null")).toHaveProperty("question", " a ");
   });
 
   test("refuses a vote that would carry the poll past the message bound", () => {
