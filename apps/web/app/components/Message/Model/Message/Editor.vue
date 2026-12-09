@@ -49,7 +49,7 @@ const editorExtensions = [keyboardExtension, MentionExtension, CustomEmojiExtens
     placeholder="Edit message"
     @keydown.esc="!isSaving && emit('update:update-mode', false)"
   >
-    <template #append-footer="{ editor }">
+    <template #appendFooter="{ editor }">
       <UiButton :disabled="isSaving" :variant="UiButtonVariant.Quiet" @click="emit('update:update-mode', false)">
         Cancel
       </UiButton>

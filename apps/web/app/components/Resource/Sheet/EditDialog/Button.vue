@@ -14,7 +14,7 @@ interface Props {
   value: unknown;
 }
 
-defineSlots<{ default: () => VNode; "prepend-actions"?: () => VNode }>();
+defineSlots<{ default: () => VNode; prependActions?: () => VNode }>();
 defineProps<Props>();
 const emit = defineEmits<{ reset: [] }>();
 const isOpen = ref(false);
@@ -37,8 +37,8 @@ const isOpen = ref(false);
     is-create
     @reset="emit('reset')"
   >
-    <template v-if="$slots['prepend-actions']" #prepend-actions>
-      <slot name="prepend-actions" />
+    <template v-if="$slots.prependActions" #prependActions>
+      <slot name="prependActions" />
     </template>
     <slot />
   </ResourceSheetEditDialog>

@@ -22,10 +22,10 @@ interface Props {
 }
 
 const slots = defineSlots<{
-  "append-footer": (props: FooterBarSlotProps) => VNode;
-  "prepend-footer": (props: FooterBarSlotProps) => VNode;
-  "prepend-inner-header": () => VNode;
-  "prepend-outer-footer"?: () => VNode;
+  appendFooter: (props: FooterBarSlotProps) => VNode;
+  prependFooter: (props: FooterBarSlotProps) => VNode;
+  prependInnerHeader: () => VNode;
+  prependOuterFooter?: () => VNode;
 }>();
 const modelValue = defineModel<string>({ required: true });
 const { extensions, focusPosition, height = "auto", limit, placeholder = "Text (optional)" } = defineProps<Props>();
@@ -71,23 +71,23 @@ watch(
     <div flex flex-col ui-field>
       <RichTextEditorMenuBar :editor />
       <RichTextEditorSuggestions :editor />
-      <slot name="prepend-inner-header" />
+      <slot name="prependInnerHeader" />
       <EditorContent class="rich-text-content" :="omitUndefined({ editor })" />
       <RichTextEditorFooterBar :editor>
         <template #prepend="editorProps">
-          <slot name="prepend-footer" :="editorProps" />
+          <slot name="prependFooter" :="editorProps" />
           <RichTextEditorCustomEmojiPickerButton :editor="editorProps.editor" />
         </template>
         <template #append="editorProps">
           <span v-if="editor?.isFocused" text-sm text-muted>
             {{ editor.storage.characterCount.characters() }} / {{ limit }}
           </span>
-          <slot name="append-footer" :="editorProps" />
+          <slot name="appendFooter" :="editorProps" />
         </template>
       </RichTextEditorFooterBar>
     </div>
-    <div v-if="slots['prepend-outer-footer']" text-muted px-1>
-      <slot name="prepend-outer-footer" />
+    <div v-if="slots.prependOuterFooter" text-muted px-1>
+      <slot name="prependOuterFooter" />
     </div>
   </div>
 </template>

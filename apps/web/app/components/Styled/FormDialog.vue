@@ -20,7 +20,7 @@ interface Props {
 }
 // What a call site passes goes to the dialog element, which it sizes
 defineOptions({ inheritAttrs: false });
-defineSlots<{ default?: () => VNode; "prepend-actions"?: () => VNode; "prepend-confirm"?: () => VNode }>();
+defineSlots<{ default?: () => VNode; prependActions?: () => VNode; prependConfirm?: () => VNode }>();
 const isOpen = defineModel<boolean>({ default: false });
 defineProps<Props>();
 const isValid = ref(true);
@@ -51,11 +51,11 @@ defineExpose({ isValid });
     </template>
     <!-- Guarded, not forwarded outright: the shell reads the presence of these slots to decide whether there is an
       actions row at all, so an unconditional forward hands it a slot the consumer never passed. -->
-    <template v-if="$slots['prepend-actions']" #prepend-actions>
-      <slot name="prepend-actions" />
+    <template v-if="$slots.prependActions" #prependActions>
+      <slot name="prependActions" />
     </template>
-    <template v-if="$slots['prepend-confirm']" #prepend-confirm>
-      <slot name="prepend-confirm" />
+    <template v-if="$slots.prependConfirm" #prependConfirm>
+      <slot name="prependConfirm" />
     </template>
   </StyledDialog>
 </template>

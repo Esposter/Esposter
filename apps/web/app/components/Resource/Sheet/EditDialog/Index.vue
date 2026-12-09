@@ -15,7 +15,7 @@ interface Props {
   value: unknown;
 }
 
-defineSlots<{ default: () => VNode; "prepend-actions"?: () => VNode }>();
+defineSlots<{ default: () => VNode; prependActions?: () => VNode }>();
 const modelValue = defineModel<boolean>({ default: false });
 const { editedValue, value } = defineProps<Props>();
 const emit = defineEmits<{ reset: [] }>();
@@ -33,7 +33,7 @@ const isEqual = computed(() => checkIsDeepEqual(value, editedValue));
     :submit
     :title
   >
-    <template #prepend-actions>
+    <template #prependActions>
       <StyledEditFormDialogErrorIcon
         ref="errorIcon"
         :edited-value
@@ -41,7 +41,7 @@ const isEqual = computed(() => checkIsDeepEqual(value, editedValue));
         :schema
       />
       <UiButton :disabled="isEqual" :variant="UiButtonVariant.Quiet" @click="emit('reset')">Reset</UiButton>
-      <slot name="prepend-actions" />
+      <slot name="prependActions" />
     </template>
     <slot />
   </StyledFormDialog>

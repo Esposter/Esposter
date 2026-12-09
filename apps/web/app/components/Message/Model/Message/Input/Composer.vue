@@ -13,8 +13,8 @@ interface Props {
 }
 
 const slots = defineSlots<{
-  "prepend-footer"?: (props: { uploadFiles: Awaited<ReturnType<typeof useComposer>>["uploadFiles"] }) => VNode;
-  "prepend-outer-footer"?: () => VNode;
+  prependFooter?: (props: { uploadFiles: Awaited<ReturnType<typeof useComposer>>["uploadFiles"] }) => VNode;
+  prependOuterFooter?: () => VNode;
 }>();
 const input = defineModel<string>({ required: true });
 const { extraExtensions = [], target } = defineProps<Props>();
@@ -32,13 +32,13 @@ const editorExtensions = computed(() => [...extensions, ...extraExtensions]);
     :extensions="editorExtensions"
     @paste="(_editor, files) => uploadFiles(files)"
   >
-    <template #prepend-inner-header>
+    <template #prependInnerHeader>
       <MessageModelMessageFileInputContainer :target />
     </template>
-    <template #prepend-footer>
-      <slot name="prepend-footer" :="{ uploadFiles }" />
+    <template #prependFooter>
+      <slot name="prependFooter" :="{ uploadFiles }" />
     </template>
-    <template #append-footer="{ editor }">
+    <template #appendFooter="{ editor }">
       <RichTextEditorCustomAudioRecorderButton @upload-file="(files) => uploadFiles(files)" />
       <MessageModelMessageInputSendMessageButton
         :disabled="!checkIsInputValid(target, editor) || undefined"
@@ -48,8 +48,8 @@ const editorExtensions = computed(() => [...extensions, ...extraExtensions]);
         }"
       />
     </template>
-    <template v-if="slots['prepend-outer-footer']" #prepend-outer-footer>
-      <slot name="prepend-outer-footer" />
+    <template v-if="slots.prependOuterFooter" #prependOuterFooter>
+      <slot name="prependOuterFooter" />
     </template>
   </RichTextEditor>
 </template>

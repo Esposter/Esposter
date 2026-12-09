@@ -35,8 +35,8 @@ defineOptions({ inheritAttrs: false });
 // Shows
 defineSlots<{
   default?: (props: { answer: ReturnType<typeof useDialogAnswer>["answer"] }) => VNode;
-  "prepend-actions"?: () => VNode;
-  "prepend-confirm"?: () => VNode;
+  prependActions?: () => VNode;
+  prependConfirm?: () => VNode;
 }>();
 const isOpen = defineModel<boolean>({ default: false });
 const { confirmVariant = UiButtonVariant.Accent, size = UiDialogSize.Medium } = defineProps<Props>();
@@ -57,16 +57,16 @@ const { answer, isPending } = useDialogAnswer(isOpen);
     </template>
     <!-- Read here rather than in a computed, since a slot's presence is not reactive and a computed would keep the
       first answer -->
-    <template v-if="confirmLabel || $slots['prepend-actions'] || $slots['prepend-confirm']" #footer>
+    <template v-if="confirmLabel || $slots.prependActions || $slots.prependConfirm" #footer>
       <!-- The actions row is the dialog's footer, held through its leave as the body is -->
       <Transition :duration="DIALOG_BODY_TRANSITION_DURATION">
         <div v-if="isOpen" contents>
-          <slot name="prepend-actions" />
+          <slot name="prependActions" />
           <div flex-1 />
           <UiButton :variant="UiButtonVariant.Quiet" @click="isOpen = false">Cancel</UiButton>
           <!-- A third decision — discard, skip, "export anyway" — stays in the trailing group between the two
             Standing answers, so the row reads cancel → alternative → confirm wherever the dialog appears -->
-          <slot name="prepend-confirm" />
+          <slot name="prependConfirm" />
           <UiButton
             v-if="confirmLabel"
             :disabled="isConfirmDisabled"

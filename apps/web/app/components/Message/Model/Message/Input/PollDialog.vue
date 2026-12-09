@@ -64,7 +64,7 @@ const createPoll = async () => {
       <UiIcon :meaning="UiIconMeaning.Create" />
       Add Option
     </UiButton>
-    <template #prepend-actions>
+    <template #prependActions>
       <span text-sm text-muted>{{ options.length }}/{{ POLL_MAX_OPTIONS }} options</span>
     </template>
   </StyledFormDialog>

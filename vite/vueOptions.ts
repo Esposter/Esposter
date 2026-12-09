@@ -323,6 +323,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/require-toggle-inside-transition": "error",
       "vue/require-v-for-key": "error",
       "vue/sfc-element-order": "error",
+      "vue/slot-name-casing": "error",
       "vue/this-in-template": "error",
       "vue/use-unique-element-ids": "error",
       "vue/use-v-on-exact": "error",

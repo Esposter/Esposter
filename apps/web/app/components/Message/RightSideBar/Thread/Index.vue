@@ -34,7 +34,7 @@ const displayThreadMessages = computed(() => threadMessages.value.toSorted(compa
         @retry="openThread(activeRoomId, activeThreadRootId)"
       />
       <MessageModelMessageSearchList v-else :messages="displayThreadMessages">
-        <template #no-data>
+        <template #noData>
           <UiEmptyState
             v-if="activeThreadRootId"
             description="Replies to this message land here."

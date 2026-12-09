@@ -24,7 +24,7 @@ interface Props<T> {
   title: string;
 }
 
-defineSlots<{ default: () => VNode; "prepend-actions"?: () => VNode }>();
+defineSlots<{ default: () => VNode; prependActions?: () => VNode }>();
 const isOpen = defineModel<boolean>({ required: true });
 const isEditFormValid = defineModel<boolean>("isEditFormValid", { required: true });
 const { isDirty, itemType } = defineProps<Props<T>>();
@@ -82,7 +82,7 @@ watch(isOpen, (newIsOpen) => {
             :schema
             :edited-value="editedItem"
           />
-          <slot name="prepend-actions" />
+          <slot name="prependActions" />
           <StyledEditFormDialogSaveButton
             :form-id
             :is-pending

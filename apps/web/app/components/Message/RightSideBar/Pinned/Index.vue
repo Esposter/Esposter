@@ -22,7 +22,7 @@ const { hasMore, isLoaded, items } = storeToRefs(pinStore);
     <UiErrorState v-else-if="!isLoaded" error="The pinned messages could not be loaded." @retry="refresh()" />
     <MessageModelMessageSearchList v-else :messages="items">
       <StyledWaypoint :is-active="hasMore" @change="(onComplete) => readMorePinnedMessages(onComplete)" />
-      <template #no-data>
+      <template #noData>
         <UiEmptyState
           description="Pin a message from its actions to keep it here."
           :meaning="UiIconMeaning.Pin"

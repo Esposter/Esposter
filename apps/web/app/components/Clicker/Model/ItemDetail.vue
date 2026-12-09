@@ -21,7 +21,7 @@ interface Props
 }
 // What the store and the inventory say of one item once its row is pressed: its picture and name, what it does, its
 // Flavour line and its price beside whatever buys it
-const slots = defineSlots<{ action?: () => VNode; "append-text"?: () => VNode }>();
+const slots = defineSlots<{ action?: () => VNode; appendText?: () => VNode }>();
 const { description, flavorDescription, price } = defineProps<Props>();
 const descriptionHtml = computed(() => (description ? marked.parse(description, { async: false }) : ""));
 const flavorDescriptionHtml = computed(() => marked.parse(`"${flavorDescription}"`, { async: false }));
@@ -43,7 +43,7 @@ const displayPrice = computed(() => formatNumberLong(price));
     </header>
     <div v-if="description" v-html="descriptionHtml" />
     <div text-muted text-right italic v-html="flavorDescriptionHtml" />
-    <slot name="append-text" />
+    <slot name="appendText" />
     <footer flex gap-2 items-center>
       <span :class="{ 'text-error': slots.action && !isAffordable }" flex flex-1 gap-1 items-center>
         {{ displayPrice }}

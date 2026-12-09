@@ -7,7 +7,7 @@ interface Props {
   messages: readonly ClientMessage[];
 }
 
-defineSlots<{ default: () => VNode; "no-data": () => VNode }>();
+defineSlots<{ default: () => VNode; noData: () => VNode }>();
 defineProps<Props>();
 </script>
 
@@ -18,7 +18,7 @@ defineProps<Props>();
       <slot />
     </div>
   </template>
-  <slot v-else name="no-data">
+  <slot v-else name="noData">
     <UiEmptyState description="Try different keywords or filters." :meaning="UiIconMeaning.Search" title="No results" />
   </slot>
 </template>

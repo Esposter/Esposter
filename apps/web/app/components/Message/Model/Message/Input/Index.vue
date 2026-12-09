@@ -52,10 +52,10 @@ useCommands(MessageInputCommands);
       :extra-extensions
       :target
     >
-      <template #prepend-footer="{ uploadFiles }">
+      <template #prependFooter="{ uploadFiles }">
         <MessageModelMessageInputActionsMenuButton @upload-file="(files) => uploadFiles(files)" />
       </template>
-      <template #prepend-outer-footer>
+      <template #prependOuterFooter>
         <MessageModelMessageInputFooter />
       </template>
     </MessageModelMessageInputComposer>

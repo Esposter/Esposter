@@ -18,7 +18,7 @@ const isBlank = computed(() => checkIsBlankHtml(description.value));
 
 <template>
   <PostDescriptionEditor v-model="description" height="4rem" placeholder="Add a comment">
-    <template #append-footer="{ editor }">
+    <template #appendFooter="{ editor }">
       <UiButton
         v-if="editor"
         :disabled="isBlank"

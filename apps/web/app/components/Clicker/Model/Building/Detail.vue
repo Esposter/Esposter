@@ -38,7 +38,7 @@ const displayFlavorDescription = useDecompileString(building.flavorDescription);
     :price="buildingPrice"
     :amount
   >
-    <template v-if="buildingStatisticsHtml.length > 0" #append-text>
+    <template v-if="buildingStatisticsHtml.length > 0" #appendText>
       <div flex flex-col gap-1>
         <div
           v-for="(buildingStatisticHtml, index) of buildingStatisticsHtml"

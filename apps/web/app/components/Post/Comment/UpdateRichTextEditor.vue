@@ -23,7 +23,7 @@ const { isSaving, save: saveComment } = useSaveRichTextEdit(
 
 <template>
   <PostDescriptionEditor v-model="editedDescriptionHtml" height="4rem" placeholder="">
-    <template #append-footer="{ editor }">
+    <template #appendFooter="{ editor }">
       <UiButton :disabled="isSaving" @click="emit('update:update-mode', false)">Cancel</UiButton>
       <UiButton v-if="editor" :variant="UiButtonVariant.Accent" :is-pending="isSaving" @click="saveComment(editor)">
         Save

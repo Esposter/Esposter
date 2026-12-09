@@ -47,7 +47,7 @@ describe("styledDialog", () => {
   // Every dialog is meant to reach for this shell, so what these pin are the shapes whose absence forces a consumer to
   // Re-roll it: a dialog with nothing to confirm, and a third decision beside the other two. A third decision is a
   // Button among the other two, so it belongs in the trailing group rather than at the opposite edge with the
-  // Annotations, where `prepend-actions` puts it. The row exists when it has content, not only when there is a confirm
+  // Annotations, where `prependActions` puts it. The row exists when it has content, not only when there is a confirm
   // Button: a dialog whose only answers are cancel and an alternative still needs somewhere to put them
   test.each([
     {
@@ -66,13 +66,13 @@ describe("styledDialog", () => {
       description: "renders a third decision between cancel and confirm",
       expected: ["Cancel", "a", confirmLabel],
       props: { confirmLabel },
-      slots: { "prepend-confirm": prependConfirm },
+      slots: { prependConfirm: prependConfirm },
     },
     {
       description: "renders the actions row for an action slot under an empty confirm label",
       expected: ["Cancel", "a"],
       props: { confirmLabel: "" },
-      slots: { "prepend-confirm": prependConfirm },
+      slots: { prependConfirm: prependConfirm },
     },
   ])("$description", async ({ expected, props, slots }) => {
     expect.hasAssertions();
@@ -108,7 +108,7 @@ describe("styledDialog", () => {
           h(
             StyledDialog,
             { confirmLabel: "", modelValue: true, title },
-            isActionShown.value ? { "prepend-confirm": () => h("button", "a") } : {},
+            isActionShown.value ? { prependConfirm: () => h("button", "a") } : {},
           ),
       ),
       { attachTo: document.body },

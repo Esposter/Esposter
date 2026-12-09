@@ -24,7 +24,7 @@ const itemLabel = computed(() => prettify(itemType));
   >
     You have modified this {{ itemLabel }}. You can save your changes, discard your changes, or cancel to continue
     editing.
-    <template #prepend-confirm>
+    <template #prependConfirm>
       <UiButton
         @click="() => {
           isOpen = false;
