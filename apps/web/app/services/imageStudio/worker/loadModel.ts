@@ -10,9 +10,10 @@ import { readGzippedText } from "#src/services/imageStudio/worker/readGzippedTex
 import { releaseSessions } from "#src/services/imageStudio/worker/releaseSessions";
 import { getResultAsync, noop } from "@esposter/shared";
 
-// The model's sessions, one for each graph, which the load reports as each lands since it takes long enough to be watched
+// The number of sessions a model holds, one for each graph
 const SESSION_COUNT = 4;
 
+// Reports each of the model's sessions as it lands, since the load takes long enough to be watched
 export const loadModel = async (
   files: ImageStudioSessionFiles,
   onProgress?: (step: number, steps: number) => void,
