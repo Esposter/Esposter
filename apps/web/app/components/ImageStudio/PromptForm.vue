@@ -36,8 +36,8 @@ const submit = () => {
   <UiForm v-model:is-valid="isValid" flex flex-col gap-2 w-full @submit="submit()">
     <UiAlert v-if="error" status="error">{{ error }}</UiAlert>
     <!-- The box is the one field: its text is borderless inside it, and the button that makes the image sits in its
-      corner, as a chat composer's does. Its focus ring is the box's, drawn once around it -->
-    <div class="composer" ui-field flex flex-col gap-1 p-2>
+      corner, as a chat composer's does. Focus makes the box active on its fill, as any text field is -->
+    <div ui-field flex flex-col gap-1 p-2>
       <UiTextField
         v-model="prompt"
         is-borderless
@@ -67,18 +67,10 @@ const submit = () => {
         </UiButton>
       </div>
     </div>
-    <div v-if="!prompt" flex flex-wrap gap-1>
+    <div v-if="!prompt && !isGenerating" flex flex-wrap gap-1>
       <UiButton v-for="example of EXAMPLE_PROMPTS" :key="example" text-xs @click="prompt = example">
         {{ example }}
       </UiButton>
     </div>
   </UiForm>
 </template>
-
-<style scoped>
-/* The box is one field, so its focus ring is drawn once around the whole of it, not on the text inside. Unlayered, so it
-  wins over the field's own outline, which the library draws in its layer */
-.composer:focus-within {
-  outline: var(--ui-focus-ring);
-}
-</style>

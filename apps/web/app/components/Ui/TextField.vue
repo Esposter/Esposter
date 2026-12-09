@@ -20,7 +20,8 @@ interface Props {
   // Mounts into a page, which leaves a reader who is typing elsewhere alone
   isAutofocus?: true | undefined;
   // Drawn without a field of its own, for a surface around it that is the field: its text sits borderless inside that
-  // Surface, and the text grows with what is typed up to a small cap, then scrolls
+  // Surface, and the text grows with what is typed up to a small cap, then scrolls. The surface must be a `ui-field`:
+  // Its active fill on focus-within is the focus indicator here, since the text draws no ring of its own
   isBorderless?: true | undefined;
   // Shown at the disabled opacity and never focused or typed in, as a native disabled control is
   isDisabled?: true | undefined;

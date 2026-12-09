@@ -15,18 +15,19 @@ interface Props {
   steps: number;
 }
 
-const { progress, steps } = defineProps<Props>();
+defineProps<Props>();
 const emit = defineEmits<{ reuse: []; save: [] }>();
-const step = computed(() => Math.round(progress * steps));
 </script>
 
 <!-- The middle is the image alone. Its frame is as large as the space the composer leaves allows, square, so the image
   fills it and the frame's own actions sit on the image's corner -->
 <template>
-  <div class="canvas" flex-1 min-h-0 min-w-0 flex items-center justify-center>
-    <div class="frame" relative aspect-square ui-field :aria-busy="isGenerating">
+  <div class="[container-type:size]" flex-1 min-h-0 min-w-0 flex items-center justify-center>
+    <div relative aspect-square ui-field w="[min(100cqw,100cqh)]" :aria-busy="isGenerating">
       <div v-if="isGenerating" p-6 flex flex-col gap-3 items-center absolute inset-0 justify-center>
-        <p ui-heading>{{ step ? `Step ${step} of ${steps}` : "Reading your prompt" }}</p>
+        <p ui-heading>
+          {{ Math.round(progress * steps) ? `Step ${Math.round(progress * steps)} of ${steps}` : "Reading your prompt" }}
+        </p>
         <UiLoadingBar label="Generating the image" :value="progress * 100" max-w-sm w-full />
       </div>
       <template v-else-if="previewUrl">
@@ -62,13 +63,3 @@ const step = computed(() => Math.round(progress * steps));
     </div>
   </div>
 </template>
-
-<style scoped>
-.canvas {
-  container-type: size;
-}
-
-.frame {
-  width: min(100cqw, 100cqh);
-}
-</style>

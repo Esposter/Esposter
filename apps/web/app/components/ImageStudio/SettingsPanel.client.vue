@@ -18,7 +18,7 @@ interface Props {
   totalBytes: number;
 }
 
-const { totalBytes } = defineProps<Props>();
+defineProps<Props>();
 const imageStudioSettingsStore = useImageStudioSettingsStore();
 const { randomizeSeed } = imageStudioSettingsStore;
 const { settings } = storeToRefs(imageStudioSettingsStore);
@@ -28,17 +28,17 @@ const isAdvancedOpen = ref(false);
 const mainSchema = imageStudioSettingsFormSchema.pick({ seed: true, size: true, steps: true });
 const advancedSchema = imageStudioSettingsFormSchema.pick({ guidanceScale: true, negativePrompt: true });
 const trailingActions = { seed: { label: "New random seed", meaning: UiIconMeaning.Dice, onClick: randomizeSeed } };
-const facts = [
-  `Download size: ${formatBytes(totalBytes)}`,
-  `Standard images need about ${STANDARD_IMAGE_GRAPHICS_MEMORY_GB} GB of graphics memory, Detailed about ${DETAILED_IMAGE_GRAPHICS_MEMORY_GB} GB`,
-];
 </script>
 
 <template>
   <div p-4 flex flex-col gap-4 ui-body>
     <section flex flex-col gap-1 text-sm>
       <h2 ui-title>{{ MODEL_NAME }}</h2>
-      <p v-for="fact of facts" :key="fact" text-muted>{{ fact }}</p>
+      <p text-muted>Download size: {{ formatBytes(totalBytes) }}</p>
+      <p text-muted>
+        Standard images need about {{ STANDARD_IMAGE_GRAPHICS_MEMORY_GB }} GB of graphics memory, Detailed about
+        {{ DETAILED_IMAGE_GRAPHICS_MEMORY_GB }} GB
+      </p>
       <p text-muted>
         Licence:
         <NuxtLink :to="GEMMA_TERMS_URL" external target="_blank" text-info hover:underline>Gemma Terms of Use</NuxtLink>
