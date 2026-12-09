@@ -295,7 +295,7 @@ export const useWorldCombat = ({
       ? getKitMaxHealth(combatant, kitContext.kitEffectState.effects, party, kitContext.characterIdCombatantMap)
       : undefined;
   };
-  // The boss attacks the challenges name are queued by their steps, and started on every enemy that makes them once the
+  // The boss attacks a challenge names are queued by its step, and started on each enemy that makes them once the
   // Frame's challenges have run
   let pendingBossAttacks: string[] = [];
   const queueBossAttacks = (attacks: string[]) => {
