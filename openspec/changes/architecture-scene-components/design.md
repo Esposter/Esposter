@@ -241,7 +241,7 @@ Nothing in the audit argues against building the package. It argues that its sco
 
 #### Shipped record
 
-- **Bundle.** The package's own JavaScript, as `dist` builds it with `three` and `vue` external: 36 files, 23,759 bytes raw and 11,003 bytes gzipped. The done gate compares the converted scenes against the TresJS build of the same scenes.
+- **Bundle.** The package's own JavaScript, as `dist` builds it with `three` and `vue` external: 36 files, 23,759 bytes raw and 11,003 bytes gzipped. The record reads the converted scenes against the TresJS build of the same scenes, but bundle size is not a gate (see the done gate below).
 - **Components.** The package ships nine single-file components over the composables (`api.md`), since the owner decided that the template is where a scene's hierarchy is written. Their suite covers nesting under a group, `v-if`, a keyed `v-for`, a prop update that moves the same object, and a static scene that re-renders no component on a frame.
 - **Defaults.** A bare `SceneCanvas` draws with WebGPU at the device's pixel ratio, in always mode, with its errors logged. The five hosts pass only what differs, so the renderer factory `createTresRenderer` has no remaining setting.
 - **MUST rows.** Each of the 104 `MUST` rows of the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) is named by a test or carries a reason there: 79 by a test, 25 by a reason.
