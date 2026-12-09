@@ -2,7 +2,6 @@ import type { DiffusionSession } from "#src/models/DiffusionSession";
 
 import {
   GUIDANCE_SCALE,
-  GUIDANCE_STEP_FRACTION,
   IMAGE_SIZE_STEP,
   LATENT_CHANNELS,
   LATENT_DOWNSCALE,
@@ -26,9 +25,8 @@ describe(generateImage, () => {
   const IMAGE_SIZE = IMAGE_SIZE_STEP;
   const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, IMAGE_SIZE / LATENT_DOWNSCALE, IMAGE_SIZE / LATENT_DOWNSCALE];
   const STEPS = 8;
-  // The steps the guidance covers, each of which calls the denoiser once more for the negative prompt
-  const GUIDED_STEPS = STEPS * GUIDANCE_STEP_FRACTION;
-  const DENOISER_CALLS = STEPS + GUIDED_STEPS;
+  // Guidance covers every step, each of which calls the denoiser once for the prompt and once for the negative prompt
+  const DENOISER_CALLS = STEPS * 2;
   const CANCEL_AT_CALL = 2;
   const PROMPT = "a";
   const NEGATIVE_PROMPT = "b";

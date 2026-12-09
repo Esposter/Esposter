@@ -3,14 +3,7 @@ import type { GeneratedImage } from "#src/models/GeneratedImage";
 import type { GenerateImageOptions } from "#src/models/GenerateImageOptions";
 import type { SolverPrevious } from "#src/sampler/stepDpmSolverPlusPlus2m";
 
-import {
-  GUIDANCE_STEP_FRACTION,
-  IMAGE_SIZE_STEP,
-  LATENT_CHANNELS,
-  LATENT_DOWNSCALE,
-  MAX_PROMPT_TOKENS,
-  PROMPT_PREFIX,
-} from "#src/constants";
+import { IMAGE_SIZE_STEP, LATENT_CHANNELS, LATENT_DOWNSCALE, MAX_PROMPT_TOKENS, PROMPT_PREFIX } from "#src/constants";
 import { PromptTooLongError } from "#src/models/PromptTooLongError";
 import { SessionTensor } from "#src/models/SessionTensor";
 import { getFloat32Tensor } from "#src/pipeline/getFloat32Tensor";
@@ -21,7 +14,7 @@ import { stepDpmSolverPlusPlus2m } from "#src/sampler/stepDpmSolverPlusPlus2m";
 import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { Tensor } from "onnxruntime-common";
 
-// Each prompt is encoded once, the denoiser runs once per step (twice on the steps the guidance covers),
+// Each prompt is encoded once, the denoiser runs twice per step (once for the prompt, once for the negative prompt),
 // And the decoder runs once on the final latent
 const encodePrompt = async (textEncoder: DiffusionSession, ids: number[]): Promise<Tensor> => {
   const encoded = await textEncoder.run({
@@ -75,10 +68,7 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     // Each step's latent is the one the step before it produced, so the steps run in order and cannot be overlapped
     const timestep = 1 - sigma;
     const conditional = await denoise(latent, timestep, promptEmbeds);
-    const isGuided = step + 1 <= steps * GUIDANCE_STEP_FRACTION;
-    const velocity = isGuided
-      ? applyGuidance(conditional, await denoise(latent, timestep, negativeEmbeds), guidanceScale)
-      : conditional;
+    const velocity = applyGuidance(conditional, await denoise(latent, timestep, negativeEmbeds), guidanceScale);
     const stepped = stepDpmSolverPlusPlus2m(latent, velocity, sigma, nextSigma, previous);
     latent = stepped.latent;
     previous = stepped.previous;
