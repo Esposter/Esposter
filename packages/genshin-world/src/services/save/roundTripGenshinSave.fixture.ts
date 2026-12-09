@@ -1,0 +1,126 @@
+import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
+
+import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
+import { SeelieState } from "#src/models/puzzle/SeelieState";
+import { useWorldAchievementsStore } from "#src/store/achievements";
+import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldArchiveStore } from "#src/store/archive";
+import { useWorldChestsStore } from "#src/store/chests";
+import { useWorldCookingStore } from "#src/store/cooking";
+import { useWorldCraftingStore } from "#src/store/crafting";
+import { useWorldForgeStore } from "#src/store/forge";
+import { useWorldMailStore } from "#src/store/mail";
+import { useWorldMapStore } from "#src/store/map";
+import { useWorldPuzzlesStore } from "#src/store/puzzles";
+import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldReputationStore } from "#src/store/reputation";
+import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldShopStore } from "#src/store/shop";
+import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldWishStore } from "#src/store/wish";
+import { assert, vi } from "vitest";
+import { effectScope } from "vue";
+
+// The save a session writes back once its stores hold the save read: each store starts over its own part of it, and the
+// Sync collects what they hold. The save it emits last is the round trip, so every field a store holds comes back as it
+// Was read
+export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave => {
+  startTestWorldSession(
+    { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL },
+    { inventory: savedState.inventory, wallet: savedState.wallet },
+  );
+  const emitSave = vi.fn<(save: GenshinSave) => void>();
+  const scope = effectScope();
+  scope.run(() => {
+    useWorldSaveSync({ emitSave, getSaveState: () => savedState });
+  });
+  const worldAchievementsStore = useWorldAchievementsStore();
+  const { start: startAchievements } = worldAchievementsStore;
+  startAchievements(savedState.achievementProgressMap);
+  const worldArchiveStore = useWorldArchiveStore();
+  const { start: startArchive } = worldArchiveStore;
+  startArchive({
+    archiveKillsMap: savedState.archiveKillsMap,
+    archiveProgressMap: savedState.archiveProgressMap,
+    enemyKindMap: new Map(),
+  });
+  const worldChestsStore = useWorldChestsStore();
+  const { start: startChests } = worldChestsStore;
+  startChests({ getRegionChestMap: () => undefined, openedChestIds: savedState.openedChestIds, waterLevel: 0 });
+  const worldCookingStore = useWorldCookingStore();
+  const { start: startCooking } = worldCookingStore;
+  startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
+  const worldCraftingStore = useWorldCraftingStore();
+  const { start: startCrafting } = worldCraftingStore;
+  startCrafting(savedState);
+  const worldForgeStore = useWorldForgeStore();
+  const { start: startForge } = worldForgeStore;
+  startForge(savedState);
+  const worldWishStore = useWorldWishStore();
+  const { start: startWish } = worldWishStore;
+  startWish(savedState);
+  const worldAdventureRankStore = useWorldAdventureRankStore();
+  const { start: startAdventureRank } = worldAdventureRankStore;
+  const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
+  startAdventureRank(
+    { levels, locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }], worldLevelRows: [] },
+    {
+      adventureExp: savedState.adventureExp,
+      adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
+      worldLevelAdjustment: savedState.worldLevelAdjustment,
+    },
+  );
+  const worldReputationStore = useWorldReputationStore();
+  const { start: startReputation } = worldReputationStore;
+  startReputation({
+    bountyClaimedAts: savedState.reputationBountyClaimedAts,
+    bountyHunt: savedState.reputationBountyHunt,
+    reputation: savedState.reputation,
+    requestClaimedAts: savedState.reputationRequestClaimedAts,
+  });
+  const worldQuestsStore = useWorldQuestsStore();
+  const { start: startQuests } = worldQuestsStore;
+  startQuests(savedState.quests);
+  const worldShopStore = useWorldShopStore();
+  const { start: startShop } = worldShopStore;
+  startShop(savedState.shopPurchases);
+  const worldMailStore = useWorldMailStore();
+  const { start: startMail } = worldMailStore;
+  startMail(savedState.mails, savedState.travelerBirthday);
+  const worldMapStore = useWorldMapStore();
+  const { start: startMap } = worldMapStore;
+  startMap({ regions: [] }, GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds);
+  const worldPuzzlesStore = useWorldPuzzlesStore();
+  const { start: startPuzzles } = worldPuzzlesStore;
+  // A Seelie settles where the save names it, so each settled id stands for one Seelie
+  startPuzzles({
+    monumentPlaces: [],
+    savedSettledSeelieIds: savedState.settledSeelieIds,
+    savedSolvedPuzzleIds: savedState.solvedPuzzleIds,
+    seelies: Array.from(savedState.settledSeelieIds, (id) => ({
+      court: { x: 0, z: 0 },
+      id,
+      progress: 0,
+      start: { x: 0, z: 0 },
+      state: SeelieState.Resting,
+      unfollowedSeconds: 0,
+    })),
+    shrinePlaces: [],
+    timeTrialPlaces: [],
+  });
+  const worldStatuesStore = useWorldStatuesStore();
+  const { start: startStatues } = worldStatuesStore;
+  startStatues({
+    characterBody: { position: { x: 0, z: 0 } },
+    foundOculusIds: savedState.foundOculusIds,
+    getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
+    regionCityIds: {},
+    regionStatueProgressMap: savedState.regionStatueProgressMap,
+  });
+  scope.stop();
+  assert.exists(emitSave.mock.lastCall);
+  const [save] = emitSave.mock.lastCall;
+  return save;
+};

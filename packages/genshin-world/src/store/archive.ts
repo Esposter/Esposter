@@ -3,6 +3,7 @@ import type { ArchiveKills } from "#src/models/archive/ArchiveKills";
 import type { ArchiveProgress } from "#src/models/archive/ArchiveProgress";
 import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 
 import { bookBodySchema } from "#src/models/archive/ArchiveBook";
@@ -26,6 +27,7 @@ import { readArchiveEntries } from "#src/services/archive/readArchiveEntries";
 import { readTravelLogEntries } from "#src/services/archive/readTravelLogEntries";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
+import { toArchiveProgressSave } from "#src/services/save/toArchiveProgressSave";
 import { readSceneGroups } from "#src/services/sceneGroup/readSceneGroups";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldScreenStore } from "#src/store/screen";
@@ -205,6 +207,13 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   const viewViewpoint = (viewpointId: number) => {
     archiveProgressMap.value = openViewpointArchiveEntry(archiveProgressMap.value, viewpointId);
   };
+  // The entries opened and the defeats counted, as the save holds them
+  const toSave = (): Pick<GenshinSave, "archive"> => ({
+    archive: {
+      kills: Object.fromEntries(archiveKillsMap.value),
+      progress: toArchiveProgressSave(archiveProgressMap.value),
+    },
+  });
   return {
     archiveData,
     archiveKillsMap,
@@ -215,6 +224,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     start,
     stop,
     takeBook,
+    toSave,
     viewpointPlaceMap,
     viewViewpoint,
   };

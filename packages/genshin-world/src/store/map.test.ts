@@ -218,7 +218,11 @@ describe(useWorldMapStore, () => {
       .mockImplementation(() => {});
     const worldReputationStore = useWorldReputationStore();
     const worldMapStore = useWorldMapStore();
-    worldReputationStore.start({ reputation: startingReputation, requestClaimedAts: savedRequestClaimedAts });
+    worldReputationStore.start({
+      bountyClaimedAts: [],
+      reputation: startingReputation,
+      requestClaimedAts: savedRequestClaimedAts,
+    });
     worldMapStore.start(catalogue, "region-data", savedUnlockedLandmarkIds);
     useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);

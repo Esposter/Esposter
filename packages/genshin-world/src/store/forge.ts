@@ -1,4 +1,5 @@
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 
@@ -77,6 +78,11 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     forgeRecipeId.value = FIRST_FORGE_RECIPE_ID;
     forgeTab.value = ForgeTab.Materials;
   };
+  // The recipes learned from a diagram, which the save holds once one is learned
+  const toSave = (): Partial<Pick<GenshinSave, "forging">> => {
+    const { learnedRecipeIds } = forgeProgress.value;
+    return learnedRecipeIds.length > 0 ? { forging: { learnedRecipeIds } } : {};
+  };
 
   return {
     blacksmithPlace,
@@ -92,5 +98,6 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     setForgeNow,
     start,
     stop,
+    toSave,
   };
 });

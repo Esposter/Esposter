@@ -6,6 +6,7 @@ import type { Seelie } from "#src/models/puzzle/Seelie";
 import type { ShrineMarker } from "#src/models/puzzle/ShrineMarker";
 import type { TimeTrialChallenge } from "#src/models/puzzle/TimeTrialChallenge";
 import type { TimeTrialMarker } from "#src/models/puzzle/TimeTrialMarker";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GroundPoint } from "genshin-engine";
 
 import { SeelieState } from "#src/models/puzzle/SeelieState";
@@ -131,6 +132,10 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
     shrineMarkers.value = [];
     timeTrialMarkers.value = [];
   };
+  // The Seelies settled and the puzzles solved, as the save holds them
+  const toSave = (): Pick<GenshinSave, "puzzles"> => ({
+    puzzles: { settledSeelieIds: [...settledSeelieIds.value], solvedPuzzleIds: [...solvedPuzzleIds.value] },
+  });
   return {
     monumentMarkers,
     puzzleChestPlaces,
@@ -143,5 +148,6 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
     stop,
     strikeWorldPuzzles,
     timeTrialMarkers,
+    toSave,
   };
 });

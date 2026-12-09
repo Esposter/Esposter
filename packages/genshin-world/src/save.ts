@@ -13,4 +13,3 @@ export { EMPTY_GENSHIN_SAVE, MAX_STORED_INVENTORY_ITEM_COUNT } from "#src/servic
 export { createStartingGenshinSave } from "#src/services/save/createStartingGenshinSave";
 export { mergeGenshinSave } from "#src/services/save/mergeGenshinSave";
 export { readGenshinSave } from "#src/services/save/readGenshinSave";
-export { toGenshinSave } from "#src/services/save/toGenshinSave";

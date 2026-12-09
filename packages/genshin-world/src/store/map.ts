@@ -1,4 +1,5 @@
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
@@ -176,6 +177,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
     jumpPose.value = pose;
     events.emit("teleport", pose);
   };
+  // The landmarks unlocked, as the save holds them
+  const toSave = (): Pick<GenshinSave, "unlockedLandmarks"> => ({ unlockedLandmarks: [...unlockedLandmarkIds.value] });
 
   return {
     activateLandmark,
@@ -188,6 +191,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     start,
     stop,
     subareaLabels,
+    toSave,
     unlockedLandmarkIds,
     unlockedLandmarks,
   };

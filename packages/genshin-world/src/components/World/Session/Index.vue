@@ -313,19 +313,19 @@ const worldCookingStore = useWorldCookingStore();
 const { start: startCooking, stop: stopCooking } = worldCookingStore;
 // The cooking recipes and the stove's place as the world starts. A used stove opens the cooking screen on a recipe,
 // Which the cooking store holds while the screen is open
-const { cookingProgress, instructionRecipeMap, processingJobs } = storeToRefs(worldCookingStore);
+const { cookingProgress, instructionRecipeMap } = storeToRefs(worldCookingStore);
 startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
 onUnmounted(stopCooking);
 // The bench's crafting, which the save grants and the bench changes, started before the save watches it
 const worldCraftingStore = useWorldCraftingStore();
-const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
+const { craftingProgress } = storeToRefs(worldCraftingStore);
 const { start: startCrafting, stop: stopCrafting } = worldCraftingStore;
 startCrafting(savedState);
 onUnmounted(stopCrafting);
 // The Wish counters the player holds, which the save grants and the wish screen changes, started before the save
 // Watches them
 const worldWishStore = useWorldWishStore();
-const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
+const { characterCopyCountMap } = storeToRefs(worldWishStore);
 const { start: startWish, stop: stopWish } = worldWishStore;
 startWish(savedState);
 onUnmounted(stopWish);
@@ -389,16 +389,8 @@ const {
 // The Adventure EXP the session holds live, and the rank and the World Level the camps spawn at from it and the main
 // Quests
 const worldAdventureRankStore = useWorldAdventureRankStore();
-const {
-  adventureExp,
-  adventureExpProgress,
-  adventureRankRewardsClaimed,
-  completedMainQuestIds,
-  isWorldLevelAdjustable,
-  rank,
-  worldLevel,
-  worldLevelAdjustment,
-} = storeToRefs(worldAdventureRankStore);
+const { adventureExpProgress, completedMainQuestIds, isWorldLevelAdjustable, rank, worldLevel, worldLevelAdjustment } =
+  storeToRefs(worldAdventureRankStore);
 const { start: startAdventureRank, stop: stopAdventureRank, toggleWorldLevel } = worldAdventureRankStore;
 startAdventureRank(adventureRankTables, {
   adventureExp: savedState.adventureExp,
@@ -409,8 +401,7 @@ onUnmounted(stopAdventureRank);
 // The Mondstadt Reputation the player holds, which the exploration thresholds a statue's unlock crosses raise, and the
 // Bounty and the request it offers, which the Reputation screen is the store's to show
 const worldReputationStore = useWorldReputationStore();
-const { bountyCamps, bountyClaimedAts, bountyHunt, bountyTrailEnds, reputation, requestClaimedAts } =
-  storeToRefs(worldReputationStore);
+const { bountyCamps, bountyTrailEnds } = storeToRefs(worldReputationStore);
 const { start: startReputation, stop: stopReputation } = worldReputationStore;
 startReputation({
   bountyClaimedAts: savedState.reputationBountyClaimedAts,
@@ -465,7 +456,7 @@ const elementalSight: ElementalSight = { isOn: false, origin: { x: 0, z: 0 }, sp
 // The mailbox, read as the world starts with the Traveler's birthday mail due and the expired mails gone, and claimed
 // As the Mail screen claims them into the bag and wallet
 const worldMailStore = useWorldMailStore();
-const { mailData, mails } = storeToRefs(worldMailStore);
+const { mailData } = storeToRefs(worldMailStore);
 const { start: startMail, stop: stopMail } = worldMailStore;
 startMail(savedState.mails, savedState.travelerBirthday);
 onUnmounted(stopMail);
@@ -478,7 +469,7 @@ onUnmounted(stopPickups);
 // The Elemental Monuments of Mondstadt, the Seelies, the Time Trial Challenges and the Shrines of Depths, each lit,
 // Led, started or opened by the player, and each settled or solved where the save names it, with the chests they spawn
 const worldPuzzlesStore = useWorldPuzzlesStore();
-const { puzzleSeelies, settledSeelieIds, solvedPuzzleIds } = storeToRefs(worldPuzzlesStore);
+const { puzzleSeelies, settledSeelieIds } = storeToRefs(worldPuzzlesStore);
 const { start: startPuzzles, stop: stopPuzzles, strikeWorldPuzzles } = worldPuzzlesStore;
 startPuzzles({
   monumentPlaces,
@@ -501,7 +492,7 @@ const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen, 
   settledSeelieIds,
 });
 // The Oculi not found, those near the camera and the one the body touches, with the levels the statues have reached
-const { foundOculusIds, nearOculusPlaces, regionStatueProgressMap, staminaMaximum, unfoundOculusPlaces } =
+const { nearOculusPlaces, regionStatueProgressMap, staminaMaximum, unfoundOculusPlaces } =
   storeToRefs(worldStatuesStore);
 // The offerings the loaded regions stand in the world, each offered to from its point, whose levels are read from the
 // Game's table as it is offered to, and whose rewards the bag has no room for drop at the offering
@@ -666,7 +657,6 @@ const {
 // The vendor the shop sells from, and the purchases the save holds at each shop. They start before the save watches
 // Them, as the chests do
 const worldShopStore = useWorldShopStore();
-const { shopPurchases } = storeToRefs(worldShopStore);
 const { start: startShop, stop: stopShop } = worldShopStore;
 startShop(savedState.shopPurchases);
 onUnmounted(stopShop);
@@ -694,7 +684,7 @@ const { placedDoings, recordedDoingIds } = useWorldDoings({ clearedCamps, monume
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();
-const { jumpPose, mapZoom, subareaLabels, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
+const { jumpPose, mapZoom, subareaLabels, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
 startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds);
 onUnmounted(stopMap);
@@ -941,16 +931,12 @@ const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(character
 const { questDistanceMap, questMark } = useWorldQuestTargets({ mapCamera, windrise });
 const { liftTeleport, placeTeleport } = useWorldTeleportPlacement({ character, windrise });
 defineExpose({ jumpTo, readCameraPosition });
-// The Companionship EXP, the realm's placements and plantings, the investigation day and the Traveler's name have no
-// Source that changes them yet, so the save carries them as it was read. Every other system is read live
+// The stores write their own slices of the save, which the sync collects. The slices the composables hold come through
+// Here, and so do the systems the save carries as it was read: the Companionship EXP, the realm's placements and
+// Plantings, the investigation day and the Traveler's name have no source that changes them yet
 useWorldSaveSync({
   emitSave: (newSave) => emit("save", newSave),
   getSaveState: () => ({
-    achievementProgressMap: achievementProgressMap.value,
-    adventureExp: adventureExp.value,
-    adventureRankRewardsClaimed: adventureRankRewardsClaimed.value,
-    archiveKillsMap: archiveKillsMap.value,
-    archiveProgressMap: archiveProgressMap.value,
     bossDefeatMap: bossDefeatMap.value,
     cardGameExp: cardGameExp.value,
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
@@ -961,48 +947,25 @@ useWorldSaveSync({
     clearedDomainIds: clearedDomainIds.value,
     commissionDay: commissionDay.value,
     companionshipExpMap: savedState.companionshipExpMap,
-    cookingProgress: cookingProgress.value,
-    craftedCountMap: craftedCountMap.value,
-    craftingProgress: craftingProgress.value,
     encounterPoints: encounterPoints.value,
     enemyRespawnMap: enemyRespawnMap.value,
     fishingCatchAts: fishingCatchAts.value,
-    forgeLearnedRecipeIds: forgeProgress.value.learnedRecipeIds,
-    foundOculusIds: foundOculusIds.value,
     homePlacements: savedState.homePlacements,
     homePlantings: savedState.homePlantings,
     homeProgress: homeProgress.value,
-    inventory: inventory.value,
     investigationDay: savedState.investigationDay,
     lastTeleportAts: lastTeleportAts.value,
     longTermEncounterPoints: longTermEncounterPoints.value,
-    mails: mails.value,
     minedOutcrops: minedOutcrops.value,
     namecardItemId: namecardItemId.value,
     offeringProgressMap: offeringProgressMap.value,
-    openedChestIds: openedChestIds.value,
     party: playerRoster.value?.party ?? party,
-    processingJobs: processingJobs.value,
-    quests: questProgressMap.value,
     queuedTipIds: queuedTipIds.value,
-    regionStatueProgressMap: regionStatueProgressMap.value,
-    reputation: reputation.value,
-    reputationBountyClaimedAts: bountyClaimedAts.value,
-    reputationBountyHunt: bountyHunt.value,
-    reputationRequestClaimedAts: requestClaimedAts.value,
-    settledSeelieIds: settledSeelieIds.value,
-    shopPurchases: shopPurchases.value,
     shownTipIds: shownTipIds.value,
-    solvedPuzzleIds: solvedPuzzleIds.value,
     spiralAbyssProgressMap: abyssProgressMap.value,
     travelerBirthday: travelerBirthday.value,
     travelerName: savedState.travelerName,
     trounceBlossoms: trounceBlossoms.value,
-    unlockedLandmarkIds: unlockedLandmarkIds.value,
-    wallet: wallet.value,
-    wishHistory: wishHistory.value,
-    wishPityMap: wishPityMap.value,
-    worldLevelAdjustment: worldLevelAdjustment.value,
   }),
 });
 </script>

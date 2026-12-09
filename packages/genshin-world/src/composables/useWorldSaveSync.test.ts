@@ -5,6 +5,7 @@ import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
+import { createPinia, setActivePinia } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope, shallowRef } from "vue";
 
@@ -40,6 +41,7 @@ describe(useWorldSaveSync, () => {
     const characters = shallowRef(savedState.characters);
     const characterCopyCountMap = shallowRef(savedState.characterCopyCountMap);
     const emitSave = vi.fn<(save: GenshinSave) => void>();
+    setActivePinia(createPinia());
     const scope = effectScope();
     scope.run(() => {
       useWorldSaveSync({

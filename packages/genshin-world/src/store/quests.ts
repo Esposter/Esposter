@@ -3,6 +3,7 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestChapter } from "#src/models/quest/QuestChapter";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
@@ -130,6 +131,8 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questTextMap.value = {};
     trackedQuestId.value = "";
   };
+  // The progress of each carried quest by its id, as the save holds it
+  const toSave = (): Pick<GenshinSave, "quests"> => ({ quests: Object.fromEntries(questProgressMap.value) });
   return {
     acceptQuest,
     doQuestEvent,
@@ -145,6 +148,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questTextMap,
     start,
     stop,
+    toSave,
     trackedQuestId,
     trackerQuest,
   };

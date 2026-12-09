@@ -1,10 +1,13 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { Wallet } from "#src/models/inventory/Wallet";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldEvents } from "#src/models/world/WorldEvents";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
 
 import { computeBagObtainEvents } from "#src/services/achievement/computeBagObtainEvents";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { toInventorySave } from "#src/services/save/toInventorySave";
+import { toWalletSave } from "#src/services/save/toWalletSave";
 import { createWorldEvents } from "#src/services/world/createWorldEvents";
 import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -74,6 +77,11 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const setWallet = (nextWallet: Wallet) => {
     wallet.value = nextWallet;
   };
+  // The bag and the wallet as the save holds them
+  const toSave = (): Pick<GenshinSave, "inventory" | "wallet"> => ({
+    inventory: toInventorySave(inventory.value),
+    wallet: toWalletSave(wallet.value),
+  });
   return {
     artifactMainAffixPools,
     artifactRarityDataMap,
@@ -95,6 +103,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     setWallet,
     start,
     stop,
+    toSave,
     wallet,
     weaponDataMap,
     worldNow,

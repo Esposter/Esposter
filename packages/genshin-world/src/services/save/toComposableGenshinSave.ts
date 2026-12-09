@@ -1,31 +1,19 @@
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
-import { toAchievementProgressSave } from "#src/services/save/toAchievementProgressSave";
-import { toArchiveProgressSave } from "#src/services/save/toArchiveProgressSave";
 import { toCharacterSaves } from "#src/services/save/toCharacterSaves";
 import { toCharacterTrialSave } from "#src/services/save/toCharacterTrialSave";
 import { toCommissionDaySave } from "#src/services/save/toCommissionDaySave";
 import { toEncounterPointsSave } from "#src/services/save/toEncounterPointsSave";
 import { toHomePlantingSave } from "#src/services/save/toHomePlantingSave";
 import { toHomeProgressSave } from "#src/services/save/toHomeProgressSave";
-import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toInvestigationDaySave } from "#src/services/save/toInvestigationDaySave";
 import { toPartySave } from "#src/services/save/toPartySave";
-import { toProcessingJobSaves } from "#src/services/save/toProcessingJobSaves";
-import { toShopPurchaseSaves } from "#src/services/save/toShopPurchaseSaves";
 import { toSpiralAbyssSave } from "#src/services/save/toSpiralAbyssSave";
 import { toTrounceBlossomSave } from "#src/services/save/toTrounceBlossomSave";
-import { toWalletSave } from "#src/services/save/toWalletSave";
-import { toWorldLevelAdjustmentSave } from "#src/services/save/toWorldLevelAdjustmentSave";
 
-// The save the world's systems are written to, each system's slice beside its model
-export const toGenshinSave = ({
-  achievementProgressMap,
-  adventureExp,
-  adventureRankRewardsClaimed,
-  archiveKillsMap,
-  archiveProgressMap,
+// The save slices the world's composables hold, the stores' slices being collected beside them by the save sync
+export const toComposableGenshinSave = ({
   bossDefeatMap,
   cardGameExp,
   cardGameRewardedGameIds,
@@ -36,53 +24,87 @@ export const toGenshinSave = ({
   clearedDomainIds,
   commissionDay,
   companionshipExpMap,
-  cookingProgress,
-  craftedCountMap,
-  craftingProgress,
   encounterPoints,
   enemyRespawnMap,
   fishingCatchAts,
-  forgeLearnedRecipeIds,
-  foundOculusIds,
   homePlacements,
   homePlantings,
   homeProgress,
-  inventory,
   investigationDay,
   lastTeleportAts,
   longTermEncounterPoints,
-  mails,
   minedOutcrops,
   namecardItemId,
   offeringProgressMap,
-  openedChestIds,
   party,
-  processingJobs,
-  quests,
   queuedTipIds,
-  regionStatueProgressMap,
-  reputation,
-  reputationBountyClaimedAts,
-  reputationBountyHunt,
-  reputationRequestClaimedAts,
-  settledSeelieIds,
-  shopPurchases,
   shownTipIds,
-  solvedPuzzleIds,
   spiralAbyssProgressMap,
   travelerBirthday,
   travelerName,
   trounceBlossoms,
-  unlockedLandmarkIds,
-  wallet,
-  wishHistory,
-  wishPityMap,
-  worldLevelAdjustment,
-}: GenshinSaveState): GenshinSave => ({
-  achievements: toAchievementProgressSave(achievementProgressMap),
-  adventureExp,
-  adventureRankRewardsClaimed,
-  archive: { kills: Object.fromEntries(archiveKillsMap), progress: toArchiveProgressSave(archiveProgressMap) },
+}: Pick<
+  GenshinSaveState,
+  | "bossDefeatMap"
+  | "cardGameExp"
+  | "cardGameRewardedGameIds"
+  | "characterCopyCountMap"
+  | "characters"
+  | "characterTrialClaimedStageIds"
+  | "clearedCamps"
+  | "clearedDomainIds"
+  | "commissionDay"
+  | "companionshipExpMap"
+  | "encounterPoints"
+  | "enemyRespawnMap"
+  | "fishingCatchAts"
+  | "homePlacements"
+  | "homePlantings"
+  | "homeProgress"
+  | "investigationDay"
+  | "lastTeleportAts"
+  | "longTermEncounterPoints"
+  | "minedOutcrops"
+  | "namecardItemId"
+  | "offeringProgressMap"
+  | "party"
+  | "queuedTipIds"
+  | "shownTipIds"
+  | "spiralAbyssProgressMap"
+  | "travelerBirthday"
+  | "travelerName"
+  | "trounceBlossoms"
+>): Pick<
+  GenshinSave,
+  | "bossDefeats"
+  | "cardGameExp"
+  | "cardGameRewardedGameIds"
+  | "characters"
+  | "characterTrials"
+  | "clearedCamps"
+  | "clearedDomains"
+  | "commissionDay"
+  | "companionshipExp"
+  | "encounterPoints"
+  | "enemyRespawns"
+  | "fishingCatchAts"
+  | "homePlacements"
+  | "homePlantings"
+  | "homeProgress"
+  | "investigationDay"
+  | "lastTeleportAts"
+  | "longTermEncounterPoints"
+  | "minedOutcrops"
+  | "namecardItemId"
+  | "offerings"
+  | "party"
+  | "spiralAbyss"
+  | "tips"
+  | "travelerBirthday"
+  | "travelerName"
+  | "trounceBlossoms"
+> => ({
+  ...(bossDefeatMap.size > 0 && { bossDefeats: Object.fromEntries(bossDefeatMap) }),
   cardGameExp,
   cardGameRewardedGameIds,
   characters: toCharacterSaves(characters, characterCopyCountMap),
@@ -94,14 +116,7 @@ export const toGenshinSave = ({
     ...companionshipExpMap,
     ...characters.map(({ friendshipExp, id }): [number, number] => [id, friendshipExp]),
   ]),
-  cooking: {
-    learnedRecipeIds: cookingProgress.learnedRecipeIds,
-    processingJobs: toProcessingJobSaves(processingJobs),
-    proficiencies: cookingProgress.proficiencies,
-  },
-  crafting: { craftedCounts: Object.fromEntries(craftedCountMap), learnedRecipeIds: craftingProgress.learnedRecipeIds },
   encounterPoints: toEncounterPointsSave(encounterPoints),
-  ...(bossDefeatMap.size > 0 && { bossDefeats: Object.fromEntries(bossDefeatMap) }),
   enemyRespawns: Object.fromEntries(enemyRespawnMap),
   ...(fishingCatchAts.size > 0 && {
     fishingCatchAts: Object.fromEntries(
@@ -111,11 +126,9 @@ export const toGenshinSave = ({
       ]),
     ),
   }),
-  ...(forgeLearnedRecipeIds.length > 0 && { forging: { learnedRecipeIds: forgeLearnedRecipeIds } }),
   homePlacements,
   homePlantings: homePlantings.map((planting) => toHomePlantingSave(planting)),
   homeProgress: toHomeProgressSave(homeProgress),
-  inventory: toInventorySave(inventory),
   investigationDay: toInvestigationDaySave(investigationDay),
   ...(lastTeleportAts.size > 0 && {
     lastTeleportAts: Object.fromEntries(
@@ -123,23 +136,13 @@ export const toGenshinSave = ({
     ),
   }),
   longTermEncounterPoints,
-  mails,
   ...(minedOutcrops.length > 0 && {
     minedOutcrops: minedOutcrops.map(({ id, minedAt }) => ({ id, minedAt: minedAt.toString() })),
   }),
   namecardItemId,
   offerings: Object.fromEntries(offeringProgressMap),
-  openedChests: [...openedChestIds],
   party: toPartySave(party),
-  puzzles: { settledSeelieIds: [...settledSeelieIds], solvedPuzzleIds: [...solvedPuzzleIds] },
-  quests: Object.fromEntries(quests),
-  reputation,
-  reputationBountyClaimedAts: reputationBountyClaimedAts.map((claimedAt) => claimedAt.toString()),
-  reputationRequestClaimedAts: reputationRequestClaimedAts.map((claimedAt) => claimedAt.toString()),
-  ...(reputationBountyHunt && { reputationBountyHunt }),
-  shopPurchases: toShopPurchaseSaves(shopPurchases),
   spiralAbyss: toSpiralAbyssSave(spiralAbyssProgressMap),
-  statues: { foundOculusIds: [...foundOculusIds], regions: Object.fromEntries(regionStatueProgressMap) },
   tips: { queued: [...queuedTipIds], shown: [...shownTipIds] },
   ...(travelerBirthday && { travelerBirthday }),
   travelerName,
@@ -148,9 +151,4 @@ export const toGenshinSave = ({
       Array.from(trounceBlossoms, ([spawnKey, trounceBlossom]) => [spawnKey, toTrounceBlossomSave(trounceBlossom)]),
     ),
   }),
-  unlockedLandmarks: [...unlockedLandmarkIds],
-  wallet: toWalletSave(wallet),
-  wishHistory,
-  wishPity: wishPityMap,
-  worldLevelAdjustment: toWorldLevelAdjustmentSave(worldLevelAdjustment),
 });

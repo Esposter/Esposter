@@ -2,6 +2,7 @@ import type { TextChunk } from "#src/models/data/TextChunk";
 import type { Mail } from "#src/models/mail/Mail";
 import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
@@ -75,6 +76,8 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     mailData.value = undefined;
     isBagFull.value = false;
   };
+  // The mails held, as the save holds them
+  const toSave = (): Pick<GenshinSave, "mails"> => ({ mails: mails.value });
   const applyMailboxState = (nextState: MailboxState) => {
     setInventory(nextState.inventory);
     setWallet(nextState.wallet);
@@ -155,5 +158,6 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     start,
     stop,
     toggleMailPin,
+    toSave,
   };
 });

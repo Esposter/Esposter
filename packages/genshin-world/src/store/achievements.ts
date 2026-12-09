@@ -2,12 +2,14 @@ import type { Achievement } from "#src/models/achievement/Achievement";
 import type { AchievementCategory } from "#src/models/achievement/AchievementCategory";
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 import type { AchievementProgress } from "#src/models/achievement/AchievementProgress";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { AchievementTextLoaderMap } from "#src/services/achievement/AchievementTextLoaderMap";
 import { advanceAchievements } from "#src/services/achievement/advanceAchievements";
 import { readAchievements } from "#src/services/achievement/readAchievements";
+import { toAchievementProgressSave } from "#src/services/save/toAchievementProgressSave";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -87,6 +89,10 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
     achievementData.value = undefined;
     achievementProgressMap.value = new Map();
   };
+  // The progress each achievement holds, as the save holds it
+  const toSave = (): Pick<GenshinSave, "achievements"> => ({
+    achievements: toAchievementProgressSave(achievementProgressMap.value),
+  });
 
-  return { achievementData, achievementProgressMap, start, stop };
+  return { achievementData, achievementProgressMap, start, stop, toSave };
 });

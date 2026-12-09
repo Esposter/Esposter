@@ -63,7 +63,7 @@ The game's mail is in the excel tables of the dump: `MailExcelConfigData` holds 
 | `packages/genshin-world/src/models/data/GameDataset.ts`                | Names the `mail` and `mailText` datasets the builder publishes                                              |
 | `packages/genshin-text/src/models/GameTextKey.ts`                      | The mail screen's words, by the game's own keys                                                             |
 | `packages/genshin-world/src/models/save/GenshinSaveState.ts`           | Carries the mails and the Traveler's birthday beside the other saved state                                  |
-| `packages/genshin-world/src/services/save/toGenshinSave.ts`            | Writes the mails, and the Traveler's birthday once it is set                                                |
+| `packages/genshin-world/src/services/save/toComposableGenshinSave.ts`  | Writes the Traveler's birthday once it is set; the mails through the store's `toSave`                       |
 | `packages/genshin-world/src/services/save/readGenshinSave.ts`          | Reads the mails and the Traveler's birthday back                                                            |
 
 The new files sit in a tree:

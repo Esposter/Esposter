@@ -1,10 +1,12 @@
 import type { CookingProgress } from "#src/models/cooking/CookingProgress";
 import type { CookingRecipe } from "#src/models/cooking/CookingRecipe";
 import type { ProcessingJob } from "#src/models/cooking/ProcessingJob";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 
 import { readCookingRecipes } from "#src/services/cooking/readCookingRecipes";
 import { readMondstadtCookingStovePlace } from "#src/services/cooking/readMondstadtCookingStovePlace";
+import { toProcessingJobSaves } from "#src/services/save/toProcessingJobSaves";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -61,6 +63,14 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
     cookingRecipe.value = undefined;
     openCookingRecipes.value = [];
   };
+  // The recipes learned, the proficiency in each and the processing jobs running, as the save holds them
+  const toSave = (): Pick<GenshinSave, "cooking"> => ({
+    cooking: {
+      learnedRecipeIds: cookingProgress.value.learnedRecipeIds,
+      processingJobs: toProcessingJobSaves(processingJobs.value),
+      proficiencies: cookingProgress.value.proficiencies,
+    },
+  });
 
   return {
     cookingProgress,
@@ -72,5 +82,6 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
     processingJobs,
     start,
     stop,
+    toSave,
   };
 });

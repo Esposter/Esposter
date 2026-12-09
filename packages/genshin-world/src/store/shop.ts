@@ -1,5 +1,7 @@
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 
+import { toShopPurchaseSaves } from "#src/services/save/toShopPurchaseSaves";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -19,6 +21,10 @@ export const useWorldShopStore = defineStore("world/shop", () => {
     shopId.value = 0;
     shopPurchases.value = [];
   };
+  // The purchases made at each shop, as the save holds them
+  const toSave = (): Pick<GenshinSave, "shopPurchases"> => ({
+    shopPurchases: toShopPurchaseSaves(shopPurchases.value),
+  });
 
-  return { setShopId, shopId, shopPurchases, start, stop };
+  return { setShopId, shopId, shopPurchases, start, stop, toSave };
 });

@@ -1,6 +1,7 @@
 import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
 import type { MapCamera } from "#src/models/map/MapCamera";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { StatueLevel } from "#src/models/statue/StatueLevel";
 import type { StatueRegionProgressSave } from "#src/models/statue/StatueProgressSave";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
@@ -236,6 +237,10 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     worshipLandmarkId.value = "";
     worshipLevels.value = [];
   };
+  // The Oculi found and each region's statue progress, as the save holds them
+  const toSave = (): Pick<GenshinSave, "statues"> => ({
+    statues: { foundOculusIds: [...foundOculusIds.value], regions: Object.fromEntries(regionStatueProgressMap.value) },
+  });
   return {
     claimWorship,
     collectOculus,
@@ -252,6 +257,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     staminaMaximum,
     start,
     stop,
+    toSave,
     unfoundOculusPlaces,
     worshipLevels,
     worshipRegionId,

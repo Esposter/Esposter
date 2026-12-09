@@ -1,5 +1,6 @@
 import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { WorldLevelAdjustment } from "#src/models/adventureRank/WorldLevelAdjustment";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { claimRankRewards } from "#src/services/adventureRank/claimRankRewards";
@@ -9,6 +10,7 @@ import { computeWorldLevel } from "#src/services/adventureRank/computeWorldLevel
 import { WORLD_LEVEL_LOWERING_MINIMUM } from "#src/services/adventureRank/constants";
 import { gainAdventureExp } from "#src/services/adventureRank/gainAdventureExp";
 import { toggleWorldLevelLowering } from "#src/services/adventureRank/toggleWorldLevelLowering";
+import { toWorldLevelAdjustmentSave } from "#src/services/save/toWorldLevelAdjustmentSave";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldSessionStore } from "#src/store/session";
 import { NotInitializedError } from "@esposter/shared";
@@ -89,6 +91,12 @@ export const useWorldAdventureRankStore = defineStore("world/adventureRank", () 
     claimedRanks.value = [];
     worldLevelAdjustment.value = { isLowered: false };
   };
+  // The Adventure EXP, the ranks whose rewards are claimed and the World Level adjustment, as the save holds them
+  const toSave = (): Pick<GenshinSave, "adventureExp" | "adventureRankRewardsClaimed" | "worldLevelAdjustment"> => ({
+    adventureExp: adventureExp.value,
+    adventureRankRewardsClaimed: claimedRanks.value,
+    worldLevelAdjustment: toWorldLevelAdjustmentSave(worldLevelAdjustment.value),
+  });
   return {
     adventureExp,
     adventureExpProgress,
@@ -101,6 +109,7 @@ export const useWorldAdventureRankStore = defineStore("world/adventureRank", () 
     start,
     stop,
     toggleWorldLevel,
+    toSave,
     worldLevel: computed(() => computeWorldLevel(unlockedWorldLevel.value, worldLevelAdjustment.value)),
     worldLevelAdjustment,
   };

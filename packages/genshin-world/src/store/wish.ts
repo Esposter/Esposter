@@ -1,3 +1,4 @@
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { InitialBannerKindWishPityMap } from "#src/services/wish/InitialBannerKindWishPityMap";
@@ -23,6 +24,12 @@ export const useWorldWishStore = defineStore("world/wish", () => {
     wishHistory.value = [];
     wishPityMap.value = createWishPityMap();
   };
+  // The wishes made and the pity each banner holds, as the save holds them. The copies each character holds are saved
+  // With the character, which reads them from the counters held here
+  const toSave = (): Pick<GenshinSave, "wishHistory" | "wishPity"> => ({
+    wishHistory: wishHistory.value,
+    wishPity: wishPityMap.value,
+  });
 
-  return { characterCopyCountMap, start, stop, wishHistory, wishPityMap };
+  return { characterCopyCountMap, start, stop, toSave, wishHistory, wishPityMap };
 });

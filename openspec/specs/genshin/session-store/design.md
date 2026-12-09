@@ -16,7 +16,7 @@ flowchart TD
 - **The session store** (`world/session`) holds the data URL, the language, the text and name maps, the material and weapon data, the reliquary and artifact tables, and the clock's reader, each as a computed over the context the session started with. It also holds the one events emitter the systems react through, and the bag and wallet with their setters. `setInventory` computes the obtain events for what the bag takes in, then emits the bag change and those events, so the Archive and the Achievements hear every change to the bag.
 - **The session root** (`components/World/Session/Index.vue`) calls `start` with the loaded context and the saved bag and wallet while it is set up, and `onUnmounted(stop)` clears the store. Each feature store is started and stopped the same way, so a second mount starts from nothing.
 - **A feature store** reads the session store and owns its own state and actions. The mailbox (`store/mail.ts`) owns the mails, the delivered rows and the bag-full flag, with the claim, claim-all, delete, read and pin actions. The root reads the mails from the store when it writes the save.
-- **The save** is written from the stores' refs when a sync runs (`composables/useWorldSaveSync.ts`, `composables/useWorldSave.ts`), so the saved state is read once to start each store and then from the store.
+- **The save** is collected from the stores' `toSave` slices when a sync runs (`composables/useWorldSaveSync.ts`, `composables/useWorldSave.ts`), so the saved state is read once to start each store and then from the store.
 - **Per-frame state stays out.** The frame step (`composables/useWorldFrame.ts`) takes the refs it reads at setup and does no store patch, subscription or watcher in the frame path. The frame's values, the HUD frame, the camera and the input, are plain values the scene reads and not store state.
 
 ## Key files
@@ -30,7 +30,7 @@ flowchart TD
 | `packages/genshin-world/src/store/mail.ts`                                           | The mailbox, the first feature store, reading the session store                  |
 | `packages/genshin-world/src/components/World/Session/Index.vue`                      | The session root: starts the stores on setup and stops them on unmount           |
 | `packages/genshin-world/src/composables/useWorldSave.ts`                             | Calls the bag's setter when the save's bag changes                               |
-| `packages/genshin-world/src/composables/useWorldSaveSync.ts`                         | Writes the save from the stores' refs                                            |
+| `packages/genshin-world/src/composables/useWorldSaveSync.ts`                         | Collects the stores' `toSave` slices into the save                               |
 | `packages/genshin-world/src/composables/useWorldFrame.ts`                            | The per-frame step, which reads its store refs at setup                          |
 | `packages/genshin-world/src/composables/useWorldFrame.bench.ts`                      | The frame step over a walk, without a canvas                                     |
 | `packages/genshin-world/src/composables/createFrameOptions.test.ts`                  | The frame's options with each step a no-op, shared by the frame's test and bench |

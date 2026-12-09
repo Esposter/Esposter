@@ -4,6 +4,7 @@ import type { ReputationCity } from "#src/models/reputation/ReputationCity";
 import type { ReputationProgress } from "#src/models/reputation/ReputationProgress";
 import type { ReputationRequest } from "#src/models/reputation/ReputationRequest";
 import type { ReputationReward } from "#src/models/reputation/ReputationReward";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { ReputationRequestQuestIds } from "#src/models/quest/QuestId";
 import { ReputationBountyOffer } from "#src/models/reputation/ReputationBountyOffer";
@@ -225,6 +226,14 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     bountyCamp.value = undefined;
     unpaidQuestFinishes = [];
   };
+  // The Reputation, its request and bounty claims, and the bounty hunt held, as the save holds them
+  const toSave = (): Partial<Pick<GenshinSave, "reputationBountyHunt">> &
+    Pick<GenshinSave, "reputation" | "reputationBountyClaimedAts" | "reputationRequestClaimedAts"> => ({
+    reputation: reputation.value,
+    reputationBountyClaimedAts: bountyClaimedAts.value.map((claimedAt) => claimedAt.toString()),
+    reputationRequestClaimedAts: requestClaimedAts.value.map((claimedAt) => claimedAt.toString()),
+    ...(bountyHunt.value && { reputationBountyHunt: bountyHunt.value }),
+  });
 
   return {
     acceptReputationOffer,
@@ -243,5 +252,6 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     requestClaimedAts,
     start,
     stop,
+    toSave,
   };
 });

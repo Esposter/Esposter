@@ -2,6 +2,7 @@ import type { ChestLockSource } from "#src/models/chest/ChestLockSource";
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { DroppedItem } from "#src/models/enemy/DroppedItem";
 import type { Interactable } from "#src/models/interaction/Interactable";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { Currency } from "#src/models/inventory/Currency";
@@ -136,6 +137,8 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     dugChestIds.value = new Set();
     openedChestIds.value = new Set();
   };
+  // The chests opened, as the save holds them
+  const toSave = (): Pick<GenshinSave, "openedChests"> => ({ openedChests: [...openedChestIds.value] });
   return {
     campLockSources,
     chestInteractables,
@@ -144,6 +147,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     openedChestIds,
     start,
     stop,
+    toSave,
     worldChestPlaces,
   };
 });
