@@ -19,8 +19,23 @@ describe(getFileKind, () => {
       FolderLayeringKind.Model,
     ],
     ["a constant map", "export const ItemMap = { A: 1 } as const;\n", FolderLayeringKind.Service],
+    [
+      "a constant map with a key type derived from it",
+      "export const ItemMap = { A: 1 } as const;\nexport type ItemKey = keyof typeof ItemMap;\n",
+      FolderLayeringKind.Service,
+    ],
     ["a use function", "export const useItem = (): number => 0;\n", FolderLayeringKind.Composable],
     ["a class", "export class Item {}\n", FolderLayeringKind.Model],
+    [
+      "a schema beside a constant map",
+      `${ZOD_IMPORT}export const SORT = { keys: ["name"] } as const;\nexport const itemSchema = z.object({});\n`,
+      FolderLayeringKind.Model,
+    ],
+    [
+      "an interface beside a constant typed by it",
+      "export interface Cursor { isBackward: boolean }\nexport const START_CURSOR: Cursor = { isBackward: false };\n",
+      FolderLayeringKind.Model,
+    ],
     [
       "a schema beside the function it validates",
       `${ZOD_IMPORT}export const runArgumentsSchema = z.object({});\nexport const run = (): number => 0;\n`,

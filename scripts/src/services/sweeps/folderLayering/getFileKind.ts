@@ -39,13 +39,16 @@ export const getFileKind = (path: string, text: string): FolderLayeringKind => {
   if (namedExports.some(({ kind }) => kind === NamedExportKind.Class || kind === NamedExportKind.Enum))
     return FolderLayeringKind.Model;
   if (valueExports.some(({ name }) => typeNames.has(name))) return FolderLayeringKind.Model;
-  // A schema colocated with a function is that function's argument schema, so only a file of schemas alone is a model
+  // A schema colocated with a function is that function's argument schema, so a file with a function is not a model by
+  // Its schema. One schema beside a constant map still makes the file a schema file
   if (
     ZOD_IMPORT_REGEX.test(text) &&
     functionExports.length === 0 &&
-    valueExports.length > 0 &&
-    valueExports.every(({ name }) => SCHEMA_NAME_REGEX.test(name))
+    valueExports.some(({ name }) => SCHEMA_NAME_REGEX.test(name))
   )
+    return FolderLayeringKind.Model;
+  // An interface is a model even beside a constant typed by it, the shape a props file takes
+  if (functionExports.length === 0 && namedExports.some(({ kind }) => kind === NamedExportKind.Interface))
     return FolderLayeringKind.Model;
   if (valueExports.length === 0) {
     if (functionExports.length === 0) return FolderLayeringKind.Model;
