@@ -29,7 +29,7 @@ import { describe, expect, test } from "vitest";
 // A room and its owner, the rows a membership or an invite names
 const insertRoom = async (db: Database, roomId: string, userId: string) => {
   await insertUser(db, userId);
-  await db.insert(roomsInMessage).values({ id: roomId, name: roomId, type: RoomType.Room, userId });
+  await db.insert(roomsInMessage).values({ id: roomId, name: "name", type: RoomType.Room, userId });
 };
 
 // A user's membership of a room, at the notification level a direct message room starts with
@@ -225,7 +225,7 @@ describe(computeWriteTopics, () => {
     await insertUser(db, bookmarkerId);
     await db
       .insert(resourcesInResource)
-      .values({ id: resourceId, name: resourceId, resourceType: ResourceType.Note, userId });
+      .values({ id: resourceId, name: "name", resourceType: ResourceType.Note, userId });
     await db.insert(bookmarksInApp).values({ path: "", resourceId, title: "", userId: bookmarkerId });
     const { database, statements } = recordStatements(db);
 

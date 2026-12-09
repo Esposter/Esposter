@@ -25,8 +25,8 @@ describe(createObjectStub, () => {
     const stub = createRoomStub();
     const roomObject = createObjectStub(stub);
 
-    await expect(roomObject.readThreads([7])).resolves.toBe("readThreads:[[7]]");
-    expect(stub.invoke).toHaveBeenCalledExactlyOnceWith("readThreads", [[7]]);
+    await expect(roomObject.readThreads([0])).resolves.toBe("readThreads:[[0]]");
+    expect(stub.invoke).toHaveBeenCalledExactlyOnceWith("readThreads", [[0]]);
     expect(stub.readThreads).not.toHaveBeenCalled();
   });
 
@@ -38,7 +38,7 @@ describe(createObjectStub, () => {
       reads.push(readSet);
     });
 
-    await roomObject.readThreads([7]);
+    await roomObject.readThreads([0]);
 
     expect(reads).toStrictEqual([[{ topic: "messages:*" }]]);
   });
@@ -49,9 +49,9 @@ describe(createObjectStub, () => {
     const stub = createRoomStub();
     const roomObject = createObjectStub(stub);
 
-    const response = await roomObject.fetch("https://example.test/ws");
+    const response = await roomObject.fetch("a");
 
-    await expect(response.text()).resolves.toBe("https://example.test/ws");
+    await expect(response.text()).resolves.toBe("a");
     expect(stub.invoke).not.toHaveBeenCalled();
   });
 });

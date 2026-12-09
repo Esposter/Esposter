@@ -16,8 +16,8 @@ describe(getObjectStub, () => {
     };
     const get = vi.fn<(id: string) => RoomStub>(() => roomStub);
 
-    getObjectStub({ get, idFromName: (name) => `id:${name}` }, "room");
+    getObjectStub({ get, idFromName: (name) => `id:${name}` }, "a");
 
-    expect(get).toHaveBeenCalledExactlyOnceWith("id:room");
+    expect(get).toHaveBeenCalledExactlyOnceWith("id:a");
   });
 });
