@@ -35,7 +35,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | math-expression-compiler   | **/*.d.ts                     |   44171 |   43.1 |
 | genshin-text               | **/*.d.ts                     |   40426 |   39.5 |
 | genshin-engine             | index.js                      |   40131 |   39.2 |
-| @esposter/shared           | **/*.d.ts                     |   39421 |   38.5 |
+| @esposter/shared           | **/*.d.ts                     |   39450 |   38.5 |
 | nuxt-security-module       | **/*.js                       |   39077 |   38.2 |
 | parse-tmx                  | **/*.js                       |   38752 |   37.8 |
 | vue-pdfjs-headless         | **/*.js                       |   32346 |   31.6 |
@@ -195,4 +195,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 190 files, 13581286 bytes, 13263.0 KiB, 12.95 MiB
+**Total:** 190 files, 13581315 bytes, 13263.0 KiB, 12.95 MiB
