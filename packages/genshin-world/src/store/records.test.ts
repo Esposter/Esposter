@@ -142,6 +142,35 @@ describe(useWorldRecordsStore, () => {
     expect(records.value.craftingRecipes).toBe(recipes);
   });
 
+  test("drops a read that settles after its session stops, so the next session reads its own", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession();
+    const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
+    vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
+    const worldRecordsStore = useWorldRecordsStore();
+    const { records } = storeToRefs(worldRecordsStore);
+    worldRecordsStore.start(gameDataBaseUrl);
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Crafting;
+    await nextTick();
+    worldRecordsStore.stop();
+    pendingRead.resolve(recipes);
+    await flushReads();
+
+    expect(records.value.craftingRecipes).toBeUndefined();
+
+    worldRecordsStore.start(gameDataBaseUrl);
+    worldScreenStore.screenKind = ScreenKind.World;
+    await nextTick();
+    worldScreenStore.screenKind = ScreenKind.Crafting;
+    await nextTick();
+    await flushReads();
+
+    expect(readCraftingRecipes).toHaveBeenCalledTimes(2);
+    expect(records.value.craftingRecipes).not.toBe(recipes);
+  });
+
   test("reads the dishes as the bag opens", async () => {
     expect.hasAssertions();
 
