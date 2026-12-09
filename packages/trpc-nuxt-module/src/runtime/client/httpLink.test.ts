@@ -39,7 +39,7 @@ describe(httpLink, () => {
 
     const failingRouter = t.router({
       fail: t.procedure.query(() => {
-        throw new TRPCError({ code: "BAD_REQUEST", message: "Rejected" });
+        throw new TRPCError({ code: "BAD_REQUEST", message: " " });
       }),
     });
     const app = new H3().all("/**", (event) =>
@@ -51,7 +51,7 @@ describe(httpLink, () => {
       links: [httpLink({ url: endpoint })],
     });
 
-    await expect(client.fail.query()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCClientError: Rejected]`);
+    await expect(client.fail.query()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCClientError:  ]`);
   });
 
   test("sends through the Nitro app in-process, cookies included, when the request event has no app", async () => {
