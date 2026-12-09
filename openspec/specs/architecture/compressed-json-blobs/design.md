@@ -52,19 +52,19 @@ A save gains one compression, and every server read gains one decompression. Nei
 
 ## Key files
 
-| File                                                                 | Role                                                                    |
-| -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `packages/db/src/services/storage/writeJsonBlob.ts`                  | async compress and upload with `Content-Encoding: zstd`                 |
-| `packages/db/src/services/storage/compressZstd.ts`                   | the one frame, of a document or any file, at the level the caller names |
-| `packages/db/src/services/storage/uploadCompressedJson.ts`           | a frame uploaded, with the conditions its caller passes                 |
-| `packages/db/src/services/storage/readJsonBlob.ts`                   | download and async decompress, a missing object read as undefined       |
-| `packages/db/src/services/storage/decompressJsonBlob.ts`             | the zstd decode both readers share, a body read off a download included |
-| `packages/db/src/services/storage/constants.ts`                      | `JSON_BLOB_COMPRESSION_LEVEL` and the RFC 9659 window                   |
-| `apps/web/server/services/resource/saveResourceContent.ts`           | writes a resource's content, charges the stored length                  |
-| `apps/web/server/services/resource/readSerializedResourceContent.ts` | the web server's content reads                                          |
-| `apps/web/server/services/resource/readResourceContentDelta.ts`      | the delta commit's dictionary                                           |
-| `apps/realtime/src/services/todoReminder/sendTodoReminder.ts`        | the reminder's re-check of a TodoList's content                         |
-| `apps/web/server/trpc/procedure/blobState/`                          | every game's save and load                                              |
+| File                                                                 | Role                                                                            |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `packages/db/src/services/storage/writeJsonBlob.ts`                  | async compress and upload with `Content-Encoding: zstd`                         |
+| `packages/db/src/services/storage/compressZstd.ts`                   | the one frame, of a document or any file, at the level the caller names         |
+| `packages/db/src/services/storage/uploadCompressedJson.ts`           | a frame uploaded, with the conditions its caller passes                         |
+| `packages/db/src/services/storage/readJsonBlob.ts`                   | download and async decompress, a missing object read as undefined               |
+| `packages/db/src/services/storage/decompressJsonBlob.ts`             | the zstd decode every server reader shares, a body read off a download included |
+| `packages/db/src/services/storage/constants.ts`                      | `JSON_BLOB_COMPRESSION_LEVEL` and the RFC 9659 window                           |
+| `apps/web/server/services/resource/saveResourceContent.ts`           | writes a resource's content, charges the stored length                          |
+| `apps/web/server/services/resource/readSerializedResourceContent.ts` | the web server's content reads                                                  |
+| `apps/web/server/services/resource/readResourceContentDelta.ts`      | the delta commit's dictionary                                                   |
+| `apps/realtime/src/services/todoReminder/sendTodoReminder.ts`        | the reminder's re-check of a TodoList's content                                 |
+| `apps/web/server/trpc/procedure/blobState/`                          | every game's save and load                                                      |
 
 ## Sources
 

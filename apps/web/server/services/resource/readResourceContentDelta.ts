@@ -6,15 +6,13 @@ import {
   CONTENT_BASELINE_MISMATCH_ERROR_MESSAGE,
   MAX_RESOURCE_CONTENT_SIZE,
 } from "#shared/services/resource/constants";
-import { getContentBlobName, readJsonBlob } from "@esposter/db";
+import { decompressJsonBlob, getContentBlobName, readJsonBlob } from "@esposter/db";
 import { DatabaseEntityType, StorageBucket } from "@esposter/db-schema";
 import { getResultAsync, getWindowLog, Operation } from "@esposter/shared";
 import { getContentAddress } from "@esposter/shared-node/cache";
 import { TRPCError } from "@trpc/server";
-import { promisify } from "node:util";
-import { constants, zstdDecompress } from "node:zlib";
+import { constants } from "node:zlib";
 
-const decompress = promisify(zstdDecompress);
 // The document a delta save describes: the stored content, decoded, is the dictionary.
 // So the baseline the client compressed against has to be exactly those bytes.
 // The row's hash refuses a stale baseline before anything is read.
@@ -36,7 +34,7 @@ export const readResourceContentDelta = async (
     throw new TRPCError({ code: "CONFLICT", message: CONTENT_BASELINE_MISMATCH_ERROR_MESSAGE });
 
   const serializedContent = await getResultAsync(() =>
-    decompress(Uint8Array.fromBase64(delta), {
+    decompressJsonBlob(Uint8Array.fromBase64(delta), {
       dictionary: baseline,
       maxOutputLength: MAX_RESOURCE_CONTENT_SIZE,
       params: { [constants.ZSTD_d_windowLogMax]: getWindowLog(baseline.byteLength, MAX_RESOURCE_CONTENT_SIZE) },
