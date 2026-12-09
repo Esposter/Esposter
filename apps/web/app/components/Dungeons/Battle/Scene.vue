@@ -10,6 +10,8 @@ import { useBattleSceneStore } from "#src/store/dungeons/battle/scene";
 import { useControlsStore } from "#src/store/dungeons/controls";
 import { getResultAsync, noop } from "@esposter/shared";
 
+const logError = (error: unknown) => console.error(error);
+
 const controlsStore = useControlsStore();
 const { controls } = storeToRefs(controlsStore);
 const battleSceneStore = useBattleSceneStore();
@@ -28,9 +30,9 @@ const { resetActiveMonster } = battlePlayerStore;
         battleStateMachine.stateMap = StateMap;
         resetActiveMonster();
         await battleStateMachine.setState(StateName.Intro);
-      }).match(noop, console.error)"
+      }).match(noop, logError)"
     @update="onPlayerInput($event, controls.getInput())"
-    @shutdown="() => getResultAsync(() => battleStateMachine.setState()).match(noop, console.error)"
+    @shutdown="() => getResultAsync(() => battleStateMachine.setState()).match(noop, logError)"
   >
     <DungeonsBattleBackground />
     <DungeonsBattleMonster is-enemy />

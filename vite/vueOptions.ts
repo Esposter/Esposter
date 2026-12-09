@@ -241,6 +241,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/next-tick-style": "error",
       "vue/no-boolean-attr-value": "error",
       "vue/no-child-content": "error",
+      "vue/no-console": "error",
       "vue/no-constant-condition": "error",
       "vue/no-content-outside-block": "error",
       "vue/no-custom-modifiers-on-v-model": "error",
