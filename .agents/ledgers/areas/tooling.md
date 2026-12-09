@@ -20,6 +20,7 @@
 - `scripts/src/services/sweeps/skillDocs`
 - `scripts/src/services/sweeps/unpagedLimits`
 - `scripts/src/services/sweeps/motionTokens`
+- `scripts/src/services/sweeps/folderLayering`
 - `scripts/src/services/outdatedDependencies/distTag`, `scripts/src/services/outdatedDependencies/githubActions`, `scripts/src/services/outdatedDependencies/lock`, `scripts/src/services/outdatedDependencies/manifest`, `scripts/src/services/outdatedDependencies/npm`
 - `scripts/src/services/outdatedDependencies/pnpm`, `scripts/src/services/outdatedDependencies/print`, `scripts/src/services/outdatedDependencies/reference`
 - `scripts/src/services/outdatedDependencies/registry`, `scripts/src/services/outdatedDependencies/renovate`, `scripts/src/services/outdatedDependencies/tag`, `scripts/src/services/outdatedDependencies/workspace`
@@ -40,6 +41,7 @@
 - `scripts/src/models/benchTypes`, `scripts/src/models/bundleSizes`, `scripts/src/models/ci`, `scripts/src/models/citations`, `scripts/src/models/cloudflare`
 - `scripts/src/models/dependencies`, `scripts/src/models/dependencyAdmission`, `scripts/src/models/dependencyGraph`, `scripts/src/models/devSeed`
 - `scripts/src/models/sweeps/directives`
+- `scripts/src/models/sweeps/folderLayering`
 - `scripts/src/models/fleet`, `scripts/src/models/format`
 - `scripts/src/models/hostedAssets`
 - `scripts/src/models/gameData`, `scripts/src/models/gameVersion`, `scripts/src/models/genshinAssets/achievements`, `scripts/src/models/genshinAssets/adventureRank`, `scripts/src/models/genshinAssets/archive`
