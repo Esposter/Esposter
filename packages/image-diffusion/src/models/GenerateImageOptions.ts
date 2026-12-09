@@ -11,7 +11,7 @@ export interface GenerateImageOptions {
   // from the step it starts on
   onProgress?: (step: number, steps: number) => void;
   // The picture the image starts from, at the image's size. Without one, the image is drawn from the seed's noise
-  picture?: Picture;
+  picture?: Picture | undefined;
   prompt: string;
   seed: number;
   sessions: ImageDiffusionSessions;
