@@ -5,7 +5,11 @@ import { describe, expect, test, vi } from "vitest";
 
 import { getLaunchedWork, registerStallWatch } from "./registerStallWatch";
 
-vi.mock(import("claude-code"), () => ({ atom: (ref: { key: string }) => ({ ref }), read: vi.fn(), update: vi.fn() }));
+vi.mock(import("claude-code"), () => ({
+  atom: (ref: { key: string }) => ({ ref }),
+  read: vi.fn<typeof read>(),
+  update: vi.fn<typeof update>(),
+}));
 
 // The handler the watch registers on `tool.call`: it takes the call and what runs it, and answers the call's result
 type Handler = (

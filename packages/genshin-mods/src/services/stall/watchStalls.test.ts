@@ -8,7 +8,11 @@ import type { BackgroundWork } from "../../../types";
 import { STALL_MILLISECONDS } from "../constants";
 import { watchStalls } from "./watchStalls";
 
-vi.mock(import("claude-code"), () => ({ atom: (ref: { key: string }) => ({ ref }), read: vi.fn(), update: vi.fn() }));
+vi.mock(import("claude-code"), () => ({
+  atom: (ref: { key: string }) => ({ ref }),
+  read: vi.fn<typeof read>(),
+  update: vi.fn<typeof update>(),
+}));
 
 describe(watchStalls, () => {
   const LAUNCHED_AT = 0;
@@ -48,7 +52,10 @@ describe(watchStalls, () => {
     // The tail of an output is read through node, which exits non-zero for a file it cannot open
     const $ = {
       agent: { list: () => Promise.resolve(agents) },
-      clock: { after: vi.fn(), now: () => Promise.resolve(SILENT_NOW) },
+      clock: {
+        after: vi.fn<(milliseconds: number, callback: () => void) => void>(),
+        now: () => Promise.resolve(SILENT_NOW),
+      },
       fs: { stat: () => Promise.resolve({ mtimeMs: LAUNCHED_AT }) },
       process: {
         run: () =>

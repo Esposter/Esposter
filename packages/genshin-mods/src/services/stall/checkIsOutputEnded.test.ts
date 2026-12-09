@@ -11,7 +11,7 @@ describe(checkIsOutputEnded, () => {
     ["the ten-minute limit", "a\n[timed out after 10 minutes]\n", true],
     ["output still being written", "a\na\n", false],
     ["an exit line that is not the last line", "[exited with code 0]\na\n", false],
-  ])("%s ends the output: %s", (_, text, expected) => {
+  ])("%s ends the output: %s", (_description, text, expected) => {
     expect.hasAssertions();
 
     expect(checkIsOutputEnded(text)).toBe(expected);
