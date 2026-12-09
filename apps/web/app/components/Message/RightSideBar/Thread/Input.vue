@@ -22,7 +22,7 @@ watchImmediate(target, (newTarget) => {
   <div p-2>
     <MessageModelMessageInputComposer v-model="threadInput" :target placeholder="Reply...">
       <template #prependFooter="{ uploadFiles }">
-        <RichTextEditorCustomUploadFileButton @upload-file="(files) => uploadFiles(files)" />
+        <RichTextEditorCustomUploadFileButton @upload:file="(files) => uploadFiles(files)" />
       </template>
     </MessageModelMessageInputComposer>
   </div>

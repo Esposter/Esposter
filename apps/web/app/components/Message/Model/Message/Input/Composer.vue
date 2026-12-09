@@ -39,7 +39,7 @@ const editorExtensions = computed(() => [...extensions, ...extraExtensions]);
       <slot name="prependFooter" :="{ uploadFiles }" />
     </template>
     <template #appendFooter="{ editor }">
-      <RichTextEditorCustomAudioRecorderButton @upload-file="(files) => uploadFiles(files)" />
+      <RichTextEditorCustomAudioRecorderButton @upload:file="(files) => uploadFiles(files)" />
       <MessageModelMessageInputSendMessageButton
         :disabled="!checkIsInputValid(target, editor) || undefined"
         @click="() => {

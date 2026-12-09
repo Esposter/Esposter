@@ -7,13 +7,13 @@ import { MENU_SLASH_COMMANDS } from "#src/services/message/slashCommands/constan
 import { executeSlashCommand } from "#src/services/message/slashCommands/executeSlashCommand";
 import { SlashCommandDefinitionMap } from "#src/services/message/slashCommands/SlashCommandDefinitionMap";
 
-const emit = defineEmits<{ "upload-file": [files: File[]] }>();
+const emit = defineEmits<{ "upload:file": [files: File[]] }>();
 const items = computed<Item[]>(() => [
   {
     meaning: UiIconMeaning.Upload,
     onClick: async () => {
       const files = await pickFiles();
-      if (files.length > 0) emit("upload-file", files);
+      if (files.length > 0) emit("upload:file", files);
     },
     title: "Upload a File",
   },

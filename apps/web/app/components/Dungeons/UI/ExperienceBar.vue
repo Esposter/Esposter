@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { barPercentage: baseBarPercentage } = defineProps<Props>();
-const emit = defineEmits<{ "level-up": [onComplete: () => void] }>();
+const emit = defineEmits<{ levelUp: [onComplete: () => void] }>();
 const settingsStore = useSettingsStore();
 const { isSkipAnimations: isSettingsSkipAnimations } = storeToRefs(settingsStore);
 const experienceBarStore = useExperienceBarStore();
@@ -38,7 +38,7 @@ const isAnimatingLevelUp = ref(false);
       if (isAnimatingLevelUp || value < BAR_WIDTH) return;
 
       isAnimatingLevelUp = true;
-      emit('level-up', () => {
+      emit('levelUp', () => {
         isAnimatingLevelUp = isSkipAnimations = false;
       });
     }"

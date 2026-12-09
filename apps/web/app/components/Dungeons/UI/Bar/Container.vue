@@ -18,8 +18,8 @@ interface Props {
 
 const { barPercentage: baseBarPercentage, position, scaleY = 0.7, width = BAR_WIDTH } = defineProps<Props>();
 const emit = defineEmits<{
-  "complete:display-width": [];
-  "start:display-width": [tween: Tweens.Tween];
+  "complete:displayWidth": [];
+  "start:displayWidth": [tween: Tweens.Tween];
   "update:display-width": [value: number];
 }>();
 // Origin at the middle-left of the health caps so it spans the game object's full width.
@@ -36,9 +36,9 @@ const imagePosition = computed(() => ({ ...position, originX: 0, originY: 0.5 })
       :scale-y
       :bar-percentage="clamp(baseBarPercentage, 0, 100)"
       :is-skip-animations
-      @start:display-width="(...args) => emit('start:display-width', ...args)"
+      @start:display-width="(...args) => emit('start:displayWidth', ...args)"
       @update:display-width="(...args) => emit('update:display-width', ...args)"
-      @complete:display-width="emit('complete:display-width')"
+      @complete:display-width="emit('complete:displayWidth')"
     />
   </Container>
 </template>

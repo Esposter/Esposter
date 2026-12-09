@@ -2,7 +2,7 @@
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { pickFiles } from "#src/services/file/pickFiles";
 
-const emit = defineEmits<{ "upload-file": [files: File[]] }>();
+const emit = defineEmits<{ "upload:file": [files: File[]] }>();
 </script>
 
 <template>
@@ -11,7 +11,7 @@ const emit = defineEmits<{ "upload-file": [files: File[]] }>();
     :meaning="UiIconMeaning.Upload"
     @click="async () => {
       const files = await pickFiles();
-      if (files.length > 0) emit('upload-file', files);
+      if (files.length > 0) emit('upload:file', files);
     }"
   />
 </template>

@@ -53,7 +53,7 @@ useCommands(MessageInputCommands);
       :target
     >
       <template #prependFooter="{ uploadFiles }">
-        <MessageModelMessageInputActionsMenuButton @upload-file="(files) => uploadFiles(files)" />
+        <MessageModelMessageInputActionsMenuButton @upload:file="(files) => uploadFiles(files)" />
       </template>
       <template #prependOuterFooter>
         <MessageModelMessageInputFooter />

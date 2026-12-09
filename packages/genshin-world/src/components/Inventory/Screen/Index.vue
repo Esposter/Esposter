@@ -281,7 +281,7 @@ const currencies = computed(() =>
       @confirm-destroy="confirmDestroy()"
       @destroy="isConfirming = true"
       @lock="(id) => toggleLock(id)"
-      @quick-select="(rarity) => quickSelect(rarity)"
+      @quick:select="(rarity) => quickSelect(rarity)"
       @quick-use="(id) => quickUse(id)"
       @toggle-destroy="toggleDestroy()"
       @use="(id, count) => emit('use', Number(id), count)"

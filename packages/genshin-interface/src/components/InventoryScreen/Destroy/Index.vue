@@ -23,7 +23,7 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ destroy: []; quickSelect: [rarity: number] }>();
+const emit = defineEmits<{ destroy: []; "quick:select": [rarity: number] }>();
 </script>
 
 <template>
@@ -35,7 +35,7 @@ const emit = defineEmits<{ destroy: []; quickSelect: [rarity: number] }>();
     <p v-if="selectedCell && !selectedCell.isDestroyable" class="destroy-cannot">{{ destroyCannotLabel }}</p>
     <ul class="quick-selects">
       <li v-for="{ label, rarity } of quickSelects" :key="rarity">
-        <GameButton class="translucent-button" :kind="GameButtonKind.Row" tip="" @click="emit('quickSelect', rarity)">
+        <GameButton class="translucent-button" :kind="GameButtonKind.Row" tip="" @click="emit('quick:select', rarity)">
           {{ label }}
         </GameButton>
       </li>

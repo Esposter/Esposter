@@ -1111,7 +1111,7 @@ useWorldSaveSync({
       :traveler-name="savedState.travelerName"
       :trial-seconds-remaining
       @open-map="screenKind = ScreenKind.Map"
-      @open-menu="screenKind = ScreenKind.PaimonMenu"
+      @open:menu="screenKind = ScreenKind.PaimonMenu"
       @press="(id) => pressInteractable(id)"
     >
       <template #prompts>

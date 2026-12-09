@@ -90,7 +90,7 @@ defineSlots<{
 defineProps<Props>();
 const emit = defineEmits<{
   openMap: [];
-  openMenu: [];
+  "open:menu": [];
   // A row of the prompts pressed itself, which acts on it as F acts on the selected row
   press: [id: string];
 }>();
@@ -115,7 +115,7 @@ const emit = defineEmits<{
     <GameRect #default="{ rect: hudRect }" :rect="interfaceRects[HudInterfaceRectName.MainPage]">
       <GameRect #default="{ rect: mapInfoRect }" :parent="hudRect" :rect="interfaceRects[HudInterfaceRectName.MapInfo]">
         <GameRect :parent="mapInfoRect" :rect="interfaceRects[HudInterfaceRectName.PlayerProfileButton]">
-          <HudPaimonButton :game-text @press="emit('openMenu')" />
+          <HudPaimonButton :game-text @press="emit('open:menu')" />
         </GameRect>
         <GameRect
           #default="{ rect: miniMapRect }"

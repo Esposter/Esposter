@@ -5,7 +5,7 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { AUDIO_MESSAGE_DATE_FORMAT, AUDIO_RECORDER_TIMER_INTERVAL_MS } from "#src/services/richTextEditor/constants";
 
-const emit = defineEmits<{ "upload-file": [files: File[]] }>();
+const emit = defineEmits<{ "upload:file": [files: File[]] }>();
 // Counted from the recording's own start rather than in ticks, since the interval runs from mount and its phase is
 // Unrelated to when a recording begins. AUDIO_RECORDER_TIMER_INTERVAL_MS is a second
 const elapsedSeconds = ref(0);
@@ -29,7 +29,7 @@ const { data, start, state, stop } = useMediaRecorder({
     const file = new File([blob], `Audio Message - ${formatDate(new Date(), AUDIO_MESSAGE_DATE_FORMAT)}.webm`, {
       type: MimeType.AudioWebm,
     });
-    emit("upload-file", [file]);
+    emit("upload:file", [file]);
   },
 });
 const isRecording = computed(() => state.value === "recording");

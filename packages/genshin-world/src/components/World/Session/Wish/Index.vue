@@ -19,7 +19,7 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ "start-trial": [trial: Trial] }>();
+const emit = defineEmits<{ startTrial: [trial: Trial] }>();
 // The wish counters are the wish store's, the roster the party's, and the bag and the wallet the session's. The wish
 // Schedule and the trials are read as the screen opens
 const worldWishStore = useWorldWishStore();
@@ -54,7 +54,7 @@ const { gameText, inventory, itemRooms, nameText, wallet, worldNow } = storeToRe
     :trials
     :wish-schedule="records.wishSchedule"
     @close="closeScreen()"
-    @start-trial="(trial) => emit('start-trial', trial)"
+    @start-trial="(trial) => emit('startTrial', trial)"
     @update:inventory="(nextInventory) => setInventory(nextInventory)"
   />
 </template>

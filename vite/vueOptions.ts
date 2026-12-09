@@ -155,6 +155,7 @@ export const VUE_OPTIONS: VueOptions = {
       // An import a component uses only as a type is `import type`, counting the template's uses, which oxlint's own
       // Rule cannot see
       "script/consistent-type-imports": "error",
+      "script/custom-event-name-casing": "error",
       "script/define-emits-declaration": "error",
       "script/define-macros-order": "error",
       "script/define-props-declaration": "error",
@@ -329,6 +330,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/require-scoped-style": "error",
       "vue/require-toggle-inside-transition": "error",
       "vue/require-v-for-key": "error",
+      "vue/scoped-event-names": "error",
       "vue/sfc-element-order": "error",
       "vue/slot-name-casing": "error",
       "vue/this-in-template": "error",

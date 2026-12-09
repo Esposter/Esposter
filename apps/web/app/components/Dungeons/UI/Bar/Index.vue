@@ -20,8 +20,8 @@ interface Props {
 
 const { barPercentage, isSkipAnimations, width } = defineProps<Props>();
 const emit = defineEmits<{
-  "complete:display-width": [];
-  "start:display-width": [tween: Tweens.Tween];
+  "complete:displayWidth": [];
+  "start:displayWidth": [tween: Tweens.Tween];
   "update:display-width": [value: number];
 }>();
 const settingsStore = useSettingsStore();
@@ -39,7 +39,7 @@ const updateDisplayWidth = (newDisplayWidth: number) => {
 const completeWithoutAnimation = (newDisplayWidth: number) => {
   barDisplayWidth.value = newDisplayWidth;
   updateDisplayWidth(newDisplayWidth);
-  emit("complete:display-width");
+  emit("complete:displayWidth");
 };
 const tween = ref<TweenBuilderConfiguration>();
 
@@ -62,10 +62,10 @@ watch(barWidth, (newBarWidth) => {
       duration: Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
       ease: Math.Easing.Sine.Out,
       onComplete: () => {
-        emit("complete:display-width");
+        emit("complete:displayWidth");
       },
       onStart: (startedTween) => {
-        emit("start:display-width", startedTween);
+        emit("start:displayWidth", startedTween);
       },
       onUpdate: (_tween, _key, _target, displayWidth) => {
         updateDisplayWidth(displayWidth);

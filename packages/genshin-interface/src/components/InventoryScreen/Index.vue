@@ -97,7 +97,7 @@ const emit = defineEmits<{
   confirmDestroy: [];
   destroy: [];
   lock: [id: string];
-  quickSelect: [rarity: number];
+  "quick:select": [rarity: number];
   quickUse: [id: string];
   toggleDestroy: [];
   use: [id: string, amount: number];
@@ -168,7 +168,7 @@ useDestroyFocus(() => isConfirming);
         :quick-selects
         :selected-cell
         @destroy="emit('destroy')"
-        @quick-select="(rarity) => emit('quickSelect', rarity)"
+        @quick:select="(rarity) => emit('quick:select', rarity)"
       />
       <Sort v-else-if="isSortable" v-model:sort="sort" v-model:is-descending="isDescending" :order-label :sort-labels />
       <Currencies v-else :currencies />
