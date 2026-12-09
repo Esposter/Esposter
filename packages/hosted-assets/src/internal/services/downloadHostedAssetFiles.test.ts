@@ -82,7 +82,7 @@ describe(downloadHostedAssetFiles, () => {
     expect.hasAssertions();
 
     const cache = createMockCache();
-    vi.spyOn(cache, "put").mockRejectedValue(new Error("quota exceeded"));
+    vi.spyOn(cache, "put").mockRejectedValue(new Error(" "));
     const run = downloadHostedAssetFiles(cache, files.toReversed(), noop);
     await vi.runAllTimersAsync();
     const error = await run.match(noop, (runError) => runError);
