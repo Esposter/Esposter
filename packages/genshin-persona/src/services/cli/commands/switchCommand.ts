@@ -6,7 +6,7 @@ import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { switchSessionCharacter } from "#src/services/cli/switchSessionCharacter";
 import { defineCommand } from "citty";
 
-export const useCommand: SubCommandsDef[string] = defineCommand({
+export const switchCommand: SubCommandsDef[string] = defineCommand({
   meta: { name: GenshinVerb.Use },
   run: async ({ args }) => {
     const context = await readGenshinContext();

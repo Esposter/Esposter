@@ -1,6 +1,5 @@
 import type { CommandDef } from "citty";
 
-import { useCommand } from "#src/composables/cli/commands/useCommand";
 import { GenshinVerb } from "#src/models/GenshinVerb";
 import { languageCommand } from "#src/services/cli/commands/languageCommand";
 import { linesCommand } from "#src/services/cli/commands/linesCommand";
@@ -9,6 +8,7 @@ import { pinCommand } from "#src/services/cli/commands/pinCommand";
 import { replyCommand } from "#src/services/cli/commands/replyCommand";
 import { rosterCommand } from "#src/services/cli/commands/rosterCommand";
 import { statusCommand } from "#src/services/cli/commands/statusCommand";
+import { switchCommand } from "#src/services/cli/commands/switchCommand";
 import { teardownCommand } from "#src/services/cli/commands/teardownCommand";
 import { todayCommand } from "#src/services/cli/commands/todayCommand";
 import { uncardedCommand } from "#src/services/cli/commands/uncardedCommand";
@@ -39,7 +39,7 @@ export const genshinCommand: CommandDef = defineCommand({
     [GenshinVerb.Unpin]: unpinCommand,
     [GenshinVerb.Untranslated]: untranslatedCommand,
     [GenshinVerb.Unverbed]: unverbedCommand,
-    [GenshinVerb.Use]: useCommand,
+    [GenshinVerb.Use]: switchCommand,
     [GenshinVerb.Voice]: voiceCommand,
     [GenshinVerb.Volume]: volumeCommand,
   },
