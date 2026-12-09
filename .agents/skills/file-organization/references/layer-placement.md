@@ -54,3 +54,9 @@ the fifth one.
 `shared/` nests like any other feature folder (`services/setterMap/shared/` is what `setterMap`'s own sub-features
 share), and a layer with no subfolders at all has nothing to be shared _between_, so its files stay where they are
 until it grows one.
+
+## The folder rule, checked
+
+A folder named for a layer holds that layer's kind and no other: `models/` the classes, interfaces, types, value sets and zod schemas; `services/` the exported functions, the constant maps and `constants.ts`; `util/` the functions; `composables/` the `use*` functions; `store/` the pinia stores. A folder holding two layers' kinds side by side is **mixed**, and a file in a folder named for another layer is **misfiled**. Both are decided by the file's own exports, so `scripts/src/workspace/packages/folderLayering.test.ts` holds them over `apps`, `packages` and `scripts`. A folder holding more than eight layered files is **flat**: whether its files split into feature subfolders by the one feature that consumes each is the sole-consumer judgement, so the scan lists it as a candidate and the ledger's pass decides, and a `shared/` bucket stays whole. Components, tests, `constants.ts`, entry points and generated output sit outside the count.
+
+The rule is read by `scripts/src/services/sweeps/folderLayering/` and swept by the `folder-layering` ledger (`.agents/ledgers/folder-layering/README.md`).

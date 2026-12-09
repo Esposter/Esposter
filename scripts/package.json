@@ -56,6 +56,7 @@
     "ai:sweep:duplicate-prose": "node src/sweeps/duplicateProse/index.ts",
     "ai:sweep:empty-state-without-error": "node src/sweeps/emptyStateWithoutError/index.ts",
     "ai:sweep:file-organization": "node src/sweeps/fileOrganization/index.ts",
+    "ai:sweep:folder-layering": "node src/sweeps/folderLayering/index.ts",
     "ai:sweep:genshin-evidence": "node src/sweeps/genshinEvidence/index.ts",
     "ai:sweep:genshin-recording-wait": "node src/sweeps/genshinRecordingWait/index.ts",
     "ai:sweep:kit-design": "node src/sweeps/kitDesign/index.ts",

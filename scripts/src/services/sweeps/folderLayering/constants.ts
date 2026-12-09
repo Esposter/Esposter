@@ -1,0 +1,26 @@
+import { FolderLayeringKind } from "#src/models/sweeps/folderLayering/FolderLayeringKind";
+
+// A folder holding more layered files than this splits them into feature subfolders, the sole-consumer rule
+export const FLAT_FOLDER_LIMIT: number = 8;
+// The bucket two features share. The file-organization skill keeps it whole however large it grows.
+export const SHARED_FOLDER_NAME = "shared";
+// The kinds a folder's mixed and flat tests count. Constants, components, entry points and tests have a home
+// Of their own.
+export const LAYERED_KINDS: readonly FolderLayeringKind[] = [
+  FolderLayeringKind.Composable,
+  FolderLayeringKind.Model,
+  FolderLayeringKind.Schema,
+  FolderLayeringKind.Service,
+  FolderLayeringKind.Store,
+];
+// A script's output is machine state rather than authored layering
+export const GENERATED_PATH_FRAGMENT = "/generated/";
+export const SOURCE_FILE_REGEX: RegExp = /\.(?:[cm]?tsx?|vue)$/u;
+export const SUITE_OR_DECLARATION_REGEX: RegExp = /\.(?:test|test-d|bench|fixture|d)\.[cm]?tsx?$/u;
+export const CONSTANTS_FILE_REGEX: RegExp = /(?:^|\/)constants\.[cm]?tsx?$/u;
+export const STORE_REGEX: RegExp = /\bdefineStore\s*\(/u;
+// A drizzle table, or the database schema namespace a table file is built on
+export const SCHEMA_DEFINITION_REGEX: RegExp = /\b(?:sqlite|pg|mysql)Table\s*\(|\bcreateDatabaseSchema\s*\(/u;
+export const ZOD_IMPORT_REGEX: RegExp = /from ["']zod["']/u;
+export const SCHEMA_NAME_REGEX: RegExp = /Schema$/u;
+export const COMPOSABLE_NAME_REGEX: RegExp = /^use[A-Z]/u;
