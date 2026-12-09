@@ -2,7 +2,8 @@
 
 These are the first open items. Each names what it needs; none is ticked until its check passes on the landed tree.
 
-- [ ] 0.9 Run the genshin packages' browser suites on the release candidate. Needs: `pnpm test:visual` run in `packages/genshin-world` and in `packages/genshin-interface` on the landed tree, both exiting 0. The tree is installed with `pnpm i`, and Playwright's Chromium is installed on the machine that runs it. Verify: `test:visual` for `genshin-world` and `genshin-interface` exits 0 on the release candidate.
+- [ ] 0.9 Run the genshin packages' browser suites on the release candidate. Needs: a clean `pnpm test:visual` in `packages/genshin-world` and in `packages/genshin-interface` on the landed tree, both exiting 0. Verify: `test:visual` for `genshin-world` and `genshin-interface` exits 0 on the release candidate.
+  - Result: the browser suites did not import until the server renderer was pinned beside the candidate, since the `@vue/test-utils` peer ranges it at `3.x`, which the candidate never satisfies, so pnpm linked nothing; that pin is landed. `genshin-world` then runs 239 tests: 226 pass and 13 fail in four files. The failures are three kinds: 404s for game-data JSON this machine has not fetched; fixtures that omit the required props `itemRooms`, `isDownloading` and `isDownloadFailed`, which the tests assert as Vue warnings; and screenshot and frame timeouts in the parity screens. `genshin-interface` runs 76 tests: 75 pass, and `RarityStars` fails its snapshot at 68×22 against the recorded 80×24, on a component a queue refactor last changed. Before ticking, the base-pin run of each suite must show none of these is a pin regression, and the game-data fetch and the fixtures need fixing.
 
 ## 0. Phase 0: the pin, the interop and the enforcer
 
