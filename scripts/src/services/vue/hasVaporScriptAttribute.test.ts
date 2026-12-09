@@ -8,6 +8,13 @@ describe("hasVaporScriptAttribute", () => {
     expect(hasVaporScriptAttribute(`<script setup vapor lang="ts">\nconst a = 1;\n</script>`)).toBe(true);
   });
 
+  test("a vapor marker that is the first attribute of the script tag is found", () => {
+    expect.hasAssertions();
+
+    expect(hasVaporScriptAttribute(`<script vapor setup lang="ts">\nconst a = 1;\n</script>`)).toBe(true);
+    expect(hasVaporScriptAttribute(`<script vapor lang="ts">\nconst a = 1;\n</script>`)).toBe(true);
+  });
+
   test("a plain script block is not", () => {
     expect.hasAssertions();
 
