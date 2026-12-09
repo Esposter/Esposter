@@ -3,9 +3,6 @@
 These are the first open items. Each names what it needs; none is ticked until its check passes on the landed tree.
 
 - [ ] 0.9 Run the genshin packages' browser suites on the release candidate. Needs: `pnpm test:visual` run in `packages/genshin-world` and in `packages/genshin-interface` on the landed tree, both exiting 0. The tree is installed with `pnpm i`, and Playwright's Chromium is installed on the machine that runs it. Verify: `test:visual` for `genshin-world` and `genshin-interface` exits 0 on the release candidate.
-- [ ] 0.12 Rerun the apps/web component suite on the final tree, since the renderer check was wired in after the first run. Needs: `pnpm test app/components --run` from `apps/web` on the landed tree, exiting 0. The earlier run (282 files passed and 16 skipped of 298; 1,868 tests passed) predates the renderer check. Verify: `pnpm test app/components --run` exits 0 on the final tree.
-- [ ] 0.10 Typecheck the Vue-heavy packages with free memory over 8 GB. Needs: `apps/web` to exit 0. The other four packages already do on the release candidate. `apps/web` exits 1 with ten errors that the base pins produce as well, so this gate depends on the fix for those ten errors, which another agent is making. Verify: `tsrs` for `apps/web`, `genshin-world`, `genshin-interface`, `vue-phaserjs` and `vue-threejs-headless` exits 0.
-  - Result: the four packages exit 0 on the release candidate. `apps/web` exits 1 with ten errors in four groups: `GroupForm.vue`, `DatasetBindingForm`, `Survey/Creator/Canvas/Page.vue` and the image-studio files. The A/B run on the base pins gave the same ten, so the bump adds no error. The dashboard-binding and image-studio files changed in queue commits since the last green typecheck; `Page.vue` changed in none, so its cause is not traced.
 
 ## 0. Phase 0: the pin, the interop and the enforcer
 
@@ -26,6 +23,10 @@ Each task here is ticked by the commit that lands its code, so the ticks sit wit
   - Result: the scan failed on a marked `SceneMesh.vue`, the file was restored with no diff, and the scan passes on the repository.
 - [x] 0.8 Run the apps/web suites that mount components on the release candidate. Verify: `pnpm test app/components --run` exits 0 with the interop installed.
   - Result: 282 files passed and 16 skipped of 298, 1,868 tests passed, exit 0. This run began before the renderer check was wired into `vite.ts`, so task 0.12 reruns it.
+- [x] 0.10 Typecheck the Vue-heavy packages with free memory over 8 GB. Verify: `tsrs` for `apps/web`, `genshin-world`, `genshin-interface`, `vue-phaserjs` and `vue-threejs-headless` exits 0.
+  - Result: on the landed tree, after the queue's fixes to the base's ten `apps/web` errors, all five packages exit 0 with no errors. Before those fixes `apps/web` had ten errors, the same ten the base pins produced, and the A/B run showed the Vue bump added none.
+- [x] 0.12 Rerun the apps/web component suite on the final tree, since the renderer check was wired in after the first run. Verify: `pnpm test app/components --run` exits 0 on the final tree.
+  - Result: on the landed tree, 282 files passed and 16 skipped of 298; 1,868 tests passed; exit 0.
 - [x] 0.11 Read the peer check's findings once more after every change to `pnpm-workspace.yaml`. Verify: `pnpm peers check` reports no `vue` issue at the commit that changes the workspace file.
   - Result: after the compiler overrides, `pnpm peers check` reports no Vue issue. Its exit status comes from `@nuxt/schema`, `cssnano` and `nuxt`, the three non-Vue unmet peers recorded in 0.1.
 
