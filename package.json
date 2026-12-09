@@ -79,6 +79,7 @@
     "ai:sweep:duplicate-prose": "pnpm -C scripts ai:sweep:duplicate-prose",
     "ai:sweep:empty-state-without-error": "pnpm -C scripts ai:sweep:empty-state-without-error",
     "ai:sweep:file-organization": "pnpm -C scripts ai:sweep:file-organization",
+    "ai:sweep:folder-layering": "pnpm -C scripts ai:sweep:folder-layering",
     "ai:sweep:genshin-evidence": "pnpm -C scripts ai:sweep:genshin-evidence",
     "ai:sweep:genshin-recording-wait": "pnpm -C scripts ai:sweep:genshin-recording-wait",
     "ai:sweep:kit-design": "pnpm -C scripts ai:sweep:kit-design",
