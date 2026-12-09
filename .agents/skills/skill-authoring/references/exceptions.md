@@ -5,7 +5,7 @@ Read when about to write an exception, a carve-out, or an "except where" clause 
 We own the whole codebase, so almost nothing is genuinely un-fixable: a rule that would be inconvenient to apply
 is a rule to apply anyway, and an exception written for it is a permanent licence bought to save one commit. The
 bar is that something **outside our control** forces the shape — a dependency's own spelling or interface, a
-platform or language requirement, a published surface whose rename is a breaking change, an enforcer that
+platform or language requirement, an enforcer that
 demands the opposite. Those are worth writing down precisely because no amount of editing our code removes them.
 
 So an exception states its forcing agent by name (`@cloudflare/workers-types`'s `MessageBatch`, `MediaRecorder`'s

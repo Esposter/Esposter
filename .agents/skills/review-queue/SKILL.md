@@ -9,6 +9,7 @@ Every agent works on **one permanent branch, `ai/queue`**, in the main checkout,
 
 ## Settled — do not re-propose
 
+- **A `feat!` footer or changelog line asked for a removed or renamed export.** Every package is experimental (`openspec/specs/architecture/monorepo-tooling/design.md`, Stability), so neither a commit nor the review requires one.
 - **Per-chunk feature branches.** The queue is linear history and the review cuts its windows at commit boundaries, so a branch per chunk adds a merge that buys nothing.
 - **Pushing `main` by hand, outside the two scenarios below.** `main` moves by the review's fast-forward, and every commit — a CI fix, a hand dependency update and a codemod's output included — lands on `ai/queue` and goes through the review and CI like any other. A session pushes `main` only when the owner asks for it, as a plain fast-forward, never forced:
   - **Sync to main.** That phrase is the whole instruction: the session reviews `main..ai/queue` locally (the `code-review` skill, both lanes, every commit in the window), fixes each finding in its own commit on `ai/queue` with no approval asked, and once the review passes on the fixed tip it pushes `main` directly, without waiting for the review's fast-forward, and syncs the local `main` to it.

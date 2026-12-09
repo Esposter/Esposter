@@ -17,9 +17,9 @@ The usual reason to keep a wrong name is that changing it is expensive. Here it 
   have an audience to keep faith with; every call site of every export lives inside its own package or inside
   this monorepo, where the compiler finds them. Paying a major — which in lerna's fixed mode drags every published
   package to the next whole number, including the ones that changed nothing — to protect a consumer nobody has is the same
-  cost argument this page refuses everywhere else. So a rename or a removal lands as a `refactor` like any other, and no
-  commit carries a `BREAKING CHANGE:` footer for one. This is a statement about every package that is not `private`: it stops
-  applying the day one of them is adopted somewhere that is not this repository.
+  cost argument this page refuses everywhere else. So a rename or a removal lands as a `refactor` like any other, with no
+  `BREAKING CHANGE:` footer and no changelog line. This is a statement about every package that is not `private`; a package
+  leaves the experimental state only by a decision written into the monorepo tooling spec's Stability section.
 - **Runtimes and platform APIs** — the node version `.node-version` pins (or a published package's own `engines.node`) is the floor, and a native API
   available on that floor is used directly rather than reimplemented behind a stand-in for an older one. A
   hand-rolled substitute for something the runtime now ships is a compatibility shim funded by a population the

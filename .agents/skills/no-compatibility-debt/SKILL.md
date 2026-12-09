@@ -14,6 +14,7 @@ Nothing in this repository keeps an older version of itself working. The argumen
 
 ## Rules
 
+- **Every package is experimental: a removal or rename of an export needs no breaking-change marker, changelog line, deprecation shim or alias.** The stability rule is `openspec/specs/architecture/monorepo-tooling/design.md`, Stability.
 - **Read a plan for a second shape before building it.** A proposal, a refactor plan or a brief that keeps an old form working for any stretch — an adapter, a shim, a dual read path, a flag between two implementations, a deprecation window — is revised first (`openspec/specs/architecture/no-compatibility-debt/design.md`, "What this rules out").
 - **A migration is a series of whole-tree commits.** Each one moves every caller, scripted where the move is mechanical, and deletes what it replaces in the same commit; a behaviour guard written before the first one (a replay digest, a snapshot) proves each commit preserved behaviour, and goes in the last.
 - **Only per-unit work no tree-wide commit can do gets a ledger** (the `sweeps` skill) — judgement a unit's own evidence settles, never the old shape waiting to be removed.

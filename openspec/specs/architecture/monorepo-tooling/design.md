@@ -243,13 +243,7 @@ The repository allows only the actions listed in `apps/infra/src/github/actionsP
 
 ## Stability: every published package is experimental
 
-Every published package is experimental. Its exports, build entries and files may change or be removed in any release, a minor one included. The root README states it once. A package leaves this state only by a decision written into this spec, and from then on its exports are a contract that changes at a major version.
-
-A removal is still a breaking change for a consumer that imports the export, so the changelog has to show it, and lerna-lite writes that changelog from the conventional-commit subjects (`conventionalCommits: true` in `lerna.json`). Its preset does not show a removal typed `refactor` or `fix`, so the line a consumer needs never reaches the changelog. **The commit that removes a published package's public export is typed `feat!`, or carries a `BREAKING CHANGE:` footer**, and the changelog lists it under the breaking changes. The removal's subject names the export it removed. A removal in an `apps/*` or `scripts` member is outside this rule, since nothing from those is published.
-
-Commits that removed a published export before this rule are the exceptions, noted here once and not rewritten. Their changelog entries stay as lerna wrote them. They are `368c6e8668` in the `nuxt-security-module` package, `d16d0ec8a3` in the `vue-phaserjs` package, `aead14f943` and `fd316b217d` in the `shared` package, `f4f55bf067` in the `keyframe-store` package, `f3fb2c1bdf` in the `shared-node` package and `690d874465` in the `genshin-world` package.
-
-The rule is checked by the release gate, not by a commit hook. A commit hook sees the subject but not the diff, so it cannot tell a removal from an edit, and a lint or build rung reads one tree where a removal is a difference between two. The release is the one step whose publish a later commit cannot walk back, and its range is the one the changelog is written from: the commits since the last tag. The check is designed in [architecture-removal-changelog](../../../changes/architecture-removal-changelog/design.md) and is not built yet.
+Every published package is experimental. Its public exports, build entries and files may change, be renamed or be removed in any release, a minor one included, with no breaking-change marker (`feat!`, or a `BREAKING CHANGE:` footer) and no changelog line, and no check enforces either. The root README states it once. A package leaves this state only by a decision written into this spec, and from then on its exports are a contract that changes at a major version.
 
 ## Sources
 
