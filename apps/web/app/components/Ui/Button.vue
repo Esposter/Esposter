@@ -30,6 +30,7 @@ defineExpose({ element });
 
 <template>
   <Button.Root #default="{ attrs }" :disabled="disabled || isPending" renderless>
+    <!-- oxlint-disable a11y/no-autofocus -- runtime: the library's control renders autofocus, as call sites request -->
     <!-- oxlint-disable vue/no-restricted-syntax -- runtime: the library's control renders autofocus, as call sites
          request -->
     <button
@@ -44,6 +45,7 @@ defineExpose({ element });
       <UiSpinner v-if="isPending" />
       <slot />
     </button>
+    <!-- oxlint-enable a11y/no-autofocus -->
     <!-- oxlint-enable vue/no-restricted-syntax -->
   </Button.Root>
 </template>

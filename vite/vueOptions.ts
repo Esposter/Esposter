@@ -116,6 +116,7 @@ export const VUE_OPTIONS: VueOptions = {
       "a11y/landmark-roles": "error",
       "a11y/no-access-key": "error",
       "a11y/no-aria-hidden-on-focusable": "error",
+      "a11y/no-autofocus": "error",
       "a11y/no-distracting-elements": "error",
       "a11y/no-i-for-icon": "error",
       "a11y/no-redundant-roles": "error",
