@@ -5,34 +5,33 @@ import { join } from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
 
 describe(readWranglerConfiguration, () => {
+  const TEMP_DIRECTORY_PREFIX = "wrangler-configuration-";
+
   // The trailing comma of each container goes, and a comma inside a string literal stays as the file wrote it
   test("removes trailing commas and keeps a comma that sits inside a string", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), "wrangler-configuration-"));
+    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
     onTestFinished(() => {
       rmSync(directory, { force: true, recursive: true });
     });
     const path = join(directory, "wrangler.jsonc");
-    writeFileSync(path, '{\n  "pattern": "a,]",\n  "routes": ["x", "y",],\n}\n');
+    writeFileSync(path, '{\n  "pattern": "a,]",\n  "routes": ["a", "b",],\n}\n');
 
-    expect(readWranglerConfiguration(path)).toStrictEqual({ pattern: "a,]", routes: ["x", "y"] });
+    expect(readWranglerConfiguration(path)).toStrictEqual({ pattern: "a,]", routes: ["a", "b"] });
   });
 
   // A line or block comment goes, and a comment marker inside a string stays as the file wrote it
   test("removes comments, and keeps a comment marker that sits inside a string", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), "wrangler-configuration-"));
+    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
     onTestFinished(() => {
       rmSync(directory, { force: true, recursive: true });
     });
     const path = join(directory, "wrangler.jsonc");
-    writeFileSync(
-      path,
-      '{\n  // the worker\n  "url": "https://x.test/a", /* the route */\n  "vars": { "A": 1, // note\n  },\n}\n',
-    );
+    writeFileSync(path, '{\n  // a\n  "url": "a//b", /* a */\n  "vars": { "A": 0, // a\n  },\n}\n');
 
-    expect(readWranglerConfiguration(path)).toStrictEqual({ url: "https://x.test/a", vars: { A: 1 } });
+    expect(readWranglerConfiguration(path)).toStrictEqual({ url: "a//b", vars: { A: 0 } });
   });
 });
