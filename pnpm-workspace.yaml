@@ -117,10 +117,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.866.0
-  "@vizejs/nuxt": ^0.866.0
-  "@vizejs/unplugin": ^0.866.0
-  "@vizejs/vite-plugin": ^0.866.0
+  "@vizejs/native": ^0.867.0
+  "@vizejs/nuxt": ^0.867.0
+  "@vizejs/unplugin": ^0.867.0
+  "@vizejs/vite-plugin": ^0.867.0
   "@vue/compiler-core": ^3.5.47
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -150,7 +150,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.1
   mime-db: ^1.54.0
-  miniflare: 5.20261207.0
+  miniflare: 5.20261207.1
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -160,7 +160,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.16
+  node-html-parser: ^9.0.17
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`, and to the
   # `5x` tag before that once @nuxt/test-utils loads the server modules again (the comment above `@nuxt/kit`)
   nuxt: npm:nuxt-nightly@5.0.0-2612051138-bac53c1
@@ -196,14 +196,17 @@ catalog:
   uuid: ^14.0.3
   vite: ^8.4.2
   vite-plugin-glsl: ^1.6.4
-  vite-plus: ^1.9.0
+  # @TODO: no upstream issue — voidzero-dev/vite-plus or ubugeeei-prod/vize: from the next minor, Vite+ resolves
+  # its loader into the pnpm store, which Vize's config loader rejects; `renovate.json`'s hold on this line waits
+  # for a release that loads it
+  vite-plus: ~1.9.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.866.0
+  vize: ^0.867.0
   vue: ^3.5.47
   vue-router: ^5.6.1
   web-push: ^4.0.0
-  wrangler: ^4.172.0
+  wrangler: ^4.172.1
   write-excel-file: ^4.1.9
   zod: ^4.6.7
 

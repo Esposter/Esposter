@@ -36,6 +36,11 @@
       "matchPackageNames": ["vize", "@vizejs/native", "@vizejs/nuxt", "@vizejs/unplugin", "@vizejs/vite-plugin"]
     },
     {
+      "allowedVersions": "<1.10.0",
+      "description": "From the next minor, Vite+ resolves its own loader to a path in the pnpm store, outside the project's `node_modules`, and Vize's config loader rejects a `vite.config.ts` that loads through such a path (`Resolved loader escapes selected project Vite+`). So `vize lint` fails on every component, and the selector-ban suite with it. The line holds until a release loads from inside the project or Vize accepts the path, and the catalog's tilde holds the same line for pnpm.",
+      "matchPackageNames": ["vite-plus"]
+    },
+    {
       "description": "`wrangler` depends on one exact `miniflare` build, and `@esposter/db-mock` runs the tests on `miniflare` directly, so the catalog holds `miniflare` at the exact version the installed `wrangler` names, beta tag included. A `miniflare` bump alone installs a second copy beside wrangler's, so the two move in one branch.",
       "groupName": "wrangler",
       "matchPackageNames": ["miniflare", "wrangler"]
