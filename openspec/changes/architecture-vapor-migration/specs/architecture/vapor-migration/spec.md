@@ -42,7 +42,7 @@ The app SHALL install Vue's interop plugin on the client, so that a Vapor compon
 
 - **GIVEN** a Vapor component mounted inside a virtual-DOM tree with no interop plugin installed
 - **WHEN** the tree renders
-- **THEN** the Vapor component's element does not appear, so the plugin is what makes the mount work
+- **THEN** the mount throws a type error, since the renderer finds no Vapor interface for the component, so the plugin is what makes the mount work
 
 ### Requirement: The Vue Pin Is The 3.6 Release Candidate
 

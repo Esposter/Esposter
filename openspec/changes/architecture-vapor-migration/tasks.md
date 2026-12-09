@@ -1,41 +1,42 @@
-## Open first: the gates that stop Phase 0 landing
+## Open first: the gates still open after Phase 0 landed
 
-These come first because they decide when Phase 0 lands. Each names what it needs. None is ticked until its check passes on the tree that lands.
+These are the first open items. Each names what it needs; none is ticked until its check passes on the landed tree.
 
-- [ ] 0.6 Prove the install is what makes a Vapor component mount inside a virtual-DOM tree, by running the proof with the setup-file install removed. Needs: a test titled 'a Vapor component fails to render without the interop plugin' in `apps/web/app/test/vaporInterop.test.ts`, which removes `vaporInteropPlugin` from `config.global.plugins` for one mount of a Vapor component inside a virtual-DOM tree, asserts the Vapor element is absent, and restores the plugin. Verify: the scenario 'a Vapor component fails to render without the interop plugin' is that passing test, and removing the setup-file install makes 'a Vapor component renders inside a virtual-DOM tree' fail.
-  - Result so far: with the setup-file install removed, 'a Vapor component renders inside a virtual-DOM tree' fails and the other proof test passes; the setup file was restored byte-identical. No test of the scenario's title exists yet.
-- [ ] 0.9 Run the genshin packages' browser suites on the release candidate. Needs: the code commits landed, the tree installed with `pnpm i`, then `pnpm test:visual` run in `packages/genshin-world` and in `packages/genshin-interface`, both exiting 0. Playwright's Chromium is installed on the machine that runs it. Verify: `test:visual` for `genshin-world` and `genshin-interface` exits 0 on the release candidate.
-- [ ] 0.12 Rerun the apps/web component suite on the final tree, since the renderer check was wired in after the first run. Needs: the landed tree installed, then `pnpm test app/components --run` from `apps/web` exiting 0. The earlier run (282 files passed and 16 skipped of 298; 1,868 tests passed) predates the renderer check. Verify: `pnpm test app/components --run` exits 0 on the final tree.
+- [ ] 0.9 Run the genshin packages' browser suites on the release candidate. Needs: `pnpm test:visual` run in `packages/genshin-world` and in `packages/genshin-interface` on the landed tree, both exiting 0. The tree is installed with `pnpm i`, and Playwright's Chromium is installed on the machine that runs it. Verify: `test:visual` for `genshin-world` and `genshin-interface` exits 0 on the release candidate.
+- [ ] 0.12 Rerun the apps/web component suite on the final tree, since the renderer check was wired in after the first run. Needs: `pnpm test app/components --run` from `apps/web` on the landed tree, exiting 0. The earlier run (282 files passed and 16 skipped of 298; 1,868 tests passed) predates the renderer check. Verify: `pnpm test app/components --run` exits 0 on the final tree.
 - [ ] 0.10 Typecheck the Vue-heavy packages with free memory over 8 GB. Needs: `apps/web` to exit 0. The other four packages already do on the release candidate. `apps/web` exits 1 with ten errors that the base pins produce as well, so this gate depends on the fix for those ten errors, which another agent is making. Verify: `tsrs` for `apps/web`, `genshin-world`, `genshin-interface`, `vue-phaserjs` and `vue-threejs-headless` exits 0.
   - Result: the four packages exit 0 on the release candidate. `apps/web` exits 1 with ten errors in four groups: `GroupForm.vue`, `DatasetBindingForm`, `Survey/Creator/Canvas/Page.vue` and the image-studio files. The A/B run on the base pins gave the same ten, so the bump adds no error. The dashboard-binding and image-studio files changed in queue commits since the last green typecheck; `Page.vue` changed in none, so its cause is not traced.
 
 ## 0. Phase 0: the pin, the interop and the enforcer
 
-The code tasks here are unticked until the commit that carries them lands on `ai/queue`, and that commit ticks them.
+Each task here is ticked by the commit that lands its code, so the ticks sit with the code they check.
 
-- [ ] 0.1 Check every package that declares a `vue` peer against the release candidate, both with the repository's peer check and against the lockfile's ranges. Verify: `pnpm peers check` reports no `vue` issue, and the design's findings record the counts.
+- [x] 0.1 Check every package that declares a `vue` peer against the release candidate, both with the repository's peer check and against the lockfile's ranges. Verify: `pnpm peers check` reports no `vue` issue, and the design's findings record the counts.
   - Result: the peer check reports no `vue` issue. 26 packages declare a `vue` peer, none refuses the candidate under pnpm's matching, and 22 refuse it under strict npm matching, because a release candidate is a prerelease a plain range does not name. The three reported unmet peers (`@nuxt/schema`, `cssnano`, `nuxt`) are not Vue ranges.
-- [ ] 0.2 Move the catalog's `vue` and `@vue/compiler-core` to `^3.6.0-rc.18` and install. Verify: `pnpm i` resolves `vue` to 3.6.0-rc.18 with the lockfile regenerated and not hand-edited.
+- [x] 0.2 Move the catalog's `vue` and `@vue/compiler-core` to `^3.6.0-rc.18` and install. Verify: `pnpm i` resolves `vue` to 3.6.0-rc.18 with the lockfile regenerated and not hand-edited.
   - Result: the lockfile resolves `vue` to 3.6.0-rc.18 in 15 projects; `pnpm i` installed without a manual lockfile edit.
-- [ ] 0.3 Hold the Vue line from automerge in `renovate.json`, with the reason as its description. Verify: `pnpm outdated:dependencies` lists no `vue` row, since the candidate is ahead of `latest` and the rule holds automerge rather than a version.
+- [x] 0.3 Hold the Vue line from automerge in `renovate.json`, with the reason as its description. Verify: `pnpm outdated:dependencies` lists no `vue` row, since the candidate is ahead of `latest` and the rule holds automerge rather than a version.
   - Result: the report lists no `vue` row. The rule turns off automerge only, so it holds no version and the report has nothing to show for it.
-- [ ] 0.4 Install Vue's interop plugin on the client through Nuxt's `vue.vapor` option in `apps/web/configuration/vue.ts`. Verify: the scenario 'a Vapor component renders inside a virtual-DOM tree' passes in `apps/web/app/test/vaporInterop.test.ts`.
-  - Result: 2 of 2 proof scenarios pass under the Nuxt Vitest environment. The app's own client build is not run in this session; its interop check is task 3.3.
-- [ ] 0.5 Install the same plugin on every `@vue/test-utils` mount in `apps/web/shared/test/setup.ts`. Verify: the scenario 'a virtual-DOM component renders inside a Vapor app' passes with the proof file alongside it.
-- [ ] 0.7 Ban the per-file marker through the repository scan. Verify: the scenario 'a component that names vapor on its script block fails the scan' is observed on a marked tracked component, and the scenario 'the scan passes when no component names vapor' holds on the repository.
+- [x] 0.4 Install Vue's interop plugin on the client through Nuxt's `vue.vapor` option in `apps/web/configuration/vue.ts`. Verify: the scenario 'a Vapor component renders inside a virtual-DOM tree' passes in `apps/web/app/test/vaporInterop.test.ts`.
+  - Result: the interop file passes 3 of 3 under the Nuxt Vitest environment. The app's own client build is not run in this session; its interop check is task 3.3.
+- [x] 0.5 Install the same plugin on every `@vue/test-utils` mount in `apps/web/shared/test/setup.ts`. Verify: the scenario 'a virtual-DOM component renders inside a Vapor app' passes with the proof file alongside it.
+- [x] 0.6 Prove the install is what makes a Vapor component mount inside a virtual-DOM tree, by running the proof with the setup-file install removed. Verify: the scenario 'a Vapor component fails to render without the interop plugin' is observed as a failing test, and the install is restored.
+  - Result: the test of that title removes `vaporInteropPlugin` from the global plugins for one mount, asserts the mount throws a `TypeError`, and restores the plugin. With the setup-file install removed, 'a Vapor component renders inside a virtual-DOM tree' fails, and the setup file is restored with no diff. The scenario's expected outcome was corrected to match what the renderer does: without the plugin it throws, rather than rendering an empty tree.
+- [x] 0.7 Ban the per-file marker through the repository scan. Verify: the scenario 'a component that names vapor on its script block fails the scan' is observed on a marked tracked component, and the scenario 'the scan passes when no component names vapor' holds on the repository.
   - Result: the scan failed on a marked `SceneMesh.vue`, the file was restored with no diff, and the scan passes on the repository.
-- [ ] 0.8 Run the apps/web suites that mount components on the release candidate. Verify: `pnpm test app/components --run` exits 0 with the interop installed.
+- [x] 0.8 Run the apps/web suites that mount components on the release candidate. Verify: `pnpm test app/components --run` exits 0 with the interop installed.
   - Result: 282 files passed and 16 skipped of 298, 1,868 tests passed, exit 0. This run began before the renderer check was wired into `vite.ts`, so task 0.12 reruns it.
-- [ ] 0.11 Read the peer check's findings once more after every change to `pnpm-workspace.yaml`. Verify: the scenario 'the peer check reports no Vue peer issue' holds on `pnpm peers check` at the commit that changes it.
+- [x] 0.11 Read the peer check's findings once more after every change to `pnpm-workspace.yaml`. Verify: `pnpm peers check` reports no `vue` issue at the commit that changes the workspace file.
+  - Result: after the compiler overrides, `pnpm peers check` reports no Vue issue. Its exit status comes from `@nuxt/schema`, `cssnano` and `nuxt`, the three non-Vue unmet peers recorded in 0.1.
 
 ## 1. Phase 1: the pilot package, vue-threejs-headless
 
-- [ ] 1.1 Record the baseline before the option: the package's built output gzipped, and a `*.bench.ts` that mounts a list of 1,000 scene pieces, committed with its `*.bench.md`. Verify: the bench runs and its committed `*.bench.md` holds the 1,000-piece group.
+- [x] 1.1 Record the baseline before the option: the package's built output gzipped, and a `*.bench.ts` that mounts a list of 1,000 scene pieces, committed with its `*.bench.md`. Verify: the bench runs and its committed `*.bench.md` holds the 1,000-piece group.
   - Result: the baseline numbers are in the design's Pilot measurements; `SceneList.bench.ts` and its committed `SceneList.bench.md` are in the bench commit.
 - [ ] 1.2 Switch the package on by its own option in `tsdown.config.ts` and `vitest.config.ts`, and nowhere else. Verify: the scenario 'a package switches its components to Vapor with one option' holds on the package's compiled output.
 - [ ] 1.3 Read the four gates after the switch: the package's own suite, the interop boundary, the gzipped size and the render benchmark against the baseline. Verify: the scenario 'the pilot lands when every gate passes' holds, with each measured number recorded in the design's Pilot measurements.
 - [ ] 1.4 If a gate misses, turn the option off, record the number and its reason, and stop or pick the next smallest package. Verify: the scenario 'a missed gate stops the pilot with its numbers recorded' holds in the design.
-  - Not started: the switch in 1.2 waits for Phase 0 to land, and Phase 0 has open gates (0.6, 0.9, 0.12). No option is switched on in the tree.
+  - Not started: the switch in 1.2 is a conversion, and no option is switched on in the tree. It waits for the owner's go-ahead.
 
 ## 2. Phase 2: the conversion plan
 
@@ -44,12 +45,14 @@ The code tasks here are unticked until the commit that carries them lands on `ai
 
 ## 3. The Vapor-only bundle check
 
-- [ ] 3.1 Write the check as a build-time read of the client bundle's module graph, with the app's mode read from the one value in `apps/web/configuration/vue.ts`. Verify: 'an interop build is allowed the renderer' is a test in `apps/web/configuration/vueRendererCheck.test.ts`, and it passes.
-- [ ] 3.2 Prove the check on both sides, on the scratch toys built with the release candidate. Verify: 'the bundle check fails on a build that still renders the renderer' and 'the bundle check passes on a Vapor-only build' are each a test of the same title, and the scratch builds show the check failing on the virtual-DOM toy and passing on the Vapor-only toy.
+- [x] 3.1 Write the check as a build-time read of the client bundle's module graph, with the app's mode read from the one value in `apps/web/configuration/vue.ts`. Verify: 'an interop build is allowed the renderer' is a test in `apps/web/configuration/vueRendererCheck.test.ts`, and it passes.
+- [x] 3.2 Prove the check on both sides, on the scratch toys built with the release candidate. Verify: 'the bundle check fails on a build that still renders the renderer' and 'the bundle check passes on a Vapor-only build' are each a test of the same title, and the scratch builds show the check failing on the virtual-DOM toy and passing on the Vapor-only toy.
   - Result: the Vapor-only toy builds with the check passing; the virtual-DOM toy fails inside the Vite build, naming `runtime-core`; the same virtual-DOM toy passes in interop mode. The renderer's `baseCreateRenderer` declaration and its `createRenderer` export are the two signals.
 - [ ] 3.3 Run the check on the app's own client build with its mode set to vapor-only, and expect it to fail on the virtual-DOM app. Verify: the build exits with the check's error naming the renderer module, recorded in the design.
 
 ## 4. The pin's peers, restated, and the upstream gaps
 
 - [ ] 4.1 Read the peer check on every pin change and record it in the commit body. Verify: the scenarios 'the catalog pins the Vue release candidate' and 'the peer check reports no Vue peer issue' hold on the lockfile and on `pnpm peers check`.
+  - Needs: the next pin change's commit body to carry its peer check. The landed pin commit's body does not, and it cannot be amended on the queue, so its peer check is recorded in task 0.1 and 0.11.
 - [ ] 4.2 Name each upstream gap in an `@TODO` that links its issue or release, so the workaround is removed when the link resolves. Verify: the scenario 'a workaround for an upstream gap names the gap in a todo' holds on the Nuxt client-only interop gap in `apps/web/configuration/vue.ts`, and on the compiler overrides in `pnpm-workspace.yaml`.
+  - Needs: a test titled 'a workaround for an upstream gap names the gap in a todo' that scans the repository's workaround files for their `@TODO` lines and the links those lines carry, the way the marker scan of task 0.7 does. The two `@TODO` lines it would find are in place on this landed tree.
