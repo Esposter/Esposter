@@ -49,9 +49,9 @@ The page SHALL start a model's download only when the user presses its Download 
 - **THEN** its Download button is disabled
 - **AND** the card states how much space is missing
 
-### Requirement: A download shows its progress and can be cancelled
+### Requirement: A download shows the bytes held, the total and the time left
 
-The page SHALL show a download's bytes held, its total and its time left, and stop it when the user cancels.
+The page SHALL show a download's bytes held, its total and its time left while the download runs.
 
 #### Scenario: A download shows its progress
 
@@ -59,11 +59,9 @@ The page SHALL show a download's bytes held, its total and its time left, and st
 - **WHEN** a file of the model finishes
 - **THEN** the progress bar shows the bytes held out of the total and the time left
 
-#### Scenario: A model that fails to load can be tried again
+### Requirement: A download can be cancelled
 
-- **GIVEN** a model held on the device whose load fails
-- **WHEN** the user asks to try again
-- **THEN** the model is loaded again without downloading it
+The page SHALL stop a download when the user cancels it.
 
 #### Scenario: Cancelling a download stops it
 
@@ -72,15 +70,29 @@ The page SHALL show a download's bytes held, its total and its time left, and st
 - **THEN** no further model file is requested
 - **AND** the model's download button shows the size still to download
 
-### Requirement: A downloaded model is downloaded once
+### Requirement: A model that fails to load can be tried again
 
-The page SHALL load a model whose files are all held from the device, and fetch only the files missing when a download was interrupted.
+The page SHALL load a held model again, without downloading it, when the user asks to try again after its load fails.
+
+#### Scenario: A model that fails to load can be tried again
+
+- **GIVEN** a model held on the device whose load fails
+- **WHEN** the user asks to try again
+- **THEN** the model is loaded again without downloading it
+
+### Requirement: A held model loads without a download
+
+The page SHALL load a model whose files are all held on the device without requesting any of them.
 
 #### Scenario: A second visit loads the model without downloading it
 
 - **GIVEN** a model whose files are all held
 - **WHEN** the page opens
 - **THEN** the model loads with no model file requested
+
+### Requirement: An interrupted download fetches only the missing files
+
+The page SHALL request only the files of a model that it does not hold when the user presses its Download button.
 
 #### Scenario: An interrupted download fetches only the files it is missing
 

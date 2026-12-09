@@ -10,8 +10,11 @@ Image Studio is the Labs route where a prompt becomes an image on the visitor's 
 
 ## Pages
 
-- [Models](models/design.md) — the device check, the download beside its cost, the runtime's wasm and the converted weights.
-- [Generation](generation/design.md) — the worker, the pipeline over three sessions and the saved image.
+- [Models](models/design.md) — the device check, the download beside its cost, the load and the runtime's wasm.
+- [Conversion](conversion/design.md) — the converter that makes the published build from the official release.
+- [Generation](generation/design.md) — the worker, the pipeline over three sessions, and its cancel and refusal rules.
+- [Workspace](workspace/design.md) — the studio page: the landing page, the image, the composer and the settings panel.
+- [Saved image](saved-image/design.md) — the settings written into the PNG the visitor saves.
 
 Open work: [reference images](../../changes/image-studio-reference-images/proposal.md). Decided ideas: [deferred](../../deferred/image-studio/), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
 
