@@ -1,0 +1,26 @@
+import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
+
+import { InitialBannerKindWishPityMap } from "#src/services/wish/InitialBannerKindWishPityMap";
+import { defineStore } from "pinia";
+import { ref, shallowRef } from "vue";
+
+// The Wish counters the player holds: the copies of each character the wishes have granted, the pity each banner's
+// Wishes have built, and the wishes made. A Wish's spend and its pity are one save, and the session starts the store
+// With the save's and stops it as it unmounts
+export const useWorldWishStore = defineStore("world/wish", () => {
+  const characterCopyCountMap = shallowRef<ReadonlyMap<number, number>>(new Map());
+  const wishHistory = ref<GenshinSaveState["wishHistory"]>([]);
+  const wishPityMap = ref<GenshinSaveState["wishPityMap"]>(InitialBannerKindWishPityMap);
+  const start = (saved: Pick<GenshinSaveState, "characterCopyCountMap" | "wishHistory" | "wishPityMap">) => {
+    characterCopyCountMap.value = saved.characterCopyCountMap;
+    wishHistory.value = saved.wishHistory;
+    wishPityMap.value = saved.wishPityMap;
+  };
+  const stop = () => {
+    characterCopyCountMap.value = new Map();
+    wishHistory.value = [];
+    wishPityMap.value = InitialBannerKindWishPityMap;
+  };
+
+  return { characterCopyCountMap, start, stop, wishHistory, wishPityMap };
+});

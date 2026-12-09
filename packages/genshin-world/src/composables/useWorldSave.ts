@@ -16,10 +16,13 @@ import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldWishStore } from "#src/store/wish";
+import { storeToRefs } from "pinia";
 import { ref, shallowRef, watch } from "vue";
 
-// The wish counters and the bench's crafting the player holds, beside the bag and the wallet the session store holds,
-// And the progress and defeats the achievements', the cooking's, the Archive's, the chests' and statues' stores hold.
+// The bench's crafting the player holds, beside the bag and the wallet the session store holds, and the wish counters the
+// Wish store holds, and the progress and defeats the achievements', the cooking's, the Archive's, the chests' and statues'
+// Stores hold.
 // A change to any of them is a grant the host saves: the changes made in one tick are one grant, so a pickup is
 // One save, a Wish is one save with its spend and its pity, and an achievement's progress is saved with the Primogems
 // It paid
@@ -43,8 +46,6 @@ export const useWorldSave = ({
     | "queuedTipIds"
     | "shownTipIds"
     | "travelerBirthday"
-    | "wishHistory"
-    | "wishPityMap"
   >;
 }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
@@ -53,11 +54,11 @@ export const useWorldSave = ({
   const worldCookingStore = useWorldCookingStore();
   const worldSessionStore = useWorldSessionStore();
   const worldStatuesStore = useWorldStatuesStore();
+  const worldWishStore = useWorldWishStore();
+  const { wishPityMap } = storeToRefs(worldWishStore);
   const namecardItemId = ref(savedState.namecardItemId);
   // The Traveler's birthday, set once from the profile and kept with the save once it is set
   const travelerBirthday = shallowRef<TravelerBirthdaySave | undefined>(savedState.travelerBirthday);
-  const wishHistory = ref(savedState.wishHistory);
-  const wishPityMap = ref(savedState.wishPityMap);
   // The tips the world has shown, each once by its id, kept with the save, and the tips it has triggered and not yet
   // Shown
   const shownTipIds = shallowRef<ReadonlySet<number>>(savedState.shownTipIds);
@@ -157,7 +158,5 @@ export const useWorldSave = ({
     setNamecardItemId,
     shownTipIds,
     travelerBirthday,
-    wishHistory,
-    wishPityMap,
   };
 };

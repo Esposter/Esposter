@@ -37,7 +37,6 @@ import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
 import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
 import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
-import WishScreen from "#src/components/Wish/Screen/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
@@ -46,6 +45,7 @@ import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
+import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
@@ -134,6 +134,7 @@ import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldWishStore } from "#src/store/wish";
 import { useMediaQuery } from "@vueuse/core";
 import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
 import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface";
@@ -315,6 +316,12 @@ const { start: startCooking, stop: stopCooking } = worldCookingStore;
 const { cookingProgress, instructionRecipeMap, processingJobs } = storeToRefs(worldCookingStore);
 startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
 onUnmounted(stopCooking);
+// The Wish counters the player holds, which the save grants and the wish screen changes, started before the save watches them
+const worldWishStore = useWorldWishStore();
+const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
+const { start: startWish, stop: stopWish } = worldWishStore;
+startWish(savedState);
+onUnmounted(stopWish);
 const {
   applyDestruction,
   bossDefeatMap,
@@ -335,13 +342,9 @@ const {
   setNamecardItemId,
   shownTipIds,
   travelerBirthday,
-  wishHistory,
-  wishPityMap,
 } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
 // The tips the world shows, each once per save, in the order the quests that trigger them finish
 const { closeTip, showingTip, tipText } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
-// The copies of each character the player holds, from the save's counts and as the wish screen grants them
-const characterCopyCountMap = shallowRef<ReadonlyMap<number, number>>(savedState.characterCopyCountMap);
 // The carried quests, read as the world starts with their words in the reader's language, and how far each has come
 const worldQuestsStore = useWorldQuestsStore();
 const {
@@ -1396,26 +1399,11 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.Wish]>
-        <WishScreen
-          v-if="records.wishSchedule && records.characterTrials"
-          v-model:character-copy-count-map="characterCopyCountMap"
-          v-model:characters="characters"
-          v-model:pity-map="wishPityMap"
-          v-model:wish-history="wishHistory"
-          v-model:wallet="wallet"
-          :game-text
-          :inventory
-          :item-rooms
-          :name-text
-          :stat-tables
-          :get-world-now
-          :now="worldNow"
-          :wish-schedule="records.wishSchedule"
-          :character-id-stella-fortuna-name-text-id-map
+        <WorldSessionWish
+          :character-id-stella-fortuna-name-text-id-map="characterIdStellaFortunaNameTextIdMap"
+          :stat-tables="statTables"
           :trials
-          @close="closeScreen()"
           @start-trial="(trial) => openTrial(trial)"
-          @update:inventory="(nextInventory) => setInventory(nextInventory)"
         />
       </template>
       <template #[ScreenKind.PaimonsBargains]>

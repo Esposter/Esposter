@@ -4,6 +4,8 @@ import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { useWorldAchievementsStore } from "#src/store/achievements";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldWishStore } from "#src/store/wish";
+import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick } from "vue";
 
@@ -17,12 +19,13 @@ describe(useWorldSave, () => {
     const worldSessionStore = startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
-    const worldSave = scope.run(() => useWorldSave({ emitGrant, savedState }));
-    assert.exists(worldSave);
+    scope.run(() => useWorldSave({ emitGrant, savedState }));
+    const worldWishStore = useWorldWishStore();
+    const { wishPityMap } = storeToRefs(worldWishStore);
 
     worldSessionStore.setWallet({ ...worldSessionStore.wallet, [Currency.Primogem]: PRIMOGEMS });
     worldSessionStore.setInventory({ ...worldSessionStore.inventory });
-    worldSave.wishPityMap.value = { ...worldSave.wishPityMap.value };
+    wishPityMap.value = { ...wishPityMap.value };
     await nextTick();
 
     expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
