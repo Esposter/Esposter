@@ -124,7 +124,7 @@ Each host's canvas props as it is written today, and what it becomes. The render
 
 | Host                    | Today                                                        | After                                                                                                                                                                                                                                                                                                |
 | :---------------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Props/Fixture`         | `TresCanvas` with `createTresRenderer`, `@ready`             | `<SceneCanvas @ready>` with the default renderer                                                                                                                                                                                                                                                     |
+| `Props/Fixture`         | `TresCanvas` with `createTresRenderer`, `@ready`             | `<SceneCanvas>` with `clear-alpha` 1 and ACES Filmic tone mapping, `@ready` publishing the context                                                                                                                                                                                                   |
 | `Character/Scene`       | `createTresRenderer`, `GENSHIN_TONE_MAPPING`                 | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING">`                                                                                                                                                                                                                                                 |
 | `Login/Screen`          | `createTresRenderer`, `GENSHIN_TONE_MAPPING`, `shadows`      | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING" shadows>`                                                                                                                                                                                                                                         |
 | `World/Session/Canvas`  | `createTresRenderer`, `dpr`, the `sceneRefs.canvas` ref      | `<SceneCanvas :pixel-ratio="canvasPixelRatio" :render-mode="manual" ref="sceneRefs.canvas">`; a renderless clock piece is its first child, since frame order is registration order; `useWorldCamera` reads `context` from the ref and needs `camera` and `advance`                                   |
@@ -152,29 +152,17 @@ Before (`Props/Fixture/Index.vue`, TresJS, 47 lines):
 </TresCanvas>
 ```
 
-After, a pure template in form. The host's script keeps only the camera's rotation, which the pose derives; every piece is a component in the template:
+After, the template takes the form the api shows: every piece is a component in the template. The file as it sits on the pilot branch carries two host pieces beyond that, both measured below:
 
 ```vue
-<!-- Props/Fixture/Index.vue -->
-<script setup lang="ts">
-import {
-  SceneAmbientLight,
-  SceneBoxGeometry,
-  SceneCanvas,
-  SceneDirectionalLight,
-  SceneMesh,
-  ScenePerspectiveCamera,
-  SceneStandardMaterial,
-} from "vue-threejs-headless";
-import { computed } from "vue";
-
-const props = defineProps<{ cameraPose: WorldCameraPose }>();
-const emit = defineEmits<{ ready: [] }>();
-const cameraRotation = computed(() => poseRotation(props.cameraPose));
-</script>
-
 <template>
-  <SceneCanvas class="props-fixture" @ready="emit('ready')">
+  <SceneCanvas
+    ref="sceneCanvas"
+    class="props-fixture"
+    :clear-alpha="1"
+    :tone-mapping="ACESFilmicToneMapping"
+    @ready="onReady"
+  >
     <ScenePerspectiveCamera
       :far="2000"
       :fov="cameraPose.fov"
@@ -183,6 +171,7 @@ const cameraRotation = computed(() => poseRotation(props.cameraPose));
     />
     <SceneAmbientLight :intensity="0.6" />
     <SceneDirectionalLight :intensity="1.4" :position="[4, 6, 5]" />
+    <!-- A unit box stretched to the prop's proportions -->
     <SceneMesh :scale="[1, 2, 1]">
       <SceneBoxGeometry />
       <SceneStandardMaterial color="#c9a25a" />
@@ -191,7 +180,7 @@ const cameraRotation = computed(() => poseRotation(props.cameraPose));
 </template>
 ```
 
-The template form is 21 lines, with the script and the template together, against the 47 of the file it replaces. The box is the one piece that sets three of its props on its object: a changed `scale` or `color` moves the same mesh.
+The template is 23 lines against the 19 it replaces. The script is 53 against 19, so the file is 85 lines against 47, and the pilot does not meet the done gate's measure of lines at call sites. Two parts of the script are not the api's form. `onReady` publishes the canvas's context into the parity page's scene context, which the bench reads (about 17 lines, the host's job until the package gives the parity page a way to read a canvas). `cameraRotation` converts the YXZ pose through a quaternion, since `SceneTransform` takes an XYZ tuple (about 12 lines, which a rotation order on the transform would remove).
 
 The pilot's `v-if="isReady"` is the canvas's own, so the host writes no `isReady` at all.
 
@@ -201,7 +190,7 @@ Each batch lists the files it touches. Batches share no file, so they convert in
 
 | Batch                  | Files                                                                                                                                                                                                                                                                                                         | Gate, and what it waits for                                      |
 | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------- |
-| B0 prerequisite        | the package and its suite; `genshin-world/src/services/scene/createSceneRenderer.ts`                                                                                                                                                                                                                          | no scene file changes; 2.3's tests pass                          |
+| B0 prerequisite        | the package and its suite                                                                                                                                                                                                                                                                                     | no scene file changes; 2.3's tests pass                          |
 | B1 pilot               | `components/Props/Fixture/Index.vue`, the new `Props/Fixture/Camera`, `Lights`, `Box` pieces                                                                                                                                                                                                                  | parity captures unchanged; frame time and bundle not worse       |
 | B2 character viewer    | `components/Character/Scene/Index.vue`, `Character/Model/Index.vue`                                                                                                                                                                                                                                           | the same gates, on the Character scene                           |
 | B3 login               | `components/Login/Screen/Index.vue`, `Login/Scene/Index.vue`, `composables/usePostPipeline.ts` (its signature is unchanged for `usePostChain.ts` in B9a)                                                                                                                                                      | after phase 1 tasks 1.1 (the door) and 1.4 (the capture's cause) |
