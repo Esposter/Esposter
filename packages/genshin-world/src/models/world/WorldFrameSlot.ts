@@ -26,3 +26,4 @@ export const WorldFrameSlot = {
   Interaction: 21,
   Holds: 22,
 } as const;
+export type WorldFrameSlot = (typeof WorldFrameSlot)[keyof typeof WorldFrameSlot];

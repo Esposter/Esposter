@@ -7,7 +7,7 @@ import { defineStore } from "pinia";
 
 interface RegisteredFrameStep {
   run: (frame: WorldFrameContext) => void;
-  slot: number;
+  slot: WorldFrameSlot;
 }
 // The world's frame, run before each draw. Each feature that moves on its own registers its step at the slot its state
 // Is advanced at, and the frame runs the steps in slot order, in registration order within a slot. A session registers
@@ -15,7 +15,7 @@ interface RegisteredFrameStep {
 export const useWorldFrameStore = defineStore("world/frame", () => {
   // Replaced rather than pushed to, so a step registered while the frame runs waits for the next one
   let steps: RegisteredFrameStep[] = [];
-  const register = (slot: number, run: (frame: WorldFrameContext) => void) => {
+  const register = (slot: WorldFrameSlot, run: (frame: WorldFrameContext) => void) => {
     steps = insertByOrder(steps, { run, slot }, (step) => step.slot);
   };
   const stepFrame = (frame: WorldFrameContext) => {
