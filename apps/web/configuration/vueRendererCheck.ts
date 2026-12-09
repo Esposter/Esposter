@@ -17,7 +17,7 @@ const RENDERER_DECLARATION_REGEX = /^\s*function\s+baseCreateRenderer\s*\(/mu;
 
 // Whether a module of the client bundle keeps the virtual-DOM renderer, judged from the bundler's own record: the export
 // it kept, or the declaration it rendered
-export const isRendererKept = ({ code, renderedExports = [] }: RenderedModule): boolean =>
+const isRendererKept = ({ code, renderedExports = [] }: RenderedModule): boolean =>
   renderedExports.includes(RENDERER_EXPORT) || RENDERER_DECLARATION_REGEX.test(code ?? "");
 
 // The failure a build's client bundle raises under its declared mode, naming each module that keeps the renderer, or
