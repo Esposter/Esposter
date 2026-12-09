@@ -48,7 +48,7 @@ flowchart TD
 | `packages/shared/src/util/dom/checkIsNestedInteraction.ts`  | Whether a click belongs to something inside its container: a control, or a text selection   |
 | `apps/web/app/services/ui/constants.ts`                     | The context menu's browser selector and the drag-ignore selector                            |
 | `apps/web/app/components/Ui/DataTable/Index.vue`            | A row that opens on a click, through the guard                                              |
-| `apps/web/app/composables/onClickExceptDrag.ts`             | A click that was not a drag's end, through the guard                                        |
+| `apps/web/app/services/onClickExceptDrag.ts`                | A click that was not a drag's end, through the guard                                        |
 | `apps/web/app/composables/ui/useContextMenu.ts`             | Leaves a link and a field to the browser's own menu                                         |
 | `packages/shared/src/services/sanitizeHtml/sanitizeHtml.ts` | Writes the new tab and the fixed `rel` onto every link (`transformLink`)                    |
 | `vite/services/templateRestrictedSyntaxes.ts`               | Bans the bare `@click.stop` wall                                                            |
