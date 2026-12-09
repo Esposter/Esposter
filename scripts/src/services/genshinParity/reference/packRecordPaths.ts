@@ -10,7 +10,7 @@ import { readManifestFile } from "#src/services/genshinParity/reference/readMani
 import { writeManifestFile } from "#src/services/genshinParity/reference/writeManifestFile";
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { InvalidOperationError, Operation, settleAll, withFinalizerAsync } from "@esposter/shared";
-import { openAsBlob } from "node:fs";
+import { openAsBlob, rmSync } from "node:fs";
 import { copyFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -18,13 +18,20 @@ import { isAbsolute, join, relative, resolve, sep } from "node:path";
 // Stores the record files named on the command line, each streamed from its own path and uploaded to the buckets that
 // Lack it, then records each in the manifest's records section under its path relative to the parity folder, which a
 // Restore writes it back to. Each record is copied into a snapshot folder before it is hashed, and the snapshot is what
-// Is hashed and uploaded, so an edit to the original after its hash cannot reach a bucket under that hash's name
+// Is hashed and uploaded, so an edit to the original after its hash cannot reach a bucket under that hash's name. A dry
+// Run hashes the originals and copies nothing
 export const packRecordPaths = async (
   paths: string[],
   isDryRun: boolean,
   bucketClients: R2BucketClient[],
 ): Promise<RecordPathsOutcome> => {
-  const snapshotDirectory = await mkdtemp(join(tmpdir(), "parity-records-"));
+  const snapshotDirectory = isDryRun ? undefined : await mkdtemp(join(tmpdir(), "parity-records-"));
+  // An interrupt ends the process without running the finalizer, so the snapshot folder is removed on the way out
+  const removeOnInterrupt = () => {
+    if (snapshotDirectory !== undefined) rmSync(snapshotDirectory, { force: true, recursive: true });
+    process.exit(130);
+  };
+  if (snapshotDirectory !== undefined) process.once("SIGINT", removeOnInterrupt);
   const files = await withFinalizerAsync(
     () =>
       settleAll(
@@ -38,17 +45,32 @@ export const packRecordPaths = async (
               path,
               "is outside the parity folder, so a record has no place to restore it to",
             );
+          if (snapshotDirectory === undefined) {
+            const { bytes, extension, sha256 } = await packPathObject(absolutePath);
+            return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads: 0 };
+          }
+          // Each snapshot is removed once its own upload ends, so a run holds only the copies in flight
           const snapshotPath = join(snapshotDirectory, `${index}`);
           await copyFile(absolutePath, snapshotPath);
-          const { bytes, extension, sha256 } = await packPathObject(snapshotPath);
-          const uploads = isDryRun
-            ? 0
-            : await putReferenceObject(getObjectKey(sha256, extension), await openAsBlob(snapshotPath), bucketClients);
-          return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads };
+          return withFinalizerAsync(
+            async () => {
+              const { bytes, extension, sha256 } = await packPathObject(snapshotPath);
+              const uploads = await putReferenceObject(
+                getObjectKey(sha256, extension),
+                await openAsBlob(snapshotPath),
+                bucketClients,
+              );
+              return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads };
+            },
+            () => rm(snapshotPath, { force: true }),
+          );
         }),
         REFERENCE_PACK_CONCURRENCY,
       ),
-    () => rm(snapshotDirectory, { force: true, recursive: true }),
+    async () => {
+      process.off("SIGINT", removeOnInterrupt);
+      if (snapshotDirectory !== undefined) await rm(snapshotDirectory, { force: true, recursive: true });
+    },
   );
   // Two files packed under one path would be two rows the manifest's uniqueness check refuses on every later read,
   // So the pack stops here

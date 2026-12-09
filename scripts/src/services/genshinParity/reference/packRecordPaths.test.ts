@@ -1,23 +1,32 @@
 import { createMemoryR2BucketClient } from "#src/services/cloudflare/createMemoryR2BucketClient.test";
 import { packRecordPaths } from "#src/services/genshinParity/reference/packRecordPaths";
 import { createHash } from "node:crypto";
-import { rmSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, describe, expect, test, vi } from "vitest";
 
-// The parity folder is a temporary one, set before the constants that read it are imported
-const { directory } = await vi.hoisted(async () => {
+// The parity folder is a temporary one, set before the constants that read it are imported. The snapshot folder is
+// One of the temporary folder's own too, so what a run leaves in it is counted
+const { directory, hashedPaths, snapshotRoot } = await vi.hoisted(async () => {
   const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
   const { join: joinPath } = await import("node:path");
+  const { tmpdir } = await vi.importActual<typeof import("node:os")>("node:os");
   const folder = mkdtempSync(joinPath(tmpdir(), "parity-records-"));
   process.env.GENSHIN_PARITY_DIRECTORY = folder;
-  return { directory: folder };
+  return {
+    directory: folder,
+    hashedPaths: [] as string[],
+    snapshotRoot: mkdtempSync(joinPath(tmpdir(), "snapshots-")),
+  };
 });
 
 const EDITED_NAME = "edited.bin";
+const FAILING_NAME = "failing.bin";
+const DRY_RUN_NAME = "dry.bin";
 const ORIGINAL = "a";
 const EDITED = "b";
+
+vi.mock(import("node:os"), async (importOriginal) => ({ ...(await importOriginal()), tmpdir: () => snapshotRoot }));
 
 // The manifest is read and written in memory: its path comes from the repository, not the parity folder above
 vi.mock(import("#src/services/genshinParity/reference/readManifestFile"), async () => {
@@ -28,15 +37,17 @@ vi.mock(import("#src/services/genshinParity/reference/writeManifestFile"), () =>
   writeManifestFile: () => Promise.resolve(),
 }));
 
-// The record is edited once it has been hashed, so an upload that reads the original afterwards stores the edit
+// Each hash is recorded. The record is edited once its snapshot has been hashed, so an upload that reads the
+// Original afterwards would store the edit
 vi.mock(import("#src/services/genshinParity/reference/packPathObject"), async (importOriginal) => {
   const { packPathObject } =
     await importOriginal<typeof import("#src/services/genshinParity/reference/packPathObject")>();
   const { writeFileSync: write } = await import("node:fs");
   return {
     packPathObject: async (path: string) => {
+      hashedPaths.push(path);
       const packed = await packPathObject(path);
-      if (basename(path) === EDITED_NAME) write(path, EDITED);
+      if (path.startsWith(snapshotRoot)) write(join(directory, EDITED_NAME), EDITED);
       return packed;
     },
   };
@@ -47,6 +58,7 @@ const sha256Of = (text: string): string => createHash("sha256").update(text).dig
 describe(packRecordPaths, () => {
   afterAll(() => {
     rmSync(directory, { force: true, recursive: true });
+    rmSync(snapshotRoot, { force: true, recursive: true });
   });
 
   test("a record edited after it is hashed is stored as the bytes it was hashed from", async () => {
@@ -65,9 +77,39 @@ describe(packRecordPaths, () => {
     await packRecordPaths([path], false, [bucket]);
 
     expect(storedBodies).toStrictEqual([ORIGINAL]);
+    expect(readdirSync(snapshotRoot)).toStrictEqual([]);
 
     const [key] = bucket.store.keys();
 
     expect(key).toContain(sha256Of(ORIGINAL));
+  });
+
+  test("a record whose upload fails leaves no snapshot behind", async () => {
+    expect.hasAssertions();
+
+    const path = join(directory, FAILING_NAME);
+    writeFileSync(path, ORIGINAL);
+    const bucket = createMemoryR2BucketClient();
+    bucket.put = () => Promise.reject(new Error("the upload was refused"));
+
+    await expect(packRecordPaths([path], false, [bucket])).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[Error: the upload was refused]`,
+    );
+    expect(readdirSync(snapshotRoot)).toStrictEqual([]);
+  });
+
+  test("a dry run hashes each record where it is and copies none", async () => {
+    expect.hasAssertions();
+
+    const path = join(directory, DRY_RUN_NAME);
+    writeFileSync(path, ORIGINAL);
+    const bucket = createMemoryR2BucketClient();
+    const hashedBefore = hashedPaths.length;
+
+    await packRecordPaths([path], true, [bucket]);
+
+    expect(hashedPaths.slice(hashedBefore)).toStrictEqual([path]);
+    expect(bucket.store.size).toBe(0);
+    expect(readdirSync(snapshotRoot)).toStrictEqual([]);
   });
 });
