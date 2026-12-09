@@ -36,7 +36,7 @@ const trpcNuxtModule: [string, ModuleOptions] = [
 // The compiler of every component, with the TresJS element list and its dev lint off
 const vizeNuxtModule: NonNullable<NuxtConfig["modules"]>[number] = [
   "@vizejs/nuxt",
-  { compiler: { customElements: tresCustomElements }, lint: false },
+  { compiler: { customElements: tresCustomElements, vapor: false }, lint: false },
 ];
 // @TODO: https://github.com/vitest-dev/vitest/issues/11842 — add unplugin-pwa-nuxt to the Vitest branch below once a
 // Virtual id starting with `/` loads under Vitest on Windows. Unit tests need only the modules whose
