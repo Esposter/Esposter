@@ -27,7 +27,7 @@ import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
 import { startTestWorldSession } from "#src/store/session.fixture";
-import { STAMINA_MAX } from "genshin-engine";
+import { createIdleInputState, STAMINA_MAX } from "genshin-engine";
 import { assert, describe, expect, test, vi } from "vitest";
 import { nextTick, shallowRef } from "vue";
 
@@ -49,6 +49,7 @@ const createCombat = (
     ...roster,
   });
   const combat = useWorldCombat({
+    inputState: createIdleInputState(),
     enemyTables,
     onPartyDown: () => {},
     onPartyRevived: () => {},

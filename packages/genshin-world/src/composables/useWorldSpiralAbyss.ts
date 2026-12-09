@@ -11,6 +11,7 @@ import type { AbyssTables } from "#src/models/spiralAbyss/AbyssTables";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
 import type { Ref } from "vue";
 
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { applyAbyssBlessingReaction } from "#src/services/spiralAbyss/applyAbyssBlessingReaction";
 import { applyAbyssCarry } from "#src/services/spiralAbyss/applyAbyssCarry";
 import { checkIsAbyssChallengeCleared } from "#src/services/spiralAbyss/checkIsAbyssChallengeCleared";
@@ -29,9 +30,11 @@ import { getAbyssFloorsOffered } from "#src/services/spiralAbyss/getAbyssFloorsO
 import { readAbyssTables } from "#src/services/spiralAbyss/readAbyssTables";
 import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
 import { stepAbyssArena } from "#src/services/spiralAbyss/stepAbyssArena";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldPartyStore } from "#src/store/party";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -55,6 +58,10 @@ export const useWorldSpiralAbyss = ({
   bonusLines: Ref<AttributeLine[]>;
   savedProgressMap: ReadonlyMap<string, AbyssProgress>;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
@@ -254,6 +261,13 @@ export const useWorldSpiralAbyss = ({
     if (!isPlaying) return;
     settleAbyssArena(stepAbyssArena(arena, deltaMilliseconds / 1000));
   };
+  register(WorldFrameSlot.Abyss, ({ delta }) => {
+    stepAbyss({
+      deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
+      isPartyDown: false,
+      isPlaying: checkIsWorldInPlay() && abyssChoices.value === undefined,
+    });
+  });
 
   return {
     abyssBlessing,
@@ -266,6 +280,5 @@ export const useWorldSpiralAbyss = ({
     chooseAbyssBenediction,
     enterAbyssChamber,
     openAbyssEntrance,
-    stepAbyss,
   };
 };

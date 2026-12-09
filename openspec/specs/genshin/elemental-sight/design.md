@@ -35,7 +35,7 @@ flowchart TD
 - **The range spreads, then holds.** The radius grows at the spread speed from where the sight was turned on, and stops at the reach (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`).
 - **A walk past the limit turns it off.** The check is on the ground from the point it was turned on. Standing still keeps it on (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`). The wiki says it deactivates after moving a short distance (`{cache-root}/genshin-wiki/Page_Elemental_Sight.json` wikitext line 20).
 - **A press turns it off** at once, wherever the character stands (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`).
-- **A screen over the world turns it off.** The menus, the map and a talk end the sight, which a press turns on again (`packages/genshin-world/src/composables/useWorldFrame.ts`).
+- **A screen over the world turns it off.** The menus, the map and a talk end the sight, which a press turns on again (`packages/genshin-world/src/composables/useWorldElementalSight.ts`, whose step the frame runs while the world is in play).
 
 ## Decisions
 
@@ -70,7 +70,7 @@ flowchart TD
 | `packages/genshin-world/src/components/World/EnemyNameTags/Index.vue`       | The enemies' names over their heads, projected each frame                                     |
 | `packages/genshin-world/src/components/World/Windrise/Index.vue`            | The sight's scene and uniforms, written each frame from the screen                            |
 | `packages/genshin-world/src/components/World/Session/Index.vue`             | Holds the sight and the screens that end it                                                   |
-| `packages/genshin-world/src/composables/useWorldFrame.ts`                   | The frame step that turns the sight on while the key is held in the world, and off outside it |
+| `packages/genshin-world/src/composables/useWorldElementalSight.ts`          | The frame step that turns the sight on while the key is held in the world, and off outside it |
 
 ## Sources
 

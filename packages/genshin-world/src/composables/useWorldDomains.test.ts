@@ -79,6 +79,7 @@ describe(useWorldDomains, () => {
     const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
     const domains = useWorldDomains({
+      queueBossAttacks: () => {},
       clearedDomainIds: shallowRef(new Set<string>()),
       domainChallengeLevels: shallowRef(domainChallengeLevels),
       kitEffectState: { effects: [] },

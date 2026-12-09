@@ -11,6 +11,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { SeelieState } from "#src/models/puzzle/SeelieState";
 import { TimeTrialChallengeState } from "#src/models/puzzle/TimeTrialChallengeState";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { checkIsSeelieFollowed } from "#src/services/puzzle/checkIsSeelieFollowed";
 import { checkIsTimeTrialMarkerReached } from "#src/services/puzzle/checkIsTimeTrialMarkerReached";
@@ -27,6 +28,8 @@ import { stepSeelie } from "#src/services/puzzle/stepSeelie";
 import { stepTimeTrialChallenge } from "#src/services/puzzle/stepTimeTrialChallenge";
 import { strikeElementalMonument } from "#src/services/puzzle/strikeElementalMonument";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
+import { useWorldFrameStore } from "#src/store/frame";
+import { useWorldScreenStore } from "#src/store/screen";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -37,6 +40,10 @@ import { computed, ref, shallowRef } from "vue";
 // Solved, and the puzzles solved are the saved ones with each challenge solved in play added. The session starts it
 // With the places the regions hold and the save's, and stops it as it unmounts
 export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
   const puzzleSeelies = ref<Seelie[]>([]);
   const monumentMarkers = ref<MonumentMarker[]>([]);
   const timeTrialMarkers = ref<TimeTrialMarker[]>([]);
@@ -96,6 +103,7 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
     return challenge;
   };
   const start = (starting: {
+    getCharacterPosition: () => GroundPoint;
     monumentPlaces: readonly PuzzlePlace[];
     savedSettledSeelieIds: ReadonlySet<string>;
     savedSolvedPuzzleIds: ReadonlySet<string>;
@@ -103,6 +111,9 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
     shrinePlaces: readonly PuzzlePlace[];
     timeTrialPlaces: readonly PuzzlePlace[];
   }) => {
+    register(WorldFrameSlot.Puzzles, ({ delta }) => {
+      if (checkIsWorldInPlay()) stepWorldPuzzles(delta, starting.getCharacterPosition());
+    });
     savedSolvedPuzzleIds.value = starting.savedSolvedPuzzleIds;
     puzzleSeelies.value = starting.seelies.map((seelie) =>
       starting.savedSettledSeelieIds.has(seelie.id) ? { ...seelie, progress: 1, state: SeelieState.Settled } : seelie,

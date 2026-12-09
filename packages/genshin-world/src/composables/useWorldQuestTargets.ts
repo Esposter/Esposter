@@ -1,23 +1,31 @@
 import type { QuestMark } from "#src/models/quest/QuestMark";
 import type { WorldQuestTargetsOptions } from "#src/models/quest/WorldQuestTargetsOptions";
 
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { findQuestTargetPosition } from "#src/services/quest/findQuestTargetPosition";
 import { getEnteredGoToEvents } from "#src/services/quest/getEnteredGoToEvents";
 import { getQuestTargetId } from "#src/services/quest/getQuestTargetId";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { computeGroundDistance } from "genshin-engine";
+import { computeGroundDistance, InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { computed, watch } from "vue";
 
 // Where the quests' targets stand from the character: each go-to place the character steps into is a go-to event, and
 // The quests' distances and the navigated objective's mark are read off the regions in reach
-export const useWorldQuestTargets = ({ mapCamera, windrise }: WorldQuestTargetsOptions) => {
+export const useWorldQuestTargets = ({ inputState, mapCamera, windrise }: WorldQuestTargetsOptions) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
   const worldQuestsStore = useWorldQuestsStore();
-  const { questProgressMap, questsInProgress, questTargetId } = storeToRefs(worldQuestsStore);
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
+  const { questProgressMap, questsInProgress, questTargetId, trackedQuestId, trackerQuest } =
+    storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
   // A quest's go-to step is reached once the character steps into its place's radius, so each place it steps into is a
@@ -55,6 +63,10 @@ export const useWorldQuestTargets = ({ mapCamera, windrise }: WorldQuestTargetsO
       distance: computeGroundDistance(position, mapCamera.value),
       height: getGroundHeight(position.x, position.z) - getGroundHeight(x, z),
     };
+  });
+  register(WorldFrameSlot.QuestTracker, () => {
+    if (checkIsWorldInPlay() && trackerQuest.value && inputState.pressedActions.has(InputAction.QuestNavigation))
+      trackedQuestId.value = trackerQuest.value.id;
   });
   return { questDistanceMap, questMark };
 };

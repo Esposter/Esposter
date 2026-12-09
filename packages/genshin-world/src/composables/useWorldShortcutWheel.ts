@@ -1,14 +1,22 @@
 import type { ShortcutWheelStep } from "#src/models/shortcutWheel/ShortcutWheelStep";
+import type { InputState } from "genshin-engine";
 
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { ShortcutWheelDirectionCount } from "#src/models/shortcutWheel/ShortcutWheelDirectionCount";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { getShortcutWheelStep } from "#src/services/shortcutWheel/getShortcutWheelStep";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldScreenStore } from "#src/store/screen";
+import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";
 
-export const useWorldShortcutWheel = () => {
+export const useWorldShortcutWheel = ({ inputState }: { inputState: InputState }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
+  const { checkIsWorldInPlay } = worldScreenStore;
   // The shortcut wheel is open while its key is held in the world: the move points at an entry, and letting the key go
   // Opens that entry's screen
   const shortcutWheelDirectionCount = ShortcutWheelDirectionCount.Eight;
@@ -39,12 +47,15 @@ export const useWorldShortcutWheel = () => {
     isShortcutWheelOpen.value = false;
     shortcutWheelPickedIndex.value = undefined;
   };
+  register(WorldFrameSlot.ShortcutWheel, () => {
+    if (checkIsWorldInPlay())
+      stepShortcutWheel(
+        inputState.heldActions.has(InputAction.OpenShortcutWheel),
+        inputState.moveRight,
+        -inputState.moveForward,
+      );
+    else if (screenKind.value !== ScreenKind.World) closeShortcutWheel();
+  });
 
-  return {
-    closeShortcutWheel,
-    isShortcutWheelOpen,
-    shortcutWheelDirectionCount,
-    shortcutWheelPickedIndex,
-    stepShortcutWheel,
-  };
+  return { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedIndex };
 };

@@ -2,6 +2,9 @@ import type { HudFrame } from "#src/models/hud/HudFrame";
 import type { WorldHudFrameOptions } from "#src/models/hud/WorldHudFrameOptions";
 import type { MapCamera } from "#src/models/map/MapCamera";
 
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import { useWorldFrameStore } from "#src/store/frame";
+import { useWorldSessionStore } from "#src/store/session";
 import { useRafFn } from "@vueuse/core";
 import { FOLLOW_CAMERA_PIVOT_SHARE } from "genshin-engine";
 import { Euler, Vector3 } from "three";
@@ -12,10 +15,15 @@ export const useWorldHudFrame = ({
   characterBody,
   getCamera,
   getCapsuleHeight,
+  getEquippedGadgetCooldown,
   getStamina,
   origin,
   staminaMaximum,
 }: WorldHudFrameOptions) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldSessionStore = useWorldSessionStore();
+  const { getWorldNow } = worldSessionStore;
   // The character's ground point in world metres, the yaw the view faces and the yaw the character faces, for the map
   // And the minimap, read each frame and handed on only when one moved, so a still player re-renders nothing
   const mapCamera = shallowRef<MapCamera>({ facing: 0, x: 0, yaw: 0, z: 0 });
@@ -28,6 +36,12 @@ export const useWorldHudFrame = ({
     seconds: 0,
     sheerCold: 0,
     stamina: staminaMaximum.value,
+  });
+  register(WorldFrameSlot.HudSeconds, ({ elapsed }) => {
+    hudFrame.seconds = elapsed;
+  });
+  register(WorldFrameSlot.GadgetCooldown, () => {
+    hudFrame.gadgetCooldown = getEquippedGadgetCooldown(getWorldNow());
   });
   const cameraEuler = new Euler();
   const pivot = new Vector3();

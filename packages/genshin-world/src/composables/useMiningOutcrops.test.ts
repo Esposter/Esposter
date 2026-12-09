@@ -36,7 +36,7 @@ describe(useMiningOutcrops, () => {
     startTestAdventureRank(30);
     const worldPickupsStore = useWorldPickupsStore();
     const breakOre = vi.spyOn(worldPickupsStore, "breakOre").mockImplementation(() => {});
-    const mining = useMiningOutcrops({ regionIds: ref<string[]>([]), savedMinedOutcrops });
+    const mining = useMiningOutcrops({ kitRandom: () => 0, regionIds: ref<string[]>([]), savedMinedOutcrops });
     mining.placesMap.value = new Map([["mondstadt", places]]);
     return { breakOre, mining, now };
   };

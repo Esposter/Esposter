@@ -96,6 +96,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const { start: startPuzzles } = worldPuzzlesStore;
   // A Seelie settles where the save names it, so each settled id stands for one Seelie
   startPuzzles({
+    getCharacterPosition: () => ({ x: 0, z: 0 }),
     monumentPlaces: [],
     savedSettledSeelieIds: savedState.settledSeelieIds,
     savedSolvedPuzzleIds: savedState.solvedPuzzleIds,

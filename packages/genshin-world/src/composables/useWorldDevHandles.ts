@@ -2,6 +2,7 @@ import type { WorldDevHandleOptions } from "#src/models/world/WorldDevHandleOpti
 import type { Except } from "type-fest";
 
 import { useDevRegistration } from "#src/composables/useDevRegistration";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { createBagCommand } from "#src/services/dev/commands/createBagCommand";
 import { createHealCommand } from "#src/services/dev/commands/createHealCommand";
 import { createHoldCommand } from "#src/services/dev/commands/createHoldCommand";
@@ -14,6 +15,7 @@ import { createTimeCommand } from "#src/services/dev/commands/createTimeCommand"
 import { createTimescaleCommand } from "#src/services/dev/commands/createTimescaleCommand";
 import { DEV_SCENARIOS } from "#src/services/dev/scenarios/constants";
 import { useWorldArchiveStore } from "#src/store/archive";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldQuestsStore } from "#src/store/quests";
@@ -38,6 +40,8 @@ export const useWorldDevHandles = ({
   "body" | "catalogue" | "devRegistry" | "getCharacterName" | "getGameClock" | "getWeather" | "inputTarget"
 >) => {
   const frameListeners = new Set<(deltaSeconds: number) => void>();
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldArchiveStore = useWorldArchiveStore();
   const { archiveKillsMap } = storeToRefs(worldArchiveStore);
   const worldMapStore = useWorldMapStore();
@@ -94,9 +98,7 @@ export const useWorldDevHandles = ({
     devRegistry,
   });
 
-  return {
-    stepHolds: (deltaSeconds: number) => {
-      for (const listener of frameListeners) listener(deltaSeconds);
-    },
-  };
+  register(WorldFrameSlot.Holds, ({ delta }) => {
+    for (const listener of frameListeners) listener(delta);
+  });
 };

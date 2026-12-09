@@ -9,12 +9,14 @@ import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
 import type { BlossomClaimPrompt } from "#src/models/originalResin/BlossomClaimPrompt";
+import type { Object3D } from "three";
 import type { Ref } from "vue";
 
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { OutcropEvent } from "#src/models/leyLine/OutcropEvent";
 import { OutcropStage } from "#src/models/leyLine/OutcropStage";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { checkIsGameDataKey } from "#src/services/data/checkIsGameDataKey";
 import { gainCompanionshipExp } from "#src/services/friendship/gainCompanionshipExp";
 import { advanceOutcrop } from "#src/services/leyLine/advanceOutcrop";
@@ -33,9 +35,11 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { drawRewardItems } from "#src/services/reward/drawRewardItems";
 import { checkIsDailyResetDayCurrent } from "#src/services/time/checkIsDailyResetDayCurrent";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldPartyStore } from "#src/store/party";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -50,14 +54,22 @@ import { computed, shallowRef } from "vue";
 // The bag and the wallet, gives the deployed team the claim's Companionship EXP, and moves the outcrop on within
 // Its region. A claim the holdings or the bag cannot pay whole is refused, and the blossom stays
 export const useWorldOutcrops = ({
+  characterBody,
   enemyMap,
+  kitRandom,
   placesMap,
   regionCityIds,
 }: {
+  characterBody: Object3D;
   enemyMap: ReadonlyMap<string, Enemy>;
+  kitRandom: () => number;
   placesMap: Readonly<Ref<ReadonlyMap<string, OutcropPlacement[]>>>;
   regionCityIds: RegionCityIds;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
   const worldPartyStore = useWorldPartyStore();
   const { characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
@@ -73,6 +85,7 @@ export const useWorldOutcrops = ({
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { events, setInventory, setWallet } = worldSessionStore;
+  const { getWorldNow } = worldSessionStore;
   const outcrops = shallowRef<Outcrop[]>([]);
   // Every loaded region's places in one list, and the region each place stands in, as the places' ids are the map's own
   const placements = computed(() => [...placesMap.value.values()].flat());
@@ -178,6 +191,12 @@ export const useWorldOutcrops = ({
       applyEvent(placeId, OutcropEvent.Touched);
     }
   };
+  register(WorldFrameSlot.DayOutcrops, () => {
+    if (checkIsWorldInPlay()) drawDayOutcrops(getWorldNow(), kitRandom);
+  });
+  register(WorldFrameSlot.OutcropTouch, () => {
+    if (checkIsWorldInPlay()) touchOutcropsNear(characterBody.position.x, characterBody.position.z, kitRandom);
+  });
   // A defeated enemy counts as down whether or not the enemies still hold it, so the last of a camp reveals its blossom
   events.on("defeatEnemy", (enemy) => {
     const enemies = [

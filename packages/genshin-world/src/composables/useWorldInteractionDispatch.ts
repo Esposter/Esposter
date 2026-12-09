@@ -3,6 +3,7 @@ import type { WorldInteractionDispatchOptions } from "#src/models/interaction/Wo
 
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { getViewpointInteractableId } from "#src/services/archive/getViewpointInteractableId";
 import { COOKING_PROCESSING_INTERACTABLE_ID, COOKING_STOVE_INTERACTABLE_ID } from "#src/services/cooking/constants";
 import { listOpenCookingRecipes } from "#src/services/cooking/listOpenCookingRecipes";
@@ -17,17 +18,21 @@ import { checkIsVendorHourOpen } from "#src/services/shop/checkIsVendorHourOpen"
 import { checkIsVendorShopOpen } from "#src/services/shop/checkIsVendorShopOpen";
 import { VendorShopIdMap } from "#src/services/shop/VendorShopIdMap";
 import { ABYSS_ENTRANCE_INTERACTABLE_ID } from "#src/services/spiralAbyss/constants";
+import { OCULUS_REGION_ID } from "#src/services/statue/constants";
 import { getStatueRegionId } from "#src/services/statue/getStatueRegionId";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldForgeStore } from "#src/store/forge";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMapStore } from "#src/store/map";
+import { useWorldPartyStore } from "#src/store/party";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldReputationStore } from "#src/store/reputation";
+import { useWorldRestorativePowerStore } from "#src/store/restorativePower";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
@@ -45,9 +50,12 @@ export const useWorldInteractionDispatch = ({
   frostbearingTreeLevels,
   frostbearingTreePlaces,
   getGameClockMinutes,
+  getMemberMaxHealth,
   getResidents,
   getTalkDuelGameId,
   grantRewards,
+  inputState,
+  interactionPrompts,
   offeringLandmarks,
   offeringProgressMap,
   offerOffering,
@@ -59,6 +67,7 @@ export const useWorldInteractionDispatch = ({
   openShrineById,
   openTrounceBlossomClaim,
   random,
+  readInteraction,
   talk,
   talkDuelGameId,
   talkMap,
@@ -66,10 +75,17 @@ export const useWorldInteractionDispatch = ({
   trounceBlossoms,
   unlockedDomainEntrances,
 }: WorldInteractionDispatchOptions) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldPartyStore = useWorldPartyStore();
+  const { party } = worldPartyStore;
+  const worldRestorativePowerStore = useWorldRestorativePowerStore();
+  const { stepAutoRecover } = worldRestorativePowerStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
+  const { checkIsWorldInPlay } = worldScreenStore;
   const worldChestsStore = useWorldChestsStore();
   const { digChestById, openChestById } = worldChestsStore;
   const worldCookingStore = useWorldCookingStore();
@@ -86,7 +102,7 @@ export const useWorldInteractionDispatch = ({
   const { reputation, reputationLevel } = storeToRefs(worldReputationStore);
   const { drawReputationOffer } = worldReputationStore;
   const worldStatuesStore = useWorldStatuesStore();
-  const { openWorship, resonateStatue } = worldStatuesStore;
+  const { collectOculus, findTouchedOculus, openWorship, resonateStatue } = worldStatuesStore;
   const worldMapStore = useWorldMapStore();
   const { unlockedLandmarkIds } = storeToRefs(worldMapStore);
   const { activateLandmark, jumpTo } = worldMapStore;
@@ -203,5 +219,20 @@ export const useWorldInteractionDispatch = ({
     } else if (interactable?.kind === InteractionKind.Use) screenKind.value = ScreenKind.Crafting;
     else if (interactable?.kind === InteractionKind.Talk) openTalk(interactable.id);
   };
-  return { dispatchInteraction };
+  // The player's reach in the world, read once a frame: the Oculus the body touches is collected, the statue in reach
+  // Restores the party, and the interactable the prompts select is dispatched last, as it may open a screen
+  const stepInteraction = (deltaSeconds: number) => {
+    const interactable = readInteraction(inputState, deltaSeconds);
+    const touchedOculus = findTouchedOculus();
+    if (touchedOculus) collectOculus(OCULUS_REGION_ID, touchedOculus);
+    const isNearStatue = interactionPrompts.value.interactables.some(
+      ({ id, kind }) =>
+        kind === InteractionKind.Activate && unlockedLandmarkIds.value.has(id) && getStatueRegionId(id) !== undefined,
+    );
+    stepAutoRecover({ deltaSeconds, getMaxHealth: getMemberMaxHealth, isNearStatue, party });
+    dispatchInteraction(interactable);
+  };
+  register(WorldFrameSlot.Interaction, ({ delta }) => {
+    if (checkIsWorldInPlay()) stepInteraction(delta);
+  });
 };

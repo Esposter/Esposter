@@ -8,8 +8,11 @@ import type { FishingUnlock } from "#src/models/fishing/FishingUnlock";
 import type { FishProficient } from "#src/models/fishing/FishProficient";
 import type { FishReward } from "#src/models/fishing/FishReward";
 import type { FishRod } from "#src/models/fishing/FishRod";
+import type { InputState } from "genshin-engine";
 
 import { FishingPhase } from "#src/models/fishing/FishingPhase";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { addFishingCatch } from "#src/services/fishing/addFishingCatch";
 import { checkIsFishingOpen } from "#src/services/fishing/checkIsFishingOpen";
 import { computeFishingCatchAts } from "#src/services/fishing/computeFishingCatchAts";
@@ -36,9 +39,12 @@ import { startFishingCast } from "#src/services/fishing/startFishingCast";
 import { stepFishingCast } from "#src/services/fishing/stepFishingCast";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { computeGameHour } from "#src/services/time/computeGameHour";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -46,14 +52,22 @@ import { computed, shallowRef } from "vue";
 // Fished, and the catch it puts in the bag. Each stock's catches are held until they return, so a stock refills fish by
 // Fish. The game's tables are read once as the world starts
 export const useWorldFishing = ({
+  checkIsPaused,
   getRegionIds,
+  inputState,
   random,
   savedFishingCatchAts,
 }: {
+  checkIsPaused: () => boolean;
   getRegionIds: () => string[];
+  inputState: InputState;
   random: () => number;
   savedFishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { screenKind } = storeToRefs(worldScreenStore);
   const worldQuestsStore = useWorldQuestsStore();
   const { questProgressMap, quests } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
@@ -207,6 +221,14 @@ export const useWorldFishing = ({
       cast.value = undefined;
     } else cast.value = next.phase === FishingPhase.Aiming || next.phase === FishingPhase.Lost ? undefined : next;
   };
+  register(WorldFrameSlot.Fishing, ({ delta }) => {
+    if (!checkIsPaused() && screenKind.value === ScreenKind.Fishing)
+      stepFishing({
+        isReeling: inputState.heldActions.has(InputAction.NormalAttack),
+        isStruck: inputState.pressedActions.has(InputAction.NormalAttack),
+        seconds: delta,
+      });
+  });
   // The cast as the fishing view shows it: its phase, the tension on the bar and the zone it is held in
   const castView = computed(() =>
     cast.value === undefined
@@ -249,6 +271,5 @@ export const useWorldFishing = ({
     fishingScene,
     isFishingOpen,
     openFishingPoint,
-    stepFishing,
   };
 };

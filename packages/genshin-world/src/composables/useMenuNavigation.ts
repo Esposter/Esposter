@@ -2,6 +2,7 @@ import type { InputState } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { MenuDirection } from "#src/models/menu/MenuDirection";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import {
   LIST_SCREEN_TAB_STEP_EVENT,
   MENU_FOCUSABLE_SELECTOR,
@@ -11,6 +12,7 @@ import {
 } from "#src/services/menu/constants";
 import { findMenuFocusTarget } from "#src/services/menu/findMenuFocusTarget";
 import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
@@ -35,6 +37,8 @@ export const useMenuNavigation = ({
   inputState: InputState;
   root: Readonly<Ref<HTMLElement | null>>;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
   // Whether the last input was the pointer's, which a control focused for it draws no ring for
@@ -128,5 +132,7 @@ export const useMenuNavigation = ({
       moveFocus(direction);
     }
   };
-  return { stepMenuNavigation };
+  register(WorldFrameSlot.MenuNavigation, ({ delta }) => {
+    stepMenuNavigation(delta);
+  });
 };

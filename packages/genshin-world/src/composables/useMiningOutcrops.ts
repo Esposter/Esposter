@@ -4,6 +4,7 @@ import type { OreHit } from "#src/models/gathering/OreHit";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { Ref } from "vue";
 
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { computeDailyMiningOutcrops } from "#src/services/gathering/computeDailyMiningOutcrops";
 import { computeStandingMiningOutcrops } from "#src/services/gathering/computeStandingMiningOutcrops";
 import { OreItemIdBreakPoiseMap } from "#src/services/gathering/OreItemIdBreakPoiseMap";
@@ -14,7 +15,9 @@ import { checkIsMiningOutcropStanding } from "#src/services/leyLine/checkIsMinin
 import { computeLastMiningOutcropDraw } from "#src/services/leyLine/computeLastMiningOutcropDraw";
 import { computeNextMiningOutcropRespawn } from "#src/services/leyLine/computeNextMiningOutcropRespawn";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldPickupsStore } from "#src/store/pickups";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
@@ -25,16 +28,22 @@ import { computed, shallowRef } from "vue";
 // Sets its outcrops to stand at them until the next draw. A strike breaks one like an ore, dropping its Magical Crystal
 // Chunks and leaving it gone until its respawn. The mined ones are the save's, held until then
 export const useMiningOutcrops = ({
+  kitRandom,
   regionIds,
   savedMinedOutcrops,
 }: {
+  kitRandom: () => number;
   regionIds: Readonly<Ref<string[]>>;
   savedMinedOutcrops: readonly MinedOutcrop[];
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldPickupsStore = useWorldPickupsStore();
   const { breakOre } = worldPickupsStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { rank } = storeToRefs(worldAdventureRankStore);
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
   // Each region's places, read as the world loads it. A region no publish wrote holds none, so it draws none
@@ -127,5 +136,8 @@ export const useMiningOutcrops = ({
   const minedOutcrops = computed<MinedOutcrop[]>(() =>
     Array.from(minedAtMap.value, ([id, minedAt]) => ({ id, minedAt })),
   );
+  register(WorldFrameSlot.MiningOutcrops, () => {
+    if (checkIsWorldInPlay()) refreshMiningOutcrops(getWorldNow(), kitRandom);
+  });
   return { minedOutcrops, placesMap, refreshMiningOutcrops, standingMiningOutcrops, strikeMiningOutcrops };
 };

@@ -9,6 +9,7 @@ import type { Object3D } from "three";
 import type { Ref } from "vue";
 
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLevels";
 import { computeDomainChallengeElapsed } from "#src/services/domains/computeDomainChallengeElapsed";
 import { computeDomainScenePose } from "#src/services/domains/computeDomainScenePose";
@@ -20,12 +21,13 @@ import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { claimTrialStageReward } from "#src/services/trial/claimTrialStageReward";
 import { TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS } from "#src/services/trial/constants";
 import { createTrialCharacter } from "#src/services/trial/createTrialCharacter";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -50,8 +52,10 @@ export const useWorldTrials = ({
   const { party } = worldPartyStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
-  const { closeScreen } = worldScreenStore;
+  const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldMapStore = useWorldMapStore();
   const { jumpTo } = worldMapStore;
   const worldSessionStore = useWorldSessionStore();
@@ -195,6 +199,14 @@ export const useWorldTrials = ({
       }),
     );
   };
+  register(WorldFrameSlot.Trial, ({ delta }) => {
+    const returnPose = stepTrial({
+      deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
+      isPartyDown: false,
+      isPlaying: checkIsWorldInPlay(),
+    });
+    if (returnPose) jumpTo(returnPose);
+  });
   return {
     enterTrial,
     openTrial,

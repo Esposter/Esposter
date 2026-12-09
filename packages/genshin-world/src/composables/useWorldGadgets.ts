@@ -2,17 +2,22 @@ import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { CooldownGroupReadyAtMap } from "#src/models/gadget/CooldownGroupReadyAtMap";
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
-import type { GroundPoint } from "genshin-engine";
+import type { GroundPoint, InputState } from "genshin-engine";
+import type { Object3D } from "three";
 import type { Ref } from "vue";
 
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { checkIsQuickSwapOpen } from "#src/services/gadget/checkIsQuickSwapOpen";
 import { computeDetectorTarget } from "#src/services/gadget/computeDetectorTarget";
 import { getGadgetCooldownSeconds } from "#src/services/gadget/getGadgetCooldownSeconds";
 import { quickUseGadget } from "#src/services/gadget/quickUseGadget";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { stepQuickUseHeldSeconds } from "#src/services/gadget/stepQuickUseHeldSeconds";
+import { useWorldFrameStore } from "#src/store/frame";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -21,20 +26,32 @@ import { computed, shallowRef } from "vue";
 // Than a wrong one. A used detector's target is read from the places of the region it names, or of the region the
 // Player Stands in when it names none, which the world holds once the region is in reach
 export const useWorldGadgets = ({
+  characterBody,
   getRegionChestPlaces,
   getRegionIdAt,
   getRegionPuzzlePlaces,
+  inputState,
   openedChestIds,
+  placeUsedGadget,
   settledSeelieIds,
 }: {
+  characterBody: Object3D;
   getRegionChestPlaces: (regionId: string) => readonly ChestPlace[];
   getRegionIdAt: (position: GroundPoint) => string;
   getRegionPuzzlePlaces: (regionId: string) => readonly PuzzlePlace[];
+  inputState: InputState;
   openedChestIds: Readonly<Ref<ReadonlySet<string>>>;
+  // Places the gadget the player used at the feet it was used at, in the home realm or the open world
+  placeUsedGadget: (usedGadget: GadgetRow | undefined, feet: GroundPoint) => void;
   settledSeelieIds: Readonly<Ref<ReadonlySet<string>>>;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory } = storeToRefs(worldSessionStore);
+  const { getWorldNow } = worldSessionStore;
   const gadgetRows = shallowRef<GadgetRow[]>([]);
   getSynchronizedFunction(() =>
     getResultAsync(() => readGadgetRows(worldSessionStore.gameDataBaseUrl)).match(
@@ -100,5 +117,17 @@ export const useWorldGadgets = ({
     isQuickSwapOpen.value = checkIsQuickSwapOpen(quickUseHeldSeconds);
     return usedGadget;
   };
+  register(WorldFrameSlot.QuickUse, ({ delta }) => {
+    const usedGadget = stepQuickUse({
+      isActive: checkIsWorldInPlay(),
+      isHeld:
+        inputState.heldActions.has(InputAction.QuickUseGadget) ||
+        inputState.pressedActions.has(InputAction.QuickUseGadget),
+      now: getWorldNow(),
+      position: characterBody.position,
+      seconds: delta,
+    });
+    placeUsedGadget(usedGadget, characterBody.position);
+  });
   return { detectorTarget, equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen, stepQuickUse };
 };

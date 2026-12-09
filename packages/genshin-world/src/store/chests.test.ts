@@ -71,6 +71,7 @@ describe(useWorldChestsStore, () => {
   const LIYUE_CHESTS_URL = getHostedAssetUrl(gameDataBaseUrl, getGameDataRecord(GameDataKeys.chests.liyue));
   const TIME_TRIAL_ID = "time-trial";
   const puzzleOptions: Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0] = {
+    getCharacterPosition: () => ({ x: 0, z: 0 }),
     monumentPlaces: [],
     savedSettledSeelieIds: new Set([SEELIE_ID]),
     savedSolvedPuzzleIds: new Set(),

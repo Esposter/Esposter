@@ -1,5 +1,7 @@
 import type { Talk } from "#src/models/dialogue/Talk";
 import type { HomeRealmToggleOptions } from "#src/models/home/HomeRealmToggleOptions";
+import type { Interactable } from "#src/models/interaction/Interactable";
+import type { InteractionPrompts } from "#src/models/interaction/InteractionPrompts";
 import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { OfferingKind } from "#src/models/offering/OfferingKind";
 import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
@@ -9,6 +11,7 @@ import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { Resident } from "#src/models/world/Resident";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
+import type { InputState } from "genshin-engine";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 
@@ -22,9 +25,12 @@ export interface WorldInteractionDispatchOptions {
   frostbearingTreeLevels: readonly OfferingLevel[];
   frostbearingTreePlaces: readonly FrostbearingTreePlace[];
   getGameClockMinutes: () => number | undefined;
+  getMemberMaxHealth: (characterId: number) => number | undefined;
   getResidents: () => Resident[];
   getTalkDuelGameId: (talkId: string) => number | undefined;
   grantRewards: (rewards: QuestRewardItem[]) => void;
+  inputState: InputState;
+  interactionPrompts: Readonly<Ref<InteractionPrompts>>;
   offeringLandmarks: Readonly<Ref<readonly OfferingLandmark[]>>;
   offeringProgressMap: Readonly<Ref<ReadonlyMap<string, OfferingProgressSave>>>;
   offerOffering: (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) => void;
@@ -36,6 +42,7 @@ export interface WorldInteractionDispatchOptions {
   openShrineById: (shrineId: string) => void;
   openTrounceBlossomClaim: (spawnKey: string, now: Temporal.Instant) => void;
   random: () => number;
+  readInteraction: (inputState: InputState, frameSeconds: number) => Interactable | undefined;
   talk: Ref<Talk | undefined>;
   talkDuelGameId: Ref<number | undefined>;
   talkMap: Readonly<Ref<ReadonlyMap<string, Talk>>>;

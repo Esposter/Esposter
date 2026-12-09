@@ -9,6 +9,8 @@ import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { createIdleInputState } from "genshin-engine";
+import { Object3D } from "three";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 
@@ -46,10 +48,13 @@ describe(useWorldGadgets, () => {
       { inventory: { ...EMPTY_INVENTORY, equippedGadgetItemId: GADGET.id }, wallet: { ...EMPTY_WALLET } },
     );
     const { stepQuickUse } = useWorldGadgets({
+      characterBody: new Object3D(),
       getRegionChestPlaces: () => [],
       getRegionIdAt: () => "",
       getRegionPuzzlePlaces: () => [],
+      inputState: createIdleInputState(),
       openedChestIds: shallowRef(new Set()),
+      placeUsedGadget: () => {},
       settledSeelieIds: shallowRef(new Set()),
     });
     await flushReads();
@@ -68,10 +73,13 @@ describe(useWorldGadgets, () => {
       { inventory: { ...EMPTY_INVENTORY, equippedGadgetItemId: GADGET.id }, wallet: { ...EMPTY_WALLET } },
     );
     const { detectorTarget, stepQuickUse } = useWorldGadgets({
+      characterBody: new Object3D(),
       getRegionChestPlaces: () => [],
       getRegionIdAt: () => "mondstadt",
       getRegionPuzzlePlaces: (regionId) => (regionId === "mondstadt" ? [seelie] : []),
+      inputState: createIdleInputState(),
       openedChestIds: shallowRef(new Set()),
+      placeUsedGadget: () => {},
       settledSeelieIds: shallowRef(new Set()),
     });
     await flushReads();

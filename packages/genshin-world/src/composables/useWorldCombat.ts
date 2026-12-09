@@ -10,13 +10,17 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { Element } from "#src/models/shared/Element";
 import type { WildlifePlace } from "#src/models/wildlife/WildlifePlace";
+import type { InputState } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import { startBossMove } from "#src/services/bosses/startBossMove";
 import { getCharacterElement } from "#src/services/character/getCharacterElement";
 import { WORLD_RANDOM_SEED } from "#src/services/constants";
+import { checkIsEnemyKindId } from "#src/services/enemy/checkIsEnemyKindId";
 import { getEnemyDroppedItems } from "#src/services/enemy/getEnemyDroppedItems";
 import { getSpawnKey } from "#src/services/enemy/getSpawnKey";
 import { computeEnemyStrikeDamage } from "#src/services/kit/computeEnemyStrikeDamage";
@@ -28,17 +32,25 @@ import { getSkillReadySeconds } from "#src/services/kit/getSkillReadySeconds";
 import { hitPartyMember } from "#src/services/kit/hitPartyMember";
 import { strikePartyMember } from "#src/services/kit/strikePartyMember";
 import { checkIsPartyDown } from "#src/services/party/checkIsPartyDown";
-import { IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER } from "#src/services/party/constants";
+import {
+  IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER,
+  PARTY_MEMBER_BURST_INPUT_ACTIONS,
+  PARTY_MEMBER_INPUT_ACTIONS,
+} from "#src/services/party/constants";
 import { getDeployedElements } from "#src/services/party/getDeployedElements";
 import { getElementalResonances } from "#src/services/party/getElementalResonances";
 import { getImpetuousWindsMultiplier } from "#src/services/party/getImpetuousWindsMultiplier";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { reviveParty } from "#src/services/party/reviveParty";
+import { switchPartyMember } from "#src/services/party/switchPartyMember";
 import { chargePartyMember } from "#src/services/wildlife/chargePartyMember";
 import { createWildlife } from "#src/services/wildlife/createWildlife";
 import { getCharacterLocomotion } from "#src/services/world/locomotion/getCharacterLocomotion";
+import { useWorldEnemyKindMovesStore } from "#src/store/enemyKindMoves";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldPickupsStore } from "#src/store/pickups";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { createSeededRandom, createStamina, LocomotionState } from "genshin-engine";
@@ -50,6 +62,7 @@ import { computed, shallowReactive, watch } from "vue";
 // A doing the quests count, and a team that falls opens the game over screen, whose revive the host places
 export const useWorldCombat = ({
   enemyTables,
+  inputState,
   onPartyDown,
   onPartyRevived,
   partyBonusLines,
@@ -60,6 +73,7 @@ export const useWorldCombat = ({
   wildlifePlaces,
 }: {
   enemyTables: EnemyTables;
+  inputState: InputState;
   onPartyDown: () => void;
   onPartyRevived: () => void;
   // The bonuses the whole party holds from the Spiral Abyss's chamber, which every character of the party takes
@@ -81,6 +95,12 @@ export const useWorldCombat = ({
   const worldPartyStore = useWorldPartyStore();
   const { activeCharacterId, characterIdKitMap, characters, deployedCharacterIds } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay } = worldScreenStore;
+  const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
+  const { enemyKindMovesMap } = storeToRefs(worldEnemyKindMovesStore);
   // How the character on the field moves, its body type's
   const locomotion = computed(() => getCharacterLocomotion(activeCharacterId.value, statTables.characterDataMap));
   // Each character's combat once its kit is built, a character whose kit has not arrived having none yet. The character
@@ -275,6 +295,37 @@ export const useWorldCombat = ({
       ? getKitMaxHealth(combatant, kitContext.kitEffectState.effects, party, kitContext.characterIdCombatantMap)
       : undefined;
   };
+  // The boss attacks the challenges name are queued by their steps, and started on every enemy that makes them once the
+  // Frame's challenges have run
+  let pendingBossAttacks: string[] = [];
+  const queueBossAttacks = (attacks: string[]) => {
+    pendingBossAttacks = [...pendingBossAttacks, ...attacks];
+  };
+  // Each attack a phase's end names starts on whichever boss makes it, and a name no boss makes starts nothing
+  const startBossMoves = (attacks: readonly string[]) => {
+    for (const attack of attacks)
+      for (const enemy of kitContext.enemyMap.values())
+        startBossMove(
+          enemy,
+          checkIsEnemyKindId(enemy.enemyKindId) ? (enemyKindMovesMap.value[enemy.enemyKindId] ?? []) : [],
+          attack,
+        );
+  };
+  register(WorldFrameSlot.BossMoves, () => {
+    const attacks = pendingBossAttacks;
+    pendingBossAttacks = [];
+    startBossMoves(attacks);
+  });
+  // A switch with a burst switches as a plain one does, so its member is on the field when the kit reads the burst
+  register(WorldFrameSlot.PartySwitch, ({ elapsed }) => {
+    const partyMemberIndex = PARTY_MEMBER_INPUT_ACTIONS.findIndex(
+      (action, index) =>
+        inputState.pressedActions.has(action) ||
+        inputState.pressedActions.has(PARTY_MEMBER_BURST_INPUT_ACTIONS[index] ?? action),
+    );
+    if (checkIsWorldInPlay() && partyMemberIndex !== -1)
+      switchPartyMember(party, partyMemberIndex, elapsed, kitContext.kitEffectState.effects);
+  });
   return {
     chargeParty,
     clearKitEffects,
@@ -284,6 +335,7 @@ export const useWorldCombat = ({
     hudMember,
     kitContext,
     locomotion,
+    queueBossAttacks,
     respawnParty,
     reviveFallenParty,
     strikeParty,

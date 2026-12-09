@@ -63,6 +63,7 @@ describe(useWorldShrines, () => {
     const { inventory } = storeToRefs(worldSessionStore);
     const worldPuzzlesStore = useWorldPuzzlesStore();
     worldPuzzlesStore.start({
+      getCharacterPosition: () => ({ x: 0, z: 0 }),
       monumentPlaces: [],
       savedSettledSeelieIds: new Set(),
       savedSolvedPuzzleIds: new Set(),

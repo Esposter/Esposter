@@ -33,6 +33,7 @@ import { useWorldStatuesStore } from "#src/store/statues";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";
+import { Object3D } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { nextTick, ref } from "vue";
 
@@ -97,7 +98,13 @@ describe(useWorldOutcrops, () => {
     );
     startTestWorldGround();
     const enemyMap = new Map<string, Enemy>();
-    const outcrops = useWorldOutcrops({ enemyMap, placesMap, regionCityIds });
+    const outcrops = useWorldOutcrops({
+      characterBody: new Object3D(),
+      enemyMap,
+      kitRandom: () => 0,
+      placesMap,
+      regionCityIds,
+    });
     useEnemySpawns({
       bossDefeatMap: new Map(),
       enemyMap,

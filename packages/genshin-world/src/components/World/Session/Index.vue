@@ -4,7 +4,6 @@ import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
-import type { ElementalSight } from "#src/models/sight/ElementalSight";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 import type { TresCanvasInstance } from "@tresjs/core";
@@ -63,10 +62,10 @@ import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
 import { useWorldDishes } from "#src/composables/useWorldDishes";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { useWorldDomains } from "#src/composables/useWorldDomains";
+import { useWorldElementalSight } from "#src/composables/useWorldElementalSight";
 import { useWorldExpeditionRoster } from "#src/composables/useWorldExpeditionRoster";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { useWorldFishing } from "#src/composables/useWorldFishing";
-import { useWorldFrame } from "#src/composables/useWorldFrame";
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
 import { useWorldHudFrame } from "#src/composables/useWorldHudFrame";
@@ -114,6 +113,7 @@ import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
 import { useWorldExpeditionStore } from "#src/store/expedition";
 import { useWorldForgeStore } from "#src/store/forge";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMailStore } from "#src/store/mail";
@@ -216,10 +216,17 @@ const isWitnessed = witness !== null;
 const { own } = useOwnedResources();
 const input = own(createInput(createWindowInputTarget(window)));
 const inputState = input.readInput(0);
+// The frame runs the steps the features it moves register, from the canvas's loop. It reads the keys first, and it is
+// Cleared as the session unmounts, so no step outlives the features it moves
+const worldFrameStore = useWorldFrameStore();
+const { start: startFrame, stepFrame, stop: stopFrame } = worldFrameStore;
+startFrame(input);
+onUnmounted(stopFrame);
 // What is open over the world, one screen at a time, and what it does to the world under it
 const worldScreenStore = useWorldScreenStore();
 const { screenKind } = storeToRefs(worldScreenStore);
-const { closeScreen } = worldScreenStore;
+const { closeScreen, start: startScreen } = worldScreenStore;
+startScreen(() => isPaused, inputState);
 // The next session starts on the world, whatever screen this one ended on
 onUnmounted(closeScreen);
 // The systems the save holds, read once as the world is made, so the world starts where the player left it. A bag's
@@ -380,9 +387,10 @@ const {
   fishingScene,
   isFishingOpen,
   openFishingPoint,
-  stepFishing,
 } = useWorldFishing({
+  checkIsPaused: () => isPaused,
   getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
+  inputState,
   random: () => kitContext.random(),
   savedFishingCatchAts: savedState.fishingCatchAts,
 });
@@ -431,10 +439,10 @@ const {
 const { archiveData, archiveKillsMap, archiveProgressMap, bookReading } = storeToRefs(worldArchiveStore);
 const { readBook } = worldArchiveStore;
 // The screen open over the world sets what the pointer and the keys do, and the cursor Left Alt shows over it
-const { screenBehaviour, showCursor } = useWorldScreenBehaviour({ closeFishing, input });
+const { screenBehaviour } = useWorldScreenBehaviour({ closeFishing, input, inputState });
 // The world's root, which a menu's controls are walked within, so the pad's focus never leaves the menu over the world
 const worldScreen = useTemplateRef("worldScreen");
-const { stepMenuNavigation } = useMenuNavigation({ inputState, root: worldScreen });
+useMenuNavigation({ inputState, root: worldScreen });
 // The world's origin, owned here so the cameras read the ground through it before the floating origin shifts it
 const origin = new Vector3();
 // The Serenitea Pot on the open world and the realm the player goes into from it
@@ -452,7 +460,7 @@ onUnmounted(stopGround);
 const landmarkCollider = createLandmarkCollider();
 // Elemental Sight, which its binding turns on and off where the world is open, spreading from the place it was turned
 // On
-const elementalSight: ElementalSight = { isOn: false, origin: { x: 0, z: 0 }, spreadSeconds: 0 };
+const { elementalSight } = useWorldElementalSight({ characterBody, inputState });
 // The mailbox, read as the world starts with the Traveler's birthday mail due and the expired mails gone, and claimed
 // As the Mail screen claims them into the bag and wallet
 const worldMailStore = useWorldMailStore();
@@ -472,6 +480,7 @@ const worldPuzzlesStore = useWorldPuzzlesStore();
 const { puzzleSeelies, settledSeelieIds } = storeToRefs(worldPuzzlesStore);
 const { start: startPuzzles, stop: stopPuzzles, strikeWorldPuzzles } = worldPuzzlesStore;
 startPuzzles({
+  getCharacterPosition: () => characterBody.position,
   monumentPlaces,
   savedSettledSeelieIds: savedState.settledSeelieIds,
   savedSolvedPuzzleIds: savedState.solvedPuzzleIds,
@@ -484,11 +493,14 @@ onUnmounted(stopPuzzles);
 const { openShrineById, shrineInteractables } = useWorldShrines({ shrineKeySources });
 const { campLockSources, openedChestIds } = storeToRefs(worldChestsStore);
 // The gadget equipped to the quick-use slot, which Z uses once its cooldown group is ready
-const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen, stepQuickUse } = useWorldGadgets({
+const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen } = useWorldGadgets({
+  characterBody,
   getRegionChestPlaces: (regionId) => windrise.value?.regionChestMap.get(regionId) ?? [],
   getRegionIdAt: (position) => findRegionIdAt(catalogue, position.x, position.z),
   getRegionPuzzlePlaces: (regionId) => windrise.value?.regionPuzzlePlaceMap.get(regionId) ?? [],
+  inputState,
   openedChestIds,
+  placeUsedGadget,
   settledSeelieIds,
 });
 // The Oculi not found, those near the camera and the one the body touches, with the levels the statues have reached
@@ -506,7 +518,7 @@ const { offeringInteractables, offerOffering } = useWorldOfferings({ offeringLan
 // Start over the landmarks the save unlocked, and stop as the session unmounts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
 const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowerStore);
-const { start: startRestorativePower, stepAutoRecover, stop: stopRestorativePower } = worldRestorativePowerStore;
+const { start: startRestorativePower, stop: stopRestorativePower } = worldRestorativePowerStore;
 startRestorativePower(savedState.unlockedLandmarkIds);
 onUnmounted(stopRestorativePower);
 // The bonus lines the Spiral Abyss's chamber gives the whole party, held here as the combat and the chamber both read
@@ -538,11 +550,13 @@ const {
   hudMember,
   kitContext,
   locomotion,
+  queueBossAttacks,
   respawnParty,
   reviveFallenParty,
   strikeParty,
 } = useWorldCombat({
   enemyTables,
+  inputState,
   onPartyDown: () => {
     // A trial's fall ends the trial, which gives the player's roster back in place of the fallen one, so nothing
     // Revives
@@ -673,7 +687,6 @@ const {
   chooseAbyssBenediction,
   enterAbyssChamber,
   openAbyssEntrance,
-  stepAbyss,
 } = useWorldSpiralAbyss({
   areaId: findAreaAt(catalogue, ABYSS_ENTRANCE_POSITION.x, ABYSS_ENTRANCE_POSITION.z)?.id ?? "",
   bonusLines: abyssBonusLines,
@@ -700,7 +713,7 @@ const getCharacterName = (characterId: number) =>
   nameText[statTables.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
 // The world's developer commands, which read and change the state the stores hold, and join the registry while it is
 // Mounted; the scene's clock and weather are read through the Windrise scene
-const { stepHolds } = useWorldDevHandles({
+useWorldDevHandles({
   body: characterBody,
   catalogue,
   devRegistry,
@@ -733,7 +746,8 @@ const outcropPlacesMap = computed(
     ),
 );
 // The mining outcrops of each region the world has loaded, drawn at the daily reset and struck as the ores are
-const { minedOutcrops, refreshMiningOutcrops, standingMiningOutcrops, strikeMiningOutcrops } = useMiningOutcrops({
+const { minedOutcrops, standingMiningOutcrops, strikeMiningOutcrops } = useMiningOutcrops({
+  kitRandom: () => kitContext.random(),
   regionIds: loadedRegionIds,
   savedMinedOutcrops: savedState.minedOutcrops,
 });
@@ -741,13 +755,17 @@ const {
   chooseOutcropClaim,
   claimPrompt,
   closeOutcropClaim,
-  drawDayOutcrops,
   openOutcropClaim,
   outcropCamps,
   outcropInteractables,
   restoreOutcropClaim,
-  touchOutcropsNear,
-} = useWorldOutcrops({ enemyMap: kitContext.enemyMap, placesMap: outcropPlacesMap, regionCityIds });
+} = useWorldOutcrops({
+  characterBody,
+  enemyMap: kitContext.enemyMap,
+  kitRandom: () => kitContext.random(),
+  placesMap: outcropPlacesMap,
+  regionCityIds,
+});
 // The Trounce Blossoms a defeated normal boss leaves, claimed at its place by F for the Original Resin its claim costs
 const {
   chooseTrounceBlossomClaim,
@@ -785,6 +803,7 @@ const {
   clearedDomainIds,
   domainChallengeLevels: computed(() => records.value.domainChallengeLevels ?? {}),
   kitEffectState: kitContext.kitEffectState,
+  queueBossAttacks,
   random: () => kitContext.random(),
 });
 // The enemies in the world are the ley line outcrops' fighting camps, the domain challenge's camp and the taken
@@ -795,35 +814,6 @@ const fightingCamps = computed(() => [
   ...abyssCamps.value,
   ...bountyCamps.value,
 ]);
-// What using the interactable the player is prompted on does, joined from the features that act on it
-const { dispatchInteraction } = useWorldInteractionDispatch({
-  characterBody,
-  checkIsFishingPoint,
-  claimKatheryneBonus,
-  frostbearingTreeLevels,
-  frostbearingTreePlaces,
-  getGameClockMinutes: () => windrise.value?.gameClock.minutes,
-  getResidents,
-  getTalkDuelGameId,
-  grantRewards,
-  offeringLandmarks,
-  offeringProgressMap,
-  offerOffering,
-  openAbyssEntrance,
-  openDomain,
-  openDomainTreeClaim,
-  openFishingPoint,
-  openOutcropClaim,
-  openShrineById,
-  openTrounceBlossomClaim,
-  random: () => kitContext.random(),
-  talk,
-  talkDuelGameId,
-  talkMap,
-  toggleHomeRealm,
-  trounceBlossoms,
-  unlockedDomainEntrances,
-});
 // What the character can act on in the world: each drop, named by its item, each resident of the regions in reach
 // Whose talk the world holds, named by its text, each locked jump landmark, a domain entrance among them, which it
 // Resonates with, and the Crafting bench, named by its title. Each stands on the ground beneath its point
@@ -847,6 +837,39 @@ const { interactables, interactionPrompts, pressInteractable, readInteraction } 
   trounceBlossomInteractables,
   unlockedDomainEntrances,
 });
+// What using the interactable the player is prompted on does, joined from the features that act on it
+useWorldInteractionDispatch({
+  characterBody,
+  checkIsFishingPoint,
+  claimKatheryneBonus,
+  frostbearingTreeLevels,
+  frostbearingTreePlaces,
+  getGameClockMinutes: () => windrise.value?.gameClock.minutes,
+  getMemberMaxHealth,
+  getResidents,
+  getTalkDuelGameId,
+  grantRewards,
+  inputState,
+  interactionPrompts,
+  offeringLandmarks,
+  offeringProgressMap,
+  offerOffering,
+  openAbyssEntrance,
+  openDomain,
+  openDomainTreeClaim,
+  openFishingPoint,
+  openOutcropClaim,
+  openShrineById,
+  openTrounceBlossomClaim,
+  random: () => kitContext.random(),
+  readInteraction,
+  talk,
+  talkDuelGameId,
+  talkMap,
+  toggleHomeRealm,
+  trounceBlossoms,
+  unlockedDomainEntrances,
+});
 const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 // The scene's parts by their refs, which the canvas binds to them and the session reads through
 const sceneRefs = { canvas, character, windrise };
@@ -855,19 +878,16 @@ events.on("enterCombat", () => character.value?.returnToDefaultDistance());
 // Whether the world is paused, read as the HUD's visibility and the frame step
 const checkIsPaused = () => isPaused;
 // Whether the HUD is hidden, and drawn over the world
-const { isHudHidden, isHudShown } = useWorldHudVisibility({
+const { isHudShown } = useWorldHudVisibility({
   checkIsCameraHeld: () => cameraPose !== undefined,
   checkIsPaused,
   checkIsWitnessed: () => isWitnessed,
+  inputState,
   screenBehaviour,
 });
-const {
-  closeShortcutWheel,
-  isShortcutWheelOpen,
-  shortcutWheelDirectionCount,
-  shortcutWheelPickedIndex,
-  stepShortcutWheel,
-} = useWorldShortcutWheel();
+const { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedIndex } = useWorldShortcutWheel({
+  inputState,
+});
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
 // The camera the world is drawn through, where it stands and the rotation a reference holds it at
@@ -881,42 +901,10 @@ const { hudFrame, mapCamera } = useWorldHudFrame({
   characterBody,
   getCamera,
   getCapsuleHeight: () => locomotion.value.capsuleHeight,
+  getEquippedGadgetCooldown,
   getStamina: () => character.value?.stamina.value ?? staminaMaximum.value,
   origin,
   staminaMaximum,
-});
-// The frame run before each draw, which reads the input and steps each feature that moves on its own
-const { stepFrame } = useWorldFrame({
-  abyssChoices,
-  characterBody,
-  checkIsPaused,
-  closeShortcutWheel,
-  dispatchInteraction,
-  domainClaimOffers,
-  drawDayOutcrops,
-  elementalSight,
-  getEquippedGadgetCooldown,
-  getMemberMaxHealth,
-  hudFrame,
-  input,
-  inputState,
-  interactionPrompts,
-  isHudHidden,
-  kitContext,
-  party,
-  placeUsedGadget,
-  readInteraction,
-  refreshMiningOutcrops,
-  showCursor,
-  stepAbyss,
-  stepAutoRecover,
-  stepDomainChallenge,
-  stepFishing,
-  stepMenuNavigation,
-  stepQuickUse,
-  stepShortcutWheel,
-  stepTrial,
-  touchOutcropsNear,
 });
 // The locked jump landmark the HUD points to
 const { pointedLandmark } = useWorldPointedLandmark({ mapCamera });
@@ -928,7 +916,7 @@ const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.ef
 // The max health the Blessing screen heals a member up to, zero while the member has no combatant built
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
 // Where the quests' targets stand from the character, which the quest screen and the tracker read
-const { questDistanceMap, questMark } = useWorldQuestTargets({ mapCamera, windrise });
+const { questDistanceMap, questMark } = useWorldQuestTargets({ inputState, mapCamera, windrise });
 const { liftTeleport, placeTeleport } = useWorldTeleportPlacement({ character, windrise });
 defineExpose({ jumpTo, readCameraPosition });
 // The stores write their own slices of the save, which the sync collects. The slices the composables hold come through
@@ -1027,10 +1015,7 @@ useWorldSaveSync({
       :windrise-data
       :world-level
       :world-quality-tier
-      @before-loop="(context) => {
-        stepFrame(context);
-        stepHolds(context.delta);
-      }"
+      @before-loop="stepFrame"
       @camp-locks="(locks) => (campLockSources = locks)"
       @charge="chargeParty()"
       @clear-camp="(camp) => events.emit('clearCamp', camp)"

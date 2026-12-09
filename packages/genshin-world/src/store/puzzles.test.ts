@@ -27,6 +27,7 @@ const createPuzzles = (overrides: Partial<Parameters<ReturnType<typeof useWorldP
   startTestWorldSession();
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start({
+    getCharacterPosition: () => ({ x: 0, z: 0 }),
     monumentPlaces: [],
     savedSettledSeelieIds: new Set(),
     savedSolvedPuzzleIds: new Set(),

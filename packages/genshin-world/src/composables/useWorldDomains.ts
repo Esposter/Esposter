@@ -16,6 +16,7 @@ import { DomainKind } from "#src/models/domains/DomainKind";
 import { domainScheduleSchema } from "#src/models/domains/DomainSchedule";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { checkIsWeeklyBossEntryOpen } from "#src/services/bosses/checkIsWeeklyBossEntryOpen";
 import { checkIsWeeklyBossFirstClaimable } from "#src/services/bosses/checkIsWeeklyBossFirstClaimable";
 import { claimWeeklyBossFirstClear } from "#src/services/bosses/claimWeeklyBossFirstClear";
@@ -45,12 +46,13 @@ import { computeBlossomClaimPrompt } from "#src/services/originalResin/computeBl
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 import { checkIsDomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -62,20 +64,25 @@ export const useWorldDomains = ({
   clearedDomainIds,
   domainChallengeLevels,
   kitEffectState,
+  queueBossAttacks,
   random,
 }: {
   clearedDomainIds: Ref<ReadonlySet<string>>;
   domainChallengeLevels: Readonly<Ref<DomainChallengeLevelMap>>;
   kitEffectState: KitEffectState;
+  // Takes the boss attacks a challenge's step names, which the combat starts in its own frame step
+  queueBossAttacks: (attacks: string[]) => void;
   random: () => number;
 }) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldPartyStore = useWorldPartyStore();
   const { characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
   const worldScreenStore = useWorldScreenStore();
-  const { closeScreen } = worldScreenStore;
+  const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldMapStore = useWorldMapStore();
   const { jumpLandmarks, unlockedLandmarks } = storeToRefs(worldMapStore);
   const { jumpTo } = worldMapStore;
@@ -308,6 +315,16 @@ export const useWorldDomains = ({
     leaveDomain();
     return [];
   };
+  // The challenge's step each frame, which starts the boss attacks a phase's end names once the frame's boss moves run
+  register(WorldFrameSlot.Domain, ({ delta }) => {
+    queueBossAttacks(
+      stepDomainChallenge({
+        deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
+        isPartyDown: false,
+        isPlaying: checkIsWorldInPlay() && domainClaimOffers.value === undefined,
+      }),
+    );
+  });
   // A weekly boss's first clear, claimed once from the handbook: its talent materials go into the bag, and the claim is
   // Recorded
   const claimWeeklyBossFirstClearReward = (entryId: number) => {

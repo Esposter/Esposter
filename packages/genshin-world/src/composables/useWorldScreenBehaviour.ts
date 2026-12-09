@@ -1,15 +1,28 @@
-import type { Input } from "genshin-engine";
+import type { Input, InputState } from "genshin-engine";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
+import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useEventListener } from "@vueuse/core";
+import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { computed, watch } from "vue";
 
 // The screen open over the world sets the pointer and the keys: a screen with a cursor of its own lets the pointer go,
 // A screen's change spends the press that closed it, and a lock lost in play opens the Paimon menu.
-export const useWorldScreenBehaviour = ({ closeFishing, input }: { closeFishing: () => void; input: Input }) => {
+export const useWorldScreenBehaviour = ({
+  closeFishing,
+  input,
+  inputState,
+}: {
+  closeFishing: () => void;
+  input: Input;
+  inputState: InputState;
+}) => {
+  const worldFrameStore = useWorldFrameStore();
+  const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
   const screenBehaviour = computed(() => ScreenKindBehaviourMap[screenKind.value]);
@@ -43,5 +56,8 @@ export const useWorldScreenBehaviour = ({ closeFishing, input }: { closeFishing:
       else if (screenKind.value === ScreenKind.World && !isCursorShown) screenKind.value = ScreenKind.PaimonMenu;
     },
   );
-  return { screenBehaviour, showCursor };
+  register(WorldFrameSlot.Cursor, () => {
+    if (inputState.pressedActions.has(InputAction.ShowCursor)) showCursor();
+  });
+  return { screenBehaviour };
 };
