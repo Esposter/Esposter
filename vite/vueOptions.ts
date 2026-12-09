@@ -64,6 +64,8 @@ export const VUE_OPTIONS: VueOptions = {
       "script/define-macros-order": {
         order: ["defineOptions", "defineSlots", "defineModel", "defineProps", "defineEmits"],
       },
+      // Every script is TypeScript and no template or style block takes a lang, so the rule reports any other lang
+      "vue/block-lang": { script: { lang: "ts" }, style: { allowNoLang: true }, template: { allowNoLang: true } },
       // A tag is PascalCase as its component is named, every tag checked rather than only the registered ones. A `v-*`
       // Tag is the Vuetify ban's to report, and `component` and TresJS's `primitive` are built-ins spelt lowercase
       "vue/component-name-in-template-casing": {
@@ -218,6 +220,7 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/a11y-img-alt": "error",
       "vue/attribute-hyphenation": "error",
       "vue/attribute-order": "error",
+      "vue/block-lang": "error",
       "vue/camelcase": "error",
       "vue/comment-directive": "error",
       "vue/component-definition-name-casing": "error",
