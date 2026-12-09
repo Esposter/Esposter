@@ -22,6 +22,7 @@ import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
+import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPickupsStore } from "#src/store/pickups";
@@ -42,7 +43,6 @@ export const useWorldInteractionDispatch = ({
   checkIsFishingPoint,
   claimKatheryneBonus,
   drawReputationOffer,
-  forgeNow,
   frostbearingTreeLevels,
   frostbearingTreePlaces,
   getGameClockMinutes,
@@ -97,6 +97,8 @@ export const useWorldInteractionDispatch = ({
   const { getWorldNow } = worldSessionStore;
   const worldShopStore = useWorldShopStore();
   const { setShopId } = worldShopStore;
+  const worldForgeStore = useWorldForgeStore();
+  const { setForgeNow } = worldForgeStore;
   // A talk opens the screen its resident's talk is, and Katheryne's opens the expedition screen in place of the talk
   // Once she stands in the world
   const openTalk = (talkId: string) => {
@@ -197,7 +199,7 @@ export const useWorldInteractionDispatch = ({
       openFishingPoint(interactable.id);
       screenKind.value = ScreenKind.Fishing;
     } else if (interactable?.id === FORGE_INTERACTABLE_ID) {
-      forgeNow.value = getWorldNow();
+      setForgeNow(getWorldNow());
       screenKind.value = ScreenKind.Forge;
     } else if (interactable?.kind === InteractionKind.Use) screenKind.value = ScreenKind.Crafting;
     else if (interactable?.kind === InteractionKind.Talk) openTalk(interactable.id);

@@ -1,12 +1,10 @@
 import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
-import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { HomeProgress } from "#src/models/home/HomeProgress";
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
-import { createForgeProgress } from "#src/services/forging/createForgeProgress";
 import { setTravelerBirthday } from "#src/services/profile/setTravelerBirthday";
 import { withoutMapEntry } from "#src/services/shared/withoutMapEntry";
 import { useWorldAchievementsStore } from "#src/store/achievements";
@@ -14,15 +12,16 @@ import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
+import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { useWorldWishStore } from "#src/store/wish";
 import { storeToRefs } from "pinia";
 import { ref, shallowRef, watch } from "vue";
 
-// The crafting and the wish counters the player holds, which their stores hold, beside the bag and the wallet the session
-// Store holds, and the progress and defeats the achievements', the cooking's, the Archive's, the chests' and statues'
-// Stores hold.
+// The crafting and forge recipes and the wish counters the player holds, which their stores hold, beside the bag and
+// the wallet the session Store holds, and the progress and defeats the achievements', the cooking's, the Archive's,
+// the chests' and statues' Stores hold.
 // A change to any of them is a grant the host saves: the changes made in one tick are one grant, so a pickup is
 // One save, a Wish is one save with its spend and its pity, and an achievement's progress is saved with the Primogems
 // It paid
@@ -66,12 +65,8 @@ export const useWorldSave = ({
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
   const worldCraftingStore = useWorldCraftingStore();
   const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
-  // The forge's progress for the session: the recipes learned from diagrams are the save's, and the queues and forge
-  // Points start empty on each load, as the save does not hold them
-  const forgeProgress = shallowRef<ForgeProgress>({
-    ...createForgeProgress(worldSessionStore.getWorldNow()),
-    learnedRecipeIds: savedState.forgeLearnedRecipeIds,
-  });
+  const worldForgeStore = useWorldForgeStore();
+  const { forgeProgress } = storeToRefs(worldForgeStore);
   const homeProgress = shallowRef<HomeProgress>(savedState.homeProgress);
   const bossDefeatMap = shallowRef<ReadonlyMap<string, string>>(savedState.bossDefeatMap);
   const enemyRespawnMap = shallowRef<ReadonlyMap<string, string>>(savedState.enemyRespawnMap);
@@ -143,7 +138,6 @@ export const useWorldSave = ({
     clearedCamps,
     clearedDomainIds,
     enemyRespawnMap,
-    forgeProgress,
     forgetBossDefeat,
     homeProgress,
     namecardItemId,

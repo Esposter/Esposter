@@ -20,7 +20,6 @@ export interface WorldInteractionDispatchOptions {
   checkIsFishingPoint: (id: string) => boolean;
   claimKatheryneBonus: () => void;
   drawReputationOffer: () => void;
-  forgeNow: Ref<Temporal.Instant>;
   frostbearingTreeLevels: readonly OfferingLevel[];
   frostbearingTreePlaces: readonly FrostbearingTreePlace[];
   getGameClockMinutes: () => number | undefined;

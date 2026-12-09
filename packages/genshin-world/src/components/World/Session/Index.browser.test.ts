@@ -406,4 +406,27 @@ describe("worldSession", () => {
     },
     timeoutMs,
   );
+
+  test(
+    "opens the blacksmith's forge over the world, once its recipes and daily cap have been read",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.Forge;
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector('[role="dialog"]') ? true : undefined,
+      );
+      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
+    },
+    timeoutMs,
+  );
 });

@@ -19,7 +19,6 @@ import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import DomainScreen from "#src/components/Domain/Screen/Index.vue";
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
-import ForgeScreen from "#src/components/Forge/Screen/Index.vue";
 import GameOverScreen from "#src/components/GameOver/Index.vue";
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
@@ -42,6 +41,7 @@ import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
+import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
@@ -66,7 +66,6 @@ import { useWorldDomains } from "#src/composables/useWorldDomains";
 import { useWorldExpeditionRoster } from "#src/composables/useWorldExpeditionRoster";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { useWorldFishing } from "#src/composables/useWorldFishing";
-import { useWorldForging } from "#src/composables/useWorldForging";
 import { useWorldFrame } from "#src/composables/useWorldFrame";
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
@@ -119,6 +118,7 @@ import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
+import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldFriendshipStore } from "#src/store/friendship";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMailStore } from "#src/store/mail";
@@ -328,6 +328,10 @@ const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWis
 const { start: startWish, stop: stopWish } = worldWishStore;
 startWish(savedState);
 onUnmounted(stopWish);
+const worldForgeStore = useWorldForgeStore();
+const { start: startForge, stop: stopForge } = worldForgeStore;
+startForge(savedState);
+onUnmounted(stopForge);
 const {
   applyDestruction,
   bossDefeatMap,
@@ -335,7 +339,6 @@ const {
   clearedCamps,
   clearedDomainIds,
   enemyRespawnMap,
-  forgeProgress,
   forgetBossDefeat,
   homeProgress,
   namecardItemId,
@@ -396,12 +399,7 @@ const {
   worldLevel,
   worldLevelAdjustment,
 } = storeToRefs(worldAdventureRankStore);
-const {
-  gainWorldAdventureExp,
-  start: startAdventureRank,
-  stop: stopAdventureRank,
-  toggleWorldLevel,
-} = worldAdventureRankStore;
+const { start: startAdventureRank, stop: stopAdventureRank, toggleWorldLevel } = worldAdventureRankStore;
 startAdventureRank(adventureRankTables, {
   adventureExp: savedState.adventureExp,
   adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
@@ -521,7 +519,7 @@ const abyssBonusLines = shallowRef<AttributeLine[]>([]);
 const { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap } = useWorldConstellations();
 // The roster the player fields, which the combat and every feature that reads the team are started over
 const worldPartyStore = useWorldPartyStore();
-const { activeCharacterId, characterIdSkillGlyphsMap, characters, deployedCharacterIds } = storeToRefs(worldPartyStore);
+const { activeCharacterId, characterIdSkillGlyphsMap, characters } = storeToRefs(worldPartyStore);
 const { party, start: startParty, stop: stopParty } = worldPartyStore;
 startParty({
   characterDataMap: statTables.characterDataMap,
@@ -597,17 +595,7 @@ const { grantRewards } = useWorldQuestRewards({
 });
 // The dishes' uses, read as the bag opens. A food the bag uses is eaten by the character on the field, through its use
 const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.value.dishes) });
-const {
-  blacksmithPlace,
-  forgeAmount,
-  forgeDefinitions,
-  forgeNow,
-  forgeRecipeId,
-  forgeRecipeMap,
-  forgeRecipes,
-  forgeTab,
-  forgeWeapons,
-} = useWorldForging({ forgeRecipeRecord: computed(() => records.value.forgeRecipes) });
+const { blacksmithPlace, forgeProgress, forgeRecipeMap } = storeToRefs(worldForgeStore);
 const worldFriendshipStore = useWorldFriendshipStore();
 const { start: startFriendship, stop: stopFriendship } = worldFriendshipStore;
 startFriendship();
@@ -837,7 +825,6 @@ const { dispatchInteraction } = useWorldInteractionDispatch({
   checkIsFishingPoint,
   claimKatheryneBonus,
   drawReputationOffer,
-  forgeNow,
   frostbearingTreeLevels,
   frostbearingTreePlaces,
   getGameClockMinutes: () => windrise.value?.gameClock.minutes,
@@ -1560,38 +1547,7 @@ useWorldSaveSync({
       :resin-param="resinParam"
       :stat-tables="statTables"
     />
-    <ForgeScreen
-      v-if="
-        screenKind === ScreenKind.Forge && records.forgeDailyPointCap && records.forgeRecipes && records.forgeTalents
-      "
-      v-model:amount="forgeAmount"
-      v-model:progress="forgeProgress"
-      v-model:recipe-id="forgeRecipeId"
-      v-model:tab="forgeTab"
-      :adventure-rank="rank"
-      :daily-point-cap="records.forgeDailyPointCap"
-      :definitions="forgeDefinitions"
-      :forge-queue-player-levels="statTables.forgeQueuePlayerLevels"
-      :forge-talents="records.forgeTalents"
-      :game-text
-      :inventory
-      :is-in-realm="false"
-      :item-rooms
-      :material-data-map
-      :names="nameText"
-      :now="forgeNow"
-      :party-character-ids="deployedCharacterIds"
-      :resin-param
-      :random="kitContext.random"
-      :recipes="forgeRecipes"
-      :wallet
-      :weapons="forgeWeapons"
-      @achievement-events="(achievementEvents) => events.emit('achievementEvents', achievementEvents)"
-      @close="closeScreen()"
-      @gain-adventure-exp="(amount) => gainWorldAdventureExp(amount)"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-      @update:wallet="(nextWallet) => setWallet(nextWallet)"
-    />
+    <WorldSessionForge :random="kitContext.random" :resin-param="resinParam" :stat-tables="statTables" />
     <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
   </div>
 </template>

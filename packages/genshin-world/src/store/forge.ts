@@ -1,0 +1,82 @@
+import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
+import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
+import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
+
+import { computeForgeDefinitions } from "#src/services/forging/computeForgeDefinitions";
+import { computeForgeWeapons } from "#src/services/forging/computeForgeWeapons";
+import { FIRST_FORGE_RECIPE_ID } from "#src/services/forging/constants";
+import { createForgeProgress } from "#src/services/forging/createForgeProgress";
+import { readMondstadtBlacksmithPlace } from "#src/services/forging/readMondstadtBlacksmithPlace";
+import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
+import { useWorldRecordsStore } from "#src/store/records";
+import { useWorldSessionStore } from "#src/store/session";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { ForgeTab } from "genshin-interface";
+import { defineStore, storeToRefs } from "pinia";
+import { computed, ref, shallowRef } from "vue";
+
+// The blacksmith's forge: the recipes the records hold as the forge opens, its place in Mondstadt once the world is
+// Ready, and the amount, recipe and tab the player has picked. The progress holds the recipes learned, which the save
+// Keeps, while its queues start empty on each load. The session starts it with the save's learned recipes
+export const useWorldForgeStore = defineStore("world/forge", () => {
+  const worldRecordsStore = useWorldRecordsStore();
+  const { records } = storeToRefs(worldRecordsStore);
+  const worldSessionStore = useWorldSessionStore();
+  const { getWorldNow, onWorldReady } = worldSessionStore;
+  const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
+  const forgeAmount = ref(1);
+  const forgeNow = shallowRef(Temporal.Now.instant());
+  const forgeProgress = shallowRef<ForgeProgress>(createForgeProgress(Temporal.Now.instant()));
+  const forgeRecipeId = ref(FIRST_FORGE_RECIPE_ID);
+  const forgeRecipes = computed(() => records.value.forgeRecipes ?? []);
+  const forgeTab = ref<ForgeTab>(ForgeTab.Materials);
+  const forgeDefinitions = computed(() =>
+    computeForgeDefinitions(forgeRecipes.value, worldSessionStore.materialDataMap, worldSessionStore.nameText),
+  );
+  const forgeRecipeMap = computed(() => createUnlockItemMap(forgeRecipes.value));
+  const forgeWeapons = computed(() =>
+    computeForgeWeapons(forgeRecipes.value, worldSessionStore.weaponDataMap, worldSessionStore.nameText),
+  );
+  const setForgeNow = (nextNow: Temporal.Instant) => {
+    forgeNow.value = nextNow;
+  };
+  const start = (saved: Pick<GenshinSaveState, "forgeLearnedRecipeIds">) => {
+    forgeNow.value = getWorldNow();
+    forgeProgress.value = { ...createForgeProgress(getWorldNow()), learnedRecipeIds: saved.forgeLearnedRecipeIds };
+    onWorldReady(() => {
+      getSynchronizedFunction(() =>
+        getResultAsync(() => readMondstadtBlacksmithPlace(worldSessionStore.gameDataBaseUrl)).match(
+          (place) => {
+            blacksmithPlace.value = place;
+          },
+          (error) => {
+            console.error(error);
+          },
+        ),
+      )();
+    });
+  };
+  const stop = () => {
+    blacksmithPlace.value = undefined;
+    forgeAmount.value = 1;
+    forgeProgress.value = createForgeProgress(Temporal.Now.instant());
+    forgeRecipeId.value = FIRST_FORGE_RECIPE_ID;
+    forgeTab.value = ForgeTab.Materials;
+  };
+
+  return {
+    blacksmithPlace,
+    forgeAmount,
+    forgeDefinitions,
+    forgeNow,
+    forgeProgress,
+    forgeRecipeId,
+    forgeRecipeMap,
+    forgeRecipes,
+    forgeTab,
+    forgeWeapons,
+    setForgeNow,
+    start,
+    stop,
+  };
+});
