@@ -4,10 +4,12 @@ import type { VueWrapper } from "@vue/test-utils";
 import type { GeneratedImage } from "image-diffusion";
 import type { Mock } from "vitest";
 
+import { MimeType } from "#shared/models/file/MimeType";
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
 import ImageStudioPage from "#src/pages/image-studio.vue";
 import {
   DEFAULT_GENERATION_STEP_COUNT,
+  DEFAULT_PICTURE_STRENGTH,
   MODEL_NAME,
   NEGATIVE_PROMPT,
   SAMPLER_NAME,
@@ -163,6 +165,13 @@ const startDownload = async (component: VueWrapper) => {
   await findDownloadButton(component).trigger("click");
   await flushPromises();
 };
+// Picks a file the way the field's own picker does, through its hidden input
+const choosePicture = async (component: VueWrapper, picture: File) => {
+  const input = component.get('input[type="file"]');
+  Object.defineProperty(input.element, "files", { configurable: true, value: [picture] });
+  await input.trigger("change");
+  await flushPromises();
+};
 
 describe("imageStudio", () => {
   // The model's files and the runtime's two wasm parts, which the page downloads with the model
@@ -184,6 +193,7 @@ describe("imageStudio", () => {
     generate.mockClear();
     display.isMobile = false;
     Reflect.deleteProperty(window.navigator, "gpu");
+    Reflect.deleteProperty(window.navigator, "sendBeacon");
     Reflect.deleteProperty(window.navigator, "storage");
   });
 
@@ -548,5 +558,75 @@ describe("imageStudio", () => {
     expect(seeds[0]).toBe(seeds[1]);
 
     createObjectUrl.mockRestore();
+  });
+
+  test("a picture is never sent or saved", async () => {
+    expect.hasAssertions();
+
+    const image: GeneratedImage = { height: 16, pixels: new Uint8ClampedArray(16 * 16 * 4), width: 16 };
+    generate.mockResolvedValueOnce(image);
+    // The encoder's stand-in Blob is not one the browser's object URL takes, so the URL is stood in for too
+    const createObjectUrl = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:image");
+    const component = await mountWithPrompt();
+    const imageStudioSettingsStore = useImageStudioSettingsStore();
+    const { settings } = storeToRefs(imageStudioSettingsStore);
+    // Watched from here on, so only the choice, the generation and the save are counted
+    const sendBeacon = vi.fn<(url: string | URL, data?: BodyInit | null) => boolean>(() => true);
+    Object.defineProperty(window.navigator, "sendBeacon", { configurable: true, value: sendBeacon });
+    const xmlHttpRequest = vi.fn<() => void>();
+    vi.stubGlobal("XMLHttpRequest", xmlHttpRequest);
+    const webSocket = vi.fn<() => void>();
+    vi.stubGlobal("WebSocket", webSocket);
+    const indexedDbOpen = vi.fn<() => void>();
+    vi.stubGlobal("indexedDB", { open: indexedDbOpen });
+    const cachePut = vi.spyOn(cache, "put");
+    const setItem = vi.spyOn(Storage.prototype, "setItem");
+    const picture = new File([new Uint8Array(1)], "", { type: MimeType.Png });
+
+    await choosePicture(component, picture);
+    await component.get("form").trigger("submit");
+    await flushPromises();
+
+    // The picture reaches the generation as the chosen file, so the checks below cover a picture that was used
+    expect(generate.mock.calls.map(([request]) => request)).toStrictEqual([
+      {
+        guidanceScale: GUIDANCE_SCALE,
+        height: STANDARD_IMAGE_SIZE,
+        negativePrompt: NEGATIVE_PROMPT,
+        picture: { file: picture, strength: DEFAULT_PICTURE_STRENGTH },
+        prompt: "a",
+        seed: settings.value.seed,
+        steps: DEFAULT_GENERATION_STEP_COUNT,
+        width: STANDARD_IMAGE_SIZE,
+      },
+    ]);
+
+    // The saved PNG records the strength the picture was used at, and nothing of the picture itself
+    const encode = vi.mocked(encodeImageStudioPng);
+
+    expect(encode).toHaveBeenCalledExactlyOnceWith(image, {
+      guidance: String(GUIDANCE_SCALE),
+      lockVersion: expect.stringMatching(/^[0-9a-f]{64}$/u),
+      model: MODEL_NAME,
+      negativePrompt: NEGATIVE_PROMPT,
+      prompt: "a",
+      sampler: SAMPLER_NAME,
+      seed: String(settings.value.seed),
+      size: String(STANDARD_IMAGE_SIZE),
+      steps: String(DEFAULT_GENERATION_STEP_COUNT),
+      strength: DEFAULT_PICTURE_STRENGTH.toFixed(2),
+    });
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(sendBeacon).not.toHaveBeenCalled();
+    expect(xmlHttpRequest).not.toHaveBeenCalled();
+    expect(webSocket).not.toHaveBeenCalled();
+    expect(indexedDbOpen).not.toHaveBeenCalled();
+    expect(cachePut).not.toHaveBeenCalled();
+    expect(setItem).not.toHaveBeenCalled();
+
+    createObjectUrl.mockRestore();
+    cachePut.mockRestore();
+    setItem.mockRestore();
   });
 });
