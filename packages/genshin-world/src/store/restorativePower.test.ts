@@ -14,32 +14,38 @@ import { nextTick } from "vue";
 describe(useWorldRestorativePowerStore, () => {
   test("a landmark unlocked while the session runs resonates its region, and one unlocked after it stops does not", async () => {
     expect.hasAssertions();
+
     startTestWorldSession();
-    const restorativePowerStore = useWorldRestorativePowerStore();
-    const { resonatedRegionIds } = storeToRefs(restorativePowerStore);
-    const { start, stop } = restorativePowerStore;
+    const worldRestorativePowerStore = useWorldRestorativePowerStore();
+    const { resonatedRegionIds } = storeToRefs(worldRestorativePowerStore);
+    const { start, stop } = worldRestorativePowerStore;
     const worldMapStore = useWorldMapStore();
     const { activateLandmark } = worldMapStore;
     start(new Set());
     activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
     await nextTick();
+
     expect(resonatedRegionIds.value).toStrictEqual([RegionId.Mondstadt]);
+
     stop();
     activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
     await nextTick();
+
     expect(resonatedRegionIds.value).toStrictEqual([]);
   });
 
   test("a second session starts from the defaults the first one left", () => {
     expect.hasAssertions();
+
     startTestWorldSession();
-    const restorativePowerStore = useWorldRestorativePowerStore();
-    const { autoRecoverSetting, resonatedRegionIds, restorativePower } = storeToRefs(restorativePowerStore);
-    const { start, stop } = restorativePowerStore;
+    const worldRestorativePowerStore = useWorldRestorativePowerStore();
+    const { autoRecoverSetting, resonatedRegionIds, restorativePower } = storeToRefs(worldRestorativePowerStore);
+    const { start, stop } = worldRestorativePowerStore;
     start(new Set([LandmarkIdStatuePointId.WindriseStatueOfTheSeven]));
     autoRecoverSetting.value = { isOn: true, thresholdPercent: AUTO_RECOVER_THRESHOLD_MAXIMUM_PERCENT };
     stop();
     start(new Set());
+
     expect(resonatedRegionIds.value).toStrictEqual([]);
     expect(restorativePower.value.amount).toBe(0);
     expect(autoRecoverSetting.value).toStrictEqual({

@@ -11,40 +11,48 @@ describe(useWorldForgeStore, () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
   });
+
   afterEach(() => {
     vi.useRealTimers();
   });
 
   test("the forge clock reads the world's clock each interval while the forge screen is open, and stops with the session", async () => {
     expect.hasAssertions();
+
     let worldNow = Temporal.Instant.fromEpochMilliseconds(0);
     startTestWorldSession({ getWorldNow: () => worldNow });
-    const forgeStore = useWorldForgeStore();
-    const { forgeNow } = storeToRefs(forgeStore);
-    const { start, stop } = forgeStore;
-    const { screenKind } = storeToRefs(useWorldScreenStore());
+    const worldForgeStore = useWorldForgeStore();
+    const { forgeNow } = storeToRefs(worldForgeStore);
+    const { start, stop } = worldForgeStore;
+    const worldScreenStore = useWorldScreenStore();
+    const { screenKind } = storeToRefs(worldScreenStore);
     start({ forgeLearnedRecipeIds: [] });
     screenKind.value = ScreenKind.Forge;
     worldNow = Temporal.Instant.fromEpochMilliseconds(FORGE_CLOCK_INTERVAL_MS);
     await vi.advanceTimersByTimeAsync(FORGE_CLOCK_INTERVAL_MS);
+
     expect(forgeNow.value.epochMilliseconds).toBe(FORGE_CLOCK_INTERVAL_MS);
+
     stop();
     worldNow = Temporal.Instant.fromEpochMilliseconds(FORGE_CLOCK_INTERVAL_MS * 2);
     await vi.advanceTimersByTimeAsync(FORGE_CLOCK_INTERVAL_MS);
+
     expect(forgeNow.value.epochMilliseconds).toBe(FORGE_CLOCK_INTERVAL_MS);
   });
 
   test("a second session starts from the defaults the first one left", () => {
     expect.hasAssertions();
+
     startTestWorldSession();
-    const forgeStore = useWorldForgeStore();
-    const { forgeAmount, forgeProgress, forgeTab } = storeToRefs(forgeStore);
-    const { start, stop } = forgeStore;
+    const worldForgeStore = useWorldForgeStore();
+    const { forgeAmount, forgeProgress, forgeTab } = storeToRefs(worldForgeStore);
+    const { start, stop } = worldForgeStore;
     start({ forgeLearnedRecipeIds: [FIRST_FORGE_RECIPE_ID] });
     forgeAmount.value = 2;
     forgeTab.value = ForgeTab.Queues;
     stop();
     start({ forgeLearnedRecipeIds: [] });
+
     expect(forgeAmount.value).toBe(1);
     expect(forgeProgress.value.learnedRecipeIds).toStrictEqual([]);
     expect(forgeTab.value).toBe(ForgeTab.Materials);
