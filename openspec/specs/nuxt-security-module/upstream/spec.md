@@ -57,42 +57,6 @@ A defect that sits in a feature the app's configuration turns off SHALL NOT reac
 - **WHEN** a member uploads a file or sends rich text
 - **THEN** the markup filter's defects do not affect the request
 
-### Requirement: A client-written forwarded address does not change the rate-limit key
-
-A forwarded-address or client-IP header written by the client SHALL NOT change the key a request is rate limited under.
-
-#### Scenario: A made-up forwarded address does not escape the rate limit
-
-- **GIVEN** a client that is already rate limited
-- **WHEN** the client sends a request with a forwarded-address header carrying a different address
-- **THEN** the request is still counted under the client's own rate-limit key
-
-### Requirement: Rate limits are set per route in the route's own rules
-
-A route that needs its own rate limit SHALL have it set in that route's rules.
-
-#### Scenario: A route sets its own rate limit
-
-- **GIVEN** a route that needs a rate limit different from the default
-- **WHEN** the route's rules are read
-- **THEN** the route's own limit applies to requests to that route
-
-### Requirement: State-changing requests must repeat the anti-forgery token
-
-The app SHALL refuse a state-changing request whose anti-forgery header does not repeat the token held in its cookie.
-
-#### Scenario: A safe request receives an anti-forgery cookie
-
-- **GIVEN** a safe request from a browser with no anti-forgery cookie
-- **WHEN** the response is sent
-- **THEN** the response sets a random token in a cookie
-
-#### Scenario: A state-changing request with a mismatched token is refused
-
-- **GIVEN** a state-changing request whose anti-forgery header does not match its cookie
-- **WHEN** the request is received
-- **THEN** the request is refused
-
 ### Requirement: Rich text is sanitised when saved, not rejected by a markup filter
 
 Rich text SHALL be sanitised at the point it is saved and SHALL NOT be rejected by a request-wide markup filter.
