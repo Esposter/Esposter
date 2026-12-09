@@ -8,10 +8,10 @@
       "sha256": "1be30eb57e2642c18ab488737b2ba1349f16dad9a1afab82ffbef30afd5f5ba2"
     },
     "image-studio/neta-lumina/NOTICE.txt": {
-      "bytes": 1093,
+      "bytes": 1345,
       "extension": ".txt",
       "scope": "image-studio",
-      "sha256": "32d0794942ef69e3ac0b528f0dac7c5e2d45d25ba60aa1be5894b09f8e769dbc"
+      "sha256": "098eacde477b0e74538303d52792b1bbd56c3698bef51ae6667eb3f5d3e84da1"
     },
     "image-studio/neta-lumina/decoder-0000.bin": {
       "bytes": 9736192,
@@ -1406,16 +1406,16 @@
       "sha256": "1da7fd38427bfb0dab2d5d269fb78c0ede1cbedd5f582585c7be61e71117c23c"
     },
     "image-studio/neta-lumina/gemma/GEMMA_PROHIBITED_USE_POLICY.txt": {
-      "bytes": 6462,
+      "bytes": 3891,
       "extension": ".txt",
       "scope": "image-studio",
-      "sha256": "fe9ccea81d53d8d883eccb53cd8af17b10892bd095c4b1da88917652817a66b6"
+      "sha256": "d3ef3b21a7c5c291b15fcdbc1de75505d2e98ffd8b6f7fe191fcb0a9de4c4dfc"
     },
     "image-studio/neta-lumina/gemma/GEMMA_TERMS_OF_USE.txt": {
-      "bytes": 12507,
+      "bytes": 10162,
       "extension": ".txt",
       "scope": "image-studio",
-      "sha256": "17ce9aafe717e46dbd8feb334306223c455f7d28cdc0892946fc381fb700f88c"
+      "sha256": "62ecf72b0b40271d6ef66d49368be0cfafe66ecb3b98a39ef0e9746af5983ba3"
     },
     "image-studio/neta-lumina/text_encoder-0000.bin": {
       "bytes": 16773120,
