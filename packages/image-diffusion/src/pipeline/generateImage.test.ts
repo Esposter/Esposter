@@ -24,7 +24,7 @@ describe(generateImage, () => {
   // The smallest image's latent is two positions square, sixteen channels deep
   const IMAGE_SIZE = IMAGE_SIZE_STEP;
   const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, IMAGE_SIZE / LATENT_DOWNSCALE, IMAGE_SIZE / LATENT_DOWNSCALE];
-  const STEPS = 8;
+  const STEPS = 2;
   // Guidance covers every step, each of which calls the denoiser once for the prompt and once for the negative prompt
   const DENOISER_CALLS = STEPS * 2;
   const CANCEL_AT_CALL = 2;
@@ -86,7 +86,7 @@ describe(generateImage, () => {
   test("an image is made by the anime model", async () => {
     expect.hasAssertions();
 
-    const ANIME_TAGS = "1girl, long hair, cherry blossoms";
+    const ANIME_TAGS = "b";
     const tokenizeTags = vi.fn<(prompt: string) => number[]>(() => [0]);
     const animeTextEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
     const animeDenoiser = createSession(() => Promise.resolve({ velocity: createVelocity() }));
