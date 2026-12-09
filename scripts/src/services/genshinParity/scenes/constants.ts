@@ -16,8 +16,9 @@ export const SCENE_CAPTURES_DIRECTORY: string = join(PARITY_DIRECTORY, "scene-ca
 export const SCENE_BASELINE_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "baseline");
 export const SCENE_CURRENT_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "current");
 // The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass. The
-// Login and the props are drawn to the same bytes each run, so they hold to none. The world is not yet: its runs differ
-// By about one 8-bit level a pixel on average (0.2 to 0.3 percent), and the bound takes that residual, not a real change
+// Login and the props are drawn to the same bytes each run, so they hold to none. The world is not yet: its seeded runs
+// Differ by 0.06 to 0.14 percent, about one 8-bit level a pixel on average. One unpinned run reached 0.56 when the sky's
+// Time of day moved, so the bound stays at 0.5 rather than tightening to the seeded runs
 export const SCENE_MAX_MEAN_DIFFERENCE_PERCENT: Readonly<Record<string, number>> = {
   LoginScreen: 0,
   PropsFixture: 0,
