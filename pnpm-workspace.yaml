@@ -197,9 +197,6 @@ catalog:
   uuid: ^14.0.3
   vite: ^8.4.2
   vite-plugin-glsl: ^1.6.4
-  # Until Vize searches from the nearest project, a checkout nested under another must run the same vite-plus, or its
-  # `vize lint` fails with `Resolved loader escapes selected project Vite+`; every checkout moves to one version together
-  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14646 — drop once Vize searches from the nearest project
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
