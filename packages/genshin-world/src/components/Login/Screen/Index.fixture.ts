@@ -11,6 +11,7 @@ import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 // `compare`'s shape and tone against its references
 const loginData = await readLoginData(GAME_DATA_LOCAL_BASE_URL);
 export const props = {
+  gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   // The walkway held at the title's opening moment, where the glide starts. A moving glide puts the walkway wherever
   // The frames of the shot happened to leave it, so a still holds it there
@@ -18,7 +19,6 @@ export const props = {
   isInterfaceHidden: false,
   language: GameLanguage.English,
   loginData,
-  gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   playerName: "",
   progress: 0,
   sceneExportBaseUrl: "",
