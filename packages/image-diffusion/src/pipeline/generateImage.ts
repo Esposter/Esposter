@@ -83,10 +83,9 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     });
     return getFloat32Tensor(takeOne(denoised, SessionTensor.Velocity), SessionTensor.Velocity);
   };
-
   // Without a picture the steps run from the seed's noise. With one, the steps before the picture's starting step are
-  // skipped, and the picture's latent is mixed with the seed's noise at the schedule's level for that step. A picture
-  // starting at the first step mixes in nothing but the noise, so its encoder run is skipped
+  // Skipped, and the picture's latent is mixed with the seed's noise at the schedule's level for that step. A picture
+  // Starting at the first step mixes in nothing but the noise, so its encoder run is skipped
   const noise = createSeededNoise(seed, latentLength);
   const startingStep = picture === undefined ? 0 : getStartingStep(steps, picture.strength);
   let latent = noise;

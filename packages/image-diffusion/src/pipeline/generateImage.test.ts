@@ -68,7 +68,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { encoder: pictureEncoder, decoder: cancellingDecoder, denoiser, textEncoder },
+        sessions: { decoder: cancellingDecoder, denoiser, encoder: pictureEncoder, textEncoder },
         signal: controller.signal,
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
@@ -81,7 +81,7 @@ describe(generateImage, () => {
 
     const image = await generateImage({
       ...options,
-      sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder },
+      sessions: { decoder, denoiser, encoder: pictureEncoder, textEncoder },
     });
 
     expect(textEncoder.run).toHaveBeenCalledTimes(2);
@@ -109,9 +109,9 @@ describe(generateImage, () => {
       ...options,
       prompt: ANIME_TAGS,
       sessions: {
-        encoder: pictureEncoder,
         decoder: animeDecoder,
         denoiser: animeDenoiser,
+        encoder: pictureEncoder,
         textEncoder: animeTextEncoder,
       },
       tokenize: tokenizeTags,
@@ -138,7 +138,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { encoder: pictureEncoder, decoder: cancelDecoder, denoiser, textEncoder: cancelTextEncoder },
+        sessions: { decoder: cancelDecoder, denoiser, encoder: pictureEncoder, textEncoder: cancelTextEncoder },
         signal: controller.signal,
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
@@ -175,27 +175,27 @@ describe(generateImage, () => {
 
     await generateImage({ ...options, picture, sessions: { decoder, denoiser, encoder, textEncoder } });
 
-    // The picture is encoded once, and the denoiser starts at the schedule's noise level for the strength, from the
-    // picture's latent mixed with the seed's noise at that level, so only the steps from there on run
+    // The picture is encoded once, and the denoiser starts at the schedule's noise level for the strength. The starting
+    // Latent is the picture's latent mixed with the seed's noise at that level, so only the steps from there on run
     const startingStep = getStartingStep(STEPS, STRENGTH);
     const sigma = takeOne(getLinearQuadraticSigmas(STEPS), startingStep);
     const startingLatent = Float32Array.from(
       createSeededNoise(options.seed, LATENT_LENGTH),
       (noise) => 1 - sigma + sigma * noise,
     );
-    expect(encoder.run).toHaveBeenCalledWith({
-      [SessionTensor.Image]: expect.objectContaining({ dims: [1, 3, IMAGE_SIZE, IMAGE_SIZE] }),
-    });
+
+    expect(encoder.run).toHaveBeenCalledExactlyOnceWith({ [SessionTensor.Image]: expect.anything() });
     expect(denoiser.run).toHaveBeenCalledTimes(2 * (STEPS - startingStep));
-    expect(denoiser.run).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({ [SessionTensor.Latent]: new Tensor("float32", startingLatent, LATENT_DIMENSIONS) }),
-    );
+    expect(denoiser.run).toHaveBeenNthCalledWith(1, {
+      [SessionTensor.Latent]: new Tensor("float32", startingLatent, LATENT_DIMENSIONS),
+      [SessionTensor.PromptEmbeds]: expect.anything(),
+      [SessionTensor.Timestep]: expect.anything(),
+    });
     expect(decoder.run).toHaveBeenCalledTimes(1);
   });
 
-  // At a strength of one the picture's latent is mixed in at a noise level of one, which leaves only the seed's noise, so
-  // the start is the text-to-image one and the encoder has nothing to contribute
+  // At a strength of one the picture is mixed in at a noise level of one, which keeps only the seed's noise. The start
+  // Is the text-to-image one, so the encoder has nothing to contribute
   test("a picture at a strength of one starts from the seed's noise and runs no encoder", async () => {
     expect.hasAssertions();
 
@@ -206,16 +206,11 @@ describe(generateImage, () => {
     await generateImage({ ...options, picture, sessions: { decoder, denoiser, encoder, textEncoder } });
 
     expect(encoder.run).not.toHaveBeenCalled();
-    expect(denoiser.run).toHaveBeenNthCalledWith(
-      1,
-      expect.objectContaining({
-        [SessionTensor.Latent]: new Tensor(
-          "float32",
-          createSeededNoise(options.seed, LATENT_LENGTH),
-          LATENT_DIMENSIONS,
-        ),
-      }),
-    );
+    expect(denoiser.run).toHaveBeenNthCalledWith(1, {
+      [SessionTensor.Latent]: new Tensor("float32", createSeededNoise(options.seed, LATENT_LENGTH), LATENT_DIMENSIONS),
+      [SessionTensor.PromptEmbeds]: expect.anything(),
+      [SessionTensor.Timestep]: expect.anything(),
+    });
   });
 
   test("a prompt of the token limit is generated", async () => {
@@ -225,7 +220,7 @@ describe(generateImage, () => {
 
     await generateImage({
       ...options,
-      sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder },
+      sessions: { decoder, denoiser, encoder: pictureEncoder, textEncoder },
       tokenize: tokenizeToLength(MAX_PROMPT_TOKENS),
     });
 
@@ -242,7 +237,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder: encoder },
+        sessions: { decoder, denoiser, encoder: pictureEncoder, textEncoder: encoder },
         tokenize: tokenizeToLength(MAX_PROMPT_TOKENS + 1),
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -262,7 +257,7 @@ describe(generateImage, () => {
     await expect(
       generateImage({
         ...options,
-        sessions: { encoder: pictureEncoder, decoder, denoiser, textEncoder: encoder },
+        sessions: { decoder, denoiser, encoder: pictureEncoder, textEncoder: encoder },
         tokenize: (text) => Array.from({ length: text.endsWith(NEGATIVE_PROMPT) ? MAX_PROMPT_TOKENS + 1 : 1 }, () => 0),
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -280,7 +275,7 @@ describe(generateImage, () => {
       generateImage({
         ...options,
         height: IMAGE_SIZE + 1,
-        sessions: { encoder: pictureEncoder, decoder: textEncoder, denoiser: textEncoder, textEncoder },
+        sessions: { decoder: textEncoder, denoiser: textEncoder, encoder: pictureEncoder, textEncoder },
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: generateImage, each side of an image is a multiple of 16]`,

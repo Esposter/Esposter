@@ -30,7 +30,8 @@ export const useImageStudioGeneration = () => {
     if (isGenerating.value) cancelGeneration();
   });
   const exportFile = useExportFile();
-  const pictureStore = useImageStudioPictureStore();
+  const imageStudioPictureStore = useImageStudioPictureStore();
+  const { files: pictureFiles } = storeToRefs(imageStudioPictureStore);
 
   const generate = async (settings: ImageStudioGenerateSettings) => {
     // Enter in the prompt submits the form while an image is still being made
@@ -41,8 +42,8 @@ export const useImageStudioGeneration = () => {
     generationSteps.value = settings.steps;
     generationError.value = "";
     // The picture, if one is chosen, goes to the worker as its file, which the worker draws at the image's size on this
-    // device, so a cancel reaches the generation at once
-    const pictureFile = pictureStore.files[0];
+    // Device, so a cancel reaches the generation at once
+    const pictureFile = pictureFiles.value[0];
     const image = await getResultAsync(() =>
       getImageStudioClient().generate(
         {

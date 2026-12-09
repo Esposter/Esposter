@@ -12,7 +12,6 @@ import { getResultAsync, noop } from "@esposter/shared";
 
 // The number of sessions a model holds, one for each graph
 const SESSION_COUNT = 4;
-
 // Reports each of the model's sessions as it lands, since the load takes long enough to be watched
 export const loadModel = async (
   files: ImageStudioSessionFiles,

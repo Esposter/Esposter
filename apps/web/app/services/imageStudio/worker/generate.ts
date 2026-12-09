@@ -22,8 +22,8 @@ export const generate = async (
     // Cancelled while it waited its turn
     controller.signal.throwIfAborted();
     const model = await readLoadedModel();
-    // The picture is drawn here, after the generation is registered, so a cancel that arrives while it is read stops the
-    // generation rather than being lost on the page
+    // The picture is drawn here, after the generation is registered, so a cancel reaches it while it is being read.
+    // Drawn on the page, a cancel during that read named the previous generation and was lost
     const startingPicture =
       picture === undefined
         ? undefined

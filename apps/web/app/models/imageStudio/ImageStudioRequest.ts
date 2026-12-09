@@ -11,8 +11,8 @@ export type ImageStudioRequest =
       id: number;
       method: typeof ImageStudioMethod.Generate;
       negativePrompt: string;
-      // The picture the image starts from, which the worker draws at the image's size, or none to draw it from the seed's
-      // noise
+      // The picture the image starts from, which the worker draws at the image's size. Without one, the seed's noise
+      // Starts the image
       picture?: ImageStudioPicture;
       prompt: string;
       seed: number;
