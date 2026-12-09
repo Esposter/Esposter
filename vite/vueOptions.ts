@@ -124,6 +124,7 @@ export const VUE_OPTIONS: VueOptions = {
       "a11y/no-role-presentation-on-focusable": "error",
       "a11y/placeholder-label-option": "error",
       "a11y/role-has-required-aria-props": "error",
+      "a11y/role-img-has-name": "error",
       "a11y/tabindex-no-positive": "error",
       "a11y/use-list": "error",
       "css/no-id-selectors": "error",

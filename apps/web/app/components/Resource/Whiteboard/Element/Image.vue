@@ -18,6 +18,7 @@ const nameAttributes = computed(() => (image.altText ? { "aria-label": image.alt
 </script>
 
 <template>
+  <!-- oxlint-disable a11y/role-img-has-name -- limit: the name is the nameAttributes spread, which the rule cannot read -->
   <image
     :x="image.x"
     :y="image.y"
@@ -28,4 +29,5 @@ const nameAttributes = computed(() => (image.altText ? { "aria-label": image.alt
     role="img"
     :="nameAttributes"
   />
+  <!-- oxlint-enable a11y/role-img-has-name -->
 </template>
