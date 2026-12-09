@@ -15,7 +15,7 @@ flowchart LR
   png --> save["Save PNG downloads it"]
 ```
 
-The keywords are `prompt`, `negativePrompt`, `seed`, `size`, `steps`, `model`, `sampler`, `guidance` and `lockVersion`, the last holding the hash.
+The keywords are `prompt`, `negativePrompt`, `seed`, `size`, `steps`, `model`, `sampler`, `guidance` and `lockVersion`, the last holding the hash. An image that started from a picture also carries `picture`, which reads `strength` and its value, such as `strength 0.60`. The picture itself is not in the file.
 
 ## Key files
 
@@ -29,6 +29,7 @@ The keywords are `prompt`, `negativePrompt`, `seed`, `size`, `steps`, `model`, `
 
 ## Notes
 
+- A PNG's record reproduces its image only with the code that wrote it. The record names the sampler and the guidance scale, but not the noise schedule or the steps guidance applies to, so a later change to either is not recoverable from the file alone. The lock's hash names the build, and the code at that build's commit is what reproduces the image.
 - The hash names the build, so a saved image still says which files made it after the lock moves on. The model's name alone would not, since it stays the same across builds.
 
 ## Decisions

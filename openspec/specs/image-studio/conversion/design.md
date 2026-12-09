@@ -16,7 +16,7 @@ flowchart TD
   stage --> clean["Delete the exports and builds"]
 ```
 
-`pnpm -C scripts image-studio convert` reads the official release, checks that the licence it declares is Apache-2.0 or MIT and that each component is there, and exports the denoiser, the text encoder and the decoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, and measures each against the PyTorch reference on fixed prompts and seeds. It then names the smaller build under `MAX_RELATIVE_DIFFERENCE`, stages it with its licence and notice into the folder that is published, and deletes its exports and builds. A run that stops or names none keeps them, to resume from.
+`pnpm -C scripts image-studio convert` reads the official release, checks that the licence it declares is Apache-2.0 or MIT and that each component is there, and exports the denoiser, the text encoder, the decoder and the encoder to ONNX. It quantizes the denoiser and the text encoder to int4 and to int8, and measures each against the PyTorch reference on fixed prompts and seeds. It then names the smaller build under `MAX_RELATIVE_DIFFERENCE`, stages it with its licence and notice into the folder that is published, and deletes its exports and builds. A run that stops or names none keeps them, to resume from.
 
 The export is Python run by `uv`, each entry script pinning its dependencies inline, so the repository keeps no Python environment.
 
@@ -48,6 +48,7 @@ The export is Python run by `uv`, each entry script pinning its dependencies inl
 
 ## Decisions
 
+- **The encoder stays fp32, as the decoder does.** Measured against PyTorch in fp32, the encoder differs by 2.5e-5 and its round trip through the decoder by 4.7e-4, both far under the bar. Quantizing it to int8 was not measured, and would save roughly 100 MiB of the download.
 - **int8 over int4.** The int4 build measured over the bar on its denoiser and its text encoder, so the published build is int8, whose largest difference is under it.
 
 ## Sources

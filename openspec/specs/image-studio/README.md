@@ -12,7 +12,7 @@ Image Studio is the Labs route where a prompt becomes an image on the visitor's 
 
 - [Models](models/design.md) — the device check, the download beside its cost, the load and the runtime's wasm.
 - [Conversion](conversion/design.md) — the converter that makes the published build from the official release.
-- [Generation](generation/design.md) — the worker, the pipeline over three sessions, and its cancel and refusal rules.
+- [Generation](generation/design.md) — the worker, the pipeline over four sessions, a picture start, and its cancel and refusal rules.
 - [Workspace](workspace/design.md) — the studio page: the landing page, the image, the composer and the settings panel.
 - [Saved image](saved-image/design.md) — the settings written into the PNG the visitor saves.
 

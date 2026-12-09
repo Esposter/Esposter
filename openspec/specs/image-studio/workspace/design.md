@@ -31,7 +31,9 @@ Once the model is ready the studio takes the full width of the window. Its middl
 
 ### The settings panel
 
-The panel shows the model's name, its download size, the graphics memory each size needs and the licence links. Beneath those it holds the seed, the image size and the step count, and under Advanced the negative prompt and the guidance scale.
+The panel shows the model's name, its download size, the graphics memory each size needs and the licence links. Beneath those it holds the picture field, the seed, the image size and the step count, and under Advanced the negative prompt and the guidance scale.
+
+The picture field is the file field, which takes a picture by its picker or a drop onto it. Once a picture is chosen the picture strength appears beneath it, and the field's clear control removes the picture. The picture is read on the device and never uploaded, and it is not stored: a reload or a new session starts without one.
 
 All the fields come from one Zod schema, each setting a field with its default. The seed's field carries the dice that draws a new random seed. Create checks the values without their defaults, so a cleared value is refused rather than filled in.
 
@@ -48,6 +50,7 @@ The layout sets the page to the viewport's height, so the window never scrolls a
 | `apps/web/app/components/ImageStudio/Steps.vue`                | the step strip above the setup and loading states                       |
 | `apps/web/app/components/ImageStudio/Canvas.vue`               | the image frame and its Save PNG and reuse-seed buttons                 |
 | `apps/web/app/components/ImageStudio/PromptForm.vue`           | the composer: the box, Create or Cancel, and the examples               |
-| `apps/web/app/components/ImageStudio/SettingsPanel.client.vue` | the panel's fields, drawn from the settings schema                      |
+| `apps/web/app/components/ImageStudio/SettingsPanel.client.vue` | the panel's fields, drawn from the settings schema, and the picture     |
+| `apps/web/app/store/imageStudioPicture.ts`                     | the picture file the panel holds for the session                        |
 | `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`   | the settings schema, each field with its default                        |
 | `apps/web/app/layouts/default.vue`                             | the drawers, and the region that scrolls                                |

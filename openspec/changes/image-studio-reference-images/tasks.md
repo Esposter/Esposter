@@ -1,6 +1,6 @@
 ## 1. Start from a picture
 
-- [ ] 1.1 Export and host the autoencoder's encoder, and start generation from an encoded picture at a chosen strength. Verify: a test named after the scenario 'an image is made from the visitor's picture'.
+- [x] 1.1 Export and host the autoencoder's encoder, and start generation from an encoded picture at a chosen strength. Verify: a test named after the scenario 'an image is made from the visitor's picture'.
 
 ## 2. Further references
 

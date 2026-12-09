@@ -30,7 +30,7 @@ Pressing Download asks the browser to persist the storage, beside the download r
 
 ### The load
 
-A load fills a bar as each of the three sessions reaches the graphics card. The download and the load are both waits long enough to be watched.
+A load fills a bar as each of the four sessions reaches the graphics card. The download and the load are both waits long enough to be watched.
 
 ### The runtime's wasm
 

@@ -15,4 +15,4 @@ Words alone are a poor way to say where things stand, how a figure is posed or w
 
 ## Impact
 
-- The model's download grows by the autoencoder's encoding half.
+- The model's download grows by the autoencoder's encoder: 131 MiB in 14 objects, so the model takes 6.22 GiB in 500 objects where it took 6.09 GiB in 486.
