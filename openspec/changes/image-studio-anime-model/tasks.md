@@ -22,4 +22,4 @@
 Known, not fixed here:
 
 - A model download's last cache writes can be refused by the browser. In the scratch profile the first download stored 472 of the 486 lock objects, and the write for `denoiser-0027.bin` (16,775,424 bytes) was refused, leaving 14 objects (0.190 GiB) missing. The profile's `navigator.storage.estimate()` read a quota of 17,074,969,088 bytes and a usage of 6,337,550,848 bytes, so the quota was not the limit. A second Download in the same profile stored the rest with no new write error, so the retry succeeded. Its cause is not chased here.
-- 4.1 is open: the decoder's single pass sets the 1024 px peak at 19.68 GiB. A tiled decode held its window to 11.63 GiB, but the overall peak stayed at 19.67 GiB in the denoising steps, so the tiled decode was not landed and its code was reverted (design, "Stage attribution at 1024 px").
+- 4.1 is open: the decoder's single pass sets the 1024 px peak at 19.68 GiB. A tiled decode held its window to 11.63 GiB, but the overall peak stayed at 19.67 GiB in the denoising steps, so the tiled decode was not landed and its code was reverted (design, "The decoder holds the 1024 px peak").
