@@ -84,5 +84,9 @@ describe(useSceneCamera, () => {
     expect(renderer.setSize).toHaveBeenLastCalledWith(640, 480, false);
     expect(camera.aspect).toBe(640 / 480);
     expect(renderer.render).toHaveBeenCalledTimes(drawsBeforeResize + 1);
+
+    reportResize?.([{ contentRect: { height: 0, width: 640 } } as ResizeObserverEntry]);
+
+    expect(camera.aspect).toBe(640 / 480);
   });
 });

@@ -89,10 +89,12 @@ export const createSceneLoop = (
     size.pixelRatio = getPixelRatio(window.devicePixelRatio, pixelRatio);
     renderer.setPixelRatio(size.pixelRatio);
     renderer.setSize(width, height, false);
-    for (const camera of registry.cameras) {
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    }
+    // A collapsed box has no aspect to give, so the cameras keep theirs until it has a height
+    if (height > 0)
+      for (const camera of registry.cameras) {
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      }
   };
   // The resize's own draw, in the same callback as the size, so a resized canvas shows its new frame at once
   const redraw = (): void => {

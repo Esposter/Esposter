@@ -5,8 +5,8 @@ import { attachSceneObject } from "#src/internal/attachSceneObject";
 import { injectSceneRegistry } from "#src/internal/injectSceneRegistry";
 import { onScopeDispose } from "vue";
 
-// A camera piece attaches its camera and makes it the canvas's active camera while mounted. When it
-// Unmounting makes the previous camera active again
+// A camera piece attaches its camera and makes it the canvas's active camera while mounted.
+// When it unmounts, the previous camera becomes active again
 export const useSceneCamera = (camera: PerspectiveCamera, options: SceneObjectOptions = {}): void => {
   const registry = injectSceneRegistry();
   attachSceneObject(camera, options.owned);
