@@ -10,7 +10,7 @@ import {
   OBJECT_VERSION_OFFSET,
   OBJECT_WINDOW_LOG_OFFSET,
 } from "#src/services/constants";
-import { getWindowLog } from "@esposter/shared";
+import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";
 import { promisify } from "node:util";
 import { constants, zstdCompress } from "node:zlib";
 
@@ -21,13 +21,12 @@ const compress = promisify(zstdCompress);
 // Off the event loop, because a multi-megabyte document takes tens of milliseconds to encode
 export const encodeObject = async (
   plaintext: Uint8Array,
-  compressionLevel: number,
   base?: { hash: string; plaintext: Uint8Array },
 ): Promise<Uint8Array> => {
   const windowLog = getWindowLog(base?.plaintext.byteLength ?? 0, plaintext.byteLength);
   const payload = await compress(plaintext, {
     ...(base ? { dictionary: base.plaintext } : {}),
-    params: { [constants.ZSTD_c_compressionLevel]: compressionLevel, [constants.ZSTD_c_windowLog]: windowLog },
+    params: { [constants.ZSTD_c_compressionLevel]: DEFAULT_COMPRESSION_LEVEL, [constants.ZSTD_c_windowLog]: windowLog },
   });
   const headerByteCount = base ? DELTA_HEADER_BYTE_COUNT : OBJECT_HEADER_BYTE_COUNT;
   const bytes = new Uint8Array(headerByteCount + payload.byteLength);

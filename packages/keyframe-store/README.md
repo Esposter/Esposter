@@ -68,14 +68,13 @@ const plaintext = await keyframeStore.read(second.hash).match(
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-| Export                 | Role                                                                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createKeyframeStore`  | The factory, taking an `ObjectStore` and optional `KeyframeStoreOptions`                                                                                                  |
-| `KeyframeStore`        | `write(plaintext, anchor)`, `read(hash)`, `collect(released, retained)` — every one a `ResultAsync`                                                                       |
-| `KeyframeStoreOptions` | `compressionLevel`, `promotionRatio`, `segmentBudgetRatio`, each defaulted from `constants` — the level from `@esposter/shared`'s, which the app's browser encoder shares |
-| `ObjectStore`          | The backend interface — `read`, `write`, `delete` by key                                                                                                                  |
-| `VersionAnchor`        | What a lineage passes to a write: its keyframe's hash and the bytes anchored to it                                                                                        |
-| `WrittenVersion`       | What a write reports: the hash, its base, both sizes and whether it was deduplicated                                                                                      |
+| Export                | Role                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `createKeyframeStore` | The factory, taking an `ObjectStore`                                                                |
+| `KeyframeStore`       | `write(plaintext, anchor)`, `read(hash)`, `collect(released, retained)` — every one a `ResultAsync` |
+| `ObjectStore`         | The backend interface — `read`, `write`, `delete` by key                                            |
+| `VersionAnchor`       | What a lineage passes to a write: its keyframe's hash and the bytes anchored to it                  |
+| `WrittenVersion`      | What a write reports: the hash, its base, both sizes and whether it was deduplicated                |
 
 ## <a name="license">⚖️ License</a>
 

@@ -15,9 +15,3 @@ export const DELTA_FLAG = 1;
 // A content address is the raw SHA-256 of the plaintext — 32 bytes on the wire, 64 hex characters as a key
 export const HASH_BYTE_COUNT = 32;
 export const DELTA_HEADER_BYTE_COUNT: number = OBJECT_HEADER_BYTE_COUNT + HASH_BYTE_COUNT;
-// A delta is written only when it compresses to at most this share of the version's own standalone size —
-// Past that the version has drifted too far from its anchor to be worth a second read forever
-export const DEFAULT_PROMOTION_RATIO: number = 1 / 3;
-// The bytes a keyframe's deltas may accumulate to before the next one promotes, as a multiple of the
-// Keyframe's own stored size, so a segment costs at most that many compressed copies whatever the edit pattern
-export const DEFAULT_SEGMENT_BUDGET_RATIO = 1;

@@ -95,15 +95,12 @@ describe(createKeyframeStore, () => {
   test("promotes once the bytes anchored to a keyframe reach the segment budget", async () => {
     expect.hasAssertions();
 
-    const singleEditVersions = createDocumentVersions({ editCount: 1, rowCount, seed, versionCount });
-    const unboundedVersions = await writeVersions(createKeyframeStore(createMemoryObjectStore()), singleEditVersions);
-    const budgetedVersions = await writeVersions(
-      createKeyframeStore(createMemoryObjectStore(), { segmentBudgetRatio: 0.01 }),
-      singleEditVersions,
-    );
+    // Single edits anchor about as many compressed bytes as the keyframe holds after forty writes, so the
+    // Forty-first promotes
+    const singleEditVersions = createDocumentVersions({ editCount: 1, rowCount, seed, versionCount: 60 });
+    const writtenVersions = await writeVersions(createKeyframeStore(createMemoryObjectStore()), singleEditVersions);
 
-    expect(countKeyframes(unboundedVersions)).toBe(1);
-    expect(countKeyframes(budgetedVersions)).toBe(10);
+    expect(countKeyframes(writtenVersions)).toBe(2);
   });
 
   // The one failure this format can suffer — a truncated, altered or misfiled object — surfaces as a refused

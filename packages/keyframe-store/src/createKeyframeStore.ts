@@ -1,14 +1,12 @@
 import type { KeyframeStore } from "#src/models/KeyframeStore";
-import type { KeyframeStoreOptions } from "#src/models/KeyframeStoreOptions";
 import type { ObjectStore } from "#src/models/ObjectStore";
 import type { WrittenVersion } from "#src/models/WrittenVersion";
 
 import { ObjectNotStoredError } from "#src/models/ObjectNotStoredError";
-import { DEFAULT_PROMOTION_RATIO, DEFAULT_SEGMENT_BUDGET_RATIO } from "#src/services/constants";
 import { decodeVerifiedObject } from "#src/services/decodeVerifiedObject";
 import { encodeObject } from "#src/services/encodeObject";
 import { parseObject } from "#src/services/parseObject";
-import { DEFAULT_COMPRESSION_LEVEL, getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
+import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
 import { getContentAddress } from "@esposter/shared-node/cache";
 
 // The store: immutable objects addressed by the hash of their plaintext, each either a keyframe compressed
@@ -17,14 +15,7 @@ import { getContentAddress } from "@esposter/shared-node/cache";
 // It is collected. The store takes bytes and returns bytes: it never parses and never sees a schema, which
 // Puts one obligation on the caller — the same content must serialize to the same bytes, or the address
 // Moves and deduplication silently stops
-export const createKeyframeStore = (
-  objectStore: ObjectStore,
-  {
-    compressionLevel = DEFAULT_COMPRESSION_LEVEL,
-    promotionRatio = DEFAULT_PROMOTION_RATIO,
-    segmentBudgetRatio = DEFAULT_SEGMENT_BUDGET_RATIO,
-  }: KeyframeStoreOptions = {},
-): KeyframeStore => {
+export const createKeyframeStore = (objectStore: ObjectStore): KeyframeStore => {
   // A keyframe's plaintext is the dictionary every delta anchored to it decodes against, so it is verified
   // Before anything encodes against it: a delta written against mismatched plaintext depends on the damage and
   // Stops decoding the moment the keyframe is repaired. A base that is itself a delta is not a state this store
@@ -123,16 +114,13 @@ export const createKeyframeStore = (
           const keyframe = await readKeyframe(anchor.hash);
           if (!keyframe) return undefined;
 
-          const bytes = await encodeObject(plaintext, compressionLevel, {
-            hash: anchor.hash,
-            plaintext: keyframe.plaintext,
-          });
+          const bytes = await encodeObject(plaintext, { hash: anchor.hash, plaintext: keyframe.plaintext });
           return { bytes, keyframeStoredBytes: keyframe.storedBytes };
         };
         // Standalone always, and against the anchor when the lineage has one: the ratio compares the two, so both
         // Are needed before either is chosen. Each compresses on its own threadpool thread, so the keyframe read
         // And the delta overlap the standalone encode, which dominates, rather than queueing behind it
-        const keyframeEncoding = encodeObject(plaintext, compressionLevel);
+        const keyframeEncoding = encodeObject(plaintext);
         const deltaEncoding = anchor.hash ? encodeDelta() : undefined;
         const [keyframeBytes, delta] = await Promise.all([keyframeEncoding, deltaEncoding]);
         if (!delta) return writeObject(keyframeBytes, "");
@@ -140,9 +128,8 @@ export const createKeyframeStore = (
         // Either failing promotes, which restores the margin for everything after it — so a document edited in
         // Small steps keeps one anchor for a long run, one rewritten wholesale promotes immediately, and a long
         // Run of cheap edits still cannot grow a segment past its budget
-        const isWithinPromotionRatio = delta.bytes.byteLength <= keyframeBytes.byteLength * promotionRatio;
-        const isWithinSegmentBudget =
-          anchor.anchoredBytes + delta.bytes.byteLength <= delta.keyframeStoredBytes * segmentBudgetRatio;
+        const isWithinPromotionRatio = delta.bytes.byteLength <= keyframeBytes.byteLength * (1 / 3);
+        const isWithinSegmentBudget = anchor.anchoredBytes + delta.bytes.byteLength <= delta.keyframeStoredBytes;
         if (!isWithinPromotionRatio || !isWithinSegmentBudget) return writeObject(keyframeBytes, "");
         else return writeObject(delta.bytes, anchor.hash);
       }),
