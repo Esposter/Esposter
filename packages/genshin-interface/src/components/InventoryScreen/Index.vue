@@ -15,9 +15,9 @@ import Detail from "#src/components/InventoryScreen/Detail/Index.vue";
 import Grid from "#src/components/InventoryScreen/Grid/Index.vue";
 import InventoryScreenHeader from "#src/components/InventoryScreen/Header/Index.vue";
 import Sort from "#src/components/InventoryScreen/Sort/Index.vue";
+import { useDestroyFocus } from "#src/composables/useDestroyFocus";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { GAME_REPLY_HOVER_INK } from "#src/services/constants";
-import { useDestroyFocus } from "#src/services/useDestroyFocus";
 import { computed } from "vue";
 
 interface Props {

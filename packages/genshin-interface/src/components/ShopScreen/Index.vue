@@ -7,9 +7,9 @@ import GameButton from "#src/components/GameButton/Index.vue";
 import ScreenTitle from "#src/components/ScreenTitle/Index.vue";
 import ShopScreenCloseButton from "#src/components/ShopScreen/CloseButton/Index.vue";
 import ShopScreenDetail from "#src/components/ShopScreen/Detail/Index.vue";
+import { useShopGoodPick } from "#src/composables/useShopGoodPick";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { GAME_WHITE } from "#src/services/constants";
-import { useShopGoodPick } from "#src/services/useShopGoodPick";
 
 interface Props {
   // The currencies the player holds, shown across the head, the top-up ones with a plus
