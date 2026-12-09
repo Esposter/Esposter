@@ -66,6 +66,17 @@ A change's `design.md` takes the same template plus an explicit scope: what work
 
 A capability may hold sub-capabilities — `<area>/<feature>/<sub-feature>/` with a `README.md` indexing them — when the feature has cohesive sub-features, but only once they genuinely exist: a capability splits when it grows a second responsibility, never in advance, and several specs or decisions are never consolidated into one to save a folder.
 
+## When a spec or design outgrows its limit
+
+A spec or design that grows past what one reader takes in holds two responsibilities. Split it by responsibility rather than trimming its words.
+
+- **Find the responsibilities by their content**: how a thing is made, the page that shows it, the record it leaves. Look at the sibling folders first, and reuse one that already owns the responsibility.
+- **Each part is a capability folder** with its own `spec.md` (`## Purpose`, `## Requirements`, scenarios) and `design.md` (only its own decisions, Key files and Notes), and the area's README links it.
+- **A requirement states one behaviour.** A requirement with two behaviours becomes two requirements, each with its own scenarios.
+- **A design paragraph that runs to hundreds of words** is a second responsibility, so its content moves to the folder that owns it, and what remains is short paragraphs, lists or tables.
+- **Move text, never invent or drop behaviour.** Each moved statement is checked against the code, and a statement the code no longer matches is corrected in the same change.
+- **Every link to a moved section is fixed** in the same change: the area README, the pages that cite it, and any open change's delta that targets the old capability.
+
 ## Deferred and rejected ideas
 
 One folder per idea, its kebab-case slug named after the idea. Its `design.md` is the whole page: its lead says what the idea was, and its sections carry the argument:
