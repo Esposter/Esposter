@@ -10,7 +10,7 @@ interface Props extends SceneTransform {
   intensity?: number;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { visible: true });
 const light = new DirectionalLight(undefined, props.intensity);
 useSceneObject(light);
 useSceneTransform(light, () => props);

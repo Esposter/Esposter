@@ -13,7 +13,7 @@ interface Props extends SceneTransform {
   near?: number;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { visible: true });
 // The aspect is the canvas's, which the canvas sets on attach and on each resize
 const camera = new PerspectiveCamera(props.fov, undefined, props.near, props.far);
 useSceneCamera(camera);
