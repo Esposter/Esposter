@@ -31,7 +31,7 @@ import {
   Operation,
   takeRandom,
 } from "@esposter/shared";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
 // Mondstadt's Reputation: the level and EXP the player holds, the city's levels, bounties and requests read as the
@@ -43,9 +43,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const worldSessionStore = useWorldSessionStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { worldLevel } = storeToRefs(worldAdventureRankStore);
   const worldQuestsStore = useWorldQuestsStore();
-  const { questProgressMap, quests, questTextMap } = storeToRefs(worldQuestsStore);
   const { acceptQuest } = worldQuestsStore;
   const reputation = shallowRef<ReputationProgress>({ exp: 0, level: 1 });
   // The level the Reputation screen shows, which its slider moves, and which the world sets back to the player's level
@@ -78,8 +76,8 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const reputationRequestOffer = computed(() => (bountyHunt.value ? undefined : reputationOffer.value));
   const reputationOfferTitle = computed(() => {
     const request = reputationRequestOffer.value;
-    const quest = request && quests.value.find(({ id }) => id === String(request.questId));
-    return quest ? questTextMap.value[quest.titleTextId] : undefined;
+    const quest = request && worldQuestsStore.quests.find(({ id }) => id === String(request.questId));
+    return quest ? worldQuestsStore.questTextMap[quest.titleTextId] : undefined;
   });
   const reputationBountyOffer = computed(() => {
     if (bountyHunt.value) return bountyHunt.value.isTargetDefeated ? ReputationBountyOffer.Claim : undefined;
@@ -114,7 +112,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     const hunt = takeReputationBounty(city, reputation.value.level, bounty.id, random());
     if (!hunt) return;
     bountyHunt.value = hunt;
-    bountyCamp.value = createReputationBountyCamp(hunt, worldLevel.value);
+    bountyCamp.value = createReputationBountyCamp(hunt, worldAdventureRankStore.worldLevel);
   };
   // The claim pays the bounty's reward once its target is defeated and the week's limit is not reached, and ends the
   // Hunt
@@ -132,7 +130,9 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   };
   const drawReputationOffer = () => {
     if (!reputationCity.value) return;
-    const offerableQuestIds = ReputationRequestQuestIds.filter((questId) => !questProgressMap.value.has(questId));
+    const offerableQuestIds = ReputationRequestQuestIds.filter(
+      (questId) => !worldQuestsStore.questProgressMap.has(questId),
+    );
     reputationOffer.value = offerReputationRequest(
       reputationCity.value,
       reputation.value.level,
@@ -161,7 +161,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   let stopCityWatch: (() => void) | undefined;
   const start = (saved: {
     bountyClaimedAts: readonly Temporal.Instant[];
-    bountyHunt: ReputationBountyHunt | undefined;
+    bountyHunt?: ReputationBountyHunt | undefined;
     reputation: ReputationProgress;
     requestClaimedAts: readonly Temporal.Instant[];
   }) => {
@@ -172,7 +172,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     bountyHunt.value = saved.bountyHunt;
     bountyCamp.value =
       saved.bountyHunt && !saved.bountyHunt.isTargetDefeated
-        ? createReputationBountyCamp(saved.bountyHunt, worldLevel.value)
+        ? createReputationBountyCamp(saved.bountyHunt, worldAdventureRankStore.worldLevel)
         : undefined;
     stopCityWatch = watch(reputationCity, (city) => {
       if (!city) return;
@@ -228,8 +228,8 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
 
   return {
     acceptReputationOffer,
-    bountyClaimedAts,
     bountyCamps,
+    bountyClaimedAts,
     bountyHunt,
     bountyTrailEnds,
     drawReputationOffer,

@@ -15,7 +15,7 @@ import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useIntervalFn } from "@vueuse/core";
 import { ForgeTab } from "genshin-interface";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
 // The blacksmith's forge: the recipes the records hold as the forge opens, its place in Mondstadt once the world is
@@ -23,9 +23,7 @@ import { computed, ref, shallowRef } from "vue";
 // Keeps, while its queues start empty on each load. The session starts it with the save's learned recipes
 export const useWorldForgeStore = defineStore("world/forge", () => {
   const worldRecordsStore = useWorldRecordsStore();
-  const { records } = storeToRefs(worldRecordsStore);
   const worldScreenStore = useWorldScreenStore();
-  const { screenKind } = storeToRefs(worldScreenStore);
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow, onWorldReady } = worldSessionStore;
   const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
@@ -33,7 +31,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   const forgeNow = shallowRef(Temporal.Now.instant());
   const forgeProgress = shallowRef<ForgeProgress>(createForgeProgress(Temporal.Now.instant()));
   const forgeRecipeId = ref(FIRST_FORGE_RECIPE_ID);
-  const forgeRecipes = computed(() => records.value.forgeRecipes ?? []);
+  const forgeRecipes = computed(() => worldRecordsStore.records.forgeRecipes ?? []);
   const forgeTab = ref<ForgeTab>(ForgeTab.Materials);
   const forgeDefinitions = computed(() =>
     computeForgeDefinitions(forgeRecipes.value, worldSessionStore.materialDataMap, worldSessionStore.nameText),
@@ -49,7 +47,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   // Runs from the session's start to its stop
   const forgeClock = useIntervalFn(
     () => {
-      if (screenKind.value === ScreenKind.Forge) setForgeNow(getWorldNow());
+      if (worldScreenStore.screenKind === ScreenKind.Forge) setForgeNow(getWorldNow());
     },
     FORGE_CLOCK_INTERVAL_MS,
     { immediate: false },

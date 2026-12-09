@@ -18,21 +18,20 @@ import { regenerateRestorativePower } from "#src/services/statue/regenerateResto
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldQuestsStore } from "#src/store/quests";
 import { useWorldSessionStore } from "#src/store/session";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
 const createAutoRecoverSetting = (): AutoRecoverSetting => ({
   isOn: false,
   thresholdPercent: AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT,
 });
-// The Traveler's resonated regions, Restorative Power and auto-recover, which the statues' Blessing reads and the combat
-// And the frame take. The save holds no pool and no auto-recover setting, so they are kept for the session. The session
-// Starts it with the landmarks the save unlocked, and the landmarks set the resonated regions again as they change
+// The Traveler's resonated regions, Restorative Power and auto-recover, which the statues' Blessing reads and the
+// Combat and the frame take. The save holds no pool and no auto-recover setting, so they are kept for the session.
+// The session starts it with the landmarks the save unlocked, and the landmarks set the resonated regions again as
+// They change
 export const useWorldRestorativePowerStore = defineStore("world/restorativePower", () => {
   const worldMapStore = useWorldMapStore();
-  const { unlockedLandmarkIds } = storeToRefs(worldMapStore);
   const worldQuestsStore = useWorldQuestsStore();
-  const { finishedMainQuestIds } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
   const resonatedRegionIds = shallowRef<string[]>([]);
@@ -47,7 +46,10 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
   let stopLandmarkWatch: (() => void) | undefined;
   const travelerElement = computed(() => computeTravelerElement(resonatedRegionIds.value));
   const travelerBonusLines = computed(() =>
-    getTravelerElementBonusLines(resonatedRegionIds.value, finishedMainQuestIds.value.has(TRAVELER_BONUS_QUEST_ID)),
+    getTravelerElementBonusLines(
+      resonatedRegionIds.value,
+      worldQuestsStore.finishedMainQuestIds.has(TRAVELER_BONUS_QUEST_ID),
+    ),
   );
   // Auto-recover runs once a stand by a statue's base reaches its dwell, with the switch on
   const stepAutoRecover = ({
@@ -81,9 +83,12 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
       amount: RESTORATIVE_POWER_PER_STATUE * resonatedRegionIds.value.length,
       changedAt: getWorldNow(),
     };
-    stopLandmarkWatch = watch(unlockedLandmarkIds, (landmarkIds) => {
-      resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
-    });
+    stopLandmarkWatch = watch(
+      () => worldMapStore.unlockedLandmarkIds,
+      (landmarkIds) => {
+        resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
+      },
+    );
   };
   const stop = () => {
     stopLandmarkWatch?.();

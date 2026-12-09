@@ -169,8 +169,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
         { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(pointId) },
       ]);
   };
-  // The zoom the open map is at, in metres across its width, which the map's slider and wheel change and the world keeps
-  // From one opening of the map to the next
+  // The zoom the open map is at, in metres across its width, which the map's slider and wheel change and the world
+  // Keeps from one opening of the map to the next
   const mapZoom = shallowRef(MAP_REFERENCE_ZOOM_METRES);
   const jumpTo = (pose: WorldJumpPose) => {
     jumpPose.value = pose;
