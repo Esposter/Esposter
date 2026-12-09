@@ -31,6 +31,10 @@ A guard that needs a list of names to stay in step with a declaration elsewhere 
 
 A configuration file states only what departs from the tool's default: the option a tool already defaults to, the rule a category already enables, the compiler flag a preset already sets, the key a manifest already infers. Such a line is read as a decision and is not one, and it goes stale the day the default moves. Before writing an entry, read what the tool does without it; before keeping one, delete it and see whether anything changes. This covers every configuration in the repository, not one tool's.
 
+## No dead code — owned here
+
+A feature with no caller is deleted, in published packages too, and added back when a caller needs it. An export, file, option key, constant or component that nothing reaches is removed in the change that makes it unreachable, never kept for a later use nobody has scheduled. Code whose caller is planned in an open change under `openspec/changes/` is pending, not dead: the open change that names the caller is the proof. A feature with no caller and no open change naming one is deleted. Read a caller search (`git grep` over the apps, the packages and the scripts) before the deletion, and delete with it the tests, models, option keys and spec lines that drew it.
+
 ## The catalogue
 
 | Shape                                                                                               | The owner                                                                                                                                      |
@@ -39,6 +43,7 @@ A configuration file states only what departs from the tool's default: the optio
 | A `Result` around a body that cannot fail                                                           | the `error-handling` skill (`references/wrapping.md`)                                                                                          |
 | A flag, field or primitive nothing behaves differently without                                      | the `file-organization` skill (`references/extraction-and-duplication.md`)                                                                     |
 | An export, schema, type or constant with no call site                                               | the `typescript` skill ("Never declare what nothing uses")                                                                                     |
+| A feature, file, option or component with no caller and no open change naming one                   | this page ("No dead code")                                                                                                                     |
 | A return type written where inference already answers                                               | the `typescript` skill (`references/function-signatures.md`), the `vue-composable-patterns` skill ("Composable return types are inferred")     |
 | A `use*` that re-exposes a store, a store function that forwards to another                         | the `vue-composable-patterns` skill (`references/earning-a-composable.md`), the `pinia` skill (`references/no-redirects.md`)                   |
 | A primitive hand-rolled beside the one that already owns the job                                    | the `vue-composable-patterns` skill ("Reach for the primitive")                                                                                |
