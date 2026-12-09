@@ -21,8 +21,11 @@ export const CONSTANTS_FILE_REGEX: RegExp = /(?:^|\/)constants\.[cm]?tsx?$/u;
 export const STORE_REGEX: RegExp = /\bdefineStore\s*\(/u;
 // A drizzle table, or the database schema namespace a table file is built on
 export const SCHEMA_DEFINITION_REGEX: RegExp = /\b(?:sqlite|pg|mysql)Table\s*\(|\bcreateDatabaseSchema\s*\(/u;
-export const ZOD_IMPORT_REGEX: RegExp = /from ["']zod["']/u;
+// A schema is named for what it validates. A shape is the fields a zod object is built from, so it counts only where
+// The file writes zod
 export const SCHEMA_NAME_REGEX: RegExp = /Schema$/u;
+export const SHAPE_NAME_REGEX: RegExp = /Shape$/u;
+export const ZOD_BUILDER_REGEX: RegExp = /\bz\.\w+/u;
 export const COMPOSABLE_NAME_REGEX: RegExp = /^use[A-Z]/u;
 // An exported const whose value is a function, `export const x = (…) =>` or `export const x = <T>(…)`, read by its name
 export const FUNCTION_VALUE_REGEX: RegExp =

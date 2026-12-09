@@ -5,8 +5,9 @@ import {
   CONSTANTS_FILE_REGEX,
   SCHEMA_DEFINITION_REGEX,
   SCHEMA_NAME_REGEX,
+  SHAPE_NAME_REGEX,
   STORE_REGEX,
-  ZOD_IMPORT_REGEX,
+  ZOD_BUILDER_REGEX,
 } from "#src/services/sweeps/folderLayering/constants";
 import { getFunctionValueNames } from "#src/services/sweeps/folderLayering/getFunctionValueNames";
 import { getNamedExports } from "#src/services/sweeps/getNamedExports";
@@ -41,11 +42,9 @@ export const getFileKind = (path: string, text: string): FolderLayeringKind => {
   if (valueExports.some(({ name }) => typeNames.has(name))) return FolderLayeringKind.Model;
   // A schema colocated with a function is that function's argument schema, so a file with a function is not a model by
   // Its schema. One schema beside a constant map still makes the file a schema file
-  if (
-    ZOD_IMPORT_REGEX.test(text) &&
-    functionExports.length === 0 &&
-    valueExports.some(({ name }) => SCHEMA_NAME_REGEX.test(name))
-  )
+  const checkIsSchemaValue = ({ name }: { name: string }): boolean =>
+    SCHEMA_NAME_REGEX.test(name) || (SHAPE_NAME_REGEX.test(name) && ZOD_BUILDER_REGEX.test(text));
+  if (functionExports.length === 0 && valueExports.some((valueExport) => checkIsSchemaValue(valueExport)))
     return FolderLayeringKind.Model;
   // An interface is a model even beside a constant typed by it, the shape a props file takes
   if (functionExports.length === 0 && namedExports.some(({ kind }) => kind === NamedExportKind.Interface))

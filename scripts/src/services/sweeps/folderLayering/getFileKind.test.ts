@@ -32,6 +32,16 @@ describe(getFileKind, () => {
       FolderLayeringKind.Model,
     ],
     [
+      "a zod shape without a function",
+      "export const surveyPropsShape = { choices: z.array(z.string()) };\n",
+      FolderLayeringKind.Model,
+    ],
+    [
+      "a shape with no zod builder is a constant",
+      "export const ruleShape = { create: 1 };\n",
+      FolderLayeringKind.Service,
+    ],
+    [
       "an interface beside a constant typed by it",
       "export interface Cursor { isBackward: boolean }\nexport const START_CURSOR: Cursor = { isBackward: false };\n",
       FolderLayeringKind.Model,
