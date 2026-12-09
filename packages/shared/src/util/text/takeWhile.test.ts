@@ -1,15 +1,14 @@
+import { checkIsDigitCharacter } from "#src/util/text/checkIsDigitCharacter";
 import { takeWhile } from "#src/util/text/takeWhile";
 import { describe, expect, test } from "vitest";
 
 describe(takeWhile, () => {
-  const checkIsDigit = (character: string) => character >= "0" && character <= "9";
-
   test("takes the characters the check accepts and moves the index past them", () => {
     expect.hasAssertions();
 
     const state = { index: 1, source: "a123b" };
 
-    expect(takeWhile(state, checkIsDigit)).toBe("123");
+    expect(takeWhile(state, checkIsDigitCharacter)).toBe("123");
     expect(state.index).toBe(4);
   });
 
@@ -27,7 +26,7 @@ describe(takeWhile, () => {
 
     const state = { index: 0, source: "ab" };
 
-    expect(takeWhile(state, checkIsDigit)).toBe("");
+    expect(takeWhile(state, checkIsDigitCharacter)).toBe("");
     expect(state.index).toBe(0);
   });
 });
