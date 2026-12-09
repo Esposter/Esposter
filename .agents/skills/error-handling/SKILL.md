@@ -1,6 +1,6 @@
 ---
 name: error-handling
-description: Apply when handling errors or logging in components, composables, stores, server routes, tRPC routers, or queue consumer handlers. Esposter's error handling — neverthrow Results, how each is chained and terminated, where a failure is logged or shown, and how errors are thrown and guarded on the server.
+description: Apply when handling errors or logging in components, composables, stores, server routes, tRPC routers, or queue consumer handlers.
 ---
 
 # Error Handling Conventions

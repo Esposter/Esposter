@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Apply when creating, editing, splitting, merging, or reviewing any SKILL.md or references page, when a session discovers or corrects a convention, or when deciding which skill a new rule belongs in. Esposter skill-writing conventions for .agents/skills.
+description: Apply when creating, editing, splitting, merging, or reviewing any SKILL.md or references page, when a session discovers or corrects a convention, or deciding which skill a new rule belongs in.
 ---
 
 # Skill Authoring
@@ -20,7 +20,7 @@ How to write and maintain a `.agents/skills/*/SKILL.md`. Which skill owns what i
 - **A check requiring every backticked filename to be spelled as its repo path.** A bare name the tree holds once is already held by `scripts/src/workspace/docs/staleNames.test.ts`, which fails the day the file is renamed, so the check buys spelling alone, at the price of every well-known name (`uno.config.ts`, `globals.css`) written out in full (`references/citations.md`).
 - **A diagram to make a rule list scannable.** A diagram of a list is decoration; only an ordered cycle with a gate earns one (`references/diagrams.md`).
 - **Keeping a session's learning in the agent's own notes or the conversation** rather than the owning skill. It dies with the session that learned it (`references/session-learnings.md`).
-- **A `description` that enumerates the body's sections.** The listing shows a fixed prefix of it and a trigger written last is the first thing cut, and every section edit becomes a description edit too. The trigger opens it, the domain is a sentence, and the body indexes itself with its headings (`references/frontmatter.md`).
+- **A `description` that enumerates the body's sections.** The listing shows a fixed prefix of it and a trigger written last is the first thing cut, and every section edit becomes a description edit too. The trigger is the whole of it: the body states its domain in its first paragraph and indexes itself with its headings (`references/frontmatter.md`).
 - **Scoping a skill with `paths:` frontmatter.** Claude Code then loads it only while a file matching the globs is being worked on, so a question asked with no file in hand never loads it. Which skills a review window's files hit is the `code-review` skill's routing table, and that table is a rule rather than a copy of anything.
 - **Stamping a skill or a page with the model that wrote it** — a `model:` frontmatter key, a byline, a date. Claude Code reads `model` in a skill's frontmatter as the model to _run_ it on, so the key changes behaviour, and any other stamp is a hand copy of the commit's `Co-Authored-By` trailer. The stamp is the skill's unit in the `docs/skills` ledger, which `pnpm ai:sweep:status` dates and names from the trailers (`references/skill-coverage.md`).
 - **A hand-maintained copy of a fact the tree or git already holds** — a roster of the skills, a ledger row's date, a citation's path after a move. It drifts the moment the fact changes and nothing fails; a script derives it (`references/derived-surfaces.md`).
@@ -34,7 +34,7 @@ How to write and maintain a `.agents/skills/*/SKILL.md`. Which skill owns what i
 - **A rule is added only after a run without it shows the failure it prevents**: the same task with the skill absent, then present. A rule that changes no outcome is not written, which keeps every page lean.
 - **A rule an enforcer checks is owned by the enforcer**: one line with the non-obvious why and the enforcer's name, never the banned forms or the error text (`references/enforced-rules.md`).
 - **A citation is the repo-relative path in backticks**, never a markdown link, and another skill is cited by name plus its page; `scripts/src/workspace/docs/citations.test.ts` resolves every one (`references/citations.md`).
-- **The `description` opens `Apply when …`**, names the domain in a sentence, and never indexes the body (`references/frontmatter.md`).
+- **The `description` is the trigger alone**: it opens `Apply when …` and names the concrete words a router matches (paths, tool names, user phrases), with no domain sentence and no index of the body (`references/frontmatter.md`).
 - **Nothing a script derives is written by hand** — a roster, a count, a date, a citation's path after a move (`references/derived-surfaces.md`).
 - **A skill or page states its present shape and carries no date** — history is git's; `scripts/src/services/openspec/readDatedProse.test.ts` fails a date in any Markdown doc's prose (`openspec` skill, Rules).
 - **Text true only until an open change ships carries `[pending: <change> task <n>]`**, naming the task that ends it; `scripts/src/workspace/docs/openspecPendingMarkers.test.ts` fails the marker once the task is ticked or the change is gone, so the text is deleted or restated as the shape in the same change.

@@ -1,6 +1,6 @@
 ---
 name: review-queue
-description: Apply when about to git commit or git push, when deciding what branch a commit lands on, when a pull stops on a rebase conflict, when a review run is red, or when a CI run on ai/queue or main is red. Esposter's review queue — the agent's side of the review, the one permanent `ai/queue` branch that sessions and Renovate push to, and what lands on `main`.
+description: Apply when about to git commit or push, deciding which branch a commit lands on, a pull stops on a rebase conflict, a review run is red, or a CI run on ai/queue or main is red.
 ---
 
 # Review Queue

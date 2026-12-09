@@ -1,6 +1,6 @@
 ---
 name: typescript
-description: Apply when writing any TypeScript in this project. Esposter's TypeScript conventions.
+description: Apply when writing any TypeScript in this project.
 ---
 
 # TypeScript Conventions

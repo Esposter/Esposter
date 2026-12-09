@@ -1,6 +1,6 @@
 ---
 name: backfills
-description: Apply when a change to a persisted shape — a content blob's schema, a save blob's, an item entity's — would make data already stored fail to parse, or when stored data turns out not to match the schema that reads it. Esposter's backfill — the session's own job, run unasked as a throwaway scratchpad script that rewrites the stored documents in place.
+description: Apply when a change to a persisted shape (a content blob's schema, a save blob, an item entity) would break data already stored, or stored data does not match the schema reading it.
 ---
 
 # Backfills

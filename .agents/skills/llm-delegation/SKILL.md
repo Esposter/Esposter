@@ -1,6 +1,6 @@
 ---
 name: llm-delegation
-description: Apply when deciding whether work runs in the main session or a subagent, which model family a subagent runs on, when writing a delegation prompt or running a parallel batch, and when a step in a script, a workflow or a CI job needs a judgement rather than a computation. Esposter delegation — who answers or runs each piece of work at the cheapest tier that can.
+description: Apply when deciding whether work runs in the main session or a subagent, which model family a subagent runs on, writing a delegation prompt or parallel batch, or a script, workflow or CI job needs a judgement.
 ---
 
 # LLM Delegation — The Cheapest Thing That Can Answer

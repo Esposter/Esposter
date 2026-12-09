@@ -1,6 +1,6 @@
 ---
 name: genshin-engine
-description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, the app's Genshin components under components/Genshin, or any TSL material, post pass, generator or kit for it. Esposter's Genshin engine — a published package of plain TypeScript and TSL modules — and the world package that builds the game's regions on it in TresJS components, built to run cheaply in the reader's own browser.
+description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, components/Genshin, or any TSL material, post pass, generator or kit for it.
 ---
 
 # Genshin Engine

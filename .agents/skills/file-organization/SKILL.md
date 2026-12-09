@@ -1,6 +1,6 @@
 ---
 name: file-organization
-description: Apply when creating, moving, renaming, or organising any file, export, constant, or package. Esposter's file and folder organisation — which folder and which package a file belongs in, what it may import, and how a rename lands.
+description: Apply when creating, moving, renaming, or organising any file, export, constant, or package.
 ---
 
 # File & Folder Organisation

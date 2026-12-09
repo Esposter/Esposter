@@ -1,6 +1,6 @@
 ---
 name: fallacies
-description: Apply when a session is about to propose, widen, add or "fix" something nobody asked for, when a finding argues a design is not the simplest, when a CI, cache or trigger change is being weighed, and when a review's quality lane asks whether a concern is real before asking whether the fix is. Esposter catalogue of the arguments that talk a session into work the repository does not need — the reasoning-level sibling of over-engineering.
+description: Apply when about to propose, widen, add or fix something nobody asked for, when a finding argues a design is not simplest, when weighing a CI, cache or trigger change, or a quality lane asks whether a concern is real.
 ---
 
 # Fallacies

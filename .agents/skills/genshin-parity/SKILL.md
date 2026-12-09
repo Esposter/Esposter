@@ -1,6 +1,6 @@
 ---
 name: genshin-parity
-description: Apply when building or changing a Genshin screen or scene (loading, login, menus, prompts, HUD, the world) to match the game, tracing a glyph, measuring a reference, extracting or fitting to the game's assets, matching an animation, recreating a piece of its music, or touching packages/genshin-world's or packages/genshin-interface's components, parity page or visual suites, or scripts/src/genshinParity. Esposter's image-driven parity loop for matching the game's screens, scenes and music.
+description: Apply when building or changing a Genshin screen or scene to match the game, tracing a glyph, measuring a reference, fitting to game assets, matching an animation, recreating its music, or touching genshin-world or genshin-interface parity pages, visual suites or scripts/src/genshinParity.
 ---
 
 # Genshin Parity

@@ -1,6 +1,6 @@
 ---
 name: vue
-description: Apply when writing or reviewing .vue files, or rendering a date or time. Esposter's Vue 3 single-file-component conventions.
+description: Apply when writing or reviewing .vue files, or rendering a date or time.
 ---
 
 # Vue Conventions

@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Apply when writing .test.ts or .test-d.ts files. Esposter's Vitest conventions and the decision of what earns a test at all. The values a test writes are the test-values skill's.
+description: Apply when writing .test.ts or .test-d.ts files, or deciding whether a change earns a test.
 ---
 
 # Testing Conventions (Vitest)

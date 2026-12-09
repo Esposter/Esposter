@@ -1,6 +1,6 @@
 ---
 name: runtime-efficiency
-description: Apply when adding a query, an index, a fan-out, a background handler, or a table nothing deletes from, when a payload can outgrow one request body, when a tooling script or sweep feels slow, and when reviewing any of them. Esposter's runtime efficiency — where work is placed and how it is shaped so it stays cheap.
+description: Apply when adding a query, index, fan-out, background handler or never-deleted table, when a payload can outgrow one request body, when a tooling script or sweep feels slow, or reviewing any of these.
 ---
 
 # Runtime Efficiency

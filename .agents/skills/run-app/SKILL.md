@@ -1,6 +1,6 @@
 ---
 name: run-app
-description: Apply when tempted to screenshot a page, drive the running app, or decide what proves a layout, drag, remount or dialog change works. Esposter — how a UI change is verified: a browser the agent drives, once after the edits, over a claim no test reaches; no committed app screenshot suite (rejected: a production build per run, no findings); the Genshin parity loop compares its screens with the game.
+description: Apply when tempted to screenshot a page, drive the running app, or decide what proves a layout, drag, remount or dialog change works.
 ---
 
 # Verifying a UI Change

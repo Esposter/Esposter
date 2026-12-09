@@ -1,6 +1,6 @@
 ---
 name: context-efficiency
-description: Apply when a task spans many files, when waiting on an external process from the shell, when a check fails in files the change never touched, when deciding what to pull into the session, or before writing file content that holds a backslash. Esposter context and turn efficiency — what the main session reads, waits on and re-does. When and how a check runs is the running-checks skill.
+description: Apply when a task spans many files, waiting on an external shell process, a check fails in files the change never touched, deciding what to pull into the session, or writing file content holding a backslash.
 ---
 
 # Context Efficiency

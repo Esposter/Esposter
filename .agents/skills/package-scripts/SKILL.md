@@ -1,6 +1,6 @@
 ---
 name: package-scripts
-description: Apply when running or recommending any pnpm script. Esposter's pnpm scripts — which script runs each check, build, bench and the release, and from where, and how a pnpm invocation fails without saying so — plus the ai:* catalogue an agent runs.
+description: Apply when running or recommending any pnpm script, including the ai:* commands.
 ---
 
 # Package Scripts

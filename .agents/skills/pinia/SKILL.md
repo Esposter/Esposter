@@ -1,6 +1,6 @@
 ---
 name: pinia
-description: Apply when writing or reviewing any Pinia store, or deciding whether logic belongs in a store. Esposter's Pinia stores — how a store is consumed, what state belongs in one and how it is keyed, and how it mutates.
+description: Apply when writing or reviewing any Pinia store, or deciding whether logic belongs in a store.
 ---
 
 # Pinia Store Conventions

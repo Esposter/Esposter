@@ -1,6 +1,6 @@
 ---
 name: dependency-absorption
-description: Apply when replacing a third-party package with code of our own, removing an adapter or wrapper library, auditing a package's upstream issue tracker, turning an absorbed seam into a workspace package, or replacing a package whose output is an interface a person sees. Esposter's absorption flow — survey, gate, upstream audit, build behind the call site, swap, residue sweep, verify — run as the dependency-admission page decides, with every upstream issue given an evidenced verdict and an adapter rebuilt as its own package that is measurably better than what it replaces.
+description: Apply when replacing a third-party package with our own code, removing an adapter or wrapper library, auditing a package's upstream issue tracker, or replacing a package whose output a person sees.
 ---
 
 # Dependency Absorption

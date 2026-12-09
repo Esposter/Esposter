@@ -1,6 +1,6 @@
 ---
 name: pulumi-infra
-description: Apply when modifying apps/infra, or when a Cloudflare token, an ESC key, a secret or a Worker secret is added, widened or removed. Esposter's Pulumi infrastructure for Cloudflare and GitHub in one prod stack, and the decisions the estate has settled.
+description: Apply when modifying apps/infra, or when a Cloudflare token, an ESC key, a secret or a Worker secret is added, widened or removed.
 ---
 
 # Pulumi Infrastructure

@@ -1,6 +1,6 @@
 ---
 name: routing
-description: Apply when adding links, navigating in code, reading route params/query, syncing tabs to the URL, or writing pages with dynamic or optional route segments. Esposter's routing — how links, navigation, route reads, navigation state and dynamic segments are written in apps/web.
+description: Apply when adding links, navigating in code, reading route params or query, syncing tabs to the URL, or writing pages with dynamic or optional route segments.
 ---
 
 # Routing

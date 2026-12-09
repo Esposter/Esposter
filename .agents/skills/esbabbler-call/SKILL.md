@@ -1,6 +1,6 @@
 ---
 name: esbabbler-call
-description: Apply when working on calls (store/message/room/call/, realtime.ts, callSession routers, /calls pages). Esposter's messaging calls.
+description: Apply when working on calls (store/message/room/call/, realtime.ts, callSession routers, /calls pages).
 ---
 
 # Esbabbler Calls — Implementation

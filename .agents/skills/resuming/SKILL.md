@@ -1,6 +1,6 @@
 ---
 name: resuming
-description: Apply when a session starts or picks work back up — after a compaction, a /login or an account switch, a usage lockout, a crash, or on another machine — and before taking up any new unit of work. Esposter's resume — the machine brought back in sync with `ai/queue` and the fleet through `pnpm ai:resume`, before anything new starts.
+description: Apply when a session starts or picks work back up (after compaction, /login or an account switch, a usage lockout, a crash, or another machine), before taking up any new unit of work.
 ---
 
 # Resuming — In Sync Before Anything New

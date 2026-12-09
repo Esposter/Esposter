@@ -1,6 +1,6 @@
 ---
 name: dependency-updates
-description: Apply when updating package versions, taking a major, bumping a GitHub Action or the node version, or editing renovate.json. Esposter's dependency updates — Renovate writes every version and renovate.json packageRules are the one statement of which dependency is held and why, so a hand bump follows the bot's path and a major owes a release-note audit whose record is the commit body; minimumReleaseAge stays 0, and a hand pass is one commit.
+description: Apply when updating package versions, taking a major, bumping a GitHub Action or the node version, or editing renovate.json.
 ---
 
 # Dependency Updates

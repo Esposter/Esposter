@@ -1,6 +1,6 @@
 ---
 name: building-proposals
-description: Apply when choosing what to build next, asked for low-hanging fruit or the cheapest proposal, picking up a proposal, a refactor plan or a ready-for-agent issue, building a feature asked for with no proposal behind it, or when the spec being built turns out to be wrong. Esposter's build loop — the consuming half of the product-review loop, taking a written spec to a shipped feature page.
+description: Apply when choosing what to build next, asked for low-hanging fruit or the cheapest proposal, picking up a proposal, refactor plan or ready-for-agent issue, building an unproposed feature, or the spec being built is wrong.
 ---
 
 # Building Proposals

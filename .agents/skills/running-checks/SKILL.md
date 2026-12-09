@@ -1,6 +1,6 @@
 ---
 name: running-checks
-description: Apply when about to run pnpm typecheck, lint, lint:fix, test, build, coverage or bench in any package, or format from the root, when deciding which checks a change owes before its push, and whenever you find yourself waiting on a check's output. Esposter's split between the checks a session runs and the checks CI runs on the push.
+description: Apply when about to run typecheck, lint, lint:fix, test, build, coverage, bench or format in any package, deciding which checks a change owes before its push, or waiting on a check's output.
 ---
 
 # Running Checks

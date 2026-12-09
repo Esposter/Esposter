@@ -1,6 +1,6 @@
 ---
 name: page-builder
-description: Apply when working on the page builder — the editor shell the webpage and email resources mount. Esposter's one page builder for its webpage and email documents.
+description: Apply when working on the page builder, the editor shell the webpage and email resources mount.
 ---
 
 # Page Builder

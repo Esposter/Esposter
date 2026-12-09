@@ -1,6 +1,6 @@
 ---
 name: formatting
-description: Apply when writing or editing any file's whitespace or comments. Esposter's spacing and comment conventions — where blank lines go, and what a comment says and where it sits.
+description: Apply when writing or editing any file's whitespace or comments.
 ---
 
 # Formatting

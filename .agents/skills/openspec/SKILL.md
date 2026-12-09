@@ -1,6 +1,6 @@
 ---
 name: openspec
-description: Apply when creating, updating or referencing any spec, design, proposal, roadmap, or deferred or rejected idea under openspec/, when creating, validating or archiving an OpenSpec change, or when a scenario fails its check. Esposter's spec of record — the folders under openspec/, the specs and designs in them, and the changes that move them. The team's /opsx commands and stage map are the team kit's openspec skill, linked here rather than copied.
+description: Apply when creating, updating or referencing any spec, design, proposal, roadmap, or deferred or rejected idea under openspec/, creating, validating or archiving an OpenSpec change, or a scenario fails its check.
 ---
 
 # OpenSpec in Esposter

@@ -1,6 +1,6 @@
 ---
 name: score
-description: Apply when reviewing, re-scoring, or updating SCORE.md. Esposter repository score review — the periodic SCORE.md self-audit and the README badge and the one compatibility date that move with it.
+description: Apply when reviewing, re-scoring, or updating SCORE.md, or the README badge that moves with it.
 ---
 
 # Repository Score Review

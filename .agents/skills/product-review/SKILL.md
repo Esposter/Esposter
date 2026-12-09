@@ -1,6 +1,6 @@
 ---
 name: product-review
-description: Apply when asked to review the products for gaps, generate or regenerate proposals, double-check the existing proposals, compare a product against the best one in its domain, or judge whether an area is finished. Esposter's product review loop.
+description: Apply when asked to review products for gaps, generate or regenerate proposals, double-check proposals, compare a product against the best in its domain, or judge whether an area is finished.
 ---
 
 # Product Review

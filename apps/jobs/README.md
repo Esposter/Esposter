@@ -2,7 +2,7 @@
 
 [![Apache-2.0 licensed][badge-license]][url-license]
 
-Runs Esposter's asynchronous work as a Cloudflare Worker, consuming a Queue per job: account deletion, data export, blob and orphaned profile image deletion, notification and webhook delivery, and storage ledger reconciliation. A Cron Trigger runs the nightly purge of deleted resources.
+Runs Esposter's asynchronous work as a Cloudflare Worker, consuming a Queue per job: account deletion, data export, blob and orphaned profile image deletion, notification and webhook delivery, and storage ledger reconciliation. A Cron Trigger runs the nightly purge of deleted resources. It reaches the Durable Objects through the realtime Worker's script name.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 

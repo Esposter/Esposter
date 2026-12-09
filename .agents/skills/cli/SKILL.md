@@ -1,6 +1,6 @@
 ---
 name: cli
-description: Apply when writing or changing anything run from a command line with arguments — a package's `bin`, a `scripts` tool behind a pnpm script, a plugin's script verbs — or when reading `process.argv`. Esposter's command lines — every one a citty command, so parsing, `--help`, usage and errors come from one library rather than a hand-rolled parser per tool.
+description: Apply when writing or changing a command-line tool, such as a package's `bin`, a `scripts` tool behind a pnpm script, a plugin's script verbs, or reading `process.argv`.
 ---
 
 # CLI

@@ -1,6 +1,6 @@
 ---
 name: github-actions
-description: Apply when writing or editing any workflow, composite action, job, or step — and read the owner pointers before adding a rule. Esposter's GitHub Actions authoring for `.github/workflows` and `.github/actions`: how a step is written.
+description: Apply when writing or editing any workflow, composite action, job or step under .github/workflows or .github/actions. Read the owner pointers before adding a rule.
 ---
 
 # GitHub Actions Authoring

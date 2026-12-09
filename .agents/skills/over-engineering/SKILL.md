@@ -1,6 +1,6 @@
 ---
 name: over-engineering
-description: Apply when writing or reviewing any change, when deciding whether a refactor or a simplification is worth making, when a helper, wrapper, flag, map, abstraction or mechanism is about to be added, and when a review's quality lane asks whether a thing earns its existence. Esposter catalogue of over-engineering — what an abstraction must earn, and the shapes a change takes when it builds more than the problem needs.
+description: Apply when writing or reviewing any change, deciding whether a refactor or simplification is worth making, or a helper, wrapper, flag, map, abstraction or mechanism is about to be added.
 ---
 
 # Over-engineering

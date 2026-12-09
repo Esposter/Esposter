@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Apply when handed any review or cleanup request, when choosing the scope to review, when deciding whether to run another round, and when applying fixes from one. The single entry point for every code review — a working diff, a branch, a PR number, or a subsystem audited against the docs governing it — run by the main session, with no workflow script.
+description: Apply when handed any review or cleanup request, choosing a review's scope, deciding whether to run another round, or applying fixes from one.
 ---
 
 # Code Review — One Entry Point, One Thread

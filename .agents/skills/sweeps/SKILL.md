@@ -1,6 +1,6 @@
 ---
 name: sweeps
-description: Apply when running, resuming, ticking, adding or retiring a repo-wide sweep or its ledger, or when deciding whether a mechanical pass needs one. Esposter's repo-wide sweeps — a settled convention carried across old code one behaviour-preserving unit at a time, its progress kept as a ledger in .agents/ledgers/ and dated from commit trailers.
+description: Apply when running, resuming, ticking, adding or retiring a repo-wide sweep or its ledger in .agents/ledgers, or deciding whether a mechanical pass needs one.
 ---
 
 # Sweeps

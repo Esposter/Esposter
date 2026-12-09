@@ -1,6 +1,6 @@
 ---
 name: drizzle
-description: Apply when writing or modifying DB schema files in packages/db-schema, the Durable Object schemas in packages/db-schema/src/objects, or tRPC routers. Esposter's Drizzle ORM conventions for D1 and the object SQLite — how a table, a relation and a query are written, how its names are derived, and how a migration is produced.
+description: Apply when writing or modifying DB schema files in packages/db-schema (including src/objects) or tRPC routers.
 ---
 
 # Drizzle ORM Conventions

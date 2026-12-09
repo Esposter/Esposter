@@ -1,6 +1,6 @@
 ---
 name: string-utils
-description: Apply when trimming, normalizing or sanitizing a string, pluralizing a count, or matching a token inside authored content. Esposter's string handling for app code, Zod boundaries and authored rich text.
+description: Apply when trimming, normalizing or sanitizing a string, pluralizing a count, or matching a token inside authored content.
 ---
 
 # String Normalization

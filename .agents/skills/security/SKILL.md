@@ -1,6 +1,6 @@
 ---
 name: security
-description: Apply when a change crosses a trust boundary — a procedure or server route, rendered HTML, an upload, a url or id taken from input, a secret or credential (a Cloudflare token, an ESC key, a Worker secret), a new dependency or workflow — when reviewing one for security, or when running the security sweep. Esposter's security review — the OWASP Top 10 read against the repo, each risk pointing at the skill or page that already owns its defence.
+description: Apply when a change crosses a trust boundary (procedure or server route, rendered HTML, upload, url or id from input, secret or credential, new dependency or workflow), reviewing one for security, or running the security sweep.
 ---
 
 # Security

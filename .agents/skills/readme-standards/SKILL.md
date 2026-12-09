@@ -1,6 +1,6 @@
 ---
 name: readme-standards
-description: Apply when creating or updating any README.md in this monorepo, including the root one. Esposter's README conventions for packages and the root.
+description: Apply when creating or updating any README.md in this monorepo, including the root one.
 ---
 
 # README Standards — Esposter

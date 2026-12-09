@@ -1,6 +1,6 @@
 ---
 name: responsive
-description: Apply when adding or editing any toolbar, action row, button group or surface that must work on mobile, or when tempted to write a device-specific component or folder. Esposter responsive UI — one component for every device, never a device-specific variant.
+description: Apply when adding or editing any toolbar, action row, button group or surface that must work on mobile, or tempted to write a device-specific component or folder.
 ---
 
 # Responsive / Mobile UI

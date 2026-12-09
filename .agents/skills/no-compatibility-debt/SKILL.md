@@ -1,6 +1,6 @@
 ---
 name: no-compatibility-debt
-description: Apply when planning, building or reviewing a refactor, a migration, a rename, a schema or data-shape change, or a proposal, plan or agent brief that stages one, and whenever a change would keep an old name, shape, path or behaviour working beside its replacement. Esposter's no-compatibility-debt rule — the old form is deleted in the change that replaces it, never aliased, adapted or kept side by side, even for one phase of a plan.
+description: Apply when planning, building or reviewing a refactor, migration, rename, or schema or data-shape change, or a plan staging one, and whenever a change keeps an old name, shape, path or behaviour beside its replacement.
 ---
 
 # No Compatibility Debt

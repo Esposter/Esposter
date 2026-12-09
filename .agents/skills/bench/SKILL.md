@@ -1,6 +1,6 @@
 ---
 name: bench
-description: Apply when adding or editing benchmarks, timing how long anything takes, measuring what a type costs the compiler, or changing what a *.bench.md or *.typebench.md contains. Esposter benchmarking.
+description: Apply when adding or editing benchmarks, timing how long anything takes, measuring what a type costs the compiler, or changing what a *.bench.md or *.typebench.md contains.
 ---
 
 # Benchmarking Conventions

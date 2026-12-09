@@ -1,6 +1,6 @@
 ---
 name: slash-commands
-description: Apply when writing or modifying slash commands, executeSlashCommand, SlashCommandDefinitionMap, or the SlashCommandParameters components. Esposter's slash commands — a command's definition, how it runs and how its parameters are entered as chips.
+description: Apply when writing or modifying slash commands, executeSlashCommand, SlashCommandDefinitionMap, or the SlashCommandParameters components.
 ---
 
 # Slash Command Conventions

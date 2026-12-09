@@ -1,6 +1,6 @@
 ---
 name: reverse-engineering
-description: Apply when analysing a binary, a game install or an application's code at rest, running REA, or reading a Unity IL2CPP or .NET build. Esposter's reverse-engineering toolchain: the pinned REA install in the machine cache, the probe-copy rule for the Genshin install, and what a protected build leaves unreadable.
+description: Apply when analysing a binary, a game install or application code at rest, running REA, or reading a Unity IL2CPP or .NET build.
 ---
 
 # Reverse engineering

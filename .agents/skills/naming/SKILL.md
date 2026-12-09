@@ -1,6 +1,6 @@
 ---
 name: naming
-description: Apply when naming any identifier. Esposter's naming conventions for every name we author, and the boundary where a name a dependency owns stops them. Framework-specific naming lives in the vue, pinia and trpc skills.
+description: Apply when naming any identifier. Framework-specific naming lives in the vue, pinia and trpc skills.
 ---
 
 # Naming Conventions

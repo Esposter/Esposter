@@ -1,6 +1,6 @@
 ---
 name: git
-description: Apply when running git operations, merging a branch, resolving a lockfile conflict, or advising on source control workflows. Esposter's git workflow in a shared checkout, from commit messages to the queue and the lockfile.
+description: Apply when running git operations, merging a branch, resolving a lockfile conflict, or advising on source control workflows.
 ---
 
 # Git Conventions

@@ -1,6 +1,6 @@
 ---
 name: todos
-description: Apply when writing, reading or removing an `@TODO`, when a workaround waits on something outside the repo, when a fix belongs in another project's repository, or when a bump or a closed issue may have ended one. Esposter's `@TODO` convention — a marker only for a workaround something external forces.
+description: Apply when writing, reading or removing an `@TODO`, a workaround waits on something outside the repo, a fix belongs in another project's repository, or a bump or closed issue may have ended one.
 ---
 
 # TODOs

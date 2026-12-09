@@ -1,6 +1,6 @@
 ---
 name: zod
-description: Apply when writing Zod schemas. Esposter's Zod conventions for schema shape, boundary parsing and constraints. Schemas a schema form renders have extra rules — see the ui-library skill.
+description: Apply when writing Zod schemas, or a schema a schema form renders (its extra rules are in the ui-library skill).
 ---
 
 # Zod Conventions

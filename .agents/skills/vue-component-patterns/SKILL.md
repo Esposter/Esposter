@@ -1,6 +1,6 @@
 ---
 name: vue-component-patterns
-description: Apply when writing, typing, naming, or refactoring an individual Vue component. Esposter's Vue 3 component authoring — how one component is written, typed and named.
+description: Apply when writing, typing, naming, or refactoring an individual Vue component.
 ---
 
 # Vue Component Patterns (Esposter)

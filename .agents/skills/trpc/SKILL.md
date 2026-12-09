@@ -1,6 +1,6 @@
 ---
 name: trpc
-description: Apply when writing tRPC routers, procedures, or router tests. Esposter's tRPC conventions — how a router, a procedure and its input are laid out, named and guarded, and how a client calls one.
+description: Apply when writing tRPC routers, procedures, or router tests.
 ---
 
 # tRPC Conventions

@@ -1,6 +1,6 @@
 ---
 name: vue-page-composition
-description: Apply when decomposing a page, building a list/table of repeated items, wiring row or menu actions, or mounting a dialog for list items. Esposter's page and list composition — how a page and a list are assembled from components, and which component owns each action, item and overlay.
+description: Apply when decomposing a page, building a list or table of repeated items, wiring row or menu actions, or mounting a dialog for list items.
 ---
 
 # Vue Page & List Composition (Esposter)

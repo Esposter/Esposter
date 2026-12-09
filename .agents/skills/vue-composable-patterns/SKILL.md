@@ -1,6 +1,6 @@
 ---
 name: vue-composable-patterns
-description: Apply when writing or reviewing a composable, a form dialog, browser-aware reactive code, or any state that spans an await, a tick or a mount. Esposter's Vue 3 composable and form-dialog patterns, built on the primitives that already own async sequencing, persistence and teardown.
+description: Apply when writing or reviewing a composable, a form dialog, browser-aware reactive code, or state spanning an await, a tick or a mount.
 ---
 
 # Vue Composable & Form Patterns

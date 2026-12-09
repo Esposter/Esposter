@@ -1,6 +1,6 @@
 ---
 name: claude-mods
-description: Apply when writing or reviewing a Claude Code mod — a plugin's hooks module (`hooks/hooks.json` naming `modules`), its state contract, or anything under packages/genshin-mods or packages/genshin-persona/mod. Esposter's conventions for function hooks the engine checks at load.
+description: Apply when writing or reviewing a Claude Code mod (a plugin's `hooks/hooks.json` naming `modules`, its state contract, or anything under packages/genshin-mods or packages/genshin-persona/mod).
 ---
 
 # Claude Code mods

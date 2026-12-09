@@ -1,6 +1,6 @@
 ---
 name: throughput
-description: Apply when a solve, a fit, a build, a CI run or a subagent will take a minute or more, when deciding what to do while one runs, when a turn is about to end, and when choosing the next unit of work. Esposter session throughput — every resource kept busy at once.
+description: Apply when a solve, fit, build, CI run or subagent will take a minute or more, deciding what to do while one runs, a turn is about to end, or choosing the next unit of work.
 ---
 
 # Throughput — Nothing Idles While Work Is Ready

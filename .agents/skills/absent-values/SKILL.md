@@ -1,6 +1,6 @@
 ---
 name: absent-values
-description: Apply when a value can be empty or missing — an optional field, prop, column or procedure input, a `?:`, `undefined`, `null`, `.optional()`, `.nullable()`, `.default(...)`, `|| undefined`, `?? null`, or a filter dropping empties before a call. Esposter's one absent form per value.
+description: Apply when a value can be empty or missing, such as an optional field, prop, column or procedure input, `?:`, `undefined`, `null`, `.optional()`, `.nullable()`, `.default(...)`, `|| undefined`, `?? null`, or a filter dropping empties.
 ---
 
 # Absent Values

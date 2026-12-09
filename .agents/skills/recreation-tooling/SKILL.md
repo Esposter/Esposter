@@ -1,6 +1,6 @@
 ---
 name: recreation-tooling
-description: Apply when recreating anything against a reference it must match (a game's screen or scene, another product's interface, a published design), when starting a kind of recreation no earlier one covered, and whenever such a loop has gone two rounds without converging or a result depends on guidance. Esposter's protocol for turning a recreation from a search into a solve.
+description: Apply when recreating anything against a reference it must match (a game screen or scene, another product's interface, a published design), starting a new kind of recreation, or a loop has gone two rounds without converging.
 ---
 
 # Recreation Tooling

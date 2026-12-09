@@ -1,6 +1,6 @@
 ---
 name: oxlint
-description: Apply when fixing lint errors, editing oxlint.config.ts, configuring vitest lint rules, investigating a slow oxlint pass, writing a custom lint rule, adding an accessibility attribute to a template, or adding regexes, interface declarations or JSON parsing. Esposter's lint conventions for oxlint and vize — which pass runs a rule, how it is changed and rolled out, and how a disable directive is written.
+description: Apply when fixing lint errors, editing oxlint.config.ts, configuring vitest lint rules, investigating a slow oxlint pass, writing a custom lint rule, adding an accessibility attribute, or adding regexes, interface declarations or JSON parsing.
 ---
 
 # Oxlint and Vize Conventions

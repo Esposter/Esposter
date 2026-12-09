@@ -1,6 +1,6 @@
 ---
 name: styling
-description: Apply when writing or reviewing styles in .vue or .css files, or laying out a page, panel, sidebar, or border. Esposter's UnoCSS Attributify styling conventions for the app's templates and styles, and for laying out its pages.
+description: Apply when writing or reviewing styles in .vue or .css files, or laying out a page, panel, sidebar or border.
 ---
 
 # Styling — UnoCSS Attributify Mode

@@ -1,6 +1,6 @@
 ---
 name: build
-description: Apply when adding packages, editing tsdown or tsconfig configs, changing a manifest's dependency placement, or wrapping a library whose types are augmented by a plugin. Esposter's package build — how a workspace package is bundled by tsdown from a shared configuration factory, what its manifest makes external, how it reaches its own and its siblings' source, and what gates a build.
+description: Apply when adding packages, editing tsdown or tsconfig configs, changing a manifest's dependency placement, or wrapping a library whose types are augmented by a plugin.
 ---
 
 # Build Conventions (tsdown)

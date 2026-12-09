@@ -1,6 +1,6 @@
 ---
 name: claude-permissions
-description: Apply when editing settings.local.json or debugging why a command still prompts. Esposter Claude Code permission-rule conventions for the allow-only .agents/settings.local.json. Generic harness semantics live in the update-config skill.
+description: Apply when editing settings.local.json or debugging why a command still prompts.
 ---
 
 # Claude Code Permission Rules (`.agents/settings.local.json`)

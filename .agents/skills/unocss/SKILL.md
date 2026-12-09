@@ -1,6 +1,6 @@
 ---
 name: unocss
-description: Apply when editing uno.config.ts, adding a colour, utility or shortcut, choosing between two spellings of one utility, or when a utility generates nothing or loses to another rule. Esposter's UnoCSS configuration in apps/web, its colours, its extraction and its canonical spellings.
+description: Apply when editing uno.config.ts, adding a colour, utility or shortcut, choosing between two spellings of one utility, or a utility generates nothing or loses to another rule.
 ---
 
 # UnoCSS Configuration

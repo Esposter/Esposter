@@ -1,6 +1,6 @@
 ---
 name: esbabbler
-description: Apply when working on the messaging module (apps/web/app/…/message/, server/trpc/routers/message/, userToRoom, roles, members, rooms). Esposter messaging feature (esbabbler) conventions. Calls/voice internals live in the esbabbler-call skill.
+description: Apply when working on the messaging module (apps/web/app/.../message/, server/trpc/routers/message/, userToRoom, roles, members, rooms). Calls and voice live in esbabbler-call.
 ---
 
 # Esbabbler (Messaging) Feature Conventions

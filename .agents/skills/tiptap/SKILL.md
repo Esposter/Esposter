@@ -1,6 +1,6 @@
 ---
 name: tiptap
-description: Apply when writing or modifying Tiptap extensions, suggestion lists, or editor composables. Esposter's Tiptap/ProseMirror conventions for the message editor and its suggestions.
+description: Apply when writing or modifying Tiptap extensions, suggestion lists, or editor composables.
 ---
 
 # Tiptap Conventions

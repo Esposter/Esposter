@@ -1,6 +1,6 @@
 ---
 name: finishing
-description: Apply when the question is what a change still owes — "are we missing anything", "is this done", "what else does this need", the `/finishing` command, or the end of any change — at any point in the work, finished or not. The completeness audit inside the finishing ritual — one row per thing a change can owe beside its code, each answered by the skill that owns it, each reported with a verdict including "nothing owed" and "not yet", and none of them restated here.
+description: Apply when asking what a change still owes ('are we missing anything', 'is this done', 'what else does this need'), the `/finishing` command, or the end of any change, finished or not.
 ---
 
 # Finishing — What The Change Still Owes
