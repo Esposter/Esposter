@@ -89,7 +89,6 @@ import { useWorldRestorativePower } from "#src/composables/useWorldRestorativePo
 import { useWorldSave } from "#src/composables/useWorldSave";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
-import { useWorldScreenRecords } from "#src/composables/useWorldScreenRecords";
 import { useWorldShortcutWheel } from "#src/composables/useWorldShortcutWheel";
 import { useWorldShrines } from "#src/composables/useWorldShrines";
 import { useWorldSpiralAbyss } from "#src/composables/useWorldSpiralAbyss";
@@ -134,6 +133,7 @@ import { useWorldPartyStore } from "#src/store/party";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldPuzzlesStore } from "#src/store/puzzles";
 import { useWorldQuestsStore } from "#src/store/quests";
+import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
@@ -584,14 +584,18 @@ const {
   wildlifePlaces,
 });
 // The records the screens read as they open, held after: the character trials' tables among them
-const records = useWorldScreenRecords({ gameDataBaseUrl });
+const worldRecordsStore = useWorldRecordsStore();
+const { records } = storeToRefs(worldRecordsStore);
+const { start: startRecords, stop: stopRecords } = worldRecordsStore;
+startRecords(gameDataBaseUrl);
+onUnmounted(stopRecords);
 // The character trials: a trial takes the player's roster for its fight, and the claims its first clears make are saved
 const { openTrial, playerRoster, stepTrial, trialArena, trialClaimedStageIds, trials, trialSecondsRemaining } =
   useWorldTrials({
     characterBody,
     characterDataMap: statTables.characterDataMap,
     claimedStageIds: savedState.characterTrialClaimedStageIds,
-    trialTables: computed(() => records.characterTrials),
+    trialTables: computed(() => records.value.characterTrials),
   });
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
 const { grantRewards } = useWorldQuestRewards({
@@ -600,7 +604,7 @@ const { grantRewards } = useWorldQuestRewards({
     statTables.characterDataMap.get(character.id)?.ascensionPhases[character.ascension]?.maxLevel ?? 0,
 });
 // The dishes' uses, read as the bag opens. A food the bag uses is eaten by the character on the field, through its use
-const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.dishes) });
+const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.value.dishes) });
 const {
   blacksmithPlace,
   forgeAmount,
@@ -611,7 +615,7 @@ const {
   forgeRecipes,
   forgeTab,
   forgeWeapons,
-} = useWorldForging({ forgeRecipeRecord: computed(() => records.forgeRecipes) });
+} = useWorldForging({ forgeRecipeRecord: computed(() => records.value.forgeRecipes) });
 const worldFriendshipStore = useWorldFriendshipStore();
 const { start: startFriendship, stop: stopFriendship } = worldFriendshipStore;
 startFriendship();
@@ -622,8 +626,8 @@ const { claimCommission, claimKatheryneBonus, convertLongTermPoint, isLongTermPo
 // The namecards the profile holds, which the profile's screen lists
 const { profileNamecards } = useWorldProfileNamecards();
 // The recipes and blueprints a diagram or an instruction opens, by the item's Id, and the progress each is learned in
-const blueprintMap = computed(() => createUnlockItemMap(records.homeBlueprints ?? []));
-const craftingRecipeMap = computed(() => createUnlockItemMap(records.craftingRecipes ?? []));
+const blueprintMap = computed(() => createUnlockItemMap(records.value.homeBlueprints ?? []));
+const craftingRecipeMap = computed(() => createUnlockItemMap(records.value.craftingRecipes ?? []));
 // The bag's weapon detail panels, read off the stat tables the weapon screen reads
 const bagWeaponDetails = computed(() =>
   getBagWeaponDetails(
@@ -829,7 +833,7 @@ const {
   unlockedDomainEntrances,
 } = useWorldDomains({
   clearedDomainIds,
-  domainChallengeLevels: computed(() => records.domainChallengeLevels ?? {}),
+  domainChallengeLevels: computed(() => records.value.domainChallengeLevels ?? {}),
   kitEffectState: kitContext.kitEffectState,
   random: () => kitContext.random(),
 });

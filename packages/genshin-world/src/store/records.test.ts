@@ -13,7 +13,6 @@ import type { readShopGoodMap as readShopGoodMapFn } from "#src/services/shop/re
 import type { readCharacterTrials as readCharacterTrialsFn } from "#src/services/trial/readCharacterTrials";
 import type { readWishSchedule as readWishScheduleFn } from "#src/services/wish/readWishSchedule";
 
-import { useWorldScreenRecords } from "#src/composables/useWorldScreenRecords";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { ShopRefresh } from "#src/models/shop/ShopRefresh";
 import { readCookingTalents } from "#src/services/cooking/readCookingTalents";
@@ -29,8 +28,10 @@ import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBarga
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
 import { readCharacterTrials } from "#src/services/trial/readCharacterTrials";
 import { readWishSchedule } from "#src/services/wish/readWishSchedule";
+import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldScreenStore } from "#src/store/screen";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
@@ -73,8 +74,17 @@ vi.mock(import("#src/services/wish/readWishSchedule"), () => ({
   readWishSchedule: vi.fn<typeof readWishScheduleFn>(() => Promise.resolve([])),
 }));
 
-describe(useWorldScreenRecords, () => {
+describe(useWorldRecordsStore, () => {
   const gameDataBaseUrl = "http://a.test";
+  // The records, started as a session starts them, and read through the store that holds them
+  const startRecords = () => {
+    const worldRecordsStore = useWorldRecordsStore();
+    const { start } = worldRecordsStore;
+    const { records } = storeToRefs(worldRecordsStore);
+    start(gameDataBaseUrl);
+
+    return records;
+  };
   // The recipes the crafting screen and the bag both read, held as the one array the reader resolved
   const recipes: CraftingRecipe[] = [];
   // A rotation with nothing in it, which the test only needs the read of
@@ -96,7 +106,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     await flushReads();
 
@@ -116,7 +126,7 @@ describe(useWorldScreenRecords, () => {
 
     startTestWorldSession();
     vi.mocked(readCraftingRecipes).mockResolvedValueOnce(recipes);
-    const records = useWorldScreenRecords({ gameDataBaseUrl });
+    const records = startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
@@ -129,14 +139,14 @@ describe(useWorldScreenRecords, () => {
 
     expect(readCraftingRecipes).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
     expect(readHomeBlueprints).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-    expect(records.craftingRecipes).toBe(recipes);
+    expect(records.value.craftingRecipes).toBe(recipes);
   });
 
   test("reads the dishes as the bag opens", async () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Inventory;
     await nextTick();
@@ -149,7 +159,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Forge;
     await nextTick();
@@ -162,7 +172,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Cooking;
     await nextTick();
@@ -175,7 +185,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Processing;
     await nextTick();
@@ -188,7 +198,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Wish;
     await nextTick();
@@ -202,7 +212,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Shop;
     await nextTick();
@@ -216,7 +226,7 @@ describe(useWorldScreenRecords, () => {
 
     startTestWorldSession();
     vi.mocked(readPaimonsBargainsRotation).mockResolvedValueOnce(rotation);
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.PaimonsBargains;
     await nextTick();
@@ -229,7 +239,7 @@ describe(useWorldScreenRecords, () => {
     expect.hasAssertions();
 
     startTestWorldSession();
-    useWorldScreenRecords({ gameDataBaseUrl });
+    startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Domain;
     await nextTick();
@@ -244,20 +254,20 @@ describe(useWorldScreenRecords, () => {
     startTestWorldSession();
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(readCraftingRecipes).mockRejectedValueOnce(new Error("unreadable recipes"));
-    const records = useWorldScreenRecords({ gameDataBaseUrl });
+    const records = startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
     await flushReads();
 
     expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
-    expect(records.craftingRecipes).toBeUndefined();
+    expect(records.value.craftingRecipes).toBeUndefined();
 
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
     await flushReads();
 
     expect(readCraftingRecipes).toHaveBeenCalledTimes(2);
-    expect(records.craftingRecipes).toStrictEqual([]);
+    expect(records.value.craftingRecipes).toStrictEqual([]);
   });
 });
