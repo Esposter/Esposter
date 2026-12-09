@@ -1,21 +1,13 @@
-import { AnimationsSetting, animationsSettingSchema } from "#shared/models/dungeons/data/settings/AnimationsSetting";
-import { BattleStyleSetting, battleStyleSettingSchema } from "#shared/models/dungeons/data/settings/BattleStyleSetting";
-import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
-import { SoundSetting, soundSettingSchema } from "#shared/models/dungeons/data/settings/SoundSetting";
-import { TextSpeedSetting, textSpeedSettingSchema } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
-import { ThemeModeSetting, themeModeSettingSchema } from "#shared/models/dungeons/data/settings/ThemeModeSetting";
-import { IS_PRODUCTION } from "#shared/util/environment/constants";
-import { z } from "zod";
+import type { Settings } from "#shared/models/dungeons/data/settings/Settings";
 
-export const settingsSchema = z.object({
-  [SettingsOption.Animations]: animationsSettingSchema,
-  [SettingsOption.Sound]: soundSettingSchema,
-  [SettingsOption.VolumePercentage]: z.int().nonnegative().max(100),
-  [SettingsOption["Battle Style"]]: battleStyleSettingSchema,
-  [SettingsOption["Text Speed"]]: textSpeedSettingSchema,
-  [SettingsOption["Theme Mode"]]: themeModeSettingSchema,
-});
-export type Settings = z.infer<typeof settingsSchema>;
+import { AnimationsSetting } from "#shared/models/dungeons/data/settings/AnimationsSetting";
+import { BattleStyleSetting } from "#shared/models/dungeons/data/settings/BattleStyleSetting";
+import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
+import { SoundSetting } from "#shared/models/dungeons/data/settings/SoundSetting";
+import { TextSpeedSetting } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
+import { ThemeModeSetting } from "#shared/models/dungeons/data/settings/ThemeModeSetting";
+import { IS_PRODUCTION } from "#shared/util/environment/constants";
+
 // Typed by the schema, so every option it holds needs an initial value of its own set
 const InitialSettings: Settings = {
   [SettingsOption.Animations]: AnimationsSetting.On,
