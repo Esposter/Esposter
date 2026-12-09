@@ -89,7 +89,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 | `vitest.config.ts`                                              | The root run `--changed` selects over, and `forceRerunTriggers`                |
 | `packages/configuration/src/services/getVitestConfiguration.ts` | The source condition in both environments of every package                     |
 | `apps/web/vitest.config.ts`                                     | The source condition in both of the app's environments                         |
-| `packages/configuration/src/services/DurationSequencer.ts`      | Splits the selected files over the shards by recorded duration                 |
+| `packages/configuration/src/models/DurationSequencer.ts`        | Splits the selected files over the shards by recorded duration                 |
 
 ## Sources
 
