@@ -54,7 +54,7 @@ const createPuzzles = (overrides: Partial<Parameters<ReturnType<typeof useWorldP
 };
 
 describe(useWorldPuzzlesStore, () => {
-  const MONUMENT_ID = "monument";
+  const MONUMENT_ID = "d";
   const MONUMENT_PLACE: PuzzlePlace = {
     id: MONUMENT_ID,
     kind: PuzzleKind.ElementalMonument,
@@ -67,16 +67,16 @@ describe(useWorldPuzzlesStore, () => {
   const PYRO_HIT: PuzzleHit = { element: Element.Pyro, gauge: 1, hitArea: FULL_CIRCLE_AREA };
   const HYDRO_HIT: PuzzleHit = { element: Element.Hydro, gauge: 1, hitArea: FULL_CIRCLE_AREA };
 
-  const SETTLED_SEELIE_ID = "settled";
-  const RESTING_SEELIE_ID = "resting";
-  const TIME_TRIAL_ID = "time-trial";
+  const SETTLED_SEELIE_ID = "a";
+  const RESTING_SEELIE_ID = "b";
+  const TIME_TRIAL_ID = "c";
   const timeTrialPlace: PuzzlePlace = {
     id: TIME_TRIAL_ID,
     kind: PuzzleKind.TimeTrialChallenge,
     position: { x: 0, z: 0 },
   };
 
-  const SHRINE_ID = "shrine";
+  const SHRINE_ID = "e";
   const shrinePlace: PuzzlePlace = { id: SHRINE_ID, kind: PuzzleKind.ShrineOfDepths, position: { x: 0, z: 0 } };
 
   test("a Seelie the save names as settled starts settled at its court", () => {

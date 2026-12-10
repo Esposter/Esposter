@@ -7,8 +7,8 @@ import { startTestWorldSession } from "#src/store/session.fixture";
 import { useWorldStatuesStore } from "#src/store/statues";
 import { describe, expect, test, vi } from "vitest";
 
-const FOUND_OCULUS_ID = "found";
-const UNFOUND_OCULUS_ID = "unfound";
+const FOUND_OCULUS_ID = "a";
+const UNFOUND_OCULUS_ID = "b";
 const PLACES: OculusPlace[] = [
   { id: FOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 0, z: 0 } },
   { id: UNFOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 1, z: 0 } },

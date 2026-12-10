@@ -22,12 +22,12 @@ describe(useWorldFrameStore, () => {
 
     const worldFrameStore = useWorldFrameStore();
     const { register, stepFrame } = worldFrameStore;
-    register(WorldFrameSlot.Abyss, recordStep("abyss"));
-    register(WorldFrameSlot.Puzzles, recordStep("puzzles"));
-    register(WorldFrameSlot.Holds, recordStep("holds"));
+    register(WorldFrameSlot.Abyss, recordStep("a"));
+    register(WorldFrameSlot.Puzzles, recordStep("b"));
+    register(WorldFrameSlot.Holds, recordStep("c"));
     stepFrame(FRAME);
 
-    expect(calls).toStrictEqual(["puzzles", "abyss", "holds"]);
+    expect(calls).toStrictEqual(["b", "a", "c"]);
   });
 
   test("runs the steps at one slot in the order they were registered", () => {
@@ -35,11 +35,11 @@ describe(useWorldFrameStore, () => {
 
     const worldFrameStore = useWorldFrameStore();
     const { register, stepFrame } = worldFrameStore;
-    register(WorldFrameSlot.Domain, recordStep("first"));
-    register(WorldFrameSlot.Domain, recordStep("second"));
+    register(WorldFrameSlot.Domain, recordStep("a"));
+    register(WorldFrameSlot.Domain, recordStep("b"));
     stepFrame(FRAME);
 
-    expect(calls).toStrictEqual(["first", "second"]);
+    expect(calls).toStrictEqual(["a", "b"]);
   });
 
   test("stop clears every registered step, so the next session's frame runs only its own", () => {
@@ -47,11 +47,11 @@ describe(useWorldFrameStore, () => {
 
     const worldFrameStore = useWorldFrameStore();
     const { register, stepFrame, stop } = worldFrameStore;
-    register(WorldFrameSlot.Abyss, recordStep("abyss"));
+    register(WorldFrameSlot.Abyss, recordStep("a"));
     stop();
-    register(WorldFrameSlot.Holds, recordStep("holds"));
+    register(WorldFrameSlot.Holds, recordStep("c"));
     stepFrame(FRAME);
 
-    expect(calls).toStrictEqual(["holds"]);
+    expect(calls).toStrictEqual(["c"]);
   });
 });

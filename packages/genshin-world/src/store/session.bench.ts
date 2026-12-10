@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import { shallowRef } from "vue";
 
 const READ_COUNT = 1000;
-const NAME_TEXT: Readonly<Record<string, string>> = { "1": "Made-up Name" };
+const NAME_TEXT: Readonly<Record<string, string>> = { "1": "a" };
 const worldSessionStore = startTestWorldSession({ nameText: NAME_TEXT });
 // What a read is counted by: the length of the string or array it finds, so the compiler keeps each read; the
 // Inventory's items are empty, so the third bench adds 0 and only its read is timed

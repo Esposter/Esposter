@@ -14,8 +14,8 @@ const createInteractable = (id: string, kind: InteractionKind): Interactable => 
 });
 
 describe(useWorldInteractionStore, () => {
-  const LANDMARK_ID = "landmark";
-  const OTHER_ID = "other";
+  const LANDMARK_ID = "a";
+  const OTHER_ID = "b";
 
   beforeEach(() => {
     setActivePinia(createPinia());

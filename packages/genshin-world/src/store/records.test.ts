@@ -75,7 +75,7 @@ vi.mock(import("#src/services/wish/readWishSchedule"), () => ({
 }));
 
 describe(useWorldRecordsStore, () => {
-  const gameDataBaseUrl = "http://a.test";
+  const gameDataBaseUrl = "a";
   // The records, started as a session starts them, and read through the store that holds them
   const startRecords = () => {
     const worldRecordsStore = useWorldRecordsStore();
