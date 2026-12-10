@@ -8,7 +8,8 @@ import { disposeCharacterMesh } from "#src/services/character/disposeCharacterMe
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
 import { useWorldSessionStore } from "#src/store/session";
 import { storeToRefs } from "pinia";
-import { onUnmounted, shallowRef } from "vue";
+import { shallowRef } from "vue";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The character whose model this is, which sets the metres its PMX unit stands for
@@ -23,11 +24,13 @@ const { characterId, characterPackReader, lightUniforms, rampTexture } = defineP
 const emit = defineEmits<{ error: [characterId: number] }>();
 const worldSessionStore = useWorldSessionStore();
 const { gameDataBaseUrl } = storeToRefs(worldSessionStore);
+const { own } = useSceneOwned();
 const mesh = shallowRef<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]>>();
-let isUnmounted = false;
+// An MMD model faces +z, turned half round to face -z as a yaw of none does, so it faces where whatever holds it does
+const modelRotation: [number, number, number] = [0, Math.PI, 0];
 // The character's model from its pack, drawn once it has all arrived. A failure is logged and emitted with its
-// Character, so the field draws another model in its place, and a model arriving after its character has gone is
-// Released at once
+// Character, so the field draws another model in its place. A model arriving after its character has gone is disposed
+// at once by the scope's own disposal, so nothing holds it
 readCharacterMesh(characterPackReader, {
   characterId,
   gameDataBaseUrl: gameDataBaseUrl.value,
@@ -35,8 +38,10 @@ readCharacterMesh(characterPackReader, {
   rampTexture,
 }).match(
   (characterMesh) => {
-    if (isUnmounted) disposeCharacterMesh(characterMesh);
-    else mesh.value = characterMesh;
+    characterMesh.castShadow = true;
+    characterMesh.receiveShadow = true;
+    mesh.value = characterMesh;
+    own({ dispose: () => disposeCharacterMesh(characterMesh) });
   },
   (error) => {
     // Logged here rather than by the parent, since an emit is dropped once this model has unmounted
@@ -45,15 +50,8 @@ readCharacterMesh(characterPackReader, {
     emit("error", characterId);
   },
 );
-
-onUnmounted(() => {
-  isUnmounted = true;
-  if (mesh.value) disposeCharacterMesh(mesh.value);
-});
 </script>
 
 <template>
-  <!-- An MMD model faces +z, turned half round to face -z as a yaw of none does, so it faces where whatever holds
-    it does -->
-  <primitive v-if="mesh" :object="mesh" :rotation-y="Math.PI" cast-shadow receive-shadow />
+  <SceneObject v-if="mesh" :object="mesh" :rotation="modelRotation" />
 </template>

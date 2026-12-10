@@ -6,11 +6,10 @@ import CharacterModel from "#src/components/Character/Model/Index.vue";
 import { Element } from "#src/models/shared/Element";
 import { MODEL_CAMERA_DISTANCE, MODEL_CAMERA_FOV, MODEL_CAMERA_HEIGHT } from "#src/services/character/constants";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
-import { createTresRenderer } from "#src/services/scene/createTresRenderer";
+import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
-import { TresCanvas } from "@tresjs/core";
 import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "genshin-engine";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The reader of the chosen character's own pack, none for a character the index lists no pack for, which draws no
@@ -29,6 +28,9 @@ const { own } = useSceneOwned();
 const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = RIM_STRENGTH;
+// The camera looks at the model's centre, which is held once so the prop keeps its identity across renders
+const cameraLookAt: [number, number, number] = [0, MODEL_CAMERA_HEIGHT, 0];
+const cameraPosition: [number, number, number] = [0, MODEL_CAMERA_HEIGHT, -MODEL_CAMERA_DISTANCE];
 </script>
 
 <template>
@@ -40,12 +42,14 @@ lightUniforms.rimStrength.value = RIM_STRENGTH;
     :data-tab="tab"
     :style="{ '--nebula-centre': ElementNebulaMap[element].centre, '--nebula-edge': ElementNebulaMap[element].edge }"
   >
-    <TresCanvas v-if="characterPackReader" :renderer="createTresRenderer" :tone-mapping="GENSHIN_TONE_MAPPING">
-      <TresPerspectiveCamera
-        :fov="MODEL_CAMERA_FOV"
-        :look-at="[0, MODEL_CAMERA_HEIGHT, 0]"
-        :position="[0, MODEL_CAMERA_HEIGHT, -MODEL_CAMERA_DISTANCE]"
-      />
+    <SceneCanvas
+      v-if="characterPackReader"
+      class="character-canvas"
+      :clear-alpha="1"
+      :create-renderer="createSceneRenderer"
+      :tone-mapping="GENSHIN_TONE_MAPPING"
+    >
+      <ScenePerspectiveCamera :fov="MODEL_CAMERA_FOV" :look-at="cameraLookAt" :position="cameraPosition" />
       <CharacterModel
         :key="characterPackReader.key"
         :character-id="characterPackReader.characterId"
@@ -53,7 +57,7 @@ lightUniforms.rimStrength.value = RIM_STRENGTH;
         :light-uniforms
         :ramp-texture
       />
-    </TresCanvas>
+    </SceneCanvas>
   </div>
 </template>
 
@@ -66,6 +70,13 @@ lightUniforms.rimStrength.value = RIM_STRENGTH;
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 55%, var(--nebula-centre), var(--nebula-edge));
+}
+
+/* The canvas's wrapper takes its box from the scene, which the renderer sizes to. The package sets the wrapper's
+   position inline, so only its size is the host's to give */
+.character-canvas {
+  height: 100%;
+  width: 100%;
 }
 
 /* The model's canvas fills the nebula, so the nebula shows wherever the model is not drawn */
