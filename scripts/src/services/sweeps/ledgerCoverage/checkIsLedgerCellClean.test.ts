@@ -8,7 +8,7 @@ describe(checkIsLedgerCellClean, () => {
 
     const judgement = ledgerJudgementSchema.parse({
       files: 1,
-      findings: [{ file: "a/x.ts", fix: "rename the export", kind: "defect", line: 3, what: "a misnamed export" }],
+      findings: [{ file: "a/x.ts", fix: "a", kind: "defect", line: 3, what: "a" }],
       ledger: "naming",
       unit: "a/x.ts",
     });
