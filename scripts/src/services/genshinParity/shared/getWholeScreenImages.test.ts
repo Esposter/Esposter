@@ -15,32 +15,27 @@ describe(getWholeScreenImages, () => {
     const response: WikiImagesResponse = {
       query: {
         pages: {
-          1: page("File:Small.png", 1024, 576),
-          2: page("File:Narrow.png", 1280, 1000),
-          3: page("File:Handbook.png", 3130, 1730, "https://wiki/handbook"),
-          4: page("File:Menu.png", 2560, 1440),
-          5: page("File:Portrait.png", 1440, 2560),
+          1: page("a", 1024, 576),
+          2: page("b", 1280, 1000),
+          3: page("c", 3130, 1730, "a"),
+          4: page("d", 2560, 1440),
+          5: page("e", 1440, 2560),
         },
       },
     };
 
     expect(getWholeScreenImages(response)).toStrictEqual([
-      { height: 1730, title: "File:Handbook.png", url: "https://wiki/handbook", width: 3130 },
-      { height: 1440, title: "File:Menu.png", url: "https://wiki/File:Menu.png", width: 2560 },
+      { height: 1730, title: "c", url: "a", width: 3130 },
+      { height: 1440, title: "d", url: "https://wiki/d", width: 2560 },
     ]);
   });
 
   test("keeps an image whose aspect ratio is exactly 1.6 or 1.9", () => {
     expect.hasAssertions();
 
-    const response: WikiImagesResponse = {
-      query: { pages: { 1: page("File:Sixteen.png", 1600, 1000), 2: page("File:Nineteen.png", 1900, 1000) } },
-    };
+    const response: WikiImagesResponse = { query: { pages: { 1: page("a", 1600, 1000), 2: page("b", 1900, 1000) } } };
 
-    expect(getWholeScreenImages(response).map(({ title }) => title)).toStrictEqual([
-      "File:Nineteen.png",
-      "File:Sixteen.png",
-    ]);
+    expect(getWholeScreenImages(response).map(({ title }) => title)).toStrictEqual(["b", "a"]);
   });
 
   test("leaves out a page with no image info, no title, or no pages at all", () => {
@@ -48,9 +43,7 @@ describe(getWholeScreenImages, () => {
 
     expect(
       getWholeScreenImages({
-        query: {
-          pages: { 1: { title: "File:Missing.png" }, 2: { imageinfo: [{ height: 1440, url: "u", width: 2560 }] } },
-        },
+        query: { pages: { 1: { title: "a" }, 2: { imageinfo: [{ height: 1440, url: "a", width: 2560 }] } } },
       }),
     ).toStrictEqual([]);
     expect(getWholeScreenImages({})).toStrictEqual([]);

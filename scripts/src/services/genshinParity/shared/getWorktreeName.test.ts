@@ -8,7 +8,7 @@ describe(getWorktreeName, () => {
     expect.hasAssertions();
 
     const REPOSITORY_ROOT = join(SITE_NAME);
-    const WORKTREE_NAME = "w6-parity-agent-tools";
+    const WORKTREE_NAME = "a";
 
     expect(getWorktreeName(join(REPOSITORY_ROOT, ".agents", "worktrees", WORKTREE_NAME))).toBe(WORKTREE_NAME);
     expect(getWorktreeName(REPOSITORY_ROOT)).toBe("main");

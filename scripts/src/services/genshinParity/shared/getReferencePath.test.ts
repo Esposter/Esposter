@@ -13,7 +13,7 @@ vi.mock(import("#src/services/genshinParity/reference/readReferenceFiles"), () =
 describe(getReferencePath, () => {
   const ID = "a";
   const MISSING_PATH = join(REPOSITORY_ROOT, "missing", "a.webp");
-  const REFERENCE = { screen: "", source: "a.mp4 at 0s" };
+  const REFERENCE = { screen: "", source: "a" };
 
   afterEach(() => {
     vi.resetAllMocks();

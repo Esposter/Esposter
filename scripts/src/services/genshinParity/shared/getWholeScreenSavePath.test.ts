@@ -6,14 +6,12 @@ describe(getWholeScreenSavePath, () => {
   test("names the file its title without the File namespace, spaces as underscores, keeping its extension", () => {
     expect.hasAssertions();
 
-    expect(getWholeScreenSavePath("screens", "File:Archive Menu Home 1.png")).toStrictEqual(
-      join("screens", "Archive_Menu_Home_1.png"),
-    );
+    expect(getWholeScreenSavePath("a", "File:a b c 1.png")).toStrictEqual(join("a", "a_b_c_1.png"));
   });
 
   test("keeps a title with no File namespace as it is, underscored", () => {
     expect.hasAssertions();
 
-    expect(getWholeScreenSavePath("screens", "Archive Menu.webp")).toStrictEqual(join("screens", "Archive_Menu.webp"));
+    expect(getWholeScreenSavePath("a", "a b.webp")).toStrictEqual(join("a", "a_b.webp"));
   });
 });
