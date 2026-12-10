@@ -4,9 +4,9 @@ import { describe, expect, test, vi } from "vitest";
 
 const { lockObjects, records } = vi.hoisted(() => ({
   lockObjects: {
-    "ground/liyue": { bytes: 0, extension: ".json", scope: "ground/liyue", sha256: "liyue" },
-    "ground/mondstadt": { bytes: 0, extension: ".json", scope: "ground/mondstadt", sha256: "mondstadt" },
-    "ground/windrise": { bytes: 0, extension: ".json", scope: "ground/windrise", sha256: "windrise" },
+    "ground/liyue": { bytes: 0, extension: ".json", scope: "ground/liyue", sha256: "a" },
+    "ground/mondstadt": { bytes: 0, extension: ".json", scope: "ground/mondstadt", sha256: "b" },
+    "ground/windrise": { bytes: 0, extension: ".json", scope: "ground/windrise", sha256: "c" },
   },
   records: {} as Record<string, object>,
 }));
