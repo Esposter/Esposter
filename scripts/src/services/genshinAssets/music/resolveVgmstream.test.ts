@@ -16,7 +16,7 @@ vi.mock(import("#src/services/shared/resolvePinnedTool"), () => ({
 vi.mock(import("#src/services/shared/fetchOk"));
 
 describe(resolveVgmstream, () => {
-  const PINNED_PATH = "/cache/vgmstream/vgmstream-cli";
+  const PINNED_PATH = "a";
   const originalPlatform = Object.getOwnPropertyDescriptor(process, "platform");
 
   beforeEach(() => {
