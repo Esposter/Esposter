@@ -26,7 +26,7 @@ vi.mock(import("#src/services/genshinAssets/shared/constants"), async (importOri
 describe(readWitnessLayout, () => {
   const INSTALL_VERSION = "a";
   const OTHER_VERSION = "b";
-  const WITNESS_COMMAND = "witness inazuma";
+  const WITNESS_COMMAND = "a";
   const PLACEMENT = { materials: [], mesh: "a", position: [10, 2, -5], rotation: [0, 0, 0, 1], scale: [1, 1, 1] };
   const LAYOUT = { materials: {}, placements: [PLACEMENT] };
   const LAYOUT_PATH = join(EXTRACTED_ROOT, DerivedAssetComponent.Inazuma, WITNESS_LAYOUT_FILE_NAME);

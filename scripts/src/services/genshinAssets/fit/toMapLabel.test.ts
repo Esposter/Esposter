@@ -10,7 +10,7 @@ describe(toMapLabel, () => {
     const area: Pick<WorldArea, "areaID1" | "areaID2" | "areaNameTextMapHash"> = {
       areaID1: 6,
       areaID2: 601,
-      areaNameTextMapHash: 455287262,
+      areaNameTextMapHash: 1,
     };
     const outline = [
       { x: 0, z: 0 },
@@ -21,7 +21,7 @@ describe(toMapLabel, () => {
     expect(toMapLabel(area, outline)).toStrictEqual({
       levelOneAreaId: 6,
       levelTwoAreaId: 601,
-      nameTextId: "455287262",
+      nameTextId: "1",
       x: 2,
       z: 1,
     });

@@ -16,7 +16,7 @@ describe(toFittedPlants, () => {
   test("a region's grass stands where its plant record places it", () => {
     expect.hasAssertions();
 
-    const [plant] = toFittedPlants([{ name: "Stages_SGrass12_Vo", places: [grass([150, 5, 260])] }], [100, 0, 200]);
+    const [plant] = toFittedPlants([{ name: "a", places: [grass([150, 5, 260])] }], [100, 0, 200]);
     const places = plant?.places ?? [];
 
     // The game's x is ours, its z mirrored about the origin's, so the place is 50 east and 60 north of the origin

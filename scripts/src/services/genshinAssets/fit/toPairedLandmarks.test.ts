@@ -43,7 +43,7 @@ describe(toPairedLandmarks, () => {
       getWorldHeight: () => 5,
       mapPoints,
       origin: ORIGIN,
-      region: "mondstadt",
+      region: "a",
       transform: IDENTITY_TRANSFORM,
       transportPoints: [TRANSPORT_POINT],
     });
@@ -54,20 +54,20 @@ describe(toPairedLandmarks, () => {
     expect(
       toPairedLandmarks({
         ...WAYPOINT_PAIRING,
-        areas: [{ id: "starfell-valley", outline: AREA_OUTLINE }],
+        areas: [{ id: "a", outline: AREA_OUTLINE }],
         getWorldHeight: () => 5,
         mapPoints: [createMapPoint({})],
         origin: ORIGIN,
-        region: "mondstadt",
+        region: "a",
         transform: IDENTITY_TRANSFORM,
         transportPoints: [TRANSPORT_POINT],
       }),
     ).toStrictEqual([
       {
-        areaId: "starfell-valley",
+        areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
         heightOffset: 5,
-        id: "mondstadt-waypoint-7",
+        id: "a-waypoint-7",
         kind: LandmarkKind.TeleportWaypoint,
         position: { x: 50, z: -100 },
         rotation: -1.5708,
@@ -80,23 +80,23 @@ describe(toPairedLandmarks, () => {
 
     expect(
       toPairedLandmarks({
-        areas: [{ id: "starfell-valley", outline: AREA_OUTLINE }],
+        areas: [{ id: "a", outline: AREA_OUTLINE }],
         getWorldHeight: () => 5,
         idWord: "new-moon-statue",
         kind: LandmarkKind.StatueOfTheNewMoon,
         labelId: INTERACTIVE_MAP_STATUE_LABEL_ID,
         mapPoints: [createMapPoint({ label_id: INTERACTIVE_MAP_STATUE_LABEL_ID })],
         origin: ORIGIN,
-        region: "mondstadt",
+        region: "a",
         transform: IDENTITY_TRANSFORM,
         transportPoints: [TRANSPORT_POINT],
       }),
     ).toStrictEqual([
       {
-        areaId: "starfell-valley",
+        areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
         heightOffset: 5,
-        id: "mondstadt-new-moon-statue-7",
+        id: "a-new-moon-statue-7",
         kind: LandmarkKind.StatueOfTheNewMoon,
         position: { x: 50, z: -100 },
         rotation: -1.5708,

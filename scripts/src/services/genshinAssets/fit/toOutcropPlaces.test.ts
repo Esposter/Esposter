@@ -1,4 +1,5 @@
 import { toOutcropPlaces } from "#src/services/genshinAssets/fit/toOutcropPlaces";
+import { INTERACTIVE_MAP_OUTCROP_LABEL_ID } from "#src/services/genshinAssets/points/constants";
 import { describe, expect, test } from "vitest";
 
 describe(toOutcropPlaces, () => {
@@ -11,10 +12,10 @@ describe(toOutcropPlaces, () => {
     const places = toOutcropPlaces({
       areaId: 1,
       mapPoints: [
-        { area_id: 1, id: 1, label_id: 572, x_pos: 1.5, y_pos: 2.25, z_level: 0 },
+        { area_id: 1, id: 1, label_id: INTERACTIVE_MAP_OUTCROP_LABEL_ID, x_pos: 1.5, y_pos: 2.25, z_level: 0 },
         { area_id: 1, id: 2, label_id: 3, x_pos: 1.5, y_pos: 2.25, z_level: 0 },
-        { area_id: 1, id: 3, label_id: 572, x_pos: 1.5, y_pos: 2.25, z_level: 2 },
-        { area_id: 5, id: 4, label_id: 572, x_pos: 1.5, y_pos: 2.25, z_level: 0 },
+        { area_id: 1, id: 3, label_id: INTERACTIVE_MAP_OUTCROP_LABEL_ID, x_pos: 1.5, y_pos: 2.25, z_level: 2 },
+        { area_id: 5, id: 4, label_id: INTERACTIVE_MAP_OUTCROP_LABEL_ID, x_pos: 1.5, y_pos: 2.25, z_level: 0 },
       ],
       origin: [0, 0, 0],
       transform,
