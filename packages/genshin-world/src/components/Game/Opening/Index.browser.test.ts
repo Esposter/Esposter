@@ -64,7 +64,9 @@ describe("gameOpening", () => {
   const HELD_GAME_DATA_BASE_URL = "/held";
   const browserFetch = window.fetch.bind(window);
   const holdFetch = vi.fn<typeof fetch>((input, init) =>
-    String(input).startsWith(HELD_GAME_DATA_BASE_URL) ? new Promise<Response>(() => {}) : browserFetch(input, init),
+    (input instanceof Request ? input.url : String(input)).startsWith(HELD_GAME_DATA_BASE_URL)
+      ? new Promise<Response>(() => {})
+      : browserFetch(input, init),
   );
 
   afterEach(() => {

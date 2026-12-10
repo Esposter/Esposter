@@ -29,12 +29,12 @@ export default defineConfig({
   resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions] },
   test: {
     browser,
-    // The visual suite, and the screens' behaviour where only a browser runs it: the Web Animations and CSS
-    // Transitions an opening hands its screens on with
-    include: ["parity/*.visual.ts", "src/**/*.browser.test.ts"],
     // The files share one machine's GPU and CPU, and a capture waits for a stable frame, so a file run beside another
     // Misses its capture's window: the files run one at a time
     fileParallelism: false,
+    // The visual suite, and the screens' behaviour where only a browser runs it: the Web Animations and CSS
+    // Transitions an opening hands its screens on with
+    include: ["parity/*.visual.ts", "src/**/*.browser.test.ts"],
     // Each browser test and suite mounts with the app's global components registered, as the app registers them
     setupFiles: ["./parity/setupBrowser.ts"],
   },

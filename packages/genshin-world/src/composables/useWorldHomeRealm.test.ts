@@ -10,10 +10,12 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useWorldHomeRealm, () => {
   const characterBody = new Object3D();
+
   // The stores the composable reads are created over a fresh Pinia for each test
   beforeEach(() => {
     setActivePinia(createPinia());
   });
+
   const POT: GadgetRow = {
     cooldownGroup: 0,
     cooldownOnFailSeconds: 0,

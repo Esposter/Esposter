@@ -17,7 +17,7 @@ import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 const createCookingProgress = (): CookingProgress => ({ learnedRecipeIds: [], proficiencies: {} });
@@ -37,7 +37,6 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
-  const { screenKind } = storeToRefs(worldScreenStore);
   const worldSessionStore = useWorldSessionStore();
   const cookingProgress = shallowRef<CookingProgress>(createCookingProgress());
   const processingJobs = shallowRef<Record<number, ProcessingJob>>({});
@@ -58,7 +57,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
       run: () => {
         openCookingRecipes.value = listOpenCookingRecipes(cookingRecipes.value, cookingProgress.value);
         cookingRecipe.value = openCookingRecipes.value[0];
-        if (cookingRecipe.value) screenKind.value = ScreenKind.Cooking;
+        if (cookingRecipe.value) worldScreenStore.screenKind = ScreenKind.Cooking;
       },
     });
     registerInteraction({
@@ -66,7 +65,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
       matches: ({ id }) => id === COOKING_PROCESSING_INTERACTABLE_ID,
       order: InteractionDispatchOrder.ActivateCookingProcessing,
       run: () => {
-        screenKind.value = ScreenKind.Processing;
+        worldScreenStore.screenKind = ScreenKind.Processing;
       },
     });
     worldSessionStore.onWorldReady(() => {

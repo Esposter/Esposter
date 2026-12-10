@@ -17,7 +17,7 @@ import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldInteractionStore } from "#src/store/interaction";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { useWorldSessionStore } from "#src/store/session";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
@@ -96,7 +96,8 @@ export const useWorldOfferings = ({
     order: InteractionDispatchOrder.ActivateFrostbearingTree,
     run: ({ id }) => {
       const frostbearingTreePlace = frostbearingTreePlaces.find((place) => place.id === id);
-      if (frostbearingTreePlace) offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace);
+      if (frostbearingTreePlace)
+        getSynchronizedFunction(() => offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace))();
     },
   });
   registerInteraction({
@@ -105,7 +106,8 @@ export const useWorldOfferings = ({
     order: InteractionDispatchOrder.ActivateOfferingLandmark,
     run: ({ id }) => {
       const offeringLandmark = offeringLandmarks.value.find((landmark) => landmark.id === id);
-      if (offeringLandmark) offerOffering(offeringLandmark.offeringKind, offeringLandmark);
+      if (offeringLandmark)
+        getSynchronizedFunction(() => offerOffering(offeringLandmark.offeringKind, offeringLandmark))();
     },
   });
   return { offeringInteractables, offerOffering };
