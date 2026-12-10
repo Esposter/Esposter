@@ -2,10 +2,11 @@
 import type { WorldTables } from "#src/models/world/WorldTables";
 
 import PaimonsBargainsScreen from "#src/components/PaimonsBargains/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldPartyStore } from "#src/store/party";
+import { useWorldRecordsStore } from "#src/store/records";
+import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
 import { storeToRefs } from "pinia";
@@ -24,7 +25,9 @@ const worldAdventureRankStore = useWorldAdventureRankStore();
 const { rank } = storeToRefs(worldAdventureRankStore);
 const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
-const { closeScreen, records } = useWorldScreenContext();
+const worldRecordsStore = useWorldRecordsStore();
+const { records } = storeToRefs(worldRecordsStore);
+const { closeScreen } = useWorldScreenStore();
 const worldSessionStore = useWorldSessionStore();
 const { getWorldNow, setInventory, setWallet } = worldSessionStore;
 const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
