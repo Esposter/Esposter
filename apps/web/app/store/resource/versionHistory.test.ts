@@ -34,9 +34,9 @@ vi.mock(
 
 describe(useVersionHistoryStore, () => {
   const { trpcMsw } = setupMswTrpc();
-  const TEST_EDIT_LABEL = "Change label";
-  const TEST_EDITED_LABEL = "Edited";
-  const TEST_RESTORED_LABEL = "Restored";
+  const TEST_EDIT_LABEL = "a";
+  const TEST_EDITED_LABEL = "b";
+  const TEST_RESTORED_LABEL = "c";
   // The restored draft's label differs from the one the undo would write back, so a surviving entry is visible
   const restoredContent: WebpageNode[] = [
     {

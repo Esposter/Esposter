@@ -27,10 +27,10 @@ const setupStore = async () => {
 describe(useTodoListStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const adoptedItemName = "adoptedItem";
-  const itemName = "item";
-  const newItemName = "newItem";
-  const otherDeviceHash = "other-device-content-hash";
+  const adoptedItemName = "c";
+  const itemName = "a";
+  const newItemName = "b";
+  const otherDeviceHash = "b";
   const createResource = (contentVersion = 0) =>
     createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.TodoList });
   let content: ToData<TodoListResource>;
