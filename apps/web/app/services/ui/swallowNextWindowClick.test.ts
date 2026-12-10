@@ -46,7 +46,7 @@ describe(swallowNextWindowClick, () => {
     expect.hasAssertions();
 
     swallowNextWindowClick();
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+    window.dispatchEvent(new KeyboardEvent("keydown"));
 
     expect(click().defaultPrevented).toBe(false);
   });
