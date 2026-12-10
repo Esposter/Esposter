@@ -23,9 +23,9 @@ describe(countModuleGraphLines, () => {
       join(directory, TEST_FILENAME),
       `import { a } from "./${CHILD_FILENAME}";\nimport "./b";\nimport "./${MINIFIED_FILENAME}";\n`,
     );
-    writeFileSync(join(directory, CHILD_FILENAME), "export const a = 1;\n");
-    writeFileSync(join(directory, EXTENSIONLESS_FILENAME), "export const b = 2;\n");
-    writeFileSync(join(directory, MINIFIED_FILENAME), "export const c=3;\n");
+    writeFileSync(join(directory, CHILD_FILENAME), "export const a = 0;\n");
+    writeFileSync(join(directory, EXTENSIONLESS_FILENAME), "export const b = 0;\n");
+    writeFileSync(join(directory, MINIFIED_FILENAME), "export const c=0;\n");
     writeFileSync(join(directory, "index.d.ts"), "export declare const d: number;\n");
     writeFileSync(join(directory, "index.cjs"), 'require("./a.js");\n');
   });

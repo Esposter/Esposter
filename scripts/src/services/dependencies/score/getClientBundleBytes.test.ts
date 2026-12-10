@@ -24,7 +24,7 @@ describe(getClientBundleBytes, () => {
         moduleParts: { "entry.js": "scopedPart", "lazy.js": "scopedSecondPart" },
       },
       unscoped: {
-        id: "../node_modules/.pnpm/vue-phaserjs@1.0.0/node_modules/vue-phaserjs/dist/index.js?v=abc",
+        id: "../node_modules/.pnpm/vue-phaserjs@1.0.0/node_modules/vue-phaserjs/dist/index.js?v=a",
         isEntry: false,
         moduleParts: { "lazy.js": "unscopedPart" },
       },
