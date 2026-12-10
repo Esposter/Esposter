@@ -12,6 +12,10 @@ import { describe, expect, test } from "vitest";
 import { ArrowheadKind } from "vue-block-editor-headless";
 
 describe(duplicateWhiteboardElements, () => {
+  const ARROW_COPY_POINT = {
+    x: WHITEBOARD_ARROW.start.point.x + WHITEBOARD_DUPLICATE_OFFSET,
+    y: WHITEBOARD_ARROW.start.point.y + WHITEBOARD_DUPLICATE_OFFSET,
+  };
   const ARROW_COPY_END = {
     arrowhead: ArrowheadKind.Triangle,
     point: {
@@ -40,10 +44,7 @@ describe(duplicateWhiteboardElements, () => {
           ...WHITEBOARD_ARROW,
           end: ARROW_COPY_END,
           id: arrowCopyId,
-          start: {
-            binding: { connectionPointIndex: 2, elementId: processCopyId },
-            point: { x: 50 + WHITEBOARD_DUPLICATE_OFFSET, y: 100 + WHITEBOARD_DUPLICATE_OFFSET },
-          },
+          start: { binding: { connectionPointIndex: 2, elementId: processCopyId }, point: ARROW_COPY_POINT },
         },
       ],
     });
@@ -60,7 +61,7 @@ describe(duplicateWhiteboardElements, () => {
       ...WHITEBOARD_ARROW,
       end: ARROW_COPY_END,
       id: arrowCopyId,
-      start: { point: { x: 50 + WHITEBOARD_DUPLICATE_OFFSET, y: 100 + WHITEBOARD_DUPLICATE_OFFSET } },
+      start: { point: ARROW_COPY_POINT },
     });
   });
 });

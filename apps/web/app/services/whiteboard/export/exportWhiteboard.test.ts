@@ -8,6 +8,7 @@ import { WhiteboardExportFormat } from "#src/models/whiteboard/WhiteboardExportF
 import { rasterizeSvg } from "#src/services/capture/rasterizeSvg";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { exportWhiteboard } from "#src/services/whiteboard/export/exportWhiteboard";
 import { useAlertStore } from "#src/store/alert";
 import { useResourceStore } from "#src/store/resource/index";
@@ -15,17 +16,7 @@ import { getResourceFileBlobName, ResourceType } from "@esposter/db-schema";
 import { downloadFile } from "@esposter/shared";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
-import {
-  CornerStyle,
-  DashPattern,
-  getExportBounds,
-  PositionedElementType,
-  ShapeKind,
-  SketchLevel,
-  StrokeWidth,
-  TextSize,
-  toPositionedSvg,
-} from "vue-block-editor-headless";
+import { getExportBounds, PositionedElementType, toPositionedSvg } from "vue-block-editor-headless";
 
 vi.mock(import("@esposter/shared"), async (importOriginal) => ({
   ...(await importOriginal()),
@@ -42,28 +33,8 @@ describe(exportWhiteboard, () => {
   const resourceName = "a";
   const PROCESS_ID = v7();
   const IMAGE_ID = v7();
-  const IMAGE_FILE_ID = "5e1a7c3b9d2f4e6a8b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a";
-  const positionedDocument: PositionedDocument = {
-    elements: [
-      {
-        color: "",
-        cornerStyle: CornerStyle.Sharp,
-        dashPattern: DashPattern.Solid,
-        fill: "#ffffff",
-        height: 100,
-        id: PROCESS_ID,
-        kind: ShapeKind.Process,
-        sketchLevel: SketchLevel.Artist,
-        strokeWidth: StrokeWidth.Medium,
-        text: "a",
-        textSize: TextSize.Small,
-        type: PositionedElementType.Shape,
-        width: 100,
-        x: 0,
-        y: 0,
-      },
-    ],
-  };
+  const IMAGE_FILE_ID = "0".repeat(64);
+  const positionedDocument: PositionedDocument = { elements: [{ ...WHITEBOARD_PROCESS, id: PROCESS_ID, text: "a" }] };
 
   beforeEach(() => {
     const resourceStore = useResourceStore();

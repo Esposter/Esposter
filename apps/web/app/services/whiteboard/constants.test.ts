@@ -60,6 +60,15 @@ export const createWhiteboardEditState = (document: PositionedDocument): Whitebo
   history: createHistory<WhiteboardHistoryEntry>(MAX_WHITEBOARD_HISTORY_SIZE),
 });
 
+// A process shape at a box, for the arrange tests that move and size boxes
+export const createWhiteboardShape = (
+  id: string,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): ShapeElement => ({ ...WHITEBOARD_PROCESS, height, id, width, x, y });
+
 // The event is dispatched on its target, so the target it reports is the element the key was pressed in
 export const pressKey = (init: KeyboardEventInit, target: EventTarget = document.body): KeyboardEvent => {
   const event = new KeyboardEvent("keydown", init);

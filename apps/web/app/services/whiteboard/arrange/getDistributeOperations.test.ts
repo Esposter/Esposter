@@ -1,20 +1,11 @@
-import type { PositionedDocument, ShapeElement } from "vue-block-editor-headless";
+import type { PositionedDocument } from "vue-block-editor-headless";
 
 import { DistributeAxis } from "#src/models/whiteboard/DistributeAxis";
 import { getDistributeOperations } from "#src/services/whiteboard/arrange/getDistributeOperations";
-import { WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
+import { createWhiteboardShape } from "#src/services/whiteboard/constants.test";
 import { applyPatches } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
-
-const createShape = (id: string, x: number, y: number, width: number, height: number): ShapeElement => ({
-  ...WHITEBOARD_PROCESS,
-  height,
-  id,
-  width,
-  x,
-  y,
-});
 
 describe(getDistributeOperations, () => {
   const FIRST_ID = v7();
@@ -28,17 +19,17 @@ describe(getDistributeOperations, () => {
     // 175 each. The first and last hold still
     const document: PositionedDocument = {
       elements: [
-        createShape(THIRD_ID, 500, 0, 80, 100),
-        createShape(FIRST_ID, 0, 0, 100, 100),
-        createShape(SECOND_ID, 150, 0, 50, 100),
+        createWhiteboardShape(THIRD_ID, 500, 0, 80, 100),
+        createWhiteboardShape(FIRST_ID, 0, 0, 100, 100),
+        createWhiteboardShape(SECOND_ID, 150, 0, 50, 100),
       ],
     };
     const operations = getDistributeOperations(document, [FIRST_ID, SECOND_ID, THIRD_ID], DistributeAxis.Horizontal);
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(THIRD_ID, 500, 0, 80, 100),
-      createShape(FIRST_ID, 0, 0, 100, 100),
-      createShape(SECOND_ID, 275, 0, 50, 100),
+      createWhiteboardShape(THIRD_ID, 500, 0, 80, 100),
+      createWhiteboardShape(FIRST_ID, 0, 0, 100, 100),
+      createWhiteboardShape(SECOND_ID, 275, 0, 50, 100),
     ]);
   });
 
@@ -47,17 +38,17 @@ describe(getDistributeOperations, () => {
 
     const document: PositionedDocument = {
       elements: [
-        createShape(FIRST_ID, 0, 0, 100, 100),
-        createShape(SECOND_ID, 0, 150, 100, 50),
-        createShape(THIRD_ID, 0, 500, 100, 80),
+        createWhiteboardShape(FIRST_ID, 0, 0, 100, 100),
+        createWhiteboardShape(SECOND_ID, 0, 150, 100, 50),
+        createWhiteboardShape(THIRD_ID, 0, 500, 100, 80),
       ],
     };
     const operations = getDistributeOperations(document, [FIRST_ID, SECOND_ID, THIRD_ID], DistributeAxis.Vertical);
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(FIRST_ID, 0, 0, 100, 100),
-      createShape(SECOND_ID, 0, 275, 100, 50),
-      createShape(THIRD_ID, 0, 500, 100, 80),
+      createWhiteboardShape(FIRST_ID, 0, 0, 100, 100),
+      createWhiteboardShape(SECOND_ID, 0, 275, 100, 50),
+      createWhiteboardShape(THIRD_ID, 0, 500, 100, 80),
     ]);
   });
 
@@ -65,7 +56,7 @@ describe(getDistributeOperations, () => {
     expect.hasAssertions();
 
     const document: PositionedDocument = {
-      elements: [createShape(FIRST_ID, 0, 0, 100, 100), createShape(SECOND_ID, 300, 0, 100, 100)],
+      elements: [createWhiteboardShape(FIRST_ID, 0, 0, 100, 100), createWhiteboardShape(SECOND_ID, 300, 0, 100, 100)],
     };
 
     expect(getDistributeOperations(document, [FIRST_ID, SECOND_ID], DistributeAxis.Horizontal)).toStrictEqual([]);
@@ -79,17 +70,17 @@ describe(getDistributeOperations, () => {
     // Each, and the middle box moves from 150 to 160
     const document: PositionedDocument = {
       elements: [
-        createShape(FIRST_ID, 0, 0, 120, 100),
-        createShape(SECOND_ID, 150, 0, 200, 100),
-        createShape(THIRD_ID, 400, 0, 100, 100),
+        createWhiteboardShape(FIRST_ID, 0, 0, 120, 100),
+        createWhiteboardShape(SECOND_ID, 150, 0, 200, 100),
+        createWhiteboardShape(THIRD_ID, 400, 0, 100, 100),
       ],
     };
     const operations = getDistributeOperations(document, [FIRST_ID, SECOND_ID, THIRD_ID], DistributeAxis.Horizontal);
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(FIRST_ID, 0, 0, 120, 100),
-      createShape(SECOND_ID, 160, 0, 200, 100),
-      createShape(THIRD_ID, 400, 0, 100, 100),
+      createWhiteboardShape(FIRST_ID, 0, 0, 120, 100),
+      createWhiteboardShape(SECOND_ID, 160, 0, 200, 100),
+      createWhiteboardShape(THIRD_ID, 400, 0, 100, 100),
     ]);
   });
 
@@ -100,9 +91,9 @@ describe(getDistributeOperations, () => {
     // Holds still
     const document: PositionedDocument = {
       elements: [
-        createShape(FIRST_ID, 0, 0, 100, 100),
-        createShape(SECOND_ID, 50, 0, 200, 100),
-        createShape(THIRD_ID, 120, 0, 20, 100),
+        createWhiteboardShape(FIRST_ID, 0, 0, 100, 100),
+        createWhiteboardShape(SECOND_ID, 50, 0, 200, 100),
+        createWhiteboardShape(THIRD_ID, 120, 0, 20, 100),
       ],
     };
     const operations = getDistributeOperations(document, [FIRST_ID, SECOND_ID, THIRD_ID], DistributeAxis.Horizontal);
@@ -120,9 +111,9 @@ describe(getDistributeOperations, () => {
     // There is no outer pair to keep
     const document: PositionedDocument = {
       elements: [
-        createShape(FIRST_ID, 0, 0, 500, 100),
-        createShape(SECOND_ID, 100, 0, 50, 100),
-        createShape(THIRD_ID, 300, 0, 50, 100),
+        createWhiteboardShape(FIRST_ID, 0, 0, 500, 100),
+        createWhiteboardShape(SECOND_ID, 100, 0, 50, 100),
+        createWhiteboardShape(THIRD_ID, 300, 0, 50, 100),
       ],
     };
 
