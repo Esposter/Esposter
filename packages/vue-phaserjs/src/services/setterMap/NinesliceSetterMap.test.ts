@@ -4,7 +4,7 @@ import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 describe("ninesliceSetterMap", () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   const size = 100;
   const slice = 10;
   const changedSlice = 0.1;

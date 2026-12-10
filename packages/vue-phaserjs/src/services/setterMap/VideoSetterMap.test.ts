@@ -4,7 +4,7 @@ import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 describe("videoSetterMap", () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   afterEach(() => {
     removeTestScene(sceneKey);
