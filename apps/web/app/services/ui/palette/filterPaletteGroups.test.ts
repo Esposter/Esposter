@@ -19,7 +19,7 @@ describe(filterPaletteGroups, () => {
   test("an empty query keeps every group", () => {
     expect.hasAssertions();
 
-    expect(filterPaletteGroups(groups, "  ")).toStrictEqual(groups);
+    expect(filterPaletteGroups(groups, " ")).toStrictEqual(groups);
   });
 
   test("a title that one kind has leaves only that kind's group, holding only that kind", () => {
