@@ -6,6 +6,7 @@ import type { Camera } from "three";
 
 import { useResidentSpots } from "#src/composables/useResidentSpots";
 import { DAY_END_MINUTES, DAY_START_MINUTES } from "#src/services/resident/constants";
+import { createWorldFrame } from "#src/services/shared/createWorldFrame.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { PerspectiveCamera, Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -15,11 +16,9 @@ const { camera, onBeforeRender } = vi.hoisted(() => {
   return { camera: view, onBeforeRender: vi.fn<(callback: () => void) => void>() };
 });
 
-// The composable reads only the camera, which each frame's clock carries, so the test hands it a frame that stands in
-// for the scene's
-const onFrame: WorldFrame = (callback) => {
-  onBeforeRender(() => callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 }));
-};
+// The composable reads only the camera, which each frame's clock carries, so the test hands it a frame standing in
+// Where the scene's own frame would be
+const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
 
 describe(useResidentSpots, () => {
   beforeEach(() => {

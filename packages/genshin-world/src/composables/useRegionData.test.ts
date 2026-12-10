@@ -2,7 +2,6 @@ import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GroundPoint } from "genshin-engine";
-import type { PerspectiveCamera } from "three";
 
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { useRegionData } from "#src/composables/useRegionData";
@@ -11,6 +10,7 @@ import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
+import { createWorldFrame } from "#src/services/shared/createWorldFrame.test";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
@@ -24,9 +24,7 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
 }));
 
 // Each frame hands the composable's callback the camera the test stands, as a frame of the scene does
-const onFrame: WorldFrame = (callback) => {
-  onBeforeRender(() => callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 }));
-};
+const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
