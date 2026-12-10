@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-A headless grid movement engine: tile collision, characters on integer tiles that step in four directions, and five typed events, with no rendering and no Phaser.
+A headless grid movement engine: tile collision, characters on integer tiles that step in four directions, and typed events, with no rendering and no Phaser.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 

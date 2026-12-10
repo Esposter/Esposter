@@ -2,7 +2,7 @@
   "name": "@esposter/realtime",
   "version": "4.22.0",
   "private": true,
-  "description": "The realtime Worker: the room, call and person objects that hold live state and the sockets that carry it.",
+  "description": "Cloudflare Worker exporting the Durable Object classes RoomObject, CallObject, TopicObject and UserObject, the live state and sockets of rooms, calls, topics and users; its fetch answers 404.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/apps/realtime#readme",
   "bugs": {
     "url": "https://github.com/Esposter/Esposter/issues"

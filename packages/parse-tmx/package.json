@@ -1,7 +1,7 @@
 {
   "name": "parse-tmx",
   "version": "4.22.0",
-  "description": "A parser for tmx.",
+  "description": "Parser for Tiled Map Editor .tmx files.",
   "keywords": [
     "gamedev",
     "parser",

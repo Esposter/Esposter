@@ -5,7 +5,7 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-A Claude Code plugin of eight mods, each switched by its own command. The band above the prompt, in the session character's colour, shows:
+A Claude Code plugin of mods, each switched by its own command. The band above the prompt, in the session character's colour, shows:
 
 - waypoints: the next steps, one press away
 - what the session is spending, with a one-press handoff

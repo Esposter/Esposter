@@ -2,7 +2,7 @@
 
 [![Apache-2.0 licensed][badge-license]][url-license]
 
-It provides shared build configuration for all Esposter packages: TSConfig bases, the oxfmt formatter settings and the tsdown build configurations that each package's `tsdown.config.ts` composes.
+It provides shared build configuration for all Esposter packages: TSConfig bases, the oxfmt formatter settings, the tsdown build configurations that each package's `tsdown.config.ts` composes, and the Vitest configurations.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 

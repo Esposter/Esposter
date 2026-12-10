@@ -1,7 +1,7 @@
 {
   "name": "genshin-mods",
   "version": "4.22.0",
-  "description": "A Claude Code plugin of eight mods, most of them under one band above the prompt: the next steps, the cache and usage with a one-click handoff, recording mode, a goal's task list, each prompt's seven sins scored with TypeSafe and drawn as bars in a pane, a question before editing a file another session just changed, the machine watcher, and a notice once a background agent or command has been silent for ten minutes. The guards are a delegation guard that nudges a run of lookups toward a haiku agent, a disk-scan guard that refuses a Bash scan from a root or a home folder, and a whole-index guard that refuses a git command over the whole index while another session shares the checkout.",
+  "description": "A Claude Code plugin of mods, most shown in one band above the prompt, and guards on delegation, disk scans and whole-index git commands.",
   "keywords": [
     "claude-code",
     "claude-code-hooks",

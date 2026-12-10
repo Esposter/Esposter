@@ -2,7 +2,7 @@
   "name": "@esposter/infra",
   "version": "4.22.0",
   "private": true,
-  "description": "Pulumi infrastructure code for Esposter Cloudflare and GitHub resources.",
+  "description": "Pulumi program for the Cloudflare estate and GitHub repository.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/apps/infra#readme",
   "bugs": {
     "url": "https://github.com/Esposter/Esposter/issues"

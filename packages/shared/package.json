@@ -1,7 +1,7 @@
 {
   "name": "@esposter/shared",
   "version": "4.22.0",
-  "description": "A library that contains shared typescript code.",
+  "description": "Shared TypeScript types, utilities and error classes.",
   "keywords": [
     "error-handling",
     "html-sanitization",
