@@ -22,15 +22,13 @@ describe(useDialogStore, () => {
   test("a later message that fails to show still resolves the queue, frees the input and logs the failure", async () => {
     expect.hasAssertions();
 
-    animateDialogMessage
-      .mockResolvedValueOnce(undefined)
-      .mockRejectedValueOnce(new Error("the text could not be typed"));
+    animateDialogMessage.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error(" "));
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
     const dialogStore = useDialogStore();
     const { onPlayerInput, updateQueuedMessagesAndShowMessage } = dialogStore;
     const queue = updateQueuedMessagesAndShowMessage(scene, new DialogTarget(), [
-      new DialogMessage({ text: "First" }),
-      new DialogMessage({ text: "Second" }),
+      new DialogMessage({ text: "a" }),
+      new DialogMessage({ text: "b" }),
     ]);
     await waitForSynchronizedFunctions();
     await onPlayerInput(scene, PlayerSpecialInput.Confirm);
