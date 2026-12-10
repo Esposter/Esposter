@@ -60,3 +60,6 @@ export const EXAMPLE_PROMPTS: readonly string[] = [
 // The pages the setup card links to, where the Gemma terms and its Prohibited Use Policy are read in full
 export const GEMMA_TERMS_URL = "https://gemma.ai/resources/terms/";
 export const GEMMA_PROHIBITED_USE_POLICY_URL = "https://gemma.ai/resources/prohibited-use/";
+// The most free room a browser reports, whatever the disk holds: Chrome answers every site this much so that a quota
+// Identifies no device. A figure at it says only that there is at least this much, which is less than the model
+export const REPORTED_ROOM_CEILING_BYTES = 10 * 2 ** 30;

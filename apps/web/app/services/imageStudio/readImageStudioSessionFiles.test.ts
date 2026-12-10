@@ -32,8 +32,8 @@ describe(readImageStudioSessionFiles, () => {
     indexes: {},
     objects: Object.fromEntries(
       [...modelFiles, ...ortWasmParts.toReversed()].map((key) => [
-        `image-studio/${key}`,
-        { bytes: 1, extension: ".bin", scope: "image-studio", sha256: "0".repeat(64) },
+        `${IMAGE_STUDIO_SCOPE}/${key}`,
+        { bytes: 1, extension: ".bin", scope: IMAGE_STUDIO_SCOPE, sha256: "0".repeat(64) },
       ]),
     ),
   };
@@ -65,8 +65,8 @@ describe(readImageStudioSessionFiles, () => {
       indexes: {},
       objects: Object.fromEntries(
         [...modelFiles, ...ortWasmParts.slice(0, 1)].map((key) => [
-          `image-studio/${key}`,
-          { bytes: 1, extension: ".bin", scope: "image-studio", sha256: "0".repeat(64) },
+          `${IMAGE_STUDIO_SCOPE}/${key}`,
+          { bytes: 1, extension: ".bin", scope: IMAGE_STUDIO_SCOPE, sha256: "0".repeat(64) },
         ]),
       ),
     };

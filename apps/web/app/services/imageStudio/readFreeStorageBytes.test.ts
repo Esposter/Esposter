@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { REPORTED_ROOM_CEILING_BYTES } from "#src/services/imageStudio/constants";
 import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageBytes";
 import { afterEach, describe, expect, test } from "vitest";
 
@@ -15,7 +16,7 @@ describe(readFreeStorageBytes, () => {
 
   test.each([
     ["below the ceiling is the room it names", 1, 1],
-    ["at the ceiling every site is told is unknown", 10 * 2 ** 30, undefined],
+    ["at the ceiling every site is told is unknown", REPORTED_ROOM_CEILING_BYTES, undefined],
   ])("a quota %s", async (_name, quota, freeBytes) => {
     expect.hasAssertions();
 
