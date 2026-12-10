@@ -4,7 +4,7 @@ import { getPrimaryReferenceId } from "#src/services/genshinParity/reference/get
 import { describe, expect, test } from "vitest";
 
 describe(getPrimaryReferenceId, () => {
-  const SCREEN_NAME = "FooScreen";
+  const SCREEN_NAME = "a";
   const SOURCE = " ";
   const PENDING_REASON = " ";
   const REGION = { height: 0, width: 0, x: 0, y: 0 };
@@ -19,60 +19,60 @@ describe(getPrimaryReferenceId, () => {
     [
       "a whole-screen entry with no props override, over a props override listed before it",
       [
-        ["props-whole", PROPS_WHOLE_REFERENCE],
-        ["plain-whole", WHOLE_REFERENCE],
+        ["a", PROPS_WHOLE_REFERENCE],
+        ["b", WHOLE_REFERENCE],
       ],
-      "plain-whole",
+      "b",
     ],
     [
       "the first entry with no props override, where none of them is whole-screen",
       [
-        ["props-whole", PROPS_WHOLE_REFERENCE],
-        ["plain-region", REGION_REFERENCE],
-        ["props-region", PROPS_REGION_REFERENCE],
+        ["a", PROPS_WHOLE_REFERENCE],
+        ["c", REGION_REFERENCE],
+        ["d", PROPS_REGION_REFERENCE],
       ],
-      "plain-region",
+      "c",
     ],
     [
       "the first whole-screen entry, where every entry overrides props",
       [
-        ["props-region", PROPS_REGION_REFERENCE],
-        ["props-whole", PROPS_WHOLE_REFERENCE],
-        ["other-props-whole", PROPS_WHOLE_REFERENCE],
+        ["d", PROPS_REGION_REFERENCE],
+        ["a", PROPS_WHOLE_REFERENCE],
+        ["e", PROPS_WHOLE_REFERENCE],
       ],
-      "props-whole",
+      "a",
     ],
     [
       "the first entry, where every entry overrides props and none is whole-screen",
       [
-        ["props-region", PROPS_REGION_REFERENCE],
-        ["other-props-region", PROPS_REGION_REFERENCE],
+        ["d", PROPS_REGION_REFERENCE],
+        ["f", PROPS_REGION_REFERENCE],
       ],
-      "props-region",
+      "d",
     ],
     [
       "a plain whole-screen entry, where a plain region entry is listed before it",
       [
-        ["plain-region", REGION_REFERENCE],
-        ["plain-whole", WHOLE_REFERENCE],
+        ["c", REGION_REFERENCE],
+        ["b", WHOLE_REFERENCE],
       ],
-      "plain-whole",
+      "b",
     ],
     [
       "a live entry over a pending one listed before it",
       [
-        ["pending", PENDING_REFERENCE],
-        ["plain-region", REGION_REFERENCE],
+        ["g", PENDING_REFERENCE],
+        ["c", REGION_REFERENCE],
       ],
-      "plain-region",
+      "c",
     ],
     [
       "the first pending entry, where the variant holds no live one",
       [
-        ["pending-first", PENDING_REFERENCE],
-        ["pending-second", PENDING_REFERENCE],
+        ["h", PENDING_REFERENCE],
+        ["i", PENDING_REFERENCE],
       ],
-      "pending-first",
+      "h",
     ],
   ];
 

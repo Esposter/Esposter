@@ -23,11 +23,7 @@ describe(planReferenceEntry, () => {
   const MAIN_IMAGE = { bytes: SIZE, height: SIZE, sha256: OURS, width: SIZE };
   const LOCAL_PLATE_IMAGE = { bytes: SIZE, height: SIZE, sha256: "2".repeat(64), width: SIZE };
   const COMMITTED_PLATE_IMAGE = { bytes: SIZE, height: SIZE, sha256: "3".repeat(64), width: SIZE };
-  const REFERENCE: ParityReference = {
-    plateSource: "plate frame at 2s",
-    screen: "ArchiveScreen",
-    source: "main frame at 1s",
-  };
+  const REFERENCE: ParityReference = { plateSource: "a at 2s", screen: "a", source: "a at 1s" };
   const createEntry = (image: typeof MAIN_IMAGE): ReferenceEntryImage => ({
     bytesBefore: 0,
     capturedAt: CAPTURED_AT,
