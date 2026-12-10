@@ -16,7 +16,7 @@ describe(getRestatedGameColours, () => {
 
     expect(
       getRestatedGameColours(
-        ".a {\n  fill: rgb(236 229 216);\n  stroke: rgb(236, 229, 216);\n  color: rgb(236 229 216 / 0.5);\n}",
+        ".a {\n  fill: rgb(236 229 216);\n  stroke: rgb(236, 229, 216);\n  color: rgb(236 229 216 / 0.1);\n}",
         colourMap,
       ),
     ).toStrictEqual(["2: GAME_CREAM", "3: GAME_CREAM"]);

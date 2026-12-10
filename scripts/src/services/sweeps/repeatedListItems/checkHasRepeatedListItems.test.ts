@@ -2,7 +2,7 @@ import { checkHasRepeatedListItems } from "#src/services/sweeps/repeatedListItem
 import { describe, expect, test } from "vitest";
 
 describe(checkHasRepeatedListItems, () => {
-  const row = "<button ui-item />";
+  const row = "<a ui-item />";
 
   // The whole reason this scan exists: a scan that reports nothing reads exactly like a looped tree, so the
   // First thing it owes is a planted violation it does report
@@ -21,15 +21,13 @@ describe(checkHasRepeatedListItems, () => {
   test("reports nothing once a loop renders them", () => {
     expect.hasAssertions();
 
-    expect(checkHasRepeatedListItems(`<button v-for="item of items" :key="item.id" ui-item />${row.repeat(3)}`)).toBe(
-      false,
-    );
+    expect(checkHasRepeatedListItems(`<a v-for="a" ui-item />${row.repeat(3)}`)).toBe(false);
   });
 
   // Without the lookahead every name starting `ui-item` reads as a row of its own
   test("does not count a longer name as a row", () => {
     expect.hasAssertions();
 
-    expect(checkHasRepeatedListItems("<div ui-item><div ui-item-content /><div ui-item-content /></div>")).toBe(false);
+    expect(checkHasRepeatedListItems("<a ui-item><a ui-item-content /><a ui-item-content /></a>")).toBe(false);
   });
 });

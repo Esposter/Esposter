@@ -13,11 +13,11 @@ describe(getConsumerPackagePaths, () => {
       getConsumerPackagePaths(
         name,
         getPackageIdentifiersMap([
-          ["apps/web/a.ts", `${name}(items)`],
-          ["packages/parse-tmx/a.ts", `${name}(items)`],
+          ["apps/a/a.ts", `${name}(a)`],
+          ["packages/a/a.ts", `${name}(a)`],
         ]),
       ),
-    ).toStrictEqual(["apps/web", "packages/parse-tmx"]);
+    ).toStrictEqual(["apps/a", "packages/a"]);
   });
 
   test("counts a package once however many of its files reference the export", () => {
@@ -27,33 +27,33 @@ describe(getConsumerPackagePaths, () => {
       getConsumerPackagePaths(
         name,
         getPackageIdentifiersMap([
-          ["apps/web/a.ts", `${name}(items)`],
-          ["apps/web/app/second.ts", `${name}(items)`],
+          ["apps/a/a.ts", `${name}(a)`],
+          ["apps/a/b.ts", `${name}(a)`],
         ]),
       ),
-    ).toStrictEqual(["apps/web"]);
+    ).toStrictEqual(["apps/a"]);
   });
 
   // The whole reason this scan exists: a scan that reports nothing reads exactly like a tree with no dead code
   test("reports nothing when the export is named nowhere", () => {
     expect.hasAssertions();
 
-    expect(getConsumerPackagePaths(name, getPackageIdentifiersMap([["apps/web/a.ts", "b(items)"]]))).toStrictEqual([]);
+    expect(getConsumerPackagePaths(name, getPackageIdentifiersMap([["apps/a/a.ts", "b(a)"]]))).toStrictEqual([]);
   });
 
   test("does not count a longer name that merely contains this one", () => {
     expect.hasAssertions();
 
-    expect(
-      getConsumerPackagePaths(name, getPackageIdentifiersMap([["apps/web/a.ts", `${name}Async(items)`]])),
-    ).toStrictEqual([]);
+    expect(getConsumerPackagePaths(name, getPackageIdentifiersMap([["apps/a/a.ts", `${name}Async(a)`]]))).toStrictEqual(
+      [],
+    );
   });
 
   test("matches a name carrying a $, which is not a word character", () => {
     expect.hasAssertions();
 
     expect(
-      getConsumerPackagePaths("$trpc", getPackageIdentifiersMap([["apps/web/a.ts", "$trpc.room.readRooms.query()"]])),
-    ).toStrictEqual(["apps/web"]);
+      getConsumerPackagePaths("$trpc", getPackageIdentifiersMap([["apps/a/a.ts", "$trpc.a.query()"]])),
+    ).toStrictEqual(["apps/a"]);
   });
 });
