@@ -2,6 +2,7 @@ import type { DependencyField } from "#src/models/shared/DependencyField";
 
 import { DEPENDENCY_FIELDS } from "#src/models/shared/DependencyField";
 import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
@@ -36,7 +37,7 @@ describe("lintToolchain", () => {
           "--disable-nested-config",
           "--format=json",
           HOOKS_MODULE_PATH,
-          join(outsideDirectory, "declaration.ts"),
+          join(outsideDirectory, `${TEST_FILENAME}.ts`),
         ],
         { cwd: REPOSITORY_ROOT, encoding: "utf8" },
       );
@@ -52,7 +53,7 @@ describe("lintToolchain", () => {
 
   beforeAll(() => {
     outsideDirectory = mkdtempSync(join(tmpdir(), "oxlint-function-style-"));
-    writeFileSync(join(outsideDirectory, "declaration.ts"), "export function declared(): number {\n  return 1;\n}\n");
+    writeFileSync(join(outsideDirectory, `${TEST_FILENAME}.ts`), "export function a() {\n  return 0;\n}\n");
   });
 
   afterAll(() => {
@@ -106,7 +107,7 @@ describe("lintToolchain", () => {
   test("a function declaration outside a hooks module", { timeout: TREE_READ_TIMEOUT_MS }, () => {
     expect.hasAssertions();
 
-    expect(readFunctionStyleMessages(join(outsideDirectory, "declaration.ts"))).toStrictEqual([
+    expect(readFunctionStyleMessages(join(outsideDirectory, `${TEST_FILENAME}.ts`))).toStrictEqual([
       "Expected a function expression.",
     ]);
   });

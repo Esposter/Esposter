@@ -13,11 +13,11 @@ describe("getMachineRootPaths", () => {
   const getMachineRootPaths = (files: HandWrittenPage[]): string[] => getLineMatches(files, MACHINE_ROOT_REGEX, "path");
 
   test.each([
-    ["a home-folder path", "Store it in `~/Workspace/cache`.", "~/Workspace"],
-    ["a dotted home-folder path", "The settings sit at ~/.claude/settings.json.", "~/.claude"],
-    ["a Windows user folder", String.raw`Open C:\Users\jimmyc\Documents first.`, String.raw`C:\Users\jimmyc`],
-    ["a Git Bash user folder", "Run it from /c/Users/jimmyc/repo.", "/c/Users/jimmyc"],
-    ["a macOS user folder", "Found in /Users/jimmyc/Library.", "/Users/jimmyc"],
+    ["a home-folder path", "`~/a`", "~/a"],
+    ["a dotted home-folder path", "~/.a", "~/.a"],
+    ["a Windows user folder", String.raw`C:\Users\a`, String.raw`C:\Users\a`],
+    ["a Git Bash user folder", "/c/Users/a", "/c/Users/a"],
+    ["a macOS user folder", "/Users/a", "/Users/a"],
   ])("flags %s", (_label, markdown, path) => {
     expect.hasAssertions();
 
@@ -25,11 +25,11 @@ describe("getMachineRootPaths", () => {
   });
 
   test.each([
-    ["a placeholder for the root", "Name the root `{data-root}`, then write `{cache-root}`."],
-    ["a placeholder for the user", "Open `C:\\Users\\<user>\\` first."],
-    ["the Nuxt import alias", "Import the router from `~~/server/trpc/router`."],
-    ["a repository path from the root", "Keys live in `packages/genshin-world/src/data`."],
-    ["a source folder named home", "The screen is `apps/web/app/components/home/layout`."],
+    ["a placeholder for the root", "`{data-root}`"],
+    ["a placeholder for the user", "`C:\\Users\\<user>\\`"],
+    ["the Nuxt import alias", "`~~/a`"],
+    ["a repository path from the root", "`packages/a`"],
+    ["a source folder named home", "`a/home/a`"],
   ])("leaves %s alone", (_label, markdown) => {
     expect.hasAssertions();
 
@@ -39,9 +39,7 @@ describe("getMachineRootPaths", () => {
   test("reports the line the path is on", () => {
     expect.hasAssertions();
 
-    expect(getMachineRootPaths([{ markdown: "intro\n\n~/Workspace/cache", path: "a.md" }])).toStrictEqual([
-      "a.md:3 → ~/Workspace",
-    ]);
+    expect(getMachineRootPaths([{ markdown: "a\n\n~/a/a", path: "a.md" }])).toStrictEqual(["a.md:3 → ~/a"]);
   });
 
   // Why the check exists: a path into a home folder is true on one machine and stale on every other, and a rename of

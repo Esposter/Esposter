@@ -160,11 +160,7 @@ describe("jsonFiles", () => {
       text: String.raw`{"a": "\n\"\\\b\f\r\t", "b": [1.5e3, -0, true, null]}`,
     },
     { kind: "JSON", name: "a Unicode escape", text: '{"a": "\u{5C}u0041"}' },
-    {
-      kind: "JSONC",
-      name: "a comment and a trailing comma",
-      text: '// a comment with a backslash: C:\\path\n{"a": [1,],}',
-    },
+    { kind: "JSONC", name: "a comment and a trailing comma", text: '// a\\b\n{"a": [1,],}' },
   ];
 
   test("a JSON file holds a duplicate key", { timeout: TREE_READ_TIMEOUT_MS }, () => {

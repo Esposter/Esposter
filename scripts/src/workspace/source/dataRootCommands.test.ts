@@ -14,10 +14,10 @@ describe("dataRootCommands", () => {
     getLineMatches(files, DATA_ROOT_COMMAND_REGEX, "command");
 
   test.each([
-    ["an inline command", "Run `pnpm test {data-root}/captures`.", "pnpm test {data-root}/captures"],
-    ["a fenced command", "pnpm test {data-root}/captures", "pnpm test {data-root}/captures"],
-    ["a command behind a prompt", "$ git -C {data-root}/repo status", "git -C {data-root}/repo status"],
-    ["a command under another root", "Run `pnpm test {cache-root}/content`.", "pnpm test {cache-root}/content"],
+    ["an inline command", "`pnpm test {data-root}/a`", "pnpm test {data-root}/a"],
+    ["a fenced command", "pnpm test {data-root}/a", "pnpm test {data-root}/a"],
+    ["a command behind a prompt", "$ git -C {data-root}/a status", "git -C {data-root}/a status"],
+    ["a command under another root", "`pnpm test {cache-root}/a`", "pnpm test {cache-root}/a"],
   ])("flags %s", (_label, markdown, command) => {
     expect.hasAssertions();
 
@@ -25,8 +25,8 @@ describe("dataRootCommands", () => {
   });
 
   test.each([
-    ["a placeholder in a path", "Write the cache to `{cache-root}`."],
-    ["a command without the placeholder", "Run `pnpm test` first."],
+    ["a placeholder in a path", "`{cache-root}`"],
+    ["a command without the placeholder", "`pnpm test`"],
   ])("leaves %s alone", (_label, markdown) => {
     expect.hasAssertions();
 

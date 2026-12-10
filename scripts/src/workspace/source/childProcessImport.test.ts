@@ -1,4 +1,5 @@
 import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -18,7 +19,7 @@ interface OxlintDiagnostic {
  * them. */
 describe("childProcessImport", () => {
   const OXLINT_CONFIG = join(REPOSITORY_ROOT, "oxlint.config.ts");
-  const PROBE_FILENAME = "probe.ts";
+  const PROBE_FILENAME = `${TEST_FILENAME}.ts`;
   const RESTRICTED_IMPORT_CODE = "eslint(no-restricted-imports)";
   const WRAPPERS_IMPORT_PATH = "@esposter/shared-node/child-process";
   // Both spellings of node's module as a value import, so each of the two banned entries has to fire on its own
