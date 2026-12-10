@@ -53,9 +53,9 @@ describe(fillDumpDefaults, () => {
   test("leaves a string out, since an enum's default is a name no other row holds", () => {
     expect.hasAssertions();
 
-    const rows: unknown[] = [{ id: 1, type: "QUEST_TYPE_WQ" }, { id: 2 }];
+    const rows: unknown[] = [{ id: 1, type: "a" }, { id: 2 }];
     fillDumpDefaults(rows);
 
-    expect(rows).toStrictEqual([{ id: 1, type: "QUEST_TYPE_WQ" }, { id: 2 }]);
+    expect(rows).toStrictEqual([{ id: 1, type: "a" }, { id: 2 }]);
   });
 });

@@ -8,10 +8,10 @@ describe(decodeChunkCandidates, () => {
     { block: "05/24113054.blk", pathId: "255" },
     { block: "00/24230448.blk", pathId: "147557" },
   ];
-  const REFUSAL = "is truncated at entry 0";
+  const REFUSAL = "a";
   const decodeOnlyUnrelatedRow = ({ block }: { block: string }): Map<string, string> => {
     if (block === "05/24113054.blk") throw new InvalidOperationError(Operation.Read, "text map", REFUSAL);
-    return new Map([["1", "A line"]]);
+    return new Map([["1", "a"]]);
   };
 
   test("a name two rows share decodes the row the decoder accepts", () => {
@@ -19,7 +19,7 @@ describe(decodeChunkCandidates, () => {
 
     expect(decodeChunkCandidates(SHARED_NAME_ROWS, decodeOnlyUnrelatedRow)).toStrictEqual({
       ok: true,
-      textMap: new Map([["1", "A line"]]),
+      textMap: new Map([["1", "a"]]),
     });
   });
 

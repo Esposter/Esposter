@@ -12,7 +12,7 @@ vi.mock(import("#src/services/shared/fetchOk"));
 vi.mock(import("#src/services/shared/publishFile"));
 
 describe(downloadDumpFile, () => {
-  const fileName = "352.json";
+  const fileName = "a.json";
   const fileSha = "a".repeat(40);
 
   afterEach(() => {

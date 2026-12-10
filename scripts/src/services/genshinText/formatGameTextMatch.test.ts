@@ -15,31 +15,31 @@ describe(formatGameTextMatch, () => {
       id: CORRIDOR_HASH,
       key: "AbyssCorridor",
       name: CORRIDOR_NAME,
-      values: { [ENGLISH_TAG]: "Corridor", [FRENCH_TAG]: "Couloir" },
+      values: { [ENGLISH_TAG]: "a", [FRENCH_TAG]: "b" },
     };
 
     expect(formatGameTextMatch(match, [GameLanguage.English, GameLanguage.French], false)).toBe(
-      `${CORRIDOR_NAME}\tAbyssCorridor\t"Corridor"\t"Couloir"`,
+      `${CORRIDOR_NAME}\tAbyssCorridor\t"a"\t"b"`,
     );
   });
 
   test("a plain line with no name starts at the id, and a language the match lacks is an empty string", () => {
     expect.hasAssertions();
 
-    const match = { id: CORRIDOR_HASH, values: { [ENGLISH_TAG]: "Corridor" } };
+    const match = { id: CORRIDOR_HASH, values: { [ENGLISH_TAG]: "a" } };
 
     expect(formatGameTextMatch(match, [GameLanguage.English, GameLanguage.French], false)).toBe(
-      `${CORRIDOR_HASH}\t"Corridor"\t""`,
+      `${CORRIDOR_HASH}\t"a"\t""`,
     );
   });
 
   test("a JSON line is the match as it is, with the fields it lacks left out", () => {
     expect.hasAssertions();
 
-    const match = { id: CORRIDOR_HASH, values: { [ENGLISH_TAG]: "Corridor" } };
+    const match = { id: CORRIDOR_HASH, values: { [ENGLISH_TAG]: "a" } };
 
     expect(formatGameTextMatch(match, [GameLanguage.English], true)).toBe(
-      `{"id":"${CORRIDOR_HASH}","values":{"${ENGLISH_TAG}":"Corridor"}}`,
+      `{"id":"${CORRIDOR_HASH}","values":{"${ENGLISH_TAG}":"a"}}`,
     );
   });
 });
