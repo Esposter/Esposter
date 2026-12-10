@@ -3,7 +3,7 @@ import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(createParticipantLinksCsv, () => {
-  const keyColumn = "email";
+  const keyColumn = "a";
   const surveyId = v7();
   const token = v7();
   const origin = "https://esposter.com";
@@ -12,7 +12,7 @@ describe(createParticipantLinksCsv, () => {
     expect.hasAssertions();
 
     expect(createParticipantLinksCsv(keyColumn, surveyId, [{ keyValue: "a", token }], origin)).toBe(
-      `email,Link\na,${origin}/view/Survey/${surveyId}?t=${token}`,
+      `a,Link\na,${origin}/view/Survey/${surveyId}?t=${token}`,
     );
   });
 
@@ -20,7 +20,7 @@ describe(createParticipantLinksCsv, () => {
     expect.hasAssertions();
 
     expect(createParticipantLinksCsv(keyColumn, surveyId, [{ keyValue: "=1", token }], origin)).toBe(
-      `email,Link\n"\t=1",${origin}/view/Survey/${surveyId}?t=${token}`,
+      `a,Link\n"\t=1",${origin}/view/Survey/${surveyId}?t=${token}`,
     );
   });
 });
