@@ -23,12 +23,7 @@ describe(fitRegionWaypoints, () => {
   const LIYUE_FILE = join("regions", "liyue.json");
   // Liyue's fit matched no point, so it has no residual and is in no region file of the fit, yet its earlier run's
   // Waypoint stands
-  const staleWaypoint = {
-    areaId: "1",
-    id: "liyue-waypoint-1",
-    kind: LandmarkKind.TeleportWaypoint,
-    position: { x: 0, z: 0 },
-  };
+  const staleWaypoint = { areaId: "1", id: "a", kind: LandmarkKind.TeleportWaypoint, position: { x: 0, z: 0 } };
 
   beforeEach(() => {
     vi.resetAllMocks();
