@@ -53,10 +53,10 @@ describe(readResourceList, () => {
   test("ranks a name match ahead of a row matched only by its tag", async () => {
     expect.hasAssertions();
 
-    const taggedId = await createResource({ name: "Weekly", tags: { budget: "2026" } });
-    const namedId = await createResource({ name: "Budget" });
+    const taggedId = await createResource({ name: "b", tags: { a: "a" } });
+    const namedId = await createResource({ name: "a" });
 
-    const { items } = await readList({ searchQuery: "budget" });
+    const { items } = await readList({ searchQuery: "a" });
 
     expect(items.map(({ id }) => id)).toStrictEqual([namedId, taggedId]);
   });
@@ -64,9 +64,9 @@ describe(readResourceList, () => {
   test("finds the last word as a prefix of what is being typed", async () => {
     expect.hasAssertions();
 
-    const id = await createResource({ name: "Quarterly budgeting" });
+    const id = await createResource({ name: "a bc" });
 
-    const { items } = await readList({ searchQuery: "quarterly budg" });
+    const { items } = await readList({ searchQuery: "a b" });
 
     expect(items.map((item) => item.id)).toStrictEqual([id]);
   });
@@ -75,13 +75,13 @@ describe(readResourceList, () => {
     expect.hasAssertions();
 
     const ids = [
-      await createResource({ name: "Budget" }),
-      await createResource({ name: "Budget" }),
-      await createResource({ name: "Budget" }),
+      await createResource({ name: "a" }),
+      await createResource({ name: "a" }),
+      await createResource({ name: "a" }),
     ];
 
-    const first = await readPage({ searchQuery: "budget" }, "", 2);
-    const second = await readPage({ searchQuery: "budget" }, first.nextCursor, 2);
+    const first = await readPage({ searchQuery: "a" }, "", 2);
+    const second = await readPage({ searchQuery: "a" }, first.nextCursor, 2);
 
     expect([...first.items, ...second.items].map(({ id }) => id)).toStrictEqual(ids.toSorted().toReversed());
     expect(second.nextCursor).toBe("");
@@ -90,11 +90,11 @@ describe(readResourceList, () => {
   test("leaves out soft-deleted rows and other owners' rows", async () => {
     expect.hasAssertions();
 
-    const id = await createResource({ name: "Budget" });
-    await createResource({ deletedAt: new Date(), name: "Budget" });
-    await createResource({ name: "Budget", userId: otherUserId });
+    const id = await createResource({ name: "a" });
+    await createResource({ deletedAt: new Date(), name: "a" });
+    await createResource({ name: "a", userId: otherUserId });
 
-    const { items } = await readList({ searchQuery: "budget" });
+    const { items } = await readList({ searchQuery: "a" });
 
     expect(items.map((item) => item.id)).toStrictEqual([id]);
   });
@@ -102,11 +102,11 @@ describe(readResourceList, () => {
   test("follows a rename into the search index and out of the old name", async () => {
     expect.hasAssertions();
 
-    const id = await createResource({ name: "Budget" });
-    await mockDatabase.db.update(resourcesInResource).set({ name: "Roadmap" }).where(eq(resourcesInResource.id, id));
+    const id = await createResource({ name: "a" });
+    await mockDatabase.db.update(resourcesInResource).set({ name: "b" }).where(eq(resourcesInResource.id, id));
 
-    const renamed = await readList({ searchQuery: "roadmap" });
-    const stale = await readList({ searchQuery: "budget" });
+    const renamed = await readList({ searchQuery: "b" });
+    const stale = await readList({ searchQuery: "a" });
 
     expect(renamed.items.map((item) => item.id)).toStrictEqual([id]);
     expect(stale.items).toStrictEqual([]);
@@ -115,7 +115,7 @@ describe(readResourceList, () => {
   test("a query of punctuation matches nothing instead of failing", async () => {
     expect.hasAssertions();
 
-    await createResource({ name: "Budget" });
+    await createResource({ name: "a" });
 
     const { items } = await readList({ searchQuery: "%" });
 
@@ -125,10 +125,10 @@ describe(readResourceList, () => {
   test("a tag filter matches the stored key and value together", async () => {
     expect.hasAssertions();
 
-    const id = await createResource({ name: "A", tags: { status: "open" } });
-    await createResource({ name: "B", tags: { status: "closed" } });
+    const id = await createResource({ name: "a", tags: { a: "a" } });
+    await createResource({ name: "b", tags: { a: "b" } });
 
-    const { items } = await readList({ tags: { status: "open" } });
+    const { items } = await readList({ tags: { a: "a" } });
 
     expect(items.map((item) => item.id)).toStrictEqual([id]);
   });
