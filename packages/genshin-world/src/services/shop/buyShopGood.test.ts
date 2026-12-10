@@ -56,7 +56,7 @@ describe(buyShopGood, () => {
 
   const GROCERY_ITEM_ID = 3000;
   const GROCERY_NAME_TEXT_ID = "1";
-  const GROCERY_NAME = "Ingredient";
+  const GROCERY_NAME = "a";
   const MORA_PRICE = 3;
   // A Souvenir Shop's goods are paid in its region's Sigil, here Mondstadt's Anemo Sigil, and give Mora or an item
   const SIGIL_PRICE = 2;
@@ -401,7 +401,7 @@ describe(buyShopGood, () => {
   const LUCKY_COIN_ITEM_ID = 3200;
   const CARD_ITEM_ID = 3300;
   const CARD_NAME_TEXT_ID = "2";
-  const CARD_NAME = "Card";
+  const CARD_NAME = "b";
   const luckyCoinMaterial: MaterialData = { ...groceryMaterial, id: LUCKY_COIN_ITEM_ID };
   const cardMaterial: MaterialData = { ...groceryMaterial, id: CARD_ITEM_ID };
   const getCardShopItemDefinition = (itemId: number) =>

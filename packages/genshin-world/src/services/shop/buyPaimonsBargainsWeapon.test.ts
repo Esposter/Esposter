@@ -23,7 +23,7 @@ describe(buyPaimonsBargainsWeapon, () => {
   const definition: ItemDefinition = {
     category: ItemCategory.Weapon,
     id: WEAPON_ID,
-    name: "Weapon",
+    name: "a",
     rank: 1,
     rarity: 3,
     stackLimit: 1,
