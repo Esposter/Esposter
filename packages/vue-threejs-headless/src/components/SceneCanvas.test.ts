@@ -2,8 +2,8 @@
 import type { WebGPURenderer } from "three/webgpu";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
-import SceneCanvasHost from "#src/components/SceneCanvasHost.test.vue";
-import SceneCanvasStaticHost from "#src/components/SceneCanvasStaticHost.test.vue";
+import SceneCanvasHost from "#src/components/SceneCanvasHostFixture.vue";
+import SceneCanvasStaticHost from "#src/components/SceneCanvasStaticHostFixture.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";

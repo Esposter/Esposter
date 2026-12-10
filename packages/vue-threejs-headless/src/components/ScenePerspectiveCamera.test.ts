@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import ScenePerspectiveCameraHost from "#src/components/ScenePerspectiveCameraHost.test.vue";
+import ScenePerspectiveCameraHost from "#src/components/ScenePerspectiveCameraHostFixture.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera, Vector3 } from "three/webgpu";

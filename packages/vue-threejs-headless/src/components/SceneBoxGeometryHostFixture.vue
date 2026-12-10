@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneAmbientLight from "#src/components/SceneAmbientLight.vue";
+import SceneBoxGeometry from "#src/components/SceneBoxGeometry.vue";
 import SceneCanvas from "#src/components/SceneCanvas.vue";
+import SceneMesh from "#src/components/SceneMesh.vue";
 import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  intensity: number;
+  show?: boolean | undefined;
+  width: number;
 }
 
 defineProps<Props>();
@@ -16,8 +18,10 @@ const renderMode = SceneRenderMode.Manual;
 </script>
 
 <template>
-  <SceneCanvas :create-renderer="createRenderer" :render-mode="renderMode">
+  <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
-    <SceneAmbientLight :intensity="intensity" />
+    <SceneMesh>
+      <SceneBoxGeometry v-if="show" :width />
+    </SceneMesh>
   </SceneCanvas>
 </template>

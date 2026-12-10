@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneObjectHost from "#src/components/SceneObjectHost.test.vue";
+import SceneObjectHost from "#src/components/SceneObjectHostFixture.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { flushPromises, mount } from "@vue/test-utils";
@@ -19,6 +19,7 @@ const mountList = async (reverse: boolean) => {
   const entries = Array.from({ length: INSTANCE_COUNT }, (_value, index) => ({ key: `${index}`, object: new Mesh() }));
   const wrapper = mount(SceneObjectHost, {
     experimentalVapor: true,
+    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: a test double is not a WebGPURenderer
     props: { createRenderer: () => renderer as unknown as WebGPURenderer, entries },
   });
   await flushPromises();

@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import type { SceneRenderMode } from "#src/models/SceneRenderMode";
 import type { WebGPURenderer } from "three/webgpu";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import SceneUpdateProbe from "#src/components/SceneUpdateProbeFixture.vue";
+import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
   record: () => void;
-  renderMode: SceneRenderMode;
 }
 
 defineProps<Props>();
+const renderMode = SceneRenderMode.Always;
 </script>
 
 <template>
-  <SceneCanvas :create-renderer="createRenderer" :render-mode="renderMode" @ready="record()">
-    <ScenePerspectiveCamera />
+  <SceneCanvas :create-renderer :render-mode>
+    <SceneUpdateProbe :record />
   </SceneCanvas>
 </template>

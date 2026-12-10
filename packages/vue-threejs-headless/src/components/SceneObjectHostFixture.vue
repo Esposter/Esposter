@@ -24,9 +24,9 @@ const renderMode = SceneRenderMode.Manual;
 </script>
 
 <template>
-  <SceneCanvas :create-renderer="createRenderer" :render-mode="renderMode">
+  <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
     <SceneObject v-for="entry in entries" :key="entry.key" :object="entry.object" />
-    <SceneObject v-if="visible && mesh" :object="mesh" :position="position" />
+    <SceneObject v-if="visible && mesh" :object="mesh" :position />
   </SceneCanvas>
 </template>

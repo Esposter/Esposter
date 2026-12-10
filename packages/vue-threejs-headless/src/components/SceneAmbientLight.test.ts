@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneAmbientLightHost from "#src/components/SceneAmbientLightHost.test.vue";
+import SceneAmbientLightHost from "#src/components/SceneAmbientLightHostFixture.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { AmbientLight } from "three/webgpu";
