@@ -18,3 +18,12 @@ export const CHILL_LEVEL_MULTIPLIER_MAP: Readonly<Record<ChillLevel, number>> = 
   [ChillLevel.Frigid]: 1.5,
   [ChillLevel.Subzero]: 2,
 };
+// Tundra grass in metres and in the ground's shares: it grows where snow covers the ground and the grass beneath shows
+// Through it, sparsely, so its spacing is wider than a flower's and its share of grass stays below a meadow's
+export const TUNDRA_GRASS_CANDIDATE_COUNT = 24;
+export const TUNDRA_GRASS_SPACING = 4;
+export const TUNDRA_GRASS_MIN_SNOW = 0.5;
+export const TUNDRA_GRASS_MIN_GRASS = 0.1;
+export const TUNDRA_GRASS_MAX_GRASS = 0.4;
+export const TUNDRA_GRASS_MIN_SIZE = 0.3;
+export const TUNDRA_GRASS_MAX_SIZE = 0.5;
