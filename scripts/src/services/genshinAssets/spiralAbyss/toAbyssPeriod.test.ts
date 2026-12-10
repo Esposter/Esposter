@@ -9,7 +9,7 @@ describe(toAbyssPeriod, () => {
   const FLOOR_IDS = [1001, 1002];
   const BLESSING_NAME_HASH = 11;
   const BLESSING_DESCRIPTION_HASH = 12;
-  const BLESSING_ICON = "UI_TowerBlessing_1";
+  const BLESSING_ICON = "a";
   const row: ExcelTowerScheduleRow = {
     buffnameTextMapHash: BLESSING_NAME_HASH,
     closeTime: "1970-02-01 03:59:59",
