@@ -376,6 +376,7 @@
 - `packages/vue-threejs-headless/src/internal`
 - `packages/vue-threejs-headless/src/models`
 - `packages/vue-threejs-headless/src/services`
+- `packages/vue-threejs-headless/src/components`
 - `packages/vue-threejs-headless` — the rest
 - `packages/vue-survey-engine-headless/src/composables`
 - `packages/vue-survey-engine-headless/src/models` — `SurveyAnswerIssue.ts`, `SurveyAnswerValidationMode.ts`, `SurveyAnswerValue.ts`, `SurveyAnswers.ts`, `SurveyBooleanDisplayStyle.ts`, `SurveyBooleanNode.ts`, `SurveyBooleanNodeProps.ts`, `SurveyButtonGroupNode.ts`, `SurveyButtonGroupNodeProps.ts`, `SurveyCalculatedValue.ts`, `SurveyCheckboxNode.ts`, `SurveyCheckboxNodeProps.ts`, `SurveyChoice.ts`, `SurveyChoiceOptionsProps.ts`, `SurveyChoicesOrder.ts`, `SurveyChoicesProps.ts`, `SurveyCommentNode.ts`, `SurveyCommentNodeProps.ts`, `SurveyContainerBaseProps.ts`, `SurveyDocument.ts`, `SurveyDocumentIssue.ts`, `SurveyDropdownNode.ts`, `SurveyDropdownNodeProps.ts`, `SurveyElementView.ts`, `SurveyExpressionDisplayFormat.ts`, `SurveyExpressionNode.ts`, `SurveyExpressionNodeProps.ts`, `SurveyHtmlNode.ts`, `SurveyHtmlNodeProps.ts`, `SurveyImageBoxProps.ts`, `SurveyImageChoice.ts`, `SurveyImageFit.ts`, `SurveyImageNode.ts`, `SurveyImageNodeProps.ts`, `SurveyImagePickerNode.ts`, `SurveyImagePickerNodeProps.ts`, `SurveyMatrixCellType.ts`, `SurveyMatrixColumn.ts`, `SurveyMatrixDynamicNode.ts`, `SurveyMatrixDynamicNodeProps.ts`
