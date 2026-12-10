@@ -137,10 +137,10 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
 
 <template>
   <SceneCanvas
-    class="world-canvas"
     :ref="sceneRefs.canvas"
+    class="world-canvas"
     :create-renderer="createSceneRenderer"
-    :has-shadows="true"
+    has-shadows
     :pixel-ratio="canvasDpr"
     :render-mode="isPaused ? 'manual' : 'always'"
     @error="(error) => emit('error', error)"
