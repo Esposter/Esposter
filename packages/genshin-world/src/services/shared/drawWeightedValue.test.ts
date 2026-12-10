@@ -2,8 +2,8 @@ import { drawWeightedValue } from "#src/services/shared/drawWeightedValue";
 import { describe, expect, test } from "vitest";
 
 describe(drawWeightedValue, () => {
-  const FIRST = "first";
-  const SECOND = "second";
+  const FIRST = "a";
+  const SECOND = "b";
   const weightedValues = [
     { value: FIRST, weight: 1 },
     { value: SECOND, weight: 3 },
@@ -20,6 +20,6 @@ describe(drawWeightedValue, () => {
   test("never draws a value with no weight", () => {
     expect.hasAssertions();
 
-    expect(drawWeightedValue([{ value: "unweighted", weight: 0 }, ...weightedValues], () => 0)).toBe(FIRST);
+    expect(drawWeightedValue([{ value: "c", weight: 0 }, ...weightedValues], () => 0)).toBe(FIRST);
   });
 });
