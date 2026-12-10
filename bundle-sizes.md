@@ -4,8 +4,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4428746 | 4324.9 |
-| genshin-world              | **/*.d.ts                     | 2903708 | 2835.7 |
+| genshin-world              | **/*.js                       | 4428830 | 4325.0 |
+| genshin-world              | **/*.d.ts                     | 2903810 | 2835.8 |
 | @esposter/db               | **/*.js                       |  845974 |  826.1 |
 | genshin-text               | **/*.js                       |  643682 |  628.6 |
 | genshin-engine             | **/*.js                       |  361234 |  352.8 |
@@ -23,7 +23,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-survey-engine-headless | **/*.js                       |  110037 |  107.5 |
 | vue-phaserjs               | **/*.js                       |   87966 |   85.9 |
 | vue-block-editor-headless  | **/*.js                       |   87344 |   85.3 |
-| vue-threejs-headless       | **/*.d.ts                     |   86947 |   84.9 |
+| vue-threejs-headless       | **/*.d.ts                     |   87148 |   85.1 |
 | mjml-blocks                | **/*.js                       |   81578 |   79.7 |
 | vue-survey-engine-headless | **/*.d.ts                     |   74290 |   72.5 |
 | mjml-blocks                | **/*.d.ts                     |   72089 |   70.4 |
@@ -31,7 +31,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/infra            | index.js                      |   70186 |   68.5 |
 | genshin-engine             | index.d.ts                    |   55343 |   54.0 |
 | vue-block-editor-headless  | **/*.d.ts                     |   48859 |   47.7 |
-| vue-threejs-headless       | **/*.js                       |   48409 |   47.3 |
+| vue-threejs-headless       | **/*.js                       |   48477 |   47.3 |
 | @esposter/db-schema        | index.js                      |   45519 |   44.5 |
 | math-expression-compiler   | **/*.d.ts                     |   44171 |   43.1 |
 | genshin-text               | **/*.d.ts                     |   40426 |   39.5 |
@@ -85,7 +85,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/configuration    | index.js                      |    3897 |    3.8 |
 | nuxt-security-module       | index.js                      |    3811 |    3.7 |
 | grid-engine-headless       | **/*.d.ts                     |    3743 |    3.7 |
-| vue-threejs-headless       | index.d.ts                    |    3662 |    3.6 |
+| vue-threejs-headless       | index.d.ts                    |    3712 |    3.6 |
 | trpc-msw                   | createTRPCMsw.js              |    3620 |    3.5 |
 | vue-pdfjs-headless         | index.d.ts                    |    3577 |    3.5 |
 | pitch-transcription        | **/*.d.ts                     |    3495 |    3.4 |
@@ -94,7 +94,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | trpc-msw                   | **/*.js                       |    3357 |    3.3 |
 | trpc-msw                   | **/*.d.ts                     |    3303 |    3.2 |
 | tresjs-nuxt                | **/*.js                       |    3281 |    3.2 |
-| vue-threejs-headless       | index.js                      |    3217 |    3.1 |
+| vue-threejs-headless       | index.js                      |    3267 |    3.2 |
 | trpc-nuxt-module           | index.js                      |    3172 |    3.1 |
 | hosted-assets              | index.d.ts                    |    3151 |    3.1 |
 | image-diffusion            | **/*.d.ts                     |    3151 |    3.1 |
@@ -192,4 +192,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 187 files, 13663107 bytes, 13342.9 KiB, 13.03 MiB
+**Total:** 187 files, 13663662 bytes, 13343.4 KiB, 13.03 MiB
