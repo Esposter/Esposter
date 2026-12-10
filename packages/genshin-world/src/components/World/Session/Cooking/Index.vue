@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import ProcessingScreen from "#src/components/Cooking/Processing/Index.vue";
 import CookingScreen from "#src/components/Cooking/Screen/Index.vue";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldPartyStore } from "#src/store/party";
-import { useWorldRecordsStore } from "#src/store/records";
-import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { storeToRefs } from "pinia";
 
@@ -22,11 +21,7 @@ const worldCookingStore = useWorldCookingStore();
 const { cookingProgress, cookingRecipe, openCookingRecipes, processingJobs } = storeToRefs(worldCookingStore);
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId } = storeToRefs(worldPartyStore);
-const worldRecordsStore = useWorldRecordsStore();
-const { records } = storeToRefs(worldRecordsStore);
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
-const { screenKind } = storeToRefs(worldScreenStore);
+const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const { getWorldNow, setInventory } = worldSessionStore;
 const { gameText, inventory, itemRooms, materialDataMap, nameText } = storeToRefs(worldSessionStore);

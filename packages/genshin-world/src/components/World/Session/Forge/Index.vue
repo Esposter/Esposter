@@ -2,12 +2,11 @@
 import type { WorldTables } from "#src/models/world/WorldTables";
 
 import ForgeScreen from "#src/components/Forge/Screen/Index.vue";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldPartyStore } from "#src/store/party";
-import { useWorldRecordsStore } from "#src/store/records";
-import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { storeToRefs } from "pinia";
 
@@ -25,11 +24,7 @@ const { rank } = storeToRefs(worldAdventureRankStore);
 const { gainWorldAdventureExp } = worldAdventureRankStore;
 const worldPartyStore = useWorldPartyStore();
 const { deployedCharacterIds } = storeToRefs(worldPartyStore);
-const worldRecordsStore = useWorldRecordsStore();
-const { records } = storeToRefs(worldRecordsStore);
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
-const { screenKind } = storeToRefs(worldScreenStore);
+const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const { events, setInventory, setWallet } = worldSessionStore;
 const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet } = storeToRefs(worldSessionStore);
