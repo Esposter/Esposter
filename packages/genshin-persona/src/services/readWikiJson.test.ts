@@ -12,7 +12,7 @@ describe(readWikiJson, () => {
 
     vi.stubGlobal(
       "fetch",
-      vi.fn(() => Promise.resolve(Response.json({ answer: "held whole" }))),
+      vi.fn(() => Promise.resolve(Response.json({ answer: "a" }))),
     );
 
     await expect(
