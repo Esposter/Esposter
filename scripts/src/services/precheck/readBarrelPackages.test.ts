@@ -18,4 +18,13 @@ describe(readBarrelPackages, () => {
       ]),
     ).toStrictEqual(["packages/genshin-world", "packages/shared", "packages/vue-phaserjs"]);
   });
+
+  // A package the change removed has no source left to hold a barrel, so the precheck has nothing to read in it
+  test("leaves out a package whose directory the change removed", () => {
+    expect.hasAssertions();
+
+    expect(
+      readBarrelPackages([{ path: "packages/removed-package/src/index.ts", status: ChangeStatus.Deleted }]),
+    ).toStrictEqual([]);
+  });
 });
