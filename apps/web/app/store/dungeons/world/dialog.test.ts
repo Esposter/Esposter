@@ -10,7 +10,7 @@ vi.mock(import("#src/services/dungeons/dialog/animateDialogMessage"), () => ({
 }));
 
 describe(useWorldDialogStore, () => {
-  const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
+  const scene = { cameras: { main: { worldView: { bottom: 0, x: 0 } } } } as unknown as SceneWithPlugins;
 
   beforeEach(() => {
     setActivePinia(createPinia());
