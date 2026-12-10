@@ -40,7 +40,7 @@ describe(parseMjmlDocument, () => {
         children: [createNode("mj-text", { color: "#000000", content: { text: "a" } })],
       }),
       createNode("mj-wrapper", {
-        "background-url": "https://example.com/bg.png",
+        "background-url": "https://a/bg.png",
         children: [
           createNode("mj-section", {
             "background-color": "#ffffff",
@@ -50,11 +50,11 @@ describe(parseMjmlDocument, () => {
                 children: [
                   createNode("mj-text", {
                     align: "left",
-                    content: { text: 'a <a href="https://example.com" style="color:red">a</a>' },
+                    content: { text: 'a <a href="https://a" style="color:red">a</a>' },
                   }),
-                  createNode("mj-button", { content: "a & a", href: 'https://example.com/?a="1"&b=2' }),
-                  createNode("mj-image", { alt: "a", src: "https://example.com/a.png", width: "300px" }),
-                  createNode("mj-image", { decorative: true, src: "https://example.com/b.png" }),
+                  createNode("mj-button", { content: "a & a", href: 'https://a/?a="1"&b=2' }),
+                  createNode("mj-image", { alt: "a", src: "https://a/a.png", width: "300px" }),
+                  createNode("mj-image", { decorative: true, src: "https://a/b.png" }),
                   createNode("mj-divider", { align: "center" }),
                   createNode("mj-spacer", { height: "10px" }),
                   createNode("mj-table", { content: "a", width: "100%" }),
@@ -65,10 +65,10 @@ describe(parseMjmlDocument, () => {
                     mode: "horizontal",
                   }),
                   createNode("mj-navbar", {
-                    children: [createNode("mj-navbar-link", { content: "a", href: "https://example.com" })],
+                    children: [createNode("mj-navbar-link", { content: "a", href: "https://a" })],
                   }),
                   createNode("mj-carousel", {
-                    children: [createNode("mj-carousel-image", { alt: "a", src: "https://example.com/c.png" })],
+                    children: [createNode("mj-carousel-image", { alt: "a", src: "https://a/c.png" })],
                   }),
                   createNode("mj-accordion", {
                     children: [
@@ -106,7 +106,7 @@ describe(parseMjmlDocument, () => {
         body: { "background-color": "#ffffff", width: "600px" },
         breakpoint: { width: "480px" },
         direction: "ltr",
-        fonts: [{ href: "https://fonts.example.com/a.css", name: "a" }],
+        fonts: [{ href: "https://a/a.css", name: "a" }],
         lang: "en",
         preview: "a",
         styles: [
@@ -190,7 +190,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const result = parseMjmlDocument(
-      '<mjml><mj-body><mj-section><mj-column><mj-image src="https://example.com/a.png" alt="A" /><mj-text>After</mj-text></mj-column></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section><mj-column><mj-image src="https://a/a.png" alt="A" /><mj-text>After</mj-text></mj-column></mj-section></mj-body></mjml>',
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -205,7 +205,7 @@ describe(parseMjmlDocument, () => {
               {
                 props: {
                   children: [
-                    { props: { alt: "A", id: "<id>", src: "https://example.com/a.png" }, type: MjmlNodeType.Image },
+                    { props: { alt: "A", id: "<id>", src: "https://a/a.png" }, type: MjmlNodeType.Image },
                     { props: { content: { text: "After" }, id: "<id>" }, type: MjmlNodeType.Text },
                   ],
                   id: "<id>",
@@ -446,22 +446,22 @@ describe(parseMjmlDocument, () => {
   test.each([
     [
       "a source attribute named content is refused by name, not written over the node's own prop",
-      '<mjml><mj-body><mj-section><mj-column><mj-text content="x">a</mj-text></mj-column></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section><mj-column><mj-text content="a">a</mj-text></mj-column></mj-section></mj-body></mjml>',
       "<content>",
     ],
     [
       "a source attribute named children is refused by name, not written over the node's own prop",
-      '<mjml><mj-body><mj-section children="x"></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section children="a"></mj-section></mj-body></mjml>',
       "<children>",
     ],
     [
       "a source attribute named decorative is refused by name, not written over the node's own prop",
-      '<mjml><mj-body><mj-section><mj-column><mj-image decorative="true" src="https://example.com/a.png"></mj-image></mj-column></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section><mj-column><mj-image decorative="true" src="https://a/a.png"></mj-image></mj-column></mj-section></mj-body></mjml>',
       "<decorative>",
     ],
     [
       "an attribute the mjml element does not take is refused by name",
-      '<mjml title="x"><mj-head><mj-title>a</mj-title></mj-head><mj-body></mj-body></mjml>',
+      '<mjml title="a"><mj-head><mj-title>a</mj-title></mj-head><mj-body></mj-body></mjml>',
       "<mjml>",
     ],
     [
@@ -481,12 +481,12 @@ describe(parseMjmlDocument, () => {
     ],
     [
       "an attribute on the head is refused by name, not dropped",
-      '<mjml><mj-head foo="x"><mj-title>a</mj-title></mj-head><mj-body></mj-body></mjml>',
+      '<mjml><mj-head foo="a"><mj-title>a</mj-title></mj-head><mj-body></mj-body></mjml>',
       "<mj-head>",
     ],
     [
       "an attribute on the defaults is refused by name, not dropped",
-      '<mjml><mj-head><mj-attributes foo="x"><mj-text color="red"></mj-text></mj-attributes></mj-head><mj-body></mj-body></mjml>',
+      '<mjml><mj-head><mj-attributes foo="a"><mj-text color="red"></mj-text></mj-attributes></mj-head><mj-body></mj-body></mjml>',
       "<mj-attributes>",
     ],
   ])("%s", (_title, source, key) => {
