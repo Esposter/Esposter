@@ -1460,6 +1460,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
       tsdown:
         specifier: 'catalog:'
         version: 0.23.9(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.9)(oxc-resolver@11.25.0)(publint@0.3.25)(tsrs@7.1.0-rc.2)(typescript@6.0.3)

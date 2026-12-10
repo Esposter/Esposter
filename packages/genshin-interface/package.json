@@ -103,6 +103,7 @@
     "@fontsource/signika": "catalog:",
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
+    "happy-dom": "catalog:",
     "tsdown": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
