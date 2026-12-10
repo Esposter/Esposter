@@ -37,10 +37,10 @@ describe(fitInteractiveMap, () => {
     { area_id: 1, id: 4, label_id: INTERACTIVE_MAP_WAYPOINT_LABEL_ID, x_pos: 30, y_pos: 70, z_level: 0 },
   ];
   const transportPoints: SceneTransportPoint[] = [
-    { height: 0, id: "windrise-a", position: { x: 0, z: 0 }, turnDegrees: 0 },
-    { height: 0, id: "windrise-b", position: { x: 100, z: 0 }, turnDegrees: 0 },
-    { height: 0, id: "windrise-c", position: { x: 0, z: 100 }, turnDegrees: 0 },
-    { height: 0, id: "windrise-d", position: { x: 30, z: 70 }, turnDegrees: 0 },
+    { height: 0, id: "a", position: { x: 0, z: 0 }, turnDegrees: 0 },
+    { height: 0, id: "b", position: { x: 100, z: 0 }, turnDegrees: 0 },
+    { height: 0, id: "c", position: { x: 0, z: 100 }, turnDegrees: 0 },
+    { height: 0, id: "d", position: { x: 30, z: 70 }, turnDegrees: 0 },
   ];
   const mondstadtOculiCount = InteractiveMapRegionMap.mondstadt?.oculus.count;
   // Every region but Mondstadt holds no matched point, and no Oculus of its kind is on the map in them

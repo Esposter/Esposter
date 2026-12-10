@@ -8,7 +8,7 @@ import { DomainKind, LandmarkKind } from "genshin-world/definitions";
 import { beforeAll, describe, expect, test } from "vitest";
 
 const createDomainEntrance = (entryId: number, x: number): DomainEntranceLandmark => ({
-  areaId: "test-area",
+  areaId: "a",
   arrival: { heightOffset: 0, position: { x, z: 0 }, rotation: 0 },
   domainKind: DomainKind.Blessing,
   entryId,

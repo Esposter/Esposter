@@ -111,7 +111,7 @@ describe(fitRegionStatue, () => {
       data: Buffer.from([255, 255, 255, 255]),
       info: { channels: 4, height: 1, width: 1 },
     });
-    toDiffusePath.mockReturnValue("/fixture/Stages_MdGoddess01_Diffuse.png");
+    toDiffusePath.mockReturnValue("a");
     // The statue kit's stack fit is the one step that takes seconds, and it is not what a record's key depends on
     fitStatueComponent.mockReturnValue({ score: 0, stacks: [] });
   });
