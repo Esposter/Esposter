@@ -4,7 +4,7 @@ import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame
 import { afterEach, describe, expect, test } from "vitest";
 
 describe("shapeSetterMap", () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   const alpha = 0.1;
 
   afterEach(() => {
