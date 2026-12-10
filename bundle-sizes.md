@@ -41,7 +41,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | parse-tmx                  | **/*.js                       |   38752 |   37.8 |
 | vue-pdfjs-headless         | **/*.js                       |   32346 |   31.6 |
 | survey-expression          | **/*.d.ts                     |   31905 |   31.2 |
-| @esposter/configuration    | **/*.js                       |   29385 |   28.7 |
+| @esposter/configuration    | **/*.js                       |   29388 |   28.7 |
 | @esposter/db-mock          | **/*.js                       |   26468 |   25.8 |
 | vue-survey-engine-headless | index.d.ts                    |   25193 |   24.6 |
 | vue-phaserjs               | index.d.ts                    |   24902 |   24.3 |
@@ -193,4 +193,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 188 files, 14702073 bytes, 14357.5 KiB, 14.02 MiB
+**Total:** 188 files, 14702076 bytes, 14357.5 KiB, 14.02 MiB
