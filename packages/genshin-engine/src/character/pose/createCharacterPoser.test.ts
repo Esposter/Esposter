@@ -1,5 +1,6 @@
 import type { Locomotion } from "#src/models/locomotion/Locomotion";
 
+import { POSE_CHEST_BREATH_RADIANS } from "#src/character/pose/constants";
 import { createCharacterPoser } from "#src/character/pose/createCharacterPoser";
 import { expectRotation } from "#src/character/pose/expectRotation.test";
 import { MmdBoneName } from "#src/models/character/MmdBoneName";
@@ -108,8 +109,8 @@ describe(createCharacterPoser, () => {
     const mesh = createChain(new Quaternion(), new Quaternion(), ["Spine", "Head"]);
     createCharacterPoser(mesh, { [MmdBoneName.Upper]: "Spine" }).update(update);
 
-    // The idle breath at its crest lifts the chest 0.02 radians
-    expect(getWorldRotation(mesh, "Spine").angleTo(new Quaternion())).toBeCloseTo(0.02, 10);
+    // The idle breath at its crest lifts the chest by its breath's radians
+    expect(getWorldRotation(mesh, "Spine").angleTo(new Quaternion())).toBeCloseTo(POSE_CHEST_BREATH_RADIANS, 10);
     expect(mesh.skeleton.getBoneByName("Head")?.quaternion.toArray()).toStrictEqual(new Quaternion().toArray());
   });
 });

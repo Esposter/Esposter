@@ -1,7 +1,7 @@
 import type { CharacterPoseRotations } from "#src/models/character/CharacterPoseRotations";
 
 import { computeCharacterPose } from "#src/character/pose/computeCharacterPose";
-import { POSE_ARM_LOWER_RADIANS, POSE_GAITS } from "#src/character/pose/constants";
+import { POSE_AIR_STANCES, POSE_ARM_LOWER_RADIANS, POSE_GAITS } from "#src/character/pose/constants";
 import { createCharacterPoseRotations } from "#src/character/pose/createCharacterPoseRotations";
 import { expectRotation } from "#src/character/pose/expectRotation.test";
 import { MmdBoneName } from "#src/models/character/MmdBoneName";
@@ -53,9 +53,12 @@ describe(computeCharacterPose, () => {
   test("gives the glide its own stance, its arms spread wide and its body leaning into the glider", () => {
     expect.hasAssertions();
 
+    const glideStance = POSE_AIR_STANCES[LocomotionState.Glide];
+    if (!glideStance) throw new Error("Glide has no stance");
+
     const rotations = posedRotations(LocomotionState.Glide, 0);
 
-    expectRotation(rotations[MmdBoneName.LeftArm], turnAfter(0, -0.3));
-    expectRotation(rotations[MmdBoneName.Upper], turnAfter(0.3, 0));
+    expectRotation(rotations[MmdBoneName.LeftArm], turnAfter(0, -glideStance.armLowerRadians));
+    expectRotation(rotations[MmdBoneName.Upper], turnAfter(glideStance.leanRadians, 0));
   });
 });
