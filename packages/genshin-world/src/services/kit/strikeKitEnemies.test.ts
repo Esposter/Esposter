@@ -248,9 +248,9 @@ describe(strikeKitEnemies, () => {
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const hitbox: KitHitbox = { offset: { x: -2.5, z: 2.5 }, shape: { kind: "circle", radius: 4.5 } };
-    const target = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "target", position: { x: 0, z: 0 } }, "");
-    const reached = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "reached", position: { x: 0, z: 1 } }, "");
-    const missed = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "missed", position: { x: 0, z: -6 } }, "");
+    const target = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "a", position: { x: 0, z: 0 } }, "");
+    const reached = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "b", position: { x: 0, z: 1 } }, "");
+    const missed = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "c", position: { x: 0, z: -6 } }, "");
     const context = createKitTestContext(combatant, {
       enemyMap: new Map([target, reached, missed].map((enemy) => [enemy.id, enemy])),
       enemyTables,
@@ -263,7 +263,7 @@ describe(strikeKitEnemies, () => {
         .map(([event]) => event)
         .filter((event) => event.kind === KitEventKind.DamageTaken)
         .map(({ enemy }) => enemy.id),
-    ).toStrictEqual(["target", "reached"]);
+    ).toStrictEqual(["a", "b"]);
   });
 
   test("a missed strike shows no spark", () => {
@@ -271,8 +271,8 @@ describe(strikeKitEnemies, () => {
 
     const combatant = createCombatant(undefined);
     const hitbox: KitHitbox = { offset: { x: -2.5, z: 2.5 }, shape: { kind: "circle", radius: 4.5 } };
-    const target = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "target", position: { x: 0, z: 0 } }, "");
-    const missed = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "missed", position: { x: 0, z: -6 } }, "");
+    const target = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "a", position: { x: 0, z: 0 } }, "");
+    const missed = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "c", position: { x: 0, z: -6 } }, "");
     const context = createKitTestContext(combatant, { enemyMap: new Map([[missed.id, missed]]), enemyTables });
 
     strikeKitEnemies([{ body: context.body, combatant, hit: KIT_HIT, hitbox, target }], context);
@@ -601,8 +601,8 @@ describe(strikeKitEnemies, () => {
   test("a single-target hit strikes only the enemy at its index among those its area reaches", () => {
     expect.hasAssertions();
 
-    const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "first-enemy" }, "");
-    const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "second-enemy" }, "");
+    const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "a" }, "");
+    const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "b" }, "");
 
     expect(
       strikeEnemies({ ...KIT_HIT, hitArea: FULL_CIRCLE_AREA, targetIndex: 1 }, [firstEnemy, secondEnemy]),
@@ -612,8 +612,8 @@ describe(strikeKitEnemies, () => {
   test("a single-target hit wraps its index over the enemies its area reaches, as gcsim's shells take them in turn", () => {
     expect.hasAssertions();
 
-    const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "first-enemy" }, "");
-    const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "second-enemy" }, "");
+    const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "a" }, "");
+    const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "b" }, "");
 
     expect(
       strikeEnemies({ ...KIT_HIT, hitArea: FULL_CIRCLE_AREA, targetIndex: 3 }, [firstEnemy, secondEnemy]),
@@ -623,12 +623,7 @@ describe(strikeKitEnemies, () => {
   test("a single-target hit strikes no enemy when its area reaches none", () => {
     expect.hasAssertions();
 
-    const farEnemy = createEnemy(
-      enemyTables,
-      [],
-      { ...ENEMY_CAMP_MEMBER, id: "far-enemy", position: { x: 100, z: 0 } },
-      "",
-    );
+    const farEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "a", position: { x: 100, z: 0 } }, "");
 
     expect(strikeEnemies({ ...KIT_HIT, hitArea: FULL_CIRCLE_AREA, targetIndex: 0 }, [farEnemy])).toStrictEqual([]);
   });

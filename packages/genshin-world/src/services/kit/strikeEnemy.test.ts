@@ -545,7 +545,7 @@ describe(strikeEnemy, () => {
 
     const OMEN_DAMAGE_TAKEN_BONUS = 0.42;
     const enemy = createSturdyEnemy(enemyTables);
-    addEnemyStatus(enemy, { damageTakenBonus: OMEN_DAMAGE_TAKEN_BONUS, id: "omen", secondsRemaining: 4 });
+    addEnemyStatus(enemy, { damageTakenBonus: OMEN_DAMAGE_TAKEN_BONUS, id: "a", secondsRemaining: 4 });
     const { talentMultiplier } = TRAVELER_KIT.plungeCollision;
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -589,13 +589,13 @@ describe(strikeEnemy, () => {
     const enemy = createSturdyEnemy(enemyTables);
     const hit: KitHit = {
       ...TRAVELER_KIT.plungeCollision,
-      enemyStatus: () => ({ damageTakenBonus: 0.42, id: "omen", secondsRemaining: 4 }),
+      enemyStatus: () => ({ damageTakenBonus: 0.42, id: "a", secondsRemaining: 4 }),
     };
 
     const combatant = createCombatant();
     strikeEnemyWith(enemy, hit, combatant);
 
-    expect(enemy.statuses).toStrictEqual([{ damageTakenBonus: 0.42, id: "omen", secondsRemaining: 4 }]);
+    expect(enemy.statuses).toStrictEqual([{ damageTakenBonus: 0.42, id: "a", secondsRemaining: 4 }]);
   });
 
   test("a launching hit that staggers an enemy leaves it launched while the stagger lasts", () => {
@@ -898,7 +898,7 @@ describe(strikeEnemy, () => {
     const enemy = createSturdyEnemy(enemyTables);
     addEnemyStatus(enemy, {
       damageTakenBonus: 0,
-      id: "jade-shield",
+      id: "b",
       physicalResistanceReduction: PHYSICAL_RESISTANCE_REDUCTION,
       secondsRemaining: 1,
     });
