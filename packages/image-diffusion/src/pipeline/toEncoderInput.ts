@@ -12,9 +12,9 @@ export const toEncoderInput = (pixels: Uint8ClampedArray, width: number, height:
       `${pixels.length} RGBA values do not fill a ${width}x${height} picture`,
     );
   const values = new Float32Array(pixelCount * 3);
-  for (let pixel = 0; pixel < pixelCount; pixel++) {
+  for (let pixel = 0; pixel < pixelCount; pixel++)
     for (let channel = 0; channel < 3; channel++)
       values[channel * pixelCount + pixel] = takeOne(pixels, pixel * 4 + channel) / 127.5 - 1;
-  }
+
   return new Tensor("float32", values, [1, 3, height, width]);
 };
