@@ -29,6 +29,7 @@ export const parseMjmlDocument = <TContext, TContent extends MjmlRichText>(
     blockTextElements: Object.fromEntries(contentTagNames.map((tagName) => [tagName, true])),
     comment: false,
     lowerCaseTagName: false,
+    parseNoneClosedTags: true,
   });
   const [mjml] = root.children;
   const topLevelEntries = readMjmlTopLevel(root);

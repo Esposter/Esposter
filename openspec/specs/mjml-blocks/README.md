@@ -24,7 +24,7 @@ flowchart LR
 
 - **The render.** `renderMjmlDocument` folds the document through `renderBlockNodes` into MJML's JSON form: a tag, its attributes, and its children or its content. The render escapes every attribute value once, since MJML writes a value exactly as given, and an option stamps each node's id as its `css-class` so the proof can find its box.
 - **The serialiser.** `serializeMjml` writes that JSON as MJML source for the export. It writes every element with its own closing tag and no indentation, so an element that closes nothing never swallows its siblings.
-- **The read back.** `parseMjmlDocument` reads source with `node-html-parser`, which keeps the content of each ending tag as raw text, decodes every attribute value and closes every self-closing tag. A head tag becomes a root prop, a body tag a node, and the content of a content-kind tag goes through its kind's reader. The result is parsed by the registry's document schema, so the refusal has one path, and it names the node that does not fit.
+- **The read back.** `parseMjmlDocument` reads source with `node-html-parser` in its `parseNoneClosedTags` mode, which keeps the content of each ending tag as raw text, decodes every attribute value, closes every self-closing tag and keeps an element the source leaves unclosed, so its children stay under it rather than being hoisted out with it. A head tag becomes a root prop, a body tag a node, and the content of a content-kind tag goes through its kind's reader. The result is parsed by the registry's document schema, so the refusal has one path, and it names the node that does not fit.
 
 ## Decisions
 

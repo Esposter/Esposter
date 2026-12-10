@@ -224,6 +224,39 @@ describe(parseMjmlDocument, () => {
     });
   });
 
+  test("an unclosed column keeps its text in place, not dropped with its wrappers", () => {
+    expect.hasAssertions();
+
+    const result = parseMjmlDocument(
+      "<mjml><mj-body><mj-section><mj-column><mj-text>x</mj-text></mj-section></mj-body></mjml>",
+      TEST_REGISTRY,
+      TEST_BODY_CHILDREN_SCHEMA,
+      TEST_RICH_TEXT,
+      TEST_MAX_NODES,
+    );
+
+    expect(replaceIds(result.data)).toStrictEqual({
+      content: [
+        {
+          props: {
+            children: [
+              {
+                props: {
+                  children: [{ props: { content: { text: "x" }, id: "<id>" }, type: MjmlNodeType.Text }],
+                  id: "<id>",
+                },
+                type: MjmlNodeType.Column,
+              },
+            ],
+            id: "<id>",
+          },
+          type: MjmlNodeType.Section,
+        },
+      ],
+      root: { props: { body: {}, lang: "", title: "" } },
+    });
+  });
+
   test("stray text is refused by name, not dropped", () => {
     expect.hasAssertions();
 
