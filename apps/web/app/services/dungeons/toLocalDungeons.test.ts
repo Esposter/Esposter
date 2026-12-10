@@ -7,8 +7,8 @@ import { describe, expect, test } from "vitest";
 describe(toLocalDungeons, () => {
   test.each([
     { dungeonsJson: null, reason: "nothing is stored" },
-    { dungeonsJson: "{not json", reason: "the stored text is not JSON" },
-    { dungeonsJson: JSON.stringify({ settings: "not settings" }), reason: "the stored JSON is not a save" },
+    { dungeonsJson: "{", reason: "the stored text is not JSON" },
+    { dungeonsJson: JSON.stringify({ settings: "a" }), reason: "the stored JSON is not a save" },
   ])("starts a fresh game when $reason", ({ dungeonsJson }) => {
     expect.hasAssertions();
 
