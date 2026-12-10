@@ -7,8 +7,8 @@ import { describe, expect, test } from "vitest";
 describe(findRootsByName, () => {
   const FILE = "a";
   const BLOCK = "00/00000001.blk";
-  const ROOT_NAME = "SceneObj_Chest_NormalChest";
-  const CHILD_NAME = "SceneObj_Chest_NormalChest_Lid";
+  const ROOT_NAME = "a";
+  const CHILD_NAME = "b";
   const ROOT_GAME_OBJECT_ID = "10";
   const cabMap = new Map<string, CabEntry>([[FILE, { block: BLOCK, dependencies: [], offset: 0 }]]);
   const createObject = (overrides: Partial<SceneObject>): SceneObject => ({
@@ -45,8 +45,8 @@ describe(findRootsByName, () => {
   test("refuses a name no layout holds", () => {
     expect.hasAssertions();
 
-    expect(() => findRootsByName(layout, cabMap, "SceneObj_Chest_NoSuchChest")).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: SceneObj_Chest_NoSuchChest, names no prefab root in the dumped layouts]`,
+    expect(() => findRootsByName(layout, cabMap, " ")).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name:  , names no prefab root in the dumped layouts]`,
     );
   });
 });
