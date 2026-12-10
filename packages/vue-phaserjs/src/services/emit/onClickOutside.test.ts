@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 const createPointer = (id: number) => new Input.Pointer(getTestGame().input, id);
 
 describe(onClickOutside, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   // A square at the origin whose hit area includes its far edge, so twice its size is the nearest point clear of it
   const size = 1;
   const inside = 0;

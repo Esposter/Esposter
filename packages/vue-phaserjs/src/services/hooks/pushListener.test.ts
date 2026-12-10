@@ -8,7 +8,7 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(pushListener, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   afterEach(() => {
     removeTestScene(sceneKey);

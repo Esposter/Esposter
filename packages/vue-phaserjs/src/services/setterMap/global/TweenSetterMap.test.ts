@@ -5,7 +5,7 @@ import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("tweenSetterMap", () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   afterEach(() => {
     removeTestScene(sceneKey);
