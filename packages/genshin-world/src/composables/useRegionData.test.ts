@@ -23,8 +23,6 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
   onBeforeRender: vi.fn<(callback: () => void) => void>(),
 }));
 
-// Each frame hands the composable's callback the camera the test stands, as a frame of the scene does
-const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
@@ -49,6 +47,9 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
 });
 
 describe(useRegionData, () => {
+  // Each frame hands the composable's callback the camera the test stands, as a frame of the scene does
+  const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
+
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
     vi.stubGlobal("ref", ref);

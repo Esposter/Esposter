@@ -16,11 +16,11 @@ const { camera, onBeforeRender } = vi.hoisted(() => {
   return { camera: view, onBeforeRender: vi.fn<(callback: () => void) => void>() };
 });
 
-// The composable reads only the camera, which each frame's clock carries, so the test hands it a stand-in frame
-// It stands in for the scene's own frame, which the composable would read in the app
-const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
-
 describe(useResidentSpots, () => {
+  // The composable reads only the camera, which each frame's clock carries, so the test hands it a stand-in frame
+  // It stands in for the scene's own frame, which the composable would read in the app
+  const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
+
   beforeEach(() => {
     // A default camera looks down the negative z axis, so a resident at a positive z stands behind it, in no view
     camera.value = new PerspectiveCamera();
