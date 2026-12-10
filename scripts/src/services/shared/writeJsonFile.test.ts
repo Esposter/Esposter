@@ -1,3 +1,4 @@
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -5,7 +6,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(writeJsonFile, () => {
-  const SET = { id: 10001, nameTextId: "2364208339", needCounts: [2, 4], pieceItemIds: [51140, 51120] };
+  const SET = { a: 0, b: "", c: [0, 1], d: [-1, 0] };
   let directory: string;
 
   beforeEach(() => {
@@ -19,18 +20,16 @@ describe(writeJsonFile, () => {
   test("writes the formatter's form rather than JSON.stringify's", () => {
     expect.hasAssertions();
 
-    const path = join(directory, "sets.json");
+    const path = join(directory, `${TEST_FILENAME}.json`);
     writeJsonFile(path, [SET]);
 
-    expect(readFileSync(path, "utf8")).toBe(
-      '[{ "id": 10001, "nameTextId": "2364208339", "needCounts": [2, 4], "pieceItemIds": [51140, 51120] }]\n',
-    );
+    expect(readFileSync(path, "utf8")).toBe('[{ "a": 0, "b": "", "c": [0, 1], "d": [-1, 0] }]\n');
   });
 
   test("a second write of the same data leaves the file byte-identical", () => {
     expect.hasAssertions();
 
-    const path = join(directory, "nested", "sets.json");
+    const path = join(directory, TEST_FILENAME, `${TEST_FILENAME}.json`);
     writeJsonFile(path, [SET]);
     const firstContent = readFileSync(path, "utf8");
     writeJsonFile(path, [SET]);
