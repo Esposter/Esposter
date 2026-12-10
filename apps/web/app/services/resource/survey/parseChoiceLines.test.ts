@@ -9,9 +9,9 @@ describe("parseChoiceLines", () => {
 
   test("each line is a choice, and the blank lines between them are dropped", () => {
     expect.hasAssertions();
-    expect(parseChoiceLines("red\r\n\n green | Green\n")).toStrictEqual([
-      { text: "", value: "red" },
-      { text: "Green", value: "green" },
+    expect(parseChoiceLines("a\r\n\n b | c\n")).toStrictEqual([
+      { text: "", value: "a" },
+      { text: "c", value: "b" },
     ]);
   });
 });
