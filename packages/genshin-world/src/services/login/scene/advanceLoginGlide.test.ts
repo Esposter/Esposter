@@ -39,7 +39,7 @@ describe(advanceLoginGlide, () => {
   test("keeps its pace until the door reaches the walkway's far end, then slows evenly to rest on a whole copy", () => {
     expect.hasAssertions();
 
-    const start = 5;
+    const start = 1;
     const glides = run({ scrolled: start, speed: LOGIN_GLIDE_PREPARING_SPEED }, LoginStage.Door, 20);
     const { scrolled = 0, speed } = glides.at(-1) ?? {};
     const doorLead = LOGIN_WALKWAY_SUNK_DISTANCE - LOGIN_DOOR_REST_DISTANCE;
