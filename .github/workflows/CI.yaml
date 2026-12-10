@@ -37,7 +37,7 @@ jobs:
     outputs:
       checked: ${{ steps.checked.outputs.checked }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: 🔎 Wait for this commit's run
         id: checked
@@ -48,7 +48,7 @@ jobs:
         run: |
           checked=false
           run=$(gh run list --workflow CI.yaml --branch ai/queue --event push --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[].databaseId') || run=
-          if [ -n "$run" ] && timeout 50m gh run watch "$run" --exit-status --interval 60 > /dev/null; then checked=true; fi
+          if [ -n "$run" ] && timeout 25m gh run watch "$run" --exit-status --interval 60 > /dev/null; then checked=true; fi
           echo "checked=$checked" | tee -a "$GITHUB_OUTPUT"
 
   build-packages:
@@ -302,7 +302,7 @@ jobs:
       matrix:
         package: ${{ fromJSON(needs.select.outputs.browsers) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       # The whole history, without file contents, so `--changed` can diff the base's tree against the checkout's. A
       # shallow checkout has no base commit to diff against
