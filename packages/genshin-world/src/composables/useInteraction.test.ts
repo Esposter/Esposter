@@ -9,18 +9,8 @@ import { Object3D } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(useInteraction, () => {
-  const drop: Interactable = {
-    id: "drop",
-    kind: InteractionKind.PickUp,
-    name: "Damaged Mask",
-    position: { x: 1, y: 0, z: 0 },
-  };
-  const resident: Interactable = {
-    id: "talk",
-    kind: InteractionKind.Talk,
-    name: "Amber",
-    position: { x: 0, y: 0, z: 1 },
-  };
+  const drop: Interactable = { id: "", kind: InteractionKind.PickUp, name: "", position: { x: 1, y: 0, z: 0 } };
+  const resident: Interactable = { id: " ", kind: InteractionKind.Talk, name: " ", position: { x: 0, y: 0, z: 1 } };
   const idleInput: InputState = createIdleInputState();
 
   test("a press returns the selected row", () => {
@@ -60,7 +50,7 @@ describe(useInteraction, () => {
     let interactables = [drop];
     const { interactionPrompts, readInteraction } = useInteraction(() => interactables, new Object3D());
     readInteraction(idleInput, 0);
-    const renamed: Interactable = { ...drop, name: "Slime Condensate" };
+    const renamed: Interactable = { ...drop, name: " " };
     interactables = [renamed];
     readInteraction(idleInput, 0);
 

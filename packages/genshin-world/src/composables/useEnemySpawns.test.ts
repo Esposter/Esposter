@@ -26,10 +26,10 @@ describe(useEnemySpawns, () => {
     ),
   );
   const BOSS_MEMBER = { ...ENEMY_CAMP_MEMBER, enemyKindId: BOSS_KIND_ID };
-  const CAMP_ID = "camp";
+  const CAMP_ID = "id";
   const WORLD_LEVEL = 8;
 
-  const createCamp = (members: EnemyCamp["members"]): EnemyCamp => ({ areaId: "mondstadt", id: CAMP_ID, members });
+  const createCamp = (members: EnemyCamp["members"]): EnemyCamp => ({ areaId: "areaId", id: CAMP_ID, members });
 
   // The camps spawn into an enemy map as an outcrop's fight does, through the same spawn as a region's camps
   const spawnCamps = (camps: EnemyCamp[]) => {

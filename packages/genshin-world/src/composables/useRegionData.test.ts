@@ -69,19 +69,15 @@ describe(useRegionData, () => {
   // Dragonspine lies in reach beside Mondstadt, and the lock holds no chest record for it
   const NO_RECORD_REGION_ID = "dragonspine";
   const FAR_POSITION = { x: 10_050, z: 10_050 };
-  const CHEST = { id: "made-up-chest", kind: ChestKind.Common, position: { x: 10, z: 10 } };
-  const PUZZLE_PLACE = { id: "made-up-seelie", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
-  const MATERIAL_SOURCE = { id: "made-up-critter", kind: { hasStandIn: true, itemId: 1 }, position: { x: 10, z: 10 } };
+  const CHEST = { id: "id", kind: ChestKind.Common, position: { x: 10, z: 10 } };
+  const PUZZLE_PLACE = { id: "id", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+  const MATERIAL_SOURCE = { id: "id", kind: { hasStandIn: true, itemId: 1 }, position: { x: 10, z: 10 } };
   const catalogue: Catalogue = {
     regions: [
-      { areas: [createArea("made-up-area", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
+      { areas: [createArea("id", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
+      { areas: [createArea("id", createSquare(0, 0))], id: NO_RECORD_REGION_ID, name: NO_RECORD_REGION_ID },
       {
-        areas: [createArea("made-up-no-record-area", createSquare(0, 0))],
-        id: NO_RECORD_REGION_ID,
-        name: NO_RECORD_REGION_ID,
-      },
-      {
-        areas: [createArea("made-up-far-area", createSquare(FAR_POSITION.x, FAR_POSITION.z))],
+        areas: [createArea("id", createSquare(FAR_POSITION.x, FAR_POSITION.z))],
         id: FAR_REGION_ID,
         name: FAR_REGION_ID,
       },
@@ -213,8 +209,8 @@ describe(useRegionData, () => {
     );
     const neighbourCatalogue: Catalogue = {
       regions: [
-        { areas: [createArea("made-up-area", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
-        { areas: [createArea("made-up-neighbour-area", createSquare(200, 0))], id: FAR_REGION_ID, name: FAR_REGION_ID },
+        { areas: [createArea("id", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
+        { areas: [createArea("id", createSquare(200, 0))], id: FAR_REGION_ID, name: FAR_REGION_ID },
       ],
     };
     const { isRegionDataSettled } = useRegionData(
