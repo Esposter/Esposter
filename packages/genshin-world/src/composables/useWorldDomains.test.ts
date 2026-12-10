@@ -25,6 +25,7 @@ import { useWorldMapStore } from "#src/store/map";
 import { startTestWorldParty } from "#src/store/party.fixture";
 import { useWorldScreenStore } from "#src/store/screen";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { GameTextKey } from "genshin-text";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
@@ -43,7 +44,7 @@ const createDomainEntrance = (): DomainEntranceLandmark => ({
   domainKind: DomainKind.Trounce,
   entryId: 1006,
   heightOffset: 1,
-  id: "weekly-boss-domain-entrance",
+  id: "id",
   kind: LandmarkKind.DomainEntrance,
   position: { x: 600, z: 0 },
   rotation: 0,
@@ -58,7 +59,7 @@ describe(useWorldDomains, () => {
   const stormterrorLevel: DomainChallengeLevel = {
     defeatTarget: 1,
     timeLimitSeconds: Number.POSITIVE_INFINITY,
-    waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
+    waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "name" }]],
   };
 
   const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
@@ -128,7 +129,8 @@ describe(useWorldDomains, () => {
     await expect(domains.quickChallengeDomain(domainEntrance, 40, true)).resolves.toBe(true);
 
     const campId = domains.domainCamps.value[0]?.id || "";
-    const step = () => domains.stepDomainChallenge({ deltaMilliseconds: 1000, isPartyDown: false, isPlaying: true });
+    const step = () =>
+      domains.stepDomainChallenge({ deltaMilliseconds: MILLISECONDS_PER_SECOND, isPartyDown: false, isPlaying: true });
 
     expect(step()).toStrictEqual([]);
 

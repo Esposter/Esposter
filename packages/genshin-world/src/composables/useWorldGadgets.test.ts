@@ -66,7 +66,7 @@ describe(useWorldGadgets, () => {
   test("a Seelie detector points to the nearest unsettled Seelie of the region the player stands in", async () => {
     expect.hasAssertions();
 
-    const seelie: PuzzlePlace = { id: "made-up-seelie", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+    const seelie: PuzzlePlace = { id: "id", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
     vi.mocked(readGadgetRows).mockResolvedValue([GADGET]);
     startTestWorldSession(
       {},
