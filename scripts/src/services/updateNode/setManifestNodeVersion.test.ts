@@ -13,8 +13,8 @@ describe(setManifestNodeVersion, () => {
   test("rewrites engines.node listed after another engine", () => {
     expect.hasAssertions();
 
-    expect(setManifestNodeVersion('  "engines": {\n    "npm": ">=0.0.0",\n    "node": ">=0.0.0"\n  }', "1.0.0")).toBe(
-      '  "engines": {\n    "npm": ">=0.0.0",\n    "node": ">=1.0.0"\n  }',
+    expect(setManifestNodeVersion('  "engines": {\n    "a": ">=0.0.0",\n    "node": ">=0.0.0"\n  }', "1.0.0")).toBe(
+      '  "engines": {\n    "a": ">=0.0.0",\n    "node": ">=1.0.0"\n  }',
     );
   });
 
@@ -34,11 +34,11 @@ describe(setManifestNodeVersion, () => {
 
     expect(
       setManifestNodeVersion(
-        '  "devEngines": {\n    "runtime": [\n      { "name": "npm", "version": "0.0.0" },\n      { "name": "node", "version": ">=0.0.0" }\n    ]\n  }',
+        '  "devEngines": {\n    "runtime": [\n      { "name": "a", "version": "0.0.0" },\n      { "name": "node", "version": ">=0.0.0" }\n    ]\n  }',
         "1.0.0",
       ),
     ).toBe(
-      '  "devEngines": {\n    "runtime": [\n      { "name": "npm", "version": "0.0.0" },\n      { "name": "node", "version": ">=1.0.0" }\n    ]\n  }',
+      '  "devEngines": {\n    "runtime": [\n      { "name": "a", "version": "0.0.0" },\n      { "name": "node", "version": ">=1.0.0" }\n    ]\n  }',
     );
   });
 

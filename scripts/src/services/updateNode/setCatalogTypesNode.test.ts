@@ -2,7 +2,7 @@ import { setCatalogTypesNode } from "#src/services/updateNode/setCatalogTypesNod
 import { describe, expect, test } from "vitest";
 
 describe(setCatalogTypesNode, () => {
-  test("rewrites the @types/node catalog entry to the carated version", () => {
+  test("rewrites the @types/node catalog entry to the caret version", () => {
     expect.hasAssertions();
 
     expect(setCatalogTypesNode('  "@types/node": ^0.0.0', "1.0.0")).toBe('  "@types/node": ^1.0.0');
