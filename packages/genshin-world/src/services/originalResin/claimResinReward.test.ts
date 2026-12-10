@@ -16,10 +16,10 @@ import { describe, expect, test } from "vitest";
 describe(claimResinReward, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const names: Readonly<Record<string, string>> = {};
-  const MORA_COUNT = 12_000;
+  const MORA_COUNT = 1;
   const REWARD_COUNT = 3;
   const REWARD_ITEM_ID = 9001;
-  const REWARD_NAME = "Test Reward";
+  const REWARD_NAME = "a";
   const REWARD_NAME_TEXT_ID = "9001";
   const REWARD_STACK_LIMIT = 99;
   const RESIN = 20;
