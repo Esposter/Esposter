@@ -10,7 +10,7 @@ import { describe, expect, test, vi } from "vitest";
 vi.mock(import("#src/services/data/readGameData"));
 
 describe(readShopGoodMap, () => {
-  const GAME_DATA_BASE_URL = "https://example.test/game-data";
+  const GAME_DATA_BASE_URL = "a";
   // A table date computed from the epoch, as the shops dataset writes its game-time moments
   const EPOCH_TIME = Temporal.Instant.fromEpochMilliseconds(0).toString();
   // A made-up good, its id the one the test reads back in the depot's order

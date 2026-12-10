@@ -7,7 +7,7 @@ import { describe } from "vitest";
 export const getFishDefinition = (itemId: number): ItemDefinition => ({
   category: ItemCategory.Material,
   id: itemId,
-  name: "Fish",
+  name: "a",
   rank: 1,
   rarity: 1,
   stackLimit: 99,
