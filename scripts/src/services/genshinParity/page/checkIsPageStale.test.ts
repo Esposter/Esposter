@@ -5,9 +5,9 @@ describe(checkIsPageStale, () => {
   test("should be stale once a build finishes after the page started, and current while every build predates it", () => {
     expect.hasAssertions();
 
-    const STARTED_AT = 100;
-    const BUILT_BEFORE = 50;
-    const BUILT_AFTER = 150;
+    const STARTED_AT = 0;
+    const BUILT_BEFORE = -1;
+    const BUILT_AFTER = 1;
 
     expect(checkIsPageStale(STARTED_AT, [BUILT_BEFORE, BUILT_AFTER])).toBe(true);
     expect(checkIsPageStale(STARTED_AT, [BUILT_BEFORE])).toBe(false);
