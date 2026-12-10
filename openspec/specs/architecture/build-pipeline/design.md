@@ -38,6 +38,8 @@ The only data JSON `genshin-world` imports is its lock and one save bound: every
 | `getTsdownConfiguration`           | The base — `platform: "neutral"`                                                                                                        |
 | `getTsdownConfigurationNode`       | The base plus `platform: "node"`                                                                                                        |
 | `getTsdownConfigurationVue`        | The base plus SFC compilation through Vize's rolldown plugin, and the `tsrs` declaration generator                                      |
+| `getTsdownConfigurationVueServer`  | The Vue base compiled for string rendering into `dist/server`, with its declarations beside it and no `exports` map or publish gates    |
+| `getTsdownRootExportArm`           | The root entry's `source`, `node` and `default` arms, the `node` arm pointing at that server build                                      |
 | `getVuePlugins`                    | The same pair through Vize's Vite plugin, for the Vitest run                                                                            |
 | `getVitestConfiguration`           | The Vitest config every member's tests run on; the app takes its `test` options alone                                                   |
 | `getBenchmarkTestConfiguration`    | Just the bench wiring, spread by `getVitestConfiguration` over the member's own test options                                            |
