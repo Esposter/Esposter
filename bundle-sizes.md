@@ -4,8 +4,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4428914 | 4325.1 |
-| genshin-world              | **/*.d.ts                     | 2903563 | 2835.5 |
+| genshin-world              | **/*.js                       | 4428933 | 4325.1 |
+| genshin-world              | **/*.d.ts                     | 2903582 | 2835.5 |
 | @esposter/db               | **/*.js                       |  845974 |  826.1 |
 | genshin-text               | **/*.js                       |  643682 |  628.6 |
 | genshin-engine             | **/*.js                       |  361234 |  352.8 |
@@ -182,13 +182,15 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/shared-node      | bench-smoke-provider.d.ts     |     146 |    0.1 |
 | genshin-interface          | save.d.ts                     |     146 |    0.1 |
 | genshin-world              | worldHeight.d.ts              |     104 |    0.1 |
+| genshin-interface          | dialogueChoiceIcon.d.ts       |      99 |    0.1 |
 | @esposter/shared-node      | check-is-process-running.d.ts |      75 |    0.1 |
 | genshin-world              | worldHeight.js                |      75 |    0.1 |
 | @esposter/shared-node      | find-repository-root.d.ts     |      71 |    0.1 |
 | genshin-interface          | getFixtureImageName.d.ts      |      70 |    0.1 |
+| genshin-interface          | dialogueChoiceIcon.js         |      69 |    0.1 |
 | @esposter/shared-node      | check-is-not-found.d.ts       |      66 |    0.1 |
 | genshin-engine             | constants.js                  |      63 |    0.1 |
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 13706499 bytes, 13385.3 KiB, 13.07 MiB
+**Total:** 188 files, 13706705 bytes, 13385.5 KiB, 13.07 MiB
