@@ -26,11 +26,7 @@ describe(createFollowCamera, () => {
   const ZOOM_OUT_STEPS = 2;
   // Notches enough to pass both the nearest and the furthest distance from the default
   const STEPS_PAST_LIMIT = 20;
-  // Frames enough for the eye to ease across the whole range, which it does a metre a frame at the ease's rate
-  const FRAMES_TO_SETTLE = 20;
   const DEFAULT_DISTANCE = 4.5;
-  // A pivot low enough that a look up from below puts the arm's reach under the ground
-  const LOW_PIVOT_HEIGHT = 0.5;
   const LOOK_PAST_LIMIT = 10;
   // A ground rising one metre for every two along the eye's side, and enough frames for the pitch to settle on it
   const SLOPE_RISE_PER_METRE = 0.5;
@@ -113,7 +109,8 @@ describe(createFollowCamera, () => {
     expect.hasAssertions();
 
     const camera = new PerspectiveCamera();
-    const pivot = new Vector3(0, LOW_PIVOT_HEIGHT, 0);
+    // A pivot low enough that a look up from below puts the arm's reach under the ground
+    const pivot = new Vector3(0, 0.5, 0);
     const followCamera = createFollowCamera({
       camera,
       ground: createGroundQuery(() => 0, WATER_LEVEL),
@@ -176,7 +173,8 @@ describe(createFollowCamera, () => {
     // Turns the wheel by the notches given, lets the eye ease to its new distance, and returns it from the pivot
     const distanceAfterTurning = (zoomSteps: number): number => {
       followCamera.look({ ...STILL_INPUT, zoomSteps }, 0);
-      for (let frame = 0; frame < FRAMES_TO_SETTLE; frame++) followCamera.follow(pivot, new Vector3(), FRAME_SECONDS);
+      // Frames enough for the eye to ease across the whole range, which it does a metre a frame at the ease's rate
+      for (let frame = 0; frame < 20; frame++) followCamera.follow(pivot, new Vector3(), FRAME_SECONDS);
       return camera.position.distanceTo(pivot);
     };
 
