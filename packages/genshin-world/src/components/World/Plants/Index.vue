@@ -135,6 +135,8 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
 };
 // Every batch's pass runs each frame, its clip matrix taken from the camera the frame draws with, as the grass's is
 useSceneFrame(({ camera: activeCamera }) => {
+  // The compute passes run only on WebGPU, so a WebGL renderer draws every place and bakes no impostor
+  if (!renderer.isWebGPURenderer) return;
   if (!oakImpostor) bakeOakImpostor(renderer);
   if (!activeCamera) return;
   eye.value.copy(activeCamera.position).add(origin);
