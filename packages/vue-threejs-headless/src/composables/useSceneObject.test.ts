@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import type { SceneContext } from "#src/models/SceneContext";
-import type { PropType } from "vue";
+import type { PropType, VNode } from "vue";
 
+import { useSceneFrame } from "#src/composables/useSceneFrame";
 import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { useSceneOwned } from "#src/composables/useSceneOwned";
@@ -310,5 +311,80 @@ describe(useSceneObject, () => {
     await nextTick();
 
     expect(context.scene.children).toStrictEqual([mesh]);
+  });
+
+  test("a load that arrives after teardown is released at once", async () => {
+    expect.hasAssertions();
+
+    const visible = shallowRef(true);
+    const loaded = shallowRef<Mesh | undefined>();
+    let ownLate: ReturnType<typeof useSceneOwned>["own"] | undefined;
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        visible.value
+          ? h(
+              createScenePiece(() => {
+                const { own } = useSceneOwned();
+                ownLate = own;
+                useSceneObject(loaded);
+              }),
+            )
+          : null,
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+    assert.exists(ownLate);
+
+    visible.value = false;
+    await nextTick();
+
+    // The load the piece started finishes after its scope has ended, so its geometry is released at once and the mesh is never attached
+    const geometry = new BoxGeometry();
+    const disposeGeometry = vi.spyOn(geometry, "dispose");
+    ownLate(geometry);
+    loaded.value = new Mesh(geometry);
+    await nextTick();
+
+    expect(disposeGeometry).toHaveBeenCalledExactlyOnceWith();
+    expect(context.scene.children).toStrictEqual([]);
+  });
+
+  test("a per-frame visibility flip updates no template", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const mesh = new Mesh();
+    const renderTemplate = vi.fn<() => VNode>(() =>
+      h(
+        createScenePiece(() => {
+          useSceneObject(mesh);
+          useSceneFrame(() => {
+            mesh.visible = !mesh.visible;
+          });
+        }),
+      ),
+    );
+    mountSceneHost(
+      renderer,
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
+      renderTemplate,
+    );
+    await flushPromises();
+    const renders = renderTemplate.mock.calls.length;
+
+    renderer.tick();
+
+    expect(mesh.visible).toBe(false);
+
+    renderer.tick();
+
+    expect(mesh.visible).toBe(true);
+    expect(renderTemplate).toHaveBeenCalledTimes(renders);
   });
 });
