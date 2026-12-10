@@ -56,7 +56,7 @@ const catalogue = await readCatalogue(GAME_DATA_LOCAL_BASE_URL);
 const createTrounceSave = () => ({ lastTeleportAts: new Map(), trounceBlossoms: new Map() });
 
 describe(useWorldTrounceBlossoms, () => {
-  const SPAWN_KEY = "spawn";
+  const SPAWN_KEY = "id";
   // The map fixture's player stands in the Sea of Clouds, and the far point is past every area's outline
   const SEA_OF_CLOUDS_ID = "sea-of-clouds";
   const OUTSIDE_EVERY_AREA = { x: 1e6, z: 1e6 };
@@ -217,7 +217,7 @@ describe(useWorldTrounceBlossoms, () => {
 
     const adventureExp = ref(0);
     startEpochSession(
-      { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "Test Boss Drop" } },
+      { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "" } },
       { ...EMPTY_WALLET, [Currency.OriginalResin]: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     );
     const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -245,7 +245,7 @@ describe(useWorldTrounceBlossoms, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startEpochSession(
-      { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "Test Boss Drop" } },
+      { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "" } },
       { ...EMPTY_WALLET, [Currency.OriginalResin]: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     );
     const { wallet } = storeToRefs(worldSessionStore);
@@ -288,9 +288,7 @@ describe(useWorldTrounceBlossoms, () => {
       ...WEEKLY_BOSS_GEM_ITEM_IDS.flat(),
       WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID,
     ];
-    const names: Readonly<Record<string, string>> = Object.fromEntries(
-      itemIds.map((id) => [String(id), `Test Item ${id}`]),
-    );
+    const names: Readonly<Record<string, string>> = Object.fromEntries(itemIds.map((id) => [String(id), ""]));
     const weeklyMaterialDataMap = new Map<number, MaterialData>(
       itemIds.map((id) => [
         id,

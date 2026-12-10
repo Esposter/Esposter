@@ -225,7 +225,7 @@ describe(useWorldTips, () => {
     const shownTipIds = shallowRef<ReadonlySet<number>>(new Set());
     const loadTipTables = vi
       .fn<() => Promise<{ tips: Tip[]; tipText: Record<string, string> }>>()
-      .mockRejectedValueOnce(new Error("network"))
+      .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue({ tips: [tip(1)], tipText: {} });
     const { showingTip } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
 
