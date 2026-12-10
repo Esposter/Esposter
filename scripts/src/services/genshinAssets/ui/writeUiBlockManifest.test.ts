@@ -9,7 +9,8 @@ const { indexDirectory } = await vi.hoisted(async () => {
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
-  return { indexDirectory: mkdtempSync(join(tmpdir(), "ui-index-")) };
+  const { TEST_FILENAME } = await import("#src/services/shared/fixtureConstants.test");
+  return { indexDirectory: mkdtempSync(join(tmpdir(), TEST_FILENAME)) };
 });
 
 vi.mock(import("#src/services/genshinAssets/ui/constants"), async (importOriginal) => ({

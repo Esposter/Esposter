@@ -8,15 +8,11 @@ describe(computeClipTiming, () => {
     expect.hasAssertions();
 
     const clip: ExportedClipTiming = {
-      m_Events: [{ functionName: "Hit", time: 2 }],
+      m_Events: [{ functionName: "a", time: 2 }],
       m_MuscleClip: { m_StartTime: 1, m_StopTime: 3 },
       m_Name: "",
     };
 
-    expect(computeClipTiming(clip)).toStrictEqual({
-      duration: 2,
-      events: [{ functionName: "Hit", time: 2 }],
-      name: "",
-    });
+    expect(computeClipTiming(clip)).toStrictEqual({ duration: 2, events: [{ functionName: "a", time: 2 }], name: "" });
   });
 });

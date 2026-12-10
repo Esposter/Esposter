@@ -46,13 +46,13 @@ describe(composeUiTrees, () => {
   test("names the canvas of a piece the depth cuts off, with the roots cut at that depth", () => {
     expect.hasAssertions();
 
-    const root = createEntry("Page", "page-transform", "", ["head-transform"]);
-    const head = { ...createEntry("Head", "head-transform", "page-transform", [], ["Page"]), canvas };
+    const root = createEntry("a", "a", "", ["b"]);
+    const head = { ...createEntry("b", "b", "a", [], ["a"]), canvas };
 
     const { canvas: nearest, roots } = composeUiTrees([root, head], 0);
 
-    expect(nearest?.path).toBe("Page/Head");
+    expect(nearest?.path).toBe("a/b");
     expect(nearest?.canvas).toStrictEqual(canvas);
-    expect(roots.map(({ children, name }) => ({ children, name }))).toStrictEqual([{ children: [], name: "Page" }]);
+    expect(roots.map(({ children, name }) => ({ children, name }))).toStrictEqual([{ children: [], name: "a" }]);
   });
 });

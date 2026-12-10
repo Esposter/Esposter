@@ -44,18 +44,18 @@ describe(composeUiEntries, () => {
     const entries = composeUiEntries(
       BLOCK,
       [
-        createRectTransform("Root", "root-object", "", ["root-child-transform", "root-repeat-transform"]),
-        createRectTransform("Btn", "btn-object", "root-transform"),
-        createRectTransform("Btn (1)", "btn-repeat-object", "root-transform"),
+        createRectTransform("a", "a", "", ["c", "d"]),
+        createRectTransform("b", "e", "b"),
+        createRectTransform("b (1)", "g", "b"),
       ],
       [
-        createGameObject("Root", "root-transform", "root-object", ["CanvasScaler"]),
-        createGameObject("Btn", "btn-transform", "btn-object", ["Button"]),
-        createGameObject("Btn (1)", "btn-repeat-transform", "btn-repeat-object"),
+        createGameObject("a", "b", "a", ["CanvasScaler"]),
+        createGameObject("b", "f", "e", ["Button"]),
+        createGameObject("b (1)", "h", "g"),
       ],
       new Map([
         [
-          "root-object",
+          "a",
           {
             matchWidthOrHeight: 0.5,
             referenceResolution: [1920, 1080],
@@ -67,9 +67,9 @@ describe(composeUiEntries, () => {
     );
 
     expect(entries.map(({ name, path, pathId, transformId }) => ({ name, path, pathId, transformId }))).toStrictEqual([
-      { name: "Root", path: [], pathId: "root-object", transformId: "root-transform" },
-      { name: "Btn", path: ["Root"], pathId: "btn-object", transformId: "btn-transform" },
-      { name: "Btn (1)", path: ["Root"], pathId: "btn-repeat-object", transformId: "btn-repeat-transform" },
+      { name: "a", path: [], pathId: "a", transformId: "b" },
+      { name: "b", path: ["a"], pathId: "e", transformId: "f" },
+      { name: "b (1)", path: ["a"], pathId: "g", transformId: "h" },
     ]);
     expect(entries[0]?.canvas).toStrictEqual({
       matchWidthOrHeight: 0.5,
@@ -86,34 +86,29 @@ describe(composeUiEntries, () => {
     expect(() =>
       composeUiEntries(
         BLOCK,
-        [createRectTransform("Btn", "btn-object", ""), createRectTransform("Btn", "btn-object", "")],
-        [createGameObject("Btn", "btn-transform", "btn-object")],
+        [createRectTransform("b", "e", ""), createRectTransform("b", "e", "")],
+        [createGameObject("b", "f", "e")],
         new Map(),
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: 00/04949489.blk/-1001859426/btn-object, two RectTransforms of one container name one GameObject]`,
+      `[InvalidOperationError: Invalid operation: Create, name: 00/04949489.blk/-1001859426/e, two RectTransforms of one container name one GameObject]`,
     );
   });
 
   test("keeps a RectTransform whose GameObject dump is lost, with no transform, components or children to link", () => {
     expect.hasAssertions();
 
-    const [entry] = composeUiEntries(
-      BLOCK,
-      [createRectTransform("Lost", "lost-object", "root-transform")],
-      [],
-      new Map(),
-    );
+    const [entry] = composeUiEntries(BLOCK, [createRectTransform("c", "i", "b")], [], new Map());
 
     expect(entry).toStrictEqual({
       block: BLOCK,
       childIds: [],
       components: [],
       container: CONTAINER,
-      fatherId: "root-transform",
-      name: "Lost",
+      fatherId: "b",
+      name: "c",
       path: [],
-      pathId: "lost-object",
+      pathId: "i",
       rect: layout,
       scale: [1, 1],
       transformId: "",
