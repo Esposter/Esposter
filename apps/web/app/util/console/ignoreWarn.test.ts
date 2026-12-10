@@ -23,8 +23,8 @@ describe(ignoreWarn, () => {
 
     const warn = vi.spyOn(console, "warn").mockImplementation(noop);
     ignoreWarn(noop);
-    console.warn("after");
+    console.warn();
 
-    expect(warn).toHaveBeenCalledExactlyOnceWith("after");
+    expect(warn).toHaveBeenCalledExactlyOnceWith();
   });
 });
