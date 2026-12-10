@@ -2,7 +2,7 @@ import { injectNonce } from "#src/runtime/services/injectNonce";
 import { describe, expect, test } from "vitest";
 
 describe(injectNonce, () => {
-  const NONCE = "abc";
+  const NONCE = "a";
 
   test("#594 a start tag inside a quoted attribute is not rewritten, so sanitised markup stays inert", () => {
     expect.hasAssertions();
@@ -16,7 +16,7 @@ describe(injectNonce, () => {
     expect.hasAssertions();
 
     expect(injectNonce('<script nonce="old" src="/a.js"></script>', NONCE)).toBe(
-      '<script nonce="abc" src="/a.js"></script>',
+      '<script nonce="a" src="/a.js"></script>',
     );
   });
 
@@ -24,7 +24,7 @@ describe(injectNonce, () => {
     expect.hasAssertions();
 
     expect(injectNonce('<script type="application/json">{"text":"it\'s"}</script>', NONCE)).toBe(
-      '<script nonce="abc" type="application/json">{"text":"it\'s"}</script>',
+      '<script nonce="a" type="application/json">{"text":"it\'s"}</script>',
     );
   });
 
@@ -32,7 +32,7 @@ describe(injectNonce, () => {
     expect.hasAssertions();
 
     expect(injectNonce("<p>Grüße &amp; co</p><script></script>", NONCE)).toBe(
-      '<p>Grüße &amp; co</p><script nonce="abc"></script>',
+      '<p>Grüße &amp; co</p><script nonce="a"></script>',
     );
   });
 
@@ -40,7 +40,7 @@ describe(injectNonce, () => {
     expect.hasAssertions();
 
     expect(injectNonce('<link rel="stylesheet" href="/s.css">', NONCE)).toBe(
-      '<link nonce="abc" rel="stylesheet" href="/s.css">',
+      '<link nonce="a" rel="stylesheet" href="/s.css">',
     );
   });
 });

@@ -2,7 +2,7 @@ import { serializeStrictTransportSecurity } from "#src/runtime/services/serializ
 import { describe, expect, test } from "vitest";
 
 describe(serializeStrictTransportSecurity, () => {
-  const MAX_AGE = 63072000;
+  const MAX_AGE = 1;
 
   test("an options object serialises as one valid header value", () => {
     expect.hasAssertions();

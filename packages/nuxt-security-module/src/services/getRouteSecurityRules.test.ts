@@ -21,7 +21,7 @@ describe(getRouteSecurityRules, () => {
   test("a key the module does not have is refused in a route rule, naming the route it is on", () => {
     expect.hasAssertions();
 
-    const security = { basicAuth: { name: "user", pass: "secret" } } as SecurityRules;
+    const security = { basicAuth: { name: "name", pass: "pass" } } as SecurityRules;
 
     expect(() => getRouteSecurityRules({ [ROUTE]: { security } }, options)).toThrowErrorMatchingInlineSnapshot(
       `[TypeError: nuxt-security-module: route /api/**: (options): Unrecognized key: "basicAuth"]`,

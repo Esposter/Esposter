@@ -11,9 +11,9 @@ describe(updateContentSecurityPolicy, () => {
     expect(
       updateContentSecurityPolicy(
         { "script-src": ["'self'", NONCE_PLACEHOLDER], "style-src": [NONCE_PLACEHOLDER] },
-        { hashes: EMPTY_HASHES, nonce: "abc" },
+        { hashes: EMPTY_HASHES, nonce: "a" },
       ),
-    ).toStrictEqual({ "script-src": ["'self'", "'nonce-abc'"], "style-src": ["'nonce-abc'"] });
+    ).toStrictEqual({ "script-src": ["'self'", "'nonce-a'"], "style-src": ["'nonce-a'"] });
   });
 
   test("#602 without a nonce the placeholder is dropped rather than sent as its literal text", () => {
@@ -29,10 +29,10 @@ describe(updateContentSecurityPolicy, () => {
 
     expect(
       updateContentSecurityPolicy(
-        { "script-src": ["'nonce-static'", NONCE_PLACEHOLDER] },
-        { hashes: EMPTY_HASHES, nonce: "abc" },
+        { "script-src": ["'nonce-b'", NONCE_PLACEHOLDER] },
+        { hashes: EMPTY_HASHES, nonce: "a" },
       ),
-    ).toStrictEqual({ "script-src": ["'nonce-abc'"] });
+    ).toStrictEqual({ "script-src": ["'nonce-a'"] });
   });
 
   test("the prerender's hashes are appended to the script and style directives they belong to", () => {

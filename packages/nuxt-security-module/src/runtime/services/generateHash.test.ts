@@ -3,7 +3,7 @@ import { generateHash } from "#src/runtime/services/generateHash";
 import { describe, expect, test } from "vitest";
 
 describe(generateHash, () => {
-  const CONTENT = "abc";
+  const CONTENT = "a";
 
   test("a Buffer of a file's bytes hashes as the same content does as a string", async () => {
     expect.hasAssertions();
