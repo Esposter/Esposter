@@ -11,7 +11,7 @@ export const createScheduledMessageJob = (
   const room = overrides.room ?? createRoom("name");
   return {
     id: v7(),
-    payload: { message: "message", replyToId: null, type: ScheduledMessageJobType.ScheduledMessage },
+    payload: { message: "a", replyToId: null, type: ScheduledMessageJobType.ScheduledMessage },
     room,
     roomId: room.id,
     runAt: new Date(0),
