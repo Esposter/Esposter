@@ -12,7 +12,7 @@ describe("measureCommand", () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "a-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(() => {
