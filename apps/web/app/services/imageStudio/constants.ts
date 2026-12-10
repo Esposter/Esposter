@@ -22,8 +22,8 @@ export const MAX_GENERATION_STEP_COUNT = 30;
 // The largest seed, a 32-bit unsigned integer, since a seed is drawn from one
 export const MAX_IMAGE_STUDIO_SEED = 2 ** 32 - 1;
 // The longest negative prompt a reader may write, in characters. It is not the real bound: emoji and rare-script text
-// Can pass the text encoder's token limit within it, so the pipeline's refusal, not this cap, bounds what the encoder
-// Reads
+// Can pass the text encoder's token limit within it, so the pipeline's refusal, not this cap, bounds what the
+// Encoder reads
 export const MAX_NEGATIVE_PROMPT_LENGTH = 500;
 // The scales the guidance may be set between around its default
 export const MIN_GUIDANCE_SCALE = 1;
