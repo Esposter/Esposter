@@ -87,11 +87,16 @@ export const createSceneLoop = (
         resize(size);
       });
     const clock = readClock(performance.now());
-    // A stable sort keeps the registration order within one priority, as TresJS's loop did
-    for (const { callback } of [...registry.frames].sort((first, second) => first.priority - second.priority))
-      runIsolated(() => {
-        callback(clock);
-      });
+    // A stable sort keeps the registration order within one priority, as TresJS's loop did.
+    // An entry an earlier callback removed this frame is skipped, as the live set skipped it,
+    // So no callback runs after its piece unmounted
+    for (const entry of [...registry.frames].toSorted(
+      (firstEntry, secondEntry) => firstEntry.priority - secondEntry.priority,
+    ))
+      if (registry.frames.has(entry))
+        runIsolated(() => {
+          entry.callback(clock);
+        });
     const isDrawn = getResult(draw).match(
       (drawn) => drawn,
       (error) => {
