@@ -27,7 +27,7 @@ describe("resourceSurveyCreatorToolbar", () => {
     const { load } = surveyCreatorStore;
     load(
       surveyDocumentSchema.parse({
-        content: [{ props: { children: [], enableIf: "", id: "page" }, type: SurveyNodeType.Page }],
+        content: [{ props: { children: [], enableIf: "", id: "id" }, type: SurveyNodeType.Page }],
         root: { props: { backgroundImage: "" } },
       }),
     );

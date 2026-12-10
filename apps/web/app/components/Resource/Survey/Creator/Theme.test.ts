@@ -191,10 +191,10 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
       const field = findFileField(component, "Background picture");
       assert.exists(field);
-      await chooseFile(field, new File([], "empty.png", { type: "image/png" }));
+      await chooseFile(field, new File([], "a", { type: "image/png" }));
 
       expect(uploadFile).not.toHaveBeenCalled();
-      expect(alerts.value.map(({ text }) => text)).toStrictEqual([`empty.png: ${EMPTY_FILE_MESSAGE}`]);
+      expect(alerts.value.map(({ text }) => text)).toStrictEqual([`a: ${EMPTY_FILE_MESSAGE}`]);
       expect(surveyDocument.value.root.props.backgroundImage).toBe("");
     });
 
@@ -225,11 +225,11 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "background.png" } } }));
+      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "a" } } }));
 
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
 
-      expect(component.get('[aria-label="Preview"] img').attributes("src")).toBe("/background.png");
+      expect(component.get('[aria-label="Preview"] img').attributes("src")).toBe("/a");
     });
   });
 });
