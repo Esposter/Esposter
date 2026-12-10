@@ -11,8 +11,8 @@ describe(createPublicRecordingRow, () => {
     expect(
       createPublicRecordingRow({
         bytes: 3,
-        id: "abcdefghijk",
-        name: "yt-abcdefghijk-expedition-screen.mp4",
+        id: "a",
+        name: "a.mp4",
         sha256,
         site: VideoSite.Youtube,
         sourceFormat: "mp4",
@@ -20,9 +20,9 @@ describe(createPublicRecordingRow, () => {
     ).toStrictEqual({
       attribution: {},
       bytes: 3,
-      name: "yt-abcdefghijk-expedition-screen.mp4",
+      name: "a.mp4",
       sha256,
-      source: "https://www.youtube.com/watch?v=abcdefghijk",
+      source: "https://www.youtube.com/watch?v=a",
       sourceFormat: "mp4",
     });
   });
@@ -33,12 +33,12 @@ describe(createPublicRecordingRow, () => {
     expect(
       createPublicRecordingRow({
         bytes: 3,
-        id: "BV1xx411c7mD",
-        name: "bili-BV1xx411c7mD-world.mkv",
+        id: "b",
+        name: "b.mkv",
         sha256,
         site: VideoSite.Bilibili,
         sourceFormat: "mkv",
       }).source,
-    ).toBe("https://www.bilibili.com/video/BV1xx411c7mD");
+    ).toBe("https://www.bilibili.com/video/b");
   });
 });

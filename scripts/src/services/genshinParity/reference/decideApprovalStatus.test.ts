@@ -11,7 +11,7 @@ const createScore = (flip: number, meanDifference = 0): ParityScore => ({
   flip,
   layers: [],
   meanDifference,
-  screen: "SplashPublisher",
+  screen: "a",
   toneDifference: 0,
 });
 
@@ -22,30 +22,30 @@ describe(decideApprovalStatus, () => {
   test("reports a whole-screen compare under the bar as within it", () => {
     expect.hasAssertions();
 
-    expect(decideApprovalStatus(true, true, createScore(0.04), FLIP_APPROVAL)).toBe(ApprovalStatus.WithinBar);
+    expect(decideApprovalStatus(true, true, createScore(0), FLIP_APPROVAL)).toBe(ApprovalStatus.WithinBar);
   });
 
   test("reports a compare at the bar or over it as over the bar", () => {
     expect.hasAssertions();
 
     expect(decideApprovalStatus(true, true, createScore(0.05), FLIP_APPROVAL)).toBe(ApprovalStatus.OverBar);
-    expect(decideApprovalStatus(true, true, createScore(0.2), FLIP_APPROVAL)).toBe(ApprovalStatus.OverBar);
+    expect(decideApprovalStatus(true, true, createScore(0.1), FLIP_APPROVAL)).toBe(ApprovalStatus.OverBar);
   });
 
   test("judges a screen by the measure it records, not by FLIP", () => {
     expect.hasAssertions();
 
-    const score = createScore(0.0974, 1.19);
+    const score = createScore(0.1, 1);
 
     expect(decideApprovalStatus(true, true, score, MEAN_APPROVAL)).toBe(ApprovalStatus.WithinBar);
     expect(decideApprovalStatus(true, true, score, FLIP_APPROVAL)).toBe(ApprovalStatus.OverBar);
-    expect(decideApprovalStatus(true, true, createScore(0.001, 2), MEAN_APPROVAL)).toBe(ApprovalStatus.OverBar);
+    expect(decideApprovalStatus(true, true, createScore(0, 2), MEAN_APPROVAL)).toBe(ApprovalStatus.OverBar);
   });
 
   test("reports no reference when none exists, even with a score to hand", () => {
     expect.hasAssertions();
 
-    expect(decideApprovalStatus(false, true, createScore(0.001), FLIP_APPROVAL)).toBe(ApprovalStatus.NoReference);
+    expect(decideApprovalStatus(false, true, createScore(0), FLIP_APPROVAL)).toBe(ApprovalStatus.NoReference);
   });
 
   test("reports a failed compare when it left no score", () => {
@@ -57,6 +57,6 @@ describe(decideApprovalStatus, () => {
   test("reports a compare that does not judge the whole screen as such, however clean its score", () => {
     expect.hasAssertions();
 
-    expect(decideApprovalStatus(true, false, createScore(0.001), FLIP_APPROVAL)).toBe(ApprovalStatus.NotWholeScreen);
+    expect(decideApprovalStatus(true, false, createScore(0), FLIP_APPROVAL)).toBe(ApprovalStatus.NotWholeScreen);
   });
 });

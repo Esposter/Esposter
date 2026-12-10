@@ -6,12 +6,12 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(downloadObjectTo, () => {
-  // The SHA-256 of the empty string, which the download never reaches the check of
-  const hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+  // A hash the download never reaches the check of
+  const hash = "a".repeat(64);
   let directory: string;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "download-object-to-"));
+    directory = await mkdtemp(join(tmpdir(), "a-"));
   });
 
   afterEach(async () => {

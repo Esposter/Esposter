@@ -64,21 +64,21 @@ describe(approveReference, () => {
   test("puts back the image it found when a run after an earlier written one exits non-zero", async () => {
     expect.hasAssertions();
 
-    writeFileSync(imagePath, "previous");
+    writeFileSync(imagePath, "a");
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "first");
+        writeFileSync(imagePath, "b");
         return { status: 0 } as never;
       })
       .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "second");
+        writeFileSync(imagePath, "c");
         return { status: 1 } as never;
       });
 
     await expect(approveReference(referenceId)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: ArchiveScreen, the visual suite exited 1]`,
     );
-    expect(readFileSync(imagePath, "utf8")).toBe("previous");
+    expect(readFileSync(imagePath, "utf8")).toBe("a");
   });
 
   test("removes the image a refused approve wrote when there was none before", async () => {
@@ -86,11 +86,11 @@ describe(approveReference, () => {
 
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "first");
+        writeFileSync(imagePath, "b");
         return { status: 0 } as never;
       })
       .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "second");
+        writeFileSync(imagePath, "c");
         return { status: 1 } as never;
       });
 
@@ -108,7 +108,7 @@ describe(approveReference, () => {
     ] as never);
     vi.mocked(readScore).mockResolvedValue({ flip: 0, meanDifference } as never);
     vi.mocked(spawnSync).mockImplementation(() => {
-      writeFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "render");
+      writeFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "a");
       return { status: 0 } as never;
     });
   };
@@ -121,7 +121,7 @@ describe(approveReference, () => {
 
     await approveReference("character-artifacts", "artifacts");
 
-    expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("render");
+    expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("a");
     expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.WithinBar));
 
     log.mockRestore();
@@ -135,7 +135,7 @@ describe(approveReference, () => {
 
     await approveReference("character-artifacts", "artifacts");
 
-    expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("render");
+    expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("a");
     expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.OverBar));
 
     log.mockRestore();
