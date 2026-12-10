@@ -5,7 +5,7 @@ import { findRootsByName } from "#src/services/genshinAssets/shared/findRootsByN
 import { describe, expect, test } from "vitest";
 
 describe(findRootsByName, () => {
-  const FILE = "cab-a";
+  const FILE = "a";
   const BLOCK = "00/00000001.blk";
   const ROOT_NAME = "SceneObj_Chest_NormalChest";
   const CHILD_NAME = "SceneObj_Chest_NormalChest_Lid";

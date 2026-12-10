@@ -2,8 +2,8 @@ import { checkSameFileNames } from "#src/services/genshinAssets/shared/checkSame
 import { describe, expect, test } from "vitest";
 
 describe(checkSameFileNames, () => {
-  const FURINA = "UI_NameCardIcon_Furina";
-  const RAZER = "UI_NameCardIcon_Razer";
+  const FURINA = "a";
+  const RAZER = "b";
 
   test.each([
     [true, "the same names in another order", [FURINA, RAZER], [RAZER, FURINA]],
