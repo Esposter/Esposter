@@ -6,7 +6,7 @@ import { describe } from "vitest";
 // A marker with a two-target challenge at a point off the origin, which a suite overrides only in the fields it reads
 export const createTimeTrialMarker = (overrides: Partial<TimeTrialMarker> = {}): TimeTrialMarker => ({
   challenge: { ...createTimeTrialChallenge(), targetCount: 2 },
-  id: "id",
+  id: "a",
   position: { x: 3, z: -4 },
   ...overrides,
 });

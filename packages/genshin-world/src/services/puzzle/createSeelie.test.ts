@@ -6,7 +6,7 @@ import { describe } from "vitest";
 // A Seelie resting at the origin with its court ten metres along x, which a suite overrides only in the fields it reads
 export const createSeelie = (overrides: Partial<Seelie> = {}): Seelie => ({
   court: { x: 10, z: 0 },
-  id: "id",
+  id: "a",
   progress: 0,
   start: { x: 0, z: 0 },
   state: SeelieState.Resting,
