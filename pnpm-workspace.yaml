@@ -273,7 +273,8 @@ overrides:
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
   "@vue/shared": ^3.6.0-rc.18
   # The pilot's tests mount Vapor roots natively, which the released test utilities do not do, so this pins the preview
-  # build of PR 3065 for the pilot alone
+  # build of PR 3065 for the pilot alone. No update pass touches it, by bot or by hand: `renovate.json` holds it, and it goes
+  # only with the marker below
   # @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop this pin and the pilot's `experimentalVapor` flag once a released @vue/test-utils in the catalog mounts a native Vapor root (task 7.4)
   "vue-threejs-headless>@vue/test-utils": "https://pkg.pr.new/@vue/test-utils@bdda8a2"
 
