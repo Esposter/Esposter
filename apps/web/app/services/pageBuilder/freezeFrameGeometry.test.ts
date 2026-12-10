@@ -16,14 +16,14 @@ describe(freezeFrameGeometry, () => {
   test("a frozen frame keeps the boxes it was frozen with, though the frame moves its nodes after", () => {
     expect.hasAssertions();
 
-    const rects: Record<string, FrameGeometry["frameRect"]> = { text: { height: 20, left: 0, top: 100, width: 800 } };
+    const rects: Record<string, FrameGeometry["frameRect"]> = { a: { height: 20, left: 0, top: 100, width: 800 } };
     const frozen = freezeFrameGeometry(
       createGeometry(rects, () => 0),
-      ["text"],
+      ["a"],
     );
-    rects.text = { height: 20, left: 0, top: 140, width: 800 };
+    rects.a = { height: 20, left: 0, top: 140, width: 800 };
 
-    expect(frozen.getChildRect("text")).toStrictEqual({ height: 20, left: 0, top: 100, width: 800 });
+    expect(frozen.getChildRect("a")).toStrictEqual({ height: 20, left: 0, top: 100, width: 800 });
   });
 
   test("a frozen frame moves its boxes by what the frame has scrolled since", () => {
@@ -49,12 +49,12 @@ describe(freezeFrameGeometry, () => {
     }
     /* oxlint-enable typescript/class-literal-property-style */
     const frozen = freezeFrameGeometry(
-      createGeometry({ text: new BrowserRect() }, () => scrollTop),
-      ["text"],
+      createGeometry({ a: new BrowserRect() }, () => scrollTop),
+      ["a"],
     );
     scrollTop = 80;
 
-    expect(frozen.getChildRect("text")).toStrictEqual({ height: 20, left: 0, top: 50, width: 800 });
+    expect(frozen.getChildRect("a")).toStrictEqual({ height: 20, left: 0, top: 50, width: 800 });
   });
 
   test("the node under a point is the innermost box holding it", () => {
@@ -62,14 +62,14 @@ describe(freezeFrameGeometry, () => {
 
     const frozen = freezeFrameGeometry(
       createGeometry(
-        { section: { height: 200, left: 0, top: 0, width: 800 }, text: { height: 20, left: 0, top: 50, width: 800 } },
+        { b: { height: 200, left: 0, top: 0, width: 800 }, a: { height: 20, left: 0, top: 50, width: 800 } },
         () => 0,
       ),
-      ["section", "text"],
+      ["b", "a"],
     );
 
-    expect(frozen.getNodeIdAt({ x: 10, y: 60 })).toBe("text");
-    expect(frozen.getNodeIdAt({ x: 10, y: 150 })).toBe("section");
+    expect(frozen.getNodeIdAt({ x: 10, y: 60 })).toBe("a");
+    expect(frozen.getNodeIdAt({ x: 10, y: 150 })).toBe("b");
     expect(frozen.getNodeIdAt({ x: 10, y: 400 })).toBeUndefined();
   });
 });

@@ -9,6 +9,7 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { describe, expect, test } from "vitest";
 
 describe(getInsertTarget, () => {
+  const SELECTED_POINTER = "/content/0/props/children/0";
   const TEST_COLUMNS_DOCUMENT: WebpageDocument = {
     content: [
       {
@@ -27,17 +28,18 @@ describe(getInsertTarget, () => {
   test("a column goes to the start of the empty columns it is selected in", () => {
     expect.hasAssertions();
 
-    expect(
-      getInsertTarget(webpageKind, TEST_COLUMNS_DOCUMENT, WebpageNodeType.Column, "/content/0/props/children/0"),
-    ).toStrictEqual({ index: 0, slotPointer: "/content/0/props/children/0/props/children" });
+    expect(getInsertTarget(webpageKind, TEST_COLUMNS_DOCUMENT, WebpageNodeType.Column, SELECTED_POINTER)).toStrictEqual(
+      { index: 0, slotPointer: "/content/0/props/children/0/props/children" },
+    );
   });
 
   test("a node the selected container's slot refuses goes straight after the container", () => {
     expect.hasAssertions();
 
-    expect(
-      getInsertTarget(webpageKind, TEST_COLUMNS_DOCUMENT, WebpageNodeType.Text, "/content/0/props/children/0"),
-    ).toStrictEqual({ index: 1, slotPointer: "/content/0/props/children" });
+    expect(getInsertTarget(webpageKind, TEST_COLUMNS_DOCUMENT, WebpageNodeType.Text, SELECTED_POINTER)).toStrictEqual({
+      index: 1,
+      slotPointer: "/content/0/props/children",
+    });
   });
 
   test("with no node selected, a node goes to the end of the page", () => {
@@ -52,8 +54,9 @@ describe(getInsertTarget, () => {
   test("a selected node places the new node straight after it in its own slot", () => {
     expect.hasAssertions();
 
-    expect(
-      getInsertTarget(webpageKind, TEST_WEBPAGE, WebpageNodeType.Text, "/content/0/props/children/0"),
-    ).toStrictEqual({ index: 1, slotPointer: "/content/0/props/children" });
+    expect(getInsertTarget(webpageKind, TEST_WEBPAGE, WebpageNodeType.Text, SELECTED_POINTER)).toStrictEqual({
+      index: 1,
+      slotPointer: "/content/0/props/children",
+    });
   });
 });
