@@ -3,14 +3,12 @@ import { Box3 } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(createLatheStackGeometry, () => {
-  const radialSegments = 8;
-
   test("stands each section on the one below, from the origin up", () => {
     expect.hasAssertions();
 
     const geometry = createLatheStackGeometry({
       isFaceted: true,
-      radialSegments,
+      radialSegments: 8,
       sections: [
         { bottomRadius: 2, height: 1, topRadius: 2 },
         { bottomRadius: 1, height: 2, topRadius: 1 },
