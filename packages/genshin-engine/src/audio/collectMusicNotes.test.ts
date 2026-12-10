@@ -6,26 +6,26 @@ import { describe, expect, test } from "vitest";
 describe(collectMusicNotes, () => {
   const instrument = {
     attack: 0,
-    decay: 1,
-    harmonics: [1],
-    level: 1,
+    decay: 0,
+    harmonics: [0],
+    level: 0,
     noiseBands: [],
     recordingLevel: 0,
     recordings: [],
-    release: 1,
-    sustain: 1,
+    release: 0,
+    sustain: 0,
     tuning: 0,
   };
   const scheduledSegment: ScheduledMusicSegment = {
     segment: {
-      duration: 3,
+      duration: 0,
       expression: [],
       voices: [
         {
           instrument,
           notes: [
-            { duration: 1, pitch: 69, start: 0, velocity: 1 },
-            { duration: 1, pitch: 69, start: 2, velocity: 1 },
+            { duration: 0, pitch: 0, start: 0, velocity: 0 },
+            { duration: 0, pitch: 0, start: 2, velocity: 0 },
           ],
         },
       ],
