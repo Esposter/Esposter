@@ -3,7 +3,7 @@ import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures
 import { describe, expect, test } from "vitest";
 
 describe(sleepScene, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   const durationMs = 1;
 
   // The clock only advances on a game step, which the headless fixture never takes, so the timer here can only be

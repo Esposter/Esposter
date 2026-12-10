@@ -3,7 +3,7 @@ import { getTestGame, removeTestScene, startTestScene, stepScene } from "#src/te
 import { afterEach, describe, expect, test } from "vitest";
 
 describe(waitForNextTick, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   afterEach(() => {
     removeTestScene(sceneKey);

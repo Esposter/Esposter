@@ -8,14 +8,14 @@ describe(getTilesetDefinitionFields, () => {
 
     expect(
       getTilesetDefinitionFields({
-        columns: 2,
+        columns: 1,
         firstgid: undefined,
         margin: undefined,
-        name: "Bushes",
-        tilecount: 4,
-        tileheight: 64,
-        tilewidth: 64,
+        name: "a",
+        tilecount: 1,
+        tileheight: 1,
+        tilewidth: 1,
       }),
-    ).toStrictEqual({ columns: 2, name: "Bushes", tilecount: 4, tileheight: 64, tilewidth: 64 });
+    ).toStrictEqual({ columns: 1, name: "a", tilecount: 1, tileheight: 1, tilewidth: 1 });
   });
 });

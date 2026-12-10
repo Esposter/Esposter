@@ -4,7 +4,7 @@ import { setActivePinia, storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(useCameraStore, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   const durationMs = 1;
 
   afterEach(() => {

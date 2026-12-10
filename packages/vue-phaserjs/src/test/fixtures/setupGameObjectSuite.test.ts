@@ -11,7 +11,7 @@ import { afterEach, describe } from "vitest";
 type UnmountableWrapper = Pick<VueWrapper, "unmount">;
 
 export const setupGameObjectSuite = () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   let wrapper: undefined | UnmountableWrapper;
 
   const mountGameObject = <TComponent extends Component>(

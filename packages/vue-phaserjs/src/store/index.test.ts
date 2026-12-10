@@ -6,8 +6,8 @@ import { setActivePinia, storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(usePhaserStore, () => {
-  const sceneKey = "sceneKey";
-  const otherSceneKey = "otherSceneKey";
+  const sceneKey = "a";
+  const otherSceneKey = "b";
 
   afterEach(() => {
     vi.restoreAllMocks();
