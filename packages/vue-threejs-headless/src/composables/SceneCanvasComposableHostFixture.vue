@@ -36,7 +36,7 @@ hostRun?.();
   <div>
     <canvas ref="canvas" />
     <template v-if="context.isReady.value">
-      <component :is="piece.component" v-for="piece in pieces" :key="piece.key" v-bind="piece.props" />
+      <component :is="piece.component" v-for="piece in pieces" :key="piece.key" :="piece.props" />
     </template>
   </div>
 </template>

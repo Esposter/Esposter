@@ -3,9 +3,9 @@ import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
-import SceneGroupPiece from "#src/composables/SceneGroupPiece.test.vue";
-import ScenePiece from "#src/composables/ScenePiece.test.vue";
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHostFixture.vue";
+import SceneGroupPiece from "#src/composables/SceneGroupPieceFixture.vue";
+import ScenePiece from "#src/composables/ScenePieceFixture.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";

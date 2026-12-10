@@ -3,11 +3,10 @@ import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
-import type { VaporWrapper } from "@vue/test-utils";
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
-import ScenePiece from "#src/composables/ScenePiece.test.vue";
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHostFixture.vue";
+import ScenePiece from "#src/composables/ScenePieceFixture.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneCanvas } from "#src/composables/useSceneCanvas";
 import { useSceneContext } from "#src/composables/useSceneContext";
@@ -19,6 +18,7 @@ import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, PerspectiveCamera } from "three/webgpu";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -827,11 +827,10 @@ describe(useSceneCanvas, () => {
 
     // Upstream: tres #251.
     const renderer = createFakeRenderer();
-    let wrapper: VaporWrapper | undefined;
     const frame = vi.fn<SceneFrameCallback>(() => {
-      void wrapper?.setProps({ renderMode: SceneRenderMode.Manual });
+      getSynchronizedFunction(() => wrapper.setProps({ renderMode: SceneRenderMode.Manual }))();
     });
-    wrapper = mount(SceneCanvasComposableHost, {
+    const wrapper = mount(SceneCanvasComposableHost, {
       experimentalVapor: true,
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
