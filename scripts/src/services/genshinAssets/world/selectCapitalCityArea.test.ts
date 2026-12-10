@@ -12,8 +12,8 @@ const createCityArea = (code: string, minX: number, minZ: number, maxX: number, 
 });
 
 describe(selectCapitalCityArea, () => {
-  const CITY_AREA = createCityArea("Mengde", -100, -100, 100, 100);
-  const FAR_CITY_AREA = createCityArea("LYG", 5000, 5000, 5100, 5100);
+  const CITY_AREA = createCityArea("a", -100, -100, 100, 100);
+  const FAR_CITY_AREA = createCityArea("b", 5000, 5000, 5100, 5100);
 
   test("picks the city area whose extent contains the capital", () => {
     expect.hasAssertions();

@@ -1,4 +1,5 @@
 import { readExportedTerrainTiles } from "#src/services/genshinAssets/world/readExportedTerrainTiles";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +9,7 @@ describe(readExportedTerrainTiles, () => {
   let meshDirectory: string;
 
   beforeEach(() => {
-    meshDirectory = mkdtempSync(join(tmpdir(), "parity-terrain-meshes-"));
+    meshDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(() => {

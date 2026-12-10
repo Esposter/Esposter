@@ -18,7 +18,8 @@ const { ANIMESTUDIO_TOOL_PATH, CITY_AREA_FILE_PATH } = await vi.hoisted(async ()
   const { mkdtempSync: makeDirectory } = await import("node:fs");
   const { tmpdir: temporaryDirectory } = await import("node:os");
   const { join: joinPath } = await import("node:path");
-  const directory = makeDirectory(joinPath(temporaryDirectory(), "city-areas-"));
+  const { TEST_FILENAME: testFilename } = await import("#src/services/shared/fixtureConstants.test");
+  const directory = makeDirectory(joinPath(temporaryDirectory(), testFilename));
   return {
     ANIMESTUDIO_TOOL_PATH: joinPath(directory, "AnimeStudio.CLI"),
     CITY_AREA_FILE_PATH: joinPath(directory, "city-areas.json"),

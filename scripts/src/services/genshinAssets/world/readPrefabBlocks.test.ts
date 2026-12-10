@@ -45,8 +45,8 @@ describe(readPrefabBlocks, () => {
   test("follows the assets the caller's predicate names into the files depending on them", async () => {
     expect.hasAssertions();
 
-    const held: IndexedAsset = { block: "a", name: "Equip_Sword_Model", offset: 0, pathId: "", type: "" };
-    const other: IndexedAsset = { block: "a", name: "Other", offset: 1, pathId: "", type: "" };
+    const held: IndexedAsset = { block: "a", name: "a", offset: 0, pathId: "", type: "" };
+    const other: IndexedAsset = { block: "a", name: "b", offset: 1, pathId: "", type: "" };
     readIndexedAssets.mockResolvedValueOnce([]);
 
     await expect(
@@ -62,8 +62,8 @@ describe(readPrefabBlocks, () => {
       ),
     ).resolves.toStrictEqual(
       new Map([
-        ["Equip_Sword_Model", ["a", "c"]],
-        ["Other", ["a"]],
+        ["a", ["a", "c"]],
+        ["b", ["a"]],
       ]),
     );
   });

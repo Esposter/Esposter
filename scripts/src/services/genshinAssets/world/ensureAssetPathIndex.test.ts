@@ -5,6 +5,7 @@ import {
 } from "#src/services/genshinAssets/world/constants";
 import { ensureAssetPathIndex } from "#src/services/genshinAssets/world/ensureAssetPathIndex";
 import { fetchOk } from "#src/services/shared/fetchOk";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { publishFile } from "#src/services/shared/publishFile";
 import { existsSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -18,11 +19,11 @@ vi.mock(import("#src/services/shared/publishFile"));
 describe(ensureAssetPathIndex, () => {
   const fixtureIndex = "{}";
   const fixtureSha256 = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a";
-  const indexFileName = "gi-2.6.0.json";
+  const indexFileName = "a.json";
   let directory: string;
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "asset-index-"));
+    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(() => {
@@ -50,7 +51,7 @@ describe(ensureAssetPathIndex, () => {
     await writeFile(indexPath, fixtureIndex);
 
     await expect(ensureAssetPathIndex(indexPath)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: gi-2.6.0.json, has SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a, not the pinned one]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a.json, has SHA-256 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a, not the pinned one]`,
     );
     // A held copy is refused, never replaced: the file stays where it is for its owner to remove
     expect(existsSync(indexPath)).toBe(true);
@@ -60,7 +61,7 @@ describe(ensureAssetPathIndex, () => {
   test("a fetched source is pinned to a commit", async () => {
     expect.hasAssertions();
 
-    const indexPath = join(directory, "missing-index.json");
+    const indexPath = join(directory, "b.json");
     vi.mocked(fetchOk).mockResolvedValueOnce(new TextEncoder().encode(fixtureIndex));
 
     await expect(ensureAssetPathIndex(indexPath, fixtureSha256)).resolves.toBe(indexPath);
@@ -73,7 +74,7 @@ describe(ensureAssetPathIndex, () => {
   test("a fetched source whose SHA-256 differs from its pin is refused", async () => {
     expect.hasAssertions();
 
-    const indexPath = join(directory, "refused-index.json");
+    const indexPath = join(directory, "c.json");
     vi.mocked(fetchOk).mockResolvedValueOnce(new TextEncoder().encode(fixtureIndex));
 
     await expect(ensureAssetPathIndex(indexPath)).rejects.toThrowErrorMatchingInlineSnapshot(
