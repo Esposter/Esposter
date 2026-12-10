@@ -5,7 +5,7 @@ describe(judgeAnimeStudioRun, () => {
   test("passes a clean exit", () => {
     expect.hasAssertions();
 
-    expect(judgeAnimeStudioRun(0, "a", "unused")).toBeUndefined();
+    expect(judgeAnimeStudioRun(0, "Loading 00/05054155.blk", "unused")).toBeUndefined();
   });
 
   test("fails a non-zero exit with the failure's own text", () => {
