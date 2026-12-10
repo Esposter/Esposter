@@ -5,7 +5,7 @@ import { describe, expect, test, vi } from "vitest";
 import { ResizeEdge } from "vue-grid-layout-headless";
 
 describe("dashboardGridTile", () => {
-  const altText = "a";
+  const altText = " ";
   const geometry = { height: 80, left: 10, top: 10, width: 160 };
   const label = "a";
   const createTile = (props: object = {}) =>
