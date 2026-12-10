@@ -387,7 +387,7 @@ Kept: the renderless components, the named errors, one registry per canvas, idem
 - **P3, the camera rides in the clock.** `SceneClock` gains `camera: PerspectiveCamera | undefined`. A frame callback no longer needs `useTres` or `useLoop`. Removes about forty lines of imports and bindings across the nineteen call sites. The guards stay only where a camera can be absent.
 - **P4, a late object attaches on arrival.** `useSceneObject` accepts an object, or a ref or getter that yields one or nothing. It attaches when a value arrives, swaps and releases the one it replaces, and releases a late arrival at once through P1. Removes the `isUnmounted` branch at `Character/Model/Index.vue:27,38` and the template `v-if`s that gate a `primitive`, about six. Makes a model that outlives its piece, and so leaks, impossible.
 - **P5, a box follows its size.** `SceneBoxGeometry` rebuilds its geometry when a size changes and releases the one it replaces. Makes a silently ignored size impossible. Net about six lines added.
-- **P6, inline the single-use internals.** `createSceneRegistry` is inlined into `useSceneCanvas`, and the `SceneLoop` type moves into `createSceneLoop.ts`. Removes two files and about twenty lines.
+- **P6, inline the single-use internals.** `createSceneRegistry` is inlined into `useSceneCanvas`, and the `SceneLoop` type moves to `internal/models/SceneLoop.ts` beside `SceneRegistry`, since an interface lives in `models/`. Removes a file and about twenty lines.
 - **P7, booleans to the repo rule.** `visible` becomes `isVisible?: false | undefined`, and `shadows` becomes `hasShadows?: true | undefined`. Makes passing the default impossible. The package has no consumer yet, so the rename costs no call site.
 
 ### The wiring, current beside proposed

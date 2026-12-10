@@ -1,5 +1,5 @@
+import type { SceneLoop } from "#src/internal/models/SceneLoop";
 import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
-import type { SceneLoop } from "#src/internal/services/createSceneLoop";
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneSize } from "#src/models/SceneSize";
