@@ -32,9 +32,9 @@ class TestTensor {
 }
 
 describe(createVoiceSynthesizer, () => {
-  const modelsDirectory = "modelsDirectory";
+  const modelsDirectory = "a";
   const deviceLadder = getVoiceDeviceLadder();
-  const text = "text";
+  const text = "a";
   const tensor: VoiceTensor = { data: new Float32Array() };
   const speaker: SpeakerTensors = {
     audio_features: tensor,

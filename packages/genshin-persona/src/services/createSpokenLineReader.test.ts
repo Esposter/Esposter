@@ -59,7 +59,7 @@ describe(createSpokenLineReader, () => {
     const readSpokenLines = createSpokenLineReader();
 
     expect(readSpokenLines(createPiece(0, "```\n"))).toStrictEqual([]);
-    expect(readSpokenLines(createPiece(2, "> Done.\n", true))).toStrictEqual(["Done."]);
+    expect(readSpokenLines(createPiece(2, "> a\n", true))).toStrictEqual(["a"]);
   });
 
   test.each([
@@ -69,12 +69,12 @@ describe(createSpokenLineReader, () => {
     ["a longer fence closed by one as long", "````\n> a\n````\n> b", ["b"]],
     ["a shorter line of the same character does not close a longer fence", "````\n> a\n```\n> b\n````\n> c", ["c"]],
     ["a line of the other character does not close a fence", "```\n> a\n~~~\n> b\n```\n> c", ["c"]],
-    ["a closing line with text after it does not close a fence", "```\n> a\n```python\n> b\n```\n> c", ["c"]],
+    ["a closing line with text after it does not close a fence", "```\n> a\n```a\n> b\n```\n> c", ["c"]],
     ["a closing line with trailing spaces and tabs closes it", "```\n> a\n```  \t\n> b", ["b"]],
     ["a fence inside a blockquote, its code kept in the quote", "> ```\n> a\n> ```\n> b", ["b"]],
     ["a fence indented four spaces hides its quote lines", "    ```\n> a\n    ```\n> b", ["b"]],
     ["a backtick line whose info string holds a backtick is not a fence", "```a```\n> b", ["b"]],
-    ["inline code mid-line does not open a fence", "> run `a`\n> b", ["run a", "b"]],
+    ["inline code mid-line does not open a fence", "> a `a`\n> b", ["a a", "b"]],
   ])("%s: reads %j", (_case, markdown, expected) => {
     expect.hasAssertions();
 
