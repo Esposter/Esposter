@@ -3,7 +3,7 @@ import { getSlowRunWarning } from "#src/services/timing/getSlowRunWarning";
 import { describe, expect, test } from "vitest";
 
 describe(getSlowRunWarning, () => {
-  const COMMAND = "ai:sweep:duplicate-code";
+  const COMMAND = "a";
   const USUAL_MILLISECONDS = 1000;
   const SLOW_MILLISECONDS = 2500;
   const history = Array.from({ length: MIN_HISTORY }, () => USUAL_MILLISECONDS);
@@ -11,9 +11,7 @@ describe(getSlowRunWarning, () => {
   test("names the run's seconds, its multiple of the usual, and the usual", () => {
     expect.hasAssertions();
 
-    expect(getSlowRunWarning(COMMAND, SLOW_MILLISECONDS, history)).toBe(
-      "ai:sweep:duplicate-code took 2.5s, 2.5× its usual 1.0s",
-    );
+    expect(getSlowRunWarning(COMMAND, SLOW_MILLISECONDS, history)).toBe("a took 2.5s, 2.5× its usual 1.0s");
   });
 
   test("is silent for a run at or within the factor of the median", () => {

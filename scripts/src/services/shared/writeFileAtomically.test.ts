@@ -22,10 +22,10 @@ describe(writeFileAtomically, () => {
     expect.hasAssertions();
 
     const path = join(root, NESTED_DIRECTORY, FILENAME);
-    writeFileAtomically(path, "first");
-    writeFileAtomically(path, "second");
+    writeFileAtomically(path, "a");
+    writeFileAtomically(path, "b");
 
-    expect(readFileSync(path, "utf8")).toBe("second");
+    expect(readFileSync(path, "utf8")).toBe("b");
     expect(readdirSync(join(root, NESTED_DIRECTORY))).toStrictEqual([FILENAME]);
   });
 });

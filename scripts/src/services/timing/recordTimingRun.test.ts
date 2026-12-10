@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(recordTimingRun, () => {
-  const COMMAND = "claim";
+  const COMMAND = "a";
   const EMPTY_ARGS = { flags: [], positionals: 0 };
   const createRun = (milliseconds: number, exitCode: number): TimingRun => ({
     args: EMPTY_ARGS,

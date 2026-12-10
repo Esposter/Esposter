@@ -7,20 +7,20 @@ describe(checkHasReactiveCall, () => {
   test("finds no reactive call in a composable that calls nothing reactive", () => {
     expect.hasAssertions();
 
-    expect(checkHasReactiveCall("export const useNothing = () => 1;")).toBe(false);
+    expect(checkHasReactiveCall("export const useA = () => 1;")).toBe(false);
   });
 
   test("passes a composable that calls ref", () => {
     expect.hasAssertions();
 
-    expect(checkHasReactiveCall("export const useCount = () => ref(0);")).toBe(true);
+    expect(checkHasReactiveCall("export const useB = () => ref(0);")).toBe(true);
   });
 
   // The generic bracket is the trap: a pattern ending at `(` reads this composable as holding no reactive call
   test("passes a composable whose call carries a generic bracket", () => {
     expect.hasAssertions();
 
-    expect(checkHasReactiveCall("export const useDesmos = () => useScript<typeof Desmos>(url);")).toBe(true);
+    expect(checkHasReactiveCall("export const useC = () => useScript<typeof A>(url);")).toBe(true);
   });
 
   // The word boundary is the other trap: a name ending in `ref` is not a `ref(` call
