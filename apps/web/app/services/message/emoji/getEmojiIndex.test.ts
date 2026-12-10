@@ -53,7 +53,7 @@ describe(getEmojiIndex, () => {
   test("returns an unknown string as itself rather than dropping it", () => {
     expect.hasAssertions();
 
-    expect(getEmojiSlug("not_an_emoji")).toBe("not_an_emoji");
+    expect(getEmojiSlug("a")).toBe("a");
   });
 
   // `UnicodeEmojiRecord` is a hand-written assertion about a third-party JSON file that no schema validates,
@@ -144,7 +144,7 @@ describe(searchEmojis, () => {
     const customEmoji: CustomEmoji = {
       id: v7(),
       name: "thumbs_up_parrot",
-      presignedUrl: "https://storage.test/emoji",
+      presignedUrl: "a",
       slug: "thumbs_up_parrot",
       type: EmojiType.Custom,
     };

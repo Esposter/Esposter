@@ -35,6 +35,6 @@ describe(getComposerKey, () => {
   test("reads a key with a malformed thread part as no composer", () => {
     expect.hasAssertions();
 
-    expect(getComposerTarget(`${roomId}${ID_SEPARATOR}malformed`)).toBeUndefined();
+    expect(getComposerTarget(`${roomId}${ID_SEPARATOR}a`)).toBeUndefined();
   });
 });
