@@ -10,7 +10,7 @@ describe(getVisualMoveTargets, () => {
   const level1 = new Visual({ type: VisualType.Group, visuals: [level2] });
   const level0 = new Visual({ type: VisualType.Group, visuals: [level1] });
   const sales = new Visual({ type: VisualType.Group, visuals: [], x: 4 });
-  sales.chart.configuration.title = "Sales";
+  sales.chart.configuration.title = "a";
   const innerGroup = new Visual({ type: VisualType.Group, visuals: [] });
   const card = new Visual({ type: VisualType.Card });
   const outer = new Visual({ type: VisualType.Group, visuals: [card, innerGroup] });
@@ -23,7 +23,7 @@ describe(getVisualMoveTargets, () => {
     expect(getVisualMoveTargets(tree, card.id)).toStrictEqual([
       { title: "Dashboard", value: "" },
       { title: "Untitled group", value: innerGroup.id },
-      { title: "Sales", value: sales.id },
+      { title: "a", value: sales.id },
       { title: "Untitled group 2", value: level0.id },
       { title: "Untitled group 3", value: level1.id },
       { title: "Untitled group 4", value: level2.id },
@@ -37,7 +37,7 @@ describe(getVisualMoveTargets, () => {
     expect.hasAssertions();
 
     expect(getVisualMoveTargets(tree, outer.id)).toStrictEqual([
-      { title: "Sales", value: sales.id },
+      { title: "a", value: sales.id },
       { title: "Untitled group", value: level0.id },
       { title: "Untitled group 2", value: level1.id },
     ]);
@@ -49,18 +49,18 @@ describe(getVisualMoveTargets, () => {
     expect.hasAssertions();
 
     const firstSales = new Visual({ type: VisualType.Group, visuals: [] });
-    firstSales.chart.configuration.title = "Sales";
+    firstSales.chart.configuration.title = "a";
     const secondSales = new Visual({ type: VisualType.Group, visuals: [] });
-    secondSales.chart.configuration.title = "Sales";
+    secondSales.chart.configuration.title = "a";
     const literalSales2 = new Visual({ type: VisualType.Group, visuals: [] });
-    literalSales2.chart.configuration.title = "Sales 2";
+    literalSales2.chart.configuration.title = "a 2";
     const looseCard = new Visual({ type: VisualType.Card });
     const numbered = [looseCard, firstSales, secondSales, literalSales2];
 
     expect(getVisualMoveTargets(numbered, looseCard.id)).toStrictEqual([
-      { title: "Sales", value: firstSales.id },
-      { title: "Sales 3", value: secondSales.id },
-      { title: "Sales 2", value: literalSales2.id },
+      { title: "a", value: firstSales.id },
+      { title: "a 3", value: secondSales.id },
+      { title: "a 2", value: literalSales2.id },
     ]);
   });
 

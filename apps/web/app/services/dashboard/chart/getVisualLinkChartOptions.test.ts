@@ -9,11 +9,11 @@ import { describe, expect, test } from "vitest";
 
 describe(getVisualLinkChartOptions, () => {
   const id = v7();
-  const xColumn = "xColumn";
+  const xColumn = "a";
   // Every visual here reads the one sheet, so the ones categorised alike share a group and the rest do not
   const createVisual = (visualXColumn = xColumn, type: VisualType = VisualType.Area) =>
     createBoundVisual({
-      query: { series: [{ aggregation: DatasetAggregationType.Sum, column: "column" }], xColumn: visualXColumn },
+      query: { series: [{ aggregation: DatasetAggregationType.Sum, column: " " }], xColumn: visualXColumn },
       reference: { id, type: DatasetProviderType.Sheet },
       type,
     });
@@ -36,7 +36,7 @@ describe(getVisualLinkChartOptions, () => {
     expect.hasAssertions();
 
     const { group } = getVisualLinkChartOptions(createVisual(), "bar") ?? {};
-    const { group: otherGroup } = getVisualLinkChartOptions(createVisual("otherXColumn"), "bar") ?? {};
+    const { group: otherGroup } = getVisualLinkChartOptions(createVisual("b"), "bar") ?? {};
 
     expect(group).not.toBe(otherGroup);
   });

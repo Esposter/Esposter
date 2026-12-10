@@ -8,7 +8,7 @@ import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 const createDataset = () => ({
-  query: { series: [{ aggregation: DatasetAggregationType.Count, column: "column" }], xColumn: "xColumn" },
+  query: { series: [{ aggregation: DatasetAggregationType.Count, column: "a" }], xColumn: "b" },
   reference: { id: v7(), type: DatasetProviderType.Sheet },
 });
 

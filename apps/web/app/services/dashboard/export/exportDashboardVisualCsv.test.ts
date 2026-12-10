@@ -20,9 +20,9 @@ vi.mock(import("@esposter/shared"), async (importOriginal) => ({
 }));
 
 describe(exportDashboardVisualCsv, () => {
-  const categoryColumn = "team";
-  const responseColumn = "response";
-  const scoreColumn = "score";
+  const categoryColumn = "a";
+  const responseColumn = "b";
+  const scoreColumn = "c";
   const reference = { id: v7(), type: DatasetProviderType.Sheet };
   const dataset: Dataset = {
     columns: [

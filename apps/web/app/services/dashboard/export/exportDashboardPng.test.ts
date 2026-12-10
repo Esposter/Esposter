@@ -21,7 +21,7 @@ vi.mock(import("#src/services/capture/rasterizeSvg"), async (importOriginal) => 
 
 describe(exportDashboardPng, () => {
   const dashboardName = "a";
-  const tileTitles = ["Revenue", "Orders"];
+  const tileTitles = ["a", "b"];
 
   // The capture reads the grid the dashboard draws, so a test lays out one with a tile per title
   const appendGrid = () => {
