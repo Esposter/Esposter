@@ -15,14 +15,14 @@ const FILES: CharacterPackFile[] = [
 ];
 const INDEX: CharacterPackIndex = {
   avatars: [
-    { avatarId: 10000006, files: [{ bytes: 4, path: "body.png", sha256: SHA256 }], name: "丽莎" },
+    { avatarId: 10000006, files: [{ bytes: 4, path: "body.png", sha256: SHA256 }], name: "a" },
     {
       avatarId: 10000007,
       files: [
         { bytes: 5, path: "hair.png", sha256: SHA256 },
         { bytes: 3, path: "manifest.json", sha256: SHA256 },
       ],
-      name: "女主角",
+      name: "b",
     },
   ],
 };

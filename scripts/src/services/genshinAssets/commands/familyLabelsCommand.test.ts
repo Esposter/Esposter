@@ -10,12 +10,12 @@ vi.mock(import("#src/services/genshinAssets/enemies/checkWikiPageCached"), () =>
 }));
 vi.mock(import("#src/services/genshinAssets/enemies/readWikiPageContent"), () => ({
   readWikiPageContent: vi.fn<() => string>(() => {
-    throw new Error("a dry run read a family page the cache lacks");
+    throw new Error(" ");
   }),
 }));
 vi.mock(import("#src/services/genshinAssets/points/readInteractiveMapLabels"), () => ({
   readInteractiveMapLabels: vi.fn<typeof readInteractiveMapLabels>(() =>
-    Promise.resolve([{ children: [], id: INTERACTIVE_MAP_ENEMY_CATEGORY_ID, name: "Enemies" }]),
+    Promise.resolve([{ children: [], id: INTERACTIVE_MAP_ENEMY_CATEGORY_ID, name: "a" }]),
   ),
 }));
 
