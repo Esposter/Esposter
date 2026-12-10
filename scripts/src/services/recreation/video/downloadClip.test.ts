@@ -34,7 +34,7 @@ const outputOf = (clipArguments: readonly string[]): string => {
 
 describe(downloadClip, () => {
   const url = "https://www.youtube.com/watch?v=KoebEnOmDWI";
-  const clipName = "yt-KoebEnOmDWI-repro.mp4";
+  const clipName = "yt-KoebEnOmDWI-a.mp4";
   let directory: string;
 
   beforeEach(() => {
@@ -58,8 +58,8 @@ describe(downloadClip, () => {
   test("two runs of one clip each download into a folder of their own, never a partial file they share", async () => {
     expect.hasAssertions();
 
-    await downloadClip(url, 0, 3, "repro", directory);
-    await downloadClip(url, 0, 3, "repro", directory);
+    await downloadClip(url, 0, 3, "a", directory);
+    await downloadClip(url, 0, 3, "a", directory);
 
     const folders = vi.mocked(spawnSync).mock.calls.map(([, clipArguments]) => dirname(outputOf(clipArguments)));
 
@@ -70,7 +70,7 @@ describe(downloadClip, () => {
   test("a finished clip is moved into the directory under its name, and its run folder is removed", async () => {
     expect.hasAssertions();
 
-    const path = await downloadClip(url, 0, 3, "repro", directory);
+    const path = await downloadClip(url, 0, 3, "a", directory);
 
     expect(path).toBe(join(directory, clipName));
     expect(readdirSync(directory)).toStrictEqual([clipName]);
@@ -81,7 +81,7 @@ describe(downloadClip, () => {
 
     vi.mocked(spawnSync).mockReturnValueOnce({ status: 1, stdout: "" });
 
-    await expect(downloadClip(url, 0, 3, "repro", directory)).rejects.toThrowErrorMatchingInlineSnapshot(
+    await expect(downloadClip(url, 0, 3, "a", directory)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: https://www.youtube.com/watch?v=KoebEnOmDWI, exited with 1]`,
     );
     expect(readdirSync(directory)).toStrictEqual([]);

@@ -5,14 +5,14 @@ describe(judgeAnimeStudioRun, () => {
   test("passes a clean exit", () => {
     expect.hasAssertions();
 
-    expect(judgeAnimeStudioRun(0, "Processed 00/1.blk", "unused")).toBeUndefined();
+    expect(judgeAnimeStudioRun(0, "a", "unused")).toBeUndefined();
   });
 
   test("fails a non-zero exit with the failure's own text", () => {
     expect.hasAssertions();
 
-    expect(judgeAnimeStudioRun(1, "", "boom")?.message).toMatchInlineSnapshot(
-      `"Invalid operation: Create, name: AnimeStudio, boom"`,
+    expect(judgeAnimeStudioRun(1, "", "b")?.message).toMatchInlineSnapshot(
+      `"Invalid operation: Create, name: AnimeStudio, b"`,
     );
   });
 

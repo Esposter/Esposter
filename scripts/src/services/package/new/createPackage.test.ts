@@ -51,7 +51,7 @@ describe(createPackage, () => {
     const root = createFixtureRoot();
     const { version } = parseMachineJson<{ version: string }>(readFileSync(join(root, LERNA_FILE), "utf8"));
     const written = createPackage(
-      { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
+      { description: "a", kind: PackageKind.Library, name: "demo-library", register: false },
       root,
     );
     const manifest = readManifest(root, "packages/demo-library");
@@ -83,14 +83,10 @@ describe(createPackage, () => {
     expect(Object.keys(manifest.scripts)).toStrictEqual(["build", "test", "typecheck"]);
     // Listed cell by cell
     expect(readRowCells(root, AGENTS_FILE, "packages/demo-library")).toStrictEqual([
-      ["`packages/demo-library`", "`demo-library`", "A demo library."],
+      ["`packages/demo-library`", "`demo-library`", "a"],
     ]);
     expect(readRowCells(root, README_FILE, "packages/demo-library")).toStrictEqual([
-      [
-        "[`packages/demo-library`](https://github.com/Esposter/Esposter/tree/main/packages/demo-library)",
-        "A demo library.",
-        "✓",
-      ],
+      ["[`packages/demo-library`](https://github.com/Esposter/Esposter/tree/main/packages/demo-library)", "a", "✓"],
     ]);
   });
 
@@ -98,10 +94,7 @@ describe(createPackage, () => {
     expect.hasAssertions();
 
     const root = createFixtureRoot();
-    createPackage(
-      { description: "A demo module.", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: true },
-      root,
-    );
+    createPackage({ description: "a", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: true }, root);
     const packageDirectory = "packages/demo-nuxt-module";
     const manifest = readManifest(root, packageDirectory);
 
@@ -155,10 +148,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     expect.hasAssertions();
 
     const root = createFixtureRoot();
-    createPackage(
-      { description: "A demo plugin.", kind: PackageKind.Plugin, name: "demo-plugin", register: false },
-      root,
-    );
+    createPackage({ description: "a", kind: PackageKind.Plugin, name: "demo-plugin", register: false }, root);
     const manifest = readManifest(root, "packages/demo-plugin");
 
     expect(manifest.name).toBe("@esposter/demo-plugin");
@@ -166,11 +156,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     expect(existsSync(join(root, "packages/demo-plugin/tsdown.config.ts"))).toBe(false);
     expect(existsSync(join(root, "packages/demo-plugin/.claude-plugin/plugin.json"))).toBe(true);
     expect(readRowCells(root, README_FILE, "packages/demo-plugin")).toStrictEqual([
-      [
-        "[`packages/demo-plugin`](https://github.com/Esposter/Esposter/tree/main/packages/demo-plugin)",
-        "A demo plugin.",
-        "—",
-      ],
+      ["[`packages/demo-plugin`](https://github.com/Esposter/Esposter/tree/main/packages/demo-plugin)", "a", "—"],
     ]);
   });
 
@@ -182,10 +168,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     mkdirSync(join(root, "packages/demo-library"), { recursive: true });
 
     expect(() =>
-      createPackage(
-        { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
-        root,
-      ),
+      createPackage({ description: "a", kind: PackageKind.Library, name: "demo-library", register: false }, root),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: package, demo-library already has a package]`,
     );
@@ -197,10 +180,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     const root = createFixtureRoot();
 
     expect(() =>
-      createPackage(
-        { description: "A demo library.", kind: PackageKind.Library, name: "Demo_Library", register: false },
-        root,
-      ),
+      createPackage({ description: "a", kind: PackageKind.Library, name: "Demo_Library", register: false }, root),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: package, the name is lowercase words joined by single hyphens, such as nuxt-security-module]`,
     );
@@ -212,10 +192,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     const root = createFixtureRoot();
 
     expect(() =>
-      createPackage(
-        { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: true },
-        root,
-      ),
+      createPackage({ description: "a", kind: PackageKind.Library, name: "demo-library", register: true }, root),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: package, --register applies only to a nuxt-module]`,
     );
@@ -228,10 +205,7 @@ export const MODULE_NAME = "demo-nuxt-module";
     writeFileSync(join(root, README_FILE), "# Nothing to anchor to\n");
 
     expect(() =>
-      createPackage(
-        { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
-        root,
-      ),
+      createPackage({ description: "a", kind: PackageKind.Library, name: "demo-library", register: false }, root),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: package, no row matches ^\\| \\[\`packages\\/]`,
     );
