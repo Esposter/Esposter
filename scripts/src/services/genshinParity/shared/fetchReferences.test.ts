@@ -24,7 +24,7 @@ describe(fetchReferences, () => {
     vi.mocked(readReferenceManifest).mockClear();
     // One reference with a source and no wiki title, at a path with no file, so it is named missing without any fetch
     readReferenceFiles.mockResolvedValue([
-      { id: "-1", path: getFlatReferenceFilePath("-1"), reference: { screen: "ArchiveScreen", source: " " } },
+      { id: "-1", path: getFlatReferenceFilePath("-1"), reference: { screen: "a", source: " " } },
     ]);
     vi.spyOn(console, "error").mockReturnValue(undefined);
     vi.spyOn(console, "log").mockReturnValue(undefined);

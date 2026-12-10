@@ -10,7 +10,7 @@ const reading = (isFailed: boolean): LoadReading => ({
     geometries: 0,
     kindCounts: {},
     longFrameMs: 0,
-    measures: [{ duration: 1, isFailed, name: "world-gate", tileCount: 0 }],
+    measures: [{ duration: 1, isFailed, name: "a", tileCount: 0 }],
     programs: 0,
     requests: 0,
     textures: 0,
