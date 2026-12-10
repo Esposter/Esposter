@@ -8,8 +8,8 @@ describe(StateMachine, () => {
   // The scene is only passed through to the states, which these tests never read
   const scene = createSceneWithPlugins();
 
-  const createMachine = (stateMap: StateMachineStateMap<"idle" | "walk">) => {
-    const stateMachine = new StateMachine<"idle" | "walk">();
+  const createMachine = (stateMap: StateMachineStateMap<"a" | "b">) => {
+    const stateMachine = new StateMachine<"a" | "b">();
     stateMachine.scene = scene;
     stateMachine.stateMap = stateMap;
     return stateMachine;
@@ -20,9 +20,9 @@ describe(StateMachine, () => {
 
     const onEnter = vi.fn<() => void>();
     const onExit = vi.fn<() => void>();
-    const stateMachine = createMachine({ idle: { name: "idle", onEnter, onExit }, walk: { name: "walk" } });
-    await stateMachine.setState("idle");
-    await stateMachine.setState("idle");
+    const stateMachine = createMachine({ a: { name: "a", onEnter, onExit }, b: { name: "b" } });
+    await stateMachine.setState("a");
+    await stateMachine.setState("a");
 
     expect(onEnter).toHaveBeenCalledTimes(1);
     expect(onExit).not.toHaveBeenCalled();
@@ -33,36 +33,36 @@ describe(StateMachine, () => {
 
     const calls: string[] = [];
     const stateMachine = createMachine({
-      idle: {
-        name: "idle",
+      a: {
+        name: "a",
         onEnter: () => {
-          calls.push("enter idle");
+          calls.push("enter a");
         },
         onExit: async () => {
           await Promise.resolve();
-          calls.push("exit idle");
+          calls.push("exit a");
         },
       },
-      walk: {
-        name: "walk",
+      b: {
+        name: "b",
         onEnter: () => {
-          calls.push("enter walk");
+          calls.push("enter b");
         },
       },
     });
-    await stateMachine.setState("idle");
-    await stateMachine.setState("walk");
+    await stateMachine.setState("a");
+    await stateMachine.setState("b");
 
-    expect(calls).toStrictEqual(["enter idle", "exit idle", "enter walk"]);
-    expect(stateMachine.currentState.name).toBe("walk");
+    expect(calls).toStrictEqual(["enter a", "exit a", "enter b"]);
+    expect(stateMachine.currentState.name).toBe("b");
   });
 
   test("clearing the machine exits the current state and leaves no state current", async () => {
     expect.hasAssertions();
 
     const onExit = vi.fn<() => void>();
-    const stateMachine = createMachine({ idle: { name: "idle", onExit }, walk: { name: "walk" } });
-    await stateMachine.setState("idle");
+    const stateMachine = createMachine({ a: { name: "a", onExit }, b: { name: "b" } });
+    await stateMachine.setState("a");
     await stateMachine.setState();
 
     expect(onExit).toHaveBeenCalledWith(scene);

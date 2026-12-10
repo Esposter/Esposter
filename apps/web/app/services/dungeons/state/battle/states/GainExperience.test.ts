@@ -85,7 +85,7 @@ describe("gainExperience", () => {
     expect.hasAssertions();
 
     playerMonster.status.experience = getLevelExperience(playerMonster.statistics.level) - 1;
-    showMessages.mockRejectedValueOnce(new Error("the message could not be shown"));
+    showMessages.mockRejectedValueOnce(new Error(" "));
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
     const onLevelUpComplete = vi.fn<() => void>();
     await GainExperience.onEnter?.(scene);
