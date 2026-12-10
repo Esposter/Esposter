@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import DashboardGridTile from "#src/components/Dashboard/Grid/Tile.vue";
+import { stubResizeObserver } from "#src/services/shared/stubResizeObserver.test";
 import { mount } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import { ResizeEdge } from "vue-grid-layout-headless";
@@ -129,19 +130,7 @@ describe("dashboardGridTile", () => {
   test("an auto-height visual reports the height its content draws", () => {
     expect.hasAssertions();
 
-    const observe = vi.fn<(callback: ResizeObserverCallback) => void>();
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        constructor(callback: ResizeObserverCallback) {
-          observe(callback);
-        }
-
-        disconnect() {}
-        observe() {}
-        unobserve() {}
-      },
-    );
+    const observe = stubResizeObserver();
     const wrapper = createTile({ isAutoHeight: true });
     const [callback] = observe.mock.calls.map(([emittedCallback]) => emittedCallback);
     callback?.([{ contentRect: { height: 120 } }] as ResizeObserverEntry[], {} as ResizeObserver);

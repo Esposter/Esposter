@@ -2,6 +2,7 @@
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 
 import { PAGE_HEIGHT, PAGE_WIDTH } from "#src/composables/constants.test";
+import { createResizeObserverStub } from "#src/composables/createResizeObserverStub.test";
 import { createTestScope } from "#src/composables/createTestScope.test";
 import { usePdfPage } from "#src/composables/usePdfPage";
 import { PDF_ROTATION_STEP } from "#src/services/constants";
@@ -37,22 +38,11 @@ const createPage = (render: PDFPageProxy["render"]): PDFPageProxy =>
   }) as unknown as PDFPageProxy;
 
 describe(usePdfPage, () => {
-  type ResizeCallback = (entries: ResizeObserverEntry[]) => void;
-
   // The observer the composable makes for its canvas, kept so a test can report the canvas's width as a screen would
-  let reportResize: ResizeCallback | undefined;
-
-  class ResizeObserverStub {
-    constructor(callback: ResizeCallback) {
-      reportResize = callback;
-    }
-    disconnect() {}
-    observe() {}
-    unobserve() {}
-  }
+  const { ResizeObserverStub, report } = createResizeObserverStub();
 
   const reportWidth = (width: number) => {
-    reportResize?.([{ contentRect: { width } }] as ResizeObserverEntry[]);
+    report([{ contentRect: { width } }] as ResizeObserverEntry[]);
   };
 
   beforeEach(() => {

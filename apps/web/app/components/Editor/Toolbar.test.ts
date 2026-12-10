@@ -7,6 +7,7 @@ import UiIcon from "#src/components/Ui/Icon.vue";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { EditorToolbarGroupKind } from "#src/models/editor/EditorToolbarGroupKind";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { stubResizeObserver } from "#src/services/shared/stubResizeObserver.test";
 import { takeOne } from "@esposter/shared";
 import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -97,19 +98,7 @@ describe("editorToolbar", () => {
   test("a toolbar folds what does not fit into one menu", async () => {
     expect.hasAssertions();
 
-    const observe = vi.fn<(callback: ResizeObserverCallback) => void>();
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        constructor(callback: ResizeObserverCallback) {
-          observe(callback);
-        }
-
-        disconnect() {}
-        observe() {}
-        unobserve() {}
-      },
-    );
+    const observe = stubResizeObserver();
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ width: itemWidth } as DOMRect);
     const items = [
       { ...takeOne(tools, 0), isPinned: true },

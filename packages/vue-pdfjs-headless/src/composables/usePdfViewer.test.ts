@@ -6,6 +6,7 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { PAGE_HEIGHT, PAGE_WIDTH } from "#src/composables/constants.test";
 import { createAnnotationStorage } from "#src/composables/createAnnotationStorage.fixture";
+import { createResizeObserverStub } from "#src/composables/createResizeObserverStub.test";
 import { createTestScope } from "#src/composables/createTestScope.test";
 import { usePdfViewer } from "#src/composables/usePdfViewer";
 import { PdfEditorMode } from "#src/models/PdfEditorMode";
@@ -106,13 +107,7 @@ describe(usePdfViewer, () => {
   let editorManager: EditorManagerStub | undefined;
 
   // The observer the composable makes for its container, kept so a test can report a resize as a browser would
-  let reportResize: (() => void) | undefined;
-
-  const ResizeObserverStub = function (callback: () => void) {
-    reportResize = callback;
-
-    return { disconnect: () => {}, observe: () => {} };
-  };
+  const { ResizeObserverStub, report: reportResize } = createResizeObserverStub();
 
   const createEventBus = () => {
     const listeners = new Map<string, Listener[]>();
@@ -362,7 +357,7 @@ describe(usePdfViewer, () => {
     stubs.eventBus?.dispatch("pagesinit", {});
     state.fitWidth();
     stubs.scaleWrites = [];
-    reportResize?.();
+    reportResize();
 
     expect(stubs.scaleWrites).toStrictEqual(["page-width"]);
   });
@@ -461,7 +456,7 @@ describe(usePdfViewer, () => {
     expect.hasAssertions();
 
     mountViewer(undefined);
-    reportResize?.();
+    reportResize();
 
     expect(stubs.scaleWrites).toStrictEqual([]);
   });
