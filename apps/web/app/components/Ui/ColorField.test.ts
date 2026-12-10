@@ -19,6 +19,8 @@ describe("uiColorField", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
+    const label = "label";
+
     afterEach(() => {
       vi.restoreAllMocks();
     });
@@ -26,7 +28,6 @@ describe("uiColorField", () => {
     test("is a colour input named by its label, showing the value it holds", async () => {
       expect.hasAssertions();
 
-      const label = "label";
       const component = mount(UiColorField, { props: { label, modelValue: "#000000" } });
       const control = component.get('input[type="color"]');
 
@@ -42,11 +43,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       const component = mount(UiColorField, {
-        props: {
-          label: "label",
-          modelValue: "var(--color-brand)",
-          swatches: [{ name: "color-brand", value: "#ff0000" }],
-        },
+        props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#ff0000" }] },
       });
 
       expect(component.get<HTMLInputElement>('input[type="color"]').element.value).toBe("#ff0000");
@@ -56,7 +53,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       const component = mount(UiColorField, {
-        props: { label: "label", modelValue: "#000000", swatches: [{ name: "color-brand", value: "#ff0000" }] },
+        props: { label, modelValue: "#000000", swatches: [{ name: "color-brand", value: "#ff0000" }] },
       });
 
       await component.get('button[aria-label="color-brand"]').trigger("click");
@@ -69,7 +66,7 @@ describe("uiColorField", () => {
 
       const component = mount(UiColorField, {
         props: {
-          label: "label",
+          label,
           modelValue: "var(--color-brand)",
           swatches: [
             { name: "color-brand", value: "#ff0000" },
@@ -87,11 +84,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       const component = mount(UiColorField, {
-        props: {
-          label: "label",
-          modelValue: "var(--color-brand)",
-          swatches: [{ name: "color-brand", value: "#ff0000" }],
-        },
+        props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#ff0000" }] },
       });
       const swatch = component.get('button[aria-label="color-brand"]');
       const checkClass = UiIconMap[uiStyle][UiIconMeaning.Selected];
@@ -104,11 +97,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       const component = mount(UiColorField, {
-        props: {
-          label: "label",
-          modelValue: "var(--color-brand)",
-          swatches: [{ name: "color-brand", value: "#000000" }],
-        },
+        props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#000000" }] },
       });
 
       const checkClass = UiIconMap[uiStyle][UiIconMeaning.Selected];
@@ -120,7 +109,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       stubComputedRed();
-      const component = mount(UiColorField, { props: { label: "label", modelValue: "red" } });
+      const component = mount(UiColorField, { props: { label, modelValue: "red" } });
 
       await flushPromises();
 
@@ -132,7 +121,7 @@ describe("uiColorField", () => {
 
       stubComputedRed();
       const component = mount(UiColorField, {
-        props: { label: "label", modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "red" }] },
+        props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "red" }] },
       });
 
       await flushPromises();

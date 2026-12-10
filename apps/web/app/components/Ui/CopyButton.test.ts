@@ -11,7 +11,7 @@ describe("uiCopyButton", () => {
 
     test.each([
       [undefined, "Copy"],
-      ["label", "label"],
+      ["a", "a"],
     ])("is named by its label, or Copy without one", (label, name) => {
       expect.hasAssertions();
 

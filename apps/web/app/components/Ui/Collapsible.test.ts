@@ -9,8 +9,8 @@ describe("uiCollapsible", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const title = "title";
-    const content = "content";
+    const title = "b";
+    const content = "a";
     const mountCollapsible = (modelValue: boolean) =>
       mount(UiCollapsible, { props: { modelValue }, slots: { default: content, title } });
 
@@ -48,12 +48,12 @@ describe("uiCollapsible", () => {
 
       const component = mount(UiCollapsible, {
         props: { modelValue: true },
-        slots: { actions: "<a href>actions</a>", default: content, title },
+        slots: { actions: "<a href>a</a>", default: content, title },
       });
 
       expect(component.get("button").text()).toBe(title);
       expect(component.find("button a").exists()).toBe(false);
-      expect(component.find("a").text()).toBe("actions");
+      expect(component.find("a").text()).toBe("a");
     });
 
     test("hands its header row what the call site gives it, around the trigger and the actions", async () => {

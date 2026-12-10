@@ -26,8 +26,8 @@ describe("uiConfirmDialog", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const confirmLabel = "confirmLabel";
-    const title = "title";
+    const confirmLabel = "a";
+    const title = "a";
     const mountDialog = async (props: Partial<InstanceType<typeof UiConfirmDialog>["$props"]> = {}) => {
       const component = mount(UiConfirmDialog, {
         attachTo: document.body,
@@ -105,7 +105,7 @@ describe("uiConfirmDialog", () => {
     test("holds a guarded answer until the name is typed", async () => {
       expect.hasAssertions();
 
-      const confirmName = "confirmName";
+      const confirmName = "a";
       const component = await mountDialog({ confirmName });
 
       expect(getConfirmButton(component).attributes("disabled")).toBe("");

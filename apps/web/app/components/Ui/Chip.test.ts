@@ -14,7 +14,7 @@ describe("uiChip", () => {
     test("reads as its words alone, its mark and block hidden from assistive technology", () => {
       expect.hasAssertions();
 
-      const text = "text";
+      const text = "a";
       const component = mount(UiChip, {
         props: { meaning: UiIconMeaning.Filter, token: UiToken.Info },
         slots: { default: text },
@@ -31,7 +31,7 @@ describe("uiChip", () => {
     test("holds a remove button named by its remove label, and none without one", async () => {
       expect.hasAssertions();
 
-      const removeLabel = "removeLabel";
+      const removeLabel = "a";
       const component = mount(UiChip, { props: { removeLabel }, slots: { default: "" } });
       await component.get(`button[aria-label="${removeLabel}"]`).trigger("click");
 

@@ -13,9 +13,9 @@ describe("uiCommandList", () => {
     setupUiStyle(uiStyle);
 
     const commands: UiCommand[] = [
-      { group: "group", icon: "", id: "first", run: vi.fn<() => void>(), title: "first" },
-      { group: "group", icon: "", id: "second", run: vi.fn<() => void>(), title: "second" },
-      { group: "other", icon: "", id: "third", run: vi.fn<() => void>(), title: "third" },
+      { group: "a", icon: "", id: "a", run: vi.fn<() => void>(), title: "a" },
+      { group: "a", icon: "", id: "b", run: vi.fn<() => void>(), title: "b" },
+      { group: "b", icon: "", id: "c", run: vi.fn<() => void>(), title: "c" },
     ];
     const mountCommandList = async () => {
       const component = mount(UiCommandList, {
@@ -35,11 +35,8 @@ describe("uiCommandList", () => {
       const { component, field, getHighlightedTitle } = await mountCommandList();
 
       expect(field.attributes("aria-controls")).toBe(component.get('[role="listbox"]').attributes("id"));
-      expect(getHighlightedTitle()).toBe("first");
-      expect(component.findAll('[role="presentation"]').map((heading) => heading.text())).toStrictEqual([
-        "group",
-        "other",
-      ]);
+      expect(getHighlightedTitle()).toBe("a");
+      expect(component.findAll('[role="presentation"]').map((heading) => heading.text())).toStrictEqual(["a", "b"]);
     });
 
     test("walks the list with the arrows while the field keeps focus, and picks with Enter", async () => {
@@ -51,7 +48,7 @@ describe("uiCommandList", () => {
       await field.trigger("keydown", { key: "ArrowDown" });
       await field.trigger("keydown", { key: "ArrowUp" });
 
-      expect(getHighlightedTitle()).toBe("second");
+      expect(getHighlightedTitle()).toBe("b");
       expect(document.activeElement).toBe(field.element);
 
       await field.trigger("keydown", { key: "Enter" });
@@ -71,7 +68,7 @@ describe("uiCommandList", () => {
       };
 
       expect([press("ArrowDown"), press("Enter")]).toStrictEqual([false, false]);
-      expect(getHighlightedTitle()).toBe("first");
+      expect(getHighlightedTitle()).toBe("a");
       expect(component.emitted("select")).toBeUndefined();
     });
 
@@ -98,8 +95,8 @@ describe("uiCommandList", () => {
       const component = mount(UiCommandList, {
         props: {
           commands: [
-            { group: "group", icon: "", id: "first", isSelected: false, title: "first" },
-            { group: "group", icon: "", id: "second", isSelected: true, title: "second" },
+            { group: "a", icon: "", id: "a", isSelected: false, title: "a" },
+            { group: "a", icon: "", id: "b", isSelected: true, title: "b" },
           ],
           label: "label",
           placeholder: "",

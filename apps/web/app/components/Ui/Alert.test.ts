@@ -9,7 +9,7 @@ describe("uiAlert", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const text = "text";
+    const text = "a";
 
     test.each([
       ["error", "alert", "assertive"],

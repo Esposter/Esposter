@@ -14,13 +14,13 @@ describe("uiCaretPopover", () => {
     test("stands a box the caret's size at its place, and holds its content in a panel nothing light-dismisses", () => {
       expect.hasAssertions();
 
-      const component = mount(UiCaretPopover, { props: { rect }, slots: { default: "content" } });
+      const component = mount(UiCaretPopover, { props: { rect }, slots: { default: "a" } });
       const anchor = component.get<HTMLElement>('[aria-hidden="true"]');
       const panel = component.get('[popover="manual"]');
 
       expect(anchor.element.style.left).toBe("1px");
       expect(anchor.element.style.top).toBe("1px");
-      expect(panel.text()).toBe("content");
+      expect(panel.text()).toBe("a");
     });
   });
 });

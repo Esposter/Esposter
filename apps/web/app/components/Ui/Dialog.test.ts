@@ -16,7 +16,7 @@ describe("uiDialog", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const title = "title";
+    const title = "a";
 
     test("opens holding focus itself, so no control reads as chosen", async () => {
       expect.hasAssertions();

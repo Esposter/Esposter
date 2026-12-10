@@ -95,7 +95,7 @@ describe("dialog regions", () => {
 
   const getFixtureRegions = (defaultSlot: string) =>
     getDrawnRegions(
-      parse(`<template><UiDialog title="title">${defaultSlot}</UiDialog></template>`, { sourceMap: false }).descriptor
+      parse(`<template><UiDialog title="a">${defaultSlot}</UiDialog></template>`, { sourceMap: false }).descriptor
         .template?.ast,
       "fixture.vue",
     );
@@ -103,17 +103,17 @@ describe("dialog regions", () => {
   test("a call site that draws its own footer fails the scan", () => {
     expect.hasAssertions();
 
-    expect(getFixtureRegions(`<div flex flex-col gap-3><footer flex gap-2>Save</footer></div>`)).toStrictEqual([
+    expect(getFixtureRegions(`<div flex flex-col gap-3><footer flex gap-2>a</footer></div>`)).toStrictEqual([
       "fixture.vue: <footer>",
     ]);
   });
 
   test.each([
-    ["a fieldset", `<fieldset flex flex-col><legend>Group</legend></fieldset>`, "fixture.vue: <fieldset>"],
-    ["its own scroll", `<div flex flex-col of-y-auto gap-3>Rows</div>`, "fixture.vue: <div of-y-auto>"],
-    ["a viewport height", `<div flex flex-col h-[80dvh] gap-3>Rows</div>`, "fixture.vue: <div h-[80dvh]>"],
-    ["a minimum height on the root", `<div flex flex-col min-h-0 gap-3>Rows</div>`, "fixture.vue: <div min-h-0>"],
-    ["padding on the root", `<div flex flex-col p-3 gap-3>Rows</div>`, "fixture.vue: <div p-3>"],
+    ["a fieldset", `<fieldset flex flex-col><legend>a</legend></fieldset>`, "fixture.vue: <fieldset>"],
+    ["its own scroll", `<div flex flex-col of-y-auto gap-3>a</div>`, "fixture.vue: <div of-y-auto>"],
+    ["a viewport height", `<div flex flex-col h-[80dvh] gap-3>a</div>`, "fixture.vue: <div h-[80dvh]>"],
+    ["a minimum height on the root", `<div flex flex-col min-h-0 gap-3>a</div>`, "fixture.vue: <div min-h-0>"],
+    ["padding on the root", `<div flex flex-col p-3 gap-3>a</div>`, "fixture.vue: <div p-3>"],
   ])("a call site that draws %s in its default slot fails the scan", (_shape, defaultSlot, finding) => {
     expect.hasAssertions();
 
@@ -125,7 +125,7 @@ describe("dialog regions", () => {
 
     expect(
       getFixtureRegions(
-        `<div flex flex-col gap-3><UiTextField label="Label" /></div><template #footer><UiButton>Save</UiButton></template>`,
+        `<div flex flex-col gap-3><UiTextField label="a" /></div><template #footer><UiButton>a</UiButton></template>`,
       ),
     ).toStrictEqual([]);
   });
