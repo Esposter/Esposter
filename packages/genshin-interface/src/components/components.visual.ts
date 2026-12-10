@@ -71,10 +71,11 @@ describe("genshin-interface components", () => {
       const { interactionState, ...componentProps } = props;
       const { container } = await render(
         defineComponent({
-          // @TODO: https://github.com/vuejs/test-utils/issues/3054 — drop this element once a released @vue/test-utils mounts a Vapor component inside a virtual-DOM root (task 7.9)
-          // The root is an element, not the screen: the released test utilities read the subTree of a component root, and a
-          // Vapor component has none. `display: contents` keeps the element out of the layout, and the Vapor screen mounts
-          // Inside it through the interop plugin
+          // @TODO: https://github.com/vuejs/test-utils/issues/3054
+          // Drop the element once a released @vue/test-utils mounts a Vapor component in a virtual-DOM root (task 7.9)
+          // The root is an element, not the screen: the released test utilities read the subTree of a component root.
+          // A Vapor component has none, so `display: contents` keeps the element out of the layout, and the Vapor
+          // Screen mounts inside it through the interop plugin
           render: () =>
             h("div", { style: { display: "contents" } }, [
               h(

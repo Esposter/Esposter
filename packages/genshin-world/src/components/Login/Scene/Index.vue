@@ -134,8 +134,8 @@ import {
 } from "three/tsl";
 import { MeshBasicNodeMaterial } from "three/webgpu";
 import {
-  ScenePerspectiveCamera,
   SceneObject,
+  ScenePerspectiveCamera,
   useSceneContext,
   useSceneDraw,
   useSceneFrame,
@@ -491,8 +491,8 @@ const towersCopyPositions: [number, number, number][] = Array.from({ length: tow
   0,
   index * towersRow.length,
 ]);
-// Each copy's tower and its bridge, as meshes of the row's group in the order the copies stand. A family's copies are shown
-// While the family is drawn ours
+// Each copy's tower and its bridge, as meshes of the row's group in the order the copies stand. A family's copies
+// Are shown while the family is drawn ours
 const towerCopyMeshes: Mesh[] = [];
 const bridgeCopyMeshes: Mesh[] = [];
 const addCopyMesh = (
@@ -526,7 +526,8 @@ let doorAhead = 0;
 let cameraZ = cameraRestZ;
 // The camera's place and turn at rest, kept as one value so the template's prop keeps its identity across renders
 const cameraRestPosition: [number, number, number] = [0, cameraHeight, cameraRestZ];
-// The camera's turn is the pose's YXZ rotation, which a piece's transform takes as XYZ, so it is converted through a quaternion
+// The camera's turn is the pose's YXZ rotation, which a piece's transform takes as XYZ, so it is converted
+// Through a quaternion
 const cameraTurn = new Euler().setFromQuaternion(
   new Quaternion().setFromEuler(new Euler(LOGIN_CAMERA_PITCH, LOGIN_CAMERA_YAW, 0, "YXZ")),
   "XYZ",

@@ -20,7 +20,7 @@ const mountHistory = async (isReversed: boolean) => {
     time: "",
   }));
   const history = ref(draws);
-  const element = document.createElement("div");
+  const element = window.document.createElement("div");
   const app = createApp(
     defineComponent({
       render: () =>

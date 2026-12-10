@@ -12,7 +12,6 @@ const { own } = useSceneOwned();
 // The camera piece above mounts first and makes its camera the canvas's active one, so it is set by the time this runs
 const activeCamera = camera.value;
 if (!activeCamera) throw new SceneCameraMissingError();
-
 // A fixed view that turns about its target only in azimuth: both polar limits sit at the horizon
 const controls = own(new OrbitControls(activeCamera, renderer.domElement));
 controls.enablePan = false;

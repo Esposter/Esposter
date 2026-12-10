@@ -9,7 +9,7 @@ import { VueRenderMode } from "#src/models/ui/VueRenderMode";
 // The server as its SSR form, so it needs no interop there. Code the server runs must not call runtime-vapor's DOM
 // Helpers (`template`), which throws `document is not defined`; a component is written as an SFC instead.
 // @TODO: https://github.com/vuejs/test-utils/issues/3054 — the app's compile switch in `modules.ts` goes on once a
-// release of @vue/test-utils mounts a Vapor root through `mountSuspended`, which the held-off option cannot do yet
+// Release of @vue/test-utils mounts a Vapor root through `mountSuspended`, which the held-off option cannot do yet
 export const vue: NonNullable<NuxtConfig["vue"]> = { vapor: true };
 // The render mode the app declares, read by the client bundle's renderer check (`vueRendererCheck.ts`). It stays
 // Interop until every component the app ships compiles as Vapor, and then the check holds the bundle to it.

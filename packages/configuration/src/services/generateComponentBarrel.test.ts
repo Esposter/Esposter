@@ -15,7 +15,7 @@ describe(generateComponentBarrel, () => {
   });
 
   // A component only a test mounts is named `*.test.vue`, so the barrel the build compiles leaves it out. Left in, the
-  // test host ships in the package's public build and its declarations
+  // Test host ships in the package's public build and its declarations
   test("leaves out a test component and keeps the component beside it", () => {
     expect.hasAssertions();
 
@@ -23,7 +23,7 @@ describe(generateComponentBarrel, () => {
     writeFileSync(join(componentsDirectory, "ButtonHost.test.vue"), "<template />");
     generateComponentBarrel(getSourceDirectory(), []);
 
-    expect(readFileSync(join(componentsDirectory, "index.ts"), "utf8")).toStrictEqual(
+    expect(readFileSync(join(componentsDirectory, "index.ts"), "utf8")).toBe(
       `export { default as Button } from "./Button.vue";\n`,
     );
   });

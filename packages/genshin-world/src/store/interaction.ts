@@ -12,7 +12,6 @@ interface HeldInteractionEntry {
   kind: InteractionKind;
   order: number;
 }
-
 // What using the interactable the player is prompted on does. Each feature registers the entries for the kinds it acts
 // On, at its order, and the first entry of the interactable's kind that matches runs, so the owners of a kind need no
 // Shared table between them

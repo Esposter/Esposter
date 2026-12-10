@@ -25,7 +25,9 @@ export const captureScene = async (screen: string, path: string): Promise<void> 
       /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: frames move in turn */
       for (let frame = 0; frame < SETTLE_FRAMES; frame++) {
         if (!(await waitForRequestedFrame(page))) expiredWaits++;
-        await page.evaluate((ms) => window.parityStepFrameClock(ms), PARITY_FRAME_MS);
+        await page.evaluate((ms) => {
+          window.parityStepFrameClock(ms);
+        }, PARITY_FRAME_MS);
         await page.clock.runFor(PARITY_FRAME_MS);
       }
       /* oxlint-enable sequential-loops/no-await-in-loop */

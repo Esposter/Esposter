@@ -82,7 +82,9 @@ describe(useWorldInteractionStore, () => {
     const { dispatchInteraction, register } = worldInteractionStore;
     const landmark = { id: LANDMARK_ID };
     const landmarks = [landmark];
-    const matches = vi.fn((interactable: Interactable) => landmarks.find(({ id }) => id === interactable.id));
+    const matches = vi.fn<(interactable: Interactable) => typeof landmark | undefined>((interactable) =>
+      landmarks.find(({ id }) => id === interactable.id),
+    );
     const run = vi.fn<(interactable: Interactable, match: { id: string }) => void>();
     const interactable = createInteractable(LANDMARK_ID, InteractionKind.Activate);
     register({ kind: InteractionKind.Activate, matches, order: InteractionDispatchOrder.ActivateLandmark, run });

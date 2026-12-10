@@ -35,7 +35,7 @@ const trpcNuxtModule: [string, ModuleOptions] = [
 ];
 // The compiler of every component, with the TresJS element list and its dev lint off
 // @TODO: https://github.com/vuejs/test-utils/issues/3054 — `vapor` goes to true once a release of @vue/test-utils
-// mounts a Vapor root through `mountSuspended`
+// Mounts a Vapor root through `mountSuspended`
 const vizeNuxtModule: NonNullable<NuxtConfig["modules"]>[number] = [
   "@vizejs/nuxt",
   { compiler: { customElements: tresCustomElements, vapor: false }, lint: false },

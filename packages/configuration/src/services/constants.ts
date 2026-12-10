@@ -37,7 +37,7 @@ export const STYLESHEET_REQUEST_REGEX: RegExp = /\.css(?:\?|$)/u;
 export const SOURCE_CONDITION = "source";
 // A file that is neither listed by a barrel nor compiled by a build program: a test, a type test, a benchmark, a
 // Fixture a test or a preview renders with, a test component (`*.test.vue`) a test mounts, or a reference recording
-// where a component's data came from.
+// Where a component's data came from.
 // The barrel generator reads this list, and `tsconfig.build.base.json` repeats it as the excludes of the one
 // Declaration program loaded from a tsconfig's file list — JSON with no import mechanism, so `constants.test.ts` is
 // The only thing holding that copy to this one. Drift is silent: that program compiles every test again.

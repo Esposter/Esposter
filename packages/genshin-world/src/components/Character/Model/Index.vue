@@ -30,7 +30,7 @@ const mesh = shallowRef<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]>>();
 const modelRotation: [number, number, number] = [0, Math.PI, 0];
 // The character's model from its pack, drawn once it has all arrived. A failure is logged and emitted with its
 // Character, so the field draws another model in its place. A model arriving after its character has gone is disposed
-// at once by the scope's own disposal, so nothing holds it
+// At once by the scope's own disposal, so nothing holds it
 readCharacterMesh(characterPackReader, {
   characterId,
   gameDataBaseUrl: gameDataBaseUrl.value,

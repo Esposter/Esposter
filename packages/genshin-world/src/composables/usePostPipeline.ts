@@ -1,5 +1,6 @@
 import type { CloudLayerUniforms, PostPipeline, PostPipelineOptions, QualityTier, SkyUniforms } from "genshin-engine";
-import type { PerspectiveCamera, Scene, WebGPURenderer } from "three/webgpu";
+import type { Camera, Scene } from "three";
+import type { Renderer } from "three/webgpu";
 import type { MaybeRefOrGetter } from "vue";
 
 import { SceneContextKey } from "#src/services/scene/SceneContextKey";
@@ -12,15 +13,14 @@ import { AntialiasingMode, createPostPipeline, QualityTierSettingsMap } from "ge
 import { inject, onUnmounted, shallowRef, toValue } from "vue";
 
 // What a post chain draws with: its camera, its renderer and its scene, each read when the chain is built, and the draw
-// it replaces, which the host registers on its own loop. A host draws the frame with the chain's draw, and reports
+// It replaces, which the host registers on its own loop. A host draws the frame with the chain's draw, and reports
 // Whether it drew one
 export interface PostPipelineHost {
-  camera: () => PerspectiveCamera | undefined;
+  camera: () => Camera | undefined;
   draw: (draw: () => boolean) => void;
-  renderer: () => WebGPURenderer | undefined;
+  renderer: () => Renderer | undefined;
   scene: () => Scene;
 }
-
 // The engine's post chain draws each frame in place of the host's plain render of the scene. The camera registers after
 // The canvas mounts, so the chain is built once the camera exists, and rebuilt only when the camera, the tier or the
 // Occlusion's reach changes. Called from a component inside the host's canvas, whose context it reads. The chain is

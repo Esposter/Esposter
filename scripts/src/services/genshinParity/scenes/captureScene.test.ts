@@ -50,7 +50,7 @@ describe("captureScene", () => {
 
     await captureScene(SCREEN, PATH);
 
-    expect(openParityPage).toHaveBeenCalledWith(expect.objectContaining({ isFrameClockHeld: true }));
+    expect(takeOne(vi.mocked(openParityPage).mock.calls, 0)[0].isFrameClockHeld).toBe(true);
     expect(evaluate).toHaveBeenCalledTimes(SETTLE_FRAMES);
     expect(takeOne(evaluate.mock.invocationCallOrder, 0)).toBeLessThan(takeOne(runFor.mock.invocationCallOrder, 0));
   });
