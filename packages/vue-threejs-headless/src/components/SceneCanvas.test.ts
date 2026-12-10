@@ -2,28 +2,31 @@
 import type { WebGPURenderer } from "three/webgpu";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import SceneCanvasHost from "#src/components/SceneCanvasHost.test.vue";
+import SceneCanvasStaticHost from "#src/components/SceneCanvasStaticHost.test.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
-import { defineComponent, h } from "vue";
 
 describe("sceneCanvas", () => {
   test("its pieces mount once the renderer is ready, and ready is emitted", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const onReady = vi.fn<() => void>();
-    const wrapper = mount(SceneCanvas, {
-      attrs: { onReady },
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, renderMode: SceneRenderMode.Manual },
-      slots: { default: () => h(ScenePerspectiveCamera) },
+    const record = vi.fn<() => void>();
+    const wrapper = mount(SceneCanvasHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        record,
+        renderMode: SceneRenderMode.Manual,
+      },
     });
     await flushPromises();
 
-    expect(onReady).toHaveBeenCalledExactlyOnceWith();
+    expect(record).toHaveBeenCalledExactlyOnceWith();
     expect(renderer.render).toHaveBeenCalledTimes(1);
     expect(wrapper.find("canvas").exists()).toBe(true);
   });
@@ -34,6 +37,7 @@ describe("sceneCanvas", () => {
     // Upstream: tres #1096.
     const renderer = createFakeRenderer();
     mount(SceneCanvas, {
+      experimentalVapor: true,
       props: {
         clearAlpha: 0,
         createRenderer: () => renderer as unknown as WebGPURenderer,
@@ -50,15 +54,14 @@ describe("sceneCanvas", () => {
 
     const renderer = createFakeRenderer();
     let updates = 0;
-    const Probe = defineComponent({
-      onUpdated: () => {
-        updates += 1;
+    mount(SceneCanvasStaticHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        record: () => {
+          updates += 1;
+        },
       },
-      render: () => h(ScenePerspectiveCamera),
-    });
-    mount(SceneCanvas, {
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, renderMode: SceneRenderMode.Always },
-      slots: { default: () => h(Probe) },
     });
     await flushPromises();
 
@@ -79,6 +82,7 @@ describe("sceneCanvas", () => {
     vi.stubGlobal("devicePixelRatio", 0.1);
     const renderer = createFakeRenderer();
     const wrapper = mount(SceneCanvas, {
+      experimentalVapor: true,
       props: { createRenderer: () => renderer as unknown as WebGPURenderer, pixelRatio: [0, 1] },
     });
     await flushPromises();

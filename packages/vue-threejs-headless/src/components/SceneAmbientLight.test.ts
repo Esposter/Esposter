@@ -1,20 +1,22 @@
 // @vitest-environment happy-dom
-import SceneAmbientLight from "#src/components/SceneAmbientLight.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneAmbientLightHost from "#src/components/SceneAmbientLightHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { AmbientLight } from "three/webgpu";
 import { assert, describe, expect, test } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 describe("sceneAmbientLight", () => {
   test("a changed intensity reaches the light", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const intensity = shallowRef(0);
-    mountSceneCanvas(renderer, () => [h(ScenePerspectiveCamera), h(SceneAmbientLight, { intensity: intensity.value })]);
+    const wrapper = mount(SceneAmbientLightHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, intensity: 0 },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -25,7 +27,7 @@ describe("sceneAmbientLight", () => {
 
     expect(light.intensity).toBe(0);
 
-    intensity.value = 0.1;
+    await wrapper.setProps({ intensity: 0.1 });
     await nextTick();
 
     expect(light.intensity).toBe(0.1);

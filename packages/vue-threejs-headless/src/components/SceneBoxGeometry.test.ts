@@ -1,24 +1,22 @@
 // @vitest-environment happy-dom
-import SceneBoxGeometry from "#src/components/SceneBoxGeometry.vue";
-import SceneMesh from "#src/components/SceneMesh.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneBoxGeometryHost from "#src/components/SceneBoxGeometryHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh } from "three/webgpu";
 import { assert, describe, expect, test, vi } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 describe("sceneBoxGeometry", () => {
   test("a box that unmounts disposes its geometry and empties its mesh, which no longer draws it", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const show = shallowRef(true);
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      h(SceneMesh, null, () => (show.value ? h(SceneBoxGeometry) : null)),
-    ]);
+    const wrapper = mount(SceneBoxGeometryHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 1 },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -30,7 +28,7 @@ describe("sceneBoxGeometry", () => {
     assert.instanceOf(geometry, BoxGeometry);
     const disposed = vi.spyOn(geometry, "dispose");
 
-    show.value = false;
+    await wrapper.setProps({ show: false });
     await nextTick();
 
     expect(disposed).toHaveBeenCalledExactlyOnceWith();
@@ -41,11 +39,10 @@ describe("sceneBoxGeometry", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const width = shallowRef(0.1);
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      h(SceneMesh, null, () => h(SceneBoxGeometry, { width: width.value })),
-    ]);
+    const wrapper = mount(SceneBoxGeometryHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -57,7 +54,7 @@ describe("sceneBoxGeometry", () => {
     assert.instanceOf(replaced, BoxGeometry);
     const disposed = vi.spyOn(replaced, "dispose");
 
-    width.value = 0.2;
+    await wrapper.setProps({ width: 0.2 });
     await nextTick();
 
     assert.instanceOf(mesh.geometry, BoxGeometry);

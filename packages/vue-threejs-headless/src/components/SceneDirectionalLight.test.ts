@@ -1,24 +1,27 @@
 // @vitest-environment happy-dom
-import SceneDirectionalLight from "#src/components/SceneDirectionalLight.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneDirectionalLightHost from "#src/components/SceneDirectionalLightHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { DirectionalLight } from "three/webgpu";
 import { assert, describe, expect, test, vi } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 describe("sceneDirectionalLight", () => {
   test("a changed intensity and position reach the light", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const intensity = shallowRef(0);
-    const position = shallowRef<readonly [number, number, number]>([0, 0, 0]);
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      h(SceneDirectionalLight, { intensity: intensity.value, position: position.value }),
-    ]);
+    const wrapper = mount(SceneDirectionalLightHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        intensity: 0,
+        position: [0, 0, 0],
+        show: true,
+      },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -27,8 +30,7 @@ describe("sceneDirectionalLight", () => {
     const light = scene.getObjectByProperty("type", "DirectionalLight");
     assert.instanceOf(light, DirectionalLight);
 
-    intensity.value = 0.1;
-    position.value = [0, 0, 0.1];
+    await wrapper.setProps({ intensity: 0.1, position: [0, 0, 0.1] });
     await nextTick();
 
     expect(light.intensity).toBe(0.1);
@@ -39,11 +41,15 @@ describe("sceneDirectionalLight", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const show = shallowRef(true);
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      show.value ? h(SceneDirectionalLight, { intensity: 0 }) : null,
-    ]);
+    const wrapper = mount(SceneDirectionalLightHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        intensity: 0,
+        position: [0, 0, 0],
+        show: true,
+      },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -53,7 +59,7 @@ describe("sceneDirectionalLight", () => {
     assert.instanceOf(light, DirectionalLight);
     const disposed = vi.spyOn(light.shadow, "dispose");
 
-    show.value = false;
+    await wrapper.setProps({ show: false });
     await nextTick();
 
     expect(disposed).toHaveBeenCalledExactlyOnceWith();

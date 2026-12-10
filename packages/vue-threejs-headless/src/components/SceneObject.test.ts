@@ -1,33 +1,33 @@
 // @vitest-environment happy-dom
-import SceneObject from "#src/components/SceneObject.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneObjectHost from "#src/components/SceneObjectHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial } from "three/webgpu";
 import { assert, describe, expect, test } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 describe("sceneObject", () => {
   test("a keyed list of objects keeps every object across a reorder, and a removed one is detached", async () => {
     expect.hasAssertions();
 
     const meshes = [new Mesh(), new Mesh(), new Mesh()];
-    const entries = shallowRef(meshes.map((object, index) => ({ key: `${index}`, object })));
+    const entries = meshes.map((object, index) => ({ key: `${index}`, object }));
     const renderer = createFakeRenderer();
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      ...entries.value.map(({ key, object }) => h(SceneObject, { key, object })),
-    ]);
+    const wrapper = mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, entries },
+    });
     await flushPromises();
 
-    entries.value = entries.value.toReversed();
+    await wrapper.setProps({ entries: entries.toReversed() });
     await nextTick();
     await flushPromises();
 
     expect(meshes.map((mesh) => mesh.parent)).not.toContain(null);
 
-    entries.value = entries.value.slice(0, 2);
+    await wrapper.setProps({ entries: entries.toReversed().slice(0, 2) });
     await nextTick();
     await flushPromises();
 
@@ -43,11 +43,16 @@ describe("sceneObject", () => {
     const group = new Group();
     const instances = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 2);
     const renderer = createFakeRenderer();
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      h(SceneObject, { object: group }),
-      h(SceneObject, { object: instances }),
-    ]);
+    mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        entries: [
+          { key: "group", object: group },
+          { key: "instances", object: instances },
+        ],
+      },
+    });
     await flushPromises();
 
     expect(group.parent).not.toBeNull();
@@ -58,16 +63,15 @@ describe("sceneObject", () => {
     expect.hasAssertions();
 
     const mesh = new Mesh();
-    const visible = shallowRef(true);
     const renderer = createFakeRenderer();
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      visible.value ? h(SceneObject, { object: mesh }) : null,
-    ]);
+    const wrapper = mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, mesh, visible: true },
+    });
     await flushPromises();
     assert.exists(mesh.parent);
 
-    visible.value = false;
+    await wrapper.setProps({ visible: false });
     await nextTick();
     await flushPromises();
 
@@ -79,17 +83,21 @@ describe("sceneObject", () => {
 
     // Upstream: tres #791.
     const mesh = new Mesh();
-    const position = shallowRef<readonly [number, number, number]>([0, 0, 0.1]);
     const renderer = createFakeRenderer();
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera),
-      h(SceneObject, { object: mesh, position: position.value }),
-    ]);
+    const wrapper = mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        mesh,
+        position: [0, 0, 0.1],
+        visible: true,
+      },
+    });
     await flushPromises();
 
     expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
 
-    position.value = [0, 0, -1];
+    await wrapper.setProps({ position: [0, 0, -1] });
     await nextTick();
     await flushPromises();
 

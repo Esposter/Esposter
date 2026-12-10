@@ -1,20 +1,29 @@
 // @vitest-environment happy-dom
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import ScenePerspectiveCameraHost from "#src/components/ScenePerspectiveCameraHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera, Vector3 } from "three/webgpu";
 import { assert, describe, expect, test } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 describe("scenePerspectiveCamera", () => {
   test("a changed fov, near or far is set on the camera, and its projection is rebuilt", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const fov = shallowRef(0.1);
-    const far = shallowRef(0);
-    mountSceneCanvas(renderer, () => [h(ScenePerspectiveCamera, { far: far.value, fov: fov.value })]);
+    const wrapper = mount(ScenePerspectiveCameraHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        far: 0,
+        fov: 0.1,
+        lookAt: [0, 0, 0],
+        position: [0, 0, 0.1],
+        rotation: [0, 0, 0],
+      },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -23,14 +32,14 @@ describe("scenePerspectiveCamera", () => {
     assert.instanceOf(camera, PerspectiveCamera);
 
     const drawn = camera.projectionMatrix.clone();
-    fov.value = -1;
+    await wrapper.setProps({ fov: -1 });
     await nextTick();
 
     expect(camera.fov).toBe(-1);
     expect(camera.projectionMatrix.equals(drawn)).toBe(false);
 
     const rebuilt = camera.projectionMatrix.clone();
-    far.value = -1;
+    await wrapper.setProps({ far: -1 });
     await nextTick();
 
     expect(camera.far).toBe(-1);
@@ -41,10 +50,17 @@ describe("scenePerspectiveCamera", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const rotation = shallowRef<readonly [number, number, number]>([0, 0.1, 0]);
-    mountSceneCanvas(renderer, () => [
-      h(ScenePerspectiveCamera, { lookAt: [0, 0, 0], position: [0, 0, 0.1], rotation: rotation.value }),
-    ]);
+    const wrapper = mount(ScenePerspectiveCameraHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        far: 2000,
+        fov: 50,
+        lookAt: [0, 0, 0],
+        position: [0, 0, 0.1],
+        rotation: [0, 0.1, 0],
+      },
+    });
     await flushPromises();
 
     const [call] = renderer.render.mock.calls;
@@ -58,7 +74,7 @@ describe("scenePerspectiveCamera", () => {
     expect(direction.y).toBeCloseTo(0);
     expect(direction.z).toBeCloseTo(-1);
 
-    rotation.value = [0, -1, 0];
+    await wrapper.setProps({ rotation: [0, -1, 0] });
     await nextTick();
     camera.getWorldDirection(direction);
 

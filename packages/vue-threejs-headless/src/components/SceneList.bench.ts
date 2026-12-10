@@ -1,13 +1,13 @@
 // @vitest-environment happy-dom
-import SceneObject from "#src/components/SceneObject.vue";
-import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneObjectHost from "#src/components/SceneObjectHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { mountSceneCanvas } from "#src/services/mountSceneCanvas.test";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { Mesh } from "three/webgpu";
 import { describe, test } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
+import { nextTick } from "vue";
 
 // A scene with this many pieces in one repeated region, the list the pilot's gate reads
 const INSTANCE_COUNT = 1000;
@@ -15,14 +15,15 @@ const ITERATIONS = 20;
 
 // Each run mounts its own list over a fresh fake renderer and unmounts it, so no run reads another's pieces
 const mountList = async (reverse: boolean) => {
-  const entries = shallowRef(Array.from({ length: INSTANCE_COUNT }, (_value, key) => ({ key, object: new Mesh() })));
-  const wrapper = mountSceneCanvas(createFakeRenderer(), () => [
-    h(ScenePerspectiveCamera),
-    ...entries.value.map(({ key, object }) => h(SceneObject, { key, object })),
-  ]);
+  const renderer = createFakeRenderer();
+  const entries = Array.from({ length: INSTANCE_COUNT }, (_value, index) => ({ key: `${index}`, object: new Mesh() }));
+  const wrapper = mount(SceneObjectHost, {
+    experimentalVapor: true,
+    props: { createRenderer: () => renderer as unknown as WebGPURenderer, entries },
+  });
   await flushPromises();
   if (reverse) {
-    entries.value = entries.value.toReversed();
+    await wrapper.setProps({ entries: entries.toReversed() });
     await nextTick();
     await flushPromises();
   }
