@@ -7,7 +7,7 @@
 
 Headless Vue components and composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no styling of its own.
 
-Use it through a bundler, such as Vite or Nuxt, in the browser. The published build is compiled Vapor code: plain Node cannot import it, and it does not render on a server yet.
+Use it through a bundler, such as Vite or Nuxt, in the browser. The published build is compiled Vapor code, which plain Node cannot import, and no server build is published yet.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs).
 
