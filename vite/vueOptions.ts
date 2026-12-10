@@ -18,6 +18,8 @@ export const VUE_OPTIONS: VueOptions = {
     },
     // A test-only component is named `<Name>.test.vue`, and the casing rule reads its stem as `<Name>.test`.
     // That is neither PascalCase nor kebab-case, so the name before `.test` is the component's; the rule is off for it
+    // @TODO: no upstream issue — ubugeeei-prod/vize: `component-file-name-casing` reads a `*.test.vue` stem as
+    // `<Name>.test`, which no option names; drop this entry once the rule reads the name before `.test`
     { files: ["**/*.test.vue"], linter: { rules: { "vue/component-file-name-casing": "off" } } },
     // A package styled by scoped CSS alone, whose native elements take no attribute HTML leaves undefined. An entry's
     // Options replace the base list rather than extend it, so it carries the template bans too
