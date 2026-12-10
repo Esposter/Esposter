@@ -33,7 +33,7 @@ describe(flattenOutline, () => {
   test("keys stay unique across depths and indexes past ten", () => {
     expect.hasAssertions();
 
-    const tenth = Array.from({ length: 10 }, (_value, index) => createNode("a"));
+    const tenth = Array.from({ length: 10 }, () => createNode("a"));
     const outline = [createNode("a", [createNode("b")]), ...tenth];
     const keys = flattenOutline(outline).map(({ key }) => key);
 
