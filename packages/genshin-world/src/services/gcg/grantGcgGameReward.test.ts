@@ -12,7 +12,7 @@ import { describe, expect, test } from "vitest";
 
 describe(grantGcgGameReward, () => {
   const LUCKY_COIN_NAME_TEXT_ID = "1";
-  const LUCKY_COIN_NAME = "Lucky Coin";
+  const LUCKY_COIN_NAME = "a";
   const GAME_ID = 1103;
   const PLAYER_EXP = 200;
   const LUCKY_COINS = 900;
