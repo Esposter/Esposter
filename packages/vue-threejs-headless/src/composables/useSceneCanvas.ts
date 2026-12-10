@@ -1,15 +1,15 @@
-import type { SceneLoop } from "#src/internal/models/SceneLoop";
+import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
+import type { SceneLoop } from "#src/internal/services/createSceneLoop";
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneSize } from "#src/models/SceneSize";
-import type { WebGPURenderer } from "three/webgpu";
+import type { PerspectiveCamera, WebGPURenderer } from "three/webgpu";
 import type { ShallowRef } from "vue";
 
 import { applySceneRendererOptions } from "#src/internal/services/applySceneRendererOptions";
 import { SCENE_CONTEXT_KEY, SCENE_PARENT_KEY, SCENE_REGISTRY_KEY } from "#src/internal/services/constants";
 import { createDefaultRenderer } from "#src/internal/services/createDefaultRenderer";
 import { createSceneLoop } from "#src/internal/services/createSceneLoop";
-import { createSceneRegistry } from "#src/internal/services/createSceneRegistry";
 import { getContentBox } from "#src/internal/services/getContentBox";
 import { SceneNotReadyError } from "#src/models/SceneNotReadyError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
@@ -30,7 +30,14 @@ export const useSceneCanvas = (
   const { createRenderer = createDefaultRenderer, onError = console.error, renderMode } = options;
   const readRenderMode = (): SceneRenderMode => toValue(renderMode) ?? SceneRenderMode.Always;
   const isReady = shallowRef(false);
-  const registry = createSceneRegistry();
+  // One registry per canvas, so two canvases share no frame, camera or draw
+  const registry: SceneRegistry = {
+    camera: shallowRef<PerspectiveCamera>(),
+    cameras: new Set(),
+    draws: [],
+    frames: new Set(),
+    framesDrawn: new Set(),
+  };
   const scene = new Scene();
   const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
   let renderer: undefined | WebGPURenderer;

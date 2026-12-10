@@ -10,13 +10,13 @@ interface Props {
   clearAlpha?: SceneCanvasOptions["clearAlpha"];
   createRenderer?: (canvas: HTMLCanvasElement) => WebGPURenderer;
   pixelRatio?: readonly [min: number, max: number];
+  hasShadows?: true | undefined;
   renderMode?: SceneRenderMode;
-  shadows?: boolean;
   toneMapping?: ToneMapping;
 }
 
 defineSlots<{ default: () => unknown }>();
-const { clearAlpha, createRenderer, pixelRatio, renderMode, shadows, toneMapping } = defineProps<Props>();
+const { clearAlpha, createRenderer, hasShadows, pixelRatio, renderMode, toneMapping } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 // The renderer and the canvas's clear alpha, shadows and tone mapping are read at mount. The render mode and the pixel
@@ -29,7 +29,7 @@ const context = useSceneCanvas(canvas, {
   },
   pixelRatio: () => pixelRatio,
   renderMode: () => renderMode,
-  shadows,
+  hasShadows,
   toneMapping,
 });
 

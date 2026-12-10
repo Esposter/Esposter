@@ -4,6 +4,7 @@ import type { PropType } from "vue";
 
 import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneObject } from "#src/composables/useSceneObject";
+import { useSceneOwned } from "#src/composables/useSceneOwned";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createScenePiece } from "#src/services/createScenePiece.test";
@@ -141,7 +142,10 @@ describe(useSceneObject, () => {
               createScenePiece(() => {
                 const geometry = new BoxGeometry();
                 const material = new MeshBasicMaterial();
-                useSceneObject(new Mesh(geometry, material), { owned: [geometry, material, {}] });
+                const { own } = useSceneOwned();
+                own(geometry);
+                own(material);
+                useSceneObject(new Mesh(geometry, material));
               }),
             )
           : null,
@@ -170,7 +174,9 @@ describe(useSceneObject, () => {
         visible.value
           ? h(
               createScenePiece(() => {
-                useSceneObject(new Mesh(geometry, material), { owned: [material] });
+                const { own } = useSceneOwned();
+                own(material);
+                useSceneObject(new Mesh(geometry, material));
               }),
             )
           : null,
@@ -195,7 +201,9 @@ describe(useSceneObject, () => {
       props: { object: { required: true, type: Object as PropType<Mesh> } },
       render: () => null,
       setup(props) {
-        useSceneObject(props.object, { owned: [props.object.geometry] });
+        const { own } = useSceneOwned();
+        own(props.object.geometry);
+        useSceneObject(props.object);
       },
     });
     const entries = shallowRef([{ key: "a", object: first }]);
@@ -247,5 +255,60 @@ describe(useSceneObject, () => {
     assert.exists(context);
 
     expect(context.scene.children).toStrictEqual(meshes);
+  });
+
+  test("a scene piece applies its transform props to its object", async () => {
+    expect.hasAssertions();
+
+    const mesh = new Mesh();
+    const position = shallowRef<readonly [number, number, number]>([0, 0, 0.1]);
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        h(
+          createScenePiece(() => {
+            useSceneObject(mesh, () => ({ position: position.value }));
+          }),
+        ),
+    );
+    await flushPromises();
+
+    expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
+
+    position.value = [0, 0, 0.2];
+    await nextTick();
+
+    expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.2]);
+  });
+
+  test("a late-loaded object attaches when it arrives", async () => {
+    expect.hasAssertions();
+
+    const mesh = new Mesh();
+    const loaded = shallowRef<Mesh | undefined>();
+    let context: SceneContext | undefined;
+    mountSceneHost(
+      createFakeRenderer(),
+      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
+      () =>
+        h(
+          createScenePiece(() => {
+            useSceneObject(loaded);
+          }),
+        ),
+      (sceneContext) => {
+        context = sceneContext;
+      },
+    );
+    await flushPromises();
+    assert.exists(context);
+
+    expect(context.scene.children).toStrictEqual([]);
+
+    loaded.value = mesh;
+    await nextTick();
+
+    expect(context.scene.children).toStrictEqual([mesh]);
   });
 });

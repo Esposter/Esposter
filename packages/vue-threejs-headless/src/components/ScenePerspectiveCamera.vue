@@ -2,7 +2,6 @@
 import type { SceneTransform } from "#src/models/SceneTransform";
 
 import { useSceneCamera } from "#src/composables/useSceneCamera";
-import { useSceneTransform } from "#src/composables/useSceneTransform";
 import { PerspectiveCamera } from "three/webgpu";
 import { watchEffect } from "vue";
 
@@ -15,11 +14,10 @@ interface Props extends SceneTransform {
   near?: number;
 }
 
-const { far, fov, lookAt, near, position, renderOrder, rotation, scale, visible = true } = defineProps<Props>();
+const { far, fov, isVisible = true, lookAt, near, position, renderOrder, rotation, scale } = defineProps<Props>();
 // The aspect is the canvas's, which the canvas sets on attach and on each resize
 const camera = new PerspectiveCamera();
-useSceneCamera(camera);
-useSceneTransform(camera, () => ({ position, renderOrder, rotation: lookAt ? undefined : rotation, scale, visible }));
+useSceneCamera(camera, () => ({ isVisible, position, renderOrder, rotation: lookAt ? undefined : rotation, scale }));
 if (lookAt) camera.lookAt(...lookAt);
 // The projection is rebuilt on each change of the lens, so a changed fov, near or far reaches the next frame
 watchEffect(() => {

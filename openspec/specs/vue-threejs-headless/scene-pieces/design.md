@@ -32,7 +32,7 @@ The rejected alternatives were an explicit `context` option on each composable, 
 
 Each canvas has one loop. In always mode the renderer is handed the frame function, so the next animation tick runs it. In manual mode `advance()` runs it, and the renderer is not handed a loop at all.
 
-- A frame reads the clock once, then runs the frame callbacks in registration order, then draws, then runs the after-draw callbacks. Every callback gets the same clock.
+- A frame reads the clock once, then runs the frame callbacks in registration order, then draws, then runs the after-draw callbacks. Every callback gets the same clock, which carries the canvas's active camera for the frame, undefined when none is mounted, so a callback needs no context to read the camera.
 - A replaced draw from `useSceneDraw` stands in for the default draw while its piece is mounted. A draw that returns false leaves the frame owed. Each registration is its own entry, so a draw registered by two pieces is two entries, and unmounting one piece removes only its own.
 - The ready signal fires once, after the first frame that drew. A manual canvas draws its owed frame when it becomes ready, with no timer. Switching from manual to always hands the renderer the frame, so the next tick draws the owed frame by construction.
 - A frame with no active camera draws nothing and reports `SceneCameraMissingError` through `onError`, once until a frame draws.
@@ -46,7 +46,7 @@ A resize observer on the canvas's parent sets the renderer's size, its pixel rat
 
 ## Ownership and teardown
 
-A piece disposes the resources it owns once, when its scope ends, through one path: the entries of an object's `owned` option, and a geometry or material the piece makes for its mesh, which it hands to the same path. An entry with no `dispose` is skipped. A geometry piece also empties its mesh's geometry when it unmounts, so a mesh never draws a geometry that was disposed. A piece never disposes a resource it was handed, and it never clones or rewrites the object it attaches.
+A piece disposes the resources it owns once, when its scope ends, through one path: `useSceneOwned`, whose `own` takes each resource the piece creates, including a geometry or material it makes for its mesh. A resource created after the piece's scope has ended is disposed at once, since nothing else would dispose it. A box piece rebuilds its geometry when its size changes, and disposes the box it replaces at that moment. A geometry piece also empties its mesh's geometry when it unmounts, so a mesh never draws a geometry that was disposed. A piece never disposes a resource it was handed, including an object a ref or getter yields, and it never clones or rewrites the object it attaches.
 
 The host's teardown clears the frame lists, the cameras and the draw override, and releases the renderer: the loop is stopped and the renderer disposed, both started in one tick. A piece's teardown removes its object and disposes its owned resources. Each step is idempotent, so the two sides may run in either order. A piece's scope can end before the host's, or after it, and each resource is released once either way.
 

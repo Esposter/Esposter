@@ -9,6 +9,7 @@ import { useSceneCanvas } from "#src/composables/useSceneCanvas";
 import { useSceneContext } from "#src/composables/useSceneContext";
 import { useSceneFrame } from "#src/composables/useSceneFrame";
 import { useSceneObject } from "#src/composables/useSceneObject";
+import { useSceneOwned } from "#src/composables/useSceneOwned";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
@@ -198,7 +199,9 @@ describe(useSceneCanvas, () => {
       () =>
         h(
           createScenePiece(() => {
-            useSceneObject(new Mesh(geometry), { owned: [geometry] });
+            const { own } = useSceneOwned();
+            own(geometry);
+            useSceneObject(new Mesh(geometry));
           }),
         ),
     );
@@ -221,7 +224,9 @@ describe(useSceneCanvas, () => {
     const pieceScope = effectScope();
     const Piece = createScenePiece(() => {
       pieceScope.run(() => {
-        useSceneObject(new Mesh(geometry), { owned: [geometry] });
+        const { own } = useSceneOwned();
+        own(geometry);
+        useSceneObject(new Mesh(geometry));
       });
     });
     const wrapper = mountSceneHost(

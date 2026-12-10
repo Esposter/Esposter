@@ -1,4 +1,3 @@
-import type { SceneLoop } from "#src/internal/models/SceneLoop";
 import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneClock } from "#src/models/SceneClock";
@@ -13,6 +12,16 @@ import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { getResult, getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { toValue } from "vue";
+
+// The frame of one canvas, as the canvas composable drives it
+export interface SceneLoop {
+  advance: () => void;
+  begin: () => Promise<void>;
+  redraw: () => void;
+  reportNoArea: () => void;
+  resize: (box: { height: number; width: number }) => boolean;
+  setMode: (mode: SceneRenderMode) => void;
+}
 
 // The frame of one canvas: its clock, its callbacks in order, its draw and its sizing. Made once the renderer is ready
 export const createSceneLoop = (
@@ -60,7 +69,7 @@ export const createSceneLoop = (
     start ??= time;
     const delta = previous === undefined ? 0 : (time - previous) / MILLISECONDS_PER_SECOND;
     previous = time;
-    return { delta, elapsed: (time - start) / MILLISECONDS_PER_SECOND };
+    return { camera: registry.camera.value, delta, elapsed: (time - start) / MILLISECONDS_PER_SECOND };
   };
   // A failing step is reported and the frame goes on: the callbacks after it still run, and the draw still happens
   const runIsolated = (run: () => void): void => {

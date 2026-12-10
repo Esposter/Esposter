@@ -4,6 +4,7 @@ import type { SceneContext } from "#src/models/SceneContext";
 
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneFrame } from "#src/composables/useSceneFrame";
+import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createScenePiece } from "#src/services/createScenePiece.test";
@@ -70,14 +71,67 @@ describe(useSceneFrame, () => {
     expect(calls).toStrictEqual(["first", "second", "draw", "first", "second", "draw"]);
     expect(clocks).toStrictEqual([
       [
-        { delta: 0, elapsed: 0 },
-        { delta: 0.001, elapsed: 0.001 },
+        { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
+        { camera: expect.any(PerspectiveCamera), delta: 0.001, elapsed: 0.001 },
       ],
       [
-        { delta: 0, elapsed: 0 },
-        { delta: 0.001, elapsed: 0.001 },
+        { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
+        { camera: expect.any(PerspectiveCamera), delta: 0.001, elapsed: 0.001 },
       ],
     ]);
+  });
+
+  // Upstream: tres #607, #633.
+  test("a frame callback reads the active camera of its own canvas", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const camera = new PerspectiveCamera();
+    const clocks: SceneClock[] = [];
+    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
+      h("div", [
+        h(
+          createScenePiece(() => {
+            useSceneCamera(camera);
+          }),
+        ),
+        h(
+          createScenePiece(() => {
+            useSceneFrame((clock) => {
+              clocks.push(clock);
+            });
+          }),
+        ),
+      ]),
+    );
+    await flushPromises();
+
+    renderer.tick();
+
+    expect(clocks).toStrictEqual([{ camera, delta: 0, elapsed: 0 }]);
+  });
+
+  test("a frame callback reads no camera when none is mounted", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const onError = vi.fn<(error: unknown) => void>();
+    const clocks: SceneClock[] = [];
+    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
+      h(
+        createScenePiece(() => {
+          useSceneFrame((clock) => {
+            clocks.push(clock);
+          });
+        }),
+      ),
+    );
+    await flushPromises();
+
+    renderer.tick();
+
+    expect(clocks).toStrictEqual([{ camera: undefined, delta: 0, elapsed: 0 }]);
+    expect(onError).toHaveBeenCalledExactlyOnceWith(expect.any(SceneCameraMissingError));
   });
 
   // Upstream: tres #202.
@@ -176,8 +230,8 @@ describe(useSceneFrame, () => {
     context.advance();
 
     expect(clocks).toStrictEqual([
-      { delta: 0, elapsed: 0 },
-      { delta: 0, elapsed: 0.001 },
+      { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
+      { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0.001 },
     ]);
   });
 });

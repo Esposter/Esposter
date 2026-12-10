@@ -1,13 +1,13 @@
 import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { WebGPURenderer } from "three/webgpu";
 
-// The canvas props that the renderer takes after its factory. Shadows are switched on by a host that asks for them; a
-// Host that does not ask, or a Boolean prop Vue reads as false, leaves the factory's shadow map as it made it
+// The canvas options that the renderer takes after its factory. A host that asks for shadows switches the shadow map on,
+// and one that does not leaves the factory's shadow map as it made it
 export const applySceneRendererOptions = (
   renderer: WebGPURenderer,
-  { clearAlpha, shadows, toneMapping }: Pick<SceneCanvasOptions, "clearAlpha" | "shadows" | "toneMapping">,
+  { clearAlpha, hasShadows, toneMapping }: Pick<SceneCanvasOptions, "clearAlpha" | "hasShadows" | "toneMapping">,
 ): void => {
   if (clearAlpha !== undefined) renderer.setClearAlpha(clearAlpha);
-  if (shadows) renderer.shadowMap.enabled = true;
+  if (hasShadows) renderer.shadowMap.enabled = true;
   if (toneMapping !== undefined) renderer.toneMapping = toneMapping;
 };

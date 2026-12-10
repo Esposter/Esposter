@@ -36,4 +36,33 @@ describe("sceneBoxGeometry", () => {
     expect(disposed).toHaveBeenCalledExactlyOnceWith();
     expect(mesh.geometry).not.toBe(geometry);
   });
+
+  test("a box piece rebuilds its geometry when its size changes, and releases the one it replaces", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const width = shallowRef(0.1);
+    mountSceneCanvas(renderer, () => [
+      h(ScenePerspectiveCamera),
+      h(SceneMesh, null, () => h(SceneBoxGeometry, { width: width.value })),
+    ]);
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+    const replaced = mesh.geometry;
+    assert.instanceOf(replaced, BoxGeometry);
+    const disposed = vi.spyOn(replaced, "dispose");
+
+    width.value = 0.2;
+    await nextTick();
+
+    assert.instanceOf(mesh.geometry, BoxGeometry);
+    expect(mesh.geometry).not.toBe(replaced);
+    expect(mesh.geometry.parameters.width).toBe(0.2);
+    expect(disposed).toHaveBeenCalledExactlyOnceWith();
+  });
 });

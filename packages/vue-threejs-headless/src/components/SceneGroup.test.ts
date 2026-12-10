@@ -38,7 +38,7 @@ describe("sceneGroup", () => {
     assert.instanceOf(mesh.material, MeshStandardMaterial);
   });
 
-  test("a group and the mesh under it are drawn when no visible prop is given", async () => {
+  test("a group and the mesh under it are drawn when no isVisible prop is given", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();

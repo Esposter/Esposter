@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { useSceneOwned } from "#src/composables/useSceneOwned";
 import { injectSceneMesh } from "#src/internal/services/injectSceneMesh";
-import { ownSceneResources } from "#src/internal/services/ownSceneResources";
 import { MeshStandardMaterial } from "three/webgpu";
 import { watchEffect } from "vue";
 
@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { color } = defineProps<Props>();
-const material = new MeshStandardMaterial();
+const { own } = useSceneOwned();
+const material = own(new MeshStandardMaterial());
 injectSceneMesh().material = material;
 watchEffect(() => {
   if (color !== undefined) material.color.set(color);
 });
-ownSceneResources([material]);
 </script>
 
 <template></template>

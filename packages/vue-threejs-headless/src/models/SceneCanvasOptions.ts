@@ -18,8 +18,8 @@ export interface SceneCanvasOptions {
   pixelRatio?: MaybeRefOrGetter<readonly [min: number, max: number] | undefined> | undefined;
   // Absent, always
   renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined;
-  // Set after the renderer is made. Absent, the renderer's own
-  shadows?: boolean | undefined;
+  // Turns the shadow map on, set after the renderer is made. Absent, the factory's shadow map is left as it made it
+  hasShadows?: true | undefined;
   // Set after the renderer is made. Absent, the renderer's own
   toneMapping?: ToneMapping | undefined;
 }

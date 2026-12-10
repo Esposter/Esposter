@@ -19,10 +19,10 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-- `SceneCanvas` is the canvas host: it renders its default slot once its renderer is ready, and every option it takes has a default, so a bare `<SceneCanvas>` draws with WebGPU.
-- `SceneGroup`, `SceneObject`, `SceneMesh`, `SceneBoxGeometry`, `SceneStandardMaterial`, `ScenePerspectiveCamera`, `SceneAmbientLight` and `SceneDirectionalLight` are the scene pieces. Each attaches its object to the one above it, and each takes the transform props `position`, `rotation`, `scale`, `visible` and `renderOrder`.
+- `SceneCanvas` is the canvas host: it renders one wrapper `div` around its `<canvas>`, which the resize observer watches, and it renders its default slot once its renderer is ready. Every option it takes has a default, so a bare `<SceneCanvas>` draws with WebGPU.
+- `SceneGroup`, `SceneObject`, `SceneMesh`, `SceneBoxGeometry`, `SceneStandardMaterial`, `ScenePerspectiveCamera`, `SceneAmbientLight` and `SceneDirectionalLight` are the scene pieces. Each attaches its object to the one above it, and each takes the transform props `position`, `rotation`, `scale`, `isVisible` and `renderOrder`.
 - `useSceneCanvas(canvas, options)` is the composable under `SceneCanvas`, for a host written in script. It returns the context its pieces read.
-- `useSceneContext()`, `useSceneObject`, `useSceneGroup`, `useSceneCamera` and `useSceneTransform` are the composables the pieces call.
+- `useSceneContext()`, `useSceneObject`, `useSceneGroup` and `useSceneCamera` are the composables the pieces call, and `useSceneOwned` returns the `own` function that disposes what a piece created.
 - `useSceneFrame`, `useSceneFrameDrawn` and `useSceneDraw` run per-frame callbacks before or after the draw, or replace the draw.
 
 ## <a name="getting-started">🚀 Getting Started</a>
