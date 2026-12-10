@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "app/components/Ui/Button.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 558.7221800000001,
+              "name": "mount 1,000 buttons",
+              "p99": 702.0422109999995,
+              "rme": 4.930700786853311,
+              "sampleCount": 20
+            },
+            {
+              "mean": 1070.2923499999993,
+              "name": "mount 1,000 buttons, then reverse them",
+              "p99": 1951.7604579999977,
+              "rme": 11.44985287739959,
+              "sampleCount": 20
+            }
+          ],
+          "fullName": "uiButton > a list of 1,000 buttons"
+        }
+      ]
+    }
+  ]
+}
