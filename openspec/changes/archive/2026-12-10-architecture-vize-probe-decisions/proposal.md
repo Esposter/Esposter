@@ -11,5 +11,6 @@ tell which decision the owner made.
 ## What Changes
 
 For each of the 21 rows, whether the "reject" in the archive stands or the "adopt after a fix" the probe recorded does is
-decided, by the recommended option: the reject stands for all 21. The change carries no spec delta. The decision is
-recorded in `design.md`, and no rollout is left open, so `tasks.md` holds only the decision.
+decided, by the recommended option: the reject stands for 20 rows, and `vue/no-v-html` is deferred to its own page. The
+change carries no spec delta. The decision is recorded in `design.md`, and no rollout is left open, so `tasks.md` holds
+only the decision.
