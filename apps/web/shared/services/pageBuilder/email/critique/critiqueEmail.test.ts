@@ -60,9 +60,9 @@ const createDocument = (content: MjmlSectionNode[]): EmailDocumentInput => ({
 });
 
 describe(critiqueEmail, () => {
-  const TEST_UNREADABLE_VALUE = "not-a-colour";
-  const TEST_EXACT_RATIO_VALUE = "exact-ratio";
-  const TEST_BLACK_VALUE = "black";
+  const TEST_UNREADABLE_VALUE = "a";
+  const TEST_EXACT_RATIO_VALUE = "b";
+  const TEST_BLACK_VALUE = "c";
   // The grey whose relative luminance is 0.175, so its ratio with black is exactly 4.5 to 1
   const TEST_EXACT_RATIO_COLOR = [0.4553306431077955, 0.4553306431077955, 0.4553306431077955] as const;
   const TEST_HEADING_LEVEL_ONE = 1;

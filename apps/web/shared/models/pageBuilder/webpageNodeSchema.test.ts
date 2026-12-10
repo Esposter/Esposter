@@ -22,8 +22,8 @@ describe("webpageNodeSchema", () => {
         props: {
           elementId: "",
           href: "https://example.com/",
-          id: "button",
-          label: "Button",
+          id: "a",
+          label: "a",
           style: STYLE,
           target: ButtonTarget.SameTab,
         },
@@ -34,21 +34,14 @@ describe("webpageNodeSchema", () => {
           elementId: "",
           endsAt: Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC").toPlainDate().toString(),
           endText: "",
-          id: "countdown",
+          id: "b",
           style: STYLE,
         },
         type: WebpageNodeType.Countdown,
       },
-      { props: { elementId: "", html: "", id: "custom-html", style: STYLE }, type: WebpageNodeType.CustomHtml },
+      { props: { elementId: "", html: "", id: "c", style: STYLE }, type: WebpageNodeType.CustomHtml },
       {
-        props: {
-          alt: "Image",
-          decorative: false,
-          elementId: "",
-          id: "image",
-          src: "https://example.com/",
-          style: STYLE,
-        },
+        props: { alt: "a", decorative: false, elementId: "", id: "d", src: "https://example.com/", style: STYLE },
         type: WebpageNodeType.Image,
       },
       {
@@ -57,10 +50,10 @@ describe("webpageNodeSchema", () => {
             {
               props: {
                 children: [
-                  { props: { children: [], elementId: "", id: "column", style: STYLE }, type: WebpageNodeType.Column },
+                  { props: { children: [], elementId: "", id: "e", style: STYLE }, type: WebpageNodeType.Column },
                 ],
                 elementId: "",
-                id: "columns",
+                id: "f",
                 style: STYLE,
               },
               type: WebpageNodeType.Columns,
@@ -69,39 +62,36 @@ describe("webpageNodeSchema", () => {
               props: {
                 children: [
                   {
-                    props: { children: [], elementId: "", id: "tab", label: "Tab", style: STYLE },
+                    props: { children: [], elementId: "", id: "g", label: "a", style: STYLE },
                     type: WebpageNodeType.Tab,
                   },
                 ],
                 elementId: "",
-                id: "tabs",
+                id: "h",
                 style: STYLE,
               },
               type: WebpageNodeType.Tabs,
             },
           ],
           elementId: "",
-          id: "section",
+          id: "i",
           style: STYLE,
           tag: HtmlTag.Section,
         },
         type: WebpageNodeType.Section,
       },
       {
-        props: { elementId: "", id: "survey-invite", label: "Survey", style: STYLE, surveyId: NO_SURVEY_ID },
+        props: { elementId: "", id: "j", label: "a", style: STYLE, surveyId: NO_SURVEY_ID },
         type: WebpageNodeType.SurveyInvite,
       },
       {
-        props: { content: { content: [{ type: "paragraph" }], type: "doc" }, elementId: "", id: "text", style: STYLE },
+        props: { content: { content: [{ type: "paragraph" }], type: "doc" }, elementId: "", id: "k", style: STYLE },
         type: WebpageNodeType.Text,
       },
+      { props: { elementId: "", id: "l", label: "a", style: STYLE, text: "a" }, type: WebpageNodeType.Tooltip },
+      { props: { elementId: "", id: "m", style: STYLE, texts: ["a"] }, type: WebpageNodeType.TypedText },
       {
-        props: { elementId: "", id: "tooltip", label: "Tooltip", style: STYLE, text: "Tooltip" },
-        type: WebpageNodeType.Tooltip,
-      },
-      { props: { elementId: "", id: "typed-text", style: STYLE, texts: ["Text"] }, type: WebpageNodeType.TypedText },
-      {
-        props: { elementId: "", id: "video", src: "https://example.com/", style: STYLE, title: "Video" },
+        props: { elementId: "", id: "n", src: "https://example.com/", style: STYLE, title: "a" },
         type: WebpageNodeType.Video,
       },
     ]);
