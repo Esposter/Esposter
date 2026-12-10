@@ -8,14 +8,14 @@ import { parseJsonObject } from "#src/services/parseJsonObject";
 import { describe, expect, test } from "vitest";
 
 describe(getSessionStartOutput, () => {
-  const description = "description";
-  const headline = "headline";
-  const note = "note";
-  const greeting = "greeting";
-  const signOff = "signOff";
-  const habit = "habit";
+  const description = "a";
+  const headline = "b";
+  const note = "c";
+  const greeting = "d";
+  const signOff = "e";
+  const habit = "f";
   // The session-start output never reads the voice or the verbs; production owns what those are
-  const personaCard: PersonaCard = { greeting, habits: [habit], signOff, verbs: ["verb"] };
+  const personaCard: PersonaCard = { greeting, habits: [habit], signOff, verbs: ["a"] };
   const bareCard: Card = { description: "", greeting: "", headline, note: "", personaCard: undefined };
 
   test("shows the person the nameplate, the note and the greeting, and hands the model the lore and the habits", () => {
@@ -40,7 +40,7 @@ describe(getSessionStartOutput, () => {
     expect.hasAssertions();
 
     const card: Card = { description: "", greeting, headline, note, personaCard: undefined };
-    const remark = "remark";
+    const remark = "g";
 
     expect(getSessionStartOutput(card, [remark, "", remark], DEFAULT_LANGUAGE, DEFAULT_LANGUAGE)).toBe(
       JSON.stringify({

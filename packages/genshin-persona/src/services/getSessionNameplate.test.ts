@@ -9,19 +9,9 @@ import { describe, expect, test } from "vitest";
 describe(getSessionNameplate, () => {
   const sessionId = "sessionId";
   const todayIsoDate = TEST_EPOCH_DATE.toString();
-  const pickRecord: PickRecord = {
-    displayName: "pickRecord",
-    element: "",
-    isoDate: todayIsoDate,
-    name: "pickRecord",
-    sessionId,
-  };
-  const pin: Nameplate = { displayName: "pin", element: "", name: "pin" };
-  const birthdayCharacter = createCharacter({
-    birthday: "1/1",
-    displayName: "birthdayCharacter",
-    name: "birthdayCharacter",
-  });
+  const pickRecord: PickRecord = { displayName: "a", element: "", isoDate: todayIsoDate, name: "a", sessionId };
+  const pin: Nameplate = { displayName: "b", element: "", name: "b" };
+  const birthdayCharacter = createCharacter({ birthday: "1/1", displayName: "c", name: "c" });
   const roster = [birthdayCharacter];
 
   test("names the session's own record over the pin and the pick", () => {

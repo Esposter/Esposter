@@ -5,7 +5,7 @@ describe(parseJsonObject, () => {
   test("reads an object root back whole", () => {
     expect.hasAssertions();
 
-    expect(parseJsonObject('{"key":"key"}')).toStrictEqual({ key: "key" });
+    expect(parseJsonObject('{"a":"a"}')).toStrictEqual({ a: "a" });
   });
 
   test.each(["null", "[]", '""', "0"])("drops the %s root its reader cannot destructure", (text) => {

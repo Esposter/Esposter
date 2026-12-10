@@ -5,19 +5,19 @@ import { getSpinner } from "#src/services/getSpinner";
 import { describe, expect, test } from "vitest";
 
 describe(getSpinner, () => {
-  const displayName = "胡桃";
-  const character = { description: "description", displayName };
-  const baseVerbs = ["baseVerb"];
-  const verbs = ["verb"];
-  const lines: VoiceLine[] = [{ text: "line", title: "title" }];
+  const displayName = "a";
+  const character = { description: "b", displayName };
+  const baseVerbs = ["c"];
+  const verbs = ["d"];
+  const lines: VoiceLine[] = [{ text: "e", title: "f" }];
 
   test("puts the base verbs ahead of the character's and their lines under their name", () => {
     expect.hasAssertions();
 
     expect(getSpinner(baseVerbs, character, verbs, lines)).toStrictEqual({
       label: displayName,
-      tips: ["line"],
-      verbs: ["baseVerb", "verb"],
+      tips: ["e"],
+      verbs: ["c", "d"],
     });
   });
 
@@ -25,11 +25,11 @@ describe(getSpinner, () => {
     expect.hasAssertions();
 
     const longLines: VoiceLine[] = [
-      { text: `line. ${"b".repeat(MAX_SPINNER_TIP_LENGTH)}`, title: "title" },
-      { text: "b".repeat(MAX_SPINNER_TIP_LENGTH + 1), title: "title" },
+      { text: `e. ${"b".repeat(MAX_SPINNER_TIP_LENGTH)}`, title: "f" },
+      { text: "b".repeat(MAX_SPINNER_TIP_LENGTH + 1), title: "f" },
     ];
 
-    expect(getSpinner(baseVerbs, character, verbs, longLines).tips).toStrictEqual(["line."]);
+    expect(getSpinner(baseVerbs, character, verbs, longLines).tips).toStrictEqual(["e."]);
   });
 
   test("caps the tips the session holds", () => {
@@ -37,7 +37,7 @@ describe(getSpinner, () => {
 
     const manyLines = Array.from({ length: MAX_SPINNER_TIP_COUNT + 1 }, (_value, index) => ({
       text: `${index}`,
-      title: "title",
+      title: "f",
     }));
 
     expect(getSpinner(baseVerbs, character, verbs, manyLines).tips).toHaveLength(MAX_SPINNER_TIP_COUNT);
@@ -46,10 +46,6 @@ describe(getSpinner, () => {
   test("shows the description under the name for a character with no lines", () => {
     expect.hasAssertions();
 
-    expect(getSpinner(baseVerbs, character, [], [])).toStrictEqual({
-      label: displayName,
-      tips: ["description"],
-      verbs: ["baseVerb"],
-    });
+    expect(getSpinner(baseVerbs, character, [], [])).toStrictEqual({ label: displayName, tips: ["b"], verbs: ["c"] });
   });
 });

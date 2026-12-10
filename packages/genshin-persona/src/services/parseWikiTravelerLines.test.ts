@@ -21,7 +21,7 @@ describe(parseWikiTravelerLines, () => {
     expect.hasAssertions();
 
     expect(
-      parseWikiTravelerLines(wikitext, "name", { gender: TravelerGender.Female, namePlaceholder: "{character2}" }),
-    ).toStrictEqual([{ stem: "name b", text: "b b.", title: "b" }]);
+      parseWikiTravelerLines(wikitext, "a", { gender: TravelerGender.Female, namePlaceholder: "{character2}" }),
+    ).toStrictEqual([{ stem: "a b", text: "b b.", title: "b" }]);
   });
 });

@@ -10,7 +10,7 @@ describe(getReferencePath, () => {
   test("caches the clip under its dub by its own stem", () => {
     expect.hasAssertions();
 
-    expect(getReferencePath("stem", VoiceLanguage.English)).toBe(join(languageDirectory, "stem.ogg"));
+    expect(getReferencePath("a", VoiceLanguage.English)).toBe(join(languageDirectory, "a.ogg"));
   });
 
   // `join` only walks a "\" out of the directory on Windows, so the stem is asserted rather than the platform's
