@@ -34,17 +34,17 @@ describe(readLevelOfDetailParts, () => {
     expect.hasAssertions();
 
     const placements = [
-      createPlacement("Tower_Lod0", "near", ["stone", "ground"]),
-      createPlacement("Tower_Lod1", "near", ["stone", "ground"]),
-      createPlacement("Tower_Lod1", "far", ["ground", "stone"]),
-      createPlacement("Tower_Lod2", "farthest", ["ground"]),
+      createPlacement("Tower_Lod0", "a", ["a", "b"]),
+      createPlacement("Tower_Lod1", "a", ["a", "b"]),
+      createPlacement("Tower_Lod1", "b", ["b", "a"]),
+      createPlacement("Tower_Lod2", "c", ["b"]),
     ];
     const { meshPathMap, partPlacements } = readLevelOfDetailParts(placements, meshRegex, directory);
 
     expect(partPlacements.map(({ father, part }) => ({ father, part }))).toStrictEqual([
-      { father: "near", part: "Tower" },
-      { father: "far", part: "Tower" },
-      { father: "farthest", part: "Tower_Lod2" },
+      { father: "a", part: "Tower" },
+      { father: "b", part: "Tower" },
+      { father: "c", part: "Tower_Lod2" },
     ]);
     expect(meshPathMap).toStrictEqual(
       new Map([
@@ -58,16 +58,16 @@ describe(readLevelOfDetailParts, () => {
     expect.hasAssertions();
 
     const placements = [
-      createPlacement("Tower_Lod0", "gilded", ["stone", "gold"]),
-      createPlacement("Tower_Lod0", "plain", ["stone"]),
-      createPlacement("Tower_Lod1", "far", ["stone"]),
+      createPlacement("Tower_Lod0", "a", ["a", "c"]),
+      createPlacement("Tower_Lod0", "b", ["a"]),
+      createPlacement("Tower_Lod1", "c", ["a"]),
     ];
     const { meshPathMap, partPlacements } = readLevelOfDetailParts(placements, meshRegex, directory);
 
     expect(partPlacements.map(({ father, part }) => ({ father, part }))).toStrictEqual([
-      { father: "gilded", part: "Tower" },
-      { father: "plain", part: "Tower_Lod0" },
-      { father: "far", part: "Tower_Lod0" },
+      { father: "a", part: "Tower" },
+      { father: "b", part: "Tower_Lod0" },
+      { father: "c", part: "Tower_Lod0" },
     ]);
     expect(meshPathMap).toStrictEqual(
       new Map([

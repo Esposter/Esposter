@@ -22,7 +22,7 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => {
 
 describe(readRegionLandmarks, () => {
   const INSTALL_VERSION = "a";
-  const REGION_PATH = join(WORLD_DATA_ROOT, "data", "regions", "liyue.json");
+  const REGION_PATH = join(WORLD_DATA_ROOT, "data", "regions", "a.json");
   const LANDMARK = { id: "fixture-landmark" };
 
   beforeEach(async () => {
