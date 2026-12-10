@@ -32,7 +32,7 @@ export const attachSceneObject = (
       if (position) target.position.set(...position);
       if (rotation) target.rotation.set(...rotation);
       if (scale) target.scale.set(...scale);
-      target.visible = isVisible !== false;
+      if (isVisible !== undefined) target.visible = isVisible;
       if (renderOrder !== undefined) target.renderOrder = renderOrder;
     });
 };
