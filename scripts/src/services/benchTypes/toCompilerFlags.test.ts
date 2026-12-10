@@ -9,23 +9,23 @@ describe(toCompilerFlags, () => {
     expect(
       toCompilerFlags({
         composite: true,
-        customConditions: ["source"],
+        customConditions: ["a"],
         incremental: true,
-        lib: ["esnext", "dom"],
+        lib: ["b", "c"],
         noEmit: true,
         noUnusedLocals: true,
         strict: false,
-        target: "esnext",
+        target: "b",
         types: [],
       }),
     ).toStrictEqual([
       "--customConditions",
-      "source",
+      "a",
       "--lib",
-      "esnext,dom",
+      "b,c",
       "--noEmit",
       "--target",
-      "esnext",
+      "b",
       "--typeRoots",
       EMPTY_TYPE_ROOTS_DIRECTORY,
     ]);
@@ -34,6 +34,6 @@ describe(toCompilerFlags, () => {
   test("a named list of types replaces the empty type roots", () => {
     expect.hasAssertions();
 
-    expect(toCompilerFlags({ types: ["node"] })).toStrictEqual(["--types", "node"]);
+    expect(toCompilerFlags({ types: ["d"] })).toStrictEqual(["--types", "d"]);
   });
 });

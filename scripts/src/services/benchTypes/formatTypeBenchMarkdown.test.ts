@@ -8,8 +8,8 @@ describe(formatTypeBenchMarkdown, () => {
     expect(
       formatTypeBenchMarkdown(
         [
-          { instantiations: 20, name: "Alpha", types: 1 },
-          { instantiations: 4, name: "LongerName", types: 300 },
+          { instantiations: 20, name: "a", types: 1 },
+          { instantiations: 4, name: "bb", types: 300 },
         ],
         "1.0.0",
       ),
@@ -22,10 +22,10 @@ describe(formatTypeBenchMarkdown, () => {
         "",
         "Compiler: `tsrs@1.0.0`",
         "",
-        "| case       | types | instantiations |",
-        "| ---------- | ----- | -------------- |",
-        "| Alpha      | 1     | 20             |",
-        "| LongerName | 300   | 4              |",
+        "| case | types | instantiations |",
+        "| ---- | ----- | -------------- |",
+        "| a    | 1     | 20             |",
+        "| bb   | 300   | 4              |",
         "",
       ].join("\n"),
     );

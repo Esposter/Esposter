@@ -5,9 +5,9 @@ describe(subtractTypeBenchCounts, () => {
   test("a case's counts less the baseline's, per count", () => {
     expect.hasAssertions();
 
-    expect(subtractTypeBenchCounts({ instantiations: 10, types: 7 }, { instantiations: 4, types: 2 })).toStrictEqual({
-      instantiations: 6,
-      types: 5,
+    expect(subtractTypeBenchCounts({ instantiations: 3, types: 2 }, { instantiations: 1, types: 1 })).toStrictEqual({
+      instantiations: 2,
+      types: 1,
     });
   });
 });

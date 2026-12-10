@@ -10,25 +10,20 @@ describe(getErrorLines, () => {
     const prefix = `Lint\tRun lint\t${timestamp}`;
     const log = [
       `${prefix} packages/follow-ups lint: Done`,
-      `${prefix}   144:7  error  Expected order  sorting/sort-objects`,
-      `${prefix} ##[error]Process completed with exit code 1.`,
+      `${prefix}   144:7  error  a  sorting/sort-objects`,
+      `${prefix} ##[error]a`,
     ].join("\n");
 
-    expect(getErrorLines(log)).toStrictEqual([
-      "  144:7  error  Expected order  sorting/sort-objects",
-      "##[error]Process completed with exit code 1.",
-    ]);
+    expect(getErrorLines(log)).toStrictEqual(["  144:7  error  a  sorting/sort-objects", "##[error]a"]);
   });
 
   test("reads a job's whole log, whose lines carry the timestamp alone", () => {
     expect.hasAssertions();
 
     const timestamp = Temporal.Instant.fromEpochMilliseconds(0).toString();
-    const log = [`${timestamp} ✔ Build complete`, `${timestamp} fatal runtime error: stack overflow, aborting`].join(
-      "\n",
-    );
+    const log = [`${timestamp} ✔ a`, `${timestamp} fatal runtime error: a`].join("\n");
 
-    expect(getErrorLines(log)).toStrictEqual(["fatal runtime error: stack overflow, aborting"]);
+    expect(getErrorLines(log)).toStrictEqual(["fatal runtime error: a"]);
   });
 
   test("says how many lines it left out past its cap", () => {

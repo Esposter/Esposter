@@ -6,11 +6,11 @@ describe(getDistinctErrors, () => {
     expect.hasAssertions();
 
     const log = [
-      "build\tcheck\terror TS2322: Type 'a' is not assignable",
-      "lint\tcheck\terror TS2322: Type 'a' is not assignable",
+      "build\tcheck\terror TS2322: a",
+      "lint\tcheck\terror TS2322: a",
       "build\tcheck\tCompiling packages",
     ].join("\n");
 
-    expect(getDistinctErrors(log)).toStrictEqual([{ count: 2, error: "error TS2322: Type 'a' is not assignable" }]);
+    expect(getDistinctErrors(log)).toStrictEqual([{ count: 2, error: "error TS2322: a" }]);
   });
 });

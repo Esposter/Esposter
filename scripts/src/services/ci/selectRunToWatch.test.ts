@@ -4,7 +4,7 @@ import { selectRunToWatch } from "#src/services/ci/selectRunToWatch";
 import { describe, expect, test } from "vitest";
 
 // A run created the given minutes after the epoch, in the ISO form `gh` writes
-const createRun = (databaseId: number, minutes: number, conclusion = "", workflowName = "CI"): CiRun => ({
+const createRun = (databaseId: number, minutes: number, conclusion = "", workflowName = "a"): CiRun => ({
   conclusion,
   createdAt: Temporal.Instant.fromEpochMilliseconds(0).add({ minutes }).toString(),
   databaseId,
@@ -31,7 +31,7 @@ describe(selectRunToWatch, () => {
       selectRunToWatch(createRun(1, 60, "skipped"), [
         createRun(0, 0),
         createRun(2, 65, "cancelled"),
-        createRun(3, 67, "", "Bench"),
+        createRun(3, 67, "", "b"),
         newest,
       ]),
     ).toBe(newest);
