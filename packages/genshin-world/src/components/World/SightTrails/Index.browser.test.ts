@@ -1,36 +1,19 @@
 import SightTrailsScene from "#src/components/World/SightTrails/Index.vue";
-import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { Mesh, Scene } from "three";
 import { assert, describe, expect, test } from "vitest";
-import { render } from "vitest-browser-vue";
-import { defineComponent, h } from "vue";
-import { SceneCanvas, ScenePerspectiveCamera, useSceneContext } from "vue-threejs-headless";
+import { h } from "vue";
+import { ScenePerspectiveCamera } from "vue-threejs-headless";
 
 describe("worldSightTrailsScene", () => {
   test("the trails draw into the sight scene they are given, not the canvas's, and leave it when they unmount", async () => {
     expect.hasAssertions();
 
     const sightScene = new Scene();
-    const { promise, resolve } = Promise.withResolvers<Scene>();
-    // Reads the canvas's own scene once the canvas has mounted its pieces, so the trails' attach
-    // Can be checked against it
-    const probe = defineComponent({
-      setup() {
-        resolve(useSceneContext().scene);
-        return () => null;
-      },
-    });
-    const screen = await render(
-      defineComponent({
-        setup: () => () =>
-          h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
-            h(ScenePerspectiveCamera),
-            h(SightTrailsScene, { ends: [], getGroundHeight: () => 0, sightScene }),
-            h(probe),
-          ]),
-      }),
+    const { scene: canvasScene, screen } = await mountScene(
+      h(ScenePerspectiveCamera),
+      h(SightTrailsScene, { ends: [], getGroundHeight: () => 0, sightScene }),
     );
-    const canvasScene = await promise;
     const [trails] = sightScene.children;
     assert.instanceOf(trails, Mesh);
 

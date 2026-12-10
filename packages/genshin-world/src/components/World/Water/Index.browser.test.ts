@@ -1,43 +1,26 @@
-import type { PlaneGeometry, Scene } from "three";
+import type { PlaneGeometry } from "three";
 
 import WaterScene from "#src/components/World/Water/Index.vue";
 import { WATER_SURFACE_SIZE } from "#src/services/constants";
-import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createFogUniforms, createLightUniforms, createSkyUniforms, createWaterUniforms } from "genshin-engine";
 import { Mesh, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
-import { render } from "vitest-browser-vue";
-import { defineComponent, h } from "vue";
-import { SceneCanvas, useSceneContext } from "vue-threejs-headless";
+import { h } from "vue";
 
 describe("worldWaterScene", () => {
   test("the water piece attaches its surface to the canvas's scene and detaches it when it unmounts", async () => {
     expect.hasAssertions();
 
-    const { promise, resolve } = Promise.withResolvers<Scene>();
-    // Reads the canvas's scene once the canvas has mounted its pieces, so the piece's attach can be counted
-    const probe = defineComponent({
-      setup() {
-        resolve(useSceneContext().scene);
-        return () => null;
-      },
-    });
-    const screen = await render(
-      defineComponent({
-        setup: () => () =>
-          h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
-            h(WaterScene, {
-              fogUniforms: createFogUniforms(),
-              lightUniforms: createLightUniforms(),
-              origin: new Vector3(),
-              skyUniforms: createSkyUniforms(),
-              waterUniforms: createWaterUniforms(),
-            }),
-            h(probe),
-          ]),
+    const { scene, screen } = await mountScene(
+      h(WaterScene, {
+        fogUniforms: createFogUniforms(),
+        lightUniforms: createLightUniforms(),
+        origin: new Vector3(),
+        skyUniforms: createSkyUniforms(),
+        waterUniforms: createWaterUniforms(),
       }),
     );
-    const scene = await promise;
     const surface = scene.children.find((child): child is Mesh<PlaneGeometry> => child instanceof Mesh);
 
     expect(scene.children).toHaveLength(1);
