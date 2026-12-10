@@ -30,7 +30,7 @@ describe(moveNpcs, () => {
       id: `${CharacterId.Npc}${ID_SEPARATOR}${NpcId.John}`,
       movementPattern: MovementPattern.Clockwise,
       name: NpcId.John,
-      path: { 0: { x: 2, y: 2 }, 1: { x: 3, y: 2 } },
+      path: { 0: { x: 0, y: 0 }, 1: { x: 1, y: 0 } },
     });
     getSlice().initializeCursorPaginationData({ items: [npc], nextCursor: "" });
   });

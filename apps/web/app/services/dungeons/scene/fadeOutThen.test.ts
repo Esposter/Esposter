@@ -17,7 +17,7 @@ describe(fadeOutThen, () => {
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
     const once = vi.fn<(event: string, listener: () => Promise<void>) => void>();
     const scene = { cameras: { main: { once } } } as unknown as SceneWithPlugins;
-    const action = vi.fn<() => Promise<never>>(() => Promise.reject(new Error("the switch failed")));
+    const action = vi.fn<() => Promise<never>>(() => Promise.reject(new Error(" ")));
     fadeOutThen(scene, action, 500);
 
     expect(fadeOut).toHaveBeenCalledExactlyOnceWith(scene, 500);

@@ -48,15 +48,15 @@ describe(applyNpcEffects, () => {
     const isSecondMessageShown = Promise.withResolvers<void>();
     showMessages.mockImplementation((_scene, messages) => {
       shownTexts.push(messages[0]?.text ?? "");
-      if (messages[0]?.text === "second") isSecondMessageShown.resolve();
+      if (messages[0]?.text === "b") isSecondMessageShown.resolve();
       return Promise.resolve();
     });
-    const firstEffect = { messages: ["first"], type: EffectType.Message };
-    const secondEffect = { messages: ["second"], type: EffectType.Message };
+    const firstEffect = { messages: ["a"], type: EffectType.Message };
+    const secondEffect = { messages: ["b"], type: EffectType.Message };
     await applyNpcEffects(scene, getNpc([firstEffect, secondEffect]));
     await isSecondMessageShown.promise;
 
-    expect(shownTexts).toStrictEqual(["first", "second"]);
+    expect(shownTexts).toStrictEqual(["a", "b"]);
   });
 
   test("a heal effect restores every monster in the party to full health", async () => {

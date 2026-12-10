@@ -35,8 +35,8 @@ vi.mock("vue-phaserjs", () => ({ sleepScene: () => Promise.resolve() }));
 describe(interactWithNpc, () => {
   // An NPC patrolling from (2, 2) to (3, 2), mid-step: the engine still holds it on the tile it left, and its patrol
   // Index already names the tile it is entering
-  const leavingPosition = { x: 2, y: 2 };
-  const enteringPosition = { x: 3, y: 2 };
+  const leavingPosition = { x: 0, y: 0 };
+  const enteringPosition = { x: 1, y: 0 };
   const scene = { cameras: { main: { worldView: { bottom: 576, x: 0 } } } } as unknown as SceneWithPlugins;
 
   beforeEach(() => {
@@ -44,7 +44,7 @@ describe(interactWithNpc, () => {
     const npcStore = useNpcStore();
     const { getSlice } = npcStore;
     const npc = new Npc({
-      effects: [{ messages: ["Hello"], type: EffectType.Message }],
+      effects: [{ messages: ["a"], type: EffectType.Message }],
       id: `${CharacterId.Npc}${ID_SEPARATOR}${NpcId.John}`,
       name: NpcId.John,
       path: { 0: leavingPosition, 1: enteringPosition },
@@ -60,8 +60,8 @@ describe(interactWithNpc, () => {
   });
 
   test.each([
-    ["the tile it is leaving", { x: 1, y: 2 }, Direction.Right],
-    ["the tile it is entering", { x: 4, y: 2 }, Direction.Left],
+    ["the tile it is leaving", { x: -1, y: 0 }, Direction.Right],
+    ["the tile it is entering", { x: 2, y: 0 }, Direction.Left],
   ])(
     "a player facing %s opens the dialog, which closes once the message is confirmed",
     async (_name, position, direction) => {
@@ -92,7 +92,7 @@ describe(interactWithNpc, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
-    save.value.player.position = { x: 2, y: 4 };
+    save.value.player.position = { x: 0, y: 2 };
     save.value.player.direction = Direction.Up;
     const worldDialogStore = useWorldDialogStore();
     const { isDialogVisible } = storeToRefs(worldDialogStore);

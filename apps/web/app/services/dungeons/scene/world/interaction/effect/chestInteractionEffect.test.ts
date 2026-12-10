@@ -32,7 +32,7 @@ const getChestObject = (x: number, y: number) =>
 
 describe(chestInteractionEffect, () => {
   const scene = createSceneWithPlugins();
-  const chestPosition = { x: 3, y: 4 };
+  const chestPosition = { x: 0, y: 1 };
   const chestObject = getChestObject(chestPosition.x, chestPosition.y);
 
   beforeEach(() => {
@@ -40,7 +40,7 @@ describe(chestInteractionEffect, () => {
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
     save.value = new Save();
-    save.value.player.position = { x: 3, y: 3 };
+    save.value.player.position = { x: 0, y: 0 };
     save.value.player.direction = Direction.Down;
     save.value.player.inventory = [];
     save.value.world[TilemapKey.Home].chestMap = { [getPositionId(chestPosition)]: new Chest() };
@@ -91,7 +91,7 @@ describe(chestInteractionEffect, () => {
   test("a chest beside the player is left for the next interaction to claim", async () => {
     expect.hasAssertions();
 
-    const isHandled = await chestInteractionEffect(scene, [getChestObject(2, 4)]);
+    const isHandled = await chestInteractionEffect(scene, [getChestObject(-1, 1)]);
 
     expect(isHandled).toBe(false);
 

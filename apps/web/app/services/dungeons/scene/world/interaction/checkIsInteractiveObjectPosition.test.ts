@@ -5,9 +5,9 @@ import { Direction } from "grid-engine-headless";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsInteractiveObjectPosition, () => {
-  const playerPosition = { x: 3, y: 3 };
-  const objectPosition = { x: 3, y: 4 };
-  const diagonalObjectPosition = { x: 2, y: 4 };
+  const playerPosition = { x: 0, y: 0 };
+  const objectPosition = { x: 0, y: 1 };
+  const diagonalObjectPosition = { x: -1, y: 1 };
   const interactableDirectionMap: InteractableDirectionMap = {
     [Direction.Down]: true,
     [Direction.Left]: false,
@@ -40,7 +40,7 @@ describe(checkIsInteractiveObjectPosition, () => {
     expect.hasAssertions();
 
     expect(
-      checkIsInteractiveObjectPosition(playerPosition, Direction.Left, { x: 2, y: 3 }, interactableDirectionMap),
+      checkIsInteractiveObjectPosition(playerPosition, Direction.Left, { x: -1, y: 0 }, interactableDirectionMap),
     ).toBe(false);
   });
 
