@@ -25,7 +25,7 @@ describe(purgeExpiredTombstones, () => {
   const title = "title";
   // The clock the purge reads, 30 days after the epoch: a deletion at the epoch is past the seven-day retention, and
   // One 24 days after the epoch is inside it
-  const clockNow = new Date(Temporal.Duration.from({ days: 30 }).total("milliseconds"));
+  const clockNow = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC").add({ days: 30 });
   const expiredDeletedAt = new Date(0);
   const withinRetentionDeletedAt = new Date(Temporal.Duration.from({ days: 24 }).total("milliseconds"));
 
