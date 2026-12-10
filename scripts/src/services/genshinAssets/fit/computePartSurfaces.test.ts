@@ -7,14 +7,14 @@ describe(computePartSurfaces, () => {
 
     expect(
       computePartSurfaces([
-        { colour: [255, 255, 255], part: "Figure", weight: 1 },
-        { colour: [100, 100, 100], part: "Stone", weight: 3 },
+        { colour: [255, 255, 255], part: "a", weight: 1 },
+        { colour: [100, 100, 100], part: "b", weight: 3 },
         { colour: [0, 0, 0], part: "", weight: 1 },
-        { colour: [50, 50, 50], part: "Stone", weight: 0 },
+        { colour: [50, 50, 50], part: "b", weight: 0 },
       ]),
     ).toStrictEqual({
-      Figure: { color: "#ffffff", palette: [{ color: "#ffffff", share: 1 }] },
-      Stone: { color: "#646464", palette: [{ color: "#646464", share: 1 }] },
+      a: { color: "#ffffff", palette: [{ color: "#ffffff", share: 1 }] },
+      b: { color: "#646464", palette: [{ color: "#646464", share: 1 }] },
     });
   });
 });
