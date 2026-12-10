@@ -9,10 +9,10 @@ const place = (id: string, kind: PuzzleKind, x: number, z: number): PuzzlePlace 
 describe(findSeelieDetectorTarget, () => {
   // The puzzle places of the region the player stands in: a court nearest of all, which is no Seelie, and a settled
   // Seelie
-  const nearest = place("nearest", PuzzleKind.Seelie, 10, 10);
-  const farther = place("farther", PuzzleKind.Seelie, 50, 50);
-  const settled = place("settled", PuzzleKind.Seelie, 1, 1);
-  const court = place("court", PuzzleKind.SeelieCourt, 0, 1);
+  const nearest = place("a", PuzzleKind.Seelie, 10, 10);
+  const farther = place("b", PuzzleKind.Seelie, 50, 50);
+  const settled = place("c", PuzzleKind.Seelie, 1, 1);
+  const court = place("d", PuzzleKind.SeelieCourt, 0, 1);
   const regionPuzzlePlaces = [nearest, farther, settled, court];
   const player = { x: 0, z: 0 };
 

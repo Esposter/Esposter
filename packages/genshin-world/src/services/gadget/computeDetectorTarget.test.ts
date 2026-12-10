@@ -14,15 +14,15 @@ import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeDetectorTarget, () => {
-  const nearest: PuzzlePlace = { id: "nearest", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
-  const farther: PuzzlePlace = { id: "farther", kind: PuzzleKind.Seelie, position: { x: 50, z: 50 } };
-  const settled: PuzzlePlace = { id: "settled", kind: PuzzleKind.Seelie, position: { x: 1, z: 1 } };
+  const nearest: PuzzlePlace = { id: "a", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+  const farther: PuzzlePlace = { id: "b", kind: PuzzleKind.Seelie, position: { x: 50, z: 50 } };
+  const settled: PuzzlePlace = { id: "c", kind: PuzzleKind.Seelie, position: { x: 1, z: 1 } };
   const puzzlePlaces = [nearest, farther, settled];
 
   test("a compass points to the nearest box in its city", () => {
     expect.hasAssertions();
 
-    const compass = createGadgetRow({ region: "mondstadt" });
+    const compass = createGadgetRow({ region: "a" });
 
     expect(
       computeDetectorTarget(compass, {
@@ -72,7 +72,7 @@ describe(computeDetectorTarget, () => {
   test("a gadget that is not a detector points to nothing, though it names a city", () => {
     expect.hasAssertions();
 
-    const device = createGadgetRow({ kind: GadgetKind.Device, region: "mondstadt" });
+    const device = createGadgetRow({ kind: GadgetKind.Device, region: "a" });
 
     expect(
       computeDetectorTarget(device, {
