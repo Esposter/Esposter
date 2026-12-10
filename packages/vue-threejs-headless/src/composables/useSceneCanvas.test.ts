@@ -5,8 +5,8 @@ import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHostFixture.vue";
-import ScenePiece from "#src/composables/ScenePieceFixture.vue";
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneCanvas } from "#src/composables/useSceneCanvas";
 import { useSceneContext } from "#src/composables/useSceneContext";
