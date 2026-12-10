@@ -15,7 +15,7 @@ describe("pageBuilderThemePanel", () => {
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, {
       content: [],
-      root: { props: { lang: TEST_LANG, tokens: { "font-body": "serif" } } },
+      root: { props: { lang: TEST_LANG, tokens: { "font-body": "a" } } },
     });
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { getUndoLabel } = pageBuilderHistoryStore;
@@ -27,7 +27,7 @@ describe("pageBuilderThemePanel", () => {
       ?.attributes("for");
     await component.get(`input[id="${forId}"]`).setValue("");
 
-    expect(getDocument(TEST_ID)?.root.props.tokens).toStrictEqual({ "font-body": "serif" });
+    expect(getDocument(TEST_ID)?.root.props.tokens).toStrictEqual({ "font-body": "a" });
     expect(getUndoLabel(TEST_ID)).toBe("");
   });
 });

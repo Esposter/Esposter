@@ -122,7 +122,7 @@ describe("pageBuilderPalette", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, columnId);
     const { setMergeFieldColumns } = pageBuilderDocumentStore;
-    setMergeFieldColumns(TEST_ID, ["first_name"]);
+    setMergeFieldColumns(TEST_ID, ["a"]);
     const component = await mountSuspended(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
@@ -135,7 +135,7 @@ describe("pageBuilderPalette", () => {
     vi.mocked<() => string>(v7).mockReturnValueOnce(insertedId);
     await component
       .findAll("button")
-      .find((button) => button.text() === "first_name")
+      .find((button) => button.text() === "a")
       ?.trigger("click");
 
     expect(getEmailDocument(TEST_ID)?.content).toStrictEqual([
@@ -148,7 +148,7 @@ describe("pageBuilderPalette", () => {
                   {
                     props: {
                       content: {
-                        content: [{ content: [{ text: "{{first_name}}", type: "text" }], type: "paragraph" }],
+                        content: [{ content: [{ text: "{{a}}", type: "text" }], type: "paragraph" }],
                         type: "doc",
                       },
                       id: insertedId,
@@ -224,7 +224,7 @@ describe("pageBuilderPalette", () => {
 
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setMergeFieldColumns } = pageBuilderDocumentStore;
-    setMergeFieldColumns(TEST_ID, ["first_name"]);
+    setMergeFieldColumns(TEST_ID, ["a"]);
     const frameGeometry = createFrameGeometry();
     const getFrameGeometry = () => frameGeometry;
     const startMergeFieldDrag = vi.fn<StartMergeFieldDrag>();
@@ -241,12 +241,12 @@ describe("pageBuilderPalette", () => {
 
     await component
       .findAll("button")
-      .find((button) => button.text() === "first_name")
+      .find((button) => button.text() === "a")
       ?.trigger("pointerdown", { button: 0, clientX: 0, clientY: 0 });
 
     const [, pointerEvent] = takeOne(startMergeFieldDrag.mock.calls);
 
-    expect(startMergeFieldDrag).toHaveBeenCalledExactlyOnceWith("first_name", pointerEvent, getFrameGeometry);
+    expect(startMergeFieldDrag).toHaveBeenCalledExactlyOnceWith("a", pointerEvent, getFrameGeometry);
     expect(pointerEvent.type).toBe("pointerdown");
   });
 
