@@ -33,8 +33,8 @@ describe(readResourceTagCounts, () => {
 
     await mockDatabase.db.insert(resourcesInResource).values([
       { id: v7(), name: "a", resourceType: ResourceType.Note, tags: { a: "a", c: "" }, userId },
-      { id: v7(), name: "b", resourceType: ResourceType.Note, tags: { a: "b" }, userId },
-      { id: v7(), name: "c", resourceType: ResourceType.Note, tags: { b: "" }, userId },
+      { id: v7(), name: "a", resourceType: ResourceType.Note, tags: { a: "b" }, userId },
+      { id: v7(), name: "a", resourceType: ResourceType.Note, tags: { b: "" }, userId },
     ]);
 
     const counts = await readResourceTagCounts(mockDatabase.db, userId);

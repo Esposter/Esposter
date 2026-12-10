@@ -91,7 +91,7 @@ describe(readResourceList, () => {
     expect.hasAssertions();
 
     const id = await createResource({ name: "a" });
-    await createResource({ deletedAt: new Date(), name: "a" });
+    await createResource({ deletedAt: new Date(0), name: "a" });
     await createResource({ name: "a", userId: otherUserId });
 
     const { items } = await readList({ searchQuery: "a" });

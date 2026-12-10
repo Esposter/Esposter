@@ -132,7 +132,7 @@ describe(saveResourceContent, () => {
   const readRevisionCount = async () =>
     (await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions)).length;
   // The clock is pinned at the epoch, so the smallest future instant is all a reminder needs to be scheduled
-  const dueAt = new Date(1);
+  const dueAt = new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds"));
   const item = new TodoListItem({ dueAt, name });
   const content: TodoListResource = { items: [item] };
   // Storage's own per-blob ordering value, as the first save's event would carry it
