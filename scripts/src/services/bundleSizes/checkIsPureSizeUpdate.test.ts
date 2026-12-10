@@ -5,7 +5,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsPureSizeUpdate, () => {
-  const packageName = "@esposter/shared";
+  const packageName = "a";
   const previous: BundleSize[] = [
     { bytes: 100, file: "index.js", packageName },
     { bytes: 200, file: "**/*.js", packageName },
@@ -32,10 +32,7 @@ describe(checkIsPureSizeUpdate, () => {
     ["a row gained", [...previous, { bytes: 1, file: "**/*.d.ts", packageName }]],
     ["a row lost", [takeOne(previous, 0)]],
     ["a row renamed", [takeOne(previous, 0), { bytes: 200, file: "models/**/*.js", packageName }]],
-    [
-      "a row moved to another package",
-      [takeOne(previous, 0), { bytes: 200, file: "**/*.js", packageName: "@esposter/db" }],
-    ],
+    ["a row moved to another package", [takeOne(previous, 0), { bytes: 200, file: "**/*.js", packageName: "b" }]],
   ])("%s is not a pure size update", (_description, next) => {
     expect.hasAssertions();
 

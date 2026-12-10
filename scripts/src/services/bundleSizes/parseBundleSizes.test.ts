@@ -10,16 +10,16 @@ describe(parseBundleSizes, () => {
       "",
       "| Package | File | Bytes | KiB |",
       "| :------ | :--- | ----: | --: |",
-      "| @esposter/shared | index.js | 1024 | 1.0 |",
-      "| @esposter/infra | **/*.js |  2048 |  2.0 |",
+      "| a | index.js | 1024 | 1.0 |",
+      "| b | **/*.js |  2048 |  2.0 |",
       "",
       "**Total:** 2 files, 3072 bytes, 3.0 KiB, 0.00 MiB",
       "",
     ].join("\n");
 
     expect(parseBundleSizes(markdown)).toStrictEqual([
-      { bytes: 1024, file: "index.js", packageName: "@esposter/shared" },
-      { bytes: 2048, file: "**/*.js", packageName: "@esposter/infra" },
+      { bytes: 1024, file: "index.js", packageName: "a" },
+      { bytes: 2048, file: "**/*.js", packageName: "b" },
     ]);
   });
 });

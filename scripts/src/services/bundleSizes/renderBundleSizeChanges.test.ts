@@ -5,9 +5,9 @@ import { renderBundleSizeChanges } from "#src/services/bundleSizes/renderBundleS
 import { describe, expect, test } from "vitest";
 
 describe(renderBundleSizeChanges, () => {
-  const packageA = "@esposter/a";
-  const packageB = "@esposter/b";
-  const packageC = "@esposter/c";
+  const packageA = "a";
+  const packageB = "b";
+  const packageC = "c";
 
   test("lists each moved row, the largest move first, and marks the growth a reader checks", () => {
     expect.hasAssertions();
