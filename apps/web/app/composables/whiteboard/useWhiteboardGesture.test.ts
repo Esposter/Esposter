@@ -72,7 +72,7 @@ describe(useWhiteboardGesture, () => {
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds, tool } = storeToRefs(whiteboardEditorStore);
     tool.value = GestureTool.Shape;
-    selectedIds.value = [WHITEBOARD_PROCESS_ID, "a copy an Alt press named"];
+    selectedIds.value = [WHITEBOARD_PROCESS_ID, "-1"];
     const { onPointer } = useWhiteboardGesture();
 
     onPointer(createPointer(GesturePointerAction.Down));

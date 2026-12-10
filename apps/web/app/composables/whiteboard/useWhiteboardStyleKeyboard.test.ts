@@ -162,7 +162,7 @@ describe(useWhiteboardStyleKeyboard, () => {
       color: "",
       id: THIRD_ID,
       isWrapped: true,
-      text: "Notes",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.Text,
       width: 120,

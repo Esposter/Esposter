@@ -21,7 +21,7 @@ import {
 } from "vue-block-editor-headless";
 
 describe(useWhiteboardTextEdit, () => {
-  const processShape = { ...WHITEBOARD_PROCESS, text: "Review" };
+  const processShape = { ...WHITEBOARD_PROCESS, text: "a" };
 
   test("double clicking a shape edits its text in place", () => {
     expect.hasAssertions();
@@ -31,12 +31,12 @@ describe(useWhiteboardTextEdit, () => {
 
     startTextEdit(WHITEBOARD_PROCESS_ID);
 
-    expect(draft.value).toBe("Review");
+    expect(draft.value).toBe("a");
 
-    draft.value = "Reviewed";
+    draft.value = "ab";
     onBlur();
 
-    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "Reviewed" }] });
+    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "ab" }] });
   });
 
   test("a composition writes its patch once, on commit, and not while it is composed", () => {
@@ -47,18 +47,18 @@ describe(useWhiteboardTextEdit, () => {
 
     startTextEdit(WHITEBOARD_PROCESS_ID);
     onCompositionStart();
-    draft.value = "Revi";
+    draft.value = "a";
 
     expect(editState.value.history.past).toHaveLength(0);
 
     onCompositionEnd();
-    draft.value = "Reviewed";
+    draft.value = "ab";
 
     expect(editState.value.history.past).toHaveLength(0);
 
     onKeydown(pressKey({ key: "Enter" }));
 
-    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "Reviewed" }] });
+    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "ab" }] });
     expect(editState.value.history.past).toHaveLength(1);
   });
 
@@ -73,7 +73,7 @@ describe(useWhiteboardTextEdit, () => {
     onKeydown(pressKey({ isComposing: true, key: "Enter" }));
 
     expect(textEdit.value).toStrictEqual({
-      draft: "Review",
+      draft: "a",
       elementId: WHITEBOARD_PROCESS_ID,
       isCommitPending: false,
       isComposing: true,
@@ -89,14 +89,14 @@ describe(useWhiteboardTextEdit, () => {
 
     startTextEdit(WHITEBOARD_PROCESS_ID);
     onCompositionStart();
-    draft.value = "Reviewed";
+    draft.value = "ab";
     onBlur();
 
     expect(editState.value.history.past).toHaveLength(0);
 
     onCompositionEnd();
 
-    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "Reviewed" }] });
+    expect(editState.value.document).toStrictEqual({ elements: [{ ...processShape, text: "ab" }] });
   });
 
   test("escape discards the edit, so the text it drafted is never written", () => {
@@ -106,7 +106,7 @@ describe(useWhiteboardTextEdit, () => {
     const { draft, onKeydown, startTextEdit, textEdit } = useWhiteboardTextEdit(editState);
 
     startTextEdit(WHITEBOARD_PROCESS_ID);
-    draft.value = "Reviewed";
+    draft.value = "ab";
     onKeydown(pressKey({ key: "Escape" }));
 
     expect(textEdit.value).toBeUndefined();
@@ -121,10 +121,10 @@ describe(useWhiteboardTextEdit, () => {
       color: "",
       id: v7(),
       isWrapped: false,
-      text: "Review",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.Text,
-      width: getTextWidth("Review", TextSize.Small),
+      width: getTextWidth("a", TextSize.Small),
       x: 0,
       y: 0,
     };
@@ -132,11 +132,11 @@ describe(useWhiteboardTextEdit, () => {
     const { draft, onBlur, startTextEdit } = useWhiteboardTextEdit(editState);
 
     startTextEdit(textBox.id);
-    draft.value = "Review the order";
+    draft.value = "ab";
     onBlur();
 
     expect(editState.value.document).toStrictEqual({
-      elements: [{ ...textBox, text: "Review the order", width: getTextWidth("Review the order", TextSize.Small) }],
+      elements: [{ ...textBox, text: "ab", width: getTextWidth("ab", TextSize.Small) }],
     });
   });
 
@@ -150,10 +150,10 @@ describe(useWhiteboardTextEdit, () => {
       horizontalAlignment: HorizontalAlignment.Right,
       id: v7(),
       isWrapped: false,
-      text: "Review",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.Text,
-      width: getTextWidth("Review", TextSize.Small),
+      width: getTextWidth("a", TextSize.Small),
       x: 200,
       y: 0,
     };
@@ -161,7 +161,7 @@ describe(useWhiteboardTextEdit, () => {
     const { draft, onBlur, startTextEdit } = useWhiteboardTextEdit(editState);
 
     startTextEdit(textBox.id);
-    draft.value = "Review the order";
+    draft.value = "ab";
     const draftPlacement = getDraftPlacement(textBox, draft.value);
     onBlur();
 

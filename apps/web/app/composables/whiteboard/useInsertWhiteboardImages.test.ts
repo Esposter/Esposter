@@ -86,7 +86,7 @@ describe(useInsertWhiteboardImages, () => {
   test("an image that fails to upload alerts and places nothing", async () => {
     expect.hasAssertions();
 
-    uploadResourceFileMock.mockRejectedValue(new Error("The upload was refused"));
+    uploadResourceFileMock.mockRejectedValue(new Error(" "));
 
     const insertImages = useInsertWhiteboardImages();
     await insertImages([file], { x: 300, y: 200 });
@@ -96,7 +96,7 @@ describe(useInsertWhiteboardImages, () => {
     const { whiteboard } = storeToRefs(whiteboardStore);
 
     expect(whiteboard.value.elements).toStrictEqual([]);
-    expect(alerts.value.map(({ text }) => text)).toStrictEqual(["The upload was refused"]);
+    expect(alerts.value.map(({ text }) => text)).toStrictEqual([" "]);
   });
 
   test("images pasted together are placed in the order they were picked, each a step further along from the one before", async () => {
