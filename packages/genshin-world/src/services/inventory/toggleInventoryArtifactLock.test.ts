@@ -23,7 +23,7 @@ describe(toggleInventoryArtifactLock, () => {
   const flowerDefinition: ItemDefinition = {
     category: ItemCategory.Artifact,
     id: 101,
-    name: "Flower Piece",
+    name: "a",
     rank: 1,
     rarity: 5,
     stackLimit: 1,

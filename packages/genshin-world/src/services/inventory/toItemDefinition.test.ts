@@ -19,11 +19,7 @@ describe(toItemDefinition, () => {
       rarity: 1,
       stackLimit: 1,
     };
-    const gadget: InventoryItem = {
-      definition: toItemDefinition(gadgetMaterial, { 5: "Treasure Compass" }),
-      id: 1,
-      quantity: 1,
-    };
+    const gadget: InventoryItem = { definition: toItemDefinition(gadgetMaterial, { 5: "a" }), id: 1, quantity: 1 };
 
     expect(
       computeInventoryTab([gadget], ItemCategory.Gadget, { isDescending: true, sort: InventorySort.Level }),
