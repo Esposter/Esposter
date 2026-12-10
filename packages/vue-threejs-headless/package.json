@@ -34,14 +34,12 @@
       "source": "./src/index.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json",
-    "./style.css": "./dist/style.css"
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
-      "./package.json": "./package.json",
-      "./style.css": "./dist/style.css"
+      "./package.json": "./package.json"
     },
     "access": "public"
   },

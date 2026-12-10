@@ -4,7 +4,7 @@ import type { SceneRenderMode } from "#src/models/SceneRenderMode";
 import type { ToneMapping, WebGPURenderer } from "three/webgpu";
 
 import { useSceneCanvas } from "#src/composables/useSceneCanvas";
-import { useTemplateRef } from "vue";
+import { type CSSProperties, useTemplateRef } from "vue";
 
 interface Props {
   clearAlpha?: SceneCanvasOptions["clearAlpha"];
@@ -34,27 +34,17 @@ const context = useSceneCanvas(canvas, {
 });
 
 defineExpose({ context });
+// The package is unstyled and ships no stylesheet, so its layout is bound from here rather than written in a block
+const wrapperStyle: CSSProperties = { position: "relative" };
+const canvasStyle: CSSProperties = { height: "100%", inset: "0", position: "absolute", width: "100%" };
 </script>
 
 <template>
-  <div class="scene-canvas">
+  <div class="scene-canvas" :style="wrapperStyle">
     <!-- The canvas fills its parent and takes no space in it, so the parent's box is the one the renderer sizes to -->
-    <canvas ref="canvas" />
+    <canvas ref="canvas" :style="canvasStyle" />
     <template v-if="context.isReady.value">
       <slot />
     </template>
   </div>
 </template>
-
-<style scoped>
-.scene-canvas {
-  position: relative;
-}
-
-.scene-canvas > canvas {
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-}
-</style>
