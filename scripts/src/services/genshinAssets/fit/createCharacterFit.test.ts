@@ -4,6 +4,7 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { createCharacterFit } from "#src/services/genshinAssets/fit/createCharacterFit";
 import { GENSHIN_ASSETS_PRODUCER_PATHS } from "#src/services/genshinAssets/shared/constants";
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -53,7 +54,7 @@ describe(createCharacterFit, () => {
   let root = "";
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), "character-fit-"));
+    root = await mkdtemp(join(tmpdir(), TEST_FILENAME));
     getFixtureRoot.root = root;
     await mkdir(join(root, "interface"), { recursive: true });
     await writeFile(join(root, "interface", "interface.json"), JSON.stringify({ ...INTERFACE_TREE, children: [] }));
