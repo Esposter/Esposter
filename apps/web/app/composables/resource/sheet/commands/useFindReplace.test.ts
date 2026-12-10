@@ -56,12 +56,12 @@ describe(useFindReplace, () => {
   test("preserves number type after replace", () => {
     expect.hasAssertions();
 
-    const initialDataSource = createDataSource([createNumberColumn("")], [createRow({ "": 1 })]);
+    const initialDataSource = createDataSource([createNumberColumn("")], [createRow({ "": 0 })]);
     const { dataSource } = setupWithDataSource(initialDataSource);
     const findReplace = useFindReplace();
-    findReplace("1", "2");
+    findReplace("0", "-1");
 
-    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ "": 2 }]);
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ "": -1 }]);
   });
 
   test("description shows row number when replacing a single occurrence", () => {
