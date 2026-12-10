@@ -37,8 +37,8 @@ describe("uiDataTable", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const label = "label";
-    const columns: UiDataTableColumn<Row, "name">[] = [{ key: "name", title: "name" }];
+    const label = "a";
+    const columns: UiDataTableColumn<Row, "name">[] = [{ key: "name", title: "a" }];
     const items: Row[] = [
       { group: "group", id: "0", name: "0" },
       { group: "group", id: "1", name: "1" },
@@ -203,8 +203,8 @@ describe("uiDataTable", () => {
     });
 
     const cellColumns: UiDataTableColumn<Cell>[] = [
-      { key: "name", title: "name" },
-      { key: "value", title: "value" },
+      { key: "name", title: "a" },
+      { key: "value", title: "b" },
     ];
     const cells: Cell[] = [
       { id: "0", name: "1", value: "10" },
@@ -308,9 +308,9 @@ describe("uiDataTable", () => {
     });
 
     const gridColumns: UiDataTableColumn<GridRow>[] = [
-      { key: "first", title: "first" },
-      { key: "second", title: "second" },
-      { key: "third", title: "third" },
+      { key: "first", title: "a" },
+      { key: "second", title: "b" },
+      { key: "third", title: "c" },
     ];
     // Each cell reads its row then its column, so where the grid lands says itself
     const gridRows: GridRow[] = ["0", "1", "2"].map((id) => ({

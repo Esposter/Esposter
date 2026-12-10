@@ -20,11 +20,11 @@ describe("uiContextMenuHost", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const key = "key";
+    const key = "a";
     const rename = vi.fn<NonNullable<Item["onClick"]>>();
     const items: Item[] = [
-      { icon: "", onClick: rename, title: "Rename" },
-      { icon: "", isDanger: true, isGroupStart: true, onClick: vi.fn<NonNullable<Item["onClick"]>>(), title: "Delete" },
+      { icon: "", onClick: rename, title: "a" },
+      { icon: "", isDanger: true, isGroupStart: true, onClick: vi.fn<NonNullable<Item["onClick"]>>(), title: "b" },
     ];
     const mountTarget = async () => {
       const component = await mountSuspended(
@@ -32,7 +32,7 @@ describe("uiContextMenuHost", () => {
           setup: () => {
             const { getContextMenuProps } = useContextMenu();
             return () => [
-              h("button", { ...getContextMenuProps(key, () => items), type: "button" }, "target"),
+              h("button", { ...getContextMenuProps(key, () => items), type: "button" }, "a"),
               h(UiContextMenuHost),
             ];
           },
@@ -62,12 +62,9 @@ describe("uiContextMenuHost", () => {
 
       expect(event.defaultPrevented).toBe(true);
       expect(contextMenu.value).toStrictEqual({ items, key, opener: target.element, x: 1, y: 2 });
-      expect(component.findAll('[role="menuitem"]').map((menuItem) => menuItem.text())).toStrictEqual([
-        "Rename",
-        "Delete",
-      ]);
+      expect(component.findAll('[role="menuitem"]').map((menuItem) => menuItem.text())).toStrictEqual(["a", "b"]);
       expect(component.findAll('[role="separator"]')).toHaveLength(1);
-      expect(document.activeElement?.textContent.trim()).toBe("Rename");
+      expect(document.activeElement?.textContent.trim()).toBe("a");
     });
 
     test("leaves a right-click with Shift held to the browser", async () => {
@@ -201,7 +198,7 @@ describe("uiContextMenuHost", () => {
       const { component } = await mountTarget();
       const contextMenuStore = useContextMenuStore();
       const { openContextMenu } = contextMenuStore;
-      const groupItems: Item[] = [{ children: [{ icon: "", title: "Csv" }], icon: "", title: "Import" }];
+      const groupItems: Item[] = [{ children: [{ icon: "", title: "a" }], icon: "", title: "b" }];
       const opener = document.createElement("button");
       openContextMenu({ items: groupItems, key, opener, x: 0, y: 0 });
       await flushPromises();
