@@ -4,7 +4,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The middle cell is one the grid does not validate, as a used-up item or an unavailable option is
-const getGrid = () => new Grid({ grid: [["a", "b", "c"]], validate: ({ x }) => x !== 1 });
+const getGrid = () => new Grid({ grid: [["a", "a", "a"]], validate: ({ x }) => x !== 1 });
 
 describe(useOnGridClick, () => {
   beforeEach(() => {
