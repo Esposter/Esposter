@@ -73,12 +73,12 @@ describe(buildTrials, () => {
   const wikiBuilds: WikiTrialBuild[] = [
     {
       characterId: CHARACTER_ID,
-      characterName: "characterName",
+      characterName: "a",
       constellation: 0,
-      page: "page",
+      page: "c",
       refinement: 1,
       weaponId: WEAPON_ID,
-      weaponName: "weaponName",
+      weaponName: "b",
     },
   ];
   const rewardMap = new Map<number, ExcelRewardRow>([
