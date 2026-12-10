@@ -2,7 +2,7 @@ import { joinResidents } from "#src/services/genshinAssets/residents/joinResiden
 import { describe, expect, test } from "vitest";
 
 describe(joinResidents, () => {
-  const areaId = "galesong-hill";
+  const areaId = "a";
   const getAreaId = () => areaId;
 
   test("places each named, talking NPC once in a region, at the place of its first record there", () => {
@@ -11,9 +11,9 @@ describe(joinResidents, () => {
     expect(
       joinResidents(
         [
-          { npcId: 1002, position: { x: 1, z: 2 }, region: "mondstadt", rotation: 0.5 },
-          { npcId: 1002, position: { x: 9, z: 9 }, region: "mondstadt", rotation: 0 },
-          { npcId: 1005, position: { x: 3, z: 4 }, region: "liyue", rotation: 0 },
+          { npcId: 1002, position: { x: 1, z: 2 }, region: "a", rotation: 0.5 },
+          { npcId: 1002, position: { x: 9, z: 9 }, region: "a", rotation: 0 },
+          { npcId: 1005, position: { x: 3, z: 4 }, region: "b", rotation: 0 },
         ],
         new Map([
           [1002, "101"],
@@ -31,7 +31,7 @@ describe(joinResidents, () => {
       noTalk: 1,
       regions: new Map([
         [
-          "mondstadt",
+          "a",
           [{ areaId, day: { position: { x: 1, z: 2 }, rotation: 0.5 }, id: "1002", nameTextId: "101", talkId: "7" }],
         ],
       ]),
@@ -44,7 +44,7 @@ describe(joinResidents, () => {
 
     expect(
       joinResidents(
-        [{ npcId: 1002, position: { x: 1, z: 2 }, region: "mondstadt", rotation: 0 }],
+        [{ npcId: 1002, position: { x: 1, z: 2 }, region: "a", rotation: 0 }],
         new Map([[1002, ""]]),
         new Map([[1002, 7]]),
         getAreaId,
@@ -59,7 +59,7 @@ describe(joinResidents, () => {
 
     expect(
       joinResidents(
-        [{ npcId: 1002, position: { x: 1, z: 2 }, region: "mondstadt", rotation: 0 }],
+        [{ npcId: 1002, position: { x: 1, z: 2 }, region: "a", rotation: 0 }],
         new Map([[1002, "101"]]),
         new Map([[1002, 7]]),
         () => undefined,
@@ -75,8 +75,8 @@ describe(joinResidents, () => {
     expect(
       joinResidents(
         [
-          { npcId: 1002, position: { x: 1, z: 2 }, region: "mondstadt", rotation: 0 },
-          { npcId: 1005, position: { x: 3, z: 4 }, region: "mondstadt", rotation: 0.25 },
+          { npcId: 1002, position: { x: 1, z: 2 }, region: "a", rotation: 0 },
+          { npcId: 1005, position: { x: 3, z: 4 }, region: "a", rotation: 0.25 },
         ],
         new Map([
           [1002, "101"],
@@ -97,7 +97,7 @@ describe(joinResidents, () => {
       noTalk: 0,
       regions: new Map([
         [
-          "mondstadt",
+          "a",
           [{ areaId, day: { position: { x: 3, z: 4 }, rotation: 0.25 }, id: "1005", nameTextId: "102", talkId: "8" }],
         ],
       ]),
@@ -110,7 +110,7 @@ describe(joinResidents, () => {
 
     expect(
       joinResidents(
-        [{ npcId: 1005, position: { x: 3, z: 4 }, region: "mondstadt", rotation: 0.25 }],
+        [{ npcId: 1005, position: { x: 3, z: 4 }, region: "a", rotation: 0.25 }],
         new Map([[1005, "102"]]),
         new Map([[1005, 8]]),
         getAreaId,
@@ -124,7 +124,7 @@ describe(joinResidents, () => {
       noTalk: 0,
       regions: new Map([
         [
-          "mondstadt",
+          "a",
           [{ areaId, day: { position: { x: 3, z: 4 }, rotation: 0.25 }, id: "1005", nameTextId: "102", talkId: "8" }],
         ],
       ]),
@@ -138,8 +138,8 @@ describe(joinResidents, () => {
     expect(
       joinResidents(
         [
-          { npcId: 1002, position: { x: 1, z: 2 }, region: "mondstadt", rotation: 0.5 },
-          { npcId: 1005, position: { x: 3, z: 4 }, region: "mondstadt", rotation: 0.25 },
+          { npcId: 1002, position: { x: 1, z: 2 }, region: "a", rotation: 0.5 },
+          { npcId: 1005, position: { x: 3, z: 4 }, region: "a", rotation: 0.25 },
         ],
         new Map([
           [1002, "101"],
@@ -160,7 +160,7 @@ describe(joinResidents, () => {
       noTalk: 0,
       regions: new Map([
         [
-          "mondstadt",
+          "a",
           [
             {
               areaId,

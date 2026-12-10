@@ -22,27 +22,25 @@ const square = (id: string, minX: number, maxX: number) => ({
 
 describe(findResidentAreaId, () => {
   const catalogue: Catalogue = {
-    regions: [
-      { areas: [square("west-area", 0, 100), square("east-area", 100, 200)], id: "mondstadt", name: "Mondstadt" },
-    ],
+    regions: [{ areas: [square("a", 0, 100), square("b", 100, 200)], id: "a", name: "a" }],
   };
   // The east landmark is the nearest to a place in the west area's east edge, which the outline files under the west
   // Area
   const landmarks = [
-    { areaId: "west-area", position: { x: -300, z: 50 } },
-    { areaId: "east-area", position: { x: 120, z: 50 } },
+    { areaId: "a", position: { x: -300, z: 50 } },
+    { areaId: "b", position: { x: 120, z: 50 } },
   ];
 
   test("files a place under the area whose outline holds it, not the area of a nearer landmark", () => {
     expect.hasAssertions();
 
-    expect(findResidentAreaId(catalogue, landmarks, { x: 90, z: 50 })).toBe("west-area");
+    expect(findResidentAreaId(catalogue, landmarks, { x: 90, z: 50 })).toBe("a");
   });
 
   test("files a place no outline holds under its nearest landmark's area, when that area's outline is in reach", () => {
     expect.hasAssertions();
 
-    expect(findResidentAreaId(catalogue, landmarks, { x: 500, z: 500 })).toBe("east-area");
+    expect(findResidentAreaId(catalogue, landmarks, { x: 500, z: 500 })).toBe("b");
   });
 
   test("files no area to a place past the reach of its nearest landmark's area", () => {
@@ -54,7 +52,7 @@ describe(findResidentAreaId, () => {
   test("files a place under its outline's area when the region has no landmark", () => {
     expect.hasAssertions();
 
-    expect(findResidentAreaId(catalogue, [], { x: 50, z: 50 })).toBe("west-area");
+    expect(findResidentAreaId(catalogue, [], { x: 50, z: 50 })).toBe("a");
   });
 
   test("files no area to a place no outline holds in a region with no landmark", () => {

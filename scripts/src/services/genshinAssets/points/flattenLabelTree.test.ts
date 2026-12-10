@@ -8,14 +8,14 @@ describe(flattenLabelTree, () => {
     expect.hasAssertions();
 
     const labels: InteractiveMapLabel[] = [
-      { children: [{ children: [], id: 2, name: "Valberry" }], id: 1, name: "Local Specialties" },
-      { children: [], id: 3, name: "Ores" },
+      { children: [{ children: [], id: 2, name: "b" }], id: 1, name: "a" },
+      { children: [], id: 3, name: "c" },
     ];
 
     expect(flattenLabelTree(labels)).toStrictEqual([
-      { categoryId: 1, id: 1, name: "Local Specialties" },
-      { categoryId: 1, id: 2, name: "Valberry" },
-      { categoryId: 3, id: 3, name: "Ores" },
+      { categoryId: 1, id: 1, name: "a" },
+      { categoryId: 1, id: 2, name: "b" },
+      { categoryId: 3, id: 3, name: "c" },
     ]);
   });
 });

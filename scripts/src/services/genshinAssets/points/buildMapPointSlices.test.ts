@@ -11,16 +11,12 @@ describe(buildMapPointSlices, () => {
     expect(
       buildMapPointSlices(
         GameDataset.Chests,
-        { places: { fontaine: [], mondstadt: [place] }, skippedUnderground: 1, skippedUnmapped: 0 },
+        { places: { a: [], b: [place] }, skippedUnderground: 1, skippedUnmapped: 0 },
         "chests",
       ),
     ).toStrictEqual({
-      notes: [
-        "fontaine: 0 chests",
-        "mondstadt: 1 chests",
-        "1 on the layers under the ground and 0 in no mapped region, left out",
-      ],
-      objects: { "chests/fontaine": [], "chests/mondstadt": [place] },
+      notes: ["a: 0 chests", "b: 1 chests", "1 on the layers under the ground and 0 in no mapped region, left out"],
+      objects: { "chests/a": [], "chests/b": [place] },
     });
   });
 });

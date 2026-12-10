@@ -25,8 +25,8 @@ vi.mock(import("#src/services/genshinText/readExcelTable"));
 vi.mock(import("#src/services/genshinText/readTalkConfigs"));
 
 describe(writeResidents, () => {
-  const AREA_ID = "first-area";
-  const REGION = "first-region";
+  const AREA_ID = "a";
+  const REGION = "b";
   const REGION_FILE = `regions/${REGION}.json`;
   const IDENTITY_TRANSFORM = { mirrored: false, offset: { x: 0, z: 0 }, scale: 1, turn: 0 };
   // The file holds a resident no placement supplies, so the residents the writer computes differ from it and a write is

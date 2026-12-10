@@ -9,7 +9,7 @@ describe(getNamecardIconNameMap, () => {
   const REWARD_ID = 2;
   const NAMECARD_ID = 3;
   const GIFT_ID = 4;
-  const namecardMaterialRow = { icon: "icon", id: NAMECARD_ID, materialType: NAMECARD_MATERIAL_TYPE };
+  const namecardMaterialRow = { icon: "a", id: NAMECARD_ID, materialType: NAMECARD_MATERIAL_TYPE };
   const giftMaterialRow = { icon: " ", id: GIFT_ID, materialType: " " };
   const createRewardMap = (...itemIds: number[]): Map<number, ExcelRewardRow> =>
     new Map([
@@ -25,7 +25,7 @@ describe(getNamecardIconNameMap, () => {
         createRewardMap(GIFT_ID, NAMECARD_ID),
         [giftMaterialRow, namecardMaterialRow],
       ),
-    ).toStrictEqual(new Map([[AVATAR_ID, "icon"]]));
+    ).toStrictEqual(new Map([[AVATAR_ID, "a"]]));
   });
 
   test("gives no namecard to a character whose card pays none, or that has no card", () => {
