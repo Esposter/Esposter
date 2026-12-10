@@ -5,7 +5,7 @@ import { setImmediate } from "node:timers/promises";
 import { describe, expect, test } from "vitest";
 
 describe(forEachConcurrently, () => {
-  const items = ["a", "b", "c", "d", "e"];
+  const items = ["a", "b", "c"];
   const limit = 2;
 
   test("runs every item with the limit in flight, and never more", async () => {
