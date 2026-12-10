@@ -2,7 +2,7 @@ import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplay
 import { describe, expect, test } from "vitest";
 
 describe(getResolvedDisplayName, () => {
-  const accountName = "accountName";
+  const accountName = "b";
 
   test.each([
     { description: "trims a typed name", displayName: " a ", expected: "a" },

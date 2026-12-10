@@ -14,7 +14,7 @@ describe(readTopicsHeader, () => {
     const postTopic = { topic: getTopic(TopicKind.Post, v7()) };
     const friendTopic = { topic: getTopic(TopicKind.Friend, v7()) };
     const readAt = 0;
-    const signature = "signature";
+    const signature = "a";
     const headers = new Headers();
     headers.append(TOPICS_HEADER, formatTopicsHeaderValue("post.readPost", { readAt, signature, topics: [postTopic] }));
     headers.append(
@@ -37,7 +37,7 @@ describe(readTopicsHeader, () => {
     const headers = new Headers();
     headers.append(
       TOPICS_HEADER,
-      formatTopicsHeaderValue("post.readPost", { readAt: 0, signature: "signed", topics: [postTopic] }),
+      formatTopicsHeaderValue("post.readPost", { readAt: 0, signature: "a", topics: [postTopic] }),
     );
     headers.append(
       TOPICS_HEADER,
@@ -45,7 +45,7 @@ describe(readTopicsHeader, () => {
     );
 
     expect(readTopicsHeader(headers, "post.readPost")).toStrictEqual([
-      { readAt: 0, signature: "signed", topics: [postTopic] },
+      { readAt: 0, signature: "a", topics: [postTopic] },
       { readAt: 0, signature: "", topics: [postTopic] },
     ]);
   });
