@@ -14,7 +14,7 @@ const createUpgradeWithConditions = (unlockConditions: UnlockCondition[]) => ({
 });
 
 describe(computeUnlockedUpgrades, () => {
-  const amount = 10;
+  const amount = 1;
   const buildingCondition = { amount, id: BuildingId.Cursor, type: Target.Building } as const;
   const upgradeCondition = { id: CursorUpgradeId.Ambidextrous, type: Target.Upgrade } as const;
 
