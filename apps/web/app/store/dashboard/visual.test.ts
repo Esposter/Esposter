@@ -90,7 +90,7 @@ describe(useVisualStore, () => {
     expect.hasAssertions();
 
     const dataset = {
-      query: { series: [{ aggregation: DatasetAggregationType.Sum, column: "column" }], xColumn: "xColumn" },
+      query: { series: [{ aggregation: DatasetAggregationType.Sum, column: "a" }], xColumn: "b" },
       reference: { id: v7(), type: DatasetProviderType.Sheet },
     };
     content = new Dashboard({
