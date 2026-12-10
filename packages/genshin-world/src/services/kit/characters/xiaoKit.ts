@@ -52,8 +52,9 @@ export const XIAO_CHARACTER_ID = 10_000_026;
 const CONSTELLATION_2_OFF_FIELD_ENERGY_RECHARGE = 0.25;
 const CONSTELLATION_4_DEFENSE_BONUS = 1;
 const CONSTELLATION_4_HEALTH_SHARE = 0.5;
-// Constellation 6, as gcsim (MIT, v2.47.2) xiao/cons.go gives it: under Bane of All Evil, a second plunge hit
-// On an enemy resets his skill's cooldown; the 1.2 seconds after it (72 frames) count no plunge hit
+// Constellation 6, as gcsim (MIT, v2.47.2) xiao/cons.go gives it: under Bane of All Evil, the second hit of one Plunge
+// Attack on an enemy resets his skill's cooldown; the 1.2 seconds after it (72 frames) count no plunge hit. Each landed
+// Plunge Attack starts its own count, so hits from separate ones never add up
 const CONSTELLATION_6_GATE_ID = "xiao-constellation-6-gate";
 const CONSTELLATION_6_GATE_SECONDS = 1.2;
 const CONSTELLATION_6_PLUNGE_HITS = 2;
@@ -83,9 +84,14 @@ const countConstellation6Plunge = ({ kitEffectState, party }: KitContext, charac
 // Heaven Fall's stacks of the dashes before it. Bane of All Evil is an Anemo infusion converting his attacks with its
 // DMG Bonus, ended as he leaves the field, which drains his HP each second and from Ascension 1 gives Tamer of Demons'
 // Anemo DMG Bonus while it stands
-// Constellations 1, 2, 4 and 6 are built: a second plunge hit on an enemy under Bane of All Evil resets the skill's
-// Cooldown, and Constellation 2's Energy Recharge reads whether he is on the field, as a swap leaves it
-export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
+// Constellations 1, 2, 4 and 6 are built: the second hit of one plunge on an enemy under Bane of All Evil resets the
+// Skill's cooldown, and Constellation 2's Energy Recharge reads whether he is on the field, as a swap leaves it
+export const createXiaoKitBehaviour = ({
+  kit,
+  readHits,
+  readParameter,
+  readSeconds,
+}: KitRecordReader): KitBehaviour => {
   const baneOfAllEvilDamageBonus = readParameter("baneOfAllEvilDamageBonus");
   const drainShare = readParameter("drainShare");
   const baneOfAllEvilSeconds = readSeconds("baneOfAllEvil");
@@ -177,11 +183,16 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
     },
     getSkillChargeBonus: createConstellationSkillChargeBonus(CONSTELLATION_1),
     onKitEvent: (event, context, combatant) => {
-      if (
+      if (combatant.constellationCount < CONSTELLATION_6) return;
+      // A landed plunge starts its own count
+      if (event.kind === KitEventKind.PlungeStarted && event.characterId === combatant.characterId)
+        setKitStatusStacks(context.kitEffectState, combatant.characterId, CONSTELLATION_6_PLUNGE_HITS_ID, 0);
+      else if (
         event.kind === KitEventKind.DamageTaken &&
-        combatant.constellationCount >= CONSTELLATION_6 &&
         event.striker.characterId === combatant.characterId &&
-        event.attackTag === AttackTag.PlungingAttack
+        event.attackTag === AttackTag.PlungingAttack &&
+        // A collision during a fall is no hit of the plunge it leads to, as gcsim queues the count on the landing only
+        event.hit !== kit.plungeCollision
       )
         countConstellation6Plunge(context, combatant.characterId);
     },

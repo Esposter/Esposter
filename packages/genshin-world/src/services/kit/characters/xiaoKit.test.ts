@@ -1,6 +1,8 @@
+import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitHit } from "#src/models/kit/KitHit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -181,9 +183,8 @@ describe(createXiaoKitBehaviour, () => {
 });
 
 describe("constellation 6", () => {
-  test("under Bane of All Evil, the second plunge hit on an enemy resets Xiao's skill cooldown, and the gate holds", () => {
-    expect.hasAssertions();
-
+  // Xiao at Constellation 6 under Bane of All Evil, with the hits a plunge deals and the landing that starts each one
+  const setUpPlunges = () => {
     const combatant = { ...createXiaoCombatant(0), constellationCount: 6 };
     const party = createParty([XIAO_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
     const kitEffectState: KitEffectState = { effects: [] };
@@ -193,13 +194,12 @@ describe("constellation 6", () => {
       party,
     });
     XIAO_KIT.elementalBurst.onStart?.(context);
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    const plungeHit = (): void =>
+    const strike = (enemy: Enemy, hit: KitHit): void =>
       XIAO_KIT.onKitEvent?.(
         {
           attackTag: AttackTag.PlungingAttack,
           enemy,
-          hit: takeOne(XIAO_KIT.elementalBurst.hits),
+          hit,
           isCritical: false,
           isDefeated: false,
           kind: KitEventKind.DamageTaken,
@@ -208,21 +208,80 @@ describe("constellation 6", () => {
         context,
         combatant,
       );
+    const plungeHit = (enemy: Enemy): void => strike(enemy, takeOne(XIAO_KIT.elementalBurst.hits));
+    const land = (): void =>
+      XIAO_KIT.onKitEvent?.({ characterId: XIAO_CHARACTER_ID, kind: KitEventKind.PlungeStarted }, context, combatant);
     const setSkillCooldown = (seconds: number): void => {
       getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds = seconds;
     };
     const readSkillCooldown = (): number => getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds;
+    return { land, plungeHit, readSkillCooldown, setSkillCooldown, strike };
+  };
+
+  test("The second plunge hit resets the skill's cooldown", () => {
+    expect.hasAssertions();
+
+    const { plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
     setSkillCooldown(5);
-    plungeHit();
+    plungeHit(enemy);
     const afterFirstHit = readSkillCooldown();
-    plungeHit();
+    plungeHit(enemy);
     const afterSecondHit = readSkillCooldown();
+
+    expect([afterFirstHit, afterSecondHit]).toStrictEqual([5, 0]);
+  });
+
+  test("Plunge hits in the 1.2 seconds after a reset count for nothing", () => {
+    expect.hasAssertions();
+
+    const { plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    plungeHit(enemy);
+    plungeHit(enemy);
     setSkillCooldown(5);
-    plungeHit();
-    plungeHit();
+    plungeHit(enemy);
+    plungeHit(enemy);
     const withinGate = readSkillCooldown();
 
-    expect([afterFirstHit, afterSecondHit, withinGate]).toStrictEqual([5, 0, 5]);
+    expect(withinGate).toStrictEqual(5);
+  });
+
+  test("Hits from separate plunges do not add up", () => {
+    expect.hasAssertions();
+
+    const { land, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
+    const firstEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const secondEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    setSkillCooldown(5);
+    land();
+    plungeHit(firstEnemy);
+    const afterFirstPlunge = readSkillCooldown();
+    land();
+    plungeHit(secondEnemy);
+    const afterSecondPlunge = readSkillCooldown();
+
+    expect([afterFirstPlunge, afterSecondPlunge]).toStrictEqual([5, 5]);
+  });
+
+  test("A collision during a fall does not count", () => {
+    expect.hasAssertions();
+
+    const { land, plungeHit, readSkillCooldown, setSkillCooldown, strike } = setUpPlunges();
+    const firstEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    const secondEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    setSkillCooldown(5);
+    strike(firstEnemy, XIAO_KIT.plungeCollision);
+    strike(secondEnemy, XIAO_KIT.plungeCollision);
+    const afterCollisions = readSkillCooldown();
+    land();
+    plungeHit(firstEnemy);
+    const afterPlunge = readSkillCooldown();
+
+    expect([afterCollisions, afterPlunge]).toStrictEqual([5, 5]);
   });
 });

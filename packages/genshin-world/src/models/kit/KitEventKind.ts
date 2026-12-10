@@ -20,6 +20,7 @@ export const KitEventKind = {
   NormalAttackLanded: "NormalAttackLanded",
   NormalAttackStarted: "NormalAttackStarted",
   PartyMemberStruck: "PartyMemberStruck",
+  PlungeStarted: "PlungeStarted",
   ReactionTriggered: "ReactionTriggered",
   ShieldAbsorbed: "ShieldAbsorbed",
   ShieldCast: "ShieldCast",

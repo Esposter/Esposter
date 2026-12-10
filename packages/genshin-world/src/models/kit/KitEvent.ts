@@ -18,6 +18,7 @@ import type { KitNightsoulPointsGainedEvent } from "#src/models/kit/KitNightsoul
 import type { KitNormalAttackLandedEvent } from "#src/models/kit/KitNormalAttackLandedEvent";
 import type { KitNormalAttackStartedEvent } from "#src/models/kit/KitNormalAttackStartedEvent";
 import type { KitPartyMemberStruckEvent } from "#src/models/kit/KitPartyMemberStruckEvent";
+import type { KitPlungeStartedEvent } from "#src/models/kit/KitPlungeStartedEvent";
 import type { KitReactionTriggeredEvent } from "#src/models/kit/KitReactionTriggeredEvent";
 import type { KitShieldAbsorbedEvent } from "#src/models/kit/KitShieldAbsorbedEvent";
 import type { KitShieldCastEvent } from "#src/models/kit/KitShieldCastEvent";
@@ -49,6 +50,7 @@ export type KitEvent =
   | KitNormalAttackLandedEvent
   | KitNormalAttackStartedEvent
   | KitPartyMemberStruckEvent
+  | KitPlungeStartedEvent
   | KitReactionTriggeredEvent
   | KitShieldAbsorbedEvent
   | KitShieldCastEvent

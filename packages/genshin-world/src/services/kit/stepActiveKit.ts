@@ -173,6 +173,12 @@ export const stepActiveKit = (
       { action, isFirstStrike: action === takeOne(kit.normalAttacks), kind: KitEventKind.NormalAttackStarted },
       context,
     );
+  // A plunge that lands is sent to the team's kits as its strike starts, ahead of the hits it lands in this step
+  const isPlunge =
+    action === kit.highPlunge ||
+    action === kit.lowPlunge ||
+    kit.plungeVariants?.some((variant) => variant.action === action) === true;
+  if (isPlunge) emitKitEvent({ characterId, kind: KitEventKind.PlungeStarted }, context);
   // A cast shows a flash at its caster, where the body stands as the cast starts
   if (isBurst || isSkill) {
     lightAscendantGleam(kitEffectState, combatant, characterIdCombatantMap, party);
