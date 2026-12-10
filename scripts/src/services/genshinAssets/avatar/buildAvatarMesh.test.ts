@@ -26,7 +26,7 @@ describe(buildAvatarMesh, () => {
       m_Vertices: [1, 2, 3, 4, 5, 6, 7, 8, 9],
     };
 
-    const built = buildAvatarMesh("Body", mesh, [5, 7], ["Hair"], 5, binary);
+    const built = buildAvatarMesh("a", mesh, [5, 7], ["b"], 5, binary);
     const buffer = binary.toBuffer();
     const read = <T extends Float32Array | Uint16Array>(
       view: { length: number; offset: number },
@@ -36,6 +36,6 @@ describe(buildAvatarMesh, () => {
     expect([...read(built.positions, Float32Array)]).toStrictEqual([-1, 2, 3, -4, 5, 6, -7, 8, 9]);
     expect([...read(built.indices, Uint16Array)]).toStrictEqual([0, 2, 1]);
     expect([...read(built.joints, Uint16Array)].slice(0, 4)).toStrictEqual([7, 5, 5, 5]);
-    expect(built.submeshes).toStrictEqual([{ count: 3, material: "Hair", start: 0 }]);
+    expect(built.submeshes).toStrictEqual([{ count: 3, material: "b", start: 0 }]);
   });
 });

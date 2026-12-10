@@ -1,6 +1,7 @@
 import type { SkinnedRenderer } from "#src/models/genshinAssets/avatar/SkinnedRenderer";
 
 import { readSkinnedRenderers } from "#src/services/genshinAssets/avatar/readSkinnedRenderers";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -18,7 +19,7 @@ describe(readSkinnedRenderers, () => {
   let directory: string;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "skinned-renderers-"));
+    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(async () => {
@@ -29,10 +30,10 @@ describe(readSkinnedRenderers, () => {
     expect.hasAssertions();
 
     const cabMap = new Map([
-      ["cab-a", { block: "00/a.blk", dependencies: ["cab-b"], offset: 1 }],
-      ["cab-b", { block: "00/b.blk", dependencies: [], offset: 2 }],
+      ["a", { block: "00/a.blk", dependencies: ["b"], offset: 1 }],
+      ["b", { block: "00/b.blk", dependencies: [], offset: 2 }],
     ]);
-    const cabDirectory = join(directory, "00", "SkinnedMeshRenderer", "cab-a");
+    const cabDirectory = join(directory, "00", "SkinnedMeshRenderer", "a");
     await mkdir(cabDirectory, { recursive: true });
     const renderer = (m_Mesh: { m_FileID: number; m_PathID: number }) => ({
       m_Bones: [],
@@ -47,8 +48,8 @@ describe(readSkinnedRenderers, () => {
     const renderers = await readSkinnedRenderers(directory, cabMap);
 
     expect(renderers.toSorted(byMeshPathId).map(({ file, mesh }) => ({ file, mesh }))).toStrictEqual([
-      { file: "cab-a", mesh: { block: "00/b.blk", file: "cab-b", pathId: "7" } },
-      { file: "cab-a", mesh: { block: "00/a.blk", file: "cab-a", pathId: "9" } },
+      { file: "a", mesh: { block: "00/b.blk", file: "b", pathId: "7" } },
+      { file: "a", mesh: { block: "00/a.blk", file: "a", pathId: "9" } },
     ]);
   });
 });

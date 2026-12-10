@@ -52,67 +52,67 @@ describe(readAvatarRoster, () => {
   test("takes the LOD0 renderers under the root, in name order, and leaves out the ones outside it", () => {
     expect.hasAssertions();
 
-    const root = sceneObject("Model", "cab-a", "1");
-    const body = sceneObject("Body", "cab-a", "2", "1");
-    const face = sceneObject("Face", "cab-a", "3", "2");
-    const other = sceneObject("Body", "cab-b", "4");
+    const root = sceneObject("a", "a", "1");
+    const body = sceneObject("b", "a", "2", "1");
+    const face = sceneObject("c", "a", "3", "2");
+    const other = sceneObject("b", "b", "4");
     const objectMap = new Map(
       [root, body, face, other].map((object) => [toObjectKey(object.file, object.transformId), object]),
     );
 
     const roster = readAvatarRoster(
-      [renderer("Face", face), renderer("Body", body), renderer("Body_LOD1", body), renderer("Body", other)],
+      [renderer("c", face), renderer("b", body), renderer("b_LOD1", body), renderer("b", other)],
       toObjectKey(root.file, root.transformId),
       objectMap,
       new Set(),
     );
 
-    expect(roster.map(({ name }) => name)).toStrictEqual(["Body", "Face"]);
+    expect(roster.map(({ name }) => name)).toStrictEqual(["b", "c"]);
   });
 
   test("leaves out a renderer its dump switches off, and keeps one whose dump says nothing of its switch", () => {
     expect.hasAssertions();
 
-    const root = sceneObject("Model", "cab-a", "1");
-    const body = sceneObject("Body", "cab-a", "2", "1");
-    const effect = sceneObject("EffectMesh", "cab-a", "3", "1");
-    const brow = sceneObject("Brow", "cab-a", "4", "1");
+    const root = sceneObject("a", "a", "1");
+    const body = sceneObject("b", "a", "2", "1");
+    const effect = sceneObject("c", "a", "3", "1");
+    const brow = sceneObject("d", "a", "4", "1");
     const objectMap = new Map(
       [root, body, effect, brow].map((object) => [toObjectKey(object.file, object.transformId), object]),
     );
 
     const roster = readAvatarRoster(
-      [renderer("Body", body, 1), renderer("EffectMesh", effect, 0), renderer("Brow", brow)],
+      [renderer("b", body, 1), renderer("c", effect, 0), renderer("d", brow)],
       toObjectKey(root.file, root.transformId),
       objectMap,
       new Set(),
     );
 
-    expect(roster.map(({ name }) => name)).toStrictEqual(["Body", "Brow"]);
+    expect(roster.map(({ name }) => name)).toStrictEqual(["b", "d"]);
   });
 
   test("leaves out a renderer with a material that has no main texture, the effect shell, and keeps a textured one", () => {
     expect.hasAssertions();
 
-    const root = sceneObject("Model", "cab-a", "1");
-    const body = sceneObject("Body", "cab-a", "2", "1");
-    const effect = sceneObject("EffectMesh", "cab-a", "3", "1");
-    const face = sceneObject("Face", "cab-a", "4", "1");
+    const root = sceneObject("a", "a", "1");
+    const body = sceneObject("b", "a", "2", "1");
+    const effect = sceneObject("c", "a", "3", "1");
+    const face = sceneObject("d", "a", "4", "1");
     const objectMap = new Map(
       [root, body, effect, face].map((object) => [toObjectKey(object.file, object.transformId), object]),
     );
 
     const roster = readAvatarRoster(
       [
-        renderer("Body", body, undefined, ["mat-body", "mat-hair"]),
-        renderer("EffectMesh", effect, undefined, ["mat-shell"]),
-        renderer("Face", face, undefined, ["mat-body", "mat-shell"]),
+        renderer("b", body, undefined, ["e", "f"]),
+        renderer("c", effect, undefined, ["g"]),
+        renderer("d", face, undefined, ["e", "g"]),
       ],
       toObjectKey(root.file, root.transformId),
       objectMap,
-      new Set([toObjectKey("cab-a", "mat-body"), toObjectKey("cab-a", "mat-hair")]),
+      new Set([toObjectKey("a", "e"), toObjectKey("a", "f")]),
     );
 
-    expect(roster.map(({ name }) => name)).toStrictEqual(["Body"]);
+    expect(roster.map(({ name }) => name)).toStrictEqual(["b"]);
   });
 });

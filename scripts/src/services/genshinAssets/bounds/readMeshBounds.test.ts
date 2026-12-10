@@ -9,7 +9,7 @@ describe(readMeshBounds, () => {
   let directory: string;
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "bounds-"));
+    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterAll(async () => {

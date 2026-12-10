@@ -14,7 +14,7 @@ describe("resolveRigPaths", () => {
   test("throws when a bone's name matches no path under its parent", () => {
     expect.hasAssertions();
 
-    expect(() => resolveRigPaths([-1, 0], [crc32(""), crc32("missing")], ["", "a"])).toThrowErrorMatchingInlineSnapshot(
+    expect(() => resolveRigPaths([-1, 0], [crc32(""), crc32("b")], ["", "a"])).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: bone 1 of the root, matches 0 paths of the rig's table, not one]`,
     );
   });

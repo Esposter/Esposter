@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 // A skinned renderer of the given bones, each a pointer to a transform of the renderer's own CAB
 const skinnedRenderer = (bones: SkinnedRenderer["bones"][number][], boneCount: number): SkinnedRenderer => ({
   bones,
-  file: "cab-a",
+  file: "a",
   materials: [],
   renderer: {
     m_Bones: Array.from({ length: boneCount }, (_value, index) => ({ m_FileID: 0, m_PathID: `${index}` })),
@@ -35,12 +35,10 @@ describe(readRendererBones, () => {
   test("throws when the mesh's bind poses do not match the renderer's bones", () => {
     expect.hasAssertions();
 
-    const skinned = skinnedRenderer([{ block: "00/a.blk", file: "cab-a", pathId: "1" }], 1);
+    const skinned = skinnedRenderer([{ block: "00/a.blk", file: "a", pathId: "1" }], 1);
 
-    expect(() =>
-      readRendererBones(skinned, "Body", createMesh([{}, {}]), new Map()),
-    ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: Body, has 2 bind poses for a renderer of 1 bones]`,
+    expect(() => readRendererBones(skinned, "a", createMesh([{}, {}]), new Map())).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, has 2 bind poses for a renderer of 1 bones]`,
     );
   });
 
@@ -49,8 +47,8 @@ describe(readRendererBones, () => {
 
     const skinned = skinnedRenderer([undefined], 1);
 
-    expect(() => readRendererBones(skinned, "Body", createMesh([{}]), new Map())).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: Body, has a bone the layout does not place in the rig]`,
+    expect(() => readRendererBones(skinned, "a", createMesh([{}]), new Map())).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, has a bone the layout does not place in the rig]`,
     );
   });
 });
