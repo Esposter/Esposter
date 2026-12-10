@@ -299,8 +299,8 @@ describe("uiDataTable", () => {
             separator.attributes("aria-valuemax"),
           ]),
       ).toStrictEqual(
-        cellColumns.map(({ key }) => [
-          `Resize ${key}`,
+        cellColumns.map(({ title }) => [
+          `Resize ${title}`,
           String(MIN_DATA_TABLE_COLUMN_WIDTH),
           String(MAX_DATA_TABLE_COLUMN_WIDTH),
         ]),
