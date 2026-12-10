@@ -7,7 +7,7 @@ describe(toCommissionTask, () => {
   const ID = 1;
   const PREFERRED_REGION = "mondstadt";
   const row: ExcelDailyTaskRow = {
-    centerPosition: "Event_10100",
+    centerPosition: " ",
     cityId: 1,
     enterDistance: 40,
     exitDistance: 60,
@@ -26,7 +26,7 @@ describe(toCommissionTask, () => {
   test("should read a scene task's kind, finish and groups, with no quest", () => {
     expect.hasAssertions();
     expect(toCommissionTask(row, PREFERRED_REGION)).toStrictEqual({
-      centerPosition: "Event_10100",
+      centerPosition: " ",
       enterDistance: 40,
       exitDistance: 60,
       finishKind: "Monster",
