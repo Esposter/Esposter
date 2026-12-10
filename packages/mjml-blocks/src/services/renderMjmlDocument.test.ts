@@ -54,13 +54,10 @@ describe(renderMjmlDocument, () => {
                 children: [
                   { props: { content: { text: "a" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text },
                   {
-                    props: { content: "a", href: 'https://example.com/?a=1&b="2"', id: TEST_BUTTON_ID },
+                    props: { content: "a", href: 'https://a/?a=1&b="2"', id: TEST_BUTTON_ID },
                     type: MjmlNodeType.Button,
                   },
-                  {
-                    props: { alt: "a", id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
-                    type: MjmlNodeType.Image,
-                  },
+                  { props: { alt: "a", id: TEST_IMAGE_ID, src: "https://a/a.png" }, type: MjmlNodeType.Image },
                 ],
                 id: TEST_COLUMN_ID,
               },
@@ -289,7 +286,7 @@ describe(renderMjmlDocument, () => {
       ],
       root: {
         props: {
-          fonts: [{ href: "https://fonts.example.com/a.css", name: "a" }],
+          fonts: [{ href: "https://a/a.css", name: "a" }],
           lang: "",
           preview: "a",
           styles: [{ css: ".a{color:red}", inline: false }],
@@ -335,7 +332,7 @@ describe(renderMjmlDocument, () => {
   test("a consumer's leaf type renders with the context the render is given", () => {
     expect.hasAssertions();
 
-    const origin = "https://example.com";
+    const origin = "https://a";
     const inviteType = {
       allowedAttributes: {},
       defaultAttributes: {},

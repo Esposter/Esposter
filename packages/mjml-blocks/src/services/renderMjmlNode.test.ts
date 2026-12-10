@@ -11,17 +11,19 @@ import { describe, expect, test } from "vitest";
 import { getBlockTypeDefinition } from "vue-block-editor-headless";
 
 describe("renderMjmlNode", () => {
+  const TEST_IMAGE_SOURCE = "https://a/a.png";
+
   test("a decorative image renders an empty alternative text", () => {
     expect.hasAssertions();
 
     const definition = getBlockTypeDefinition(TEST_REGISTRY, MjmlNodeType.Image);
     const image: MjmlImageNode = {
-      props: { decorative: true, id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
+      props: { decorative: true, id: TEST_IMAGE_ID, src: TEST_IMAGE_SOURCE },
       type: MjmlNodeType.Image,
     };
 
     expect(definition?.render(image, {}, undefined)).toStrictEqual({
-      attributes: { alt: "", src: "https://example.com/a.png" },
+      attributes: { alt: "", src: TEST_IMAGE_SOURCE },
       tagName: "mj-image",
     });
   });
@@ -31,12 +33,12 @@ describe("renderMjmlNode", () => {
 
     const imageDefinition = getBlockTypeDefinition(TEST_REGISTRY, MjmlNodeType.Image);
     const image: MjmlImageNode = {
-      props: { alt: "a", id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
+      props: { alt: "a", id: TEST_IMAGE_ID, src: TEST_IMAGE_SOURCE },
       type: MjmlNodeType.Image,
     };
 
     expect(imageDefinition?.render(image, {}, undefined)).toStrictEqual({
-      attributes: { alt: "a", src: "https://example.com/a.png" },
+      attributes: { alt: "a", src: TEST_IMAGE_SOURCE },
       tagName: "mj-image",
     });
 
