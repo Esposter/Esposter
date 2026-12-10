@@ -43,20 +43,20 @@ describe("dashboardVisualGroup", () => {
 
     const group = createGroup(
       [new Visual({ type: VisualType.Bar }), new Visual({ type: VisualType.Table, x: 4 })],
-      "Sales",
+      "a",
     );
     const wrapper = await mountGroup(group);
     // A published group mounts its grid once it knows its width, and the grid draws its tiles once it knows its own
     await flushPromises();
 
-    expect(wrapper.get("header").text()).toBe("Sales");
+    expect(wrapper.get("header").text()).toBe("a");
     expect(wrapper.findAll(".child").map((child) => child.text())).toStrictEqual([VisualType.Bar, VisualType.Table]);
   });
 
   test("names the nested grid's root with the group's own visual id", async () => {
     expect.hasAssertions();
 
-    const group = createGroup([new Visual({ type: VisualType.Bar })], "Sales");
+    const group = createGroup([new Visual({ type: VisualType.Bar })], "a");
     const wrapper = await mountGroup(group);
 
     expect(wrapper.get("[data-group-id]").attributes("data-group-id")).toBe(group.id);
@@ -100,7 +100,7 @@ describe("dashboardVisualGroup", () => {
     expect.hasAssertions();
 
     const child = new Visual({ h: 1, type: VisualType.Bar, w: 2, x: 0, y: 0 });
-    const wrapper = await mountGroup(createGroup([child], "Sales"), true);
+    const wrapper = await mountGroup(createGroup([child], "a"), true);
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowDown", shiftKey: true });
 
     expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: child.id, w: 2, x: 0, y: 0 }]]]);
@@ -112,7 +112,7 @@ describe("dashboardVisualGroup", () => {
     const pointerId = 1;
     const cell = { h: 2, w: 2, x: 0, y: 0 };
     const child = new Visual({ ...cell, type: VisualType.Bar });
-    const wrapper = await mountGroup(createGroup([child], "Sales"), true);
+    const wrapper = await mountGroup(createGroup([child], "a"), true);
     // The release lands in the first cell of a grid that names no group, past its padding
     const target = await mountSuspended(DashboardGrid, {
       props: {

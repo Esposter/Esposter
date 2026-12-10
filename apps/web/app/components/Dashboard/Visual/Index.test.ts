@@ -26,7 +26,7 @@ describe("dashboardVisualIndex", () => {
     const readAnswered = failDatasetRead(trpcMsw);
     const visual = new Visual({
       dataset: {
-        query: { series: [{ aggregation: DatasetAggregationType.Count, column: "x" }], xColumn: "x" },
+        query: { series: [{ aggregation: DatasetAggregationType.Count, column: "a" }], xColumn: "a" },
         reference: { id: v7(), type: DatasetProviderType.Sheet },
       },
       type: VisualType.Table,

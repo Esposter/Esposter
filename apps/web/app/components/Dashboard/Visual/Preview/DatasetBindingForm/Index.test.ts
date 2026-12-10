@@ -122,8 +122,8 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
 
     trpcMsw.dataset.readDataset.query(() => ({
       columns: [
-        { name: "x", type: ColumnType.String },
-        { name: "y", type: ColumnType.Number },
+        { name: "a", type: ColumnType.String },
+        { name: "b", type: ColumnType.Number },
       ],
       rows: [],
     }));
@@ -131,10 +131,10 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
     const binding: VisualDatasetBinding = reactive({
       query: {
         series: [
-          { aggregation: DatasetAggregationType.Count, column: "x" },
-          { aggregation: DatasetAggregationType.Sum, column: "y" },
+          { aggregation: DatasetAggregationType.Count, column: "a" },
+          { aggregation: DatasetAggregationType.Sum, column: "b" },
         ],
-        xColumn: "x",
+        xColumn: "a",
       },
       reference: { id: v7(), type: DatasetProviderType.Sheet },
     });

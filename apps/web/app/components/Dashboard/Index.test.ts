@@ -25,11 +25,11 @@ describe("dashboardIndex", () => {
   const gridWidth = 970;
   const phoneWidth = 320;
   const exportCsvLabel = '[aria-label="Export CSV"]';
-  const responseColumn = "response";
+  const responseColumn = "a";
   // A card bound to a snapshot of two rows, so the published page offers its export and the export reads the snapshot
   const createSnapshotCard = () =>
     createBoundVisual({
-      query: { series: [{ aggregation: DatasetAggregationType.Count, column: responseColumn }], xColumn: "team" },
+      query: { series: [{ aggregation: DatasetAggregationType.Count, column: responseColumn }], xColumn: "b" },
       snapshot: {
         columns: [{ name: responseColumn, type: ColumnType.String }],
         rows: [{ [responseColumn]: "a" }, { [responseColumn]: "b" }],
