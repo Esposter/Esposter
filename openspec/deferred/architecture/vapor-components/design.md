@@ -54,15 +54,14 @@ The marker rule turns on last, as Vize's own rule rejecting a file with no marke
 
 ## Key files
 
-| File                                                             | Role                                                                                                                  |
-| :--------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/app/components/Ui/Dialog.vue`                          | the wrapper over a Vuetify 0 component whose boundary the benchmark measures                                          |
-| `apps/web/app/components/Ui/PopoverField.vue`                    | a wrapper that reads the attributes API and must keep doing so under Vapor                                            |
-| `apps/web/app/components/Message/Model/Message/Emoji/Picker.vue` | a component that disables attribute inheritance, whose Vapor ownership rule is checked in its region                  |
-| `apps/web/app/pages/view/[type]/[id].vue`                        | a page with a Suspense, the boundary's edge in its region                                                             |
-| `packages/tresjs-nuxt/src/runtime/TresCanvas.client.ts`          | the client entry of the custom renderer, the first renderer-bound boundary, which the scene components change removes |
-| `vite/vueOptions.ts`                                             | the component formatter's options, which must keep a marker on a component                                            |
-| `apps/web/app/components/PageBuilder/Editor.vue`                 | the registry of render calls that feeds the editor shell, a VNode-bound unit                                          |
+| File                                                             | Role                                                                                                 |
+| :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| `apps/web/app/components/Ui/Dialog.vue`                          | the wrapper over a Vuetify 0 component whose boundary the benchmark measures                         |
+| `apps/web/app/components/Ui/PopoverField.vue`                    | a wrapper that reads the attributes API and must keep doing so under Vapor                           |
+| `apps/web/app/components/Message/Model/Message/Emoji/Picker.vue` | a component that disables attribute inheritance, whose Vapor ownership rule is checked in its region |
+| `apps/web/app/pages/view/[type]/[id].vue`                        | a page with a Suspense, the boundary's edge in its region                                            |
+| `vite/vueOptions.ts`                                             | the component formatter's options, which must keep a marker on a component                           |
+| `apps/web/app/components/PageBuilder/Editor.vue`                 | the registry of render calls that feeds the editor shell, a VNode-bound unit                         |
 
 ## Notes
 

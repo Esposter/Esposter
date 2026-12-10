@@ -1,6 +1,6 @@
 # Vize compiler
 
-Vize compiles Vue single-file components in Rust. The library builds and Vitest compile through it ([build pipeline](../build-pipeline/design.md), "Vue components compile through Vize"). The app does too, through `@vizejs/nuxt`, registered with the TresJS element list and its dev lint off. This page sets out which compiler reads which file, what the module costs the build, and which upstream causes of that cost are still open.
+Vize compiles Vue single-file components in Rust. The library builds and Vitest compile through it ([build pipeline](../build-pipeline/design.md), "Vue components compile through Vize"). The app does too, through `@vizejs/nuxt`, registered with its dev lint off. This page sets out which compiler reads which file, what the module costs the build, and which upstream causes of that cost are still open.
 
 ## Which compiler reads which file
 
@@ -28,10 +28,6 @@ The compile-side defects found on the way, each reduced and reported to Vize:
 | #11483 | a plain `<style>` block was injected into the JavaScript and no CSS was written | fixed in 0.664.0 (#11523)                                               |
 | #11457 | the Vite plugin ignored `template.compilerOptions.isCustomElement`              | closed as configuration: `customElements`                               |
 | #11484 | `customElements` cannot exclude a tag                                           | closed as not planned: the list above names every tag                   |
-
-## The TresJS elements
-
-The library builds hand Vize the TresJS elements as `tresCustomElements`, a list, because Vize takes element names where Vue asks a predicate. A `Tres*` pattern would also take `TresCanvas`, which must stay a component, so the list names each class that TresJS's own predicate keeps. `tresjs-nuxt` keeps that predicate for the app's compiler, and the list restates it for Vize.
 
 ## What the Nuxt module costs
 
@@ -76,8 +72,6 @@ The module compiles every component without `typescript` in `apps/web`, and the 
 | `apps/web/configuration/modules.ts`                                | the Nuxt module list, where `@vizejs/nuxt` registers                        |
 | `apps/web/configuration/typescript.ts`                             | the `.vue` content mapper the app's typecheck uses, which needs no module   |
 | `apps/web/app/components/Visual/Gem/Index.client.vue`              | the component whose inline template holds the `new` form `/about` exercises |
-| `packages/genshin-world/scripts/tres/tresCustomElements.ts`        | the element names the library builds hand Vize                              |
-| `packages/tresjs-nuxt/src/services/checkIsTresCustomElement.ts`    | the TresJS predicate the app's compiler uses                                |
 | `packages/configuration/src/services/getVuePlugins.ts`             | the Vize Vite plugin a package's Vitest and Vite runs add                   |
 | `packages/configuration/src/services/getTsdownConfigurationVue.ts` | the Vize unplugin a package's build adds                                    |
 | `packages/db-schema/package.json`                                  | the private package, with no declarations, whose props types must resolve   |
