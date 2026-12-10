@@ -52,7 +52,7 @@ describe("pdfViewerOutline", () => {
       await component.get("span[style]").trigger("click");
 
       expect(component.findAll("button")).toHaveLength(0);
-      expect(component.text()).toContain("b");
+      expect(component.text()).toBe("b");
       expect(viewer.followBookmark).not.toHaveBeenCalled();
     });
 

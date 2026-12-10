@@ -16,7 +16,7 @@ import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, t
 describe("drizzleAdapterConfiguration", () => {
   const accountId = v7();
   const email = "a";
-  const providerId = "a";
+  const providerId = "b";
   const token = v7();
   let mockDatabase: MockDatabase;
   // One user holding one account and one session, behind the options the app joins with

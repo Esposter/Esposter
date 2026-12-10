@@ -5,12 +5,12 @@ describe("withSurveyAnswer", () => {
   test("sets an answer beside the others in its row", () => {
     expect.hasAssertions();
 
-    expect(withSurveyAnswer({ a: "" }, " ", "a")).toStrictEqual({ a: "", " ": "a" });
+    expect(withSurveyAnswer({ a: "" }, " ", "a")).toStrictEqual({ " ": "a", a: "" });
   });
 
   test("clears an absent answer without leaving its key behind", () => {
     expect.hasAssertions();
 
-    expect(withSurveyAnswer({ a: "a" }, "a", undefined)).toStrictEqual({});
+    expect(withSurveyAnswer({ a: "b" }, "a", undefined)).toStrictEqual({});
   });
 });

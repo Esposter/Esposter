@@ -53,7 +53,7 @@ describe(readResourceList, () => {
   test("ranks a name match ahead of a row matched only by its tag", async () => {
     expect.hasAssertions();
 
-    const taggedId = await createResource({ name: "b", tags: { a: "a" } });
+    const taggedId = await createResource({ name: "b", tags: { a: "b" } });
     const namedId = await createResource({ name: "a" });
 
     const { items } = await readList({ searchQuery: "a" });
