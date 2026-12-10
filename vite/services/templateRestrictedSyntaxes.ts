@@ -38,13 +38,6 @@ export const TEMPLATE_RESTRICTED_SYNTAXES: SelectorBan[] = [
       ":matches(VOnExpression, ArrowFunctionExpression > BlockStatement, FunctionExpression > BlockStatement) > ExpressionStatement:first-child > CallExpression[callee.property.name=/^(preventDefault|stopPropagation)$/], ArrowFunctionExpression > CallExpression[callee.property.name=/^(preventDefault|stopPropagation)$/]",
   },
   {
-    // Vuetify's tags, which no package here provides. Only the kebab-case spelling is decidable, since a PascalCase
-    // `V` prefix is also another library's own name
-    message:
-      "Don't use a Vuetify component. Draw it with the UI library's (`app/components/Ui`), or grow the library first — see openspec/specs/architecture/ui-library/design.md. An image is <NuxtImg>.",
-    selector: "VElement[rawName=/^v-/]",
-  },
-  {
     // A bare stop walls the control off from the container that opens on a click. A stop with a handler is a choice
     // The handler makes, so only the valueless form is banned
     message:
