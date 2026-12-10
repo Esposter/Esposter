@@ -2,6 +2,7 @@ import type { FogUniforms, PostUniforms, QualityTier, SightUniforms, SkyUniforms
 import type { Data3DTexture, Scene } from "three";
 
 import { usePostPipeline } from "#src/composables/usePostPipeline";
+import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import { ref } from "vue";
 
 interface PostChainOptions {
@@ -31,7 +32,20 @@ export const usePostChain = ({
 }: PostChainOptions) => {
   // A developer switches TRAA off to see what its resolve costs, and the world's chain falls back to SMAA meanwhile
   const isTemporalAntialiasingOn = ref(true);
+  // The world still draws through TresJS, so its chain reads the canvas and the loop from there
+  const { camera, renderer, scene } = useTres();
+  const { render } = useLoop();
   const postPipeline = usePostPipeline(
+    {
+      camera: () => camera.value,
+      draw: (draw) => {
+        render((notifySuccess) => {
+          if (draw()) notifySuccess();
+        });
+      },
+      renderer: () => (isWebGPURenderer(renderer) ? renderer : undefined),
+      scene: () => scene.value,
+    },
     getQualityTier,
     {
       fogUniforms,

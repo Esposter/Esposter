@@ -19,15 +19,14 @@ import {
   LOGIN_TITLE_START_MS,
   LOGIN_TRAVELER_GENDER,
 } from "#src/services/login/constants";
-import { createTresRenderer } from "#src/services/scene/createTresRenderer";
+import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { checkIsBlankText, checkIsNestedInteraction } from "@esposter/shared";
-import { TresCanvas } from "@tresjs/core";
 import { useRafFn, useTimeoutFn, watchImmediate } from "@vueuse/core";
 import { GENSHIN_TONE_MAPPING, QualityTier } from "genshin-engine";
 import { GameScreen } from "genshin-interface";
 import { fillLinePlaceholders, GameTextKey } from "genshin-text";
-import { PCFShadowMap } from "three";
 import { computed, ref } from "vue";
+import { SceneCanvas } from "vue-threejs-headless";
 
 interface Props {
   bloomStructure?: GameBloomStructure | undefined;
@@ -156,11 +155,12 @@ watchImmediate(stage, (newStage) => {
       else if (stage === LoginStage.Door && isDoorFormed) stage = LoginStage.Entering;
     }"
   >
-    <TresCanvas
-      :renderer="createTresRenderer"
+    <SceneCanvas
+      class="login-canvas"
+      :clear-alpha="1"
+      :create-renderer="createSceneRenderer"
+      has-shadows
       :tone-mapping="GENSHIN_TONE_MAPPING"
-      shadows
-      :shadow-map-type="PCFShadowMap"
     >
       <LoginScene
         :cloud-layer-textures="loginData.cloudLayerTextures"
@@ -186,7 +186,7 @@ watchImmediate(stage, (newStage) => {
         @door-forming="doorFormingLeftMs = $event"
         @ready="emit('ready')"
       />
-    </TresCanvas>
+    </SceneCanvas>
     <LoginMusic
       v-if="!isInterfaceHidden"
       :door-forming-left-ms
@@ -219,5 +219,12 @@ watchImmediate(stage, (newStage) => {
 <style scoped>
 .login-screen {
   background: #000;
+}
+
+/* The canvas's wrapper takes its box from the screen, which the renderer sizes to. The package sets the wrapper's
+   position inline, so only its size is the host's to give */
+.login-canvas {
+  height: 100%;
+  width: 100%;
 }
 </style>

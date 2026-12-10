@@ -9,11 +9,11 @@ import { LoginTimeOfDay } from "#src/models/login/LoginTimeOfDay";
 import { readLoginData } from "#src/services/login/readLoginData";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { sleep, withFinalizerAsync } from "@esposter/shared";
-import { TresCanvas } from "@tresjs/core";
 import { QualityTier } from "genshin-engine";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
+import { SceneCanvas, useSceneContext } from "vue-threejs-headless";
 
 const loginData = await readLoginData(GAME_DATA_LOCAL_BASE_URL);
 
@@ -67,19 +67,19 @@ describe("loginScene", () => {
         towers: loginData.towers,
         walkway: loginData.walkway,
       };
+      // The scene is read from the canvas's context by a piece under it, as a scene piece reads its canvas
+      const Probe = defineComponent({
+        setup: () => {
+          scene = useSceneContext().scene;
+          return () => null;
+        },
+      });
       const Host = defineComponent({
         props: { stage: { required: true, type: String as PropType<LoginStage> } },
         setup: (props) => () =>
-          h(
-            TresCanvas,
-            {
-              onReady: (context) => {
-                scene = context.scene.value;
-              },
-              windowSize: true,
-            },
-            { default: () => h(LoginScene, { ...sceneProps, onReady: resolveSceneReady, stage: props.stage }) },
-          ),
+          h(SceneCanvas, undefined, {
+            default: () => [h(LoginScene, { ...sceneProps, onReady: resolveSceneReady, stage: props.stage }), h(Probe)],
+          }),
       });
 
       await withFinalizerAsync(

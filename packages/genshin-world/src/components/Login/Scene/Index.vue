@@ -12,7 +12,6 @@ import type { LoginTimeOfDay } from "#src/models/login/LoginTimeOfDay";
 import type { LoginTowers } from "#src/models/login/LoginTowers";
 import type { LoginWalkway } from "#src/models/login/LoginWalkway";
 import type { CloudLayerTextureProfiles, GameBloomStructure, QualityTier } from "genshin-engine";
-import type { EulerOrder } from "three";
 
 import { usePostPipeline } from "#src/composables/usePostPipeline";
 import { useSceneExports } from "#src/composables/useSceneExports";
@@ -101,7 +100,6 @@ import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { createSceneSurfaceDetail } from "#src/services/scene/createSceneSurfaceDetail";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { getResultAsync } from "@esposter/shared";
-import { useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
 import {
   applySkyState,
@@ -119,7 +117,7 @@ import {
   StoneNodeMaterial,
   synthesizeCloudLayerTextures,
 } from "genshin-engine";
-import { DirectionalLight, Euler, Group, HemisphereLight, Matrix4, Mesh } from "three";
+import { DirectionalLight, Euler, Group, HemisphereLight, Matrix4, Mesh, PlaneGeometry, Quaternion } from "three";
 import {
   abs,
   color,
@@ -135,7 +133,14 @@ import {
   vec4,
 } from "three/tsl";
 import { MeshBasicNodeMaterial } from "three/webgpu";
-import { useSceneOwned } from "vue-threejs-headless";
+import {
+  ScenePerspectiveCamera,
+  SceneObject,
+  useSceneContext,
+  useSceneDraw,
+  useSceneFrame,
+  useSceneOwned,
+} from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -250,10 +255,9 @@ const checkIsOwnFamilyDrawn = (family: LoginPartFamily): boolean => !checkIsExpo
 const isWalkwayDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Walkway));
 const isTowersDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Towers));
 const isBridgesDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Bridges));
-const { camera, scene, sizes } = useTres();
+const sceneContext = useSceneContext();
+const { camera, scene } = sceneContext;
 const { own } = useSceneOwned();
-const cameraFov = computed(() => getLoginCameraFov(sizes.aspectRatio.value));
-const { onRender } = useLoop();
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = LOGIN_RIM_STRENGTH;
 const light = own(new DirectionalLight());
@@ -311,7 +315,7 @@ cloudLayer.curlAmplitude.value = sky.cloudLayerMaterial.curlAmplitude;
 cloudLayer.curlSpeed.value = sky.cloudLayerMaterial.curlSpeed;
 cloudLayer.curlTiling.value = sky.cloudLayerMaterial.curlTiling;
 cloudLayer.wispsOpacity.value = sky.cloudLayerMaterial.wispsOpacity;
-scene.value.backgroundNode = createSkyNode(skyUniforms, skyGradient, cloudLayer);
+scene.backgroundNode = createSkyNode(skyUniforms, skyGradient, cloudLayer);
 const loginClouds = own(createLoginClouds(clouds, walkway, skyUniforms));
 watchImmediate(
   () => timeOfDay,
@@ -444,10 +448,12 @@ cloudSeaMaterial.colorNode = mix(
 const cloudSeaPosition: [number, number, number] = [0, LOGIN_CLOUD_SEA_HEIGHT, 0];
 const cloudSeaRotation: [number, number, number] = [-Math.PI / 2, 0, 0];
 const cloudSeaGeometryArgs: [number, number] = [LOGIN_CLOUD_SEA_SIZE, LOGIN_CLOUD_SEA_SIZE];
+const cloudSeaMesh = new Mesh(own(new PlaneGeometry(...cloudSeaGeometryArgs)), cloudSeaMaterial);
 // No grade: every colour of the login is measured off its references through the tone mapping, the sky's, the haze's
 // And the stone's light. The bloom is the game's own, lifting only what is past its threshold, and a reference that
 // Reads it against its frame without it is opened with `isBloomed` off
 usePostPipeline(
+  { camera: () => camera.value, draw: useSceneDraw, renderer: () => sceneContext.renderer, scene: () => scene },
   () => qualityTier,
   { bloomStructure, fogUniforms, isBloomed, postUniforms, stoneLight: loginStoneLight },
   () => LoginOcclusionRadiusMap[timeOfDay],
@@ -485,6 +491,34 @@ const towersCopyPositions: [number, number, number][] = Array.from({ length: tow
   0,
   index * towersRow.length,
 ]);
+// Each copy's tower and its bridge, as meshes of the row's group in the order the copies stand. A family's copies are shown
+// While the family is drawn ours
+const towerCopyMeshes: Mesh[] = [];
+const bridgeCopyMeshes: Mesh[] = [];
+const addCopyMesh = (
+  copyPosition: [number, number, number],
+  geometry: typeof towersGeometry,
+  material: typeof towersMaterial,
+  userData: Record<string, unknown>,
+): Mesh => {
+  const mesh = new Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.userData = userData;
+  mesh.position.set(...copyPosition);
+  towersGroup.add(mesh);
+  return mesh;
+};
+for (const copyPosition of towersCopyPositions) {
+  towerCopyMeshes.push(addCopyMesh(copyPosition, towersGeometry, towersMaterial, towersUserData));
+  bridgeCopyMeshes.push(addCopyMesh(copyPosition, hullsGeometry, bridgesMaterial, bridgesUserData));
+}
+watchImmediate(isTowersDrawn, (isDrawn) => {
+  for (const mesh of towerCopyMeshes) mesh.visible = isDrawn;
+});
+watchImmediate(isBridgesDrawn, (isDrawn) => {
+  for (const mesh of bridgeCopyMeshes) mesh.visible = isDrawn;
+});
 // How far past its place of rest the door is, riding on the walkway's copy it comes to rest on
 let doorAhead = 0;
 // Where the camera stands along the walkway: it holds its pose, and on the click rushes on toward the door.
@@ -492,8 +526,21 @@ let doorAhead = 0;
 let cameraZ = cameraRestZ;
 // The camera's place and turn at rest, kept as one value so the template's prop keeps its identity across renders
 const cameraRestPosition: [number, number, number] = [0, cameraHeight, cameraRestZ];
-const cameraRotation: [number, number, number, EulerOrder] = [LOGIN_CAMERA_PITCH, LOGIN_CAMERA_YAW, 0, "YXZ"];
-onRender(({ delta: frameDelta }) => {
+// The camera's turn is the pose's YXZ rotation, which a piece's transform takes as XYZ, so it is converted through a quaternion
+const cameraTurn = new Euler().setFromQuaternion(
+  new Quaternion().setFromEuler(new Euler(LOGIN_CAMERA_PITCH, LOGIN_CAMERA_YAW, 0, "YXZ")),
+  "XYZ",
+);
+const cameraRotation: [number, number, number] = [cameraTurn.x, cameraTurn.y, cameraTurn.z];
+useSceneFrame(({ camera: frameCamera, delta: frameDelta }) => {
+  // The field of view follows the box's aspect, as the camera's own aspect does
+  if (frameCamera) {
+    const fov = getLoginCameraFov(frameCamera.aspect);
+    if (frameCamera.fov !== fov) {
+      frameCamera.fov = fov;
+      frameCamera.updateProjectionMatrix();
+    }
+  }
   // A tool holding the witness's clock holds the scene's time too, so one view draws one frame
   const delta = witness?.isClockHeld.value ? 0 : frameDelta;
   if (heldScrolled === undefined) glide = advanceLoginGlide(walkwayRow, glide, stage, delta);
@@ -571,57 +618,29 @@ onRender(({ delta: frameDelta }) => {
 });
 
 onUnmounted(() => {
-  scene.value.backgroundNode = null;
+  scene.backgroundNode = null;
 });
 </script>
 
 <template>
-  <TresPerspectiveCamera
-    :far="LOGIN_CAMERA_FAR"
-    :fov="cameraFov"
-    :position="cameraRestPosition"
-    :rotation="cameraRotation"
-  />
-  <primitive :object="light" />
-  <primitive :object="light.target" />
-  <primitive :object="hemisphere" />
-  <primitive v-if="!witness?.isAlone.value" :object="loginClouds.group" />
-  <primitive v-if="exportedParts" :object="exportedParts" />
-  <primitive v-if="isWalkwayDrawn" :object="walkwayBatch" />
+  <ScenePerspectiveCamera :far="LOGIN_CAMERA_FAR" :position="cameraRestPosition" :rotation="cameraRotation" />
+  <SceneObject :object="light" />
+  <SceneObject :object="light.target" />
+  <SceneObject :object="hemisphere" />
+  <SceneObject v-if="!witness?.isAlone.value" :object="loginClouds.group" />
+  <SceneObject v-if="exportedParts" :object="exportedParts" />
+  <SceneObject v-if="isWalkwayDrawn" :object="walkwayBatch" />
   <!-- The towers' row, with their bridges and pillars, each copy its length ahead of the last -->
-  <primitive :object="towersGroup">
-    <template v-for="(copyPosition, index) in towersCopyPositions" :key="index">
-      <TresMesh
-        v-if="isTowersDrawn"
-        :geometry="towersGeometry"
-        :user-data="towersUserData"
-        cast-shadow
-        receive-shadow
-        :material="towersMaterial"
-        :position="copyPosition"
-      />
-      <TresMesh
-        v-if="isBridgesDrawn"
-        :geometry="hullsGeometry"
-        :user-data="bridgesUserData"
-        cast-shadow
-        receive-shadow
-        :material="bridgesMaterial"
-        :position="copyPosition"
-      />
-    </template>
-  </primitive>
+  <SceneObject :object="towersGroup" />
   <!-- The door turns to face the camera coming up the walkway from -z, and stands only once it is due and has come
     within the walkway's far end, on the copy the glide comes to rest on: the title's frames show no door at all. Until
     then it is drawn at no size and never culled, so its pipelines compile while the scene loads rather than stalling
     the frame it rises on -->
-  <primitive :object="doorGroup" />
-  <TresMesh
+  <SceneObject :object="doorGroup" />
+  <SceneObject
     v-if="!witness?.isAlone.value"
-    :material="cloudSeaMaterial"
+    :object="cloudSeaMesh"
     :position="cloudSeaPosition"
     :rotation="cloudSeaRotation"
-  >
-    <TresPlaneGeometry :args="cloudSeaGeometryArgs" />
-  </TresMesh>
+  />
 </template>
