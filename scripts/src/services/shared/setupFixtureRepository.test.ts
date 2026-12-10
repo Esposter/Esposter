@@ -37,7 +37,7 @@ export const setupFixtureRepository = (): {
   beforeAll(() => {
     vi.stubEnv("GIT_AUTHOR_DATE", EPOCH);
     vi.stubEnv("GIT_COMMITTER_DATE", EPOCH);
-    template = mkdtempSync(join(tmpdir(), "git-fixture-template-"));
+    template = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     cwd = join(template, CLONE_DIRECTORY);
     runGit(["init", "--quiet", "--bare", "--initial-branch", MAIN_BRANCH, join(template, ORIGIN_DIRECTORY)]);
     runGit(["init", "--quiet", "--initial-branch", MAIN_BRANCH, cwd]);
@@ -57,7 +57,7 @@ export const setupFixtureRepository = (): {
   beforeEach(() => {
     vi.stubEnv("GIT_AUTHOR_DATE", EPOCH);
     vi.stubEnv("GIT_COMMITTER_DATE", EPOCH);
-    directory = mkdtempSync(join(tmpdir(), "git-fixture-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     cpSync(template, directory, { recursive: true });
     cwd = join(directory, CLONE_DIRECTORY);
     origin = join(directory, ORIGIN_DIRECTORY);

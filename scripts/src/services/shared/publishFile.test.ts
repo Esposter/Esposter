@@ -10,7 +10,7 @@ describe(publishFile, () => {
   let directory: string;
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "publish-file-"));
+    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterAll(async () => {
