@@ -12,8 +12,7 @@ import { storeToRefs } from "pinia";
 import { shallowRef } from "vue";
 import { useSceneOwned } from "vue-threejs-headless";
 
-// A character's model is read from its pack and drawn once it has all arrived, whichever tree draws it.
-// A scene piece attaches it, and a TresJS canvas holds it as a primitive.
+// A character's model is read from its pack and drawn once it has all arrived. A scene piece attaches it.
 // A failure is logged and reported with its character, so the field draws another model in its place.
 // A model arriving after its scope has ended is disposed at once by the scope's own disposal.
 export const useCharacterMesh = (

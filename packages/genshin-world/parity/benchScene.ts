@@ -17,7 +17,7 @@ export const benchScene = async (context: SceneContext | undefined, frameCount: 
       resolve(time);
     });
   });
-  // The renderer resets its counts each frame from a loop of its own, which runs in no set order with TresJS's that
+  // The renderer resets its counts each frame from a loop of its own, which runs in no set order with the frame that
   // Draws, so they are left to run on over every frame and shared out among them
   info.autoReset = false;
   info.reset();

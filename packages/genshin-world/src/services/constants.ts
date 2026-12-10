@@ -52,8 +52,8 @@ export const WORLD_RANDOM_SEED = 1;
 // The frame priority the session's steps run at, below the camera's, so they land before the camera follows the
 // Character
 export const BEFORE_LOOP_FRAME_PRIORITY = -2;
-// The frame priority what moves the camera runs at, ahead of the floating origin's shift at the default priority of
-// Zero, Whatever order it mounts in, so the shift reads where the camera now stands
+// The frame priority what moves the camera runs at, ahead of the floating origin's shift at the default priority of 0,
+// Whatever order it mounts in, so the shift reads where the camera now stands
 export const CAMERA_FRAME_PRIORITY = -1;
 // The frame priority what decides whether the sun's shadows are drawn again runs at, after the sky has turned the sun
 // And the camera and the floating origin have moved, so the decision reads where each now stands

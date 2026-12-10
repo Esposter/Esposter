@@ -18,9 +18,8 @@ export const useWorldCamera = ({ canvas, checkIsPaused, getCameraPose, origin }:
       ? new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ")
       : undefined;
   });
-  // @TODO: https://github.com/Tresjs/tres/issues/1487 — TresJS draws only while it owes a frame, and always mode owes
-  // One only once it has drawn, so a canvas switched from manual, having drawn the frame it was owed, never
-  // Draws again. The uncovered world is owed one while the canvas is still manual, before its props change
+  // A manual canvas draws only when advanced, so the frame the uncovered world is owed is drawn now, while the canvas
+  // Is still manual: its render mode prop follows, and the canvas then draws on every tick
   watch(
     checkIsPaused,
     (newIsPaused) => {

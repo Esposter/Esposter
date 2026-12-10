@@ -4,7 +4,6 @@ import type { CharacterMeshOptions } from "#src/models/character/CharacterMeshOp
 import { useCharacterMesh } from "#src/composables/useCharacterMesh";
 import { SceneObject } from "vue-threejs-headless";
 
-// The options the model is read with: the field's model in `World/Character/Model` takes the same under a TresJS canvas
 interface Props extends CharacterMeshOptions {}
 
 const { characterId, characterPackReader, lightUniforms, rampTexture } = defineProps<Props>();
