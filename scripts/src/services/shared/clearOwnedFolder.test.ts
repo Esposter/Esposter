@@ -1,4 +1,5 @@
 import { clearOwnedFolder } from "#src/services/shared/clearOwnedFolder";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -8,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 // Clearing test does not need and which is slow under a loaded machine
 const writeFixture = (path: string): void => {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, "{}");
+  writeFileSync(path, "");
 };
 
 describe(clearOwnedFolder, () => {
@@ -25,24 +26,25 @@ describe(clearOwnedFolder, () => {
   test("re-extracting leaves no stale file", async () => {
     expect.hasAssertions();
 
-    const folder = join(root, "interface");
-    writeFixture(join(folder, "stale.json"));
+    const folder = join(root, TEST_FILENAME);
+    writeFixture(join(folder, TEST_FILENAME, TEST_FILENAME));
 
     await clearOwnedFolder(folder);
-    writeFixture(join(folder, "interface.json"));
+    writeFixture(join(folder, `${TEST_FILENAME}.json`));
 
-    expect(readdirSync(folder)).toStrictEqual(["interface.json"]);
+    expect(readdirSync(folder)).toStrictEqual([`${TEST_FILENAME}.json`]);
   });
 
   test("a writer clears only the folder it owns", async () => {
     expect.hasAssertions();
 
-    const folder = join(root, "interface");
-    writeFixture(join(folder, "stale.json"));
-    writeFixture(join(root, "clips", "clip.json"));
+    const folder = join(root, TEST_FILENAME);
+    const sibling = join(root, `${TEST_FILENAME}.json`);
+    writeFixture(join(folder, TEST_FILENAME, TEST_FILENAME));
+    writeFixture(join(sibling, TEST_FILENAME));
 
     await clearOwnedFolder(folder);
 
-    expect(readdirSync(join(root, "clips"))).toStrictEqual(["clip.json"]);
+    expect(readdirSync(sibling)).toStrictEqual([TEST_FILENAME]);
   });
 });

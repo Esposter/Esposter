@@ -1,3 +1,4 @@
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { forEachConcurrently } from "#src/services/shared/forEachConcurrently";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { setImmediate } from "node:timers/promises";
@@ -54,12 +55,12 @@ describe(forEachConcurrently, () => {
 
     const run = forEachConcurrently(items, limit, async (item) => {
       await Promise.resolve();
-      if (item === "a") throw new InvalidOperationError(Operation.Create, item, "failed");
+      if (item === "a") throw new InvalidOperationError(Operation.Create, item, " ");
       settled.push(item);
     });
 
     await expect(run).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: a, failed]`,
+      `[InvalidOperationError: Invalid operation: Create, name: a,  ]`,
     );
     expect(settled).toStrictEqual(["b"]);
   });
@@ -71,17 +72,17 @@ describe(forEachConcurrently, () => {
       (async function* () {
         yield "a";
         await setImmediate();
-        throw new InvalidOperationError(Operation.Read, "listing", "failed");
+        throw new InvalidOperationError(Operation.Read, TEST_FILENAME, " ");
       })(),
       limit,
       async (item) => {
         await Promise.resolve();
-        throw new InvalidOperationError(Operation.Create, item, "failed");
+        throw new InvalidOperationError(Operation.Create, item, " ");
       },
     );
 
     await expect(run).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: a, failed]`,
+      `[InvalidOperationError: Invalid operation: Create, name: a,  ]`,
     );
   });
 });

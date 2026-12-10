@@ -1,13 +1,14 @@
 import { FETCH_JSON_MAX_BYTES } from "#src/services/shared/constants";
 import { fetchGitHubTree } from "#src/services/shared/fetchGitHubTree";
 import { fetchJson } from "#src/services/shared/fetchJson";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/shared/fetchJson"));
 
 describe(fetchGitHubTree, () => {
-  const url = "https://api.github.com/repos/owner/repository/git/trees/a";
-  const name = "a";
+  const url = TEST_FILENAME;
+  const name = TEST_FILENAME;
 
   afterEach(() => {
     vi.unstubAllEnvs();
@@ -27,13 +28,13 @@ describe(fetchGitHubTree, () => {
   test("a token authorizes the request", async () => {
     expect.hasAssertions();
 
-    vi.stubEnv("GITHUB_TOKEN", "token");
+    vi.stubEnv("GITHUB_TOKEN", TEST_FILENAME);
     vi.mocked(fetchJson).mockResolvedValueOnce({ tree: [], truncated: false });
 
     await fetchGitHubTree(url, name);
 
     expect(vi.mocked(fetchJson)).toHaveBeenCalledExactlyOnceWith(url, FETCH_JSON_MAX_BYTES, {
-      Authorization: "Bearer token",
+      Authorization: `Bearer ${TEST_FILENAME}`,
     });
   });
 });
