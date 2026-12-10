@@ -10,7 +10,7 @@ describe(useUiStyleStore, () => {
 
     /* oxlint-disable-next-line unicorn/no-document-cookie -- runtime: the store decodes the raw header, so a browser's
        own cookie is what the test writes */
-    window.document.cookie = `${UI_STYLE_COOKIE_NAME}=${UI_STYLE_COOKIE_NAME}`;
+    window.document.cookie = `${UI_STYLE_COOKIE_NAME}=a`;
     const uiStyleStore = useUiStyleStore();
     const { uiStyle } = storeToRefs(uiStyleStore);
 

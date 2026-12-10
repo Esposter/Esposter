@@ -10,7 +10,7 @@ describe(useThemeModeStore, () => {
 
     /* oxlint-disable-next-line unicorn/no-document-cookie -- runtime: the store decodes the raw header, so a browser's
        own cookie is what the test writes */
-    window.document.cookie = `${THEME_COOKIE_NAME}=${THEME_COOKIE_NAME}`;
+    window.document.cookie = `${THEME_COOKIE_NAME}=a`;
     const themeModeStore = useThemeModeStore();
     const { themeMode } = storeToRefs(themeModeStore);
 
