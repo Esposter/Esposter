@@ -9,7 +9,7 @@ describe(readShaderPrograms, () => {
     const program = Buffer.alloc(40);
     program.write("DXBC", "ascii");
     program.writeUInt32LE(40, 24);
-    const data = Buffer.concat([Buffer.from("xxxxxxxx"), program]);
+    const data = Buffer.concat([Buffer.from("a"), program]);
 
     expect(readShaderPrograms(data)).toStrictEqual({
       named: false,

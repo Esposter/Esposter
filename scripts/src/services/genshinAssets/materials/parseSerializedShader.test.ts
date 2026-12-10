@@ -93,7 +93,7 @@ describe(parseSerializedShader, () => {
   test("reads a pass whose trailer is one word, so the next pass starts right after it", () => {
     expect.hasAssertions();
 
-    const blob = blobChunk([{ code: payload("vertex-a"), gpuProgramType: 16 }]);
+    const blob = blobChunk([{ code: payload("a"), gpuProgramType: 16 }]);
     const stages = { fragment: [], geometry: [], vertex: [subProgram(0, 16, [1])] };
     const shader = Buffer.concat([
       createString(""),
@@ -144,7 +144,7 @@ describe(parseSerializedShader, () => {
   test("reads a subshader's last pass whose trailer is one word, since the name after a zero LOD is not a second trailer word", () => {
     expect.hasAssertions();
 
-    const blob = blobChunk([{ code: payload("vertex-a"), gpuProgramType: 16 }]);
+    const blob = blobChunk([{ code: payload("a"), gpuProgramType: 16 }]);
     const stages = { fragment: [], geometry: [], vertex: [subProgram(0, 16, [1])] };
     const shader = Buffer.concat([
       createString(""),
@@ -186,11 +186,11 @@ describe(parseSerializedShader, () => {
     expect.hasAssertions();
 
     const d3d11 = blobChunk([
-      { code: payload("vertex-a"), gpuProgramType: 16 },
-      { code: payload("fragment-b"), gpuProgramType: 18 },
+      { code: payload("a"), gpuProgramType: 16 },
+      { code: payload("b"), gpuProgramType: 18 },
       { code: Buffer.alloc(0), gpuProgramType: 16 },
     ]);
-    const ps5 = blobChunk([{ code: payload("geometry-c"), gpuProgramType: 26 }]);
+    const ps5 = blobChunk([{ code: payload("c"), gpuProgramType: 26 }]);
     const blob = Buffer.concat([d3d11, ps5]);
     const shader = Buffer.concat([
       createString(""),
@@ -252,20 +252,18 @@ describe(parseSerializedShader, () => {
                 Fragment: [
                   {
                     blobIndex: 1,
-                    code: payload("fragment-b"),
+                    code: payload("b"),
                     gpuProgramType: 18,
                     keywordIndices: [1, 2],
                     keywords: ["BACK_FACE_ON", "TOON_LIGHTMAP_ON"],
                   },
                 ],
-                Geometry: [
-                  { blobIndex: 0, code: payload("geometry-c"), gpuProgramType: 26, keywordIndices: [], keywords: [] },
-                ],
+                Geometry: [{ blobIndex: 0, code: payload("c"), gpuProgramType: 26, keywordIndices: [], keywords: [] }],
                 Hull: [],
                 Vertex: [
                   {
                     blobIndex: 0,
-                    code: payload("vertex-a"),
+                    code: payload("a"),
                     gpuProgramType: 16,
                     keywordIndices: [1],
                     keywords: ["BACK_FACE_ON"],

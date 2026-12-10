@@ -29,6 +29,6 @@ describe(readShaderBlockNames, () => {
   test("lists no block for a shaders folder no step has created", async () => {
     expect.hasAssertions();
 
-    await expect(readShaderBlockNames(join(directory, "shaders"))).resolves.toStrictEqual([]);
+    await expect(readShaderBlockNames(join(directory, "a"))).resolves.toStrictEqual([]);
   });
 });

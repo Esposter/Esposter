@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 const property = (name: string, type: ShaderPropertyType, flags: number, attributes: string[]): Buffer =>
   Buffer.concat([
     createString(name),
-    createString("A description"),
+    createString("a"),
     createInt32(attributes.length),
     ...attributes.map((attribute) => createString(attribute)),
     createInt32(type),
@@ -25,7 +25,7 @@ describe(parseShaderProperties, () => {
     const data = Buffer.concat([
       createString(""),
       createInt32(2),
-      property("_Tint", ShaderPropertyType.Color, 32, ["Gamma"]),
+      property("_Tint", ShaderPropertyType.Color, 32, ["a"]),
       property("_Knots", ShaderPropertyType.Vector, 0, []),
       Buffer.from("DXBC"),
     ]);
