@@ -28,11 +28,11 @@ describe(accumulateTranscriptLines, () => {
     const sinceMs = 1000;
     const tally: UsageTally = { seenIds: new Set(), totals: new Map(), transcripts: new Map() };
     const lines = [
-      createUsageLine("first", "request", "claude-opus-5-5", 2000),
-      createUsageLine("first", "request", "claude-opus-5-5", 2000),
-      createUsageLine("second", "request", "claude-sonnet-5-5", 3000),
-      createUsageLine("third", "request", SYNTHETIC_MODEL, 3000),
-      createUsageLine("fourth", "request", "claude-opus-5-5", 500),
+      createUsageLine("a", "e", "claude-opus-5-5", 2000),
+      createUsageLine("a", "e", "claude-opus-5-5", 2000),
+      createUsageLine("b", "e", "claude-sonnet-5-5", 3000),
+      createUsageLine("c", "e", SYNTHETIC_MODEL, 3000),
+      createUsageLine("d", "e", "claude-opus-5-5", 500),
       '{"message":{"usage":',
       '{"type":"user"}',
     ];
