@@ -115,7 +115,7 @@ The owner asked that the virtual-DOM renderer leave the client bundle once every
 
 ## Upstream gaps
 
-- The server interop: `@TODO` in `apps/web/configuration/vue.ts`, linking the closed Nuxt tracking issue. No open issue names it.
+- The server interop: `@TODO` in `apps/web/configuration/vue.ts`, which names no open issue. Nuxt adds Vue's interop plugin on the client only, but installing it on the server does not make a Vapor component render there: on 3.6.0-rc.18 a Vapor component renders as an empty placeholder under a virtual-DOM server render, with the plugin and without it. The compiler's `ssr` and `inSSR` options are declared and never read, so no server form is emitted. The minimal reproduction and its draft issue are written, and nothing is filed; the marker's cause should be corrected when the issue is filed.
 - The test utilities' Vapor mount: [vuejs/test-utils#3054](https://github.com/vuejs/test-utils/issues/3054) is open, and its pull request is not merged. Until it lands, the suites wrap a Vapor component in a virtual-DOM tree under the interop plugin and read its rendered DOM.
 - The Vapor Suspense stub: a `TODO` in `@vue/runtime-vapor`'s `Suspense` component, so Suspense stays virtual DOM.
 - The compiler overrides: `@vue/compiler-sfc` and `@vue/compiler-dom` in `pnpm-workspace.yaml`, held for `@vue-macros/common`'s `^3.5.22` range and `@dxup/nuxt`'s exact pin. Their `@TODO` links the Vue releases index, since the stable 3.6 release is not yet tagged, and the overrides drop once no package resolves below the candidate.
