@@ -1,4 +1,5 @@
 import { fetchJson } from "#src/services/shared/fetchJson";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(fetchJson, () => {
@@ -9,10 +10,10 @@ describe(fetchJson, () => {
   test("refuses a body past its ceiling rather than parsing it", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ answer: "held whole" }));
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(TEST_FILENAME.repeat(5)));
 
-    await expect(fetchJson("https://example.invalid/answer.json", 4)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: https://example.invalid/answer.json, its body is past 4 bytes or was cut short before its end]`,
+    await expect(fetchJson(TEST_FILENAME, 4)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, its body is past 4 bytes or was cut short before its end]`,
     );
   });
 
@@ -21,13 +22,13 @@ describe(fetchJson, () => {
 
     const body = new ReadableStream({
       start(controller) {
-        controller.error(new Error("connection reset"));
+        controller.error(new Error(" "));
       },
     });
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(body));
 
-    await expect(fetchJson("https://example.invalid/answer.json", 4)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: https://example.invalid/answer.json, its body is past 4 bytes or was cut short before its end]`,
+    await expect(fetchJson(TEST_FILENAME, 4)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, its body is past 4 bytes or was cut short before its end]`,
     );
   });
 });
