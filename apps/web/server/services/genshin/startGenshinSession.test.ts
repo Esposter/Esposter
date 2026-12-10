@@ -9,20 +9,20 @@ describe(startGenshinSession, () => {
   test("a new player starts on the empty save under the session", () => {
     expect.hasAssertions();
 
-    const envelope = startGenshinSession(undefined, "first", EMPTY_GENSHIN_SAVE);
+    const envelope = startGenshinSession(undefined, "a", EMPTY_GENSHIN_SAVE);
 
-    expect(envelope).toStrictEqual({ save: EMPTY_GENSHIN_SAVE, sessionId: "first" });
+    expect(envelope).toStrictEqual({ save: EMPTY_GENSHIN_SAVE, sessionId: "a" });
   });
 
   test("a newer session supersedes the older one and keeps the save it started over", () => {
     expect.hasAssertions();
 
-    const firstEnvelope = startGenshinSession(undefined, "first", EMPTY_GENSHIN_SAVE);
-    const secondEnvelope = startGenshinSession(firstEnvelope, "second", EMPTY_GENSHIN_SAVE);
+    const firstEnvelope = startGenshinSession(undefined, "a", EMPTY_GENSHIN_SAVE);
+    const secondEnvelope = startGenshinSession(firstEnvelope, "b", EMPTY_GENSHIN_SAVE);
 
-    expect(secondEnvelope).toStrictEqual({ previousSessionId: "first", save: EMPTY_GENSHIN_SAVE, sessionId: "second" });
-    expect(checkIsGenshinSessionCurrent(secondEnvelope, "first")).toBe(false);
-    expect(checkIsGenshinSessionCurrent(secondEnvelope, "second")).toBe(true);
+    expect(secondEnvelope).toStrictEqual({ previousSessionId: "a", save: EMPTY_GENSHIN_SAVE, sessionId: "b" });
+    expect(checkIsGenshinSessionCurrent(secondEnvelope, "a")).toBe(false);
+    expect(checkIsGenshinSessionCurrent(secondEnvelope, "b")).toBe(true);
   });
 });
 
@@ -30,15 +30,15 @@ describe(checkIsGenshinSessionCurrent, () => {
   test("a save that was never started has no current session", () => {
     expect.hasAssertions();
 
-    expect(checkIsGenshinSessionCurrent(undefined, "first")).toBe(false);
+    expect(checkIsGenshinSessionCurrent(undefined, "a")).toBe(false);
   });
 
   test("a stale session's write is refused while the current one's is accepted", () => {
     expect.hasAssertions();
 
-    const envelope: GenshinSaveEnvelope = { save: EMPTY_GENSHIN_SAVE, sessionId: "second" };
+    const envelope: GenshinSaveEnvelope = { save: EMPTY_GENSHIN_SAVE, sessionId: "b" };
 
-    expect(checkIsGenshinSessionCurrent(envelope, "first")).toBe(false);
-    expect(checkIsGenshinSessionCurrent(envelope, "second")).toBe(true);
+    expect(checkIsGenshinSessionCurrent(envelope, "a")).toBe(false);
+    expect(checkIsGenshinSessionCurrent(envelope, "b")).toBe(true);
   });
 });

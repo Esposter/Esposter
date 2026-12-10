@@ -30,8 +30,8 @@ describe(serveGenshinSceneExport, () => {
     const avatarFolder = join(directory, AVATAR_COMPONENT);
     await mkdir(join(avatarFolder, SCENE_EXPORT_ASSETS_FOLDER, "Texture2D"), { recursive: true });
     await writeFile(join(avatarFolder, AVATAR_MANIFEST_FILE_NAME), '{"bones":[]}');
-    await writeFile(join(avatarFolder, AVATAR_BINARY_FILE_NAME), "bin");
-    await writeFile(join(avatarFolder, SCENE_EXPORT_ASSETS_FOLDER, TEXTURE_PATH), "png");
+    await writeFile(join(avatarFolder, AVATAR_BINARY_FILE_NAME), "a");
+    await writeFile(join(avatarFolder, SCENE_EXPORT_ASSETS_FOLDER, TEXTURE_PATH), "b");
   });
 
   afterEach(async () => {
@@ -61,7 +61,7 @@ describe(serveGenshinSceneExport, () => {
       ),
     );
 
-    expect(texts).toStrictEqual(['{"bones":[]}', "bin", "png"]);
+    expect(texts).toStrictEqual(['{"bones":[]}', "a", "b"]);
   });
 
   // An avatar's root files are served by name alone, and a texture only inside its assets, so a path climbing out of
