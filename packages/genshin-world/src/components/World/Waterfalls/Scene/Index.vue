@@ -3,11 +3,10 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WaterUniforms } from "genshin-engine";
 
-import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
+import { useDrawnGeometries, useDrawnMeshes } from "#src/composables/useDrawnGeometries";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
-import { Mesh } from "three";
 import { computed } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
@@ -30,10 +29,7 @@ const waterfallGeometries = computed(() => {
   return drawnWaterfalls.map((waterfall) => createWaterfallGeometry(waterfall));
 });
 useDrawnGeometries(waterfallGeometries);
-// One mesh a sheet, all of the one material, rebuilt with its geometry so a region that leaves takes its meshes too
-const waterfallMeshes = computed(() =>
-  waterfallGeometries.value.map((geometry) => new Mesh(geometry, waterfallMaterial)),
-);
+const waterfallMeshes = useDrawnMeshes(waterfallGeometries, waterfallMaterial);
 </script>
 
 <template>

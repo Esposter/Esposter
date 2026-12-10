@@ -1,6 +1,8 @@
+import type { BufferGeometry, Material } from "three";
 import type { ComputedRef } from "vue";
 
-import { onUnmounted, watch } from "vue";
+import { Mesh } from "three";
+import { computed, onUnmounted, watch } from "vue";
 
 interface Disposable {
   dispose: () => void;
@@ -19,3 +21,6 @@ export const useDrawnGeometries = <T extends Disposable>(geometries: ComputedRef
     for (const geometry of drawnGeometries) geometry.dispose();
   });
 };
+// One mesh a geometry, all of the one material, rebuilt with its geometry so a geometry that leaves takes its mesh too
+export const useDrawnMeshes = (geometries: ComputedRef<readonly BufferGeometry[]>, material: Material) =>
+  computed(() => geometries.value.map((geometry) => new Mesh(geometry, material)));

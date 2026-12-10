@@ -3,10 +3,9 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
-import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
+import { useDrawnGeometries, useDrawnMeshes } from "#src/composables/useDrawnGeometries";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createRiverGeometry, createRiverMaterial } from "genshin-engine";
-import { Mesh } from "three";
 import { computed } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
@@ -31,8 +30,7 @@ const riverGeometries = computed(() =>
   ),
 );
 useDrawnGeometries(riverGeometries);
-// One mesh a ribbon, all of the one material, rebuilt with its geometry so a region that leaves takes its meshes too
-const riverMeshes = computed(() => riverGeometries.value.map((geometry) => new Mesh(geometry, riverMaterial)));
+const riverMeshes = useDrawnMeshes(riverGeometries, riverMaterial);
 </script>
 
 <template>
