@@ -17,7 +17,7 @@ describe(readPersonaStatus, () => {
       name: "a character with a missing name",
       status: { ...STATUS, character: { color: "", displayName: "displayName" } },
     },
-    { name: "a record flag that is not a boolean", status: { ...STATUS, isRecorded: "yes" } },
+    { name: "a record flag that is not a boolean", status: { ...STATUS, isRecorded: "" } },
   ])("reads $name as no status", ({ status }) => {
     expect.hasAssertions();
 

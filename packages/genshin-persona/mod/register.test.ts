@@ -16,7 +16,7 @@ vi.mock(import("claude-code"), () => ({ atom: (_key: unknown, initial: unknown) 
 const createEngine = (outputs: { spinner?: string; status: string }, failedScript?: string) => {
   const run = vi.fn<(argv: string[], options?: unknown) => Promise<{ stderr: string; stdout: string }>>((argv) => {
     const script = argv[1] ?? "";
-    if (failedScript && script.endsWith(failedScript)) return Promise.reject(new Error("spawn node ENOENT"));
+    if (failedScript && script.endsWith(failedScript)) return Promise.reject(new Error(" "));
     return Promise.resolve({
       stderr: "",
       stdout: script.endsWith("status.mjs") ? outputs.status : (outputs.spinner ?? ""),
@@ -54,6 +54,10 @@ const settle = () =>
 
 describe(register, () => {
   const onUnhandledRejection = vi.fn<(reason: unknown) => void>();
+  const status = JSON.stringify({
+    character: { color: "color", displayName: "displayName", name: "name" },
+    isRecorded: true,
+  });
 
   beforeEach(() => {
     read.mockImplementation((_$, atom) => Promise.resolve(atom.initial));
@@ -86,7 +90,6 @@ describe(register, () => {
     async (failedScript) => {
       expect.hasAssertions();
 
-      const status = JSON.stringify({ character: { color: "", displayName: "", name: "a" }, isRecorded: true });
       const { $ } = createEngine({ spinner: "", status }, failedScript);
       await startSession($);
       await settle();
@@ -98,7 +101,6 @@ describe(register, () => {
   test("a spinner the script printed that is not JSON resolves and keeps the spinner it had", async () => {
     expect.hasAssertions();
 
-    const status = JSON.stringify({ character: { color: "", displayName: "", name: "a" }, isRecorded: true });
     const { $, run } = createEngine({ spinner: "{", status });
     await startSession($);
     await settle();
