@@ -16,8 +16,8 @@ export const VUE_OPTIONS: VueOptions = {
       files: ["**/app/components/**/*.server.vue", "**/app/layouts/**/*.vue", "**/app/pages/**/*.vue"],
       linter: { rules: { "vue/no-multiple-template-root": "error" } },
     },
-    // A test-only component is named `<Name>.test.vue`, and the casing rule reads its stem as `<Name>.test`, which is
-    // neither PascalCase nor kebab-case. The name before `.test` is the component's, so the rule is off for this suffix
+    // A test-only component is named `<Name>.test.vue`, and the casing rule reads its stem as `<Name>.test`.
+    // That is neither PascalCase nor kebab-case, so the name before `.test` is the component's; the rule is off for it
     { files: ["**/*.test.vue"], linter: { rules: { "vue/component-file-name-casing": "off" } } },
     // A package styled by scoped CSS alone, whose native elements take no attribute HTML leaves undefined. An entry's
     // Options replace the base list rather than extend it, so it carries the template bans too
@@ -62,18 +62,18 @@ export const VUE_OPTIONS: VueOptions = {
     ruleOptions: {
       // A `<NuxtTime>` always renders its date as text, so a heading that holds one — a calendar's month — has content
       "a11y/heading-has-content": { accessibleChildren: ["NuxtTime"] },
-      // A component's macros stand at the top of its script, after the imports and the types they read. `defineExpose`
-      // Stays out of the order, since the `vue` skill puts it before the watches and lifecycle hooks
+      // A component's macros stand at the top of its script, after the imports and the types they read.
+      // `defineExpose` stays out of the order, since the `vue` skill puts it before the watches and lifecycle hooks
       "script/define-macros-order": {
         order: ["defineOptions", "defineSlots", "defineModel", "defineProps", "defineEmits"],
       },
-      // A props object bound to a name is the finding, and an unbound `defineProps` is not: `always` (the default) would
-      // Flag every template-only prop, the same props the vue skill's props page leaves unbound
+      // A props object bound to a name is the finding, and an unbound `defineProps` is not:
+      // `always` (the default) would flag every template-only prop, which the vue skill's props page leaves unbound
       "script/define-props-destructuring": { destructure: "only-when-assigned" },
       // Every script is TypeScript and no template or style block takes a lang, so the rule reports any other lang
       "vue/block-lang": { script: { lang: "ts" }, style: { allowNoLang: true }, template: { allowNoLang: true } },
-      // A tag is PascalCase as its component is named, every tag checked rather than only the registered ones. A `v-*`
-      // Tag is the Vuetify ban's to report, and `component` and TresJS's `primitive` are built-ins spelt lowercase
+      // A tag is PascalCase as its component is named, every tag checked rather than only the registered ones.
+      // `v-*` tags are the Vuetify ban's to report; `component` and TresJS's `primitive` are lowercase built-ins
       "vue/component-name-in-template-casing": {
         ignores: ["/^v-/", "component", "primitive"],
         registeredComponentsOnly: false,
