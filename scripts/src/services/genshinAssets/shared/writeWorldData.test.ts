@@ -19,8 +19,8 @@ describe(writeWorldData, () => {
   test("a dry run writes no world data and returns the path it would write", async () => {
     expect.hasAssertions();
 
-    await expect(writeWorldData("regions/liyue.json", { rivers: [] }, { isDryRun: true })).resolves.toBe(
-      join(WORLD_DATA_DIRECTORY, "regions/liyue.json"),
+    await expect(writeWorldData("regions/a.json", { rivers: [] }, { isDryRun: true })).resolves.toBe(
+      join(WORLD_DATA_DIRECTORY, "regions/a.json"),
     );
     expect(vi.mocked(writeJsonFile)).not.toHaveBeenCalled();
     expect(vi.mocked(writeStampedFiles)).not.toHaveBeenCalled();
@@ -29,26 +29,24 @@ describe(writeWorldData, () => {
   test("writes the data to its region file, which carries its sidecar beside it", async () => {
     expect.hasAssertions();
 
-    await writeWorldData("regions/liyue.json", { rivers: [] });
+    await writeWorldData("regions/a.json", { rivers: [] });
 
-    expect(vi.mocked(writeJsonFile)).toHaveBeenCalledWith(join(WORLD_DATA_DIRECTORY, "regions/liyue.json"), {
-      rivers: [],
-    });
+    expect(vi.mocked(writeJsonFile)).toHaveBeenCalledWith(join(WORLD_DATA_DIRECTORY, "regions/a.json"), { rivers: [] });
 
     const [files, options] = takeOne(vi.mocked(writeStampedFiles).mock.calls, 0);
 
-    expect(files).toStrictEqual([join(WORLD_DATA_DIRECTORY, "regions/liyue.json")]);
-    expect(options.command).toBe("record regions/liyue.json");
+    expect(files).toStrictEqual([join(WORLD_DATA_DIRECTORY, "regions/a.json")]);
+    expect(options.command).toBe("record regions/a.json");
   });
 
   test("names a record by forward slashes whatever separators the caller's path carries", async () => {
     expect.hasAssertions();
 
     vi.mocked(writeStampedFiles).mockClear();
-    await writeWorldData(String.raw`regions\liyue.landmarks.json`, { landmarks: [] });
+    await writeWorldData(String.raw`regions\a.landmarks.json`, { landmarks: [] });
 
     const [, options] = takeOne(vi.mocked(writeStampedFiles).mock.calls, 0);
 
-    expect(options.command).toBe("record regions/liyue.landmarks.json");
+    expect(options.command).toBe("record regions/a.landmarks.json");
   });
 });
