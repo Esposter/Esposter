@@ -41,7 +41,7 @@ describe(pullHostedAssetFiles, () => {
   };
 
   beforeEach(async () => {
-    repositoryRoot = await mkdtemp(join(tmpdir(), "hosted-asset-pull-"));
+    repositoryRoot = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(async () => {

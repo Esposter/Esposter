@@ -78,13 +78,13 @@ describe(readHostedAssetSourceFolder, () => {
   test("a symbolic link of an unhosted extension is refused by name, not skipped", async () => {
     expect.hasAssertions();
 
-    await writeFile(join(repositoryRoot, folder, "tile.png"), "b");
-    await symlink(join(repositoryRoot, "elsewhere.ts"), join(repositoryRoot, folder, "map.ts"));
+    await writeFile(join(repositoryRoot, folder, `${TEST_FILENAME}.png`), "");
+    await symlink(join(repositoryRoot, `${TEST_FILENAME}.ts`), join(repositoryRoot, folder, `${TEST_FILENAME}.ts`));
 
     await expect(
       readHostedAssetSourceFolder(repositoryRoot, folder, [".ts"]),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: a/map.ts, is a symbolic link, which a publish does not follow]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a/a.ts, is a symbolic link, which a publish does not follow]`,
     );
   });
 
