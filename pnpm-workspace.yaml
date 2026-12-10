@@ -359,8 +359,8 @@ packageExtensions:
     peerDependencies:
       prosemirror-model: "*"
   # Test-utils imports its renderer when it loads, and declares it only as an optional peer, so the global virtual store
-  # Links none beside it and the import fails. The renderer is the one the pinned `vue` ships, so it is declared here at
-  # The same release, and the browser suites import without any package listing it
+  # links none beside it and the import fails. The renderer is the one the pinned `vue` ships, so it is declared here at
+  # the same release, and the browser suites import without any package listing it
   "@vue/test-utils":
     dependencies:
       "@vue/server-renderer": ^3.6.0-rc.18
