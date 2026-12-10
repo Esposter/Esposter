@@ -220,11 +220,10 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     // A drop is taken first, then a material source, and a gathering point is the general case of a pick up
     registerInteraction({
       kind: InteractionKind.PickUp,
-      matches: ({ id }) => worldDrops.value.some((worldDrop) => worldDrop.id === id),
+      matches: ({ id }) => worldDrops.value.find((worldDrop) => worldDrop.id === id),
       order: InteractionDispatchOrder.PickUpWorldDrop,
-      run: ({ id }) => {
-        const worldDrop = worldDrops.value.find((droppedWorldDrop) => droppedWorldDrop.id === id);
-        if (worldDrop) pickUpWorldDrop(worldDrop);
+      run: (_interactable, worldDrop) => {
+        pickUpWorldDrop(worldDrop);
       },
     });
     registerInteraction({

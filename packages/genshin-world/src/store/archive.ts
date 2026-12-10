@@ -146,11 +146,10 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // A viewpoint offered in the world is read from its prompt, which carries the viewpoint's own id
     registerInteraction({
       kind: InteractionKind.Activate,
-      matches: ({ id }) => findOfferedViewpoint(id) !== undefined,
+      matches: ({ id }) => findOfferedViewpoint(id),
       order: InteractionDispatchOrder.ActivateViewpoint,
-      run: ({ id }) => {
-        const offeredViewpoint = findOfferedViewpoint(id);
-        if (offeredViewpoint) viewViewpoint(offeredViewpoint.id);
+      run: (_interactable, offeredViewpoint) => {
+        viewViewpoint(offeredViewpoint.id);
       },
     });
     archiveKillsMap.value = saved.archiveKillsMap;

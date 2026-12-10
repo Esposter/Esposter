@@ -485,11 +485,9 @@ export const useWorldDomains = ({
   });
   registerInteraction({
     kind: InteractionKind.Activate,
-    matches: ({ id }) => unlockedDomainEntrances.value.some((landmark) => landmark.id === id),
+    matches: ({ id }) => unlockedDomainEntrances.value.find((landmark) => landmark.id === id),
     order: InteractionDispatchOrder.ActivateDomainEntrance,
-    run: ({ id }) => {
-      const domainEntranceLandmark = unlockedDomainEntrances.value.find((landmark) => landmark.id === id);
-      if (!domainEntranceLandmark) return;
+    run: (_interactable, domainEntranceLandmark) => {
       openDomain(domainEntranceLandmark);
       screenKind.value = ScreenKind.Domain;
     },

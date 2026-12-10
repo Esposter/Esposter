@@ -92,22 +92,18 @@ export const useWorldOfferings = ({
   // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
   registerInteraction({
     kind: InteractionKind.Activate,
-    matches: ({ id }) => frostbearingTreePlaces.some((place) => place.id === id),
+    matches: ({ id }) => frostbearingTreePlaces.find((place) => place.id === id),
     order: InteractionDispatchOrder.ActivateFrostbearingTree,
-    run: ({ id }) => {
-      const frostbearingTreePlace = frostbearingTreePlaces.find((place) => place.id === id);
-      if (frostbearingTreePlace)
-        getSynchronizedFunction(() => offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace))();
+    run: (_interactable, frostbearingTreePlace) => {
+      getSynchronizedFunction(() => offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace))();
     },
   });
   registerInteraction({
     kind: InteractionKind.Activate,
-    matches: ({ id }) => offeringLandmarks.value.some((landmark) => landmark.id === id),
+    matches: ({ id }) => offeringLandmarks.value.find((landmark) => landmark.id === id),
     order: InteractionDispatchOrder.ActivateOfferingLandmark,
-    run: ({ id }) => {
-      const offeringLandmark = offeringLandmarks.value.find((landmark) => landmark.id === id);
-      if (offeringLandmark)
-        getSynchronizedFunction(() => offerOffering(offeringLandmark.offeringKind, offeringLandmark))();
+    run: (_interactable, offeringLandmark) => {
+      getSynchronizedFunction(() => offerOffering(offeringLandmark.offeringKind, offeringLandmark))();
     },
   });
   return { offeringInteractables, offerOffering };

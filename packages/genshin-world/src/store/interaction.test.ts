@@ -75,6 +75,23 @@ describe(useWorldInteractionStore, () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
+  test("a run is handed the item its matches found, and the matches searches once", () => {
+    expect.hasAssertions();
+
+    const worldInteractionStore = useWorldInteractionStore();
+    const { dispatchInteraction, register } = worldInteractionStore;
+    const landmark = { id: LANDMARK_ID };
+    const landmarks = [landmark];
+    const matches = vi.fn((interactable: Interactable) => landmarks.find(({ id }) => id === interactable.id));
+    const run = vi.fn<(interactable: Interactable, match: { id: string }) => void>();
+    const interactable = createInteractable(LANDMARK_ID, InteractionKind.Activate);
+    register({ kind: InteractionKind.Activate, matches, order: InteractionDispatchOrder.ActivateLandmark, run });
+    dispatchInteraction(interactable);
+
+    expect(matches).toHaveBeenCalledTimes(1);
+    expect(run).toHaveBeenCalledWith(interactable, landmark);
+  });
+
   test("stop clears every entry, and an undefined interactable runs nothing", () => {
     expect.hasAssertions();
 
