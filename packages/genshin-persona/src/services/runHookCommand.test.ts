@@ -21,11 +21,11 @@ describe(runHookCommand, () => {
       runHookCommand(
         defineCommand({
           run: () => {
-            throw new Error("A state file that is not JSON");
+            throw new Error(" ");
           },
         }),
       ),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: A state file that is not JSON]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
   });
 
   test("does not run the command on --help", async () => {

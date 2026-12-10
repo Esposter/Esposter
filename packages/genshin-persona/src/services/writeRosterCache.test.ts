@@ -15,8 +15,8 @@ vi.mock(import("#src/services/constants"), async (importOriginal) => {
 });
 
 describe(writeRosterCache, () => {
-  const language = "language";
-  const version = "version";
+  const language = "a";
+  const version = "";
   const currentName = basename(getRosterCachePath(version, language));
   const staleName = basename(getRosterCachePath(" ", language));
   // What another session starting at the same moment has written and not yet renamed over its target
