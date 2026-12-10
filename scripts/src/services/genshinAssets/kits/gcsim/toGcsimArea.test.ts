@@ -10,7 +10,7 @@ import { describe, expect, test } from "vitest";
 const targetCircle = (hitbox: Partial<GcsimHitbox>): GcsimHitbox => ({
   center: GcsimHitboxCenter.PrimaryTarget,
   line: 1,
-  name: "Q",
+  name: "a",
   radius: 7.5,
   shape: GcsimHitboxShape.Circle,
   ...hitbox,

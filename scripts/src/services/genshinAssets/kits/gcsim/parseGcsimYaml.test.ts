@@ -27,20 +27,9 @@ describe(parseGcsimYaml, () => {
   test("folds the lines a plain scalar is wrapped over into it with one space, as YAML does", () => {
     expect.hasAssertions();
 
-    const yaml = [
-      "docs:",
-      "  issues:",
-      "    - Movement must be provided by the user in the action params or by using the `movement` system",
-      "      function to generate Nightsoul points.",
-    ].join("\n");
+    const yaml = ["docs:", "  issues:", "    - a b c", "      d e."].join("\n");
 
-    expect(parseGcsimYaml(yaml)).toStrictEqual({
-      docs: {
-        issues: [
-          "Movement must be provided by the user in the action params or by using the `movement` system function to generate Nightsoul points.",
-        ],
-      },
-    });
+    expect(parseGcsimYaml(yaml)).toStrictEqual({ docs: { issues: ["a b c d e."] } });
   });
 
   test("folds a blank line inside a wrapped plain scalar into a newline, as YAML does", () => {
@@ -57,21 +46,12 @@ describe(parseGcsimYaml, () => {
     expect(parseGcsimYaml("a: {x: 1,\n\n  }")).toStrictEqual({ a: { x: 1 } });
   });
 
-  test("folds a plain scalar wrapped over the lines below its key, as Iansan's note is", () => {
+  test("folds a plain scalar wrapped over the lines below its key, as a note is", () => {
     expect.hasAssertions();
 
-    const yaml = [
-      "burst:",
-      "  note:",
-      "    Must use the 'movement' argument on action params or `movement` system function to",
-      "    generate Nightsoul points.",
-    ].join("\n");
+    const yaml = ["burst:", "  note:", "    a b c", "    d e."].join("\n");
 
-    expect(parseGcsimYaml(yaml)).toStrictEqual({
-      burst: {
-        note: "Must use the 'movement' argument on action params or `movement` system function to generate Nightsoul points.",
-      },
-    });
+    expect(parseGcsimYaml(yaml)).toStrictEqual({ burst: { note: "a b c d e." } });
   });
 
   test("leaves a more indented key below a value as the line it is, refused rather than folded", () => {
