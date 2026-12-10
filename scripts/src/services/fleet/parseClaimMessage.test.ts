@@ -4,11 +4,11 @@ import { describe, expect, test } from "vitest";
 describe(parseClaimMessage, () => {
   const CLAIM = {
     claimedAt: Temporal.Instant.fromEpochMilliseconds(0).toString(),
-    entry: "city-areas",
-    load: "CPU 4%",
-    machine: "pc",
+    entry: "a",
+    load: "a",
+    machine: "a",
     renewedAt: Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: 10 }).toString(),
-    worker: "7f3a",
+    worker: "b",
   };
 
   test("reads a claim commit's message back", () => {
@@ -26,7 +26,7 @@ describe(parseClaimMessage, () => {
   test("reads a missed claim's text with it", () => {
     expect.hasAssertions();
 
-    expect(parseClaimMessage(JSON.stringify({ ...CLAIM, miss: "3 of 5" }))).toStrictEqual({ ...CLAIM, miss: "3 of 5" });
+    expect(parseClaimMessage(JSON.stringify({ ...CLAIM, miss: "a" }))).toStrictEqual({ ...CLAIM, miss: "a" });
   });
 
   test("reads a message that is not JSON, or lacks a readable instant, as no claim", () => {

@@ -5,10 +5,10 @@ describe(mergeMachineProfile, () => {
   test("names a new profile by the hostname, lent every area", () => {
     expect.hasAssertions();
 
-    expect(mergeMachineProfile(undefined, ["windows"], "pc")).toStrictEqual({
+    expect(mergeMachineProfile(undefined, ["windows"], "a")).toStrictEqual({
       areas: ["*"],
       capabilities: ["windows"],
-      id: "pc",
+      id: "a",
     });
   });
 
@@ -16,21 +16,17 @@ describe(mergeMachineProfile, () => {
     expect.hasAssertions();
 
     expect(
-      mergeMachineProfile(
-        { areas: ["genshin"], capabilities: ["macos", "parity-page"], id: "macbook" },
-        ["macos"],
-        "mac",
-      ),
-    ).toStrictEqual({ areas: ["genshin"], capabilities: ["macos", "parity-page"], id: "macbook" });
+      mergeMachineProfile({ areas: ["genshin"], capabilities: ["macos", "parity-page"], id: "b" }, ["macos"], "c"),
+    ).toStrictEqual({ areas: ["genshin"], capabilities: ["macos", "parity-page"], id: "b" });
   });
 
   test("drops a detected capability the machine no longer reads", () => {
     expect.hasAssertions();
 
-    expect(mergeMachineProfile({ areas: ["*"], capabilities: ["game-install"], id: "pc" }, [], "pc")).toStrictEqual({
+    expect(mergeMachineProfile({ areas: ["*"], capabilities: ["game-install"], id: "a" }, [], "a")).toStrictEqual({
       areas: ["*"],
       capabilities: [],
-      id: "pc",
+      id: "a",
     });
   });
 });

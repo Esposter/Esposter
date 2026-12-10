@@ -10,11 +10,11 @@ describe(getClaimStatus, () => {
   const RENEWED_MILLISECONDS = Temporal.Instant.from(RENEWED_AT).epochMilliseconds;
   const createClaim = (overrides: Partial<ClaimMessage>): ClaimMessage => ({
     claimedAt: RENEWED_AT,
-    entry: "city-areas",
+    entry: "a",
     load: "",
     machine: "pc",
     renewedAt: RENEWED_AT,
-    worker: "7f3a",
+    worker: "b",
     ...overrides,
   });
 
@@ -33,7 +33,7 @@ describe(getClaimStatus, () => {
   test("never reads a missed claim as stale, however old", () => {
     expect.hasAssertions();
 
-    expect(getClaimStatus(createClaim({ miss: "3 of 5" }), RENEWED_MILLISECONDS + STALE_MILLISECONDS * 10)).toBe(
+    expect(getClaimStatus(createClaim({ miss: "a" }), RENEWED_MILLISECONDS + STALE_MILLISECONDS * 10)).toBe(
       ClaimStatus.Missed,
     );
   });

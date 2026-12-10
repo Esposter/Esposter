@@ -5,7 +5,7 @@ import { filterFleetEntries } from "#src/services/fleet/filterFleetEntries";
 import { describe, expect, test } from "vitest";
 
 const createEntry = (overrides: Partial<FleetEntry>): FleetEntry => ({
-  area: "genshin",
+  area: "a",
   id: "first",
   kind: FleetEntryKind.Queue,
   lane: "cpu",
@@ -18,9 +18,9 @@ const createEntry = (overrides: Partial<FleetEntry>): FleetEntry => ({
 
 describe(filterFleetEntries, () => {
   const ENTRIES = [
-    createEntry({ id: "page-item", lane: "page" }),
-    createEntry({ id: "cpu-item" }),
-    createEntry({ id: "unit", kind: FleetEntryKind.Unit, lane: "" }),
+    createEntry({ id: "a", lane: "page" }),
+    createEntry({ id: "b" }),
+    createEntry({ id: "c", kind: FleetEntryKind.Unit, lane: "" }),
   ];
 
   test("keeps every entry when no lane or kind is named", () => {
@@ -32,19 +32,19 @@ describe(filterFleetEntries, () => {
   test("keeps only the queue items of one lane, so a page runner never takes a cpu item", () => {
     expect.hasAssertions();
 
-    expect(filterFleetEntries(ENTRIES, "page", undefined).map(({ id }) => id)).toStrictEqual(["page-item"]);
+    expect(filterFleetEntries(ENTRIES, "page", undefined).map(({ id }) => id)).toStrictEqual(["a"]);
   });
 
   test("keeps only the entries of one kind, and a unit, which has no lane, never matches a named lane", () => {
     expect.hasAssertions();
 
-    expect(filterFleetEntries(ENTRIES, "", FleetEntryKind.Unit).map(({ id }) => id)).toStrictEqual(["unit"]);
+    expect(filterFleetEntries(ENTRIES, "", FleetEntryKind.Unit).map(({ id }) => id)).toStrictEqual(["c"]);
     expect(filterFleetEntries(ENTRIES, "cpu", FleetEntryKind.Unit)).toStrictEqual([]);
   });
 
   test("keeps the queue items of a lane and kind named together", () => {
     expect.hasAssertions();
 
-    expect(filterFleetEntries(ENTRIES, "cpu", FleetEntryKind.Queue).map(({ id }) => id)).toStrictEqual(["cpu-item"]);
+    expect(filterFleetEntries(ENTRIES, "cpu", FleetEntryKind.Queue).map(({ id }) => id)).toStrictEqual(["b"]);
   });
 });

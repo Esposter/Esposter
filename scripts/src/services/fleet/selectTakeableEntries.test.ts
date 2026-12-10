@@ -23,15 +23,15 @@ describe(selectTakeableEntries, () => {
   const NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1 }).epochMilliseconds;
   const RECENT = Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: 55 }).toString();
   const OLD = Temporal.Instant.fromEpochMilliseconds(NOW - STALE_MILLISECONDS - 1).toString();
-  const PROFILE: MachineProfile = { areas: ["genshin"], capabilities: ["game-install"], id: "pc" };
+  const PROFILE: MachineProfile = { areas: ["genshin"], capabilities: ["game-install"], id: "a" };
   const createClaim = (renewedAt: string, miss?: string): ClaimedRef => ({
     message: {
       claimedAt: RECENT,
       entry: "",
       load: "",
-      machine: "other",
+      machine: "b",
       renewedAt,
-      worker: "9c01",
+      worker: "c",
       ...(miss === undefined ? {} : { miss }),
     },
     sha: "a".repeat(40),
@@ -78,7 +78,7 @@ describe(selectTakeableEntries, () => {
 
     const entries = [createEntry({ id: "first" }), createEntry({ id: "second" })];
     const otherWorkerClaim: ClaimedRef = {
-      message: { claimedAt: RECENT, entry: "first", load: "", machine: PROFILE.id, renewedAt: RECENT, worker: "7f3a" },
+      message: { claimedAt: RECENT, entry: "first", load: "", machine: PROFILE.id, renewedAt: RECENT, worker: "d" },
       sha: "a".repeat(40),
     };
 
@@ -90,7 +90,7 @@ describe(selectTakeableEntries, () => {
   test("keeps a missed entry out, however old its claim", () => {
     expect.hasAssertions();
 
-    const claims = new Map([["missed", createClaim(OLD, "3 of 5")]]);
+    const claims = new Map([["missed", createClaim(OLD, "a")]]);
 
     expect(selectTakeableEntries([createEntry({ id: "missed" })], PROFILE, claims, NOW)).toStrictEqual([]);
   });

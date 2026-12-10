@@ -5,11 +5,11 @@ import { getRenewalDecision } from "#src/services/fleet/getRenewalDecision";
 import { describe, expect, test } from "vitest";
 
 describe(getRenewalDecision, () => {
-  const HOLDER = { machine: "pc", worker: "7f3a" };
+  const HOLDER = { machine: "a", worker: "b" };
   const createClaim = (overrides: Partial<ClaimedRef["message"]>): ClaimedRef => ({
     message: {
       claimedAt: Temporal.Instant.fromEpochMilliseconds(0).toString(),
-      entry: "first",
+      entry: "a",
       load: "",
       machine: HOLDER.machine,
       renewedAt: Temporal.Instant.fromEpochMilliseconds(0).toString(),
@@ -34,18 +34,18 @@ describe(getRenewalDecision, () => {
   test("stops when the claim is a miss, however it was taken", () => {
     expect.hasAssertions();
 
-    expect(getRenewalDecision(createClaim({ miss: "3 of 5" }), HOLDER)).toBe(RenewalDecision.Missed);
+    expect(getRenewalDecision(createClaim({ miss: "a" }), HOLDER)).toBe(RenewalDecision.Missed);
   });
 
   test("stops when another machine holds the claim", () => {
     expect.hasAssertions();
 
-    expect(getRenewalDecision(createClaim({ machine: "macbook" }), HOLDER)).toBe(RenewalDecision.TakenOver);
+    expect(getRenewalDecision(createClaim({ machine: "c" }), HOLDER)).toBe(RenewalDecision.TakenOver);
   });
 
   test("stops when another worker of the same machine holds the claim", () => {
     expect.hasAssertions();
 
-    expect(getRenewalDecision(createClaim({ worker: "9c01" }), HOLDER)).toBe(RenewalDecision.TakenOver);
+    expect(getRenewalDecision(createClaim({ worker: "d" }), HOLDER)).toBe(RenewalDecision.TakenOver);
   });
 });

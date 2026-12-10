@@ -7,9 +7,9 @@ describe(parseForEachRefLine, () => {
   test("reads a ref's commit, id and message, a message keeping its spaces", () => {
     expect.hasAssertions();
 
-    expect(parseForEachRefLine(`${SHA} city-areas {"entry":"city-areas", "load":"CPU 4%"}`)).toStrictEqual({
-      id: "city-areas",
-      message: '{"entry":"city-areas", "load":"CPU 4%"}',
+    expect(parseForEachRefLine(`${SHA} a {"entry":"a", "load":"CPU 4%"}`)).toStrictEqual({
+      id: "a",
+      message: '{"entry":"a", "load":"CPU 4%"}',
       sha: SHA,
     });
   });

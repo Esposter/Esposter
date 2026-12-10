@@ -7,7 +7,7 @@ describe(parseLsRemoteSha, () => {
   test("reads the sha of the ref a listing names", () => {
     expect.hasAssertions();
 
-    expect(parseLsRemoteSha(`${SHA}\trefs/claims/city-areas\n`)).toBe(SHA);
+    expect(parseLsRemoteSha(`${SHA}\trefs/claims/a\n`)).toBe(SHA);
   });
 
   test("reads an empty listing as no ref", () => {
