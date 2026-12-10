@@ -7,6 +7,7 @@ import { getRecordPath } from "#src/services/genshinParity/reference/getRecordPa
 import { packPathObject } from "#src/services/genshinParity/reference/packPathObject";
 import { putReferenceObject } from "#src/services/genshinParity/reference/putReferenceObject";
 import { readManifestFile } from "#src/services/genshinParity/reference/readManifestFile";
+import { getRecordWriter } from "#src/services/genshinParity/reference/recordTable";
 import { writeManifestFile } from "#src/services/genshinParity/reference/writeManifestFile";
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { InvalidOperationError, Operation, settleAll, withFinalizerAsync } from "@esposter/shared";
@@ -27,6 +28,21 @@ export const packRecordPaths = async (
   isDryRun: boolean,
   bucketClients: R2BucketClient[],
 ): Promise<RecordPathsOutcome> => {
+  // Each path is named by its row before any file is read, so a refused path leaves the folder and manifest unchanged
+  const records = paths.map((path) => {
+    const absolutePath = resolve(path);
+    const relativePath = relative(PARITY_DIRECTORY, absolutePath);
+    const climbsOut = relativePath === ".." || relativePath.startsWith(`..${sep}`);
+    if (isAbsolute(relativePath) || climbsOut)
+      throw new InvalidOperationError(
+        Operation.Read,
+        path,
+        "is outside the parity folder, so a record has no place to restore it to",
+      );
+    const recordPath = getRecordPath(relativePath);
+    getRecordWriter(recordPath);
+    return { absolutePath, recordPath };
+  });
   const snapshotDirectory = isDryRun ? undefined : await mkdtemp(join(tmpdir(), "parity-records-"));
   // An interrupt ends the process without running the finalizer, so the snapshot folder is removed on the way out
   const removeOnInterrupt = () => {
@@ -37,19 +53,10 @@ export const packRecordPaths = async (
   const files = await withFinalizerAsync(
     () =>
       settleAll(
-        paths.map((path, index) => async () => {
-          const absolutePath = resolve(path);
-          const relativePath = relative(PARITY_DIRECTORY, absolutePath);
-          const climbsOut = relativePath === ".." || relativePath.startsWith(`..${sep}`);
-          if (isAbsolute(relativePath) || climbsOut)
-            throw new InvalidOperationError(
-              Operation.Read,
-              path,
-              "is outside the parity folder, so a record has no place to restore it to",
-            );
+        records.map(({ absolutePath, recordPath }, index) => async () => {
           if (snapshotDirectory === undefined) {
             const { bytes, extension, sha256 } = await packPathObject(absolutePath);
-            return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads: 0 };
+            return { bytes, extension, path: recordPath, sha256, uploads: 0 };
           }
           // Each snapshot is removed once its own upload ends, so the temp folder holds only the copies in flight
           const snapshotPath = join(snapshotDirectory, `${index}`);
@@ -62,7 +69,7 @@ export const packRecordPaths = async (
                 await openAsBlob(snapshotPath),
                 bucketClients,
               );
-              return { bytes, extension, path: getRecordPath(relativePath), sha256, uploads };
+              return { bytes, extension, path: recordPath, sha256, uploads };
             },
             () => rm(snapshotPath, { force: true }),
           );

@@ -5,8 +5,8 @@
 
 ## 2. Records
 
-- [ ] 2.1 Register each record and its writer command in one table that `references pack --kind record` reads, and refuse any path no row names. Verify: `recordTable.test.ts` written first and seen failing, asserting 'A record has one writer' and 'A record with no writer is refused'. Left unticked: not built in this pass. The derived asset index, the placements and the gate walls have no writer command yet, so each row waits on a read of the command that would write it.
-- [ ] 2.2 Give each record with no writer a writer or retire it, check each key for a second writer, and split the catalogue's fitted outlines into their own key. Verify: `recordTable.test.ts` asserts 'A record has one writer' for every key in the table. Left unticked: not built in this pass. The split changes the lock and the catalogue reader, and the outlines' publish reads the game's exports from the owner's install.
+- [x] 2.1 Register each record and its writer command in one table that `references pack --kind record` reads, and refuse any path no row names. Verify: `recordTable.test.ts` written first and seen failing, asserting 'A record has one writer' and 'A record with no writer is refused'; `packRecordPaths.test.ts` asserts 'A record with no writer is refused before a path is read', the refusal coming before any file is read.
+- [ ] 2.2 Give each record with no writer a writer or retire it, check each key for a second writer, and split the catalogue's fitted outlines into their own key. Verify: `recordTable.test.ts` asserts 'A record has one writer' for every key in the table. Partly built: the derived asset index, the placements and the gate walls have no writer command and no reader in code, so their rows are retired from the manifest. Left unticked: the catalogue's outlines split changes the lock and the catalogue reader, and the outlines' publish reads the game's exports from the owner's install, so it needs that install and a publish.
 
 ## 3. Fits and refits
 

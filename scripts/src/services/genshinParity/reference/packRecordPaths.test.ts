@@ -20,7 +20,8 @@ const { directory, hashedPaths, snapshotRoot } = await vi.hoisted(async () => {
   };
 });
 
-const EDITED_NAME = "edited.bin";
+// A record the table names, since a path no row names is refused before any test's file is read
+const RECORD_NAME = "city-areas.json";
 const EDITED = "b";
 
 vi.mock(import("node:os"), async (importOriginal) => ({ ...(await importOriginal()), tmpdir: () => snapshotRoot }));
@@ -44,7 +45,7 @@ vi.mock(import("#src/services/genshinParity/reference/packPathObject"), async (i
     packPathObject: async (path: string) => {
       hashedPaths.push(path);
       const packed = await packPathObject(path);
-      if (path.startsWith(snapshotRoot)) write(join(directory, EDITED_NAME), EDITED);
+      if (path.startsWith(snapshotRoot)) write(join(directory, RECORD_NAME), EDITED);
       return packed;
     },
   };
@@ -53,8 +54,6 @@ vi.mock(import("#src/services/genshinParity/reference/packPathObject"), async (i
 const sha256Of = (text: string): string => createHash("sha256").update(text).digest("hex");
 
 describe(packRecordPaths, () => {
-  const FAILING_NAME = "failing.bin";
-  const DRY_RUN_NAME = "dry.bin";
   const ORIGINAL = "a";
 
   afterAll(() => {
@@ -65,7 +64,7 @@ describe(packRecordPaths, () => {
   test("a record edited after it is hashed is stored as the bytes it was hashed from", async () => {
     expect.hasAssertions();
 
-    const path = join(directory, EDITED_NAME);
+    const path = join(directory, RECORD_NAME);
     writeFileSync(path, ORIGINAL);
     const bucket = createMemoryR2BucketClient();
     const { put } = bucket;
@@ -88,7 +87,7 @@ describe(packRecordPaths, () => {
   test("a record whose upload fails leaves no snapshot behind", async () => {
     expect.hasAssertions();
 
-    const path = join(directory, FAILING_NAME);
+    const path = join(directory, RECORD_NAME);
     writeFileSync(path, ORIGINAL);
     const bucket = createMemoryR2BucketClient();
     bucket.put = () => Promise.reject(new Error("the upload was refused"));
@@ -102,7 +101,7 @@ describe(packRecordPaths, () => {
   test("a dry run hashes each record where it is and copies none", async () => {
     expect.hasAssertions();
 
-    const path = join(directory, DRY_RUN_NAME);
+    const path = join(directory, RECORD_NAME);
     writeFileSync(path, ORIGINAL);
     const bucket = createMemoryR2BucketClient();
     const hashedBefore = hashedPaths.length;
@@ -112,5 +111,17 @@ describe(packRecordPaths, () => {
     expect(hashedPaths.slice(hashedBefore)).toStrictEqual([path]);
     expect(bucket.store.size).toBe(0);
     expect(readdirSync(snapshotRoot)).toStrictEqual([]);
+  });
+
+  test("A record with no writer is refused before a path is read", async () => {
+    expect.hasAssertions();
+
+    const path = join(directory, "transfer", "mondstadt-gate-walls.zip");
+    const hashedBefore = hashedPaths.length;
+
+    await expect(packRecordPaths([path], true, [])).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: transfer/mondstadt-gate-walls.zip, has no row in the record table, so no command writes it and it cannot be packed]`,
+    );
+    expect(hashedPaths.slice(hashedBefore)).toStrictEqual([]);
   });
 });
