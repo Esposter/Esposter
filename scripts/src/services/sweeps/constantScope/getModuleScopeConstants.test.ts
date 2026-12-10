@@ -17,7 +17,7 @@ describe(getModuleScopeConstants, () => {
   test("consumes a trailing comment after an unterminated declaration", () => {
     expect.hasAssertions();
 
-    expect(getModuleScopeConstants(`const ${name} = 1\n/*\nconst other = 2;\n*/`)).toStrictEqual([{ line: 1, name }]);
+    expect(getModuleScopeConstants(`const ${name} = 0\n/*\nconst other = 0;\n*/`)).toStrictEqual([{ line: 1, name }]);
   });
 
   test("reports a factory call, which is state even though a function produced it", () => {
