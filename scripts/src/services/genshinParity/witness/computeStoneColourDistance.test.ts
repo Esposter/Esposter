@@ -37,8 +37,8 @@ describe(computeStoneColourDistance, () => {
     };
     // Unlit stone shown as the curve shows none, and white stone shown black under a light past the curve's top
     const samples = [
-      ...createSamples("low", [0, 0, 0], toneMapGenshin([0, 0, 0]), 0),
-      ...createSamples("high", [1, 1, 1], [0, 0, 0], 50),
+      ...createSamples("a", [0, 0, 0], toneMapGenshin([0, 0, 0]), 0),
+      ...createSamples("b", [1, 1, 1], [0, 0, 0], 50),
     ];
     const { distance, heights } = computeStoneColourDistance(samples, light, new Matrix3());
 
