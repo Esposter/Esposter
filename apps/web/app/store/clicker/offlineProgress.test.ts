@@ -26,7 +26,7 @@ describe(useOfflineProgressStore, () => {
     const offlineProgressStore = useOfflineProgressStore();
     const { awardedPoints, elapsedMs } = storeToRefs(offlineProgressStore);
     const { dismiss } = offlineProgressStore;
-    awardedPoints.value = 10;
+    awardedPoints.value = 1;
     elapsedMs.value = OFFLINE_CAP_MS;
     dismiss();
 

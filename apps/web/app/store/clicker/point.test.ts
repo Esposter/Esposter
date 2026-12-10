@@ -12,9 +12,9 @@ describe(usePointStore, () => {
     const { clicker } = storeToRefs(clickerStore);
     const pointStore = usePointStore();
     const { checkIsAffordable } = pointStore;
-    clicker.value.pointCount = 10;
+    clicker.value.pointCount = 1;
 
-    expect(checkIsAffordable(10)).toBe(true);
-    expect(checkIsAffordable(11)).toBe(false);
+    expect(checkIsAffordable(1)).toBe(true);
+    expect(checkIsAffordable(2)).toBe(false);
   });
 });
