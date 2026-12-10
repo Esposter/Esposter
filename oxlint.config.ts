@@ -360,6 +360,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
   plugins: ["import", "oxc", "promise", "typescript", "unicorn", "vitest", "vue"],
   rules: {
     "annotations/no-inferrable-types": "error",
+    // A vize directive opens on its own lowercase word, which vize reads only in that spelling
+    "capitalized-comments": ["error", "always", { ignorePattern: "^vize-disable" }],
     "class-methods-use-this": "off",
     "comments/no-capitalized-identifier": "error",
     "comments/no-over-width-comment": "error",

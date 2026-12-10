@@ -67,6 +67,9 @@ export const VUE_OPTIONS: VueOptions = {
       "script/define-macros-order": {
         order: ["defineOptions", "defineSlots", "defineModel", "defineProps", "defineEmits"],
       },
+      // A props object bound to a name is the finding, and an unbound `defineProps` is not: `always` (the default) would
+      // Flag every template-only prop, the same props the vue skill's props page leaves unbound
+      "script/define-props-destructuring": { destructure: "only-when-assigned" },
       // Every script is TypeScript and no template or style block takes a lang, so the rule reports any other lang
       "vue/block-lang": { script: { lang: "ts" }, style: { allowNoLang: true }, template: { allowNoLang: true } },
       // A tag is PascalCase as its component is named, every tag checked rather than only the registered ones. A `v-*`
@@ -164,6 +167,7 @@ export const VUE_OPTIONS: VueOptions = {
       "script/define-emits-declaration": "error",
       "script/define-macros-order": "error",
       "script/define-props-declaration": "error",
+      "script/define-props-destructuring": "error",
       "script/no-arrow-functions-in-watch": "error",
       "script/no-async-in-computed": "error",
       "script/no-boolean-default": "error",

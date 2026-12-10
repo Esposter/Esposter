@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { GroupProps } from "#src/components/Clicker/Svg/GroupProps";
 
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: the whole props are spread onto the group
+// vize-disable-next-line script/define-props-destructuring -- limit: the whole props are spread onto the group
 const props = defineProps<GroupProps>();
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
 </script>

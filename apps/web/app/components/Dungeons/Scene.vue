@@ -9,7 +9,7 @@ import { useVolumeStore } from "#src/store/dungeons/settings/volume";
 import { getScene, Scene } from "vue-phaserjs";
 
 defineSlots<{ default: () => VNode }>();
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: the whole props go to the scene
+// vize-disable-next-line script/define-props-destructuring -- limit: the whole props go to the scene
 const props = defineProps<SceneProps>();
 const emit = defineEmits<SceneEmits>();
 const settingsStore = useSettingsStore();

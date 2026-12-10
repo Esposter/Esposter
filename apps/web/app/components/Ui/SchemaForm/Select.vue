@@ -9,7 +9,7 @@ import { prettify } from "#src/util/text/prettify";
 import { toTitleCase } from "#src/util/text/toTitleCase";
 
 interface Props extends UiSchemaFormRendererProps {}
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
+// vize-disable-next-line script/define-props-destructuring -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const { change, control, issue, layout, uiSchemaFormConfiguration } = useSchemaFormControl(props);
 // The values a field's schema names for its options, in the schema's own type, so a pick writes the value as the schema

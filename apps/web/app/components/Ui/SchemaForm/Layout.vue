@@ -7,7 +7,7 @@ import { omitUndefined } from "@esposter/shared";
 import { mapStateToLayoutProps } from "@jsonforms/core";
 
 interface Props extends UiSchemaFormRendererProps<Layout> {}
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
+// vize-disable-next-line script/define-props-destructuring -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const layout = computed(() => mapStateToLayoutProps(props.form.state, omitUndefined(props)));
 const isGroup = computed(() => props.uischema.type === "Group");

@@ -9,7 +9,7 @@ import { unsetRendererState } from "#src/services/ui/schemaForm/unsetRendererSta
 import { MAX_READ_LIMIT } from "@esposter/shared";
 
 interface Props extends UiSchemaFormRendererProps {}
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: JSON Forms takes all renderer props
+// vize-disable-next-line script/define-props-destructuring -- limit: JSON Forms takes all renderer props
 const props = withDefaults(defineProps<Props>(), unsetRendererState);
 const { change, control } = useSchemaFormControl(props);
 const { $trpc } = useNuxtApp();
