@@ -23,5 +23,5 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 
 ## 4. The level coefficient records' boundary
 
-- [ ] 4.1 Decide where `levelCoefficientTables` is validated: in `readStatTables.ts`, as now, with `RawStatTables.levelCoefficientTables` kept as `unknown` like its siblings and `parseStatTables` validating it too, or with the typed field left as is and the type's comment saying the field is validated before the record is built. Verify: the decision is written into `openspec/specs/genshin/character-attributes/design.md` before the code moves.
+- [x] 4.1 Decide where `levelCoefficientTables` is validated: in `readStatTables.ts`, as now, with `RawStatTables.levelCoefficientTables` kept as `unknown` like its siblings and `parseStatTables` validating it too, or with the typed field left as is and the type's comment saying the field is validated before the record is built. Verify: the decision is written into `openspec/specs/genshin/character-attributes/design.md` before the code moves.
 - [ ] 4.2 Apply the decision, so the type and the parse agree and `RawStatTables` is uniform. Verify: the `genshin-world` tests for `readStatTables` pass, and a test feeding an invalid coefficient table through `parseStatTables` fails with the schema's error.
