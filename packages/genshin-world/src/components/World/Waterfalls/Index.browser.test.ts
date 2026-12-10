@@ -14,7 +14,7 @@ describe("worldWaterfallsScene", () => {
     const region: LoadedRegion = {
       enemyCamps: [],
       goToPlaces: [],
-      id: "region",
+      id: "id",
       landmarks: [],
       outcropPlaces: [],
       regionPalettes: {},
