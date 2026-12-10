@@ -3,6 +3,7 @@ import type { WhiteboardHistoryEntry } from "#src/models/whiteboard/WhiteboardHi
 import type { ArrowElement, PositionedDocument, ShapeElement } from "vue-block-editor-headless";
 
 import { MAX_WHITEBOARD_HISTORY_SIZE } from "#src/services/resource/whiteboard/constants";
+import { WHITEBOARD_DUPLICATE_OFFSET } from "#src/services/whiteboard/edit/constants";
 import { createHistory } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe } from "vitest";
@@ -52,6 +53,18 @@ export const WHITEBOARD_ARROW: ArrowElement = {
   strokeWidth: StrokeWidth.Medium,
   textSize: TextSize.Small,
   type: PositionedElementType.Arrow,
+};
+// The arrow's copy once its shape and the arrow are duplicated together: both ends move by the duplicate offset
+export const WHITEBOARD_ARROW_COPY_POINT = {
+  x: WHITEBOARD_ARROW.start.point.x + WHITEBOARD_DUPLICATE_OFFSET,
+  y: WHITEBOARD_ARROW.start.point.y + WHITEBOARD_DUPLICATE_OFFSET,
+};
+export const WHITEBOARD_ARROW_COPY_END = {
+  arrowhead: ArrowheadKind.Triangle,
+  point: {
+    x: WHITEBOARD_ARROW.end.point.x + WHITEBOARD_DUPLICATE_OFFSET,
+    y: WHITEBOARD_ARROW.end.point.y + WHITEBOARD_DUPLICATE_OFFSET,
+  },
 };
 
 // A whiteboard's state at a document, with an undo history that keeps every edit a test makes

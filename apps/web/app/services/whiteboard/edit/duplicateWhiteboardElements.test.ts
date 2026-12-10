@@ -1,6 +1,8 @@
 import {
   createWhiteboardEditState,
   WHITEBOARD_ARROW,
+  WHITEBOARD_ARROW_COPY_END,
+  WHITEBOARD_ARROW_COPY_POINT,
   WHITEBOARD_ARROW_ID,
   WHITEBOARD_PROCESS,
   WHITEBOARD_PROCESS_ID,
@@ -9,21 +11,8 @@ import { WHITEBOARD_DUPLICATE_OFFSET } from "#src/services/whiteboard/edit/const
 import { duplicateWhiteboardElements } from "#src/services/whiteboard/edit/duplicateWhiteboardElements";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
-import { ArrowheadKind } from "vue-block-editor-headless";
 
 describe(duplicateWhiteboardElements, () => {
-  const ARROW_COPY_POINT = {
-    x: WHITEBOARD_ARROW.start.point.x + WHITEBOARD_DUPLICATE_OFFSET,
-    y: WHITEBOARD_ARROW.start.point.y + WHITEBOARD_DUPLICATE_OFFSET,
-  };
-  const ARROW_COPY_END = {
-    arrowhead: ArrowheadKind.Triangle,
-    point: {
-      x: WHITEBOARD_ARROW.end.point.x + WHITEBOARD_DUPLICATE_OFFSET,
-      y: WHITEBOARD_ARROW.end.point.y + WHITEBOARD_DUPLICATE_OFFSET,
-    },
-  };
-
   test("duplicating a shape with its arrow copies both on top, offset, with the arrow bound to the copy", () => {
     expect.hasAssertions();
 
@@ -42,9 +31,9 @@ describe(duplicateWhiteboardElements, () => {
         { ...WHITEBOARD_PROCESS, id: processCopyId, x: WHITEBOARD_DUPLICATE_OFFSET, y: WHITEBOARD_DUPLICATE_OFFSET },
         {
           ...WHITEBOARD_ARROW,
-          end: ARROW_COPY_END,
+          end: WHITEBOARD_ARROW_COPY_END,
           id: arrowCopyId,
-          start: { binding: { connectionPointIndex: 2, elementId: processCopyId }, point: ARROW_COPY_POINT },
+          start: { binding: { connectionPointIndex: 2, elementId: processCopyId }, point: WHITEBOARD_ARROW_COPY_POINT },
         },
       ],
     });
@@ -59,9 +48,9 @@ describe(duplicateWhiteboardElements, () => {
 
     expect(duplicatedState.document.elements.at(-1)).toStrictEqual({
       ...WHITEBOARD_ARROW,
-      end: ARROW_COPY_END,
+      end: WHITEBOARD_ARROW_COPY_END,
       id: arrowCopyId,
-      start: { point: ARROW_COPY_POINT },
+      start: { point: WHITEBOARD_ARROW_COPY_POINT },
     });
   });
 });
