@@ -100,6 +100,7 @@ jobs:
       contents: read
     outputs:
       base: ${{ steps.base.outputs.base }}
+      browsers: ${{ steps.browsers.outputs.packages }}
       shards: ${{ steps.shards.outputs.shards }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -168,6 +169,22 @@ jobs:
           path: .vitest/selection.txt
           if-no-files-found: ignore
           include-hidden-files: true
+      # The browser suites are left out of every run above (`getVitestConfiguration` excludes them), so each package
+      # with a browser configuration is listed on its own, by the same `--changed` base. No base means every suite,
+      # as the nightly run has it. The `browser` job runs one matrix entry per package listed here
+      - name: 🧮 Size the browser suites
+        id: browsers
+        env:
+          BASE: ${{ steps.base.outputs.base }}
+        run: |
+          packages=()
+          for config in $(git ls-files '*vitest.browser.config.ts'); do
+            directory=$(dirname "$config")
+            if [ -z "$BASE" ]; then packages+=("$directory"); continue; fi
+            count=$(cd "$directory" && pnpm exec vitest list --config vitest.browser.config.ts --filesOnly --changed "$BASE" --json="$RUNNER_TEMP/browser-listed.json" > /dev/null && jq '[.[] | select(.file | endswith(".browser.test.ts"))] | length' "$RUNNER_TEMP/browser-listed.json")
+            [ "$count" -eq 0 ] || packages+=("$directory")
+          done
+          echo "packages=$(jq -nc '$ARGS.positional' --args "${packages[@]}")" | tee -a "$GITHUB_OUTPUT"
       - name: 💾 Save the Vitest module cache
         if: ${{ steps.shards.outputs.walked == 'true' && steps.module-cache.outputs.cache-hit != 'true' && github.ref_name == 'ai/queue' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -281,9 +298,47 @@ jobs:
           if-no-files-found: error
           include-hidden-files: true
 
+  # The browser suites (`*.browser.test.ts`) run in headless Chromium on this runner, one matrix entry per package
+  # `Select Tests` lists. The `--exclude` keeps the visual suites, which compare images drawn on a developer's machine
+  # and stay with `test:visual`
+  browser:
+    name: Browser
+    needs: [build-packages, select]
+    if: ${{ needs.select.outputs.browsers != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.select.outputs.browsers) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🔧 Setup Project Dependencies
+        uses: ./.github/actions/setup-project-dependencies
+
+      - name: 📦 Setup Packages
+        uses: ./.github/actions/setup-packages
+
+      # The same headless Chromium the hydration check installs in Deploy, from the app's own Playwright
+      - name: 🎭 Install the browser
+        run: pnpm -C apps/web hydration:browser
+
+      - name: 🧪 Test
+        env:
+          BASE: ${{ needs.select.outputs.base }}
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          arguments=(--config vitest.browser.config.ts --exclude "**/*.visual.ts" --reporter=default --passWithNoTests)
+          [ -z "$BASE" ] || arguments+=(--changed "$BASE")
+          pnpm -C "$PACKAGE" exec vitest run "${arguments[@]}"
+
   coverage-merge:
     name: Merge Coverage
-    needs: [commit, build-packages, select, coverage]
+    needs: [commit, build-packages, select, coverage, browser]
     # A skipped job satisfies its required check, so the aggregate gate must run when a dependency failed —
     # `!cancelled()` rather than `always()` so a cancelled run still reads as cancelled
     if: ${{ !cancelled() && needs.commit.outputs.checked != 'true' }}
@@ -292,7 +347,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # `needs.*.result` covers the shard matrix as a whole. The shards may be skipped only when none was called for
+      # `needs.*.result` covers the shard matrix as a whole, and the `browser` matrix too: a red browser suite holds this
+      # report back, so `Select Tests` never reads the commit as tested. The shards may be skipped only when none was called for
       - name: 🚦 Gate on the selection and its shards
         if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.build-packages.result != 'success' || needs.select.result != 'success' || (needs.select.outputs.shards != '[]' && needs.coverage.result != 'success') }}
         run: exit 1

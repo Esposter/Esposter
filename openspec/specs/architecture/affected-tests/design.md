@@ -83,13 +83,13 @@ The clone holds the whole history without file contents: the diff needs both tre
 
 ## Key files
 
-| File                                                            | Role                                                                           |
-| :-------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| `.github/workflows/CI.yaml`                                     | The `Select Tests` job, the sized shards, the gate and the empty-base fallback |
-| `vitest.config.ts`                                              | The root run `--changed` selects over, and `forceRerunTriggers`                |
-| `packages/configuration/src/services/getVitestConfiguration.ts` | The source condition in both environments of every package                     |
-| `apps/web/vitest.config.ts`                                     | The source condition in both of the app's environments                         |
-| `packages/configuration/src/models/DurationSequencer.ts`        | Splits the selected files over the shards by recorded duration                 |
+| File                                                            | Role                                                                                                                    |
+| :-------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| `.github/workflows/CI.yaml`                                     | The `Select Tests` job, the sized shards, the browser suites' per-package listing, the gate and the empty-base fallback |
+| `vitest.config.ts`                                              | The root run `--changed` selects over, and `forceRerunTriggers`                                                         |
+| `packages/configuration/src/services/getVitestConfiguration.ts` | The source condition in both environments of every package                                                              |
+| `apps/web/vitest.config.ts`                                     | The source condition in both of the app's environments                                                                  |
+| `packages/configuration/src/models/DurationSequencer.ts`        | Splits the selected files over the shards by recorded duration                                                          |
 
 ## Sources
 

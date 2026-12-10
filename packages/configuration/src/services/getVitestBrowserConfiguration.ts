@@ -11,6 +11,11 @@ type BrowserConfiguration = NonNullable<NonNullable<ViteUserConfig["test"]>["bro
 // Level between captures of one frame, which a pixel-exact update refuses. The CPU rasterizer gives the same pixels
 // Every capture, and this flag leaves the compositor on the GPU
 const DISABLE_GPU_RASTERIZATION = "--disable-gpu-rasterization";
+// A hosted Linux runner has no Edge and no GPU: the browser Playwright installs draws WebGL on ANGLE's SwiftShader
+// software rasterizer, which these flags name rather than leave to the fallback. Edge is the machine's own browser
+// everywhere else, so only Linux changes
+const IS_LINUX = process.platform === "linux";
+const SOFTWARE_GL_ARGUMENTS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 // The browser suite's own options: the machine's Edge, headless, at the viewport its screens are drawn at, and each
 // Screenshot kept beside its component as a test is, so a member sets only what differs from one to the next. An update
 // (`-u` or `--update`, or the environment variable a suite names as `updateEnvironmentVariable`) compares every pixel
@@ -45,7 +50,12 @@ export const getVitestBrowserConfiguration = (
     // `node_modules`, which git ignores
     headless: true,
     instances: [{ browser: "chromium" }],
-    provider: playwright({ launchOptions: { args: [DISABLE_GPU_RASTERIZATION], channel: "msedge" } }),
+    provider: playwright({
+      launchOptions: {
+        args: IS_LINUX ? [DISABLE_GPU_RASTERIZATION, ...SOFTWARE_GL_ARGUMENTS] : [DISABLE_GPU_RASTERIZATION],
+        channel: IS_LINUX ? undefined : "msedge",
+      },
+    }),
     screenshotDirectory: "node_modules/.vitest/screenshots",
     viewport,
   };
