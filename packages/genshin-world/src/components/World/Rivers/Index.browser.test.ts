@@ -14,7 +14,7 @@ describe("worldRiversScene", () => {
     const region: LoadedRegion = {
       enemyCamps: [],
       goToPlaces: [],
-      id: "region",
+      id: "id",
       landmarks: [],
       outcropPlaces: [],
       regionPalettes: {},
@@ -22,7 +22,7 @@ describe("worldRiversScene", () => {
       rivers: [
         [
           { level: 0, width: 1, x: 0, z: 0 },
-          { level: 0, width: 1, x: 10, z: 0 },
+          { level: 0, width: 1, x: 1, z: 0 },
         ],
       ],
       waterfalls: [],
