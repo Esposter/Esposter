@@ -21,7 +21,7 @@ describe(getMonsterFileKey, () => {
     expect.hasAssertions();
 
     // @ts-expect-error A species the map does not hold is the one value the parameter's type refuses
-    const unknownSpecies: MonsterKey = "Unknown";
+    const unknownSpecies: MonsterKey = "";
 
     expect(() => getMonsterFileKey(unknownSpecies)).toThrowErrorMatchingInlineSnapshot(
       `[NotFoundError: ${new NotFoundError(getMonsterFileKey.name, "Unknown").message}]`,
