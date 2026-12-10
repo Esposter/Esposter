@@ -1,10 +1,9 @@
+import { DEV_SERVER_URL } from "#src/constants.test";
 import { getDefaultModuleOptions } from "#src/services/getDefaultModuleOptions";
 import { parseModuleOptions } from "#src/services/parseModuleOptions";
 import { describe, expect, test } from "vitest";
 
 describe(parseModuleOptions, () => {
-  const DEV_SERVER_URL = "http://localhost:3000";
-
   test("the defaults parse to themselves, so the schema and the defaults cannot drift apart", () => {
     expect.hasAssertions();
 
@@ -37,7 +36,7 @@ describe(parseModuleOptions, () => {
     expect.hasAssertions();
 
     expect(() =>
-      parseModuleOptions({ ...getDefaultModuleOptions(true, DEV_SERVER_URL, false), enabled: "yes" }),
+      parseModuleOptions({ ...getDefaultModuleOptions(true, DEV_SERVER_URL, false), enabled: "" }),
     ).toThrowErrorMatchingInlineSnapshot(
       `[TypeError: nuxt-security-module: enabled: Invalid input: expected boolean, received string]`,
     );
@@ -46,7 +45,7 @@ describe(parseModuleOptions, () => {
   test("a request size limit that is not a positive whole number is refused with its path", () => {
     expect.hasAssertions();
 
-    const requestSizeLimiter = { maxRequestSizeInBytes: 1.5 };
+    const requestSizeLimiter = { maxRequestSizeInBytes: 0.1 };
 
     expect(() =>
       parseModuleOptions({ ...getDefaultModuleOptions(true, DEV_SERVER_URL, false), requestSizeLimiter }),

@@ -1,11 +1,11 @@
 import type { SecurityRules } from "#src/models/SecurityRules";
 
+import { DEV_SERVER_URL } from "#src/constants.test";
 import { getDefaultModuleOptions } from "#src/services/getDefaultModuleOptions";
 import { getRouteSecurityRules } from "#src/services/getRouteSecurityRules";
 import { describe, expect, test } from "vitest";
 
 describe(getRouteSecurityRules, () => {
-  const DEV_SERVER_URL = "http://localhost:3000";
   const ROUTE = "/api/**";
   const REQUEST_SIZE_LIMITER = { maxRequestSizeInBytes: 1 };
   const options = getDefaultModuleOptions(false, DEV_SERVER_URL, false);

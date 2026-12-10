@@ -1,10 +1,11 @@
+import { DEV_SERVER_URL } from "#src/constants.test";
 import { getDefaultModuleOptions } from "#src/services/getDefaultModuleOptions";
 import { getDefaultSecurityHeaders } from "#src/services/getDefaultSecurityHeaders";
 import { mergeModuleOptions } from "#src/services/mergeModuleOptions";
 import { assert, describe, expect, test } from "vitest";
 
 describe(mergeModuleOptions, () => {
-  const DEFAULTS = getDefaultModuleOptions(false, "http://localhost:3000", false);
+  const DEFAULTS = getDefaultModuleOptions(false, DEV_SERVER_URL, false);
 
   test("a consumer's sources are appended to the default directive, and false removes a directive", () => {
     expect.hasAssertions();
