@@ -43,7 +43,8 @@ A new character is `createCharacter` over the roster: level 1 in its first phase
 | `packages/genshin-world/src/models/character/CharacterData.ts`                 | A character of the roster as the tables hold it                                   |
 | `packages/genshin-world/src/models/character/Character.ts`                     | A character the player has: level, phase, weapon, artifacts and Companionship EXP |
 | `packages/genshin-world/src/models/character/StatTables.ts`                    | Every table a character is made and summed from                                   |
-| `packages/genshin-world/src/services/character/readStatTables.ts`              | The tables fetched by their keys and checked against their schemas                |
+| `packages/genshin-world/src/services/character/readRawStatTables.ts`           | The tables fetched by their keys as their raw values                              |
+| `packages/genshin-world/src/services/character/readStatTables.ts`              | The raw tables parsed into a `StatTables`                                         |
 | `packages/genshin-world/src/services/character/getGrownAttributeLines.ts`      | A base grown along its curve, and its phase's lines                               |
 | `packages/genshin-world/src/services/character/getCharacterAttributeLines.ts`  | Every line a character carries                                                    |
 | `packages/genshin-world/src/services/character/computeCharacterAttributes.ts`  | The lines summed, and Max HP, ATK and DEF built from their bases                  |

@@ -1,5 +1,3 @@
-import type { LevelCoefficientTables } from "#src/models/combat/LevelCoefficientTables";
-
 // The game's stat tables as they are fetched, before each is checked against its schema
 export interface RawStatTables {
   artifactExpMaterials: unknown;
@@ -11,7 +9,7 @@ export interface RawStatTables {
   characterGrowCurves: unknown;
   characters: unknown;
   forgeQueuePlayerLevels: unknown;
-  levelCoefficientTables: LevelCoefficientTables;
+  levelCoefficientTables: unknown;
   masterlessLevelLifts: unknown;
   weaponEnhancementOres: unknown;
   weaponGrowCurves: unknown;
