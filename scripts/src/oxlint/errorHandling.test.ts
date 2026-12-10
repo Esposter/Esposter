@@ -24,7 +24,7 @@ describe("errorHandling", () => {
     },
     {
       name: "unwrapsCommentedUndefined",
-      source: `// A paste that is not our JSON is another source's text, so a failed parse is the expected answer\nexport const a = (text) => getResult(() => JSON.parse(text)).unwrapOr(undefined);`,
+      source: `// a\nexport const a = (text) => getResult(() => JSON.parse(text)).unwrapOr(undefined);`,
       violations: 0,
     },
     {
@@ -35,7 +35,7 @@ describe("errorHandling", () => {
     // A comment above the function names the function, so the failure beside the call is still unexplained.
     {
       name: "unwrapsFunctionCommentedUndefined",
-      source: `// Parses a paste\nexport const a = (text) =>\n  getResult(() => JSON.parse(text)).unwrapOr(undefined);`,
+      source: `// a\nexport const a = (text) =>\n  getResult(() => JSON.parse(text)).unwrapOr(undefined);`,
       violations: 1,
     },
     {

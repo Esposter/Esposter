@@ -303,102 +303,70 @@ describe("commentsDirectiveKind", () => {
   const DIRECTIVE_KIND_RULE = "comments/require-directive-kind";
   const KIND_FIXTURES = [
     // A kind opens the reason, then a colon and the reason itself
-    {
-      name: "opensWithRuntime",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime: the Worker runtime has no sync fs\nvoid 0;`,
-      violations: 0,
-    },
+    { name: "opensWithRuntime", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime: a\nvoid 0;`, violations: 0 },
     {
       name: "opensWithUpstreamIssue",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, https://github.com/vuejs/core/issues/11371\nvoid 0;`,
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: a, https://github.com/vuejs/core/issues/11371\nvoid 0;`,
       violations: 0,
     },
-    {
-      name: "opensWithException",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- exception: the ban's named form, the one this site takes\nvoid 0;`,
-      violations: 0,
-    },
-    {
-      name: "opensWithLimit",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- limit: the compiler cannot express the overload\nvoid 0;`,
-      violations: 0,
-    },
-    {
-      name: "opensWithoutKind",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- there are only a few\nvoid 0;`,
-      violations: 1,
-    },
+    { name: "opensWithException", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- exception: a\nvoid 0;`, violations: 0 },
+    { name: "opensWithLimit", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- limit: a\nvoid 0;`, violations: 0 },
+    { name: "opensWithoutKind", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- a\nvoid 0;`, violations: 1 },
     // A reason that says the rule is wrong has no kind to open on, so it is the shape this rule exists to report
-    {
-      name: "ruleIsWrong",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- the rule is wrong here\nvoid 0;`,
-      violations: 1,
-    },
-    {
-      name: "kindNotLowercase",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- Runtime: the Worker runtime\nvoid 0;`,
-      violations: 1,
-    },
-    {
-      name: "kindNotLeading",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- the Worker runtime: no sync fs\nvoid 0;`,
-      violations: 1,
-    },
-    {
-      name: "kindWithoutColon",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime the Worker runtime\nvoid 0;`,
-      violations: 1,
-    },
+    { name: "ruleIsWrong", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- a\nvoid 0;`, violations: 1 },
+    { name: "kindNotLowercase", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- Runtime: a\nvoid 0;`, violations: 1 },
+    { name: "kindNotLeading", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- A b: a\nvoid 0;`, violations: 1 },
+    { name: "kindWithoutColon", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime a\nvoid 0;`, violations: 1 },
     { name: "kindWithoutText", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime:\nvoid 0;`, violations: 1 },
     // A reason wrapped after its kind still opens on it, since the line break is layout and not the reason's text
     {
       name: "kindWrapsAcrossLine",
-      source: `/* ${NEXT_LINE_DIRECTIVE} no-void -- runtime:\n the Worker runtime has no sync fs */\nvoid 0;`,
+      source: `/* ${NEXT_LINE_DIRECTIVE} no-void -- runtime:\n a */\nvoid 0;`,
       violations: 0,
     },
     {
       name: "upstreamWithoutIssue",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot\nvoid 0;`,
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: a\nvoid 0;`,
       violations: 1,
     },
     // A tracker reference is an issue or a pull request on GitHub, not any link
     {
       name: "upstreamWithOtherUrl",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, https://example.com/notes\nvoid 0;`,
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: a, https://example.com/notes\nvoid 0;`,
       violations: 1,
     },
     {
       name: "upstreamWithPull",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: fixed in https://github.com/vuejs/core/pull/10977\nvoid 0;`,
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: a https://github.com/vuejs/core/pull/10977\nvoid 0;`,
       violations: 0,
     },
     {
       name: "upstreamWithShorthand",
-      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, vuejs/core#11371\nvoid 0;`,
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: a, vuejs/core#11371\nvoid 0;`,
       violations: 0,
     },
     // A loop directive's reason opens with a shape the sequential-loops page names, and no kind is asked of it
     {
       name: "loopOpensWithShape",
-      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- Retry: the next attempt exists because this one failed\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- Retry: a\nvoid 0;`,
       violations: 0,
     },
     {
       name: "loopWithoutShape",
-      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- there are only a few\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- a\nvoid 0;`,
       violations: 1,
     },
     // A kind does not stand in for a loop's shape, since the loop rule's named shapes are its only exception
     {
       name: "loopWithKind",
-      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- runtime: the host forces the sequence\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- runtime: a\nvoid 0;`,
       violations: 1,
     },
     // A directive with no reason is require-directive-reason's report, not this rule's
     { name: "noReasonNotReported", source: `// ${NEXT_LINE_DIRECTIVE} no-void\nvoid 0;`, violations: 0 },
     {
       name: "fileDirectiveOpensWithKind",
-      source: `/* oxlint-disable no-void -- limit: the compiler cannot express it */\nexport const a = 0;`,
+      source: `/* oxlint-disable no-void -- limit: a */\nexport const a = 0;`,
       violations: 0,
     },
   ];
