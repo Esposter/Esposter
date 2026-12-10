@@ -7,8 +7,8 @@ describe(getDeprecatedPackages, () => {
 
     expect(
       getDeprecatedPackages(
-        "packages:\n\n  a@1.0.0:\n    resolution: {integrity: x}\n    deprecated: Gone for good.\n\n  b@1.0.0:\n    resolution: {integrity: y}\n",
+        "packages:\n\n  a@1.0.0:\n    resolution: {integrity: a}\n    deprecated: a\n\n  b@1.0.0:\n    resolution: {integrity: a}\n",
       ),
-    ).toStrictEqual(new Map([["a@1.0.0", "Gone for good."]]));
+    ).toStrictEqual(new Map([["a@1.0.0", "a"]]));
   });
 });
