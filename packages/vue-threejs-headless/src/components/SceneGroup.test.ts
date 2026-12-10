@@ -32,6 +32,26 @@ describe("sceneGroup", () => {
     assert.instanceOf(mesh.material, MeshStandardMaterial);
   });
 
+  test("a group marks itself with the user data it is given", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const userData = { family: "ground" };
+    mount(SceneGroupHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, userData, width: 1 },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.parent?.userData).toStrictEqual(userData);
+  });
+
   test("a group and the mesh under it are drawn when no isVisible prop is given", async () => {
     expect.hasAssertions();
 

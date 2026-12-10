@@ -13,6 +13,7 @@ interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
   material?: boolean | undefined;
   position?: readonly [number, number, number] | undefined;
+  userData?: Record<string, unknown> | undefined;
   width: number;
 }
 
@@ -23,7 +24,7 @@ const renderMode = SceneRenderMode.Manual;
 <template>
   <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
-    <SceneGroup :position>
+    <SceneGroup :position :user-data>
       <SceneMesh>
         <SceneBoxGeometry :width />
         <SceneStandardMaterial v-if="material" color="#c9a25a" />
