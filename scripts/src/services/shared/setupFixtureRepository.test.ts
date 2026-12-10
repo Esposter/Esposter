@@ -1,4 +1,5 @@
 import { MAIN_BRANCH } from "#src/services/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,8 +8,9 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, vi } from "vitest
 
 const EPOCH = new Date(0).toISOString();
 
-const CLONE_DIRECTORY = "clone";
-const ORIGIN_DIRECTORY = "origin.git";
+const CLONE_DIRECTORY = TEST_FILENAME;
+// A bare repository is named with the `.git` suffix git gives one, beside the clone it serves
+const ORIGIN_DIRECTORY = `${TEST_FILENAME}.git`;
 
 // A real repository per test — a bare `origin` and one clone whose `main` is published — so the git commands under
 // Test are proved against git itself rather than against a transcript of what git would say. The pair

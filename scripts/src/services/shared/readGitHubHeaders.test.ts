@@ -2,7 +2,7 @@ import { readGitHubHeaders } from "#src/services/shared/readGitHubHeaders";
 import { describe, expect, test } from "vitest";
 
 describe(readGitHubHeaders, () => {
-  const TOKEN = "token";
+  const TOKEN = "a";
 
   test("authorizes a request with the token it is given", () => {
     expect.hasAssertions();
