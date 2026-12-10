@@ -26,8 +26,8 @@ describe("styledDialog", () => {
     setActivePinia(createPinia());
   });
 
-  const confirmLabel = "confirmLabel";
-  const title = "title";
+  const confirmLabel = "b";
+  const title = "a";
   const body = "<p>a</p>";
   const prependConfirm = "<button>a</button>";
   const mountDialog = async (
@@ -166,8 +166,8 @@ describe("styledFormDialog", () => {
     setActivePinia(createPinia());
   });
 
-  const confirmLabel = "confirmLabel";
-  const title = "title";
+  const confirmLabel = "b";
+  const title = "a";
 
   // The size and confirm-variant matrix lives in Dialog.test.ts: the form only passes both through to the shell
   // The confirm is the form's submit, so it goes through the form's own validation
@@ -214,8 +214,8 @@ describe("styledFormDialog", () => {
   test("the submit is disabled while a field fails", async () => {
     expect.hasAssertions();
 
-    const label = "label";
-    const message = "message";
+    const label = "a";
+    const message = "b";
     const fieldValue = ref("");
     const component = mount(StyledFormDialog, {
       attachTo: document.body,
