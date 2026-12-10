@@ -54,7 +54,7 @@ describe(toMails, () => {
   test("a mail with an unnamed key is skipped", () => {
     expect.hasAssertions();
 
-    const unnamed = { ...row, ABNBNPOEEDN: "5259001" };
+    const unnamed = { ...row, ABNBNPOEEDN: "a" };
 
     expect(toMails([unnamed], rewardMap)).toStrictEqual({ mails: [], skipped: 1 });
   });

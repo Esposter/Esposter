@@ -31,16 +31,11 @@ describe(computeClipMotion, () => {
           createPositionCurve("Root/Hip", "x", [0, 10]),
         ],
         duration: 2,
-        name: "Ani_Animal_Fox_01_Scared",
+        name: "a",
       }),
     );
 
-    expect(computeClipMotion(clip)).toStrictEqual({
-      duration: 2,
-      name: "Ani_Animal_Fox_01_Scared",
-      rootTranslation: 5,
-      speed: 2.5,
-    });
+    expect(computeClipMotion(clip)).toStrictEqual({ duration: 2, name: "a", rootTranslation: 5, speed: 2.5 });
   });
 
   test("a clip whose root holds still has no speed", () => {
@@ -53,14 +48,9 @@ describe(computeClipMotion, () => {
         createPositionCurve("Root", "z", [0, 0]),
       ],
       duration: 2,
-      name: "Ani_Animal_Fox_01_Idle",
+      name: "b",
     };
 
-    expect(computeClipMotion(clip)).toStrictEqual({
-      duration: 2,
-      name: "Ani_Animal_Fox_01_Idle",
-      rootTranslation: 0,
-      speed: undefined,
-    });
+    expect(computeClipMotion(clip)).toStrictEqual({ duration: 2, name: "b", rootTranslation: 0, speed: undefined });
   });
 });
