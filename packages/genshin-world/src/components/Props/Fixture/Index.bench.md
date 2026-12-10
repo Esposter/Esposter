@@ -30,5 +30,8 @@ Five pairs, each TresJS run then package run, on the landed tree. The GPU was no
 | TresJS  |    5 | 0.20, 0.20, 0.20, 0.20, 0.30 |                   0.20 |                 0.22 | 0.40, 0.40, 0.40, 0.30, 0.50 | 0.3, 0.2, 0.2, 0.2, 0.3       |
 | Package |    5 | 0.20, 0.30, 0.20, 0.30, 0.20 |                   0.20 |                 0.24 | 0.40, 0.40, 0.30, 0.40, 0.30 | 0.2, 0.3, 0.2, 0.3, 0.2       |
 
+After the rebase onto the Vapor option, five runs of the package build alone read 0.20, 0.20, 0.20, 0.20 and 0.30 ms, the
+same median and mean as the TresJS build.
+
 Every median is a multiple of 0.10 ms, the finest step this measure reads. The two builds' medians are equal, and the
 package's mean is one step above in two pairs and one step below in one. The gate reads the median, so it holds.
