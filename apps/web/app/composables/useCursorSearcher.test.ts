@@ -20,7 +20,7 @@ type Searcher = ReturnType<typeof useCursorSearcher<Item>>;
 const createItem = (): Item => ({ createdAt: new Date(0), id: v7(), updatedAt: new Date(0) });
 
 describe(useCursorSearcher, () => {
-  const continuationCursor = "continuationCursor";
+  const continuationCursor = " ";
   let searcher: Searcher;
 
   const mountSearcher = async (query: Parameters<typeof useCursorSearcher<Item>>[0]) => {

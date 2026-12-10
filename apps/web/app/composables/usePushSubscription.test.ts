@@ -21,12 +21,12 @@ describe(usePushSubscription, () => {
     expect.hasAssertions();
 
     const staleSubscription = {
-      endpoint: "https://fcm.googleapis.com/stale",
+      endpoint: "https://fcm.googleapis.com/a",
       options: { applicationServerKey: new Uint8Array([1]).buffer },
       unsubscribe: vi.fn<() => Promise<boolean>>(),
     };
     const freshSubscription = {
-      toJSON: () => ({ endpoint: "https://fcm.googleapis.com/fresh", keys: { auth: "", p256dh: "" } }),
+      toJSON: () => ({ endpoint: "https://fcm.googleapis.com/b", keys: { auth: "", p256dh: "" } }),
     };
     const pushManager = {
       getSubscription: vi.fn<() => Promise<typeof staleSubscription>>(() => Promise.resolve(staleSubscription)),
@@ -69,6 +69,6 @@ describe(usePushSubscription, () => {
       applicationServerKey: useRuntimeConfig().public.vapid.publicKey,
       userVisibleOnly: true,
     });
-    expect(subscribedEndpoints).toStrictEqual(["https://fcm.googleapis.com/fresh"]);
+    expect(subscribedEndpoints).toStrictEqual(["https://fcm.googleapis.com/b"]);
   });
 });

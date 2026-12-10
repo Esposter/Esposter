@@ -3,7 +3,7 @@ import { useDocumentPictureInPicture } from "#src/composables/useDocumentPicture
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 describe(useDocumentPictureInPicture, () => {
-  const attributeNames = ["data-theme", "data-ui-style"];
+  const attributeNames = ["a", "b"];
 
   afterEach(() => {
     vi.unstubAllGlobals();
