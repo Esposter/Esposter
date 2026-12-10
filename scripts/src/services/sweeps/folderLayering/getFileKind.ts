@@ -3,6 +3,7 @@ import { NamedExportKind } from "#src/models/sweeps/NamedExportKind";
 import {
   COMPOSABLE_NAME_REGEX,
   CONSTANTS_FILE_REGEX,
+  PROSEMIRROR_SCHEMA_BUILDER_REGEX,
   SCHEMA_DEFINITION_REGEX,
   SCHEMA_NAME_REGEX,
   SHAPE_NAME_REGEX,
@@ -43,7 +44,8 @@ export const getFileKind = (path: string, text: string): FolderLayeringKind => {
   // A schema colocated with a function is that function's argument schema, so a file with a function is not a model by
   // Its schema. One schema beside a constant map still makes the file a schema file
   const checkIsSchemaValue = ({ name }: { name: string }): boolean =>
-    SCHEMA_NAME_REGEX.test(name) || (SHAPE_NAME_REGEX.test(name) && ZOD_BUILDER_REGEX.test(text));
+    (SCHEMA_NAME_REGEX.test(name) && !PROSEMIRROR_SCHEMA_BUILDER_REGEX.test(text)) ||
+    (SHAPE_NAME_REGEX.test(name) && ZOD_BUILDER_REGEX.test(text));
   if (functionExports.length === 0 && valueExports.some((valueExport) => checkIsSchemaValue(valueExport)))
     return FolderLayeringKind.Model;
   // An interface is a model even beside a constant typed by it, the shape a props file takes

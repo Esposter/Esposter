@@ -30,6 +30,11 @@ describe(getFileKind, () => {
     ],
     ["a constant map", "export const ItemMap = { A: 0 } as const;\n", FolderLayeringKind.Service],
     [
+      "a ProseMirror schema built by getSchema is a runtime map, not a zod schema",
+      'import { getSchema } from "@tiptap/core";\nexport const itemProseMirrorSchema = getSchema([]);\n',
+      FolderLayeringKind.Service,
+    ],
+    [
       "a constant map with a key type derived from it",
       "export const ItemMap = { A: 0 } as const;\nexport type ItemKey = keyof typeof ItemMap;\n",
       FolderLayeringKind.Service,
