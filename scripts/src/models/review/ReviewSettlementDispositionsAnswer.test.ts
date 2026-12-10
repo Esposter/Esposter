@@ -3,7 +3,7 @@ import { ReviewSettlementOutcome } from "#src/models/review/ReviewSettlementOutc
 import { describe, expect, test } from "vitest";
 
 describe("reviewSettlementDispositionsAnswerSchema", () => {
-  const reason = "r";
+  const reason = "a";
 
   test("accepts fixed, refuted and recorded", () => {
     expect.hasAssertions();
