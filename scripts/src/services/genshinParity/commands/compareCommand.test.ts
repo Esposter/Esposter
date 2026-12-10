@@ -37,7 +37,7 @@ vi.mock(import("#src/services/genshinParity/reference/readReferenceManifest"), (
         bytes: 1,
         capturedAt: new Date(0).toISOString(),
         height: 1,
-        id: "login-door",
+        id: "a",
         kind: ParityReferenceKind.Wiki,
         sha256: "0".repeat(64),
         sourceFormat: "webp",
@@ -48,7 +48,7 @@ vi.mock(import("#src/services/genshinParity/reference/readReferenceManifest"), (
         bytes: 1,
         capturedAt: new Date(0).toISOString(),
         height: 1,
-        id: "plate-door",
+        id: "b",
         kind: ParityReferenceKind.RecordingFrame,
         plate: { bytes: 1, height: 1, sha256: "1".repeat(64), width: 1 },
         sha256: "0".repeat(64),
@@ -66,9 +66,9 @@ vi.mock(import("#src/services/genshinParity/shared/fetchReferences"), () => ({
 }));
 vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), () => ({
   ParityReferenceMap: {
-    "cooking-screen": { pending: "no recording yet", screen: "CookingScreen" },
-    "login-door": { screen: "LoginScreen", wikiTitle: "File:Door.png" },
-    "plate-door": { plateSource: "plate frame at 2s", screen: "DoorScreen", source: "main frame at 1s" },
+    c: { pending: "a", screen: "c" },
+    a: { screen: "a", wikiTitle: "a" },
+    b: { plateSource: "a", screen: "b", source: "b" },
   } satisfies Record<string, ParityReference>,
 }));
 
@@ -80,14 +80,7 @@ const cell = (column: number, error: number) => ({
 });
 
 describe("compareCommand", () => {
-  const loginDoorScore = {
-    edgeScore: 0,
-    flip: 0,
-    layers: [],
-    meanDifference: 0,
-    screen: "LoginScreen",
-    toneDifference: 0,
-  };
+  const loginDoorScore = { edgeScore: 0, flip: 0, layers: [], meanDifference: 0, screen: "a", toneDifference: 0 };
 
   afterEach(() => {
     vi.restoreAllMocks();
@@ -101,12 +94,12 @@ describe("compareCommand", () => {
     vi.spyOn(console, "log").mockReturnValue(undefined);
     vi.mocked(compareScreen).mockResolvedValue({
       cells: [],
-      score: { edgeScore: 0, flip: 0, layers: [], meanDifference: 0, screen: "LoginScreen", toneDifference: 0 },
+      score: { edgeScore: 0, flip: 0, layers: [], meanDifference: 0, screen: "a", toneDifference: 0 },
     });
     await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
 
-    expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["login-door"]);
-    expect(error).toHaveBeenCalledWith("pending: no recording yet");
+    expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["a"]);
+    expect(error).toHaveBeenCalledWith("pending: a");
   });
 
   test("prints each comparison as one JSON line naming as many worst cells as --cells asks for", async () => {
@@ -116,12 +109,12 @@ describe("compareCommand", () => {
     vi.spyOn(console, "error").mockReturnValue(undefined);
     vi.mocked(compareScreen).mockResolvedValue({
       cells: [cell(0, 1), cell(1, 9), cell(2, 4)],
-      score: { edgeScore: 0, flip: 0, layers: [], meanDifference: 3.456, screen: "LoginScreen", toneDifference: 0 },
+      score: { edgeScore: 0, flip: 0, layers: [], meanDifference: 3.456, screen: "a", toneDifference: 0 },
     });
-    await runCommand(genshinParityCommand, { rawArgs: ["compare", "login-door", "--cells", "2"] });
+    await runCommand(genshinParityCommand, { rawArgs: ["compare", "a", "--cells", "2"] });
 
     expect(log).toHaveBeenLastCalledWith(
-      JSON.stringify({ bar: DEFAULT_APPROVAL.bar, id: "login-door", score: 3.46, worst: [cell(1, 9), cell(2, 4)] }),
+      JSON.stringify({ bar: DEFAULT_APPROVAL.bar, id: "a", score: 3.46, worst: [cell(1, 9), cell(2, 4)] }),
     );
   });
 
@@ -131,12 +124,9 @@ describe("compareCommand", () => {
     vi.spyOn(console, "error").mockReturnValue(undefined);
     vi.spyOn(console, "log").mockReturnValue(undefined);
     vi.mocked(compareScreen).mockResolvedValue({ cells: [], score: loginDoorScore });
-    await runCommand(genshinParityCommand, { rawArgs: ["compare", "login-door"] });
+    await runCommand(genshinParityCommand, { rawArgs: ["compare", "a"] });
 
-    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith(
-      { "login-door": loginDoorScore },
-      ParityReportRun.Subset,
-    );
+    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({ a: loginDoorScore }, ParityReportRun.Subset);
   });
 
   test("names a committed image that is missing, writes the run's scores and fails the run, rather than aborting it", async () => {
@@ -144,11 +134,11 @@ describe("compareCommand", () => {
 
     const error = vi.spyOn(console, "error").mockReturnValue(undefined);
     vi.spyOn(console, "log").mockReturnValue(undefined);
-    vi.mocked(getPlannedReferencePath).mockResolvedValueOnce(join(REPOSITORY_ROOT, "missing", "login-door.webp"));
+    vi.mocked(getPlannedReferencePath).mockResolvedValueOnce(join(REPOSITORY_ROOT, "missing", "a.webp"));
     await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
 
     expect(vi.mocked(compareScreen)).not.toHaveBeenCalled();
-    expect(error).toHaveBeenCalledWith("missing committed image: login-door: missing/login-door.webp");
+    expect(error).toHaveBeenCalledWith("missing committed image: a: missing/a.webp");
     expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({}, ParityReportRun.Full);
     expect(process.exitCode).toBe(1);
   });
@@ -161,10 +151,7 @@ describe("compareCommand", () => {
     vi.mocked(compareScreen).mockResolvedValue({ cells: [], score: loginDoorScore });
     await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
 
-    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith(
-      { "login-door": loginDoorScore },
-      ParityReportRun.Full,
-    );
+    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({ a: loginDoorScore }, ParityReportRun.Full);
   });
 
   test("names a committed plate that is missing, scores the others, and fails the run", async () => {
@@ -175,14 +162,11 @@ describe("compareCommand", () => {
     vi.mocked(compareScreen).mockResolvedValue({ cells: [], score: loginDoorScore });
     await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
 
-    expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["login-door"]);
+    expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["a"]);
     expect(error).toHaveBeenCalledWith(
-      `missing committed image: plate-door: ${toRepositoryPath(getReferencePlateFilePath("plate-door"))}`,
+      `missing committed image: b: ${toRepositoryPath(getReferencePlateFilePath("b"))}`,
     );
-    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith(
-      { "login-door": loginDoorScore },
-      ParityReportRun.Full,
-    );
+    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({ a: loginDoorScore }, ParityReportRun.Full);
     expect(process.exitCode).toBe(1);
   });
 });
