@@ -11,12 +11,12 @@ import { GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
 const entrance = (overrides: Partial<DomainEntranceLandmark>): DomainEntranceLandmark => ({
-  areaId: "fixture-area",
+  areaId: "a",
   arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
   domainKind: DomainKind.Blessing,
   entryId: 7,
   heightOffset: 0,
-  id: "fixture-blessing",
+  id: "a",
   kind: LandmarkKind.DomainEntrance,
   position: { x: 0, z: 0 },
   rotation: 0,
@@ -33,7 +33,7 @@ describe(toHandbookDomains, () => {
   // A weekly boss's entrance, whose entry id is the one the weekly boss's domain is read by
   const WEEKLY_ENTRY_ID = 1006;
 
-  const weeklyEntrance = entrance({ domainKind: DomainKind.Trounce, entryId: WEEKLY_ENTRY_ID, id: "fixture-weekly" });
+  const weeklyEntrance = entrance({ domainKind: DomainKind.Trounce, entryId: WEEKLY_ENTRY_ID, id: "b" });
   const introDone = new Set(STORMTERROR_INTRO_QUEST_IDS.map(String));
   const none = new Set<string>();
 
@@ -101,11 +101,11 @@ describe(toHandbookDomains, () => {
     expect.hasAssertions();
 
     const blessing = entrance({});
-    const domains = toHandbookDomains([blessing, entrance({ id: "fixture-open" })], {
+    const domains = toHandbookDomains([blessing, entrance({ id: "c" })], {
       adventureRank: 40,
       clearedDomainIds: markWeeklyBossTopClear(none, 7),
       completedMainQuestIds: none,
-      unlockedLandmarkIds: new Set(["fixture-open"]),
+      unlockedLandmarkIds: new Set(["c"]),
     });
     const locked = takeOne(domains, 0);
     const unlocked = takeOne(domains, 1);

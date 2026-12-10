@@ -7,7 +7,7 @@ import { GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
 const createCommission = (id: number, preferredRegion: string): Commission => ({
-  centerPosition: `Event_${id}`,
+  centerPosition: "",
   enterDistance: 40,
   exitDistance: 60,
   finishKind: CommissionFinishKind.Monster,
