@@ -13,7 +13,7 @@ describe(createSurveyMatrixCellAnswerSchema, () => {
     cellType,
     choices,
     isRequired: false,
-    name: "name",
+    name: "",
     title: "",
   });
 

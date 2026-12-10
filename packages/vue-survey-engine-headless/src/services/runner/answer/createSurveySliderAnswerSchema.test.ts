@@ -25,7 +25,7 @@ describe(createSurveySliderAnswerSchema, () => {
   test("refuses a value above the range", () => {
     expect.hasAssertions();
 
-    const result = createSurveySliderAnswerSchema(node).safeParse(12);
+    const result = createSurveySliderAnswerSchema(node).safeParse(11);
 
     expect(getSurveyFirstMessage(result)).toBe(SURVEY_OUT_OF_RANGE_MESSAGE);
   });
