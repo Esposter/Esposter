@@ -130,7 +130,7 @@ describe(useInventoryEntry, () => {
     rarity: 1,
     stackLimit: 2000,
   };
-  const instructionNames = { [INSTRUCTION_NAME_TEXT_ID]: "Instructions" };
+  const instructionNames = { [INSTRUCTION_NAME_TEXT_ID]: "" };
   const instructionMaterialDataMap = new Map([[INSTRUCTION_ITEM_ID, instructionMaterial]]);
   const createInstructionContext = () =>
     createContext(new Map(), undefined, undefined, undefined, new Map([[INSTRUCTION_ITEM_ID, COOKING_RECIPE]]));
