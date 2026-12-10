@@ -13,10 +13,10 @@ describe(createDatasetCsv, () => {
         { name: "a", title: "b", type: ColumnType.String },
         { name: "rating", type: ColumnType.Number },
       ],
-      rows: [{ a: "c", rating: 5 }],
+      rows: [{ a: "c", rating: 0 }],
     };
 
-    expect(createDatasetCsv(dataset)).toBe("b,rating\nc,5");
+    expect(createDatasetCsv(dataset)).toBe("b,rating\nc,0");
   });
 
   test("writes a null cell as empty", () => {
