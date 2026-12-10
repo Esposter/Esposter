@@ -261,6 +261,13 @@ The pilot converts `Props/Fixture` to the template in [`api.md`](api.md), and it
 - **The test-utils preview, option on (task 2.4's Vapor run).** The package's suite on the reshaped tree, with the Vapor compile option on in `vitest.config.ts` and `@vue/test-utils` pinned to the head of [vuejs/test-utils#3065](https://github.com/vuejs/test-utils/pull/3065) (`bdda8a2`) through its pkg.pr.new preview. Option off on the same preview: 75 of 75 pass. Option on: 17 of 75 fail, every one with `Mount Vapor components with experimentalVapor: true`, so the suite does not mount. With `experimentalVapor: true` on the five direct canvas mounts, 15 of 75 fail, every one with `Vapor mounting does not support: slots`. The 15 pass `slots` to a native Vapor root, which the PR does not support, so each needs a compiled Vapor test parent. That rewrite is not made here. The option stays off and the preview is reverted, since nothing uses it.
 - **What the package lacked.** A `visible` default, now fixed. Its canvas defaults (transparent, untone-mapped) differ from TresJS's, which the host sets. A transform in XYZ order where the pose is YXZ, which the fixture converts through a quaternion, the captures holding. `createTresRenderer` stays for the other scenes until phase 3.
 
+#### Batch record
+
+Each conversion batch runs behind its gate, one at a time, and each batch that lands or stops records its numbers here.
+
+- **B1, `Props/Fixture`: landed.** Its gates and numbers are the pilot record above.
+- **B2, `Character/Scene` and `Character/Model`: stopped before conversion, nothing landed.** No gate reads the model. The Character scene is outside the parity set (the scene set above says so), the `CharacterScreen` fixture supplies no pack reader, so its capture draws no canvas, and no bench times it. The scene's frame time and capture have nothing to compare, so the batch's gates are unread. Task 5.4's Character clause stays open until a gate can read the model.
+
 ### Largest-scene measurement
 
 The pilot's smallest scene cannot show amortisation, so the largest scene that converts alone was converted in a scratch worktree and measured. It is `Login/Scene`, with its canvas in `Login/Screen` and a registered capture. The conversion is not landed, since the pilot gate's captures and bundle are missed.
