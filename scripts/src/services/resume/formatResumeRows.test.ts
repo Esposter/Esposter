@@ -4,26 +4,25 @@ import { describe, expect, test } from "vitest";
 describe(formatResumeRows, () => {
   test("prints ok, an error, and items with a repeated action once", () => {
     expect.hasAssertions();
-
     expect(
       formatResumeRows([
-        { error: "", items: [], name: "tree" },
-        { error: "no network", items: [], name: "queue" },
+        { error: "", items: [], name: "a" },
+        { error: "b", items: [], name: "c" },
         {
           error: "",
           items: [
-            { action: "do", text: "a" },
-            { action: "do", text: "b" },
+            { action: "d", text: "a" },
+            { action: "d", text: "b" },
           ],
-          name: "holds",
+          name: "e",
         },
       ]),
     ).toStrictEqual([
-      "check  state              action",
-      "-----  -----------------  ------",
-      "tree   ok",
-      "queue  error: no network",
-      "holds  a                  do",
+      "check  state     action",
+      "-----  --------  ------",
+      "a      ok",
+      "c      error: b",
+      "e      a         d",
       "       b",
     ]);
   });

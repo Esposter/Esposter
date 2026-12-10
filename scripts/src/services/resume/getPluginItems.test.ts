@@ -5,8 +5,8 @@ describe(getPluginItems, () => {
   test("lists the plugins whose key is not installed", () => {
     expect.hasAssertions();
 
-    expect(getPluginItems("marketplace", ["a", "b"], ["a@marketplace", "b@other"])).toStrictEqual([
-      { action: "claude plugin install b@marketplace --scope user", text: "b@marketplace missing" },
+    expect(getPluginItems("c", ["a", "b"], ["a@c", "b@d"])).toStrictEqual([
+      { action: "claude plugin install b@c --scope user", text: "b@c missing" },
     ]);
   });
 });

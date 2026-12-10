@@ -16,11 +16,8 @@ describe(renderReviewIssueBody, () => {
         base,
         end,
         items: [
-          { finding: { file: "a.ts", lane: ReviewLane.Quality, line: 1, summary: "a | b", trigger: "dup of x" } },
-          {
-            finding: { file: "b.ts", lane: ReviewLane.Correctness, line: 2, summary: "wrong", trigger: "empty input" },
-            reason: "needs a design decision",
-          },
+          { finding: { file: "a.ts", lane: ReviewLane.Quality, line: 1, summary: "a | b", trigger: "b" } },
+          { finding: { file: "b.ts", lane: ReviewLane.Correctness, line: 2, summary: "c", trigger: "d" }, reason: "e" },
         ],
         runId,
       }),
@@ -30,10 +27,10 @@ Run: 42
 Range: \`1111111111111111..2222222222222222\`
 
 - \`a.ts:1\` (quality): a | b
-  - Trigger: dup of x
-- \`b.ts:2\` (correctness): wrong
-  - Trigger: empty input
-  - Why deferred: needs a design decision
+  - Trigger: b
+- \`b.ts:2\` (correctness): c
+  - Trigger: d
+  - Why deferred: e
 `);
   });
 
