@@ -15,8 +15,10 @@ check stays in `NoteDocument.ts`.
 - **Move the value into `services/`, keep the check in the model (taken).** `constant-maps.md` puts a runtime map in
   `services/`, and this schema is one: a value built at load from `getNoteExtensions()`. The check that imports it stays
   where it is. Model files already import from `services/` in 95 files under `apps/web/shared/models/`, and the boundary
-  is not an enforced rule; the map rule is the only one the file-organization skill states. A model reading a moved
-  service value is therefore the repository's ordinary shape, not an inversion.
+  is not an enforced rule. The file-organization skill's `layer-placement.md` names one cost of a model importing a
+  service: a model that must import one to describe its own shape (the services exception). The check reads the moved
+  value without describing `NoteDocument`'s shape, so that cost does not apply, and the placement is the repository's
+  ordinary shape rather than an inversion.
 - **Split the check out of the model into a service (rejected).** `NoteResource.ts` composes the check into
   `noteResourceSchema`, which `ResourceDefinitionMap` and the server's note write read. Splitting the check would move
   that schema too, touching the resource definition and the write path for a placement the layering does not need.
