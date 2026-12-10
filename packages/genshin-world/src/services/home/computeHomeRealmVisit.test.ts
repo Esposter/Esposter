@@ -5,9 +5,9 @@ describe(computeHomeRealmVisit, () => {
   test("the visit keeps the region and the pose its height above the ground gives", () => {
     expect.hasAssertions();
 
-    expect(computeHomeRealmVisit({ position: { x: 1, y: 3, z: 2 }, yaw: 0.5 }, 1, "made-up-region")).toStrictEqual({
+    expect(computeHomeRealmVisit({ position: { x: 1, y: 3, z: 2 }, yaw: 0.5 }, 1, "a")).toStrictEqual({
       pose: { heightOffset: 2, point: { x: 1, z: 2 }, yaw: 0.5 },
-      regionId: "made-up-region",
+      regionId: "a",
     });
   });
 });
