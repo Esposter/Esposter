@@ -61,7 +61,7 @@ describe(useWorldMailStore, () => {
   const setUpMailbox = (row: Mail) => {
     const worldSessionStore = startTestWorldSession({
       materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
-      nameText: { "1": "Made-up Material" },
+      nameText: { "1": "a" },
     });
     const worldMailStore = useWorldMailStore();
     const held = createHeld(row.id);

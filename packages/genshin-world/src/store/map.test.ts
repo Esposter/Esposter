@@ -53,16 +53,16 @@ vi.mock(import("#src/services/world/readRegionData"));
 vi.mock(import("#src/services/world/readRegionLandmarks"));
 
 const createQuest = (questId: number): Quest => ({
-  descriptionTextId: "description",
+  descriptionTextId: "a",
   id: String(questId),
   kind: QuestKind.World,
   mainId: String(questId),
   offerTalkIds: [],
   parentQuestIds: [],
   rewards: [],
-  steps: [{ id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.Defeat, targetIds: ["1"] }], textId: "text" }],
+  steps: [{ id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.Defeat, targetIds: ["1"] }], textId: "a" }],
   talks: [],
-  titleTextId: "title",
+  titleTextId: "a",
 });
 
 describe(useWorldMapStore, () => {
@@ -83,8 +83,8 @@ describe(useWorldMapStore, () => {
     vi.unstubAllGlobals();
   });
 
-  const REGION_ID = "first-region";
-  const AREA_ID = "first-area";
+  const REGION_ID = "a";
+  const AREA_ID = "b";
   const WAYPOINT_ID = "40";
   const WAYPOINT_WEIGHT = 40;
   const TOTAL = 100;
@@ -119,7 +119,7 @@ describe(useWorldMapStore, () => {
   const statue: StatueLandmark = {
     areaId: AREA_ID,
     heightOffset: 0,
-    id: "first-statue",
+    id: "c",
     kind: LandmarkKind.StatueOfTheSeven,
     position: { x: 20, z: 0 },
     rotation: 0,
@@ -141,7 +141,7 @@ describe(useWorldMapStore, () => {
     domainKind: DomainKind.Blessing,
     entryId: 1,
     heightOffset: 0,
-    id: "first-domain-entrance",
+    id: "d",
     kind: LandmarkKind.DomainEntrance,
     position: { x: 600, z: 0 },
     rotation: 0,
@@ -198,7 +198,7 @@ describe(useWorldMapStore, () => {
       },
     ],
   };
-  const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "First Region" }] };
+  const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "a" }] };
   // The composable under test, given the landmarks already unlocked, with the Reputation and the wallet it pays into
   const createWorldMap = (
     savedUnlockedLandmarkIds: ReadonlySet<string> = new Set<string>(),
@@ -207,7 +207,7 @@ describe(useWorldMapStore, () => {
     const placedDoings = shallowRef<PlacedDoing[]>([]);
     const recordedDoingIds = shallowRef<ReadonlySet<string>>(new Set<string>());
     const worldSessionStore = startTestWorldSession(
-      { gameDataBaseUrl: "game-data", getWorldNow: () => epoch },
+      { gameDataBaseUrl: "a", getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const { events } = worldSessionStore;
@@ -223,7 +223,7 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(catalogue, "region-data", savedUnlockedLandmarkIds);
+    worldMapStore.start(catalogue, "a", savedUnlockedLandmarkIds);
     useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
     const { reputation } = storeToRefs(worldReputationStore);
@@ -417,17 +417,17 @@ describe(useWorldMapStore, () => {
     // Finishes on
     const quest: Quest = {
       descriptionTextId: "",
-      id: "quest",
+      id: "a",
       kind: QuestKind.World,
-      mainId: "quest",
+      mainId: "a",
       offerTalkIds: [],
       parentQuestIds: [],
       rewards: [],
       steps: [
         {
-          id: "step",
+          id: "a",
           objectives: [{ count: 1, kind: QuestObjectiveKind.Interact, targetIds: [String(TRANS_POINT_ID)] }],
-          textId: "step",
+          textId: "a",
         },
       ],
       talks: [],
@@ -494,7 +494,7 @@ describe(useWorldMapStore, () => {
       areaId: AREA_ID,
       arrival: { heightOffset: 0, position: { x: 700, z: 0 }, rotation: 0 },
       heightOffset: 0,
-      id: "first-new-moon-statue",
+      id: "e",
       kind: LandmarkKind.StatueOfTheNewMoon,
       position: { x: 700, z: 0 },
       rotation: 0,
@@ -621,7 +621,7 @@ describe(useWorldMapStore, () => {
     createWorldMap();
     await flushReads();
 
-    expect(readRegionLandmarks).toHaveBeenCalledWith("region-data", REGION_ID);
+    expect(readRegionLandmarks).toHaveBeenCalledWith("a", REGION_ID);
     expect(readRegionData).not.toHaveBeenCalled();
   });
 
@@ -633,13 +633,13 @@ describe(useWorldMapStore, () => {
     const staleRegionRead = Promise.withResolvers<RegionLandmarks>();
     vi.mocked(readRegionLandmarks).mockReturnValueOnce(staleRegionRead.promise);
     startTestWorldSession(
-      { gameDataBaseUrl: "game-data", getWorldNow: () => epoch },
+      { gameDataBaseUrl: "a", getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const worldMapStore = useWorldMapStore();
-    worldMapStore.start(catalogue, "region-data", new Set());
+    worldMapStore.start(catalogue, "a", new Set());
     worldMapStore.stop();
-    worldMapStore.start(catalogue, "region-data", new Set());
+    worldMapStore.start(catalogue, "a", new Set());
     await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;

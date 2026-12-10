@@ -13,7 +13,7 @@ import { InteractionKind } from "genshin-interface";
 import { describe, expect, test, vi } from "vitest";
 
 describe(useWorldPickupsStore, () => {
-  const SOURCE = { id: "wolf", position: { x: 1, z: 2 } };
+  const SOURCE = { id: "a", position: { x: 1, z: 2 } };
   const MORA_COUNT = 40;
   const GROUND_HEIGHT = 5;
 

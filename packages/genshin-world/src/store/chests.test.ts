@@ -68,13 +68,13 @@ describe(useWorldChestsStore, () => {
     vi.clearAllMocks();
   });
 
-  const SEELIE_ID = "settled";
+  const SEELIE_ID = "a";
   const SEELIE_CHEST_ID = `seelie-chest-${SEELIE_ID}`;
-  const LIYUE_REGION_ID = "liyue";
-  const LIYUE_CHEST_ID = "chest-liyue";
-  const gameDataBaseUrl = "game-data";
+  const LIYUE_REGION_ID = "a";
+  const LIYUE_CHEST_ID = "b";
+  const gameDataBaseUrl = "a";
   const LIYUE_CHESTS_URL = getHostedAssetUrl(gameDataBaseUrl, getGameDataRecord(GameDataKeys.chests.liyue));
-  const TIME_TRIAL_ID = "time-trial";
+  const TIME_TRIAL_ID = "a";
   const puzzleOptions: Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0] = {
     getCharacterPosition: () => ({ x: 0, z: 0 }),
     monumentPlaces: [],
@@ -148,7 +148,7 @@ describe(useWorldChestsStore, () => {
   });
 
   // A made-up square of catalogue area around the origin, where the Liyue chest stands
-  const AREA_ID = "made-up-area";
+  const AREA_ID = "b";
   const catalogue: Catalogue = {
     regions: [
       {
@@ -156,7 +156,7 @@ describe(useWorldChestsStore, () => {
           {
             id: AREA_ID,
             layer: WorldLayer.Surface,
-            name: "Made-up Area",
+            name: "a",
             outline: [
               { x: -50, z: -50 },
               { x: 50, z: -50 },
@@ -169,7 +169,7 @@ describe(useWorldChestsStore, () => {
           },
         ],
         id: LIYUE_REGION_ID,
-        name: "Made-up Region",
+        name: "a",
       },
     ],
   };
