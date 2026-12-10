@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(toAchievementCategory, () => {
   const REWARD_ID = 1;
-  const NAMECARD_ITEM_ID = 210_021;
+  const NAMECARD_ITEM_ID = 2;
   const rewardMap = new Map<number, ExcelRewardRow>([
     [REWARD_ID, { rewardId: REWARD_ID, rewardItemList: [{ itemCount: 1, itemId: NAMECARD_ITEM_ID }] }],
   ]);

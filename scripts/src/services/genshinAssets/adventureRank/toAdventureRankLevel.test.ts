@@ -4,17 +4,18 @@ import { toAdventureRankLevel } from "#src/services/genshinAssets/adventureRank/
 import { describe, expect, test } from "vitest";
 
 describe(toAdventureRankLevel, () => {
-  const REWARD_ID = 200_002;
-  const MORA_ID = 202;
+  const REWARD_ID = 1;
+  const MORA_ID = 2;
+  const OTHER_ITEM_ID = 3;
   const rewardMap = new Map<number, ExcelRewardRow>([
     [
       REWARD_ID,
       {
         rewardId: REWARD_ID,
         rewardItemList: [
-          { itemCount: 10_000, itemId: MORA_ID },
+          { itemCount: 1, itemId: MORA_ID },
           { itemCount: 0, itemId: 0 },
-          { itemCount: 3, itemId: 104_012 },
+          { itemCount: 2, itemId: OTHER_ITEM_ID },
         ],
       },
     ],
@@ -28,8 +29,8 @@ describe(toAdventureRankLevel, () => {
       exp: 500,
       level: 2,
       rewardItems: [
-        { count: 10_000, itemId: MORA_ID },
-        { count: 3, itemId: 104_012 },
+        { count: 1, itemId: MORA_ID },
+        { count: 2, itemId: OTHER_ITEM_ID },
       ],
     });
   });

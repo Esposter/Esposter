@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(toAchievement, () => {
   const REWARD_ID = 1;
   const PRIMOGEM_COUNT = 5;
-  const OTHER_ITEM_ID = 210_021;
+  const OTHER_ITEM_ID = 2;
   const rewardMap = new Map<number, ExcelRewardRow>([
     [
       REWARD_ID,
