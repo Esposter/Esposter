@@ -18,8 +18,8 @@ describe(readWholeScreenImages, () => {
       {
         query: {
           pages: {
-            1: { imageinfo: [{ height: 1730, url: "https://wiki/handbook", width: 3130 }] },
-            2: { imageinfo: [{ height: 1440, url: "https://wiki/menu", width: 2560 }], title: "b" },
+            1: { imageinfo: [{ height: 1730, url: "a", width: 3130 }] },
+            2: { imageinfo: [{ height: 1440, url: "b", width: 2560 }], title: "b" },
           },
         },
       },
@@ -28,8 +28,8 @@ describe(readWholeScreenImages, () => {
     for (const response of responses) fetchSpy.mockResolvedValueOnce(Response.json(response));
 
     await expect(readWholeScreenImages("a")).resolves.toStrictEqual([
-      { height: 1730, title: "a", url: "https://wiki/handbook", width: 3130 },
-      { height: 1440, title: "b", url: "https://wiki/menu", width: 2560 },
+      { height: 1730, title: "a", url: "a", width: 3130 },
+      { height: 1440, title: "b", url: "b", width: 2560 },
     ]);
     expect(fetchSpy.mock.calls[1]?.[0]).toBe(
       `${WIKI_ORIGIN}/api.php?action=query&generator=images&gimlimit=max&titles=a&prop=imageinfo&iiprop=size|url&format=json&continue=gimcontinue%7C%7C&gimcontinue=2%7Cb`,
@@ -41,13 +41,13 @@ describe(readWholeScreenImages, () => {
 
     const responses: WikiImagesResponse[] = [
       { continue: { gimcontinue: "2|b" }, query: { pages: { 1: { title: "a" } } } },
-      { error: { code: "badcontinue", info: "Invalid continue param." } },
+      { error: { code: "badcontinue", info: "a" } },
     ];
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     for (const response of responses) fetchSpy.mockResolvedValueOnce(Response.json(response));
 
     await expect(readWholeScreenImages("a")).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: a, badcontinue: Invalid continue param.]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a, badcontinue: a]`,
     );
   });
 });
