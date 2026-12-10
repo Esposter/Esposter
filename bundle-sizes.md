@@ -4,15 +4,15 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4428782 | 4325.0 |
-| genshin-world              | **/*.d.ts                     | 2903991 | 2835.9 |
+| genshin-world              | **/*.js                       | 4428914 | 4325.1 |
+| genshin-world              | **/*.d.ts                     | 2903563 | 2835.5 |
 | @esposter/db               | **/*.js                       |  845974 |  826.1 |
 | genshin-text               | **/*.js                       |  643682 |  628.6 |
 | genshin-engine             | **/*.js                       |  361234 |  352.8 |
 | genshin-interface          | **/*.js                       |  360412 |  352.0 |
 | genshin-interface          | **/*.d.ts                     |  350569 |  342.4 |
 | genshin-world              | index.d.ts                    |  298504 |  291.5 |
-| genshin-world              | style.css                     |  280515 |  273.9 |
+| genshin-world              | style.css                     |  280757 |  274.2 |
 | @esposter/db-schema        | **/*.js                       |  251541 |  245.6 |
 | genshin-world              | index.js                      |  245747 |  240.0 |
 | vue-phaserjs               | **/*.d.ts                     |  216857 |  211.8 |
@@ -191,4 +191,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 13706553 bytes, 13385.3 KiB, 13.07 MiB
+**Total:** 186 files, 13706499 bytes, 13385.3 KiB, 13.07 MiB
