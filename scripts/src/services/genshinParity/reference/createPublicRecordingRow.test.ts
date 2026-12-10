@@ -10,7 +10,7 @@ describe(createPublicRecordingRow, () => {
 
     expect(
       createPublicRecordingRow({
-        bytes: 3,
+        bytes: 1,
         id: "a",
         name: "a.mp4",
         sha256,
@@ -19,7 +19,7 @@ describe(createPublicRecordingRow, () => {
       }),
     ).toStrictEqual({
       attribution: {},
-      bytes: 3,
+      bytes: 1,
       name: "a.mp4",
       sha256,
       source: "https://www.youtube.com/watch?v=a",
@@ -32,7 +32,7 @@ describe(createPublicRecordingRow, () => {
 
     expect(
       createPublicRecordingRow({
-        bytes: 3,
+        bytes: 1,
         id: "b",
         name: "b.mkv",
         sha256,

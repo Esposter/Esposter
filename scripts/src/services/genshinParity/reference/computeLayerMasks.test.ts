@@ -8,7 +8,7 @@ describe(computeLayerMasks, () => {
   const frame = { height: 1, width: 2 };
   // A part of the one family over the frame's left pixel, none over its right
   const gbuffer: Pick<WitnessGbuffer, "families" | "height" | "part" | "width"> = {
-    families: ["Towers"],
+    families: ["a"],
     height: frame.height,
     part: Float32Array.from([1, 0, 0, 0, 0, 0, 0, 0]),
     width: frame.width,
@@ -21,7 +21,7 @@ describe(computeLayerMasks, () => {
       { name: FRAME_LAYER },
       {
         mask: Uint8Array.from({ length: STRUCTURE_WIDTH }, (_value, pixel) => Number(pixel < STRUCTURE_WIDTH / 2)),
-        name: "Towers",
+        name: "a",
       },
       {
         mask: Uint8Array.from({ length: STRUCTURE_WIDTH }, (_value, pixel) => Number(pixel >= STRUCTURE_WIDTH / 2)),
