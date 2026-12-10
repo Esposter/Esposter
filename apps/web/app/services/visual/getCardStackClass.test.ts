@@ -35,7 +35,7 @@ describe(getCardStackClass, () => {
   test("a stacked card takes the even or odd sway by its offset", () => {
     expect.hasAssertions();
 
-    expect(getCardStackClass(0, { ...state, activeCardId: 9, inactiveCardId: 9 })).toBe("normal-card normal-card-even");
-    expect(getCardStackClass(1, { ...state, activeCardId: 9, inactiveCardId: 9 })).toBe("normal-card normal-card-odd");
+    expect(getCardStackClass(0, { ...state, activeCardId: 4, inactiveCardId: 4 })).toBe("normal-card normal-card-even");
+    expect(getCardStackClass(1, { ...state, activeCardId: 4, inactiveCardId: 4 })).toBe("normal-card normal-card-odd");
   });
 });
