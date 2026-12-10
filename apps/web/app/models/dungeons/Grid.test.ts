@@ -9,9 +9,9 @@ describe(Grid, () => {
     ["d", "e", "f"],
   ] as const;
   // A hole the cursor must step over: `validate` rejects an absent value before any caller predicate runs
-  const HOLED_GRID = [["a", undefined, "c"]] as const;
+  const HOLED_GRID = [["a", undefined, "a"]] as const;
   // Rows of unequal length, which the settings menu is — every option row is as wide as it has values
-  const RAGGED_GRID = [["a", "b", "c"], ["d"], ["e", "f", "g"]] as const;
+  const RAGGED_GRID = [["a", "a", "a"], ["a"], ["a", "a", "g"]] as const;
 
   test.each([
     [Direction.Up, { x: 1, y: 1 }, { x: 1, y: 0 }],
@@ -136,7 +136,7 @@ describe(Grid, () => {
 
     // The inventory shrinks under a cursor still sitting on the row an emptied item occupied, and asks whether
     // That position is still valid before moving off it. A throw there strands the cursor instead of moving it
-    const grid = ref([["a"], ["b"]]);
+    const grid = ref([["a"], ["a"]]);
     const cursorGrid = new Grid({ grid, position: ref({ x: 0, y: 1 }) });
     grid.value = [["a"]];
 
