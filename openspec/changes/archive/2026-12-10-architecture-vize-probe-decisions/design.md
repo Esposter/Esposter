@@ -26,17 +26,19 @@ commit calls every row decided, but records no reversal, so the decision could n
 
 ## Decision
 
-Reject stands for all 21 rows. The choice is taken by the recommended option, and each row keeps the reject and the
-reason the archive records.
+Reject stands for 20 rows, and `vue/no-v-html` is deferred rather than rejected, as the bullet below records. The choice
+is taken by the recommended option, and each row keeps the reject or defer and the reason the archive records.
 
 - **Why not adopt after a fix.** Each archived reason names a concrete cost or conflict: a formatter that undoes the
   rule, a behaviour change at named sites, a rule that misreads a cascade or a namespace component, or a rollout whose
   every site needs its own design call, such as a template split, a prop default, a key per row or an emit change.
   Adopting the 21 would open a rollout for each, and most of those rollouts are design work rather than a lint fix.
-- **`vue/no-v-html`.** Its reason says some sources are not sanitiser outputs, so each is a security change. That item
-  belongs to the security skill, and the rule stays out until that change lands.
-- **Not filed as deferred.** The defer class holds rules whose fix waits on a design the repository has not made. Each of
-  these rows already names why it stays out, so no deferred page is added for them.
+- **`vue/no-v-html`.** Its reason says some sources are not sanitiser outputs, so each is a security change. That fix
+  waits on a decision the repository has not made, which is the defer class, so the row is held in
+  [`openspec/deferred/architecture/vize-no-v-html/design.md`](../../../deferred/architecture/vize-no-v-html/design.md)
+  with its revisit trigger. The rule stays out until that change lands.
+- **Not filed as deferred.** The other reject rows name a concrete cost or conflict rather than a pending design, so none
+  of them is filed as deferred.
 - **Task 1.2 is void.** No row is kept as adopt after a fix, so no rollout is owed, and the task is removed.
 - **Where the record lives.** The archive is not rewritten, so the choice is recorded in this change, which is archived
   with it. The archived probe table's reject rows and their reasons stay the record of each rule.
