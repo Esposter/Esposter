@@ -1,22 +1,13 @@
-import type { ArrowElement, PositionedDocument, ShapeElement, StrokeElement } from "vue-block-editor-headless";
+import type { ArrowElement, PositionedDocument, StrokeElement } from "vue-block-editor-headless";
 
 import { ResizeHandle } from "#src/models/whiteboard/ResizeHandle";
-import { WHITEBOARD_ARROW, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
+import { createWhiteboardShape, WHITEBOARD_ARROW } from "#src/services/whiteboard/constants.test";
 import { MINIMUM_ELEMENT_SIZE } from "#src/services/whiteboard/gesture/constants";
 import { getScaleOperations } from "#src/services/whiteboard/gesture/getScaleOperations";
 import { applyPatches } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { ArrowheadKind, PositionedElementType, StrokeWidth } from "vue-block-editor-headless";
-
-const createShape = (id: string, x: number, y: number, width: number, height: number): ShapeElement => ({
-  ...WHITEBOARD_PROCESS,
-  height,
-  id,
-  width,
-  x,
-  y,
-});
 
 describe(getScaleOperations, () => {
   const FIRST_ID = v7();
@@ -35,9 +26,9 @@ describe(getScaleOperations, () => {
     // The box
     const document: PositionedDocument = {
       elements: [
-        createShape(FIRST_ID, 100, 100, 100, 50),
-        createShape(SECOND_ID, 300, 200, 50, 100),
-        createShape(THIRD_ID, 200, 300, 100, 100),
+        createWhiteboardShape(FIRST_ID, 100, 100, 100, 50),
+        createWhiteboardShape(SECOND_ID, 300, 200, 50, 100),
+        createWhiteboardShape(THIRD_ID, 200, 300, 100, 100),
       ],
     };
     const operations = getScaleOperations(document, [FIRST_ID, SECOND_ID, THIRD_ID], ResizeHandle.BottomRight, {
@@ -46,9 +37,9 @@ describe(getScaleOperations, () => {
     });
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(FIRST_ID, 100, 100, 200, 75),
-      createShape(SECOND_ID, 500, 250, 100, 150),
-      createShape(THIRD_ID, 300, 400, 200, 150),
+      createWhiteboardShape(FIRST_ID, 100, 100, 200, 75),
+      createWhiteboardShape(SECOND_ID, 500, 250, 100, 150),
+      createWhiteboardShape(THIRD_ID, 300, 400, 200, 150),
     ]);
   });
 
@@ -58,7 +49,7 @@ describe(getScaleOperations, () => {
     // The shape's right connection point is at (200, 125), where the arrow starts, and its free end is at (300, 300).
     // The box of the two covers (100, 100) to (300, 300), so a drag of 100 to the right stretches it to 1.5 times its
     // Width, the top-left corner holding still
-    const shape = createShape(FIRST_ID, 100, 100, 100, 50);
+    const shape = createWhiteboardShape(FIRST_ID, 100, 100, 100, 50);
     const arrow: ArrowElement = {
       ...WHITEBOARD_ARROW,
       end: { arrowhead: ArrowheadKind.Triangle, point: { x: 300, y: 300 } },
@@ -69,7 +60,7 @@ describe(getScaleOperations, () => {
     const operations = getScaleOperations(document, [FIRST_ID, ARROW_ID], ResizeHandle.BottomRight, { x: 100, y: 0 });
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(FIRST_ID, 100, 100, 150, 50),
+      createWhiteboardShape(FIRST_ID, 100, 100, 150, 50),
       {
         ...arrow,
         end: { arrowhead: ArrowheadKind.Triangle, point: { x: 400, y: 300 } },
@@ -84,13 +75,16 @@ describe(getScaleOperations, () => {
     // The small shape is 40 wide and the large one 200, so the scale on the width stops at the minimum size of the
     // Small one, which is 0.4
     const document: PositionedDocument = {
-      elements: [createShape(SMALL_ID, 100, 100, 40, 40), createShape(LARGE_ID, 160, 100, 200, 100)],
+      elements: [
+        createWhiteboardShape(SMALL_ID, 100, 100, 40, 40),
+        createWhiteboardShape(LARGE_ID, 160, 100, 200, 100),
+      ],
     };
     const operations = getScaleOperations(document, [SMALL_ID, LARGE_ID], ResizeHandle.Right, { x: -300, y: 0 });
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(SMALL_ID, 100, 100, MINIMUM_ELEMENT_SIZE, 40),
-      createShape(LARGE_ID, 124, 100, 80, 100),
+      createWhiteboardShape(SMALL_ID, 100, 100, MINIMUM_ELEMENT_SIZE, 40),
+      createWhiteboardShape(LARGE_ID, 124, 100, 80, 100),
     ]);
   });
 
@@ -109,11 +103,11 @@ describe(getScaleOperations, () => {
       strokeWidth: StrokeWidth.Medium,
       type: PositionedElementType.Stroke,
     };
-    const document: PositionedDocument = { elements: [createShape(FIRST_ID, 0, 0, 100, 100), stroke] };
+    const document: PositionedDocument = { elements: [createWhiteboardShape(FIRST_ID, 0, 0, 100, 100), stroke] };
     const operations = getScaleOperations(document, [FIRST_ID, STROKE_ID], ResizeHandle.Right, { x: 150, y: 0 });
 
     expect(applyPatches(document, operations).document.elements).toStrictEqual([
-      createShape(FIRST_ID, 0, 0, 200, 100),
+      createWhiteboardShape(FIRST_ID, 0, 0, 200, 100),
       {
         ...stroke,
         points: [
