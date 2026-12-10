@@ -11,7 +11,7 @@ describe("createMessageInputSchema", () => {
       { id: optionId, label: "a" },
       { id: v7(), label: "b" },
     ],
-    question: "question",
+    question: "a",
     votes: {},
   };
   const parsePoll = (body: unknown) =>

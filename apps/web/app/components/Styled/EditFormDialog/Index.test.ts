@@ -12,7 +12,7 @@ import { z } from "zod";
 describe("styledEditFormDialog", () => {
   setupUiStyle(DEFAULT_UI_STYLE);
 
-  const name = "name";
+  const name = "a";
   // Raw, as a prop hands it over: the mount would otherwise proxy it deeply, which a schema does not survive
   const schema = markRaw(z.object({ name: z.string() }));
   const mountDialog = (isDirty: boolean) =>

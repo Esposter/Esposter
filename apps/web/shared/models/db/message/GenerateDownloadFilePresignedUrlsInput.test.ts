@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 describe("generateDownloadFilePresignedUrlsInputSchema", () => {
   const roomId = v7();
   const filename = "a";
-  const mimetype = "mimetype";
+  const mimetype = "a";
   const file = { filename, id: v7(), mimetype };
 
   test("parses the files a room asks read urls for", () => {

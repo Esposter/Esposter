@@ -21,8 +21,8 @@ import { describe, test } from "vitest";
 // Then the most the schema admits
 const BENCH_BAG_ENTRY_COUNTS = [1000, MAX_STORED_INVENTORY_ITEM_COUNT];
 // The ETag a save is sent under, and one the blob never carries, which a write under it is refused for
-const SAVE_ETAG = "save";
-const STALE_ETAG = "stale";
+const SAVE_ETAG = "a";
+const STALE_ETAG = "b";
 // A save whose bag holds the given number of stacks, with the rest of it a new player's
 const createSave = (bagEntryCount: number): GenshinSave => ({
   ...EMPTY_GENSHIN_SAVE,

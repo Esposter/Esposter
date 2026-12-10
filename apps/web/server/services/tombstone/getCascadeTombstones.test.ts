@@ -47,7 +47,7 @@ describe(getCascadeTombstones, () => {
     const roomId = getRoomId();
     await db
       .insert(bookmarksInApp)
-      .values({ path: `/rooms/${roomId}`, roomId, title: "title", userId: getMockSession().user.id });
+      .values({ path: `/rooms/${roomId}`, roomId, title: "a", userId: getMockSession().user.id });
 
     await Promise.all(getCascadeTombstones(db, roomsInMessage, eq(roomsInMessage.id, roomId)));
 

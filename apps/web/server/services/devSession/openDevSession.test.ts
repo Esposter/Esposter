@@ -15,7 +15,7 @@ const seedDrivenUser = () => {
   const createdAt = new Date(0);
   return db
     .insert(usersInAuth)
-    .values({ createdAt, email: "email", emailVerified: true, id: DRIVEN_USER_ID, name: "name", updatedAt: createdAt });
+    .values({ createdAt, email: "a", emailVerified: true, id: DRIVEN_USER_ID, name: "a", updatedAt: createdAt });
 };
 
 describe(openDevSession, () => {
