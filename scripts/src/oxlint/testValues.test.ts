@@ -21,7 +21,7 @@ describe("testValues", () => {
     { name: "epoch", source: `export const a = new ${DATE}(0);`, violations: 0 },
     {
       name: "epochPlusDuration",
-      source: `export const a = new ${DATE}(Temporal.Duration.from({ days: 1 }).total("a"));`,
+      source: `export const a = new ${DATE}(Temporal.Duration.from({ days: 1 }).total("milliseconds"));`,
       violations: 0,
     },
     { name: "epochInstant", source: `export const a = Temporal.Instant.fromEpochMilliseconds(0);`, violations: 0 },

@@ -7,7 +7,7 @@ describe("valueSetMap", () => {
     { name: "literalKey", source: `export const FooMap = { a: 1 };`, violations: 1 },
     { name: "quotedKey", source: `export const FooMap = { "a-b": 1 };`, violations: 1 },
     // A numeric key is a dataset's id, which no set names, so a map keyed by ids is left as it is.
-    { name: "numericKey", source: `export const FooMap = { 1: "a", 10_000_027: "b" };`, violations: 0 },
+    { name: "numericKey", source: `export const FooMap = { 0: "a", 1: "b" };`, violations: 0 },
     { name: "valueSetMemberKey", source: `export const FooMap = { [Foo.A]: 1 };`, violations: 0 },
     {
       name: "partialRecordAnnotation",

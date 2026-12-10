@@ -48,28 +48,28 @@ describe("sequentialLoops", () => {
     { name: "callsAnotherFunction", source: "export const a = async () => {\n  await b();\n};", violations: 0 },
     {
       name: "namesShape",
-      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Retry: the next attempt exists because this one failed\n    await f(c);\n  }\n};`,
+      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Retry: a\n    await f(c);\n  }\n};`,
       violations: 0,
     },
     {
       name: "namesShapePerClause",
-      source: `/* oxlint-disable sequential-loops/no-await-in-loop -- Pagination: the cursor is the last page's; Retry: a refusal is sent again */\n${LOOP}    await f(c);\n    await g(c);\n  }\n};`,
+      source: `/* oxlint-disable sequential-loops/no-await-in-loop -- Pagination: a; Retry: a */\n${LOOP}    await f(c);\n    await g(c);\n  }\n};`,
       violations: 0,
     },
     {
       name: "arguesAfresh",
-      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- there are only a few\n    await f(c);\n  }\n};`,
+      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- a\n    await f(c);\n  }\n};`,
       violations: 1,
     },
     {
       name: "leavesOneClauseUnnamed",
-      source: `/* oxlint-disable sequential-loops/no-await-in-loop -- Retry: a refusal is sent again; the rest are small */\n${LOOP}    await f(c);\n    await g(c);\n  }\n};`,
+      source: `/* oxlint-disable sequential-loops/no-await-in-loop -- Retry: a; a */\n${LOOP}    await f(c);\n    await g(c);\n  }\n};`,
       violations: 1,
     },
     // A shape that is not on the page is argued there first
     {
       name: "namesUnlistedShape",
-      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Polling: each reading follows the last wait\n    await f(c);\n  }\n};`,
+      source: `${LOOP}    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Polling: a\n    await f(c);\n  }\n};`,
       violations: 1,
     },
     // A reason wrapped inside a shape's name still names it, since the line break is layout and not the reason's text
@@ -213,7 +213,7 @@ describe("sequentialLoops", () => {
     {
       name: "oneDeviceNamed",
       source:
-        "export const a = async (b: string[], synthesize: (c: string) => Promise<void>): Promise<void> => {\n  for (const c of b) {\n    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: the GPU runs one job at a time\n    await synthesize(c);\n  }\n};",
+        "export const a = async (b: string[], synthesize: (c: string) => Promise<void>): Promise<void> => {\n  for (const c of b) {\n    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: a\n    await synthesize(c);\n  }\n};",
       violations: 0,
     },
     {
