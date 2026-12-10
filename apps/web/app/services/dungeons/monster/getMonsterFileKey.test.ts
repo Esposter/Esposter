@@ -24,7 +24,7 @@ describe(getMonsterFileKey, () => {
     const unknownSpecies: MonsterKey = "";
 
     expect(() => getMonsterFileKey(unknownSpecies)).toThrowErrorMatchingInlineSnapshot(
-      `[NotFoundError: ${new NotFoundError(getMonsterFileKey.name, "Unknown").message}]`,
+      `[NotFoundError: ${new NotFoundError(getMonsterFileKey.name, "").message}]`,
     );
   });
 });
