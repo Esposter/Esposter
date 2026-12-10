@@ -9,8 +9,8 @@ import { useTemplateRef } from "vue";
 interface Props {
   clearAlpha?: SceneCanvasOptions["clearAlpha"];
   createRenderer?: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  pixelRatio?: readonly [min: number, max: number];
   hasShadows?: true | undefined;
+  pixelRatio?: readonly [min: number, max: number];
   renderMode?: SceneRenderMode;
   toneMapping?: ToneMapping;
 }

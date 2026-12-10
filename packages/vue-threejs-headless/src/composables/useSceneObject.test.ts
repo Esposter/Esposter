@@ -344,7 +344,8 @@ describe(useSceneObject, () => {
     visible.value = false;
     await nextTick();
 
-    // The load the piece started finishes after its scope has ended, so its geometry is released at once and the mesh is never attached
+    // The load the piece started finishes after its scope has ended, so its geometry is released at once and the mesh
+    // Is never attached
     const geometry = new BoxGeometry();
     const disposeGeometry = vi.spyOn(geometry, "dispose");
     ownLate(geometry);

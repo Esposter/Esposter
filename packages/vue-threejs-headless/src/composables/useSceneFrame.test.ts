@@ -9,6 +9,7 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createScenePiece } from "#src/services/createScenePiece.test";
 import { mountSceneHost } from "#src/services/mountSceneHost.test";
+import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { PerspectiveCamera } from "three/webgpu";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -33,6 +34,7 @@ describe(useSceneFrame, () => {
     renderer.render.mockImplementation(() => {
       calls.push("draw");
     });
+    const camera = new PerspectiveCamera();
     const clocks: SceneClock[][] = [[], []];
     const first = vi.fn<(clock: SceneClock) => void>((clock) => {
       calls.push("first");
@@ -46,7 +48,7 @@ describe(useSceneFrame, () => {
       h("div", [
         h(
           createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
+            useSceneCamera(camera);
           }),
         ),
         h(
@@ -71,12 +73,12 @@ describe(useSceneFrame, () => {
     expect(calls).toStrictEqual(["first", "second", "draw", "first", "second", "draw"]);
     expect(clocks).toStrictEqual([
       [
-        { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
-        { camera: expect.any(PerspectiveCamera), delta: 0.001, elapsed: 0.001 },
+        { camera, delta: 0, elapsed: 0 },
+        { camera, delta: 0.001, elapsed: 0.001 },
       ],
       [
-        { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
-        { camera: expect.any(PerspectiveCamera), delta: 0.001, elapsed: 0.001 },
+        { camera, delta: 0, elapsed: 0 },
+        { camera, delta: 0.001, elapsed: 0.001 },
       ],
     ]);
   });
@@ -131,7 +133,12 @@ describe(useSceneFrame, () => {
     renderer.tick();
 
     expect(clocks).toStrictEqual([{ camera: undefined, delta: 0, elapsed: 0 }]);
-    expect(onError).toHaveBeenCalledExactlyOnceWith(expect.any(SceneCameraMissingError));
+
+    const [error] = takeOne(onError.mock.calls);
+
+    expect(onError).toHaveBeenCalledExactlyOnceWith(error);
+
+    assert.instanceOf(error, SceneCameraMissingError);
   });
 
   // Upstream: tres #202.
@@ -194,6 +201,8 @@ describe(useSceneFrame, () => {
   test("the first frame after a manual pause carries no delta for the time the pause ran through", async () => {
     expect.hasAssertions();
 
+    const camera = new PerspectiveCamera();
+
     const renderer = createFakeRenderer();
     const renderMode = shallowRef<SceneRenderMode>(SceneRenderMode.Always);
     const clocks: SceneClock[] = [];
@@ -205,7 +214,7 @@ describe(useSceneFrame, () => {
         h("div", [
           h(
             createScenePiece(() => {
-              useSceneCamera(new PerspectiveCamera());
+              useSceneCamera(camera);
             }),
           ),
           h(
@@ -230,8 +239,8 @@ describe(useSceneFrame, () => {
     context.advance();
 
     expect(clocks).toStrictEqual([
-      { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0 },
-      { camera: expect.any(PerspectiveCamera), delta: 0, elapsed: 0.001 },
+      { camera, delta: 0, elapsed: 0 },
+      { camera, delta: 0, elapsed: 0.001 },
     ]);
   });
 });

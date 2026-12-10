@@ -61,6 +61,7 @@ describe("sceneBoxGeometry", () => {
     await nextTick();
 
     assert.instanceOf(mesh.geometry, BoxGeometry);
+
     expect(mesh.geometry).not.toBe(replaced);
     expect(mesh.geometry.parameters.width).toBe(0.2);
     expect(disposed).toHaveBeenCalledExactlyOnceWith();

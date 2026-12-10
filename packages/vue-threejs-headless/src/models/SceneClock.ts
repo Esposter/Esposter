@@ -4,7 +4,7 @@ import type { PerspectiveCamera } from "three/webgpu";
 // Canvas's active camera for that frame, so a callback reads the camera without a context, and is undefined when none
 // Is mounted
 export interface SceneClock {
-  camera: PerspectiveCamera | undefined;
+  camera?: PerspectiveCamera | undefined;
   delta: number;
   elapsed: number;
 }

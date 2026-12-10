@@ -9,6 +9,8 @@ export interface SceneCanvasOptions {
   clearAlpha?: number | undefined;
   // Called once, in the host's mount, with the canvas. Absent, the package's default renderer is made
   createRenderer?: ((canvas: HTMLCanvasElement) => WebGPURenderer) | undefined;
+  // Turns the shadow map on, set after the renderer is made. Absent, the factory's shadow map is left as it made it
+  hasShadows?: true | undefined;
   // Every failure: a failed init, a throwing frame, a missing camera, a canvas that never mounted, a box with no area
   // After layout (reported once). Absent, logged
   onError?: ((error: unknown) => void) | undefined;
@@ -18,8 +20,6 @@ export interface SceneCanvasOptions {
   pixelRatio?: MaybeRefOrGetter<readonly [min: number, max: number] | undefined> | undefined;
   // Absent, always
   renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined;
-  // Turns the shadow map on, set after the renderer is made. Absent, the factory's shadow map is left as it made it
-  hasShadows?: true | undefined;
   // Set after the renderer is made. Absent, the renderer's own
   toneMapping?: ToneMapping | undefined;
 }
