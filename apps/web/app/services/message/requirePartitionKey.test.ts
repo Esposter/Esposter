@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(requirePartitionKey, () => {
   const partitionKey = v7();
-  const name = "name";
+  const name = "a";
 
   test("returns the partition key when non-empty", () => {
     expect.hasAssertions();

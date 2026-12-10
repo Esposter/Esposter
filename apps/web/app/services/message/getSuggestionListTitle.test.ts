@@ -6,12 +6,12 @@ describe(getSuggestionListTitle, () => {
   test("returns the bare title without a query", () => {
     expect.hasAssertions();
 
-    expect(getSuggestionListTitle("EMOJI", SuggestionTrigger.Emoji, "")).toBe("EMOJI");
+    expect(getSuggestionListTitle("a", SuggestionTrigger.Emoji, "")).toBe("a");
   });
 
   test("appends the triggered query when there is one", () => {
     expect.hasAssertions();
 
-    expect(getSuggestionListTitle("MEMBERS", SuggestionTrigger.Mention, "a")).toBe("MEMBERS MATCHING @a");
+    expect(getSuggestionListTitle("b", SuggestionTrigger.Mention, "a")).toBe("b MATCHING @a");
   });
 });

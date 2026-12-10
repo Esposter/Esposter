@@ -52,9 +52,7 @@ describe(checkIsSameBatch, () => {
   test("batches the webhook posts of one app and not those of two", () => {
     expect.hasAssertions();
 
-    expect(checkIsSameBatch(createWebhookMessage("app", createdAt), createWebhookMessage("app", createdAt))).toBe(true);
-    expect(checkIsSameBatch(createWebhookMessage("app", createdAt), createWebhookMessage("other-app", createdAt))).toBe(
-      false,
-    );
+    expect(checkIsSameBatch(createWebhookMessage("a", createdAt), createWebhookMessage("a", createdAt))).toBe(true);
+    expect(checkIsSameBatch(createWebhookMessage("a", createdAt), createWebhookMessage("b", createdAt))).toBe(false);
   });
 });

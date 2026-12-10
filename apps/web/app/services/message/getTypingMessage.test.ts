@@ -2,8 +2,8 @@ import { getTypingMessage } from "#src/services/message/getTypingMessage";
 import { describe, expect, test } from "vitest";
 
 describe(getTypingMessage, () => {
-  const firstUsername = "firstUsername";
-  const secondUsername = "secondUsername";
+  const firstUsername = "a";
+  const secondUsername = "b";
 
   // Past two the names stop earning their room in a one-line status
   test.each([
@@ -17,7 +17,7 @@ describe(getTypingMessage, () => {
     {
       expected: "Several people are typing...",
       title: "collapses three or more typists into one status",
-      usernames: [firstUsername, secondUsername, "thirdUsername"],
+      usernames: [firstUsername, secondUsername, "c"],
     },
   ])("$title", ({ expected, usernames }) => {
     expect.hasAssertions();
