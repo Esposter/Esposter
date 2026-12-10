@@ -25,13 +25,13 @@ const context = useSceneCanvas(canvas, {
   clearAlpha,
   createRenderer,
   hasShadows,
-  onReady: () => {
-    emit("ready");
-  },
   // A failure is logged, as the canvas logs it by default, and emitted, so a host that waits on the canvas can move on
   onError: (error) => {
     console.error(error);
     emit("error", error);
+  },
+  onReady: () => {
+    emit("ready");
   },
   pixelRatio: () => pixelRatio,
   renderMode: () => renderMode,
