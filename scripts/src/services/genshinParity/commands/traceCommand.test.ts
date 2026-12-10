@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 describe("traceCommand", () => {
   // The region the trace reads, given in full, from an image that does not exist.
   // A pair refused before the trace never reads it.
-  const REGION_ARGS = ["missing.png", "0", "0", "1", "1"];
+  const REGION_ARGS = ["a.png", "0", "0", "1", "1"];
 
   test("refuses a key with no map before it traces anything", async () => {
     expect.hasAssertions();
@@ -21,9 +21,9 @@ describe("traceCommand", () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["trace", ...REGION_ARGS, "--into", "TracedMarks.ts"] }),
+      runCommand(genshinParityCommand, { rawArgs: ["trace", ...REGION_ARGS, "--into", "a.ts"] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: TracedMarks.ts, takes a --key for the entry it writes]`,
+      `[InvalidOperationError: Invalid operation: Create, name: a.ts, takes a --key for the entry it writes]`,
     );
   });
 });
