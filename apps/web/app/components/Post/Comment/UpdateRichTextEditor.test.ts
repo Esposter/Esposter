@@ -24,7 +24,7 @@ describe("postCommentUpdateRichTextEditor", () => {
     const component = await mountSuspended(PostCommentUpdateRichTextEditor, { props: { comment } });
     const paste = new Event("paste", { bubbles: true, cancelable: true });
     Object.defineProperty(paste, "clipboardData", {
-      value: { files: [], getData: (format: string) => (format === "text/plain" ? "edited" : "") },
+      value: { files: [], getData: (format: string) => (format === "text/plain" ? "a" : "") },
     });
     component.get(".ProseMirror").element.dispatchEvent(paste);
     await flushPromises();
