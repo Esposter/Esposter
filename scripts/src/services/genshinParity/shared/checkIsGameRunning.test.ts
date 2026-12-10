@@ -2,6 +2,7 @@ import type { execFileSync } from "@esposter/shared-node/child-process";
 
 import { checkIsGameRunning } from "#src/services/genshinParity/shared/checkIsGameRunning";
 import { GAME_EXECUTABLE_NAME } from "#src/services/genshinParity/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test, vi } from "vitest";
 
 const { mockedExecFileSync } = vi.hoisted(() => ({
@@ -18,7 +19,7 @@ describe(checkIsGameRunning, () => {
   test("a block run refuses while the game is running on macos", () => {
     expect.hasAssertions();
 
-    mockedExecFileSync.mockReturnValue(`/Applications/Wine/${GAME_EXECUTABLE_NAME}\n`);
+    mockedExecFileSync.mockReturnValue(`${TEST_FILENAME}/${GAME_EXECUTABLE_NAME}\n`);
 
     expect(checkIsGameRunning("darwin")).toBe(true);
     expect(mockedExecFileSync).toHaveBeenCalledExactlyOnceWith("/bin/ps", ["-axo", "comm="], { encoding: "utf8" });
@@ -27,7 +28,7 @@ describe(checkIsGameRunning, () => {
   test("a block run proceeds when the game is not running on macos", () => {
     expect.hasAssertions();
 
-    mockedExecFileSync.mockReturnValue("/usr/sbin/cfprefsd\n");
+    mockedExecFileSync.mockReturnValue("b\n");
 
     expect(checkIsGameRunning("darwin")).toBe(false);
   });
