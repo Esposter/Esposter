@@ -27,8 +27,8 @@ describe("messageDraftsAndSentScheduledSendButton", () => {
     expect.hasAssertions();
 
     const { promise: isSent, resolve: onSent } = Promise.withResolvers<void>();
-    const sentScheduledMessageJob = createJob(v7());
-    const otherScheduledMessageJob = createJob(v7());
+    const sentScheduledMessageJob = createJob("");
+    const otherScheduledMessageJob = createJob("");
     trpcMsw.message.scheduledMessage.sendScheduledMessageNow.mutation(() => {
       onSent();
       // The row the send claimed, a tombstone at the version its write named

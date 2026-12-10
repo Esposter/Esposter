@@ -14,7 +14,7 @@ describe("messageDraftsAndSentDraftSendButton", () => {
   setupMswTrpc();
   const room = createRoom("name");
   const threadRootId = 0;
-  const content = "content";
+  const content = "a";
   const draftItem: DraftItem = { composerKey: room.id, content, room, threadRootId, updatedAt: new Date(0) };
 
   // The draft stays the composer's copy of its text until the send has its bubble, which is then the sender's copy. A
