@@ -7,16 +7,16 @@ describe(getCharacterNamePersonaReferenceMapSource, () => {
 
     const source = getCharacterNamePersonaReferenceMapSource(
       new Map([
-        ["Albedo", { likeness: 0, stem: "Albedo Hello" }],
-        ["Hu Tao", { likeness: 0.1, stem: "Hu Tao Hello" }],
+        ["a", { likeness: 0, stem: "a" }],
+        ["a b", { likeness: 0.1, stem: "a b" }],
       ]),
     );
 
     expect(source).toBe(`import type { PersonaReference } from "#src/models/PersonaReference";
 
 export const CharacterNamePersonaReferenceMap: Record<string, PersonaReference> = {
-  Albedo: { likeness: 0, stem: "Albedo Hello" },
-  "Hu Tao": { likeness: 0.1, stem: "Hu Tao Hello" },
+  a: { likeness: 0, stem: "a" },
+  "a b": { likeness: 0.1, stem: "a b" },
 };
 `);
   });
