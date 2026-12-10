@@ -28,7 +28,7 @@ describe(collectDelayedKitEnergy, () => {
     kit: TRAVELER_KIT,
     level: 1,
   };
-  const DELAY_ID = "seedEnergy";
+  const DELAY_ID = "a";
 
   test("the delay running out gives its character the energy it held", () => {
     expect.hasAssertions();
@@ -43,7 +43,7 @@ describe(collectDelayedKitEnergy, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    collectDelayedKitEnergy(createExpiry("otherStatus"), context, wielder, DELAY_ID);
+    collectDelayedKitEnergy(createExpiry("b"), context, wielder, DELAY_ID);
 
     expect(getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy).toBe(0);
   });

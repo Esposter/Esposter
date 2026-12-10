@@ -10,12 +10,12 @@ describe(endKitStatus, () => {
 
     const kitEffectState: KitEffectState = {
       effects: [
-        { characterId: 1, id: "mark", kind: KitEffectKind.Status, secondsRemaining: 5 },
-        { characterId: 2, id: "mark", kind: KitEffectKind.Status, secondsRemaining: 5 },
-        { characterId: 1, id: "other", kind: KitEffectKind.Status, secondsRemaining: 5 },
+        { characterId: 1, id: "a", kind: KitEffectKind.Status, secondsRemaining: 5 },
+        { characterId: 2, id: "a", kind: KitEffectKind.Status, secondsRemaining: 5 },
+        { characterId: 1, id: "b", kind: KitEffectKind.Status, secondsRemaining: 5 },
       ],
     };
-    endKitStatus(kitEffectState, 1, "mark");
+    endKitStatus(kitEffectState, 1, "a");
 
     expect(kitEffectState.effects.map(({ secondsRemaining }) => secondsRemaining)).toStrictEqual([0, 5, 5]);
   });

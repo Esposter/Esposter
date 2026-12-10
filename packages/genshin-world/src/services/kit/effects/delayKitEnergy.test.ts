@@ -22,7 +22,7 @@ describe(delayKitEnergy, () => {
     kit: TRAVELER_KIT,
     level: 1,
   };
-  const DELAY_ID = "seedEnergy";
+  const DELAY_ID = "a";
 
   test("a delay holds its energy until its seconds run out", () => {
     expect.hasAssertions();

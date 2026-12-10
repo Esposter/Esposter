@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 
 describe(consumeKitResource, () => {
   const CHARACTER_ID = 1;
-  const RESOURCE_ID = "resource";
+  const RESOURCE_ID = "a";
 
   test("spends the amount a character holds of a resource and keeps the rest", () => {
     expect.hasAssertions();
