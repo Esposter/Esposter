@@ -13,7 +13,7 @@ describe(sortAchievementDefinitions, () => {
     { name: MessageAchievementName.EssayWriter },
   ] as AchievementDefinitionEntry[];
   const achievementRarities = {
-    [EmailAchievementName.EmailMarketer]: 50,
+    [EmailAchievementName.EmailMarketer]: 2,
     [MessageAchievementName.EssayWriter]: 1,
   } as Record<AchievementName, number>;
 
