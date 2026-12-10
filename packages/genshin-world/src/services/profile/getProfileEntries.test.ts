@@ -5,8 +5,8 @@ import { getProfileEntries } from "#src/services/profile/getProfileEntries";
 import { describe, expect, test } from "vitest";
 
 describe(getProfileEntries, () => {
-  const STORY: ProfileStory = { friendshipLevel: 0, hasOtherCondition: false, text: "Story text", title: "Details" };
-  const VOICE: ProfileStory = { friendshipLevel: 0, hasOtherCondition: false, text: "Voice text", title: "Greeting" };
+  const STORY: ProfileStory = { friendshipLevel: 0, hasOtherCondition: false, text: "", title: "a" };
+  const VOICE: ProfileStory = { friendshipLevel: 0, hasOtherCondition: false, text: "", title: "b" };
 
   test("the Profile tab lists the character's voice-over lines", () => {
     expect.hasAssertions();
