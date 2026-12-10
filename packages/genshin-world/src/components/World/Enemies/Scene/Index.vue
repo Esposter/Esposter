@@ -36,8 +36,7 @@ import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { takeOne } from "@esposter/shared";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
-import { onUnmounted } from "vue";
-import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, SceneRoot, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The moments the defeated bosses fell, by their spawn keys, as the save holds them: each boss stays down from its
@@ -185,7 +184,6 @@ telegraphMesh.frustumCulled = false;
 // The sight's stand-in of the capsules, drawn from the same matrices and lit in each enemy's colour under the sight
 const sightProxy = own(createSightProxy(enemyMesh));
 own(sightProxy.material);
-sightScene.add(sightProxy);
 const color = new Color();
 const sightColor = new Color();
 const matrix = new Matrix4();
@@ -227,14 +225,14 @@ useSceneFrame(({ delta }) => {
   hitFlashMesh.instanceMatrix.needsUpdate = true;
   telegraphMesh.instanceMatrix.needsUpdate = true;
 });
-
-onUnmounted(() => {
-  sightScene.remove(sightProxy);
-});
 </script>
 
 <template>
   <SceneObject :object="enemyMesh" />
   <SceneObject :object="hitFlashMesh" />
   <SceneObject :object="telegraphMesh" />
+  <!-- The sight's stand-in is drawn in the sight's scene, not the canvas's -->
+  <SceneRoot :object="sightScene">
+    <SceneObject :object="sightProxy" />
+  </SceneRoot>
 </template>

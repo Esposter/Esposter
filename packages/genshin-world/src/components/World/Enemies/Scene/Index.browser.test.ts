@@ -11,9 +11,10 @@ import { defineComponent, h } from "vue";
 import { SceneCanvas, useSceneContext } from "vue-threejs-headless";
 
 describe("worldEnemiesScene", () => {
-  test("the enemies' three meshes attach to the canvas's scene with no enemy in them, and detach when it unmounts", async () => {
+  test("the enemies' three meshes attach to the canvas's scene and their sight stand-in to the sight's, with no enemy in them, and detach when it unmounts", async () => {
     expect.hasAssertions();
 
+    const sightScene = new Scene();
     const { promise, resolve } = Promise.withResolvers<ThreeScene>();
     // Reads the canvas's scene once the canvas has mounted its pieces, so the enemies' attach can be counted
     const probe = defineComponent({
@@ -46,7 +47,7 @@ describe("worldEnemiesScene", () => {
               outcropCamps: [],
               rampTexture: new DataTexture(),
               regionDataMap: new Map(),
-              sightScene: new Scene(),
+              sightScene,
               trounceBlossoms: new Map(),
               worldLevel: 0,
               worldLevelRows: [],
@@ -59,9 +60,11 @@ describe("worldEnemiesScene", () => {
     const scene = await promise;
 
     expect(scene.children).toHaveLength(3);
+    expect(sightScene.children).toHaveLength(1);
 
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
+    expect(sightScene.children).toHaveLength(0);
   });
 });

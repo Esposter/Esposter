@@ -4,10 +4,10 @@ import { Mesh, Scene } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
-import { SceneCanvas, ScenePerspectiveCamera, SceneRoot, useSceneContext } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera, useSceneContext } from "vue-threejs-headless";
 
 describe("worldSightTrailsScene", () => {
-  test("the trails piece draws into the scene its root gives it, and leaves that scene when it unmounts", async () => {
+  test("the trails draw into the sight scene they are given, not the canvas's, and leave it when they unmount", async () => {
     expect.hasAssertions();
 
     const sightScene = new Scene();
@@ -24,7 +24,7 @@ describe("worldSightTrailsScene", () => {
         setup: () => () =>
           h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
             h(ScenePerspectiveCamera),
-            h(SceneRoot, { object: sightScene }, () => [h(SightTrailsScene, { ends: [], getGroundHeight: () => 0 })]),
+            h(SightTrailsScene, { ends: [], getGroundHeight: () => 0, sightScene }),
             h(probe),
           ]),
       }),

@@ -10,9 +10,10 @@ import { defineComponent, h } from "vue";
 import { SceneCanvas, useSceneContext } from "vue-threejs-headless";
 
 describe("worldInteractablesScene", () => {
-  test("the drops, chests and residents attach their three meshes to the canvas's scene and detach them when it unmounts", async () => {
+  test("the drops, chests and residents attach their three meshes to the canvas's scene and their stand-ins to the sight's, and detach them when it unmounts", async () => {
     expect.hasAssertions();
 
+    const sightScene = new SightScene();
     const { promise, resolve } = Promise.withResolvers<Scene>();
     // Reads the canvas's scene once the canvas has mounted its pieces, so the stand-ins' attach can be counted
     const probe = defineComponent({
@@ -29,7 +30,7 @@ describe("worldInteractablesScene", () => {
               interactables: [],
               lightUniforms: createLightUniforms(),
               rampTexture: new DataTexture(),
-              sightScene: new SightScene(),
+              sightScene,
             }),
             h(probe),
           ]),
@@ -39,9 +40,11 @@ describe("worldInteractablesScene", () => {
     const meshes = scene.children.filter((child): child is Mesh => child instanceof Mesh);
 
     expect(meshes).toHaveLength(3);
+    expect(sightScene.children).toHaveLength(3);
 
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
+    expect(sightScene.children).toHaveLength(0);
   });
 });
