@@ -36,11 +36,11 @@ describe(getLorePickRequest, () => {
     displayElement: facts.element,
     displayName: facts.name,
   });
-  const personaCard: PersonaCard = { greeting: "greeting", habits: ["", " "], signOff: "signOff", verbs: ["verb"] };
+  const personaCard: PersonaCard = { greeting: "greeting", habits: ["", " "], signOff: "signOff", verbs: ["a"] };
   const carded: CardedCharacter = { character, personaCard };
-  const uncarded: CardedCharacter = { character: { ...character, displayName: "uncarded", name: "uncarded" } };
+  const uncarded: CardedCharacter = { character: { ...character, displayName: "a", name: "a" } };
   const untitled: CardedCharacter = {
-    character: { ...character, description: "", displayName: "untitled", name: "untitled", title: "" },
+    character: { ...character, description: "", displayName: "b", name: "b", title: "" },
   };
 
   test("describes a carded character by their habits and one without by the game's own line", () => {
@@ -49,7 +49,7 @@ describe(getLorePickRequest, () => {
     const { questions } = getLorePickRequest([carded, uncarded, untitled], today, moment, []);
 
     expect(questions.character).toStrictEqual({
-      criteria: { name: personaCard.habits.join(HABIT_SEPARATOR), uncarded: character.description, untitled: null },
+      criteria: { name: personaCard.habits.join(HABIT_SEPARATOR), a: character.description, b: null },
       instructions: LORE_PICK_INSTRUCTIONS,
       type: "choice",
     });

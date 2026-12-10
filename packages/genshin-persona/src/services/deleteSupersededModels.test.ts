@@ -1,4 +1,5 @@
 import { VOICE_MODEL_ID } from "#src/services/constants";
+import { TEST_FILENAME } from "#src/services/constants.test";
 import { deleteSupersededModels } from "#src/services/deleteSupersededModels";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,8 +9,8 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 describe(deleteSupersededModels, () => {
   const modelsDirectory = mkdtempSync(join(tmpdir(), "genshin-persona-"));
   const [currentOwner = "", currentRepository = ""] = VOICE_MODEL_ID.split("/");
-  const supersededOwner = "supersededOwner";
-  const supersededRepository = "supersededRepository";
+  const supersededOwner = TEST_FILENAME;
+  const supersededRepository = TEST_FILENAME;
 
   beforeEach(() => {
     for (const path of [

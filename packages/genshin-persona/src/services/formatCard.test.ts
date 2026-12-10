@@ -5,8 +5,8 @@ import { formatCard } from "#src/services/formatCard";
 import { describe, expect, test } from "vitest";
 
 describe(formatCard, () => {
-  const greeting = "greeting";
-  const headline = "headline";
+  const greeting = "a";
+  const headline = "b";
 
   // This block is the model's, and it is one block in one language: English habits, an English sign-off and the
   // Card's own greeting between them. The interface language's line is the welcome's alone, off the same card's
@@ -16,14 +16,14 @@ describe(formatCard, () => {
 
     const card: Card = {
       description: "",
-      greeting: "resolvedGreeting",
+      greeting: "",
       headline,
       note: "",
-      personaCard: { greeting, habits: ["habit"], signOff: "signOff", verbs: [] },
+      personaCard: { greeting, habits: ["c"], signOff: "signOff", verbs: [] },
     };
 
     expect(formatCard(card)).toBe(
-      `${CONTEXT_HEADLINE_PREFIX}${headline}\n- habit\n- Greets: ${greeting}\n- Signs off: signOff`,
+      `${CONTEXT_HEADLINE_PREFIX}${headline}\n- c\n- Greets: ${greeting}\n- Signs off: signOff`,
     );
   });
 });

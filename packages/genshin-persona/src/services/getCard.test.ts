@@ -8,7 +8,7 @@ import { readLocalization } from "#src/services/readLocalization";
 import { describe, expect, test } from "vitest";
 
 describe(getCard, () => {
-  const greeting = "greeting";
+  const greeting = "a";
   const character = createCharacter({ displayName: "displayName", name: "Hu Tao" });
   const personaCard: PersonaCard = { greeting, habits: [], signOff: "signOff", verbs: [] };
 
