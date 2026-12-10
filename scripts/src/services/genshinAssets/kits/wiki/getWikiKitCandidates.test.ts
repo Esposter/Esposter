@@ -51,7 +51,7 @@ describe(getWikiKitCandidates, () => {
       combatTalent: CombatTalent.ElementalSkill,
       properties: [{ internalCooldownTag: "Varesa General", poise: 50, row: 1, title: "Rush DMG" }],
       revisionId: 1,
-      title: "Varesa",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [varesa],
@@ -72,7 +72,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 100, row: 2, title: "Hold DMG" },
       ],
       revisionId: 1,
-      title: "Nahida",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
@@ -131,7 +131,7 @@ describe(getWikiKitCandidates, () => {
       combatTalent: CombatTalent.NormalAttack,
       properties: [{ gauge: 1, internalCooldownTag: "none", poise: 25, row: 1, title: "Plunging Attack Collision" }],
       revisionId: 1,
-      title: "Nahida",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
@@ -214,7 +214,7 @@ describe(getWikiKitCandidates, () => {
       combatTalent: CombatTalent.NormalAttack,
       properties: [{ poise: 25, row: 1, title: "Charged Attack: Equitable Judgment" }],
       revisionId: 1,
-      title: "Neuvillette",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [neuvillette],
@@ -237,7 +237,7 @@ describe(getWikiKitCandidates, () => {
       combatTalent: CombatTalent.ElementalSkill,
       properties: [{ poise: 2, row: 1, title: "Blade DMG" }],
       revisionId: 1,
-      title: "Chongyun",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [chongyun],
@@ -261,7 +261,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 33.76, row: 2, title: "Normal Attack 1-Hit (Target Not Within 2m)" },
       ],
       revisionId: 1,
-      title: "Zhongli",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [zhongli],
@@ -282,7 +282,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 60, row: 9, title: "Fully-Charged Aimed Shot (Hit Weak Spot)" },
       ],
       revisionId: 1,
-      title: "Tengu Bowmanship",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [tengu],
@@ -303,7 +303,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 30, row: 2, title: "Slash DMG (Subsequent Hits)" },
       ],
       revisionId: 1,
-      title: "Chongyun",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [chongyun],
@@ -312,7 +312,7 @@ describe(getWikiKitCandidates, () => {
     );
 
     expect(candidateMap.get("hits.slash.0.poiseDamage")).toStrictEqual([
-      { provenance: { page: "Chongyun", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 30 },
+      { provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 30 },
     ]);
   });
 
@@ -326,7 +326,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 100, row: 2, title: "Hold DMG" },
       ],
       revisionId: 1,
-      title: "Nahida",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
@@ -357,7 +357,7 @@ describe(getWikiKitCandidates, () => {
         ].join("\n"),
       ),
       revisionId: 1,
-      title: "Foreign Ironwind",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [traveler],
@@ -378,7 +378,7 @@ describe(getWikiKitCandidates, () => {
         { poise: 100, row: 2, title: "Skill DMG 2-Hit" },
       ],
       revisionId: 1,
-      title: "Rites of Termination",
+      title: "a",
     };
     const candidateMap = getWikiKitCandidates(
       [rosaria],
