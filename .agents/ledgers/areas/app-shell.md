@@ -28,7 +28,7 @@ ledger of the feature that owns them.
 - `apps/web/app/models/trpc`, `apps/web/app/models/ui/dragReorder`, `apps/web/app/models/ui/palette`, `apps/web/app/models/ui/schemaForm`
 - `apps/web/app/models/ui` — `BaseUiDataTableColumn.ts`, `HistoryCommandOptions.ts`, `PressMoveOutcome.ts`, `ThemeMode.ts`, `UiBreadcrumb.ts`, `UiButtonVariant.ts`, `UiCalendarEvent.ts`, `UiCalendarSlotEmits.ts`, `UiCalendarView.ts`, `UiCollapsibleVariant.ts`, `UiCommand.ts`, `UiCommandScope.ts`, `UiContextMenu.ts`, `UiContextMenuPoint.ts`, `UiContextMenuPress.ts`, `UiDataTableCell.ts`, `UiDataTableColumn.ts`, `UiDataTableDensity.ts`, `UiDialogContext.ts`, `UiDialogPlacement.ts`, `UiDialogSize.ts`, `UiGridKeyboardOptions.ts`, `UiGridPosition.ts`, `UiGridSize.ts`, `UiIconMeaning.ts`, `UiListItem.ts`, `UiMenuItem.ts`, `UiMenuOptions.ts`, `UiRule.ts`, `UiSelectItem.ts`, `UiStatus.ts`, `UiStyle.ts`, `UiStyleToken.ts`, `UiTabItem.ts`, `UiTabLink.ts`, `UiTabsVariant.ts`, `UiTextFieldType.ts`, `UiTheme.ts`, `UiToggleGroupVariant.ts`
 - `apps/web/app/models/ui` — `ChoiceCommandOptions.ts`
-- `apps/web/app/models/ui` — `UiToken.ts`, `UiTooltipActivatorProps.ts`, `UiTreeItem.ts`
+- `apps/web/app/models/ui` — `UiToken.ts`, `UiTooltipActivatorProps.ts`, `UiTreeItem.ts`, `VueRenderMode.ts`
 - `apps/web/app/models/user`, `apps/web/app/models/visual`
 - `apps/web/app/models/whiteboard`
 - `apps/web/app/models/resolvers` — the rest
