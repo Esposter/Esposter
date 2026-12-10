@@ -8,7 +8,6 @@ export const RECORD_WRITERS: Record<string, string> = {
   "city-areas.json": "city-areas",
   "extracted/maps/gi_map.bin": "map",
 };
-
 // The subcommand that writes a record, refused for a path no row names
 export const getRecordWriter = (recordPath: string): string => {
   const writer = Object.hasOwn(RECORD_WRITERS, recordPath) ? RECORD_WRITERS[recordPath] : undefined;

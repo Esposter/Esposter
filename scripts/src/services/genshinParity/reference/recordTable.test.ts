@@ -3,14 +3,14 @@ import { getRecordWriter, RECORD_WRITERS } from "#src/services/genshinParity/ref
 import { describe, expect, test } from "vitest";
 
 describe(getRecordWriter, () => {
-  test("A record has one writer", () => {
+  test("a record has one writer", () => {
     expect.hasAssertions();
 
     for (const writer of Object.values(RECORD_WRITERS))
       expect(genshinAssetsCommand.subCommands).toHaveProperty([writer]);
   });
 
-  test("A record with no writer is refused", () => {
+  test("a record with no writer is refused", () => {
     expect.hasAssertions();
 
     expect(() => getRecordWriter("transfer/mondstadt-gate-walls.zip")).toThrowErrorMatchingInlineSnapshot(

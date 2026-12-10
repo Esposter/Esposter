@@ -36,7 +36,7 @@ export const useTerrainReceive = ({
   failTile: (key: number) => void;
   flowerMaterial: Material;
   // The camera and the scene the tile is compiled against, read as it arrives, since the caller's canvas may not hold
-  // them yet
+  // Them yet
   getCamera: () => Camera | undefined;
   getRing: (level: number) => TerrainRing;
   getScene: () => Scene | undefined;

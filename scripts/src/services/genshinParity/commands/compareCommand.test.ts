@@ -66,9 +66,9 @@ vi.mock(import("#src/services/genshinParity/shared/fetchReferences"), () => ({
 }));
 vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), () => ({
   ParityReferenceMap: {
-    c: { pending: "a", screen: "c" },
     a: { screen: "a", wikiTitle: "a" },
     b: { plateSource: "a", screen: "b", source: "b" },
+    c: { pending: "a", screen: "c" },
   } satisfies Record<string, ParityReference>,
 }));
 

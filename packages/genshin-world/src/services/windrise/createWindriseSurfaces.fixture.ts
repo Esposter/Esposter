@@ -10,8 +10,7 @@ const createPlainSurface = (): WindriseSurface => ({
   palette: [],
   parts: {},
 });
-
-// Every family's surface plain, the ground's with no layers, for a suite that reads a family's part only when it has one
+// Every family's surface plain and the ground's with no layers, for a suite that reads a part only when it has one
 export const createWindriseSurfaces = (): WindriseSurfaces => ({
   [WindrisePartFamily.Ground]: { ...createPlainSurface(), layers: {} },
   [WindrisePartFamily.Oak]: createPlainSurface(),

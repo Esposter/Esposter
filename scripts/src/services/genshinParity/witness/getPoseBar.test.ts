@@ -6,8 +6,8 @@ import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), () => ({
   ParityReferenceMap: {
-    b: { screen: "a", wikiTitle: "a" },
     a: { poseBar: 7.5, screen: "a", wikiTitle: "a" },
+    b: { screen: "a", wikiTitle: "a" },
   } satisfies Record<string, ParityReference>,
 }));
 

@@ -2,17 +2,18 @@
 import UiButton from "#src/components/Ui/Button.vue";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { describe, test } from "vitest";
-import { createApp, defineComponent, h, nextTick, ref, vaporInteropPlugin } from "vue";
+import { createApp, vaporInteropPlugin } from "vue";
 
 describe("uiButton", () => {
   // A list of this many buttons, the list the render gate reads
   const BUTTON_COUNT = 1000;
   const ITERATIONS = 20;
 
-  // Each run mounts its own list in a fresh element and unmounts it, so no run reads another's buttons. The list is drawn
-  // the way the app draws its components inside a virtual-DOM page: a virtual-DOM host, through the interop plugin
+  // Each run mounts its own list in a fresh element and unmounts it, so no run reads another's buttons.
+  // The list is drawn the way the app draws its components inside a virtual-DOM page: a virtual-DOM host,
+  // Through the interop plugin
   const mountButtons = async (isReversed: boolean) => {
-    const labels = ref(Array.from({ length: BUTTON_COUNT }, (_, index) => String(index)));
+    const labels = ref(Array.from({ length: BUTTON_COUNT }, (_value, index) => String(index)));
     const element = window.document.createElement("div");
     const app = createApp(
       defineComponent({

@@ -23,8 +23,8 @@ describe(readTitleQuestIds, () => {
 
     expect(titleQuestIds).toStrictEqual(
       new Map([
-        ["b", [901]],
         ["a", [900]],
+        ["b", [901]],
       ]),
     );
   });

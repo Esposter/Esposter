@@ -12,8 +12,8 @@ type BrowserConfiguration = NonNullable<NonNullable<ViteUserConfig["test"]>["bro
 // Every capture, and this flag leaves the compositor on the GPU
 const DISABLE_GPU_RASTERIZATION = "--disable-gpu-rasterization";
 // A hosted Linux runner has no Edge and no GPU: the browser Playwright installs draws WebGL on ANGLE's SwiftShader
-// software rasterizer, which these flags name rather than leave to the fallback. Edge is the machine's own browser
-// everywhere else, so only Linux changes
+// Software rasterizer, which these flags name rather than leave to the fallback. Edge is the machine's own browser
+// Everywhere else, so only Linux changes
 const IS_LINUX = process.platform === "linux";
 const SOFTWARE_GL_ARGUMENTS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
 // The browser suite's own options: the machine's Edge, headless, at the viewport its screens are drawn at, and each

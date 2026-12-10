@@ -113,7 +113,7 @@ describe(packRecordPaths, () => {
     expect(readdirSync(snapshotRoot)).toStrictEqual([]);
   });
 
-  test("A record with no writer is refused before a path is read", async () => {
+  test("a record with no writer is refused before a path is read", async () => {
     expect.hasAssertions();
 
     const path = join(directory, "transfer", "mondstadt-gate-walls.zip");
