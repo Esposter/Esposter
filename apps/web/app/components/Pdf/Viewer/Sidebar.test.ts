@@ -18,7 +18,7 @@ const mountSidebar = (outline: PdfOutline | undefined = [], comments: PdfComment
   mount(PdfViewerSidebar, {
     props: {
       annotations: createPdfAnnotationsState({ comments: shallowRef<PdfComment[] | undefined>(comments) }),
-      pdfDocument: createDocument(6),
+      pdfDocument: createDocument(1),
       tab: PdfSidebarTab.Outline,
       viewer: createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>(outline) }),
     },

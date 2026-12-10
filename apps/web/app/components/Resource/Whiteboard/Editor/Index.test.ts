@@ -77,7 +77,7 @@ describe("resourceWhiteboardEditor", () => {
   const RIGHT_ANGLED_ARROW: ArrowElement = { ...WHITEBOARD_ARROW, pathKind: ArrowPathKind.RightAngled };
   const CANVAS_RECT = { height: 600, width: 800, x: 0, y: 0 };
   // The middle of the canvas, where a click places the element a text tool draws
-  const CANVAS_CENTRE: Point = { x: 400, y: 300 };
+  const CANVAS_CENTRE: Point = { x: CANVAS_RECT.width / 2, y: CANVAS_RECT.height / 2 };
 
   beforeEach(async () => {
     display.isCompact = false;
