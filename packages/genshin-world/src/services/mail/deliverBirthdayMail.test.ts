@@ -4,13 +4,11 @@ import { deliverBirthdayMail } from "#src/services/mail/deliverBirthdayMail";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { describe, expect, test } from "vitest";
 
-const getBirthdayNoon = (year: number): Temporal.Instant =>
-  Temporal.PlainDate.from({ day: 1, month: 1, year }).toZonedDateTime(GAME_TIME_ZONE).add({ hours: 12 }).toInstant();
-
 describe(deliverBirthdayMail, () => {
-  const BIRTHDAY = { day: 1, month: 1 };
-  const BIRTHDAY_NOON = getBirthdayNoon(1971);
-  const epoch = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(GAME_TIME_ZONE).toPlainDateTime();
+  const epochZoned = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(GAME_TIME_ZONE);
+  const BIRTHDAY = { day: epochZoned.day, month: epochZoned.month };
+  const BIRTHDAY_NOON = epochZoned.add({ years: 1 }).with({ hour: 12 }).toInstant();
+  const epoch = epochZoned.toPlainDateTime();
   const BIRTHDAY_ROWS = [
     { effectiveDate: epoch, mailId: 9 },
     { effectiveDate: epoch.add({ days: 100 }), mailId: 35 },
@@ -51,7 +49,7 @@ describe(deliverBirthdayMail, () => {
     const claimed: MailSave[] = [
       { deliveredAt: BIRTHDAY_NOON.toString(), id: 35, isClaimed: true, isPinned: false, isRead: true },
     ];
-    const nextBirthdayNoon = getBirthdayNoon(1972);
+    const nextBirthdayNoon = BIRTHDAY_NOON.toZonedDateTimeISO(GAME_TIME_ZONE).add({ years: 1 }).toInstant();
 
     expect(deliverBirthdayMail(claimed, BIRTHDAY, BIRTHDAY_ROWS, nextBirthdayNoon)).toStrictEqual([
       ...claimed,

@@ -9,7 +9,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 describe(readMailRows, () => {
   const ROW_HASH = "2".repeat(64);
 
-  const gameDataBaseUrl = "mail-rows";
+  const gameDataBaseUrl = "a";
   const ROW: Mail = {
     contentTextId: "1",
     expireDays: 1,
