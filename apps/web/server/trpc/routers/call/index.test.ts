@@ -51,7 +51,7 @@ describe("callRouter", () => {
     const joinerAuthSession = await createMockAuthSession(mockContext.db);
     const joinerCaller = await createMockCaller(callRouter, joinerAuthSession);
     const joinCall = vi.fn<(input: unknown) => Promise<unknown>>(() =>
-      Promise.resolve({ authToken: "auth-token", meetingId: "meeting-id", participantMap: new Map() }),
+      Promise.resolve({ authToken: "a", meetingId: "b", participantMap: new Map() }),
     );
     vi.mocked(useCallObject).mockReturnValueOnce({ joinCall } as unknown as ReturnType<typeof useCallObject>);
     userObjectCalls.length = 0;
@@ -71,9 +71,9 @@ describe("callRouter", () => {
     const participantId = v7();
     const joinCall = vi.fn<(input: unknown) => Promise<unknown>>(() =>
       Promise.resolve({
-        authToken: "auth-token",
+        authToken: "a",
         isFirstJoiner: true,
-        meetingId: "meeting-id",
+        meetingId: "b",
         participantId,
         participantMap: new Map(),
       }),
@@ -89,10 +89,10 @@ describe("callRouter", () => {
       sessionId: creatorAuthSession.session.id,
     });
     expect(result).toStrictEqual({
-      authToken: "auth-token",
+      authToken: "a",
       callSessionId,
       isDoorkeeper: true,
-      meetingId: "meeting-id",
+      meetingId: "b",
       participantId,
       participantMap: new Map(),
     });
