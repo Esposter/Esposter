@@ -13,10 +13,7 @@ const createGcsim = (value: unknown): KitCandidate => ({
 });
 
 describe(classifyKitValue, () => {
-  const wiki: KitCandidate = {
-    provenance: { page: "Dough-Fu", revisionId: 1677053, row: 1, source: KitSource.Wiki },
-    value: 16,
-  };
+  const wiki: KitCandidate = { provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 16 };
   const rule: KitCandidate = {
     provenance: { cause: KitProvisionalCause.NoPoiseSource, rule: KitRule.NoPoiseSource, source: KitSource.Rule },
     value: 0,

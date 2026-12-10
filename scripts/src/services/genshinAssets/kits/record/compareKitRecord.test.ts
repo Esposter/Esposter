@@ -19,7 +19,7 @@ describe(compareKitRecord, () => {
 
     const publishedRecord = {} as KitRecord;
     const sourceCandidateMap = new Map<string, KitCandidate[]>([
-      ["parameters.lumiDuration", [{ provenance: { file: "linnea.go", line: 12, source: KitSource.Gcsim }, value: 5 }]],
+      ["parameters.lumiDuration", [{ provenance: { file: "a.go", line: 12, source: KitSource.Gcsim }, value: 5 }]],
     ]);
 
     const { overlay } = compareKitRecord(
@@ -96,9 +96,9 @@ describe(compareKitRecord, () => {
       [
         PLUNGE_HITMARK_PATH,
         [
-          { provenance: { page: "Kit", revisionId: 1, row: 1, source: KitSource.Wiki }, value: WIKI_HITMARK_FRAMES },
+          { provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki }, value: WIKI_HITMARK_FRAMES },
           {
-            provenance: { cause: KitProvisionalCause.NoActionFile, file: "kit.go", line: 1, source: KitSource.Gcsim },
+            provenance: { cause: KitProvisionalCause.NoActionFile, file: "b.go", line: 1, source: KitSource.Gcsim },
             value: HIT_RECORD.hitmarkFrames,
           },
         ],

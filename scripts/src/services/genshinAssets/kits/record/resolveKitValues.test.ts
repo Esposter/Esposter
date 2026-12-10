@@ -24,7 +24,7 @@ const call = (delay: number): NamedHitCall => ({
 
 describe(resolveKitValues, () => {
   const TABLES = { element: Element.Geo, talentGroupIdMap: {} } as KitTables;
-  const OVERLAY: KitOverlay = { "burst.hits.0.element": { cause: KitProvisionalCause.NoGcsimUnit, value: "Rock" } };
+  const OVERLAY: KitOverlay = { "burst.hits.0.element": { cause: KitProvisionalCause.NoGcsimUnit, value: "a" } };
 
   const tables = {
     talentGroupIdMap: { [CombatTalent.ElementalBurst]: 2139, [CombatTalent.ElementalSkill]: 2138 },
@@ -135,7 +135,7 @@ describe(resolveKitValues, () => {
         new Map([
           [
             "burst.hits.0.poiseDamage",
-            [{ provenance: { page: "Dough-Fu", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 50 }],
+            [{ provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 50 }],
           ],
         ]),
         { "burst.hits.0.poiseDamage": { cause: KitProvisionalCause.NoPoiseSource, value: 0 } },

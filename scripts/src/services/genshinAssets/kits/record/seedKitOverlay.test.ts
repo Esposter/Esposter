@@ -14,7 +14,7 @@ import { describe, expect, test } from "vitest";
 
 describe(seedKitOverlay, () => {
   const COMMITTED: KitOverlay = {
-    "hits.fatalBlossoms.0-6.element": { cause: KitProvisionalCause.Unsourced, value: "Rock" },
+    "hits.fatalBlossoms.0-6.element": { cause: KitProvisionalCause.Unsourced, value: "a" },
     "hits.fatalBlossoms.0-6.hitmarkFrames": {
       file: "burst.go",
       line: 96,
