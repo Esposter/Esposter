@@ -30,8 +30,8 @@ const createCombatant = (
 
 describe(getPartyMoonsign, () => {
   const PARTY_CHARACTER_IDS = [1, 2, 3, 4];
-  const ELEMENTAL_MASTERY_BONUS = 0.0001;
-  const FLAT_BONUS = 0.07;
+  const ELEMENTAL_MASTERY_BONUS = 0.1;
+  const FLAT_BONUS = 0.1;
   // A Lunar-Bloom Benediction scaling on Elemental Mastery, and a flat one on Lunar-Bloom and Lunar-Charged beside it,
   // With an Electro character of 2,000 ATK outside the Moonsign
   const characterIdCombatantMap = new Map([

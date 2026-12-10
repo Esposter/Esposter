@@ -29,13 +29,13 @@ describe(getPartyTeamSlots, () => {
         [2, { element: Element.Hydro, nameTextId: "2" }],
         [3, { element: Element.Electro, nameTextId: "3" }],
       ]),
-      { "1": "First", "2": "Second", "3": "Third" },
+      { "1": "a", "2": "b", "3": "c" },
       "",
     );
 
     expect(slots).toStrictEqual([
-      { element: Element.Hydro, level: 5, name: "Second" },
-      { element: Element.Electro, level: 7, name: "Third" },
+      { element: Element.Hydro, level: 5, name: "b" },
+      { element: Element.Electro, level: 7, name: "c" },
       { level: 0, name: "" },
       { level: 0, name: "" },
     ]);
