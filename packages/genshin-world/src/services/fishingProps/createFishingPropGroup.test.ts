@@ -6,24 +6,9 @@ import { describe, expect, test } from "vitest";
 
 describe(createFishingPropGroup, () => {
   const places: FishingPropPlace[] = [
-    {
-      name: "Area_Common_Prop_Fishing_09_Vo",
-      position: [427.7, 0.1, -279.1],
-      rotation: [0.012, -0.99, 0.002, -0.119],
-      scale: [1, 1, 1],
-    },
-    {
-      name: "Area_Common_Prop_Fishing_09_Vo",
-      position: [425.2, -0.1, -278.4],
-      rotation: [0, 0, 0, 1],
-      scale: [1.5, 1, 1.5],
-    },
-    {
-      name: "Area_Nt_Prop_LCGY_GlobefishBall_02",
-      position: [-4651.3, 10.6, -10377.2],
-      rotation: [0, 0, 0, 1],
-      scale: [1, 1, 1],
-    },
+    { name: "a", position: [427.7, 0.1, -279.1], rotation: [0.012, -0.99, 0.002, -0.119], scale: [1, 1, 1] },
+    { name: "a", position: [425.2, -0.1, -278.4], rotation: [0, 0, 0, 1], scale: [1.5, 1, 1.5] },
+    { name: "b", position: [-4651.3, 10.6, -10377.2], rotation: [0, 0, 0, 1], scale: [1, 1, 1] },
   ];
 
   test("a prop is drawn once per place, at that place's position, turn and scale", () => {

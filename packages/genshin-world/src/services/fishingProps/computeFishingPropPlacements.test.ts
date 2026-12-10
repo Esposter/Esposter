@@ -4,7 +4,7 @@ import { computeFishingPropPlacements } from "#src/services/fishingProps/compute
 import { describe, expect, test } from "vitest";
 
 describe(computeFishingPropPlacements, () => {
-  const PROP_NAME = "Area_Dq_Prop_Common_Fish_01_Vo";
+  const PROP_NAME = "a";
   const place: FishingPropPlace = {
     name: PROP_NAME,
     position: [0.1, 0, -1],
