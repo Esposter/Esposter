@@ -42,7 +42,7 @@ describe(resizePositionedElementBounds, () => {
       y: 0,
     };
     const operations = resizePositionedElementBounds({ elements: [textElement] }, 0, {
-      height: 99,
+      height: 0,
       width: 50,
       x: 10,
       y: 20,

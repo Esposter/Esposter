@@ -46,7 +46,7 @@ describe(resizePositionedElement, () => {
       x: 0,
       y: 0,
     };
-    const operations = resizePositionedElement({ elements: [textElement] }, 0, { height: 99, width: 50 });
+    const operations = resizePositionedElement({ elements: [textElement] }, 0, { height: 0, width: 50 });
 
     expect(operations).toStrictEqual([{ op: JsonPatchOperationType.Replace, path: "/elements/0/width", value: 50 }]);
   });
