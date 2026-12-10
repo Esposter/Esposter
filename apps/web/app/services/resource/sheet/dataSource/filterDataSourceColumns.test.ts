@@ -23,11 +23,11 @@ describe(filterDataSourceColumns, () => {
 
     const firstColumn = createNumberColumn("a");
     const secondColumn = createNumberColumn("b");
-    const dataSource = createDataSource([firstColumn, secondColumn], [createRow({ a: 1, b: 2 })]);
+    const dataSource = createDataSource([firstColumn, secondColumn], [createRow({ a: 0, b: -1 })]);
 
     const { columns, rows } = filterDataSourceColumns(dataSource.columns, dataSource.rows, [firstColumn.id]);
 
     expect(columns).toStrictEqual([firstColumn]);
-    expect(rows.map(({ data }) => data)).toStrictEqual([{ a: 1 }]);
+    expect(rows.map(({ data }) => data)).toStrictEqual([{ a: 0 }]);
   });
 });

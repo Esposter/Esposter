@@ -3,7 +3,7 @@ import { getDataSourceTypeByFilename } from "#src/services/resource/sheet/dataSo
 import { describe, expect, test } from "vitest";
 
 describe(getDataSourceTypeByFilename, () => {
-  const name = "name";
+  const name = "a";
 
   test("resolves every format the map accepts", () => {
     expect.hasAssertions();
