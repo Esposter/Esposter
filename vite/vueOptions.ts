@@ -16,6 +16,9 @@ export const VUE_OPTIONS: VueOptions = {
       files: ["**/app/components/**/*.server.vue", "**/app/layouts/**/*.vue", "**/app/pages/**/*.vue"],
       linter: { rules: { "vue/no-multiple-template-root": "error" } },
     },
+    // A test-only component is named `<Name>.test.vue`, and the casing rule reads its stem as `<Name>.test`, which is
+    // neither PascalCase nor kebab-case. The name before `.test` is the component's, so the rule is off for this suffix
+    { files: ["**/*.test.vue"], linter: { rules: { "vue/component-file-name-casing": "off" } } },
     // A package styled by scoped CSS alone, whose native elements take no attribute HTML leaves undefined. An entry's
     // Options replace the base list rather than extend it, so it carries the template bans too
     {
