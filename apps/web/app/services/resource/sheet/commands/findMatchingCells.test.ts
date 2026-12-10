@@ -7,7 +7,7 @@ import { findMatchingCells } from "#src/services/resource/sheet/commands/findMat
 import { describe, expect, test } from "vitest";
 
 describe(findMatchingCells, () => {
-  const amount = "amount";
+  const amount = "a";
   // Closes over `amount`, so it lives beside it rather than at module scope
   const createFormattedDataSource = () => {
     const column = createNumberColumn(amount);
