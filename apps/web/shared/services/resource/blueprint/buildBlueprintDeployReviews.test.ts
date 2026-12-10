@@ -11,7 +11,7 @@ describe(buildBlueprintDeployReviews, () => {
   test("resolves the name an entry is created with from the parameter values", () => {
     expect.hasAssertions();
 
-    const entries: BlueprintEntry[] = [{ key: "sheet", name: "{{parameter:a}} wave", type: ResourceType.Sheet }];
+    const entries: BlueprintEntry[] = [{ key: "sheet", name: "{{parameter:a}} c", type: ResourceType.Sheet }];
 
     expect(buildBlueprintDeployReviews(entries, parameterValues)).toStrictEqual([
       {
@@ -19,7 +19,7 @@ describe(buildBlueprintDeployReviews, () => {
         icon: ResourceDefinitionMap[ResourceType.Sheet].icon,
         isNameEmpty: false,
         key: "sheet",
-        title: "b wave",
+        title: "b c",
       },
     ]);
   });

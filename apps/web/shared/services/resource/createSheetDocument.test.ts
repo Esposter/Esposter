@@ -6,7 +6,7 @@ export const BENCH_DOCUMENT_BYTE_COUNTS = [1_000_000, 10_000_000];
 export const createSheetDocument = (byteCount: number, editedIndex = -1) =>
   JSON.stringify({
     rows: Array.from({ length: Math.floor(byteCount / 64) }, (_value, index) => ({
-      data: { a: index, b: index === editedIndex ? "edited" : `${index % 97}` },
+      data: { a: index, b: index === editedIndex ? "a" : `${index % 97}` },
       id: `${index}`,
     })),
   });
