@@ -36,17 +36,17 @@ describe(writeMergedAssetMap, () => {
   test("merges shard files that are each read when the merge reaches it, not before", async () => {
     expect.hasAssertions();
 
-    const [first, second] = [join(directory, "first.json"), join(directory, "second.json")];
-    writeFileSync(first, createShardText(join(directory, "first-blocks"), "a"));
-    writeFileSync(second, createShardText(join(directory, "second-blocks"), "b"));
+    const [first, second] = [join(directory, "a.json"), join(directory, "b.json")];
+    writeFileSync(first, createShardText(join(directory, "c"), "a"));
+    writeFileSync(second, createShardText(join(directory, "d"), "b"));
     const blocksRoot = join(directory, "blocks");
-    const output = join(directory, "merged.json");
+    const output = join(directory, "e.json");
     const source = `      "Source": ${JSON.stringify(join(blocksRoot, "00", "1.blk"))},`;
 
     await writeMergedAssetMap(
       [
-        { path: first, root: join(directory, "first-blocks") },
-        { path: second, root: join(directory, "second-blocks") },
+        { path: first, root: join(directory, "c") },
+        { path: second, root: join(directory, "d") },
       ],
       blocksRoot,
       output,
