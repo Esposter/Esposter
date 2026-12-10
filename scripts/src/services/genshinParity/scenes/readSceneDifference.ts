@@ -7,11 +7,10 @@ export interface SceneDifference {
   // The mean difference over every channel, in percent of full scale
   meanAbsPercent: number;
 }
-
+const read = (path: string) => sharp(path).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 // How far one capture of a scene differs from another: the mean difference over every colour channel, and the share of
 // Pixels that differ at all. Both are zero for two captures of the same frame
 export const readSceneDifference = async (basePath: string, currentPath: string): Promise<SceneDifference> => {
-  const read = (path: string) => sharp(path).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const [base, current] = await Promise.all([read(basePath), read(currentPath)]);
   const { height, width } = base.info;
   if (current.info.height !== height || current.info.width !== width)

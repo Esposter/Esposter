@@ -19,10 +19,10 @@ export const shootScreen = async ({
   ...options
 }: ShootOptions): Promise<string[]> => {
   await mkdir(SHOTS_DIRECTORY, { recursive: true });
-  // A still is the fixture's first state; shooting at times asks the page to hold the motion it names
-  // A scene's still is drawn on the faked clock, moved a frame at a time, so its frames are the same on every run: on a
-  // Real clock the scene's glide, its temporal resolve and its idle work land on different frames each time. A motion is
-  // Shot at the moments the caller sets, on the page's own clock
+  // A still is the fixture's first state; shooting at times asks the page to hold the motion it names A scene's still
+  // Is drawn on the faked clock, moved a frame at a time, so its frames are the same on every run: on a Real clock the
+  // Scene's glide, its temporal resolve and its idle work land on different frames each time. A motion is Shot at the
+  // Moments the caller sets, on the page's own clock
   const { close, page } = await openParityPage({
     ...options,
     isClockFaked: SCENE_SCREENS.includes(screen) && timesMs.length === 0,

@@ -37,7 +37,7 @@ The server needs no marker. A compiled Vapor component renders on the server (se
 
 ## The marker enforcer
 
-`scripts/src/services/vue/hasVaporScriptAttribute.ts` reads a file's `<script>` opening tags and reports a `vapor` attribute on one. `scripts/src/services/vue/findVaporMarkedFiles.ts` applies it to the `.vue` files among given paths, and `scripts/src/workspace/templates/vaporScriptAttribute.test.ts` applies that to every tracked file. The detector's own fixtures pin what counts: a `vapor` attribute on the script block is the marker, while the same word on another element or as part of a data attribute is not. The proof run marked a tracked component (`SceneMesh.vue`), watched the scan fail on it, and restored the file with no diff.
+`scripts/src/services/vue/checkVaporScriptAttribute.ts` reads a file's `<script>` opening tags and reports a `vapor` attribute on one. `scripts/src/services/vue/findVaporMarkedFiles.ts` applies it to the `.vue` files among given paths, and `scripts/src/workspace/templates/vaporScriptAttribute.test.ts` applies that to every tracked file. The detector's own fixtures pin what counts: a `vapor` attribute on the script block is the marker, while the same word on another element or as part of a data attribute is not. The proof run marked a tracked component (`SceneMesh.vue`), watched the scan fail on it, and restored the file with no diff.
 
 ## Phase 1: the pilot package
 
@@ -165,7 +165,7 @@ The end state is the whole app on Vapor, with the virtual DOM gone from the clie
 | `apps/web/configuration/vueRendererCheck.test.ts`              | the check's three scenarios over fixture bundles                               |
 | `apps/web/shared/test/setup.ts`                                | the interop plugin on every `@vue/test-utils` mount                            |
 | `apps/web/app/test/vaporInterop.test.ts`                       | the proof that Vapor and virtual DOM render inside each other                  |
-| `scripts/src/services/vue/hasVaporScriptAttribute.ts`          | the marker detector                                                            |
+| `scripts/src/services/vue/checkVaporScriptAttribute.ts`        | the marker detector                                                            |
 | `scripts/src/services/vue/findVaporMarkedFiles.ts`             | the scan over given paths, which the repository test and its fixture both call |
 | `scripts/src/workspace/templates/vaporScriptAttribute.test.ts` | the repository scan that enforces the ban                                      |
 | `packages/vue-threejs-headless/tsdown.config.ts`               | the pilot's build, where the package option goes                               |

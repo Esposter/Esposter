@@ -14,7 +14,6 @@ import { join } from "node:path";
 export interface SceneComparison extends SceneDifference {
   screen: string;
 }
-
 // Shoots every scene on the build as it stands, and reads how far each differs from its own baseline. A scene with no
 // Baseline is refused, since there is nothing to compare it with
 export const compareSceneCaptures = async (): Promise<SceneComparison[]> => {
@@ -24,8 +23,8 @@ export const compareSceneCaptures = async (): Promise<SceneComparison[]> => {
     if (!existsSync(baselinePath))
       throw new InvalidOperationError(Operation.Read, baselinePath, "no baseline; write one with `scenes write` first");
     const currentPath = join(SCENE_CURRENT_DIRECTORY, `${screen}.png`);
-    /* oxlint-disable sequential-loops/no-await-in-loop -- One page is open at a time, as the baseline's shots are, so
-       each scene is drawn on the GPU alone */
+    /* oxlint-disable sequential-loops/no-await-in-loop -- One device: one page is open at a time, as the baseline's
+       shots are, so each scene is drawn on the GPU alone */
     await captureScene(screen, currentPath);
     const difference = await readSceneDifference(baselinePath, currentPath);
     // oxlint-enable sequential-loops/no-await-in-loop

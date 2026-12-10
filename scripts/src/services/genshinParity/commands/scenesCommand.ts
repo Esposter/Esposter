@@ -52,6 +52,8 @@ const benchSceneCommand = defineCommand({
   run: async ({ args }) => {
     for (const screen of SCENE_BENCH_SCREENS) {
       console.log(`== ${screen} ==`);
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: one page is open at a time, and each
+         screen's frames are timed on the one GPU */
       await benchScreen({
         frameCount: parseWholeCount(args.frames, "frames", 1),
         height: SCENE_HEIGHT,

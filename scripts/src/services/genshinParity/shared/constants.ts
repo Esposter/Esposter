@@ -174,5 +174,6 @@ export const SETTLE_FRAMES = 30;
 // Long it waits in all, and how often it looks. A page that asks for no frame at all is stepped on after the wait
 export const FRAME_REQUEST_WAIT_MS = 2000;
 export const FRAME_REQUEST_POLL_MS = 5;
-// The seed a faked clock's page draws its random numbers from, so a scene's lightning and wildlife are the same each run
+// The seed a faked clock's page draws its random numbers from, so a scene's lightning and wildlife are the same each
+// Run
 export const PARITY_RANDOM_SEED = 0x5e_ed_00_01;

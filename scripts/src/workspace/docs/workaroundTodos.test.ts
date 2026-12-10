@@ -4,8 +4,8 @@ import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { describe, expect, test } from "vitest";
 
 // A workaround for an upstream gap names the gap in its todo: a GitHub link to the issue, pull request or release that
-// ends it, or the unfiled form followed by the `owner/repo` the gap is in. `todos.test.ts` accepts a link to anywhere
-// and any unfiled line, so the workaround files are read for the form that names the gap.
+// Ends it, or the unfiled form followed by the `owner/repo` the gap is in. `todos.test.ts` accepts a link to anywhere
+// And any unfiled line, so the workaround files are read for the form that names the gap.
 describe("workaroundTodos", () => {
   test("a workaround for an upstream gap names the gap in a todo", () => {
     expect.hasAssertions();

@@ -31,7 +31,6 @@ declare global {
     parityFrameRequested?: boolean;
   }
 }
-
 // The parity page on one screen, at the game's interface height and the reference's aspect, drawn at the reference's
 // Pixel Size, once it has drawn. It launches its own Edge, with the flags an unlimited frame rate needs, and closes it
 // With the page. A backdrop is served to the page under the name its query gives, which it draws behind the screen, and
@@ -149,10 +148,10 @@ export const openParityPage = async ({
       await page.clock.install({ time: 0 });
       await page.clock.pauseAt(0);
       // A scene's loop asks for its next frame only once the last has drawn, which takes real time. A step taken before
-      // That request fires no frame, so the frame after it covers two steps and the scene's time differs by how the steps
-      // Fell, so each request is marked here and a step waits for the mark (`waitForRequestedFrame`)
-      // The page's random numbers are seeded with it, since a scene draws lightning and wildlife from them every frame,
-      // Which a run's frames would otherwise differ by
+      // That request fires no frame, so the frame after it covers two steps and the scene's time differs by how the
+      // Steps Fell, so each request is marked here and a step waits for the mark (`waitForRequestedFrame`) The page's
+      // Random numbers are seeded with it, since a scene draws lightning and wildlife from them every frame, Which a
+      // Run's frames would otherwise differ by
       await page.addInitScript((seed: number) => {
         const requestFrame = window.requestAnimationFrame;
         window.requestAnimationFrame = (callback: FrameRequestCallback) => {
@@ -161,9 +160,9 @@ export const openParityPage = async ({
         };
         let state = seed;
         window.Math.random = () => {
-          state = (state + 0x6d_2b_79_f5) | 0;
+          state = (state + 0x6d_2b_79_f5) >>> 0;
           let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-          mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+          mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
           return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
         };
       }, PARITY_RANDOM_SEED);
@@ -185,8 +184,8 @@ export const openParityPage = async ({
         .locator("body[data-parity-ready], body[data-parity-error]")
         .waitFor({ timeout: PARITY_READY_TIMEOUT_MS });
     let { parityError, parityReady: readyScreen } = await readPageState();
-    // A faked clock's steps wait for the page's frame requests, until one comes in too late, which a page with no frames
-    // Does once, and it is stepped on without the wait after that
+    // A faked clock's steps wait for the page's frame requests, until one comes in too late, which a page with no
+    // Frames Does once, and it is stepped on without the wait after that
     let isFrameAwaited = isClockFaked;
     while (parityError === undefined && readyScreen === undefined) {
       /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: the page draws one frame after

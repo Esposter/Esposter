@@ -4,4 +4,4 @@
 // And an attribute such as `data-vapor` is not the marker.
 const VAPOR_SCRIPT_ATTRIBUTE_REGEX = /<script\b[^>]*?\svapor(?=[\s/>=])/u;
 
-export const hasVaporScriptAttribute = (source: string): boolean => VAPOR_SCRIPT_ATTRIBUTE_REGEX.test(source);
+export const checkVaporScriptAttribute = (source: string): boolean => VAPOR_SCRIPT_ATTRIBUTE_REGEX.test(source);

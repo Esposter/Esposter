@@ -26,8 +26,8 @@ export const SCHEMA_DEFINITION_REGEX: RegExp = /\b(?:sqlite|pg|mysql)Table\s*\(|
 export const SCHEMA_NAME_REGEX: RegExp = /Schema$/u;
 export const SHAPE_NAME_REGEX: RegExp = /Shape$/u;
 export const ZOD_BUILDER_REGEX: RegExp = /\bz\.\w+/u;
-// A ProseMirror schema is built at load by `getSchema`, a runtime map of the writing kit, so the `Schema` name it carries
-// is not a zod schema the model layer holds
+// A ProseMirror schema is built at load by `getSchema`, a runtime map of the writing kit, so the `Schema` name it
+// Carries Is not a zod schema the model layer holds
 export const PROSEMIRROR_SCHEMA_BUILDER_REGEX: RegExp = /\bgetSchema\s*\(/u;
 export const COMPOSABLE_NAME_REGEX: RegExp = /^use[A-Z]/u;
 // An exported const whose value is a function, `export const x = (…) =>`, `export const x = <T>(…) =>` or

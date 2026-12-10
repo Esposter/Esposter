@@ -7,7 +7,7 @@ import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { jsonDateParse } from "@esposter/shared";
 
 // One build run in ONNX Runtime on the fixed inputs, measured against the PyTorch reference the measuring steps saved:
-// its text encoder and denoiser against the denoiser's reference, its decoder and encoder against the autoencoder's
+// Its text encoder and denoiser against the denoiser's reference, its decoder and encoder against the autoencoder's
 export const measureConvertBuild = async (buildDirectory: string): Promise<MeasuredBuild> => {
   const denoiserOutput = await runConvertStep(MEASURE_SCRIPT, [
     "build",
