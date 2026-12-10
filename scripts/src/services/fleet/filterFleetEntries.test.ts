@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 const createEntry = (overrides: Partial<FleetEntry>): FleetEntry => ({
   area: "a",
-  id: "first",
+  id: "a",
   kind: FleetEntryKind.Queue,
   lane: "cpu",
   line: "",

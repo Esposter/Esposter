@@ -12,7 +12,7 @@ describe(getClaimStatus, () => {
     claimedAt: RENEWED_AT,
     entry: "a",
     load: "",
-    machine: "pc",
+    machine: "a",
     renewedAt: RENEWED_AT,
     worker: "b",
     ...overrides,

@@ -13,25 +13,25 @@ describe(parseComputePhases, () => {
           "",
           "| Area | Page | Kind | Phase |",
           "| :--- | :--- | :--- | :---: |",
-          "| Alpha | [Alpha](alpha/design.md) | Screen | 4 |",
-          "| Beta | [Beta](beta/design.md) | Region | 8 |",
+          "| a | [a](a/design.md) | Screen | 4 |",
+          "| b | [b](b/design.md) | Region | 8 |",
           "",
           "## Bars",
           "",
-          "| Gamma | [Gamma](gamma/design.md) | Scene | 1 |",
+          "| c | [c](c/design.md) | Scene | 1 |",
           "",
         ].join("\n"),
       ),
-    ).toStrictEqual(new Map([["alpha", { kind: ComputeKind.Screen, phase: 4 }]]));
+    ).toStrictEqual(new Map([["a", { kind: ComputeKind.Screen, phase: 4 }]]));
   });
 
   test("throws on a row whose kind is not a compute kind, naming its page", () => {
     expect.hasAssertions();
 
     expect(() =>
-      parseComputePhases(["## Phases", "", "| Alpha | [Alpha](alpha/design.md) | Gadget | 4 |", ""].join("\n")),
+      parseComputePhases(["## Phases", "", "| a | [a](a/design.md) | a | 4 |", ""].join("\n")),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: alpha/design.md, its Kind is Gadget, not one of Screen, Region, Scene, Pieces, Dataset]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a/design.md, its Kind is a, not one of Screen, Region, Scene, Pieces, Dataset]`,
     );
   });
 
@@ -40,16 +40,12 @@ describe(parseComputePhases, () => {
 
     expect(() =>
       parseComputePhases(
-        [
-          "## Phases",
-          "",
-          "| Alpha | [Alpha](alpha/design.md) | Screen | 4 |",
-          "| Alpha | [Alpha](alpha/design.md) | Region | 6 |",
-          "",
-        ].join("\n"),
+        ["## Phases", "", "| a | [a](a/design.md) | Screen | 4 |", "| a | [a](a/design.md) | Region | 6 |", ""].join(
+          "\n",
+        ),
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: alpha, more than one row of the Phases table names it]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a, more than one row of the Phases table names it]`,
     );
   });
 });
