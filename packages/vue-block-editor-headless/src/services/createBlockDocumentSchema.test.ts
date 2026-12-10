@@ -123,7 +123,7 @@ describe(createBlockDocumentSchema, () => {
         content: [
           {
             props: {
-              children: [{ props: { id: TEST_HEADING_ID, text: 5 }, type: "heading" }],
+              children: [{ props: { id: TEST_HEADING_ID, text: 0 }, type: "heading" }],
               id: TEST_SECTION_ID,
               title: "",
             },
