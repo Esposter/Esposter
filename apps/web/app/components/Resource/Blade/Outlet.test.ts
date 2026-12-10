@@ -13,20 +13,18 @@ vi.mock(import("#src/services/resource/ResourceBladeDefinitionMap"), async (impo
   const { ResourceType: MockedResourceType } = await import("@esposter/db-schema");
   const { ResourceBladeSlug: MockedResourceBladeSlug } = await import("#src/models/resource/ResourceBladeSlug");
   const { defineComponent, h } = await import("vue");
-  const StubBlade = defineComponent(() => () => h("p", "stub blade"));
+  const StubBlade = defineComponent(() => () => h("p", "a"));
 
   return {
     ResourceBladeDefinitionMap: {
       ...ResourceBladeDefinitionMap,
-      [MockedResourceType.Sheet]: [
-        { component: StubBlade, icon: "", slug: MockedResourceBladeSlug.Data, title: "Stub" },
-      ],
+      [MockedResourceType.Sheet]: [{ component: StubBlade, icon: "", slug: MockedResourceBladeSlug.Data, title: "a" }],
     },
   };
 });
 
 describe("resourceBladeOutlet", () => {
-  const resource = { id: "resource", resourceType: ResourceType.Sheet } as ResourceInResource;
+  const resource = { id: "id", resourceType: ResourceType.Sheet } as ResourceInResource;
 
   // The outlet owns the padding and the scroll a blade used to write, so a blade's content is padded and scrolls
   // Inside the outlet's body. jsdom measures no layout, so the overflow itself is proven in a driven browser
