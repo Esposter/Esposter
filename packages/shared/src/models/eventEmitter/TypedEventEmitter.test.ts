@@ -14,8 +14,8 @@ describe(TypedEventEmitter, () => {
     const listener = vi.fn<(value: number) => void>();
     emitter.on("ping", listener);
 
-    expect(emitter.emit("ping", 1)).toBe(true);
-    expect(listener).toHaveBeenCalledExactlyOnceWith(1);
+    expect(emitter.emit("ping", 0)).toBe(true);
+    expect(listener).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   test("returns false when no listener is registered", () => {
@@ -23,7 +23,7 @@ describe(TypedEventEmitter, () => {
 
     const emitter = new TypedEventEmitter<Events>();
 
-    expect(emitter.emit("ping", 1)).toBe(false);
+    expect(emitter.emit("ping", 0)).toBe(false);
   });
 
   test("once runs its listener for one emit only", () => {
@@ -32,10 +32,10 @@ describe(TypedEventEmitter, () => {
     const emitter = new TypedEventEmitter<Events>();
     const listener = vi.fn<(value: number) => void>();
     emitter.once("ping", listener);
+    emitter.emit("ping", 0);
     emitter.emit("ping", 1);
-    emitter.emit("ping", 2);
 
-    expect(listener).toHaveBeenCalledExactlyOnceWith(1);
+    expect(listener).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   test("off removes every registration of the listener", () => {
@@ -46,7 +46,7 @@ describe(TypedEventEmitter, () => {
     emitter.on("ping", listener);
     emitter.on("ping", listener);
     emitter.off("ping", listener);
-    emitter.emit("ping", 1);
+    emitter.emit("ping", 0);
 
     expect(listener).not.toHaveBeenCalled();
   });
@@ -60,9 +60,9 @@ describe(TypedEventEmitter, () => {
       emitter.off("ping", second);
     });
     emitter.on("ping", second);
-    emitter.emit("ping", 1);
+    emitter.emit("ping", 0);
 
-    expect(second).toHaveBeenCalledExactlyOnceWith(1);
+    expect(second).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   test("a listener added during an emit waits for the next emit", () => {
@@ -73,7 +73,7 @@ describe(TypedEventEmitter, () => {
     emitter.on("ping", () => {
       emitter.on("ping", added);
     });
-    emitter.emit("ping", 1);
+    emitter.emit("ping", 0);
 
     expect(added).not.toHaveBeenCalled();
   });
@@ -86,7 +86,7 @@ describe(TypedEventEmitter, () => {
     emitter.on("ping", listener);
     emitter.removeAllListeners();
 
-    expect(emitter.emit("ping", 1)).toBe(false);
+    expect(emitter.emit("ping", 0)).toBe(false);
     expect(listener).not.toHaveBeenCalled();
   });
 
@@ -98,9 +98,9 @@ describe(TypedEventEmitter, () => {
     emitter.on("", () => {});
     emitter.on("ping", listener);
     emitter.removeAllListeners("");
-    emitter.emit("ping", 1);
+    emitter.emit("ping", 0);
 
-    expect(listener).toHaveBeenCalledExactlyOnceWith(1);
+    expect(listener).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   test("on rejects a listener that is not a function", () => {

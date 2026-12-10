@@ -50,7 +50,7 @@ describe("database type", () => {
   test("get resolves to the store's value, or undefined when absent", () => {
     expect.hasAssertions();
 
-    expectTypeOf(database.get("users", 1)).toEqualTypeOf<Promise<undefined | UserValue>>();
+    expectTypeOf(database.get("users", 0)).toEqualTypeOf<Promise<undefined | UserValue>>();
   });
 
   test("getAll and getAllKeys resolve to the store's values and keys", () => {
@@ -63,17 +63,17 @@ describe("database type", () => {
   test("#307 delete takes the store's key type, and a key range", () => {
     expect.hasAssertions();
 
-    expectTypeOf(database.delete("users", 1)).toEqualTypeOf<Promise<void>>();
-    expectTypeOf(database.delete("users", IDBKeyRange.only(1))).toEqualTypeOf<Promise<void>>();
+    expectTypeOf(database.delete("users", 0)).toEqualTypeOf<Promise<void>>();
+    expectTypeOf(database.delete("users", IDBKeyRange.only(0))).toEqualTypeOf<Promise<void>>();
   });
 
   test("put takes the store's value and rejects a value of another store", async () => {
     expect.hasAssertions();
 
-    expectTypeOf(database.put("users", { id: 1, name: "a" })).toEqualTypeOf<Promise<number>>();
+    expectTypeOf(database.put("users", { id: 0, name: "" })).toEqualTypeOf<Promise<number>>();
 
     // @ts-expect-error -- a message is not a user
-    await database.put("users", { roomId: "a" });
+    await database.put("users", { roomId: "" });
   });
 
   test("rejects a store name the schema does not declare", () => {
@@ -89,7 +89,7 @@ describe("database type", () => {
     expectTypeOf(database.transaction("users", "readwrite").objectStore("users").put).toBeFunction();
 
     // @ts-expect-error -- a readonly store cannot write
-    database.transaction("users", "readonly").objectStore("users").put({ id: 1, name: "a" });
+    database.transaction("users", "readonly").objectStore("users").put({ id: 0, name: "" });
   });
 
   test("#345 transaction takes one store name or a readonly array of them", () => {
@@ -128,12 +128,12 @@ describe("database type", () => {
   test("the index read the caller pattern makes returns the store's values", () => {
     expect.hasAssertions();
 
-    expectTypeOf(readCachedItems("users", "name", "a")).resolves.toEqualTypeOf<UserValue[]>();
+    expectTypeOf(readCachedItems("users", "name", "")).resolves.toEqualTypeOf<UserValue[]>();
   });
 
   test("the write pattern puts the store's values through a readwrite store", () => {
     expect.hasAssertions();
 
-    expectTypeOf(writeItems("users", [{ id: 1, name: "a" }])).resolves.toEqualTypeOf<number[]>();
+    expectTypeOf(writeItems("users", [{ id: 0, name: "" }])).resolves.toEqualTypeOf<number[]>();
   });
 });
