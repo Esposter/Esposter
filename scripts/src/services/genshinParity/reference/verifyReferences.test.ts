@@ -35,7 +35,7 @@ describe.skipIf(ffmpegStatus !== 0)(verifyReferences, () => {
     verifyReferences(references, directory, (referenceId) => Promise.resolve(join(directory, `${referenceId}.png`)));
 
   beforeAll(async () => {
-    directory = mkdtempSync(join(tmpdir(), "parity-verify-test-"));
+    directory = mkdtempSync(join(tmpdir(), "a-"));
     await runFfmpeg([
       "-f",
       "lavfi",

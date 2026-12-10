@@ -12,17 +12,17 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 // These checks return before any frame is cut, so they need no FFmpeg
 describe(verifyReference, () => {
-  const SOURCE = "recording.mp4 at 1s";
-  const REFERENCE: ParityReference = { screen: "ArchiveScreen", source: SOURCE };
+  const SOURCE = "a.mp4 at 1s";
+  const REFERENCE: ParityReference = { screen: "a", source: SOURCE };
   let directory: string;
   let missingPath: string;
   let corruptPath: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "parity-verify-reference-"));
-    missingPath = join(directory, "missing.webp");
-    corruptPath = join(directory, "corrupt.webp");
-    writeFileSync(corruptPath, "not an image");
+    directory = mkdtempSync(join(tmpdir(), "a-"));
+    missingPath = join(directory, "a.webp");
+    corruptPath = join(directory, "b.webp");
+    writeFileSync(corruptPath, "a");
   });
 
   afterEach(() => {
