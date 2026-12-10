@@ -21,7 +21,7 @@ vi.mock(import("#src/services/pickCharacterByLore"), () => ({ pickCharacterByLor
 vi.mock(import("#src/services/readTypeSafeKey"), () => ({ readTypeSafeKey }));
 
 describe(pickCurrentCharacter, () => {
-  const key = "key";
+  const key = "a";
   const character = createCharacter({ name: "name" });
   const birthdayCharacter = createCharacter({ name: " " });
   const response: ChoiceResponse = {
@@ -49,7 +49,7 @@ describe(pickCurrentCharacter, () => {
   test("falls back to the birthday pick with the reason the tier gave none", async () => {
     expect.hasAssertions();
 
-    const failure = "failure";
+    const failure = "a";
     readTypeSafeKey.mockReturnValue(key);
     pickCharacterByLore.mockResolvedValue({ failure });
     pickCharacter.mockReturnValue(birthdayCharacter);
