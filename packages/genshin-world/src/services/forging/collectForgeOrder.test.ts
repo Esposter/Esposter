@@ -31,7 +31,7 @@ describe(collectForgeOrder, () => {
   const RESULT_ID = 104_012;
   const recipe = createEnhancementRecipe();
   const resultDefinition = createMaterialDefinition(RESULT_ID);
-  const names: Readonly<Record<string, string>> = { "1": "Fine Enhancement Ore", "2": "Enhancement Ore" };
+  const names: Readonly<Record<string, string>> = { "1": "a", "2": "b" };
   const materialData: MaterialData = {
     id: RESULT_ID,
     materialType: MaterialType.Exchange,
@@ -229,7 +229,7 @@ describe(collectForgeOrder, () => {
     const result = collectForgeOrder(weaponRecipe, order(1), {
       ...collectArguments,
       now: EPOCH.add({ seconds: UNIT_SECONDS }),
-      weapons: new Map([[WEAPON_ID, { ...weaponData, name: "Dull Blade" }]]),
+      weapons: new Map([[WEAPON_ID, { ...weaponData, name: "a" }]]),
     });
 
     expect(result.inventory.items).toStrictEqual([
@@ -241,7 +241,7 @@ describe(collectForgeOrder, () => {
           destroyReturnMaterialCount: 1,
           destroyRule: DestroyRule.ReturnMaterial,
           id: WEAPON_ID,
-          name: "Dull Blade",
+          name: "a",
           rank: 0,
           rarity: 1,
           stackLimit: 1,
