@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { BREAKPOINTS } from "#configuration/breakpoints";
 import uiPlugin from "#src/plugins/03.ui";
 import { createNuxtApp } from "nuxt/app";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -12,7 +13,7 @@ describe("ui plugin", () => {
   test("a server-rendered app's breakpoints read the screen once its first suspense resolves", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("innerWidth", 1280);
+    vi.stubGlobal("innerWidth", BREAKPOINTS.sm);
     const vueApp = createApp({ render: () => null });
     const nuxtApp = createNuxtApp({ vueApp });
     nuxtApp.payload.serverRendered = true;
