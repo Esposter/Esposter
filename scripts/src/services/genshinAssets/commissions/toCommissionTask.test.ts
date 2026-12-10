@@ -4,7 +4,7 @@ import { toCommissionTask } from "#src/services/genshinAssets/commissions/toComm
 import { describe, expect, test } from "vitest";
 
 describe(toCommissionTask, () => {
-  const ID = 10_100;
+  const ID = 1;
   const PREFERRED_REGION = "mondstadt";
   const row: ExcelDailyTaskRow = {
     centerPosition: "Event_10100",
@@ -14,12 +14,12 @@ describe(toCommissionTask, () => {
     finishProgress: 8,
     finishType: "DAILY_FINISH_MONSTER_NUM",
     id: ID,
-    newGroupVec: [133_003_474],
-    oldGroupVec: [133_003_170],
-    poolId: 1001,
+    newGroupVec: [4],
+    oldGroupVec: [5],
+    poolId: 2,
     questId: 0,
     taskRewardId: 2,
-    titleTextMapHash: 1001,
+    titleTextMapHash: 3,
     type: "DAILY_TASK_SCENE",
   };
 
@@ -33,10 +33,10 @@ describe(toCommissionTask, () => {
       finishProgress: 8,
       id: ID,
       kind: "Scene",
-      nameTextId: "1001",
-      newGroupIds: [133_003_474],
-      oldGroupIds: [133_003_170],
-      poolId: 1001,
+      nameTextId: "3",
+      newGroupIds: [4],
+      oldGroupIds: [5],
+      poolId: 2,
       preferredRegion: PREFERRED_REGION,
       questId: "",
       rewardTier: 2,
@@ -54,10 +54,10 @@ describe(toCommissionTask, () => {
       id: ID,
       newGroupVec: [],
       oldGroupVec: [],
-      poolId: 1001,
+      poolId: 2,
       questId: 7,
       taskRewardId: 2,
-      titleTextMapHash: 1002,
+      titleTextMapHash: 6,
     };
 
     expect(toCommissionTask(questRow, PREFERRED_REGION)).toStrictEqual({
@@ -68,10 +68,10 @@ describe(toCommissionTask, () => {
       finishProgress: 1,
       id: ID,
       kind: "Quest",
-      nameTextId: "1002",
+      nameTextId: "6",
       newGroupIds: [],
       oldGroupIds: [],
-      poolId: 1001,
+      poolId: 2,
       preferredRegion: PREFERRED_REGION,
       questId: "7",
       rewardTier: 2,
@@ -83,7 +83,7 @@ describe(toCommissionTask, () => {
     expect(() =>
       toCommissionTask({ ...row, finishType: "DAILY_FINISH_UNKNOWN" }, PREFERRED_REGION),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: 10100, has the type DAILY_TASK_SCENE and the finish DAILY_FINISH_UNKNOWN, which the maps do not name]`,
+      `[InvalidOperationError: Invalid operation: Read, name: 1, has the type DAILY_TASK_SCENE and the finish DAILY_FINISH_UNKNOWN, which the maps do not name]`,
     );
   });
 });

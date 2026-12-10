@@ -1,5 +1,6 @@
 import { readEnemyWikiPages } from "#src/services/genshinAssets/enemies/readEnemyWikiPages";
 import { toWikiPageCachePath } from "#src/services/genshinAssets/enemies/toWikiPageCachePath";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -15,7 +16,7 @@ describe(readEnemyWikiPages, () => {
   let cacheDirectory: string;
 
   beforeEach(async () => {
-    cacheDirectory = await mkdtemp(join(tmpdir(), "enemy-wiki-pages-"));
+    cacheDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(async () => {

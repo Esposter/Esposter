@@ -6,6 +6,7 @@ import {
 } from "#src/services/genshinAssets/enemies/constants";
 import { AVATAR_OF_LAVA_DROPS_ENTRY, DROPS_TEMPLATE_PAGE } from "#src/services/genshinAssets/enemies/constants.test";
 import { writeWikiPage } from "#src/services/genshinAssets/enemies/writeWikiPage.test";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { EnemyKindId, EnemyType } from "genshin-world/definitions";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -131,7 +132,7 @@ describe(buildEnemyDropSources, () => {
   let cacheDirectory: string;
 
   beforeEach(async () => {
-    cacheDirectory = await mkdtemp(join(tmpdir(), "enemy-drop-sources-"));
+    cacheDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
     await writeWikiPage(cacheDirectory, DROPS_TABLE_WIKI_MODULE_TITLE, DROPS_MODULE);
   });
 

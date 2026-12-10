@@ -2,6 +2,7 @@ import { buildEnemyDropTemplate } from "#src/services/genshinAssets/enemies/buil
 import { DROPS_DATA_WIKI_TITLE, DROPS_TEMPLATE_WIKI_TITLE } from "#src/services/genshinAssets/enemies/constants";
 import { AVATAR_OF_LAVA_DROPS_ENTRY, DROPS_TEMPLATE_PAGE } from "#src/services/genshinAssets/enemies/constants.test";
 import { writeWikiPage } from "#src/services/genshinAssets/enemies/writeWikiPage.test";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -32,7 +33,7 @@ describe(buildEnemyDropTemplate, () => {
   let cacheDirectory: string;
 
   beforeEach(async () => {
-    cacheDirectory = await mkdtemp(join(tmpdir(), "enemy-drop-templates-"));
+    cacheDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
     await writeWikiPage(cacheDirectory, DROPS_TEMPLATE_WIKI_TITLE, DROPS_TEMPLATE_PAGE);
     await writeWikiPage(cacheDirectory, DROPS_DATA_WIKI_TITLE, DROPS_DATA);
   });
