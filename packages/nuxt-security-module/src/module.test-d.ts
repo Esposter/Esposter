@@ -18,9 +18,9 @@ describe("route rules security key", () => {
   test("a security key with an option the module does not have is refused", () => {
     expect.hasAssertions();
 
-    // @ts-expect-error the module has no option named `bogus`
-    const routeRules: NuxtConfig["routeRules"] = { "/admin/**": { security: { bogus: true } } };
+    // @ts-expect-error the module has no option named `a`
+    const routeRules: NuxtConfig["routeRules"] = { "/admin/**": { security: { a: true } } };
 
-    expect(routeRules).toStrictEqual({ "/admin/**": { security: { bogus: true } } });
+    expect(routeRules).toStrictEqual({ "/admin/**": { security: { a: true } } });
   });
 });

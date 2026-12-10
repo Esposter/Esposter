@@ -2,7 +2,7 @@ import type { Nuxt } from "@nuxt/schema";
 import type { Nitro } from "nitro/types";
 
 import { SRI_HASHES_TEMPLATE_FILENAME } from "#src/constants";
-import { SCRIPT_HASH } from "#src/constants.test";
+import { DEV_SERVER_URL, SCRIPT_HASH } from "#src/constants.test";
 import securityModule from "#src/module";
 import { setupTemporaryDirectory } from "#src/setupTemporaryDirectory.test";
 import { addServerTemplate } from "@nuxt/kit";
@@ -36,7 +36,7 @@ describe(securityModule, () => {
       _version: "5.0.0",
       callHook: () => Promise.resolve(),
       hook: (name: string, hook: (nitro: Nitro) => Promise<void>) => hooks.set(name, hook),
-      options: { dev: false, devServer: { url: "http://localhost:3000" }, routeRules: {}, runtimeConfig: {}, vite: {} },
+      options: { dev: false, devServer: { url: DEV_SERVER_URL }, routeRules: {}, runtimeConfig: {}, vite: {} },
     } as unknown as Nuxt;
     await securityModule({}, nuxt);
 
