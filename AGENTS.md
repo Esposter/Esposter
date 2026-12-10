@@ -117,6 +117,7 @@ Every feature is described under `openspec/`, and where its folder lives says wh
 | Reviewing anything — lanes, scope, findings, the stop rule                         | `code-review` skill                                          |
 | Static files — bundled under `app/assets`, or fixed under `public`                 | `openspec/specs/architecture/static-assets/design.md`        |
 | Enforcing a rule — construction, primitive, build, lint, test, then prose          | `openspec/specs/architecture/enforcement-ladder/design.md`   |
+| Never blocked — ship what works now, mark what waits on others with an `@TODO`     | `todos` skill                                                |
 | Lint directives — the four kinds a reason opens with, and the admission test       | `openspec/specs/architecture/lint-directives/design.md`      |
 | Architecture compass — infer or derive from the code, never declare beside it      | `openspec/specs/architecture/write-once/design.md`           |
 | Screen state — the store action sets it, a bus listener never does                 | `openspec/specs/architecture/store-owned-ui-state/design.md` |

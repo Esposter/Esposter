@@ -14,6 +14,10 @@ An `@TODO` marks a workaround the repository carries because something outside i
 - **A pull request to another project's repository, or a fork made for one.** Each one spends a maintainer's review time on a change they never asked for, and for now we keep that cost off them, even when the ask is to fix the gap. A gap only upstream can close goes to the user as its cause, the fix and the evidence. In the repo, it waits as a marker on the upstream record when a workaround is carried, or in the unfiled form when no record exists. A session files the issue once its reproduction holds and the tracker has no issue with the same cause, which takes a comment instead ("When no issue exists yet"), and `pnpm ai:todos:report` lists every unfiled marker still to file; the report is drafted as `references/upstream-reports.md` says.
 - **A condition in words in place of the link** — "once nuxt fixes its types", "in nitro v3". Nobody can check it, so it reads the same the day the condition is met as the day it was written; the link is what a later reader opens to find out.
 
+## Never blocked
+
+A gap outside the repository never holds a change back. Take the form that works today — an override, an option held off, a less tidy spelling, a documented limit — ship it with its marker, and leave the cleaner form to the day the link resolves. A change is not parked, narrowed or reverted to wait for the tidy version. Where only part of a change meets the gap, that part carries the marker and the rest lands. Our own part that cannot be finished now goes to the change's tasks, never to a marker, and the rest lands the same way.
+
 ## The form
 
 The marker is followed by the link and nothing else first — `scripts/src/workspace/docs/todos.test.ts` fails any tracked file, prose aside, where it is not:
