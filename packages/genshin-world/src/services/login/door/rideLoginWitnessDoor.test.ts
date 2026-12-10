@@ -43,10 +43,10 @@ describe("rideLoginWitnessDoor", () => {
     const copy = takeOne(rideLoginWitnessDoor(family, doorPieces));
     door.updateMatrixWorld(true);
     const rest = copy.getWorldPosition(new Vector3());
-    takeOne(doorPieces.slice(1)).position.set(0, -6, 0);
+    takeOne(doorPieces.slice(1)).position.set(0, -1, 0);
     door.updateMatrixWorld(true);
 
-    expect(round(copy.getWorldPosition(new Vector3()).sub(rest).toArray())).toStrictEqual([0, -6, 0]);
+    expect(round(copy.getWorldPosition(new Vector3()).sub(rest).toArray())).toStrictEqual([0, -1, 0]);
   });
 });
 
@@ -84,12 +84,12 @@ describe("followLoginWitnessDoor", () => {
     const copy = takeOne(rideLoginWitnessDoor(family, doorPieces));
     family.position.set(0.5, 0.25, 0);
     followLoginWitnessDoor(family, doorPieces, doorRest);
-    family.position.set(0, 2, 0);
+    family.position.set(0, 1, 0);
     followLoginWitnessDoor(family, doorPieces, doorRest);
     door.updateMatrixWorld(true);
 
     expect(toRounded(copy.matrixWorld)).toStrictEqual(
-      toRounded(new Matrix4().makeTranslation(0, 2, 0).multiply(part.matrix)),
+      toRounded(new Matrix4().makeTranslation(0, 1, 0).multiply(part.matrix)),
     );
   });
 });
