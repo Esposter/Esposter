@@ -8,7 +8,7 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { DRAG_PREVIEW_NODE_ID } from "#src/services/pageBuilder/withDragPreview";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // A page holding one text node under the test id, the node the hover outline names
 const setTextDocument = () => {
@@ -21,6 +21,14 @@ const setTextDocument = () => {
 };
 
 describe("pageBuilderCanvasOverlays", () => {
+  beforeEach(() => {
+    // A frame's animation frame runs at once here, so the outline is drawn before the assertion reads it
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
+      callback(0);
+      return 0;
+    });
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -32,11 +40,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("hovering a node outlines it", async () => {
     expect.hasAssertions();
 
-    // A frame's animation frame runs at once here, so the outline is drawn before the assertion reads it
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -65,10 +68,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("a selected node gets a selection outline, not a hover one", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -95,10 +94,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("a dragged block is outlined where its preview is drawn, in place of the drop line", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -126,10 +121,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("hovering a text node names it on its outline", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
@@ -153,10 +144,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("a node at the top edge of the canvas shows its name", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 0, 80, 20));
     setTextDocument();
@@ -184,10 +171,6 @@ describe("pageBuilderCanvasOverlays", () => {
   test("the name leaves when the pointer leaves the node", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-      callback(0);
-      return 0;
-    });
     const element = document.createElement("div");
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
