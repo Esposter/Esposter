@@ -31,6 +31,23 @@ describe("sceneCanvas", () => {
     expect(wrapper.find("canvas").exists()).toBe(true);
   });
 
+  test("a renderer that fails to be made is reported through the error event", async () => {
+    expect.hasAssertions();
+
+    const error = new Error("no renderer");
+    const wrapper = mount(SceneCanvas, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => {
+          throw error;
+        },
+      },
+    });
+    await flushPromises();
+
+    expect(wrapper.emitted("error")).toStrictEqual([[error]]);
+  });
+
   test("a clear alpha is set on the renderer the factory made", async () => {
     expect.hasAssertions();
 

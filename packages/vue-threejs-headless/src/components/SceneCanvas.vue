@@ -17,7 +17,7 @@ interface Props {
 
 defineSlots<{ default: () => unknown }>();
 const { clearAlpha, createRenderer, hasShadows, pixelRatio, renderMode, toneMapping } = defineProps<Props>();
-const emit = defineEmits<{ ready: [] }>();
+const emit = defineEmits<{ error: [error: unknown]; ready: [] }>();
 const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 // The renderer and the canvas's clear alpha, shadows and tone mapping are read at mount. The render mode and the pixel
 // Ratio are read on each change, so a changed range or mode reaches the next frame
@@ -27,6 +27,11 @@ const context = useSceneCanvas(canvas, {
   hasShadows,
   onReady: () => {
     emit("ready");
+  },
+  // A failure is logged, as the canvas logs it by default, and emitted, so a host that waits on the canvas can move on
+  onError: (error) => {
+    console.error(error);
+    emit("error", error);
   },
   pixelRatio: () => pixelRatio,
   renderMode: () => renderMode,
