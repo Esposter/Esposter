@@ -7,7 +7,7 @@ describe(parseWholeCount, () => {
     expect.hasAssertions();
 
     expect(parseWholeCount("0", TEST_FILENAME, 0)).toBe(0);
-    expect(parseWholeCount("2", TEST_FILENAME, 1)).toBe(2);
+    expect(parseWholeCount("20", TEST_FILENAME, 1)).toBe(20);
   });
 
   test("a blank count is refused rather than read as 0", () => {
