@@ -9,6 +9,7 @@ import { createGroupChain } from "#shared/services/dashboard/createGroupChain.te
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
 import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
 import DashboardPaletteTile from "#src/components/Dashboard/Palette/Tile.vue";
+import { DASHBOARD_EDITOR_ROW_HEIGHT, DASHBOARD_NO_COLUMNS } from "#src/services/dashboard/constants";
 import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
@@ -29,7 +30,7 @@ const loadDashboard = (visuals: Visual[] = []) => {
 
 describe("dashboardPaletteTile", () => {
   const pointerId = 1;
-  const columnNumber = 12;
+  const columnNumber = DASHBOARD_NO_COLUMNS;
   const gridWidth = 970;
   // With the grid's padding and columns, this point lands in the third column of the first row
   const cellPoint = { x: 170, y: 10 };
@@ -37,7 +38,14 @@ describe("dashboardPaletteTile", () => {
   const createGrid = async (visuals: Visual[] = [], collision: CollisionMode = CollisionMode.Push) => {
     const grid = await mountSuspended(DashboardGrid, {
       attachTo: document.body,
-      props: { collision, columnNumber, compactType: CompactType.Vertical, isEditable: true, rowHeight: 40, visuals },
+      props: {
+        collision,
+        columnNumber,
+        compactType: CompactType.Vertical,
+        isEditable: true,
+        rowHeight: DASHBOARD_EDITOR_ROW_HEIGHT,
+        visuals,
+      },
     });
     onTestFinished(() => {
       grid.unmount();
@@ -174,7 +182,7 @@ describe("dashboardPaletteTile", () => {
         columnNumber,
         compactType: CompactType.Vertical,
         isEditable: true,
-        rowHeight: 40,
+        rowHeight: DASHBOARD_EDITOR_ROW_HEIGHT,
         visuals: [],
       },
     });
@@ -218,7 +226,7 @@ describe("dashboardPaletteTile", () => {
         columnNumber,
         compactType: CompactType.Vertical,
         isEditable: true,
-        rowHeight: 40,
+        rowHeight: DASHBOARD_EDITOR_ROW_HEIGHT,
         visuals: [child],
       },
     });

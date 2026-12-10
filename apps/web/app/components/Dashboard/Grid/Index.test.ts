@@ -6,6 +6,7 @@ import { MAX_VISUAL_GROUP_DEPTH } from "#shared/services/dashboard/constants";
 import { createGroupChain } from "#shared/services/dashboard/createGroupChain.test";
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
 import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
+import { DASHBOARD_EDITOR_ROW_HEIGHT, DASHBOARD_NO_COLUMNS } from "#src/services/dashboard/constants";
 import { readTileRectangles } from "#src/services/dashboard/grid/readTileRectangles.test";
 import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
@@ -30,11 +31,11 @@ vi.mock(import("vue-grid-layout-headless"), async (importOriginal) => {
 describe("dashboardGrid", () => {
   // Twelve columns across 970px with the dashboard's 10px gap and padding start 80px apart, and rows 40px high 50px
   // Apart
-  const columnNumber = 12;
+  const columnNumber = DASHBOARD_NO_COLUMNS;
   const gridWidth = 970;
   const columnPitch = 80;
   const pointerId = 1;
-  const rowHeight = 40;
+  const rowHeight = DASHBOARD_EDITOR_ROW_HEIGHT;
   const collision = CollisionMode.Push;
   const compactType = CompactType.Vertical;
 
