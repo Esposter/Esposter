@@ -15,18 +15,16 @@ describe(prependNoneSelectItem, () => {
     expect.hasAssertions();
 
     const items: UiSelectItem<string>[] = [
-      { meaning: UiIconMeaning.Columns, title: "Name", value: "name" },
-      { meaning: UiIconMeaning.Columns, title: "Age", value: "age" },
+      { meaning: UiIconMeaning.Columns, title: "a", value: "a" },
+      { meaning: UiIconMeaning.Columns, title: "b", value: "b" },
     ];
 
-    expect(prependNoneSelectItem(items).map(({ title }) => title)).toStrictEqual(["None", "Name", "Age"]);
+    expect(prependNoneSelectItem(items).map(({ title }) => title)).toStrictEqual(["None", "a", "b"]);
   });
 
   test("the empty choice takes the title its select gives it", () => {
     expect.hasAssertions();
 
-    expect(prependNoneSelectItem([], "Never")).toStrictEqual([
-      { meaning: UiIconMeaning.None, title: "Never", value: "" },
-    ]);
+    expect(prependNoneSelectItem([], "a")).toStrictEqual([{ meaning: UiIconMeaning.None, title: "a", value: "" }]);
   });
 });

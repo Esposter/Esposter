@@ -15,7 +15,7 @@ describe("uiRules", () => {
   });
 
   // A field of spaces is empty once trimmed, so `required` refuses it as it refuses an empty one
-  test.each(["", "   "])("refuses a field it requires that holds %j", (value) => {
+  test.each(["", " "])("refuses a field it requires that holds %j", (value) => {
     expect.hasAssertions();
     expect(UiRules.required()(value)).toBe("This field is required");
   });
