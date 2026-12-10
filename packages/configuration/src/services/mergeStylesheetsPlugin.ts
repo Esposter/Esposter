@@ -3,13 +3,12 @@ import type { Plugin } from "rolldown";
 import { STYLESHEET_BUNDLE_NAME, STYLESHEET_REQUEST_REGEX } from "#src/services/constants";
 import { mergeStylesheets } from "#src/services/mergeStylesheets";
 
+// An inline stylesheet import is a JavaScript string, not a rule the bundle joins
+const INLINE_QUERY_REGEX = /[?&]inline\b/u;
 // The CSS of an unbundled build is joined into one `style.css` by tsdown as rolldown renders each chunk, and rolldown
 // Renders chunks in parallel, so the rules' order moved between builds of one tree. This plugin records each
 // Stylesheet's source and the chunks that render it, then writes `style.css` again in module-id order. It runs `post`,
 // After tsdown's own generate step, so the file it replaces is the one tsdown emitted
-// An inline stylesheet import is a JavaScript string, not a rule the bundle joins
-const INLINE_QUERY_REGEX = /[?&]inline\b/u;
-
 export const mergeStylesheetsPlugin = (): Plugin => {
   const sources = new Map<string, string>();
   const renderedSources = new Map<string, string>();
