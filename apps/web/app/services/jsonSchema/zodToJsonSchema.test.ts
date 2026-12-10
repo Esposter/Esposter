@@ -45,10 +45,10 @@ describe(zodToJsonSchema, () => {
   test("prettifies enum-style meta title to spaced title case", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ type: z.string().meta({ title: ColumnTransformationType.ConvertTo }) });
+    const schema = z.object({ a: z.string().meta({ title: ColumnTransformationType.ConvertTo }) });
     const result = zodToJsonSchema(schema);
 
-    expect(result.properties?.type).toStrictEqual({ title: "Convert To", type: "string" });
+    expect(result.properties?.a).toStrictEqual({ title: "Convert To", type: "string" });
   });
 
   test("converts anyOf to oneOf within properties", () => {
@@ -208,16 +208,16 @@ describe(zodToJsonSchema, () => {
   test("omits optional fields from required", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ description: z.string().optional(), name: z.string() });
+    const schema = z.object({ a: z.string().optional(), b: z.string() });
     const result = zodToJsonSchema(schema);
 
-    expect(result.required).toStrictEqual(["name"]);
+    expect(result.required).toStrictEqual(["b"]);
   });
 
   test("returns undefined required when all fields are optional", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ name: z.string().optional() });
+    const schema = z.object({ a: z.string().optional() });
     const result = zodToJsonSchema(schema);
 
     expect(result.required).toBeUndefined();
@@ -245,27 +245,27 @@ describe(zodToJsonSchema, () => {
   test("does not set layout when no layout meta are provided", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ name: z.string().meta({ title: "Name" }) });
+    const schema = z.object({ a: z.string().meta({ title: "a" }) });
     const result = zodToJsonSchema(schema);
 
-    expect(result.properties?.name).not.toHaveProperty("layout");
+    expect(result.properties?.a).not.toHaveProperty("layout");
   });
 
   test("carries a resource link's type into its schema", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ surveyId: createResourceLinkSchema(ResourceLinkType.Survey) });
+    const schema = z.object({ a: createResourceLinkSchema(ResourceLinkType.Survey) });
     const result = zodToJsonSchema(schema);
 
-    expect(result.properties?.surveyId).toHaveProperty(RESOURCE_LINK_TYPE_KEYWORD, ResourceLinkType.Survey);
+    expect(result.properties?.a).toHaveProperty(RESOURCE_LINK_TYPE_KEYWORD, ResourceLinkType.Survey);
   });
 
   test("does not set a resource link type on a plain id", () => {
     expect.hasAssertions();
 
-    const schema = z.object({ surveyId: z.uuidv7() });
+    const schema = z.object({ a: z.uuidv7() });
     const result = zodToJsonSchema(schema);
 
-    expect(result.properties?.surveyId).not.toHaveProperty(RESOURCE_LINK_TYPE_KEYWORD);
+    expect(result.properties?.a).not.toHaveProperty(RESOURCE_LINK_TYPE_KEYWORD);
   });
 });
