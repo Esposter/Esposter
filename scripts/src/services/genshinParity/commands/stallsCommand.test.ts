@@ -17,7 +17,7 @@ describe("stallsCommand", () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "1600"] }),
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "a", "--size", "1600"] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "1600 is not 2 numbers split by x").message}]`,
     );
@@ -28,7 +28,7 @@ describe("stallsCommand", () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "1600x"] }),
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "a", "--size", "1600x"] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "1600x holds an empty entry, not a number").message}]`,
     );
@@ -39,7 +39,7 @@ describe("stallsCommand", () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "axb"] }),
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "a", "--size", "axb"] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "axb holds a, not a number").message}]`,
     );

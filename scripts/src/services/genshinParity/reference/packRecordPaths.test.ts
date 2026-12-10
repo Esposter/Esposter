@@ -116,11 +116,11 @@ describe(packRecordPaths, () => {
   test("a record with no writer is refused before a path is read", async () => {
     expect.hasAssertions();
 
-    const path = join(directory, "transfer", "mondstadt-gate-walls.zip");
+    const path = join(directory, "transfer", "a.zip");
     const hashedBefore = hashedPaths.length;
 
     await expect(packRecordPaths([path], true, [])).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: transfer/mondstadt-gate-walls.zip, has no row in the record table, so no command writes it and it cannot be packed]`,
+      `[InvalidOperationError: Invalid operation: Read, name: transfer/a.zip, has no row in the record table, so no command writes it and it cannot be packed]`,
     );
     expect(hashedPaths.slice(hashedBefore)).toStrictEqual([]);
   });

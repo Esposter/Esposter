@@ -10,16 +10,11 @@ describe(toParityPassRows, () => {
 
     const result = {
       isHeld: false,
-      measure: {
-        notes: [],
-        readings: [{ gate: 0.228, name: "Towers wavelength", reason: "no detail lobe resolved", unit: "m" }],
-      },
+      measure: { notes: [], readings: [{ gate: 0.228, name: "a", reason: "no detail lobe resolved", unit: "m" }] },
       pass: ParityPass.Shape,
     } satisfies ParityPassResult;
 
-    expect(toParityPassRows(result)).toStrictEqual([
-      "| Shape | Towers wavelength | no detail lobe resolved | 0.2280 |  | no |",
-    ]);
+    expect(toParityPassRows(result)).toStrictEqual(["| Shape | a | no detail lobe resolved | 0.2280 |  | no |"]);
   });
 
   test("a diagnostic prints its value with no gate and no held verdict, after the gated readings", () => {
@@ -28,16 +23,16 @@ describe(toParityPassRows, () => {
     const result = {
       isHeld: true,
       measure: {
-        diagnostics: [{ name: "Towers wavelength, exports", unit: "m", value: 2.56 }],
+        diagnostics: [{ name: "c", unit: "m", value: 2.56 }],
         notes: [],
-        readings: [{ gate: 1, name: "Towers normal", unit: "degrees", value: 0.5 }],
+        readings: [{ gate: 1, name: "b", unit: "degrees", value: 0.5 }],
       },
       pass: ParityPass.Shape,
     } satisfies ParityPassResult;
 
     expect(toParityPassRows(result)).toStrictEqual([
-      "| Shape | Towers normal | 0.5000 | 1 | degrees | yes |",
-      "| Shape | Towers wavelength, exports | 2.5600 | - | m | - |",
+      "| Shape | b | 0.5000 | 1 | degrees | yes |",
+      "| Shape | c | 2.5600 | - | m | - |",
     ]);
   });
 });

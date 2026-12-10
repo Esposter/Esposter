@@ -106,10 +106,7 @@ describe(runParityPasses, () => {
   test("holds a pass on a reading no value could be read for, with its reason", async () => {
     expect.hasAssertions();
 
-    const noOverlap: ParityPassMeasure = {
-      notes: [],
-      readings: [{ gate: 1, name: "", reason: "no overlap", unit: "" }],
-    };
+    const noOverlap: ParityPassMeasure = { notes: [], readings: [{ gate: 1, name: "", reason: "a", unit: "" }] };
     measureInventory.mockResolvedValueOnce(noOverlap);
     const results = await runParityPasses(DerivedAssetComponent.Login);
 
@@ -167,7 +164,7 @@ describe(runParityPasses, () => {
     expect.hasAssertions();
 
     const withDiagnostic: ParityPassMeasure = {
-      diagnostics: [{ name: "wavelength", reason: "no detail lobe resolved", unit: "m" }],
+      diagnostics: [{ name: "b", reason: "no detail lobe resolved", unit: "m" }],
       notes: [],
       readings: held.readings,
     };

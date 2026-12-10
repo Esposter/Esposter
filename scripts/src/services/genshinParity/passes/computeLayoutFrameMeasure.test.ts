@@ -3,7 +3,7 @@ import { FRAME_GATE_PIXELS } from "#src/services/genshinParity/passes/constants"
 import { describe, expect, test } from "vitest";
 
 describe(computeLayoutFrameMeasure, () => {
-  const name = "Bridges";
+  const name = "c";
 
   test("skips a family on a reference whose frame shows none of its parts, read on one that does", () => {
     expect.hasAssertions();

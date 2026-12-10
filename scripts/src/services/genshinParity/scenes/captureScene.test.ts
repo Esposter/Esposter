@@ -11,7 +11,7 @@ vi.mock(import("node:fs/promises"));
 
 describe("captureScene", () => {
   const SCREEN = "a";
-  const PATH = "scene.png";
+  const PATH = "a.png";
 
   test("a capture whose every frame wait is answered is shot", async () => {
     expect.hasAssertions();

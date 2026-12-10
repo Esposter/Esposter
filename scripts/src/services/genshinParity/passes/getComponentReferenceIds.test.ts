@@ -8,14 +8,14 @@ vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), async (
   const { DerivedAssetComponent: Component } = await import("#src/models/genshinAssets/shared/DerivedAssetComponent");
   return {
     ParityReferenceMap: {
-      "login-door": { component: Component.Login, screen: "LoginScreen", wikiTitle: "File:Door.png" },
+      "login-door": { component: Component.Login, screen: "LoginScreen", wikiTitle: "File:a.png" },
       "login-door-backdrop": {
         component: Component.Login,
         isBackdrop: true,
         screen: "LoginScreen",
-        wikiTitle: "File:Backdrop.png",
+        wikiTitle: "File:b.png",
       },
-      "windrise-statue": { component: Component.Windrise, screen: "LoginScreen", wikiTitle: "File:Statue.png" },
+      "windrise-statue": { component: Component.Windrise, screen: "LoginScreen", wikiTitle: "File:c.png" },
     } satisfies Record<string, ParityReference>,
   };
 });

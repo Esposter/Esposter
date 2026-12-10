@@ -27,8 +27,8 @@ vi.mock(import("#src/services/genshinParity/shared/openWitnessPage"), () => ({ o
 
 vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), () => ({
   ParityReferenceMap: {
-    "global-bar": { screen: "WorldScreen", wikiTitle: "File:Global.png" },
-    "own-bar": { poseBar: 7.5, screen: "WorldScreen", wikiTitle: "File:Own.png" },
+    "global-bar": { screen: "WorldScreen", wikiTitle: "File:a.png" },
+    "own-bar": { poseBar: 7.5, screen: "WorldScreen", wikiTitle: "File:b.png" },
   } satisfies Record<string, ParityReference>,
 }));
 
@@ -63,18 +63,12 @@ describe(measureCamera, () => {
       image: Buffer.alloc(0),
       page: {} as Page,
     });
-    solveReferenceCamera.mockResolvedValue({
-      errors: [],
-      names: [],
-      pose: [],
-      rms: undefined,
-      waiting: ["houseFrontLeft"],
-    });
+    solveReferenceCamera.mockResolvedValue({ errors: [], names: [], pose: [], rms: undefined, waiting: ["a"] });
 
     const { notes, readings } = await measureCamera(DerivedAssetComponent.Windrise);
 
     expect(readings).toStrictEqual([]);
-    expect(notes).toStrictEqual(["own-bar waiting on houseFrontLeft", "global-bar waiting on houseFrontLeft"]);
+    expect(notes).toStrictEqual(["own-bar waiting on a", "global-bar waiting on a"]);
   });
 
   test("opens each reference's witness page on the run's parity page root", async () => {

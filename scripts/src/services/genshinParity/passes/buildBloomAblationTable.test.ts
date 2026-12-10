@@ -12,12 +12,12 @@ describe(buildBloomAblationTable, () => {
     expect.hasAssertions();
 
     const rows: BloomAblationRow[] = [
-      { measurement: BloomResize.Display, readings: { "login-door-session": 1.4989 }, structure: DEFAULT_STRUCTURE },
-      { measurement: BloomResize.Source, readings: { "login-door-session": -0.25 }, structure: ROTATED_STRUCTURE },
+      { measurement: BloomResize.Display, readings: { a: 1.4989 }, structure: DEFAULT_STRUCTURE },
+      { measurement: BloomResize.Source, readings: { a: -0.25 }, structure: ROTATED_STRUCTURE },
     ];
     const [header, separator, defaultRow, rotatedRow] = buildBloomAblationTable(rows).split("\n");
 
-    expect(header).toBe("| Prefilter | Tap offset | Blur | Measured at | login-door-session | Mean | Holds |");
+    expect(header).toBe("| Prefilter | Tap offset | Blur | Measured at | a | Mean | Holds |");
     expect(separator).toBe("| --- | --- | --- | --- | --- | --- | --- |");
     expect(defaultRow).toBe("| one tap | 0.5 | separable ×1 | display width | 1.4989 | 1.4989 | no |");
     expect(rotatedRow).toBe("| four taps | 1.0 | rotated ×2 | reference's width, resized | -0.2500 | -0.2500 | yes |");
@@ -27,7 +27,7 @@ describe(buildBloomAblationTable, () => {
     expect.hasAssertions();
 
     const rows: BloomAblationRow[] = [
-      { measurement: BloomResize.Display, readings: { "login-door-session": Infinity }, structure: DEFAULT_STRUCTURE },
+      { measurement: BloomResize.Display, readings: { a: Infinity }, structure: DEFAULT_STRUCTURE },
     ];
 
     expect(buildBloomAblationTable(rows).split("\n")[2]).toBe(

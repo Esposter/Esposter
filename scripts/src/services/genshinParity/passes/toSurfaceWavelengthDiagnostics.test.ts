@@ -6,10 +6,10 @@ describe(toSurfaceWavelengthDiagnostics, () => {
     expect.hasAssertions();
 
     expect(
-      toSurfaceWavelengthDiagnostics({ exportsWavelength: 2.56, family: "Towers", oursWavelength: undefined }),
+      toSurfaceWavelengthDiagnostics({ exportsWavelength: 2.56, family: "a", oursWavelength: undefined }),
     ).toStrictEqual([
-      { name: "Towers surface detail wavelength, exports", unit: "m", value: 2.56 },
-      { name: "Towers surface detail wavelength, ours", reason: "no detail lobe resolved", unit: "m" },
+      { name: "a surface detail wavelength, exports", unit: "m", value: 2.56 },
+      { name: "a surface detail wavelength, ours", reason: "no detail lobe resolved", unit: "m" },
     ]);
   });
 });

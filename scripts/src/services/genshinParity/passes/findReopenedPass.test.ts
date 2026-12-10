@@ -6,8 +6,8 @@ import { toParityPassRows } from "#src/services/genshinParity/passes/toParityPas
 import { describe, expect, test } from "vitest";
 
 describe(findReopenedPass, () => {
-  const HELD_READING = { gate: 1, name: "outline", unit: "px", value: 0.5 };
-  const MISSED_READING = { gate: 1, name: "outline", unit: "px", value: 2 };
+  const HELD_READING = { gate: 1, name: "a", unit: "px", value: 0.5 };
+  const MISSED_READING = { gate: 1, name: "a", unit: "px", value: 2 };
   const toRows = (pass: ParityPass, isHeld: boolean): string[] =>
     toParityPassRows({
       isHeld,
