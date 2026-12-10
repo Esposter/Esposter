@@ -7,7 +7,7 @@ describe(readSurveyLogicPath, () => {
 
     const name = Array.from({ length: 40 }, (_value, index) => `k${index}`).join(".");
 
-    expect(readSurveyLogicPath({ a: 1 }, name)).toBeUndefined();
+    expect(readSurveyLogicPath({ a: 0 }, name)).toBeUndefined();
   });
 
   test("counts a list under a dotted key before a zero for a missing nested one", () => {
