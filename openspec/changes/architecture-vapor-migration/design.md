@@ -77,7 +77,10 @@ Recorded in the order the tasks name them. The baseline is the package on the vi
 - **Baseline, consumer bundle.** The package's entry with every export kept, minified, Vue and three external: 8,697 bytes raw and 3,287 bytes gzipped.
 - **Baseline, bench (20 samples, a 1,000-piece list).** Mounting: mean 98.97 ms, margin ±9.97%. Mounting then reversing: mean 88.88 ms, margin ±7.98%.
 
-The option-on numbers follow in the same format once the switch is measured.
+- **Same tree, option off** (the landed tree, with the `SceneCanvas` layout inline). Package build: 38 modules, 26,367 bytes raw and 11,994 gzipped. Consumer bundle: 8,842 raw and 3,327 gzipped. Bench, 20 samples: mounting mean 81.65 ms, margin ±6.11%; mounting then reversing mean 77.79 ms, margin ±5.62%. The package's suite passes, 68 of 68.
+- **Same tree, option on.** Package build: 38 modules, 32,633 raw (+23.8%) and 14,451 gzipped (+20.5%). Consumer bundle: 11,727 raw (+32.6%) and 4,029 gzipped (+21.1%). Recorded, with no threshold.
+- **Gates, option on.** The package's suite fails 16 of 68 tests, and the render benchmark does not complete, failing with the same `shapeFlag` error. Two causes. First, `@vue/test-utils` 2.6.0 mounts a Vapor root through a virtual-DOM instance that a Vapor root lacks, so `VueWrapper` reads `vm.$.devtoolsRawSetupState` and throws; four `SceneCanvas` tests mount it directly. Second, the scene pieces a test gives the canvas's slot are virtual-DOM vnodes rendered inside a Vapor slot, which raises `shapeFlag`, and the camera a Vapor piece provides does not reach its canvas across that boundary (`SceneCameraMissingError`). Installing `vaporInteropPlugin` on every test mount, as the app's setup does, left the count at 16; mounting the canvas under a virtual-DOM host, as the app mounts its Vapor components, also left it at 16. The test gate and the render gate both miss.
+- **Outcome: the option is off (task 1.4).** The switch is reverted, the tree is the virtual-DOM build again, and its suite passes 68 of 68. The pilot stops here. No Phase 2 batch starts, since each is gated on the pilot. The baseline is taken again after the `vue-threejs-headless` reshape, and the pilot needs the boundary above solved in the tests before it can be measured again.
 
 ## Phase 2: the conversion plan
 

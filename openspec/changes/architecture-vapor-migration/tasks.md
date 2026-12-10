@@ -43,9 +43,11 @@ Each task here is ticked by the commit that lands its code, so the ticks sit wit
 - [x] 1.1 Record the baseline before the option: the package's built output gzipped, and a `*.bench.ts` that mounts a list of 1,000 scene pieces, committed with its `*.bench.md`. Verify: the bench runs and its committed `*.bench.md` holds the 1,000-piece group.
   - Result: the baseline numbers are in the design's Pilot measurements; `SceneList.bench.ts` and its committed `SceneList.bench.md` are in the bench commit.
 - [ ] 1.2 Switch the package on by its own option in `tsdown.config.ts` and `vitest.config.ts`, and nowhere else. Verify: the scenario 'a package switches its components to Vapor with one option' holds on the package's compiled output.
+  - Result: switched, and the compiled `SceneCanvas` is Vapor output. The switch is measured, then reverted at 1.4, so the option is not in the tree.
 - [ ] 1.3 Read the gates after the switch: the package's own suite, the interop boundary and the render benchmark against the baseline, and record the gzipped size with no threshold. Verify: the scenario 'the pilot lands when every gate passes' holds, with each measured number recorded in the design's Pilot measurements.
-- [ ] 1.4 If a gate misses, turn the option off, record the number and its reason, and stop or pick the next smallest package. Verify: the scenario 'a missed gate stops the pilot with its numbers recorded' holds in the design.
-  - Not started: the switch in 1.2 is a conversion, and no option is switched on in the tree. It waits for the owner's go-ahead.
+  - Result: every number is in the design's Pilot measurements, labelled by tree. The suite fails 16 of 68 with the option on, and the render benchmark does not complete. The scenario does not hold, so the box stays open.
+- [x] 1.4 If a gate misses, turn the option off, record the number and its reason, and stop or pick the next smallest package. Verify: the scenario 'a missed gate stops the pilot with its numbers recorded' holds in the design.
+  - Result: the gate missed, so the option is off, the numbers and both causes are in the design, and the pilot stops. The interop proof in `apps/web/app/test/vaporInterop.test.ts` is task 0.5's and is not re-run here.
 
 ## 2. Phase 2: the conversion plan
 
