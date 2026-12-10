@@ -31,6 +31,7 @@
   - Result: the package suite passes; 79 of the 104 `MUST` rows are named by a test, 25 by a reason. The four named tests fail under their broken constructions, and the fixes fail their regression tests with the fix reverted. The engine's manifest names no Vue or TresJS package.
 
 - [ ] 2.4 Pilot one small scene on the package and apply the gate. Verify: 'a piloted scene's parity captures are unchanged', 'a piloted scene's frame time is not worse' and 'a piloted scene's bundle is not larger' each hold on the measurement, and 'a pilot that misses a gate stops the conversion' is the path taken when one does not, with its cause recorded in the design. Once the pilot runs against TresJS, 'an audited defect fixed in the package fails against TresJS first' holds for each named test.
+  - Result: not converted in this session. The reshape (5.x) is landed, and the test-utils preview run on it is recorded in the design's pilot record: option on, 17 of 75 fail, the suite does not mount, so the option stays off. The bundle is recorded, not gated, per the owner. The conversion itself (B1) and the parity and frame-time reads are open.
 
 ## 3. Convert the rest, measure against TresJS, then replace it
 
