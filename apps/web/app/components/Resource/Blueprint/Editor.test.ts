@@ -61,10 +61,10 @@ describe("resourceBlueprintEditor", () => {
   test("importing a manifest fills the editor with the imported text", async () => {
     expect.hasAssertions();
 
-    const importedManifest = { entries: [{ key: "notes", name: "Kickoff", type: ResourceType.Note }], parameters: [] };
+    const importedManifest = { entries: [{ key: "a", name: "a", type: ResourceType.Note }], parameters: [] };
     const importedJson = JSON.stringify(importedManifest, null, 2);
     vi.mocked(showOpenFilePicker).mockResolvedValue([
-      { getFile: () => Promise.resolve(new File([importedJson], "Launch.json")) },
+      { getFile: () => Promise.resolve(new File([importedJson], "a.json")) },
     ] as never);
     const component = await mountSuspended(ResourceBlueprintEditor);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
@@ -79,9 +79,9 @@ describe("resourceBlueprintEditor", () => {
   test("deploy stays disabled until an imported manifest is saved", async () => {
     expect.hasAssertions();
 
-    const importedManifest = { entries: [{ key: "notes", name: "Kickoff", type: ResourceType.Note }], parameters: [] };
+    const importedManifest = { entries: [{ key: "a", name: "a", type: ResourceType.Note }], parameters: [] };
     vi.mocked(showOpenFilePicker).mockResolvedValue([
-      { getFile: () => Promise.resolve(new File([JSON.stringify(importedManifest)], "Launch.json")) },
+      { getFile: () => Promise.resolve(new File([JSON.stringify(importedManifest)], "a.json")) },
     ] as never);
     const { promise: saveRequested, resolve: signalSaveRequested } = Promise.withResolvers<void>();
     const { promise: saveReleased, resolve: releaseSave } = Promise.withResolvers<void>();
@@ -125,9 +125,9 @@ describe("resourceBlueprintEditor", () => {
   test("saving an imported manifest keeps the previous one in version history", async () => {
     expect.hasAssertions();
 
-    const importedManifest = { entries: [{ key: "notes", name: "Kickoff", type: ResourceType.Note }], parameters: [] };
+    const importedManifest = { entries: [{ key: "a", name: "a", type: ResourceType.Note }], parameters: [] };
     vi.mocked(showOpenFilePicker).mockResolvedValue([
-      { getFile: () => Promise.resolve(new File([JSON.stringify(importedManifest)], "Launch.json")) },
+      { getFile: () => Promise.resolve(new File([JSON.stringify(importedManifest)], "a.json")) },
     ] as never);
     const writes: string[] = [];
     trpcMsw.resource.saveResourceRevision.mutation(() => {
@@ -159,10 +159,8 @@ describe("resourceBlueprintEditor", () => {
     expect.hasAssertions();
 
     trpcMsw.blueprint.readResourceContent.query(() => ({
-      entries: [{ key: "a", name: "{{parameter:region}}", type: ResourceType.Webpage }],
-      parameters: [
-        { allowedValues: ["North", "South"], defaultValue: "North", description: "", key: "region", title: "" },
-      ],
+      entries: [{ key: "a", name: "{{parameter:a}}", type: ResourceType.Webpage }],
+      parameters: [{ allowedValues: ["a", " "], defaultValue: "a", description: "", key: "a", title: "" }],
     }));
     const component = await mountSuspended(ResourceBlueprintEditor);
     const deployButton = component.findAll("button").find((button) => button.text() === "Deploy");
@@ -172,9 +170,9 @@ describe("resourceBlueprintEditor", () => {
     const choice = component.findComponent(UiSelect).props() as { items: UiMenuItem<string>[]; modelValue: string };
 
     expect(choice.items).toStrictEqual([
-      { title: "North", value: "North" },
-      { title: "South", value: "South" },
+      { title: "a", value: "a" },
+      { title: " ", value: " " },
     ]);
-    expect(choice.modelValue).toBe("North");
+    expect(choice.modelValue).toBe("a");
   });
 });

@@ -18,7 +18,7 @@ describe("resourceNoteDialogs", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const importedDoc: JSONContent = {
-    content: [{ content: [{ text: "imported", type: "text" }], type: "paragraph" }],
+    content: [{ content: [{ text: "a", type: "text" }], type: "paragraph" }],
     type: "doc",
   };
 
@@ -48,7 +48,7 @@ describe("resourceNoteDialogs", () => {
     openPreview(resourceId, importedDoc);
     await flushPromises();
 
-    expect(wrapper.get(".rich-text-content").text()).toBe("imported");
+    expect(wrapper.get(".rich-text-content").text()).toBe("a");
     expect(note.value.doc).toStrictEqual(EMPTY_NOTE_DOC);
   });
 
@@ -69,7 +69,7 @@ describe("resourceNoteDialogs", () => {
     const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
     assert.exists(importButton);
 
-    expect(wrapper.get("[ui-region-body]").text()).toBe("imported");
+    expect(wrapper.get("[ui-region-body]").text()).toBe("a");
     expect(importButton.element.closest("[ui-region-footer]")).not.toBeNull();
   });
 
