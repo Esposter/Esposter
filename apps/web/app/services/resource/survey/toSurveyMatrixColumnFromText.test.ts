@@ -10,12 +10,12 @@ describe("toSurveyMatrixColumnFromText", () => {
 
   test("a typed title makes a text column named and titled by the title, trimmed", () => {
     expect.hasAssertions();
-    expect(toSurveyMatrixColumnFromText(" Rating ")).toStrictEqual({
+    expect(toSurveyMatrixColumnFromText(" a ")).toStrictEqual({
       cellType: SurveyMatrixCellType.Text,
       choices: [],
       isRequired: false,
-      name: "Rating",
-      title: "Rating",
+      name: "a",
+      title: "a",
     });
   });
 });

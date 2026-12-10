@@ -31,7 +31,7 @@ describe(parseSurveyConditionRows, () => {
       "an empty test beside a comparison",
       [
         { operator: SurveyConditionOperator.NotEmpty, questionName: "a", value: "" },
-        { operator: SurveyConditionOperator.LessOrEquals, questionName: "b", value: 1.5 },
+        { operator: SurveyConditionOperator.LessOrEquals, questionName: "b", value: 0.1 },
       ],
       SurveyConditionJoin.Or,
     ],

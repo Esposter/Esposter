@@ -52,7 +52,7 @@ describe(getSurveyInsertTarget, () => {
     expect.hasAssertions();
 
     const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestPanelDynamic("panel", [createSurveyTestQuestion("question1")])]),
+      createSurveyTestPage([createSurveyTestPanelDynamic("panel", [createSurveyTestQuestion("a")])]),
     ]);
 
     expect(

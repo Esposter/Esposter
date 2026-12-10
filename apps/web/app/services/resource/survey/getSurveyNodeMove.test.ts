@@ -15,7 +15,7 @@ describe(getSurveyNodeMove, () => {
     expect.hasAssertions();
 
     const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestQuestion("question1"), createSurveyTestQuestion("question2")]),
+      createSurveyTestPage([createSurveyTestQuestion("a"), createSurveyTestQuestion(" ")]),
     ]);
 
     expect(getSurveyNodeMove(document, nodePointer, moveType)).toStrictEqual({ operations: [], refusal });
@@ -25,7 +25,7 @@ describe(getSurveyNodeMove, () => {
     expect.hasAssertions();
 
     const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestQuestion("question1"), createSurveyTestQuestion("question2")]),
+      createSurveyTestPage([createSurveyTestQuestion("a"), createSurveyTestQuestion(" ")]),
     ]);
     const { operations, refusal } = getSurveyNodeMove(document, "/content/0/props/children/0", SurveyNodeMoveType.Down);
 

@@ -10,11 +10,11 @@ describe("toSurveyMultipleTextItemFromText", () => {
 
   test("a typed name makes a text item named and titled by the name, trimmed", () => {
     expect.hasAssertions();
-    expect(toSurveyMultipleTextItemFromText(" Email ")).toStrictEqual({
+    expect(toSurveyMultipleTextItemFromText(" a ")).toStrictEqual({
       inputType: SurveyMultipleTextItemInputType.Text,
       isRequired: false,
-      name: "Email",
-      title: "Email",
+      name: "a",
+      title: "a",
     });
   });
 });
