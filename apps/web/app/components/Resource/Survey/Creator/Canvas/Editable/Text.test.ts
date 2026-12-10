@@ -8,13 +8,13 @@ describe("resourceSurveyCreatorCanvasEditableText", () => {
     expect.hasAssertions();
 
     const component = await mountSuspended(ResourceSurveyCreatorCanvasEditableText, {
-      props: { label: "Title", modelValue: "first" },
+      props: { label: "Title", modelValue: "a" },
     });
     await component.get("button").trigger("click");
-    await component.get("input").setValue("second");
+    await component.get("input").setValue(" ");
     await component.get("input").trigger("keydown", { key: "Escape" });
 
-    expect(component.get("button").text()).toBe("first");
+    expect(component.get("button").text()).toBe("a");
     expect(component.emitted("update:modelValue")).toBeUndefined();
   });
 });

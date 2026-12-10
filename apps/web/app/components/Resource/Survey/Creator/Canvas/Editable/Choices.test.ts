@@ -29,7 +29,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
   test("enter in the last choice adds one", async () => {
     expect.hasAssertions();
 
-    const surveyCreatorStore = loadChoiceQuestion([{ text: "first", value: 1 }]);
+    const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
@@ -38,7 +38,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
 
     expect(document.value).toStrictEqual(
       createSurvey([
-        { text: "first", value: 1 },
+        { text: "a", value: 1 },
         { text: "", value: 2 },
       ]),
     );
@@ -49,8 +49,8 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     expect.hasAssertions();
 
     const surveyCreatorStore = loadChoiceQuestion([
-      { text: "first", value: 1 },
-      { text: "second", value: 2 },
+      { text: "a", value: 1 },
+      { text: " ", value: 2 },
     ]);
     const { document } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
@@ -59,13 +59,13 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     await component.get('input[aria-label="Choice 2"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
 
-    expect(document.value).toStrictEqual(createSurvey([{ text: "first", value: 1 }]));
+    expect(document.value).toStrictEqual(createSurvey([{ text: "a", value: 1 }]));
   });
 
   test("a choice added and left empty is removed on focus leaving it", async () => {
     expect.hasAssertions();
 
-    const surveyCreatorStore = loadChoiceQuestion([{ text: "first", value: 1 }]);
+    const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
@@ -74,13 +74,13 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     await component.get('input[aria-label="Choice 2"]').trigger("focusout");
     await flushPromises();
 
-    expect(document.value).toStrictEqual(createSurvey([{ text: "first", value: 1 }]));
+    expect(document.value).toStrictEqual(createSurvey([{ text: "a", value: 1 }]));
   });
 
   test("a choice restored later with the value an added row held opens closed", async () => {
     expect.hasAssertions();
 
-    loadChoiceQuestion([{ text: "first", value: 1 }]);
+    loadChoiceQuestion([{ text: "a", value: 1 }]);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
@@ -89,7 +89,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     await flushPromises();
     useSurveyCreatorCommands().updateNodeProps("/content/0/props/children/0", {
       choices: [
-        { text: "first", value: 1 },
+        { text: "a", value: 1 },
         { text: "", value: 2 },
       ],
     });
@@ -101,7 +101,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
   test("the last choice cannot be removed", async () => {
     expect.hasAssertions();
 
-    const surveyCreatorStore = loadChoiceQuestion([{ text: "first", value: 1 }]);
+    const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
@@ -109,16 +109,16 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
 
-    expect(document.value).toStrictEqual(createSurvey([{ text: "first", value: 1 }]));
-    expect(findChoice(component, 1).text()).toBe("first");
+    expect(document.value).toStrictEqual(createSurvey([{ text: "a", value: 1 }]));
+    expect(findChoice(component, 1).text()).toBe("a");
   });
 
   test("alt and the arrow keys reorder a choice", async () => {
     expect.hasAssertions();
 
     const surveyCreatorStore = loadChoiceQuestion([
-      { text: "first", value: 1 },
-      { text: "second", value: 2 },
+      { text: "a", value: 1 },
+      { text: " ", value: 2 },
     ]);
     const { document } = storeToRefs(surveyCreatorStore);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
@@ -127,8 +127,8 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
 
     expect(document.value).toStrictEqual(
       createSurvey([
-        { text: "second", value: 2 },
-        { text: "first", value: 1 },
+        { text: " ", value: 2 },
+        { text: "a", value: 1 },
       ]),
     );
   });

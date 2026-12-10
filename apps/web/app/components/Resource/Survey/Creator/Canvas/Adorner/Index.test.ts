@@ -25,9 +25,9 @@ const findMenuItem = (component: VueWrapper, title: string) =>
 
 describe("resourceSurveyCreatorCanvasAdorner", () => {
   const choices: SurveyChoice[] = [
-    { text: "one", value: 1 },
-    { text: "two", value: 2 },
-    { text: "three", value: 3 },
+    { text: "", value: 1 },
+    { text: " ", value: 2 },
+    { text: "a", value: 3 },
   ];
   const radioGroup = { props: { choices, id: "question", name: "question" }, type: SurveyNodeType.RadioGroup };
   const textQuestion = { props: { id: "first", name: "first" }, type: SurveyNodeType.Text };

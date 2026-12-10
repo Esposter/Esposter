@@ -37,11 +37,11 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     useSurveyCreatorCommands().select(FIRST_POINTER);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await component.get('button[aria-label="Title"]').trigger("click");
-    await component.get('input[aria-label="Title"]').setValue("Why");
+    await component.get('input[aria-label="Title"]').setValue("a");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
 
-    expect(document.value).toStrictEqual(createSurvey(["Why", ""]));
+    expect(document.value).toStrictEqual(createSurvey(["a", ""]));
   });
 
   test("a run of typing is one undo step", async () => {
@@ -52,7 +52,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     useSurveyCreatorCommands().select(FIRST_POINTER);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
     await component.get('button[aria-label="Title"]').trigger("click");
-    await component.get('input[aria-label="Title"]').setValue("Why");
+    await component.get('input[aria-label="Title"]').setValue("a");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
     useSurveyCreatorCommands().undo();
     await flushPromises();
