@@ -308,27 +308,27 @@ describe(mergeParityScores, () => {
       ["| `a` | `S` | 1.00% | 0.000 | 0.00% | 0.0000 |"],
       {},
       ["a"],
-      { a: { pending: "no recording yet", screen: "S" } },
+      { a: { pending: "a", screen: "S" } },
       ParityReportRun.Full,
     );
 
-    expect(readRowCells(report)).toStrictEqual([["`a`", "`S`", "pending: no recording yet", "", "", ""]]);
+    expect(readRowCells(report)).toStrictEqual([["`a`", "`S`", "pending: a", "", "", ""]]);
   });
 
   test("a subset run adds no pending row the report does not hold, and leaves the one it holds as it was", () => {
     expect.hasAssertions();
 
     const report = mergeParityScores(
-      ["| `a` | `S` | 1.00% | 0.000 | 0.00% | 0.0000 |", "| `p` | `S` | pending: old reason | | | |"],
+      ["| `a` | `S` | 1.00% | 0.000 | 0.00% | 0.0000 |", "| `p` | `S` | pending: a | | | |"],
       { a: { ...createScore([]), screen: "S" } },
       ["a", "p", "q"],
-      { p: { pending: "new reason", screen: "S" }, q: { pending: "no recording yet", screen: "S" } },
+      { p: { pending: "b", screen: "S" }, q: { pending: "a", screen: "S" } },
       ParityReportRun.Subset,
     );
 
     expect(readRowCells(report)).toStrictEqual([
       ["`a`", "`S`", "0.00%", "0.000", "0.00%", "0.0000"],
-      ["`p`", "`S`", "pending: old reason", "", "", ""],
+      ["`p`", "`S`", "pending: a", "", "", ""],
     ]);
   });
 });

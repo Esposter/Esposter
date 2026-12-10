@@ -8,6 +8,6 @@ describe(getRecordDestination, () => {
   test("restores a record packed from a Windows-style path to the same place on any host", () => {
     expect.hasAssertions();
 
-    expect(getRecordDestination(getRecordPath(String.raw`a\b\c.bin`))).toBe(join(PARITY_DIRECTORY, "a", "b", "c.bin"));
+    expect(getRecordDestination(getRecordPath(String.raw`a\b\c`))).toBe(join(PARITY_DIRECTORY, "a", "b", "c"));
   });
 });

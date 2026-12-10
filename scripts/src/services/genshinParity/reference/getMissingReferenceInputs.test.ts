@@ -9,9 +9,9 @@ const onDisk =
     paths.includes(path);
 
 describe(getMissingReferenceInputs, () => {
-  const referencePath = "a.png";
-  const platePath = "b.webp";
-  const witnessLayoutPath = "c.json";
+  const referencePath = "a";
+  const platePath = "b";
+  const witnessLayoutPath = "c";
 
   test("names nothing missing when the reference image, its plate and its witness layout are on disk", () => {
     expect.hasAssertions();

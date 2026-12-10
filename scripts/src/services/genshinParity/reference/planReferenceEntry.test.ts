@@ -7,6 +7,7 @@ import { ParityReferenceKind } from "#src/models/genshinParity/reference/ParityR
 import { planReferenceEntry } from "#src/services/genshinParity/reference/planReferenceEntry";
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { getScratchPlatePath } from "#src/services/genshinParity/shared/getScratchPlatePath";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const { readEntryImage } = vi.hoisted(() => ({ readEntryImage: vi.fn<typeof baseReadEntryImage>() }));
@@ -16,7 +17,7 @@ vi.mock(import("#src/services/genshinParity/reference/readEntryImage"), () => ({
 describe(planReferenceEntry, () => {
   const ID = "a";
   const SIZE = 1;
-  const MAIN_PATH = "committed/a.webp";
+  const MAIN_PATH = TEST_FILENAME;
   const OURS = "1".repeat(64);
   const COMMITTED = "0".repeat(64);
   const CAPTURED_AT = new Date(0);
