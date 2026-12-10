@@ -32,12 +32,12 @@ describe("pdfViewerOutline", () => {
     test("following an outline entry", async () => {
       expect.hasAssertions();
 
-      const chapter = createNode("Chapter");
+      const chapter = createNode("a");
       const viewer = createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>([chapter]) });
       const component = mount(PdfViewerOutline, { props: { viewer } });
       await component
         .findAll("button")
-        .find((button) => button.text() === "Chapter")
+        .find((button) => button.text() === "a")
         ?.trigger("click");
 
       expect(viewer.followBookmark).toHaveBeenCalledExactlyOnceWith(chapter);
@@ -46,25 +46,25 @@ describe("pdfViewerOutline", () => {
     test("an outline entry with no destination is plain text, not a button", async () => {
       expect.hasAssertions();
 
-      const link: PdfOutline[number] = { ...createNode("Link"), dest: null, url: "https://example.com" };
+      const link: PdfOutline[number] = { ...createNode("b"), dest: null, url: "https://example.com" };
       const viewer = createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>([link]) });
       const component = mount(PdfViewerOutline, { props: { viewer } });
       await component.get("span[style]").trigger("click");
 
       expect(component.findAll("button")).toHaveLength(0);
-      expect(component.text()).toContain("Link");
+      expect(component.text()).toContain("b");
       expect(viewer.followBookmark).not.toHaveBeenCalled();
     });
 
     test("a nested entry sits under its parent", () => {
       expect.hasAssertions();
 
-      const component = mountOutline([createNode("Chapter 1", [createNode("Section 1.1")])]);
+      const component = mountOutline([createNode("a", [createNode("b")])]);
       const rows = component.findAll("button").map((button) => button.text());
       // Each title's indent is its own style, so the parent's is first and the nested entry's follows it
       const indents = component.findAll("span[style]").map((span) => span.attributes("style"));
 
-      expect(rows).toStrictEqual(["Chapter 1", "Section 1.1"]);
+      expect(rows).toStrictEqual(["a", "b"]);
       expect(indents[0]).toContain("0rem");
       expect(indents[1]).toContain("1rem");
     });

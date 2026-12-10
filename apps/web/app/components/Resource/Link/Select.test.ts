@@ -7,7 +7,7 @@ import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe("resourceLinkSelect", () => {
-  const label = "Email";
+  const label = "a";
   const items = [{ meaning: UiIconMeaning.Email, title: "", value: v7() }];
 
   // A deleted or binned resource drops out of the owner's list while the program still holds its id
@@ -18,7 +18,7 @@ describe("resourceLinkSelect", () => {
       props: { label, modelValue: v7(), resources: { items, nextCursor: "" } },
     });
 
-    expect(wrapper.find("[role='alert']").text()).toBe(getMissingResourceMessage("email"));
+    expect(wrapper.find("[role='alert']").text()).toBe(getMissingResourceMessage(label));
   });
 
   // Before the list is read every binding would look missing, and past the read cap the bound one may be among those

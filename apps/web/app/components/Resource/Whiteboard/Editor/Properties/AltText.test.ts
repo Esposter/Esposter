@@ -22,10 +22,10 @@ describe("resourceWhiteboardEditorPropertiesAltText", () => {
       props: { element: image, index: 0 },
     });
 
-    await panel.get("input").setValue("Quarterly chart");
+    await panel.get("input").setValue("a");
     await panel.get("input").trigger("keydown.enter");
 
-    expect(editState.value.document).toStrictEqual({ elements: [{ ...image, altText: "Quarterly chart" }] });
+    expect(editState.value.document).toStrictEqual({ elements: [{ ...image, altText: "a" }] });
     expect(editState.value.history.past).toHaveLength(1);
   });
 
@@ -50,12 +50,12 @@ describe("resourceWhiteboardEditorPropertiesAltText", () => {
     expect.hasAssertions();
 
     const image = createWhiteboardImageElement(FILE_ID, { x: 0, y: 0 });
-    const namedImage: ImageElement = { ...image, altText: "Quarterly chart" };
+    const namedImage: ImageElement = { ...image, altText: "a" };
     const panel = await mountSuspended(ResourceWhiteboardEditorPropertiesAltText, {
       props: { element: namedImage, index: 0 },
     });
 
-    expect((panel.get("input").element as HTMLInputElement).value).toBe("Quarterly chart");
+    expect((panel.get("input").element as HTMLInputElement).value).toBe("a");
 
     await panel.setProps({ element: image });
 

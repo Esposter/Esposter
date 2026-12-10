@@ -23,7 +23,7 @@ import {
 } from "vue-survey-engine-headless";
 
 const createRatingQuestion = (rateMin: 0 | 1, rateCount: number): SurveyQuestionNode => ({
-  props: { ...surveyRatingNodeType.createDefaultProps(), id: v7(), name: "rating", rateCount, rateMin },
+  props: { ...surveyRatingNodeType.createDefaultProps(), id: v7(), name: "a", rateCount, rateMin },
   type: SurveyNodeType.Rating,
 });
 
@@ -76,9 +76,9 @@ describe(getSurveyDocumentSummaryCards, () => {
       getSurveyDocumentSummaryCards(
         [createRatingQuestion(0, 3)],
         [
-          { rating: 0, responseId },
-          { rating: 2, responseId },
-          { rating: 2, responseId },
+          { a: 0, responseId },
+          { a: 2, responseId },
+          { a: 2, responseId },
         ],
       ),
     ).toStrictEqual([
@@ -90,8 +90,8 @@ describe(getSurveyDocumentSummaryCards, () => {
           { count: 0, label: "1" },
           { count: 2, label: "2" },
         ],
-        name: "rating",
-        title: "rating",
+        name: "a",
+        title: "a",
         type: SurveySummaryCardType.Choice,
       },
     ]);
@@ -104,8 +104,8 @@ describe(getSurveyDocumentSummaryCards, () => {
       getSurveyDocumentSummaryCards(
         [createRatingQuestion(1, 3)],
         [
-          { rating: 1, responseId },
-          { rating: 3, responseId },
+          { a: 1, responseId },
+          { a: 3, responseId },
         ],
       ),
     ).toStrictEqual([
@@ -117,8 +117,8 @@ describe(getSurveyDocumentSummaryCards, () => {
           { count: 0, label: "2" },
           { count: 1, label: "3" },
         ],
-        name: "rating",
-        title: "rating",
+        name: "a",
+        title: "a",
         type: SurveySummaryCardType.Choice,
       },
     ]);

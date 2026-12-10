@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 const mountDialog = (viewer = createPdfViewerState()) => {
   const component = mount(PdfViewerWatermarkDialog, {
     attachTo: document.body,
-    props: { filename: "report.pdf", modelValue: true, viewer },
+    props: { filename: "a.pdf", modelValue: true, viewer },
   });
 
   return { component, viewer };
@@ -43,7 +43,7 @@ describe("pdfViewerWatermarkDialog", () => {
 
       const { component } = mountDialog();
       await flushPromises();
-      await component.get("input").setValue("   ");
+      await component.get("input").setValue(" ");
       await flushPromises();
 
       expect(getButton("Download")?.hasAttribute("disabled")).toBe(true);
@@ -54,11 +54,11 @@ describe("pdfViewerWatermarkDialog", () => {
 
       const { component, viewer } = mountDialog();
       await flushPromises();
-      await component.get("input").setValue("DRAFT");
+      await component.get("input").setValue("a");
       getButton("Download")?.click();
       await flushPromises();
 
-      expect(viewer.download).toHaveBeenCalledExactlyOnceWith("report.pdf", "DRAFT");
+      expect(viewer.download).toHaveBeenCalledExactlyOnceWith("a.pdf", "a");
     });
 
     test("cancelling the watermark dialog saves nothing", async () => {
@@ -66,7 +66,7 @@ describe("pdfViewerWatermarkDialog", () => {
 
       const { component, viewer } = mountDialog();
       await flushPromises();
-      await component.get("input").setValue("DRAFT");
+      await component.get("input").setValue("a");
       getButton("Cancel")?.click();
       await flushPromises();
 

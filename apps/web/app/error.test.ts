@@ -14,7 +14,7 @@ describe("errorPage", () => {
   test("offers a missing page only the way home", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountErrorPage(404, "Page Not Found");
+    const wrapper = await mountErrorPage(404, "");
 
     expect(wrapper.text()).toMatchInlineSnapshot(
       `"Page not foundNothing lives at this address. It may have moved, or it was never here. Go home"`,
@@ -24,8 +24,8 @@ describe("errorPage", () => {
   test("offers a failure the retry that often works", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountErrorPage(500, "Server Error");
+    const wrapper = await mountErrorPage(500, "a");
 
-    expect(wrapper.text()).toMatchInlineSnapshot(`"Something went wrongServer Error Try again  Go home"`);
+    expect(wrapper.text()).toMatchInlineSnapshot(`"Something went wronga Try again  Go home"`);
   });
 });

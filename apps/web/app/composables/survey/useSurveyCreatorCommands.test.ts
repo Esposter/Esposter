@@ -187,9 +187,9 @@ describe(useSurveyCreatorCommands, () => {
     const first = createQuestion("question1");
     const page = createPage([first]);
     const { document, isUndoable, original, undo, updateNodeProps } = setup([page]);
-    updateNodeProps("/content/0/props/children/0", { title: "W" });
-    updateNodeProps("/content/0/props/children/0", { title: "Wh" });
-    updateNodeProps("/content/0/props/children/0", { title: "Why" });
+    updateNodeProps("/content/0/props/children/0", { title: "a" });
+    updateNodeProps("/content/0/props/children/0", { title: "ab" });
+    updateNodeProps("/content/0/props/children/0", { title: "abc" });
     undo();
 
     expect(document.value).toStrictEqual(original);

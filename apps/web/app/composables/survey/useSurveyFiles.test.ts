@@ -20,7 +20,7 @@ const createDocument = (imageLink: string, logo: string) =>
     content: [
       {
         props: {
-          children: [{ props: { id: v7(), imageLink, name: "image" }, type: SurveyNodeType.Image }],
+          children: [{ props: { id: v7(), imageLink, name: "a" }, type: SurveyNodeType.Image }],
           enableIf: "",
           id: v7(),
         },

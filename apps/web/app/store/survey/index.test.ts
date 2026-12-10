@@ -27,7 +27,7 @@ describe(useSurveyStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const document = createSurveyDocument();
-  const newDocument: SurveyDocument = { ...document, root: { props: { ...document.root.props, title: "edited" } } };
+  const newDocument: SurveyDocument = { ...document, root: { props: { ...document.root.props, title: "a" } } };
   const identifiedNewDocumentContent = {
     document: newDocument,
     settings: { ...surveySettingsSchema.parse({}), responseMode: SurveyResponseMode.Identified },

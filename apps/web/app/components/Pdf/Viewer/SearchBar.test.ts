@@ -27,7 +27,7 @@ describe("pdfViewerSearchBar", () => {
       expect.hasAssertions();
 
       const component = mountSearchBar(
-        createPdfViewerState({ matchesCount: ref({ current: 2, total: 5 }), searchQuery: ref("word") }),
+        createPdfViewerState({ matchesCount: ref({ current: 2, total: 5 }), searchQuery: ref("a") }),
       );
 
       expect(component.get('[aria-live="polite"]').text()).toBe("2 of 5");
@@ -40,7 +40,7 @@ describe("pdfViewerSearchBar", () => {
         createPdfViewerState({
           isNotFound: ref(true),
           matchesCount: ref({ current: 0, total: 0 }),
-          searchQuery: ref("missing"),
+          searchQuery: ref("b"),
         }),
       );
 

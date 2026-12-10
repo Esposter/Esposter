@@ -86,7 +86,7 @@ const mountViewer = (props: {
   pdfDocument?: PDFDocumentProxy;
 }) =>
   mountSuspended(PdfViewer, {
-    props: { filename: "report.pdf", isFailed: false, isPasswordRequested: false, isPasswordWrong: false, ...props },
+    props: { filename: "a.pdf", isFailed: false, isPasswordRequested: false, isPasswordWrong: false, ...props },
   });
 
 // A page is chosen from the thumbnails, the way a reader chooses one, and the sidebar hears of it from there
@@ -157,10 +157,10 @@ describe("pdfViewer", () => {
       expect.hasAssertions();
 
       vi.mocked(loadPdfViewer).mockResolvedValueOnce(createViewerModule());
-      const component = await mountViewer({ highlightTerms: ["invoice", "total"], pdfDocument: createDocument() });
+      const component = await mountViewer({ highlightTerms: ["a", "b"], pdfDocument: createDocument() });
       await flushPromises();
 
-      expect(component.get<HTMLInputElement>('[role="search"] input').element.value).toBe("invoice total");
+      expect(component.get<HTMLInputElement>('[role="search"] input').element.value).toBe("a b");
       expect(component.get('[role="search"] [aria-live="polite"]').text()).toBe("1 of 2");
     });
 
@@ -180,14 +180,14 @@ describe("pdfViewer", () => {
       expect(component.findComponent(UiSpinner).exists()).toBe(false);
       expect(component.find('input[type="password"]').exists()).toBe(true);
 
-      await component.find('input[type="password"]').setValue("secret");
+      await component.find('input[type="password"]').setValue("a");
       await component
         .findAll("form")
         .find((form) => form.find('input[type="password"]').exists())
         ?.trigger("submit");
       await flushPromises();
 
-      expect(component.emitted("submitPassword")).toStrictEqual([["secret"]]);
+      expect(component.emitted("submitPassword")).toStrictEqual([["a"]]);
     });
 
     test("a wide screen starts with the sidebar open and keeps it open on choosing a page", async () => {

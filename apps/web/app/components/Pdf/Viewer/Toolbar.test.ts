@@ -28,7 +28,7 @@ const mountToolbar = ({
   mount(PdfViewerToolbar, {
     props: {
       annotations,
-      filename: "report.pdf",
+      filename: "a.pdf",
       isSidebarOpen,
       "onUpdate:isSidebarOpen": vi.fn<(isOpen: boolean) => void>(),
       viewer,
@@ -165,7 +165,7 @@ describe("pdfViewerToolbar", () => {
 
       const annotations = createPdfAnnotationsState();
       const component = await openMenu(mountToolbar({ annotations }));
-      const accepts = choosesFile(new File(["a"], "notes.xfdf"));
+      const accepts = choosesFile(new File(["a"], "a.xfdf"));
       await getMenuItem(component, "Import annotations")?.trigger("click");
       await flushPromises();
 
@@ -178,7 +178,7 @@ describe("pdfViewerToolbar", () => {
 
       const annotations = createPdfAnnotationsState();
       const component = await openMenu(mountToolbar({ annotations }));
-      choosesFile(new File(["a"], "notes.xfdf"));
+      choosesFile(new File(["a"], "a.xfdf"));
       await getMenuItem(component, "Import annotations")?.trigger("click");
       await flushPromises();
       await openMenu(component);
@@ -197,11 +197,11 @@ describe("pdfViewerToolbar", () => {
       const alertStore = useAlertStore();
       const { alerts } = storeToRefs(alertStore);
       const component = await openMenu(mountToolbar({ annotations }));
-      choosesFile(new File(["a"], "notes.xfdf"));
+      choosesFile(new File(["a"], "a.xfdf"));
       await getMenuItem(component, "Import annotations")?.trigger("click");
       await flushPromises();
 
-      expect(alerts.value.map(({ text }) => text)).toStrictEqual(["notes.xfdf: a"]);
+      expect(alerts.value.map(({ text }) => text)).toStrictEqual(["a.xfdf: a"]);
     });
 
     test("exporting annotations downloads the XFDF under the document's name", async () => {
@@ -211,7 +211,7 @@ describe("pdfViewerToolbar", () => {
       const component = await openMenu(mountToolbar({ annotations }));
       await getMenuItem(component, "Export annotations")?.trigger("click");
 
-      expect(downloadFile).toHaveBeenCalledExactlyOnceWith("report.xfdf", "<xfdf/>", MimeType.Xfdf);
+      expect(downloadFile).toHaveBeenCalledExactlyOnceWith("a.xfdf", "<xfdf/>", MimeType.Xfdf);
     });
 
     test("the annotation tools are unavailable until a document opens", async () => {
