@@ -11,7 +11,7 @@ describe("traceCommand", () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["trace", ...REGION_ARGS, "--key", "InterfaceIcon.Exit"] }),
+      runCommand(genshinParityCommand, { rawArgs: ["trace", ...REGION_ARGS, "--key", "a"] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: --key, needs --into, the map source its entry is written into]`,
     );

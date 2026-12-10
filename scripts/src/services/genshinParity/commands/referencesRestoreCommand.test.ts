@@ -29,7 +29,7 @@ describe("referencesRestoreCommand", () => {
       attribution: {},
       bytes: 3,
       name: "yt-abcdefghijk-expedition-screen.mp4",
-      range: { end: 60, start: 0 },
+      range: { end: 1, start: 0 },
       sha256: "a".repeat(64),
       source: "https://www.youtube.com/watch?v=abcdefghijk",
       sourceFormat: "mp4",
@@ -40,7 +40,7 @@ describe("referencesRestoreCommand", () => {
     await runCommand(genshinParityCommand, { rawArgs: ["references", "restore"] });
 
     expect(log).toHaveBeenLastCalledWith(
-      `next  pnpm -C scripts genshin:parity recordings clip "https://www.youtube.com/watch?v=abcdefghijk" --from 0 --to 60 --name expedition-screen`,
+      `next  pnpm -C scripts genshin:parity recordings clip "https://www.youtube.com/watch?v=abcdefghijk" --from 0 --to 1 --name expedition-screen`,
     );
   });
 });
