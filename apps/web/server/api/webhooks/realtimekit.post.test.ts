@@ -114,7 +114,7 @@ describe("api/webhooks/realtimekit", () => {
       "fetch",
       vi.fn(() => Promise.resolve(Response.json({ data: { publicKey: signer.publicKeyPem } }))),
     );
-    const event = createEvent(new ArrayBuffer(0), "not base64!");
+    const event = createEvent(new ArrayBuffer(0), "!");
 
     const response = await callWebhook(event);
 

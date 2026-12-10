@@ -41,7 +41,7 @@ const createEvent = (id: string, token: string) =>
   ({
     context: { params: { id, token } },
     req: new Request(`https://esposter.com/api/webhooks/${id}/${token}`, {
-      body: JSON.stringify({ content: "hello" }),
+      body: JSON.stringify({ content: "a" }),
       method: "POST",
     }),
     res: { status: 200 },
