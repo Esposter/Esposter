@@ -3,7 +3,7 @@ import { resolveDispositions } from "#src/services/review/resolveDispositions";
 import { describe, expect, test } from "vitest";
 
 describe(resolveDispositions, () => {
-  const FAILURE_REASON = "the fixer failed";
+  const FAILURE_REASON = "a";
 
   test("defers every finding when the fixer failed", () => {
     expect.hasAssertions();
@@ -18,10 +18,10 @@ describe(resolveDispositions, () => {
     expect.hasAssertions();
 
     expect(
-      resolveDispositions(2, [{ index: 1, outcome: ReviewOutcome.Fixed, reason: "done" }], FAILURE_REASON),
+      resolveDispositions(2, [{ index: 1, outcome: ReviewOutcome.Fixed, reason: "b" }], FAILURE_REASON),
     ).toStrictEqual([
       { index: 0, outcome: ReviewOutcome.Deferred, reason: "the fixer did not answer this finding" },
-      { index: 1, outcome: ReviewOutcome.Fixed, reason: "done" },
+      { index: 1, outcome: ReviewOutcome.Fixed, reason: "b" },
     ]);
   });
 });
