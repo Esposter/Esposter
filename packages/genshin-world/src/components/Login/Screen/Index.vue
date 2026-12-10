@@ -22,7 +22,7 @@ import {
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { checkIsBlankText, checkIsNestedInteraction } from "@esposter/shared";
 import { useRafFn, useTimeoutFn, watchImmediate } from "@vueuse/core";
-import { GENSHIN_TONE_MAPPING, QualityTier } from "genshin-engine";
+import { QualityTier } from "genshin-engine";
 import { GameScreen } from "genshin-interface";
 import { fillLinePlaceholders, GameTextKey } from "genshin-text";
 import { computed, ref } from "vue";
@@ -155,13 +155,7 @@ watchImmediate(stage, (newStage) => {
       else if (stage === LoginStage.Door && isDoorFormed) stage = LoginStage.Entering;
     }"
   >
-    <SceneCanvas
-      class="login-canvas"
-      :clear-alpha="1"
-      :create-renderer="createSceneRenderer"
-      has-shadows
-      :tone-mapping="GENSHIN_TONE_MAPPING"
-    >
+    <SceneCanvas class="login-canvas" :create-renderer="createSceneRenderer" has-shadows>
       <LoginScene
         :cloud-layer-textures="loginData.cloudLayerTextures"
         :clouds="loginData.clouds"

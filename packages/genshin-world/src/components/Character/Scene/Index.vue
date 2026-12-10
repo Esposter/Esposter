@@ -8,7 +8,7 @@ import { MODEL_CAMERA_DISTANCE, MODEL_CAMERA_FOV, MODEL_CAMERA_HEIGHT } from "#s
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { RIM_STRENGTH, WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
-import { createLightUniforms, createRampTexture, GENSHIN_TONE_MAPPING } from "genshin-engine";
+import { createLightUniforms, createRampTexture } from "genshin-engine";
 import { SceneCanvas, ScenePerspectiveCamera, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
@@ -42,13 +42,7 @@ const cameraPosition: [number, number, number] = [0, MODEL_CAMERA_HEIGHT, -MODEL
     :data-tab="tab"
     :style="{ '--nebula-centre': ElementNebulaMap[element].centre, '--nebula-edge': ElementNebulaMap[element].edge }"
   >
-    <SceneCanvas
-      v-if="characterPackReader"
-      class="character-canvas"
-      :clear-alpha="1"
-      :create-renderer="createSceneRenderer"
-      :tone-mapping="GENSHIN_TONE_MAPPING"
-    >
+    <SceneCanvas v-if="characterPackReader" class="character-canvas" :create-renderer="createSceneRenderer">
       <ScenePerspectiveCamera :fov="MODEL_CAMERA_FOV" :look-at="cameraLookAt" :position="cameraPosition" />
       <CharacterModel
         :key="characterPackReader.key"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { WorldCameraPose } from "#src/models/world/WorldCameraPose";
 
+import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { ACESFilmicToneMapping, Euler, MathUtils, Quaternion } from "three";
 import { computed } from "vue";
 import {
@@ -31,7 +32,12 @@ const cameraRotation = computed((): [number, number, number] => {
 </script>
 
 <template>
-  <SceneCanvas class="props-fixture" :clear-alpha="1" :tone-mapping="ACESFilmicToneMapping" @ready="emit('ready')">
+  <SceneCanvas
+    class="props-fixture"
+    :create-renderer="createSceneRenderer"
+    :tone-mapping="ACESFilmicToneMapping"
+    @ready="emit('ready')"
+  >
     <ScenePerspectiveCamera
       :far="2000"
       :fov="cameraPose.fov"
