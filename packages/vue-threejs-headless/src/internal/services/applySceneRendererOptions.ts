@@ -4,9 +4,8 @@ import type { WebGPURenderer } from "three/webgpu";
 // The opaque clear the TresJS canvas drew with, which a renderer's own clear alpha (zero where it draws a transparent
 // Canvas) does not give
 const DEFAULT_CLEAR_ALPHA = 1;
-
-// The canvas options that the renderer takes after its factory, for every factory alike. A host that asks for shadows
-// switches the shadow map on, and one that does not leaves the factory's shadow map as it made it
+// The canvas options that the renderer takes after its factory, for every factory alike.
+// A host that asks for shadows switches the shadow map on; one that does not leaves the factory's map as it made it.
 export const applySceneRendererOptions = (
   renderer: WebGPURenderer,
   {

@@ -5,7 +5,7 @@ import type { MaybeRefOrGetter } from "vue";
 // Every option is optional, and an absent one is the package's default: the WebGPU renderer, always mode, the device's
 // Pixel ratio, errors logged to the console. A host states only what differs
 export interface SceneCanvasOptions {
-  // The alpha the canvas clears to, set after the renderer is made. Absent, 1: an opaque clear, as the TresJS canvas drew
+  // The alpha the canvas clears to, set after the renderer is made. Absent, 1: an opaque clear as TresJS drew
   clearAlpha?: number | undefined;
   // Called once, in the host's mount, with the canvas. Absent, the package's default renderer is made
   createRenderer?: ((canvas: HTMLCanvasElement) => WebGPURenderer) | undefined;

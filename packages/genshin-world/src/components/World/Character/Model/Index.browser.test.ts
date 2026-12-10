@@ -35,7 +35,7 @@ describe("worldCharacterModel", () => {
       readFile: () => Promise.resolve(undefined),
     };
     const parent = new Object3D();
-    // One vertex skinned to one bone, since the render loop culls the skin against its bounds, which read every skin attribute
+    // One vertex skinned to one bone: the render loop culls the skin against bounds that read every skin attribute
     const geometry = new BufferGeometry()
       .setAttribute("position", new Float32BufferAttribute([0, 0, 0], 3))
       .setAttribute("skinIndex", new Uint16BufferAttribute([0, 0, 0, 0], 4))
