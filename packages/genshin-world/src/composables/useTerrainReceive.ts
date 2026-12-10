@@ -1,9 +1,9 @@
 import type { PlantedTerrainTile } from "#src/models/shared/PlantedTerrainTile";
 import type { TerrainOptions, TerrainRing, TileStreamer } from "genshin-engine";
-import type { BufferAttribute, Group, Material } from "three";
+import type { BufferAttribute, Camera, Group, Material, Scene } from "three";
+import type { WebGPURenderer } from "three/webgpu";
 
 import { getResultAsync } from "@esposter/shared";
-import { useTres } from "@tresjs/core";
 import {
   createFlowerTileGeometry,
   createTerrainTileGeometry,
@@ -21,8 +21,11 @@ export const useTerrainReceive = ({
   disposeTileMesh,
   failTile,
   flowerMaterial,
+  getCamera,
   getRing,
+  getScene,
   index,
+  renderer,
   terrainMaterial,
   terrainOptions,
   tileGroup,
@@ -32,14 +35,18 @@ export const useTerrainReceive = ({
   disposeTileMesh: (mesh: Mesh) => void;
   failTile: (key: number) => void;
   flowerMaterial: Material;
+  // The camera and the scene the tile is compiled against, read as it arrives, since the caller's canvas may not hold
+  // them yet
+  getCamera: () => Camera | undefined;
   getRing: (level: number) => TerrainRing;
+  getScene: () => Scene | undefined;
   index: BufferAttribute;
+  renderer: Pick<WebGPURenderer, "compileAsync">;
   terrainMaterial: Material;
   terrainOptions: TerrainOptions;
   tileGroup: Group;
   tileStreamer: TileStreamer<Mesh | number>;
 }) => {
-  const { camera, renderer, scene } = useTres();
   const { finestTileSize } = terrainOptions;
   return async (terrainTile: PlantedTerrainTile) => {
     const { key, plantColors, plantMatrices } = terrainTile;
@@ -66,8 +73,8 @@ export const useTerrainReceive = ({
     }
     // Three compiles only what is visible and unparented, so the tile's pipelines build before any frame can draw it,
     // Then it is held hidden and handed to the streamer, which shows it from the next frame that draws it
-    const activeCamera = camera.value;
-    const activeScene = scene.value;
+    const activeCamera = getCamera();
+    const activeScene = getScene();
     if (activeCamera && activeScene) {
       const isCompiled = await getResultAsync(async () => {
         await renderer.compileAsync(mesh, activeCamera, activeScene);

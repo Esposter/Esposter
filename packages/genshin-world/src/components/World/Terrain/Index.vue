@@ -67,7 +67,7 @@ const {
   windUniforms,
 } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
-const { camera } = useTres();
+const { camera, renderer, scene } = useTres();
 const { onBeforeRender } = useLoop();
 const { cellsPerSide } = terrainOptions;
 const morphEye = uniform(new Vector3());
@@ -122,8 +122,11 @@ const receiveTile = useTerrainReceive({
   disposeTileMesh,
   failTile,
   flowerMaterial,
+  getCamera: () => camera.value,
   getRing,
+  getScene: () => scene.value,
   index,
+  renderer,
   terrainMaterial,
   terrainOptions,
   tileGroup,
