@@ -11,19 +11,19 @@ describe(toQuestRewardItems, () => {
       {
         rewardId: 1,
         rewardItemList: [
-          { itemCount: 3, itemId: 900_001 },
+          { itemCount: 3, itemId: 1 },
           { itemCount: 0, itemId: 0 },
         ],
       },
     ],
-    [2, { rewardId: 2, rewardItemList: [{ itemCount: 5, itemId: 900_002 }] }],
+    [2, { rewardId: 2, rewardItemList: [{ itemCount: 5, itemId: 2 }] }],
   ]);
 
   test("a quest's reward rows pay their items in order, the empty slots left out", () => {
     expect.hasAssertions();
     expect(toQuestRewardItems([1, 2], REWARD_MAP)).toStrictEqual([
-      { count: 3, itemId: 900_001 },
-      { count: 5, itemId: 900_002 },
+      { count: 3, itemId: 1 },
+      { count: 5, itemId: 2 },
     ]);
   });
 

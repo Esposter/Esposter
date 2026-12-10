@@ -4,9 +4,9 @@ import { selectDumpFiles } from "#src/services/genshinText/selectDumpFiles";
 import { describe, expect, test } from "vitest";
 
 describe(selectDumpFiles, () => {
-  const HELD_PATH = "Readable/EN/held.txt";
-  const CHANGED_PATH = "Readable/EN/changed.txt";
-  const MISSING_PATH = "Readable/EN/missing.txt";
+  const HELD_PATH = "a";
+  const CHANGED_PATH = "b";
+  const MISSING_PATH = "c";
   const SHA = "a";
   const remoteFiles: DumpFile[] = [
     { path: HELD_PATH, sha: SHA },

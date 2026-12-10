@@ -5,9 +5,9 @@ describe(readTitleQuestIds, () => {
   // Made-up text: a quest's title and a chapter's title each under a text hash, the chapter's end quest in the sub
   // Quest table
   const textMap = new Map([
-    ["11", "Made Up Quest"],
-    ["12", "Made Up Chapter"],
-    ["13", "Shared Title"],
+    ["11", "a"],
+    ["12", "b"],
+    ["13", "c"],
   ]);
   const subQuestMap = new Map([[9001, { mainId: 901 }]]);
 
@@ -23,8 +23,8 @@ describe(readTitleQuestIds, () => {
 
     expect(titleQuestIds).toStrictEqual(
       new Map([
-        ["Made Up Chapter", [901]],
-        ["Made Up Quest", [900]],
+        ["b", [901]],
+        ["a", [900]],
       ]),
     );
   });
@@ -42,6 +42,6 @@ describe(readTitleQuestIds, () => {
       subQuestMap,
     );
 
-    expect(titleQuestIds.get("Shared Title")).toStrictEqual([900, 910]);
+    expect(titleQuestIds.get("c")).toStrictEqual([900, 910]);
   });
 });
