@@ -31,14 +31,12 @@ describe(getWeaponDetails, () => {
   const WEAPON_DATA = { ...weaponDataSchema.parse(PUBLISHED_RECORD), descriptionTextHash: "9" };
   const WEAPON: Weapon = { ascension: 0, experience: 0, id: WEAPON_DATA.id, level: 1, refinement: 1 };
   const GROW_CURVE_MAP = new Map([["curve", [1]]]);
-  const NAME_TEXT = { "9": "A sword for exorcising demons." };
+  const NAME_TEXT = { "9": "a" };
 
   test("draws the weapon's description from the names by its text hash", () => {
     expect.hasAssertions();
 
-    expect(getWeaponDetails(WEAPON, WEAPON_DATA, GROW_CURVE_MAP, ENGLISH_GAME_TEXT, NAME_TEXT).description).toBe(
-      "A sword for exorcising demons.",
-    );
+    expect(getWeaponDetails(WEAPON, WEAPON_DATA, GROW_CURVE_MAP, ENGLISH_GAME_TEXT, NAME_TEXT).description).toBe("a");
   });
 
   test("stays empty for a record published before its description hash, or a hash the names do not hold yet", () => {
