@@ -17,7 +17,7 @@ describe(getTypingMessage, () => {
     {
       expected: "Several people are typing...",
       title: "collapses three or more typists into one status",
-      usernames: [firstUsername, secondUsername, "c"],
+      usernames: [firstUsername, secondUsername, ""],
     },
   ])("$title", ({ expected, usernames }) => {
     expect.hasAssertions();
