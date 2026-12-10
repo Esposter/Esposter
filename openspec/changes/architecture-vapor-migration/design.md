@@ -31,7 +31,7 @@ The pin moves the catalog's `vue` and `@vue/compiler-core`, and `pnpm i` regener
 
 The app's interop is Nuxt's option, in `apps/web/configuration/vue.ts`, rather than a plugin the repository writes: writing one would duplicate a mechanism Nuxt already ships. The test harness installs the same plugin on every `@vue/test-utils` mount in `apps/web/shared/test/setup.ts`, since a suite mounts its components through that tool rather than through Nuxt. With no component converted, the install changes no rendered output; the suites show that.
 
-The server gap is recorded as a `@TODO` in `apps/web/configuration/vue.ts`. The Nuxt tracking issue for Vapor, [nuxt/nuxt#32859](https://github.com/nuxt/nuxt/issues/32859), is closed, and no open upstream issue names the client-only interop, so the `@TODO` links the closed one and says so. Until it is fixed, no Vapor component may render on the server; the pilot package satisfies that because nothing in the app imports it.
+The server gap is recorded as a `@TODO` in `apps/web/configuration/vue.ts`, which names `nuxt/nuxt` as the repository to file against. A Vapor component that runs the runtime on the server throws, with or without the interop plugin on the server, because the runtime parses its templates with `document` (the section below holds the probe). Until it is fixed, no Vapor component may run on the server; the pilot package satisfies that because nothing in the app imports it.
 
 ## The marker enforcer
 
@@ -119,6 +119,15 @@ The owner asked that the virtual-DOM renderer leave the client bundle once every
 - The test utilities' Vapor mount: [vuejs/test-utils#3054](https://github.com/vuejs/test-utils/issues/3054) is open, and its pull request is not merged. Until it lands, the suites wrap a Vapor component in a virtual-DOM tree under the interop plugin and read its rendered DOM.
 - The Vapor Suspense stub: a `TODO` in `@vue/runtime-vapor`'s `Suspense` component, so Suspense stays virtual DOM.
 - The compiler overrides: `@vue/compiler-sfc` and `@vue/compiler-dom` in `pnpm-workspace.yaml`, held for `@vue-macros/common`'s `^3.5.22` range and `@dxup/nuxt`'s exact pin. Their `@TODO` links the Vue releases index, since the stable 3.6 release is not yet tagged, and the overrides drop once no package resolves below the candidate.
+
+## Server render and the shapeFlag probe
+
+These probes ran in scratch projects outside the repository, on `vue` 3.6.0-rc.18 and the Nuxt nightly the repository pins.
+
+- A single-file `<script setup vapor>` component renders on the server. The server build compiles it to the SSR renderer, so the Vapor runtime does not run there.
+- A Vapor component that calls the runtime on the server (`defineVaporComponent` with `template()`) throws `document is not defined` in runtime-vapor's `parseTemplate`. Installing `vaporInteropPlugin` on the server does not change that error, so the interop is not its cause.
+- In plain Node, `import { template } from "vue"` fails, because the node build of `vue` exports no Vapor API. Nuxt's client-only `vapor-interop.client` plugin works around that gap, and Nuxt's Vapor pull request lists it as unchecked.
+- The pilot's `shapeFlag` error did not reproduce. In a DOM renderer, a virtual-DOM child inside a Vapor slot renders under `createApp` with `vaporInteropPlugin`, for a single component, a render function, an array of two, and text, and under `createVaporApp` with the same plugin. Without the plugin the same slots fail with `Cannot read properties of null (reading 'rawSlots')`, and a Vapor root fails with `Cannot read properties of undefined (reading 'anchor')`. The TresJS custom renderer was not reproduced, so the pilot's `shapeFlag` cause is open and no `vuejs/core` draft for it is written.
 
 ## Key files
 
