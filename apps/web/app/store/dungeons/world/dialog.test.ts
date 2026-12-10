@@ -6,7 +6,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/dungeons/dialog/animateDialogMessage"), () => ({
-  animateDialogMessage: () => Promise.reject(new Error("the text could not be typed")),
+  animateDialogMessage: () => Promise.reject(new Error(" ")),
 }));
 
 describe(useWorldDialogStore, () => {
@@ -23,7 +23,7 @@ describe(useWorldDialogStore, () => {
     const worldDialogStore = useWorldDialogStore();
     const { showMessages } = worldDialogStore;
     const { isDialogVisible } = storeToRefs(worldDialogStore);
-    await showMessages(scene, [new DialogMessage({ text: "Hello" })]);
+    await showMessages(scene, [new DialogMessage({ text: "a" })]);
 
     expect(isDialogVisible.value).toBe(false);
     expect(consoleError).toHaveBeenCalledTimes(1);

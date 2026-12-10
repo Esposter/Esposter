@@ -2,6 +2,7 @@ import type { WalkingAnimationMapping } from "#src/models/dungeons/scene/world/W
 import type { GameObjects, Tilemaps } from "phaser";
 import type { Mock } from "vitest";
 
+import { CharacterId } from "#src/models/dungeons/scene/world/CharacterId";
 import { createCharacterSpriteWriter } from "#src/services/dungeons/gridEngine/createCharacterSpriteWriter";
 import { getCharacterDepth } from "#src/services/dungeons/gridEngine/getCharacterDepth";
 import { createGridEngine, Direction } from "grid-engine-headless";
@@ -9,7 +10,7 @@ import { ok } from "neverthrow";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(createCharacterSpriteWriter, () => {
-  const CHARACTER_ID = "Player";
+  const CHARACTER_ID = CharacterId.Player;
   const TILE_SIZE = 16;
   const SPRITE_SIZE = 8;
   const LAYER_COUNT = 2;
