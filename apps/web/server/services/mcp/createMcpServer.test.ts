@@ -11,7 +11,7 @@ import { beforeAll, describe, expect, onTestFinished, test } from "vitest";
 import { z } from "zod";
 
 describe(createMcpServer, () => {
-  const description = "description";
+  const description = "a";
   const testRouter = router({
     nested: router({
       hidden: publicProcedure.input(z.object({ value: z.string() })).query<string>(({ input: { value } }) => value),
@@ -28,7 +28,7 @@ describe(createMcpServer, () => {
   // A procedure the owner alone performs, opted in under a scope, so the refusal is the declaration's alone
   const humanOnlyRouter = router({
     purgeResource: publicProcedure
-      .meta({ humanOnly: "Nothing restores it", mcp: { description, scope: McpScope.Resources } })
+      .meta({ humanOnly: "a", mcp: { description, scope: McpScope.Resources } })
       .input(z.object({ id: z.string() }))
       .mutation<string>(({ input: { id } }) => id),
   });
