@@ -13,10 +13,11 @@ const { measureInventory, measureLayout, passesDirectory } = await vi.hoisted(as
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join } = await import("node:path");
+  const { TEST_FILENAME } = await import("#src/services/shared/fixtureConstants.test");
   return {
     measureInventory: vi.fn<() => Promise<ParityPassMeasure>>(),
     measureLayout: vi.fn<() => Promise<ParityPassMeasure>>(),
-    passesDirectory: join(mkdtempSync(join(tmpdir(), "parity-passes-")), "snapshots"),
+    passesDirectory: join(mkdtempSync(join(tmpdir(), TEST_FILENAME)), "snapshots"),
   };
 });
 
