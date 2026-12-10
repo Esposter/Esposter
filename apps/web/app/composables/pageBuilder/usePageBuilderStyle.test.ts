@@ -17,6 +17,9 @@ import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
 
 describe(usePageBuilderStyle, () => {
+  const TEST_COLOR = "red";
+  const TEST_OPACITY = "0.4";
+
   beforeEach(() => {
     setActivePinia(createPinia());
   });
@@ -25,7 +28,7 @@ describe(usePageBuilderStyle, () => {
     expect.hasAssertions();
 
     const resourceId = v7();
-    const style: NodeStyle = { [StyleBreakpoint.Base]: { [StyleState.Default]: { color: "red" } } };
+    const style: NodeStyle = { [StyleBreakpoint.Base]: { [StyleState.Default]: { color: TEST_COLOR } } };
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(resourceId, webpageKind, {
@@ -60,7 +63,7 @@ describe(usePageBuilderStyle, () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const { resetField, setField } = usePageBuilderStyle(resourceId);
 
-    setField("color", "red");
+    setField("color", TEST_COLOR);
     resetField("color");
 
     expect(getDocument(resourceId)?.content[0]?.props).toStrictEqual({
@@ -84,7 +87,7 @@ describe(usePageBuilderStyle, () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const { setField } = usePageBuilderStyle(resourceId);
 
-    setField("color", "red");
+    setField("color", TEST_COLOR);
     setField("color", " ");
 
     expect(getDocument(resourceId)?.content[0]?.props).toStrictEqual({
@@ -129,14 +132,14 @@ describe(usePageBuilderStyle, () => {
     const { previewField, setField } = usePageBuilderStyle(resourceId);
 
     previewField("opacity", "0.5");
-    previewField("opacity", "0.4");
+    previewField("opacity", TEST_OPACITY);
 
     expect(getUndoLabel(resourceId)).toBe("");
     expect(getPreview(resourceId)?.content[0]?.props.style).toStrictEqual({
-      [StyleBreakpoint.Base]: { [StyleState.Default]: { opacity: "0.4" } },
+      [StyleBreakpoint.Base]: { [StyleState.Default]: { opacity: TEST_OPACITY } },
     });
 
-    setField("opacity", "0.4");
+    setField("opacity", TEST_OPACITY);
 
     expect(getUndoLabel(resourceId)).toBe("Edit style");
     expect(getPreview(resourceId)).toBeUndefined();
@@ -158,10 +161,10 @@ describe(usePageBuilderStyle, () => {
     setSelectedNodeId(resourceId, TEST_ID);
     setDevice(resourceId, PageBuilderDevice.Tablet);
 
-    usePageBuilderStyle(resourceId).setField("color", "red");
+    usePageBuilderStyle(resourceId).setField("color", TEST_COLOR);
 
     expect(getDocument(resourceId)?.content[0]?.props.style).toStrictEqual({
-      [StyleBreakpoint.Tablet]: { [StyleState.Default]: { color: "red" } },
+      [StyleBreakpoint.Tablet]: { [StyleState.Default]: { color: TEST_COLOR } },
     });
   });
 });
