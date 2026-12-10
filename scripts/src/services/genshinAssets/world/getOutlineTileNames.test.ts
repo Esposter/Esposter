@@ -12,7 +12,7 @@ describe(getOutlineTileNames, () => {
 
     const areas: GroundPieceArea[] = [
       {
-        id: "far",
+        id: "a",
         layer: WorldLayer.Surface,
         outline: [
           { x: 2100, z: -3100 },
@@ -30,7 +30,7 @@ describe(getOutlineTileNames, () => {
 
     const areas: GroundPieceArea[] = [
       {
-        id: "first",
+        id: "b",
         layer: WorldLayer.Surface,
         outline: [
           { x: 500, z: -500 },
@@ -38,7 +38,7 @@ describe(getOutlineTileNames, () => {
         ],
       },
       {
-        id: "second",
+        id: "c",
         layer: WorldLayer.Surface,
         outline: [
           { x: 1000, z: -1000 },
