@@ -24,12 +24,12 @@ const canvas = useTemplateRef<HTMLCanvasElement>("canvas");
 const context = useSceneCanvas(canvas, {
   clearAlpha,
   createRenderer,
+  hasShadows,
   onReady: () => {
     emit("ready");
   },
   pixelRatio: () => pixelRatio,
   renderMode: () => renderMode,
-  hasShadows,
   toneMapping,
 });
 
