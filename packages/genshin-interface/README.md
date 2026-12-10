@@ -57,6 +57,8 @@ import "genshin-interface/style.css";
 | `RoundButton`       | component | The game's round button, with a glyph and a label for a screen reader                         |
 | `ToastNotice`       | component | The game's notice card, dropped at the top of a screen                                        |
 
+`DialogueChoiceIcon` is also exported alone from `genshin-interface/dialogueChoiceIcon`, a pure entry with no components, for a Node script that cannot load the root.
+
 ## <a name="license">⚖️ License</a>
 
 This project is licensed under the [Apache-2.0 license](https://github.com/Esposter/Esposter/blob/main/LICENSE).

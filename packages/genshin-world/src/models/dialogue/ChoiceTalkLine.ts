@@ -2,7 +2,7 @@ import type { BaseTalkLine } from "#src/models/dialogue/BaseTalkLine";
 
 import { baseTalkLineSchema } from "#src/models/dialogue/BaseTalkLine";
 import { TalkLineKind } from "#src/models/dialogue/TalkLineKind";
-import { DialogueChoiceIcon } from "genshin-interface";
+import { DialogueChoiceIcon } from "genshin-interface/dialogueChoiceIcon";
 import { z } from "zod";
 
 // One of the Traveler's replies, offered with the mark the game draws beside it
