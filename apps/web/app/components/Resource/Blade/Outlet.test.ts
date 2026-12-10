@@ -3,6 +3,7 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import ResourceBladeOutlet from "#src/components/Resource/Blade/Outlet.vue";
 import { ResourceBladeSlug } from "#src/models/resource/ResourceBladeSlug";
+import { ResourceBladeType } from "#src/models/resource/ResourceBladeType";
 import { ResourceType } from "@esposter/db-schema";
 import { flushPromises, mount } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
@@ -46,7 +47,9 @@ describe("resourceBladeOutlet", () => {
   test("the editor blade is full-bleed and keeps no wrapper", async () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceBladeOutlet, { props: { activeBlade: "editor", isPending: false, resource } });
+    const component = mount(ResourceBladeOutlet, {
+      props: { activeBlade: ResourceBladeType.Editor, isPending: false, resource },
+    });
     await flushPromises();
 
     expect(component.find(".ui-region-body").exists()).toBe(false);
