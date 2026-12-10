@@ -7,6 +7,7 @@ import { WishItemKind } from "#src/models/wish/WishItemKind";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import {
   BEGINNERS_WISH_LIMIT,
+  CONSTELLATION_COUNT,
   FIVE_STAR_COMPLETE_STARGLITTER,
   FIVE_STAR_DUPLICATE_STARGLITTER,
 } from "#src/services/wish/constants";
@@ -127,6 +128,30 @@ describe(makeWishes, () => {
       stellaFortunaCountMap: new Map([[character.id, 1]]),
       wallet: { ...wallet, [Currency.MasterlessStarglitter]: FIVE_STAR_DUPLICATE_STARGLITTER },
     });
+  });
+
+  test("a five-star past six copies' result card shows its Masterless Stella Fortuna", () => {
+    expect.hasAssertions();
+
+    expect(
+      makeWishes(
+        {
+          banner,
+          count: 1,
+          heldCountMap: new Map([[character.id, CONSTELLATION_COUNT + 1]]),
+          pity,
+          wallet: { ...wallet, [Currency.AcquaintFate]: 1 },
+        },
+        random,
+      ).results,
+    ).toStrictEqual([
+      {
+        isCapturingRadiance: false,
+        item: character,
+        masterlessStellaFortunaCount: 1,
+        wishReturn: { currency: Currency.MasterlessStarglitter, quantity: FIVE_STAR_COMPLETE_STARGLITTER },
+      },
+    ]);
   });
 
   test("refuses a set the wallet cannot pay for", () => {
