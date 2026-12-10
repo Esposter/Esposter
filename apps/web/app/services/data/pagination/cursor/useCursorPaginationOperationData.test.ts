@@ -20,11 +20,11 @@ vi.mock(
 );
 
 describe(useCursorPaginationOperationData, () => {
-  const key = "key";
-  const item = "item";
+  const key = "a";
+  const item = "a";
   // The time the first page's read began, which its watch is made from
   const readAt = 0;
-  const nextCursor = "nextCursor";
+  const nextCursor = " ";
   let hydratingNuxtApp: ReturnType<typeof useNuxtApp> | undefined;
   let isLoaded: ReturnType<typeof useCursorPaginationOperationData<string>>["isLoaded"];
   let items: ReturnType<typeof useCursorPaginationOperationData<string>>["items"];
@@ -67,7 +67,7 @@ describe(useCursorPaginationOperationData, () => {
 
     // The payload rides to the client as plain data, so the fixture is the shape hydration really reads
     const serverPage: Page<string> = { items: [item], nextCursor: "" };
-    const topic = getTopic(TopicKind.Feed, "posts");
+    const topic = getTopic(TopicKind.Feed, "a");
     const connectionStore = useConnectionStore();
     const { openUser } = connectionStore;
     openUser();
@@ -79,7 +79,7 @@ describe(useCursorPaginationOperationData, () => {
           hydratingNuxtApp.isHydrating = true;
           hydratingNuxtApp.payload.data[key] = {
             page: serverPage,
-            reads: [{ readAt, signature: "signature", topics: [{ topic }] }],
+            reads: [{ readAt, signature: "", topics: [{ topic }] }],
           };
           const cursorPaginationData = ref(createEmptyPage<string>());
           const isLoadedSource = ref(false);
@@ -102,7 +102,7 @@ describe(useCursorPaginationOperationData, () => {
     expect(isPending.value).toBe(false);
     // The server render's topics are watched, so a page adopted from it stays as live as one read here
     expect(sendRealtimeFrame).toHaveBeenCalledExactlyOnceWith(
-      JSON.stringify({ data: { readAt, signature: "signature", topics: [{ topic }] }, type: "watch" }),
+      JSON.stringify({ data: { readAt, signature: "", topics: [{ topic }] }, type: "watch" }),
     );
   });
 
@@ -116,9 +116,9 @@ describe(useCursorPaginationOperationData, () => {
       id: string;
     }
 
-    const topic = getTopic(TopicKind.Feed, "posts");
-    const firstRow: Row = { description: "before", id: "first" };
-    const laterRow: Row = { description: "later", id: "later" };
+    const topic = getTopic(TopicKind.Feed, "a");
+    const firstRow: Row = { description: "", id: "a" };
+    const laterRow: Row = { description: "", id: "b" };
     const connectionStore = useConnectionStore();
     const { openUser } = connectionStore;
     openUser();
@@ -145,7 +145,7 @@ describe(useCursorPaginationOperationData, () => {
       return Promise.resolve({ items: [{ ...firstRow, description }], nextCursor });
     });
     await rowReadMoreItems(() => Promise.resolve({ items: [laterRow], nextCursor: "" }));
-    description = "after";
+    description = " ";
     onFrame?.(JSON.stringify({ data: { topic }, type: "invalidate" }));
     await waitForSynchronizedFunctions();
 
@@ -162,10 +162,10 @@ describe(useCursorPaginationOperationData, () => {
       id: string;
     }
 
-    const topic = getTopic(TopicKind.Feed, "posts");
-    const heldRow: Row = { id: "held" };
-    const addedRow: Row = { id: "added" };
-    const laterRow: Row = { id: "later" };
+    const topic = getTopic(TopicKind.Feed, "a");
+    const heldRow: Row = { id: "a" };
+    const addedRow: Row = { id: "b" };
+    const laterRow: Row = { id: " " };
     const connectionStore = useConnectionStore();
     const { openUser } = connectionStore;
     openUser();
@@ -207,7 +207,7 @@ describe(useCursorPaginationOperationData, () => {
   test("refetches once when two reads of its first page name one topic", async () => {
     expect.hasAssertions();
 
-    const topic = getTopic(TopicKind.Feed, "posts");
+    const topic = getTopic(TopicKind.Feed, "a");
     const connectionStore = useConnectionStore();
     const { openUser } = connectionStore;
     openUser();
@@ -259,7 +259,7 @@ describe(useCursorPaginationOperationData, () => {
     );
     const query = vi
       .fn<() => Promise<Page<string>>>()
-      .mockRejectedValueOnce(new Error(item))
+      .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValueOnce({ items: [item], nextCursor: "" });
 
     const { isError, isPending, refresh } = await readItems(query);
@@ -277,7 +277,7 @@ describe(useCursorPaginationOperationData, () => {
     expect.hasAssertions();
 
     await mountWithMorePages();
-    const newItem = "newItem";
+    const newItem = "b";
     const { query: lateQuery, resolveQuery } = createPendingQuery<Page<string>>({ items: [item], nextCursor: "" });
     const readMore = readMoreItems(lateQuery);
     await readItems(() => Promise.resolve({ items: [newItem], nextCursor: "" }));
@@ -291,7 +291,7 @@ describe(useCursorPaginationOperationData, () => {
     expect.hasAssertions();
 
     await mountWithMorePages();
-    const newerItem = "newerItem";
+    const newerItem = "b";
     const { query: olderQuery, resolveQuery: resolveOlder } = createPendingQuery<Page<string>>({
       items: [item],
       nextCursor: "",
