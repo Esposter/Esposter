@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(checkIsFriendshipDialogueOpen, () => {
   const LEVEL = 4;
-  const QUEST_ID = "39604";
+  const QUEST_ID = "a";
   const dialogue: FriendshipDialogue = { friendshipLevel: LEVEL, questId: QUEST_ID };
 
   test("a dialogue that also waits on a quest stays closed until the quest is done", () => {
