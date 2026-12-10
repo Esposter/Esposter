@@ -7,12 +7,12 @@ describe(formatTable, () => {
 
     expect(
       formatTable(
-        ["id", "age"],
+        ["a", "b"],
         [
-          ["pc", "3 min"],
-          ["macbook", "12 min"],
+          ["c", "d"],
+          ["ee", "f"],
         ],
       ),
-    ).toStrictEqual(["id       age", "-------  ------", "pc       3 min", "macbook  12 min"]);
+    ).toStrictEqual(["a   b", "--  -", "c   d", "ee  f"]);
   });
 });
