@@ -7,7 +7,7 @@ describe(getMergeFieldColumnName, () => {
   test("a kind carrying the merge field prefix names the column after it", () => {
     expect.hasAssertions();
 
-    expect(getMergeFieldColumnName(`${MERGE_FIELD_KIND_PREFIX}first_name`)).toBe("first_name");
+    expect(getMergeFieldColumnName(`${MERGE_FIELD_KIND_PREFIX}a`)).toBe("a");
   });
 
   test("a block type's kind names no column", () => {

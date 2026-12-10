@@ -3,7 +3,7 @@ import { appendMergeFieldToText } from "#src/services/pageBuilder/email/appendMe
 import { describe, expect, test } from "vitest";
 
 describe(appendMergeFieldToText, () => {
-  const COLUMN_NAME = "name";
+  const COLUMN_NAME = "a";
   const WORDS = "a";
 
   test("a token after words is set off by a space", () => {
