@@ -36,10 +36,10 @@ vi.mock(import("#src/services/fleet/data/readRemoteStamps"), () => ({
 
 // A stamp as a machine's own command wrote it, naming the game version it was read from
 const createProvenance = (gameVersion: string): Provenance => ({
-  command: "fixture",
+  command: "a",
   gameVersion,
-  operatingSystem: { platform: "fixture", release: "fixture", version: "fixture" },
-  producer: { commit: "fixture", isDirty: false, producerPaths: [] },
+  operatingSystem: { platform: "a", release: "a", version: "a" },
+  producer: { commit: "a", isDirty: false, producerPaths: [] },
   sources: [],
   tools: [],
 });

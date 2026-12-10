@@ -20,11 +20,11 @@ describe(readDirectory, () => {
   test("truncates a file's mtime to the second, as tar writes it", async () => {
     expect.hasAssertions();
 
-    const path = join(directory, "file");
+    const path = join(directory, "a");
     writeFileSync(path, "");
     utimesSync(path, 10.7, 10.7);
     const { files } = await readDirectory(directory);
 
-    expect(files).toStrictEqual([{ mtime: 10, name: "file", size: 0 }]);
+    expect(files).toStrictEqual([{ mtime: 10, name: "a", size: 0 }]);
   });
 });
