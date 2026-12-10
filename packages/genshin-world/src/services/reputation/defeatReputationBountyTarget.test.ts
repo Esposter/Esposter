@@ -16,6 +16,6 @@ describe(defeatReputationBountyTarget, () => {
   test("a defeat of another camp leaves the hunt as it was", () => {
     expect.hasAssertions();
 
-    expect(defeatReputationBountyTarget(HUNT, "domain-1-2-0")).toStrictEqual(HUNT);
+    expect(defeatReputationBountyTarget(HUNT, "a")).toStrictEqual(HUNT);
   });
 });

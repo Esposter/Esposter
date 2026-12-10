@@ -13,16 +13,16 @@ describe(getFinishedReputationRewards, () => {
   const OTHER_TARGET_ID = "4";
   const BINDINGS = [{ questId: QUEST_ID, reward: REWARD }];
   const createQuest = (kind: QuestObjectiveKind, count: number): Quest => ({
-    descriptionTextId: "description",
+    descriptionTextId: "a",
     id: String(QUEST_ID),
     kind: QuestKind.World,
     mainId: String(QUEST_ID),
     offerTalkIds: [],
     parentQuestIds: [],
     rewards: [],
-    steps: [{ id: "1", objectives: [{ count, kind, targetIds: [TARGET_ID] }], textId: "step" }],
+    steps: [{ id: "1", objectives: [{ count, kind, targetIds: [TARGET_ID] }], textId: "a" }],
     talks: [],
-    titleTextId: "title",
+    titleTextId: "a",
   });
 
   test("a delivery request pays on completion", () => {
@@ -44,7 +44,7 @@ describe(getFinishedReputationRewards, () => {
         {
           id: "1",
           objectives: [{ count: 2, kind: QuestObjectiveKind.Collect, targetIds: [TARGET_ID, OTHER_TARGET_ID] }],
-          textId: "step",
+          textId: "a",
         },
       ],
     };

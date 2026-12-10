@@ -1,12 +1,12 @@
 import type { ReputationCity } from "#src/models/reputation/ReputationCity";
 
+import { BOUNTY_REWARD } from "#src/services/reputation/constants.test";
 import { takeReputationBounty } from "#src/services/reputation/takeReputationBounty";
 import { describe, expect, test } from "vitest";
 
 describe(takeReputationBounty, () => {
-  const REWARD = { exp: 120, items: [{ count: 20_000, id: 202 }] };
   const CITY: ReputationCity = {
-    bounties: [{ difficulty: "HUNTING_DIFFICULTY_EASY", id: 1, regionId: 101, reward: REWARD }],
+    bounties: [{ difficulty: "HUNTING_DIFFICULTY_EASY", id: 1, regionId: 101, reward: BOUNTY_REWARD }],
     bountyTargets: [{ difficulty: "HUNTING_DIFFICULTY_EASY", enemyKindIds: [20_101, 20_102] }],
     explores: [],
     huntingRegions: [{ center: [10, 20, 30], id: 101, radius: 100 }],

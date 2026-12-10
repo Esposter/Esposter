@@ -1,6 +1,7 @@
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { HUNT } from "#src/services/reputation/constants.test";
 import { createReputationBountyCamp } from "#src/services/reputation/createReputationBountyCamp";
+import { getReputationBountyCampId } from "#src/services/reputation/getReputationBountyCampId";
 import { describe, expect, test } from "vitest";
 
 describe(createReputationBountyCamp, () => {
@@ -9,7 +10,7 @@ describe(createReputationBountyCamp, () => {
 
     expect(createReputationBountyCamp(HUNT, 40)).toStrictEqual({
       areaId: "7",
-      id: "reputation-bounty-3",
+      id: getReputationBountyCampId(HUNT.bountyId),
       members: [
         { enemyKindId: EnemyKindId.HilichurlFighter, id: "0", level: 40, patrol: [], position: { x: 100, z: 200 } },
       ],
