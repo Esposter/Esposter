@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 const getFileInput = () => takeOne([...document.querySelectorAll<HTMLInputElement>('input[type="file"]')]);
 
 describe(showOpenFilePicker, () => {
-  const file = new File([], "a.png", { type: "image/png" });
+  const file = new File([], "a", { type: "image/png" });
 
   afterEach(() => {
     delete window.showOpenFilePicker;

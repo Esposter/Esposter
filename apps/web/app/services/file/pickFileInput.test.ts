@@ -46,7 +46,7 @@ describe(pickFileInput, () => {
   test("resolves the files the user selected", async () => {
     expect.hasAssertions();
 
-    const file = new File([], "a.png", { type: "image/png" });
+    const file = new File([], "a", { type: "image/png" });
     const picked = pickFileInput(types, false);
     selectFiles(getFileInput(), [file]);
 
@@ -75,7 +75,7 @@ describe(pickFileInput, () => {
     expect.hasAssertions();
 
     const picked = pickFileInput(types, false);
-    selectFiles(getFileInput(), [new File([], "a.png", { type: "image/png" })]);
+    selectFiles(getFileInput(), [new File([], "a", { type: "image/png" })]);
     await picked;
 
     expect(document.querySelectorAll('input[type="file"]')).toHaveLength(0);
