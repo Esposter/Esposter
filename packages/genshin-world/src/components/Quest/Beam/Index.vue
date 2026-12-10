@@ -9,10 +9,8 @@ import {
   QUEST_BEAM_RADIUS,
   QUEST_BEAM_TOP,
 } from "#src/services/quest/constants";
-import { useLoop, useTres } from "@tresjs/core";
-import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial } from "three";
-import { computed, ref } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { AdditiveBlending, CylinderGeometry, Mesh, MeshBasicMaterial } from "three";
+import { useSceneFrame, useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world coordinate the scene's origin stands on, which the camera's distance from the objective is read through
@@ -22,8 +20,6 @@ interface Props {
 }
 
 const { origin, position } = defineProps<Props>();
-const { camera } = useTres();
-const { onBeforeRender } = useLoop();
 const { own } = useSceneOwned();
 const beamGeometry = own(
   new CylinderGeometry(QUEST_BEAM_RADIUS, QUEST_BEAM_RADIUS, QUEST_BEAM_TOP - QUEST_BEAM_BOTTOM, 16, 1, true).translate(
@@ -35,22 +31,17 @@ const beamGeometry = own(
 const beamMaterial = own(
   new MeshBasicMaterial({ blending: AdditiveBlending, color: QUEST_BEAM_COLOR, depthWrite: false, transparent: true }),
 );
-const isVisible = ref(false);
-// The beam's place, held as a computed so the mesh keeps its prop identity across renders
-const beamPosition = computed((): [number, number, number] => [position.x, 0, position.z]);
+// Hidden until the first frame reads the distance, as the beam was before the game raises it
+const beam = new Mesh(beamGeometry, beamMaterial);
+beam.visible = false;
+// The beam's place follows the objective's, and its visibility is written to the mesh each frame, not to a ref
+useSceneObject(beam, () => ({ position: [position.x, 0, position.z] }));
 // The game raises its beam only once the objective is far enough off to need finding
-onBeforeRender(() => {
-  const activeCamera = camera.value;
-  if (!activeCamera) return;
-  const distance = Math.hypot(
-    activeCamera.position.x + origin.x - position.x,
-    activeCamera.position.z + origin.z - position.z,
-  );
-  isVisible.value = distance >= QUEST_BEAM_MIN_DISTANCE;
+useSceneFrame(({ camera }) => {
+  if (!camera) return;
+  const distance = Math.hypot(camera.position.x + origin.x - position.x, camera.position.z + origin.z - position.z);
+  beam.visible = distance >= QUEST_BEAM_MIN_DISTANCE;
 });
 </script>
 
-<template>
-  <!-- The navigated objective's beam, a column of light over it, placed in the floating origin's world group -->
-  <TresMesh :geometry="beamGeometry" :material="beamMaterial" :position="beamPosition" :visible="isVisible" />
-</template>
+<template></template>

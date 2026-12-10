@@ -2,7 +2,7 @@
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
-import WorldLandmarkPillar from "#src/components/World/Landmark/Pillar/Index.vue";
+import WorldLandmarkPillarScene from "#src/components/World/Landmark/Pillar/Index.vue";
 import {
   DOMAIN_ENTRANCE_STAND_IN_COLOR,
   DOMAIN_ENTRANCE_STAND_IN_HEIGHT,
@@ -21,7 +21,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <WorldLandmarkPillar
+  <WorldLandmarkPillarScene
     :arrival="landmark.arrival"
     :color="DOMAIN_ENTRANCE_STAND_IN_COLOR"
     :get-ground-height

@@ -34,11 +34,9 @@ import { selectDrawnEnemies } from "#src/services/enemy/selectDrawnEnemies";
 import { writeTelegraphs } from "#src/services/enemy/writeTelegraphs";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { takeOne } from "@esposter/shared";
-import { useLoop } from "@tresjs/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
-import { onUnmounted } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, SceneRoot, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The moments the defeated bosses fell, by their spawn keys, as the save holds them: each boss stays down from its
@@ -98,7 +96,6 @@ const {
   outcropCamps,
   rampTexture,
   regionDataMap,
-  sightScene,
   target,
   trounceBlossoms,
   worldLevel,
@@ -123,7 +120,6 @@ const emit = defineEmits<{
   shieldBreak: [enemy: Enemy];
   strike: [enemy: Enemy, taunt: KitTaunt | undefined];
 }>();
-const { onBeforeRender } = useLoop();
 const { own } = useSceneOwned();
 const campLocks = useEnemyCampLocks((locks) => emit("campLocks", locks));
 const { getCampEnemyTypes, getEnemyCamps, spawnKeyDefeatedAtMap } = useEnemySpawns({
@@ -187,7 +183,6 @@ telegraphMesh.frustumCulled = false;
 // The sight's stand-in of the capsules, drawn from the same matrices and lit in each enemy's colour under the sight
 const sightProxy = own(createSightProxy(enemyMesh));
 own(sightProxy.material);
-sightScene.add(sightProxy);
 const color = new Color();
 const sightColor = new Color();
 const matrix = new Matrix4();
@@ -201,7 +196,7 @@ for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
   sightProxy.setColorAt(index, sightColor);
 }
 
-onBeforeRender(({ delta }) => {
+useSceneFrame(({ delta }) => {
   if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
   let flashCount = 0;
   const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
@@ -229,14 +224,14 @@ onBeforeRender(({ delta }) => {
   hitFlashMesh.instanceMatrix.needsUpdate = true;
   telegraphMesh.instanceMatrix.needsUpdate = true;
 });
-
-onUnmounted(() => {
-  sightScene.remove(sightProxy);
-});
 </script>
 
 <template>
-  <primitive :object="enemyMesh" />
-  <primitive :object="hitFlashMesh" />
-  <primitive :object="telegraphMesh" />
+  <SceneObject :object="enemyMesh" />
+  <SceneObject :object="hitFlashMesh" />
+  <SceneObject :object="telegraphMesh" />
+  <!-- The sight's stand-in is drawn in the sight's scene, not the canvas's -->
+  <SceneRoot :object="sightScene">
+    <SceneObject :object="sightProxy" />
+  </SceneRoot>
 </template>

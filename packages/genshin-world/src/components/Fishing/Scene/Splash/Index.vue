@@ -6,7 +6,7 @@ import { FISHING_SPLASH_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createSplashGeometry } from "genshin-engine";
 import { uniform } from "three/tsl";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water the splash breaks on stands at
@@ -33,5 +33,5 @@ watchImmediate(
 </script>
 
 <template>
-  <primitive :object="mesh" />
+  <SceneObject :object="mesh" />
 </template>

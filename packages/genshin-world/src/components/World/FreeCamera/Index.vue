@@ -4,9 +4,8 @@ import type { Vector3 } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
 import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constants";
-import { useLoop, useTres } from "@tresjs/core";
 import { createFixedStepLoop, createFreeCamera, createGroundQuery } from "genshin-engine";
-import { PerspectiveCamera } from "three";
+import { useSceneContext, useSceneFrame } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the camera flies above
@@ -22,8 +21,7 @@ interface Props {
 }
 
 const { getGroundHeight, inputState, isHeld, origin, waterLevel } = defineProps<Props>();
-const { camera, renderer } = useTres();
-const { onBeforeRender } = useLoop();
+const { renderer } = useSceneContext();
 // The ground is the terrain's own height function, read at the world coordinate the scene's origin shifts the camera to
 const ground = createGroundQuery((x, z) => getGroundHeight(x + origin.x, z + origin.z), waterLevel);
 let freeCamera: FreeCamera | undefined;
@@ -32,10 +30,9 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
 });
 // Ahead of the floating origin's shift, so the camera is moved before anything reads where it stands. Made on its first
 // Frame, it flies from wherever the camera stands then
-onBeforeRender(({ delta }) => {
-  const activeCamera = camera.value;
-  if (isHeld || !(activeCamera instanceof PerspectiveCamera)) return;
-  freeCamera ??= createFreeCamera({ camera: activeCamera, ground });
+useSceneFrame(({ camera, delta }) => {
+  if (isHeld || !camera) return;
+  freeCamera ??= createFreeCamera({ camera, ground });
   freeCamera.look(inputState);
   fixedStepLoop.advance(delta);
 }, CAMERA_FRAME_PRIORITY);

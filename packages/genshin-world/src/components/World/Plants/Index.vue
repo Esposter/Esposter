@@ -13,7 +13,6 @@ import { getScatteredPlants } from "#src/services/windrise/getScatteredPlants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { bakeTreeImpostor } from "#src/services/world/bakeTreeImpostor";
 import { composePlantPlaceMatrix } from "#src/services/world/composePlantPlaceMatrix";
-import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import {
   createImpostorMaterial,
   createInstancedGeometry,
@@ -24,7 +23,7 @@ import {
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 // Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view
 interface PlantBatch {
@@ -50,8 +49,7 @@ interface Props {
 
 const { getGroundHeight, lightUniforms, origin, plants, rampTexture, surfaces, treeGeometryCache } =
   defineProps<Props>();
-const { camera, renderer } = useTres();
-const { onBeforeRender } = useLoop();
+const { renderer } = useSceneContext();
 const { own } = useSceneOwned();
 const plantsGroup = new Group();
 const batches: PlantBatch[] = [];
@@ -136,10 +134,8 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
     );
 };
 // Every batch's pass runs each frame, its clip matrix taken from the camera the frame draws with, as the grass's is
-onBeforeRender(() => {
-  if (!isWebGPURenderer(renderer)) return;
+useSceneFrame(({ camera: activeCamera }) => {
   if (!oakImpostor) bakeOakImpostor(renderer);
-  const activeCamera = camera.value;
   if (!activeCamera) return;
   eye.value.copy(activeCamera.position).add(origin);
   for (const { clipFromModel, culling, mesh } of batches) {
@@ -152,5 +148,5 @@ onBeforeRender(() => {
 </script>
 
 <template>
-  <primitive :object="plantsGroup" />
+  <SceneObject :object="plantsGroup" />
 </template>

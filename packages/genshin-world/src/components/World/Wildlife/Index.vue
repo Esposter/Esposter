@@ -17,10 +17,9 @@ import {
 } from "#src/services/wildlife/constants";
 import { getWildlifeShape } from "#src/services/wildlife/getWildlifeShape";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { useLoop } from "@tresjs/core";
 import { createFixedStepLoop, createInstancedMesh, createSilhouetteGeometry, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Matrix4, Vector3 } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each animal stands on
@@ -49,7 +48,6 @@ const {
 } = defineProps<Props>();
 // A boar's charge landing on the character, which the world takes out of the character's health
 const emit = defineEmits<{ charge: [] }>();
-const { onBeforeRender } = useLoop();
 const fixedStepLoop = createFixedStepLoop(WILDLIFE_STEP_SECONDS, () => {
   for (const wildlife of wildlifeList)
     if (checkWildlifeStepHit(wildlife, target, WILDLIFE_STEP_SECONDS)) emit("charge");
@@ -76,7 +74,7 @@ for (const mesh of meshes) mesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
-onBeforeRender(({ delta }) => {
+useSceneFrame(({ delta }) => {
   if (!isHeld) fixedStepLoop.advance(delta);
   for (const mesh of meshes) mesh.count = 0;
   for (const { heading, kind, position, state } of wildlifeList) {
@@ -96,5 +94,5 @@ onBeforeRender(({ delta }) => {
 </script>
 
 <template>
-  <primitive v-for="mesh in meshes" :key="mesh.uuid" :object="mesh" />
+  <SceneObject v-for="mesh in meshes" :key="mesh.uuid" :object="mesh" />
 </template>

@@ -6,7 +6,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 import { createBuildingParts } from "#src/services/world/createBuildingParts";
 import { setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the building stands on
@@ -35,7 +35,7 @@ const buildingMeshes = createBuildingParts(building, regionPalettes as RegionPal
 </script>
 
 <template>
-  <TresGroup :position="[position.x, groundHeight + heightOffset, position.z]" :rotation="[0, rotation, 0]">
-    <primitive v-for="(mesh, index) of buildingMeshes" :key="index" :object="mesh" />
-  </TresGroup>
+  <SceneGroup :position="[position.x, groundHeight + heightOffset, position.z]" :rotation="[0, rotation, 0]">
+    <SceneObject v-for="(mesh, index) of buildingMeshes" :key="index" :object="mesh" />
+  </SceneGroup>
 </template>

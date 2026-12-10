@@ -6,6 +6,7 @@ import { useStandInInstances } from "#src/composables/useStandInInstances";
 import { StandInShape } from "#src/models/world/StandInShape";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { DodecahedronGeometry, SphereGeometry } from "three";
+import { SceneObject } from "vue-threejs-headless";
 
 interface Props {
   // The stand-in's colour
@@ -38,5 +39,5 @@ useStandInInstances(standInMesh, () => places, getGroundHeight, radius);
 </script>
 
 <template>
-  <primitive :object="standInMesh" />
+  <SceneObject :object="standInMesh" />
 </template>

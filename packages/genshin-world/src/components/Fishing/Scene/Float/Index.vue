@@ -5,7 +5,7 @@ import type { DataTexture } from "three";
 import { useLureMesh } from "#src/composables/useLureMesh";
 import { FISHING_FLOAT_COLOR, FISHING_FLOAT_OPTIONS } from "#src/services/fishing/constants";
 import { createFloatGeometry, createToonMaterial } from "genshin-engine";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water the float rests on stands at
@@ -24,5 +24,5 @@ const mesh = useLureMesh(geometry, material, () => lure, getGroundHeight);
 </script>
 
 <template>
-  <primitive :object="mesh" />
+  <SceneObject :object="mesh" />
 </template>

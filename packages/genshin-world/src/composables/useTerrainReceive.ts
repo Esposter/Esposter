@@ -1,7 +1,7 @@
 import type { PlantedTerrainTile } from "#src/models/shared/PlantedTerrainTile";
-import type { TresRenderer } from "@tresjs/core";
 import type { TerrainOptions, TerrainRing, TileStreamer } from "genshin-engine";
 import type { BufferAttribute, Camera, Group, Material, Scene } from "three";
+import type { WebGPURenderer } from "three/webgpu";
 
 import { getResultAsync } from "@esposter/shared";
 import {
@@ -41,7 +41,7 @@ export const useTerrainReceive = ({
   getRing: (level: number) => TerrainRing;
   getScene: () => Scene | undefined;
   index: BufferAttribute;
-  renderer: Pick<TresRenderer, "compileAsync">;
+  renderer: Pick<WebGPURenderer, "compileAsync">;
   terrainMaterial: Material;
   terrainOptions: TerrainOptions;
   tileGroup: Group;

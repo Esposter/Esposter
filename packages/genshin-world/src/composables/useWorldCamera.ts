@@ -7,7 +7,7 @@ import { computed, watch } from "vue";
 // Metres, which the world's host reads to know where a player is, the rotation a reference holds it still at, and the
 // Frame owed to a canvas the pause was lifted from
 export const useWorldCamera = ({ canvas, checkIsPaused, getCameraPose, origin }: WorldCameraOptions) => {
-  const getCamera = () => canvas.value?.context?.camera.activeCamera.value;
+  const getCamera = () => canvas.value?.context.camera.value;
   const readCameraPosition = () => {
     const activeCamera = getCamera();
     return activeCamera ? activeCamera.position.clone().add(origin) : origin.clone();
@@ -24,7 +24,7 @@ export const useWorldCamera = ({ canvas, checkIsPaused, getCameraPose, origin }:
   watch(
     checkIsPaused,
     (newIsPaused) => {
-      if (!newIsPaused) canvas.value?.context?.renderer.advance();
+      if (!newIsPaused) canvas.value?.context.advance();
     },
     { flush: "sync" },
   );

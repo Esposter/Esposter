@@ -8,7 +8,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createFishGeometry, createToonMaterial } from "genshin-engine";
 import { Mesh } from "three";
 import { onUnmounted, watch } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The fish hooked at the lure, and the body it is drawn with
@@ -46,5 +46,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <primitive :object="mesh" />
+  <SceneObject :object="mesh" />
 </template>

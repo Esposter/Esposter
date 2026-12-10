@@ -18,7 +18,6 @@ import {
   GRASS_RECAPTURE_DISTANCE,
   TILE_SELECTION_CAPACITY,
 } from "#src/services/constants";
-import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import {
   checkTerrainDrawsChanged,
   computeGroundDistance,
@@ -31,7 +30,7 @@ import {
 } from "genshin-engine";
 import { Matrix4, Mesh, Vector2, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   bladeHeight: number;
@@ -68,8 +67,8 @@ const {
   waterUniforms,
   windUniforms,
 } = defineProps<Props>();
-const { camera, renderer, scene } = useTres();
-const { onBeforeRender } = useLoop();
+// The canvas mounts its pieces only once its renderer is ready, so its renderer and scene can be read here
+const { renderer, scene } = useSceneContext();
 const { own } = useSceneOwned();
 const cameraGround = uniform(new Vector2());
 const density = uniform(QualityTierSettingsMap[qualityTier].grassDensity);
@@ -119,14 +118,13 @@ const captureCenter = new Vector3();
 const capturedDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
 // The capture is redrawn only when the camera has crossed part of it or a tile drawn under it has come or gone. The
 // Terrain draws its tiles all round the eye, so turning the camera never changes them and never redraws the capture
-onBeforeRender(() => {
-  const activeCamera = camera.value;
-  if (!activeCamera || !isWebGPURenderer(renderer)) return;
-  eye.copy(activeCamera.position).add(origin);
+useSceneFrame(({ camera }) => {
+  if (!camera) return;
+  eye.copy(camera.position).add(origin);
   cameraGround.value.set(eye.x, eye.z);
   for (const { clipFromModel, culling, grassMesh } of grassRings) {
     clipFromModel.value
-      .multiplyMatrices(activeCamera.projectionMatrix, activeCamera.matrixWorldInverse)
+      .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
       .multiply(grassMesh.matrixWorld);
     culling.cull(renderer);
   }
@@ -139,10 +137,10 @@ onBeforeRender(() => {
   captureCenter.set(Math.round(eye.x), 0, Math.round(eye.z));
   capturedDraws.keys.set(terrainDraws.keys.subarray(0, terrainDraws.count));
   capturedDraws.count = terrainDraws.count;
-  renderGroundCapture(renderer, scene.value, groundCapture, terrainOptions, captureCenter, origin);
+  renderGroundCapture(renderer, scene, groundCapture, terrainOptions, captureCenter, origin);
 });
 </script>
 
 <template>
-  <primitive v-for="{ grassMesh } of grassRings" :key="grassMesh.uuid" :object="grassMesh" />
+  <SceneObject v-for="{ grassMesh } of grassRings" :key="grassMesh.uuid" :object="grassMesh" />
 </template>

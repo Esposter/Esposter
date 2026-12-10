@@ -19,8 +19,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { BoxGeometry, CapsuleGeometry, Matrix4, Quaternion, SphereGeometry, Vector3 } from "three";
-import { onUnmounted } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, SceneRoot, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The drops and the residents in the world, each a row of the prompts
@@ -31,7 +30,7 @@ interface Props {
   sightScene: Scene;
 }
 
-const { interactables, lightUniforms, rampTexture, sightScene } = defineProps<Props>();
+const { interactables, lightUniforms, rampTexture } = defineProps<Props>();
 const { own } = useSceneOwned();
 // A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
 const dropGeometry = own(new SphereGeometry(DROP_STAND_IN_RADIUS));
@@ -61,7 +60,6 @@ const chestSightProxy = own(createSightProxy(chestMesh));
 own(chestSightProxy.material);
 const residentSightProxy = own(createSightProxy(residentMesh));
 own(residentSightProxy.material);
-sightScene.add(dropSightProxy, chestSightProxy, residentSightProxy);
 const matrix = new Matrix4();
 const point = new Vector3();
 const scale = new Vector3(1, 1, 1);
@@ -109,14 +107,16 @@ watchImmediate(
     writeResidentStandIns(rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY));
   },
 );
-
-onUnmounted(() => {
-  for (const sightProxy of [dropSightProxy, chestSightProxy, residentSightProxy]) sightScene.remove(sightProxy);
-});
 </script>
 
 <template>
-  <primitive :object="dropMesh" />
-  <primitive :object="chestMesh" />
-  <primitive :object="residentMesh" />
+  <SceneObject :object="dropMesh" />
+  <SceneObject :object="chestMesh" />
+  <SceneObject :object="residentMesh" />
+  <!-- The stand-ins are drawn in the sight's scene, not the canvas's -->
+  <SceneRoot :object="sightScene">
+    <SceneObject :object="dropSightProxy" />
+    <SceneObject :object="chestSightProxy" />
+    <SceneObject :object="residentSightProxy" />
+  </SceneRoot>
 </template>

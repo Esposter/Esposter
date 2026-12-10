@@ -24,7 +24,6 @@ import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type {
   GrassTrail,
   GroundPoint,
@@ -35,14 +34,15 @@ import type {
 } from "genshin-engine";
 import type { Object3D, Vector3 } from "three";
 
+import CharacterModel from "#src/components/Character/Model/Index.vue";
 import FishingProps from "#src/components/Fishing/Props/Index.vue";
 import FishingSceneFish from "#src/components/Fishing/Scene/Fish/Index.vue";
 import FishingSceneFloat from "#src/components/Fishing/Scene/Float/Index.vue";
 import FishingSceneRod from "#src/components/Fishing/Scene/Rod/Index.vue";
 import FishingSceneSplash from "#src/components/Fishing/Scene/Splash/Index.vue";
 import QuestBeam from "#src/components/Quest/Beam/Index.vue";
-import CharacterModel from "#src/components/World/Character/Model/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
+import WorldFamily from "#src/components/World/Family/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
 import WorldGrass from "#src/components/World/Grass/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
@@ -106,7 +106,6 @@ import { LandmarkKindWindrisePartFamilyMap } from "#src/services/windrise/Landma
 import { createTreeGeometryCache } from "#src/services/world/createTreeGeometryCache";
 import { createTreeSpeciesOptionsMap } from "#src/services/world/createTreeSpeciesOptionsMap";
 import { WorldSceneExportFamilyMeshRegexMap } from "#src/services/world/WorldSceneExportFamilyMeshRegexMap";
-import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import {
   createFogUniforms,
   createGradeLutTexture,
@@ -123,12 +122,20 @@ import {
   createWaterUniforms,
   QualityTierSettingsMap,
 } from "genshin-engine";
-import { HemisphereLight, PerspectiveCamera, Scene } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { HemisphereLight, Mesh, Scene } from "three";
+import {
+  SceneGroup,
+  SceneObject,
+  SceneRoot,
+  useSceneContext,
+  useSceneDraw,
+  useSceneFrame,
+  useSceneOwned,
+} from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, inject, reactive, ref, shallowRef, watch } from "vue";
+import { computed, inject, reactive, ref, shallowRef, watch, watchEffect } from "vue";
 
 interface Props {
   // The character on the field, whose game model the host's exports draw in place of the pack's when it is the Traveler
@@ -283,6 +290,9 @@ const hiddenLandmarkKinds = computed(() => [
   ...(checkIsWitnessed(WindrisePartFamily.Oak) ? [LandmarkKind.Tree] : []),
   ...(checkIsWitnessed(WindrisePartFamily.Statue) ? [LandmarkKind.StatueOfTheSeven] : []),
 ]);
+// The canvas the scene is drawn on, which the pieces here attach to and draw through
+const sceneContext = useSceneContext();
+const { camera, scene } = sceneContext;
 const { own } = useSceneOwned();
 const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
@@ -290,6 +300,13 @@ lightUniforms.rimStrength.value = RIM_STRENGTH;
 const drawnCharacterAvatar = useCharacterAvatar(sceneExportBaseUrl, () => activeCharacterId, {
   lightUniforms,
   rampTexture,
+});
+// The avatar's model casts and takes the sun's shadow, as the world's character does
+watchEffect(() => {
+  const model = drawnCharacterAvatar.value?.model;
+  if (!model) return;
+  model.castShadow = true;
+  model.receiveShadow = true;
 });
 const { baseGrounds, groundLayers, oak, paving, plants, statue, surfaces, water } = windriseData;
 // The ground's quadtree, which the terrain streams and the grass reads, bounded by the heights Windrise's ground and
@@ -308,6 +325,9 @@ const pavingMaterial = createToonMaterial({
   rampTexture,
 });
 own(pavingMaterial);
+const pavingMesh = new Mesh(pavingGeometry, pavingMaterial);
+pavingMesh.castShadow = true;
+pavingMesh.receiveShadow = true;
 // The families the ground, paving and grass groups mark themselves as, held once so each group is handed the same
 // Object
 const groundUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Ground };
@@ -315,6 +335,8 @@ const pavingUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Paving };
 const grassUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Grass };
 // The two rings the grass is drawn in, held once so the grass is handed the same array each render
 const grassRings = [NEAR_GRASS_RING, MIDDLE_GRASS_RING];
+// The model's turn to face the camera's way, held once so the model is handed the same rotation each render
+const characterModelRotation = [0, Math.PI, 0] as const;
 
 const windUniforms = createMondstadtWindUniforms();
 // The tier is read once: its cascades are built with the sun, and the scene is remounted to change it
@@ -324,25 +346,7 @@ own(cascadedShadowNode);
 own(sun);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = own(new HemisphereLight());
-// The TresJS form's frames: its loop's callbacks, each handed the camera of the canvas as the scene form's clock carries it
-const { advance, camera, renderer, scene } = useTres();
-const { onBeforeRender, render } = useLoop();
-const onFrame: WorldFrame = (callback, priority) =>
-  onBeforeRender(
-    ({ delta, elapsed }) => callback({ camera: camera.value as PerspectiveCamera | undefined, delta, elapsed }),
-    priority,
-  );
-const postChainHost = {
-  camera: () => camera.value,
-  draw: (draw: () => boolean) => {
-    render((notifySuccess) => {
-      if (draw()) notifySuccess();
-    });
-  },
-  renderer: () => (isWebGPURenderer(renderer) ? renderer : undefined),
-  scene: () => scene.value,
-};
-const worldOffset = useFloatingOrigin(origin, onFrame);
+const worldOffset = useFloatingOrigin(origin, useSceneFrame);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
 const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap } = useRegionData(
@@ -351,7 +355,7 @@ const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, reg
   gameDataBaseUrl,
   catalogue,
   isWorldReady,
-  onFrame,
+  useSceneFrame,
 );
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
@@ -385,7 +389,7 @@ const postUniforms = createPostUniforms();
 // The floating origin as the world's group is, and the reach's origin is read against the camera the same way
 const sightScene = new Scene();
 const sightUniforms = createSightUniforms();
-onBeforeRender(() => {
+useSceneFrame(() => {
   if (drawnCharacterAvatar.value) updateAvatarFaces(drawnCharacterAvatar.value, lightUniforms.sunDirection.value);
   sightScene.position.set(-origin.x, 0, -origin.z);
   if (!elementalSight) return;
@@ -412,15 +416,15 @@ const gameClock = useWindriseSky({
   getHeldMinutes: () => heldMinutes,
   hemisphere,
   lightUniforms,
-  onFrame,
+  onFrame: useSceneFrame,
   postUniforms,
-  scene: scene.value,
+  scene,
   skyUniforms,
   sunLight: { cascadedShadowNode, light: sun },
   windUniforms,
 });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
-const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight, onFrame);
+const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight, useSceneFrame);
 const questTargetPosition = computed(() =>
   questTargetId ? findQuestTargetPosition(regionDataMap, residentSpots.value, questTargetId) : undefined,
 );
@@ -446,7 +450,7 @@ const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESO
 own(groundCapture.renderTarget);
 own(groundCapture.material);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
-const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored, onFrame);
+const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored, useSceneFrame);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
@@ -455,7 +459,7 @@ useSheerColdGauge({
   getPhase,
   getWeather: () => areaWeather.value,
   onColdDamage: (damage) => emit("coldDamage", damage),
-  onFrame,
+  onFrame: useSceneFrame,
   onSheerCold: (value) => emit("sheerCold", value),
 });
 const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));
@@ -469,12 +473,12 @@ const { isTemporalAntialiasingOn, postPipeline } = usePostChain(
     sightUniforms,
     skyUniforms,
   },
-  postChainHost,
+  { camera: () => camera.value, draw: useSceneDraw, renderer: () => sceneContext.renderer, scene: () => scene },
 );
 // The terrain's ready event settles the ground, and the world is ready once the region the camera stands in has arrived
 // Too
 const settleTerrain = useSceneReady({
-  advance,
+  advance: sceneContext.advance,
   checkIsPaused: () => isPaused,
   isRegionDataSettled,
   onReady: () => {
@@ -488,7 +492,7 @@ if (devRegistry)
     devRegistry,
     fogUniforms,
     gameClock,
-    getRenderer: () => (isWebGPURenderer(renderer) ? renderer : undefined),
+    getRenderer: () => sceneContext.renderer,
     gradeLutTexture,
     gradeOptions: WINDRISE_GRADE_OPTIONS,
     isTemporalAntialiasingOn,
@@ -518,19 +522,19 @@ defineExpose({
 </script>
 
 <template>
-  <primitive :object="sun" />
-  <primitive :object="sun.target" />
-  <primitive :object="hemisphere" />
-  <primitive v-if="witness" :object="witness.parts" />
+  <SceneObject :object="sun" />
+  <SceneObject :object="sun.target" />
+  <SceneObject :object="hemisphere" />
+  <SceneObject v-if="witness" :object="witness.parts" />
   <!-- Everything placed in the world is in this group, which the floating origin offsets -->
-  <TresGroup :position="worldOffset">
-    <primitive v-for="[component, { parts }] of sceneExportMap" :key="component" :object="parts" />
+  <SceneGroup :position="worldOffset">
+    <SceneObject v-for="[component, { parts }] of sceneExportMap" :key="component" :object="parts" />
     <!-- Hidden rather than unmounted where the witness draws the ground, since the world is ready once its ground
       is -->
-    <TresGroup :visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Ground)">
+    <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Ground)">
       <!-- Marked as the ground's family alone, so the grass, which a witness render never draws, is left out of
         ours -->
-      <TresGroup :user-data="groundUserData">
+      <WorldFamily :user-data="groundUserData">
         <WorldTerrain
           :create-terrain-worker
           :dev-registry
@@ -547,7 +551,7 @@ defineExpose({
           :wind-uniforms
           @ready="settleTerrain()"
         />
-      </TresGroup>
+      </WorldFamily>
       <WorldGrass
         :blade-height="GRASS_BLADE_HEIGHT"
         :blade-width="GRASS_BLADE_WIDTH"
@@ -563,12 +567,12 @@ defineExpose({
         :water-uniforms
         :wind-uniforms
       />
-    </TresGroup>
+    </SceneGroup>
     <!-- Marked as the paving family alone, so a witness render draws ours of the stones round the statue in place
       of the exports' -->
-    <TresGroup :visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Paving)" :user-data="pavingUserData">
-      <TresMesh :geometry="pavingGeometry" :material="pavingMaterial" cast-shadow receive-shadow />
-    </TresGroup>
+    <WorldFamily :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Paving)" :user-data="pavingUserData">
+      <SceneObject :object="pavingMesh" />
+    </WorldFamily>
     <!-- Ahead of the water, whose haze replaces the weather's under its surface -->
     <!-- Alone, the witness's exports are drawn with no haze and no clouds, so a pose is matched on their edges
       alone -->
@@ -606,9 +610,9 @@ defineExpose({
     />
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
-    <TresGroup :visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
+    <WorldFamily :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
       <WorldPlants :get-ground-height :light-uniforms :origin :plants :ramp-texture :surfaces :tree-geometry-cache />
-    </TresGroup>
+    </WorldFamily>
     <!-- Enemies wander where the references show none, so a witness render, judged against them, draws none -->
     <WorldEnemies
       v-if="!witness"
@@ -721,13 +725,12 @@ defineExpose({
       :target="characterBody?.position"
     />
     <!-- The character on the field, on the controller's body -->
-    <primitive v-if="characterBody" :object="characterBody">
-      <primitive
+    <SceneObject v-if="characterBody" :object="characterBody" />
+    <SceneRoot v-if="characterBody" :object="characterBody">
+      <SceneObject
         v-if="drawnCharacterAvatar"
         :object="drawnCharacterAvatar.model"
-        :rotation-y="Math.PI"
-        cast-shadow
-        receive-shadow
+        :rotation="characterModelRotation"
       />
       <CharacterModel
         v-else-if="characterPackReader"
@@ -738,6 +741,6 @@ defineExpose({
         :ramp-texture
         @error="(characterId) => (unreadableCharacterIds = new Set([...unreadableCharacterIds, characterId]))"
       />
-    </primitive>
-  </TresGroup>
+    </SceneRoot>
+  </SceneGroup>
 </template>

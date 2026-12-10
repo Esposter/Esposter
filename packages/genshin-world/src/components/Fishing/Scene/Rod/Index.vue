@@ -6,7 +6,7 @@ import { FISHING_ROD_COLOR, FISHING_ROD_HAND_HEIGHT, FISHING_ROD_OPTIONS } from 
 import { watchImmediate } from "@vueuse/core";
 import { createRodGeometry, createToonMaterial } from "genshin-engine";
 import { Group, Mesh, Vector3 } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the character stands on and the lure lies on
@@ -46,5 +46,5 @@ watchImmediate(
 </script>
 
 <template>
-  <primitive :object="rodGroup" />
+  <SceneObject :object="rodGroup" />
 </template>

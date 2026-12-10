@@ -9,9 +9,9 @@ import type { DataTexture } from "three";
 import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { createTreeImpostor } from "#src/services/world/createTreeImpostor";
-import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import { computeImpostorFade, setObjectFade } from "genshin-engine";
 import { Group, Mesh, Vector3 } from "three";
+import { SceneObject, useSceneContext, useSceneFrame } from "vue-threejs-headless";
 
 interface Props {
   // The bark and the leaves every tree draws in, each mesh masked by its own fade
@@ -41,8 +41,7 @@ const {
   treeGeometry,
   treeSpeciesImpostorMap,
 } = defineProps<Props>();
-const { camera, renderer } = useTres();
-const { onBeforeRender } = useLoop();
+const { renderer } = useSceneContext();
 const { heightOffset, position, rotation, species } = landmark;
 const { branchGeometry, leafGeometry } = treeGeometry;
 const branchMesh = new Mesh(branchGeometry, barkMaterial);
@@ -62,9 +61,8 @@ const treePosition = new Vector3();
 // Already has, then each frame the tree is the mesh near the eye and its impostor far from it, crossing over by a
 // Dither across a band round the switch, which stands a number of the tree's heights out so a larger tree keeps its
 // Mesh further. The fade is each mesh's own, which the shared materials read as it is drawn
-onBeforeRender(() => {
-  const activeCamera = camera.value;
-  if (!activeCamera || !isWebGPURenderer(renderer)) return;
+useSceneFrame(({ camera: activeCamera }) => {
+  if (!activeCamera) return;
   if (!impostorMesh) {
     const treeImpostor =
       treeSpeciesImpostorMap.get(species) ??
@@ -93,5 +91,5 @@ onBeforeRender(() => {
 </script>
 
 <template>
-  <primitive :object="treeGroup" />
+  <SceneObject :object="treeGroup" />
 </template>

@@ -13,7 +13,6 @@ import type {
 import type { HemisphereLight, Vector3 } from "three";
 
 import { getChillWeatherSettings } from "#src/services/snezhnaya/getChillWeatherSettings";
-import { useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
 import {
   applyLightningFlash,
@@ -41,7 +40,7 @@ import {
 import { Color, MathUtils, Mesh } from "three";
 import { uniform } from "three/tsl";
 import { watch } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The cloud coverage and fog density the region holds clear, which a weather raises and never lowers
@@ -80,8 +79,6 @@ const {
   weather,
   windUniforms,
 } = defineProps<Props>();
-const { camera } = useTres();
-const { onBeforeRender } = useLoop();
 const precipitationUniforms = createPrecipitationUniforms();
 const weatherTargets = { fogUniforms, lightUniforms, precipitationUniforms, skyUniforms };
 const { own } = useSceneOwned();
@@ -133,15 +130,13 @@ watch(
     transitionSeconds = 0;
   },
 );
-
 // After the sky, whose fog colour, sky colours and ambient light the weather's haze and a strike's flash are laid over,
 // And before the water, whose haze replaces the weather's under its surface. The particles gather round the eye, in the
 // World group's coordinates as the ground's grass does, and a strike comes at the weather's rate, one at a time, its
 // Bolt standing on the ground somewhere round the eye for as long as its flash lasts
-onBeforeRender(({ delta }) => {
-  const activeCamera = camera.value;
-  if (!activeCamera) return;
-  precipitationUniforms.eye.value.copy(activeCamera.position).add(origin);
+useSceneFrame(({ camera, delta }) => {
+  if (!camera) return;
+  precipitationUniforms.eye.value.copy(camera.position).add(origin);
   if (transitionSeconds < WEATHER_TRANSITION_SECONDS) {
     transitionSeconds = Math.min(transitionSeconds + delta, WEATHER_TRANSITION_SECONDS);
     const amount = MathUtils.smoothstep(transitionSeconds, 0, WEATHER_TRANSITION_SECONDS);
@@ -176,7 +171,7 @@ onBeforeRender(({ delta }) => {
 </script>
 
 <template>
-  <primitive :object="precipitationMesh" />
-  <primitive :object="splashMesh" />
-  <primitive :object="boltMesh" />
+  <SceneObject :object="precipitationMesh" />
+  <SceneObject :object="splashMesh" />
+  <SceneObject :object="boltMesh" />
 </template>

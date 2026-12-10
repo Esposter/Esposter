@@ -10,7 +10,6 @@ import { useTerrainResidency } from "#src/composables/useTerrainResidency";
 import { useTerrainSelection } from "#src/composables/useTerrainSelection";
 import { useTerrainWorkers } from "#src/composables/useTerrainWorkers";
 import { takeOne } from "@esposter/shared";
-import { useLoop, useTres } from "@tresjs/core";
 import {
   checkTerrainTileCasts,
   computeTerrainIndices,
@@ -21,7 +20,7 @@ import {
 import { BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { uniform } from "three/tsl";
 import { onUnmounted, watch } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // Starts one of the pool's workers, which the app builds with its bundler from the package's worker entry
@@ -67,8 +66,7 @@ const {
   windUniforms,
 } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
-const { camera, renderer, scene } = useTres();
-const { onBeforeRender } = useLoop();
+const { camera, renderer, scene } = useSceneContext();
 const { cellsPerSide } = terrainOptions;
 const morphEye = uniform(new Vector3());
 // The box the terrain is bounded by, read by the material's lift as its uniforms, which follow the options as a ground
@@ -124,7 +122,7 @@ const receiveTile = useTerrainReceive({
   flowerMaterial,
   getCamera: () => camera.value,
   getRing,
-  getScene: () => scene.value,
+  getScene: () => scene,
   index,
   renderer,
   terrainMaterial,
@@ -148,8 +146,7 @@ const setSelectionVisible = (selection: TerrainSelection, visible: boolean) => {
   }
 };
 
-onBeforeRender(() => {
-  const activeCamera = camera.value;
+useSceneFrame(({ camera: activeCamera }) => {
   if (!activeCamera) return;
   select(activeCamera, origin);
   // The eye the ground morphs by is written here too, so every pass of the frame draws the ground the view selected
@@ -173,5 +170,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <primitive :object="tileGroup" />
+  <SceneObject :object="tileGroup" />
 </template>

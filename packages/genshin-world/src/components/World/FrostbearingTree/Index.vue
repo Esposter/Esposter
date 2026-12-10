@@ -11,6 +11,7 @@ import {
 } from "#src/services/offering/constants";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry } from "three";
+import { SceneObject } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on
@@ -38,5 +39,5 @@ useStandInInstances(treeMesh, () => places, getGroundHeight, FROSTBEARING_TREE_S
 </script>
 
 <template>
-  <primitive :object="treeMesh" />
+  <SceneObject :object="treeMesh" />
 </template>

@@ -10,21 +10,21 @@ import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { PartyHealthChange } from "#src/models/party/PartyHealthChange";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
+import type { WorldCanvasInstance } from "#src/models/world/WorldCanvasInstance";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
-import type { TresCanvasInstance } from "@tresjs/core";
-import type { Euler } from "three";
 import type { ShallowRef } from "vue";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
 import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
 import WorldRealm from "#src/components/World/Realm/Index.vue";
+import WorldSessionLoop from "#src/components/World/Session/Canvas/Loop/Index.vue";
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { createTresRenderer } from "#src/services/scene/createTresRenderer";
-import { TresCanvas } from "@tresjs/core";
-import { GENSHIN_TONE_MAPPING } from "genshin-engine";
-import { PCFShadowMap } from "three";
+import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { Euler, Quaternion } from "three";
+import { computed } from "vue";
+import { ScenePerspectiveCamera, SceneCanvas } from "vue-threejs-headless";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
 // The world on its canvas: the camera and the character the player walks, and the free camera the tuning panel moves.
@@ -87,7 +87,7 @@ interface Props
   questTargetIds: WindriseProps["questClueTargetIds"];
   // The session holds the scene's parts by these refs, which the children are bound to here
   sceneRefs: {
-    canvas: ShallowRef<null | TresCanvasInstance>;
+    canvas: ShallowRef<null | WorldCanvasInstance>;
     character: ShallowRef<InstanceType<typeof WorldCharacter> | null>;
     windrise: ShallowRef<InstanceType<typeof WorldWindrise> | null>;
   };
@@ -101,7 +101,7 @@ interface Props
 }
 
 type WindriseProps = InstanceType<typeof WorldWindrise>["$props"];
-defineProps<Props>();
+const { cameraRotation } = defineProps<Props>();
 const emit = defineEmits<{
   beforeLoop: [context: { delta: number; elapsed: number }];
   campLocks: [locks: ChestLockSource[]];
@@ -112,7 +112,7 @@ const emit = defineEmits<{
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];
-  error: [error: Error];
+  error: [error: unknown];
   leaveCombat: [];
   loop: [context: { delta: number; elapsed: number }];
   ready: [];
@@ -127,30 +127,34 @@ const emit = defineEmits<{
   triggerHealthChange: [change: PartyHealthChange];
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
+// The camera's pose is a YXZ rotation, and a scene piece takes an XYZ one, so the rotation is converted through a quaternion
+const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
+  if (!cameraRotation) return undefined;
+  const rotation = new Euler().setFromQuaternion(new Quaternion().setFromEuler(cameraRotation), "XYZ");
+  return [rotation.x, rotation.y, rotation.z];
+});
 </script>
 
 <template>
-  <TresCanvas
+  <SceneCanvas
+    class="world-canvas"
     :ref="sceneRefs.canvas"
-    :dpr="canvasDpr"
-    :renderer="createTresRenderer"
+    :create-renderer="createSceneRenderer"
+    :has-shadows="true"
+    :pixel-ratio="canvasDpr"
     :render-mode="isPaused ? 'manual' : 'always'"
-    :tone-mapping="GENSHIN_TONE_MAPPING"
-    shadows
-    :shadow-map-type="PCFShadowMap"
-    @before-loop="(context) => emit('beforeLoop', context)"
-    @loop="(context) => emit('loop', context)"
     @error="(error) => emit('error', error)"
   >
-    <TresPerspectiveCamera
-      v-if="cameraPose && cameraRotation"
+    <WorldSessionLoop @before-loop="(clock) => emit('beforeLoop', clock)" @loop="(clock) => emit('loop', clock)" />
+    <ScenePerspectiveCamera
+      v-if="cameraPose && cameraRotationXYZ"
       :far="2000"
       :fov="cameraPose.fov"
       :position="cameraPose.position"
-      :rotation="cameraRotation"
+      :rotation="cameraRotationXYZ"
     />
     <template v-else>
-      <TresPerspectiveCamera :far="2000" :fov="45" :look-at="[0, 14, 0]" :position="[62, 26, 58]" />
+      <ScenePerspectiveCamera :far="2000" :fov="45" :look-at="[0, 14, 0]" :position="[62, 26, 58]" />
       <!-- The character walks the world with the camera behind it, held under any screen but the world, as a
           menu, photo mode or a talk holds it. Photo mode's camera orbits the held character, and under the tuning
           panel it flies free from where the orbit left it -->
@@ -250,5 +254,14 @@ const emit = defineEmits<{
       @cold-damage="(damage) => emit('coldDamage', damage)"
       @strike="(enemy, taunt) => emit('strike', enemy, taunt)"
     />
-  </TresCanvas>
+  </SceneCanvas>
 </template>
+
+<style scoped>
+/* The canvas's wrapper takes its box from the screen, which the renderer sizes to. The package sets the wrapper's
+   position inline, so only its size is the host's to give */
+.world-canvas {
+  height: 100%;
+  width: 100%;
+}
+</style>

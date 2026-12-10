@@ -6,11 +6,10 @@ import type { DataTexture } from "three";
 import { WILDLIFE_CAPACITY, WILDLIFE_COLOR } from "#src/services/wildlife/constants";
 import { getCritterStandInPlaces } from "#src/services/wildlife/getCritterStandInPlaces";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { useLoop } from "@tresjs/core";
 import { createCritterGeometry, createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
 import { computed } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on
@@ -22,7 +21,6 @@ interface Props {
 }
 
 const { getGroundHeight, lightUniforms, materialSources, rampTexture } = defineProps<Props>();
-const { onBeforeRender } = useLoop();
 // Every critter point is one stand-in of one instanced draw, stood on the ground until its species is fitted. The
 // Points are filtered when the material sources change, not each frame, and the critters stand still
 const standInPlaces = computed(() => getCritterStandInPlaces(materialSources));
@@ -34,7 +32,7 @@ critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
-onBeforeRender(() => {
+useSceneFrame(() => {
   let count = 0;
   for (const { position } of standInPlaces.value) {
     if (count === WILDLIFE_CAPACITY) break;
@@ -49,5 +47,5 @@ onBeforeRender(() => {
 </script>
 
 <template>
-  <primitive :object="critterMesh" />
+  <SceneObject :object="critterMesh" />
 </template>

@@ -2,7 +2,6 @@
 import type { FogUniforms, LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
 import { WATER_SURFACE_SIZE } from "#src/services/constants";
-import { useLoop, useTres } from "@tresjs/core";
 import {
   createUnderwaterFogState,
   createWaterFlowUniforms,
@@ -10,7 +9,7 @@ import {
   updateUnderwaterFog,
 } from "genshin-engine";
 import { Mesh, PlaneGeometry, Vector3 } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { useSceneFrame, useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   fogUniforms: FogUniforms;
@@ -22,26 +21,22 @@ interface Props {
 }
 
 const { fogUniforms, lightUniforms, origin, skyUniforms, waterUniforms } = defineProps<Props>();
-const { camera } = useTres();
-const { onBeforeRender } = useLoop();
 // One square of water at the region's level, kept under the camera, so every sea and lake the ground dips beneath
 // Shows through it and the ground hides it everywhere else: one draw for all of them
 const { own } = useSceneOwned();
 const waterGeometry = own(new PlaneGeometry(WATER_SURFACE_SIZE, WATER_SURFACE_SIZE).rotateX(-Math.PI / 2));
 const waterMaterial = own(createWaterMaterial(lightUniforms, skyUniforms, waterUniforms, createWaterFlowUniforms()));
 const water = new Mesh(waterGeometry, waterMaterial);
+useSceneObject(water);
 const underwaterFogState = createUnderwaterFogState();
 const eye = new Vector3();
 // After the sky, whose fog colour the water's replaces while the eye is under the surface
-onBeforeRender(() => {
-  const activeCamera = camera.value;
-  if (!activeCamera) return;
-  eye.copy(activeCamera.position).add(origin);
+useSceneFrame(({ camera }) => {
+  if (!camera) return;
+  eye.copy(camera.position).add(origin);
   water.position.set(Math.round(eye.x), waterUniforms.level.value, Math.round(eye.z));
   updateUnderwaterFog(eye.y, waterUniforms, fogUniforms, underwaterFogState);
 });
 </script>
 
-<template>
-  <primitive :object="water" />
-</template>
+<template></template>

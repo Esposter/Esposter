@@ -9,7 +9,7 @@ import {
 } from "#src/services/offering/constants";
 import { setObjectSurface } from "genshin-engine";
 import { CapsuleGeometry, Mesh } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the offering stands on
@@ -34,7 +34,7 @@ setObjectSurface(mesh, OFFERING_STAND_IN_COLOR);
 </script>
 
 <template>
-  <TresGroup :position="[position.x, groundHeight, position.z]">
-    <primitive :object="mesh" />
-  </TresGroup>
+  <SceneGroup :position="[position.x, groundHeight, position.z]">
+    <SceneObject :object="mesh" />
+  </SceneGroup>
 </template>

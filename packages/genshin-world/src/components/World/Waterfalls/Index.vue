@@ -3,12 +3,12 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WaterUniforms } from "genshin-engine";
 
-import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
+import { useDrawnGeometries, useDrawnMeshes } from "#src/composables/useDrawnGeometries";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
 import { computed } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The regions in reach, each with the falls the game places in it
@@ -29,8 +29,9 @@ const waterfallGeometries = computed(() => {
   return drawnWaterfalls.map((waterfall) => createWaterfallGeometry(waterfall));
 });
 useDrawnGeometries(waterfallGeometries);
+const waterfallMeshes = useDrawnMeshes(waterfallGeometries, waterfallMaterial);
 </script>
 
 <template>
-  <TresMesh v-for="geometry of waterfallGeometries" :key="geometry.uuid" :geometry :material="waterfallMaterial" />
+  <SceneObject v-for="mesh of waterfallMeshes" :key="mesh.uuid" :object="mesh" />
 </template>

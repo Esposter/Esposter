@@ -11,13 +11,14 @@ import type { TreeSpecies } from "#src/models/world/TreeSpecies";
 import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
-import WorldLandmarkBuilding from "#src/components/World/Landmark/Building/Index.vue";
-import WorldLandmarkDomainEntrance from "#src/components/World/Landmark/DomainEntrance/Index.vue";
-import WorldLandmarkOffering from "#src/components/World/Landmark/Offering/Index.vue";
-import WorldLandmarkPillar from "#src/components/World/Landmark/Pillar/Index.vue";
-import WorldLandmarkRock from "#src/components/World/Landmark/Rock/Index.vue";
-import WorldLandmarkStatue from "#src/components/World/Landmark/Statue/Index.vue";
-import WorldLandmarkTree from "#src/components/World/Landmark/Tree/Index.vue";
+import WorldFamily from "#src/components/World/Family/Index.vue";
+import WorldLandmarkBuildingScene from "#src/components/World/Landmark/Building/Index.vue";
+import WorldLandmarkDomainEntranceScene from "#src/components/World/Landmark/DomainEntrance/Index.vue";
+import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/Index.vue";
+import WorldLandmarkPillarScene from "#src/components/World/Landmark/Pillar/Index.vue";
+import WorldLandmarkRockScene from "#src/components/World/Landmark/Rock/Index.vue";
+import WorldLandmarkStatueScene from "#src/components/World/Landmark/Statue/Index.vue";
+import WorldLandmarkTreeScene from "#src/components/World/Landmark/Tree/Index.vue";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import {
@@ -39,7 +40,7 @@ import {
 } from "genshin-engine";
 import { Group } from "three";
 import { computed, onMounted, onUnmounted, watch } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { useSceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each landmark stands on
@@ -98,6 +99,7 @@ const regionPalettes = computed(() => {
 // Once the scene holds its meshes, and lets go of each as it goes. The collider reads the group's matrices, so it is
 // Made here rather than reached through a template ref's readonly proxy
 const landmarksGroup = new Group();
+useSceneGroup(landmarksGroup);
 const { own } = useSceneOwned();
 // One material for each kind of landmark, made once and shared by every landmark of it, each mesh carrying what tells
 // It from the rest: a building's or a statue's part its surface, a tree's mesh how far its impostor has faded in over
@@ -164,67 +166,65 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <primitive :object="landmarksGroup">
-    <TresGroup
-      v-for="{ landmark, userData } of regionLandmarkEntries"
-      :key="landmark.id"
-      :visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
-      :user-data
-    >
-      <WorldLandmarkTree
-        v-if="landmark.kind === LandmarkKind.Tree"
-        :bark-material
-        :get-ground-height
-        :landmark
-        :leaf-material
-        :light-uniforms
-        :ramp-texture
-        :surfaces
-        :tree-geometry="treeGeometryCache.get(landmark.species)"
-        :tree-species-impostor-map
-      />
-      <WorldLandmarkStatue
-        v-else-if="landmark.kind === LandmarkKind.StatueOfTheSeven"
-        :get-ground-height
-        :landmark
-        :part-material
-        :statue
-        :surfaces
-      />
-      <WorldLandmarkBuilding
-        v-else-if="landmark.kind === LandmarkKind.Building"
-        :get-ground-height
-        :landmark
-        :part-material
-        :region-palettes
-      />
-      <WorldLandmarkDomainEntrance
-        v-else-if="landmark.kind === LandmarkKind.DomainEntrance"
-        :get-ground-height
-        :landmark
-        :part-material
-      />
-      <WorldLandmarkPillar
-        v-else-if="landmark.kind === LandmarkKind.TeleportWaypoint"
-        :arrival="landmark.arrival"
-        :color="WAYPOINT_STAND_IN_COLOR"
-        :get-ground-height
-        :height="WAYPOINT_STAND_IN_HEIGHT"
-        :part-material
-        :width="WAYPOINT_STAND_IN_WIDTH"
-      />
-      <WorldLandmarkOffering
-        v-else-if="landmark.kind === LandmarkKind.Offering"
-        :get-ground-height
-        :landmark
-        :part-material
-      />
-      <WorldLandmarkRock
-        v-else-if="landmark.kind === LandmarkKind.Rock"
-        :geometry="getRockGeometry(landmark)"
-        :landmark
-        :part-material
-      />
-    </TresGroup>
-  </primitive>
+  <WorldFamily
+    v-for="{ landmark, userData } of regionLandmarkEntries"
+    :key="landmark.id"
+    :is-visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
+    :user-data
+  >
+    <WorldLandmarkTreeScene
+      v-if="landmark.kind === LandmarkKind.Tree"
+      :bark-material
+      :get-ground-height
+      :landmark
+      :leaf-material
+      :light-uniforms
+      :ramp-texture
+      :surfaces
+      :tree-geometry="treeGeometryCache.get(landmark.species)"
+      :tree-species-impostor-map
+    />
+    <WorldLandmarkStatueScene
+      v-else-if="landmark.kind === LandmarkKind.StatueOfTheSeven"
+      :get-ground-height
+      :landmark
+      :part-material
+      :statue
+      :surfaces
+    />
+    <WorldLandmarkBuildingScene
+      v-else-if="landmark.kind === LandmarkKind.Building"
+      :get-ground-height
+      :landmark
+      :part-material
+      :region-palettes
+    />
+    <WorldLandmarkDomainEntranceScene
+      v-else-if="landmark.kind === LandmarkKind.DomainEntrance"
+      :get-ground-height
+      :landmark
+      :part-material
+    />
+    <WorldLandmarkPillarScene
+      v-else-if="landmark.kind === LandmarkKind.TeleportWaypoint"
+      :arrival="landmark.arrival"
+      :color="WAYPOINT_STAND_IN_COLOR"
+      :get-ground-height
+      :height="WAYPOINT_STAND_IN_HEIGHT"
+      :part-material
+      :width="WAYPOINT_STAND_IN_WIDTH"
+    />
+    <WorldLandmarkOfferingScene
+      v-else-if="landmark.kind === LandmarkKind.Offering"
+      :get-ground-height
+      :landmark
+      :part-material
+    />
+    <WorldLandmarkRockScene
+      v-else-if="landmark.kind === LandmarkKind.Rock"
+      :geometry="getRockGeometry(landmark)"
+      :landmark
+      :part-material
+    />
+  </WorldFamily>
 </template>

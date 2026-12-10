@@ -6,6 +6,7 @@ import type { BufferGeometry } from "three";
 import { ROCK_STAND_IN_COLOR } from "#src/services/world/constants";
 import { setObjectSurface } from "genshin-engine";
 import { Mesh } from "three";
+import { SceneObject } from "vue-threejs-headless";
 
 interface Props {
   // The rock's geometry, built once from its hull's boxes and shared by every place the hull stands in
@@ -28,5 +29,5 @@ setObjectSurface(rockMesh, ROCK_STAND_IN_COLOR);
 </script>
 
 <template>
-  <primitive :object="rockMesh" />
+  <SceneObject :object="rockMesh" />
 </template>

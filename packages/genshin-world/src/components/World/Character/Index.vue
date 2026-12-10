@@ -38,7 +38,6 @@ import { stepPartyCooldowns } from "#src/services/party/stepPartyCooldowns";
 import { stepPartyElementalStates } from "#src/services/party/stepPartyElementalStates";
 import { stepPartyFall } from "#src/services/party/stepPartyFall";
 import { WINDRISE_START_POINT } from "#src/services/windrise/constants";
-import { useLoop, useTres } from "@tresjs/core";
 import {
   applyBlink,
   createCharacterController,
@@ -53,7 +52,7 @@ import {
 } from "genshin-engine";
 import { PerspectiveCamera, Vector2, Vector3 } from "three";
 import { onBeforeUnmount } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // What the character is drawn on, which the scene places in the floating origin's group: it is stood at the body's
@@ -111,8 +110,7 @@ const emit = defineEmits<{
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
 const { party } = kitContext;
-const { camera, renderer } = useTres();
-const { onBeforeRender } = useLoop();
+const { camera, renderer } = useSceneContext();
 // The body moves in the world's own coordinates, read straight off the terrain's height function, so the floating
 // Origin moves only what is drawn
 const ground = createGroundQuery(getGroundHeight, waterLevel);
@@ -226,7 +224,7 @@ const pivot = new Vector3();
 // Ahead of the floating origin's shift, whatever order it mounts in: the frame's look turns the camera once, the steps
 // Move the body, and the body is drawn and the camera follows it at its place between its last two steps, by how far
 // The frame has come into the next. A held body stays drawn where it stands, and only an orbit turns its camera
-onBeforeRender(({ delta }) => {
+useSceneFrame(({ delta }) => {
   const skinnedMesh = skinnedMeshFinder.find();
   if (skinnedMesh !== posedMesh) {
     posedMesh = skinnedMesh;
@@ -239,12 +237,17 @@ onBeforeRender(({ delta }) => {
   const activeCamera = camera.value;
   const isFollowing = (!isHeld || isOrbiting) && activeCamera instanceof PerspectiveCamera;
   if (isFollowing) {
-    followCamera ??= createFollowCamera({
-      camera: activeCamera,
-      ground,
-      landmarkCollider,
-      settings: getFollowCameraSettings(getStoredGenshinSettings()),
-    });
+    if (!followCamera) {
+      followCamera = createFollowCamera({
+        camera: activeCamera,
+        ground,
+        landmarkCollider,
+        settings: getFollowCameraSettings(getStoredGenshinSettings()),
+      });
+      // The camera the world hands over may be aimed anywhere, so the follow camera starts behind the character as a
+      // reset does, rather than from the aim it was handed
+      followCamera.reset(characterController.facing);
+    }
     followCamera.look(inputState, characterController.facing);
     if (!isHeld) {
       characterController.holdPresses(inputState);

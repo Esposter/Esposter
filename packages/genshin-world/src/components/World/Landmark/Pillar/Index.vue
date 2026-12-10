@@ -4,7 +4,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 
 import { setObjectSurface } from "genshin-engine";
 import { BoxGeometry, Mesh } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   arrival: LandmarkArrival;
@@ -29,10 +29,10 @@ setObjectSurface(mesh, color);
 </script>
 
 <template>
-  <TresGroup
+  <SceneGroup
     :position="[arrival.position.x, groundHeight + arrival.heightOffset, arrival.position.z]"
     :rotation="[0, arrival.rotation, 0]"
   >
-    <primitive :object="mesh" />
-  </TresGroup>
+    <SceneObject :object="mesh" />
+  </SceneGroup>
 </template>

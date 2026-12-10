@@ -3,11 +3,11 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
-import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
+import { useDrawnGeometries, useDrawnMeshes } from "#src/composables/useDrawnGeometries";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createRiverGeometry, createRiverMaterial } from "genshin-engine";
 import { computed } from "vue";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   lightUniforms: LightUniforms;
@@ -30,8 +30,9 @@ const riverGeometries = computed(() =>
   ),
 );
 useDrawnGeometries(riverGeometries);
+const riverMeshes = useDrawnMeshes(riverGeometries, riverMaterial);
 </script>
 
 <template>
-  <TresMesh v-for="geometry of riverGeometries" :key="geometry.uuid" :geometry :material="riverMaterial" />
+  <SceneObject v-for="mesh of riverMeshes" :key="mesh.uuid" :object="mesh" />
 </template>

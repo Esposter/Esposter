@@ -181,6 +181,14 @@ describe("worldScreen", () => {
       expect.hasAssertions();
 
       const since = performance.now();
+      // The page's full height, which the world fills. A scene canvas takes its box from its container, which draws
+      // Nothing in a container with no height
+      const host = document.createElement("div");
+      host.style.height = "100vh";
+      document.body.append(host);
+      onTestFinished(() => {
+        host.remove();
+      });
       // Liyue's read is held until the terrain is ready without it, or until long after its first view would have been
       const { promise: terrainReady, resolve: resolveTerrainReady } = Promise.withResolvers<void>();
       const observer = new PerformanceObserver((list) => {
@@ -205,6 +213,7 @@ describe("worldScreen", () => {
       });
       await render(WorldScreen, {
         attrs: { onReady: readiness.resolve },
+        container: host,
         global: globalOptions,
         props: { ...props, cameraPose: liyueStandPose },
       });
