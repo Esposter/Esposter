@@ -13,7 +13,7 @@ describe(getAutoTextWidth, () => {
   test("a leading space the layout drops is not counted in the width", () => {
     expect.hasAssertions();
 
-    expect(getAutoTextWidth(" Review", TextSize.Small)).toBe(getTextWidth("Review", TextSize.Small));
+    expect(getAutoTextWidth(" a", TextSize.Small)).toBe(getTextWidth("a", TextSize.Small));
   });
 
   test("an empty text is one narrow character wide", () => {

@@ -47,7 +47,7 @@ describe(toElementTextSvg, () => {
       height: 100,
       id: v7(),
       kind: ShapeKind.Rectangle,
-      text: "Review",
+      text: "a",
       type: PositionedElementType.Shape,
       width: 100,
       x: 0,
@@ -63,7 +63,7 @@ describe(toElementTextSvg, () => {
     const shape: ShapeElement = {
       ...POSITIONED_RECTANGLE,
       horizontalAlignment: HorizontalAlignment.Left,
-      text: "Review",
+      text: "a",
       verticalAlignment: VerticalAlignment.Top,
     };
     const svg = toElementTextSvg(shape);
@@ -77,9 +77,9 @@ describe(toElementTextSvg, () => {
   test("shape text aligns to the bottom", () => {
     expect.hasAssertions();
 
-    const middleY = readTextAttribute(toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "Review" }), "y");
+    const middleY = readTextAttribute(toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "a" }), "y");
     const bottomY = readTextAttribute(
-      toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "Review", verticalAlignment: VerticalAlignment.Bottom }),
+      toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "a", verticalAlignment: VerticalAlignment.Bottom }),
       "y",
     );
 
@@ -94,7 +94,7 @@ describe(toElementTextSvg, () => {
       horizontalAlignment: HorizontalAlignment.Right,
       id: v7(),
       isWrapped: true,
-      text: "Review",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.Text,
       width: 100,
@@ -111,7 +111,7 @@ describe(toElementTextSvg, () => {
   test("shape text is centred until an alignment is chosen", () => {
     expect.hasAssertions();
 
-    const svg = toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "Review" });
+    const svg = toElementTextSvg({ ...POSITIONED_RECTANGLE, text: "a" });
 
     expect(readTextAttribute(svg, "text-anchor")).toBe("middle");
     expect(readTextAttribute(svg, "x")).toBe("50");

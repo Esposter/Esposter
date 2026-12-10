@@ -34,7 +34,7 @@ describe(getStrokeAttributes, () => {
     kind: ShapeKind.Process,
     sketchLevel: SketchLevel.Artist,
     strokeWidth: StrokeWidth.Medium,
-    text: "Review",
+    text: "a",
     textSize: TextSize.Small,
     type: PositionedElementType.Shape,
     width: 100,
