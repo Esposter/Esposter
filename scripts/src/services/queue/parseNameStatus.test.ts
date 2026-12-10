@@ -6,10 +6,10 @@ describe(parseNameStatus, () => {
   test("pairs each NUL-separated status with the path it names", () => {
     expect.hasAssertions();
 
-    expect(parseNameStatus("A\0packages/a/src/b.ts\0M\0apps/web/c.vue\0D\0d.ts\0")).toStrictEqual([
-      { path: "packages/a/src/b.ts", status: ChangeStatus.Added },
-      { path: "apps/web/c.vue", status: ChangeStatus.Modified },
-      { path: "d.ts", status: ChangeStatus.Deleted },
+    expect(parseNameStatus("A\0a\0M\0b\0D\0c\0")).toStrictEqual([
+      { path: "a", status: ChangeStatus.Added },
+      { path: "b", status: ChangeStatus.Modified },
+      { path: "c", status: ChangeStatus.Deleted },
     ]);
   });
 
