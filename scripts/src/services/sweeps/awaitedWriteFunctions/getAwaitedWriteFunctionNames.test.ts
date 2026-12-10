@@ -6,7 +6,7 @@ describe(getAwaitedWriteFunctionNames, () => {
     expect.hasAssertions();
 
     expect(
-      getAwaitedWriteFunctionNames("export const deleteRoom = async () => {\n  await writeAwaited(mutate);\n};"),
+      getAwaitedWriteFunctionNames("export const deleteRoom = async () => {\n  await writeAwaited(a);\n};"),
     ).toStrictEqual(["deleteRoom"]);
   });
 
@@ -16,7 +16,7 @@ describe(getAwaitedWriteFunctionNames, () => {
 
     expect(
       getAwaitedWriteFunctionNames(
-        "const outer = () => {\n  const inner = async () => {\n    await executeMutation(mutate);\n  };\n};",
+        "const outer = () => {\n  const inner = async () => {\n    await executeMutation(a);\n  };\n};",
       ),
     ).toStrictEqual(["inner"]);
   });
@@ -24,6 +24,6 @@ describe(getAwaitedWriteFunctionNames, () => {
   test("reports nothing for a declaration with no write in it", () => {
     expect.hasAssertions();
 
-    expect(getAwaitedWriteFunctionNames("const plain = () => 1;")).toStrictEqual([]);
+    expect(getAwaitedWriteFunctionNames("const plain = () => 0;")).toStrictEqual([]);
   });
 });
