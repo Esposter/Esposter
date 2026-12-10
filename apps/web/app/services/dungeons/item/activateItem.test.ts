@@ -35,7 +35,7 @@ describe(activateItem, () => {
       description: "description",
       effect: { type: ItemEffectType.Heal, value: 0 },
       id: ItemId.Potion,
-      quantity: 2,
+      quantity: 1,
     };
     const monster: Monster = new MonsterModel(MonsterKey.Iguanignite);
     await activateItem(scene, ref(item), ref(monster));
