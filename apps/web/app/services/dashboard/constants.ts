@@ -23,6 +23,8 @@ export const DASHBOARD_TABLE_CATEGORY_KEY = "category";
 export const DASHBOARD_TABLE_CATEGORY_TITLE = "Category";
 // The name a group shows while it has no title, in its header, its menu's move list and its delete confirm
 export const DASHBOARD_UNTITLED_GROUP_TITLE = "Untitled group";
+// The move list's option for the dashboard's own list, which is the one a visual outside any group moves to
+export const DASHBOARD_OPTION_TITLE = "Dashboard";
 // The editor's regions, in the pixels a resize handle reports. The bar is one control row of 8 steps with its padding
 // Either side, so it is held at that height, and the two side regions are sized to hold their content between their
 // Limits

@@ -1,5 +1,6 @@
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
+import { DASHBOARD_OPTION_TITLE, DASHBOARD_UNTITLED_GROUP_TITLE } from "#src/services/dashboard/constants";
 import { getVisualMoveTargets } from "#src/services/dashboard/visual/getVisualMoveTargets";
 import { describe, expect, test } from "vitest";
 
@@ -21,13 +22,13 @@ describe(getVisualMoveTargets, () => {
     expect.hasAssertions();
 
     expect(getVisualMoveTargets(tree, card.id)).toStrictEqual([
-      { title: "Dashboard", value: "" },
-      { title: "Untitled group", value: innerGroup.id },
+      { title: DASHBOARD_OPTION_TITLE, value: "" },
+      { title: DASHBOARD_UNTITLED_GROUP_TITLE, value: innerGroup.id },
       { title: "a", value: sales.id },
-      { title: "Untitled group 2", value: level0.id },
-      { title: "Untitled group 3", value: level1.id },
-      { title: "Untitled group 4", value: level2.id },
-      { title: "Untitled group 5", value: level3.id },
+      { title: `${DASHBOARD_UNTITLED_GROUP_TITLE} 2`, value: level0.id },
+      { title: `${DASHBOARD_UNTITLED_GROUP_TITLE} 3`, value: level1.id },
+      { title: `${DASHBOARD_UNTITLED_GROUP_TITLE} 4`, value: level2.id },
+      { title: `${DASHBOARD_UNTITLED_GROUP_TITLE} 5`, value: level3.id },
     ]);
   });
 
@@ -38,8 +39,8 @@ describe(getVisualMoveTargets, () => {
 
     expect(getVisualMoveTargets(tree, outer.id)).toStrictEqual([
       { title: "a", value: sales.id },
-      { title: "Untitled group", value: level0.id },
-      { title: "Untitled group 2", value: level1.id },
+      { title: DASHBOARD_UNTITLED_GROUP_TITLE, value: level0.id },
+      { title: `${DASHBOARD_UNTITLED_GROUP_TITLE} 2`, value: level1.id },
     ]);
   });
 
@@ -74,8 +75,8 @@ describe(getVisualMoveTargets, () => {
     const holder = new Visual({ type: VisualType.Group, visuals: [groupedCard] });
 
     expect(getVisualMoveTargets([holder, dashboardTitledGroup], groupedCard.id)).toStrictEqual([
-      { title: "Dashboard", value: "" },
-      { title: "Dashboard 2", value: dashboardTitledGroup.id },
+      { title: DASHBOARD_OPTION_TITLE, value: "" },
+      { title: `${DASHBOARD_OPTION_TITLE} 2`, value: dashboardTitledGroup.id },
     ]);
   });
 });

@@ -1,11 +1,11 @@
 import type { Visual } from "#shared/models/dashboard/data/Visual";
 
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
+import { DASHBOARD_OPTION_TITLE } from "#src/services/dashboard/constants";
 import { checkIsMoveRefused } from "#src/services/dashboard/visual/checkIsMoveRefused";
 import { findVisualLocation } from "#src/services/dashboard/visual/findVisualLocation";
 import { getGroupTitle } from "#src/services/dashboard/visual/getGroupTitle";
 
-const DASHBOARD_OPTION_TITLE = "Dashboard";
 // The lists a visual can move to from its own list, as radio options whose value is the group's id, and "" for the
 // Dashboard's own list.
 // A group is never offered for the visual's own list, and a group the move rule refuses is not offered.
