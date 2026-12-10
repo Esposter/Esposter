@@ -15,8 +15,8 @@ describe(useColumnDialogStore, () => {
     applyResource(createResourceListItem(), null, null);
     const columnDialogStore = useColumnDialogStore();
     const { chartingColumnName, editingColumnName } = storeToRefs(columnDialogStore);
-    chartingColumnName.value = "name";
-    editingColumnName.value = "name";
+    chartingColumnName.value = "a";
+    editingColumnName.value = "a";
     applyResource(createResourceListItem(), null, null);
 
     expect({ chartingColumnName: chartingColumnName.value, editingColumnName: editingColumnName.value }).toStrictEqual({

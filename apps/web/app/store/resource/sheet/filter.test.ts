@@ -11,7 +11,7 @@ import { describe, expect, test } from "vitest";
 
 describe(useFilterStore, () => {
   setupCommandTest();
-  const filter = { type: ColumnType.String, value: "value" } as const;
+  const filter = { type: ColumnType.String, value: "a" } as const;
 
   // A filter names its column, so one whose column the sheet no longer has would compare every row against a value
   // It does not hold and hide them all — with no header left to clear it from

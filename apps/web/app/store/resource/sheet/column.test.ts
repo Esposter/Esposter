@@ -19,7 +19,7 @@ describe(useColumnStore, () => {
     const columnStore = useColumnStore();
     const { search, selectedColumnIds, sortBy } = storeToRefs(columnStore);
     search.value = " ";
-    selectedColumnIds.value = [""];
+    selectedColumnIds.value = ["-1"];
     sortBy.value = [{ key: "", order: SortOrder.Asc }];
     applyResource(createResourceListItem(), null, null);
 

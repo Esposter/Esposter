@@ -34,7 +34,7 @@ describe(useRowStore, () => {
     const { page, search, selectedRowIds, sortBy } = storeToRefs(rowStore);
     page.value = 2;
     search.value = " ";
-    selectedRowIds.value = [""];
+    selectedRowIds.value = ["-1"];
     sortBy.value = [{ key: "", order: SortOrder.Asc }];
     applyResource(createResourceListItem(), null, null);
 
@@ -63,7 +63,7 @@ describe(useRowStore, () => {
     const { page } = storeToRefs(rowStore);
     page.value = 2;
     applyResource(createResourceListItem(), null, null);
-    setColumnFilter("", { type: ColumnType.String, value: "value" });
+    setColumnFilter("", { type: ColumnType.String, value: "a" });
     await flushPromises();
     applyResource(firstResource, null, null);
     await flushPromises();
