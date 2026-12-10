@@ -4,11 +4,13 @@ import { sortTodoListItems } from "#src/services/resource/todoList/sortTodoListI
 import { describe, expect, test } from "vitest";
 
 describe(sortTodoListItems, () => {
+  const nextDay = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds"));
+  const twoDays = new Date(Temporal.Duration.from({ days: 2 }).total("milliseconds"));
   // Listed out of every order a sort gives, and with a tie for each, so a sort that is not stable shows
   const items = [
-    new TodoListItem({ createdAt: new Date(1), name: "b" }),
-    new TodoListItem({ createdAt: new Date(0), dueAt: new Date(1), isImportant: true, name: "c" }),
-    new TodoListItem({ createdAt: new Date(2), name: "a" }),
+    new TodoListItem({ createdAt: nextDay, name: "b" }),
+    new TodoListItem({ createdAt: new Date(0), dueAt: nextDay, isImportant: true, name: "c" }),
+    new TodoListItem({ createdAt: twoDays, name: "a" }),
     new TodoListItem({ createdAt: new Date(0), dueAt: new Date(0), isImportant: true, name: "d" }),
   ];
 
