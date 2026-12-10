@@ -5,4 +5,4 @@
 
 ## 2. Standard and city chains
 
-- [ ] 2.1 Keep the standard chain and the city chain as the game reads them. Verify: tests named after the scenarios 'Rain turns to clear or cloudy at the next change where the area's weathers hold one', 'Snow and mist do not turn at a change', 'An area turns only among its own weathers' and 'A city's weather never turns to rain'.
+- [x] 2.1 Keep the standard chain and the city chain as the game reads them. Verify: tests named after the scenarios 'Rain turns to clear or cloudy at the next change where the area's weathers hold one', 'Snow and mist do not turn at a change', 'An area turns only among its own weathers' and 'A city's weather never turns to rain'.

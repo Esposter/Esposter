@@ -10,7 +10,7 @@ describe(computeShownAreaWeather, () => {
     getNextAreaWeather(WeatherKind.Clear, AREA_WEATHERS, () => index / 1000),
   );
 
-  test("a city shows clear weather whatever it turns to", () => {
+  test("A city's weather never turns to rain", () => {
     expect.hasAssertions();
 
     expect(new Set(TURNS)).toStrictEqual(new Set(AREA_WEATHERS));
