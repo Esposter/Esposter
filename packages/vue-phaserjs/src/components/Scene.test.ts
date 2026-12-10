@@ -10,7 +10,7 @@ import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("scene", () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
   let wrapper: ReturnType<typeof mount<typeof Scene>> | undefined;
 
   const mountScene = (props?: Partial<InstanceType<typeof Scene>["$props"]>) => {
