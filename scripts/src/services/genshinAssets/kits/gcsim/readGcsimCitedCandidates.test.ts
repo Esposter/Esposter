@@ -8,6 +8,7 @@ import { TALENT_GROUP_ID_MAP } from "#src/services/genshinAssets/kits/constants.
 import { readGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/readGcsimCharacter";
 import { readGcsimCitedCandidates } from "#src/services/genshinAssets/kits/gcsim/readGcsimCitedCandidates";
 import { classifyKitValue } from "#src/services/genshinAssets/kits/record/classifyKitValue";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import {
   AttackTag,
   Attribute,
@@ -89,7 +90,7 @@ describe("readGcsimCitedCandidates", () => {
   ]);
   const gcsim = readGcsimCharacter(FOLDER, new Map([...GO_FILES, [GCSIM_CONFIG_FILE, "name: aino\n"]]));
   const createGcsimDirectory = () => {
-    const directory = mkdtempSync(join(tmpdir(), "gcsim-cited-"));
+    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     const folderDirectory = join(directory, "internal", "characters", FOLDER);
     mkdirSync(folderDirectory, { recursive: true });
     for (const [name, source] of GO_FILES) writeFileSync(join(folderDirectory, name), source);

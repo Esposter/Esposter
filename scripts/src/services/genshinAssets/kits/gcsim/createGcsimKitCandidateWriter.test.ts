@@ -11,7 +11,7 @@ describe(createGcsimKitCandidateWriter, () => {
   const KIT_TABLES: KitTables = {
     characterId: 0,
     labelMap: new Map(),
-    name: "Test",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: 1,
       [CombatTalent.ElementalSkill]: 2,
@@ -43,7 +43,7 @@ describe(createGcsimKitCandidateWriter, () => {
     const candidateMap = new Map<string, KitCandidate[]>();
     const { addHit } = createGcsimKitCandidateWriter(candidateMap, GCSIM_CHARACTER, KIT_TABLES);
     addHit(
-      "hits.iris",
+      "hits.a",
       {
         attack: {
           attackTag: "attacks.AttackTagElementalBurst",
@@ -60,8 +60,8 @@ describe(createGcsimKitCandidateWriter, () => {
     );
 
     expect([
-      candidateMap.get("hits.iris.element")?.map(({ value }) => value),
-      candidateMap.get("hits.iris.gauge")?.map(({ value }) => value),
+      candidateMap.get("hits.a.element")?.map(({ value }) => value),
+      candidateMap.get("hits.a.gauge")?.map(({ value }) => value),
     ]).toStrictEqual([[undefined], [undefined]]);
   });
 });

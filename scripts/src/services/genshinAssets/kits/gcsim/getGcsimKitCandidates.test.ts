@@ -62,7 +62,7 @@ describe(getGcsimKitCandidates, () => {
   const KIT_TABLES: KitTables = {
     characterId: 0,
     labelMap: new Map(),
-    name: "Test",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: 1,
       [CombatTalent.ElementalSkill]: 2,
@@ -98,7 +98,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Razor",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -141,7 +141,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Razor",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -190,7 +190,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Itto",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -239,7 +239,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Jean",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -308,7 +308,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Varesa",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -391,7 +391,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Varesa",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -470,7 +470,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Razor",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 2039,
         [CombatTalent.ElementalSkill]: 2032,
@@ -510,7 +510,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Mona",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -548,7 +548,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Navia",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -584,7 +584,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Barbara",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -680,7 +680,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Aino",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -728,7 +728,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Aino",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -803,7 +803,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Razor",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,
@@ -1199,7 +1199,7 @@ describe(getGcsimKitCandidates, () => {
     const tables: KitTables = {
       characterId: 0,
       labelMap: new Map(),
-      name: "Zhongli",
+      name: "a",
       talentGroupIdMap: {
         [CombatTalent.ElementalBurst]: 0,
         [CombatTalent.ElementalSkill]: 0,

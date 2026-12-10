@@ -41,7 +41,7 @@ describe(getFallbackPlungeKitCandidates, () => {
   const tables: KitTables = {
     characterId: 0,
     labelMap: new Map(),
-    name: "Nefer",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: 0,
       [CombatTalent.ElementalSkill]: 0,

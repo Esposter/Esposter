@@ -63,7 +63,7 @@ describe(getGcsimNamedHitCandidates, () => {
   const tables: KitTables = {
     characterId: 0,
     labelMap: new Map(),
-    name: "Amber",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: BURST_PROUD_SKILL_GROUP_ID,
       [CombatTalent.ElementalSkill]: 0,

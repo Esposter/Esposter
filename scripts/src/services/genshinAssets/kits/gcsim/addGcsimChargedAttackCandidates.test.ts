@@ -88,7 +88,7 @@ describe(addGcsimChargedAttackCandidates, () => {
   const tables: KitTables = {
     characterId: 0,
     labelMap: new Map(),
-    name: "Iansan",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: 0,
       [CombatTalent.ElementalSkill]: 0,
