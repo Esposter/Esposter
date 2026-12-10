@@ -6,8 +6,6 @@ describe(toOpenspecFolderUnit, () => {
   test("spells a Windows folder path with forward slashes, as every ledger row is spelled", () => {
     expect.hasAssertions();
 
-    expect(toOpenspecFolderUnit(win32.join("openspec", "changes", "architecture-roadmap"))).toBe(
-      "`openspec/changes/architecture-roadmap`",
-    );
+    expect(toOpenspecFolderUnit(win32.join("a", "b"))).toBe("`a/b`");
   });
 });
