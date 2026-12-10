@@ -41,7 +41,7 @@ describe(useValidateResourceBlade, () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resource.id });
     const scope = effectScope();
     scope.run(() => {
-      useValidateResourceBlade(ref<ResourceInResource | undefined>(resource), ref("calender"));
+      useValidateResourceBlade(ref<ResourceInResource | undefined>(resource), ref("a"));
     });
 
     expect(showErrorMock).toHaveBeenCalledExactlyOnceWith(

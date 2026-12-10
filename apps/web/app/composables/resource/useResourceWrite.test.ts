@@ -22,7 +22,7 @@ const createAnnouncer = () => {
 describe(useResourceWrite, () => {
   const resource = createResourceListItem();
   const entry = getResourcePatchEntry(resource.id, { name: resource.name });
-  const errorMessage = "refused";
+  const errorMessage = " ";
 
   // A kept write and a refused one both end in the finalizer, so the tag goes stale and the list re-reads either way
   test.each([

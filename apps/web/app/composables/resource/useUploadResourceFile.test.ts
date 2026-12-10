@@ -29,7 +29,7 @@ describe(useUploadResourceFile, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const fileId = v7();
-  const presignedUrl = "presignedUrl";
+  const presignedUrl = "b";
 
   const generateUploadFilePresignedUrlEntities = () => {
     trpcMsw.webpage.generateUploadFilePresignedUrlEntities.query(() => [{ id: fileId, isHeld: false, presignedUrl }]);

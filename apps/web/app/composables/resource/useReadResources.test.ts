@@ -60,9 +60,9 @@ describe(useReadResources, () => {
     await readResources(firstOptions);
     const overlayStore = useOverlayStore();
     const { arrive } = overlayStore;
-    arrive(resourceTable, { ...item, name: "renamed", version: 1 });
+    arrive(resourceTable, { ...item, name: "a", version: 1 });
 
-    expect(listItems.value.map(({ name }) => name)).toStrictEqual(["renamed"]);
+    expect(listItems.value.map(({ name }) => name)).toStrictEqual(["a"]);
 
     arrive(resourceTable, { ...item, deletedAt: new Date(0), version: 2 });
 
