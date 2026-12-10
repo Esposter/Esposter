@@ -11,7 +11,6 @@ import type { TreeSpecies } from "#src/models/world/TreeSpecies";
 import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
-import WorldFamily from "#src/components/World/Family/Index.vue";
 import WorldLandmarkBuildingScene from "#src/components/World/Landmark/Building/Index.vue";
 import WorldLandmarkDomainEntranceScene from "#src/components/World/Landmark/DomainEntrance/Index.vue";
 import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/Index.vue";
@@ -40,7 +39,7 @@ import {
 } from "genshin-engine";
 import { Group } from "three";
 import { computed, onMounted, onUnmounted, watch } from "vue";
-import { useSceneGroup, useSceneOwned } from "vue-threejs-headless";
+import { SceneGroup, useSceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each landmark stands on
@@ -166,7 +165,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <WorldFamily
+  <SceneGroup
     v-for="{ landmark, userData } of regionLandmarkEntries"
     :key="landmark.id"
     :is-visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
@@ -226,5 +225,5 @@ onUnmounted(() => {
       :landmark
       :part-material
     />
-  </WorldFamily>
+  </SceneGroup>
 </template>

@@ -44,7 +44,6 @@ import FishingSceneSplash from "#src/components/Fishing/Scene/Splash/Index.vue";
 import QuestBeam from "#src/components/Quest/Beam/Index.vue";
 import WorldCritter from "#src/components/World/Critter/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
-import WorldFamily from "#src/components/World/Family/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
 import WorldGrass from "#src/components/World/Grass/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
@@ -547,7 +546,7 @@ defineExpose({
     <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Ground)">
       <!-- Marked as the ground's family alone, so the grass, which a witness render never draws, is left out of
         ours -->
-      <WorldFamily :user-data="groundUserData">
+      <SceneGroup :user-data="groundUserData">
         <WorldTerrain
           :create-terrain-worker
           :dev-registry
@@ -564,7 +563,7 @@ defineExpose({
           :wind-uniforms
           @ready="settleTerrain()"
         />
-      </WorldFamily>
+      </SceneGroup>
       <WorldGrass
         :blade-height="GRASS_BLADE_HEIGHT"
         :blade-width="GRASS_BLADE_WIDTH"
@@ -583,9 +582,9 @@ defineExpose({
     </SceneGroup>
     <!-- Marked as the paving family alone, so a witness render draws ours of the stones round the statue in place
       of the exports' -->
-    <WorldFamily :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Paving)" :user-data="pavingUserData">
+    <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Paving)" :user-data="pavingUserData">
       <SceneObject :object="pavingMesh" />
-    </WorldFamily>
+    </SceneGroup>
     <!-- Ahead of the water, whose haze replaces the weather's under its surface -->
     <!-- Alone, the witness's exports are drawn with no haze and no clouds, so a pose is matched on their edges
       alone -->
@@ -623,9 +622,9 @@ defineExpose({
     />
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
-    <WorldFamily :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
+    <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
       <WorldPlants :get-ground-height :light-uniforms :origin :plants :ramp-texture :surfaces :tree-geometry-cache />
-    </WorldFamily>
+    </SceneGroup>
     <!-- Enemies wander where the references show none, so a witness render, judged against them, draws none -->
     <WorldEnemies
       v-if="!witness"
