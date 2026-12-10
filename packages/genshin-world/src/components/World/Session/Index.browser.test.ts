@@ -19,6 +19,7 @@ import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatue
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { z } from "zod";
@@ -188,7 +189,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       // The one area the subzero climate covers, which a teleport names and the character's state line reads back
       const CLIMATE_AREA = "Dragonspine";
       // The gauge fills a point a second in the climate, so a second's frames after the landing leave the bar a value
-      const SECOND_FRAMES = Math.round(1000 / SCRIPTED_FRAME_MS);
+      const SECOND_FRAMES = Math.round(MILLISECONDS_PER_SECOND / SCRIPTED_FRAME_MS);
       const { devRegistry, sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
       const teleported = devRegistry.run(`teleport ${CLIMATE_AREA}`);
