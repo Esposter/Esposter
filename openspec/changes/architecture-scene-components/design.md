@@ -152,6 +152,19 @@ One batch run failed in `openParityPage` at `clock.pauseAt` with "Cannot fast-fo
 
 The held-clock diff is not in the repository. Its approach is the one described above: the page's `performance.now` held in an init script, and a step before each settle frame.
 
+#### Held frame clock, five runs
+
+The frame clock is held through the load (`performance.now` stands still in an init script, and each settle frame moves it on before the frame runs: `isFrameClockHeld`, `captureScene`). Every figure is `scenes compare` on a fresh worktree at the queue's tip, the captures served from its own source.
+
+- **Untouched, the baseline as written before this change.** LoginScreen 0.0000 in five runs of five, PropsFixture 0.0000. WorldScreen against its baseline 0.1176, 0.2284, 0.2516, 0.2892 and 0.2144 percent. Pairwise, the five WorldScreen captures differ by 0.08 to 0.18 percent (20 to 61 percent of pixels). The brief's 0.0275 LoginScreen reading in three of five runs did not recur here.
+- **Held, with the baseline rewritten from one held run.** LoginScreen 0.0000 and PropsFixture 0.0000 in ten runs of ten. WorldScreen against the rewritten baseline 0.0654, 0.0656, 0.0524, 0.0526 and 0.0007 percent; pairwise 0.0024 to 0.0690 (up to 13.8 percent of pixels). The runs split into two clusters, about 0.065 and about 0.001, and the source of that split is not isolated. Tasks 1.6a to 1.6c stay open.
+- **The bound** is re-derived downwards from these figures: `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.1, about one and a half times the largest held run, and the constant's comment says so. LoginScreen and PropsFixture stay at zero.
+- **Environment, not the scene.** Commit 35533ac6d9 made `genshin-interface` build as Vapor, and its dist imports Vapor helpers that Vue 3.6.0-rc.18 does not export, so Node's import of the parity scripts fails (`genshin-world/definitions` reaches the interface root). The captures were run against the pre-Vapor interface dist, copied into the worktree for the Node side only; the parity page itself is served from source. The main checkout's interface dist is that same pre-Vapor build.
+
+#### Batch gate, by the owner's decision
+
+The owner's decision for the conversion batches, which replaces the bound-0 reading for a converted scene: a converted scene passes when its pairwise difference from the baseline is within the spread of the untouched tree measured in the same session (a control series of five runs), and when its before and after captures are opened and read by eye, with what was seen written beside the figures. A difference outside that spread, or one visible in the images, still fails. The bounds are not loosened for this.
+
 #### Session root record
 
 Task 1.5 measured the root on `ai/queue` at `49054ffa73`, before any concern moved. The file is 1,573 lines: a script of 1,007 lines and `</script>`, a template of 512 lines, and a style block of 51. The script rows partition its 1,007 lines by the concern each run of statements serves, so each row is measured, not estimated. The key counts are the arguments each composable call takes.
