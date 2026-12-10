@@ -23,13 +23,13 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => {
 describe(readRegionLandmarks, () => {
   const INSTALL_VERSION = "a";
   const REGION_PATH = join(WORLD_DATA_ROOT, "data", "regions", "a.json");
-  const LANDMARK = { id: "fixture-landmark" };
+  const LANDMARK = { id: "a" };
 
   beforeEach(async () => {
     mkdirSync(join(WORLD_DATA_ROOT, "data", "regions"), { recursive: true });
     readGameVersion.mockResolvedValue(INSTALL_VERSION);
     writeJsonFile(REGION_PATH, { landmarks: [LANDMARK] });
-    await writeStampedFiles([REGION_PATH], { command: "fixture", producerPaths: [] }, () => {});
+    await writeStampedFiles([REGION_PATH], { command: "a", producerPaths: [] }, () => {});
   });
 
   afterEach(() => {

@@ -7,13 +7,8 @@ describe(joinGroundPieces, () => {
   test("is inside at a sample of either joined quarter and outside at one of the other two, in a square over both", () => {
     expect.hasAssertions();
 
-    const quarters = splitGroundPiece({
-      centre: { x: 0, z: 0 },
-      checkIsInside: () => true,
-      half: 300,
-      key: "ground/test/area",
-    });
-    const joined = joinGroundPieces([takeOne(quarters, 2), takeOne(quarters, 3)], "ground/test/area/2-3");
+    const quarters = splitGroundPiece({ centre: { x: 0, z: 0 }, checkIsInside: () => true, half: 300, key: "a" });
+    const joined = joinGroundPieces([takeOne(quarters, 2), takeOne(quarters, 3)], "b");
 
     expect(joined.centre).toStrictEqual({ x: 0, z: 150 });
     expect(joined.half).toBe(300);
