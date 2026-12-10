@@ -11,6 +11,7 @@ import type { TreeSpecies } from "#src/models/world/TreeSpecies";
 import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
+import WorldFamily from "#src/components/World/Family/Index.vue";
 import WorldLandmarkBuildingScene from "#src/components/World/Landmark/Building/Scene/Index.vue";
 import WorldLandmarkDomainEntranceScene from "#src/components/World/Landmark/DomainEntrance/Scene/Index.vue";
 import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/Scene/Index.vue";
@@ -18,7 +19,6 @@ import WorldLandmarkPillarScene from "#src/components/World/Landmark/Pillar/Scen
 import WorldLandmarkRockScene from "#src/components/World/Landmark/Rock/Scene/Index.vue";
 import WorldLandmarkStatueScene from "#src/components/World/Landmark/Statue/Scene/Index.vue";
 import WorldLandmarkTreeScene from "#src/components/World/Landmark/Tree/Scene/Index.vue";
-import WorldLandmarksEntry from "#src/components/World/Landmarks/Scene/Entry/Index.vue";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import {
@@ -166,7 +166,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <WorldLandmarksEntry
+  <WorldFamily
     v-for="{ landmark, userData } of regionLandmarkEntries"
     :key="landmark.id"
     :is-visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
@@ -226,5 +226,5 @@ onUnmounted(() => {
       :landmark
       :part-material
     />
-  </WorldLandmarksEntry>
+  </WorldFamily>
 </template>
