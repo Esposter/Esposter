@@ -27,11 +27,11 @@ describe(useVolumeStore, () => {
     const { settings } = storeToRefs(settingsStore);
     const volumeStore = useVolumeStore();
     const { setVolume } = volumeStore;
-    setVolume(120);
+    setVolume(101);
 
     expect(settings.value[SettingsOption.VolumePercentage]).toBe(100);
 
-    setVolume(-5);
+    setVolume(-1);
 
     expect(settings.value[SettingsOption.VolumePercentage]).toBe(0);
     expect(saveDungeons).toHaveBeenCalledTimes(2);
