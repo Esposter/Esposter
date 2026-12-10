@@ -34,13 +34,13 @@ import type {
 } from "genshin-engine";
 import type { Object3D, Vector3 } from "three";
 
-import CharacterModel from "#src/components/Character/Model/Index.vue";
 import FishingProps from "#src/components/Fishing/Props/Index.vue";
 import FishingSceneFish from "#src/components/Fishing/Scene/Fish/Index.vue";
 import FishingSceneFloat from "#src/components/Fishing/Scene/Float/Index.vue";
 import FishingSceneRod from "#src/components/Fishing/Scene/Rod/Index.vue";
 import FishingSceneSplash from "#src/components/Fishing/Scene/Splash/Index.vue";
 import QuestBeam from "#src/components/Quest/Beam/Index.vue";
+import CharacterModel from "#src/components/World/Character/Model/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
 import WorldGrass from "#src/components/World/Grass/Index.vue";
