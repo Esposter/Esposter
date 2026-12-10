@@ -6,7 +6,7 @@ describe(getWholeScreenSavePath, () => {
   test("names the file its title without the File namespace, spaces as underscores, keeping its extension", () => {
     expect.hasAssertions();
 
-    expect(getWholeScreenSavePath("a", "File:a b c 1.png")).toStrictEqual(join("a", "a_b_c_1.png"));
+    expect(getWholeScreenSavePath("a", "File:a b c.png")).toStrictEqual(join("a", "a_b_c.png"));
   });
 
   test("keeps a title with no File namespace as it is, underscored", () => {

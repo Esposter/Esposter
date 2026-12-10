@@ -3,7 +3,7 @@ import type { WikiImagesResponse } from "#src/models/genshinParity/WikiImagesRes
 import { getWholeScreenImages } from "#src/services/genshinParity/shared/getWholeScreenImages";
 import { describe, expect, test } from "vitest";
 
-const page = (title: string, width: number, height: number, url = `https://wiki/${title}`) => ({
+const page = (title: string, width: number, height: number, url = title) => ({
   imageinfo: [{ height, url, width }],
   title,
 });
@@ -26,7 +26,7 @@ describe(getWholeScreenImages, () => {
 
     expect(getWholeScreenImages(response)).toStrictEqual([
       { height: 1730, title: "c", url: "a", width: 3130 },
-      { height: 1440, title: "d", url: "https://wiki/d", width: 2560 },
+      { height: 1440, title: "d", url: "d", width: 2560 },
     ]);
   });
 
