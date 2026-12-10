@@ -23,10 +23,7 @@ describe("resourceTypeGetLinkTargetsMap", () => {
           visuals: [
             new Visual({
               dataset: {
-                query: {
-                  series: [{ aggregation: DatasetAggregationType.Count, column: "column" }],
-                  xColumn: "xColumn",
-                },
+                query: { series: [{ aggregation: DatasetAggregationType.Count, column: "a" }], xColumn: "b" },
                 reference: { id: targetId, type: DatasetProviderType.Sheet },
               },
             }),
