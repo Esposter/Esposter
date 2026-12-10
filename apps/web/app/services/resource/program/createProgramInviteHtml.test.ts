@@ -1,9 +1,11 @@
 import { createProgramInviteHtml } from "#src/services/resource/program/createProgramInviteHtml";
+import { ResourceType } from "@esposter/db-schema";
+import { RoutePath } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(createProgramInviteHtml, () => {
-  const surveyPath = "/view/Survey/surveyId";
+  const surveyPath = RoutePath.View(ResourceType.Survey, "a");
   const token = v7();
 
   test("tokens every link to the survey and fills the merge fields from the row", () => {

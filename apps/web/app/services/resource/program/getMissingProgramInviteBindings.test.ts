@@ -22,7 +22,7 @@ describe(getMissingProgramInviteBindings, () => {
       getMissingProgramInviteBindings({
         audience: { id: v7(), type: DatasetProviderType.Sheet },
         emailId: v7(),
-        keyColumn: "email",
+        keyColumn: "a",
         surveyId: v7(),
       }),
     ).toStrictEqual([]);
