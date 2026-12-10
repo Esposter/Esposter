@@ -53,11 +53,11 @@ describe(adoptCabMap, () => {
   test("moves a stamped map the old Maps folder holds into the parity folder when the parity folder has none", async () => {
     expect.hasAssertions();
 
-    writeFileAt(legacyPath, "map");
+    writeFileAt(legacyPath, "a");
     await stampLegacy();
 
     await expect(adoptCabMap(legacyPath, cabMapPath, INSTALL_VERSION, tool)).resolves.toBe(true);
-    expect(readFileSync(cabMapPath, "utf8")).toBe("map");
+    expect(readFileSync(cabMapPath, "utf8")).toBe("a");
     expect(existsSync(legacyPath)).toBe(false);
     expect(existsSync(getSidecarPath(legacyPath))).toBe(false);
     expect(checkIsVouchedBy(await readFileProvenance(cabMapPath), INSTALL_VERSION)).toBe(true);
@@ -66,17 +66,17 @@ describe(adoptCabMap, () => {
   test("leaves an unstamped map in the old Maps folder, so it is mapped again", async () => {
     expect.hasAssertions();
 
-    writeFileAt(legacyPath, "map");
+    writeFileAt(legacyPath, "a");
 
     await expect(adoptCabMap(legacyPath, cabMapPath, INSTALL_VERSION, tool)).resolves.toBe(false);
     expect(existsSync(cabMapPath)).toBe(false);
-    expect(readFileSync(legacyPath, "utf8")).toBe("map");
+    expect(readFileSync(legacyPath, "utf8")).toBe("a");
   });
 
   test("leaves a map stamped with another game version in the old Maps folder", async () => {
     expect.hasAssertions();
 
-    writeFileAt(legacyPath, "map");
+    writeFileAt(legacyPath, "a");
     mockedReadGameVersion.mockResolvedValueOnce(OTHER_VERSION);
     await stampLegacy();
 
@@ -87,13 +87,13 @@ describe(adoptCabMap, () => {
   test("leaves a map the parity folder already holds, and the old one, alone", async () => {
     expect.hasAssertions();
 
-    writeFileAt(legacyPath, "legacy");
+    writeFileAt(legacyPath, "b");
     await stampLegacy();
-    writeFileAt(cabMapPath, "parity");
+    writeFileAt(cabMapPath, "c");
 
     await expect(adoptCabMap(legacyPath, cabMapPath, INSTALL_VERSION, tool)).resolves.toBe(false);
-    expect(readFileSync(cabMapPath, "utf8")).toBe("parity");
-    expect(readFileSync(legacyPath, "utf8")).toBe("legacy");
+    expect(readFileSync(cabMapPath, "utf8")).toBe("c");
+    expect(readFileSync(legacyPath, "utf8")).toBe("b");
   });
 
   test("does nothing when neither folder holds a map", async () => {
