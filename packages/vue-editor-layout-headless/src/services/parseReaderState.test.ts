@@ -28,7 +28,7 @@ describe(parseReaderState, () => {
   test("a stored size outside the limits is clamped", () => {
     expect.hasAssertions();
 
-    const storedState = { regionActivePanelIdMap: {}, regionOpenMap: {}, regionSizeMap: { a: 9 } };
+    const storedState = { regionActivePanelIdMap: {}, regionOpenMap: {}, regionSizeMap: { a: 4 } };
 
     expect(parseReaderState(layout, storedState)).toStrictEqual({
       ...getDefaultReaderState(),

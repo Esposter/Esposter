@@ -15,7 +15,7 @@ describe(resizeRegion, () => {
   test("a resize past a limit is clamped", () => {
     expect.hasAssertions();
 
-    expect(resizeRegion(region, getDefaultReaderState(), 9).regionSizeMap).toStrictEqual({ a: 3 });
+    expect(resizeRegion(region, getDefaultReaderState(), 4).regionSizeMap).toStrictEqual({ a: 3 });
     expect(resizeRegion(region, getDefaultReaderState(), 0).regionSizeMap).toStrictEqual({ a: 1 });
   });
 
