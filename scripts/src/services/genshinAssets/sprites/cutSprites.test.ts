@@ -1,4 +1,5 @@
 import { cutSprites } from "#src/services/genshinAssets/sprites/cutSprites";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -21,8 +22,8 @@ describe(cutSprites, () => {
   let atlasPath = "";
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "sprite-cut-"));
-    atlasPath = join(directory, "atlas.png");
+    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    atlasPath = join(directory, `${TEST_FILENAME}.png`);
     await sharp(ATLAS_PIXELS, { raw: { channels: 1, height: ATLAS_SIZE, width: ATLAS_SIZE } })
       .png()
       .toFile(atlasPath);
@@ -37,8 +38,8 @@ describe(cutSprites, () => {
   test("cuts each rectangle measured up from the atlas's bottom edge, the rectangles of one atlas cut together", async () => {
     expect.hasAssertions();
 
-    const bottomRow = join(directory, "bottom.png");
-    const leftColumn = join(directory, "left.png");
+    const bottomRow = join(directory, "b.png");
+    const leftColumn = join(directory, "c.png");
     await cutSprites(atlasPath, [
       { outputPath: bottomRow, rectangle: { height: 1, width: 2, x: 1, y: 0 } },
       { outputPath: leftColumn, rectangle: { height: 2, width: 1, x: 0, y: 2 } },

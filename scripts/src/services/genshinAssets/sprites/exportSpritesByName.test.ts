@@ -2,6 +2,7 @@ import type { IndexedAsset } from "#src/models/recreation/animeStudio/IndexedAss
 import type { exportBlockByName as baseExportBlockByName } from "#src/services/genshinAssets/shared/exportBlockByName";
 
 import { exportSpritesByName } from "#src/services/genshinAssets/sprites/exportSpritesByName";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -50,7 +51,7 @@ describe(exportSpritesByName, () => {
   let spriteDirectory = "";
 
   beforeEach(async () => {
-    getFixtureRoot.root = await mkdtemp(join(tmpdir(), "sprite-export-"));
+    getFixtureRoot.root = await mkdtemp(join(tmpdir(), TEST_FILENAME));
     spriteDirectory = join(getFixtureRoot.root, "sprites");
     mkdirSync(spriteDirectory, { recursive: true });
   });
