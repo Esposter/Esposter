@@ -100,7 +100,7 @@ describe(usePageBuilderDrag, () => {
   test("dragging a column into a text inserts a merge field", async () => {
     expect.hasAssertions();
 
-    const COLUMN_NAME = "first_name";
+    const COLUMN_NAME = "a";
     const columnId = v7();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getEmailDocument, setEmailDocument } = pageBuilderDocumentStore;
@@ -185,7 +185,7 @@ describe(usePageBuilderDrag, () => {
     const onClick = vi.fn<(event: MouseEvent) => void>();
     document.body.addEventListener("click", onClick);
 
-    drag.startMergeFieldDrag("first_name", pointerAt("pointerdown", 0, 0), () => createGeometry());
+    drag.startMergeFieldDrag("a", pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
     document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));

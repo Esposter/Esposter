@@ -58,8 +58,8 @@ describe(usePageBuilderContent, () => {
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { getUndoLabel, undo } = pageBuilderHistoryStore;
 
-    setFormValue({ elementId: "", href: TEST_URL, label: "O", target: ButtonTarget.SameTab });
-    setFormValue({ elementId: "", href: TEST_URL, label: "Op", target: ButtonTarget.SameTab });
+    setFormValue({ elementId: "", href: TEST_URL, label: "", target: ButtonTarget.SameTab });
+    setFormValue({ elementId: "", href: TEST_URL, label: "a", target: ButtonTarget.SameTab });
 
     expect(getUndoLabel(resourceId)).toBe("Edit block");
 
@@ -73,10 +73,10 @@ describe(usePageBuilderContent, () => {
 
     const { compile, setSettings } = createEmailSettings();
 
-    setSettings({ title: "Hi" });
+    setSettings({ title: "a" });
 
     expect(compile()).toMatchInlineSnapshot(
-      `"<mjml><mj-head><mj-title>Hi</mj-title></mj-head><mj-body></mj-body></mjml>"`,
+      `"<mjml><mj-head><mj-title>a</mj-title></mj-head><mj-body></mj-body></mjml>"`,
     );
   });
 
@@ -105,10 +105,10 @@ describe(usePageBuilderContent, () => {
 
     const { compile, setSettings } = createEmailSettings();
 
-    setSettings({ fonts: [{ href: TEST_URL, name: "Fancy" }] });
+    setSettings({ fonts: [{ href: TEST_URL, name: "a" }] });
 
     expect(compile()).toMatchInlineSnapshot(
-      `"<mjml><mj-head><mj-font href="https://example.com/" name="Fancy"></mj-font></mj-head><mj-body></mj-body></mjml>"`,
+      `"<mjml><mj-head><mj-font href="https://example.com/" name="a"></mj-font></mj-head><mj-body></mj-body></mjml>"`,
     );
   });
 
@@ -116,7 +116,7 @@ describe(usePageBuilderContent, () => {
     expect.hasAssertions();
 
     const { compile, setSettings } = createEmailSettings();
-    setSettings({ title: "Hi" });
+    setSettings({ title: "a" });
 
     setSettings({ title: "" });
 
@@ -129,7 +129,7 @@ describe(usePageBuilderContent, () => {
     const { resourceId, setSettings } = createEmailSettings();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getEmailDocument } = pageBuilderDocumentStore;
-    setSettings({ title: "Hi" });
+    setSettings({ title: "a" });
 
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { undo } = pageBuilderHistoryStore;
