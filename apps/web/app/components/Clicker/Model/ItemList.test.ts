@@ -10,8 +10,8 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 const getRowSelector = (rowId: string) => `[data-item-key="label${ID_SEPARATOR}${rowId}"]`;
 
 describe("clickerModelItemList", () => {
-  const id = "id";
-  const otherId = "otherId";
+  const id = "a";
+  const otherId = "b";
   const item = { id, price: 0 };
   const otherItem = { id: otherId, price: 0 };
 
