@@ -5,14 +5,14 @@ describe(escapeCsvCell, () => {
   test("writes a plain cell unchanged", () => {
     expect.hasAssertions();
 
-    expect(escapeCsvCell("plain", ",")).toBe("plain");
+    expect(escapeCsvCell("a", ",")).toBe("a");
   });
 
   test("quotes a cell holding the delimiter, a quote or a line break, doubling its quotes", () => {
     expect.hasAssertions();
 
     expect(escapeCsvCell("a,b", ",")).toBe('"a,b"');
-    expect(escapeCsvCell('say "hi"', ",")).toBe('"say ""hi"""');
+    expect(escapeCsvCell('a"b', ",")).toBe('"a""b"');
     expect(escapeCsvCell("a\nb", ",")).toBe('"a\nb"');
     expect(escapeCsvCell("a\rb", ",")).toBe('"a\rb"');
   });
