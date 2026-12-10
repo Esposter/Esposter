@@ -161,6 +161,14 @@ The frame clock is held through the load (`performance.now` stands still in an i
 - **The bound** is re-derived downwards from these figures: `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.1, about one and a half times the largest held run, and the constant's comment says so. LoginScreen and PropsFixture stay at zero.
 - **Environment, not the scene.** Commit 35533ac6d9 made `genshin-interface` build as Vapor, and its dist imports Vapor helpers that Vue 3.6.0-rc.18 does not export, so Node's import of the parity scripts fails (`genshin-world/definitions` reaches the interface root). The captures were run against the pre-Vapor interface dist, copied into the worktree for the Node side only; the parity page itself is served from source. The main checkout's interface dist is that same pre-Vapor build.
 
+#### Fixed load wait, five runs
+
+A load step waited for the page's frame request for two seconds at most (`FRAME_REQUEST_WAIT_MS`), and one first frame that came later expired that wait and switched it off for the rest of the load. On the TresJS build, `LoginScreen` took ten steps with one expiry; on the converted build it took ten with none, and the frames drawn before its still differed, 42 against 43 post-chain draws. So the still depended on how fast the first frame arrived. The load now waits up to the page's ready timeout for each frame (`waitForRequestedFrame(page, PARITY_READY_TIMEOUT_MS)`), and a page with no frames pays that timeout once.
+
+Five runs of the untouched tree against a baseline written by the same harness: LoginScreen 0.0000 and PropsFixture 0.0000 in five of five. WorldScreen 0.0069, 0.0523, 0.0654, 0.0067 and 0.0952 percent (3.9 to 15.4 percent of pixels). The WorldScreen split between about 0.007 and about 0.05 to 0.10 remains and its source is not isolated, so it is the floor this change measured rather than a removed cause. The bound stays at 0.1 because the largest run is 0.0952: it is not lowered further, and it is not raised.
+
+The cost is the wait itself. The baseline write took 408 seconds, 8.5 times the tool's usual 48 seconds, because each frame is now awaited rather than skipped, and a compare run takes about seven minutes. The frames are the same frames the clock steps through, so no step runs ahead of the page.
+
 #### Batch gate, by the owner's decision
 
 The owner's decision for the conversion batches, which replaces the bound-0 reading for a converted scene: a converted scene passes when its pairwise difference from the baseline is within the spread of the untouched tree measured in the same session (a control series of five runs), and when its before and after captures are opened and read by eye, with what was seen written beside the figures. A difference outside that spread, or one visible in the images, still fails. The bounds are not loosened for this.

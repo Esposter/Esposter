@@ -198,13 +198,15 @@ export const openParityPage = async ({
         .locator("body[data-parity-ready], body[data-parity-error]")
         .waitFor({ timeout: PARITY_READY_TIMEOUT_MS });
     let { parityError, parityReady: readyScreen } = await readPageState();
-    // A faked clock's steps wait for the page's frame requests, until one comes in too late, which a page with no
-    // Frames Does once, and it is stepped on without the wait after that
+    // A faked clock's steps wait for the page's frame requests. The wait is the ready timeout, not a frame's: a first
+    // Frame that comes late (a renderer still initialising, its first pipelines compiling) would otherwise expire the
+    // Wait and switch it off for the rest of the load, so the frames drawn before ready, and so the still, would depend
+    // On the machine's speed. A page with no frames pays that timeout once, and is stepped on without the wait after it
     let isFrameAwaited = isClockFaked;
     while (parityError === undefined && readyScreen === undefined) {
       /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: the page draws one frame after
          another until it is ready, and its readiness is read after the frame it drew */
-      if (isFrameAwaited) isFrameAwaited = await waitForRequestedFrame(page);
+      if (isFrameAwaited) isFrameAwaited = await waitForRequestedFrame(page, PARITY_READY_TIMEOUT_MS);
       await page.clock.runFor(PARITY_FRAME_MS);
       ({ parityError, parityReady: readyScreen } = await readPageState());
       // oxlint-enable sequential-loops/no-await-in-loop

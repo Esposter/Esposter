@@ -17,8 +17,9 @@ export const SCENE_BASELINE_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "
 export const SCENE_CURRENT_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "current");
 // The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass. The
 // Login and the props are drawn to the same bytes each run, so they hold to none. The world's frame clock is held
-// Through the load (`isFrameClockHeld`), and five runs of the held build read 0.0007 to 0.0656 percent against their
-// Baseline, the largest pair 0.069 percent, so the bound is 0.1: about one and a half times the largest run
+// Through the load (`isFrameClockHeld`) and each load step waits for its frame, and five runs of that build read 0.0067
+// To 0.0952 percent against their baseline. 0.1 is the smallest round bound above the largest run, so it is not raised
+// For a run that passes it, nor lowered below what the runs read
 export const SCENE_MAX_MEAN_DIFFERENCE_PERCENT: Readonly<Record<string, number>> = {
   LoginScreen: 0,
   PropsFixture: 0,
