@@ -21,7 +21,7 @@ const createTask = (promise: Promise<unknown>) =>
 describe(usePdfDocument, () => {
   const url = "a";
   const otherUrl = "b";
-  const WORKER_SOURCE = "a";
+  const WORKER_SOURCE = "c";
   const NEED_PASSWORD = 1;
   const INCORRECT_PASSWORD = 2;
   const PASSWORD = " ";
