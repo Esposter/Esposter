@@ -30,7 +30,7 @@ describe(createBanners, () => {
     endTime: Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1 }).epochMilliseconds,
     fiveStarIds: [LIMITED_FEATURED_CHARACTER_ID],
     fourStarIds: [],
-    id: "Test Event",
+    id: "a",
     kind: BannerKind.CharacterEvent,
     kindNumber: 1,
     startTime: Temporal.Instant.fromEpochMilliseconds(0).epochMilliseconds,
@@ -61,7 +61,7 @@ describe(createBanners, () => {
   test("two character banners are offered in schedule order, each with its kind number", () => {
     expect.hasAssertions();
 
-    const second: WishScheduleEvent = { ...event, id: "Second Event", kindNumber: 2 };
+    const second: WishScheduleEvent = { ...event, id: "b", kindNumber: 2 };
     const banners = createBanners(statTables, {}, [event, second]);
     const characterBanners = banners.filter(({ kind }) => kind === BannerKind.CharacterEvent);
 

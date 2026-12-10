@@ -8,11 +8,11 @@ describe(toWishHistoryCells, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const FIRST_ITEM_ID = 1;
   const SECOND_ITEM_ID = 2;
-  const BANNER_LABEL = "Standard Wish";
+  const BANNER_LABEL = "a";
   const TIME_ZONE = "UTC";
   const items = new Map([
-    [FIRST_ITEM_ID, { name: "Alpha", rarity: 4 }],
-    [SECOND_ITEM_ID, { name: "Beta", rarity: 5 }],
+    [FIRST_ITEM_ID, { name: "a", rarity: 4 }],
+    [SECOND_ITEM_ID, { name: "b", rarity: 5 }],
   ]);
   const earlierDraw: WishDrawSave = { bannerKind: BannerKind.Standard, itemId: FIRST_ITEM_ID, time: EPOCH.toString() };
   const laterDraw: WishDrawSave = {
@@ -33,8 +33,8 @@ describe(toWishHistoryCells, () => {
         TIME_ZONE,
       ),
     ).toStrictEqual([
-      { bannerLabel: BANNER_LABEL, name: "Beta", rarity: 5, time: minuteOf(EPOCH.add({ minutes: 90 })) },
-      { bannerLabel: BANNER_LABEL, name: "Alpha", rarity: 4, time: minuteOf(EPOCH) },
+      { bannerLabel: BANNER_LABEL, name: "b", rarity: 5, time: minuteOf(EPOCH.add({ minutes: 90 })) },
+      { bannerLabel: BANNER_LABEL, name: "a", rarity: 4, time: minuteOf(EPOCH) },
     ]);
   });
 });

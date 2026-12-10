@@ -25,7 +25,7 @@ describe(makeWishes, () => {
     featuredFourStars: [],
     fiveStars: [character],
     fourStars: [],
-    id: "Standard",
+    id: "a",
     kind: BannerKind.Standard,
     kindNumber: 1,
     threeStars: [],
