@@ -69,7 +69,7 @@ describe("dashboardPaletteTile", () => {
     loadDashboard();
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Bar", type: VisualType.Bar },
+      props: { title: "a", type: VisualType.Bar },
     });
     await tile.get("button").trigger("click");
     const visualStore = useVisualStore();
@@ -88,7 +88,7 @@ describe("dashboardPaletteTile", () => {
     loadDashboard([new Visual({ type: VisualType.Card })]);
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Table", type: VisualType.Table },
+      props: { title: "a", type: VisualType.Table },
     });
     await tile.get("button").trigger("click");
     const visualStore = useVisualStore();
@@ -110,7 +110,7 @@ describe("dashboardPaletteTile", () => {
     const grid = await createGrid();
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Bar", type: VisualType.Bar },
+      props: { title: "a", type: VisualType.Bar },
     });
     await dragTileTo(tile, cellPoint, grid.element);
     const visualStore = useVisualStore();
@@ -130,7 +130,7 @@ describe("dashboardPaletteTile", () => {
     await createGrid();
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Line", type: VisualType.Line },
+      props: { title: "a", type: VisualType.Line },
     });
     await dragTileTo(tile, outsidePoint, document.body);
     const visualStore = useVisualStore();
@@ -148,7 +148,7 @@ describe("dashboardPaletteTile", () => {
     const grid = await createGrid([new Visual({ h: 4, w: 4, x: 2, y: 0 })], CollisionMode.Prevent);
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Bar", type: VisualType.Bar },
+      props: { title: "a", type: VisualType.Bar },
     });
     await dragTileTo(tile, cellPoint, grid.element);
     const visualStore = useVisualStore();
@@ -183,7 +183,7 @@ describe("dashboardPaletteTile", () => {
     });
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Bar", type: VisualType.Bar },
+      props: { title: "a", type: VisualType.Bar },
     });
     await dragTileTo(tile, cellPoint, groupGrid.element);
     const visualStore = useVisualStore();
@@ -227,7 +227,7 @@ describe("dashboardPaletteTile", () => {
     });
     const tile = await mountSuspended(DashboardPaletteTile, {
       attachTo: document.body,
-      props: { title: "Group", type: VisualType.Group },
+      props: { title: "a", type: VisualType.Group },
     });
     await dragTileTo(tile, cellPoint, groupGrid.element);
 

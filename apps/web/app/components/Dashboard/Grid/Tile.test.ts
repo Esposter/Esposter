@@ -5,9 +5,9 @@ import { describe, expect, test, vi } from "vitest";
 import { ResizeEdge } from "vue-grid-layout-headless";
 
 describe("dashboardGridTile", () => {
-  const altText = "Sales by region, largest first";
+  const altText = "a";
   const geometry = { height: 80, left: 10, top: 10, width: 160 };
-  const label = "Bar visual";
+  const label = "a";
   const createTile = (props: object = {}) =>
     mount(DashboardGridTile, {
       props: {
@@ -21,7 +21,7 @@ describe("dashboardGridTile", () => {
         offset: { x: 0, y: 0 },
         ...props,
       },
-      slots: { default: "<button>Inside</button>" },
+      slots: { default: "<button>a</button>" },
     });
 
   describe.each(Object.values(ResizeEdge))("%s handle", (edge) => {

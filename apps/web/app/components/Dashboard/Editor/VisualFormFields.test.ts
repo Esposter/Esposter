@@ -8,7 +8,7 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 
 describe("dashboardEditorVisualFormFields", () => {
-  const altText = "Sales by region, largest first";
+  const altText = "a";
 
   test("editing a card offers its label and its alternative text", async () => {
     expect.hasAssertions();
