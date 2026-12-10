@@ -1,5 +1,4 @@
 // @vitest-environment happy-dom
-import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
@@ -16,6 +15,7 @@ import { useSceneOwned } from "#src/composables/useSceneOwned";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
+import { createCameraPiece } from "#src/services/createCameraPiece.test";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
 import { getSynchronizedFunction } from "@esposter/shared";
@@ -23,16 +23,6 @@ import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, PerspectiveCamera } from "three/webgpu";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { effectScope, nextTick, onUpdated } from "vue";
-
-const cameraPiece = (camera: PerspectiveCamera): ScenePieceEntry => ({
-  component: ScenePiece,
-  key: "camera",
-  props: {
-    run: () => {
-      useSceneCamera(camera);
-    },
-  },
-});
 
 describe(useSceneCanvas, () => {
   // Upstream: tres #572, #573.
@@ -204,7 +194,7 @@ describe(useSceneCanvas, () => {
           firstContext = context;
         },
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(firstCamera)],
+        pieces: [createCameraPiece(firstCamera)],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -216,7 +206,7 @@ describe(useSceneCanvas, () => {
           secondContext = context;
         },
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(secondCamera)],
+        pieces: [createCameraPiece(secondCamera)],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -348,7 +338,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -373,7 +363,7 @@ describe(useSceneCanvas, () => {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
         pieces: [
-          cameraPiece(new PerspectiveCamera()),
+          createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
             key: "frame",
@@ -408,7 +398,7 @@ describe(useSceneCanvas, () => {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
         pieces: [
-          cameraPiece(new PerspectiveCamera()),
+          createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
             key: "throwing",
@@ -464,7 +454,7 @@ describe(useSceneCanvas, () => {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
         pieces: [
-          cameraPiece(new PerspectiveCamera()),
+          createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
             key: "frame",
@@ -532,7 +522,7 @@ describe(useSceneCanvas, () => {
         },
         onError: vi.fn<(error: unknown) => void>(),
         onReady,
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -558,7 +548,7 @@ describe(useSceneCanvas, () => {
           context = sceneContext;
         },
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -583,7 +573,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -649,7 +639,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -727,7 +717,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => first as unknown as WebGPURenderer,
         onError,
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -739,7 +729,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => second as unknown as WebGPURenderer,
         onError,
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -761,7 +751,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -787,7 +777,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(new PerspectiveCamera())],
+        pieces: [createCameraPiece(new PerspectiveCamera())],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -812,7 +802,7 @@ describe(useSceneCanvas, () => {
           context = sceneContext;
         },
         onError: vi.fn<(error: unknown) => void>(),
-        pieces: [cameraPiece(camera)],
+        pieces: [createCameraPiece(camera)],
         renderMode: SceneRenderMode.Manual,
       },
     });
@@ -836,7 +826,7 @@ describe(useSceneCanvas, () => {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError: vi.fn<(error: unknown) => void>(),
         pieces: [
-          cameraPiece(new PerspectiveCamera()),
+          createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
             key: "frame",

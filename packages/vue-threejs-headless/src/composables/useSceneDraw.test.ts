@@ -8,6 +8,7 @@ import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneDraw } from "#src/composables/useSceneDraw";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
+import { createCameraPiece } from "#src/services/createCameraPiece.test";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera } from "three/webgpu";
@@ -19,15 +20,7 @@ describe(useSceneDraw, () => {
 
     const renderer = createFakeRenderer();
     const custom = vi.fn<() => boolean>(() => true);
-    const cameraPiece: ScenePieceEntry = {
-      component: ScenePiece,
-      key: "camera",
-      props: {
-        run: () => {
-          useSceneCamera(new PerspectiveCamera());
-        },
-      },
-    };
+    const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const drawPiece: ScenePieceEntry = {
       component: ScenePiece,
       key: "draw",
@@ -69,15 +62,7 @@ describe(useSceneDraw, () => {
     const shared = vi.fn<() => boolean>(() => true);
     const other = vi.fn<() => boolean>(() => true);
     // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
-    const cameraPiece: ScenePieceEntry = {
-      component: ScenePiece,
-      key: "camera",
-      props: {
-        run: () => {
-          useSceneCamera(new PerspectiveCamera());
-        },
-      },
-    };
+    const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstShared: ScenePieceEntry = {
       component: ScenePiece,
       key: "firstShared",
@@ -136,15 +121,7 @@ describe(useSceneDraw, () => {
     const renderer = createFakeRenderer();
     const first = vi.fn<() => boolean>(() => true);
     const second = vi.fn<() => boolean>(() => true);
-    const cameraPiece: ScenePieceEntry = {
-      component: ScenePiece,
-      key: "camera",
-      props: {
-        run: () => {
-          useSceneCamera(new PerspectiveCamera());
-        },
-      },
-    };
+    const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstPiece: ScenePieceEntry = {
       component: ScenePiece,
       key: "first",
@@ -248,15 +225,7 @@ describe(useSceneDraw, () => {
     const first = vi.fn<() => boolean>(() => true);
     const second = vi.fn<() => boolean>(() => true);
     // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
-    const cameraPiece: ScenePieceEntry = {
-      component: ScenePiece,
-      key: "camera",
-      props: {
-        run: () => {
-          useSceneCamera(new PerspectiveCamera());
-        },
-      },
-    };
+    const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstPiece: ScenePieceEntry = {
       component: ScenePiece,
       key: "first",
