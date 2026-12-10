@@ -1,3 +1,4 @@
+import { REGION_FLOORS } from "#src/character/shading/constants";
 import { getShadingRegion } from "#src/character/shading/getShadingRegion";
 import { describe, expect, test } from "vitest";
 
@@ -18,10 +19,10 @@ describe(getShadingRegion, () => {
   test("takes each floor into its own band, the floor itself on the band above", () => {
     expect.hasAssertions();
 
-    expect(getShadingRegion(0.8, allOn)).toBe(2);
-    expect(getShadingRegion(0.6, allOn)).toBe(5);
-    expect(getShadingRegion(0.4, allOn)).toBe(3);
-    expect(getShadingRegion(0.2, allOn)).toBe(4);
+    expect(getShadingRegion(REGION_FLOORS.two, allOn)).toBe(2);
+    expect(getShadingRegion(REGION_FLOORS.five, allOn)).toBe(5);
+    expect(getShadingRegion(REGION_FLOORS.three, allOn)).toBe(3);
+    expect(getShadingRegion(REGION_FLOORS.four, allOn)).toBe(4);
   });
 
   test("stays region one where a band's toggle is off", () => {

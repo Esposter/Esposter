@@ -1,3 +1,4 @@
+import { MAXIMUM_FACE_THRESHOLD, MINIMUM_FACE_THRESHOLD } from "#src/character/shading/constants";
 import { createFaceDraw, updateFaceDraw } from "#src/character/shading/updateFaceDraw";
 import { Quaternion, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
@@ -12,7 +13,7 @@ describe(updateFaceDraw, () => {
     const faceDraw = createFaceDraw();
     updateFaceDraw(faceDraw, new Vector3(0, 1, 0), UNROTATED_ROOT);
 
-    expect(faceDraw.threshold.value).toBe(1e-4);
+    expect(faceDraw.threshold.value).toBe(MINIMUM_FACE_THRESHOLD);
   });
 
   test("a light against the root's Y axis takes the threshold to its maximum", () => {
@@ -21,7 +22,7 @@ describe(updateFaceDraw, () => {
     const faceDraw = createFaceDraw();
     updateFaceDraw(faceDraw, new Vector3(0, -1, 0), UNROTATED_ROOT);
 
-    expect(faceDraw.threshold.value).toBe(0.9999);
+    expect(faceDraw.threshold.value).toBe(MAXIMUM_FACE_THRESHOLD);
   });
 
   test("the face flips where the light's angle is positive, and the material's flip factor forces it either way", () => {
