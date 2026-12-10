@@ -30,13 +30,13 @@ describe(useDeleteDuplicateRows, () => {
 
     const initialDataSource = createDataSource(
       [createColumn("a")],
-      [createRow({ a: 1 }), createRow({ a: 2 }), createRow({ a: 1 })],
+      [createRow({ a: 0 }), createRow({ a: -1 }), createRow({ a: 0 })],
     );
     const { dataSource } = setupWithDataSource(initialDataSource);
     const deleteDuplicateRows = useDeleteDuplicateRows();
     deleteDuplicateRows(KeepDuplicateMode.Last);
 
-    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ a: 2 }, { a: 1 }]);
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ a: -1 }, { a: 0 }]);
   });
 
   test("keeps rows that differ in at least one column", () => {
