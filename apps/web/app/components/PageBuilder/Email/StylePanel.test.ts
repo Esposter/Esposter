@@ -78,6 +78,7 @@ const createButtonDocument = (): MjmlDocument => ({
 
 describe("pageBuilderEmailStylePanel", () => {
   const { trpcMsw } = setupMswTrpc();
+  const TEST_OTHER_FILE_URL = "b";
   const TEXT_CONTENT = { content: [{ content: [{ text: "a", type: "text" }], type: "paragraph" }], type: "doc" };
   const createTextDocument = (fontSize: string, rootFontSize: string): MjmlDocument => ({
     content: [
@@ -261,7 +262,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const resourceId = v7();
     trpcMsw.email.readResourceFiles.query(() => [
       { mimetype: "image/png", size: 2048, url: TEST_URL },
-      { mimetype: "image/gif", size: 1024, url: TEST_URL },
+      { mimetype: "image/gif", size: 1024, url: TEST_OTHER_FILE_URL },
     ]);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setEmailDocument } = pageBuilderDocumentStore;
@@ -277,7 +278,7 @@ describe("pageBuilderEmailStylePanel", () => {
 
     expect((select.props() as { items: UiMenuItem<string>[] }).items).toStrictEqual([
       { title: "image/png, 2 KB", value: TEST_URL },
-      { title: "image/gif, 1 KB", value: TEST_URL },
+      { title: "image/gif, 1 KB", value: TEST_OTHER_FILE_URL },
     ]);
   });
 

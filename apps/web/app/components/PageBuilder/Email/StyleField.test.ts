@@ -12,7 +12,6 @@ describe("pageBuilderEmailStyleField", () => {
   const ENUM_OPTION = "a";
   const ENUM_OTHER_OPTION = "b";
   const COLOR_VALUE = "#123456";
-  const BOOLEAN_NAME = "a";
   const createField = (type: EmailStyleField["type"], overrides: Partial<EmailStyleField> = {}): EmailStyleField => ({
     isSet: false,
     name: FIELD_NAME,
@@ -50,7 +49,7 @@ describe("pageBuilderEmailStyleField", () => {
     expect.hasAssertions();
 
     const component = await mountSuspended(PageBuilderEmailStyleField, {
-      props: { field: createField({ kind: MjmlAttributeKind.Boolean }, { name: BOOLEAN_NAME, placeholder: "false" }) },
+      props: { field: createField({ kind: MjmlAttributeKind.Boolean }, { placeholder: "false" }) },
     });
     await component.get('[role="switch"]').trigger("click");
 
