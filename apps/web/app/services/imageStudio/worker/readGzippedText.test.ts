@@ -3,7 +3,7 @@ import { createMockCache } from "@esposter/db-mock/cache";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(readGzippedText, () => {
-  const TOKENIZER_URL = "https://a/tokenizer.json.gz";
+  const TOKENIZER_URL = "https://a/a";
   const TOKENIZER_JSON = "a";
 
   afterEach(() => {
