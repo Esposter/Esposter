@@ -159,10 +159,10 @@ describe(validateSurveyAnswers, () => {
       ]),
     ]);
 
-    expect(validateSurveyAnswers(document, { rating: 9 }, SurveyAnswerValidationMode.Draft, now)).toStrictEqual([
+    expect(validateSurveyAnswers(document, { rating: 6 }, SurveyAnswerValidationMode.Draft, now)).toStrictEqual([
       { message: SURVEY_OUT_OF_RANGE_MESSAGE, name: "rating" },
     ]);
-    expect(validateSurveyAnswers(document, { rating: 9 }, SurveyAnswerValidationMode.Submit, now)).toStrictEqual([
+    expect(validateSurveyAnswers(document, { rating: 6 }, SurveyAnswerValidationMode.Submit, now)).toStrictEqual([
       { message: SURVEY_OUT_OF_RANGE_MESSAGE, name: "rating" },
     ]);
   });

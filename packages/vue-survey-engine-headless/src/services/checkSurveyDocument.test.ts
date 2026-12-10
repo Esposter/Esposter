@@ -110,13 +110,13 @@ describe(checkSurveyDocument, () => {
     expect.hasAssertions();
 
     const checkbox: SurveyCheckboxNode = {
-      props: { ...surveyCheckboxNodeType.createDefaultProps(), id: v7(), maxSelected: 1, minSelected: 3, name: "a" },
+      props: { ...surveyCheckboxNodeType.createDefaultProps(), id: v7(), maxSelected: 1, minSelected: 2, name: "a" },
       type: SurveyNodeType.Checkbox,
     };
 
     expect(checkSurveyDocument(createDocument([createPage([checkbox])]))).toStrictEqual([
       {
-        message: "The minimum 3 is above the maximum 1, so no answer could meet both",
+        message: "The minimum 2 is above the maximum 1, so no answer could meet both",
         pointer: "/content/0/props/children/0/props/minSelected",
       },
     ]);
@@ -146,7 +146,7 @@ describe(checkSurveyDocument, () => {
         ...surveyMatrixDynamicNodeType.createDefaultProps(),
         id: v7(),
         maxRowCount: 3,
-        minRowCount: 5,
+        minRowCount: 4,
         name: "a",
       },
       type: SurveyNodeType.MatrixDynamic,
@@ -154,7 +154,7 @@ describe(checkSurveyDocument, () => {
 
     expect(checkSurveyDocument(createDocument([createPage([matrix])]))).toStrictEqual([
       {
-        message: "The minimum 5 is above the maximum 3, so no answer could meet both",
+        message: "The minimum 4 is above the maximum 3, so no answer could meet both",
         pointer: "/content/0/props/children/0/props/minRowCount",
       },
     ]);
