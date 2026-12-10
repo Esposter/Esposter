@@ -17,13 +17,13 @@ const createArea = (
 
 describe(toCatalogueAreaPlaceMap, () => {
   const regions = [
-    { areas: [{ id: "starfell-valley", name: "Starfell Valley" }], id: "mondstadt" },
-    { areas: [{ id: "bishui-plain", name: "Bishui Plain" }], id: "liyue" },
+    { areas: [{ id: "a", name: "a" }], id: "a" },
+    { areas: [{ id: "b", name: "b" }], id: "b" },
   ];
   const textMap = new Map([
-    ["1", "Starfell Valley"],
-    ["2", "Bishui Plain"],
-    ["3", "Unlisted"],
+    ["1", "a"],
+    ["2", "b"],
+    ["3", "c"],
   ]);
 
   test("a level-one area is mapped to the catalogue area of its English name and the region holding it", () => {
@@ -37,8 +37,8 @@ describe(toCatalogueAreaPlaceMap, () => {
       }),
     ).toStrictEqual(
       new Map([
-        [1, { areaId: "starfell-valley", region: "mondstadt" }],
-        [5, { areaId: "bishui-plain", region: "liyue" }],
+        [1, { areaId: "a", region: "a" }],
+        [5, { areaId: "b", region: "b" }],
       ]),
     );
   });

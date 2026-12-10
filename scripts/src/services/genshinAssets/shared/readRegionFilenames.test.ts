@@ -8,7 +8,7 @@ describe(readRegionFilenames, () => {
   let regionsDirectory: string;
 
   beforeEach(async () => {
-    regionsDirectory = await mkdtemp(join(tmpdir(), "region-filenames-"));
+    regionsDirectory = await mkdtemp(join(tmpdir(), "a-"));
   });
 
   afterEach(async () => {
@@ -18,11 +18,11 @@ describe(readRegionFilenames, () => {
   test("a region file's provenance sidecar and its landmarks file are no regions, so both are left out beside the region", async () => {
     expect.hasAssertions();
 
-    await writeFile(join(regionsDirectory, "mondstadt.json"), "{}");
-    await writeFile(join(regionsDirectory, "mondstadt.json.provenance.json"), "{}");
-    await writeFile(join(regionsDirectory, "mondstadt.landmarks.json"), "{}");
-    await writeFile(join(regionsDirectory, "liyue.json"), "{}");
+    await writeFile(join(regionsDirectory, "a.json"), "{}");
+    await writeFile(join(regionsDirectory, "a.json.provenance.json"), "{}");
+    await writeFile(join(regionsDirectory, "a.landmarks.json"), "{}");
+    await writeFile(join(regionsDirectory, "b.json"), "{}");
 
-    expect((await readRegionFilenames(regionsDirectory)).toSorted()).toStrictEqual(["liyue.json", "mondstadt.json"]);
+    expect((await readRegionFilenames(regionsDirectory)).toSorted()).toStrictEqual(["a.json", "b.json"]);
   });
 });

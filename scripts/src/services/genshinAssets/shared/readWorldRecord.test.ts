@@ -11,7 +11,7 @@ const { WORLD_DATA_ROOT } = await vi.hoisted(async () => {
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join: joinPath } = await import("node:path");
-  return { WORLD_DATA_ROOT: mkdtempSync(joinPath(tmpdir(), "read-world-record-")) };
+  return { WORLD_DATA_ROOT: mkdtempSync(joinPath(tmpdir(), "a-")) };
 });
 
 const { readGameVersion } = vi.hoisted(() => ({ readGameVersion: vi.fn<() => Promise<string>>() }));
@@ -25,7 +25,7 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => {
 describe(readWorldRecord, () => {
   const INSTALL_VERSION = "a";
   const OTHER_VERSION = "b";
-  const RECORD = "regions/liyue.json";
+  const RECORD = "regions/a.json";
   const RECORD_PATH = join(WORLD_DATA_ROOT, "data", RECORD);
 
   beforeEach(() => {
@@ -45,7 +45,7 @@ describe(readWorldRecord, () => {
     await writeStampedFiles([RECORD_PATH], { command: "a", producerPaths: [] }, () => {});
 
     await expect(readWorldRecord(RECORD)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: liyue.json, is stamped with game b, not the install's a]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a.json, is stamped with game b, not the install's a]`,
     );
   });
 

@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 describe(toMaterialValues, () => {
   const tiling = { m_Offset: { X: 0, Y: 0 }, m_Scale: { X: 1, Y: 1 } };
   const material: ExportedMaterial = {
-    m_Name: "Stone",
+    m_Name: "a",
     m_SavedProperties: {
       m_Colors: {
         _Color: { a: 0.5, b: 0, g: 0.5, r: 1 },
@@ -26,7 +26,7 @@ describe(toMaterialValues, () => {
     expect.hasAssertions();
 
     expect(
-      toMaterialValues(material, ["A"], { colorNames: new Set(["_Color"]), vectorNames: new Set(["_Knots"]) }),
+      toMaterialValues(material, ["a"], { colorNames: new Set(["_Color"]), vectorNames: new Set(["_Knots"]) }),
     ).toStrictEqual({
       colors: {
         _Color: [1, 0.21404114048223255, 0, 0.5],
@@ -34,8 +34,8 @@ describe(toMaterialValues, () => {
         _Spec: [0.21404114048223255, 0.21404114048223255, 0.21404114048223255, 1],
       },
       floats: { _Metal: 1 },
-      keywords: ["A"],
-      name: "Stone",
+      keywords: ["a"],
+      name: "a",
       shaderPathId: "2",
       textures: { _MainTex: { fileIndex: 1, offset: [0, 0], pathId: "1", scale: [1, 1] } },
     });
@@ -59,7 +59,7 @@ describe(toMaterialValues, () => {
     expect(() =>
       toMaterialValues(material, [], { colorNames: new Set(["_Color"]), vectorNames: new Set(["_Color"]) }),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: _Color, is both a colour and a vector of Stone's shader]`,
+      `[InvalidOperationError: Invalid operation: Read, name: _Color, is both a colour and a vector of a's shader]`,
     );
   });
 });
