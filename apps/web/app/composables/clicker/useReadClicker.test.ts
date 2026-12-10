@@ -9,11 +9,11 @@ import { useSession } from "#src/services/auth/authClient.test";
 import { createClicker } from "#src/services/clicker/createClicker";
 import { toClickerSave } from "#src/services/clicker/save/toClickerSave";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useClickerStore } from "#src/store/clicker/index";
 import { useOfflineProgressStore } from "#src/store/clicker/offlineProgress";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -23,7 +23,7 @@ const writeGuestSave = (clicker: Clicker) => {
 };
 
 const rejectSavedGameRead = () => {
-  throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "The saved game could not be read" });
+  throw TEST_TRPC_ERROR;
 };
 
 describe(useReadClicker, () => {
@@ -59,13 +59,13 @@ describe(useReadClicker, () => {
   test("hydrates a guest's clicker from the save in this browser", async () => {
     expect.hasAssertions();
 
-    writeGuestSave(createClicker({ pointCount: 42, updatedAt: new Date() }));
+    writeGuestSave(createClicker({ pointCount: 1, updatedAt: new Date(0) }));
     await mountReadClicker();
 
     const clickerStore = useClickerStore();
     const { clicker } = storeToRefs(clickerStore);
 
-    expect(clicker.value.pointCount).toBe(42);
+    expect(clicker.value.pointCount).toBe(1);
   });
 
   // An absence is paid out as production, and the dialog reports what it was paid. The clock is pinned to the hour
@@ -107,9 +107,7 @@ describe(useReadClicker, () => {
       return { etag: "etag" };
     });
 
-    await expect(mountReadClicker()).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCClientError: The saved game could not be read]`,
-    );
+    await expect(mountReadClicker()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCClientError:  ]`);
 
     const clickerStore = useClickerStore();
     const { clicker } = storeToRefs(clickerStore);
@@ -164,7 +162,7 @@ describe(useReadClicker, () => {
     expect.hasAssertions();
 
     vi.spyOn(console, "error").mockImplementation(() => {});
-    localStorage.setItem(LocalStorageKey.ClickerStore, "{not json");
+    localStorage.setItem(LocalStorageKey.ClickerStore, "{");
     await mountReadClicker();
 
     const clickerStore = useClickerStore();
