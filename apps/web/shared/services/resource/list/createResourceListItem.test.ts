@@ -15,7 +15,7 @@ export const createResourceListItem = (overrides: Partial<ResourceListItem> = {}
   deletedAt: null,
   id: v7(),
   lastAccessedAt: null,
-  name: "name",
+  name: "a",
   resourceType: ResourceType.Sheet,
   revisionTakenAt: null,
   revisionVersion: 0,

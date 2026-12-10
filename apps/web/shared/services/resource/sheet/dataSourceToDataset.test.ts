@@ -9,8 +9,8 @@ import { dataSourceToDataset } from "#shared/services/resource/sheet/dataSourceT
 import { describe, expect, test } from "vitest";
 
 describe(dataSourceToDataset, () => {
-  const name = "name";
-  const computedName = "computedName";
+  const name = "a";
+  const computedName = "b";
 
   // A dashboard binds the dataset, so a computed column missing from it is one no chart can draw
   test("serves a computed column as its result type, aggregated over rows past the limit", () => {
