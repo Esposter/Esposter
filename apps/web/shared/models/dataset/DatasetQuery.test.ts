@@ -10,7 +10,7 @@ const readIssueMessages = (query: object) => {
 };
 
 describe("datasetQuerySchema", () => {
-  const query = { series: [{ aggregation: DatasetAggregationType.Count, column: "x" }], xColumn: "x" };
+  const query = { series: [{ aggregation: DatasetAggregationType.Count, column: "a" }], xColumn: "a" };
 
   test("an order naming a missing series is refused", () => {
     expect.hasAssertions();

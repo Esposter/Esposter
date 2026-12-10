@@ -60,7 +60,7 @@ describe("dashboardSchema", () => {
     expect.hasAssertions();
 
     const dataset = {
-      query: { series: [{ aggregation: DatasetAggregationType.Count, column: "column" }], xColumn: "xColumn" },
+      query: { series: [{ aggregation: DatasetAggregationType.Count, column: "a" }], xColumn: "b" },
       reference: { id: v7(), type: DatasetProviderType.Sheet },
     };
 

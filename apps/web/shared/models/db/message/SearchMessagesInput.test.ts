@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe("searchMessagesInputSchema", () => {
   const roomId = v7();
-  const query = "gate";
+  const query = "a";
   const filter = { type: FilterType.Has, value: FilterTypeHas.File };
 
   // Nothing to search on at all is the one shape the endpoint refuses — an empty text query with no filter
