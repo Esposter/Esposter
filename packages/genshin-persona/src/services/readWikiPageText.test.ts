@@ -14,6 +14,6 @@ describe(readWikiPageText, () => {
       vi.fn(() => Promise.resolve(Response.json({ parse: { wikitext: { "*": 0 } } }))),
     );
 
-    await expect(readWikiPageText("Page")).resolves.toBe("");
+    await expect(readWikiPageText("a")).resolves.toBe("");
   });
 });
