@@ -18,9 +18,9 @@ describe(fadeOutThen, () => {
     const once = vi.fn<(event: string, listener: () => Promise<void>) => void>();
     const scene = { cameras: { main: { once } } } as unknown as SceneWithPlugins;
     const action = vi.fn<() => Promise<never>>(() => Promise.reject(new Error(" ")));
-    fadeOutThen(scene, action, 500);
+    fadeOutThen(scene, action, 1);
 
-    expect(fadeOut).toHaveBeenCalledExactlyOnceWith(scene, 500);
+    expect(fadeOut).toHaveBeenCalledExactlyOnceWith(scene, 1);
     expect(action).not.toHaveBeenCalled();
 
     const [event, onFadeOutComplete] = once.mock.calls[0] ?? [];
