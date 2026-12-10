@@ -25,7 +25,7 @@ describe(selectBuild, () => {
   test("a build whose encoder's round trip measures over the bar is not selected", () => {
     expect.hasAssertions();
 
-    const roundTripOverBar = { ...MEASURED_UNDER_THE_BAR, encoderRoundTripMaxRelativeDifference: 1 };
+    const roundTripOverBar = { ...MEASURED_UNDER_THE_BAR, encoderRoundTripMaxRelativeDifference: 0.1 };
 
     expect(selectBuild([roundTripOverBar])).toBeUndefined();
   });
