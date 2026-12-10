@@ -38,6 +38,9 @@ describe(usePageBuilderHistoryStore, () => {
   const TEST_MOVE_LABEL = "a";
   const TEST_LABEL_LABEL = "b";
   const TEST_TEXT_LABEL = "c";
+  const TEST_INSERTED_ID = "d";
+  const TEST_REPLACED_ID = "e";
+  const TEST_REPLACED_AGAIN_ID = "g";
   const TEST_OTHER_LANG = "a";
   // Values an edit writes over a button's label and link, each different from the one the fixture holds
   const TEST_EDITED_LABEL = "e";
@@ -138,7 +141,7 @@ describe(usePageBuilderHistoryStore, () => {
     applyEdit(resourceId, insertAtFirstIndex(TEST_THIRD_ID), TEST_MOVE_LABEL, interactionId).match(noop, (error) => {
       throw error;
     });
-    applyEdit(resourceId, insertAtFirstIndex("d"), TEST_MOVE_LABEL, interactionId).match(noop, (error) => {
+    applyEdit(resourceId, insertAtFirstIndex(TEST_INSERTED_ID), TEST_MOVE_LABEL, interactionId).match(noop, (error) => {
       throw error;
     });
     undo(resourceId);
@@ -319,7 +322,7 @@ describe(usePageBuilderHistoryStore, () => {
     });
     applyEdit(
       resourceId,
-      [{ op: JsonPatchOperationType.Replace, path: "/content/1", value: createButton("d") }],
+      [{ op: JsonPatchOperationType.Replace, path: "/content/1", value: createButton(TEST_INSERTED_ID) }],
       TEST_LABEL_LABEL,
       interactionId,
     ).match(noop, (error) => {
@@ -337,7 +340,7 @@ describe(usePageBuilderHistoryStore, () => {
     redo(resourceId);
 
     expect(getDocument(resourceId)).toStrictEqual({
-      content: [createButton(TEST_ID), createButton("d"), createButton(TEST_OTHER_ID)],
+      content: [createButton(TEST_ID), createButton(TEST_INSERTED_ID), createButton(TEST_OTHER_ID)],
       root: TEST_ROOT,
     });
   });
@@ -357,9 +360,9 @@ describe(usePageBuilderHistoryStore, () => {
         {
           op: JsonPatchOperationType.Replace,
           path: "/content",
-          value: [createButton(TEST_THIRD_ID), createButton("d")],
+          value: [createButton(TEST_THIRD_ID), createButton(TEST_INSERTED_ID)],
         },
-        { op: JsonPatchOperationType.Replace, path: "/content/1", value: createButton("e") },
+        { op: JsonPatchOperationType.Replace, path: "/content/1", value: createButton(TEST_REPLACED_ID) },
       ],
       TEST_MOVE_LABEL,
       interactionId,
@@ -373,7 +376,7 @@ describe(usePageBuilderHistoryStore, () => {
         {
           op: JsonPatchOperationType.Replace,
           path: "/content",
-          value: [createButton(TEST_THIRD_ID), createButton("g")],
+          value: [createButton(TEST_THIRD_ID), createButton(TEST_REPLACED_AGAIN_ID)],
         },
       ],
       TEST_LABEL_LABEL,
@@ -384,7 +387,7 @@ describe(usePageBuilderHistoryStore, () => {
     undo(resourceId);
 
     expect(getDocument(resourceId)).toStrictEqual({
-      content: [createButton(TEST_THIRD_ID), createButton("e")],
+      content: [createButton(TEST_THIRD_ID), createButton(TEST_REPLACED_ID)],
       root: TEST_ROOT,
     });
 
@@ -396,7 +399,7 @@ describe(usePageBuilderHistoryStore, () => {
     redo(resourceId);
 
     expect(getDocument(resourceId)).toStrictEqual({
-      content: [createButton(TEST_THIRD_ID), createButton("g")],
+      content: [createButton(TEST_THIRD_ID), createButton(TEST_REPLACED_AGAIN_ID)],
       root: TEST_ROOT,
     });
   });
