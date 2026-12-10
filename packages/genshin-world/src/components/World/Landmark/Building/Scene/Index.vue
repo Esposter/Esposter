@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import type { BuildingLandmark } from "#src/models/world/BuildingLandmark";
+import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
+import type { ToonNodeMaterial } from "genshin-engine";
+
+import { createBuildingParts } from "#src/services/world/createBuildingParts";
+import { setObjectSurface } from "genshin-engine";
+import { Mesh } from "three";
+import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
+
+interface Props {
+  // The world's ground at a point in its own coordinates, which the building stands on
+  getGroundHeight: (x: number, z: number) => number;
+  landmark: BuildingLandmark;
+  // The one material every landmark's part draws in, each in the surface its mesh carries
+  partMaterial: ToonNodeMaterial;
+  // The building colours the palette records of the regions in reach sample, which hold its own kit's, read with its
+  // Region's data
+  regionPalettes: Partial<RegionPaletteMap>;
+}
+
+const { getGroundHeight, landmark, partMaterial, regionPalettes } = defineProps<Props>();
+const { building, heightOffset, position, rotation } = landmark;
+const groundHeight = getGroundHeight(position.x, position.z);
+const { own } = useSceneOwned();
+// The building's region kit decides its parts, each drawn in its own colour, from its own kit's palette, which arrived
+// With the building's region
+const buildingMeshes = createBuildingParts(building, regionPalettes as RegionPaletteMap).map(({ color, geometry }) => {
+  const mesh = new Mesh(own(geometry), partMaterial);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  setObjectSurface(mesh, color);
+  return mesh;
+});
+</script>
+
+<template>
+  <SceneGroup :position="[position.x, groundHeight + heightOffset, position.z]" :rotation="[0, rotation, 0]">
+    <SceneObject v-for="(mesh, index) of buildingMeshes" :key="index" :object="mesh" />
+  </SceneGroup>
+</template>
