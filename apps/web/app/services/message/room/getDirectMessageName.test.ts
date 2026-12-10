@@ -12,7 +12,7 @@ describe(getDirectMessageName, () => {
     expect(
       getDirectMessageName(room, [
         { displayName: "", name: "a" },
-        { displayName: "b", name: "c" },
+        { displayName: "b", name: "a" },
       ]),
     ).toBe("a, b");
   });
