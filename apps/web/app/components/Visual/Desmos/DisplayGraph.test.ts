@@ -23,7 +23,7 @@ vi.mock(import("#src/composables/desmos/useDesmos"), () => ({
 }));
 
 const mountGraph = (expressions: Expression[]) =>
-  mountSuspended(VisualDesmosDisplayGraph, { attachTo: document.body, props: { expressions, id: "graph" } });
+  mountSuspended(VisualDesmosDisplayGraph, { attachTo: document.body, props: { expressions, id: "a" } });
 
 describe("visualDesmosDisplayGraph", () => {
   afterEach(() => {
@@ -37,12 +37,12 @@ describe("visualDesmosDisplayGraph", () => {
 
     const calculator = { setExpressions: vi.fn<(expressions: Expression[]) => void>() };
     GraphingCalculator.mockResolvedValueOnce(calculator);
-    const expressions: Expression[] = [{ latex: "y=x" }];
+    const expressions: Expression[] = [{ latex: "a" }];
     const component = await mountGraph(expressions);
     await flushPromises();
 
-    expect(calculator.setExpressions).toHaveBeenCalledExactlyOnceWith([{ color: Colors.Black, latex: "y=x" }]);
-    expect(expressions).toStrictEqual([{ latex: "y=x" }]);
+    expect(calculator.setExpressions).toHaveBeenCalledExactlyOnceWith([{ color: Colors.Black, latex: "a" }]);
+    expect(expressions).toStrictEqual([{ latex: "a" }]);
 
     component.unmount();
   });
@@ -59,7 +59,7 @@ describe("visualDesmosDisplayGraph", () => {
       updateSettings: vi.fn<(settings: object) => void>(),
     };
     GraphingCalculator.mockResolvedValueOnce(calculator);
-    const component = await mountGraph([{ latex: "y=x" }, { latex: "y=2x" }]);
+    const component = await mountGraph([{ latex: "a" }, { latex: "b" }]);
     await flushPromises();
     await component
       .findAll("button")
@@ -67,12 +67,12 @@ describe("visualDesmosDisplayGraph", () => {
       ?.trigger("click");
     vi.advanceTimersByTime(2500);
 
-    expect(calculator.setExpression).toHaveBeenCalledExactlyOnceWith({ color: Colors.Black, latex: "y=x" });
+    expect(calculator.setExpression).toHaveBeenCalledExactlyOnceWith({ color: Colors.Black, latex: "a" });
 
     component.unmount();
     vi.advanceTimersByTime(5000);
 
-    expect(calculator.setExpression).toHaveBeenCalledExactlyOnceWith({ color: Colors.Black, latex: "y=x" });
+    expect(calculator.setExpression).toHaveBeenCalledExactlyOnceWith({ color: Colors.Black, latex: "a" });
   });
 
   test("a calculator that fails to build says so in place of the drawing", async () => {
@@ -81,7 +81,7 @@ describe("visualDesmosDisplayGraph", () => {
     const error = new Error("a");
     GraphingCalculator.mockRejectedValueOnce(error);
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
-    const component = await mountGraph([{ latex: "y=x" }]);
+    const component = await mountGraph([{ latex: "a" }]);
     await flushPromises();
 
     expect(component.text()).toContain("The drawing could not be loaded.");
