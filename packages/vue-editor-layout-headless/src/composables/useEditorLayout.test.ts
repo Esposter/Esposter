@@ -39,7 +39,7 @@ describe(useEditorLayout, () => {
     const layout: Layout = { canvasId: "b", panels: [createPanel()], regions: [createRegion()] };
     const editorLayout = useEditorLayout(layout, context, SizeClass.Expanded, getDefaultReaderState());
 
-    editorLayout.resizeRegion("a", 9);
+    editorLayout.resizeRegion("a", 4);
 
     expect(editorLayout.readerState.value.regionSizeMap).toStrictEqual({ a: 3 });
   });
