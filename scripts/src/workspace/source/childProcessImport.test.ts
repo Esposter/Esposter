@@ -35,7 +35,7 @@ describe("childProcessImport", () => {
   let directory = "";
 
   beforeAll(() => {
-    directory = mkdtempSync(join(tmpdir(), "child-process-import-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     writeFileSync(join(directory, PROBE_FILENAME), PROBE_SOURCE);
 
     const { status, stderr, stdout } = spawnSync(

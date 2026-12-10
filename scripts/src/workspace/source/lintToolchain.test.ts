@@ -52,7 +52,7 @@ describe("lintToolchain", () => {
   };
 
   beforeAll(() => {
-    outsideDirectory = mkdtempSync(join(tmpdir(), "oxlint-function-style-"));
+    outsideDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     writeFileSync(join(outsideDirectory, `${TEST_FILENAME}.ts`), "export function a() {\n  return 0;\n}\n");
   });
 
