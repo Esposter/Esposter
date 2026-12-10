@@ -9,9 +9,9 @@ describe(renamePartyTeam, () => {
 
     const party = createParty([1]);
     addPartyTeam(party);
-    renamePartyTeam(party, 4, "Boss");
+    renamePartyTeam(party, 4, "a");
 
-    expect(party.teams[4]?.name).toBe("Boss");
+    expect(party.teams[4]?.name).toBe("a");
   });
 
   test("an empty rename gives an added team its game name back", () => {
@@ -19,7 +19,7 @@ describe(renamePartyTeam, () => {
 
     const party = createParty([1]);
     addPartyTeam(party);
-    renamePartyTeam(party, 4, "Boss");
+    renamePartyTeam(party, 4, "a");
     renamePartyTeam(party, 4, "");
 
     expect(party.teams[4]?.name).toBe("");
