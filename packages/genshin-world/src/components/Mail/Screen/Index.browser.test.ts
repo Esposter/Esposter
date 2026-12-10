@@ -4,6 +4,7 @@ import type { MailSave } from "#src/models/mail/MailSave";
 import MailScreen from "#src/components/Mail/Screen/Index.vue";
 import { Currency } from "#src/models/inventory/Currency";
 import { CurrencyItemIdMap } from "#src/services/inventory/constants";
+import { CurrencyGameTextKeyMap } from "#src/services/inventory/CurrencyGameTextKeyMap";
 import { ENGLISH_GAME_TEXT, fillGameTextValues, GameTextKey } from "genshin-text";
 import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
@@ -86,6 +87,40 @@ describe("mailScreen", () => {
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailClaim] }).click();
 
     expect(onClaim).toHaveBeenCalledExactlyOnceWith(createMail(false));
+  });
+
+  // The held mail is listed under its title and sender, the list's tab name in the game's words
+  test("The Mail screen lists the held mails", async () => {
+    expect.hasAssertions();
+
+    await render(MailScreen, { props: unclaimedMailProps });
+
+    await expect.element(page.getByRole("tab", { exact: false, name: birthdayMailName })).toBeInTheDocument();
+  });
+
+  // Opening the mail shows its text, and the item it holds as a tile labelled with the item's name and count
+  test("Opening a mail shows its text and attachments", async () => {
+    expect.hasAssertions();
+
+    await render(MailScreen, { props: unclaimedMailProps });
+    await page
+      .getByRole("tab", {
+        name: `${birthdayMailName} ${fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.MailExpiresInDay], 364)}`,
+      })
+      .click();
+
+    await expect.element(page.getByText(textMap[CONTENT_TEXT_ID], { exact: true })).toBeInTheDocument();
+    await expect
+      .element(
+        page.getByRole("img", {
+          name: fillGameTextValues(
+            ENGLISH_GAME_TEXT[GameTextKey.ItemCount],
+            ENGLISH_GAME_TEXT[CurrencyGameTextKeyMap[Currency.Mora]],
+            5000,
+          ),
+        }),
+      )
+      .toBeInTheDocument();
   });
 
   // A claimed birthday mail sits in the Gift Mail Box, and Claim All has nothing left to claim
