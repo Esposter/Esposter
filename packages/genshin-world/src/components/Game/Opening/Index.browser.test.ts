@@ -57,9 +57,18 @@ describe("gameOpening", () => {
   const doorArrivalMs =
     (scroll.LoginScene_Bridge01_Vo.length / LOGIN_GLIDE_TITLE_SPEED) * 1000 + computeLoginDoorLiftMs(door);
 
+  // The fetch every case stubs in, captured before any stub: a read of the held base stays pending for good, and every
+  // Other read goes to the browser's own fetch. The stub is never removed. A read a case starts can outlive the case,
+  // Queued behind the cache's lookup, and one that reaches the network after its case answers with a 404 that a later
+  // Case then reads
+  const HELD_GAME_DATA_BASE_URL = "/held";
+  const browserFetch = window.fetch.bind(window);
+  const holdFetch = vi.fn<typeof fetch>((input, init) =>
+    String(input).startsWith(HELD_GAME_DATA_BASE_URL) ? new Promise<Response>(() => {}) : browserFetch(input, init),
+  );
+
   afterEach(() => {
     vi.useRealTimers();
-    vi.unstubAllGlobals();
   });
 
   // The title logo and the login's records are read from the hosted game data, so until they arrive the opening holds
@@ -67,15 +76,12 @@ describe("gameOpening", () => {
   test("holds the splashes' white while its reads are in flight", async () => {
     expect.hasAssertions();
 
-    // Every fetch held, under a base the page has read nothing from, so no read is answered by one made before
-    const { promise } = Promise.withResolvers<Response>();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn<typeof fetch>(() => promise),
-    );
+    // Every read of the held base held, under a base the page has read nothing from, so no read is answered by one made
+    // Before
+    vi.stubGlobal("fetch", holdFetch);
     const { container } = await render(GameOpening, {
       props: {
-        gameDataBaseUrl: "/held",
+        gameDataBaseUrl: HELD_GAME_DATA_BASE_URL,
         gameText: ENGLISH_GAME_TEXT,
         language: GameLanguage.English,
         playerName: "",
