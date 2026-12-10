@@ -8,13 +8,13 @@ describe(withDefaultExpressionColor, () => {
   test("an expression without a colour is given the default one", () => {
     expect.hasAssertions();
 
-    expect(withDefaultExpressionColor({ latex: "y=x" })).toStrictEqual({ color: Colors.Black, latex: "y=x" });
+    expect(withDefaultExpressionColor({ latex: "a" })).toStrictEqual({ color: Colors.Black, latex: "a" });
   });
 
   test("an expression with a colour keeps it", () => {
     expect.hasAssertions();
 
-    const expression: Expression = { color: Colors.Red, latex: "y=x" };
+    const expression: Expression = { color: Colors.Red, latex: "a" };
 
     expect(withDefaultExpressionColor(expression)).toStrictEqual(expression);
   });
@@ -23,9 +23,9 @@ describe(withDefaultExpressionColor, () => {
   test("the expression it was given is left without a colour", () => {
     expect.hasAssertions();
 
-    const expression: Expression = { latex: "y=x" };
+    const expression: Expression = { latex: "a" };
     withDefaultExpressionColor(expression);
 
-    expect(expression).toStrictEqual({ latex: "y=x" });
+    expect(expression).toStrictEqual({ latex: "a" });
   });
 });
