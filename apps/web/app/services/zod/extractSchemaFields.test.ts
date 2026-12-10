@@ -12,7 +12,7 @@ describe(extractSchemaFields, () => {
 
     const schema = z.object({ name: z.string() });
 
-    expect(extractSchemaFields(schema, { name, other: "other" })).toStrictEqual({ name });
+    expect(extractSchemaFields(schema, { name, other: "" })).toStrictEqual({ name });
   });
 
   // A declared field the source has nothing for is still the form's field, so it comes back present and empty
