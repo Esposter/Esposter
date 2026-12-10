@@ -6,9 +6,10 @@ describe(parseDebugChannels, () => {
   test("a declared channel is switched on and an undeclared name around it is ignored", () => {
     expect.hasAssertions();
 
-    expect(parseDebugChannels([DebugChannel.CollisionLayer, "NotAChannel", DebugChannel.EncounterLayer])).toStrictEqual(
-      [DebugChannel.CollisionLayer, DebugChannel.EncounterLayer],
-    );
+    expect(parseDebugChannels([DebugChannel.CollisionLayer, "a", DebugChannel.EncounterLayer])).toStrictEqual([
+      DebugChannel.CollisionLayer,
+      DebugChannel.EncounterLayer,
+    ]);
   });
 
   test("no names switch nothing on", () => {

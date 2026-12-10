@@ -11,17 +11,17 @@ describe(sendPhaserCommand, () => {
 
     const handler = vi.fn<PhaserEvents["playerTeleport"]>();
     phaserEventEmitter.on("playerTeleport", handler);
-    sendPhaserCommand("playerTeleport", { x: 1, y: 2 }, Direction.Up);
+    sendPhaserCommand("playerTeleport", { x: 0, y: 0 }, Direction.Up);
     phaserEventEmitter.off("playerTeleport", handler);
 
-    expect(handler).toHaveBeenCalledExactlyOnceWith({ x: 1, y: 2 }, Direction.Up);
+    expect(handler).toHaveBeenCalledExactlyOnceWith({ x: 0, y: 0 }, Direction.Up);
   });
 
   test("a command nothing handles is thrown rather than lost", () => {
     expect.hasAssertions();
 
     expect(() => {
-      sendPhaserCommand("playerTeleport", { x: 1, y: 2 });
+      sendPhaserCommand("playerTeleport", { x: 0, y: 0 });
     }).toThrowErrorMatchingInlineSnapshot(`[NotInitializedError: The handler of playerTeleport is not initialized]`);
   });
 });

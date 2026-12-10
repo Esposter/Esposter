@@ -9,7 +9,7 @@ describe(createPhaserSubscriptions, () => {
 
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
     const { subscribe, unsubscribeAll } = createPhaserSubscriptions();
-    subscribe("levelUpComplete", () => Promise.reject(new Error("the listener failed")));
+    subscribe("levelUpComplete", () => Promise.reject(new Error(" ")));
     phaserEventEmitter.emit("levelUpComplete");
     await waitForSynchronizedFunctions();
 
