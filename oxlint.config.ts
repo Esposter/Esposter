@@ -300,6 +300,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "**/*.reference.ts",
         "**/*.test-d.ts",
         "**/*.test.ts",
+        "**/*.test.vue",
         "**/*.typebench.program.ts",
         "**/*.typebench.ts",
       ],

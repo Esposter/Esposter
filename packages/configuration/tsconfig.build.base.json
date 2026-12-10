@@ -7,6 +7,7 @@
     "${configDir}/**/*.fixture.ts",
     "${configDir}/**/*.reference.ts",
     "${configDir}/**/*.test.ts",
+    "${configDir}/**/*.test.vue",
     "${configDir}/**/*.test-d.ts",
     "${configDir}/**/*.typebench.program.ts",
     "${configDir}/**/*.typebench.ts"
