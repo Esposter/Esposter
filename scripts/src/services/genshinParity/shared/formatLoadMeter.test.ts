@@ -23,12 +23,12 @@ describe(formatLoadMeter, () => {
   test("passes a load within budget whose steps all settled", () => {
     expect.hasAssertions();
 
-    expect(formatLoadMeter(reading(false), undefined, "machine").isOver).toBe(false);
+    expect(formatLoadMeter(reading(false), undefined, "a").isOver).toBe(false);
   });
 
   test("fails a load with a failed step, though every figure is within budget", () => {
     expect.hasAssertions();
 
-    expect(formatLoadMeter(reading(true), undefined, "machine").isOver).toBe(true);
+    expect(formatLoadMeter(reading(true), undefined, "a").isOver).toBe(true);
   });
 });
