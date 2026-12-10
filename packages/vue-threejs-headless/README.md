@@ -19,7 +19,7 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-- `SceneCanvas` is the canvas host: it renders one wrapper `div` around its `<canvas>`, which the resize observer watches, and it renders its default slot once its renderer is ready. Every option it takes has a default, so a bare `<SceneCanvas>` draws with WebGPU.
+- `SceneCanvas` is the canvas host: it renders one wrapper `div` around its `<canvas>`, which the resize observer watches, and it renders its default slot once its renderer is ready. Every option it takes has a default, so a bare `<SceneCanvas>` draws with WebGPU. Its layout is the one stylesheet rule the package ships, in `style.css`, which a page imports once.
 - `SceneGroup`, `SceneObject`, `SceneMesh`, `SceneBoxGeometry`, `SceneStandardMaterial`, `ScenePerspectiveCamera`, `SceneAmbientLight` and `SceneDirectionalLight` are the scene pieces. Each attaches its object to the one above it, and each takes the transform props `position`, `rotation`, `scale`, `isVisible` and `renderOrder`.
 - `useSceneCanvas(canvas, options)` is the composable under `SceneCanvas`, for a host written in script. It returns the context its pieces read.
 - `useSceneContext()`, `useSceneObject`, `useSceneGroup` and `useSceneCamera` are the composables the pieces call, and `useSceneOwned` returns the `own` function that disposes what a piece created.
