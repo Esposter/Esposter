@@ -7,7 +7,7 @@ describe(getLockPackageVersions, () => {
     "",
     "packages:",
     "",
-    "  manager@1.0.0:",
+    "  a@1.0.0:",
     "    resolution: {integrity: sha512-z}",
     "",
     "---",
