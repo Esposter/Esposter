@@ -26,6 +26,7 @@ export const TEST_TIMINGS_PATH = ".vitest/timings.json";
 // Where each shard's own record goes, under its shard number, before CI merges them into `TEST_TIMINGS_PATH`
 export const TEST_SHARD_TIMINGS_DIRECTORY = ".vitest/timings";
 // A request for a stylesheet: a `.css` file, or a component's style block, whose request ends in `lang.css`
+export const STYLESHEET_BUNDLE_NAME = "style.css";
 export const STYLESHEET_REQUEST_REGEX: RegExp = /\.css(?:\?|$)/u;
 // The export condition under which a package resolves to its own TypeScript source rather than its build.
 // Every tool that can read source opts into it — the tsconfig preset, the shared Vitest config — while Node's
