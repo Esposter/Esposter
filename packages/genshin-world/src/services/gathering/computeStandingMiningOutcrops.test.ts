@@ -8,7 +8,7 @@ const drawnAt = (at: Temporal.Instant) => ({ at, placeIds: ["a", "b"] });
 describe(computeStandingMiningOutcrops, () => {
   // The draws, 06:00 in UTC+8 on two game days: 22:00 UTC of the day before each day, counted from the epoch
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const drawDay1 = epoch.add({ hours: 480_000 }).subtract({ hours: 2 });
+  const drawDay1 = epoch.add({ hours: 24 }).subtract({ hours: 2 });
   const drawDay2 = drawDay1.add({ hours: 24 });
   const places: GatheringPlace[] = [
     { id: "a", kind: 101_004, position: { x: 0, z: 0 } },

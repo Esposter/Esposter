@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(computeDailyMiningOutcrops, () => {
   const places: GatheringPlace[] = Array.from({ length: 10 }, (_value, index) => ({
-    id: `place-${index}`,
+    id: String(index),
     kind: 101_004,
     position: { x: index, z: index },
   }));
