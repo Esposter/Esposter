@@ -3,7 +3,7 @@ import { getNextGridDate } from "#src/util/date/getNextGridDate";
 import { describe, expect, test } from "vitest";
 
 describe(getNextGridDate, () => {
-  const date = Temporal.PlainDate.from({ day: 1, month: 1, year: 1970 });
+  const date = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC").toPlainDate();
 
   test("moves a day by an arrow", () => {
     expect.hasAssertions();
