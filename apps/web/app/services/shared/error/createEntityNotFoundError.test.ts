@@ -9,12 +9,10 @@ describe(createEntityNotFoundError, () => {
     expect.hasAssertions();
 
     const id = v7();
-    const error = createEntityNotFoundError(DatabaseEntityType.Post, id, "you might be trying to find a comment");
+    const error = createEntityNotFoundError(DatabaseEntityType.Post, id, "a");
 
     expect(error.status).toBe(404);
-    expect(error.statusText).toBe(
-      `${DatabaseEntityType.Post} is not found for id: ${id}, you might be trying to find a comment`,
-    );
+    expect(error.statusText).toBe(`${DatabaseEntityType.Post} is not found for id: ${id}, a`);
   });
 
   test("words a missing id out of the message when no id is known", () => {
