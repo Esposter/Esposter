@@ -19,7 +19,7 @@ mockNuxtImport("navigateTo", () => navigateToMock);
 describe("resourceCreateForm", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const name = "name";
+  const name = "a";
 
   beforeEach(() => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });

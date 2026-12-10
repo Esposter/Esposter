@@ -27,6 +27,7 @@ describe("pageBuilderCanvasOverlays", () => {
   });
 
   const TEXT_TITLE = WEBPAGE_NODE_TYPE_TITLE_MAP[WebpageNodeType.Text];
+  const ELEMENT_RECT = new DOMRect(120, 40, 80, 20);
 
   test("hovering a node outlines it", async () => {
     expect.hasAssertions();
@@ -37,7 +38,7 @@ describe("pageBuilderCanvasOverlays", () => {
       return 0;
     });
     const element = document.createElement("div");
-    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 40, 80, 20));
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
@@ -69,7 +70,7 @@ describe("pageBuilderCanvasOverlays", () => {
       return 0;
     });
     const element = document.createElement("div");
-    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 40, 80, 20));
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
@@ -99,7 +100,7 @@ describe("pageBuilderCanvasOverlays", () => {
       return 0;
     });
     const element = document.createElement("div");
-    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 40, 80, 20));
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
@@ -130,7 +131,7 @@ describe("pageBuilderCanvasOverlays", () => {
       return 0;
     });
     const element = document.createElement("div");
-    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 40, 80, 20));
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
 
     const component = await mountSuspended(PageBuilderCanvasOverlays, {
@@ -188,7 +189,7 @@ describe("pageBuilderCanvasOverlays", () => {
       return 0;
     });
     const element = document.createElement("div");
-    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 40, 80, 20));
+    vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
 
     const component = await mountSuspended(PageBuilderCanvasOverlays, {
