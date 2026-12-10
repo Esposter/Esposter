@@ -25,18 +25,20 @@ describe(mergeGenshinSave, () => {
   const ENTRY_ID = 1;
   const OTHER_ENTRY_ID = 2;
   const LIVING_BEING_ID = "3";
-  const CHEST_ID = "chest-1";
-  const OTHER_CHEST_ID = "chest-2";
+  const CHEST_ID = "a";
+  const OTHER_CHEST_ID = "b";
+  const EARNED_ON = Temporal.Instant.fromEpochMilliseconds(0).toString();
+  const NEXT_EARNED_ON = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 24 }).toString();
   const OCULUS_ID = "1";
-  const CLEARED_CAMP = { id: "made-up-camp-1", position: { x: 1, z: 2 } };
-  const OTHER_CLEARED_CAMP = { id: "made-up-camp-2", position: { x: 3, z: 4 } };
+  const CLEARED_CAMP = { id: "a", position: { x: 1, z: 2 } };
+  const OTHER_CLEARED_CAMP = { id: "b", position: { x: 3, z: 4 } };
   const SHARED_OCULUS_ID = "2";
   const GUEST_OCULUS_ID = "3";
-  const REGION_ID = "mondstadt";
-  const SEELIE_ID = "seelie-1";
-  const OTHER_SEELIE_ID = "seelie-2";
-  const PUZZLE_ID = "puzzle-1";
-  const OTHER_PUZZLE_ID = "puzzle-2";
+  const REGION_ID = "a";
+  const SEELIE_ID = "a";
+  const OTHER_SEELIE_ID = "b";
+  const PUZZLE_ID = "c";
+  const OTHER_PUZZLE_ID = "d";
   const TRIAL_STAGE_ID = 51_001;
   const OTHER_TRIAL_STAGE_ID = 51_002;
   const GUEST_TRIAL_STAGE_ID = 51_003;
@@ -592,8 +594,8 @@ describe(mergeGenshinSave, () => {
   test("keeps the Encounter Points earned on the later daily reset", () => {
     expect.hasAssertions();
 
-    const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 6 } };
-    const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-02T00:00:00Z", halfPoints: 2 } };
+    const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: EARNED_ON, halfPoints: 6 } };
+    const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: NEXT_EARNED_ON, halfPoints: 2 } };
 
     expect(mergeGenshinSave(account, guest).encounterPoints).toStrictEqual(guest.encounterPoints);
   });
@@ -601,8 +603,8 @@ describe(mergeGenshinSave, () => {
   test("keeps the larger count of Encounter Points when both copies earned them on the same daily reset", () => {
     expect.hasAssertions();
 
-    const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 2 } };
-    const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 6 } };
+    const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: EARNED_ON, halfPoints: 2 } };
+    const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: EARNED_ON, halfPoints: 6 } };
 
     expect(mergeGenshinSave(account, guest).encounterPoints).toStrictEqual(guest.encounterPoints);
   });
@@ -847,23 +849,13 @@ describe(mergeGenshinSave, () => {
 
     const EARLIER_RESPAWN = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 4 }).toString();
     const LATER_RESPAWN = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 28 }).toString();
-    const account = {
-      ...EMPTY_GENSHIN_SAVE,
-      enemyRespawns: { "mondstadt-camp-1|enemy-1": LATER_RESPAWN, "mondstadt-camp-1|enemy-2": EARLIER_RESPAWN },
-    };
+    const account = { ...EMPTY_GENSHIN_SAVE, enemyRespawns: { a: LATER_RESPAWN, b: EARLIER_RESPAWN } };
     const guest = {
       ...EMPTY_GENSHIN_SAVE,
-      enemyRespawns: {
-        "mondstadt-camp-1|enemy-1": EARLIER_RESPAWN,
-        "mondstadt-camp-1|enemy-2": LATER_RESPAWN,
-        "mondstadt-camp-1|enemy-3": EARLIER_RESPAWN,
-      },
+      enemyRespawns: { a: EARLIER_RESPAWN, b: LATER_RESPAWN, c: EARLIER_RESPAWN },
     };
 
-    expect(mergeGenshinSave(account, guest).enemyRespawns).toStrictEqual({
-      "mondstadt-camp-1|enemy-1": LATER_RESPAWN,
-      "mondstadt-camp-1|enemy-2": EARLIER_RESPAWN,
-    });
+    expect(mergeGenshinSave(account, guest).enemyRespawns).toStrictEqual({ a: LATER_RESPAWN, b: EARLIER_RESPAWN });
   });
 
   test("keeps each chamber cleared if either save cleared it, its most stars, and the rewards the account claimed", () => {

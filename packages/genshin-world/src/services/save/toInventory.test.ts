@@ -14,13 +14,13 @@ import { describe, expect, test } from "vitest";
 describe(toInventory, () => {
   // Made-up pieces and names, so the test reads no game data
   const PIECE_ID = 90_101;
-  const names = { TEST_PIECE: "Test Piece" };
+  const names = { a: "a" };
   const reliquaryPieceEntryMap = new Map([
     [
       PIECE_ID,
       {
         itemId: PIECE_ID,
-        nameTextId: "TEST_PIECE",
+        nameTextId: "a",
         rank: 1,
         rarity: 1,
         setId: 90_001,

@@ -62,8 +62,8 @@ describe(readGenshinSave, () => {
   const STATUE_REGION_PROGRESS = { claimedLevel: 0, heldCount: 1, level: 2 };
   const FOUND_OCULUS_ID = "2";
   // A Seelie settled in its court and a puzzle solved, each by its id
-  const SETTLED_SEELIE_ID = "seelie-1";
-  const SOLVED_PUZZLE_ID = "puzzle-1";
+  const SETTLED_SEELIE_ID = "a";
+  const SOLVED_PUZZLE_ID = "a";
   // A furnishing placed in the realm: its item, the area of its scene it stands in and where, and the turn it faces
   const PLACEMENT = { areaId: 1, furnishingItemId: 3, position: { x: 1, y: 0, z: 2 }, rotation: 0.5, sceneId: 2001 };
   // The realm's progress and a seed in its garden, each instant as the save holds it, at a made-up moment after the
@@ -88,7 +88,7 @@ describe(readGenshinSave, () => {
   const FORGED_NAME_TEXT_ID = "1";
   const WISHED_WEAPON_ID = 11_101;
   const WISHED_NAME_TEXT_ID = "2";
-  const NAMES = { [FORGED_NAME_TEXT_ID]: "Forged", [WISHED_NAME_TEXT_ID]: "Wished" };
+  const NAMES = { [FORGED_NAME_TEXT_ID]: "a", [WISHED_NAME_TEXT_ID]: "b" };
   const WEAPON_DATA_MAP = new Map<number, WeaponData>([
     [
       FORGED_WEAPON_ID,
@@ -137,7 +137,7 @@ describe(readGenshinSave, () => {
   ]);
   const WISH_COUNT = 3;
   const LANDMARK_ID = "1";
-  const CHEST_ID = "chest-1";
+  const CHEST_ID = "a";
   const QUEST_ID = "3";
   const ARTIFACT: Artifact = {
     experience: 120,
@@ -193,7 +193,7 @@ describe(readGenshinSave, () => {
     downCharacterIds: [CHARACTER_ID],
     teams: [
       { characterIds: [CHARACTER_ID], name: "" },
-      { characterIds: [CHARACTER_ID, 7], name: "Second" },
+      { characterIds: [CHARACTER_ID, 7], name: "a" },
       { characterIds: [], name: "" },
       { characterIds: [], name: "" },
     ],
@@ -361,10 +361,10 @@ describe(readGenshinSave, () => {
 
     const bossSave: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
-      bossDefeats: { boss: Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 4 }).toString() },
+      bossDefeats: { a: Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 4 }).toString() },
       lastTeleportAts: { "1": Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 5 }).toString() },
       trounceBlossoms: {
-        boss: {
+        a: {
           claimedAts: [Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 6 }).toString()],
           kind: BlossomKind.NormalBoss,
           place: { x: 1, z: 2 },
