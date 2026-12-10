@@ -17,7 +17,7 @@ describe(getTextLayout, () => {
 
     const placement: TextPlacement = {
       isWrapped: true,
-      point: { x: 50, y: 100 },
+      point: { x: 0, y: 100 },
       textAnchor: TextAnchor.Middle,
       textSize: TextSize.Small,
       verticalAlignment: VerticalAlignment.Middle,
@@ -38,7 +38,7 @@ describe(getTextLayout, () => {
 
     const placement: TextPlacement = {
       isWrapped: true,
-      point: { x: 200, y: 0 },
+      point: { x: 0, y: 0 },
       textAnchor: TextAnchor.Start,
       textSize: TextSize.Small,
       verticalAlignment: VerticalAlignment.Top,
