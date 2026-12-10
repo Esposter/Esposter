@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import SceneGroupPiece from "#src/composables/SceneGroupPiece.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { Group, Mesh } from "three/webgpu";
 import { describe, expect, test, vi } from "vitest";
-import { defineComponent, h } from "vue";
 
 describe(useSceneGroup, () => {
   test("a group piece provides itself as the parent of the pieces beneath it", async () => {
@@ -16,26 +18,34 @@ describe(useSceneGroup, () => {
 
     const group = new Group();
     const mesh = new Mesh();
-    const GroupPiece = defineComponent({
-      render: () => null,
-      setup(_props, { slots }) {
-        useSceneGroup(group);
-        return () => slots.default?.();
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: SceneGroupPiece,
+            key: "group",
+            props: {
+              group,
+              pieces: [
+                {
+                  component: ScenePiece,
+                  key: "mesh",
+                  props: {
+                    run: () => {
+                      useSceneObject(mesh);
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
     });
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h(GroupPiece, null, {
-          default: () =>
-            h(
-              createScenePiece(() => {
-                useSceneObject(mesh);
-              }),
-            ),
-        }),
-    );
     await flushPromises();
 
     expect(group.parent).not.toBeNull();

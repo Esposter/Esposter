@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
 import type { SceneClock } from "#src/models/SceneClock";
+import type { WebGPURenderer } from "three/webgpu";
 
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneFrameDrawn } from "#src/composables/useSceneFrameDrawn";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera } from "three/webgpu";
 import { describe, expect, test, vi } from "vitest";
-import { h } from "vue";
 
 describe(useSceneFrameDrawn, () => {
   test("after-draw callbacks run after the draw of the same frame", async () => {
@@ -24,20 +24,34 @@ describe(useSceneFrameDrawn, () => {
     const drawn = vi.fn<(clock: SceneClock) => void>(() => {
       calls.push("drawn");
     });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrameDrawn(drawn);
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(new PerspectiveCamera());
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "drawn",
+            props: {
+              run: () => {
+                useSceneFrameDrawn(drawn);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
     calls.length = 0;
 

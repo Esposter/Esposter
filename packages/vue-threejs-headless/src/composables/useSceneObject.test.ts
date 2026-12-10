@@ -1,19 +1,20 @@
 // @vitest-environment happy-dom
+import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneContext } from "#src/models/SceneContext";
-import type { PropType, VNode } from "vue";
+import type { WebGPURenderer } from "three/webgpu";
 
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import SceneGroupPiece from "#src/composables/SceneGroupPiece.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneFrame } from "#src/composables/useSceneFrame";
-import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { useSceneOwned } from "#src/composables/useSceneOwned";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three/webgpu";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
+import { nextTick, onUpdated, shallowRef } from "vue";
 
 describe(useSceneObject, () => {
   // Upstream: tres #160, #706.
@@ -22,29 +23,38 @@ describe(useSceneObject, () => {
 
     const group = new Group();
     const mesh = new Mesh();
-    const GroupPiece = defineComponent({
-      render: () => null,
-      setup(_props, { slots }) {
-        useSceneGroup(group);
-        return () => slots.default?.();
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: SceneGroupPiece,
+            key: "group",
+            props: {
+              group,
+              pieces: [
+                {
+                  component: ScenePiece,
+                  key: "mesh",
+                  props: {
+                    run: () => {
+                      useSceneObject(mesh);
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
     });
-    const wrapper = mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h(GroupPiece, null, {
-          default: () =>
-            h(
-              createScenePiece(() => {
-                useSceneObject(mesh);
-              }),
-            ),
-        }),
-    );
     await flushPromises();
 
     expect(mesh.parent).toBe(group);
+    assert.instanceOf(wrapper.element, HTMLDivElement);
     expect(wrapper.element.children).toHaveLength(1);
   });
 
@@ -53,30 +63,34 @@ describe(useSceneObject, () => {
     expect.hasAssertions();
 
     const mesh = new Mesh();
-    const visible = shallowRef(true);
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        visible.value
-          ? h(
-              createScenePiece(() => {
-                useSceneObject(mesh);
-              }),
-            )
-          : null,
-      (sceneContext) => {
-        context = sceneContext;
+    const meshPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "mesh",
+      props: {
+        run: () => {
+          useSceneObject(mesh);
+        },
       },
-    );
+    };
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [meshPiece],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
     assert.exists(context);
 
     expect(mesh.parent).toBe(context.scene);
 
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [] });
 
     expect(mesh.parent).toBeNull();
   });
@@ -86,26 +100,30 @@ describe(useSceneObject, () => {
     expect.hasAssertions();
 
     const meshes = [new Mesh(), new Mesh(), new Mesh()];
-    const ObjectPiece = defineComponent({
-      props: { object: { required: true, type: Object as PropType<Mesh> } },
-      render: () => null,
-      setup(props) {
-        useSceneObject(props.object);
+    const entries: ScenePieceEntry[] = meshes.map((mesh, index) => ({
+      component: ScenePiece,
+      key: `${index}`,
+      props: {
+        run: () => {
+          useSceneObject(mesh);
+        },
+      },
+    }));
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: entries,
+        renderMode: SceneRenderMode.Manual,
       },
     });
-    const entries = shallowRef(meshes.map((object, index) => ({ key: `${index}`, object })));
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () => entries.value.map(({ key, object }) => h(ObjectPiece, { key, object })),
-      (sceneContext) => {
-        context = sceneContext;
-      },
-    );
     await flushPromises();
-    entries.value = entries.value.toReversed();
-    await nextTick();
+    await wrapper.setProps({ pieces: entries.toReversed() });
     assert.exists(context);
 
     expect(context.scene.children).toStrictEqual(meshes);
@@ -115,46 +133,54 @@ describe(useSceneObject, () => {
   test("a scene piece mounted with no parent object throws", () => {
     expect.hasAssertions();
 
-    const Piece = createScenePiece(() => {
-      useSceneObject(new Mesh());
-    });
-
-    expect(() => mount(Piece)).toThrowErrorMatchingInlineSnapshot(
-      `[SceneParentMissingError: A scene piece has no canvas or group above it]`,
-    );
+    expect(() =>
+      mount(ScenePiece, {
+        experimentalVapor: true,
+        props: {
+          run: () => {
+            useSceneObject(new Mesh());
+          },
+        },
+      }),
+    ).toThrowErrorMatchingInlineSnapshot(`[SceneParentMissingError: A scene piece has no canvas or group above it]`);
   });
 
   // Upstream: tres #682, #1065.
   test("a scene piece disposes the resources it created when it unmounts", async () => {
     expect.hasAssertions();
 
-    const visible = shallowRef(true);
     const disposeGeometry = vi.spyOn(BoxGeometry.prototype, "dispose");
     const disposeMaterial = vi.spyOn(MeshBasicMaterial.prototype, "dispose");
     onTestFinished(() => {
       vi.restoreAllMocks();
     });
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        visible.value
-          ? h(
-              createScenePiece(() => {
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "mesh",
+            props: {
+              run: () => {
                 const geometry = new BoxGeometry();
                 const material = new MeshBasicMaterial();
                 const { own } = useSceneOwned();
                 own(geometry);
                 own(material);
                 useSceneObject(new Mesh(geometry, material));
-              }),
-            )
-          : null,
-    );
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
 
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [] });
 
     expect(disposeGeometry).toHaveBeenCalledExactlyOnceWith();
     expect(disposeMaterial).toHaveBeenCalledExactlyOnceWith();
@@ -163,29 +189,34 @@ describe(useSceneObject, () => {
   test("a scene piece never disposes a resource handed to it", async () => {
     expect.hasAssertions();
 
-    const visible = shallowRef(true);
     const geometry = new BoxGeometry();
     const disposeGeometry = vi.spyOn(geometry, "dispose");
     const material = new MeshBasicMaterial();
     const disposeMaterial = vi.spyOn(material, "dispose");
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        visible.value
-          ? h(
-              createScenePiece(() => {
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "mesh",
+            props: {
+              run: () => {
                 const { own } = useSceneOwned();
                 own(material);
                 useSceneObject(new Mesh(geometry, material));
-              }),
-            )
-          : null,
-    );
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
 
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [] });
 
     expect(disposeGeometry).not.toHaveBeenCalled();
     expect(disposeMaterial).toHaveBeenCalledExactlyOnceWith();
@@ -198,30 +229,49 @@ describe(useSceneObject, () => {
     const first = new Mesh(new BoxGeometry());
     const second = new Mesh(new BoxGeometry());
     const disposeFirst = vi.spyOn(first.geometry, "dispose");
-    const ObjectPiece = defineComponent({
-      props: { object: { required: true, type: Object as PropType<Mesh> } },
-      render: () => null,
-      setup(props) {
-        const { own } = useSceneOwned();
-        own(props.object.geometry);
-        useSceneObject(props.object);
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "a",
+            props: {
+              run: () => {
+                const { own } = useSceneOwned();
+                own(first.geometry);
+                useSceneObject(first);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
     });
-    const entries = shallowRef([{ key: "a", object: first }]);
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () => entries.value.map(({ key, object }) => h(ObjectPiece, { key, object })),
-      (sceneContext) => {
-        context = sceneContext;
-      },
-    );
     await flushPromises();
     assert.exists(context);
 
-    entries.value = [{ key: "b", object: second }];
-    await nextTick();
+    await wrapper.setProps({
+      pieces: [
+        {
+          component: ScenePiece,
+          key: "b",
+          props: {
+            run: () => {
+              const { own } = useSceneOwned();
+              own(second.geometry);
+              useSceneObject(second);
+            },
+          },
+        },
+      ],
+    });
 
     expect(first.parent).toBeNull();
     expect(second.parent).toBe(context.scene);
@@ -233,26 +283,30 @@ describe(useSceneObject, () => {
 
     // Upstream: tres #556.
     const meshes = Array.from({ length: 2 }, () => new Mesh());
-    const ObjectPiece = defineComponent({
-      props: { object: { required: true, type: Object as PropType<Mesh> } },
-      render: () => null,
-      setup(props) {
-        useSceneObject(props.object);
+    const entries: ScenePieceEntry[] = meshes.map((mesh, index) => ({
+      component: ScenePiece,
+      key: `${index}`,
+      props: {
+        run: () => {
+          useSceneObject(mesh);
+        },
+      },
+    }));
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: entries,
+        renderMode: SceneRenderMode.Manual,
       },
     });
-    const entries = shallowRef(meshes.map((object, index) => ({ key: `${index}`, object })));
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () => entries.value.map(({ key, object }) => h(ObjectPiece, { key, object })),
-      (sceneContext) => {
-        context = sceneContext;
-      },
-    );
     await flushPromises();
-    entries.value = entries.value.toReversed();
-    await nextTick();
+    await wrapper.setProps({ pieces: entries.toReversed() });
     assert.exists(context);
 
     expect(context.scene.children).toStrictEqual(meshes);
@@ -263,16 +317,25 @@ describe(useSceneObject, () => {
 
     const mesh = new Mesh();
     const position = shallowRef<readonly [number, number, number]>([0, 0, 0.1]);
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h(
-          createScenePiece(() => {
-            useSceneObject(mesh, () => ({ position: position.value }));
-          }),
-        ),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "mesh",
+            props: {
+              run: () => {
+                useSceneObject(mesh, () => ({ position: position.value }));
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
 
     expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
@@ -289,19 +352,28 @@ describe(useSceneObject, () => {
     const mesh = new Mesh();
     const loaded = shallowRef<Mesh | undefined>();
     let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h(
-          createScenePiece(() => {
-            useSceneObject(loaded);
-          }),
-        ),
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "loaded",
+            props: {
+              run: () => {
+                useSceneObject(loaded);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
 
@@ -316,33 +388,38 @@ describe(useSceneObject, () => {
   test("a load that arrives after teardown is released at once", async () => {
     expect.hasAssertions();
 
-    const visible = shallowRef(true);
     const loaded = shallowRef<Mesh | undefined>();
     let ownLate: ReturnType<typeof useSceneOwned>["own"] | undefined;
     let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        visible.value
-          ? h(
-              createScenePiece(() => {
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "loaded",
+            props: {
+              run: () => {
                 const { own } = useSceneOwned();
                 ownLate = own;
                 useSceneObject(loaded);
-              }),
-            )
-          : null,
-      (sceneContext) => {
-        context = sceneContext;
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
     assert.exists(ownLate);
 
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [] });
 
     // The load the piece started finishes after its scope has ended, so its geometry is released at once and the mesh
     // Is never attached
@@ -361,23 +438,33 @@ describe(useSceneObject, () => {
 
     const renderer = createFakeRenderer();
     const mesh = new Mesh();
-    const renderTemplate = vi.fn<() => VNode>(() =>
-      h(
-        createScenePiece(() => {
-          useSceneObject(mesh);
-          useSceneFrame(() => {
-            mesh.visible = !mesh.visible;
-          });
-        }),
-      ),
-    );
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
-      renderTemplate,
-    );
+    let updates = 0;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "mesh",
+            props: {
+              run: () => {
+                useSceneObject(mesh);
+                useSceneFrame(() => {
+                  mesh.visible = !mesh.visible;
+                });
+                onUpdated(() => {
+                  updates += 1;
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
-    const renders = renderTemplate.mock.calls.length;
 
     renderer.tick();
 
@@ -386,6 +473,6 @@ describe(useSceneObject, () => {
     renderer.tick();
 
     expect(mesh.visible).toBe(true);
-    expect(renderTemplate).toHaveBeenCalledTimes(renders);
+    expect(updates).toBe(0);
   });
 });

@@ -1,9 +1,13 @@
 // @vitest-environment happy-dom
+import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
+import type { VaporWrapper } from "@vue/test-utils";
 import type { WebGPURenderer } from "three/webgpu";
 
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneCanvas } from "#src/composables/useSceneCanvas";
 import { useSceneContext } from "#src/composables/useSceneContext";
@@ -15,17 +19,20 @@ import { SceneNoAreaError } from "#src/models/SceneNoAreaError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, PerspectiveCamera } from "three/webgpu";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
-import { defineComponent, effectScope, h, nextTick, shallowRef, useTemplateRef } from "vue";
+import { effectScope, nextTick, onUpdated } from "vue";
 
-const cameraPiece = (camera: PerspectiveCamera) =>
-  createScenePiece(() => {
-    useSceneCamera(camera);
-  });
+const cameraPiece = (camera: PerspectiveCamera): ScenePieceEntry => ({
+  component: ScenePiece,
+  key: "camera",
+  props: {
+    run: () => {
+      useSceneCamera(camera);
+    },
+  },
+});
 
 describe(useSceneCanvas, () => {
   // Upstream: tres #572, #573.
@@ -34,12 +41,25 @@ describe(useSceneCanvas, () => {
 
     const renderer = createFakeRenderer();
     const seenRenderers: unknown[] = [];
-    const Piece = createScenePiece(() => {
-      seenRenderers.push(useSceneContext().renderer);
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "piece",
+            props: {
+              run: () => {
+                seenRenderers.push(useSceneContext().renderer);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
+      },
     });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual }, () =>
-      h(Piece),
-    );
     await flushPromises();
 
     expect(seenRenderers).toStrictEqual([renderer]);
@@ -50,18 +70,20 @@ describe(useSceneCanvas, () => {
 
     const { promise } = Promise.withResolvers<void>();
     let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(promise),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      undefined,
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer(promise) as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     assert.exists(context);
 
     const sceneContext = context;
-    assert.exists(sceneContext);
 
     expect(() => sceneContext.renderer).toThrowErrorMatchingInlineSnapshot(
       `[SceneNotReadyError: A scene's renderer is not ready: its canvas is not mounted, or the scene is torn down]`,
@@ -74,7 +96,14 @@ describe(useSceneCanvas, () => {
 
     const { promise, resolve } = Promise.withResolvers<void>();
     const renderer = createFakeRenderer(promise);
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always });
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     expect(renderer.setAnimationLoop).not.toHaveBeenCalled();
@@ -93,9 +122,15 @@ describe(useSceneCanvas, () => {
     const onError = vi.fn<(error: unknown) => void>();
     const pieceSetup = vi.fn<() => void>();
     const renderer = createFakeRenderer(promise);
-    const wrapper = mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h(createScenePiece(pieceSetup)),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     reject(error);
     await flushPromises();
     wrapper.unmount();
@@ -111,20 +146,17 @@ describe(useSceneCanvas, () => {
     const error = new Error(" ");
     const onError = vi.fn<(error: unknown) => void>();
     const pieceSetup = vi.fn<() => void>();
-    const Host = defineComponent({
-      setup() {
-        const context = useSceneCanvas(useTemplateRef<HTMLCanvasElement>("canvas"), {
-          createRenderer: () => {
-            throw error;
-          },
-          onError,
-          renderMode: SceneRenderMode.Always,
-        });
-        return () =>
-          h("div", [h("canvas", { ref: "canvas" }), context.isReady.value ? h(createScenePiece(pieceSetup)) : null]);
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => {
+          throw error;
+        },
+        onError,
+        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        renderMode: SceneRenderMode.Always,
       },
     });
-    mount(Host);
 
     expect(onError).toHaveBeenCalledExactlyOnceWith(error);
     expect(pieceSetup).not.toHaveBeenCalled();
@@ -137,9 +169,15 @@ describe(useSceneCanvas, () => {
     const renderer = createFakeRenderer(promise);
     const onError = vi.fn<(error: unknown) => void>();
     const pieceSetup = vi.fn<() => void>();
-    const wrapper = mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h(createScenePiece(pieceSetup)),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     wrapper.unmount();
     resolve();
     await flushPromises();
@@ -156,25 +194,32 @@ describe(useSceneCanvas, () => {
     const second = createFakeRenderer();
     const firstCamera = new PerspectiveCamera();
     const secondCamera = new PerspectiveCamera();
-    const options = { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual };
     let firstContext: SceneContext | undefined;
     let secondContext: SceneContext | undefined;
-    mountSceneHost(
-      first,
-      options,
-      () => h(cameraPiece(firstCamera)),
-      (context) => {
-        firstContext = context;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => first as unknown as WebGPURenderer,
+        onContext: (context) => {
+          firstContext = context;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(firstCamera)],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
-    mountSceneHost(
-      second,
-      options,
-      () => h(cameraPiece(secondCamera)),
-      (context) => {
-        secondContext = context;
+    });
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => second as unknown as WebGPURenderer,
+        onContext: (context) => {
+          secondContext = context;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(secondCamera)],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(firstContext);
     assert.exists(secondContext);
@@ -193,18 +238,27 @@ describe(useSceneCanvas, () => {
     const renderer = createFakeRenderer();
     const geometry = new BoxGeometry();
     const disposeGeometry = vi.spyOn(geometry, "dispose");
-    const wrapper = mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
-      () =>
-        h(
-          createScenePiece(() => {
-            const { own } = useSceneOwned();
-            own(geometry);
-            useSceneObject(new Mesh(geometry));
-          }),
-        ),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "piece",
+            props: {
+              run: () => {
+                const { own } = useSceneOwned();
+                own(geometry);
+                useSceneObject(new Mesh(geometry));
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     wrapper.unmount();
@@ -222,18 +276,29 @@ describe(useSceneCanvas, () => {
     const geometry = new BoxGeometry();
     const disposeGeometry = vi.spyOn(geometry, "dispose");
     const pieceScope = effectScope();
-    const Piece = createScenePiece(() => {
-      pieceScope.run(() => {
-        const { own } = useSceneOwned();
-        own(geometry);
-        useSceneObject(new Mesh(geometry));
-      });
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "piece",
+            props: {
+              run: () => {
+                pieceScope.run(() => {
+                  const { own } = useSceneOwned();
+                  own(geometry);
+                  useSceneObject(new Mesh(geometry));
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
     });
-    const wrapper = mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
-      () => h(Piece),
-    );
     await flushPromises();
 
     pieceScope.stop();
@@ -247,21 +312,19 @@ describe(useSceneCanvas, () => {
   test("a host that calls a piece composable in its own setup throws SceneParentMissingError", () => {
     expect.hasAssertions();
 
-    const Host = defineComponent({
-      setup() {
-        useSceneCanvas(useTemplateRef<HTMLCanvasElement>("canvas"), {
+    expect(() =>
+      mount(SceneCanvasComposableHost, {
+        experimentalVapor: true,
+        props: {
           createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+          hostRun: () => {
+            useSceneFrame(vi.fn<SceneFrameCallback>());
+          },
           onError: vi.fn<(error: unknown) => void>(),
           renderMode: SceneRenderMode.Manual,
-        });
-        useSceneFrame(vi.fn<SceneFrameCallback>());
-        return () => h("canvas", { ref: "canvas" });
-      },
-    });
-
-    expect(() => mount(Host)).toThrowErrorMatchingInlineSnapshot(
-      `[SceneParentMissingError: A scene piece has no canvas or group above it]`,
-    );
+        },
+      }),
+    ).toThrowErrorMatchingInlineSnapshot(`[SceneParentMissingError: A scene piece has no canvas or group above it]`);
   });
 
   // Upstream: tres #493, #595, #1075.
@@ -280,13 +343,15 @@ describe(useSceneCanvas, () => {
       vi.restoreAllMocks();
     });
     const renderer = createFakeRenderer();
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual }, () =>
-      h(
-        createScenePiece(() => {
-          useSceneCamera(new PerspectiveCamera());
-        }),
-      ),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
 
     expect(renderer.setSize).toHaveBeenCalledExactlyOnceWith(2, 1, false);
@@ -302,20 +367,26 @@ describe(useSceneCanvas, () => {
     const frame = vi.fn<(clock: { delta: number; elapsed: number }) => void>().mockImplementationOnce(() => {
       throw error;
     });
-    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(frame);
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [
+          cameraPiece(new PerspectiveCamera()),
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame(frame);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -330,29 +401,38 @@ describe(useSceneCanvas, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const onError = vi.fn<(error: unknown) => void>();
     const later = vi.fn<(clock: SceneClock) => void>();
-    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(() => {
-              throw new Error(" ");
-            });
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(later);
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          cameraPiece(new PerspectiveCamera()),
+          {
+            component: ScenePiece,
+            key: "throwing",
+            props: {
+              run: () => {
+                useSceneFrame(() => {
+                  throw new Error(" ");
+                });
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "later",
+            props: {
+              run: () => {
+                useSceneFrame(later);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -378,20 +458,26 @@ describe(useSceneCanvas, () => {
       .mockImplementationOnce(() => {
         throw new Error("b");
       });
-    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(frame);
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [
+          cameraPiece(new PerspectiveCamera()),
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame(frame);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -407,7 +493,14 @@ describe(useSceneCanvas, () => {
 
     const renderer = createFakeRenderer();
     const onError = vi.fn<(error: unknown) => void>();
-    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always });
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -430,19 +523,19 @@ describe(useSceneCanvas, () => {
       calls.push("ready");
     });
     let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), onReady, renderMode: SceneRenderMode.Manual },
-      () =>
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        onReady,
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
 
@@ -457,19 +550,18 @@ describe(useSceneCanvas, () => {
 
     const renderer = createFakeRenderer();
     let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
 
     expect(renderer.render).toHaveBeenCalledTimes(1);
@@ -486,18 +578,18 @@ describe(useSceneCanvas, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const renderMode = shallowRef<SceneRenderMode>(SceneRenderMode.Manual);
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode }, () =>
-      h(
-        createScenePiece(() => {
-          useSceneCamera(new PerspectiveCamera());
-        }),
-      ),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
 
-    renderMode.value = SceneRenderMode.Always;
-    await nextTick();
+    await wrapper.setProps({ renderMode: SceneRenderMode.Always });
     renderer.tick();
 
     expect(renderer.setAnimationLoop).toHaveBeenLastCalledWith(expect.anything());
@@ -509,27 +601,38 @@ describe(useSceneCanvas, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    let pieceRenders = 0;
-    const Piece = defineComponent({
-      render: () => {
-        pieceRenders += 1;
-        return null;
-      },
-      setup() {
-        useSceneCamera(new PerspectiveCamera());
+    let mounts = 0;
+    let updates = 0;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "piece",
+            props: {
+              run: () => {
+                mounts += 1;
+                useSceneCamera(new PerspectiveCamera());
+                onUpdated(() => {
+                  updates += 1;
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
       },
     });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h(Piece),
-    );
     await flushPromises();
-    const rendersBeforeFrames = pieceRenders;
 
     renderer.tick();
     renderer.tick();
 
-    expect(rendersBeforeFrames).toBe(1);
-    expect(pieceRenders).toBe(rendersBeforeFrames);
+    expect(mounts).toBe(1);
+    expect(updates).toBe(0);
   });
 
   // Upstream: tres #765.
@@ -541,13 +644,15 @@ describe(useSceneCanvas, () => {
       vi.unstubAllGlobals();
     });
     const renderer = createFakeRenderer();
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h(
-        createScenePiece(() => {
-          useSceneCamera(new PerspectiveCamera());
-        }),
-      ),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
     resizeObserver.report([{ contentRect: { height: 1, width: 2 } } as ResizeObserverEntry]);
     vi.stubGlobal("devicePixelRatio", 0.1);
@@ -566,7 +671,14 @@ describe(useSceneCanvas, () => {
       vi.unstubAllGlobals();
     });
     const onError = vi.fn<(error: unknown) => void>();
-    mountSceneHost(createFakeRenderer(), { onError, renderMode: SceneRenderMode.Always });
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError,
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     expect(onError).not.toHaveBeenCalled();
@@ -588,9 +700,13 @@ describe(useSceneCanvas, () => {
     onTestFinished(() => {
       vi.unstubAllGlobals();
     });
-    const wrapper = mountSceneHost(createFakeRenderer(), {
-      onError: vi.fn<(error: unknown) => void>(),
-      renderMode: SceneRenderMode.Always,
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        renderMode: SceneRenderMode.Always,
+      },
     });
     await flushPromises();
 
@@ -605,12 +721,28 @@ describe(useSceneCanvas, () => {
     // Upstream: tres #302, #851, #1065; cientos #507.
     const first = createFakeRenderer();
     const second = createFakeRenderer();
-    const options = { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always };
-    const wrapper = mountSceneHost(first, options, () => h(cameraPiece(new PerspectiveCamera())));
+    const onError = vi.fn<(error: unknown) => void>();
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => first as unknown as WebGPURenderer,
+        onError,
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     wrapper.unmount();
-    mountSceneHost(second, options, () => h(cameraPiece(new PerspectiveCamera())));
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => second as unknown as WebGPURenderer,
+        onError,
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     expect(first.dispose).toHaveBeenCalledExactlyOnceWith();
@@ -624,9 +756,15 @@ describe(useSceneCanvas, () => {
     // Upstream: tres #1002.
     const renderer = createFakeRenderer();
     const onError = vi.fn<(error: unknown) => void>();
-    const wrapper = mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h(cameraPiece(new PerspectiveCamera())),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     wrapper.unmount();
@@ -644,11 +782,15 @@ describe(useSceneCanvas, () => {
     onTestFinished(() => {
       vi.restoreAllMocks();
     });
-    const wrapper = mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always },
-      () => h(cameraPiece(new PerspectiveCamera())),
-    );
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(new PerspectiveCamera())],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     wrapper.unmount();
@@ -662,14 +804,18 @@ describe(useSceneCanvas, () => {
     // Upstream: tres #33, #694, #778.
     const camera = new PerspectiveCamera();
     let context: SceneContext | undefined;
-    mountSceneHost(
-      createFakeRenderer(),
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () => h(cameraPiece(camera)),
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece(camera)],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
 
@@ -681,20 +827,30 @@ describe(useSceneCanvas, () => {
 
     // Upstream: tres #251.
     const renderer = createFakeRenderer();
-    const renderMode = shallowRef<SceneRenderMode>(SceneRenderMode.Always);
+    let wrapper: VaporWrapper | undefined;
     const frame = vi.fn<SceneFrameCallback>(() => {
-      renderMode.value = SceneRenderMode.Manual;
+      void wrapper?.setProps({ renderMode: SceneRenderMode.Manual });
     });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode }, () =>
-      h("div", [
-        h(cameraPiece(new PerspectiveCamera())),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(frame);
-          }),
-        ),
-      ]),
-    );
+    wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          cameraPiece(new PerspectiveCamera()),
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame(frame);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();

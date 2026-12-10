@@ -1,47 +1,55 @@
 // @vitest-environment happy-dom
+import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneContext } from "#src/models/SceneContext";
+import type { WebGPURenderer } from "three/webgpu";
 
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneDraw } from "#src/composables/useSceneDraw";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera } from "three/webgpu";
 import { assert, describe, expect, test, vi } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
 
 describe(useSceneDraw, () => {
   test("a replaced draw stands in for the default while its scope lives", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const visible = shallowRef(true);
     const custom = vi.fn<() => boolean>(() => true);
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h("div", [
-          h(
-            createScenePiece(() => {
-              useSceneCamera(new PerspectiveCamera());
-            }),
-          ),
-          visible.value
-            ? h(
-                createScenePiece(() => {
-                  useSceneDraw(custom);
-                }),
-              )
-            : null,
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
       },
-    );
+    };
+    const drawPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "draw",
+      props: {
+        run: () => {
+          useSceneDraw(custom);
+        },
+      },
+    };
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, drawPiece],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
     assert.exists(context);
     context.advance();
@@ -49,8 +57,7 @@ describe(useSceneDraw, () => {
     expect(custom).toHaveBeenCalledTimes(2);
     expect(renderer.render).not.toHaveBeenCalled();
 
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece] });
     context.advance();
 
     expect(renderer.render).toHaveBeenCalledExactlyOnceWith(expect.anything(), expect.anything());
@@ -59,42 +66,62 @@ describe(useSceneDraw, () => {
   test("a draw registered twice is removed by the piece that unmounts, so the one below it stands in", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
-    const firstVisible = shallowRef(true);
-    const middleVisible = shallowRef(true);
-    const secondVisible = shallowRef(true);
     const shared = vi.fn<() => boolean>(() => true);
     const other = vi.fn<() => boolean>(() => true);
-    // Defined once, so a re-render keeps each piece mounted rather than remounting it as a new component
-    const CameraPiece = createScenePiece(() => {
-      useSceneCamera(new PerspectiveCamera());
-    });
-    const SharedPiece = createScenePiece(() => {
-      useSceneDraw(shared);
-    });
-    const OtherPiece = createScenePiece(() => {
-      useSceneDraw(other);
-    });
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h("div", [
-          h(CameraPiece),
-          firstVisible.value ? h(SharedPiece) : null,
-          middleVisible.value ? h(OtherPiece) : null,
-          secondVisible.value ? h(SharedPiece) : null,
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
       },
-    );
+    };
+    const firstShared: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "firstShared",
+      props: {
+        run: () => {
+          useSceneDraw(shared);
+        },
+      },
+    };
+    const otherPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "other",
+      props: {
+        run: () => {
+          useSceneDraw(other);
+        },
+      },
+    };
+    const secondShared: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "secondShared",
+      props: {
+        run: () => {
+          useSceneDraw(shared);
+        },
+      },
+    };
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, firstShared, otherPiece, secondShared],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
     assert.exists(context);
 
-    secondVisible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece, firstShared, otherPiece] });
     shared.mockClear();
     other.mockClear();
     context.advance();
@@ -107,47 +134,53 @@ describe(useSceneDraw, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const firstVisible = shallowRef(true);
-    const secondVisible = shallowRef(true);
     const first = vi.fn<() => boolean>(() => true);
     const second = vi.fn<() => boolean>(() => true);
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h("div", [
-          h(
-            createScenePiece(() => {
-              useSceneCamera(new PerspectiveCamera());
-            }),
-          ),
-          firstVisible.value
-            ? h(
-                createScenePiece(() => {
-                  useSceneDraw(first);
-                }),
-              )
-            : null,
-          secondVisible.value
-            ? h(
-                createScenePiece(() => {
-                  useSceneDraw(second);
-                }),
-              )
-            : null,
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
       },
-    );
+    };
+    const firstPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "first",
+      props: {
+        run: () => {
+          useSceneDraw(first);
+        },
+      },
+    };
+    const secondPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "second",
+      props: {
+        run: () => {
+          useSceneDraw(second);
+        },
+      },
+    };
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, firstPiece, secondPiece],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
     assert.exists(context);
 
-    firstVisible.value = false;
-    await nextTick();
-    secondVisible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece, secondPiece] });
+    await wrapper.setProps({ pieces: [cameraPiece] });
     first.mockClear();
     second.mockClear();
     renderer.render.mockClear();
@@ -165,26 +198,38 @@ describe(useSceneDraw, () => {
     const onReady = vi.fn<() => void>();
     let willDraw = false;
     let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), onReady, renderMode: SceneRenderMode.Manual },
-      () =>
-        h("div", [
-          h(
-            createScenePiece(() => {
-              useSceneCamera(new PerspectiveCamera());
-            }),
-          ),
-          h(
-            createScenePiece(() => {
-              useSceneDraw(() => willDraw);
-            }),
-          ),
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        onReady,
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(new PerspectiveCamera());
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "draw",
+            props: {
+              run: () => {
+                useSceneDraw(() => willDraw);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Manual,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
 
@@ -200,41 +245,54 @@ describe(useSceneDraw, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const firstVisible = shallowRef(true);
-    const secondVisible = shallowRef(true);
     const first = vi.fn<() => boolean>(() => true);
     const second = vi.fn<() => boolean>(() => true);
-    // Each piece is defined once, so toggling one piece does not remount the others
-    const cameraPiece = createScenePiece(() => {
-      useSceneCamera(new PerspectiveCamera());
-    });
-    const firstPiece = createScenePiece(() => {
-      useSceneDraw(first);
-    });
-    const secondPiece = createScenePiece(() => {
-      useSceneDraw(second);
-    });
-    let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Manual },
-      () =>
-        h("div", [
-          h(cameraPiece),
-          firstVisible.value ? h(firstPiece) : null,
-          secondVisible.value ? h(secondPiece) : null,
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
       },
-    );
+    };
+    const firstPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "first",
+      props: {
+        run: () => {
+          useSceneDraw(first);
+        },
+      },
+    };
+    const secondPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "second",
+      props: {
+        run: () => {
+          useSceneDraw(second);
+        },
+      },
+    };
+    let context: SceneContext | undefined;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, firstPiece, secondPiece],
+        renderMode: SceneRenderMode.Manual,
+      },
+    });
     await flushPromises();
     assert.exists(context);
 
-    firstVisible.value = false;
-    await nextTick();
-    secondVisible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece, secondPiece] });
+    await wrapper.setProps({ pieces: [cameraPiece] });
     context.advance();
 
     // The one call of the newest replacer is the initial frame's, before either piece unmounted

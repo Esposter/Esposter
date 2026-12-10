@@ -1,19 +1,20 @@
 // @vitest-environment happy-dom
+import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
+import type { WebGPURenderer } from "three/webgpu";
 
+import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
+import ScenePiece from "#src/composables/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { useSceneFrame } from "#src/composables/useSceneFrame";
 import { SceneCameraMissingError } from "#src/models/SceneCameraMissingError";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { createScenePiece } from "#src/services/createScenePiece.test";
-import { mountSceneHost } from "#src/services/mountSceneHost.test";
 import { takeOne } from "@esposter/shared";
-import { flushPromises } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { PerspectiveCamera } from "three/webgpu";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
-import { h, nextTick, shallowRef } from "vue";
 
 describe(useSceneFrame, () => {
   // The clock reads the timer, so each test controls it: a tick takes the timer's time, and advancing moves it
@@ -44,25 +45,43 @@ describe(useSceneFrame, () => {
       calls.push("second");
       clocks[1]?.push(clock);
     });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(camera);
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(first);
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame(second);
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(camera);
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "first",
+            props: {
+              run: () => {
+                useSceneFrame(first);
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "second",
+            props: {
+              run: () => {
+                useSceneFrame(second);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
     calls.length = 0;
 
@@ -90,22 +109,36 @@ describe(useSceneFrame, () => {
     const renderer = createFakeRenderer();
     const camera = new PerspectiveCamera();
     const clocks: SceneClock[] = [];
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(camera);
-          }),
-        ),
-        h(
-          createScenePiece(() => {
-            useSceneFrame((clock) => {
-              clocks.push(clock);
-            });
-          }),
-        ),
-      ]),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(camera);
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame((clock) => {
+                  clocks.push(clock);
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -119,15 +152,27 @@ describe(useSceneFrame, () => {
     const renderer = createFakeRenderer();
     const onError = vi.fn<(error: unknown) => void>();
     const clocks: SceneClock[] = [];
-    mountSceneHost(renderer, { onError, renderMode: SceneRenderMode.Always }, () =>
-      h(
-        createScenePiece(() => {
-          useSceneFrame((clock) => {
-            clocks.push(clock);
-          });
-        }),
-      ),
-    );
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame((clock) => {
+                  clocks.push(clock);
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
 
     renderer.tick();
@@ -146,27 +191,36 @@ describe(useSceneFrame, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const visible = shallowRef(true);
     const frame = vi.fn<(clock: SceneClock) => void>();
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h("div", [
-        h(
-          createScenePiece(() => {
-            useSceneCamera(new PerspectiveCamera());
-          }),
-        ),
-        visible.value
-          ? h(
-              createScenePiece(() => {
-                useSceneFrame(frame);
-              }),
-            )
-          : null,
-      ]),
-    );
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
+      },
+    };
+    const framePiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "frame",
+      props: {
+        run: () => {
+          useSceneFrame(frame);
+        },
+      },
+    };
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, framePiece],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
     await flushPromises();
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece] });
 
     renderer.tick();
 
@@ -177,21 +231,46 @@ describe(useSceneFrame, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const visible = shallowRef(true);
     const frame = vi.fn<(clock: SceneClock) => void>();
-    // Each piece is defined once, so toggling one piece does not remount the others
-    const cameraPiece = createScenePiece(() => {
-      useSceneCamera(new PerspectiveCamera());
+    // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
+    const cameraPiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "camera",
+      props: {
+        run: () => {
+          useSceneCamera(new PerspectiveCamera());
+        },
+      },
+    };
+    const firstFramePiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "firstFrame",
+      props: {
+        run: () => {
+          useSceneFrame(frame);
+        },
+      },
+    };
+    const secondFramePiece: ScenePieceEntry = {
+      component: ScenePiece,
+      key: "secondFrame",
+      props: {
+        run: () => {
+          useSceneFrame(frame);
+        },
+      },
+    };
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [cameraPiece, firstFramePiece, secondFramePiece],
+        renderMode: SceneRenderMode.Always,
+      },
     });
-    const framePiece = createScenePiece(() => {
-      useSceneFrame(frame);
-    });
-    mountSceneHost(renderer, { onError: vi.fn<(error: unknown) => void>(), renderMode: SceneRenderMode.Always }, () =>
-      h("div", [h(cameraPiece), h(framePiece), visible.value ? h(framePiece) : null]),
-    );
     await flushPromises();
-    visible.value = false;
-    await nextTick();
+    await wrapper.setProps({ pieces: [cameraPiece, firstFramePiece] });
 
     renderer.tick();
 
@@ -204,37 +283,46 @@ describe(useSceneFrame, () => {
     const camera = new PerspectiveCamera();
 
     const renderer = createFakeRenderer();
-    const renderMode = shallowRef<SceneRenderMode>(SceneRenderMode.Always);
     const clocks: SceneClock[] = [];
     let context: SceneContext | undefined;
-    mountSceneHost(
-      renderer,
-      { onError: vi.fn<(error: unknown) => void>(), renderMode },
-      () =>
-        h("div", [
-          h(
-            createScenePiece(() => {
-              useSceneCamera(camera);
-            }),
-          ),
-          h(
-            createScenePiece(() => {
-              useSceneFrame((clock) => {
-                clocks.push(clock);
-              });
-            }),
-          ),
-        ]),
-      (sceneContext) => {
-        context = sceneContext;
+    const wrapper = mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onContext: (sceneContext) => {
+          context = sceneContext;
+        },
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(camera);
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "frame",
+            props: {
+              run: () => {
+                useSceneFrame((clock) => {
+                  clocks.push(clock);
+                });
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
       },
-    );
+    });
     await flushPromises();
     assert.exists(context);
 
     renderer.tick();
-    renderMode.value = SceneRenderMode.Manual;
-    await nextTick();
+    await wrapper.setProps({ renderMode: SceneRenderMode.Manual });
     vi.advanceTimersByTime(1);
     context.advance();
 
