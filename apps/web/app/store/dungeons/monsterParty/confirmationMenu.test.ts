@@ -35,7 +35,7 @@ describe(useConfirmationMenuStore, () => {
     sceneMode.value = SceneMode.Confirmation;
     const monsterPartyInfoPanelStore = useMonsterPartyInfoPanelStore();
     const { infoDialogMessage } = storeToRefs(monsterPartyInfoPanelStore);
-    infoDialogMessage.value.text = "Release a monster?";
+    infoDialogMessage.value.text = "a";
     const confirmationMenuStore = useConfirmationMenuStore();
     const { onPlayerInput } = confirmationMenuStore;
     onPlayerInput(scene, PlayerSpecialInput.Cancel);
@@ -52,7 +52,7 @@ describe(useConfirmationMenuStore, () => {
     sceneMode.value = SceneMode.Confirmation;
     const monsterPartyInfoPanelStore = useMonsterPartyInfoPanelStore();
     const { infoDialogMessage } = storeToRefs(monsterPartyInfoPanelStore);
-    infoDialogMessage.value.text = "Release a monster?";
+    infoDialogMessage.value.text = "a";
     const confirmationMenuStore = useConfirmationMenuStore();
     const { onDismiss } = confirmationMenuStore;
     onDismiss();
