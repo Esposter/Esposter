@@ -11,11 +11,11 @@ describe(createObjectStub, () => {
     expect.hasAssertions();
 
     const objectCalls: ObjectCall[] = [];
-    const objectReplies = new Map<string, ObjectReply>([["ping", () => ""]]);
+    const objectReplies = new Map<string, ObjectReply>([["ping", () => "a"]]);
     const stub = createObjectStub<{ ping: () => string }>("", objectCalls, objectReplies);
 
     expect(Reflect.get(stub, "then")).toBeUndefined();
-    await expect(stub.ping()).resolves.toBe("");
+    await expect(stub.ping()).resolves.toBe("a");
     expect(objectCalls).toStrictEqual([{ args: [], method: "ping", objectId: "" }]);
   });
 });
