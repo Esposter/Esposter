@@ -94,7 +94,7 @@ catalog:
   "@trpc/client": ^11.36.9
   "@trpc/server": ^11.36.9
   "@tsdown/css": ^0.23.9
-  "@tsrs/win32-x64": ^7.1.0-rc.2
+  "@tsrs/win32-x64": ^7.1.0-rc.3
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.11

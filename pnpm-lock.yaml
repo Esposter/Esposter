@@ -362,8 +362,8 @@ catalogs:
       specifier: ^0.23.9
       version: 0.23.9
     '@tsrs/win32-x64':
-      specifier: ^7.1.0-rc.2
-      version: 7.1.0-rc.2
+      specifier: ^7.1.0-rc.3
+      version: 7.1.0-rc.3
     '@types/esquery':
       specifier: ^1.5.4
       version: 1.5.4
@@ -746,7 +746,7 @@ importers:
     optionalDependencies:
       '@tsrs/win32-x64':
         specifier: 'catalog:'
-        version: 7.1.0-rc.2
+        version: 7.1.0-rc.3
 
   apps/infra:
     dependencies:
@@ -5745,6 +5745,12 @@ packages:
 
   '@tsrs/win32-x64@7.1.0-rc.2':
     resolution: {integrity: sha512-0fdKSguRKeNG/2pu3aEqwUuEKWQ9PxceZ1Dp8tFFVcCpZO4rLxYdJB1NqLH/LBhMr9ONDfNhJ41fNceJ34pBtg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
+
+  '@tsrs/win32-x64@7.1.0-rc.3':
+    resolution: {integrity: sha512-E8cMXl1VWfCZGW+FJO80o/QVrTLHYKtwkV4o/+AfOB7mHLghTNqbRUzO9KduVi98JnnvxqkJ6GsgbJWlA4bN0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -15168,6 +15174,9 @@ snapshots:
     optional: true
 
   '@tsrs/win32-x64@7.1.0-rc.2':
+    optional: true
+
+  '@tsrs/win32-x64@7.1.0-rc.3':
     optional: true
 
   '@tufjs/canonical-json@2.0.0': {}
