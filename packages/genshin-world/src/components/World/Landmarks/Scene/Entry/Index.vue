@@ -9,6 +9,7 @@ interface Props {
   userData: Record<string, unknown>;
 }
 
+defineSlots<{ default: () => unknown }>();
 const { isVisible, userData } = defineProps<Props>();
 // Each landmark's pieces sit in a group of their own, marked with its family, which provides itself to the pieces
 // Beneath it

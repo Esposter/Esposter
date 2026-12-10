@@ -1,3 +1,5 @@
+import type { VaporComponent } from "vue";
+
 import SceneCanvas from "#src/components/SceneCanvas.vue";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { createSSRApp, createVaporSSRApp, h } from "vue";
@@ -24,7 +26,10 @@ describe("SceneCanvas server build", () => {
     const serverCanvas = container.querySelector("canvas");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    createVaporSSRApp(SceneCanvas).mount(container);
+    // The SFC is typed as a virtual-DOM component, and the Vapor client build compiles it as the Vapor one it is at run time
+    const VaporSceneCanvas = SceneCanvas as unknown as VaporComponent;
+
+    createVaporSSRApp(VaporSceneCanvas).mount(container);
 
     expect(warn).not.toHaveBeenCalled();
     expect(container.querySelector("canvas")).toBe(serverCanvas);

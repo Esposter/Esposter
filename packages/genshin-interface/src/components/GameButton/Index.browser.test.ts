@@ -1,3 +1,5 @@
+import type { VaporComponent } from "vue";
+
 import GameButton from "#src/components/GameButton/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -26,7 +28,10 @@ describe("GameButton server build", () => {
     const serverButton = container.querySelector("button");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
-    createVaporSSRApp(GameButton, props).mount(container);
+    // The SFC is typed as a virtual-DOM component, and the Vapor client build compiles it as the Vapor one it is at run time
+    const VaporGameButton = GameButton as unknown as VaporComponent;
+
+    createVaporSSRApp(VaporGameButton, props).mount(container);
 
     expect(warn).not.toHaveBeenCalled();
     expect(container.querySelector("button")).toBe(serverButton);
