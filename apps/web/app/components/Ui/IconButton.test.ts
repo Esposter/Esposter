@@ -7,10 +7,11 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiIconButton", () => {
+  const label = "label";
+
   test("draws its shortcut in capitals inside its tooltip", () => {
     expect.hasAssertions();
 
-    const label = "label";
     const shortcut = "s";
     const component = mount(UiIconButton, { props: { label, meaning: UiIconMeaning.Save, shortcut } });
 
@@ -23,7 +24,7 @@ describe("uiIconButton", () => {
 
     const component = mount(UiIconButton, {
       attrs: { "aria-disabled": true },
-      props: { label: "label", meaning: UiIconMeaning.Save },
+      props: { label, meaning: UiIconMeaning.Save },
     });
 
     expect(component.get("button").attributes("aria-disabled")).toBe("true");
@@ -32,7 +33,6 @@ describe("uiIconButton", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const label = "label";
     const disabledReason = "a";
 
     // Drawn unavailable without being taken out of reach: it stays focusable and hoverable, so its tooltip can say why

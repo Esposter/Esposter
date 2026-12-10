@@ -13,7 +13,7 @@ describe("uiLoadingBar", () => {
       expect.hasAssertions();
 
       const label = "label";
-      const value = 50;
+      const value = 1;
       const component = mount(UiLoadingBar, { props: { label, value } });
       await flushPromises();
       const progressbar = component.get('[role="progressbar"]');
