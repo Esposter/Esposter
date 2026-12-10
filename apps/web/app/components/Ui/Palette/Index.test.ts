@@ -10,12 +10,12 @@ describe("uiPalette", () => {
   const groups: PaletteGroup[] = [
     {
       items: [
-        { icon: UiIconMeaning.Copy, kind: "text", title: "Text" },
-        { icon: UiIconMeaning.Tag, kind: "image", title: "Image" },
+        { icon: UiIconMeaning.Copy, kind: "text", title: "a" },
+        { icon: UiIconMeaning.Tag, kind: "image", title: "b" },
       ],
-      title: "Content",
+      title: "c",
     },
-    { items: [{ icon: UiIconMeaning.Copy, kind: "column", title: "Column" }], title: "Layout" },
+    { items: [{ icon: UiIconMeaning.Copy, kind: "column", title: "d" }], title: "e" },
   ];
 
   test("a search hides the groups with no match", async () => {
@@ -23,11 +23,11 @@ describe("uiPalette", () => {
 
     const component = mount(UiPalette, { props: { groups } });
 
-    await component.get("input").setValue("image");
+    await component.get("input").setValue("b");
 
     expect(
       component.findAll("section").map((section) => section.findAll("button").map((button) => button.text())),
-    ).toStrictEqual([["Content", "Image"]]);
+    ).toStrictEqual([["c", "b"]]);
   });
 
   test("a search holds every group's header disabled, since a search opens each group", async () => {
@@ -35,12 +35,12 @@ describe("uiPalette", () => {
 
     const component = mount(UiPalette, { props: { groups } });
 
-    await component.get("input").setValue("image");
+    await component.get("input").setValue("b");
 
     expect(
       component
         .findAll("button")
-        .find((button) => button.text() === "Content")
+        .find((button) => button.text() === "c")
         ?.attributes("disabled"),
     ).toBeDefined();
   });
@@ -52,7 +52,7 @@ describe("uiPalette", () => {
 
     await component
       .findAll("button")
-      .find((button) => button.text() === "Image")
+      .find((button) => button.text() === "b")
       ?.trigger("click");
 
     expect(component.emitted("insert")).toStrictEqual([["image"]]);

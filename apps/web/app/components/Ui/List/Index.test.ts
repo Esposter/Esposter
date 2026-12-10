@@ -210,7 +210,7 @@ describe("uiList", () => {
     test("draws a row's actions beside it rather than inside it, out of the rows' walk", async () => {
       expect.hasAssertions();
 
-      const actionLabel = "actionLabel";
+      const actionLabel = "a";
       const component = await mountSuspended(UiList<string>, {
         attachTo: document.body,
         props: { items, label },
@@ -231,7 +231,7 @@ describe("uiList", () => {
     test("draws a leading control before the row's button in place of its mark column", async () => {
       expect.hasAssertions();
 
-      const leadingLabel = "leadingLabel";
+      const leadingLabel = "a";
       const component = await mountSuspended(UiList<string>, {
         props: { items: [{ hasLeadingSlot: true, title, value: title }], label },
         slots: { leading: () => h("button", { "aria-label": leadingLabel, type: "button" }) },

@@ -33,7 +33,7 @@ describe("uiTooltip", () => {
     test("draws its content in place of its label", () => {
       expect.hasAssertions();
 
-      const content = "content";
+      const content = "a";
       const component = mount(UiTooltip, {
         props: { label },
         slots: { content: () => content, default: () => h("button") },

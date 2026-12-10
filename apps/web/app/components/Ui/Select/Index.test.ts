@@ -46,7 +46,7 @@ describe("uiSelect", () => {
     test("shows its placeholder muted in place of its label while nothing is chosen", () => {
       expect.hasAssertions();
 
-      const placeholder = "Pick a plan";
+      const placeholder = "a";
       const component = mount(UiSelect, { props: { items, label, modelValue: "", placeholder } });
       const activator = component.get('[role="combobox"]');
 
@@ -59,7 +59,7 @@ describe("uiSelect", () => {
 
       const component = mount(UiSelect, {
         attachTo: document.body,
-        props: { items, label, modelValue: "", placeholder: "Pick a plan" },
+        props: { items, label, modelValue: "", placeholder: "a" },
       });
       await component.get('[role="combobox"]').trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
