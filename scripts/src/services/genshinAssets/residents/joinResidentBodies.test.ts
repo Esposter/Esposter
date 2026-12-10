@@ -14,6 +14,6 @@ describe(joinResidentBodies, () => {
   test("gives an empty body type to a name the body set lacks, since it names a character rather than a body", () => {
     expect.hasAssertions();
 
-    expect(joinResidentBodies(["1002"], new Map([["1002", "Barbara"]]))).toStrictEqual({ 1002: "" });
+    expect(joinResidentBodies(["1002"], new Map([["1002", "a"]]))).toStrictEqual({ 1002: "" });
   });
 });

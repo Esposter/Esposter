@@ -9,13 +9,13 @@ describe(toProfileStory, () => {
   const MISSING_TEXT_ID = 3;
   const LEVEL = 2;
   const englishTextMap = new Map([
-    ["1", "Character Story 1"],
-    ["2", "Across Inazuma"],
-    ["3", "Only English"],
+    ["1", "c"],
+    ["2", "d"],
+    ["3", "e"],
   ]);
   const textMap = new Map([
-    ["1", "Erste Geschichte"],
-    ["2", "Quer durch Inazuma"],
+    ["1", "a"],
+    ["2", "b"],
   ]);
   const makeRow = (openConds: ExcelFetterStoryRow["openConds"]): ExcelFetterStoryRow => ({
     avatarId: 0,
@@ -34,12 +34,7 @@ describe(toProfileStory, () => {
         textMap,
         englishTextMap,
       ),
-    ).toStrictEqual({
-      friendshipLevel: LEVEL,
-      hasOtherCondition: false,
-      text: "Quer durch Inazuma",
-      title: "Erste Geschichte",
-    });
+    ).toStrictEqual({ friendshipLevel: LEVEL, hasOtherCondition: false, text: "b", title: "a" });
   });
 
   test("keeps a story locked whatever its level when a condition other than a level applies", () => {
@@ -63,11 +58,11 @@ describe(toProfileStory, () => {
     expect(toProfileStory(makeRow([{ paramList: [] }]), textMap, englishTextMap)).toStrictEqual({
       friendshipLevel: 0,
       hasOtherCondition: false,
-      text: "Quer durch Inazuma",
-      title: "Erste Geschichte",
+      text: "b",
+      title: "a",
     });
     expect(
       toProfileStory({ ...makeRow([]), storyTitleTextMapHash: MISSING_TEXT_ID }, textMap, englishTextMap).title,
-    ).toBe("Only English");
+    ).toBe("e");
   });
 });
