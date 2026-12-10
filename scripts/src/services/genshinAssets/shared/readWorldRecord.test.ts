@@ -11,7 +11,8 @@ const { WORLD_DATA_ROOT } = await vi.hoisted(async () => {
   const { mkdtempSync } = await import("node:fs");
   const { tmpdir } = await import("node:os");
   const { join: joinPath } = await import("node:path");
-  return { WORLD_DATA_ROOT: mkdtempSync(joinPath(tmpdir(), "a-")) };
+  const { TEST_FILENAME } = await import("#src/services/shared/fixtureConstants.test");
+  return { WORLD_DATA_ROOT: mkdtempSync(joinPath(tmpdir(), TEST_FILENAME)) };
 });
 
 const { readGameVersion } = vi.hoisted(() => ({ readGameVersion: vi.fn<() => Promise<string>>() }));

@@ -1,4 +1,5 @@
 import { readRegionFilenames } from "#src/services/genshinAssets/shared/readRegionFilenames";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +9,7 @@ describe(readRegionFilenames, () => {
   let regionsDirectory: string;
 
   beforeEach(async () => {
-    regionsDirectory = await mkdtemp(join(tmpdir(), "a-"));
+    regionsDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(async () => {
