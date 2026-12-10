@@ -124,7 +124,7 @@ describe(parseSerializedShader, () => {
           createInt32(0),
         ]),
       ]),
-      createString("miHoYo/Test"),
+      createString("a"),
       createString(""),
       createString(""),
       list([]),
@@ -166,7 +166,7 @@ describe(parseSerializedShader, () => {
           createInt32(0),
         ]),
       ]),
-      createString("miHoYo/Test"),
+      createString("a"),
       createString(""),
       createString(""),
       list([]),
@@ -216,7 +216,7 @@ describe(parseSerializedShader, () => {
           createInt32(0),
         ]),
       ]),
-      createString("miHoYo/Test"),
+      createString("a"),
       createString(""),
       createString(""),
       list([]),
@@ -232,7 +232,7 @@ describe(parseSerializedShader, () => {
     const zeroValue = { name: "", value: 0 };
 
     expect(parseSerializedShader(shader)).toStrictEqual({
-      name: "miHoYo/Test",
+      name: "a",
       subShaders: [
         {
           passes: [
