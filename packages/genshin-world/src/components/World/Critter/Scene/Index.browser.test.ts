@@ -9,7 +9,7 @@ import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
 import { SceneCanvas, useSceneContext } from "vue-threejs-headless";
 
-describe("worldCriticScene", () => {
+describe("worldCritterScene", () => {
   test("the critters' instanced mesh attaches to the canvas's scene and detaches when it unmounts", async () => {
     expect.hasAssertions();
 
