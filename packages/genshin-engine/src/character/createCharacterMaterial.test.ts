@@ -3,6 +3,7 @@ import type { Texture } from "three";
 import type { Node } from "three/webgpu";
 
 import { createCharacterMaterial } from "#src/character/createCharacterMaterial";
+import { UNIT_OUTLINE_WIDTH_KNOTS } from "#src/character/shading/constants";
 import { PmxSphereMode } from "#src/models/character/PmxSphereMode";
 import { createLightUniforms } from "#src/nodes/createLightUniforms";
 import { DataTexture, DoubleSide, FrontSide } from "three";
@@ -49,6 +50,8 @@ describe(createCharacterMaterial, () => {
     toonIndex: 2,
   };
 
+  const translucentMaterial: PmxMaterial = { ...pmxMaterial, diffuseColor: [1, 1, 1, 0.5], isOutlined: false };
+
   test("is shaded by its own output rather than three's lights, and outlines it in its edge with the body's knot widths", () => {
     expect.hasAssertions();
 
@@ -65,7 +68,7 @@ describe(createCharacterMaterial, () => {
       isVertexWeighted: false,
       offset: undefined,
       size: 1,
-      widthKnots: { depths: [1, 2, 3], scales: [1, 1, 1] },
+      widthKnots: UNIT_OUTLINE_WIDTH_KNOTS,
     });
     expect(characterMaterial.isMeshToonNodeMaterial).toBe(true);
   });
@@ -113,7 +116,7 @@ describe(createCharacterMaterial, () => {
     });
     const translucent = createCharacterMaterial({
       lightUniforms: createLightUniforms(),
-      pmxMaterial: { ...pmxMaterial, diffuseColor: [1, 1, 1, 0.5], isOutlined: false },
+      pmxMaterial: translucentMaterial,
       rampTexture,
     });
 
@@ -158,7 +161,7 @@ describe(createCharacterMaterial, () => {
     const rampTexture = new DataTexture();
     const translucent = createCharacterMaterial({
       lightUniforms: createLightUniforms(),
-      pmxMaterial: { ...pmxMaterial, diffuseColor: [1, 1, 1, 0.5], isOutlined: false },
+      pmxMaterial: translucentMaterial,
       rampTexture,
     });
     const solid = createCharacterMaterial({
