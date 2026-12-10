@@ -19,14 +19,14 @@ import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
 
 const createMention = (id: string) =>
-  `<span ${MENTION_TYPE_ATTRIBUTE}="${MENTION_TYPE}" ${MENTION_ID_ATTRIBUTE}="${id}">@stale</span>`;
+  `<span ${MENTION_TYPE_ATTRIBUTE}="${MENTION_TYPE}" ${MENTION_ID_ATTRIBUTE}="${id}">@a</span>`;
 
 describe(useMessageHtml, () => {
   const roomId = v7();
   const userId = v7();
   const roomEmojiId = v7();
   const name = "name";
-  const presignedUrl = "https://example.com/emoji.png";
+  const presignedUrl = "a";
   const displayName = "displayName";
   const roomEmoji: RoomEmojiWithPresignedUrl = {
     createdAt: new Date(0),
