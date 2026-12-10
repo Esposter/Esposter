@@ -5,6 +5,7 @@ import { mergeConfig } from "vitest/config";
 export default mergeConfig(
   getVitestConfiguration(import.meta.dirname, { environment: "happy-dom", setupFiles: ["./src/test/setupCanvas.ts"] }),
   {
+    // @TODO: https://github.com/vuejs/core/pull/16623 — turn Vapor on here once a released Vue carries it (architecture-vapor-migration task 8.5)
     plugins: getVuePlugins(),
     resolve: {
       alias: {
