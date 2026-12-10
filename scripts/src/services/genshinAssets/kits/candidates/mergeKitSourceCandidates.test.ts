@@ -14,11 +14,11 @@ const standInOf = (value: number): KitCandidate => ({
   value,
 });
 const tableOf = (value: number): KitCandidate => ({
-  provenance: { index: 0, label: "1-Hit DMG", proudSkillGroupId: 1, source: KitSource.Tables },
+  provenance: { index: 0, label: "a", proudSkillGroupId: 1, source: KitSource.Tables },
   value,
 });
 const wikiOf = (value: number): KitCandidate => ({
-  provenance: { page: "Kit", revisionId: 1, row: 1, source: KitSource.Wiki },
+  provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki },
   value,
 });
 

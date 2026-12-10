@@ -12,10 +12,7 @@ describe(checkIsGcsimValueGiven, () => {
     provenance: { cause: KitProvisionalCause.NoActionFile, rule: KitRule.NoActionFile, source: KitSource.Rule },
     value: 1,
   };
-  const wiki: KitCandidate = {
-    provenance: { page: "Dough-Fu", revisionId: 1, row: 1, source: KitSource.Wiki },
-    value: 1,
-  };
+  const wiki: KitCandidate = { provenance: { page: "a", revisionId: 1, row: 1, source: KitSource.Wiki }, value: 1 };
 
   test.each<[string, KitCandidate[] | undefined, boolean]>([
     ["gcsim gives it", [gcsim], true],

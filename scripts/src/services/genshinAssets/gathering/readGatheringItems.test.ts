@@ -24,7 +24,7 @@ describe(readGatheringItems, () => {
   // A label no respawn rule names, so the inventory category's daily respawn applies
   const ITEM_LABEL_ID = 64;
 
-  const ITEM_NAME = "Test Ore";
+  const ITEM_NAME = "a";
 
   // The inventory category the official map files its labels under, whose labels respawn daily
   const INVENTORY_LABEL_ID = 60;
