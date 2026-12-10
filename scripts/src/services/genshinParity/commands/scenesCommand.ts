@@ -8,12 +8,11 @@ import {
   SCENE_MAX_MEAN_DIFFERENCE_PERCENT,
   SCENE_WIDTH,
 } from "#src/services/genshinParity/scenes/constants";
-import { measureSceneSize } from "#src/services/genshinParity/scenes/measureSceneSize";
 import { writeSceneBaseline } from "#src/services/genshinParity/scenes/writeSceneBaseline";
 import { parseWholeCount } from "#src/services/shared/parseWholeCount";
 import { defineCommand } from "citty";
 
-// The scenes that draw through TresJS, captured, benched and sized as one set
+// The scenes that draw on `vue-threejs-headless`, captured and benched as one set
 const writeSceneCommand = defineCommand({
   meta: {
     description: "Write each scene's baseline from the build as it stands, which `scenes compare` is held to",
@@ -65,32 +64,10 @@ const benchSceneCommand = defineCommand({
   },
 });
 
-const sizeSceneCommand = defineCommand({
-  meta: {
-    description: "The built bundle size of the scene code: the TresJS-importing modules and what they reach, gzipped",
-    name: "size",
-  },
-  run: async () => {
-    const size = await measureSceneSize();
-    console.log(
-      `${size.gzipBytes} bytes gzipped (${(size.gzipBytes / 1024).toFixed(1)} KiB) in ${size.moduleCount} modules, from ${size.tresModuleCount} that import TresJS`,
-    );
-    console.log(
-      `TresJS packages reached: ${size.tresGzipBytes} bytes gzipped (${(size.tresGzipBytes / 1024).toFixed(1)} KiB), scene code with them ${size.gzipBytes + size.tresGzipBytes} bytes`,
-    );
-    console.log(`bare packages reached: ${size.externalPackages.join(", ")}`);
-  },
-});
-
 export const scenesCommand: SubCommandsDef[string] = defineCommand({
   meta: {
-    description: "The TresJS scenes: their captures against their own baseline, their frame time and their bundle size",
+    description: "The 3D scenes: their captures against their own baseline and their frame time",
     name: "scenes",
   },
-  subCommands: {
-    bench: benchSceneCommand,
-    compare: compareSceneCommand,
-    size: sizeSceneCommand,
-    write: writeSceneCommand,
-  },
+  subCommands: { bench: benchSceneCommand, compare: compareSceneCommand, write: writeSceneCommand },
 });

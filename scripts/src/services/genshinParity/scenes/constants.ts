@@ -1,7 +1,7 @@
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { join } from "node:path";
 
-// The screens that draw a scene through TresJS, which the scene captures, the scene bench and the scene size cover.
+// The screens that draw a 3D scene on `vue-threejs-headless`, which the scene captures and the scene bench cover.
 // Each is named as the parity page names it (its fixture's screen)
 export const SCENE_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
 // The scenes the bench times: the page's bench reads the scene context a screen's scene hands up once it has drawn,

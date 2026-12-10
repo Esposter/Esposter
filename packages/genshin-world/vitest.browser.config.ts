@@ -1,7 +1,6 @@
 import { regionDataPlugin } from "#parity/regionDataPlugin";
 import { screenNamesPlugin } from "#parity/screenNamesPlugin";
 import { gameDataMirrorPlugin } from "#scripts/gameData/mirror/gameDataMirrorPlugin";
-import { tresCustomElements } from "#scripts/tres/tresCustomElements";
 import { dynamicJsonImportPlugin, getVitestBrowserConfiguration, getVuePlugins } from "@esposter/configuration";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { APPROVE_ENVIRONMENT_VARIABLE } from "genshin-interface/constants";
@@ -18,13 +17,7 @@ const { browser, define } = getVitestBrowserConfiguration(
 // Of what only a browser runs
 export default defineConfig({
   define,
-  plugins: [
-    ...getVuePlugins({ customElements: tresCustomElements }),
-    dynamicJsonImportPlugin,
-    gameDataMirrorPlugin,
-    regionDataPlugin,
-    screenNamesPlugin,
-  ],
+  plugins: [...getVuePlugins(), dynamicJsonImportPlugin, gameDataMirrorPlugin, regionDataPlugin, screenNamesPlugin],
   // Its siblings from their source, as the page reads them
   resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions] },
   test: {

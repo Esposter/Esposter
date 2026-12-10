@@ -1,7 +1,6 @@
 import { regionDataPlugin } from "#parity/regionDataPlugin";
 import { screenNamesPlugin } from "#parity/screenNamesPlugin";
 import { gameDataMirrorPlugin } from "#scripts/gameData/mirror/gameDataMirrorPlugin";
-import { tresCustomElements } from "#scripts/tres/tresCustomElements";
 import { dynamicJsonImportPlugin, getVuePlugins } from "@esposter/configuration";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { dirname, resolve } from "node:path";
@@ -32,13 +31,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    ...getVuePlugins({ customElements: tresCustomElements }),
-    dynamicJsonImportPlugin,
-    gameDataMirrorPlugin,
-    regionDataPlugin,
-    screenNamesPlugin,
-  ],
+  plugins: [...getVuePlugins(), dynamicJsonImportPlugin, gameDataMirrorPlugin, regionDataPlugin, screenNamesPlugin],
   resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions], dedupe: ["three"] },
   root: dirname(import.meta.dirname),
   // The shared checkout serves on 3011, and a busy port is taken by the next one up, which the commands find by probing

@@ -25,7 +25,6 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 | vue-canvas-frame-headless  | 0.49×   | 525.5659   | ±3.52%  | 533.2000   | 3       |
 | unplugin-pwa-nuxt          | 0.47×   | 544.7947   | ±2.49%  | 550.8427   | 3       |
 | @esposter/shared-node      | 0.46×   | 551.9457   | ±2.73%  | 555.4784   | 3       |
-| tresjs-nuxt                | 0.46×   | 553.5596   | ±5.21%  | 562.4319   | 3       |
 | keyframe-store             | 0.45×   | 561.6924   | ±1.80%  | 565.0991   | 3       |
 | vue-grid-layout-headless   | 0.43×   | 597.7799   | ±9.18%  | 620.5938   | 3       |
 | parse-tmx                  | 0.41×   | 615.7151   | ±11.88% | 646.1302   | 3       |

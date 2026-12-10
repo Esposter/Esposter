@@ -348,7 +348,6 @@
 - `packages/survey-expression/src/services/tokenizer`
 - `packages/survey-expression/src/services` — the rest
 - `packages/survey-expression` — the rest
-- `packages/tresjs-nuxt`
 - `packages/unplugin-pwa-nuxt`
 - `packages/vue-block-editor-headless/src/composables`, `packages/vue-block-editor-headless/src/models/export`
 - `packages/vue-block-editor-headless/src/models` — `ArrowBinding.ts`, `ArrowElement.ts`, `ArrowEnd.ts`, `ArrowEndKey.ts`, `ArrowPathKind.ts`, `ArrowheadKind.ts`, `BlockChildren.ts`, `BlockChildren.typebench.md`, `BlockChildren.typebench.ts`, `BlockCollection.ts`, `BlockDocument.ts`, `BlockDocumentInput.ts`, `BlockLayerRow.ts`, `BlockNode.ts`, `BlockNodeProps.ts`, `BlockRegistry.ts`, `BlockRootDefinition.ts`, `BlockSlotName.ts`, `BlockSlots.ts`, `BlockTypeDefinition.ts`, `Bounds.ts`, `BoxElement.ts`, `CornerStyle.ts`, `DashPattern.ts`, `EditSession.ts`, `EditSessionSelection.ts`, `ElementColor.ts`, `HorizontalAlignment.ts`, `ImageElement.ts`, `NodeTypeOf.ts`, `OwnProps.ts`, `Point.ts`, `PositionedDocument.test.ts`, `PositionedDocument.ts`, `PositionedElement.ts`, `PositionedElementProperty.ts`, `PositionedElementType.ts`, `ShapeElement.ts`

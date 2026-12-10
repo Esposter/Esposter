@@ -63,9 +63,6 @@ const knipConfiguration: KnipConfig = {
         // So nothing in the app imports it
         "rollup-plugin-visualizer",
         "temporal-polyfill",
-        // The module is registered by its source path in `configuration/modules.ts`, which `nuxt prepare` loads before
-        // Any workspace package is built, so the app declares it for a narrowed install and nothing imports it
-        "tresjs-nuxt",
       ],
     },
     // Each Durable Object's schema has its own drizzle config, which `db:gen` passes to drizzle-kit by path
@@ -103,10 +100,6 @@ const knipConfiguration: KnipConfig = {
     // The benchmark reporter imports vitest's types alone, so a consumer that never benches needs no vitest: the peer
     // Is optional on purpose
     "packages/shared-node": { ignoreDependencies: ["vitest"] },
-    "packages/tresjs-nuxt": {
-      // The components are registered by path, so nothing imports them
-      entry: ["src/runtime/TresCanvas.*.ts"],
-    },
     "packages/trpc-nuxt-module": { entry: ["test/fixture/nuxt.config.ts"] },
     "packages/unplugin-pwa-nuxt": {
       // The build test runs `nuxt build` over the fixture app, so its config, its server route and its worker are named

@@ -3,7 +3,6 @@ import type { UserConfig } from "tsdown";
 import { generateEnemyKindMovesLoaderMap } from "#scripts/bosses/generateEnemyKindMovesLoaderMap";
 import { KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { generateCharacterKitMap } from "#scripts/kit/generateCharacterKitMap";
-import { tresCustomElements } from "#scripts/tres/tresCustomElements";
 import { getTsdownConfigurationVue } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
 import { mergeConfig } from "tsdown";
@@ -64,7 +63,7 @@ const PARITY_EXPORT_NAMES = [
   "models/witness/WitnessView",
   "setSceneCloudLayer",
 ];
-const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ customElements: tresCustomElements }), {
+const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue(), {
   entry: {
     definitions: "src/definitions.ts",
     index: "src/index.ts",

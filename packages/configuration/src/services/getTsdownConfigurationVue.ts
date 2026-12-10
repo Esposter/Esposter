@@ -10,9 +10,8 @@ import { mergeConfig } from "tsdown";
 
 // The packages that ship `.vue` files build through tsdown like every other: Vize compiles the components, and
 // `tsrs` generates the declarations with the content mapper the package's tsconfig names, so a `.vue` file is typed by
-// The same pair that checks it. `vizeOptions` reaches the compiler, for a package whose templates hold elements a
-// Renderer rather than Vue resolves, such as TresJS's `TresMesh`, which it names in `customElements`. Reaching rolldown
-// Through vite would do the same two jobs behind a second build path, free to drift from this one.
+// The same pair that checks it. `vizeOptions` reaches the compiler, where a package sets its switches, such as `vapor`.
+// Reaching rolldown through vite would do the same two jobs behind a second build path, free to drift from this one.
 //
 // The program is the tsconfig's, and that is why this build alone names one: the package's `tsconfig.build.json` adds
 // `tsconfig.build.base.json`'s excludes, so the tests stay out of the program. `runExternalCode` lets `tsrs` run the
