@@ -90,7 +90,6 @@ catalog:
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
   "@tiptap/vue-3": ^3.35.2
-  "@tresjs/core": ^5.12.0
   "@trpc/client": ^11.36.9
   "@trpc/server": ^11.36.9
   "@tsdown/css": ^0.23.9
@@ -154,7 +153,6 @@ catalog:
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
-  mlly: ^1.8.2
   module-replacements: ^3.5.0
   msw: ^3.0.10
   neverthrow: ^8.2.0
@@ -195,7 +193,6 @@ catalog:
   unocss: ^66.14.0
   uuid: ^14.0.3
   vite: ^8.4.2
-  vite-plugin-glsl: ^1.6.4
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
@@ -325,9 +322,6 @@ packageExtensions:
     peerDependencies:
       "@types/three": "*"
       three: "*"
-  "@tresjs/core":
-    peerDependencies:
-      "@types/three": "*"
   "camera-controls":
     peerDependencies:
       "@types/three": "*"

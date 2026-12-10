@@ -349,9 +349,6 @@ catalogs:
     '@tiptap/vue-3':
       specifier: ^3.35.2
       version: 3.35.2
-    '@tresjs/core':
-      specifier: ^5.12.0
-      version: 5.12.0
     '@trpc/client':
       specifier: ^11.36.9
       version: 11.36.9
@@ -520,9 +517,6 @@ catalogs:
     mjml-preset-core:
       specifier: ^5.4.1
       version: 5.4.1
-    mlly:
-      specifier: ^1.8.2
-      version: 1.8.2
     module-replacements:
       specifier: ^3.5.0
       version: 3.5.0
@@ -628,9 +622,6 @@ catalogs:
     uuid:
       specifier: ^14.0.3
       version: 14.0.3
-    vite-plugin-glsl:
-      specifier: ^1.6.4
-      version: 1.6.4
     vite-plus:
       specifier: ^1.10.0
       version: 1.10.0
@@ -686,7 +677,7 @@ overrides:
   '@vue/shared': ^3.6.0-rc.18
   vue-threejs-headless>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
 
-packageExtensionsChecksum: sha256-jMCXwFAHP37Tuf4sOtcT8VU5yq0kC2ZGkLyHbBtZFF0=
+packageExtensionsChecksum: sha256-xoySZiMArXcrGyKXTjVRNJDR5H71gac+ytopY/R/LPI=
 
 importers:
 
@@ -966,9 +957,6 @@ importers:
       '@tiptap/vue-3':
         specifier: 'catalog:'
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.6.0-rc.18(typescript@6.0.3))
-      '@tresjs/core':
-        specifier: 'catalog:'
-        version: 5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
       '@trpc/client':
         specifier: 'catalog:'
         version: 11.36.9(@trpc/server@11.36.9(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
@@ -1225,9 +1213,6 @@ importers:
       rollup-plugin-visualizer:
         specifier: 'catalog:'
         version: 7.3.0(rolldown@1.5.0)
-      tresjs-nuxt:
-        specifier: workspace:*
-        version: link:../../packages/tresjs-nuxt
       trpc-msw:
         specifier: workspace:*
         version: link:../../packages/trpc-msw
@@ -1517,9 +1502,6 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
-      '@tresjs/core':
-        specifier: 'catalog:'
-        version: 5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.6.0-rc.18(typescript@6.0.3))
@@ -1893,46 +1875,6 @@ importers:
       '@esposter/configuration':
         specifier: workspace:*
         version: link:../configuration
-      tsdown:
-        specifier: 'catalog:'
-        version: 0.23.10(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.10)(publint@0.3.25)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
-
-  packages/tresjs-nuxt:
-    dependencies:
-      '@nuxt/kit':
-        specifier: 'catalog:'
-        version: '@nuxt/kit-nightly@5.0.0-2612051138-bac53c1(@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(9b07dac7b7b8d3a79d8d5a5c37561dfd))(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.5.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.0)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.34))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)))'
-      '@nuxt/schema':
-        specifier: 'catalog:'
-        version: '@nuxt/schema-nightly@5.0.0-2612051138-bac53c1(9b07dac7b7b8d3a79d8d5a5c37561dfd)'
-      '@tresjs/core':
-        specifier: 'catalog:'
-        version: 5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
-      mlly:
-        specifier: 'catalog:'
-        version: 1.8.2
-      nuxt:
-        specifier: 'catalog:'
-        version: nuxt-nightly@5.0.0-2612051138-bac53c1(afcf4e214bfce756f3be483437b2d02e)
-      three:
-        specifier: 'catalog:'
-        version: 0.187.0
-      vite-plugin-glsl:
-        specifier: 'catalog:'
-        version: 1.6.4(esbuild@0.28.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      vue:
-        specifier: 'catalog:'
-        version: 3.6.0-rc.18(typescript@6.0.3)
-    devDependencies:
-      '@esposter/configuration':
-        specifier: workspace:*
-        version: link:../configuration
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
       tsdown:
         specifier: 'catalog:'
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.10)(publint@0.3.25)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
@@ -5092,12 +5034,6 @@ packages:
     peerDependencies:
       pinia: ^4.1.0
 
-  '@pmndrs/pointer-events@6.6.32':
-    resolution: {integrity: sha512-ziow8WQach6AF3fB8XGfmxmjLH6iUKPDJsw5RzxU7oxhfpn4uQZKzq50U1LFywroMZ45JhCqxE+p7IM8MHRsFg==}
-    peerDependencies:
-      '@types/three': '*'
-      three: '*'
-
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
@@ -5752,13 +5688,6 @@ packages:
       '@tiptap/core': 3.35.2
       '@tiptap/pm': 3.35.2
       vue: ^3.0.0
-
-  '@tresjs/core@5.12.0':
-    resolution: {integrity: sha512-/rgHB6IFQURu7+A1RmZAKCSmANe5O6MHTtnI3iu+uhVHxrdm+YXGMZ3rpY2v0FQVSscf6ZfkP2W5cVkmeNQTWQ==}
-    peerDependencies:
-      '@types/three': '*'
-      three: '>=0.133'
-      vue: '>=3.4'
 
   '@trpc/client@11.36.9':
     resolution: {integrity: sha512-nt+1L0PgIqrR3D6G0ZPOKMNFMIxJCvW2MUTttN3cfsi5mSLcqHtZrLhTUnO5JfPJNL2ZjyHwGtQhQDInkyiOiA==}
@@ -10032,10 +9961,6 @@ packages:
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
 
-  radashi@12.9.8:
-    resolution: {integrity: sha512-bNwO4F/2vlBvIQc64GaMbwNKLljoeIT7B1wU7uYNjcfA6GNcy1TlCFr1T2kxeXtuAL0PNYSOnvSKHo3VTAP3/w==}
-    engines: {node: '>=16.0.0'}
-
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
 
@@ -11014,19 +10939,6 @@ packages:
       typescript:
         optional: true
       vue-tsc:
-        optional: true
-
-  vite-plugin-glsl@1.6.4:
-    resolution: {integrity: sha512-eJ5oGAu4d826sZdnv4wnnQUZHlshs3JfiuCvmfuWyLgjwAiKpC35V0h3fqFSfcPEcMaIG05/SZYL0NRJB2Ywew==}
-    engines: {node: '>= 20.17.0', npm: '>= 10.8.3'}
-    peerDependencies:
-      '@rollup/pluginutils': ^5.x
-      esbuild: '>= 0.25'
-      vite: ^8.4.2
-    peerDependenciesMeta:
-      '@rollup/pluginutils':
-        optional: true
-      esbuild:
         optional: true
 
   vite-plus@1.10.0:
@@ -14719,11 +14631,6 @@ snapshots:
       - rolldown
       - unplugin
 
-  '@pmndrs/pointer-events@6.6.32(@types/three@0.187.0)(three@0.187.0)':
-    dependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
-
   '@polka/url@1.0.0-next.29': {}
 
   '@poppinss/colors@4.1.6':
@@ -15255,16 +15162,6 @@ snapshots:
     optionalDependencies:
       '@tiptap/extension-bubble-menu': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/extension-floating-menu': 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
-
-  '@tresjs/core@5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))':
-    dependencies:
-      '@pmndrs/pointer-events': 6.6.32(@types/three@0.187.0)(three@0.187.0)
-      '@types/three': 0.187.0
-      '@vue/devtools-api': 8.2.1
-      '@vueuse/core': 15.1.0(vue@3.6.0-rc.18(typescript@6.0.3))
-      radashi: 12.9.8
-      three: 0.187.0
-      vue: 3.6.0-rc.18(typescript@6.0.3)
 
   '@trpc/client@11.36.9(@trpc/server@11.36.9(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
@@ -20494,8 +20391,6 @@ snapshots:
 
   quansync@1.0.0: {}
 
-  radashi@12.9.8: {}
-
   radix3@1.1.2: {}
 
   range-parser@1.3.0: {}
@@ -21546,12 +21441,6 @@ snapshots:
     optionalDependencies:
       oxlint: 1.97.0(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.0)(terser@5.51.4)(yaml@2.9.1))
       typescript: 6.0.3
-
-  vite-plugin-glsl@1.6.4(esbuild@0.28.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
-    dependencies:
-      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
-    optionalDependencies:
-      esbuild: 0.28.2
 
   vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.0)(terser@5.51.4)(yaml@2.9.1):
     dependencies:

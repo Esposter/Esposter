@@ -7,7 +7,6 @@
     "genshin-impact",
     "open-world",
     "threejs",
-    "tresjs",
     "vue",
     "webgpu"
   ],
@@ -136,7 +135,6 @@
   },
   "peerDependencies": {
     "@esposter/shared": "workspace:*",
-    "@tresjs/core": "catalog:",
     "@vueuse/core": "catalog:",
     "genshin-engine": "workspace:*",
     "hosted-assets": "workspace:*",
