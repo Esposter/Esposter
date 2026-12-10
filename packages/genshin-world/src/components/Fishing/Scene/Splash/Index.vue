@@ -2,11 +2,11 @@
 import type { GroundPoint, LightUniforms } from "genshin-engine";
 
 import { useLureMesh } from "#src/composables/useLureMesh";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_SPLASH_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createSplashGeometry } from "genshin-engine";
 import { uniform } from "three/tsl";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water the splash breaks on stands at
@@ -20,7 +20,7 @@ interface Props {
 
 const { getGroundHeight, lightUniforms, lure, splash } = defineProps<Props>();
 const age = uniform(0);
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const material = own(createFishingRippleMaterial({ age, lightUniforms }));
 const geometry = own(createSplashGeometry(FISHING_SPLASH_OPTIONS));
 const mesh = useLureMesh(geometry, material, () => lure, getGroundHeight);

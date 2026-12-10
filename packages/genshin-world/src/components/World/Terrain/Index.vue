@@ -5,7 +5,6 @@ import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround"
 import type { LightUniforms, TerrainOptions, TerrainSelection, WaterUniforms, WindUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { useTerrainReceive } from "#src/composables/useTerrainReceive";
 import { useTerrainResidency } from "#src/composables/useTerrainResidency";
 import { useTerrainSelection } from "#src/composables/useTerrainSelection";
@@ -22,6 +21,7 @@ import {
 import { BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { uniform } from "three/tsl";
 import { onUnmounted, watch } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // Starts one of the pool's workers, which the app builds with its bundler from the package's worker entry
@@ -78,7 +78,7 @@ watch([() => terrainOptions.maxHeight, () => terrainOptions.minHeight], ([maxHei
   terrainBox.maxHeight.value = maxHeight;
   terrainBox.minHeight.value = minHeight;
 });
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const terrainMaterial = createTerrainMaterial(
   terrainOptions,
   terrainBox,

@@ -2,12 +2,12 @@
 import type { FishingPointPlace } from "#src/models/fishing/FishingPointPlace";
 import type { LightUniforms } from "genshin-engine";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { FISHING_POINT_CAPACITY, FISHING_POINT_RING_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createInstancedMesh, createRippleRingGeometry } from "genshin-engine";
 import { Matrix4 } from "three";
 import { float } from "three/tsl";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water each ring lies on stands at
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { getGroundHeight, lightUniforms, points } = defineProps<Props>();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const geometry = own(createRippleRingGeometry(FISHING_POINT_RING_OPTIONS));
 const material = own(createFishingRippleMaterial({ age: float(0), lightUniforms }));
 const ringMesh = own(createInstancedMesh(geometry, material, FISHING_POINT_CAPACITY));

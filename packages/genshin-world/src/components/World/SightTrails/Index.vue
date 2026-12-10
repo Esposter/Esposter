@@ -4,12 +4,12 @@ import type { SightTrailRibbon } from "#src/models/sight/SightTrailRibbon";
 import type { GroundPoint } from "genshin-engine";
 import type { Scene, Vector3 } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { SIGHT_TRAIL_CAPACITY, SIGHT_TRAIL_POINT_CAPACITY } from "#src/services/elementalSight/constants";
 import { writeSightTrails } from "#src/services/elementalSight/writeSightTrails";
 import { useLoop } from "@tresjs/core";
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial } from "three";
 import { onUnmounted } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The sight the screen turns on and off, whose trails are drawn only while it is on, none where no screen holds one
@@ -26,7 +26,7 @@ interface Props {
 
 const { elementalSight, ends, getGroundHeight, sightScene, target } = defineProps<Props>();
 const { onBeforeRender } = useLoop();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const vertexCount = SIGHT_TRAIL_CAPACITY * SIGHT_TRAIL_POINT_CAPACITY * 2;
 const ribbon: SightTrailRibbon = {
   colors: new Float32Array(vertexCount * 3),

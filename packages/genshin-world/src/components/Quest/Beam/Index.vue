@@ -2,7 +2,6 @@
 import type { GroundPoint } from "genshin-engine";
 import type { Vector3 } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import {
   QUEST_BEAM_BOTTOM,
   QUEST_BEAM_COLOR,
@@ -13,6 +12,7 @@ import {
 import { useLoop, useTres } from "@tresjs/core";
 import { AdditiveBlending, CylinderGeometry, MeshBasicMaterial } from "three";
 import { computed, ref } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world coordinate the scene's origin stands on, which the camera's distance from the objective is read through
@@ -24,7 +24,7 @@ interface Props {
 const { origin, position } = defineProps<Props>();
 const { camera } = useTres();
 const { onBeforeRender } = useLoop();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const beamGeometry = own(
   new CylinderGeometry(QUEST_BEAM_RADIUS, QUEST_BEAM_RADIUS, QUEST_BEAM_TOP - QUEST_BEAM_BOTTOM, 16, 1, true).translate(
     0,

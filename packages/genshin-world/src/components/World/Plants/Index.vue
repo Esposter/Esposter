@@ -6,7 +6,6 @@ import type { Impostor, InstanceCulling, LightUniforms, PlantCullingOptions, Too
 import type { BufferGeometry, DataTexture } from "three";
 import type { Node, Renderer, UniformNode } from "three/webgpu";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { TreeSpecies } from "#src/models/world/TreeSpecies";
 import { checkIsTreePrefab } from "#src/services/windrise/checkIsTreePrefab";
 import { OAK_BARK_PART, OAK_LEAF_PART, PLANT_DOME_SCALE, PLANT_DRAW_DISTANCE } from "#src/services/windrise/constants";
@@ -25,6 +24,7 @@ import {
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
+import { useSceneOwned } from "vue-threejs-headless";
 
 // Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view
 interface PlantBatch {
@@ -52,7 +52,7 @@ const { getGroundHeight, lightUniforms, origin, plants, rampTexture, surfaces, t
   defineProps<Props>();
 const { camera, renderer } = useTres();
 const { onBeforeRender } = useLoop();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const plantsGroup = new Group();
 const batches: PlantBatch[] = [];
 // The eye in the world's own coordinates, which the plants' places are in, so the draw distance is measured in them

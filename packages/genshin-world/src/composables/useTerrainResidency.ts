@@ -6,7 +6,6 @@ import type { Group, Material } from "three";
 import type { MaybeRefOrGetter } from "vue";
 
 import { useDevRegistration } from "#src/composables/useDevRegistration";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { TerrainWorkerMessageKind } from "#src/models/world/TerrainWorkerMessageKind";
 import { MAX_PENDING_TILE_COUNT, TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { createSettledCommand } from "#src/services/dev/commands/createSettledCommand";
@@ -24,6 +23,7 @@ import {
 } from "genshin-engine";
 import { Mesh } from "three";
 import { toValue, watch } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 // The tiles the view holds, each as a streamed tile or, past the shadows' reach, a slot in its level's ring. The
 // Streamer asks the pool for each tile the view wants and frees the one the view has moved on from
@@ -50,7 +50,7 @@ export const useTerrainResidency = ({
   tileIndices: Uint16Array | Uint32Array;
 }) => {
   const { cellsPerSide, finestTileSize } = terrainOptions;
-  const { own } = useOwnedResources();
+  const { own } = useSceneOwned();
   // The rings past the shadows' reach are one mesh a level, made as the level's first tile arrives: a far tile is
   // Written into its level's ring as it arrives and freed from it as it leaves, so the frame never rebuilds a ring, and
   // The streamer holds the far tile by its key alone. Beside each ring, the tiles the view draws in it this frame

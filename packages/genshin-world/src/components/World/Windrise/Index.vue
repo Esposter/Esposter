@@ -59,7 +59,6 @@ import { useAreaWeather } from "#src/composables/useAreaWeather";
 import { useCharacterAvatar } from "#src/composables/useCharacterAvatar";
 import { useFloatingOrigin } from "#src/composables/useFloatingOrigin";
 import { useGenshinTuning } from "#src/composables/useGenshinTuning";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { usePostChain } from "#src/composables/usePostChain";
 import { useRegionData } from "#src/composables/useRegionData";
 import { useResidentSpots } from "#src/composables/useResidentSpots";
@@ -124,6 +123,7 @@ import {
   QualityTierSettingsMap,
 } from "genshin-engine";
 import { HemisphereLight, Scene } from "three";
+import { useSceneOwned } from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -282,7 +282,7 @@ const hiddenLandmarkKinds = computed(() => [
   ...(checkIsWitnessed(WindrisePartFamily.Oak) ? [LandmarkKind.Tree] : []),
   ...(checkIsWitnessed(WindrisePartFamily.Statue) ? [LandmarkKind.StatueOfTheSeven] : []),
 ]);
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
 lightUniforms.rimStrength.value = RIM_STRENGTH;

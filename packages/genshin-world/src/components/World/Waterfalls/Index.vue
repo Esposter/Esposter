@@ -4,11 +4,11 @@ import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { WaterUniforms } from "genshin-engine";
 
 import { useDrawnGeometries } from "#src/composables/useDrawnGeometries";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getDrawnWaterfalls } from "#src/services/world/getDrawnWaterfalls";
 import { getOwnRegionData } from "#src/services/world/getOwnRegionData";
 import { createWaterfallGeometry, createWaterfallMaterial } from "genshin-engine";
 import { computed } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The regions in reach, each with the falls the game places in it
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { regionDataMap, sceneExportMap, waterUniforms } = defineProps<Props>();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const waterfallMaterial = own(createWaterfallMaterial(waterUniforms));
 // Rebuilt as the regions in reach arrive or go, so the sheets of a region that leaves are freed with it
 const waterfallGeometries = computed(() => {

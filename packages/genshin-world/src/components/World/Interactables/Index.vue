@@ -3,7 +3,6 @@ import type { Interactable } from "#src/models/interaction/Interactable";
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture, InstancedMesh, Scene } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { createSightProxy } from "#src/services/elementalSight/createSightProxy";
 import {
   CHEST_STAND_IN_CAPACITY,
@@ -21,6 +20,7 @@ import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { BoxGeometry, CapsuleGeometry, Matrix4, Quaternion, SphereGeometry, Vector3 } from "three";
 import { onUnmounted } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The drops and the residents in the world, each a row of the prompts
@@ -32,7 +32,7 @@ interface Props {
 }
 
 const { interactables, lightUniforms, rampTexture, sightScene } = defineProps<Props>();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 // A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
 const dropGeometry = own(new SphereGeometry(DROP_STAND_IN_RADIUS));
 const dropMaterial = own(createToonMaterial({ color: DROP_STAND_IN_COLOR, lightUniforms, rampTexture }));

@@ -2,9 +2,9 @@
 import type { LandmarkArrival } from "#src/models/world/LandmarkArrival";
 import type { ToonNodeMaterial } from "genshin-engine";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { setObjectSurface } from "genshin-engine";
 import { BoxGeometry, Mesh } from "three";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   arrival: LandmarkArrival;
@@ -19,7 +19,7 @@ interface Props {
 
 const { arrival, color, getGroundHeight, height, partMaterial, width } = defineProps<Props>();
 const groundHeight = getGroundHeight(arrival.position.x, arrival.position.z);
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const geometry = own(new BoxGeometry(width, height, width));
 const mesh = new Mesh(geometry, partMaterial);
 mesh.position.y = height / 2;

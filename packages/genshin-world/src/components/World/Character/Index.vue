@@ -19,7 +19,6 @@ import type {
 import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
@@ -54,6 +53,7 @@ import {
 } from "genshin-engine";
 import { PerspectiveCamera, Vector2, Vector3 } from "three";
 import { onBeforeUnmount } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // What the character is drawn on, which the scene places in the floating origin's group: it is stood at the body's
@@ -136,7 +136,7 @@ let poser: CharacterPoser | undefined;
 let posedMesh: SkinnedMesh | undefined;
 // The seconds the body has been drawn for, which times its blink
 let elapsed = 0;
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const skinnedMeshFinder = own(createSkinnedMeshFinder(body));
 // The kit of the character on the field, which starts over when a switch brings another on
 let kitState = createKitState();

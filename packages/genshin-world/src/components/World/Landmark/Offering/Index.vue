@@ -2,7 +2,6 @@
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import {
   OFFERING_STAND_IN_COLOR,
   OFFERING_STAND_IN_HEIGHT,
@@ -10,6 +9,7 @@ import {
 } from "#src/services/offering/constants";
 import { setObjectSurface } from "genshin-engine";
 import { CapsuleGeometry, Mesh } from "three";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the offering stands on
@@ -22,7 +22,7 @@ interface Props {
 const { getGroundHeight, landmark, partMaterial } = defineProps<Props>();
 const { position } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const geometry = own(
   new CapsuleGeometry(OFFERING_STAND_IN_RADIUS, OFFERING_STAND_IN_HEIGHT - OFFERING_STAND_IN_RADIUS * 2),
 );

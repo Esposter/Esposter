@@ -116,7 +116,8 @@
   "dependencies": {
     "genshin-interface": "workspace:*",
     "genshin-text": "workspace:*",
-    "type-fest": "catalog:"
+    "type-fest": "catalog:",
+    "vue-threejs-headless": "workspace:*"
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",

@@ -3,9 +3,9 @@ import type { FishingPropPlace } from "#src/models/fishing/FishingPropPlace";
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { createFishingPropGroup } from "#src/services/fishingProps/createFishingPropGroup";
 import { createToonMaterial } from "genshin-engine";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   lightUniforms: LightUniforms;
@@ -17,7 +17,7 @@ interface Props {
 const { lightUniforms, places, rampTexture } = defineProps<Props>();
 // One material for every stand-in, and one geometry per prop name, each made once for the region the parent mounts this
 // For, and disposed with the component that holds them
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const partMaterial = own(createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture }));
 const { geometries, group: propsGroup } = createFishingPropGroup(places, partMaterial);
 for (const geometry of geometries) own(geometry);

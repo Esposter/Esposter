@@ -1537,6 +1537,9 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.18(typescript@6.0.3)
+      vue-threejs-headless:
+        specifier: workspace:*
+        version: link:../vue-threejs-headless
       zod:
         specifier: 'catalog:'
         version: 4.6.7

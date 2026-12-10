@@ -48,7 +48,6 @@ import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSettings";
 import { useWorldBagUse } from "#src/composables/useWorldBagUse";
 import { useWorldCamera } from "#src/composables/useWorldCamera";
@@ -137,6 +136,7 @@ import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface
 import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
 import { Group, Vector3 } from "three";
+import { useSceneOwned } from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -213,7 +213,7 @@ const grassTrail = createGrassTrail();
 const witness = inject(SceneWitnessKey, null);
 const isWitnessed = witness !== null;
 // The keys, pointer and gamepad, read once a frame ahead of everything the frame moves, which reads the same state
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const input = own(createInput(createWindowInputTarget(window)));
 const inputState = input.readInput(0);
 // The frame runs the steps the features it moves register, from the canvas's loop. It reads the keys first, and it is

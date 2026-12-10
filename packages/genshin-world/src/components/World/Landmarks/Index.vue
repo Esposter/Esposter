@@ -18,7 +18,6 @@ import WorldLandmarkPillar from "#src/components/World/Landmark/Pillar/Index.vue
 import WorldLandmarkRock from "#src/components/World/Landmark/Rock/Index.vue";
 import WorldLandmarkStatue from "#src/components/World/Landmark/Statue/Index.vue";
 import WorldLandmarkTree from "#src/components/World/Landmark/Tree/Index.vue";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import {
@@ -40,6 +39,7 @@ import {
 } from "genshin-engine";
 import { Group } from "three";
 import { computed, onMounted, onUnmounted, watch } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each landmark stands on
@@ -98,7 +98,7 @@ const regionPalettes = computed(() => {
 // Once the scene holds its meshes, and lets go of each as it goes. The collider reads the group's matrices, so it is
 // Made here rather than reached through a template ref's readonly proxy
 const landmarksGroup = new Group();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 // One material for each kind of landmark, made once and shared by every landmark of it, each mesh carrying what tells
 // It from the rest: a building's or a statue's part its surface, a tree's mesh how far its impostor has faded in over
 // It

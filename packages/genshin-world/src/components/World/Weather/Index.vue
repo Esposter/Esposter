@@ -12,7 +12,6 @@ import type {
 } from "genshin-engine";
 import type { HemisphereLight, Vector3 } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { getChillWeatherSettings } from "#src/services/snezhnaya/getChillWeatherSettings";
 import { useLoop, useTres } from "@tresjs/core";
 import { watchImmediate } from "@vueuse/core";
@@ -42,6 +41,7 @@ import {
 import { Color, MathUtils, Mesh } from "three";
 import { uniform } from "three/tsl";
 import { watch } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The cloud coverage and fog density the region holds clear, which a weather raises and never lowers
@@ -84,7 +84,7 @@ const { camera } = useTres();
 const { onBeforeRender } = useLoop();
 const precipitationUniforms = createPrecipitationUniforms();
 const weatherTargets = { fogUniforms, lightUniforms, precipitationUniforms, skyUniforms };
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const precipitationMesh = new Mesh(
   own(createPrecipitationGeometry(PRECIPITATION_COUNT)),
   own(createPrecipitationMaterial({ lightUniforms, precipitationUniforms, windUniforms })),

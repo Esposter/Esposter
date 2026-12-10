@@ -12,7 +12,6 @@ import type {
 } from "genshin-engine";
 import type { DataTexture } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import {
   GRASS_BLADE_SEGMENT_COUNT,
   GRASS_CAPTURE_SIZE,
@@ -32,6 +31,7 @@ import {
 } from "genshin-engine";
 import { Matrix4, Mesh, Vector2, Vector3 } from "three";
 import { uniform } from "three/tsl";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   bladeHeight: number;
@@ -70,7 +70,7 @@ const {
 } = defineProps<Props>();
 const { camera, renderer, scene } = useTres();
 const { onBeforeRender } = useLoop();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const cameraGround = uniform(new Vector2());
 const density = uniform(QualityTierSettingsMap[qualityTier].grassDensity);
 // One mesh a ring, each a single draw of the blades its culling pass keeps, the pass's indirect count sizing the draw.

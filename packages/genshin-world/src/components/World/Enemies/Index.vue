@@ -16,7 +16,6 @@ import type { DataTexture, Scene } from "three";
 import { useEnemyCampLocks } from "#src/composables/useEnemyCampLocks";
 import { useEnemySimulation } from "#src/composables/useEnemySimulation";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { computeEnemySightColor } from "#src/services/elementalSight/computeEnemySightColor";
 import { createSightProxy } from "#src/services/elementalSight/createSightProxy";
 import {
@@ -39,6 +38,7 @@ import { useLoop } from "@tresjs/core";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
 import { onUnmounted } from "vue";
+import { useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The moments the defeated bosses fell, by their spawn keys, as the save holds them: each boss stays down from its
@@ -124,7 +124,7 @@ const emit = defineEmits<{
   strike: [enemy: Enemy, taunt: KitTaunt | undefined];
 }>();
 const { onBeforeRender } = useLoop();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const campLocks = useEnemyCampLocks((locks) => emit("campLocks", locks));
 const { getCampEnemyTypes, getEnemyCamps, spawnKeyDefeatedAtMap } = useEnemySpawns({
   bossDefeatMap,

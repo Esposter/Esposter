@@ -14,7 +14,6 @@ import type { LoginWalkway } from "#src/models/login/LoginWalkway";
 import type { CloudLayerTextureProfiles, GameBloomStructure, QualityTier } from "genshin-engine";
 import type { EulerOrder } from "three";
 
-import { useOwnedResources } from "#src/composables/useOwnedResources";
 import { usePostPipeline } from "#src/composables/usePostPipeline";
 import { useSceneExports } from "#src/composables/useSceneExports";
 import { LoginPartFamily } from "#src/models/login/LoginPartFamily";
@@ -136,6 +135,7 @@ import {
   vec4,
 } from "three/tsl";
 import { MeshBasicNodeMaterial } from "three/webgpu";
+import { useSceneOwned } from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -251,7 +251,7 @@ const isWalkwayDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Walk
 const isTowersDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Towers));
 const isBridgesDrawn = computed(() => checkIsOwnFamilyDrawn(LoginPartFamily.Bridges));
 const { camera, scene, sizes } = useTres();
-const { own } = useOwnedResources();
+const { own } = useSceneOwned();
 const cameraFov = computed(() => getLoginCameraFov(sizes.aspectRatio.value));
 const { onRender } = useLoop();
 const lightUniforms = createLightUniforms();
