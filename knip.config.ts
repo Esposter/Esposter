@@ -43,9 +43,6 @@ const knipConfiguration: KnipConfig = {
       ignore: ["app/assets/dungeons/tilesets/**/*.tsx", "public/**", "shared/generated/**"],
       ignoreDependencies: [
         "@iconify-json/.+",
-        // `tresjs-nuxt` registers the components of every `@tresjs` package the app declares, so the templates name
-        // Cientos's components and nothing imports the package
-        "@tresjs/cientos",
         // The PWA engine's register code is a virtual module that imports it, which Vite resolves from the app's root,
         // So the app declares it and nothing in the app imports it (vite-pwa/unplugin-pwa#48)
         "@vite-pwa/workbox-window",

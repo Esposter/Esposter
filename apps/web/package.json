@@ -90,7 +90,6 @@
     "@tiptap/static-renderer": "catalog:",
     "@tiptap/suggestion": "catalog:",
     "@tiptap/vue-3": "catalog:",
-    "@tresjs/cientos": "catalog:",
     "@tresjs/core": "catalog:",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",
@@ -141,6 +140,7 @@
     "vue-pdfjs-headless": "workspace:*",
     "vue-phaserjs": "workspace:*",
     "vue-survey-engine-headless": "workspace:*",
+    "vue-threejs-headless": "workspace:*",
     "write-excel-file": "catalog:",
     "zod": "catalog:"
   },

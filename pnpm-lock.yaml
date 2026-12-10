@@ -349,9 +349,6 @@ catalogs:
     '@tiptap/vue-3':
       specifier: ^3.35.2
       version: 3.35.2
-    '@tresjs/cientos':
-      specifier: ^5.13.0
-      version: 5.13.0
     '@tresjs/core':
       specifier: ^5.12.0
       version: 5.12.0
@@ -686,7 +683,7 @@ overrides:
   '@vue/shared': ^3.6.0-rc.18
   vue-threejs-headless>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
 
-packageExtensionsChecksum: sha256-G1x3T1neSv9dUIdtazCGOjtSMrVfOvUGYpRoocSdmtY=
+packageExtensionsChecksum: sha256-jMCXwFAHP37Tuf4sOtcT8VU5yq0kC2ZGkLyHbBtZFF0=
 
 importers:
 
@@ -966,9 +963,6 @@ importers:
       '@tiptap/vue-3':
         specifier: 'catalog:'
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.6.0-rc.18(typescript@6.0.3))
-      '@tresjs/cientos':
-        specifier: 'catalog:'
-        version: 5.13.0(@tresjs/core@5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3)))(@types/three@0.187.0)(react@19.3.1)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
       '@tresjs/core':
         specifier: 'catalog:'
         version: 5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
@@ -1119,6 +1113,9 @@ importers:
       vue-survey-engine-headless:
         specifier: workspace:*
         version: link:../../packages/vue-survey-engine-headless
+      vue-threejs-headless:
+        specifier: workspace:*
+        version: link:../../packages/vue-threejs-headless
       write-excel-file:
         specifier: 'catalog:'
         version: 4.1.10(bare-buffer@3.7.4)
@@ -5644,14 +5641,6 @@ packages:
       '@tiptap/pm': 3.35.2
       vue: ^3.0.0
 
-  '@tresjs/cientos@5.13.0':
-    resolution: {integrity: sha512-tLnLX36q462irR7b3bmq3Eq/R5tn2KIFucbjoi8SHjsGca/B819Ut9Q/1zpCdGSLE8xjxrxg/cqYPJqJYVkxng==}
-    peerDependencies:
-      '@tresjs/core': ^5.9.1
-      '@types/three': '*'
-      three: '>=0.133'
-      vue: '>=3.5.17'
-
   '@tresjs/core@5.12.0':
     resolution: {integrity: sha512-/rgHB6IFQURu7+A1RmZAKCSmANe5O6MHTtnI3iu+uhVHxrdm+YXGMZ3rpY2v0FQVSscf6ZfkP2W5cVkmeNQTWQ==}
     peerDependencies:
@@ -5786,9 +5775,6 @@ packages:
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
 
-  '@types/draco3d@1.4.10':
-    resolution: {integrity: sha512-AX22jp8Y7wwaBgAixaSvkoG4M/+PlAcm3Qs4OW8yT9DM4xUpWKeFhLueTAyZF39pviAdcDdeJoACapiAceqNcw==}
-
   '@types/esquery@1.5.4':
     resolution: {integrity: sha512-yYO4Q8H+KJHKW1rEeSzHxcZi90durqYgWVfnh5K6ZADVBjBv2e1NEveYX5yT2bffgN7RqzH3k9930m+i2yBoMA==}
 
@@ -5821,9 +5807,6 @@ packages:
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
-
-  '@types/offscreencanvas@2019.7.3':
-    resolution: {integrity: sha512-ieXiYmgSRXUDeOntE1InxjWyvEelZGP63M+cGuquuRLuIKKT1osnkXjxev9B7d1nXSug5vpunx+gNlbVxMlC9A==}
 
   '@types/parse-path@7.0.3':
     resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
@@ -6931,13 +6914,6 @@ packages:
     resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
     engines: {node: '>=6'}
 
-  camera-controls@3.1.2:
-    resolution: {integrity: sha512-xkxfpG2ECZ6Ww5/9+kf4mfg1VEYAoe9aDSY+IwF0UEs7qEzwy0aVRfs2grImIECs/PoBtWFrh7RXsQkwG922JA==}
-    engines: {node: '>=22.0.0', npm: '>=10.5.1'}
-    peerDependencies:
-      '@types/three': '*'
-      three: '>=0.126.1'
-
   caniuse-api@3.0.0:
     resolution: {integrity: sha512-bsTwuIg/BZZK/vreVTYYbSWoe2F+71P7K5QGEX+pT250DZbfU1MQ5prOKpPR+LL6uWKK3KMwMCAS74QB3Um1uw==}
 
@@ -7423,9 +7399,6 @@ packages:
     engines: {node: '>=12'}
     hasBin: true
 
-  draco3d@1.5.9:
-    resolution: {integrity: sha512-MqC0eAfW5gPATGY3GABIyFWpHwdDGAyewTdek5R/e+mhI9ZDUMKb2mTDkTMUW0+Vm7an+ThEMUop3+svS72Uug==}
-
   drizzle-kit@1.0.0-rc.6:
     resolution: {integrity: sha512-UNwJcuwG8Iw/5M/aKmmzaX61OQgX+gj87MIEZE4J/2pSDCnQJHjhFhmPq8YNHAHnY81bbGsqiWxlyiybDD1E/g==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -7848,9 +7821,6 @@ packages:
 
   fetchdts@0.2.2:
     resolution: {integrity: sha512-K1uYQ9JMv2/r7gCMC+J8uX1YfRqakhgq0/38nvlDNgJf0DUif/Qhu+Za8j+cH2JMauziN0YO2QfcoVvSdfzgzQ==}
-
-  fflate@0.6.11:
-    resolution: {integrity: sha512-3JyEFWGjFn7zHmoa9+zG1BmW7X2okcmAB+0Cnu9UFbVs/jCBnl2A8o065ZlXiw145K3eBM3uLuzrYXC0RK7eDg==}
 
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
@@ -9850,9 +9820,6 @@ packages:
     resolution: {integrity: sha512-7Hc+IvlQ7hlaIfQFZnxlRl0jnpWq2qwibORBhQYIb0QbNtuicc5ZxvKkVT71HJ4Py1wSZ/3VR1r8LfkCtoCzhw==}
     engines: {node: '>=12.0.0'}
 
-  potpack@1.0.2:
-    resolution: {integrity: sha512-choctRBIV9EMT9WGAZHn3V7t0Z2pMQyl0EZE6pFc/6ml3ssw7Dlf/oAOvFwjm1HVsqfQN8GfeFyJ+d8tRzqueQ==}
-
   powershell-utils@0.2.1:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
     engines: {node: '>=20'}
@@ -10339,17 +10306,6 @@ packages:
     resolution: {integrity: sha512-QUiRf1+u9wPTL/76GTYlKttDEBWV1ga9ZXW8BG6kfdeyyM8LGPix9gROyg9V2+P0xNyF3X2Go526xKFdMZrHSQ==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  stats-gl@4.2.3:
-    resolution: {integrity: sha512-XxDFKl4kpB9siOTQ5szzT095uvJjj6Q3KLd7AbaceH8lJzRTnFARhBt4AnqKOpdY37iJGK+2H8W9bntMIUghYw==}
-    peerDependencies:
-      three: '*'
-    peerDependenciesMeta:
-      three:
-        optional: true
-
-  stats.js@0.17.0:
-    resolution: {integrity: sha512-hNKz8phvYLPEcRkeG1rsGmV5ChMjKDAWU7/OJJdDErPBNChQXxCo3WZurGpnWc6gZhAzEPFad1aVgyOANH1sMw==}
-
   statuses@2.0.2:
     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
     engines: {node: '>= 0.8'}
@@ -10470,36 +10426,11 @@ packages:
   text-decoder@1.2.7:
     resolution: {integrity: sha512-vlLytXkeP4xvEq2otHeJfSQIRyWxo/oZGEbXrtEEF9Hnmrdly59sUbzZ/QgyWuLYHctCHxFF4tRQZNQ9k60ExQ==}
 
-  three-custom-shader-material@6.4.0:
-    resolution: {integrity: sha512-dIbkwX1P4DcHMOZrywW+/TDp5qJhlyU6NP/2kmHw91UqC+TrK4JSBtAV3qGc6UnkqSOmR1i0O+Yz5EnTp2aQ1g==}
-    peerDependencies:
-      '@react-three/fiber': '>=8.0'
-      '@types/three': '*'
-      react: '>=18.0'
-      three: '>=0.159'
-    peerDependenciesMeta:
-      '@react-three/fiber':
-        optional: true
-      react:
-        optional: true
-
   three-mesh-bvh@0.10.1:
     resolution: {integrity: sha512-iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==}
     peerDependencies:
       '@types/three': '*'
       three: '>= 0.159.0'
-
-  three-mesh-bvh@0.9.18:
-    resolution: {integrity: sha512-S76hOBnsSG4jsuEyCu98K63klONG4NwJANabPY1LUD5l7oUgu2xtKC0IwnX/XyPzo4YZ1D7ZU+gHVA479UdQmA==}
-    peerDependencies:
-      '@types/three': '*'
-      three: '>= 0.159.0'
-
-  three-stdlib@2.36.1:
-    resolution: {integrity: sha512-XyGQrFmNQ5O/IoKm556ftwKsBg11TIb301MB5dWNicziQBEs2g3gtOYIf7pFiLa0zI2gUwhtCjv9fmjnxKZ1Cg==}
-    peerDependencies:
-      '@types/three': '*'
-      three: '>=0.128.0'
 
   three@0.187.0:
     resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
@@ -15181,23 +15112,6 @@ snapshots:
       '@tiptap/extension-bubble-menu': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/extension-floating-menu': 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
 
-  '@tresjs/cientos@5.13.0(@tresjs/core@5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3)))(@types/three@0.187.0)(react@19.3.1)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))':
-    dependencies:
-      '@tresjs/core': 5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))
-      '@types/three': 0.187.0
-      '@vueuse/core': 15.1.0(vue@3.6.0-rc.18(typescript@6.0.3))
-      camera-controls: 3.1.2(@types/three@0.187.0)(three@0.187.0)
-      stats-gl: 4.2.3(three@0.187.0)
-      stats.js: 0.17.0
-      three: 0.187.0
-      three-custom-shader-material: 6.4.0(@types/three@0.187.0)(react@19.3.1)(three@0.187.0)
-      three-mesh-bvh: 0.9.18(@types/three@0.187.0)(three@0.187.0)
-      three-stdlib: 2.36.1(@types/three@0.187.0)(three@0.187.0)
-      vue: 3.6.0-rc.18(typescript@6.0.3)
-    transitivePeerDependencies:
-      - '@react-three/fiber'
-      - react
-
   '@tresjs/core@5.12.0(@types/three@0.187.0)(three@0.187.0)(vue@3.6.0-rc.18(typescript@6.0.3))':
     dependencies:
       '@pmndrs/pointer-events': 6.6.32(@types/three@0.187.0)(three@0.187.0)
@@ -15283,8 +15197,6 @@ snapshots:
 
   '@types/deep-eql@4.0.2': {}
 
-  '@types/draco3d@1.4.10': {}
-
   '@types/esquery@1.5.4':
     dependencies:
       '@types/estree': 1.0.11
@@ -15319,8 +15231,6 @@ snapshots:
   '@types/node@26.6.11':
     dependencies:
       undici-types: 8.9.0
-
-  '@types/offscreencanvas@2019.7.3': {}
 
   '@types/parse-path@7.0.3': {}
 
@@ -16713,11 +16623,6 @@ snapshots:
 
   callsites@3.1.0: {}
 
-  camera-controls@3.1.2(@types/three@0.187.0)(three@0.187.0):
-    dependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
-
   caniuse-api@3.0.0:
     dependencies:
       browserslist: 4.29.6
@@ -17221,8 +17126,6 @@ snapshots:
 
   dotenv@18.0.10: {}
 
-  draco3d@1.5.9: {}
-
   drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261208.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))(oxc-parser@0.162.0):
     optionalDependencies:
       drizzle-orm: 1.0.0-rc.6(@cloudflare/workers-types@5.20261208.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
@@ -17518,8 +17421,6 @@ snapshots:
       picomatch: 4.0.7
 
   fetchdts@0.2.2: {}
-
-  fflate@0.6.11: {}
 
   fflate@0.8.4: {}
 
@@ -20316,8 +20217,6 @@ snapshots:
       posthtml-parser: 0.11.0
       posthtml-render: 3.1.0
 
-  potpack@1.0.2: {}
-
   powershell-utils@0.2.1: {}
 
   pretty-format@27.5.1:
@@ -20894,12 +20793,6 @@ snapshots:
     dependencies:
       minipass: 7.1.3
 
-  stats-gl@4.2.3(three@0.187.0):
-    optionalDependencies:
-      three: 0.187.0
-
-  stats.js@0.17.0: {}
-
   statuses@2.0.2: {}
 
   std-env@4.3.0: {}
@@ -21040,32 +20933,9 @@ snapshots:
     transitivePeerDependencies:
       - react-native-b4a
 
-  three-custom-shader-material@6.4.0(@types/three@0.187.0)(react@19.3.1)(three@0.187.0):
-    dependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
-    optionalDependencies:
-      react: 19.3.1
-
   three-mesh-bvh@0.10.1(@types/three@0.187.0)(three@0.187.0):
     dependencies:
       '@types/three': 0.187.0
-      three: 0.187.0
-
-  three-mesh-bvh@0.9.18(@types/three@0.187.0)(three@0.187.0):
-    dependencies:
-      '@types/three': 0.187.0
-      three: 0.187.0
-
-  three-stdlib@2.36.1(@types/three@0.187.0)(three@0.187.0):
-    dependencies:
-      '@types/draco3d': 1.4.10
-      '@types/offscreencanvas': 2019.7.3
-      '@types/three': 0.187.0
-      '@types/webxr': 0.5.24
-      draco3d: 1.5.9
-      fflate: 0.6.11
-      potpack: 1.0.2
       three: 0.187.0
 
   three@0.187.0: {}
