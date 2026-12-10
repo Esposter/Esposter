@@ -42,14 +42,14 @@ describe(getDisplayText, () => {
   test("renders a column with no format chosen as its raw value", () => {
     expect.hasAssertions();
 
-    expect(getDisplayText(1, createNumberColumn(name))).toBe("1");
+    expect(getDisplayText(0, createNumberColumn(name))).toBe("0");
   });
 
   test("renders a column type that has no format at all as its raw value", () => {
     expect.hasAssertions();
 
     expect(getDisplayText("a", createColumn(name))).toBe("a");
-    expect(getDisplayText(1, createComputedColumn(name, ""))).toBe("1");
+    expect(getDisplayText(0, createComputedColumn(name, ""))).toBe("0");
   });
 
   test("renders an empty cell as empty text", () => {
