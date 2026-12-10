@@ -47,9 +47,9 @@ describe(resolveBlessingArtifactSetIds, () => {
     expect.hasAssertions();
 
     expect(() =>
-      resolveBlessingArtifactSetIds({ 1: ["Unknown Set"] }, reliquarySets, equipAffixes, textMap),
+      resolveBlessingArtifactSetIds({ 1: ["a"] }, reliquarySets, equipAffixes, textMap),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: reliquary sets, names 0 sets as Unknown Set]`,
+      `[InvalidOperationError: Invalid operation: Read, name: reliquary sets, names 0 sets as a]`,
     );
   });
 });

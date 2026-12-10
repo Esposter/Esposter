@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 describe(readStaleRows, () => {
   const INSTALL_VERSION = "7.1.0";
   const OLD_VERSION = "7.0.0";
-  const COMMAND = "extract windrise";
+  const COMMAND = "extract a";
   let directory: string;
 
   beforeEach(() => {
@@ -24,7 +24,7 @@ describe(readStaleRows, () => {
   test("an output stamped with another game version is listed under its command", async () => {
     expect.hasAssertions();
 
-    const folder = join(directory, "windrise");
+    const folder = join(directory, "a");
     mkdirSync(folder);
     writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp(COMMAND, OLD_VERSION)));
 
@@ -36,7 +36,7 @@ describe(readStaleRows, () => {
   test("a current install lists nothing", async () => {
     expect.hasAssertions();
 
-    const folder = join(directory, "windrise");
+    const folder = join(directory, "a");
     mkdirSync(folder);
     writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp(COMMAND, INSTALL_VERSION)));
 
@@ -46,7 +46,7 @@ describe(readStaleRows, () => {
   test("a stamp that cannot be read is listed with no game version", async () => {
     expect.hasAssertions();
 
-    const folder = join(directory, "windrise");
+    const folder = join(directory, "a");
     const stampPath = join(folder, PROVENANCE_NAME);
     mkdirSync(folder);
     writeFileSync(stampPath, "{");

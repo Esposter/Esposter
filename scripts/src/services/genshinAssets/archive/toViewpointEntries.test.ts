@@ -5,8 +5,8 @@ import { describe, expect, test } from "vitest";
 
 describe(toViewpointEntries, () => {
   const englishTextMap = new Map([
-    ["1", "Cliff"],
-    ["3", "Bridge"],
+    ["1", "a"],
+    ["3", "b"],
   ]);
 
   test("keeps the viewpoints whose English name is held, in the codex's order, with their group and config id", () => {

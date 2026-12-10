@@ -37,37 +37,37 @@ describe(planStaleRows, () => {
 
     const extractedDirectory = join(directory, "extracted");
     const worldDirectory = join(directory, "world");
-    mkdirSync(join(extractedDirectory, "windrise"), { recursive: true });
+    mkdirSync(join(extractedDirectory, "a"), { recursive: true });
     mkdirSync(worldDirectory);
     writeFileSync(
-      join(extractedDirectory, "windrise", PROVENANCE_NAME),
-      JSON.stringify(createStamp("extract windrise", OLD_VERSION)),
+      join(extractedDirectory, "a", PROVENANCE_NAME),
+      JSON.stringify(createStamp("extract a", OLD_VERSION)),
     );
     writeFileSync(
-      getSidecarPath(join(worldDirectory, "windrise.json")),
-      JSON.stringify(createStamp("record windrise.json", OLD_VERSION)),
+      getSidecarPath(join(worldDirectory, "b.json")),
+      JSON.stringify(createStamp("record b.json", OLD_VERSION)),
     );
 
     const rows = await readStaleRows(INSTALL_VERSION, [worldDirectory, extractedDirectory], []);
 
     expect(planStaleRows(rows)).toStrictEqual([
-      { commands: ["extract windrise"], heading: "Extractions" },
-      { commands: ["record windrise.json"], heading: "Fits" },
+      { commands: ["extract a"], heading: "Extractions" },
+      { commands: ["record b.json"], heading: "Fits" },
     ]);
   });
 
   test("a command no kind lists is planned last under its own heading", async () => {
     expect.hasAssertions();
 
-    const folder = join(directory, "windrise");
+    const folder = join(directory, "a");
     mkdirSync(folder);
-    writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp("extract windrise", OLD_VERSION)));
+    writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp("extract a", OLD_VERSION)));
     writeFileSync(getSidecarPath(join(directory, "new.json")), JSON.stringify(createStamp("new-command", OLD_VERSION)));
 
     const rows = await readStaleRows(INSTALL_VERSION, [directory], []);
 
     expect(planStaleRows(rows)).toStrictEqual([
-      { commands: ["extract windrise"], heading: "Extractions" },
+      { commands: ["extract a"], heading: "Extractions" },
       { commands: ["new-command"], heading: "Commands no kind lists" },
     ]);
   });

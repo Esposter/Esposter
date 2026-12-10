@@ -5,9 +5,9 @@ import { describe, expect, test } from "vitest";
 
 describe(toArchiveEntries, () => {
   const englishTextMap = new Map([
-    ["1", "Sword"],
-    ["3", "Bow"],
-    ["4", "A sword."],
+    ["1", "a"],
+    ["3", "b"],
+    ["4", "c"],
   ]);
 
   test("keeps the candidates whose English name is held, in the codex's order", () => {

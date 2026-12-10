@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 // A stand-in for findAreaAt: the west of x = 50 is one area, the east another, and past z = 100 no area holds the point
 const areaIdAt = (x: number, z: number): string | undefined => {
   if (z > 100) return undefined;
-  return x < 50 ? "area-west" : "area-east";
+  return x < 50 ? "a" : "b";
 };
 
 describe(buildEnemyCamps, () => {
@@ -18,9 +18,9 @@ describe(buildEnemyCamps, () => {
     const camps = buildEnemyCamps(
       "mondstadt",
       [
-        { id: "enemy-1", kind: firstKind, position: { x: 0, z: 0 } },
-        { id: "enemy-2", kind: firstKind, position: { x: 2, z: 0 } },
-        { id: "enemy-3", kind: secondKind, position: { x: 1, z: 1 } },
+        { id: "a", kind: firstKind, position: { x: 0, z: 0 } },
+        { id: "b", kind: firstKind, position: { x: 2, z: 0 } },
+        { id: "c", kind: secondKind, position: { x: 1, z: 1 } },
       ],
       areaIdAt,
     );
@@ -37,15 +37,15 @@ describe(buildEnemyCamps, () => {
     const camps = buildEnemyCamps(
       "mondstadt",
       [
-        { id: "enemy-1", kind: firstKind, position: { x: 0, z: 0 } },
-        { id: "enemy-2", kind: firstKind, position: { x: 80, z: 0 } },
+        { id: "a", kind: firstKind, position: { x: 0, z: 0 } },
+        { id: "b", kind: firstKind, position: { x: 80, z: 0 } },
       ],
       areaIdAt,
     );
 
     expect(camps.map(({ areaId, id }) => ({ areaId, id }))).toStrictEqual([
-      { areaId: "area-west", id: "mondstadt-camp-enemy-1" },
-      { areaId: "area-east", id: "mondstadt-camp-enemy-2" },
+      { areaId: "a", id: "mondstadt-camp-a" },
+      { areaId: "b", id: "mondstadt-camp-b" },
     ]);
   });
 
@@ -55,12 +55,12 @@ describe(buildEnemyCamps, () => {
     const camps = buildEnemyCamps(
       "mondstadt",
       [
-        { id: "enemy-1", kind: firstKind, position: { x: 0, z: 200 } },
-        { id: "enemy-2", kind: firstKind, position: { x: 0, z: 0 } },
+        { id: "a", kind: firstKind, position: { x: 0, z: 200 } },
+        { id: "b", kind: firstKind, position: { x: 0, z: 0 } },
       ],
       areaIdAt,
     );
 
-    expect(camps.flatMap(({ members }) => members.map(({ id }) => id))).toStrictEqual(["enemy-2"]);
+    expect(camps.flatMap(({ members }) => members.map(({ id }) => id))).toStrictEqual(["b"]);
   });
 });
