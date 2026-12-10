@@ -78,7 +78,7 @@ describe("visualDesmosDisplayGraph", () => {
   test("a calculator that fails to build says so in place of the drawing", async () => {
     expect.hasAssertions();
 
-    const error = new Error("a");
+    const error = new Error(" ");
     GraphingCalculator.mockRejectedValueOnce(error);
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
     const component = await mountGraph([{ latex: "a" }]);

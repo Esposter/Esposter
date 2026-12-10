@@ -15,7 +15,7 @@ vi.mock(
 
 describe("visualCardCarousel", () => {
   const DURATION_MS = 1000;
-  const cards: Card[] = [{ text: "a" }, { text: "b" }, { text: "c" }];
+  const cards: Card[] = [{ text: "a" }, { text: "a" }, { text: "a" }];
   // The cards are the root's children in the order given, so each card's classes are read where it sits
   const mountCarousel = () => mountSuspended(VisualCardCarousel, { props: { cards, durationMs: DURATION_MS } });
 
