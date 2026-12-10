@@ -13,8 +13,8 @@ describe(getRecordWriter, () => {
   test("a record with no writer is refused", () => {
     expect.hasAssertions();
 
-    expect(() => getRecordWriter("transfer/mondstadt-gate-walls.zip")).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: transfer/mondstadt-gate-walls.zip, has no row in the record table, so no command writes it and it cannot be packed]`,
+    expect(() => getRecordWriter("a")).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, has no row in the record table, so no command writes it and it cannot be packed]`,
     );
   });
 });
