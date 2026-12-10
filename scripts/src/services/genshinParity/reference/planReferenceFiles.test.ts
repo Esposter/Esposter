@@ -12,7 +12,7 @@ import { describe, expect, test } from "vitest";
 describe(planReferenceFiles, () => {
   const SCREEN_NAME = "FooScreen";
   const SCREEN_DIRECTORY = "Foo/Screen";
-  const VARIANT = "artifacts";
+  const VARIANT = "a";
   const REGION = { height: 0, width: 0, x: 0, y: 0 };
   const PROPS = {};
   const NO_COMMITTED_BESIDE = new Map<string, string[]>();

@@ -1,5 +1,6 @@
 import { packScratchImage } from "#src/services/genshinParity/reference/packScratchImage";
 import { readEntryImage } from "#src/services/genshinParity/reference/readEntryImage";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -32,7 +33,7 @@ describe(readEntryImage, () => {
   };
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "a-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     scratchPath = join(directory, "scratch.png");
     committedPath = join(directory, "committed.webp");
   });
