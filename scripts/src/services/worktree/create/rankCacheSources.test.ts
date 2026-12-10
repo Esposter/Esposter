@@ -7,11 +7,11 @@ describe(rankCacheSources, () => {
 
     expect(
       rankCacheSources([
-        { changedDirectories: 2, path: "/worktrees/newest-but-changed", recordedAt: 300 },
-        { changedDirectories: 0, path: "/worktrees/older", recordedAt: 100 },
-        { changedDirectories: 0, path: "/worktrees/newer", recordedAt: 200 },
+        { changedDirectories: 2, path: "/worktrees/a", recordedAt: 300 },
+        { changedDirectories: 0, path: "/worktrees/b", recordedAt: 100 },
+        { changedDirectories: 0, path: "/worktrees/c", recordedAt: 200 },
       ]),
-    ).toStrictEqual(["/worktrees/newer", "/worktrees/older", "/worktrees/newest-but-changed"]);
+    ).toStrictEqual(["/worktrees/c", "/worktrees/b", "/worktrees/a"]);
   });
 
   test("ranks none when there is no candidate", () => {
