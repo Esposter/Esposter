@@ -19,6 +19,8 @@ export const AGENT_WORKTREES_DIRECTORY: string = `${AGENT_DIRECTORY}/worktrees`;
 // Design pages' Key Files tables write them, so the citations suite resolves them and the citation sync rewrites them.
 export const APP_RELATIVE_PREFIXES = ["app/", "configuration/", "public/", "scripts/", "server/", "shared/"] as const;
 export const DISTRIBUTION_DIRECTORY = "dist";
+// Where a package with a server build writes it: inside `dist`, so the client build's clean leaves it alone
+export const SERVER_BUILD_DIRECTORY: string = `${DISTRIBUTION_DIRECTORY}/server`;
 // Where the coverage shards find the durations the last run recorded, merged over every shard by CI
 export const TEST_TIMINGS_PATH = ".vitest/timings.json";
 // Where each shard's own record goes, under its shard number, before CI merges them into `TEST_TIMINGS_PATH`
