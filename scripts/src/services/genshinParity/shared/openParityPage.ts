@@ -29,6 +29,8 @@ declare global {
   interface Window {
     // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
     parityFrameRequested?: boolean;
+    // Moves a held frame clock on by the milliseconds given, where `isFrameClockHeld` holds it
+    parityStepFrameClock: (ms: number) => void;
   }
 }
 // The parity page on one screen, at the game's interface height and the reference's aspect, drawn at the reference's
@@ -42,6 +44,7 @@ export const openParityPage = async ({
   height,
   isBackdropBlurred,
   isClockFaked,
+  isFrameClockHeld,
   isFrameRateUnlimited,
   motion,
   pageRoot,
@@ -166,6 +169,17 @@ export const openParityPage = async ({
           return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
         };
       }, PARITY_RANDOM_SEED);
+      // A held frame clock stands still through the load: the frames a page draws before it is ready move nothing their
+      // Animations read, since the time each reads is `performance.now`, and the number of those frames depends on how
+      // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`)
+      if (isFrameClockHeld)
+        await page.addInitScript(() => {
+          let heldNow = 0;
+          performance.now = () => heldNow;
+          window.parityStepFrameClock = (ms: number) => {
+            heldNow += ms;
+          };
+        });
     }
     const pageUrl = pageRoot ?? (await resolveParityPageRoot());
     // Opened at its load event rather than once idle, so a fetch the page issues after ready is not in the readings the

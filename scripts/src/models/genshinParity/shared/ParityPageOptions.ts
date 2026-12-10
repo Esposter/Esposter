@@ -12,6 +12,9 @@ export interface ParityPageOptions {
   isBackdropBlurred?: boolean;
   // Whether the page's clock is faked, moved on only by the caller, and its timers and frames with it
   isClockFaked?: boolean;
+  // Whether the page's `performance.now` stands still until the caller moves it on (`parityStepFrameClock`), for a
+  // Scene whose animations read it, so the frames drawn before the caller steps it move none of them. Needs `isClockFaked`
+  isFrameClockHeld?: boolean;
   // Whether frames are drawn as fast as they can be rather than at the display's refresh, for a frame's time to be read
   isFrameRateUnlimited?: boolean;
   // The motion the page holds at its start, for a shot at times
