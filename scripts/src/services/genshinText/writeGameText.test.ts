@@ -30,7 +30,7 @@ describe(writeGameText, () => {
   beforeEach(() => {
     vi.mocked(readManualTextMap).mockReturnValue(new Map());
     vi.mocked(readSdkText).mockReturnValue(new Map());
-    vi.mocked(readTextMap).mockReturnValue(new Map([["1", "text"]]));
+    vi.mocked(readTextMap).mockReturnValue(new Map([["1", "a"]]));
     vi.mocked(readVoiceLineFetters).mockReturnValue(new Map());
   });
 
