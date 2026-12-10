@@ -11,7 +11,7 @@ describe(readFileRange, () => {
 
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), "read-file-range-"));
-    path = join(directory, "package.pck");
+    path = join(directory, "a");
     writeFileSync(path, Buffer.from([0, 1, 2, 3, 4, 5]));
   });
 
@@ -32,8 +32,8 @@ describe(readFileRange, () => {
 
     await using file = await open(path);
 
-    await expect(readFileRange(file, "package.pck", 4, 4)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: package.pck, ends before byte 8]`,
+    await expect(readFileRange(file, "a", 4, 4)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: a, ends before byte 8]`,
     );
   });
 });
