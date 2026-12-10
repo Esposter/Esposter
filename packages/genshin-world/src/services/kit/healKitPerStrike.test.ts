@@ -23,7 +23,7 @@ const createStrike = (context: KitContext, combatant: Combatant): KitStrike => (
 });
 
 describe(healKitPerStrike, () => {
-  const RESOURCE_ID = "test-heals";
+  const RESOURCE_ID = "a";
   const MAXIMUM_HEALS = 5;
   const HEAL_HEALTH_SHARE = 0.05;
   const MAX_HEALTH = 16_000;
