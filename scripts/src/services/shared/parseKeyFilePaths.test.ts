@@ -1,24 +1,25 @@
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { parseKeyFilePaths } from "#src/services/shared/parseKeyFilePaths";
 import { describe, expect, test } from "vitest";
 
 describe(parseKeyFilePaths, () => {
   const PROPOSAL = [
     "---",
-    "title: Archive",
+    `title: ${TEST_FILENAME}`,
     "---",
     "",
-    "Lead paragraph with `packages/not-a-key-file.ts` in prose.",
+    `\`${TEST_FILENAME}/${TEST_FILENAME}\``,
     "",
     "## Shape",
     "",
-    "| `packages/elsewhere.ts` | a table outside the key files |",
+    `| \`${TEST_FILENAME}/${TEST_FILENAME}/${TEST_FILENAME}\` | ${TEST_FILENAME} |`,
     "",
     "## Key files",
     "",
     "| File | Role |",
     "| --- | --- |",
-    "| `packages/genshin-world/src/services/archive/openArchiveBook.ts` | opens a book |",
-    "| `scripts/src/services/genshinAssets/archive/writeArchive.ts` | writes it |",
+    `| \`${TEST_FILENAME}\` | ${TEST_FILENAME} |`,
+    `| \`${TEST_FILENAME}/${TEST_FILENAME}\` | ${TEST_FILENAME} |`,
     "",
     "## Next",
   ].join("\n");
@@ -26,10 +27,7 @@ describe(parseKeyFilePaths, () => {
   test("reads the path each row of the Key files table opens on", () => {
     expect.hasAssertions();
 
-    expect(parseKeyFilePaths(PROPOSAL)).toStrictEqual([
-      "packages/genshin-world/src/services/archive/openArchiveBook.ts",
-      "scripts/src/services/genshinAssets/archive/writeArchive.ts",
-    ]);
+    expect(parseKeyFilePaths(PROPOSAL)).toStrictEqual([TEST_FILENAME, `${TEST_FILENAME}/${TEST_FILENAME}`]);
   });
 
   test("reads a Key files table with no rows as an empty list", () => {
@@ -41,6 +39,6 @@ describe(parseKeyFilePaths, () => {
   test("reads a proposal without a Key files table as having no table", () => {
     expect.hasAssertions();
 
-    expect(parseKeyFilePaths("## Shape\n\n| `a.ts` | x |")).toBeUndefined();
+    expect(parseKeyFilePaths("## Shape\n\n| `a` | a |")).toBeUndefined();
   });
 });
