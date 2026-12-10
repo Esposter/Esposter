@@ -9,7 +9,7 @@ describe(createElementSvg, () => {
 
     const element = document.createElement("div");
     element.style.color = "red";
-    element.textContent = "A node";
+    element.textContent = "a";
     vi.spyOn(window, "getComputedStyle").mockReturnValue(element.style);
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 120, 80));
     const { svg } = await createElementSvg(element);
@@ -19,7 +19,7 @@ describe(createElementSvg, () => {
 
     expect(svg.type).toBe(MimeType.Svg);
     expect(parsedSvg.documentElement.getAttribute("width")).toBe("120");
-    expect(exportedCanvas?.textContent).toBe("A node");
+    expect(exportedCanvas?.textContent).toBe("a");
     expect(exportedCanvas?.style.color).toBe("red");
   });
 });

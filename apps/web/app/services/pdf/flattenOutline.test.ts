@@ -21,20 +21,20 @@ describe(flattenOutline, () => {
   test("a nested entry follows its parent one level deeper", () => {
     expect.hasAssertions();
 
-    const outline = [createNode("Chapter 1", [createNode("Section 1.1")]), createNode("Chapter 2")];
+    const outline = [createNode("a", [createNode("b")]), createNode("c")];
 
     expect(flattenOutline(outline).map(({ depth, item, key }) => [key, depth, item.title])).toStrictEqual([
-      ["0", 0, "Chapter 1"],
-      ["0.0", 1, "Section 1.1"],
-      ["1", 0, "Chapter 2"],
+      ["0", 0, "a"],
+      ["0.0", 1, "b"],
+      ["1", 0, "c"],
     ]);
   });
 
   test("keys stay unique across depths and indexes past ten", () => {
     expect.hasAssertions();
 
-    const tenth = Array.from({ length: 10 }, (_value, index) => createNode(`Entry ${index}`));
-    const outline = [createNode("Parent", [createNode("Child")]), ...tenth];
+    const tenth = Array.from({ length: 10 }, (_value, index) => createNode("a"));
+    const outline = [createNode("a", [createNode("b")]), ...tenth];
     const keys = flattenOutline(outline).map(({ key }) => key);
 
     expect(new Set(keys).size).toBe(keys.length);
