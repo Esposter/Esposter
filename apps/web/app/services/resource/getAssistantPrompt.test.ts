@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(getAssistantPrompt, () => {
   const id = v7();
-  const line = "rename the heading";
+  const line = "a";
 
   test("names the resource by its id and type, then the line", () => {
     expect.hasAssertions();

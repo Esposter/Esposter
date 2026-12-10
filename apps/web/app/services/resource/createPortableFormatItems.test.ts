@@ -24,22 +24,22 @@ describe(createPortableFormatItems, () => {
     const [item] = createPortableFormatItems(
       "Import",
       UiIconMeaning.Upload,
-      [createFormat("Markdown")],
+      [createFormat("a")],
       PortableFormatKind.Import,
     );
 
-    expect(item?.title).toBe("Import Markdown");
+    expect(item?.title).toBe("Import a");
     expect(item?.children).toBeUndefined();
   });
 
   test("is one group named by its verb for several formats, each child running its own format against its own icon", async () => {
     expect.hasAssertions();
 
-    const csv = createFormat("Csv");
+    const csv = createFormat("a");
     const items = createPortableFormatItems(
       "Import",
       UiIconMeaning.Upload,
-      [csv, createFormat("Json")],
+      [csv, createFormat("")],
       PortableFormatKind.Import,
     );
     const [item] = items;
@@ -48,8 +48,8 @@ describe(createPortableFormatItems, () => {
     expect(items).toHaveLength(1);
     expect(item?.title).toBe("Import");
     expect(item?.children?.map(({ icon, title }) => ({ icon, title }))).toStrictEqual([
-      { icon: "i-test:Csv", title: "Csv" },
-      { icon: "i-test:Json", title: "Json" },
+      { icon: "i-test:a", title: "a" },
+      { icon: "i-test:", title: "" },
     ]);
     expect(csv.import).toHaveBeenCalledExactlyOnceWith();
   });

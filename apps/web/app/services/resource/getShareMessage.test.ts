@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 
 describe(getShareMessage, () => {
   const url = "";
-  const note = "note";
+  const note = "a";
   const link = `<p><a href="${url}" rel="noopener noreferrer" target="_blank">${url}</a></p>`;
 
   test.each(["", " "])("sends the bare link for a blank note %j", (blankNote) => {

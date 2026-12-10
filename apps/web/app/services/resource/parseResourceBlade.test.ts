@@ -14,6 +14,6 @@ describe(parseResourceBlade, () => {
   test("falls back to Overview for a segment no blade is named by", () => {
     expect.hasAssertions();
 
-    expect(parseResourceBlade("calender")).toBe(ResourceBladeType.Overview);
+    expect(parseResourceBlade("a")).toBe(ResourceBladeType.Overview);
   });
 });

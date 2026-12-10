@@ -82,7 +82,7 @@ describe("portableFormatMap", () => {
     expect.hasAssertions();
 
     trpcMsw.email.generateEmailHtml.query(() => {
-      throw new TRPCError({ code: "BAD_REQUEST", message: "mj-text is not allowed here" });
+      throw new TRPCError({ code: "BAD_REQUEST", message: " " });
     });
 
     await exportFormat("HTML")();
@@ -91,7 +91,7 @@ describe("portableFormatMap", () => {
     const { alerts } = storeToRefs(alertStore);
 
     expect(readDownloads()).toHaveLength(0);
-    expect(alerts.value.map(({ text }) => text)).toStrictEqual(["mj-text is not allowed here"]);
+    expect(alerts.value.map(({ text }) => text)).toStrictEqual([" "]);
   });
 
   test("a merge field stays as its token in the file", async () => {
@@ -120,7 +120,7 @@ describe("portableFormatMap", () => {
     expect.hasAssertions();
 
     trpcMsw.email.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "BAD_REQUEST", message: "the email was refused" });
+      throw new TRPCError({ code: "BAD_REQUEST", message: " " });
     });
     trpcMsw.email.generateEmailHtml.query(() => ({ html: "<p>a</p>" }));
 
@@ -131,7 +131,7 @@ describe("portableFormatMap", () => {
 
     expect(readDownloads()).toHaveLength(0);
     expect(alerts.value.map(({ text }) => text)).toStrictEqual([
-      "the email was refused",
+      " ",
       "The email is not saved, so nothing was exported",
     ]);
   });

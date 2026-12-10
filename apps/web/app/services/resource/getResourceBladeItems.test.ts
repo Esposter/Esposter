@@ -82,9 +82,9 @@ describe(getResourceBladeItems, () => {
     const exportCsv = vi.fn<() => Promise<void>>();
     const items = getResourceBladeItems(resource, {
       ...getOptions(),
-      exportFormats: [{ export: exportCsv, icon: "i-mdi:file", label: "Csv" }],
+      exportFormats: [{ export: exportCsv, icon: "i-mdi:file", label: "a" }],
     });
-    const exportItem = items.find(({ title }) => title === "Export Csv");
+    const exportItem = items.find(({ title }) => title === "Export a");
     assert.exists(exportItem);
     exportItem.onClick?.();
 

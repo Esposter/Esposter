@@ -27,8 +27,8 @@ vi.mock(import("#src/services/file/showOpenFilePicker"), () => ({
 describe(createBlueprintPortableFormat, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const resource = createResourceListItem({ id: resourceId, name: "Launch", resourceType: ResourceType.Blueprint });
-  const savedManifest = { entries: [{ key: "notes", name: "Kickoff", type: ResourceType.Note }], parameters: [] };
+  const resource = createResourceListItem({ id: resourceId, name: "a", resourceType: ResourceType.Blueprint });
+  const savedManifest = { entries: [{ key: "a", name: "a", type: ResourceType.Note }], parameters: [] };
   const savedJson = JSON.stringify(savedManifest, null, 2);
 
   beforeEach(() => {
@@ -49,7 +49,7 @@ describe(createBlueprintPortableFormat, () => {
     assert.exists(manifestFormat?.export);
     await manifestFormat.export();
 
-    expect(downloadFile).toHaveBeenCalledExactlyOnceWith("Launch.json", savedJson, MimeType.Json);
+    expect(downloadFile).toHaveBeenCalledExactlyOnceWith("a.json", savedJson, MimeType.Json);
   });
 
   // Text the owner has not saved is not what Deploy runs, so the file leaves it out
@@ -68,7 +68,7 @@ describe(createBlueprintPortableFormat, () => {
     assert.exists(manifestFormat?.export);
     await manifestFormat.export();
 
-    expect(downloadFile).toHaveBeenCalledExactlyOnceWith("Launch.json", savedJson, MimeType.Json);
+    expect(downloadFile).toHaveBeenCalledExactlyOnceWith("a.json", savedJson, MimeType.Json);
   });
 
   // The schema the Editor's Save checks is the one a file must pass, so a file Save would refuse never reaches the text
@@ -77,10 +77,7 @@ describe(createBlueprintPortableFormat, () => {
 
     const { readResource } = useReadOpenResource();
     await readResource();
-    const invalidFile = new File(
-      [JSON.stringify({ entries: [{ key: "notes", name: "Kickoff", type: "Unknown" }] })],
-      "Launch.json",
-    );
+    const invalidFile = new File([JSON.stringify({ entries: [{ key: "a", name: "a", type: "Unknown" }] })], "a.json");
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => Promise.resolve(invalidFile) }] as never);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
@@ -101,7 +98,7 @@ describe(createBlueprintPortableFormat, () => {
 
     const { readResource } = useReadOpenResource();
     await readResource();
-    const oversizedFile = new File([new Uint8Array(MAX_FILE_REQUEST_SIZE + 1)], "Launch.json");
+    const oversizedFile = new File([new Uint8Array(MAX_FILE_REQUEST_SIZE + 1)], "a.json");
     const readFile = vi.spyOn(oversizedFile, "text");
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => Promise.resolve(oversizedFile) }] as never);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
@@ -134,7 +131,7 @@ describe(createBlueprintPortableFormat, () => {
     const blueprintStore = useBlueprintStore();
     const { loadContent } = blueprintStore;
     await loadContent();
-    resolveFile(new File([JSON.stringify({ entries: [], parameters: [] })], "Launch.json"));
+    resolveFile(new File([JSON.stringify({ entries: [], parameters: [] })], "a.json"));
     await importing;
     const { manifestJson } = storeToRefs(blueprintStore);
 
@@ -156,7 +153,7 @@ describe(createBlueprintPortableFormat, () => {
     assert.exists(exportedFile);
     const [, exportedJson] = exportedFile;
     vi.mocked(showOpenFilePicker).mockResolvedValue([
-      { getFile: () => Promise.resolve(new File([exportedJson], "Launch.json")) },
+      { getFile: () => Promise.resolve(new File([exportedJson], "a.json")) },
     ] as never);
     await manifestFormat.import();
     const blueprintStore = useBlueprintStore();
