@@ -76,7 +76,7 @@ describe("uiToggleGroup", () => {
     test("puts what a call site passes on the group's own element", async () => {
       expect.hasAssertions();
 
-      const attribute = "attribute";
+      const attribute = "a";
       const component = mount(UiToggleGroup<string>, {
         attrs: { [attribute]: "" },
         props: { items, label, modelValue: "a" },
@@ -110,7 +110,7 @@ describe("uiToggleGroup", () => {
     test("describes a choice by its description", async () => {
       expect.hasAssertions();
 
-      const description = "description";
+      const description = "a";
       const component = mount(UiToggleGroup<string>, {
         props: {
           items: [

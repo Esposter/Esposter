@@ -45,10 +45,10 @@ describe("uiTabs", () => {
       expect.hasAssertions();
 
       const component = mount(UiTabs, {
-        props: { items: [{ count: 0, title: "title", value: "title" }], label, modelValue: "title" },
+        props: { items: [{ count: 0, title: "a", value: "a" }], label, modelValue: "a" },
       });
 
-      expect(component.get('[role="tab"]').text()).toBe("title 0");
+      expect(component.get('[role="tab"]').text()).toBe("a 0");
     });
 
     test("walks and selects by arrow, Home and End, with only the selected tab in the tab order", async () => {

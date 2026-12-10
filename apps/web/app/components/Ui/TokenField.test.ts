@@ -16,7 +16,7 @@ describe("uiTokenField", () => {
       mountSuspended(UiTokenField<string>, {
         attachTo: document.body,
         props: { getTokenTitle: (token) => token, label, text, tokens },
-        slots: { panel: () => h("button", { type: "button" }, "panel") },
+        slots: { panel: () => h("button", { type: "button" }, "a") },
       });
 
     test("names its text by its label and draws each token with a button that removes it", async () => {

@@ -14,8 +14,8 @@ describe("uiTabLinks", () => {
 
     const label = "label";
     const items: UiTabLink[] = [
-      { icon: "i-mdi:home", isCurrent: false, title: "first", to: "/" },
-      { icon: "i-mdi:home", isCurrent: true, title: "second", to: "/second" },
+      { icon: "i-mdi:home", isCurrent: false, title: "a", to: "/" },
+      { icon: "i-mdi:home", isCurrent: true, title: "b", to: "/second" },
     ];
 
     // The real RouterLink, which marks the link it is exactly on as current by itself: the first link here
@@ -38,8 +38,8 @@ describe("uiTabLinks", () => {
             title: link.text(),
           })),
       ).toStrictEqual([
-        { current: undefined, href: "/", title: "first" },
-        { current: "page", href: "/second", title: "second" },
+        { current: undefined, href: "/", title: "a" },
+        { current: "page", href: "/second", title: "b" },
       ]);
     });
 
@@ -51,8 +51,8 @@ describe("uiTabLinks", () => {
       expect(
         component.findAll("a").map((link) => ({ label: link.attributes("aria-label"), text: link.text() })),
       ).toStrictEqual([
-        { label: "first", text: "" },
-        { label: "second", text: "" },
+        { label: "a", text: "" },
+        { label: "b", text: "" },
       ]);
     });
   });

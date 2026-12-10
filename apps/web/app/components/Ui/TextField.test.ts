@@ -237,7 +237,7 @@ describe("uiTextField", () => {
       const component = mount(UiTextField, {
         props: {
           label,
-          modelValue: "query",
+          modelValue: "a",
           "onUpdate:modelValue": (value: string) => component.setProps({ modelValue: value }),
           type: UiTextFieldType.Search,
         },

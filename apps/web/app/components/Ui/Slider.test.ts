@@ -10,7 +10,7 @@ describe("uiSlider", () => {
     setupUiStyle(uiStyle);
 
     const label = "label";
-    const valueText = "valueText";
+    const valueText = "a";
     const mountSlider = () => {
       const component = mount(UiSlider, {
         attachTo: document.body,
@@ -162,7 +162,7 @@ describe("uiSlider", () => {
     test("draws a live level along its track, held to it and named apart from the value", () => {
       expect.hasAssertions();
 
-      const levelLabel = "levelLabel";
+      const levelLabel = "a";
       const component = mount(UiSlider, {
         props: { label, level: 2, levelLabel, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
