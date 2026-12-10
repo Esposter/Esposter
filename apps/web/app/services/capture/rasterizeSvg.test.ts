@@ -13,9 +13,9 @@ describe(rasterizeSvg, () => {
   const DEVICE_PIXEL_RATIO = 1;
   const EXPORT_SCALE = DEVICE_PIXEL_RATIO * 2;
   const BLOB_URL = "blob:svg";
-  const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"></svg>';
   const WIDTH = 100;
   const HEIGHT = 50;
+  const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}"></svg>`;
 
   let drawImage: Mock<(image: unknown, x: number, y: number, width: number, height: number) => void>;
   let toBlob: Mock<(callback: BlobCallback, type: string) => void>;

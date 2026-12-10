@@ -58,7 +58,7 @@ describe(getToolbarFolds, () => {
       gap: 4,
       isOverflowHeld: false,
       items: Array.from({ length: 5 }, () => ({ width: 32 })),
-      overflowWidth: 1,
+      overflowWidth,
     });
 
     expect(folds).toStrictEqual([false, false, false, false, true]);
