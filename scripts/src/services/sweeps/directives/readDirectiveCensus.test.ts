@@ -94,7 +94,7 @@ describe(readDirectiveCensus, () => {
   test("an off rule that would report nothing", () => {
     expect.hasAssertions();
 
-    commitFixture(DISABLED_CONFIG, "export const value = 1;\n");
+    commitFixture(DISABLED_CONFIG, "export const value = 0;\n");
     const { probedRules } = readDirectiveCensus(fixture.getCwd(), copyParent);
 
     expect(probedRules).toStrictEqual([{ code: "eslint(no-debugger)", count: 0, rule: "no-debugger" }]);

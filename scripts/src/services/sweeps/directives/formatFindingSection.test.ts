@@ -6,7 +6,7 @@ describe(formatFindingSection, () => {
     expect.hasAssertions();
 
     expect(
-      formatFindingSection([], [{ generated: 0, handWritten: 0, list: "restrictedSyntaxes", message: "Use it." }]),
-    ).toStrictEqual(["    clean  restrictedSyntaxes: Use it."]);
+      formatFindingSection([], [{ generated: 0, handWritten: 0, list: "restrictedSyntaxes", message: "a" }]),
+    ).toStrictEqual(["    clean  restrictedSyntaxes: a"]);
   });
 });

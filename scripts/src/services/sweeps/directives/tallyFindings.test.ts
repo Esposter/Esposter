@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(tallyFindings, () => {
   const LIST = "restrictedSyntaxes";
-  const MESSAGE = "Use the listed replacement.";
+  const MESSAGE = "a";
 
   test("a selector ban finding is attributed to its entry", () => {
     expect.hasAssertions();
