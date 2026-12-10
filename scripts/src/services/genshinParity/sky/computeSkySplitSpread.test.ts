@@ -41,7 +41,7 @@ describe(computeSkySplitSpread, () => {
       const isClouded = region.some((isSky, pixel) => isSky && pixel % width < width / 2);
       return {
         clearColour: [0, 0, 0],
-        cloudColour: isClouded ? [100, 0, 0] : [0, 0, 0],
+        cloudColour: isClouded ? [1, 0, 0] : [0, 0, 0],
         clouds: { contrast: 1, coverage: Number(isClouded), edgeSharpness: 0, spread: 0 },
         elevationCoverage: [],
       };
