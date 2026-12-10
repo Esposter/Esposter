@@ -1,16 +1,18 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Locomotion, SunLight } from "genshin-engine";
 import type { Object3D } from "three";
 
 import { BODY_SHADOW_CASCADES, SHADOW_FRAME_PRIORITY } from "#src/services/constants";
 import { checkEnemiesMoved } from "#src/services/shadow/checkEnemiesMoved";
 import { writeEnemyPoses } from "#src/services/shadow/writeEnemyPoses";
-import { useLoop } from "@tresjs/core";
 import { checkSunTurned, FOLLOW_CAMERA_PIVOT_SHARE } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
 
 interface SunShadowOptions {
   enemyMap: Map<string, Enemy>;
+  // Registers the shadow's frame, which runs after the sky has turned the sun
+  onFrame: WorldFrame;
   // The character's body, whose moves redraw the shadow it casts where a character stands on the field, read each frame
   // Since the body is given only once the character's locomotion has loaded
   getCharacterBody: () => Object3D | undefined;
@@ -26,16 +28,16 @@ export const useSunShadow = ({
   enemyMap,
   getCharacterBody,
   getCharacterLocomotion,
+  onFrame,
   sunLight,
 }: SunShadowOptions): void => {
-  const { onBeforeRender } = useLoop();
   const { cascadedShadowNode, light } = sunLight;
   // What the cascades were last drawn for, from which the frame is compared; the first frame draws them all
   const drawnSunDirection = new Vector3();
   const sunDirection = new Vector3();
   const drawnBodyMatrix = new Matrix4();
   const drawnEnemyPoses: number[] = [];
-  onBeforeRender(() => {
+  onFrame(() => {
     sunDirection.subVectors(light.position, light.target.position).normalize();
     const characterBody = getCharacterBody();
     const characterLocomotion = getCharacterLocomotion();

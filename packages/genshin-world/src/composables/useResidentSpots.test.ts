@@ -1,6 +1,6 @@
 import type { RegionData } from "#src/models/world/RegionData";
 import type { Resident } from "#src/models/world/Resident";
-import type { useLoop, useTres } from "@tresjs/core";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GameClock } from "genshin-engine";
 import type { Camera } from "three";
 
@@ -15,12 +15,11 @@ const { camera, onBeforeRender } = vi.hoisted(() => {
   return { camera: view, onBeforeRender: vi.fn<(callback: () => void) => void>() };
 });
 
-// The composable reads only the camera and the loop's onBeforeRender from the TresJS context.
-// The fake stands in for those two and nothing else.
-vi.mock(import("@tresjs/core"), () => ({
-  useLoop: () => ({ onBeforeRender }) as unknown as ReturnType<typeof useLoop>,
-  useTres: () => ({ camera }) as unknown as ReturnType<typeof useTres>,
-}));
+// The composable reads only the camera, which each frame's clock carries, so the test hands it a frame that stands in
+// for the scene's
+const onFrame: WorldFrame = (callback) => {
+  onBeforeRender(() => callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 }));
+};
 
 describe(useResidentSpots, () => {
   beforeEach(() => {
@@ -55,7 +54,7 @@ describe(useResidentSpots, () => {
     };
     const regionDataMap = new Map([[regionData.id, regionData]]);
     const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
-    const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => 0);
+    const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => 0, onFrame);
     renderFrame(onBeforeRender);
 
     expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.day);

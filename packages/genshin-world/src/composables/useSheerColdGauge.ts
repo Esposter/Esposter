@@ -1,5 +1,6 @@
 import type { HeatSource } from "#src/models/sheerCold/HeatSource";
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { LocomotionPhase, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
 
@@ -24,6 +25,7 @@ interface SheerColdGaugeOptions {
   onColdDamage: (damage: number) => void;
   // The gauge's value, emitted each time it changes
   onSheerCold: (value: number) => void;
+  onFrame: WorldFrame;
 }
 // The Sheer Cold gauge of the character on the field, which the HUD reads from the value emitted each change. No
 // Campfire is placed in the world yet, so no heat source drains it
@@ -35,6 +37,7 @@ export const useSheerColdGauge = ({
   getPhase,
   getWeather,
   onColdDamage,
+  onFrame,
   onSheerCold,
 }: SheerColdGaugeOptions) => {
   const heatSources: readonly HeatSource[] = [];
@@ -47,6 +50,7 @@ export const useSheerColdGauge = ({
     getAntiColdRatio,
     getWeather,
     onColdDamage,
+    onFrame,
   );
   watch(sheerCold, (value) => {
     onSheerCold(value);

@@ -1,7 +1,8 @@
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GameClock, SkyKeyframe, SkyTargets, WindUniforms } from "genshin-engine";
+import type { Scene } from "three";
 
 import { CLOUD_DRIFT_PER_WIND } from "#src/services/constants";
-import { useLoop, useTres } from "@tresjs/core";
 import {
   advanceGameClock,
   applySkyState,
@@ -17,6 +18,10 @@ import { onUnmounted } from "vue";
 interface SkyOptions {
   // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame
   checkIsHeld?: () => boolean;
+  // Registers the clock's frame, which steps the day on by each frame's time
+  onFrame: WorldFrame;
+  // The scene the sky is the background of
+  scene: Scene;
   skyKeyframes: readonly SkyKeyframe[];
   skyTargets: SkyTargets;
   startMinutes: number;
@@ -29,14 +34,14 @@ interface SkyOptions {
 // Set
 export const useSky = ({
   checkIsHeld,
+  onFrame,
+  scene,
   skyKeyframes,
   skyTargets,
   startMinutes,
   tilt,
   windUniforms,
 }: SkyOptions): GameClock => {
-  const { scene } = useTres();
-  const { onBeforeRender } = useLoop();
   const gameClock: GameClock = { minutes: startMinutes, minutesPerSecond: GAME_MINUTES_PER_SECOND };
   const skyState = createSkyState();
   const { cloudDrift } = skyTargets.skyUniforms;
@@ -46,10 +51,10 @@ export const useSky = ({
   };
   // A region's sky has no gradient of its own, so it falls from its horizon's colour to its zenith's in a smoothstep
   const gradient = createSkyGradientTexture(DEFAULT_SKY_GRADIENT);
-  scene.value.backgroundNode = createSkyNode(skyTargets.skyUniforms, gradient);
+  scene.backgroundNode = createSkyNode(skyTargets.skyUniforms, gradient);
   writeSky();
 
-  onBeforeRender(({ delta: frameDelta }) => {
+  onFrame(({ delta: frameDelta }) => {
     const delta = checkIsHeld?.() ? 0 : frameDelta;
     advanceGameClock(gameClock, delta);
     cloudDrift.value.addScaledVector(
@@ -60,7 +65,7 @@ export const useSky = ({
   });
 
   onUnmounted(() => {
-    scene.value.backgroundNode = null;
+    scene.backgroundNode = null;
     gradient.dispose();
   });
 

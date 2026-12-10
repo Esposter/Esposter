@@ -1,8 +1,8 @@
+import type { PostPipelineHost } from "#src/composables/usePostPipeline";
 import type { FogUniforms, PostUniforms, QualityTier, SightUniforms, SkyUniforms } from "genshin-engine";
 import type { Data3DTexture, Scene } from "three";
 
 import { usePostPipeline } from "#src/composables/usePostPipeline";
-import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
 import { ref } from "vue";
 
 interface PostChainOptions {
@@ -20,32 +20,24 @@ interface PostChainOptions {
 // Windrise, and drawn as they stand they veil the whole frame, the god rays marching hundreds of metres of lit air to
 // Their most opacity and bloom lifting the whole sky past its threshold, so the frame is drawn through the haze, the
 // Grade and the tone mapping alone. No occlusion either, and the sky handed on with it as the login's is, which the
-// Parity page's tools read each pixel's ray under
-export const usePostChain = ({
-  fogUniforms,
-  getQualityTier,
-  gradeLutTexture,
-  postUniforms,
-  sightScene,
-  sightUniforms,
-  skyUniforms,
-}: PostChainOptions) => {
+// Parity page's tools read each pixel's ray under. The host is the canvas the frame is drawn on: its camera, renderer,
+// Scene and draw
+export const usePostChain = (
+  {
+    fogUniforms,
+    getQualityTier,
+    gradeLutTexture,
+    postUniforms,
+    sightScene,
+    sightUniforms,
+    skyUniforms,
+  }: PostChainOptions,
+  host: PostPipelineHost,
+) => {
   // A developer switches TRAA off to see what its resolve costs, and the world's chain falls back to SMAA meanwhile
   const isTemporalAntialiasingOn = ref(true);
-  // The world still draws through TresJS, so its chain reads the canvas and the loop from there
-  const { camera, renderer, scene } = useTres();
-  const { render } = useLoop();
   const postPipeline = usePostPipeline(
-    {
-      camera: () => camera.value,
-      draw: (draw) => {
-        render((notifySuccess) => {
-          if (draw()) notifySuccess();
-        });
-      },
-      renderer: () => (isWebGPURenderer(renderer) ? renderer : undefined),
-      scene: () => scene.value,
-    },
+    host,
     getQualityTier,
     {
       fogUniforms,

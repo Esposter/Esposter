@@ -1,5 +1,6 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Vector3 } from "three";
 
 import { ChillLevel } from "#src/models/snezhnaya/ChillLevel";
@@ -11,7 +12,6 @@ import { computeShownAreaWeather } from "#src/services/world/computeShownAreaWea
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { getAreaWeathers } from "#src/services/world/getAreaWeathers";
 import { getNextAreaWeather } from "#src/services/world/getNextAreaWeather";
-import { useLoop, useTres } from "@tresjs/core";
 import { createSeededRandom, WeatherKind } from "genshin-engine";
 import { computed, shallowRef } from "vue";
 
@@ -21,9 +21,12 @@ import { computed, shallowRef } from "vue";
 // To the next of them in turn each AREA_WEATHER_CHANGE_SECONDS, drawn by the game's chain among them, and a special
 // Climate with one holds it. The turn goes on while the camera is in a city, so leaving it finds the area's weather as
 // It has turned
-export const useAreaWeather = (origin: Vector3, catalogue: Catalogue, getIsStormRestored: () => boolean) => {
-  const { camera } = useTres();
-  const { onBeforeRender } = useLoop();
+export const useAreaWeather = (
+  origin: Vector3,
+  catalogue: Catalogue,
+  getIsStormRestored: () => boolean,
+  onFrame: WorldFrame,
+) => {
   const areaWeather = shallowRef<WeatherKind>(WeatherKind.Clear);
   const areaChillLevel = shallowRef<ChillLevel>(ChillLevel.Cold);
   const isInCity = shallowRef(false);
@@ -47,8 +50,7 @@ export const useAreaWeather = (origin: Vector3, catalogue: Catalogue, getIsStorm
     areaWeather.value = checkedWeathers[0] ?? WeatherKind.Clear;
   };
 
-  onBeforeRender(({ delta }) => {
-    const activeCamera = camera.value;
+  onFrame(({ camera: activeCamera, delta }) => {
     if (!activeCamera) return;
     const x = activeCamera.position.x + origin.x;
     const z = activeCamera.position.z + origin.z;

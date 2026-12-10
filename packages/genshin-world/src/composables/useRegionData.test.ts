@@ -1,7 +1,8 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { useLoop, useTres } from "@tresjs/core";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GroundPoint } from "genshin-engine";
+import type { PerspectiveCamera } from "three";
 
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { useRegionData } from "#src/composables/useRegionData";
@@ -22,10 +23,10 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
   onBeforeRender: vi.fn<(callback: () => void) => void>(),
 }));
 
-vi.mock(import("@tresjs/core"), () => ({
-  useLoop: () => ({ onBeforeRender }) as unknown as ReturnType<typeof useLoop>,
-  useTres: () => ({ camera }) as unknown as ReturnType<typeof useTres>,
-}));
+// Each frame hands the composable's callback the camera the test stands, as a frame of the scene does
+const onFrame: WorldFrame = (callback) => {
+  onBeforeRender(() => callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 }));
+};
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
@@ -92,7 +93,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true), onFrame);
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -123,7 +124,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true), onFrame);
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -141,7 +142,14 @@ describe(useRegionData, () => {
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
     vi.mocked(readRegionPuzzlePlaces).mockResolvedValue([PUZZLE_PLACE]);
-    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
+    const { regionPuzzlePlaceMap } = useRegionData(
+      new Vector3(),
+      "regions",
+      "game-data",
+      catalogue,
+      ref(true),
+      onFrame,
+    );
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -175,6 +183,7 @@ describe(useRegionData, () => {
       "game-data",
       neighbourCatalogue,
       ref(false),
+      onFrame,
     );
     renderFrame(onBeforeRender);
     await flushReads();

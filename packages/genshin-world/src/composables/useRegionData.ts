@@ -4,6 +4,7 @@ import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Vector3 } from "three";
 import type { Ref } from "vue";
 
@@ -22,7 +23,6 @@ import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInR
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
-import { useLoop, useTres } from "@tresjs/core";
 import { computeOutlineDistance } from "genshin-engine/pure";
 import { ref, shallowReactive } from "vue";
 
@@ -42,9 +42,8 @@ export const useRegionData = (
   gameDataBaseUrl: string,
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
+  onFrame: WorldFrame,
 ) => {
-  const { camera } = useTres();
-  const { onBeforeRender } = useLoop();
   const regionDataMap = shallowReactive(new Map<string, LoadedRegion>());
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
   // After
@@ -121,8 +120,7 @@ export const useRegionData = (
   };
   const checkIsRecheckDue = createRecheckDueCheck();
 
-  onBeforeRender(() => {
-    const activeCamera = camera.value;
+  onFrame(({ camera: activeCamera }) => {
     if (!activeCamera) return;
     const x = activeCamera.position.x + origin.x;
     const z = activeCamera.position.z + origin.z;

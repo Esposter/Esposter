@@ -2,6 +2,7 @@ import type { HeatSource } from "#src/models/sheerCold/HeatSource";
 import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 import type { SheerColdStep } from "#src/models/sheerCold/SheerColdStep";
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { LocomotionPhase } from "genshin-engine";
 
 import { findAreaAt } from "#src/services/map/findAreaAt";
@@ -10,7 +11,6 @@ import { checkIsSheerColdArea } from "#src/services/sheerCold/checkIsSheerColdAr
 import { getSheerColdDamage } from "#src/services/sheerCold/getSheerColdDamage";
 import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
-import { useLoop } from "@tresjs/core";
 import { LocomotionState, WeatherKind } from "genshin-engine";
 import { shallowRef } from "vue";
 
@@ -29,8 +29,8 @@ export const useSheerCold = (
   getAntiColdRatio: () => number,
   getWeather: () => WeatherKind,
   onDamage: (damage: number) => void,
+  onFrame: WorldFrame,
 ) => {
-  const { onBeforeRender } = useLoop();
   const value = shallowRef(0);
   const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
   // Written in place each frame, as stepSheerCold writes the gauge, so a step allocates nothing
@@ -44,7 +44,7 @@ export const useSheerCold = (
   const checkIsRecheckDue = createRecheckDueCheck();
   let isInCold = false;
 
-  onBeforeRender(({ delta }) => {
+  onFrame(({ delta }) => {
     const phase = getPhase();
     const position = getPosition();
     if (!phase || !position) return;

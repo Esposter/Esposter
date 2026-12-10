@@ -24,6 +24,7 @@ import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type {
   GrassTrail,
   GroundPoint,
@@ -122,7 +123,7 @@ import {
   createWaterUniforms,
   QualityTierSettingsMap,
 } from "genshin-engine";
-import { HemisphereLight, Scene } from "three";
+import { HemisphereLight, PerspectiveCamera, Scene } from "three";
 import { useSceneOwned } from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
@@ -323,7 +324,25 @@ own(cascadedShadowNode);
 own(sun);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = own(new HemisphereLight());
-const worldOffset = useFloatingOrigin(origin);
+// The TresJS form's frames: its loop's callbacks, each handed the camera of the canvas as the scene form's clock carries it
+const { advance, camera, renderer, scene } = useTres();
+const { onBeforeRender, render } = useLoop();
+const onFrame: WorldFrame = (callback, priority) =>
+  onBeforeRender(
+    ({ delta, elapsed }) => callback({ camera: camera.value as PerspectiveCamera | undefined, delta, elapsed }),
+    priority,
+  );
+const postChainHost = {
+  camera: () => camera.value,
+  draw: (draw: () => boolean) => {
+    render((notifySuccess) => {
+      if (draw()) notifySuccess();
+    });
+  },
+  renderer: () => (isWebGPURenderer(renderer) ? renderer : undefined),
+  scene: () => scene.value,
+};
+const worldOffset = useFloatingOrigin(origin, onFrame);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
 const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap } = useRegionData(
@@ -332,6 +351,7 @@ const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, reg
   gameDataBaseUrl,
   catalogue,
   isWorldReady,
+  onFrame,
 );
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
@@ -365,8 +385,6 @@ const postUniforms = createPostUniforms();
 // The floating origin as the world's group is, and the reach's origin is read against the camera the same way
 const sightScene = new Scene();
 const sightUniforms = createSightUniforms();
-const { onBeforeRender } = useLoop();
-const { renderer } = useTres();
 onBeforeRender(() => {
   if (drawnCharacterAvatar.value) updateAvatarFaces(drawnCharacterAvatar.value, lightUniforms.sunDirection.value);
   sightScene.position.set(-origin.x, 0, -origin.z);
@@ -394,13 +412,15 @@ const gameClock = useWindriseSky({
   getHeldMinutes: () => heldMinutes,
   hemisphere,
   lightUniforms,
+  onFrame,
   postUniforms,
+  scene: scene.value,
   skyUniforms,
   sunLight: { cascadedShadowNode, light: sun },
   windUniforms,
 });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
-const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight);
+const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight, onFrame);
 const questTargetPosition = computed(() =>
   questTargetId ? findQuestTargetPosition(regionDataMap, residentSpots.value, questTargetId) : undefined,
 );
@@ -426,7 +446,7 @@ const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESO
 own(groundCapture.renderTarget);
 own(groundCapture.material);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
-const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored);
+const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored, onFrame);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
@@ -435,21 +455,26 @@ useSheerColdGauge({
   getPhase,
   getWeather: () => areaWeather.value,
   onColdDamage: (damage) => emit("coldDamage", damage),
+  onFrame,
   onSheerCold: (value) => emit("sheerCold", value),
 });
 const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));
-const { isTemporalAntialiasingOn, postPipeline } = usePostChain({
-  fogUniforms,
-  getQualityTier: () => qualityTier,
-  gradeLutTexture,
-  postUniforms,
-  sightScene,
-  sightUniforms,
-  skyUniforms,
-});
+const { isTemporalAntialiasingOn, postPipeline } = usePostChain(
+  {
+    fogUniforms,
+    getQualityTier: () => qualityTier,
+    gradeLutTexture,
+    postUniforms,
+    sightScene,
+    sightUniforms,
+    skyUniforms,
+  },
+  postChainHost,
+);
 // The terrain's ready event settles the ground, and the world is ready once the region the camera stands in has arrived
 // Too
 const settleTerrain = useSceneReady({
+  advance,
   checkIsPaused: () => isPaused,
   isRegionDataSettled,
   onReady: () => {

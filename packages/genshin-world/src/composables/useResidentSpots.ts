@@ -1,11 +1,11 @@
 import type { RegionData } from "#src/models/world/RegionData";
 import type { ResidentSpot } from "#src/models/world/ResidentSpot";
+import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GameClock } from "genshin-engine";
 
 import { computeResidentSpot } from "#src/services/resident/computeResidentSpot";
 import { computeShownResidentSpot } from "#src/services/resident/computeShownResidentSpot";
 import { createFrustumSetter } from "#src/services/world/createFrustumSetter";
-import { useLoop, useTres } from "@tresjs/core";
 import { Frustum, Vector3 } from "three";
 import { shallowRef } from "vue";
 
@@ -18,9 +18,8 @@ export const useResidentSpots = (
   gameClock: GameClock,
   origin: Vector3,
   getGroundHeight: (x: number, z: number) => number,
+  onFrame: WorldFrame,
 ) => {
-  const { camera } = useTres();
-  const { onBeforeRender } = useLoop();
   const frustum = new Frustum();
   const setFrustum = createFrustumSetter();
   const point = new Vector3();
@@ -41,8 +40,7 @@ export const useResidentSpots = (
     return frustum.containsPoint(point);
   };
 
-  onBeforeRender(() => {
-    const activeCamera = camera.value;
+  onFrame(({ camera: activeCamera }) => {
     if (!activeCamera) return;
     setFrustum(frustum, activeCamera, origin);
     let isChanged = false;
