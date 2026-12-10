@@ -12,7 +12,7 @@ describe(findMatchingCells, () => {
   const createFormattedDataSource = () => {
     const column = createNumberColumn(amount);
     column.format = NumberFormat.Currency;
-    return createDataSource([column], [createRow({ [amount]: 1234 })]);
+    return createDataSource([column], [createRow({ [amount]: 1000 })]);
   };
 
   // Find and replace is the one search that does not go through the column's format, and deliberately so: a
@@ -33,14 +33,14 @@ describe(findMatchingCells, () => {
   test("matches the underlying value of a formatted cell", () => {
     expect.hasAssertions();
 
-    expect(findMatchingCells(createFormattedDataSource(), "1234")).toStrictEqual([
-      { columnName: amount, originalValue: 1234, rowIndex: 0 },
+    expect(findMatchingCells(createFormattedDataSource(), "1000")).toStrictEqual([
+      { columnName: amount, originalValue: 1000, rowIndex: 0 },
     ]);
   });
 
   test("does not match the text a formatted cell renders", () => {
     expect.hasAssertions();
 
-    expect(findMatchingCells(createFormattedDataSource(), "1,234")).toStrictEqual([]);
+    expect(findMatchingCells(createFormattedDataSource(), "1,000")).toStrictEqual([]);
   });
 });
