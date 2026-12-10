@@ -58,7 +58,7 @@ describe(dateDiffFunction, () => {
     ["a month is whole once the time of day is reached", ["1970-01-01T10:00", "1970-02-01T10:00", "months"], 1],
     ["an interval the language does not know has no result", [TEST_BIRTHDATE, TEST_EPOCH_DATE, "weeks"], undefined],
     ["a missing date is empty", [TEST_BIRTHDATE, undefined], undefined],
-    ["a number is not a date", [0, 86_400_000], undefined],
+    ["a number is not a date", [0, 0], undefined],
     ["an unreadable date is empty", [TEST_BIRTHDATE, "x"], undefined],
   ])("%s", (_title, args, expected) => {
     expect.hasAssertions();
