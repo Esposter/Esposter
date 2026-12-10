@@ -2,7 +2,7 @@
 
 Task 2.2 of [the change](tasks.md). It designs the package from the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) and the phase 0 probes in [the design](design.md). No export is a TresJS name, and none re-exports or adapts one.
 
-The design review's reshape supersedes these signatures, and [its section](design.md#design-review) is the record: `useSceneOwned` replaces the `owned` option and its helpers, `useSceneTransform` is folded into `useSceneObject`, `useSceneGroup` and `useSceneCamera` (which take an optional transform getter), `SceneClock` carries `camera`, `useSceneObject` takes a late object by getter, `SceneBoxGeometry` rebuilds on a size change, and `visible` and `shadows` become `isVisible` and `hasShadows`. The sketch below is the pre-review API until those tasks land.
+The signatures below are the package as built. [The design's review section](design.md#design-review) records why they differ from the first sketch.
 
 The package is headless: it draws and styles nothing of its own. It ships single-file components as well as composables, since the template is where a scene's hierarchy is written. A scene piece renders no element. `SceneCanvas` renders one wrapper, a `div` with the class `scene-canvas`, around its `<canvas>`: the wrapper is the element the resize observer watches, and the renderer sizes to its box. The canvas fills the wrapper, which is `position: relative`, and a host sizes the scene by giving the wrapper a box, since the class and attributes on `<SceneCanvas>` land on the wrapper. The package is built the way `vue-phaserjs` builds its components: `getTsdownConfigurationVue`, the `#src/*.vue` import mapping, and a `components/index.ts` the entry re-exports. `vue` and `three` are peers.
 
@@ -48,7 +48,7 @@ export interface SceneCanvasOptions {
   onReady?: (() => void) | undefined; // once, after the first drawn frame
   pixelRatio?: readonly [min: number, max: number] | undefined; // clamped; absent: the device's own
   renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined; // absent: always
-  shadows?: boolean | undefined; // turns the shadow map on; absent or false leaves the factory's
+  hasShadows?: true | undefined; // turns the shadow map on; absent leaves the factory's
   toneMapping?: ToneMapping | undefined; // set after the factory made the renderer; absent: the renderer's own
 }
 
@@ -62,21 +62,18 @@ export interface SceneContext {
 }
 
 export interface SceneSize { height: number; pixelRatio: number; width: number }
-export interface SceneClock { delta: number; elapsed: number } // seconds: the time since the last frame, and since the first
+export interface SceneClock { camera?: PerspectiveCamera | undefined; delta: number; elapsed: number } // seconds since the last frame, and since the first; the canvas's active camera, if any
 export type SceneFrameCallback = (clock: SceneClock) => void;
-export interface SceneObjectOptions {
-  owned?: { dispose?: () => void }[]; // resources this piece created; disposed once when its scope ends. An entry with no dispose is skipped
-}
 
 export const useSceneCanvas: (canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>, options?: SceneCanvasOptions) => SceneContext;
 export const useSceneContext: () => SceneContext; // throws SceneParentMissingError with no canvas above
 export const useSceneFrame: (callback: SceneFrameCallback) => void;
 export const useSceneFrameDrawn: (callback: SceneFrameCallback) => void;
 export const useSceneDraw: (draw: () => boolean) => void;
-export const useSceneObject: (object: Object3D, options?: SceneObjectOptions) => void;
-export const useSceneGroup: (group: Group, options?: SceneObjectOptions) => void;
-export const useSceneCamera: (camera: PerspectiveCamera, options?: SceneObjectOptions) => void;
-export const useSceneTransform: (object: Object3D, transform: () => SceneTransform) => void;
+export const useSceneOwned: () => { own: <T extends { dispose: () => void }>(resource: T) => T };
+export const useSceneObject: (object: MaybeRefOrGetter<Object3D | undefined>, transform?: () => SceneTransform) => void;
+export const useSceneGroup: (group: Group, transform?: () => SceneTransform) => void;
+export const useSceneCamera: (camera: PerspectiveCamera, transform?: () => SceneTransform) => void;
 ```
 
 The errors are named classes: `SceneParentMissingError` (a piece with no canvas or group above it, the silent inject miss of issue 107), `SceneCameraMissingError` (a frame with no camera, reported once through `onError`, issue 190), and `SceneNotReadyError` (a renderer read before its canvas is ready, or after teardown).
@@ -86,7 +83,7 @@ The errors are named classes: `SceneParentMissingError` (a piece with no canvas 
 `useSceneCanvas` is called in `SceneCanvas`'s setup, when the canvas ref is still null, so it cannot create the renderer there. The construction has one path:
 
 1. The setup provides the context with `isReady` false. Its `renderer` getter throws `SceneNotReadyError`, and no piece is mounted, since each sits under `v-if="isReady"`.
-2. The canvas mounts. In its mounted hook the composable creates the renderer from the canvas, applies `clearAlpha`, `shadows` and `toneMapping` to it, and, for a WebGPU renderer, awaits `init()`. A failed init, or a `createRenderer` that throws, goes to `onError`, and nothing else runs.
+2. The canvas mounts. In its mounted hook the composable creates the renderer from the canvas, applies `clearAlpha`, `hasShadows` and `toneMapping` to it, and, for a WebGPU renderer, awaits `init()`. A failed init, or a `createRenderer` that throws, goes to `onError`, and nothing else runs.
 3. A host torn down while `init()` is pending has its renderer disposed when `init()` settles, and no piece mounts. A host torn down otherwise disposes the renderer at once.
 4. Otherwise `isReady` becomes true, and after `nextTick` every piece has set up with a renderer. The size is the canvas's parent's content box, the observer is attached, and the first frame runs: drawn once in manual mode, or the loop starts in always mode.
 
@@ -124,15 +121,15 @@ The issue numbers each rule answers are the audit's own rules section, the [upst
 
 Each host's canvas props as it is written today, and what it becomes. The renderer factory `createTresRenderer` is not needed: its only settings are the power preference the default already sets and the tone mapping, which is a canvas prop.
 
-| Host                    | Today                                                        | After                                                                                                                                                                                                                                                                                                |
-| :---------------------- | :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Props/Fixture`         | `TresCanvas` with `createTresRenderer`, `@ready`             | `<SceneCanvas>` with `clear-alpha` 1 and ACES Filmic tone mapping, `@ready` publishing the context                                                                                                                                                                                                   |
-| `Character/Scene`       | `createTresRenderer`, `GENSHIN_TONE_MAPPING`                 | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING">`                                                                                                                                                                                                                                                 |
-| `Login/Screen`          | `createTresRenderer`, `GENSHIN_TONE_MAPPING`, `shadows`      | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING" shadows>`                                                                                                                                                                                                                                         |
-| `World/Session/Canvas`  | `createTresRenderer`, `dpr`, the `sceneRefs.canvas` ref      | `<SceneCanvas :pixel-ratio="canvasPixelRatio" :render-mode="manual" ref="sceneRefs.canvas">`; a renderless clock piece is its first child, since frame order is registration order; `useWorldCamera` reads `context` from the ref and needs `camera` and `advance`                                   |
-| `apps/web` `Visual/Gem` | `clear-alpha="0"`, `shadows`, `OrbitControls` as a component | `<SceneCanvas :clear-alpha="0" shadows>`; `OrbitControls` becomes a piece under the canvas whose setup builds the controls over the camera and `context.renderer.domElement`, with its update in `useSceneFrame`. Its move from the camera's prop is a `useSceneFrame` write, not a template binding |
+| Host                    | Today                                                           | After                                                                                                                                                                                                                                                                                                    |
+| :---------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Props/Fixture`         | `TresCanvas` with `createTresRenderer`, `@ready`                | `<SceneCanvas>` with `clear-alpha` 1 and ACES Filmic tone mapping, `@ready` publishing the context                                                                                                                                                                                                       |
+| `Character/Scene`       | `createTresRenderer`, `GENSHIN_TONE_MAPPING`                    | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING">`                                                                                                                                                                                                                                                     |
+| `Login/Screen`          | `createTresRenderer`, `GENSHIN_TONE_MAPPING`, `hasShadows`      | `<SceneCanvas :tone-mapping="GENSHIN_TONE_MAPPING" has-shadows>`                                                                                                                                                                                                                                         |
+| `World/Session/Canvas`  | `createTresRenderer`, `dpr`, the `sceneRefs.canvas` ref         | `<SceneCanvas :pixel-ratio="canvasPixelRatio" :render-mode="manual" ref="sceneRefs.canvas">`; a renderless clock piece is its first child, since frame order is registration order; `useWorldCamera` reads `context` from the ref and needs `camera` and `advance`                                       |
+| `apps/web` `Visual/Gem` | `clear-alpha="0"`, `hasShadows`, `OrbitControls` as a component | `<SceneCanvas :clear-alpha="0" has-shadows>`; `OrbitControls` becomes a piece under the canvas whose setup builds the controls over the camera and `context.renderer.domElement`, with its update in `useSceneFrame`. Its move from the camera's prop is a `useSceneFrame` write, not a template binding |
 
-The `cameraPose` prop of `Props/Fixture` and the camera props of `Character/Scene` are live: position, rotation and scale update the same camera through `useSceneTransform`. A `lookAt` that changes needs a `key`, since it is aimed once; a camera's `rotation` is live only without one.
+The `cameraPose` prop of `Props/Fixture` and the camera props of `Character/Scene` are live: position, rotation and scale update the same camera through the transform `useSceneCamera` takes. A `lookAt` that changes needs a `key`, since it is aimed once; a camera's `rotation` is live only without one.
 
 ## The pilot: `Props/Fixture`
 

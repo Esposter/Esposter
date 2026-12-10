@@ -348,7 +348,7 @@ The frame-time measure runs on the real clock, since a faked `performance.now` w
 | :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/components/Login/Scene/Index.vue`     | the login scene, whose door and camera moved into the render loop in phase 1                                             |
 | `packages/genshin-world/src/components/World/Session/Index.vue`   | the world's composition root, split in phase 1                                                                           |
-| `packages/genshin-world/src/composables/useOwnedResources.ts`     | the one ownership-and-disposal composable phase 1 adds, in place of `useDisposedMesh`                                    |
+| `packages/vue-threejs-headless/src/composables/useSceneOwned.ts`  | the one ownership-and-disposal composable, which every converted piece calls through the package                         |
 | `packages/genshin-world/src/services/scene/createTresRenderer.ts` | the custom renderer hook, removed with TresJS in phase 3                                                                 |
 | `packages/genshin-world/scripts/tres/tresCustomElements.ts`       | the element list the Vize compiler reads for the TresJS tags, removed in phase 3                                         |
 | `packages/genshin-world/parity/main.ts`                           | the parity harness that provides the witness and the scene context the captures read                                     |
@@ -389,7 +389,7 @@ The other `vue-*` verdicts rest on their size and their importers. No per-export
 
 ### The weaknesses in `vue-threejs-headless`
 
-- **Two ownership paths.** The package disposes through the `owned` option (`src/internal/services/ownSceneResources.ts`, with `disposeSceneOwned.ts`). genshin-world already has the other, `useOwnedResources` (`packages/genshin-world/src/composables/useOwnedResources.ts`), which also disposes a resource created after its scope has ended. The package path has no such rule.
+- **Two ownership paths.** The package disposes through the `owned` option (`src/internal/services/ownSceneResources.ts`, with `disposeSceneOwned.ts`). genshin-world already has the other, `useOwnedResources` (the genshin-world composable "packages/genshin-world/src/composables/useOwnedResources.ts"), which also disposes a resource created after its scope has ended. The package path has no such rule.
 - **A pass-through composable.** `src/composables/useSceneObject.ts` only forwards `attachSceneObject`, and the attach composables repeat the call (`useSceneCamera.ts`, `useSceneGroup.ts`).
 - **Transform wiring repeated in five components**: `SceneGroup.vue`, `SceneMesh.vue`, `SceneObject.vue`, `SceneDirectionalLight.vue`, `ScenePerspectiveCamera.vue`.
 - **A frame callback gets no camera.** `src/models/SceneClock.ts` carries time only. The genshin-world pieces read the camera through `useTres()` (about twenty call sites) and guard it (about thirteen guard lines, for example `World/Water/Index.vue`).
