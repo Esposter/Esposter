@@ -203,7 +203,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       root: { props: { lang: "", title: "" } },
     });
     const { setMergeFieldColumns } = pageBuilderDocumentStore;
-    setMergeFieldColumns(resourceId, ["first_name", "last_name"]);
+    setMergeFieldColumns(resourceId, ["a", "b"]);
     const component = await mountSuspended(PageBuilderCanvasTextEditor, {
       props: { kind: emailKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
@@ -219,11 +219,11 @@ describe("pageBuilderCanvasTextEditor", () => {
     const richTextSuggestionStore = useRichTextSuggestionStore();
     const { suggestion } = storeToRefs(richTextSuggestionStore);
 
-    expect(suggestion.value?.props.items).toStrictEqual(["first_name", "last_name"]);
+    expect(suggestion.value?.props.items).toStrictEqual(["a", "b"]);
 
-    suggestion.value?.props.command("last_name");
+    suggestion.value?.props.command("b");
 
-    expect(editor.getText()).toBe(`${TEST_ID} {{last_name}}`);
+    expect(editor.getText()).toBe(`${TEST_ID} {{b}}`);
 
     component.unmount();
   });
