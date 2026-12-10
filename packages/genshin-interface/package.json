@@ -29,7 +29,8 @@
   "types": "dist/index.d.ts",
   "imports": {
     "#src/*": "./src/*.ts",
-    "#src/*.vue": "./src/*.vue"
+    "#src/*.vue": "./src/*.vue",
+    "#server/*": "./dist/server/*"
   },
   "exports": {
     ".": {

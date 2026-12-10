@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "@esposter/shared-node/child-process";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-describe("GameButton server build", () => {
+describe("gameButton server build", () => {
   // Plain Node, not Vitest: the child imports the package by its own name, so the `node` export condition resolves its
-  // server build, the one a Node server renders. It runs from the package folder, where that name resolves to this package
+  // Server build, the one a Node server renders. It runs from the package folder, where its name resolves to it
   const PACKAGE_DIRECTORY = join(import.meta.dirname, "..", "..", "..");
   const RENDER_SCRIPT = `
 const { GameButton } = await import("genshin-interface");
