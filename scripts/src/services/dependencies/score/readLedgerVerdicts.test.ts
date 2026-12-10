@@ -6,13 +6,13 @@ describe(readLedgerVerdicts, () => {
     expect.hasAssertions();
 
     const ledger = [
-      "# Dependencies",
+      "# a",
       "",
       "| Unit | Verdict | Reason |",
       "| ---- | ------- | ------ |",
-      "| `alpha` | Keep — data | a word list |",
-      "| `beta` | Absorb | a small helper |",
-      "| `gamma` | — | not judged |",
+      "| `alpha` | Keep — data | a |",
+      "| `beta` | Absorb | a |",
+      "| `gamma` | — | a |",
     ].join("\n");
 
     expect(readLedgerVerdicts(ledger)).toStrictEqual(
@@ -27,7 +27,7 @@ describe(readLedgerVerdicts, () => {
   test("skips a row whose verdict cell is empty rather than storing its padding", () => {
     expect.hasAssertions();
 
-    const ledger = "| `alpha` |  | a reason |";
+    const ledger = "| `alpha` |  | a |";
 
     expect(readLedgerVerdicts(ledger)).toStrictEqual(new Map());
   });
