@@ -10,7 +10,7 @@ describe(flattenSurveyNumbers, () => {
     ["drops an empty text", [""], []],
     ["drops a text that is not a number", ["a"], []],
     ["drops a boolean", [true], []],
-    ["drops a record without reading its values", [{ k: -1 }], []],
+    ["drops a record without reading its values", [{ k: 0 }], []],
     ["drops a list whose items read as no number", [["a", false]], []],
     ["flattens nested lists before the test", [[-1, [0.1, "a"]]], [-1, 0.1]],
   ])("%s", (_title, values, expected) => {
