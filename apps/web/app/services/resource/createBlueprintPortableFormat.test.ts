@@ -77,7 +77,7 @@ describe(createBlueprintPortableFormat, () => {
 
     const { readResource } = useReadOpenResource();
     await readResource();
-    const invalidFile = new File([JSON.stringify({ entries: [{ key: "a", name: "a", type: "Unknown" }] })], "a.json");
+    const invalidFile = new File([JSON.stringify({ entries: [{ key: "a", name: "a", type: "a" }] })], "a.json");
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => Promise.resolve(invalidFile) }] as never);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
