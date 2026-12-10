@@ -10,13 +10,13 @@ describe(readMjmlContent, () => {
   test("reads a label holding an element as its html", () => {
     expect.hasAssertions();
 
-    expect(readLabel("Buy <b>now</b>")).toStrictEqual({ html: "Buy <b>now</b>" });
+    expect(readLabel("a <b>a</b>")).toStrictEqual({ html: "a <b>a</b>" });
   });
 
   test("reads a label with no closed tag as its text", () => {
     expect.hasAssertions();
 
-    expect(readLabel("1 < 2 and <a")).toBe("1 < 2 and <a");
+    expect(readLabel("a <a")).toBe("a <a");
   });
 
   test("reads a long run of unclosed tags as its text", () => {

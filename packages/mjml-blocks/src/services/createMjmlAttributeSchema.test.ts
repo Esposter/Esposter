@@ -24,8 +24,8 @@ describe(createMjmlAttributeSchema, () => {
     { attribute: "align", grammar: "enum(left,right,center,justify)", tag: "mj-text", value: "left" },
     { attribute: "align", grammar: "enum(left,right,center,justify)", tag: "mj-text", value: "middle" },
     { attribute: "cellpadding", grammar: "integer", tag: "mj-table", value: "5" },
-    { attribute: "cellpadding", grammar: "integer", tag: "mj-table", value: "five" },
-    { attribute: "title", grammar: "string", tag: "mj-button", value: "Go" },
+    { attribute: "cellpadding", grammar: "integer", tag: "mj-table", value: "a" },
+    { attribute: "title", grammar: "string", tag: "mj-button", value: "a" },
     { attribute: "width", grammar: "unit(px)", tag: "mj-image", value: "100px" },
     { attribute: "width", grammar: "unit(px)", tag: "mj-image", value: "0" },
     { attribute: "width", grammar: "unit(px)", tag: "mj-image", value: "50%" },
@@ -75,6 +75,6 @@ describe(createMjmlAttributeSchema, () => {
   test("an address accepts an allowed scheme", () => {
     expect.hasAssertions();
 
-    expect(createMjmlAttributeSchema("string", "href").safeParse("https://example.com").success).toBe(true);
+    expect(createMjmlAttributeSchema("string", "href").safeParse("https://a").success).toBe(true);
   });
 });

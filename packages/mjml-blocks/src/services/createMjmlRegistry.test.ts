@@ -26,7 +26,7 @@ const getIssuePaths = (document: unknown): PropertyKey[][] =>
 
 describe(createMjmlRegistry, () => {
   const TEST_ALT_TEXT = "a";
-  const TEST_IMAGE_SOURCE = "https://example.com/a.png";
+  const TEST_IMAGE_SOURCE = "https://a/a.png";
 
   test("a section accepts only columns and groups", () => {
     expect.hasAssertions();
@@ -209,8 +209,8 @@ describe(createMjmlRegistry, () => {
   });
 
   test.each([
-    { html: "<p>Hi</p>", isAccepted: true },
-    { html: "<p>Hi</p><script>alert(1)</script>", isAccepted: false },
+    { html: "<p>a</p>", isAccepted: true },
+    { html: "<p>a</p><script>alert(1)</script>", isAccepted: false },
   ])("a raw block accepts $html only when sanitising leaves it unchanged", ({ html, isAccepted }) => {
     expect.hasAssertions();
 
@@ -222,7 +222,7 @@ describe(createMjmlRegistry, () => {
   test("the document's content takes exactly the body children the registry's root lists", () => {
     expect.hasAssertions();
 
-    expect(TEST_BODY_CHILDREN_SCHEMA.safeParse({ props: {}, type: "unregistered" }).error?.issues[0]?.message).toBe(
+    expect(TEST_BODY_CHILDREN_SCHEMA.safeParse({ props: {}, type: "a" }).error?.issues[0]?.message).toBe(
       `type must be one of ${[...TEST_REGISTRY.root.content].toSorted().join(", ")}`,
     );
   });

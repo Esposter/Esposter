@@ -32,7 +32,7 @@ const createTextSection = (textProps: Partial<MjmlTextProps> = {}) => ({
     children: [
       {
         props: {
-          children: [{ props: { content: { text: "Hi" }, id: TEST_TEXT_ID, ...textProps }, type: MjmlNodeType.Text }],
+          children: [{ props: { content: { text: "a" }, id: TEST_TEXT_ID, ...textProps }, type: MjmlNodeType.Text }],
           id: TEST_COLUMN_ID,
         },
         type: MjmlNodeType.Column,
@@ -52,13 +52,13 @@ describe(renderMjmlDocument, () => {
             {
               props: {
                 children: [
-                  { props: { content: { text: "Hi" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text },
+                  { props: { content: { text: "a" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text },
                   {
-                    props: { content: "Go", href: 'https://example.com/?a=1&b="2"', id: TEST_BUTTON_ID },
+                    props: { content: "a", href: 'https://example.com/?a=1&b="2"', id: TEST_BUTTON_ID },
                     type: MjmlNodeType.Button,
                   },
                   {
-                    props: { alt: "A cat", id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
+                    props: { alt: "a", id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
                     type: MjmlNodeType.Image,
                   },
                 ],
@@ -96,7 +96,7 @@ describe(renderMjmlDocument, () => {
               children: [
                 {
                   attributes: {},
-                  children: [{ attributes: {}, content: "Hi", tagName: "mj-text" }],
+                  children: [{ attributes: {}, content: "a", tagName: "mj-text" }],
                   tagName: "mj-column",
                 },
               ],
@@ -171,7 +171,7 @@ describe(renderMjmlDocument, () => {
                   children: [
                     {
                       props: {
-                        children: [{ props: { content: { text: "Hi" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text }],
+                        children: [{ props: { content: { text: "a" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text }],
                         id: TEST_COLUMN_ID,
                       },
                       type: MjmlNodeType.Column,
@@ -207,7 +207,7 @@ describe(renderMjmlDocument, () => {
                   children: [
                     {
                       attributes: {},
-                      children: [{ attributes: {}, content: "Hi", tagName: "mj-text" }],
+                      children: [{ attributes: {}, content: "a", tagName: "mj-text" }],
                       tagName: "mj-column",
                     },
                   ],
@@ -245,7 +245,7 @@ describe(renderMjmlDocument, () => {
                           {
                             props: {
                               children: [
-                                { props: { content: { text: "Hi" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text },
+                                { props: { content: { text: "a" }, id: TEST_TEXT_ID }, type: MjmlNodeType.Text },
                               ],
                               id: TEST_COLUMN_ID,
                             },
@@ -283,15 +283,15 @@ describe(renderMjmlDocument, () => {
     const document = createMjmlDocumentSchema(TEST_REGISTRY, TEST_BODY_CHILDREN_SCHEMA, TEST_MAX_NODES).parse({
       content: [
         {
-          props: { children: [createTextSection({ "font-family": "Test" })], id: TEST_WRAPPER_ID },
+          props: { children: [createTextSection({ "font-family": "a" })], id: TEST_WRAPPER_ID },
           type: MjmlNodeType.Wrapper,
         },
       ],
       root: {
         props: {
-          fonts: [{ href: "https://fonts.example.com/a.css", name: "Test" }],
+          fonts: [{ href: "https://fonts.example.com/a.css", name: "a" }],
           lang: "",
-          preview: "Preview",
+          preview: "a",
           styles: [{ css: ".a{color:red}", inline: false }],
           title: "",
         },
@@ -309,7 +309,7 @@ describe(renderMjmlDocument, () => {
 
     const document = createMjmlDocumentSchema(TEST_REGISTRY, TEST_BODY_CHILDREN_SCHEMA, TEST_MAX_NODES).parse({
       content: [{ props: { children: [createTextSection()], id: TEST_WRAPPER_ID }, type: MjmlNodeType.Wrapper }],
-      root: { props: { attributes: { "mj-all": { "font-family": "Arial" } }, lang: "", title: "" } },
+      root: { props: { attributes: { "mj-all": { "font-family": "a" } }, lang: "", title: "" } },
     });
     const { html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",

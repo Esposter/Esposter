@@ -37,7 +37,7 @@ describe(parseMjmlDocument, () => {
       createNode("mj-raw", { content: "<p>kept</p>", position: "file-start" }),
       createNode("mj-hero", {
         "background-color": "#ffffff",
-        children: [createNode("mj-text", { color: "#000000", content: { text: "Hero" } })],
+        children: [createNode("mj-text", { color: "#000000", content: { text: "a" } })],
       }),
       createNode("mj-wrapper", {
         "background-url": "https://example.com/bg.png",
@@ -50,32 +50,32 @@ describe(parseMjmlDocument, () => {
                 children: [
                   createNode("mj-text", {
                     align: "left",
-                    content: { text: 'Hi <a href="https://example.com" style="color:red">link</a>' },
+                    content: { text: 'a <a href="https://example.com" style="color:red">a</a>' },
                   }),
-                  createNode("mj-button", { content: "Go & stop", href: 'https://example.com/?a="1"&b=2' }),
-                  createNode("mj-image", { alt: "A cat", src: "https://example.com/a.png", width: "300px" }),
+                  createNode("mj-button", { content: "a & a", href: 'https://example.com/?a="1"&b=2' }),
+                  createNode("mj-image", { alt: "a", src: "https://example.com/a.png", width: "300px" }),
                   createNode("mj-image", { decorative: true, src: "https://example.com/b.png" }),
                   createNode("mj-divider", { align: "center" }),
                   createNode("mj-spacer", { height: "10px" }),
-                  createNode("mj-table", { content: "Cell", width: "100%" }),
+                  createNode("mj-table", { content: "a", width: "100%" }),
                   createNode("mj-raw", { content: "<p>kept</p>" }),
                   createNode("mj-social", {
-                    children: [createNode("mj-social-element", { content: "Share", name: "facebook" })],
+                    children: [createNode("mj-social-element", { content: "a", name: "facebook" })],
                     "icon-size": "20px",
                     mode: "horizontal",
                   }),
                   createNode("mj-navbar", {
-                    children: [createNode("mj-navbar-link", { content: "Home", href: "https://example.com" })],
+                    children: [createNode("mj-navbar-link", { content: "a", href: "https://example.com" })],
                   }),
                   createNode("mj-carousel", {
-                    children: [createNode("mj-carousel-image", { alt: "One", src: "https://example.com/c.png" })],
+                    children: [createNode("mj-carousel-image", { alt: "a", src: "https://example.com/c.png" })],
                   }),
                   createNode("mj-accordion", {
                     children: [
                       createNode("mj-accordion-element", {
                         children: [
-                          createNode("mj-accordion-title", { content: "Title" }),
-                          createNode("mj-accordion-text", { content: { text: "<p>Text</p>" } }),
+                          createNode("mj-accordion-title", { content: "a" }),
+                          createNode("mj-accordion-text", { content: { text: "<p>a</p>" } }),
                         ],
                       }),
                     ],
@@ -90,9 +90,7 @@ describe(parseMjmlDocument, () => {
           createNode("mj-section", {
             children: [
               createNode("mj-group", {
-                children: [
-                  createNode("mj-column", { children: [createNode("mj-text", { content: { text: "Grouped" } })] }),
-                ],
+                children: [createNode("mj-column", { children: [createNode("mj-text", { content: { text: "a" } })] })],
                 direction: "ltr",
               }),
             ],
@@ -104,18 +102,18 @@ describe(parseMjmlDocument, () => {
     ],
     root: {
       props: {
-        attributes: { "mj-all": { "font-family": "Arial" }, "mj-text": { color: "#000000" } },
+        attributes: { "mj-all": { "font-family": "a" }, "mj-text": { color: "#000000" } },
         body: { "background-color": "#ffffff", width: "600px" },
         breakpoint: { width: "480px" },
         direction: "ltr",
-        fonts: [{ href: "https://fonts.example.com/a.css", name: "Test" }],
+        fonts: [{ href: "https://fonts.example.com/a.css", name: "a" }],
         lang: "en",
-        preview: "Preview",
+        preview: "a",
         styles: [
           { css: ".a{color:red}", inline: false },
           { css: "p{margin:0}", inline: true },
         ],
-        title: "Hi & bye",
+        title: "a & a",
       },
     },
   };
@@ -261,7 +259,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const inContainer = parseMjmlDocument(
-      "<mjml><mj-body><mj-section>Hi</mj-section></mj-body></mjml>",
+      "<mjml><mj-body><mj-section>a</mj-section></mj-body></mjml>",
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -273,7 +271,7 @@ describe(parseMjmlDocument, () => {
     ]);
 
     const inHead = parseMjmlDocument(
-      "<mjml><mj-head>Hi</mj-head><mj-body></mj-body></mjml>",
+      "<mjml><mj-head>a</mj-head><mj-body></mj-body></mjml>",
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -401,7 +399,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const result = parseMjmlDocument(
-      '<mjml><mj-head><mj-attributes><mj-all padding="banana"></mj-all></mj-attributes></mj-head><mj-body></mj-body></mjml>',
+      '<mjml><mj-head><mj-attributes><mj-all padding="a"></mj-all></mj-attributes></mj-head><mj-body></mj-body></mjml>',
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -409,7 +407,7 @@ describe(parseMjmlDocument, () => {
     );
 
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual([
-      '"banana" is not a value every type that takes "padding" accepts',
+      '"a" is not a value every type that takes "padding" accepts',
     ]);
   });
 
@@ -417,7 +415,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const result = parseMjmlDocument(
-      '<mjml><mj-head><mj-attributes><mj-all align="justify"></mj-all></mj-attributes></mj-head><mj-body><mj-section><mj-column><mj-text>Hi</mj-text><mj-social><mj-social-element name="facebook">Share</mj-social-element></mj-social></mj-column></mj-section></mj-body></mjml>',
+      '<mjml><mj-head><mj-attributes><mj-all align="justify"></mj-all></mj-attributes></mj-head><mj-body><mj-section><mj-column><mj-text>a</mj-text><mj-social><mj-social-element name="facebook">Share</mj-social-element></mj-social></mj-column></mj-section></mj-body></mjml>',
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -433,7 +431,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const result = parseMjmlDocument(
-      '<mjml><mj-body><mj-section id="hero"></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section id="a"></mj-section></mj-body></mjml>',
       TEST_REGISTRY,
       TEST_BODY_CHILDREN_SCHEMA,
       TEST_RICH_TEXT,
@@ -448,7 +446,7 @@ describe(parseMjmlDocument, () => {
   test.each([
     [
       "a source attribute named content is refused by name, not written over the node's own prop",
-      '<mjml><mj-body><mj-section><mj-column><mj-text content="x">Hi</mj-text></mj-column></mj-section></mj-body></mjml>',
+      '<mjml><mj-body><mj-section><mj-column><mj-text content="x">a</mj-text></mj-column></mj-section></mj-body></mjml>',
       "<content>",
     ],
     [
