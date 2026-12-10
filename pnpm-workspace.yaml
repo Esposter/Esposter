@@ -121,6 +121,7 @@ catalog:
   "@vizejs/unplugin": ^0.876.0
   "@vizejs/vite-plugin": ^0.876.0
   "@vue/compiler-core": ^3.6.0-rc.18
+  "@vue/server-renderer": ^3.6.0-rc.18
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
   "@vueuse/core": ^15.1.0

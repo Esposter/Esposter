@@ -421,6 +421,9 @@ catalogs:
     '@vue/compiler-core':
       specifier: ^3.6.0-rc.18
       version: 3.6.0-rc.18
+    '@vue/server-renderer':
+      specifier: ^3.6.0-rc.18
+      version: 3.6.0-rc.18
     '@vue/test-utils':
       specifier: ^2.6.0
       version: 2.6.0
@@ -1438,6 +1441,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
+      '@vue/server-renderer':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.18
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.18(typescript@6.0.3)
@@ -2279,6 +2285,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
+      '@vue/server-renderer':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.18
       three:
         specifier: 'catalog:'
         version: 0.187.0
@@ -2297,7 +2306,7 @@ importers:
         version: 0.187.0
       '@vue/test-utils':
         specifier: https://pkg.pr.new/@vue/test-utils@bdda8a2
-        version: https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
+        version: https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(@vue/server-renderer@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
@@ -16137,12 +16146,13 @@ snapshots:
       vue: 3.6.0-rc.18(typescript@6.0.3)
       vue-component-type-helpers: 3.4.1
 
-  '@vue/test-utils@https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))':
+  '@vue/test-utils@https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(@vue/server-renderer@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-dom': 3.6.0-rc.18
-      '@vue/server-renderer': 3.6.0-rc.18
       vue: 3.6.0-rc.18(typescript@6.0.3)
       vue-component-type-helpers: 3.4.1
+    optionalDependencies:
+      '@vue/server-renderer': 3.6.0-rc.18
 
   '@vuetify/v0@1.4.0(@floating-ui/dom@1.8.0)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.18(typescript@6.0.3))':
     dependencies:

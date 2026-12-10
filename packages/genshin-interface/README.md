@@ -9,7 +9,7 @@ Genshin Impact's interface as a fan recreation. It provides the game's own scree
 
 It is an unofficial, non-commercial fan work. It is not affiliated with HoYoverse. It ships no image or font from the game. Each glyph is a vector path, traced from the game's own. The face is the open face nearest to the game's.
 
-Use it through a bundler, such as Vite or Nuxt, in the browser. The published build is compiled Vapor code, which plain Node cannot import, and no server build is published yet.
+Use it through a bundler, such as Vite or Nuxt, in the browser. The browser build is compiled Vapor code. Node takes the `node` export condition of the root entry instead: a server build of the same components that renders each one to a string, and that a Vapor browser build hydrates without a mismatch.
 
 Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/openspec/specs/genshin/interface-library).
 

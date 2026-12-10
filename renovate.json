@@ -37,9 +37,9 @@
     },
     {
       "automerge": false,
-      "description": "`vue` and `@vue/compiler-core` move as one, and the 3.6 line rewrites the reactivity core and carries Vapor, so each release on it is read before it merges: the bot's green check does not show a change in what a component compiles to. The catalog keeps its caret, so the stable 3.6.0 release reaches the pin through this branch and not by a second rule.",
+      "description": "`vue`, `@vue/compiler-core` and `@vue/server-renderer` move as one, and the 3.6 line rewrites the reactivity core and carries Vapor, so each release on it is read before it merges: the bot's green check does not show a change in what a component compiles to. The catalog keeps its caret, so the stable 3.6.0 release reaches the pin through this branch and not by a second rule.",
       "groupName": "vue",
-      "matchPackageNames": ["vue", "@vue/compiler-core"]
+      "matchPackageNames": ["vue", "@vue/compiler-core", "@vue/server-renderer"]
     },
     {
       "description": "`wrangler` depends on one exact `miniflare` build, and `@esposter/db-mock` runs the tests on `miniflare` directly, so the catalog holds `miniflare` at the exact version the installed `wrangler` names, beta tag included. A `miniflare` bump alone installs a second copy beside wrangler's, so the two move in one branch.",

@@ -11,5 +11,5 @@ export default defineConfig({
   define,
   plugins: getVuePlugins({ vapor: true }),
   resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions] },
-  test: { browser, include: ["src/**/*.visual.ts"] },
+  test: { browser, include: ["src/**/*.visual.ts", "src/**/*.browser.test.ts"] },
 });
