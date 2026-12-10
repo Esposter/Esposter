@@ -21,7 +21,7 @@ describe("renderNodesSetterMap", () => {
     const graphics = scene.add.graphics();
     const setValue = RenderNodesSetterMap[setter];
     assert.exists(setValue);
-    const value = { isConfigured: true };
+    const value = {};
     setValue(graphics)(value);
 
     expect(graphics[setter]).toBe(value);

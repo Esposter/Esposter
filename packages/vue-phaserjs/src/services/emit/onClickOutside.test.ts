@@ -39,7 +39,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     onClickOutside(gameObject, listener);
     press(pointer, outside);
     release(pointer, outside);
@@ -51,7 +51,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     onClickOutside(gameObject, listener);
     press(pointer, inside);
     release(pointer, outside);
@@ -63,7 +63,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     onClickOutside(gameObject, listener);
     press(pointer, outside);
     release(pointer, inside);
@@ -75,7 +75,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     scene.add.container(0, 0, gameObject).setVisible(false);
     onClickOutside(gameObject, listener);
     press(pointer, outside);
@@ -88,7 +88,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     onClickOutside(gameObject, listener);
     press(pointer, outside);
     press(pointer, inside);
@@ -101,8 +101,8 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
-    const otherPointer = createPointer(2);
+    const pointer = createPointer(0);
+    const otherPointer = createPointer(1);
     onClickOutside(gameObject, listener);
     press(pointer, outside);
     press(otherPointer, outside);
@@ -115,7 +115,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     scene.add.rectangle(outside, outside, size, size).setInteractive();
     onClickOutside(gameObject, listener);
     press(pointer, outside);
@@ -128,7 +128,7 @@ describe(onClickOutside, () => {
     expect.hasAssertions();
 
     const listener = vi.fn<(pointer: Input.Pointer) => void>();
-    const pointer = createPointer(1);
+    const pointer = createPointer(0);
     const stop = onClickOutside(gameObject, listener);
     stop();
     press(pointer, outside);
