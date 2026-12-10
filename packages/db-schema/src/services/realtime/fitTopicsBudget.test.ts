@@ -18,7 +18,7 @@ describe(fitTopicsBudget, () => {
     expect.hasAssertions();
 
     const roomTable = getTableName(schema.roomsInMessage);
-    const blobTopic = getBlobTopic(getStorageBucketBindingName(StorageBucket.UserAssets), "folder=one");
+    const blobTopic = getBlobTopic(getStorageBucketBindingName(StorageBucket.UserAssets), "a=a");
 
     expect(
       fitTopicsBudget(

@@ -50,6 +50,6 @@ describe(getTableScope, () => {
   test("an alias of a table reads that table's scope", () => {
     expect.hasAssertions();
 
-    expect(getTableScope(alias(schema.bookmarksInApp, "d0"))).toBe(getTableScope(schema.bookmarksInApp));
+    expect(getTableScope(alias(schema.bookmarksInApp, "a"))).toBe(getTableScope(schema.bookmarksInApp));
   });
 });
