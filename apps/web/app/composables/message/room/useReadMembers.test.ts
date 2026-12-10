@@ -100,7 +100,7 @@ describe(useReadMembers, () => {
     expect.hasAssertions();
 
     serveMemberMetadata();
-    serveMember(new Date(1), 1);
+    serveMember(new Date(0), 1);
     await mountRead();
     await readMembers();
 
@@ -119,7 +119,7 @@ describe(useReadMembers, () => {
 
     expect(members.value.map(({ id }) => id)).toStrictEqual([user.id]);
 
-    serveMember(new Date(1), 1);
+    serveMember(new Date(0), 1);
     await readMembers();
 
     expect(members.value.map(({ id }) => id)).toStrictEqual([]);

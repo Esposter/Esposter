@@ -9,7 +9,7 @@ import { describe, expect, test } from "vitest";
 describe(useReadUsersByIds, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
-  const user = createUser({ name: "accountName" });
+  const user = createUser({ name: "name" });
 
   // A user who has left is not a member, so the room keeps no row for them and their name comes from their account. A
   // Rejoin is then never held to a name the room cached while they were away

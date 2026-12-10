@@ -14,7 +14,7 @@ describe(useRefreshRoomUsers, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
   const emptyRoomId = v7();
-  const user = createUser({ name: "accountName" });
+  const user = createUser({ name: "name" });
 
   // A room with no member and no loaded author still reads once, with no ids. That read is what the room's topic watch
   // Is taken from, so a member who joins later is watched from the start rather than only once the room has someone to
@@ -41,7 +41,7 @@ describe(useRefreshRoomUsers, () => {
     const { getRoomMemberMap, storeRoomMembers, storeUsers } = userStore;
     storeUsers([user]);
     storeRoomMembers(roomId, [{ ...user, displayName: user.name }]);
-    const renamedUser = { ...user, image: "a", name: "renamedAccount" };
+    const renamedUser = { ...user, image: "a", name: "a" };
     trpcMsw.room.readUsersByIds.query(() => [{ ...renamedUser, displayName: renamedUser.name, isMember: true }]);
 
     setRoomUsers(roomId, await useRefreshRoomUsers()(roomId));

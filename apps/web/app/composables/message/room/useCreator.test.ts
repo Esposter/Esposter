@@ -13,7 +13,7 @@ describe(useCreator, () => {
   const roomId = v7();
   const otherRoomId = v7();
   const displayName = "displayName";
-  const user = createUser({ name: "globalName" });
+  const user = createUser({ name: "name" });
   // A webhook row has no member author, and carries the app user it was sent under and that user's name
   const createWebhookMessage = (appUserId: string, senderName: null | string) => ({
     ...createOptimisticMessage({ roomId, type: MessageType.Message }, user.id),
@@ -28,7 +28,7 @@ describe(useCreator, () => {
     deletedAt: null,
     id: v7(),
     image: "",
-    name: "appUserName",
+    name: "name",
     updatedAt: new Date(0),
     version: 0,
   };
@@ -97,7 +97,7 @@ describe(useCreator, () => {
   test("names a webhook the app user cache does not hold from the app user its message carries", () => {
     expect.hasAssertions();
 
-    const appUser = { id: v7(), image: "", name: "appUserName" };
+    const appUser = { id: v7(), image: "", name: "name" };
     const message = createWebhookMessage(appUser.id, appUser.name);
     const creator = useCreator(() => message);
 

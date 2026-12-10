@@ -6,7 +6,7 @@ import { useUserStore } from "#src/store/message/user/index";
 import { describe, expect, test } from "vitest";
 
 describe(useRoomPlaceholder, () => {
-  const user = createUser({ name: "globalName" });
+  const user = createUser({ name: "name" });
   const room = { ...createRoom(""), userId: user.id };
 
   // A room nobody has opened this session has no member rows, so the creator's account name names it
