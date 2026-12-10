@@ -10,7 +10,7 @@ vi.mock(import("#src/services/genshinParity/shared/waitForRequestedFrame"));
 vi.mock(import("node:fs/promises"));
 
 describe("captureScene", () => {
-  const SCREEN = "PropsFixture";
+  const SCREEN = "a";
   const PATH = "scene.png";
 
   test("a capture whose every frame wait is answered is shot", async () => {
@@ -70,7 +70,7 @@ describe("captureScene", () => {
     vi.mocked(waitForRequestedFrame).mockResolvedValueOnce(true).mockResolvedValue(false);
 
     await expect(captureScene(SCREEN, PATH)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: PropsFixture, 29 of 30 frame waits expired before the scene asked for its frame]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a, 29 of 30 frame waits expired before the scene asked for its frame]`,
     );
     expect(screenshot).not.toHaveBeenCalled();
   });

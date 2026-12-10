@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 
 const createResult = (gate: number, value = 0.3): ParityPassResult => ({
   isHeld: false,
-  measure: { notes: [], readings: [{ gate, name: "Door structure", unit: "share", value }] },
+  measure: { notes: [], readings: [{ gate, name: "a", unit: "share", value }] },
   pass: ParityPass.Surface,
 });
 
@@ -19,7 +19,7 @@ describe(findMovedGate, () => {
 
     expect(findMovedGate({ recordedRows, results: [createResult(0.0268)] })).toStrictEqual({
       measured: "0.0268",
-      name: "Door structure",
+      name: "a",
       pass: ParityPass.Surface,
       recorded: "0.0194",
     });
