@@ -11,7 +11,7 @@ describe("uiFrame", () => {
     expect.hasAssertions();
 
     const component = mount(UiFrame, {
-      props: { title: "title" },
+      props: { title: "a" },
       slots: { default: () => h("p", "a"), footer: () => h("button", { type: "button" }) },
     });
     const body = component.get("[ui-region-body]");

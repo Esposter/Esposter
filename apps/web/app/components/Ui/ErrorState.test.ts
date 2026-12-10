@@ -12,7 +12,7 @@ describe("uiErrorState", () => {
     test("announces what went wrong and offers to try again", async () => {
       expect.hasAssertions();
 
-      const error = "error";
+      const error = "a";
       const component = mount(UiErrorState, { props: { error } });
 
       expect(component.attributes("role")).toBe("alert");

@@ -33,7 +33,7 @@ describe("uiIconButton", () => {
     setupUiStyle(uiStyle);
 
     const label = "label";
-    const disabledReason = "reason";
+    const disabledReason = "a";
 
     // Drawn unavailable without being taken out of reach: it stays focusable and hoverable, so its tooltip can say why
     test("a button given a reason it is unavailable stays focusable and says why in its tooltip", () => {

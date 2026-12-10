@@ -20,8 +20,8 @@ describe("uiOverflowMenu", () => {
 
       const rename = vi.fn<NonNullable<Item["onClick"]>>();
       const items: Item[] = [
-        { icon: "", onClick: rename, title: "Rename" },
-        { icon: "", isDanger: true, title: "Delete" },
+        { icon: "", onClick: rename, title: "a" },
+        { icon: "", isDanger: true, title: "b" },
       ];
       const component = mount(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
       const trigger = component.get("button");
@@ -44,7 +44,7 @@ describe("uiOverflowMenu", () => {
     test("draws an item's meaning in the style's own glyph", async () => {
       expect.hasAssertions();
 
-      const items: Item[] = [{ meaning: UiIconMeaning.Download, title: "Download" }];
+      const items: Item[] = [{ meaning: UiIconMeaning.Download, title: "a" }];
       const component = mount(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
       await component.get("button").trigger("keydown", { key: "ArrowDown" });
       await flushPromises();

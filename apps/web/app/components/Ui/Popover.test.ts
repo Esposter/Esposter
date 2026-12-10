@@ -10,7 +10,7 @@ describe("uiPopover", () => {
     setupUiStyle(uiStyle);
 
     const label = "label";
-    const slots = { trigger: "trigger" };
+    const slots = { trigger: "a" };
 
     test("names its trigger and ties it to the panel it opens", () => {
       expect.hasAssertions();
@@ -47,10 +47,10 @@ describe("uiPopover", () => {
     test("draws its footer beneath the body, outside the region that scrolls", () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, { props: { label }, slots: { ...slots, footer: "footer" } });
+      const component = mount(UiPopover, { props: { label }, slots: { ...slots, footer: "b" } });
 
       expect(component.get("[ui-region-body]").find("footer").exists()).toBe(false);
-      expect(component.get('[role="dialog"] footer').text()).toBe("footer");
+      expect(component.get('[role="dialog"] footer').text()).toBe("b");
     });
 
     test("hangs off an element already on the page in place of a trigger of its own, and hands focus back to it", async () => {

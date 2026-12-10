@@ -12,7 +12,7 @@ describe("uiInlineAction", () => {
     test("is a button named by its text that never submits a form around it", () => {
       expect.hasAssertions();
 
-      const text = "text";
+      const text = "a";
       const button = mount(UiInlineAction, { slots: { default: text } }).get("button");
 
       expect(button.attributes("type")).toBe("button");

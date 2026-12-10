@@ -9,7 +9,7 @@ describe("uiRadioGroup", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
 
-    const description = "description";
+    const description = "b";
     const label = "label";
     const items = [
       { description, title: "a", value: "a" },

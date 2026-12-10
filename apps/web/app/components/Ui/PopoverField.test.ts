@@ -12,8 +12,8 @@ describe("uiPopoverField", () => {
 
     const callerLabelledBy = v7();
     const label = "label";
-    const placeholder = "placeholder";
-    const value = "value";
+    const placeholder = "a";
+    const value = "b";
 
     test("reads its placeholder while it is empty, and its value once it holds one", async () => {
       expect.hasAssertions();

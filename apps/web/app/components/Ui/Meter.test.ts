@@ -11,7 +11,7 @@ describe("uiMeter", () => {
     setupUiStyle(uiStyle);
 
     const label = "label";
-    const valueText = "valueText";
+    const valueText = "a";
 
     test("is a named meter out of a hundred, read out in words", () => {
       expect.hasAssertions();
