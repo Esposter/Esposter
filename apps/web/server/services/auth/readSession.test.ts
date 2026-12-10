@@ -10,7 +10,7 @@ describe(readSession, () => {
   test("forwards the extended session cookie onto the response", async () => {
     expect.hasAssertions();
 
-    const cookie = "cookie";
+    const cookie = "a";
     vi.spyOn(Headers.prototype, "getSetCookie").mockReturnValueOnce([cookie]);
     const responseHeaders = new Headers();
     await readSession(new Headers(), responseHeaders);
