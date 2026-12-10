@@ -18,30 +18,28 @@ describe(getDraftPlacement, () => {
 
     // An unwrapped text box is as wide as the draft's widest line while it is typed, so the draft breaks where the
     // Commit will
-    const draft = "Review the order\nnow";
+    const draft = "a b\nc";
     const textBox: TextElement = {
       color: "",
       id: v7(),
       isWrapped: false,
-      text: "Review",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.Text,
-      width: getTextWidth("Review", TextSize.Small),
+      width: getTextWidth("a", TextSize.Small),
       x: 0,
       y: 0,
     };
     const placement = getDraftPlacement(textBox, draft);
     assert.exists(placement);
 
-    expect(placement.width).toBe(getTextWidth("Review the order", TextSize.Small));
-    expect(getTextLayout(draft, placement).lines.map(({ text }) => text)).toStrictEqual(["Review the order", "now"]);
+    expect(placement.width).toBe(getTextWidth("a b", TextSize.Small));
+    expect(getTextLayout(draft, placement).lines.map(({ text }) => text)).toStrictEqual(["a b", "c"]);
   });
 
   test("a wrapped element keeps its own placement while its draft is typed", () => {
     expect.hasAssertions();
 
-    expect(getDraftPlacement(WHITEBOARD_PROCESS, "Review the order")).toStrictEqual(
-      getTextPlacement(WHITEBOARD_PROCESS),
-    );
+    expect(getDraftPlacement(WHITEBOARD_PROCESS, "a b")).toStrictEqual(getTextPlacement(WHITEBOARD_PROCESS));
   });
 });

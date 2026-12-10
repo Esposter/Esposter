@@ -21,15 +21,15 @@ describe(applyWhiteboardEdit, () => {
 
     const state = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS, WHITEBOARD_ARROW] });
     const editedState = applyWhiteboardEdit(state, [
-      ...updatePositionedElementText(state.document, 0, "Review"),
-      ...updatePositionedElementText(state.document, 1, "Yes"),
+      ...updatePositionedElementText(state.document, 0, "a"),
+      ...updatePositionedElementText(state.document, 1, "b"),
     ]);
 
     expect(editedState.history.past).toHaveLength(1);
     expect(editedState.document).toStrictEqual({
       elements: [
-        { ...WHITEBOARD_PROCESS, text: "Review" },
-        { ...WHITEBOARD_ARROW, label: "Yes" },
+        { ...WHITEBOARD_PROCESS, text: "a" },
+        { ...WHITEBOARD_ARROW, label: "b" },
       ],
     });
   });
