@@ -49,7 +49,7 @@ Each task here is ticked by the commit that lands its code, so the ticks sit wit
   - Result: switched, and the compiled `SceneCanvas` is Vapor output. The switch is measured, then reverted at 1.4, so the option is not in the tree.
 - [ ] 1.3 Read the gates after the switch: the package's own suite, the interop boundary and the render benchmark against the baseline, and record the gzipped size with no threshold. Verify: the scenario 'the pilot lands when every gate passes' holds, with each measured number recorded in the design's Pilot measurements.
   - Result: every number is in the design's Pilot measurements, labelled by tree. The suite fails 16 of 68 with the option on, and the render benchmark does not complete. The scenario does not hold, so the box stays open.
-- [x] 1.4 If a gate misses, turn the option off, record the number and its reason, and stop or pick the next smallest package. Verify: the scenario 'a missed gate stops the pilot with its numbers recorded' holds in the design.
+- [x] 1.4 If a gate misses, turn the option off, record the number and its reason, and stop or pick the next smallest package. Verify: read against the design's pilot record, where the "Gates, option on" bullet holds the missed numbers and the Outcome bullet holds the option off. The scenario is a record rule with no code behaviour, so no test holds its title and none is quoted here.
   - Result: the gate missed, so the option is off, the numbers and both causes are in the design, and the pilot stops. The interop proof in `apps/web/app/test/vaporInterop.test.ts` is task 0.5's and is not re-run here.
 
 ## 2. Phase 2: the conversion plan
