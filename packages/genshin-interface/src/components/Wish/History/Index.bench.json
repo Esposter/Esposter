@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "src/components/Wish/History/Index.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 152.99421,
+              "name": "mount 1,000 draws",
+              "p99": 169.82486000000003,
+              "rme": 2.1479479141288884,
+              "sampleCount": 20
+            },
+            {
+              "mean": 195.85565999999994,
+              "name": "mount 1,000 draws, then reverse them",
+              "p99": 294.4244639999996,
+              "rme": 7.727288904924201,
+              "sampleCount": 20
+            }
+          ],
+          "fullName": "wishHistory > a wish history of 1,000 draws"
+        }
+      ]
+    }
+  ]
+}

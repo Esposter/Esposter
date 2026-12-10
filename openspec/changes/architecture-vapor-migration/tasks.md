@@ -115,3 +115,14 @@ Every item here exists only while a virtual-DOM part remains. Each is deleted in
 - [ ] 7.6 The `@vue/test-utils` `packageExtensions` entry for `@vue/server-renderer` (marked with its condition). Removed when test-utils declares the renderer it imports at load. Verify: the entry is gone, and the browser suites still import.
 - [ ] 7.7 The Renovate hold on the Vue line, in `renovate.json`. Removed when the stable 3.6 release is in the catalog. Verify: the rule is gone, and `pnpm outdated:dependencies` lists the Vue line.
 - [ ] 7.8 The package's interop boundary test, `packages/vue-threejs-headless/src/components/SceneCanvasInterop.test.ts`, with its probe and its `vaporInteropPlugin` install, removed once the package's caller is Vapor (the end state of 5.3). Verify: the package's suite passes with the install removed, and no package test installs the plugin.
+- [ ] 7.9 The visual suite's `display: contents` wrapper in `packages/genshin-interface/src/components/components.visual.ts`, which keeps the root an element so the released test utilities do not read a Vapor component's subTree. Removed when a released `@vue/test-utils` mounts a Vapor component inside a virtual-DOM root, the link being `@TODO` there (vuejs/test-utils#3054). Verify: the browser suite passes with the wrapper removed, and `pnpm test:visual` exits 0 in `genshin-interface`.
+
+## 8. Phase 2: the packages, in order
+
+Each package is switched by its own option and gated by the pilot's gates, recorded in the design's "Package rollout". A package that misses a gate stays off with its cause there.
+
+- [x] 8.1 Switch `genshin-interface` by its option in `tsdown.config.ts`, `vitest.browser.config.ts` and `vitest.config.ts`, with the visual harness's wrapper (task 7.9) and the render benchmark `Wish/History/Index.bench.ts`. Verify: the browser suite and the unit suite exit 0 with the option on, `tsrs` exits 0, and the consumer build of `genshin-world` exits 0, with each number recorded in the design.
+- [x] 8.2 Keep `vue-phaserjs` off the Vapor option, with its suite's two failures and their cause recorded. Verify: `packages/vue-phaserjs/tsdown.config.ts` and `vitest.config.ts` carry no `vapor` option, and the design records the minimal repro and the upstream link.
+- [x] 8.3 Leave `unplugin-pwa-nuxt`'s fixture as it is, since its one `.vue` is a static fixture of a Nuxt test app with no package option. Verify: the design records why the fixture is not converted.
+- [ ] 8.4 Measure the app-level option (task 5.2) and record the verdict: whether `@nuxt/test-utils` `mountSuspended` can mount Vapor roots, and each gate's result. Verify: the design's "Package rollout" holds the verdict, and `apps/web/configuration/modules.ts` keeps `vapor: false` unless every gate passed.
+- [ ] 8.5 Switch `vue-phaserjs` on once a published Vue carries vuejs/core#16623, and rerun its gates. Verify: the package's suite passes with the option on, and the design records the new numbers.

@@ -9,7 +9,7 @@ const { browser, define } = getVitestBrowserConfiguration({ height: 1080, width:
 // Beside its component as a test is
 export default defineConfig({
   define,
-  plugins: getVuePlugins(),
+  plugins: getVuePlugins({ vapor: true }),
   resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions] },
   test: { browser, include: ["src/**/*.visual.ts"] },
 });

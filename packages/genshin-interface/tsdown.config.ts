@@ -10,7 +10,7 @@ const SHARED_STYLE_NAMES = ["creamPill", "creamPillButton", "ringButton", "rowTi
 // `save` is the save's own entry, which the app's server loads for the wish counters' kinds without its components.
 // The stylesheets a Component shares with a package built on this one are copied beside the build.
 // Each is therefore exported under its own name.
-const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue(), {
+const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ vapor: true }), {
   copy: SHARED_STYLE_NAMES.map((name) => ({ from: `src/styles/${name}.css`, to: "dist/styles" })),
   entry: {
     constants: "src/services/constants.ts",

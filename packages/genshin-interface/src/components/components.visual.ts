@@ -13,7 +13,7 @@ import { recordConsoleWarnings } from "#src/services/recordConsoleWarnings";
 import { afterAll, assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
-import { defineComponent, h } from "vue";
+import { defineComponent, h, vaporInteropPlugin } from "vue";
 
 // Every component folder's `Index.vue` with an `Index.fixture.ts` beside it, drawn alone at the middle of a game screen
 // On a mid grey the game's pale and dark pieces both read against, shot to its own box and held to its own image,
@@ -71,13 +71,20 @@ describe("genshin-interface components", () => {
       const { interactionState, ...componentProps } = props;
       const { container } = await render(
         defineComponent({
+          // @TODO: https://github.com/vuejs/test-utils/issues/3054 — drop this element once a released @vue/test-utils mounts a Vapor component inside a virtual-DOM root (task 7.9)
+          // The root is an element, not the screen: the released test utilities read the subTree of a component root, and a
+          // Vapor component has none. `display: contents` keeps the element out of the layout, and the Vapor screen mounts
+          // Inside it through the interop plugin
           render: () =>
-            h(
-              GameScreen,
-              { interactionState: InteractionStates.find((state) => state === interactionState), style: STAGE_STYLE },
-              () => h(component, componentProps, slot ? () => slot : undefined),
-            ),
+            h("div", { style: { display: "contents" } }, [
+              h(
+                GameScreen,
+                { interactionState: InteractionStates.find((state) => state === interactionState), style: STAGE_STYLE },
+                () => h(component, componentProps, slot ? () => slot : undefined),
+              ),
+            ]),
         }),
+        { global: { plugins: [vaporInteropPlugin] } },
       );
       await window.document.fonts.ready;
       holdAnimations();

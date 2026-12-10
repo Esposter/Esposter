@@ -1,7 +1,5 @@
-import type { ViteUserConfig } from "vitest/config";
+import { getVitestConfiguration, getVuePlugins } from "@esposter/configuration";
+import { mergeConfig } from "vitest/config";
 
-import { getVitestConfiguration } from "@esposter/configuration";
-
-const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.dirname);
-
-export default vitestConfiguration;
+// The Vue plugin is here for the benchmark, which mounts a component in the unit run
+export default mergeConfig(getVitestConfiguration(import.meta.dirname), { plugins: getVuePlugins({ vapor: true }) });

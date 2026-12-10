@@ -89,6 +89,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "bench": "vitest bench --run",
     "test": "vitest",
     "test:visual": "vitest --config vitest.browser.config.ts",
     "typecheck": "tsrs --fast --runExternalCode"
@@ -98,6 +99,7 @@
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
+    "@esposter/shared-node": "workspace:*",
     "@fontsource/signika": "catalog:",
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
