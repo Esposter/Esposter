@@ -27,13 +27,7 @@ describe(readWitnessLayout, () => {
   const INSTALL_VERSION = "a";
   const OTHER_VERSION = "b";
   const WITNESS_COMMAND = "witness inazuma";
-  const PLACEMENT = {
-    materials: [],
-    mesh: "Area_Dq_Rock_Common_Full_M_07_Lod0",
-    position: [10, 2, -5],
-    rotation: [0, 0, 0, 1],
-    scale: [1, 1, 1],
-  };
+  const PLACEMENT = { materials: [], mesh: "a", position: [10, 2, -5], rotation: [0, 0, 0, 1], scale: [1, 1, 1] };
   const LAYOUT = { materials: {}, placements: [PLACEMENT] };
   const LAYOUT_PATH = join(EXTRACTED_ROOT, DerivedAssetComponent.Inazuma, WITNESS_LAYOUT_FILE_NAME);
 
@@ -77,7 +71,7 @@ describe(readWitnessLayout, () => {
   test("a witness layout's unbounded float is read back as the number the writer took", async () => {
     expect.hasAssertions();
 
-    const MATERIAL_NAME = "Stages_MD_Fountain01_Water01";
+    const MATERIAL_NAME = "a";
     const layout = {
       materials: {
         [MATERIAL_NAME]: {

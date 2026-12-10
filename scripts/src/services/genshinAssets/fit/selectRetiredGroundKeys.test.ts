@@ -7,12 +7,12 @@ describe(selectRetiredGroundKeys, () => {
 
     expect(
       selectRetiredGroundKeys({
-        areaIds: ["one", "two"],
-        lockKeys: ["ground/alpha", "ground/alpha/one/0", "ground/alpha/one/1"],
-        publishedKeys: ["ground/alpha/two"],
-        region: "alpha",
+        areaIds: ["b", "c"],
+        lockKeys: ["ground/a", "ground/a/b/0", "ground/a/b/1"],
+        publishedKeys: ["ground/a/c"],
+        region: "a",
       }),
-    ).toStrictEqual(["ground/alpha"]);
+    ).toStrictEqual(["ground/a"]);
   });
 
   test("keeps the plateau while an outlined area has no piece in the lock after the publish", () => {
@@ -20,10 +20,10 @@ describe(selectRetiredGroundKeys, () => {
 
     expect(
       selectRetiredGroundKeys({
-        areaIds: ["one", "two"],
-        lockKeys: ["ground/alpha"],
-        publishedKeys: ["ground/alpha/one"],
-        region: "alpha",
+        areaIds: ["b", "c"],
+        lockKeys: ["ground/a"],
+        publishedKeys: ["ground/a/b"],
+        region: "a",
       }),
     ).toStrictEqual([]);
   });
@@ -33,10 +33,10 @@ describe(selectRetiredGroundKeys, () => {
 
     expect(
       selectRetiredGroundKeys({
-        areaIds: ["one"],
-        lockKeys: ["ground/alpha", "ground/alpha/one", "ground/beta/one"],
-        publishedKeys: ["ground/beta/one"],
-        region: "alpha",
+        areaIds: ["b"],
+        lockKeys: ["ground/a", "ground/a/b", "ground/d/b"],
+        publishedKeys: ["ground/d/b"],
+        region: "a",
       }),
     ).toStrictEqual([]);
   });
@@ -45,12 +45,7 @@ describe(selectRetiredGroundKeys, () => {
     expect.hasAssertions();
 
     expect(
-      selectRetiredGroundKeys({
-        areaIds: [],
-        lockKeys: ["ground/alpha"],
-        publishedKeys: ["ground/alpha/one"],
-        region: "alpha",
-      }),
+      selectRetiredGroundKeys({ areaIds: [], lockKeys: ["ground/a"], publishedKeys: ["ground/a/b"], region: "a" }),
     ).toStrictEqual([]);
   });
 });
