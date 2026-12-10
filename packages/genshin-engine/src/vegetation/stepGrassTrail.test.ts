@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(stepGrassTrail, () => {
   const FRAME_SECONDS = 0.1;
 
-  test("a stamp bends the footing the character walks through", () => {
+  test("Grass bends where the character walks", () => {
     expect.hasAssertions();
 
     const trail = createGrassTrail();
