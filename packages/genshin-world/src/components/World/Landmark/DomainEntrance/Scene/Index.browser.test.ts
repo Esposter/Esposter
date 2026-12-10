@@ -26,8 +26,8 @@ describe("worldLandmarkDomainEntranceScene", () => {
       },
     });
     const landmark: DomainEntranceLandmark = {
-      arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
       areaId: "area",
+      arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
       domainKind: DomainKind.Trounce,
       entryId: 1,
       heightOffset: 0,

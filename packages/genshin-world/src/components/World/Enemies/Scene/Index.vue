@@ -96,7 +96,6 @@ const {
   outcropCamps,
   rampTexture,
   regionDataMap,
-  sightScene,
   target,
   trounceBlossoms,
   worldLevel,

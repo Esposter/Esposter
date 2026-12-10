@@ -12,7 +12,8 @@ describe("worldSightTrailsScene", () => {
 
     const sightScene = new Scene();
     const { promise, resolve } = Promise.withResolvers<Scene>();
-    // Reads the canvas's own scene once the canvas has mounted its pieces, so the trails' attach can be checked against it
+    // Reads the canvas's own scene once the canvas has mounted its pieces, so the trails' attach
+    // Can be checked against it
     const probe = defineComponent({
       setup() {
         resolve(useSceneContext().scene);

@@ -130,7 +130,6 @@ watch(
     transitionSeconds = 0;
   },
 );
-
 // After the sky, whose fog colour, sky colours and ambient light the weather's haze and a strike's flash are laid over,
 // And before the water, whose haze replaces the weather's under its surface. The particles gather round the eye, in the
 // World group's coordinates as the ground's grass does, and a strike comes at the weather's rate, one at a time, its

@@ -30,7 +30,7 @@ interface Props {
   sightScene: Scene;
 }
 
-const { interactables, lightUniforms, rampTexture, sightScene } = defineProps<Props>();
+const { interactables, lightUniforms, rampTexture } = defineProps<Props>();
 const { own } = useSceneOwned();
 // A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
 const dropGeometry = own(new SphereGeometry(DROP_STAND_IN_RADIUS));

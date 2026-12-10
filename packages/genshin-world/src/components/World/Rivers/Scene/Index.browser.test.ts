@@ -54,9 +54,10 @@ describe("worldRiversScene", () => {
       }),
     );
     const scene = await promise;
-    const [ribbon] = scene.children.filter((child): child is Mesh => child instanceof Mesh);
+    const ribbon = scene.children.find((child): child is Mesh => child instanceof Mesh);
 
     expect(scene.children).toHaveLength(1);
+
     assert.exists(ribbon);
 
     await screen.unmount();

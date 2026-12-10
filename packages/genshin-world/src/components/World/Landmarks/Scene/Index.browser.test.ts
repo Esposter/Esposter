@@ -71,8 +71,7 @@ describe("worldLandmarksScene", () => {
       }),
     );
     const scene = await promise;
-    const groups = scene.children.filter((child): child is Group => child instanceof Group);
-    const [landmarksGroup] = groups;
+    const landmarksGroup = scene.children.find((child): child is Group => child instanceof Group);
 
     expect(scene.children).toHaveLength(1);
     expect(landmarksGroup?.children).toHaveLength(1);

@@ -22,7 +22,7 @@ interface Props {
   target?: undefined | Vector3;
 }
 
-const { elementalSight, ends, getGroundHeight, sightScene, target } = defineProps<Props>();
+const { elementalSight, ends, getGroundHeight, target } = defineProps<Props>();
 const { own } = useSceneOwned();
 const vertexCount = SIGHT_TRAIL_CAPACITY * SIGHT_TRAIL_POINT_CAPACITY * 2;
 const ribbon: SightTrailRibbon = {

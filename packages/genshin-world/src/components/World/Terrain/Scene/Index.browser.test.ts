@@ -60,14 +60,15 @@ describe("worldTerrainScene", () => {
       }),
     );
     const scene = await promise;
-    const groups = scene.children.filter((child): child is Group => child instanceof Group);
+    const group = scene.children.find((child): child is Group => child instanceof Group);
 
     expect(scene.children).toHaveLength(1);
-    expect(groups[0]?.children).toHaveLength(0);
+    expect(group?.children).toHaveLength(0);
 
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
+
     URL.revokeObjectURL(workerUrl);
   });
 });

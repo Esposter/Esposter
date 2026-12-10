@@ -47,9 +47,10 @@ describe("worldWaterfallsScene", () => {
       }),
     );
     const scene = await promise;
-    const [sheet] = scene.children.filter((child): child is Mesh => child instanceof Mesh);
+    const sheet = scene.children.find((child): child is Mesh => child instanceof Mesh);
 
     expect(scene.children).toHaveLength(1);
+
     assert.exists(sheet);
 
     await screen.unmount();

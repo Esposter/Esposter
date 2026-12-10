@@ -51,7 +51,9 @@ describe("worldLandmarkOfferingScene", () => {
     const [group] = scene.children;
 
     expect(scene.children).toHaveLength(1);
+
     assert.exists(group);
+
     expect(group.children).toHaveLength(1);
 
     await screen.unmount();

@@ -1,10 +1,10 @@
-import type { Scene } from "three";
+import type { PlaneGeometry, Scene } from "three";
 
 import WaterScene from "#src/components/World/Water/Scene/Index.vue";
 import { WATER_SURFACE_SIZE } from "#src/services/constants";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { createFogUniforms, createLightUniforms, createSkyUniforms, createWaterUniforms } from "genshin-engine";
-import { Mesh, PlaneGeometry, Vector3 } from "three";
+import { Mesh, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
@@ -38,11 +38,12 @@ describe("worldWaterScene", () => {
       }),
     );
     const scene = await promise;
-    const surfaces = scene.children.filter((child): child is Mesh<PlaneGeometry> => child instanceof Mesh);
-    const [surface] = surfaces;
+    const surface = scene.children.find((child): child is Mesh<PlaneGeometry> => child instanceof Mesh);
 
     expect(scene.children).toHaveLength(1);
+
     assert.exists(surface);
+
     expect(surface.geometry.parameters.width).toBe(WATER_SURFACE_SIZE);
 
     await screen.unmount();
