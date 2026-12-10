@@ -7,8 +7,9 @@ import {
   README_FILE,
 } from "#src/services/package/new/constants";
 import { createPackage } from "#src/services/package/new/createPackage";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
+import { readJsonFile } from "#src/workspace/readJsonFile.test";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -26,8 +27,6 @@ const readRowCells = (root: string, path: string, packagePath: string): string[]
         .map((cell) => cell.trim())
         .slice(1, -1),
     );
-const readManifest = (root: string, packageDirectory: string): Record<string, unknown> =>
-  parseMachineJson<Record<string, unknown>>(readFileSync(join(root, packageDirectory, "package.json"), "utf8"));
 
 // Each test generates into a copy of the real files the edits anchor to, so the anchors are the repository's own.
 // The checkout is never written, and the copies are removed when the test ends
@@ -54,7 +53,7 @@ describe(createPackage, () => {
       { description: "a", kind: PackageKind.Library, name: "demo-library", register: false },
       root,
     );
-    const manifest = readManifest(root, "packages/demo-library");
+    const manifest = readJsonFile(join(root, "packages/demo-library", PACKAGE_JSON_FILENAME));
 
     // The set, not the order: the edits and files are written in the order their maps hold them
     expect(written.toSorted()).toStrictEqual(
@@ -96,7 +95,7 @@ describe(createPackage, () => {
     const root = createFixtureRoot();
     createPackage({ description: "a", kind: PackageKind.NuxtModule, name: "demo-nuxt-module", register: true }, root);
     const packageDirectory = "packages/demo-nuxt-module";
-    const manifest = readManifest(root, packageDirectory);
+    const manifest = readJsonFile(join(root, packageDirectory, PACKAGE_JSON_FILENAME));
 
     expect(manifest.dependencies).toStrictEqual({ "@nuxt/kit": "catalog:", "@nuxt/schema": "catalog:" });
     expect(manifest.peerDependencies).toStrictEqual({ nitro: "catalog:", nuxt: "catalog:" });
@@ -149,7 +148,7 @@ export const MODULE_NAME = "demo-nuxt-module";
 
     const root = createFixtureRoot();
     createPackage({ description: "a", kind: PackageKind.Plugin, name: "demo-plugin", register: false }, root);
-    const manifest = readManifest(root, "packages/demo-plugin");
+    const manifest = readJsonFile(join(root, "packages/demo-plugin", PACKAGE_JSON_FILENAME));
 
     expect(manifest.name).toBe("@esposter/demo-plugin");
     expect(manifest.private).toBe(true);
