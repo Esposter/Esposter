@@ -23,20 +23,20 @@ describe(useWorldShrines, () => {
   // Made-up keys, since no record is copied into a test: one of the shrine's region and one of another region
   const KEY_ITEM_ID = 900_001;
   const OTHER_KEY_ITEM_ID = 900_002;
-  const OTHER_REGION = "made-up-region";
-  const NAMES: Readonly<Record<string, string>> = { "1": "Made-up Key" };
+  const OTHER_REGION = " ";
+  const NAMES: Readonly<Record<string, string>> = { "1": "" };
   const MATERIAL_DATA_MAP = new Map(
     [KEY_ITEM_ID, OTHER_KEY_ITEM_ID].map((id) => [id, createMaterialData(id)] as const),
   );
   const KEY_SOURCE: ShrineKeySource = {
-    id: "key",
+    id: "id",
     keyItemId: KEY_ITEM_ID,
     keyRegion: SHRINE_REGION_ID,
     questId: 1,
     rewardId: 1,
   };
   const OTHER_KEY_SOURCE: ShrineKeySource = {
-    id: "other-key",
+    id: " ",
     keyItemId: OTHER_KEY_ITEM_ID,
     keyRegion: OTHER_REGION,
     questId: 2,
@@ -44,7 +44,7 @@ describe(useWorldShrines, () => {
   };
   const GAME_TEXT: GameText = { ...ENGLISH_GAME_TEXT, [GameTextKey.ShrineOfDepths]: "Made-up Shrine" };
   const GROUND_HEIGHT = 3;
-  const SHRINE_ID = "shrine";
+  const SHRINE_ID = "id";
   const SHRINE_POSITION = { x: 1, z: 2 };
 
   const createBag = (...keys: [itemId: number, quantity: number][]): Inventory =>

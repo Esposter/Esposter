@@ -58,7 +58,7 @@ describe(useWorldSave, () => {
     const scope = effectScope();
     const worldSave = scope.run(() => useWorldSave({ emitGrant: vi.fn<() => void>(), savedState }));
     assert.exists(worldSave);
-    const camp = { id: "made-up-camp", position: { x: 1, z: 2 } };
+    const camp = { id: "id", position: { x: 1, z: 2 } };
 
     events.emit("clearCamp", camp);
     events.emit("clearCamp", camp);

@@ -99,7 +99,7 @@ const reward: AbyssFloorReward = {
 const otherGroupReward: AbyssFloorReward = { ...reward, chamberRewardIds: [OTHER_REWARD_ID], rewardGroup: 1 };
 
 describe(useWorldSpiralAbyss, () => {
-  const AREA_ID = "area";
+  const AREA_ID = "areaId";
 
   test("reads the tables as the entrance first opens, once even when it opens again before they land, and holds them after", async () => {
     expect.hasAssertions();

@@ -72,7 +72,7 @@ describe(useWorldOutcrops, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const clearedOutcrop = { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Cleared };
   // A region no city is named for, so no publish is read for it and its kinds are set by hand
-  const FIXTURE_REGION_ID = "fixture";
+  const FIXTURE_REGION_ID = "id";
   // The regions whose blossoms the official map places, each one's kinds read from its own publish
   const NEWLY_FITTED_REGION_IDS = ["liyue", "inazuma", "sumeru"];
   // A region's first resonance, which unlocks its city
@@ -431,7 +431,7 @@ describe(useWorldOutcrops, () => {
     // Kind
     const context = createOutcrops();
     context.placesMap.value = new Map([
-      ["other", [{ id: 3, position: { x: 10, z: 0 } }]],
+      [" ", [{ id: 3, position: { x: 10, z: 0 } }]],
       [FIXTURE_REGION_ID, PLACEMENTS],
     ]);
     await clearOutcrop(context);

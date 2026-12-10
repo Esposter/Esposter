@@ -51,7 +51,7 @@ describe(useWorldQuestRewards, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startTestWorldSession(
-      { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "Made-up Ore" } },
+      { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "" } },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
     const { events } = worldSessionStore;
