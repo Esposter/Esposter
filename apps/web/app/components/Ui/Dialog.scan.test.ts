@@ -97,23 +97,23 @@ describe("dialog regions", () => {
     getDrawnRegions(
       parse(`<template><UiDialog title="a">${defaultSlot}</UiDialog></template>`, { sourceMap: false }).descriptor
         .template?.ast,
-      "fixture.vue",
+      "a",
     );
 
   test("a call site that draws its own footer fails the scan", () => {
     expect.hasAssertions();
 
     expect(getFixtureRegions(`<div flex flex-col gap-3><footer flex gap-2>a</footer></div>`)).toStrictEqual([
-      "fixture.vue: <footer>",
+      "a: <footer>",
     ]);
   });
 
   test.each([
-    ["a fieldset", `<fieldset flex flex-col><legend>a</legend></fieldset>`, "fixture.vue: <fieldset>"],
-    ["its own scroll", `<div flex flex-col of-y-auto gap-3>a</div>`, "fixture.vue: <div of-y-auto>"],
-    ["a viewport height", `<div flex flex-col h-[80dvh] gap-3>a</div>`, "fixture.vue: <div h-[80dvh]>"],
-    ["a minimum height on the root", `<div flex flex-col min-h-0 gap-3>a</div>`, "fixture.vue: <div min-h-0>"],
-    ["padding on the root", `<div flex flex-col p-3 gap-3>a</div>`, "fixture.vue: <div p-3>"],
+    ["a fieldset", `<fieldset flex flex-col><legend>a</legend></fieldset>`, "a: <fieldset>"],
+    ["its own scroll", `<div flex flex-col of-y-auto gap-3>a</div>`, "a: <div of-y-auto>"],
+    ["a viewport height", `<div flex flex-col h-[80dvh] gap-3>a</div>`, "a: <div h-[80dvh]>"],
+    ["a minimum height on the root", `<div flex flex-col min-h-0 gap-3>a</div>`, "a: <div min-h-0>"],
+    ["padding on the root", `<div flex flex-col p-3 gap-3>a</div>`, "a: <div p-3>"],
   ])("a call site that draws %s in its default slot fails the scan", (_shape, defaultSlot, finding) => {
     expect.hasAssertions();
 
