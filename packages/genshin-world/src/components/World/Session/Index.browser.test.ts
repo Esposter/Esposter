@@ -53,7 +53,11 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 // Whether the teleport's fade still covers the view, which its class keeps while its pose is held
 const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?.classList.contains("faded") === true;
 
-describe("worldSession", () => {
+// A session culls its instances in a compute pass, which three compiles only for a WebGPU backend: a runner with no
+// WebGPU adapter falls back to WebGL2, whose shaders refuse the pass, and every case then waits out its timeout
+const isWebGpuAvailable = window.navigator.gpu !== undefined;
+
+describe.skipIf(!isWebGpuAvailable)("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back
   const MORA_WALLET = { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } };
   // A session mounts a whole world and unmounts it, which takes longer than the default timeout on a machine the suite
