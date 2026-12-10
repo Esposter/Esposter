@@ -11,12 +11,12 @@ describe(createDatasetCsv, () => {
     const dataset: Dataset = {
       columns: [
         { name: "a", title: "b", type: ColumnType.String },
-        { name: "rating", type: ColumnType.Number },
+        { name: "d", type: ColumnType.Number },
       ],
-      rows: [{ a: "c", rating: 0 }],
+      rows: [{ a: "c", d: 0 }],
     };
 
-    expect(createDatasetCsv(dataset)).toBe("b,rating\nc,0");
+    expect(createDatasetCsv(dataset)).toBe("b,d\nc,0");
   });
 
   test("writes a null cell as empty", () => {
