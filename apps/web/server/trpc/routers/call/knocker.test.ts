@@ -84,7 +84,7 @@ describe("knockerRouter", () => {
       isCameraEnabled: false,
       isHandRaised: false,
       isMuted: false,
-      name: "name",
+      name: "a",
       userId: v7(),
       version: 1,
     };

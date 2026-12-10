@@ -43,7 +43,7 @@ describe("api/auth/[...]", () => {
     const createdAt = new Date(0);
     await mockDatabase.db
       .insert(usersInAuth)
-      .values({ biography: "", createdAt, email: v7(), emailVerified: true, id, name: "name", updatedAt: createdAt });
+      .values({ biography: "", createdAt, email: v7(), emailVerified: true, id, name: "a", updatedAt: createdAt });
   };
 
   beforeAll(async () => {
@@ -98,10 +98,10 @@ describe("api/auth/[...]", () => {
     const hostId = v7();
     await insertUser(hostId);
     const memberRoom = takeOne(
-      await mockDatabase.db.insert(roomsInMessage).values({ name: "member", userId: hostId }).returning(),
+      await mockDatabase.db.insert(roomsInMessage).values({ name: "a", userId: hostId }).returning(),
     );
     const otherRoom = takeOne(
-      await mockDatabase.db.insert(roomsInMessage).values({ name: "other", userId: hostId }).returning(),
+      await mockDatabase.db.insert(roomsInMessage).values({ name: "b", userId: hostId }).returning(),
     );
     await mockDatabase.db.insert(usersToRoomsInMessage).values({ roomId: memberRoom.id, userId });
     const memberCallSessionId = await createCallSessionId(mockDatabase.db, memberRoom.id, hostId);

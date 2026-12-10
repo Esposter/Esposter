@@ -11,10 +11,10 @@ export const createOwnerDatabase = async (ownerId: string) => {
     .values({
       biography: "",
       createdAt,
-      email: "email",
+      email: "a",
       emailVerified: true,
       id: ownerId,
-      name: "name",
+      name: "a",
       updatedAt: createdAt,
     });
   return { createdAt, db };

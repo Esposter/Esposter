@@ -21,7 +21,7 @@ describe(reserveStorageBytes, () => {
   let mockContext: Context;
   let userId: string;
   const storageBucket = StorageBucket.ResourceAssets;
-  const blobName = "blobName";
+  const blobName = "a";
   const declaredBytes = 1;
   const quotaBytes = StorageTierQuotaMap[StorageTier.Free];
   const readStorageBytesUsed = async () =>

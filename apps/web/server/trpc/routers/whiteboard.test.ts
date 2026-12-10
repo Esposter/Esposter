@@ -22,7 +22,7 @@ import {
 describe("whiteboardRouter", () => {
   const { getCaller } = setupResourceSuite(whiteboardRouter);
   let caller: DecorateRouterRecord<TRPCRouter["whiteboard"]>;
-  const name = "name";
+  const name = "a";
   const shapeId = v7();
   // A rectangle at the origin, 100 by 100, with an arrow bound at its start to its bottom point
   const shape: ShapeElement = {

@@ -9,7 +9,7 @@ describe(highlightSql, () => {
   });
 
   test.each([
-    ["a Drizzle select", `select "users".* from "users" where "email" = 'test@gmail.com' and "is_banned" = true`],
+    ["a Drizzle select", `select "users".* from "users" where "email" = 'a' and "is_banned" = true`],
     ["a Drizzle insert", `insert into "brands" ("name") values (?) returning "id", "name"`],
     ["comments and numbers", "select count(*) from t -- note\n/* block */ where a >= 1.5e3"],
     ["doubled quotes and a backslash", String.raw`select 'it''s', 'a\' from t`],

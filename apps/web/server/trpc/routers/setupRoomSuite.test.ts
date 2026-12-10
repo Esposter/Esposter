@@ -18,7 +18,7 @@ export const setupRoomSuite = () => {
   let roleCaller: DecorateRouterRecord<TRPCRouter["role"]>;
   let roomCaller: DecorateRouterRecord<TRPCRouter["room"]>;
   let roomId: string;
-  const name = "name";
+  const name = "a";
 
   beforeAll(async () => {
     mockContext = await createMockContext();

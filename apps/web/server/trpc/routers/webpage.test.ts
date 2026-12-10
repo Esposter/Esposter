@@ -24,7 +24,7 @@ describe("webpageRouter", () => {
   let caller: DecorateRouterRecord<TRPCRouter["webpage"]>;
   let resourceCaller: DecorateRouterRecord<TRPCRouter["resource"]>;
   let surveyCaller: DecorateRouterRecord<TRPCRouter["survey"]>;
-  const name = "name";
+  const name = "a";
   const hash = "a".repeat(64);
 
   beforeAll(() => {

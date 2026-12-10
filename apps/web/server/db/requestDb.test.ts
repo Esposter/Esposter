@@ -13,7 +13,7 @@ describe("requestDatabase", () => {
     const { db } = await createMockDb();
     const userId = v7();
     const token = v7();
-    await db.insert(usersInAuth).values({ email: "email", emailVerified: false, id: userId, name: "name" });
+    await db.insert(usersInAuth).values({ email: "a", emailVerified: false, id: userId, name: "a" });
     await db.insert(sessionsInAuth).values({ expiresAt: new Date(0), id: v7(), token, userId });
     // A write names its table only when it changes a row, so the session it deletes is seeded first
     const recorded = recordStatements(db);

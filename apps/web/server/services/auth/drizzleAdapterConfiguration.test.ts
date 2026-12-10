@@ -15,8 +15,8 @@ import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, t
 // Named that way only for it, so renaming one is invisible to typecheck and to every other test
 describe("drizzleAdapterConfiguration", () => {
   const accountId = v7();
-  const email = "email";
-  const providerId = "providerId";
+  const email = "a";
+  const providerId = "a";
   const token = v7();
   let mockDatabase: MockDatabase;
   // One user holding one account and one session, behind the options the app joins with
@@ -31,7 +31,7 @@ describe("drizzleAdapterConfiguration", () => {
     const userId = v7();
     await db
       .insert(usersInAuth)
-      .values({ biography: "", createdAt, email, emailVerified: true, id: userId, name: "name", updatedAt: createdAt });
+      .values({ biography: "", createdAt, email, emailVerified: true, id: userId, name: "a", updatedAt: createdAt });
     await db
       .insert(accountsInAuth)
       .values({ accountId, createdAt, id: v7(), providerId, updatedAt: createdAt, userId });

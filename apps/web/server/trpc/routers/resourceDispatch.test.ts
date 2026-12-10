@@ -23,7 +23,7 @@ describe("resourceDispatchRouter", () => {
   let mockContext: Context;
   let sheetCaller: DecorateRouterRecord<TRPCRouter["sheet"]>;
   let webpageCaller: DecorateRouterRecord<TRPCRouter["webpage"]>;
-  const name = "name";
+  const name = "a";
   // A held address names its own bytes, which the upload checks before it trusts the blob
   const heldBytes = Buffer.alloc(1);
   const hash = createHash("sha256").update(heldBytes).digest("hex");

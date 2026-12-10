@@ -11,7 +11,7 @@ vi.mock(import("#shared/util/environment/constants"), async (importOriginal) => 
 }));
 
 describe(consumeAddressRateLimit, () => {
-  const address = "0.0.0.0";
+  const address = "a";
 
   afterEach(() => {
     vi.restoreAllMocks();
