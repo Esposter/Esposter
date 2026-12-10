@@ -15,7 +15,7 @@ describe(useFluidSimulator, () => {
     expect.hasAssertions();
 
     // The GPU device is refused, so the renderer's init rejects after everything before it has been built
-    const initError = new Error("the device was refused");
+    const initError = new Error(" ");
     vi.spyOn(WebGPURenderer.prototype, "init").mockRejectedValue(initError);
     const inspectorDispose = vi.spyOn(Inspector.prototype, "dispose");
     const container = document.createElement("div");
