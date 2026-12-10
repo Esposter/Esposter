@@ -46,7 +46,8 @@ globalThis.localStorage ??= new MemoryStorage();
 globalThis.sessionStorage ??= new MemoryStorage();
 // Every mount a suite makes is a virtual-DOM tree, so Vue's interop plugin is installed on each one: a Vapor component
 // Mounted in it renders, and a virtual-DOM component inside a Vapor one does too. A virtual-DOM component is unchanged.
-// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the install once no suite mounts a Vapor component inside a virtual-DOM tree (task 7.2)
+// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the install once no suite mounts a Vapor component
+// Inside a virtual-DOM tree (task 7.2)
 config.global.plugins.push(vaporInteropPlugin);
 vi.mock(import("#server/services/queue/getJobQueue"), () => import("#server/services/queue/getJobQueue.test"));
 // A topic's object lives in the realtime Worker, so a published topic is recorded where a test can read it. The binding
