@@ -18,7 +18,7 @@ describe(claimRewards, () => {
   const PRIMOGEM_COUNT = 5;
   const MORA_COUNT = 6;
   const PRIMOGEM_ITEM_ID = CurrencyItemIdMap[Currency.Primogem];
-  const names = { [MATERIAL_NAME_TEXT_ID]: "Made-up Ore" };
+  const names = { [MATERIAL_NAME_TEXT_ID]: "a" };
   const materialDataMap = new Map<number, MaterialData>([
     [
       MATERIAL_ID,
