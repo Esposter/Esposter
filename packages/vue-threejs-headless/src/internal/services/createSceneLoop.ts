@@ -87,7 +87,8 @@ export const createSceneLoop = (
         resize(size);
       });
     const clock = readClock(performance.now());
-    for (const { callback } of registry.frames)
+    // A stable sort keeps the registration order within one priority, as TresJS's loop did
+    for (const { callback } of [...registry.frames].sort((first, second) => first.priority - second.priority))
       runIsolated(() => {
         callback(clock);
       });

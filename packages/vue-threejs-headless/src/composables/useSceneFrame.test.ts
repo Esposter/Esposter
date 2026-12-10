@@ -102,6 +102,64 @@ describe(useSceneFrame, () => {
     ]);
   });
 
+  test("a frame callback at a lower priority runs first, whichever piece mounted first", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const calls: string[] = [];
+    renderer.render.mockImplementation(() => {
+      calls.push("draw");
+    });
+    const camera = new PerspectiveCamera();
+    mount(SceneCanvasComposableHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError: vi.fn<(error: unknown) => void>(),
+        pieces: [
+          {
+            component: ScenePiece,
+            key: "camera",
+            props: {
+              run: () => {
+                useSceneCamera(camera);
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "default",
+            props: {
+              run: () => {
+                useSceneFrame(() => {
+                  calls.push("default");
+                });
+              },
+            },
+          },
+          {
+            component: ScenePiece,
+            key: "first",
+            props: {
+              run: () => {
+                useSceneFrame(() => {
+                  calls.push("first");
+                }, -1);
+              },
+            },
+          },
+        ],
+        renderMode: SceneRenderMode.Always,
+      },
+    });
+    await flushPromises();
+    calls.length = 0;
+
+    renderer.tick();
+
+    expect(calls).toStrictEqual(["first", "default", "draw"]);
+  });
+
   // Upstream: tres #607, #633.
   test("a frame callback reads the active camera of its own canvas", async () => {
     expect.hasAssertions();

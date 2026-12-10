@@ -26,13 +26,13 @@ flowchart TD
 
 `inject` cannot see a provide made in the same component, so a host cannot call a piece composable in its own setup. Every composable other than `useSceneCanvas` is called from a piece, a child component rendered under the host. A call from a host's own setup finds no provider and throws `SceneParentMissingError`, so the rule is enforced rather than written down.
 
-The rejected alternatives were an explicit `context` option on each composable, which gives a second way to bind a piece to a canvas, and a `parent` option for a host's own setup, which is the same escape under another name.
+A `SceneRoot` is the one provider that is neither the canvas nor a group: it provides an object other than the canvas's scene as the parent its pieces attach to, such as a scene the canvas does not draw, and attaches nothing itself. The rejected alternatives were an explicit `context` option on each composable, which gives a second way to bind a piece to a canvas, and a `parent` option for a host's own setup, which is the same escape under another name.
 
 ## The render loop
 
 Each canvas has one loop. In always mode the renderer is handed the frame function, so the next animation tick runs it. In manual mode `advance()` runs it, and the renderer is not handed a loop at all.
 
-- A frame reads the clock once, then runs the frame callbacks in registration order, then draws, then runs the after-draw callbacks. Every callback gets the same clock, which carries the canvas's active camera for the frame, undefined when none is mounted, so a callback needs no context to read the camera.
+- A frame reads the clock once, then runs the frame callbacks lowest priority first (0 when none is given), in registration order within a priority, then draws, then runs the after-draw callbacks. Every callback gets the same clock, which carries the canvas's active camera for the frame, undefined when none is mounted, so a callback needs no context to read the camera.
 - A replaced draw from `useSceneDraw` stands in for the default draw while its piece is mounted. A draw that returns false leaves the frame owed. Each registration is its own entry, so a draw registered by two pieces is two entries, and unmounting one piece removes only its own.
 - The ready signal fires once, after the first frame that drew. A manual canvas draws its owed frame when it becomes ready, with no timer. Switching from manual to always hands the renderer the frame, so the next tick draws the owed frame by construction.
 - A frame with no active camera draws nothing and reports `SceneCameraMissingError` through `onError`, once until a frame draws.

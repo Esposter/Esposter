@@ -9,6 +9,6 @@ export interface SceneRegistry {
   camera: ShallowRef<PerspectiveCamera | undefined>;
   cameras: Set<PerspectiveCamera>;
   draws: { draw: () => boolean }[];
-  frames: Set<{ callback: SceneFrameCallback }>;
+  frames: Set<{ callback: SceneFrameCallback; priority: number }>;
   framesDrawn: Set<{ callback: SceneFrameCallback }>;
 }
