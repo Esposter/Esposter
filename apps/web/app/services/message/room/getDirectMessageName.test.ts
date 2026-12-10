@@ -11,9 +11,9 @@ describe(getDirectMessageName, () => {
 
     expect(
       getDirectMessageName(room, [
-        { displayName: "", name: "Alice" },
-        { displayName: "Bobby", name: "Bob" },
+        { displayName: "", name: "a" },
+        { displayName: "b", name: "c" },
       ]),
-    ).toBe("Alice, Bobby");
+    ).toBe("a, b");
   });
 });
