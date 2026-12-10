@@ -53,7 +53,7 @@ export const getVitestBrowserConfiguration = (
     provider: playwright({
       launchOptions: {
         args: IS_LINUX ? [DISABLE_GPU_RASTERIZATION, ...SOFTWARE_GL_ARGUMENTS] : [DISABLE_GPU_RASTERIZATION],
-        channel: IS_LINUX ? undefined : "msedge",
+        ...(IS_LINUX ? {} : { channel: "msedge" }),
       },
     }),
     screenshotDirectory: "node_modules/.vitest/screenshots",
