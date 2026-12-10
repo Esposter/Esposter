@@ -2,6 +2,7 @@ import { NO_GAME_VERSION } from "#src/services/gameVersion/constants";
 import { createStamp } from "#src/services/gameVersion/createStamp.test";
 import { readStaleRows } from "#src/services/gameVersion/readStaleRows";
 import { PROVENANCE_NAME } from "#src/services/provenance/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ describe(readStaleRows, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "readStaleRows-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(() => {

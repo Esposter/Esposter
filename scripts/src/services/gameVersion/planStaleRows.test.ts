@@ -3,6 +3,7 @@ import { planStaleRows } from "#src/services/gameVersion/planStaleRows";
 import { readStaleRows } from "#src/services/gameVersion/readStaleRows";
 import { PROVENANCE_NAME } from "#src/services/provenance/constants";
 import { getSidecarPath } from "#src/services/provenance/getSidecarPath";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,7 +15,7 @@ describe(planStaleRows, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "planStaleRows-"));
+    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
   });
 
   afterEach(() => {
@@ -24,7 +25,7 @@ describe(planStaleRows, () => {
   test("a command that stamped many outputs is planned once", async () => {
     expect.hasAssertions();
 
-    for (const file of ["gi_map.bin", "gi_map.json", "index.tsv"])
+    for (const file of [`${TEST_FILENAME}.bin`, `${TEST_FILENAME}.json`, `${TEST_FILENAME}.tsv`])
       writeFileSync(getSidecarPath(join(directory, file)), JSON.stringify(createStamp("map", OLD_VERSION)));
 
     const rows = await readStaleRows(INSTALL_VERSION, [directory], []);
@@ -35,24 +36,24 @@ describe(planStaleRows, () => {
   test("an extraction is planned before the fit that reads it", async () => {
     expect.hasAssertions();
 
-    const extractedDirectory = join(directory, "extracted");
-    const worldDirectory = join(directory, "world");
-    mkdirSync(join(extractedDirectory, "a"), { recursive: true });
+    const extractedDirectory = join(directory, TEST_FILENAME);
+    const worldDirectory = join(directory, "b");
+    mkdirSync(join(extractedDirectory, TEST_FILENAME), { recursive: true });
     mkdirSync(worldDirectory);
     writeFileSync(
-      join(extractedDirectory, "a", PROVENANCE_NAME),
-      JSON.stringify(createStamp("extract a", OLD_VERSION)),
+      join(extractedDirectory, TEST_FILENAME, PROVENANCE_NAME),
+      JSON.stringify(createStamp(`extract ${TEST_FILENAME}`, OLD_VERSION)),
     );
     writeFileSync(
-      getSidecarPath(join(worldDirectory, "b.json")),
-      JSON.stringify(createStamp("record b.json", OLD_VERSION)),
+      getSidecarPath(join(worldDirectory, `${TEST_FILENAME}.json`)),
+      JSON.stringify(createStamp(`record ${TEST_FILENAME}.json`, OLD_VERSION)),
     );
 
     const rows = await readStaleRows(INSTALL_VERSION, [worldDirectory, extractedDirectory], []);
 
     expect(planStaleRows(rows)).toStrictEqual([
-      { commands: ["extract a"], heading: "Extractions" },
-      { commands: ["record b.json"], heading: "Fits" },
+      { commands: [`extract ${TEST_FILENAME}`], heading: "Extractions" },
+      { commands: [`record ${TEST_FILENAME}.json`], heading: "Fits" },
     ]);
   });
 
@@ -61,14 +62,17 @@ describe(planStaleRows, () => {
 
     const folder = join(directory, "a");
     mkdirSync(folder);
-    writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp("extract a", OLD_VERSION)));
-    writeFileSync(getSidecarPath(join(directory, "new.json")), JSON.stringify(createStamp("new-command", OLD_VERSION)));
+    writeFileSync(join(folder, PROVENANCE_NAME), JSON.stringify(createStamp(`extract ${TEST_FILENAME}`, OLD_VERSION)));
+    writeFileSync(
+      getSidecarPath(join(directory, `${TEST_FILENAME}.json`)),
+      JSON.stringify(createStamp("b", OLD_VERSION)),
+    );
 
     const rows = await readStaleRows(INSTALL_VERSION, [directory], []);
 
     expect(planStaleRows(rows)).toStrictEqual([
-      { commands: ["extract a"], heading: "Extractions" },
-      { commands: ["new-command"], heading: "Commands no kind lists" },
+      { commands: [`extract ${TEST_FILENAME}`], heading: "Extractions" },
+      { commands: ["b"], heading: "Commands no kind lists" },
     ]);
   });
 });
