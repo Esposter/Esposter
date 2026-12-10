@@ -16,9 +16,9 @@ describe("worldLandmarksScene", () => {
   test("each landmark's group attaches under the landmarks' group with its family marked and its piece inside, and the landmarks detach when they unmount", async () => {
     expect.hasAssertions();
 
-    const family = "offering";
+    const family = " ";
     const offering: OfferingLandmark = {
-      id: "offering",
+      id: "id",
       kind: LandmarkKind.Offering,
       offeringKind: OfferingKind.MemoryCore,
       position: { x: 0, z: 0 },
@@ -26,7 +26,7 @@ describe("worldLandmarksScene", () => {
     const region: LoadedRegion = {
       enemyCamps: [],
       goToPlaces: [],
-      id: "region",
+      id: "id",
       landmarks: [offering],
       outcropPlaces: [],
       regionPalettes: {},

@@ -14,7 +14,7 @@ describe("worldLandmarkBuildingScene", () => {
     expect.hasAssertions();
 
     const landmark: BuildingLandmark = {
-      areaId: "area",
+      areaId: "areaId",
       building: {
         kit: BuildingKit.Natlan,
         options: {
@@ -28,7 +28,7 @@ describe("worldLandmarkBuildingScene", () => {
         },
       },
       heightOffset: 0,
-      id: "building",
+      id: "id",
       kind: LandmarkKind.Building,
       position: { x: 0, z: 0 },
       rotation: 0,

@@ -15,12 +15,12 @@ describe("worldLandmarkDomainEntranceScene", () => {
     expect.hasAssertions();
 
     const landmark: DomainEntranceLandmark = {
-      areaId: "area",
+      areaId: "areaId",
       arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
       domainKind: DomainKind.Trounce,
       entryId: 1,
       heightOffset: 0,
-      id: "domain-entrance",
+      id: "id",
       kind: LandmarkKind.DomainEntrance,
       position: { x: 0, z: 0 },
       rotation: 0,

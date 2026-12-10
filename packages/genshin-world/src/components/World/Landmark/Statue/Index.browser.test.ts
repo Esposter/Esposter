@@ -14,9 +14,9 @@ describe("worldLandmarkStatueScene", () => {
     expect.hasAssertions();
 
     const landmark: StatueLandmark = {
-      areaId: "area",
+      areaId: "areaId",
       heightOffset: 1,
-      id: "statue",
+      id: "id",
       kind: LandmarkKind.StatueOfTheSeven,
       position: { x: 0, z: 0 },
       rotation: 0,

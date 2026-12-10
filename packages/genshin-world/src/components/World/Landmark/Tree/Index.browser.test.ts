@@ -15,9 +15,9 @@ describe("worldLandmarkTreeScene", () => {
     expect.hasAssertions();
 
     const landmark: TreeLandmark = {
-      areaId: "area",
+      areaId: "areaId",
       heightOffset: 0,
-      id: "tree",
+      id: "id",
       kind: LandmarkKind.Tree,
       position: { x: 0, z: 0 },
       rotation: 0,

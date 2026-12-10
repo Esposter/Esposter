@@ -14,7 +14,7 @@ describe("worldLandmarkOfferingScene", () => {
     expect.hasAssertions();
 
     const landmark: OfferingLandmark = {
-      id: "offering",
+      id: "id",
       kind: LandmarkKind.Offering,
       offeringKind: OfferingKind.MemoryCore,
       position: { x: 0, z: 0 },

@@ -15,7 +15,7 @@ describe("worldLandmarkRockScene", () => {
     const landmark: RockLandmark = {
       boxes: [],
       hull: "hull",
-      id: "rock",
+      id: "id",
       kind: LandmarkKind.Rock,
       place: [0, 0, 0],
       scale: [1, 1, 1],
