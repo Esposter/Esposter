@@ -34,12 +34,12 @@ describe("postMessage", () => {
     },
     {
       name: "windowWithOrigin",
-      source: `export const send = (message: number): void => {\n  window.postMessage(message, "*");\n};`,
+      source: `export const send = (message: number): void => {\n  window.postMessage(message, "a");\n};`,
       violations: 0,
     },
     {
       name: "windowWithOptions",
-      source: `export const send = (message: number): void => {\n  window.postMessage(message, { targetOrigin: "*" });\n};`,
+      source: `export const send = (message: number): void => {\n  window.postMessage(message, { targetOrigin: "a" });\n};`,
       violations: 0,
     },
     // A spread may carry the origin, so a call that spreads its arguments is not read as one without it
