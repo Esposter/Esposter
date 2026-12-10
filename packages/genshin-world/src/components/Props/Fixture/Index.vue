@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import type { WorldCameraPose } from "#src/models/world/WorldCameraPose";
 
-import { createTresRenderer } from "#src/services/scene/createTresRenderer";
-import { TresCanvas } from "@tresjs/core";
-import { Euler, MathUtils } from "three";
+import { ACESFilmicToneMapping, Euler, MathUtils, Quaternion } from "three";
 import { computed } from "vue";
+import {
+  SceneAmbientLight,
+  SceneBoxGeometry,
+  SceneCanvas,
+  SceneDirectionalLight,
+  SceneMesh,
+  ScenePerspectiveCamera,
+  SceneStandardMaterial,
+} from "vue-threejs-headless";
 
 interface Props {
   // The camera the box is drawn through, held still as a reference holds its own
@@ -13,29 +20,32 @@ interface Props {
 
 const { cameraPose } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
-const cameraRotation = computed(
-  () => new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ"),
-);
+// A transform takes an XYZ rotation, so the pose's YXZ rotation is converted through a quaternion
+const cameraRotation = computed((): [number, number, number] => {
+  const quaternion = new Quaternion().setFromEuler(
+    new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ"),
+  );
+  const rotation = new Euler().setFromQuaternion(quaternion, "XYZ");
+  return [rotation.x, rotation.y, rotation.z];
+});
 </script>
 
 <template>
-  <div class="props-fixture">
-    <TresCanvas :renderer="createTresRenderer" @ready="emit('ready')">
-      <TresPerspectiveCamera
-        :far="2000"
-        :fov="cameraPose.fov"
-        :position="cameraPose.position"
-        :rotation="cameraRotation"
-      />
-      <TresAmbientLight :intensity="0.6" />
-      <TresDirectionalLight :intensity="1.4" :position="[4, 6, 5]" />
-      <!-- A unit box stretched to the prop's proportions -->
-      <TresMesh :scale="[1, 2, 1]">
-        <TresBoxGeometry />
-        <TresMeshStandardMaterial color="#c9a25a" />
-      </TresMesh>
-    </TresCanvas>
-  </div>
+  <SceneCanvas class="props-fixture" :clear-alpha="1" :tone-mapping="ACESFilmicToneMapping" @ready="emit('ready')">
+    <ScenePerspectiveCamera
+      :far="2000"
+      :fov="cameraPose.fov"
+      :position="cameraPose.position"
+      :rotation="cameraRotation"
+    />
+    <SceneAmbientLight :intensity="0.6" />
+    <SceneDirectionalLight :intensity="1.4" :position="[4, 6, 5]" />
+    <!-- A unit box stretched to the prop's proportions -->
+    <SceneMesh :scale="[1, 2, 1]">
+      <SceneBoxGeometry />
+      <SceneStandardMaterial color="#c9a25a" />
+    </SceneMesh>
+  </SceneCanvas>
 </template>
 
 <style scoped>
