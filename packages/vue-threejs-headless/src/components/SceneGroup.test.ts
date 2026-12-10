@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneGroupHost from "#src/components/SceneGroupHostFixture.vue";
+import SceneGroupHost from "#src/components/SceneGroupHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, MeshStandardMaterial } from "three/webgpu";

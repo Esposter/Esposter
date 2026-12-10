@@ -2,7 +2,7 @@
 import type { WebGPURenderer } from "three/webgpu";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
-import SceneUpdateProbe from "#src/components/SceneUpdateProbeFixture.vue";
+import SceneUpdateProbe from "#src/components/SceneUpdateProbe.test.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {

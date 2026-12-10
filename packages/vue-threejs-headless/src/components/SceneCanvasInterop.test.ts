@@ -3,7 +3,7 @@ import type { WebGPURenderer } from "three/webgpu";
 import type { InjectionKey } from "vue";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
-import SceneCanvasInteropProbe from "#src/components/SceneCanvasInteropProbeFixture.vue";
+import SceneCanvasInteropProbe from "#src/components/SceneCanvasInteropProbe.test.vue";
 import ScenePerspectiveCamera from "#src/components/ScenePerspectiveCamera.vue";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";

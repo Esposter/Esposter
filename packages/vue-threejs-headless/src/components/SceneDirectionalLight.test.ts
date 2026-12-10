@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneDirectionalLightHost from "#src/components/SceneDirectionalLightHostFixture.vue";
+import SceneDirectionalLightHost from "#src/components/SceneDirectionalLightHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { DirectionalLight } from "three/webgpu";
