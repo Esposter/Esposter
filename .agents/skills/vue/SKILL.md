@@ -76,6 +76,10 @@ A browser global read at setup scope runs on the server too, and the failure is 
 
 Ours are `<script setup>` only (`scripts/src/services/oxlint/selectorBan/syntaxes/restrictedComponentApiSyntaxes.ts`). `vue.optionsApi` is **off** and stays off, so a _dependency_ shipping Options API `.vue` components mounts and then dereferences off `undefined` with nothing thrown to name the cause. Every Vitest worker runs the same Vue, so a component test mounting one fails as the app does. Read the page before adding one, or when a `node_modules` component renders blank.
 
+## Vapor is switched by its option, never by a component
+
+A package or app part you touch that Vapor can compile is switched by its option in the same change, gated by its tests; never write `<script setup vapor>`, which the scan in `scripts/src/workspace/templates/vaporScriptAttribute.test.ts` fails. A part Vapor cannot compile yet keeps a linked `@TODO`, never a silent virtual-DOM leftover, and a component is an SFC, never a hand-written call to runtime-vapor's `template`.
+
 ## Dates Are `<NuxtTime>` — `references/dates.md`
 
 Every rendered date is a `<NuxtTime>`; the date-formatting ban inside a `.vue` and the hand-written time element are lint errors (`vue/no-restricted-syntax`, `vue/no-restricted-html-elements`). Standard: `openspec/specs/architecture/date-time-display/design.md`. Read the page for what the lint rule can't say — options rather than format strings, what bare `title` really renders, and the client-rendered message list as the one exception.

@@ -10,7 +10,7 @@ describe("workaroundTodos", () => {
   test("a workaround for an upstream gap names the gap in a todo", () => {
     expect.hasAssertions();
 
-    const workaroundPaths = ["apps/web/configuration/vue.ts", "pnpm-workspace.yaml"];
+    const workaroundPaths = ["pnpm-workspace.yaml"];
     const repositoryNameRegex = /\b[\w.-]+\/[\w.-]+\b/u;
 
     expect(

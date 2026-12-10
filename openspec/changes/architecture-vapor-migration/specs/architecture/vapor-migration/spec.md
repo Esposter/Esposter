@@ -107,3 +107,31 @@ A workaround for a Vue or Nuxt behaviour that upstream does not yet provide SHAL
 - **GIVEN** a workaround in the repository that stands in for a behaviour upstream does not yet provide
 - **WHEN** the workaround's code is read
 - **THEN** it carries an `@TODO` line linking the upstream issue or release that removes it
+
+### Requirement: The App Reaches Vapor-Only
+
+The app SHALL reach a Vapor-only client bundle, in which every part it ships compiles as Vapor or is a blocker named in the inventory, and the Vapor-only bundle check SHALL be its done gate. No part of the app SHALL keep the virtual DOM without a row in that inventory.
+
+#### Scenario: the app's client bundle passes the Vapor-only check
+
+- **GIVEN** the app declares `vapor-only` as its render mode
+- **WHEN** its client build runs the bundle check
+- **THEN** the check passes and the build exits 0
+
+#### Scenario: every blocker names an owner and a link
+
+- **GIVEN** the blocker inventory in the design
+- **WHEN** each row is read
+- **THEN** the row names an owner and either an upstream link or the no-issue form
+
+#### Scenario: a part that keeps the virtual DOM is inventoried
+
+- **GIVEN** a package or app part that still compiles to the virtual DOM
+- **WHEN** the change is read
+- **THEN** the part has a row in the inventory, and a linked `@TODO` where its blocker is upstream
+
+#### Scenario: the app's option is measured, not switched
+
+- **GIVEN** the app's single-file components on Vapor by one app-level option, with the interop plugin installed
+- **WHEN** the change is read before the owner decides
+- **THEN** the measured gates are recorded in the design and the option is off in the tree
