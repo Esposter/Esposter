@@ -1,7 +1,7 @@
 import type { ScenePieceEntry } from "#src/composables/ScenePieceEntry.test";
 import type { PerspectiveCamera } from "three/webgpu";
 
-import ScenePiece from "#src/composables/ScenePiece.test.vue";
+import ScenePiece from "#src/components/ScenePiece.test.vue";
 import { useSceneCamera } from "#src/composables/useSceneCamera";
 import { describe } from "vitest";
 

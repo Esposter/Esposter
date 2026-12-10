@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import type { WebGPURenderer } from "three/webgpu";
 
-import SceneCanvasComposableHost from "#src/composables/SceneCanvasComposableHost.test.vue";
-import SceneGroupPiece from "#src/composables/SceneGroupPiece.test.vue";
-import ScenePiece from "#src/composables/ScenePiece.test.vue";
+import SceneCanvasComposableHost from "#src/components/SceneCanvasComposableHost.test.vue";
+import SceneGroupPiece from "#src/components/SceneGroupPiece.test.vue";
+import ScenePiece from "#src/components/ScenePiece.test.vue";
 import { useSceneGroup } from "#src/composables/useSceneGroup";
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { SceneRenderMode } from "#src/models/SceneRenderMode";
