@@ -13,7 +13,7 @@ describe("worldFrostbearingTreeScene", () => {
       h(FrostbearingTreeScene, {
         getGroundHeight: () => 0,
         lightUniforms: createLightUniforms(),
-        places: [{ id: "tree", position: { x: 0, z: 0 } }],
+        places: [{ id: "id", position: { x: 0, z: 0 } }],
         rampTexture: new DataTexture(),
       }),
     );
