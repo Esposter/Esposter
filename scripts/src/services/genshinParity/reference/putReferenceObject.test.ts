@@ -3,7 +3,7 @@ import { putReferenceObject } from "#src/services/genshinParity/reference/putRef
 import { describe, expect, test, vi } from "vitest";
 
 describe(putReferenceObject, () => {
-  const KEY = "parityObjects/0.webp";
+  const KEY = "a.webp";
 
   test("uploads only to the buckets that lack the object", async () => {
     expect.hasAssertions();

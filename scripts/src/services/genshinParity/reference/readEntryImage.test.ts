@@ -24,15 +24,15 @@ describe(readEntryImage, () => {
     );
     return packScratchImage(path);
   };
-  const red = () => packedOf("red", { b: BLUE, r: RED });
-  const blue = () => packedOf("blue", { b: RED, r: BLUE });
+  const red = () => packedOf("a", { b: BLUE, r: RED });
+  const blue = () => packedOf("b", { b: RED, r: BLUE });
   // Copies a colour's screenshot to the scratch path, as a run's screenshot lands beside its entry
   const toScratch = (name: string) => {
     copyFileSync(join(directory, `${name}.png`), scratchPath);
   };
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "parity-entry-"));
+    directory = mkdtempSync(join(tmpdir(), "a-"));
     scratchPath = join(directory, "scratch.png");
     committedPath = join(directory, "committed.webp");
   });
@@ -59,7 +59,7 @@ describe(readEntryImage, () => {
     expect.hasAssertions();
 
     const held = await red();
-    toScratch("red");
+    toScratch("a");
     writeFileSync(committedPath, held.data);
 
     const entry = await readEntryImage(scratchPath, held.image, committedPath);
@@ -88,7 +88,7 @@ describe(readEntryImage, () => {
     const held = await red();
     const scratch = await blue();
     writeFileSync(committedPath, scratch.data);
-    toScratch("blue");
+    toScratch("b");
 
     const entry = await readEntryImage(scratchPath, held.image, committedPath);
 
@@ -101,7 +101,7 @@ describe(readEntryImage, () => {
     const held = await red();
     const other = await blue();
     writeFileSync(committedPath, other.data);
-    toScratch("red");
+    toScratch("a");
 
     const entry = await readEntryImage(scratchPath, held.image, committedPath);
 
@@ -114,7 +114,7 @@ describe(readEntryImage, () => {
     const scratch = await blue();
     const committed = await red();
     writeFileSync(committedPath, committed.data);
-    toScratch("blue");
+    toScratch("b");
 
     const entry = await readEntryImage(scratchPath, undefined, committedPath);
 
@@ -125,7 +125,7 @@ describe(readEntryImage, () => {
     expect.hasAssertions();
 
     const held = await red();
-    toScratch("red");
+    toScratch("a");
 
     const entry = await readEntryImage(scratchPath, held.image, committedPath);
 
