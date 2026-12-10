@@ -5,7 +5,7 @@ import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures
 import { describe, expect, test, vi } from "vitest";
 
 describe(onShutdown, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   test("fires listener when the scene is stopped", () => {
     expect.hasAssertions();

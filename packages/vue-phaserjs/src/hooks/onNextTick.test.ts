@@ -3,7 +3,7 @@ import { removeTestScene, startTestScene, stepScene } from "#src/test/fixtures/h
 import { describe, expect, test, vi } from "vitest";
 
 describe(onNextTick, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   test("fires once on the next step then clears", () => {
     expect.hasAssertions();

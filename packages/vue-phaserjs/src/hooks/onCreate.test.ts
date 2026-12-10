@@ -5,8 +5,8 @@ import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame
 import { describe, expect, test, vi } from "vitest";
 
 describe(onCreate, () => {
-  const sceneKey = "sceneKey";
-  const otherSceneKey = "otherSceneKey";
+  const sceneKey = "a";
+  const otherSceneKey = "b";
 
   test("fires listener exactly once during create", () => {
     expect.hasAssertions();

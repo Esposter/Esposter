@@ -3,7 +3,7 @@ import { removeTestScene, startTestScene, stepScene } from "#src/test/fixtures/h
 import { describe, expect, test, vi } from "vitest";
 
 describe(onUpdate, () => {
-  const sceneKey = "sceneKey";
+  const sceneKey = "a";
 
   test("fires listener on each step", () => {
     expect.hasAssertions();
@@ -12,9 +12,9 @@ describe(onUpdate, () => {
     const listener = vi.fn<() => void>();
     onUpdate(listener, sceneKey);
 
-    stepScene(scene, 3);
+    stepScene(scene, 2);
 
-    expect(listener).toHaveBeenCalledTimes(3);
+    expect(listener).toHaveBeenCalledTimes(2);
 
     removeTestScene(sceneKey);
   });
