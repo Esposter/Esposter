@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { readPersonaSpinner } from "./readPersonaSpinner";
 
 describe(readPersonaSpinner, () => {
-  const SPINNER = { label: "name", tips: ["tip"], verbs: ["verb"] };
+  const SPINNER = { label: "a", tips: ["a"], verbs: ["a"] };
 
   test("reads the shape the spinner script prints back whole", () => {
     expect.hasAssertions();
@@ -12,9 +12,9 @@ describe(readPersonaSpinner, () => {
   });
 
   test.each([
-    { name: "a missing label", spinner: { tips: ["tip"], verbs: ["verb"] } },
-    { name: "tips that are not all strings", spinner: { ...SPINNER, tips: ["tip", 1] } },
-    { name: "verbs that are not an array", spinner: { ...SPINNER, verbs: "verb" } },
+    { name: "a missing label", spinner: { tips: ["a"], verbs: ["a"] } },
+    { name: "tips that are not all strings", spinner: { ...SPINNER, tips: ["a", 1] } },
+    { name: "verbs that are not an array", spinner: { ...SPINNER, verbs: "a" } },
   ])("reads $name as no spinner", ({ spinner }) => {
     expect.hasAssertions();
 

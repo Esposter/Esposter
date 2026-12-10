@@ -29,7 +29,7 @@ const createEngine = (outputs: { spinner?: string; status: string }, failedScrip
       }),
     },
     command: { register: vi.fn<(command: unknown) => Promise<void>>(() => Promise.resolve()) },
-    plugin: { root: "/plugin" },
+    plugin: { root: "/a" },
     process: { run },
     session: { id: vi.fn<() => Promise<string>>(() => Promise.resolve("-1")) },
   };
@@ -86,7 +86,7 @@ describe(register, () => {
     async (failedScript) => {
       expect.hasAssertions();
 
-      const status = JSON.stringify({ character: { color: "", displayName: "", name: "Keqing" }, isRecorded: true });
+      const status = JSON.stringify({ character: { color: "", displayName: "", name: "a" }, isRecorded: true });
       const { $ } = createEngine({ spinner: "", status }, failedScript);
       await startSession($);
       await settle();
@@ -98,7 +98,7 @@ describe(register, () => {
   test("a spinner the script printed that is not JSON resolves and keeps the spinner it had", async () => {
     expect.hasAssertions();
 
-    const status = JSON.stringify({ character: { color: "", displayName: "", name: "Keqing" }, isRecorded: true });
+    const status = JSON.stringify({ character: { color: "", displayName: "", name: "a" }, isRecorded: true });
     const { $, run } = createEngine({ spinner: "{", status });
     await startSession($);
     await settle();

@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { readPersonaStatus } from "./readPersonaStatus";
 
 describe(readPersonaStatus, () => {
-  const STATUS = { character: { color: "#ffffff", displayName: "name", name: "name" }, isRecorded: true };
+  const STATUS = { character: { color: "color", displayName: "displayName", name: "name" }, isRecorded: true };
 
   test("reads the shape the status script prints back whole", () => {
     expect.hasAssertions();
@@ -13,7 +13,10 @@ describe(readPersonaStatus, () => {
 
   test.each([
     { name: "a missing character", status: { isRecorded: true } },
-    { name: "a character with a missing name", status: { ...STATUS, character: { color: "", displayName: "name" } } },
+    {
+      name: "a character with a missing name",
+      status: { ...STATUS, character: { color: "", displayName: "displayName" } },
+    },
     { name: "a record flag that is not a boolean", status: { ...STATUS, isRecorded: "yes" } },
   ])("reads $name as no status", ({ status }) => {
     expect.hasAssertions();
