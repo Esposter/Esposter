@@ -55,7 +55,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [varesa],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map([["skill.hits.0", { label: "Rush DMG", proudSkillGroupId: SKILL_GROUP_ID }]]),
     );
 
@@ -76,7 +76,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map([["skillHolds.0.action.hits.0", { label: "Hold DMG", proudSkillGroupId: SKILL_GROUP_ID }]]),
     );
 
@@ -90,7 +90,7 @@ describe(getWikiKitCandidates, () => {
     const pyronado = readPage("Pyronado", CombatTalent.ElementalBurst, 2066383);
     const candidateMap = getWikiKitCandidates(
       [doughFu, pyronado],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Polearm },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Polearm },
       new Map([
         ["burst.hits.0", { label: "1-Hit Swing DMG", proudSkillGroupId: BURST_GROUP_ID }],
         ["burst.hits.3", { label: "Pyronado DMG", proudSkillGroupId: BURST_GROUP_ID }],
@@ -135,7 +135,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map(),
     );
 
@@ -155,10 +155,10 @@ describe(getWikiKitCandidates, () => {
           combatTalent: CombatTalent.ElementalSkill,
           properties: [{ internalCooldownTag: "Vesna Elemental Skill Start", poise: 0, row: 1, title: "Skill DMG" }],
           revisionId: 1,
-          title: "Vesna",
+          title: "a",
         },
       ],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Claymore },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Claymore },
       new Map([["skill.hits.0", { label: "Skill DMG", proudSkillGroupId: SKILL_GROUP_ID }]]),
     );
 
@@ -185,10 +185,10 @@ describe(getWikiKitCandidates, () => {
             { poise: 20, row: 2, title: "Hold DMG" },
           ],
           revisionId: 1,
-          title: "Nefer",
+          title: "a",
         },
       ],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map([
         ["skillHolds.0.action.hits.0", { label: "Hold DMG", proudSkillGroupId: SKILL_GROUP_ID }],
         [
@@ -218,7 +218,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [neuvillette],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map([
         [
           "hits.judgement.0",
@@ -241,7 +241,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [chongyun],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Claymore },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Claymore },
       new Map([
         ["hits.rimechaserBlade.0", { label: "Blade DMG", proudSkillGroupId: SKILL_GROUP_ID }],
         ["skill.hits.0", { label: "Blade DMG", proudSkillGroupId: SKILL_GROUP_ID }],
@@ -265,7 +265,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [zhongli],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Polearm },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Polearm },
       new Map(),
     );
 
@@ -286,7 +286,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [tengu],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Bow },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Bow },
       new Map(),
     );
 
@@ -307,7 +307,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [chongyun],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Claymore },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Claymore },
       new Map([["hits.slash.0", { label: "Slash DMG", proudSkillGroupId: SKILL_GROUP_ID }]]),
     );
 
@@ -330,7 +330,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [nahida],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Catalyst },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Catalyst },
       new Map([["hits.hold.0", { label: "Hold DMG", proudSkillGroupId: SKILL_GROUP_ID }]]),
     );
 
@@ -382,7 +382,7 @@ describe(getWikiKitCandidates, () => {
     };
     const candidateMap = getWikiKitCandidates(
       [rosaria],
-      { name: "Test", talentGroupIdMap, weaponType: WeaponType.Sword },
+      { name: "a", talentGroupIdMap, weaponType: WeaponType.Sword },
       new Map([
         ["burst.hits.0", { label: "Skill DMG", proudSkillGroupId: BURST_GROUP_ID }],
         ["burst.hits.1", { label: "Skill DMG", proudSkillGroupId: BURST_GROUP_ID }],

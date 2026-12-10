@@ -8,11 +8,11 @@ describe(toRegionCityIds, () => {
     expect(
       toRegionCityIds(
         new Map([
-          [1, "mondstadt"],
-          [7, "nod-krai"],
+          [1, "a"],
+          [7, "b"],
         ]),
       ),
-    ).toStrictEqual({ mondstadt: 1, "nod-krai": 7 });
+    ).toStrictEqual({ a: 1, b: 7 });
   });
 
   test("throws for a region holding two cities, which the world reads one city of", () => {
@@ -21,12 +21,12 @@ describe(toRegionCityIds, () => {
     expect(() =>
       toRegionCityIds(
         new Map([
-          [1, "mondstadt"],
-          [9, "mondstadt"],
+          [1, "a"],
+          [9, "a"],
         ]),
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: mondstadt, holds cities 1 and 9]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a, holds cities 1 and 9]`,
     );
   });
 });

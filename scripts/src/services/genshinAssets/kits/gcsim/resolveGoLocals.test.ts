@@ -6,6 +6,7 @@ import { TALENT_GROUP_ID_MAP } from "#src/services/genshinAssets/kits/constants.
 import { readGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/readGcsimCharacter";
 import { readGcsimCitedCandidates } from "#src/services/genshinAssets/kits/gcsim/readGcsimCitedCandidates";
 import { resolveGoLocals } from "#src/services/genshinAssets/kits/gcsim/resolveGoLocals";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,7 +20,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
   const FOLDER = "aino";
 
   const createGcsimDirectory = (source: string) => {
-    const directory = mkdtempSync(join(tmpdir(), "gcsim-locals-"));
+    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     mkdirSync(join(directory, "internal", "characters", FOLDER), { recursive: true });
     writeFileSync(join(directory, "internal", "characters", FOLDER, "burst.go"), source);
     return directory;

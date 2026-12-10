@@ -4,6 +4,7 @@ import { KitSource } from "#src/models/genshinAssets/kits/KitSource";
 import { kitOverlaySchema } from "#src/models/shared/KitOverlay";
 import { KitProvisionalCause } from "#src/models/shared/KitProvisionalCause";
 import { seedKitOverlay } from "#src/services/genshinAssets/kits/record/seedKitOverlay";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
 import { expandKitOverlay } from "genshin-world/definitions";
@@ -26,7 +27,7 @@ describe(seedKitOverlay, () => {
   test("a seeding write of an overlay holding a range key gives the same bytes back", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), "seed-overlay-"));
+    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     const committedPath = join(directory, "committed.json");
     const savedPath = join(directory, "saved.json");
     writeJsonFile(committedPath, COMMITTED);
@@ -40,7 +41,7 @@ describe(seedKitOverlay, () => {
   test("a seeded path the committed overlay does not cover is added, and no index is written", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), "seed-overlay-"));
+    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     const savedPath = join(directory, "saved.json");
     const seeded: KitOverlay = {
       ...expandKitOverlay(COMMITTED),

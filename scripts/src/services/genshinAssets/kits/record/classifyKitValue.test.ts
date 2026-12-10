@@ -57,7 +57,7 @@ describe(classifyKitValue, () => {
     expect.hasAssertions();
 
     const tableCandidate: KitCandidate = {
-      provenance: { index: 4, label: "CD", proudSkillGroupId: 5532, source: KitSource.Tables },
+      provenance: { index: 4, label: "a", proudSkillGroupId: 5532, source: KitSource.Tables },
       value: { index: 4, proudSkillGroupId: 5532 },
     };
     const talentMultiplierMap = { "5532": [{ level: 1, paramList: [0, 0, 0, 10, 10] }] };

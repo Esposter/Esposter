@@ -13,7 +13,7 @@ const createTables = (
 ): KitTables => ({
   characterId: 10_000_130,
   labelMap,
-  name: "Test",
+  name: "a",
   talentGroupIdMap: {
     [CombatTalent.ElementalBurst]: burstGroupId,
     [CombatTalent.ElementalSkill]: skillGroupId,
@@ -35,7 +35,6 @@ describe(getTableKitCandidates, () => {
   const COLUMBINA_BURST_GROUP_ID = 12_539;
   const COLUMBINA_SKILL_GROUP_ID = 12_532;
 
-  const CLORINDE_NAME = "Clorinde";
   const CLORINDE_CHARACTER_ID = 10_000_098;
   const NORMAL_ATTACK_GROUP_ID = 9831;
   const ELEMENTAL_SKILL_GROUP_ID = 9832;
@@ -250,7 +249,7 @@ describe(getTableKitCandidates, () => {
   test("the Night Vigil duration is read from Clorinde's elemental skill row, at the row's own index", () => {
     expect.hasAssertions();
 
-    const candidateMap = getTableKitCandidates(createCharacterTables(CLORINDE_NAME, CLORINDE_CHARACTER_ID));
+    const candidateMap = getTableKitCandidates(createCharacterTables("a", CLORINDE_CHARACTER_ID));
 
     expect(candidateMap.get("parameters.nightVigilSeconds")).toStrictEqual([
       {
@@ -268,7 +267,7 @@ describe(getTableKitCandidates, () => {
   test("the Impale the Night healing's two parameters are the low and full Bond of Life rows, each at its own index", () => {
     expect.hasAssertions();
 
-    const candidateMap = getTableKitCandidates(createCharacterTables(CLORINDE_NAME, CLORINDE_CHARACTER_ID));
+    const candidateMap = getTableKitCandidates(createCharacterTables("a", CLORINDE_CHARACTER_ID));
 
     expect({
       full: candidateMap.get("parameters.impaleTheNightFullBondOfLifeHealing")?.[0]?.value,
@@ -283,7 +282,7 @@ describe(getTableKitCandidates, () => {
     expect.hasAssertions();
 
     const candidateMap = getTableKitCandidates({
-      ...createCharacterTables(CLORINDE_NAME, CLORINDE_CHARACTER_ID),
+      ...createCharacterTables("a", CLORINDE_CHARACTER_ID),
       labelMap: new Map([
         [ELEMENTAL_SKILL_GROUP_ID, [...CLORINDE_SKILL_LABELS, { indexes: [0, 1], label: "Swift Hunt DMG" }]],
       ]),
@@ -303,7 +302,7 @@ describe(getTableKitCandidates, () => {
   test("a character with no mapping of its own reads none of the same labels as parameters", () => {
     expect.hasAssertions();
 
-    const candidateMap = getTableKitCandidates(createCharacterTables("Amber", 10_000_021));
+    const candidateMap = getTableKitCandidates(createCharacterTables("a", 10_000_021));
 
     expect([...candidateMap.keys()].filter((path) => path.startsWith("parameters."))).toStrictEqual([]);
   });

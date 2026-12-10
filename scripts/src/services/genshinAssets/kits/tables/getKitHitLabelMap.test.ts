@@ -21,7 +21,7 @@ describe(getKitHitLabelMap, () => {
   const createTables = (labelMap: Map<number, KitTableLabel[]>): KitTables => ({
     characterId: 10_000_126,
     labelMap,
-    name: "Test",
+    name: "a",
     talentGroupIdMap: {
       [CombatTalent.ElementalBurst]: 0,
       [CombatTalent.ElementalSkill]: SKILL_GROUP_ID,

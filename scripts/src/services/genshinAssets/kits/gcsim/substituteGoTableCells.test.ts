@@ -5,6 +5,7 @@ import { GCSIM_CONFIG_FILE } from "#src/services/genshinAssets/kits/constants";
 import { TALENT_GROUP_ID_MAP } from "#src/services/genshinAssets/kits/constants.test";
 import { readGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/readGcsimCharacter";
 import { readGcsimCitedCandidates } from "#src/services/genshinAssets/kits/gcsim/readGcsimCitedCandidates";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,7 +38,7 @@ describe("readGcsimCitedCandidates table cells", () => {
   ].join("\n");
   const UNEVALUABLE_GO = TABLE_GO.replace("widths[c.NormalCounter][0]", "widths[i][0]");
   const createGcsimDirectory = (source: string) => {
-    const directory = mkdtempSync(join(tmpdir(), "gcsim-table-cells-"));
+    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
     mkdirSync(join(directory, "internal", "characters", FOLDER), { recursive: true });
     writeFileSync(join(directory, "internal", "characters", FOLDER, "attack.go"), source);
     return directory;
