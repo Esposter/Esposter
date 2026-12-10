@@ -12,7 +12,7 @@ const createResult = (kind: LedgerFindingKind, outcome: LedgerFixerOutcome): Led
   ledger: "naming",
   line: 1,
   outcome,
-  reason: "A reason.",
+  reason: "a",
   unit: "a/x.ts",
 });
 
