@@ -2,7 +2,9 @@
 
 - [ ] 1.1 Measure the 1024 px card peak with the encoder loaded, on a GPU card, stage by stage: the load, the denoising steps and the decoder's single pass. Record the figures beside the design's 19.68 GiB and 8.25 GiB figures, naming the browser and card. Verify: the generation design's memory table holds the measured peak with the encoder, and the figure is read off a run on a card, not estimated.
 
-  Answer, partly: on the RX 7900 XT (20 GiB) in Chrome 158, the load peaked at 8.47 GiB over a 1.99 GiB idle baseline, and the design's "Sizes and graphics memory" section holds it. The denoising and decoder stage peaks at 1024 px were not read: the generation run was stopped by the harness under low system memory and was not restarted. Blocker: a run of the studio at 1024 px on this card, with the stage windows read from the sampler, which the owner asks for.
+  Answer, partly: on the RX 7900 XT (20 GiB) in Chrome 158, the load peaked at 8.47 GiB over a 1.99 GiB idle baseline, and the design's "Sizes and graphics memory" section holds it. The denoising and decoder stage peaks at 1024 px were not read: the generation run was stopped by the harness under low system memory and was not restarted. Blocker: a run of the studio at 1024 px on this card, with the stage windows read from the sampler, which the owner runs. Close the other apps and tabs that use the card first. Start the studio with `pnpm dev` in `apps/web` in Chrome, and read the card's dedicated memory the way the archived anime-model measurement did (`openspec/changes/archive/2026-12-09-image-studio-anime-model/design.md`, the decoder section): one reading a second, with the idle baseline read first. The model's load peak should sit near the 8.47 GiB above.
+
+  Then choose a picture, so the encoder runs, keep the defaults (Detailed, thirty steps, guidance 5) and generate. Read the peak of each window: the denoising steps from the first step to the thirtieth, and the decode from the last step until the image appears. The decode should hold the overall peak. The archived measurement read 18.11 GiB for the denoising steps and 19.68 GiB for the decode with three sessions, so with the encoder's 0.13 GiB the projection is about 18.24 GiB and 19.81 GiB. That projection is not the figure this item asks for; the run is. Report the three peaks, with the browser version and the card, to the session. A decode peak of 20 GiB or under closes 1.3 with the figures written into the generation design and no build follows; above 20 GiB, 2.1 and 2.2 are the build.
 
 - [x] 1.2 Measure a text-only visitor's resident memory with the encoder downloaded and held, the 0.13 GiB the encoder adds. Verify: the generation design states the measured resident cost for a visitor who never chooses a picture.
 
@@ -23,7 +25,30 @@ This section waits on 1.3 and is not started. The conditional build moves to `op
 
 - [ ] 3.1 Open a JPEG whose EXIF orientation turns it a quarter turn in the picture picker, in Chrome, and check the picture is drawn upright. The studio's worker draws the picture with the browser's default orientation, so this is a person's check: no agent drives a browser here. Verify: the generation design records the browser, the file and the result.
 
-  Blocked on the owner's eyes: the check needs a person to open the JPEG in Chrome's picture picker and report whether it is drawn upright. The premise holds in code: `toPicturePixels.ts` calls `createImageBitmap(file)` with no `imageOrientation` option, so the result follows Chrome's default.
+  Blocked on the owner's check. The premise holds in code: `toPicturePixels.ts` calls `createImageBitmap(file)` with no `imageOrientation` option, so the result follows Chrome's default. The check uses a JPEG whose EXIF orientation is 6 or 8, a portrait phone photo. Open any page in Chrome (`about:blank` works) and its DevTools console, paste the snippet below, then click the file input it adds and choose the JPEG. The snippet runs the same `createImageBitmap(file)` call the worker makes, beside the image element's decode of the same file.
+
+  ```js
+  const picker = document.createElement("input");
+  picker.type = "file";
+  picker.accept = "image/jpeg";
+  document.body.append(picker);
+  const topCentre = (source, width, height) => {
+    const context = new OffscreenCanvas(width, height).getContext("2d");
+    context.drawImage(source, 0, 0, width, height);
+    return [...context.getImageData(Math.floor(width / 2), 2, 1, 1).data].slice(0, 3);
+  };
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await img.decode();
+    const bitmap = await createImageBitmap(file);
+    console.log("img", img.naturalWidth, img.naturalHeight, topCentre(img, img.naturalWidth, img.naturalHeight));
+    console.log("bitmap", bitmap.width, bitmap.height, topCentre(bitmap, bitmap.width, bitmap.height));
+  };
+  ```
+
+  The owner should see two lines with the same width and height, taller than wide, and the same colour at the top centre. With a fixture picture that is 300 by 400 with a red top band when upright, both read `300 400` and red. If the bitmap line reads wider than tall, or its top colour differs from the image line's, the worker draws the picture sideways or flipped; the session then sets the option in `toPicturePixels.ts` in its own commit. If the image line reads wider than tall, the element ignored the orientation too, so the check is void and another file is used. Record the browser version, the file and the result in the generation design.
 
 ## 4. Run the Python export self-test
 
