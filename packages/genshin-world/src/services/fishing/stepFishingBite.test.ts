@@ -8,7 +8,7 @@ describe(stepFishingBite, () => {
   const BITE_TIMEOUT = 5;
   const STEP = { biteTimeout: BITE_TIMEOUT };
   const NIBBLE_SECONDS = 1;
-  const SHORT_SECONDS = 0.5;
+  const SHORT_SECONDS = 0.1;
   const NIBBLING: FishingBite = { elapsedSeconds: 0, nibbleSeconds: NIBBLE_SECONDS };
   const BITING: FishingBite = { elapsedSeconds: NIBBLE_SECONDS, nibbleSeconds: NIBBLE_SECONDS };
 
