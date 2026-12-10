@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import type { WhiteboardEditState } from "#src/models/whiteboard/WhiteboardEditState";
-import type { ShapeElement } from "vue-block-editor-headless";
 
 import { useWhiteboardArrangeKeyboard } from "#src/composables/whiteboard/useWhiteboardArrangeKeyboard";
-import { createWhiteboardEditState, pressKey, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
+import { createWhiteboardEditState, pressKey } from "#src/services/whiteboard/constants.test";
+import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -23,8 +23,6 @@ const mountArrangeKeyboard = (
     }),
   );
 
-const createShape = (id: string): ShapeElement => ({ ...WHITEBOARD_PROCESS, id });
-
 describe(useWhiteboardArrangeKeyboard, () => {
   const FIRST_ID = v7();
   const SECOND_ID = v7();
@@ -34,7 +32,9 @@ describe(useWhiteboardArrangeKeyboard, () => {
     expect.hasAssertions();
 
     const editState = ref(
-      createWhiteboardEditState({ elements: [createShape(FIRST_ID), createShape(SECOND_ID), createShape(THIRD_ID)] }),
+      createWhiteboardEditState({
+        elements: [createProcessShape(FIRST_ID), createProcessShape(SECOND_ID), createProcessShape(THIRD_ID)],
+      }),
     );
     const selectedIds = ref([FIRST_ID, SECOND_ID]);
     await mountArrangeKeyboard(editState, selectedIds);
@@ -53,7 +53,9 @@ describe(useWhiteboardArrangeKeyboard, () => {
 
     // The shapes are drawn above the first element, so each shift key takes them to the one end the shift names
     const editState = ref(
-      createWhiteboardEditState({ elements: [createShape(THIRD_ID), createShape(FIRST_ID), createShape(SECOND_ID)] }),
+      createWhiteboardEditState({
+        elements: [createProcessShape(THIRD_ID), createProcessShape(FIRST_ID), createProcessShape(SECOND_ID)],
+      }),
     );
     const selectedIds = ref([FIRST_ID, SECOND_ID]);
     await mountArrangeKeyboard(editState, selectedIds);
@@ -70,7 +72,7 @@ describe(useWhiteboardArrangeKeyboard, () => {
   test("the stacking keys do nothing with no selection", async () => {
     expect.hasAssertions();
 
-    const document = { elements: [createShape(FIRST_ID), createShape(SECOND_ID)] };
+    const document = { elements: [createProcessShape(FIRST_ID), createProcessShape(SECOND_ID)] };
     const editState = ref(createWhiteboardEditState(document));
     const selectedIds = ref<string[]>([]);
     await mountArrangeKeyboard(editState, selectedIds);

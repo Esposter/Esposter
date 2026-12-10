@@ -1,14 +1,10 @@
 // @vitest-environment nuxt
 import type { WhiteboardEditState } from "#src/models/whiteboard/WhiteboardEditState";
-import type { ArrowElement, ImageElement, ShapeElement, TextElement } from "vue-block-editor-headless";
+import type { ArrowElement, ImageElement, TextElement } from "vue-block-editor-headless";
 
 import { useWhiteboardStyleKeyboard } from "#src/composables/whiteboard/useWhiteboardStyleKeyboard";
-import {
-  createWhiteboardEditState,
-  pressKey,
-  WHITEBOARD_ARROW,
-  WHITEBOARD_PROCESS,
-} from "#src/services/whiteboard/constants.test";
+import { createWhiteboardEditState, pressKey, WHITEBOARD_ARROW } from "#src/services/whiteboard/constants.test";
+import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { undoWhiteboardEdit } from "#src/services/whiteboard/edit/undoWhiteboardEdit";
 import { useWhiteboardStyleClipboardStore } from "#src/store/resource/whiteboard/styleClipboard";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -37,12 +33,6 @@ const mountStyleKeyboard = (editState: Ref<WhiteboardEditState>, selectedIds: Re
     }),
   );
 
-const createShape = (id: string, changes: Partial<ShapeElement> = {}): ShapeElement => ({
-  ...WHITEBOARD_PROCESS,
-  id,
-  ...changes,
-});
-
 const createArrow = (id: string, start: ArrowElement["start"], end: ArrowElement["end"]): ArrowElement => ({
   ...WHITEBOARD_ARROW,
   end,
@@ -64,7 +54,7 @@ describe(useWhiteboardStyleKeyboard, () => {
 
     const whiteboardStyleClipboardStore = useWhiteboardStyleClipboardStore();
     const { copiedStyle } = storeToRefs(whiteboardStyleClipboardStore);
-    const shape = createShape(FIRST_ID, {
+    const shape = createProcessShape(FIRST_ID, {
       color: "#ef4444",
       cornerStyle: CornerStyle.Round,
       dashPattern: DashPattern.Dashed,
@@ -102,7 +92,7 @@ describe(useWhiteboardStyleKeyboard, () => {
       x: 0,
       y: 0,
     };
-    const elements = [createShape(FIRST_ID, { fill: "#3b82f6" }), image];
+    const elements = [createProcessShape(FIRST_ID, { fill: "#3b82f6" }), image];
     const editState = ref(createWhiteboardEditState({ elements }));
     const selectedIds = ref([FIRST_ID]);
     await mountStyleKeyboard(editState, selectedIds);
@@ -129,8 +119,8 @@ describe(useWhiteboardStyleKeyboard, () => {
 
     const whiteboardStyleClipboardStore = useWhiteboardStyleClipboardStore();
     const { copiedStyle } = storeToRefs(whiteboardStyleClipboardStore);
-    const first = createShape(FIRST_ID, { color: "#ef4444" });
-    const second = createShape(SECOND_ID, { color: "#22c55e" });
+    const first = createProcessShape(FIRST_ID, { color: "#ef4444" });
+    const second = createProcessShape(SECOND_ID, { color: "#22c55e" });
     const editState = ref(createWhiteboardEditState({ elements: [first, second] }));
     const selectedIds = ref([SECOND_ID]);
     await mountStyleKeyboard(editState, selectedIds);
@@ -149,7 +139,7 @@ describe(useWhiteboardStyleKeyboard, () => {
   test("paste style gives each element the fields its kind holds", async () => {
     expect.hasAssertions();
 
-    const source = createShape(FIRST_ID, {
+    const source = createProcessShape(FIRST_ID, {
       color: "#ef4444",
       dashPattern: DashPattern.Dashed,
       fill: "#3b82f6",
@@ -157,7 +147,7 @@ describe(useWhiteboardStyleKeyboard, () => {
       kind: ShapeKind.Rectangle,
       textSize: TextSize.Large,
     });
-    const rectangle = createShape(SECOND_ID, { kind: ShapeKind.Rectangle, x: 200 });
+    const rectangle = createProcessShape(SECOND_ID, { kind: ShapeKind.Rectangle, x: 200 });
     const textBox: TextElement = {
       color: "",
       id: THIRD_ID,
@@ -224,8 +214,8 @@ describe(useWhiteboardStyleKeyboard, () => {
   test("paste style is one undo step", async () => {
     expect.hasAssertions();
 
-    const source = createShape(FIRST_ID, { color: "#ef4444", fill: "#3b82f6" });
-    const targets = [createShape(SECOND_ID), createShape(THIRD_ID), createShape(FOURTH_ID)];
+    const source = createProcessShape(FIRST_ID, { color: "#ef4444", fill: "#3b82f6" });
+    const targets = [createProcessShape(SECOND_ID), createProcessShape(THIRD_ID), createProcessShape(FOURTH_ID)];
     const elements = [source, ...targets];
     const editState = ref(createWhiteboardEditState({ elements }));
     const selectedIds = ref([FIRST_ID]);
@@ -245,7 +235,7 @@ describe(useWhiteboardStyleKeyboard, () => {
   test("paste style with nothing copied changes nothing", async () => {
     expect.hasAssertions();
 
-    const state = createWhiteboardEditState({ elements: [createShape(FIRST_ID)] });
+    const state = createWhiteboardEditState({ elements: [createProcessShape(FIRST_ID)] });
     const editState = ref(state);
     const selectedIds = ref([FIRST_ID]);
     await mountStyleKeyboard(editState, selectedIds);
@@ -258,13 +248,13 @@ describe(useWhiteboardStyleKeyboard, () => {
   test("a copied style pastes onto another whiteboard", async () => {
     expect.hasAssertions();
 
-    const source = createShape(FIRST_ID, { color: "#ef4444", fill: "#3b82f6" });
+    const source = createProcessShape(FIRST_ID, { color: "#ef4444", fill: "#3b82f6" });
     const firstBoard = ref(createWhiteboardEditState({ elements: [source] }));
     const firstWrapper = await mountStyleKeyboard(firstBoard, ref([FIRST_ID]));
     pressKey(COPY_KEYS);
     firstWrapper.unmount();
 
-    const target = createShape(SECOND_ID);
+    const target = createProcessShape(SECOND_ID);
     const secondBoard = ref(createWhiteboardEditState({ elements: [target] }));
     await mountStyleKeyboard(secondBoard, ref([SECOND_ID]));
 

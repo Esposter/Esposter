@@ -1,19 +1,14 @@
 // @vitest-environment nuxt
-import type { ArrowElement, ShapeElement } from "vue-block-editor-headless";
+import type { ArrowElement } from "vue-block-editor-headless";
 
 import ResourceWhiteboardEditorPropertiesArrange from "#src/components/Resource/Whiteboard/Editor/Properties/Arrange.vue";
-import {
-  createWhiteboardEditState,
-  WHITEBOARD_ARROW,
-  WHITEBOARD_PROCESS,
-} from "#src/services/whiteboard/constants.test";
+import { createWhiteboardEditState, WHITEBOARD_ARROW } from "#src/services/whiteboard/constants.test";
+import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
-
-const createShape = (id: string, x: number): ShapeElement => ({ ...WHITEBOARD_PROCESS, id, x });
 
 describe("resourceWhiteboardEditorPropertiesArrange", () => {
   const FIRST_ID = v7();
@@ -31,7 +26,7 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
     const { editState } = storeToRefs(whiteboardStore);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
-    editState.value = createWhiteboardEditState({ elements: [createShape(FIRST_ID, 0), FREE_ARROW] });
+    editState.value = createWhiteboardEditState({ elements: [createProcessShape(FIRST_ID, { x: 0 }), FREE_ARROW] });
     selectedIds.value = [FIRST_ID, ARROW_ID];
     const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
 
@@ -46,7 +41,9 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
     const { editState } = storeToRefs(whiteboardStore);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
-    editState.value = createWhiteboardEditState({ elements: [createShape(FIRST_ID, 0), createShape(SECOND_ID, 200)] });
+    editState.value = createWhiteboardEditState({
+      elements: [createProcessShape(FIRST_ID, { x: 0 }), createProcessShape(SECOND_ID, { x: 200 })],
+    });
     selectedIds.value = [FIRST_ID, SECOND_ID];
     const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
 
@@ -67,14 +64,17 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
     const { editState } = storeToRefs(whiteboardStore);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
-    const second = createShape(SECOND_ID, 200);
-    editState.value = createWhiteboardEditState({ elements: [createShape(FIRST_ID, 0), second] });
+    const second = createProcessShape(SECOND_ID, { x: 200 });
+    editState.value = createWhiteboardEditState({ elements: [createProcessShape(FIRST_ID, { x: 0 }), second] });
     selectedIds.value = [FIRST_ID, SECOND_ID];
     const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
 
     await wrapper.get('button[aria-label="Align left"]').trigger("click");
 
-    expect(editState.value.document.elements).toStrictEqual([createShape(FIRST_ID, 0), createShape(SECOND_ID, 0)]);
+    expect(editState.value.document.elements).toStrictEqual([
+      createProcessShape(FIRST_ID, { x: 0 }),
+      createProcessShape(SECOND_ID, { x: 0 }),
+    ]);
     expect(editState.value.history.past).toHaveLength(1);
   });
 });

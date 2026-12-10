@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { DOMWrapper, VueWrapper } from "@vue/test-utils";
 import type { Except } from "type-fest";
-import type { ArrowElement, Point, PositionedElement, ShapeElement } from "vue-block-editor-headless";
+import type { ArrowElement, Point, PositionedElement } from "vue-block-editor-headless";
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
@@ -14,6 +14,7 @@ import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants"
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { pressKey, WHITEBOARD_ARROW, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
+import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { WHITEBOARD_DUPLICATE_OFFSET } from "#src/services/whiteboard/edit/constants";
 import { serializeClipboardElements } from "#src/services/whiteboard/serializeClipboardElements";
 import { getFitViewport } from "#src/services/whiteboard/viewport/getFitViewport";
@@ -55,7 +56,6 @@ vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
   };
 });
 
-const createShape = (id: string, x: number): ShapeElement => ({ ...WHITEBOARD_PROCESS, id, x });
 // The canvas is the one application-role surface, where every pointer and key of a gesture lands
 const getCanvas = (component: VueWrapper) => component.get('[role="application"]');
 
@@ -231,7 +231,10 @@ describe("resourceWhiteboardEditor", () => {
   test("a right-click on an unselected element selects it and opens its menu", async () => {
     expect.hasAssertions();
 
-    const component = await mountEditor([createShape(FIRST_SHAPE_ID, 0), createShape(SECOND_SHAPE_ID, 500)]);
+    const component = await mountEditor([
+      createProcessShape(FIRST_SHAPE_ID, { x: 0 }),
+      createProcessShape(SECOND_SHAPE_ID, { x: 500 }),
+    ]);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
     await flushPromises();
@@ -253,7 +256,10 @@ describe("resourceWhiteboardEditor", () => {
   test("a right-click on a selected element keeps the selection and lists no stacking when it holds the top and the bottom", async () => {
     expect.hasAssertions();
 
-    const component = await mountEditor([createShape(FIRST_SHAPE_ID, 0), createShape(SECOND_SHAPE_ID, 500)]);
+    const component = await mountEditor([
+      createProcessShape(FIRST_SHAPE_ID, { x: 0 }),
+      createProcessShape(SECOND_SHAPE_ID, { x: 500 }),
+    ]);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
     await flushPromises();
@@ -271,9 +277,9 @@ describe("resourceWhiteboardEditor", () => {
     // It cannot move back, since the third shape holds the bottom element.
     const THIRD_SHAPE_ID = v7();
     const component = await mountEditor([
-      createShape(FIRST_SHAPE_ID, 0),
-      createShape(SECOND_SHAPE_ID, 500),
-      createShape(THIRD_SHAPE_ID, 250),
+      createProcessShape(FIRST_SHAPE_ID, { x: 0 }),
+      createProcessShape(SECOND_SHAPE_ID, { x: 500 }),
+      createProcessShape(THIRD_SHAPE_ID, { x: 250 }),
     ]);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
@@ -309,7 +315,10 @@ describe("resourceWhiteboardEditor", () => {
   test("the menu's Select all selects every element and its Delete asks first", async () => {
     expect.hasAssertions();
 
-    const component = await mountEditor([createShape(FIRST_SHAPE_ID, 0), createShape(SECOND_SHAPE_ID, 500)]);
+    const component = await mountEditor([
+      createProcessShape(FIRST_SHAPE_ID, { x: 0 }),
+      createProcessShape(SECOND_SHAPE_ID, { x: 500 }),
+    ]);
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
     const whiteboardEditorStore = useWhiteboardEditorStore();
@@ -597,7 +606,10 @@ describe("resourceWhiteboardEditor", () => {
   test("the first element cannot be sent further back", async () => {
     expect.hasAssertions();
 
-    const component = await mountEditor([createShape(FIRST_SHAPE_ID, 0), createShape(SECOND_SHAPE_ID, 200)]);
+    const component = await mountEditor([
+      createProcessShape(FIRST_SHAPE_ID, { x: 0 }),
+      createProcessShape(SECOND_SHAPE_ID, { x: 200 }),
+    ]);
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
     const whiteboardEditorStore = useWhiteboardEditorStore();
