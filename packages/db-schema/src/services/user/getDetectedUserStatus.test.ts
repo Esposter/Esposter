@@ -10,7 +10,7 @@ describe(getDetectedUserStatus, () => {
   const createStatus = (overrides: Partial<UserStatusInMessage> = {}): UserStatusInMessage => ({
     createdAt,
     deletedAt: null,
-    expiresAt: new Date(1),
+    expiresAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")),
     isConnected: true,
     message: "message",
     status: UserStatus.DoNotDisturb,
