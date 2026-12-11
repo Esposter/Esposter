@@ -7,7 +7,7 @@ description: Apply when creating, moving, renaming, or organising any file, expo
 
 ## Settled — do not re-propose
 
-- **Unpublishing on a session's own judgement, or retiring a removed package by deprecation alone.** A removed package is unpublished by the change that removes it wherever npm allows, run with the owner's one-time code, and deprecation is only what holds until then; a renamed one is deprecated, since published versions still ask for it (`references/npm-lifecycle.md`).
+- **Unpublishing on a session's own judgement, or retiring a removed package by deprecation alone.** Which removal ends in an unpublish, which in a deprecation, and whose one-time code runs it are `references/npm-lifecycle.md`, "A removal".
 - **Publishing a `0.0.0-stage` version by hand, or reading lerna's "Successfully published" as proof a version landed.** The registry makes that placeholder itself and refuses the version, and lerna counts a rejected version as published; the registry's packument is the evidence (`references/npm-lifecycle.md`).
 - **A plugin for one function per file** — its exceptions (`constants.ts`, a schema beside its type, a value set beside its values array, a composable's own options) are a roster that grows with the repo; the models-rule plugin is the `oxlint` skill's Settled line for the same reason.
 - **A rule for duplicate constants or the sole-consumer rule** — both need the whole repo in mind; the ≥2-consumers half already has its test.

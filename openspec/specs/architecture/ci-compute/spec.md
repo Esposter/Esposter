@@ -23,15 +23,22 @@ A push to `main` SHALL run no CI check on a commit whose run on the queue branch
 - **WHEN** it is pushed to `main` and that run then passes
 - **THEN** every check is skipped
 
-#### Scenario: A commit with no green run is checked
+#### Scenario: A commit whose queue run was cancelled is checked
 
-- **GIVEN** a commit whose run on the queue branch failed or was cancelled
+- **GIVEN** a commit whose run on the queue branch was cancelled
 - **WHEN** it is pushed to `main`
 - **THEN** every check runs
 
+#### Scenario: A commit whose queue run failed fails at once
+
+- **GIVEN** a commit whose run on the queue branch failed
+- **WHEN** it is pushed to `main`
+- **THEN** the run on `main` fails
+- **AND** no check runs
+
 ### Requirement: Benchmarks run once a day
 
-The benchmarks SHALL run with the nightly and dispatched CI runs, and SHALL NOT run on a push.
+The benchmarks SHALL run nightly and on dispatch, and SHALL NOT run on a push.
 
 #### Scenario: A push runs no benchmark
 

@@ -11,7 +11,7 @@ flowchart TD
   MERGE -->|green| OK["resume row reads ok"]
   MERGE -->|red| ROW["pnpm ai:resume row"]
   ROW --> FIX["a session fixes it on ai/queue"]
-  FIX --> DISPATCH["gh workflow run CI.yaml --ref ai/queue"]
+  FIX --> DISPATCH["dispatch the red workflow<br/>again on ai/queue"]
   DISPATCH --> NIGHT
 ```
 
