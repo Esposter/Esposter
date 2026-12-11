@@ -8,7 +8,7 @@ describe(parsePositiveInteger, () => {
     expect(parsePositiveInteger("1")).toBe(1);
   });
 
-  test.each(["", "0", "-1", "1.5", "a", undefined])("refuses %s", (text) => {
+  test.each(["", "0", "-1", "0.1", "a", undefined])("refuses %s", (text) => {
     expect.hasAssertions();
 
     expect(parsePositiveInteger(text)).toBeUndefined();
