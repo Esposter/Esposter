@@ -16,7 +16,7 @@ describe(unlockLandmark, () => {
   const AREA_NAME = "Windrise";
   const MONDSTADT_NAME = "Mondstadt";
   const UNKNOWN_NAME = "Zzz";
-  const WAYPOINT_ID = "windrise-waypoint-1";
+  const WAYPOINT_ID = "id";
   const STATUE_LANDMARK_ID: string = LandmarkIdStatuePointId.WindriseStatueOfTheSeven;
   const area: CatalogueArea = {
     id: AREA_ID,

@@ -49,7 +49,7 @@ export const DEV_LANDMARK: StatueLandmark = {
 // The one material the item tables hold, Crystal Core, as the game shows its name in English
 export const DEV_CRYSTAL_CORE_ID = 1;
 export const DEV_CRYSTAL_CORE_NAME = "Crystal Core";
-const CRYSTAL_CORE_NAME_TEXT_ID = "1";
+const CRYSTAL_CORE_NAME_TEXT_ID = "nameTextId";
 
 // The name tables a dev line's item is resolved against: the game's words in English and the one material above
 export const DEV_ITEM_TABLES: DevGiveItemTables = {

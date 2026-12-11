@@ -11,7 +11,7 @@ import { describe, expect, test } from "vitest";
 describe(setCharacterLevel, () => {
   const CHARACTER_ID = 1;
   const CHARACTER_NAME = "Amber";
-  const CHARACTER_NAME_TEXT_ID = "1";
+  const CHARACTER_NAME_TEXT_ID = "nameTextId";
   const FIRST_PHASE_MAX_LEVEL = 20;
   const LEVEL = 5;
   const characterData: CharacterData = {
