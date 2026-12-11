@@ -233,7 +233,7 @@ The prompt a press acts on is dispatched by the interaction store (`store/intera
 
 #### Session root concern map
 
-The root, `components/World/Session/Index.vue`, is 1,470 lines: a script of 908 lines through `</script>`, a template of 509 (910 to 1418) and a style block of 52. The rows below partition every line exactly once. Line ranges are those of the file as the map was taken, before the three screen slices marked "moved" below left it. A composable's keys are the arguments its call takes, counted from the call. Every store named here owns its own state; a row that names a composable's return values means the composable holds them, not a store.
+The root, `components/World/Session/Index.vue`, is 1,470 lines: a script of 908 lines through `</script>`, a template of 509 (910 to 1418) and a style block of 52. The rows below partition every line exactly once. Line ranges are those of the file as the map was taken, before the three screen slices marked "moved" below left it. The root is now 1,435 lines: a script of 906 lines through `</script>`, a template of 476 (908 to 1383) and a style block of 52 (1385 to 1435); the template ranges below are the map's and have shifted with it. A composable's keys are the arguments its call takes, counted from the call. Every store named here owns its own state; a row that names a composable's return values means the composable holds them, not a store.
 
 Script concerns:
 
@@ -303,6 +303,8 @@ Template slices, 910 to 1418:
 | Style                       | 1419–1470 | none                                                                                                                                                                                                                                                                                                               |
 
 Those rows are the map the next sittings draw from. A row whose takes are only host values or its own store moves on its own. A row that takes the return values of another composable is blocked until those values have a store, since its keys are the composable's outputs, not shared state. Row 22 (combat) and row 38 (save sync) are the largest such rows, and both take values that rows 23, 27, 31, 32 and 25 produce.
+
+No template slice still in the root meets that rule. Each waits on the composable named here: the Quests slot takes `questDistanceMap` (row 37); the Character slot takes the constellation maps (row 20); the Wish slot takes them and the trials (rows 20, 23); the Map slot takes the camera and the exploration and doing values (rows 27, 36); the Time slot takes the canvas's `windrise` ref (row 34); the Settings slot takes the device composable (row 2); the Cooking, Crafting, Forge and Expedition slots take `kitContext.random` (row 22), and the Expedition slot also the roster (row 29); the Dialogue, card duel, fishing, domain, Abyss, handbook, inventory and game-over slots take the talks, fishing, domain, Abyss, commission, bag and combat composables (rows 12, 13, 14, 22, 24, 25, 26, 32).
 
 ### Phase 2: the headless package
 
