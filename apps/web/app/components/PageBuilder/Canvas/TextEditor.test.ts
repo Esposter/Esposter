@@ -10,7 +10,7 @@ import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
 import { useRichTextSuggestionStore } from "#src/store/richTextEditor/suggestion";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { EditorContent } from "@tiptap/vue-3";
+import { Editor } from "@tiptap/core";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
@@ -30,7 +30,7 @@ const mountEditingText = async () => {
     props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
   });
   await vi.advanceTimersByTimeAsync(0);
-  const editor = component.getComponent(EditorContent).props("editor");
+  const editor = vi.mocked(Editor.prototype.mount).mock.contexts.at(-1) as Editor;
   assert.exists(editor);
   return { component, editor };
 };
@@ -38,12 +38,15 @@ const mountEditingText = async () => {
 describe("pageBuilderCanvasTextEditor", () => {
   // An editor takes its focus, and its caret at the end of the text, on a timer it sets as it mounts; only `setTimeout`
   // Is faked, so the promises the suite flushes keep running
+  // The host mounts no component the suite can read the editor from, so each mount's editor is read off the mount call
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["setTimeout"] });
+    vi.spyOn(Editor.prototype, "mount");
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.mocked(Editor.prototype.mount).mockRestore();
   });
 
   test("begins editing at the end of its text", async () => {
@@ -115,7 +118,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
     await nextTick();
-    const editor = component.getComponent(EditorContent).props("editor");
+    const editor = vi.mocked(Editor.prototype.mount).mock.contexts.at(-1) as Editor;
     assert.exists(editor);
 
     // Two updates in one session are one history entry
@@ -155,7 +158,7 @@ describe("pageBuilderCanvasTextEditor", () => {
         props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
       });
       await nextTick();
-      const editor = component.getComponent(EditorContent).props("editor");
+      const editor = vi.mocked(Editor.prototype.mount).mock.contexts.at(-1) as Editor;
       assert.exists(editor);
 
       editor.commands.insertContent(text);
@@ -208,7 +211,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       props: { kind: emailKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
     await vi.advanceTimersByTimeAsync(0);
-    const editor = component.getComponent(EditorContent).props("editor");
+    const editor = vi.mocked(Editor.prototype.mount).mock.contexts.at(-1) as Editor;
     assert.exists(editor);
 
     // The braces open after a space, as the suggestion only opens where a word begins

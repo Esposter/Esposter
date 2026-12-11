@@ -29,11 +29,11 @@ const extraExtensions = [SlashCommandExtension];
 
 ## An editor is typed as `@tiptap/core`'s `Editor`
 
-Every tiptap callback (`onCreate`, `onUpdate`, an extension's hooks) hands over the core `Editor`, and `@tiptap/vue-3`'s extends it, so a prop, parameter or store field names the core one and either instance passes with no cast. `no-restricted-imports` refuses `Editor` from `@tiptap/vue-3`.
+Every tiptap callback (`onCreate`, `onUpdate`, an extension's hooks) hands over the core `Editor`, so a prop, parameter or store field names the core one. The app mounts no `@tiptap/vue-3` editor: `ReactiveEditor` (`apps/web/app/services/richTextEditor/ReactiveEditor.ts`) subclasses the core `Editor` to keep a template's reads of `state` and `storage` reactive, since a plain core editor is not.
 
-## `useEditor` owns the editor's lifecycle — never register a second teardown
+## `useEditorMount` owns the editor's lifecycle — never register a second teardown
 
-`useEditor` constructs the editor in `onMounted` (so a component that `await`s its content in setup is already
+`useEditorMount(element, options)` (`apps/web/app/composables/shared/useEditorMount.ts`) mounts into the `div` a template ref names: it constructs the editor in `onMounted` (so a component that `await`s its content in setup is already
 seeded by then) and destroys it in its own `onBeforeUnmount`. A component adding an `onBeforeUnmount` of its own
 that calls `editor.destroy()` tears the same editor down twice — harmless today and a double-free the moment
 Tiptap's teardown stops being idempotent. Nothing about the editor's lifetime belongs in the calling component.

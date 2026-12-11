@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import type { FooterBarSlotProps } from "#src/components/RichTextEditor/FooterBarSlotProps";
+import type { AnyExtension, FocusPosition } from "@tiptap/core";
 import type { FileHandlePluginOptions } from "@tiptap/extension-file-handler";
-import type { AnyExtension, FocusPosition } from "@tiptap/vue-3";
+import type { FileHandlePluginOptions } from "@tiptap/extension-file-handler";
 import type { CSSProperties } from "vue";
 
 import { autofocusEditor } from "#src/services/richTextEditor/autofocusEditor";
-import { omitUndefined } from "@esposter/shared";
 import { FileHandler } from "@tiptap/extension-file-handler";
 import { Placeholder } from "@tiptap/extensions";
 import { StarterKit } from "@tiptap/starter-kit";
-import { EditorContent, useEditor } from "@tiptap/vue-3";
 
 interface Props {
   extensions?: AnyExtension[] | undefined;
@@ -32,7 +31,8 @@ const { extensions, focusPosition, height = "auto", limit, placeholder = "Text (
 const emit = defineEmits<{ paste: Parameters<NonNullable<FileHandlePluginOptions["onPaste"]>> }>();
 const linkCursorStyle = ref<CSSProperties["cursor"]>("text");
 const characterCount = useCharacterCountExtension(() => limit);
-const editor = useEditor({
+const element = useTemplateRef("element");
+const editor = useEditorMount(element, {
   content: modelValue.value,
   extensions: [
     characterCount,
@@ -72,7 +72,7 @@ watch(
       <RichTextEditorMenuBar :editor />
       <RichTextEditorSuggestions :editor />
       <slot name="prependInnerHeader" />
-      <EditorContent class="rich-text-content" :="omitUndefined({ editor })" />
+      <div ref="element" class="rich-text-content" />
       <RichTextEditorFooterBar :editor>
         <template #prepend="editorProps">
           <slot name="prependFooter" :="editorProps" />

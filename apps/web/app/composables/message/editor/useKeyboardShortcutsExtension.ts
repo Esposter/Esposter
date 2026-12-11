@@ -9,7 +9,7 @@ import { compareCreatedAt } from "#shared/util/date/compareCreatedAt";
 import { useMessageStore } from "#src/store/message/index";
 import { EMPTY_TEXT_REGEX } from "#src/util/text/constants";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
-import { Extension } from "@tiptap/vue-3";
+import { Extension } from "@tiptap/core";
 
 // Send is passed in rather than read from the data store: the room composer and the thread pane's composer
 // Both bind these shortcuts, and Enter has to reach the composer the editor belongs to. The list is passed in for

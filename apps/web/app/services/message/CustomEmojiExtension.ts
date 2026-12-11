@@ -1,7 +1,7 @@
 import { CUSTOM_EMOJI_TYPE } from "#src/services/message/emoji/constants";
 import { getEmojiShortcode } from "#src/services/message/emoji/getEmojiShortcode";
 import { CUSTOM_EMOJI_ID_ATTRIBUTE, CUSTOM_EMOJI_NAME_ATTRIBUTE } from "@esposter/shared";
-import { mergeAttributes, Node } from "@tiptap/vue-3";
+import { mergeAttributes, Node } from "@tiptap/core";
 
 // An atom, like a mention: one indivisible thing in the document carrying only what identifies it. The node
 // Serializes its id and name and never a url — the image is a short-lived presigned read url resolved when the message

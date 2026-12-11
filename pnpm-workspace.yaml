@@ -86,7 +86,6 @@ catalog:
   "@tiptap/starter-kit": ^3.35.2
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
-  "@tiptap/vue-3": ^3.35.2
   "@trpc/client": ^11.36.13
   "@trpc/server": ^11.36.13
   "@tsdown/css": ^0.23.10

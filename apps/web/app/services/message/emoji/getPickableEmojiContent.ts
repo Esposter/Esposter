@@ -1,5 +1,5 @@
 import type { PickableEmoji } from "#src/models/message/emoji/PickableEmoji";
-import type { Content } from "@tiptap/vue-3";
+import type { Content } from "@tiptap/core";
 
 import { EmojiType } from "#src/models/message/emoji/EmojiType";
 import { CUSTOM_EMOJI_TYPE } from "#src/services/message/emoji/constants";

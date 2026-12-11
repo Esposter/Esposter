@@ -6,7 +6,7 @@ import { CustomEmojiExtension } from "#src/services/message/CustomEmojiExtension
 import { MentionExtension } from "#src/services/message/MentionExtension";
 import { useDataStore } from "#src/store/message/data";
 import { MESSAGE_MAX_LENGTH } from "@esposter/db-schema";
-import { Extension } from "@tiptap/vue-3";
+import { Extension } from "@tiptap/core";
 
 interface Props {
   message: ClientMessage;

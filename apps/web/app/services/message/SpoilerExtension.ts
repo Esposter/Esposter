@@ -1,5 +1,5 @@
 import { SPOILER_ATTRIBUTE } from "@esposter/shared";
-import { Mark, markInputRule, mergeAttributes } from "@tiptap/vue-3";
+import { Mark, markInputRule, mergeAttributes } from "@tiptap/core";
 
 // A mark over text a reader must click to read. Typing `||text||` marks the text as the closing bars are typed,
 // And Ctrl+Shift+S toggles the mark over the selection. The mark carries no attributes: the reveal is client

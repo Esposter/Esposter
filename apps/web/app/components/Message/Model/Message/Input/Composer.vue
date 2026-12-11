@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ComposerTarget } from "#src/models/message/ComposerTarget";
-import type { AnyExtension, FocusPosition } from "@tiptap/vue-3";
+import type { AnyExtension, FocusPosition } from "@tiptap/core";
 
 import { useInputStore } from "#src/store/message/input/index";
 import { MESSAGE_MAX_LENGTH } from "@esposter/db-schema";

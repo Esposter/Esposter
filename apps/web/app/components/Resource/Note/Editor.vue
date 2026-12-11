@@ -3,9 +3,7 @@ import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensions";
 import { useNoteStore } from "#src/store/resource/note/index";
 import { ResourceType } from "@esposter/db-schema";
-import { omitUndefined } from "@esposter/shared";
 import { FileHandler } from "@tiptap/extension-file-handler";
-import { EditorContent, useEditor } from "@tiptap/vue-3";
 
 const noteStore = useNoteStore();
 const { loadContent, saveNote } = noteStore;
@@ -14,8 +12,9 @@ await loadContent();
 // Tiptap onUpdate fires per keystroke, so writes coalesce on the shared autosave cadence like the other editors
 const debouncedSave = useAutosaveFunction(saveNote);
 const insertNoteImages = useInsertNoteImages();
-// `useEditor` constructs the editor in onMounted, which is after the load above, so the doc is already there
-const editor = useEditor({
+// `useEditorMount` constructs the editor in onMounted, which is after the load above, so the doc is already there
+const element = useTemplateRef("element");
+const editor = useEditorMount(element, {
   content: note.value.doc,
   extensions: [
     ...getNoteExtensions(),
@@ -46,7 +45,7 @@ useAdoptResourceContent(ResourceType.Note, () => {
   <div flex flex-col h-full>
     <ResourceNoteEditorMenuBar :editor px-2 ui-bar />
     <RichTextEditorSuggestions :editor />
-    <EditorContent :="omitUndefined({ editor })" class="rich-text-content" flex-1 of-y-auto />
+    <div ref="element" class="rich-text-content" flex-1 of-y-auto />
     <ResourceNoteCountLine :editor />
   </div>
 </template>

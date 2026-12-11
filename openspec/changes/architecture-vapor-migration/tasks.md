@@ -92,6 +92,7 @@ The end state is the whole app on Vapor, so every part that is virtual DOM today
 - [x] 5.5 Write the rule in the `vue` skill's "Vapor is switched by its option, never by a component" section. Verify: the section is in `.agents/skills/vue/SKILL.md`, and the repository scan `scripts/src/workspace/templates/vaporScriptAttribute.test.ts` still enforces the no-marker half.
   - Result: written as one bullet in the `vue` skill, which owns `.vue` conventions.
 - [ ] 5.6 Replace `EditorContent` and `useEditor` in the three editor hosts (`RichTextEditor/Index.client.vue`, `PageBuilder/Canvas/TextEditor.vue`, `Resource/Note/Editor.vue`) with a Vapor mount of `@tiptap/core`'s `Editor`: a `div` ref, `new Editor({ element })` on mount, `destroy()` on unmount, and the editor's imports taken from `@tiptap/core`. Taken with the editor hosts' own conversion, not before. Verify: the editors' suites pass under `vapor-only`, and the editor pages' chunks carry no virtual-DOM renderer by the `vue-renderer-check` plugin.
+  - Result: the first half holds (the editor host and extension suites pass, 176 tests, on the app's current non-vapor-only build; the three hosts mount through `useEditorMount`, with no `EditorContent` or `useEditor` left). The `vue-renderer-check` half waits on the app going vapor-only, so the task stays unticked.
 
 ## 6. The pilot on native Vapor mounts
 

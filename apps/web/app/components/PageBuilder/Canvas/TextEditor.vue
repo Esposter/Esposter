@@ -10,7 +10,6 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
 import { noop, omitUndefined } from "@esposter/shared";
-import { EditorContent, useEditor } from "@tiptap/vue-3";
 import { v7 } from "uuid";
 import { getBlockNode, updateBlockNodeProps } from "vue-block-editor-headless";
 
@@ -39,7 +38,8 @@ const getNodeContent = () => {
 // Each session is its own interaction, so its changes are one history entry and the next session is another one
 const interactionId = v7();
 const mergeFieldColumns = getMergeFieldColumnsRef(() => resourceId);
-const editor = useEditor({
+const element = useTemplateRef("element");
+const editor = useEditorMount(element, {
   ...omitUndefined({ content: getNodeContent() }),
   extensions: [...getNoteExtensions(), MergeFieldExtension.configure({ getColumns: () => mergeFieldColumns.value })],
   // The edit begins at the end of the text the reader chose to edit
@@ -74,7 +74,7 @@ defineExpose({ editor });
       setEditingNodeId(resourceId, '');
     }"
   >
-    <EditorContent :="omitUndefined({ editor })" />
+    <div ref="element" />
     <RichTextEditorSuggestions :editor />
   </div>
 </template>
