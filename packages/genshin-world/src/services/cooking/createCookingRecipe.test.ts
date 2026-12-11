@@ -14,7 +14,7 @@ export const createCookingRecipe = (overrides: Partial<CookingRecipe> = {}): Coo
   ingredients: [{ count: 1, id: COOKING_INGREDIENT_ID }],
   isDefaultUnlocked: true,
   maxProficiency: 2,
-  nameTextId: "1",
+  nameTextId: "nameTextId",
   qteParam: [0.5, 0.4],
   rankLevel: 1,
   resultItemIds: {
