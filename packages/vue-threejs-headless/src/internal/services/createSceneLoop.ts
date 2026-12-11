@@ -83,10 +83,16 @@ export const createSceneLoop = (
     for (const camera of registry.cameras) setCameraAspect(camera, { height, width });
     return true;
   };
+  // The owed ready signal goes with the first frame that drew, whether the loop drew it or a resize did
+  const settleReady = (isDrawn: boolean): void => {
+    if (isDrawn && isReadyPending) {
+      isReadyPending = false;
+      onReady?.();
+    }
+  };
   // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
   const runFrame = (): void => {
     if (!hasArea) return;
-
     // A device pixel ratio that changed (a window moved to another screen) resizes the drawing buffer at the new ratio
     if (readPixelRatio() !== size.pixelRatio)
       runIsolated(() => {
@@ -114,10 +120,7 @@ export const createSceneLoop = (
       runIsolated(() => {
         callback(clock);
       });
-    if (isDrawn && isReadyPending) {
-      isReadyPending = false;
-      onReady?.();
-    }
+    settleReady(isDrawn);
   };
   // Sync for the watch that calls it. The renderer's promise is drained by getSynchronizedFunction, not left floating.
   // A mode change ends the gap the timer ran through, so the first frame after it carries no delta
@@ -141,7 +144,7 @@ export const createSceneLoop = (
   };
   // The resize's own draw, in the same callback as the size, so a resized canvas shows its new frame at once
   const redraw = (): void => {
-    getResult(draw).match(noop, report);
+    getResult(draw).match(settleReady, report);
   };
   // A box with no area is reported once, after layout, by the observer that sized the canvas; a mount-time box is not
   const reportNoArea = (): void => {

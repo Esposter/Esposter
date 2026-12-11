@@ -48,4 +48,40 @@ describe(createSceneLoop, () => {
 
     expect(later).not.toHaveBeenCalled();
   });
+
+  // A paused canvas mounts with no area and gets it from a resize, with no frame after it.
+  // The resize's own draw owes the ready signal
+  test("a manual canvas that gains area by a resize signals ready with no frame after it", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const registry: SceneRegistry = {
+      camera: shallowRef(new PerspectiveCamera()),
+      cameras: new Set(),
+      draws: [],
+      frames: new Set(),
+      framesDrawn: new Set(),
+    };
+    const onReady = vi.fn<() => void>();
+    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
+    const loop = createSceneLoop(
+      renderer as unknown as WebGPURenderer,
+      new Scene(),
+      registry,
+      size,
+      { onError: vi.fn<(error: unknown) => void>(), onReady },
+      SceneRenderMode.Manual,
+    );
+
+    await loop.begin();
+
+    expect(loop.resize({ height: 0, width: 0 })).toBe(false);
+    expect(onReady).not.toHaveBeenCalled();
+
+    expect(loop.resize({ height: 1, width: 1 })).toBe(true);
+
+    loop.redraw();
+
+    expect(onReady).toHaveBeenCalledTimes(1);
+  });
 });
