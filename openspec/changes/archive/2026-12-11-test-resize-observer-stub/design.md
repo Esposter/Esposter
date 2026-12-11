@@ -6,7 +6,7 @@ Decides whether the two `ResizeObserver` stand-ins in `apps/web` stay apart or b
 
 `stubResizeObserver` is the only stand-in. Its spy receives the callback as the first argument of every call, the constructor's call first, and each observed target as the second argument of the calls made by `observe(target)`. `stubGridWidth` is a thin call that gives that spy an implementation: an observed element is handed an entry with a width on a microtask, and the constructor's call, which has no target, is ignored.
 
-The merge keeps the callback at `mock.calls[n][0]`, which is the only index a consumer reads. The two suites that read it, `Dashboard/Grid/Tile.test.ts` and `Editor/Toolbar.test.ts`, read the same callback afterwards, and the ten suites that call `stubGridWidth` keep its signature, so no consumer is rewritten. What is removed is the second copy of the constructor, `disconnect` and `unobserve`.
+The merge keeps the callback at `mock.calls[n][0]`, which is the only index a consumer reads. The two suites that read it, `Dashboard/Grid/Tile.test.ts` and `Editor/Toolbar.test.ts`, read the same callback afterwards, and the eight suites that call `stubGridWidth` keep its signature, so no consumer is rewritten. What is removed is the second copy of the constructor, `disconnect` and `unobserve`.
 
 The spy also records each observed target, so `mock.calls` holds more entries per instance. Readers take the callback from index 0 of each entry, so the extra entries are not read.
 
