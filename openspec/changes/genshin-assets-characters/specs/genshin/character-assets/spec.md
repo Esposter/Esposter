@@ -42,6 +42,12 @@ A character's model SHALL blink and move its mouth on timed morphs that its own 
 - **WHEN** the blink's time comes
 - **THEN** the eye morph closes and then opens again
 
+#### Scenario: A speaking character's mouth moves
+
+- **GIVEN** a character whose pack names mouth morphs
+- **WHEN** the character speaks
+- **THEN** the mouth morph opens and closes
+
 #### Scenario: A pack with no morphs keeps a still face
 
 - **GIVEN** a character whose pack names no morphs
