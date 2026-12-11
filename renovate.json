@@ -70,6 +70,20 @@
       "matchUpdateTypes": ["digest", "pinDigest"]
     },
     {
+      "description": "The Nuxt nightlies are pinned to 5.0.0-2612051138-bac53c1, the last build whose server modules load under Vitest. From nuxt/nuxt pull request 37395 Nuxt applies Nitro's Vite plugins only for the command it was loaded for, which @nuxt/test-utils does only under `environmentOptions.nuxt.nitroEnvironment`, so every suite importing `nuxt/server` fails to resolve `#internal/nuxt/host`. That option, marked internal, is not taken: it forces dev mode, so production gates read as development, and brings Nitro's mocks of the Vue compiler into the suites that parse templates. Back to the `5x` alias once a @nuxt/test-utils release loads them again: pnpm refresh:lockfile, then the server suites under apps/web/server.",
+      "enabled": false,
+      "matchPackageNames": [
+        "nuxt",
+        "nuxt-nightly",
+        "@nuxt/kit",
+        "@nuxt/kit-nightly",
+        "@nuxt/nitro-server",
+        "@nuxt/nitro-server-nightly",
+        "@nuxt/schema",
+        "@nuxt/schema-nightly"
+      ]
+    },
+    {
       "description": "`vue-threejs-headless>@vue/test-utils` in `pnpm-workspace.yaml` is the pkg.pr.new preview of vuejs/test-utils pull request 3065, pinned by commit: the released test utilities mount no Vapor root, so no release may replace it. It is neither bumped nor reverted by the bot, a sweep or a hand pass. It goes only with its @TODO: https://github.com/vuejs/test-utils/pull/3065, once a released @vue/test-utils mounts Vapor roots.",
       "enabled": false,
       "matchDepNames": ["vue-threejs-headless>@vue/test-utils"]

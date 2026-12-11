@@ -17,7 +17,7 @@ The `// @vitest-environment nuxt` directives are **load-bearing** — never remo
 
 **DOM comes from the nuxt environment, not setup.ts.** The nuxt environment builds its own happy-dom `window`/`document` (and `mountSuspended` attaches to its own `#test-wrapper`), so there is **no** manual happy-dom registration. `fake-indexeddb/auto` stays a global setup file: it only assigns the `indexedDB` global and the IDB\* constructors, and the cache composable (`usePaginationCache`) opens databases through the shared wrapper transitively across many tests, so scoping it isn't worth the surface area (`openspec/rejected/architecture/indexed-db-mock/design.md`).
 
-A suite that stops loading after a bump reads the `environmentOptions.nuxt` options in `@nuxt/test-utils`' `dist/config.mjs` before any hold (`dependency-updates` skill, `references/holding-a-dependency.md`). `nitroEnvironment` is set in `getNuxtEnvironmentOptions` for that reason: without it a suite importing `nuxt/server` cannot resolve `#internal/nuxt/host`.
+A suite that stops loading after a bump reads the `environmentOptions.nuxt` options in `@nuxt/test-utils`' `dist/config.mjs` before any hold (`dependency-updates` skill, `references/holding-a-dependency.md`). Its `"nitroEnvironment"` option is left off: it forces dev mode and brings Nitro's compiler mocks into the suites, so the Nuxt nightlies are held instead (`renovate.json`).
 
 ## A layout engine: a package's browser suite
 
