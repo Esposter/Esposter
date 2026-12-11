@@ -11,7 +11,7 @@
 
 ## 3. The screens' gaps
 
-- [x] 3.1 [phase 2] Give the item tile an art place on its face, with the icon drawn under the count strip, and the rarity face alone where no icon is given. Verify: the `genshin-interface` visual suite gains a fixture variant with an art shape, named after the scenario 'An item with an icon shows it on its tile', and a bare variant named after 'An item without an icon shows its rarity face', both written first and seen failing, and the existing item tile variants keep their images.
+- [x] 3.1 [phase 2] Give the item tile an art place on its face, with the icon drawn under the count strip, and the rarity face alone where no icon is given. Verify: the `genshin-interface` visual suite gains a fixture variant with an art shape, named after the delta's icon scenario, and a bare variant named after 'An item without an icon shows its rarity face', both written first and seen failing, and the existing item tile variants keep their images.
 
   Done: the visual suite titles a case by its fixture's `scenarios` entry when one is given, so the item tile's `icon` and `bare` variants run as 'An item with an icon shows it on its tile' and 'An item without an icon shows its rarity face', with their images unchanged. `pnpm test:visual -t 'An item'` in `packages/genshin-interface` ran both (2 passed) and printed no case over the bar.
 
