@@ -46,6 +46,24 @@ describe(useWorldGroundStore, () => {
     expect(worldGroundStore.getGroundHeight(0, 0)).toBeCloseTo(BASE_HEIGHT + PLATEAU_HEIGHT);
   });
 
+  test("the current height function is the same one until a region's ground arrives or the realm's floor changes", () => {
+    expect.hasAssertions();
+
+    const { isInHomeRealm, regionGrounds, worldGroundStore } = setUpGround();
+    const heightBefore = worldGroundStore.getCurrentGroundHeight();
+
+    expect(worldGroundStore.getCurrentGroundHeight()).toBe(heightBefore);
+
+    regionGrounds.value = [{ ground: { base: BASE_HEIGHT, features: [], hills: [] } }];
+    const heightAfterGround = worldGroundStore.getCurrentGroundHeight();
+
+    expect(heightAfterGround).not.toBe(heightBefore);
+
+    isInHomeRealm.value = true;
+
+    expect(worldGroundStore.getCurrentGroundHeight()).not.toBe(heightAfterGround);
+  });
+
   test("the realm's floor is flat while the player is in the realm", () => {
     expect.hasAssertions();
 

@@ -6,6 +6,7 @@ import type { Scene, Vector3 } from "three";
 
 import { SIGHT_TRAIL_CAPACITY, SIGHT_TRAIL_POINT_CAPACITY } from "#src/services/elementalSight/constants";
 import { writeSightTrails } from "#src/services/elementalSight/writeSightTrails";
+import { useWorldGroundStore } from "#src/store/ground";
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial } from "three";
 import { SceneObject, SceneRoot, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
@@ -24,6 +25,8 @@ interface Props {
 
 const { elementalSight, ends, getGroundHeight, target } = defineProps<Props>();
 const { own } = useSceneOwned();
+const worldGroundStore = useWorldGroundStore();
+const { getCurrentGroundHeight } = worldGroundStore;
 const vertexCount = SIGHT_TRAIL_CAPACITY * SIGHT_TRAIL_POINT_CAPACITY * 2;
 const ribbon: SightTrailRibbon = {
   colors: new Float32Array(vertexCount * 3),
@@ -48,7 +51,7 @@ let drawnIsOn: boolean | undefined;
 let drawnTargetX: number | undefined;
 let drawnTargetZ: number | undefined;
 let drawnEnds: GroundPoint[] | undefined;
-let drawnGetGroundHeight: ((x: number, z: number) => number) | undefined;
+let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
 useSceneFrame(() => {
   const isOn = elementalSight?.isOn ?? false;
   const isDrawnStale =
@@ -56,13 +59,13 @@ useSceneFrame(() => {
     target?.x !== drawnTargetX ||
     target?.z !== drawnTargetZ ||
     ends !== drawnEnds ||
-    getGroundHeight !== drawnGetGroundHeight;
+    getCurrentGroundHeight() !== drawnGroundHeight;
   if (!isDrawnStale) return;
   drawnIsOn = isOn;
   drawnTargetX = target?.x;
   drawnTargetZ = target?.z;
   drawnEnds = ends;
-  drawnGetGroundHeight = getGroundHeight;
+  drawnGroundHeight = getCurrentGroundHeight();
   const indexCount = writeSightTrails(ribbon, elementalSight, target, ends, getGroundHeight);
   // No trail while the sight is off, and an empty range still makes the draw call, so the mesh is hidden instead
   mesh.visible = indexCount > 0;

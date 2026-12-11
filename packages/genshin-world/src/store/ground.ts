@@ -22,12 +22,15 @@ export const useWorldGroundStore = defineStore("world/ground", () => {
     if (!source.value) throw new NotInitializedError("WorldGroundStore");
     return source.value;
   };
-  const worldHeight = computed(() => {
-    const { baseGrounds, getLaidGrounds } = getSource();
-    return createWorldHeight(baseGrounds, getLaidGrounds());
+  // The height function the ground stands on now, a new one each time a height it gives may have changed: a region's
+  // Ground laid over the base arrives, or the realm's floor is taken up or left
+  const groundHeight = computed<(x: number, z: number) => number>(() => {
+    const { baseGrounds, getIsInHomeRealm, getLaidGrounds } = getSource();
+    return getIsInHomeRealm() ? () => HOME_REALM_GROUND_HEIGHT : createWorldHeight(baseGrounds, getLaidGrounds());
   });
-  const getGroundHeight = (x: number, z: number): number =>
-    getSource().getIsInHomeRealm() ? HOME_REALM_GROUND_HEIGHT : worldHeight.value(x, z);
+  const getGroundHeight = (x: number, z: number): number => groundHeight.value(x, z);
+  // Read each frame by a held picture, which is written again once the function it was written over is replaced
+  const getCurrentGroundHeight = () => groundHeight.value;
   const start = (nextSource: GroundSource) => {
     source.value = nextSource;
   };
@@ -35,5 +38,5 @@ export const useWorldGroundStore = defineStore("world/ground", () => {
     source.value = undefined;
   };
 
-  return { getGroundHeight, start, stop };
+  return { getCurrentGroundHeight, getGroundHeight, start, stop };
 });
