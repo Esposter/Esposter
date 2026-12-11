@@ -2,7 +2,9 @@ import { getNuxtEnvironmentOptions } from "#configuration/nuxtEnvironmentOptions
 import { getVitestConfiguration } from "@esposter/configuration";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { defineVitestProject } from "@nuxt/test-utils/config";
-import { defaultClientConditions, defaultServerConditions, mergeAlias } from "vite";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { defaultClientConditions, defaultServerConditions, mergeAlias, normalizePath } from "vite";
 
 // `defineVitestProject` builds its own config rather than taking the shared factory's, so the factory's test options
 // Are handed in and only the app's own are written here: the project name every member is addressed by, the
@@ -13,6 +15,8 @@ import { defaultClientConditions, defaultServerConditions, mergeAlias } from "vi
 const nuxtEnvironmentOptions = getNuxtEnvironmentOptions(import.meta.dirname);
 const { test } = getVitestConfiguration(import.meta.dirname, {
   environmentOptions: nuxtEnvironmentOptions,
+  // An alias reaches only a module Vite loads, and Node would load this one itself (the host module below)
+  server: { deps: { inline: [/@nuxt\/nitro-server/u] } },
   // Cold "setupNuxt()" (the nuxt-env `beforeAll`) builds Nuxt on first use, which can exceed several minutes
   // On a loaded CI runner and trips "Hook timed out". 5 min gives the cold build ample headroom.
   hookTimeout: Temporal.Duration.from({ minutes: 5 }).total("milliseconds"),
@@ -29,6 +33,14 @@ const { test } = getVitestConfiguration(import.meta.dirname, {
   testTimeout: Temporal.Duration.from({ seconds: 30 }).total("milliseconds"),
 });
 const vitestConfig = await defineVitestProject({ test });
+// The server modules a suite imports through `nuxt/server` import `#internal/nuxt/host`, which Nuxt's server build
+// Supplies and `@nuxt/test-utils` loads only under its internal `nitroEnvironment`. That option also forces dev mode,
+// Which a suite of production behaviour cannot run under, and mocks the Vue compiler, so the one module is aliased here
+// @TODO: no upstream issue — drop once @nuxt/test-utils supplies the host module without dev mode
+const nuxtRequire = createRequire(createRequire(import.meta.url).resolve("nuxt/package.json"));
+const nuxtHostRuntime = normalizePath(
+  join(dirname(nuxtRequire.resolve("@nuxt/nitro-server")), "runtime/host/nuxt5.mjs"),
+);
 // `defineVitestProject` is `resolveConfig` (all the nuxt wiring: plugins, aliases, runtime entry setup
 // File, environmentOptions) plus one hardcoded `environment = "nuxt"` for every file. Restore the node
 // Default so only `// @vitest-environment nuxt` files pay the nuxt environment cost — the wiring stays
@@ -56,7 +68,10 @@ vitestConfig.resolve = {
   // `cloudflare:workers` exists only in the Workers runtime, so the server's imports of it resolve to the
   // Package whose `env` `createMockDb` fills with the file's Miniflare bindings
   alias:
-    mergeAlias(vitestConfig.resolve?.alias, { "cloudflare:workers": "@esposter/db-mock/cloudflare-workers" }) ?? {},
+    mergeAlias(vitestConfig.resolve?.alias, {
+      "#internal/nuxt/host": nuxtHostRuntime,
+      "cloudflare:workers": "@esposter/db-mock/cloudflare-workers",
+    }) ?? {},
 };
 
 export default vitestConfig;
