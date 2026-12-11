@@ -17,8 +17,8 @@
 ## 4. Boars and wildlife that fights back
 
 - [x] 4.1 Make a boar charge at a player in its way, and Sumeru's beasts fight back. Verify: a test named after 'A boar charges a player standing in its way'.
-- [ ] 4.2 At the archive step, not before: the built wildlife spec's placement requirement is rewritten by the archive to admit the boar, and its scenario that an animal which does not flee is left alone is dropped. Verify: `pnpm exec openspec validate genshin-wildlife --strict --no-interactive` passes before `pnpm exec openspec archive genshin-wildlife --yes`, and after it `openspec/specs/genshin/wildlife/spec.md` states that the boar is placed and holds no scenario that an animal which does not flee is left alone.
-  - Not ticked: the archive is the change's last step, and the change is not complete, since 1.4 and 5.1 wait on the refresh policy and the Animals subtree label. The archive is not a no-op either: the built spec already places the boar and holds no "left alone" scenario, but the delta's ADDED requirements would change it, and its REMOVED requirement "Animals carry no drops or material sources yet" is not in the built spec.
+- [ ] 4.2 At the archive step, not before: the built wildlife spec already places the boar and holds no scenario that an animal which does not flee is left alone, so the archive must keep both true while it merges the delta's ADDED requirements. Verify: `pnpm exec openspec validate genshin-wildlife --strict --no-interactive` passes before `pnpm exec openspec archive genshin-wildlife --yes`, and after it `openspec/specs/genshin/wildlife/spec.md` still states that the boar is placed and holds no scenario that an animal which does not flee is left alone.
+  - Not ticked: the archive is the change's last step, and the change is not complete, since 1.4 and 5.1 wait on the refresh policy and the Animals subtree label. The archive is not a no-op either, since the delta's ADDED requirements add to the built spec.
 
 ## 5. Pets and each region's animals
 

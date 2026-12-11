@@ -1,31 +1,4 @@
-## REMOVED Requirements
-
-### Requirement: Animals carry no drops or material sources yet
-
 ## ADDED Requirements
-
-### Requirement: A struck bird or beast falls and gives its drops once
-
-A bird or beast struck down SHALL give its item drops once, where it fell, and SHALL vanish from the world, and an animal struck again after it has given its drops SHALL give nothing.
-
-#### Scenario: A Crimson Fox gives two Raw Meat when struck
-
-- **GIVEN** a Crimson Fox standing in the player's reach
-- **WHEN** the player strikes it down
-- **THEN** the fox falls
-- **AND** the player gains two Raw Meat
-
-#### Scenario: A struck animal gives nothing when struck again
-
-- **GIVEN** a fallen animal that has already given its drops
-- **WHEN** the player strikes it again
-- **THEN** no drop is given
-
-#### Scenario: A struck animal does not flee
-
-- **GIVEN** an animal struck down within the player's reach
-- **WHEN** the player stays near it
-- **THEN** the animal does not flee
 
 ### Requirement: Wildlife is struck by the hits that strike enemies
 
@@ -74,6 +47,12 @@ A bird or beast SHALL run from the player once the player is within its escape r
 - **GIVEN** a White Pigeon idle in the world
 - **WHEN** the player comes within its escape radius
 - **THEN** the pigeon runs from the player
+
+#### Scenario: A struck animal does not flee
+
+- **GIVEN** an animal struck down within the player's reach
+- **WHEN** the player stays near it
+- **THEN** the animal does not flee
 
 #### Scenario: A fleeing animal returns to idle after its escape time
 
