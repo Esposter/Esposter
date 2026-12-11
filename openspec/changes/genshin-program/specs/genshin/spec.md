@@ -82,6 +82,12 @@ The world's per-frame cost SHALL depend on what the camera can see, and SHALL NO
 - **WHEN** further regions lie beyond the camera's view
 - **THEN** the frame cost of the view does not change
 
+#### Scenario: A still sky keeps the weather's tint and flash as the per-frame write draws them
+
+- **GIVEN** a frame whose game minute, light target and weather layers did not change
+- **WHEN** the sky's write is skipped on that frame
+- **THEN** the weather's tint and the lightning flash read the same as if the write had run
+
 ### Requirement: The world is single-player with no payment or branding
 
 The Genshin world SHALL show only the reader's own world, with no other player present, no payment offered and no HoYoverse branding in its chrome.
