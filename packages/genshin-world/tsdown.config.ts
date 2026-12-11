@@ -63,7 +63,7 @@ const PARITY_EXPORT_NAMES = [
   "models/witness/WitnessView",
   "setSceneCloudLayer",
 ];
-const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue(), {
+const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ vapor: true }), {
   entry: {
     definitions: "src/definitions.ts",
     index: "src/index.ts",

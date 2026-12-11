@@ -70,9 +70,13 @@
       "matchUpdateTypes": ["digest", "pinDigest"]
     },
     {
-      "description": "`vue-threejs-headless>@vue/test-utils` in `pnpm-workspace.yaml` is the pkg.pr.new preview of vuejs/test-utils pull request 3065, pinned by commit: the released test utilities mount no Vapor root, so no release may replace it. It is neither bumped nor reverted by the bot, a sweep or a hand pass. It goes only with its @TODO: https://github.com/vuejs/test-utils/pull/3065, once a released @vue/test-utils mounts Vapor roots.",
+      "description": "`vue-threejs-headless>@vue/test-utils` and `genshin-world>@vue/test-utils` in `pnpm-workspace.yaml` are the pkg.pr.new preview of vuejs/test-utils pull request 3065, pinned by commit: the released test utilities mount no Vapor root, so no release may replace it. It is neither bumped nor reverted by the bot, a sweep or a hand pass. It goes only with its @TODO: https://github.com/vuejs/test-utils/pull/3065, once a released @vue/test-utils mounts Vapor roots.",
       "enabled": false,
-      "matchDepNames": ["vue-threejs-headless>@vue/test-utils"]
+      "matchDepNames": [
+        "vue-threejs-headless>@vue/test-utils",
+        "genshin-world>@vue/test-utils",
+        "vitest-browser-vue>@vue/test-utils"
+      ]
     }
   ],
   "rangeStrategy": "bump"

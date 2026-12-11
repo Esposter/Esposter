@@ -3,12 +3,11 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth";
 import { props, twoSetsProps } from "#src/components/Character/Screen/Index.fixture";
 import CharacterScreenContainer from "#src/components/Character/Screen/Index.vue";
-import CharacterTerms from "#src/components/Character/Terms/Index.vue";
+import CharacterScreenHost from "#src/components/Character/Screen/IndexHost.test.vue";
 import { CHARACTER_TERMS_PATH } from "#src/services/character/constants";
 import { describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
-import { h } from "vue";
 
 describe("characterScreen", () => {
   // Its frame is wider than 16:9, so the window it is drawn in must hold the rightmost of its pieces
@@ -42,11 +41,10 @@ describe("characterScreen", () => {
       readFile: (path) => Promise.resolve(path === CHARACTER_TERMS_PATH ? new Blob([termsText]) : undefined),
     };
 
-    await render(CharacterScreenContainer, {
-      props,
-      slots: {
-        default: ({ characterId }: { characterId: number }) =>
-          h(CharacterTerms, { characterId, characterIdPackReaderMap: new Map([[characterId, characterPackReader]]) }),
+    await render(CharacterScreenHost, {
+      props: {
+        characterIdPackReaderMap: new Map([[props.activeCharacterId, characterPackReader]]),
+        screenProps: props,
       },
     });
 

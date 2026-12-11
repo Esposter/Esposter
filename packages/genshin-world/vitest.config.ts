@@ -11,7 +11,7 @@ const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.d
 // Package's components, which the tests reach through its source export
 const vitestConfigurationWithPlugins: ViteUserConfig = {
   ...vitestConfiguration,
-  plugins: [screenNamesPlugin, ...getVuePlugins()],
+  plugins: [screenNamesPlugin, ...getVuePlugins({ vapor: true })],
 };
 
 export default vitestConfigurationWithPlugins;

@@ -676,6 +676,8 @@ overrides:
   '@vue/compiler-dom': ^3.6.0-rc.18
   '@vue/shared': ^3.6.0-rc.18
   vue-threejs-headless>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
+  genshin-world>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
+  vitest-browser-vue>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
 
 packageExtensionsChecksum: sha256-xoySZiMArXcrGyKXTjVRNJDR5H71gac+ytopY/R/LPI=
 
@@ -1557,6 +1559,9 @@ importers:
       '@types/three':
         specifier: 'catalog:'
         version: 0.187.0
+      '@vue/test-utils':
+        specifier: https://pkg.pr.new/@vue/test-utils@bdda8a2
+        version: https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
@@ -2251,7 +2256,7 @@ importers:
         version: 0.187.0
       '@vue/test-utils':
         specifier: https://pkg.pr.new/@vue/test-utils@bdda8a2
-        version: https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(@vue/server-renderer@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
+        version: https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
@@ -16268,13 +16273,12 @@ snapshots:
       vue: 3.6.0-rc.18(typescript@6.0.3)
       vue-component-type-helpers: 3.4.1
 
-  '@vue/test-utils@https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(@vue/server-renderer@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))':
+  '@vue/test-utils@https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-dom': 3.6.0-rc.18
+      '@vue/server-renderer': 3.6.0-rc.18
       vue: 3.6.0-rc.18(typescript@6.0.3)
       vue-component-type-helpers: 3.4.1
-    optionalDependencies:
-      '@vue/server-renderer': 3.6.0-rc.18
 
   '@vuetify/v0@1.4.0(@floating-ui/dom@1.8.0)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.18(typescript@6.0.3))':
     dependencies:
@@ -21582,7 +21586,7 @@ snapshots:
 
   vitest-browser-vue@3.1.0(@vue/compiler-dom@3.6.0-rc.18)(vitest@5.1.2)(vue@3.6.0-rc.18(typescript@6.0.3)):
     dependencies:
-      '@vue/test-utils': 2.6.0(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
+      '@vue/test-utils': https://pkg.pr.new/@vue/test-utils@bdda8a2(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(msw@3.0.10(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       vue: 3.6.0-rc.18(typescript@6.0.3)
     transitivePeerDependencies:

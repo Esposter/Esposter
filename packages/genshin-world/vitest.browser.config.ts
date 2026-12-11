@@ -4,6 +4,7 @@ import { gameDataMirrorPlugin } from "#scripts/gameData/mirror/gameDataMirrorPlu
 import { dynamicJsonImportPlugin, getVitestBrowserConfiguration, getVuePlugins } from "@esposter/configuration";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { APPROVE_ENVIRONMENT_VARIABLE } from "genshin-interface/constants";
+import { fileURLToPath } from "node:url";
 import { defaultClientConditions } from "vite";
 import { defineConfig } from "vitest/config";
 
@@ -17,9 +18,26 @@ const { browser, define } = getVitestBrowserConfiguration(
 // Of what only a browser runs
 export default defineConfig({
   define,
-  plugins: [...getVuePlugins(), dynamicJsonImportPlugin, gameDataMirrorPlugin, regionDataPlugin, screenNamesPlugin],
-  // Its siblings from their source, as the page reads them
-  resolve: { conditions: [SOURCE_CONDITION, ...defaultClientConditions] },
+  plugins: [
+    ...getVuePlugins({ vapor: true }),
+    dynamicJsonImportPlugin,
+    gameDataMirrorPlugin,
+    regionDataPlugin,
+    screenNamesPlugin,
+  ],
+  resolve: {
+    // Each render mounts a Vapor root with the flag the preview of the test utilities requires
+    alias: [
+      {
+        find: /^vitest-browser-vue$/u,
+        replacement: fileURLToPath(new URL("parity/vitestBrowserVue.ts", import.meta.url)),
+      },
+    ],
+    // The siblings load from their source, as the page reads them. The `import` condition resolves a package to its ESM
+    // Entry, so the test utilities load their ESM build and not the CommonJS file whose `require("vue")` finds no Vapor
+    // Exports
+    conditions: [SOURCE_CONDITION, "import", ...defaultClientConditions],
+  },
   test: {
     browser,
     // The files share one machine's GPU and CPU, and a capture waits for a stable frame, so a file run beside another

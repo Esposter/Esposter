@@ -205,6 +205,12 @@ catalogMode: strict
 # @TODO: https://github.com/renovatebot/renovate/discussions/48746 — replace with `catalog.unused: prune` and move the
 # `catalog` under `catalog.entries` once Renovate reads that shape
 # (`openspec/deferred/architecture/pnpm-catalog-entries/design.md`)
+# `vitest-browser-vue` depends on `@vue/test-utils`, and the browser suites need its copy to be the preview below, which
+# is a URL dependency. A URL reached through a sub-dependency is refused unless this is off; the two overrides below are
+# the only URLs in the tree
+# @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop this setting once a released @vue/test-utils mounts a native Vapor root (task 7.4)
+blockExoticSubdeps: false
+
 cleanupUnusedCatalogs: true
 
 lockfile:
@@ -270,6 +276,11 @@ overrides:
   # only with the marker below
   # @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop this pin and the pilot's `experimentalVapor` flag once a released @vue/test-utils in the catalog mounts a native Vapor root (task 7.4)
   "vue-threejs-headless>@vue/test-utils": "https://pkg.pr.new/@vue/test-utils@bdda8a2"
+  # `genshin-world`'s browser suites mount Vapor roots too, so they take the same preview, and its browser configuration
+  # aliases the package to the preview's ESM build
+  # @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop this pin and the browser configuration's alias once a released @vue/test-utils in the catalog mounts a native Vapor root (task 7.4)
+  "genshin-world>@vue/test-utils": "https://pkg.pr.new/@vue/test-utils@bdda8a2"
+  "vitest-browser-vue>@vue/test-utils": "https://pkg.pr.new/@vue/test-utils@bdda8a2"
 
 packageExtensions:
   # Each package below has types that import a package it does not declare. The hoisted layout hid that; in the global
