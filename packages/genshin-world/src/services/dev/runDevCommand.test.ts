@@ -18,7 +18,7 @@ describe(runDevCommand, () => {
       run,
     };
 
-    expect(runDevCommand(command, ["Mora", "100"])).toStrictEqual({ ok: true, value: 0 });
-    expect(run).toHaveBeenCalledExactlyOnceWith({ count: 100, item: "Mora" });
+    expect(runDevCommand(command, ["", "1"])).toStrictEqual({ ok: true, value: 0 });
+    expect(run).toHaveBeenCalledExactlyOnceWith({ count: 1, item: "" });
   });
 });
