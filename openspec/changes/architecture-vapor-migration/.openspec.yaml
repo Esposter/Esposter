@@ -7,4 +7,5 @@ x-touches:
     "scripts/src/services/vue/**",
     "scripts/src/workspace/templates/**",
     "packages/vue-threejs-headless/**",
+    "packages/genshin-world/**",
   ]

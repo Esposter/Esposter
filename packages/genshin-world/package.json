@@ -1,7 +1,7 @@
 {
   "name": "genshin-world",
   "version": "4.22.0",
-  "description": "Genshin Impact's world as a fan recreation: the catalogue of regions and areas, each region's authored data, and the TresJS components that build it on genshin-engine.",
+  "description": "Genshin Impact's world as a fan recreation: the catalogue of regions and areas, each region's authored data, and the components that build it on genshin-engine.",
   "keywords": [
     "genshin-engine",
     "genshin-impact",
