@@ -74,26 +74,26 @@ packages/genshin-world/src/services/character/getConstellationActivationRefusal.
 
 Each character's constellation effect is a module of its own under the kit folder, which this change creates. The files below are the ones the change already touches, through the activation, the Stella Fortuna and the kit hooks the effects read:
 
-| File                                                                                 | Role after the change                                                                                                      |
-| :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/character/activateConstellation.ts`             | Activates a character's next constellation and spends one Stella Fortuna, throwing on a refusal                            |
-| `packages/genshin-world/src/services/character/getConstellationActivationRefusal.ts` | Names why the next constellation cannot be activated now, or none                                                          |
-| `packages/genshin-world/src/services/character/addStellaFortuna.ts`                  | Adds a wish's Stella Fortuna counts to the characters they belong to                                                       |
-| `packages/genshin-world/src/services/character/getTravelerConstellations.ts`         | The Traveler's constellations for the set its statue's element picks, once that set's source is done                       |
-| `packages/genshin-world/src/services/character/readConstellationTables.ts`           | Reads the constellation table from the hosted game data                                                                    |
-| `packages/genshin-world/src/composables/useWorldConstellations.ts`                   | Holds the constellation table as the world starts, by character id                                                         |
-| `packages/genshin-world/src/components/World/Session/Index.vue`                      | Loads the constellation table through `useWorldConstellations` and passes each character's set to the screens that read it |
-| `packages/genshin-world/src/components/Character/Screen/Index.vue`                   | Disables Activate on a refusal and replaces the character with the one activation returns                                  |
-| `packages/genshin-interface/src/components/CharacterMenu/Constellation/Index.vue`    | The Constellation tab: its six constellations and the Activate button                                                      |
-| `packages/genshin-world/src/components/Wish/Screen/Index.vue`                        | Adds each wish's Stella Fortuna to the characters as the draw lands                                                        |
-| `packages/genshin-world/src/services/wish/makeWishes.ts`                             | Counts each draw's Stella Fortuna onto its result                                                                          |
-| `packages/genshin-world/src/services/kit/strikePartyMember.ts`                       | Returns a `ShieldAbsorbed` event for each shield that takes part of a strike                                               |
-| `packages/genshin-world/src/services/kit/effects/changeKitCooldown.ts`               | Cuts or lengthens a cooldown a character has running                                                                       |
-| `packages/genshin-world/src/services/kit/effects/changeKitSkillCooldown.ts`          | Cuts a party member's running skill cooldown                                                                               |
-| `packages/genshin-world/src/services/kit/getSkillReadySeconds.ts`                    | A skill's seconds until ready, with a constellation's added charge                                                         |
-| `packages/genshin-world/src/services/kit/stepKit.ts`                                 | Lands a normal attack's extra hit and reads its speed bonus                                                                |
-| `packages/genshin-world/src/services/kit/startNextKitAction.ts`                      | A skill's hold cooldown, given a constellation's hook in place of the hold's                                               |
-| `packages/genshin-world/src/models/kit/KitBehaviour.ts`                              | The hooks a character's kit sets for a constellation's charge, speed, extra hit, hold cooldown and CRIT roll               |
+| File                                                                                 | Role after the change                                                                                                           |
+| :----------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/genshin-world/src/services/character/activateConstellation.ts`             | Activates a character's next constellation and spends one Stella Fortuna, throwing on a refusal                                 |
+| `packages/genshin-world/src/services/character/getConstellationActivationRefusal.ts` | Names why the next constellation cannot be activated now, or none                                                               |
+| `packages/genshin-world/src/services/character/addStellaFortuna.ts`                  | Adds a wish's Stella Fortuna counts to the characters they belong to                                                            |
+| `packages/genshin-world/src/services/character/getTravelerConstellations.ts`         | The Traveler's constellations for the set its statue's element picks, once that set's source is done                            |
+| `packages/genshin-world/src/services/character/readConstellationTables.ts`           | Reads the constellation table from the hosted game data                                                                         |
+| `packages/genshin-world/src/store/constellations.ts`                                 | Holds the constellation table as the world starts, by character id                                                              |
+| `packages/genshin-world/src/components/World/Session/Index.vue`                      | Loads the constellation table through `useWorldConstellationsStore` and passes each character's set to the screens that read it |
+| `packages/genshin-world/src/components/Character/Screen/Index.vue`                   | Disables Activate on a refusal and replaces the character with the one activation returns                                       |
+| `packages/genshin-interface/src/components/CharacterMenu/Constellation/Index.vue`    | The Constellation tab: its six constellations and the Activate button                                                           |
+| `packages/genshin-world/src/components/Wish/Screen/Index.vue`                        | Adds each wish's Stella Fortuna to the characters as the draw lands                                                             |
+| `packages/genshin-world/src/services/wish/makeWishes.ts`                             | Counts each draw's Stella Fortuna onto its result                                                                               |
+| `packages/genshin-world/src/services/kit/strikePartyMember.ts`                       | Returns a `ShieldAbsorbed` event for each shield that takes part of a strike                                                    |
+| `packages/genshin-world/src/services/kit/effects/changeKitCooldown.ts`               | Cuts or lengthens a cooldown a character has running                                                                            |
+| `packages/genshin-world/src/services/kit/effects/changeKitSkillCooldown.ts`          | Cuts a party member's running skill cooldown                                                                                    |
+| `packages/genshin-world/src/services/kit/getSkillReadySeconds.ts`                    | A skill's seconds until ready, with a constellation's added charge                                                              |
+| `packages/genshin-world/src/services/kit/stepKit.ts`                                 | Lands a normal attack's extra hit and reads its speed bonus                                                                     |
+| `packages/genshin-world/src/services/kit/startNextKitAction.ts`                      | A skill's hold cooldown, given a constellation's hook in place of the hold's                                                    |
+| `packages/genshin-world/src/models/kit/KitBehaviour.ts`                              | The hooks a character's kit sets for a constellation's charge, speed, extra hit, hold cooldown and CRIT roll                    |
 
 ## Sources
 

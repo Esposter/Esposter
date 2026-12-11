@@ -55,7 +55,6 @@ import { useWorldClock } from "#src/composables/useWorldClock";
 import { useWorldCombat } from "#src/composables/useWorldCombat";
 import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
 import { useWorldCommissions } from "#src/composables/useWorldCommissions";
-import { useWorldConstellations } from "#src/composables/useWorldConstellations";
 import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
 import { useWorldDishes } from "#src/composables/useWorldDishes";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
@@ -105,6 +104,7 @@ import { useWorldAchievementsStore } from "#src/store/achievements";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldChestsStore } from "#src/store/chests";
+import { useWorldConstellationsStore } from "#src/store/constellations";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
 import { useWorldExpeditionStore } from "#src/store/expedition";
@@ -520,7 +520,10 @@ onUnmounted(stopRestorativePower);
 const abyssBonusLines = shallowRef<AttributeLine[]>([]);
 // The constellations each character holds and the name of its own Stella Fortuna, which the character screen and the
 // Wish read
-const { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap } = useWorldConstellations();
+const worldConstellationsStore = useWorldConstellationsStore();
+const { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap } = storeToRefs(worldConstellationsStore);
+const { start: startConstellations } = worldConstellationsStore;
+startConstellations();
 // The roster the player fields, which the combat and every feature that reads the team are started over
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, characterIdSkillGlyphsMap, characters } = storeToRefs(worldPartyStore);
