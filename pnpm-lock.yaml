@@ -1557,6 +1557,9 @@ importers:
       '@types/three':
         specifier: 'catalog:'
         version: 0.187.0
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
       rolldown:
         specifier: 'catalog:'
         version: 1.5.0

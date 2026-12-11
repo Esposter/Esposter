@@ -126,6 +126,7 @@
     "@tsdown/css": "catalog:",
     "@types/node": "catalog:",
     "@types/three": "catalog:",
+    "happy-dom": "catalog:",
     "rolldown": "catalog:",
     "tsdown": "catalog:",
     "uuid": "catalog:",
