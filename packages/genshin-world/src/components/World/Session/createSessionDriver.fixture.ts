@@ -52,6 +52,11 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
     await unmount();
     isWorldReady = false;
     lastSave = undefined;
+    // The page's full height, which the world fills. The scene canvas takes its box from its container, and a container
+    // With no height leaves the canvas with no area, which the scene reports as an error
+    const host = window.document.createElement("div");
+    host.style.height = "100dvh";
+    window.document.body.append(host);
     const screen = await render(WorldScreen, {
       attrs: {
         onReady: () => {
@@ -61,10 +66,14 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
           lastSave = newSave;
         },
       },
+      container: host,
       global: { plugins: [pinia] },
       props: { ...props, devRegistry, save },
     });
-    unmountScreen = () => screen.unmount();
+    unmountScreen = async () => {
+      await screen.unmount();
+      host.remove();
+    };
     const isReady = await stepFramesUntil<true>(frame, () => (checkIsReady() ? true : undefined));
     if (isReady) return { ok: true };
 
