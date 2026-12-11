@@ -70,7 +70,7 @@ Every module is judged by what it costs a mid-range laptop's integrated GPU and 
 - the engine's code and each region's data load only when needed
 - a quality tier lowers cost before the frame budget is missed, and never removes the style
 
-The generators and per-frame selections the engine's bench files cover (`packages/genshin-engine/src`) are benched under the `bench` skill at two or more named cases each; the terrain shape height varies its hill count (`packages/genshin-engine/src/terrain/createTerrainShapeHeight.bench.ts`), and `createGrassCell` (`packages/genshin-engine/src/vegetation/createGrassCell.ts`) has no bench yet. A module whose bench grows with the continent is redesigned, not tuned.
+The generators and per-frame selections the engine's bench files cover (`packages/genshin-engine/src`) are benched under the `bench` skill at two or more named cases each; the terrain shape height varies its hill count (`packages/genshin-engine/src/terrain/createTerrainShapeHeight.bench.ts`). `createGrassCell` (`packages/genshin-engine/src/vegetation/createGrassCell.ts`) is a TSL node graph whose cost is paid on the GPU, so a CPU bench does not measure it. The CPU paths with no bench are the piece loop behind `createWorldHeight` (`packages/genshin-world/src/services/world/createTerrainPiecesHeight.ts`, which samples each piece filed in the point's cell) and `computeScatterPoints` (`packages/genshin-engine/src/vegetation/computeScatterPoints.ts`), which runs once per finest tile. A module whose bench grows with the continent is redesigned, not tuned.
 
 ## The world screen is composition
 
