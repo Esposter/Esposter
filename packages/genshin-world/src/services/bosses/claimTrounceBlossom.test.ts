@@ -15,7 +15,7 @@ describe(claimTrounceBlossom, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const UNIQUE_DROP_ID = 9003;
   const UNIQUE_DROP_NAME_TEXT_ID = "9003";
-  const names: Readonly<Record<string, string>> = { [UNIQUE_DROP_NAME_TEXT_ID]: "Test Boss Drop" };
+  const names: Readonly<Record<string, string>> = { [UNIQUE_DROP_NAME_TEXT_ID]: "name" };
   const RESIN_CLAIM = BlossomClaimResinMap[BlossomKind.NormalBoss];
   const materialDataMap = new Map<number, MaterialData>([
     [
