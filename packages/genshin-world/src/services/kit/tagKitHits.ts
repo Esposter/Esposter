@@ -2,6 +2,7 @@ import type { Kit } from "#src/models/kit/Kit";
 import type { KitAction } from "#src/models/kit/KitAction";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { getKitPlungeActions } from "#src/services/kit/getKitPlungeActions";
 import { getKitSkillActions } from "#src/services/kit/getKitSkillActions";
 import { tagActionHits } from "#src/services/kit/tagActionHits";
 import { tagHit } from "#src/services/kit/tagHit";
@@ -20,10 +21,7 @@ export const tagKitHits = (kit: Kit): Kit => {
     AttackTag.ChargedAttack,
   );
   tagHit(kit.plungeCollision, AttackTag.PlungingAttack);
-  tagActionHits(
-    [kit.lowPlunge, kit.highPlunge, ...(kit.plungeVariants ?? []).map(({ action }) => action)],
-    AttackTag.PlungingAttack,
-  );
+  tagActionHits(getKitPlungeActions(kit), AttackTag.PlungingAttack);
   tagActionHits(
     kit.elementalBurstVariant ? [kit.elementalBurst, kit.elementalBurstVariant.action] : [kit.elementalBurst],
     AttackTag.ElementalBurst,
