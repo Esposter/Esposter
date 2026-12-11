@@ -14,8 +14,8 @@ describe("worldWindrisePlaceStandInsScene", () => {
       h(PlaceStandInsScene, {
         getGroundHeight: () => 0,
         lightUniforms: createLightUniforms(),
-        miningOutcropPlaces: [{ id: "mining-outcrop", kind: 1, position: { x: 0, z: 0 } }],
-        oculusPlaces: [{ id: "oculus", kind: OculusKind.Anemoculus, position: { x: 4, z: 4 } }],
+        miningOutcropPlaces: [{ id: "id", kind: 0, position: { x: 0, z: 0 } }],
+        oculusPlaces: [{ id: "id", kind: OculusKind.Anemoculus, position: { x: 0, z: 0 } }],
         rampTexture: new DataTexture(),
       }),
     );
