@@ -183,49 +183,51 @@ describe(createXiaoKitBehaviour, () => {
   });
 });
 
-describe("constellation 6", () => {
-  // Xiao at Constellation 6 under Bane of All Evil, with the hits a plunge deals and the landing that starts each one
-  const setUpPlunges = () => {
-    const combatant = { ...createXiaoCombatant(0), constellationCount: 6 };
-    const party = createParty([XIAO_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(combatant, {
-      characterIdCombatantMap: new Map([[combatant.characterId, combatant]]),
-      kitEffectState,
-      party,
-    });
-    XIAO_KIT.elementalBurst.onStart?.(context);
-    const strike = (enemy: Enemy, hit: KitHit): void =>
-      XIAO_KIT.onKitEvent?.(
-        {
-          attackTag: AttackTag.PlungingAttack,
-          enemy,
-          hit,
-          isCritical: false,
-          isDefeated: false,
-          kind: KitEventKind.DamageTaken,
-          striker: combatant,
-        },
-        context,
-        combatant,
-      );
-    const plungeHit = (enemy: Enemy): void => strike(enemy, takeOne(XIAO_KIT.lowPlunge.hits));
-    // A collision under the infusion, as the strike lands it: the infusion copies the hit, not the kit's own record
-    const infuseCollision = (enemy: Enemy): void => {
-      const infusion = getKitInfusion(kitEffectState.effects, XIAO_CHARACTER_ID);
-      assert.exists(infusion);
-      strike(enemy, infuseKitHit(XIAO_KIT.plungeCollision, infusion));
-    };
-    const land = (): void =>
-      XIAO_KIT.onKitEvent?.({ characterId: XIAO_CHARACTER_ID, kind: KitEventKind.PlungeStarted }, context, combatant);
-    const setSkillCooldown = (seconds: number): void => {
-      getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds = seconds;
-    };
-    const readSkillCooldown = (): number => getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds;
-    return { context, infuseCollision, land, plungeHit, readSkillCooldown, setSkillCooldown, strike };
+// Xiao at Constellation 6 under Bane of All Evil, with the hits a plunge deals and the landing that starts each one
+const setUpPlunges = () => {
+  const combatant = { ...createXiaoCombatant(0), constellationCount: 6 };
+  const party = createParty([XIAO_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
+  const kitEffectState: KitEffectState = { effects: [] };
+  const context = createKitTestContext(combatant, {
+    characterIdCombatantMap: new Map([[combatant.characterId, combatant]]),
+    kitEffectState,
+    party,
+  });
+  XIAO_KIT.elementalBurst.onStart?.(context);
+  const strike = (enemy: Enemy, hit: KitHit): void =>
+    XIAO_KIT.onKitEvent?.(
+      {
+        attackTag: AttackTag.PlungingAttack,
+        enemy,
+        hit,
+        isCritical: false,
+        isDefeated: false,
+        kind: KitEventKind.DamageTaken,
+        striker: combatant,
+      },
+      context,
+      combatant,
+    );
+  const plungeHit = (enemy: Enemy): void => {
+    strike(enemy, takeOne(XIAO_KIT.lowPlunge.hits));
   };
+  // A collision under the infusion, as the strike lands it: the infusion copies the hit, not the kit's own record
+  const infuseCollision = (enemy: Enemy): void => {
+    const infusion = getKitInfusion(kitEffectState.effects, XIAO_CHARACTER_ID);
+    assert.exists(infusion);
+    strike(enemy, infuseKitHit(XIAO_KIT.plungeCollision, infusion));
+  };
+  const land = (): void =>
+    XIAO_KIT.onKitEvent?.({ characterId: XIAO_CHARACTER_ID, kind: KitEventKind.PlungeStarted }, context, combatant);
+  const setSkillCooldown = (seconds: number): void => {
+    getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds = seconds;
+  };
+  const readSkillCooldown = (): number => getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds;
+  return { context, infuseCollision, land, plungeHit, readSkillCooldown, setSkillCooldown, strike };
+};
 
-  test("The second plunge hit resets the skill's cooldown", () => {
+describe("constellation 6", () => {
+  test("the second plunge hit resets the skill's cooldown", () => {
     expect.hasAssertions();
 
     const { plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
@@ -240,7 +242,7 @@ describe("constellation 6", () => {
     expect([afterFirstHit, afterSecondHit]).toStrictEqual([5, 0]);
   });
 
-  test("Plunge hits in the 1.2 seconds after a reset count for nothing", () => {
+  test("plunge hits in the 1.2 seconds after a reset count for nothing", () => {
     expect.hasAssertions();
 
     const { context, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
@@ -262,7 +264,7 @@ describe("constellation 6", () => {
     expect([withinGate, afterGate]).toStrictEqual([5, 0]);
   });
 
-  test("Hits from separate plunges do not add up", () => {
+  test("hits from separate plunges do not add up", () => {
     expect.hasAssertions();
 
     const { land, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
@@ -280,7 +282,7 @@ describe("constellation 6", () => {
     expect([afterFirstPlunge, afterSecondPlunge]).toStrictEqual([5, 5]);
   });
 
-  test("A collision during a fall does not count", () => {
+  test("a collision during a fall does not count", () => {
     expect.hasAssertions();
 
     const { infuseCollision, land, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();

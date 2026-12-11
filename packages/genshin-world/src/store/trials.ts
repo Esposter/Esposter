@@ -29,7 +29,7 @@ import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The character trials on the world: a trial entered in place of the player's roster with its party Member alone and no
@@ -39,7 +39,6 @@ import { computed, shallowRef } from "vue";
 // The trial's pose is read from, and stops it as it unmounts
 export const useWorldTrialsStore = defineStore("world/trials", () => {
   const worldPartyStore = useWorldPartyStore();
-  const { characterIdKitMap, characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
@@ -48,11 +47,9 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   const worldMapStore = useWorldMapStore();
   const { jumpTo } = worldMapStore;
   const worldRecordsStore = useWorldRecordsStore();
-  const { records } = storeToRefs(worldRecordsStore);
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
-  const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { setInventory, setWallet } = worldSessionStore;
   // The body the trial's pose is read from, and the table of each character's stats a trial's member is built from
   let characterBody: Object3D | undefined;
@@ -73,11 +70,9 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   );
   // The trials the banners can offer, each as the character it tries, the level it fights at and its trial id
   const trials = computed<Trial[]>(() =>
-    Object.values(records.value.characterTrials?.avatars ?? {}).map(({ characterId, level, trialAvatarId }) => ({
-      characterId,
-      level,
-      trialId: trialAvatarId,
-    })),
+    Object.values(worldRecordsStore.records.characterTrials?.avatars ?? {}).map(
+      ({ characterId, level, trialAvatarId }) => ({ characterId, level, trialId: trialAvatarId }),
+    ),
   );
   // A trial entered in place of the player's roster, on the first stage its trial id names, and the pose the player was
   // At is kept to go back to. Its party member's kit is read at the talents it plays with no constellations, since a
@@ -85,7 +80,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   // Whose stage is not named, whose character has no build or whose kit is not read does not enter, and an arena
   // Already entered is not entered again. Resolves whether the trial entered
   const enterTrial = async (trial: Trial, returnPose: WorldJumpPose): Promise<boolean> => {
-    const tables = records.value.characterTrials;
+    const tables = worldRecordsStore.records.characterTrials;
     if (!tables || trialArena.value) return false;
     const stage = Object.values(tables.stages).find(({ trialAvatarId }) => trialAvatarId === trial.trialId);
     const character = createTrialCharacter(trial, tables, {
@@ -109,13 +104,13 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     // A trial entered while its kit was read is not entered again, so the roster is held once
     if (!kits || trialArena.value) return false;
     playerRoster.value = {
-      characterIdKitMap: characterIdKitMap.value,
-      characters: characters.value,
+      characterIdKitMap: worldPartyStore.characterIdKitMap,
+      characters: worldPartyStore.characters,
       party: { ...party },
     };
-    characters.value = [character];
+    worldPartyStore.characters = [character];
     replaceWorldParty(party, createParty([character.id]));
-    characterIdKitMap.value = kits;
+    worldPartyStore.characterIdKitMap = kits;
     trialArena.value = { character, elapsedMilliseconds: 0, returnPose, stageId: stage.id };
     return true;
   };
@@ -124,22 +119,22 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   const restorePlayerRoster = () => {
     const roster = playerRoster.value;
     if (!roster) return;
-    characters.value = roster.characters;
+    worldPartyStore.characters = roster.characters;
     Object.assign(party, roster.party);
-    characterIdKitMap.value = roster.characterIdKitMap;
+    worldPartyStore.characterIdKitMap = roster.characterIdKitMap;
     playerRoster.value = undefined;
   };
   // A trial's first clear pays its stage's reward into the bag and the wallet and records the claim. A later clear pays
   // Nothing, And a bag with no room for the reward records nothing, and the console names it
   const clearTrial = (stageId: number) => {
-    const tables = records.value.characterTrials;
+    const tables = worldRecordsStore.records.characterTrials;
     if (!tables || trialClaimedStageIds.value.has(stageId)) return;
     const claim = claimTrialStageReward(
       stageId,
       tables,
       trialClaimedStageIds.value,
-      inventory.value,
-      wallet.value,
+      worldSessionStore.inventory,
+      worldSessionStore.wallet,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
       worldSessionStore.itemRooms,

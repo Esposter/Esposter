@@ -1,6 +1,5 @@
 import { parseWorkspacePackageGlobs } from "#src/services/parseWorkspacePackageGlobs";
 import { describe, expect, test } from "vitest";
-import { YAMLParseError } from "yaml";
 
 describe(parseWorkspacePackageGlobs, () => {
   const WORKSPACE_YAML = `packages:
@@ -38,7 +37,14 @@ a:
   test("throws on a file the YAML parser cannot read, rather than declaring no packages", () => {
     expect.hasAssertions();
 
-    expect(() => parseWorkspacePackageGlobs("packages: [\n")).toThrowError(YAMLParseError);
+    expect(() => parseWorkspacePackageGlobs("packages: [\n")).toThrowErrorMatchingInlineSnapshot(`
+      [YAMLParseError: Flow sequence in block collection must be sufficiently indented and end with a ] at line 2, column 1:
+
+      packages: [
+
+      ^
+      ]
+    `);
   });
 
   test("keeps the final entry when the file ends without a trailing newline", () => {

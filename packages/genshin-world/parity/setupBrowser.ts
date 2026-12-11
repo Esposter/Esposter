@@ -18,10 +18,11 @@ const nuxtComponents = {
 // A Vapor tree mounts through the virtual DOM's wrapper only with interop installed, and a stub below is a
 // Virtual-DOM component that a Vapor child builds through it
 config.global.plugins = [...(config.global.plugins ?? []), vaporInteropPlugin, nuxtComponents];
-// Pinia reads `this.$id` in every action it wraps, and Vize compiles a template's call of a store action to read it off
-// The dev setup-state proxy, which warns for any key it does not hold. The warning names no defect of ours, and no other
-// One is let through
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14720 — drop this filter once a handler reads the binding from `$setup`
+// Pinia reads `this.$id` in every action it wraps, and Vize compiles a template's call of a store action to read it
+// Off the dev setup-state proxy, which warns for any key it does not hold. The warning names no defect of ours, and
+// No other one is let through
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14720 — drop this filter once a handler
+// Reads the binding from `$setup`
 const PINIA_ID_WARNING = '[Vue warn]: Property "$id" was accessed during render but is not defined on instance.';
 // A browser test whose body logs a Vue warning fails by name, as a visual case does for its fixture
 aroundEach(async (runTest) => {

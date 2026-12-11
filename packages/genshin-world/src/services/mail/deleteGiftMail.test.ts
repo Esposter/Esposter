@@ -43,10 +43,7 @@ describe(deleteGiftMail, () => {
   test("removes only the delivery of the gift mail it is asked to delete", () => {
     expect.hasAssertions();
 
-    const later = {
-      ...mail(1, true),
-      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
-    };
+    const later = { ...mail(1, true), deliveredAt: new Date(1).toISOString() };
 
     expect(deleteGiftMail([mail(1, true), later], mailRows, birthdayMailIds, later)).toStrictEqual([mail(1, true)]);
   });

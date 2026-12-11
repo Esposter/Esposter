@@ -15,7 +15,7 @@ const userObjectCallsHolder = vi.hoisted(() => ({ userObjectCalls: [] as UserObj
 export const userObjectCalls = userObjectCallsHolder.userObjectCalls;
 
 // The person's stub answers each call the way the person's `invoke` does. A read answers with nothing held: the double
-// keeps no state, so its read and write sets are empty too.
+// Keeps no state, so its read and write sets are empty too.
 export const useUserObject = (userId: string): ReturnType<typeof useRealUserObject> =>
   createObjectStubDouble<ReturnType<typeof useRealUserObject>, UserObjectCall>(
     userObjectCalls,

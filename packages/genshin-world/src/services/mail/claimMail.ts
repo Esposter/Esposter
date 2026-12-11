@@ -10,9 +10,10 @@ import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
 import { gainDeployedCompanionshipExp } from "#src/services/reward/gainDeployedCompanionshipExp";
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 
-// The items of one held mail into the bag and the wallet, its Companionship EXP given to the deployed team, its Adventure
-// EXP counted for the rank, and that delivery of it marked claimed and read. Undefined when that delivery is already
-// Claimed or not held, or when the bag cannot take all its items whole, so a claim gives its items once or not at all
+// The items of one held mail into the bag and the wallet, its Companionship EXP given to the deployed team, its
+// Adventure EXP counted for the rank, and that delivery of it marked claimed and read. Undefined when that delivery
+// Is already claimed or not held, or when the bag cannot take all its items whole, so a claim gives its items once or
+// Not at all
 export const claimMail = (
   state: MailboxState,
   held: MailSave,

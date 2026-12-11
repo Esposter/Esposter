@@ -95,10 +95,7 @@ describe(claimMail, () => {
   test("claiming one delivery of a mail leaves its other delivery as it was", () => {
     expect.hasAssertions();
 
-    const LATER: MailSave = {
-      ...HELD,
-      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
-    };
+    const LATER: MailSave = { ...HELD, deliveredAt: new Date(1).toISOString() };
 
     expect(
       claimMail(
@@ -140,7 +137,7 @@ describe(claimMail, () => {
   });
 
   // A mail's Companionship EXP is given whole to the deployed team, and the Traveler, who has no Companionship, is left
-  // as it was
+  // As it was
   test("a claimed mail's Companionship EXP goes to the deployed team", () => {
     expect.hasAssertions();
 

@@ -1,4 +1,5 @@
 import { readWranglerConfiguration } from "#src/workers/services/readWranglerConfiguration";
+import { getResult, noop } from "@esposter/shared";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -35,7 +36,8 @@ describe(readWranglerConfiguration, () => {
     expect(readWranglerConfiguration(path)).toStrictEqual({ url: "a//b", vars: { A: 0 } });
   });
 
-  // The parser recovers from a missing value and reads on, so a fault it reports must throw rather than return the part it read
+  // The parser recovers from a missing value and reads on, so a fault it reports must throw rather than return the part
+  // It read
   test("throws on a syntax error rather than returning the part of the file it read", () => {
     expect.hasAssertions();
 
@@ -46,6 +48,8 @@ describe(readWranglerConfiguration, () => {
     const path = join(directory, "wrangler.jsonc");
     writeFileSync(path, '{\n  "name": "a" "routes": []\n}\n');
 
-    expect(() => readWranglerConfiguration(path)).toThrowError(SyntaxError);
+    const error = getResult(() => readWranglerConfiguration(path)).match(noop, (thrownError) => thrownError);
+
+    expect(error).toStrictEqual(new SyntaxError(`${path} is not valid JSONC: CommaExpected`));
   });
 });

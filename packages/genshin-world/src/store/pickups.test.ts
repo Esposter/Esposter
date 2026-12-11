@@ -86,8 +86,8 @@ describe(useWorldPickupsStore, () => {
     // The source lies in the second region, so a pick up that reads only the first region would miss it
     const { worldPickupsStore, worldSessionStore } = setUpPickups(
       new Map([
-        ["mondstadt", []],
         ["liyue", [CRAB]],
+        ["mondstadt", []],
       ]),
       { materialDataMap, nameText: { "1": "Crab" } },
     );

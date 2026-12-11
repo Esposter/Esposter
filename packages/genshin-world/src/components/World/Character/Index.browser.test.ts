@@ -115,6 +115,7 @@ describe("worldCharacterScene", () => {
     const isCameraMoving = framePoses.after.some(
       (pose, index) => index > 0 && !pose.equals(takeOne(framePoses.after, index - 1)),
     );
+
     expect(isCameraMoving).toBe(true);
     expect(framePoses.before).toStrictEqual(framePoses.after);
 

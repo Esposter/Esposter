@@ -59,13 +59,7 @@ describe(claimAllMails, () => {
   test("claim all gives each delivery of a mail its items once", () => {
     expect.hasAssertions();
 
-    const later = {
-      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
-      id: 1,
-      isClaimed: false,
-      isPinned: false,
-      isRead: false,
-    };
+    const later = { deliveredAt: new Date(1).toISOString(), id: 1, isClaimed: false, isPinned: false, isRead: false };
 
     expect(
       claimAllMails(

@@ -264,7 +264,6 @@ const {
   isHeld,
   isPaused,
   isStormRestored,
-  materialSources,
   origin,
   qualityTier,
   questClueTargetIds,

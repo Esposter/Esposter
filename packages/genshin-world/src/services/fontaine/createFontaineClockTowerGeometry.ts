@@ -13,7 +13,8 @@ import { createBoxesGeometry, createLatheStackGeometry, mergeGeometryParts } fro
 import { CylinderGeometry } from "three";
 
 // A clock tower as one geometry standing on the origin: a square stone shaft, a round clock face on its front at its
-// Share of the height, and a four-sided spire on top. The spire's corners sit on the shaft's corners, its faces on its sides
+// Share of the height, and a four-sided spire on top. The spire's corners sit on the shaft's corners, its faces on
+// Its sides
 export const createFontaineClockTowerGeometry = ({ height, width }: ClockTowerOptions): BufferGeometry => {
   const halfWidth = width / 2;
   const shaftHeight = height * FONTAINE_CLOCK_SHAFT_HEIGHT_RATIO;

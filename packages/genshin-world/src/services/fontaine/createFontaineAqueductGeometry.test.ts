@@ -7,7 +7,7 @@ import { createFontaineAqueductGeometry } from "#src/services/fontaine/createFon
 import { assert, describe, expect, test } from "vitest";
 
 describe(createFontaineAqueductGeometry, () => {
-  test("An aqueduct is a kit piece of its own", () => {
+  test("an aqueduct is a kit piece of its own", () => {
     expect.hasAssertions();
 
     const ARCH_COUNT = 3;
