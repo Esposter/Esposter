@@ -50,6 +50,11 @@ const renderVapor = (
   ensureTestIdAttribute(container);
   const vaporGlobal: VaporGlobal = global;
   const wrapper = mount(component, { attachTo: container, attrs, experimentalVapor: true, global: vaporGlobal, props });
+  // The mount appends its own element to the container last, and the virtual-DOM render unwraps that element. A Vapor
+  // root is unwrapped here too, or the screen sits under an auto-height box, which takes the screen's and its canvas's
+  // percentage heights to nothing, so a canvas reads no area
+  const mountElement = container.lastElementChild;
+  if (mountElement) mountElement.replaceWith(...mountElement.childNodes);
   const vaporRender: VaporRender = {
     container,
     isContainerOwned: customContainer === undefined,
