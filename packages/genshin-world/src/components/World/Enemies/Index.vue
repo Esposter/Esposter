@@ -33,7 +33,6 @@ import { EnemyStateColorMap } from "#src/services/enemy/EnemyStateColorMap";
 import { selectDrawnEnemies } from "#src/services/enemy/selectDrawnEnemies";
 import { writeTelegraphs } from "#src/services/enemy/writeTelegraphs";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { useWorldGroundStore } from "#src/store/ground";
 import { takeOne } from "@esposter/shared";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
@@ -204,8 +203,6 @@ for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
 // Whether the held picture is written, and the target and the ground it was written for. While held or paused nothing
 // Moves, so one write after a hold or a pause begins stands until a load, a spawn, a removal, a move of the target or a
 // Change of the ground's heights writes it again
-const worldGroundStore = useWorldGroundStore();
-const { getCurrentGroundHeight } = worldGroundStore;
 let isHeldPictureSettled = false;
 let drawnTargetX: number | undefined;
 let drawnTargetZ: number | undefined;
@@ -214,13 +211,13 @@ useSceneFrame(({ delta }) => {
   const isStill = isHeld || isPaused;
   if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
   const isTargetMoved = target?.x !== drawnTargetX || target?.z !== drawnTargetZ;
-  const isGroundChanged = getCurrentGroundHeight() !== drawnGroundHeight;
+  const isGroundChanged = getGroundHeight !== drawnGroundHeight;
   if (isStill && isHeldPictureSettled && !isTargetMoved && !isLoadChanged && !isGroundChanged) return;
   isHeldPictureSettled = isStill;
   isLoadChanged = false;
   drawnTargetX = target?.x;
   drawnTargetZ = target?.z;
-  drawnGroundHeight = getCurrentGroundHeight();
+  drawnGroundHeight = getGroundHeight;
   let flashCount = 0;
   const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
   for (let index = 0; index < drawnCount; index += 1) {

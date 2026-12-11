@@ -443,6 +443,7 @@ const { homePotPoint, homeRealmVisit, placeUsedGadget, teleport } = useWorldHome
 // The world's one ground, which everything in the world stands on
 const worldGroundStore = useWorldGroundStore();
 const { getGroundHeight, start: startGround, stop: stopGround } = worldGroundStore;
+const { groundHeight: getCurrentGroundHeight } = storeToRefs(worldGroundStore);
 startGround({
   baseGrounds: windriseData.baseGrounds,
   getIsInHomeRealm: () => homeRealmVisit.value !== undefined,
@@ -929,6 +930,7 @@ useWorldSaveSync({
       :frostbearing-tree-places
       :game-data-base-url
       :get-anti-cold-ratio
+      :get-current-ground-height
       :get-ground-height
       :get-max-health
       :get-phase

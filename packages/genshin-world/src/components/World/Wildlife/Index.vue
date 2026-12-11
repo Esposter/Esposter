@@ -17,7 +17,6 @@ import {
 } from "#src/services/wildlife/constants";
 import { getWildlifeShape } from "#src/services/wildlife/getWildlifeShape";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { useWorldGroundStore } from "#src/store/ground";
 import { createFixedStepLoop, createInstancedMesh, createSilhouetteGeometry, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, Matrix4, Vector3 } from "three";
 import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
@@ -76,18 +75,16 @@ const matrix = new Matrix4();
 const point = new Vector3();
 // Whether the held picture is written, and the list and the ground it was written from. Nothing moves while held,
 // So one write after a hold begins stands until the list is given anew or the ground's heights change
-const worldGroundStore = useWorldGroundStore();
-const { getCurrentGroundHeight } = worldGroundStore;
 let isHeldPictureSettled = false;
 let drawnWildlifeList: undefined | Wildlife[];
 let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
 useSceneFrame(({ delta }) => {
   if (!isHeld) fixedStepLoop.advance(delta);
-  const isGroundChanged = getCurrentGroundHeight() !== drawnGroundHeight;
+  const isGroundChanged = getGroundHeight !== drawnGroundHeight;
   if (isHeld && isHeldPictureSettled && drawnWildlifeList === wildlifeList && !isGroundChanged) return;
   isHeldPictureSettled = isHeld;
   drawnWildlifeList = wildlifeList;
-  drawnGroundHeight = getCurrentGroundHeight();
+  drawnGroundHeight = getGroundHeight;
   for (const mesh of meshes) mesh.count = 0;
   for (const { heading, kind, position, state } of wildlifeList) {
     if (state === WildlifeState.Struck) continue;

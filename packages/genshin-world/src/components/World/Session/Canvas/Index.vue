@@ -66,6 +66,7 @@ interface Props
   fishingProps: WindriseProps["fishingProps"];
   fishingScene: WindriseProps["fishingScene"];
   getAntiColdRatio: WindriseProps["getAntiColdRatio"];
+  getCurrentGroundHeight: WindriseProps["getCurrentGroundHeight"];
   getGroundHeight: CharacterProps["getGroundHeight"];
   getMaxHealth: WindriseProps["getMaxHealth"];
   getPhase: WindriseProps["getPhase"];
@@ -205,6 +206,7 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
       :get-phase
       :get-max-health
       :get-anti-cold-ratio
+      :get-current-ground-height
       :character-id-pack-reader-map
       :create-terrain-worker
       :dev-registry

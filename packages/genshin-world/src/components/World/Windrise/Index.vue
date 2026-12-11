@@ -177,6 +177,9 @@ interface Props {
   // Where the hosted game data is read from, which each region's palettes are read from as it comes within reach
   gameDataBaseUrl: string;
   getAntiColdRatio: () => number;
+  // The ground at a point as the world reads it now, a new function each time a height it gives may have changed, so
+  // What is drawn once and held is written again on the change and not each frame
+  getCurrentGroundHeight: (x: number, z: number) => number;
   // The world's ground at a point in its own coordinates, which everything placed in the world stands on
   getGroundHeight: (x: number, z: number) => number;
   // Where the maximum health of the character on the field is read, which the Sheer Cold gauge's damage is a share of
@@ -624,7 +627,7 @@ defineExpose({
       :enemy-respawn-map
       :boss-defeat-map
       :enemy-tables
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :get-world-now
       :is-held
       :is-paused
@@ -652,7 +655,7 @@ defineExpose({
     <!-- The animals run from the character where the references show none, so a witness render draws none of them -->
     <WorldWildlife
       v-if="!witness"
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :is-held
       :light-uniforms
       :ramp-texture
@@ -723,7 +726,7 @@ defineExpose({
     <WorldSightTrails
       :elemental-sight
       :ends="sightTrailEnds"
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :sight-scene
       :target="characterBody?.position"
     />

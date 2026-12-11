@@ -50,18 +50,18 @@ describe(useWorldGroundStore, () => {
     expect.hasAssertions();
 
     const { isInHomeRealm, regionGrounds, worldGroundStore } = setUpGround();
-    const heightBefore = worldGroundStore.getCurrentGroundHeight();
+    const heightBefore = worldGroundStore.groundHeight;
 
-    expect(worldGroundStore.getCurrentGroundHeight()).toBe(heightBefore);
+    expect(worldGroundStore.groundHeight).toBe(heightBefore);
 
     regionGrounds.value = [{ ground: { base: BASE_HEIGHT, features: [], hills: [] } }];
-    const heightAfterGround = worldGroundStore.getCurrentGroundHeight();
+    const heightAfterGround = worldGroundStore.groundHeight;
 
     expect(heightAfterGround).not.toBe(heightBefore);
 
     isInHomeRealm.value = true;
 
-    expect(worldGroundStore.getCurrentGroundHeight()).not.toBe(heightAfterGround);
+    expect(worldGroundStore.groundHeight).not.toBe(heightAfterGround);
   });
 
   test("the realm's floor is flat while the player is in the realm", () => {
