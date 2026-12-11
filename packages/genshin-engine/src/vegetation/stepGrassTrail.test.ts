@@ -7,6 +7,7 @@ import { describe, expect, test } from "vitest";
 
 describe(stepGrassTrail, () => {
   const FRAME_SECONDS = 0.1;
+  const SETTLED_SECONDS = 100;
 
   test("grass bends where the character walks", () => {
     expect.hasAssertions();
@@ -33,6 +34,23 @@ describe(stepGrassTrail, () => {
     const stampedIndex = computeGrassTrailTexelIndex(0, 0);
 
     expect(trail.bends[stampedIndex * 2]).toBeCloseTo(Math.exp(-1), 5);
+  });
+
+  test("uploads the trail only while a bend's byte changes", () => {
+    expect.hasAssertions();
+
+    const trail = createGrassTrail();
+    stepGrassTrail(trail, new Vector2(0, 0), new Vector2(1, 0), FRAME_SECONDS);
+    // Long enough for every bend to decay past the byte's resolution, so the trail is settled and still
+    stepGrassTrail(trail, new Vector2(0, 0), new Vector2(), SETTLED_SECONDS);
+    const settledVersion = trail.texture.version;
+    stepGrassTrail(trail, new Vector2(0, 0), new Vector2(), FRAME_SECONDS);
+
+    expect(trail.texture.version).toBe(settledVersion);
+
+    stepGrassTrail(trail, new Vector2(0, 0), new Vector2(1, 0), FRAME_SECONDS);
+
+    expect(trail.texture.version).toBe(settledVersion + 1);
   });
 
   test("the trail follows the character", () => {

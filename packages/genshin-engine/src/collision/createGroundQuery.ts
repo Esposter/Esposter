@@ -17,6 +17,7 @@ export const createGroundQuery = (getHeight: (x: number, z: number) => number, w
       normal.set(-slopeX, 1, -slopeZ).normalize();
       return sample;
     },
+    getHeight,
     getWaterLevel: () => waterLevel,
   };
 };

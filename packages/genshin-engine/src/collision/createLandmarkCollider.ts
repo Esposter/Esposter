@@ -69,6 +69,10 @@ export const createLandmarkCollider = (): LandmarkCollider => {
   const reachingCapsule = new Capsule();
   const center = new Vector3();
   const sphere = new Sphere();
+  // The volumes a cast's sweep can reach, held once per cast so no stride tests one the whole sweep misses
+  const sweptVolumes: LandmarkVolume[] = [];
+  const sweepBox = new Box3();
+  const sweepEnd = new Vector3();
   const capsulePush: CapsulePush = { depth: 0, normal: new Vector3() };
   let isTouching = false;
   // Each triangle the capsule overlaps pushes it out before the next is tested, among those the capsule reached as the
@@ -90,7 +94,7 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       triangleTests.triangleSphereIntersect(sphere, triangle) !== false,
   };
   const checkIsSphereTouching = (): boolean => {
-    for (const { bounds, bvh } of landmarkVolumeMap.values())
+    for (const { bounds, bvh } of sweptVolumes)
       if (sphere.intersectsBox(bounds) && bvh.shapecast(sphereCallbacks)) return true;
     return false;
   };
@@ -99,6 +103,12 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       const stride = radius * SPHERE_CAST_STRIDE_SHARE;
       const strideCount = Math.ceil(distance / stride);
       sphere.radius = radius;
+      // Every stride's sphere lies within the sweep's box grown by the radius, so a volume the box misses is no stride's
+      sweepEnd.copy(origin).addScaledVector(direction, distance);
+      sweepBox.makeEmpty().expandByPoint(origin).expandByPoint(sweepEnd).expandByScalar(radius);
+      sweptVolumes.length = 0;
+      for (const volume of landmarkVolumeMap.values())
+        if (volume.bounds.intersectsBox(sweepBox)) sweptVolumes.push(volume);
       for (let strideIndex = 0; strideIndex <= strideCount; strideIndex++) {
         const travelled = Math.min(strideIndex * stride, distance);
         sphere.center.copy(origin).addScaledVector(direction, travelled);

@@ -24,7 +24,7 @@ export const createFreeCamera = ({ camera, ground }: FreeCameraOptions): FreeCam
       camera.quaternion.setFromEuler(euler);
     },
     step: (input, stepSeconds) => {
-      const heightAboveGround = camera.position.y - ground.getGround(camera.position.x, camera.position.z).height;
+      const heightAboveGround = camera.position.y - ground.getHeight(camera.position.x, camera.position.z);
       const speed = FREE_CAMERA_BASE_SPEED + Math.max(0, heightAboveGround) * FREE_CAMERA_SPEED_PER_HEIGHT;
       const distance = speed * stepSeconds;
       const forwardX = -Math.sin(yaw);
@@ -34,10 +34,7 @@ export const createFreeCamera = ({ camera, ground }: FreeCameraOptions): FreeCam
       camera.position.x += (forwardX * input.moveForward + rightX * input.moveRight) * distance;
       camera.position.z += (forwardZ * input.moveForward + rightZ * input.moveRight) * distance;
       camera.position.y += input.moveUp * distance;
-      const floorHeight = Math.max(
-        ground.getGround(camera.position.x, camera.position.z).height,
-        ground.getWaterLevel(),
-      );
+      const floorHeight = Math.max(ground.getHeight(camera.position.x, camera.position.z), ground.getWaterLevel());
       camera.position.y = Math.max(camera.position.y, floorHeight + FREE_CAMERA_CLEARANCE);
     },
   };

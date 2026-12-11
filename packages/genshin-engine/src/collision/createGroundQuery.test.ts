@@ -1,8 +1,18 @@
 import { createGroundQuery } from "#src/collision/createGroundQuery";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe(createGroundQuery, () => {
   const WATER_LEVEL = 3;
+
+  test("reads a height with one height sample, where the normal's slope takes four more", () => {
+    expect.hasAssertions();
+
+    const getHeight = vi.fn(() => 2);
+    const { getHeight: readHeight } = createGroundQuery(getHeight, WATER_LEVEL);
+
+    expect(readHeight(0, 0)).toBe(2);
+    expect(getHeight).toHaveBeenCalledTimes(1);
+  });
 
   test("reads a flat ground straight up, at its height", () => {
     expect.hasAssertions();

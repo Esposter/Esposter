@@ -53,9 +53,14 @@ export const stepGrassTrail = (trail: GrassTrail, position: Vector2, velocity: V
         bends[texelIndex * 2 + 1] = velocity.y / speed;
       }
   }
+  // The texture is uploaded only where a byte moved, so a trail that has settled costs no upload a frame
+  let isEncodedChanged = false;
   for (let index = 0; index < bends.length / 2; index++) {
-    data[index * 4] = encodeBend(takeOne(bends, index * 2));
-    data[index * 4 + 1] = encodeBend(takeOne(bends, index * 2 + 1));
+    const red = encodeBend(takeOne(bends, index * 2));
+    const green = encodeBend(takeOne(bends, index * 2 + 1));
+    if (data[index * 4] !== red || data[index * 4 + 1] !== green) isEncodedChanged = true;
+    data[index * 4] = red;
+    data[index * 4 + 1] = green;
   }
-  texture.needsUpdate = true;
+  if (isEncodedChanged) texture.needsUpdate = true;
 };
