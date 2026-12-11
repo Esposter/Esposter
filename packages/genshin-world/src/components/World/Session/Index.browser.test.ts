@@ -14,6 +14,7 @@ import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readQuests } from "#src/services/quest/readQuests";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
+import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
@@ -52,12 +53,6 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 };
 // Whether the teleport's fade still covers the view, which its class keeps while its pose is held
 const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?.classList.contains("faded") === true;
-
-// A session culls its instances in a compute pass, which three compiles only for a WebGPU backend: a runner whose
-// Browser answers no WebGPU adapter falls back to WebGL2, whose shaders refuse the pass, and every case then hangs
-/* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: this suite runs only in the browser test host
-Its skip is read when the suite is collected */
-const webGpuAdapter = await window.navigator.gpu?.requestAdapter();
 
 describe.skipIf(!webGpuAdapter)("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back

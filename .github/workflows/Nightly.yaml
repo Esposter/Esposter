@@ -106,4 +106,4 @@ jobs:
       - name: 🧪 Test
         env:
           PACKAGE: ${{ matrix.package }}
-        run: pnpm -C "$PACKAGE" exec vitest run --config vitest.browser.config.ts --exclude "**/*.visual.ts" --passWithNoTests --reporter=default
+        run: pnpm -C "$PACKAGE" exec vitest run --config vitest.browser.config.ts --exclude "**/*.visual.ts" --passWithNoTests --reporter=verbose

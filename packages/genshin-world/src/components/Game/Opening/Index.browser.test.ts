@@ -12,6 +12,7 @@ import {
 import { computeLoginDoorLiftMs } from "#src/services/login/door/computeLoginDoorLiftMs";
 import { readLoginData } from "#src/services/login/readLoginData";
 import { LOGIN_GLIDE_TITLE_SPEED } from "#src/services/login/scene/constants";
+import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { GameLanguageTitleLogoMap } from "#src/services/splash/GameLanguageTitleLogoMap";
 import { readTitleLogoPath } from "#src/services/splash/readTitleLogoPath";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
@@ -101,7 +102,7 @@ describe("gameOpening", () => {
   // Waits for another and fades into white, the startup screen's marks are shown rather than skipped, and the
   // Opening finishes once they have faded and the white has held. The published packs are not requested until the
   // Title's click begins the login, and that click's download is held before the flight runs on its share
-  test(
+  test.skipIf(!webGpuAdapter)(
     "plays the splashes, the login's title, flight and door, the startup marks, then finishes",
     async () => {
       expect.hasAssertions();

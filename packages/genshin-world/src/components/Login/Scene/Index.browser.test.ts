@@ -8,6 +8,7 @@ import { LoginStage } from "#src/models/login/LoginStage";
 import { LoginTimeOfDay } from "#src/models/login/LoginTimeOfDay";
 import { readLoginData } from "#src/services/login/readLoginData";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
+import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { sleep, withFinalizerAsync } from "@esposter/shared";
 import { QualityTier } from "genshin-engine";
 import { assert, describe, expect, test } from "vitest";
@@ -26,7 +27,7 @@ const findDoorObject = (scene: Scene) => {
   return families[0]?.parent;
 };
 
-describe("loginScene", () => {
+describe.skipIf(!webGpuAdapter)("loginScene", () => {
   const timeoutMs = 120_000;
   // The frames the stage change's own render lands in, and the window the door's approach is read across
   const settleMs = 300;

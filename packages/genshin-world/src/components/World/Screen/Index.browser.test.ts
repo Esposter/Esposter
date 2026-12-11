@@ -4,6 +4,7 @@ import { props } from "#src/components/World/Screen/Index.fixture";
 import WorldScreen from "#src/components/World/Screen/Index.vue";
 import liyueRegionJson from "#src/data/regions/liyue.json";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
+import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
 import { takeOne } from "@esposter/shared";
 import { createPinia } from "pinia";
@@ -56,7 +57,7 @@ const waitForFrames = async (frameCount: number): Promise<void> => {
     });
 };
 
-describe("worldScreen", () => {
+describe.skipIf(!webGpuAdapter)("worldScreen", () => {
   // The world draws its first view in a headless browser slower than on a screen
   const timeoutMs = 60_000;
   // A second of frames, past what the ground of one view takes to stream in
