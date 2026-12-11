@@ -23,7 +23,7 @@ describe(useSceneCamera, () => {
     const second = new PerspectiveCamera();
     const firstPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "first",
+      key: "",
       props: {
         run: () => {
           useSceneCamera(first);
@@ -32,7 +32,7 @@ describe(useSceneCamera, () => {
     };
     const secondPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "second",
+      key: " ",
       props: {
         run: () => {
           useSceneCamera(second);
@@ -86,7 +86,7 @@ describe(useSceneCamera, () => {
       pieces: [
         {
           component: ScenePiece,
-          key: "camera",
+          key: "a",
           props: {
             run: () => {
               useSceneCamera(camera);
@@ -117,7 +117,7 @@ describe(useSceneCamera, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "a",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -157,7 +157,7 @@ describe(useSceneCamera, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "a",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -194,13 +194,13 @@ describe(useSceneCamera, () => {
         pieces: [
           {
             component: SceneGroupPiece,
-            key: "group",
+            key: "b",
             props: {
               group,
               pieces: [
                 {
                   component: ScenePiece,
-                  key: "camera",
+                  key: "a",
                   props: {
                     run: () => {
                       useSceneCamera(camera);

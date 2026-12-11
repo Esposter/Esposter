@@ -23,7 +23,7 @@ describe(useSceneDraw, () => {
     const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const drawPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "draw",
+      key: "",
       props: {
         run: () => {
           useSceneDraw(custom);
@@ -65,7 +65,7 @@ describe(useSceneDraw, () => {
     const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstShared: ScenePieceEntry = {
       component: ScenePiece,
-      key: "firstShared",
+      key: " ",
       props: {
         run: () => {
           useSceneDraw(shared);
@@ -74,7 +74,7 @@ describe(useSceneDraw, () => {
     };
     const otherPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "other",
+      key: "a",
       props: {
         run: () => {
           useSceneDraw(other);
@@ -83,7 +83,7 @@ describe(useSceneDraw, () => {
     };
     const secondShared: ScenePieceEntry = {
       component: ScenePiece,
-      key: "secondShared",
+      key: "b",
       props: {
         run: () => {
           useSceneDraw(shared);
@@ -124,7 +124,7 @@ describe(useSceneDraw, () => {
     const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "first",
+      key: "c",
       props: {
         run: () => {
           useSceneDraw(first);
@@ -133,7 +133,7 @@ describe(useSceneDraw, () => {
     };
     const secondPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "second",
+      key: "d",
       props: {
         run: () => {
           useSceneDraw(second);
@@ -187,7 +187,7 @@ describe(useSceneDraw, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "e",
             props: {
               run: () => {
                 useSceneCamera(new PerspectiveCamera());
@@ -196,7 +196,7 @@ describe(useSceneDraw, () => {
           },
           {
             component: ScenePiece,
-            key: "draw",
+            key: "",
             props: {
               run: () => {
                 useSceneDraw(() => willDraw);
@@ -228,7 +228,7 @@ describe(useSceneDraw, () => {
     const cameraPiece = createCameraPiece(new PerspectiveCamera());
     const firstPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "first",
+      key: "c",
       props: {
         run: () => {
           useSceneDraw(first);
@@ -237,7 +237,7 @@ describe(useSceneDraw, () => {
     };
     const secondPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "second",
+      key: "d",
       props: {
         run: () => {
           useSceneDraw(second);

@@ -53,7 +53,7 @@ describe(useSceneFrame, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -62,7 +62,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "first",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrame(first);
@@ -71,7 +71,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "second",
+            key: "a",
             props: {
               run: () => {
                 useSceneFrame(second);
@@ -119,7 +119,7 @@ describe(useSceneFrame, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -128,7 +128,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "default",
+            key: "b",
             props: {
               run: () => {
                 useSceneFrame(() => {
@@ -139,7 +139,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "first",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrame(() => {
@@ -175,7 +175,7 @@ describe(useSceneFrame, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -184,7 +184,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "frame",
+            key: "c",
             props: {
               run: () => {
                 useSceneFrame((clock) => {
@@ -218,7 +218,7 @@ describe(useSceneFrame, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "frame",
+            key: "c",
             props: {
               run: () => {
                 useSceneFrame((clock) => {
@@ -252,7 +252,7 @@ describe(useSceneFrame, () => {
     const frame = vi.fn<(clock: SceneClock) => void>();
     const cameraPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "camera",
+      key: "",
       props: {
         run: () => {
           useSceneCamera(new PerspectiveCamera());
@@ -261,7 +261,7 @@ describe(useSceneFrame, () => {
     };
     const framePiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "frame",
+      key: "c",
       props: {
         run: () => {
           useSceneFrame(frame);
@@ -293,7 +293,7 @@ describe(useSceneFrame, () => {
     // Each entry is defined once, so a change of the list keeps every piece mounted rather than remounting it
     const cameraPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "camera",
+      key: "",
       props: {
         run: () => {
           useSceneCamera(new PerspectiveCamera());
@@ -302,7 +302,7 @@ describe(useSceneFrame, () => {
     };
     const firstFramePiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "firstFrame",
+      key: "d",
       props: {
         run: () => {
           useSceneFrame(frame);
@@ -311,7 +311,7 @@ describe(useSceneFrame, () => {
     };
     const secondFramePiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "secondFrame",
+      key: "e",
       props: {
         run: () => {
           useSceneFrame(frame);
@@ -354,7 +354,7 @@ describe(useSceneFrame, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "",
             props: {
               run: () => {
                 useSceneCamera(camera);
@@ -363,7 +363,7 @@ describe(useSceneFrame, () => {
           },
           {
             component: ScenePiece,
-            key: "frame",
+            key: "c",
             props: {
               run: () => {
                 useSceneFrame((clock) => {

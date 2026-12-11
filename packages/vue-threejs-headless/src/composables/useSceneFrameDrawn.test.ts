@@ -32,7 +32,7 @@ describe(useSceneFrameDrawn, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "camera",
+            key: "",
             props: {
               run: () => {
                 useSceneCamera(new PerspectiveCamera());
@@ -41,7 +41,7 @@ describe(useSceneFrameDrawn, () => {
           },
           {
             component: ScenePiece,
-            key: "drawn",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrameDrawn(drawn);

@@ -26,13 +26,13 @@ describe(useSceneGroup, () => {
         pieces: [
           {
             component: SceneGroupPiece,
-            key: "group",
+            key: "",
             props: {
               group,
               pieces: [
                 {
                   component: ScenePiece,
-                  key: "mesh",
+                  key: " ",
                   props: {
                     run: () => {
                       useSceneObject(mesh);

@@ -31,13 +31,13 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: SceneGroupPiece,
-            key: "group",
+            key: "",
             props: {
               group,
               pieces: [
                 {
                   component: ScenePiece,
-                  key: "mesh",
+                  key: " ",
                   props: {
                     run: () => {
                       useSceneObject(mesh);
@@ -67,7 +67,7 @@ describe(useSceneObject, () => {
     const mesh = new Mesh();
     const meshPiece: ScenePieceEntry = {
       component: ScenePiece,
-      key: "mesh",
+      key: " ",
       props: {
         run: () => {
           useSceneObject(mesh);
@@ -164,7 +164,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "mesh",
+            key: " ",
             props: {
               run: () => {
                 const geometry = new BoxGeometry();
@@ -203,7 +203,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "mesh",
+            key: " ",
             props: {
               run: () => {
                 const { own } = useSceneOwned();
@@ -327,7 +327,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "mesh",
+            key: " ",
             props: {
               run: () => {
                 useSceneObject(mesh, () => ({ position: position.value }));
@@ -365,7 +365,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "loaded",
+            key: "c",
             props: {
               run: () => {
                 useSceneObject(loaded);
@@ -404,7 +404,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "loaded",
+            key: "c",
             props: {
               run: () => {
                 const { own } = useSceneOwned();
@@ -449,7 +449,7 @@ describe(useSceneObject, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "mesh",
+            key: " ",
             props: {
               run: () => {
                 useSceneObject(mesh);

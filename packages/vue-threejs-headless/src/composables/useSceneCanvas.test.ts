@@ -39,7 +39,7 @@ describe(useSceneCanvas, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "piece",
+            key: "",
             props: {
               run: () => {
                 seenRenderers.push(useSceneContext().renderer);
@@ -117,7 +117,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
-        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        pieces: [{ component: ScenePiece, key: "", props: { run: pieceSetup } }],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -143,7 +143,7 @@ describe(useSceneCanvas, () => {
           throw error;
         },
         onError,
-        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        pieces: [{ component: ScenePiece, key: "", props: { run: pieceSetup } }],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -164,7 +164,7 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
-        pieces: [{ component: ScenePiece, key: "piece", props: { run: pieceSetup } }],
+        pieces: [{ component: ScenePiece, key: "", props: { run: pieceSetup } }],
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -236,7 +236,7 @@ describe(useSceneCanvas, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "piece",
+            key: "",
             props: {
               run: () => {
                 const { own } = useSceneOwned();
@@ -274,7 +274,7 @@ describe(useSceneCanvas, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "piece",
+            key: "",
             props: {
               run: () => {
                 pieceScope.run(() => {
@@ -366,7 +366,7 @@ describe(useSceneCanvas, () => {
           createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
-            key: "frame",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrame(frame);
@@ -401,7 +401,7 @@ describe(useSceneCanvas, () => {
           createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
-            key: "throwing",
+            key: "a",
             props: {
               run: () => {
                 useSceneFrame(() => {
@@ -412,7 +412,7 @@ describe(useSceneCanvas, () => {
           },
           {
             component: ScenePiece,
-            key: "later",
+            key: "b",
             props: {
               run: () => {
                 useSceneFrame(later);
@@ -457,7 +457,7 @@ describe(useSceneCanvas, () => {
           createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
-            key: "frame",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrame(frame);
@@ -601,7 +601,7 @@ describe(useSceneCanvas, () => {
         pieces: [
           {
             component: ScenePiece,
-            key: "piece",
+            key: "",
             props: {
               run: () => {
                 mounts += 1;
@@ -829,7 +829,7 @@ describe(useSceneCanvas, () => {
           createCameraPiece(new PerspectiveCamera()),
           {
             component: ScenePiece,
-            key: "frame",
+            key: " ",
             props: {
               run: () => {
                 useSceneFrame(frame);
