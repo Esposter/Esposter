@@ -117,7 +117,7 @@ committed.
 | `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.40% | 0.941 |  0.59% | 0.0875 |
 | `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
-| `windrise-statue-day`                  | `WorldScreen`               |                                                                          25.98% | 0.317 | 26.36% | 0.7570 |
+| `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.00% | 0.318 | 26.37% | 0.7571 |
 | `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |
 | `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                           5.74% | 0.864 |  1.72% | 0.1914 |
 | `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
@@ -185,9 +185,9 @@ drawn away from the reference shows on its own row.
 | `people-of-the-springs-location/sky`   |   100.0% |  16.47 | 17.64% | 0.7110 |
 | `sumeru-city-location/frame`           |   100.0% |  14.45 | 21.33% | 0.6945 |
 | `sumeru-city-location/sky`             |   100.0% |  14.45 | 21.33% | 0.6945 |
-| `windrise-statue-day/frame`            |   100.0% |  25.89 | 26.36% | 0.7570 |
-| `windrise-statue-day/Statue`           |     0.8% |  36.96 | 14.37% | 0.6789 |
-| `windrise-statue-day/Oak`              |    32.5% |  24.72 | 25.16% | 0.7256 |
-| `windrise-statue-day/Paving`           |     0.5% |  44.08 | 14.29% | 0.7552 |
-| `windrise-statue-day/Ground`           |    58.8% |  29.90 | 25.32% | 0.7613 |
-| `windrise-statue-day/sky`              |     7.4% |  41.86 | 41.92% | 0.8691 |
+| `windrise-statue-day/frame`            |   100.0% |  25.91 | 26.37% | 0.7571 |
+| `windrise-statue-day/Statue`           |     0.8% |  36.89 | 14.16% | 0.6831 |
+| `windrise-statue-day/Oak`              |    32.5% |  24.80 | 25.20% | 0.7258 |
+| `windrise-statue-day/Paving`           |     0.5% |  44.07 | 14.30% | 0.7552 |
+| `windrise-statue-day/Ground`           |    58.8% |  29.89 | 25.32% | 0.7613 |
+| `windrise-statue-day/sky`              |     7.4% |  41.95 | 42.02% | 0.8697 |
