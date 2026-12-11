@@ -10,20 +10,21 @@ import { PerspectiveCamera, Scene } from "three/webgpu";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 
+const createRegistry = (camera: PerspectiveCamera): SceneRegistry => ({
+  camera: shallowRef(camera),
+  cameras: new Set(),
+  draws: [],
+  frames: new Set(),
+  framesDrawn: new Set(),
+});
+
 describe(createSceneLoop, () => {
   // Upstream: tres #607. A callback that unmounts a later piece must not leave that piece's callback to run this frame
   test("a frame callback an earlier callback removed this frame does not run", () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const camera = new PerspectiveCamera();
-    const registry: SceneRegistry = {
-      camera: shallowRef(camera),
-      cameras: new Set(),
-      draws: [],
-      frames: new Set(),
-      framesDrawn: new Set(),
-    };
+    const registry = createRegistry(new PerspectiveCamera());
     const later = vi.fn<() => void>();
     const laterEntry = { callback: later, priority: 1 };
     registry.frames.add({
@@ -55,13 +56,7 @@ describe(createSceneLoop, () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
-    const registry: SceneRegistry = {
-      camera: shallowRef(new PerspectiveCamera()),
-      cameras: new Set(),
-      draws: [],
-      frames: new Set(),
-      framesDrawn: new Set(),
-    };
+    const registry = createRegistry(new PerspectiveCamera());
     const onReady = vi.fn<() => void>();
     const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
     const loop = createSceneLoop(
