@@ -69,6 +69,7 @@
     "@esposter/configuration": "workspace:*",
     "@esposter/shared": "workspace:*",
     "@esposter/shared-node": "workspace:*",
+    "jsonc-parser": "catalog:",
     "miniflare": "catalog:"
   },
   "devDependencies": {

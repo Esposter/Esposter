@@ -34,4 +34,18 @@ describe(readWranglerConfiguration, () => {
 
     expect(readWranglerConfiguration(path)).toStrictEqual({ url: "a//b", vars: { A: 0 } });
   });
+
+  // The parser recovers from a missing value and reads on, so a fault it reports must throw rather than return the part it read
+  test("throws on a syntax error rather than returning the part of the file it read", () => {
+    expect.hasAssertions();
+
+    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
+    onTestFinished(() => {
+      rmSync(directory, { force: true, recursive: true });
+    });
+    const path = join(directory, "wrangler.jsonc");
+    writeFileSync(path, '{\n  "name": "a" "routes": []\n}\n');
+
+    expect(() => readWranglerConfiguration(path)).toThrowError(SyntaxError);
+  });
 });
