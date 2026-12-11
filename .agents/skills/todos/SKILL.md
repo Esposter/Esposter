@@ -1,6 +1,6 @@
 ---
 name: todos
-description: Apply when writing, reading or removing an `@TODO`, a workaround waits on something outside the repo, a fix belongs in another project's repository, or a bump or closed issue may have ended one.
+description: Apply when writing, reading or removing an `@TODO`, a workaround waits on something outside the repo, a fix belongs in another project's repository, an upstream issue or its reproduction is to be filed, or a bump or closed issue may have ended one.
 ---
 
 # TODOs
