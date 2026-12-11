@@ -5,7 +5,7 @@ import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
 import { describe, expect, test } from "vitest";
 
 describe(getTipsTriggered, () => {
-  const PARAM = "7001";
+  const PARAM = "";
   const TIP: Tip = {
     id: 1,
     subtitleTextId: "",
