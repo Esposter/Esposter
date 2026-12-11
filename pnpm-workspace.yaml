@@ -64,7 +64,7 @@ catalog:
   "@nuxt/kit": npm:@nuxt/kit-nightly@5x
   "@nuxt/nitro-server": npm:@nuxt/nitro-server-nightly@5x
   "@nuxt/schema": npm:@nuxt/schema-nightly@5x
-  "@nuxt/scripts": ^2.0.0-beta.18
+  "@nuxt/scripts": ^2.0.0-beta.19
   "@nuxt/test-utils": ^4.5.0
   "@nuxtjs/seo": ^6.2.0
   "@oxlint/plugins": ^1.97.0
@@ -87,8 +87,8 @@ catalog:
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
   "@tiptap/vue-3": ^3.35.2
-  "@trpc/client": ^11.36.9
-  "@trpc/server": ^11.36.9
+  "@trpc/client": ^11.36.11
+  "@trpc/server": ^11.36.11
   "@tsdown/css": ^0.23.10
   "@tsrs/win32-x64": ^7.1.0-rc.3
   "@types/esquery": ^1.5.4
@@ -116,8 +116,8 @@ catalog:
   "@vizejs/nuxt": ^0.878.0
   "@vizejs/unplugin": ^0.878.0
   "@vizejs/vite-plugin": ^0.878.0
-  "@vue/compiler-core": ^3.6.0-rc.18
-  "@vue/server-renderer": ^3.6.0-rc.18
+  "@vue/compiler-core": ^3.6.0-rc.19
+  "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
   "@vueuse/core": ^15.1.0
@@ -171,7 +171,7 @@ catalog:
   pinia: ^4.1.0
   playwright: ^1.66.0
   publint: ^0.3.25
-  re2js: ^2.10.0
+  re2js: ^2.11.0
   read-excel-file: ^9.3.25
   rolldown: ^1.5.0
   rollup-plugin-visualizer: ^7.3.0
@@ -193,7 +193,7 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.878.0
-  vue: ^3.6.0-rc.18
+  vue: ^3.6.0-rc.19
   vue-router: ^5.7.0
   web-push: ^4.0.0
   wrangler: ^4.173.1
@@ -266,12 +266,12 @@ overrides:
   # compiler beside the 3.6 candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
   # them declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
-  "@vue/compiler-sfc": ^3.6.0-rc.18
-  "@vue/compiler-dom": ^3.6.0-rc.18
+  "@vue/compiler-sfc": ^3.6.0-rc.19
+  "@vue/compiler-dom": ^3.6.0-rc.19
   # `@nuxt/schema@4.7.1` declares `@vue/shared` as `^3.5.46`, a range a prerelease never satisfies, so the lockfile held a 3.5
   # shared beside the candidate's. Drop once no package declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
-  "@vue/shared": ^3.6.0-rc.18
+  "@vue/shared": ^3.6.0-rc.19
   # The pilot's tests mount Vapor roots natively, which the released test utilities do not do, so this pins the preview
   # build of PR 3065 for the pilot alone. No update pass touches it, by bot or by hand: `renovate.json` holds it, and it goes
   # only with the marker below
@@ -369,7 +369,7 @@ packageExtensions:
   # the renderer under the global virtual store; drop this entry then (task 7.6)
   "@vue/test-utils":
     dependencies:
-      "@vue/server-renderer": ^3.6.0-rc.18
+      "@vue/server-renderer": ^3.6.0-rc.19
   "three-mesh-bvh":
     peerDependencies:
       "@types/three": "*"
