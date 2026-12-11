@@ -59,7 +59,7 @@ describe(stepGrassTrail, () => {
     const trail = createGrassTrail();
     stepGrassTrail(trail, new Vector2(0, 0), new Vector2(), FRAME_SECONDS);
 
-    expect(trail.texture.version).toBeGreaterThan(0);
+    expect(trail.texture.version).toBe(1);
   });
 
   test("the trail follows the character", () => {

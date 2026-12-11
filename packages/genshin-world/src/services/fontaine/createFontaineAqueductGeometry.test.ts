@@ -4,8 +4,7 @@ import {
   FONTAINE_AQUEDUCT_SPRING_HEIGHT,
 } from "#src/services/fontaine/constants";
 import { createFontaineAqueductGeometry } from "#src/services/fontaine/createFontaineAqueductGeometry";
-import { Box3 } from "three";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 describe(createFontaineAqueductGeometry, () => {
   test("An aqueduct is a kit piece of its own", () => {
@@ -15,7 +14,8 @@ describe(createFontaineAqueductGeometry, () => {
     const ARCH_SPACING = 6;
     const geometry = createFontaineAqueductGeometry({ archCount: ARCH_COUNT, archSpacing: ARCH_SPACING });
     geometry.computeBoundingBox();
-    const box = geometry.boundingBox ?? new Box3();
+    assert.exists(geometry.boundingBox);
+    const box = geometry.boundingBox;
     const archRadius = ARCH_SPACING / 2 - FONTAINE_AQUEDUCT_PIER_WIDTH / 2;
 
     expect(box.min.y).toBeCloseTo(0);
