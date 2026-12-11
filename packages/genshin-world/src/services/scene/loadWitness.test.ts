@@ -23,7 +23,7 @@ describe(loadWitness, () => {
       "fetch",
       vi.fn<(url: string) => Promise<Response>>((url) => {
         if (url === LAYOUT_URL) return Promise.resolve(Response.json(layout));
-        if (url.endsWith(".obj")) return Promise.resolve(new Response("<html>Not Found</html>", { status: 404 }));
+        if (url.endsWith(".obj")) return Promise.resolve(new Response("", { status: 404 }));
         return Promise.resolve(Response.json({ m_Skin: [] }));
       }),
     );

@@ -10,14 +10,14 @@ import { vec3 } from "three/tsl";
 import { describe, expect, test } from "vitest";
 
 describe(createWitnessMaterial, () => {
-  const DIFFUSE_NAME = "Stages_Unique_CyTree01_Leaf_Diffuse";
-  const CUTOFF = 0.5;
-  const TINT: [number, number, number, number] = [0.5, 1, 0.25, 1];
+  const DIFFUSE_NAME = "a";
+  const CUTOFF = 0.1;
+  const TINT: [number, number, number, number] = [0, 0, 0, 0];
   const createLeafFixture = (): SceneMaterial => ({
     colors: { [WitnessProperty.Color]: TINT },
     floats: { [WitnessProperty.Cutoff]: CUTOFF },
     keywords: [],
-    name: "Stages_Unique_CyTree01_Leaf_Lod0",
+    name: "a",
     shader: LEAF_SHADER,
     textures: { [WitnessProperty.MainTexture]: { name: DIFFUSE_NAME, offset: [0, 0], scale: [1, 1] } },
   });
@@ -49,7 +49,7 @@ describe(createWitnessMaterial, () => {
         colors: { _RGColor: [0.7, 0.96, 1, 1] },
         floats: { _EnableRimGlow: 1, _RGPower: 2, _RGStrength: 1, [WitnessProperty.EmissionType]: 0 },
         keywords: ["EMISSION_TYPE_NONE", "ENABLE_RIM_GLOW_ON"],
-        name: "LoginScene_Ground02",
+        name: "a",
         shader: "miHoYo/Scene/Login Base",
         textures: {},
       },
