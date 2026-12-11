@@ -18,7 +18,6 @@ describe(mergeGenshinSave, () => {
   const OTHER_FORGE_RECIPE_ID = 13_012;
   const EARLIER_START = Temporal.Instant.fromEpochMilliseconds(0).toString();
   const LATER_START = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1 }).toString();
-  const NEXT_DAY_START = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 24 }).toString();
   const LANDMARK_ID = "1";
   const OTHER_LANDMARK_ID = "2";
   const QUEST_ID = "3";
