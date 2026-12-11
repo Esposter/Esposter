@@ -86,6 +86,7 @@ Section 6 is the path that 3.1 to 3.4 follow: 3.3 and 3.4 map to 6.5 and 6.6, an
   - Result: every version of `tresjs-nuxt` is deprecated on npm. npm refuses the unpublish with `E422` while the package's weekly downloads are above its policy limit, so the unpublish waits until they fall under it, then runs with a fresh code (`.agents/skills/file-organization/references/npm-lifecycle.md`).
 - [x] 6.7 Sweep the skills and pages that name TresJS in the same change as 6.2: `genshin-engine`'s description and `references/package-boundary.md`, `references/world-package.md`, and this change's pages. Verify: `git grep -n "TresJS\|tresjs"` over `.agents/skills` and `openspec` lists only the history and this change's record of the removal.
   - Result: the sweep rewrote the present-tense TresJS prose in the genshin-program and the deferred Vapor pages, the package's README and scene-pieces page, the upstream audit's method, and one frame sentence of genshin-imaginarium-theater. What remains is record: this change, the audit of TresJS, the package's lineage sentences (the library it replaces), and the import-graph claims. `openspec/changes/architecture-vapor-migration` belongs to another change and is not edited here.
+- [ ] 6.8 Unpublish `tresjs-nuxt` once its weekly downloads are below npm's limit, with the owner's one-time code (the file-organization skill's npm lifecycle page). Verify: the registry answers the name with no versions.
 
 ## 7. The World's canvas flip (B5), cut into landable steps
 
