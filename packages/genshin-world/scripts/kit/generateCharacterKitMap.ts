@@ -1,11 +1,10 @@
-import { KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
+import { CHARACTER_KIT_MAP_NAME, KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { writeGeneratedModule } from "#scripts/shared/writeGeneratedModule";
 import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const GENERATED_DIRECTORY = join("src", "generated", "characterKitMap");
-const MAP_NAME = "CharacterIdCreateKitBehaviourMap";
-const MAP_FILE_NAME = `${MAP_NAME}.ts`;
+const MAP_FILE_NAME = `${CHARACTER_KIT_MAP_NAME}.ts`;
 const KIT_MODULE_PATTERN = "*Kit.ts";
 const ID_EXPORT_REGEX = /^export const \w+_CHARACTER_ID = (?<id>[\d_]+);/mu;
 const CREATE_EXPORT_REGEX = /^export const (?<name>create\w+KitBehaviour) = /mu;
@@ -52,7 +51,7 @@ export const generateCharacterKitMap = async (packageDirectory: string): Promise
     'import type { KitBehaviour } from "#src/models/kit/KitBehaviour";',
     'import type { KitRecordReader } from "#src/models/kit/KitRecordReader";',
     "",
-    `export const ${MAP_NAME}: Readonly<Record<number, () => Promise<(reader: KitRecordReader) => KitBehaviour>>> = {`,
+    `export const ${CHARACTER_KIT_MAP_NAME}: Readonly<Record<number, () => Promise<(reader: KitRecordReader) => KitBehaviour>>> = {`,
     ...entries,
     "};",
     "",

@@ -1,4 +1,4 @@
-import { KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
+import { CHARACTER_KIT_MAP_NAME, KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { generateCharacterKitMap } from "#scripts/kit/generateCharacterKitMap";
 import formatterConfiguration from "@esposter/configuration/oxfmt";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -8,7 +8,7 @@ import { format } from "oxfmt";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(generateCharacterKitMap, () => {
-  const MAP_FILE_NAME = "CharacterIdCreateKitBehaviourMap.ts";
+  const MAP_FILE_NAME = `${CHARACTER_KIT_MAP_NAME}.ts`;
   let packageDirectory: string;
 
   const createMap = async (): Promise<string> => {

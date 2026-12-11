@@ -8,7 +8,7 @@ vi.mock(import("#scripts/gameData/mirror/readMirroredGameDataFile"), () => ({
 
 describe("setupGameDataFetch", () => {
   const hash = "0".repeat(64);
-  const bytes = Buffer.from("texture");
+  const bytes = Buffer.from("a");
 
   test("a suite that loads a hosted object runs offline", async () => {
     expect.hasAssertions();
