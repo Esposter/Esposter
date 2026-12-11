@@ -3,8 +3,9 @@ import type { MailSave } from "#src/models/mail/MailSave";
 import { sortMails } from "#src/services/mail/sortMails";
 import { describe, expect, test } from "vitest";
 
-const mail = (id: number, deliveredAt: number, isPinned = false): MailSave => ({
-  deliveredAt: new Date(deliveredAt).toISOString(),
+// A mail delivered the given seconds after the epoch
+const mail = (id: number, deliveredAfterSeconds: number, isPinned = false): MailSave => ({
+  deliveredAt: new Date(Temporal.Duration.from({ seconds: deliveredAfterSeconds }).total("milliseconds")).toISOString(),
   id,
   isClaimed: false,
   isPinned,

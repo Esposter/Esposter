@@ -11,13 +11,13 @@ describe(readMailRows, () => {
 
   const gameDataBaseUrl = "a";
   const ROW: Mail = {
-    contentTextId: "1",
+    contentTextId: "contentTextId",
     expireDays: 1,
     id: 1,
     isStar: false,
     items: [],
-    senderTextId: "2",
-    titleTextId: "3",
+    senderTextId: "senderTextId",
+    titleTextId: "titleTextId",
   };
   const GONE_ID = 2;
 

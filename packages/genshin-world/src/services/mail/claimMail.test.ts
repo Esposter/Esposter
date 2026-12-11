@@ -20,13 +20,13 @@ describe(claimMail, () => {
   const COMPANIONSHIP_EXP_COUNT = 10;
   const DEPLOYED_CHARACTER_ID = 1;
   const ROW: Mail = {
-    contentTextId: "1",
+    contentTextId: "contentTextId",
     expireDays: 365,
     id: 1,
     isStar: false,
     items: [{ itemId: CurrencyItemIdMap[Currency.Mora], quantity: MORA_COUNT }],
-    senderTextId: "2",
-    titleTextId: "3",
+    senderTextId: "senderTextId",
+    titleTextId: "titleTextId",
   };
   const HELD: MailSave = {
     deliveredAt: new Date(0).toISOString(),
@@ -95,7 +95,10 @@ describe(claimMail, () => {
   test("claiming one delivery of a mail leaves its other delivery as it was", () => {
     expect.hasAssertions();
 
-    const LATER: MailSave = { ...HELD, deliveredAt: new Date(1).toISOString() };
+    const LATER: MailSave = {
+      ...HELD,
+      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
+    };
 
     expect(
       claimMail(
@@ -121,7 +124,7 @@ describe(claimMail, () => {
   test("claiming a mail with Adventure EXP counts its EXP for the rank", () => {
     expect.hasAssertions();
 
-    const ADVENTURE_EXP_COUNT = 300;
+    const ADVENTURE_EXP_COUNT = 1;
     const row: Mail = {
       ...ROW,
       items: [...ROW.items, { itemId: ADVENTURE_EXP_ITEM_ID, quantity: ADVENTURE_EXP_COUNT }],

@@ -8,13 +8,13 @@ import { describe, expect, test } from "vitest";
 describe(removeExpiredMails, () => {
   const EXPIRE_DAYS = 365;
   const ROW: Mail = {
-    contentTextId: "1",
+    contentTextId: "contentTextId",
     expireDays: EXPIRE_DAYS,
     id: 1,
     isStar: false,
     items: [],
-    senderTextId: "2",
-    titleTextId: "3",
+    senderTextId: "senderTextId",
+    titleTextId: "titleTextId",
   };
   const FLAGGED_ROW: Mail = { ...ROW, id: 2, isStar: true };
   const rows = new Map<number, Mail>([ROW, FLAGGED_ROW].map((row): [number, Mail] => [row.id, row]));

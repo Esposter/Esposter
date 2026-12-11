@@ -12,13 +12,13 @@ const mail = (id: number, isClaimed: boolean): MailSave => ({
   isRead: true,
 });
 const row = (id: number, isStar: boolean): Mail => ({
-  contentTextId: "1",
+  contentTextId: "contentTextId",
   expireDays: 365,
   id,
   isStar,
   items: [],
-  senderTextId: "2",
-  titleTextId: "3",
+  senderTextId: "senderTextId",
+  titleTextId: "titleTextId",
 });
 
 describe(deleteGiftMail, () => {
@@ -43,7 +43,10 @@ describe(deleteGiftMail, () => {
   test("removes only the delivery of the gift mail it is asked to delete", () => {
     expect.hasAssertions();
 
-    const later = { ...mail(1, true), deliveredAt: new Date(1).toISOString() };
+    const later = {
+      ...mail(1, true),
+      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
+    };
 
     expect(deleteGiftMail([mail(1, true), later], mailRows, birthdayMailIds, later)).toStrictEqual([mail(1, true)]);
   });

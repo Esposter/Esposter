@@ -17,13 +17,13 @@ describe(claimAllMails, () => {
   const PARTY = createParty([TRAVELER_CHARACTER_ID]);
   const FRIENDSHIP_LEVELS: FriendshipLevels = [{ exp: 0, level: 1 }];
   const row = (id: number): Mail => ({
-    contentTextId: "1",
+    contentTextId: "contentTextId",
     expireDays: 365,
     id,
     isStar: false,
     items: [{ itemId: CurrencyItemIdMap[Currency.Mora], quantity: MORA_COUNT }],
-    senderTextId: "2",
-    titleTextId: "3",
+    senderTextId: "senderTextId",
+    titleTextId: "titleTextId",
   });
   const mailRows = new Map([row(1), row(2), row(3)].map((mail) => [mail.id, mail]));
   const STATE: MailboxState = {
@@ -59,7 +59,13 @@ describe(claimAllMails, () => {
   test("claim all gives each delivery of a mail its items once", () => {
     expect.hasAssertions();
 
-    const later = { deliveredAt: new Date(1).toISOString(), id: 1, isClaimed: false, isPinned: false, isRead: false };
+    const later = {
+      deliveredAt: new Date(Temporal.Duration.from({ milliseconds: 1 }).total("milliseconds")).toISOString(),
+      id: 1,
+      isClaimed: false,
+      isPinned: false,
+      isRead: false,
+    };
 
     expect(
       claimAllMails(

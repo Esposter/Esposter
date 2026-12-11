@@ -14,13 +14,13 @@ const mail = (id: number, isClaimed: boolean, isRead: boolean): MailSave => ({
 
 describe(deleteReadMails, () => {
   const ROW: Mail = {
-    contentTextId: "1",
+    contentTextId: "contentTextId",
     expireDays: 365,
     id: 1,
     isStar: false,
     items: [{ itemId: 2, quantity: 1 }],
-    senderTextId: "3",
-    titleTextId: "4",
+    senderTextId: "senderTextId",
+    titleTextId: "titleTextId",
   };
   const EMPTY_ROW: Mail = { ...ROW, id: 3, items: [] };
   const FLAGGED_ROW: Mail = { ...ROW, id: 4, isStar: true };
