@@ -9,7 +9,9 @@ import type { readMailText } from "#src/services/mail/readMailText";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { CurrencyItemIdMap } from "#src/services/inventory/constants";
+import { sortMails } from "#src/services/mail/sortMails";
 import { flushReads } from "#src/services/shared/flushReads.test";
+import { startTestWorldFriendship } from "#src/store/friendship.fixture";
 import { useWorldMailStore } from "#src/store/mail";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { noop } from "@esposter/shared";
@@ -63,6 +65,7 @@ describe(useWorldMailStore, () => {
       materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
       nameText: { "1": "a" },
     });
+    startTestWorldFriendship([{ exp: 0, level: 1 }]);
     const worldMailStore = useWorldMailStore();
     const held = createHeld(row.id);
     worldMailStore.mails = [held];
@@ -112,6 +115,21 @@ describe(useWorldMailStore, () => {
     worldMailStore.markMailRead(held);
 
     expect(worldMailStore.mails).toStrictEqual([{ ...held, isPinned: true, isRead: true }]);
+  });
+
+  // The mailbox sorts on each mail's current pin, so deleting a pin returns the mail to its place by delivery
+  test("deleting a pin returns the mail to its place by delivery", () => {
+    expect.hasAssertions();
+
+    const { worldMailStore } = setUpMailbox(MORA_ROW);
+    const pinned: MailSave = { ...createHeld(1), isPinned: true };
+    worldMailStore.mails = [pinned, { ...createHeld(2), deliveredAt: new Date(1).toISOString() }];
+
+    expect(sortMails(worldMailStore.mails).map(({ id }) => id)).toStrictEqual([1, 2]);
+
+    worldMailStore.toggleMailPin(pinned);
+
+    expect(sortMails(worldMailStore.mails).map(({ id }) => id)).toStrictEqual([2, 1]);
   });
 
   test("stopping the store empties the mailbox", () => {

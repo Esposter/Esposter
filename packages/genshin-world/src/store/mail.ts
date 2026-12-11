@@ -17,18 +17,23 @@ import { readMailRows } from "#src/services/mail/readMailRows";
 import { readMailText } from "#src/services/mail/readMailText";
 import { removeExpiredMails } from "#src/services/mail/removeExpiredMails";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
+import { useWorldFriendshipStore } from "#src/store/friendship";
+import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
 // The mailbox's rows and texts, read once the world is ready, with the Traveler's birthday mail delivered and the
-// Expired mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and
-// A claim the bag cannot take whole leaves the mail held and says so. The session starts it after the session store
-// And stops it as it unmounts
+// Expired mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and its
+// Companionship EXP to the deployed team, and a claim the bag cannot take whole leaves the mail held and says so. A
+// Claim made before the Friendship levels load is refused. The session starts it after the session store, and stops it
+// As it unmounts
 export const useWorldMailStore = defineStore("world/mail", () => {
   const worldSessionStore = useWorldSessionStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
+  const worldFriendshipStore = useWorldFriendshipStore();
+  const worldPartyStore = useWorldPartyStore();
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
   const mailData = shallowRef<{
@@ -79,26 +84,32 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   // The mails held, as the save holds them
   const toSave = (): Pick<GenshinSave, "mails"> => ({ mails: mails.value });
   const applyMailboxState = (nextState: MailboxState) => {
+    worldPartyStore.characters = nextState.characters;
     setInventory(nextState.inventory);
     setWallet(nextState.wallet);
     mails.value = nextState.mails;
     if (nextState.gainedAdventureExp > 0) worldAdventureRankStore.gainWorldAdventureExp(nextState.gainedAdventureExp);
   };
+  const getMailboxState = (): MailboxState => ({
+    characters: worldPartyStore.characters,
+    gainedAdventureExp: 0,
+    inventory: worldSessionStore.inventory,
+    mails: mails.value,
+    wallet: worldSessionStore.wallet,
+  });
   const claim = (held: MailSave) => {
     const mailRow = mailData.value?.mailRows.get(held.id);
-    if (!mailRow) return;
+    const friendshipLevels = worldFriendshipStore.friendshipLevels;
+    if (!mailRow || !friendshipLevels) return;
     const nextState = claimMail(
-      {
-        gainedAdventureExp: 0,
-        inventory: worldSessionStore.inventory,
-        mails: mails.value,
-        wallet: worldSessionStore.wallet,
-      },
+      getMailboxState(),
       held,
       mailRow,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
       worldSessionStore.itemRooms,
+      worldPartyStore.party,
+      friendshipLevels,
     );
     if (!nextState) {
       isBagFull.value = mails.value.some((mail) => checkIsSameHeldMail(mail, held) && !mail.isClaimed);
@@ -109,18 +120,16 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   };
   const claimAll = () => {
     const mailRows = mailData.value?.mailRows;
-    if (!mailRows) return;
+    const friendshipLevels = worldFriendshipStore.friendshipLevels;
+    if (!mailRows || !friendshipLevels) return;
     const nextState = claimAllMails(
-      {
-        gainedAdventureExp: 0,
-        inventory: worldSessionStore.inventory,
-        mails: mails.value,
-        wallet: worldSessionStore.wallet,
-      },
+      getMailboxState(),
       mailRows,
       worldSessionStore.nameText,
       worldSessionStore.materialDataMap,
       worldSessionStore.itemRooms,
+      worldPartyStore.party,
+      friendshipLevels,
     );
     isBagFull.value = nextState.mails.some(({ isClaimed }) => !isClaimed);
     applyMailboxState(nextState);

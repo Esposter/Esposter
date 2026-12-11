@@ -40,7 +40,7 @@ The Mail screen SHALL list each mail the player holds with its sender and title,
 
 ### Requirement: Claiming a mail gives its items once
 
-A mail's attached items SHALL reach the bag and wallet once, when the player claims them, and a claimed mail SHALL NOT be claimed again.
+A mail's attached items SHALL reach the bag and wallet once, when the player claims them, and a claimed mail SHALL NOT be claimed again. A mail's Companionship EXP SHALL be given to the deployed characters, as a commission claim gives it, and a claim made before the Friendship levels load SHALL be refused.
 
 #### Scenario: Claiming a mail gives its items once
 
@@ -53,6 +53,12 @@ A mail's attached items SHALL reach the bag and wallet once, when the player cla
 - **GIVEN** the player has claimed a mail
 - **WHEN** the player claims it again
 - **THEN** no items are added
+
+#### Scenario: A claimed mail's Companionship EXP goes to the deployed team
+
+- **GIVEN** the player holds a mail carrying Companionship EXP and a deployed character who can gain it
+- **WHEN** the player claims the mail
+- **THEN** that character gains the EXP, and the bag and wallet take none of it
 
 ### Requirement: The mails a player holds survive a reload
 
