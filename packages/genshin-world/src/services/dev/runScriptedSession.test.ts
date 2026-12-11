@@ -21,11 +21,11 @@ describe(runScriptedSession, () => {
   test("a failed line stops the script and names it", async () => {
     expect.hasAssertions();
 
-    const refusal: DevResult = { error: " ", ok: false, usage: " " };
+    const refusal: DevResult = { error: "", ok: false, usage: " " };
     const run = vi.fn<(line: string) => DevResult>((line) => (line === "heal" ? refusal : { ok: true, value: 0 }));
     const result = await runScriptedSession(createStubDriver({ run }), ["time", "heal", "state"]);
 
-    expect(result).toStrictEqual({ error: 'step 2: the script stopped at "heal":  ', ok: false, usage: " " });
+    expect(result).toStrictEqual({ error: 'step 2: the script stopped at "heal": ', ok: false, usage: " " });
     expect(run.mock.calls).toStrictEqual([["time"], ["heal"]]);
   });
 

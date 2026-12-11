@@ -8,7 +8,7 @@ describe(endPartyMemberSkillCooldown, () => {
     expect.hasAssertions();
 
     const party = createParty([1, 2]);
-    getPartyMember(party, 1).skillCooldownSeconds = 1;
+    getPartyMember(party, 1).skillCooldownSeconds = 2;
     getPartyMember(party, 2).skillCooldownSeconds = 1;
     endPartyMemberSkillCooldown(party, 1);
 
