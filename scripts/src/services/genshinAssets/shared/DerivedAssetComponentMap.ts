@@ -151,8 +151,12 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   [DerivedAssetComponent.PahaIsle]: DERIVED_WORLD_OPTIONS,
   // Lumine, the player's girl avatar: her model prefab in the character block, rooted at its game object.
   // So `extract` walks her skinned renderers and their materials the way it walks a scene's.
+  // Her attack, burst and art clips are the sword set's `Ani_Avatar_Girl_Sword_Ayaka_` clips: the five basic attacks,
+  // the extra attack, the elemental art and the elemental burst. Their bones are her own rig, which her avatar names.
   // No parity screen draws her yet.
   [DerivedAssetComponent.PlayerGirl]: {
+    clipPattern: "^Ani_Avatar_Girl_Sword_Ayaka_(Attack_0[1-5]|ExtraAttack|ElementalArt|ElementalBurst)$",
+    clipSkeleton: DerivedAssetComponent.PlayerGirl,
     roots: [{ block: "00/13818720.blk", name: "Avatar_Girl_Sword_PlayerGirl_Model", pathId: "7275937277578795946" }],
     screen: "",
   },
@@ -172,13 +176,15 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   [DerivedAssetComponent.TezcatepetoncoRange]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.TheChasm]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.ToyacSprings]: DERIVED_WORLD_OPTIONS,
-  // The Traveler's four locomotion clips, the standing, walk, run and sprint cycles of `Ani_Avatar_Girl_`.
-  // Standby is an AnimationClip in `00/04161624.blk`.
+  // The Traveler's locomotion clips, the standing, walk, run and sprint cycles of `Ani_Avatar_Girl_`, and the Girl set's
+  // seven airborne and water clips: climb up, climb dash up, fly, jump, and the swim forward, dash and die clips.
+  // Standby and the seven airborne and water clips are AnimationClips in `00/04161624.blk`.
   // Walk, Run and Sprint are in `00/04523043.blk`, as the asset index names them.
   // The index also names `00/00035183.blk` for the same four, which holds only TextAssets and exports none.
   // Her model is rooted by PlayerGirl's entry, so this one roots nothing.
   [DerivedAssetComponent.Traveler]: {
-    clipPattern: "^Ani_Avatar_Girl_(Standby|WalkCycle|RunCycle|SprintCycle)$",
+    clipPattern:
+      "^Ani_Avatar_Girl_(Standby|WalkCycle|RunCycle|SprintCycle|ClimbU|ClimbDashU|FlyNormal|Jump|SwimF|SwimDash|SwimDie)$",
     // Their bones are PlayerGirl's rig, whose avatar names each bone's path (`avatar playergirl`)
     clipSkeleton: DerivedAssetComponent.PlayerGirl,
     screen: "WorldScreen",

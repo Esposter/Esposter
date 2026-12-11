@@ -63,6 +63,8 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     DerivedAssetComponent.NodKrai,
     createRegionPlantsRocksFits(DerivedAssetComponent.NodKrai),
   ),
+  [DerivedAssetComponent.PlayerGirl]: (only, options) =>
+    runFits([createCharacterMotionEntry(DerivedAssetComponent.PlayerGirl)], only, options),
   [DerivedAssetComponent.Props]: fitProps,
   [DerivedAssetComponent.Snezhnaya]: createRegionFit(DerivedAssetComponent.Snezhnaya, {
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Snezhnaya),
