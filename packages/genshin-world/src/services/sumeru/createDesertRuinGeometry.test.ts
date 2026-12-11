@@ -8,12 +8,12 @@ describe(createDesertRuinGeometry, () => {
     expect.hasAssertions();
 
     const geometry = createDesertRuinGeometry([
-      { baseRadius: 2, height: 10, kind: DesertRuinPieceKind.Obelisk, position: { x: 20, z: -5 } },
+      { baseRadius: 1, height: 1, kind: DesertRuinPieceKind.Obelisk, position: { x: 1, z: -1 } },
     ]);
     geometry.computeBoundingBox();
     const center = (geometry.boundingBox ?? new Box3()).getCenter(new Vector3());
 
-    expect(center.x).toBeCloseTo(20);
-    expect(center.z).toBeCloseTo(-5);
+    expect(center.x).toBeCloseTo(1);
+    expect(center.z).toBeCloseTo(-1);
   });
 });

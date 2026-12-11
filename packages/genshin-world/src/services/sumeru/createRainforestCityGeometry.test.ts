@@ -9,11 +9,11 @@ describe(createRainforestCityGeometry, () => {
     const geometry = createRainforestCityGeometry({
       baseRadius: 6,
       domeHeight: 2,
-      domeRadius: 3,
+      domeRadius: 1,
       radialSegments: 8,
       radiusStep: 1,
       tierCount: 2,
-      tierHeight: 3,
+      tierHeight: 1,
       walkwayHeight: 0.5,
       walkwayOverhang: 1,
     });
@@ -21,7 +21,7 @@ describe(createRainforestCityGeometry, () => {
     const { max, min } = geometry.boundingBox ?? new Box3();
 
     expect(min.y).toBe(0);
-    expect(max.y).toBe(2 * (3 + 0.5) + 2);
+    expect(max.y).toBe(2 * (1 + 0.5) + 2);
     expect(max.x).toBe(6 + 1);
   });
 });

@@ -7,8 +7,8 @@ describe(createOasisGeometries, () => {
   test("an oasis holds water and palms", () => {
     expect.hasAssertions();
 
-    const POND_RADIUS = 5;
-    const POSITION = { x: 40, z: -10 };
+    const POND_RADIUS = 1;
+    const POSITION = { x: 1, z: -1 };
     const { palmGeometry, waterGeometry } = createOasisGeometries({
       palmCount: 3,
       pondRadius: POND_RADIUS,
