@@ -7,7 +7,7 @@ describe(createTreeGeometryCache, () => {
     expect.hasAssertions();
 
     const treeSpeciesOptionsMap = {
-      [TreeSpecies.GreatOak]: { cardSize: 2.5, clusters: [], leafAreaScale: 3, limbs: [], roots: [], seed: 0 },
+      [TreeSpecies.GreatOak]: { cardSize: 0, clusters: [], leafAreaScale: 0, limbs: [], roots: [], seed: 0 },
     };
     const treeGeometryCache = createTreeGeometryCache(treeSpeciesOptionsMap);
     const landmarkGeometry = treeGeometryCache.get(TreeSpecies.GreatOak);
