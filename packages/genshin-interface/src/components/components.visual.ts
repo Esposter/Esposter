@@ -27,21 +27,30 @@ const fixtures = import.meta.glob<ComponentFixture>("./**/Index.fixture.ts", { e
 const LAYOUT_COMPONENTS = new Set(["./GameRect/Index.vue", "./GameScreen/Index.vue", "./TwoColumnScreen/Index.vue"]);
 const COMPONENT_FILE = "/Index.vue";
 const STAGE_STYLE = { background: "#6b7280", display: "grid", placeItems: "center" };
-const cases: { component: Component; imageName: string; props: Record<string, unknown>; slot?: string | undefined }[] =
-  [];
-for (const [path, { props, slot, variants = {} }] of Object.entries(fixtures)) {
+const cases: {
+  component: Component;
+  imageName: string;
+  props: Record<string, unknown>;
+  slot?: string | undefined;
+  title: string;
+}[] = [];
+for (const [path, { props, scenarios = {}, slot, variants = {} }] of Object.entries(fixtures)) {
   const componentPath = path.replace(/\.fixture\.ts$/u, ".vue");
   const component = components[componentPath];
   if (!component) continue;
   const directory = componentPath.slice("./".length, -COMPONENT_FILE.length);
-  cases.push({ component, imageName: `${directory}/${FIXTURE_IMAGE_NAME}`, props, slot });
-  for (const [variant, variantProps] of Object.entries(variants))
+  const imageName = `${directory}/${FIXTURE_IMAGE_NAME}`;
+  cases.push({ component, imageName, props, slot, title: imageName });
+  for (const [variant, variantProps] of Object.entries(variants)) {
+    const variantImageName = `${directory}/${getFixtureImageName(variant)}`;
     cases.push({
       component,
-      imageName: `${directory}/${getFixtureImageName(variant)}`,
+      imageName: variantImageName,
       props: { ...props, ...variantProps },
       slot,
+      title: scenarios[variant] ?? variantImageName,
     });
+  }
 }
 
 describe("genshin-interface components", () => {
@@ -63,7 +72,7 @@ describe("genshin-interface components", () => {
     expect(componentPaths.filter((path) => !fixturePaths.has(path))).toStrictEqual([]);
   });
 
-  test.for(cases)("$imageName", async ({ component, imageName, props, slot }) => {
+  test.for(cases)("$title", async ({ component, imageName, props, slot }) => {
     expect.hasAssertions();
 
     const warnings = await recordConsoleWarnings(async () => {

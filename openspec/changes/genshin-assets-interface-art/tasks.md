@@ -11,9 +11,9 @@
 
 ## 3. The screens' gaps
 
-- [ ] 3.1 [phase 2] Give the item tile an art place on its face, with the icon drawn under the count strip, and the rarity face alone where no icon is given. Verify: the `genshin-interface` visual suite gains a fixture variant with an art shape, named after the scenario 'An item with an icon shows it on its tile', and a bare variant named after 'An item without an icon shows its rarity face', both written first and seen failing, and the existing item tile variants keep their images.
+- [x] 3.1 [phase 2] Give the item tile an art place on its face, with the icon drawn under the count strip, and the rarity face alone where no icon is given. Verify: the `genshin-interface` visual suite gains a fixture variant with an art shape, named after the scenario 'An item with an icon shows it on its tile', and a bare variant named after 'An item without an icon shows its rarity face', both written first and seen failing, and the existing item tile variants keep their images.
 
-  Done: the `icon` and `bare` variants are shot, but the visual suite names its cases by their image, so no test is titled for either scenario and the task is open until one is.
+  Done: the visual suite titles a case by its fixture's `scenarios` entry when one is given, so the item tile's `icon` and `bare` variants run as 'An item with an icon shows it on its tile' and 'An item without an icon shows its rarity face', with their images unchanged. `pnpm test:visual -t 'An item'` in `packages/genshin-interface` ran both (2 passed) and printed no case over the bar.
 
 - [x] 3.2 [phase 2] Measure the two-star item tile's face from a still that shows a two-star tile, or take a provisional estimate marked as one if no still does, and write its stops into the rarity face map. Verify: the two-star variant of the item tile is shot, and the `genshin-interface` visual suite holds it to its image.
 - [x] 3.3 [phase 2] Trace the map's landmark pins, one per landmark class, from the overlay references, and draw them in place of the plain circle. Verify: `pnpm -C scripts genshin:parity trace` writes a check image for each class, read before its path is used; then `pnpm -C scripts genshin:parity compare map-overlay-galesong` writes its row once the map fixture draws its pins, as the map spec's `map-overlay-jueyun` row says it does.

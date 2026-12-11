@@ -15,3 +15,7 @@ export const variants = {
   icon: { icon: ICON_SHAPE },
   two: { count: 12, rarity: 2 },
 };
+export const scenarios = {
+  bare: "An item without an icon shows its rarity face",
+  icon: "An item with an icon shows it on its tile",
+};
