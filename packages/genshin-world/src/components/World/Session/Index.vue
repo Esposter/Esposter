@@ -8,9 +8,6 @@ import type { WorldCanvasInstance } from "#src/models/world/WorldCanvasInstance"
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 
-import AchievementScreen from "#src/components/Achievement/Screen/Index.vue";
-import BookReaderScreen from "#src/components/Archive/BookReader/Index.vue";
-import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
@@ -29,17 +26,19 @@ import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
 import MenuSettings from "#src/components/Menu/Settings/Index.vue";
 import MenuTime from "#src/components/Menu/Time/Index.vue";
-import PartyScreen from "#src/components/Party/Screen/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
 import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
+import WorldSessionAchievement from "#src/components/World/Session/Achievement/Index.vue";
+import WorldSessionArchive from "#src/components/World/Session/Archive/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
+import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
@@ -315,7 +314,7 @@ onUnmounted(stopStatues);
 // Start before the save watches them, as the chests do
 const worldAchievementsStore = useWorldAchievementsStore();
 const { start: startAchievements, stop: stopAchievements } = worldAchievementsStore;
-const { achievementData, achievementProgressMap } = storeToRefs(worldAchievementsStore);
+const { achievementData } = storeToRefs(worldAchievementsStore);
 startAchievements(savedState.achievementProgressMap);
 onUnmounted(stopAchievements);
 // The cooking recipes, the processing recipes and the cooks' talents, read as the world starts, with the progress the
@@ -430,9 +429,8 @@ const {
   savedEncounterPoints: savedState.encounterPoints,
   savedLongTermEncounterPoints: savedState.longTermEncounterPoints,
 });
-// The Archive's entries and volume the screen shows
-const { archiveData, archiveKillsMap, archiveProgressMap, bookReading } = storeToRefs(worldArchiveStore);
-const { readBook } = worldArchiveStore;
+// The Archive's entries, which its screen is shown once they are read
+const { archiveData } = storeToRefs(worldArchiveStore);
 // The screen open over the world sets what the pointer and the keys do, and the cursor Left Alt shows over it
 const { screenBehaviour } = useWorldScreenBehaviour({ closeFishing, input, inputState });
 // The world's root, which a menu's controls are walked within, so the pad's focus never leaves the menu over the world
@@ -1127,34 +1125,10 @@ useWorldSaveSync({
         />
       </template>
       <template v-if="achievementData" #[ScreenKind.Achievements]>
-        <AchievementScreen
-          :achievements="achievementData.achievements"
-          :categories="achievementData.categories"
-          :game-text
-          :progress-map="achievementProgressMap"
-          :text-map="achievementData.textMap"
-          @close="closeScreen()"
-        />
+        <WorldSessionAchievement />
       </template>
       <template v-if="archiveData" #[ScreenKind.Archive]>
-        <BookReaderScreen
-          v-if="bookReading"
-          :body="bookReading.body"
-          :game-text
-          :title="bookReading.title"
-          @close="bookReading = undefined"
-        />
-        <ArchiveScreen
-          v-else
-          :game-text
-          :kills-map="archiveKillsMap"
-          :progress-map="archiveProgressMap"
-          :section-entries-map="archiveData.sectionEntriesMap"
-          :text-map="archiveData.textMap"
-          :weapon-data-map="statTables.weaponDataMap"
-          @close="closeScreen()"
-          @read-book="(entryId) => readBook(entryId)"
-        />
+        <WorldSessionArchive :stat-tables />
       </template>
       <template v-if="mailData" #[ScreenKind.Mail]>
         <WorldMail @close="closeScreen()" />
@@ -1295,16 +1269,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.PartySetup]>
-        <PartyScreen
-          :character-data-map="statTables.characterDataMap"
-          :character-id-pack-reader-map
-          :characters
-          :game-text
-          :name-text
-          :party
-          :traveler-name="savedState.travelerName"
-          @close="closeScreen()"
-        />
+        <WorldSessionParty :character-id-pack-reader-map :stat-tables :traveler-name="savedState.travelerName" />
       </template>
     </MenuScreen>
     <GameOverScreen
