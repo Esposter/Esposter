@@ -21,7 +21,7 @@ const createEntry = (artifact: Artifact, id: number): InventoryItem => ({
 describe(equipBagArtifact, () => {
   const options = {
     itemRooms,
-    names: { "101": "Flower Piece" },
+    names: { "101": "name" },
     reliquarySets: [
       {
         id: 1,

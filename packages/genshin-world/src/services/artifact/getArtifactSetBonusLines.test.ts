@@ -10,7 +10,7 @@ describe(getArtifactSetBonusLines, () => {
   const SET_ID = 1;
   // The line's words are set here rather than read from the English chunk, which the test would otherwise wait on
   const gameText: GameText = { ...ENGLISH_GAME_TEXT, [GameTextKey.ArtifactSetBonusLine]: "{0}-Piece Set: {1}" };
-  const nameText = { "101": "Made-up effect.", "102": "Another made-up effect." };
+  const nameText = { "101": "", "102": " " };
   const createBonus = (descriptionTextHash: string, pieceCount: number): ActiveArtifactSetBonus => ({
     attributeLines: [{ attribute: Attribute.Health, value: 10 }],
     descriptionTextHash,
@@ -23,8 +23,8 @@ describe(getArtifactSetBonusLines, () => {
     expect.hasAssertions();
 
     expect(getArtifactSetBonusLines([createBonus("101", 2), createBonus("102", 4)], gameText, nameText)).toStrictEqual([
-      "2-Piece Set: Made-up effect.",
-      "4-Piece Set: Another made-up effect.",
+      "2-Piece Set: ",
+      "4-Piece Set:  ",
     ]);
   });
 

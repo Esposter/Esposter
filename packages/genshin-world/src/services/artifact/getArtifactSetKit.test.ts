@@ -238,7 +238,7 @@ describe(getArtifactSetKit, () => {
     );
     const combatant = createSetCombatant(TRAVELER_CHARACTER_ID, kit);
     const context = createKitTestContext(combatant, { party: createParty([TRAVELER_CHARACTER_ID]) });
-    const wildlife = createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 2 } });
+    const wildlife = createWildlife({ id: "id", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 2 } });
 
     kit.onKitEvent?.({ kind: KitEventKind.WildlifeStruck, striker: combatant, wildlife }, context, combatant);
 
@@ -257,7 +257,7 @@ describe(getArtifactSetKit, () => {
       statTables.artifactSetDataMap,
     );
     const combatant = createSetCombatant(TRAVELER_CHARACTER_ID, kit);
-    const wildlife = createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 2 } });
+    const wildlife = createWildlife({ id: "id", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 2 } });
     kit.onKitEvent?.(
       { kind: KitEventKind.WildlifeStruck, striker: combatant, wildlife },
       createKitTestContext(combatant),

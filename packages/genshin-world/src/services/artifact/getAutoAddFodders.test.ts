@@ -13,7 +13,7 @@ const createEntry = (id: number, artifact: Artifact): InventoryItem => ({
   definition: {
     category: ItemCategory.Artifact,
     id: 101,
-    name: "Plume Piece",
+    name: "name",
     rank: 1,
     rarity: artifact.rarity,
     stackLimit: 1,

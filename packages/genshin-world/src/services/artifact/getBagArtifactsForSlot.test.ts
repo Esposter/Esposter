@@ -30,7 +30,7 @@ describe(getBagArtifactsForSlot, () => {
           definition: {
             category: ItemCategory.Material,
             id: 105_002,
-            name: "Sanctifying Unction",
+            name: "name",
             rank: 6,
             rarity: 3,
             stackLimit: 99_999,

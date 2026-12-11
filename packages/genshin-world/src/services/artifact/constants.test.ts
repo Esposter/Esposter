@@ -16,7 +16,7 @@ export const RARITY_MINOR_AFFIX_GROUPS: ArtifactRarityData["minorAffixGroups"] =
 export const FLOWER_ITEM_DEFINITION: ItemDefinition = {
   category: ItemCategory.Artifact,
   id: 101,
-  name: "Flower Piece",
+  name: "name",
   rank: 1,
   rarity: 5,
   stackLimit: 1,

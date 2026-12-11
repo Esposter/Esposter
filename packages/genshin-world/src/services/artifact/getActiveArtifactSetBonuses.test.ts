@@ -83,13 +83,13 @@ describe(getActiveArtifactSetBonuses, () => {
     expect(() =>
       getActiveArtifactSetBonuses(
         [
-          createArtifact({ setId: 999, slot: ArtifactSlot.CircletOfLogos }),
-          createArtifact({ setId: 999, slot: ArtifactSlot.FlowerOfLife }),
+          createArtifact({ setId: -1, slot: ArtifactSlot.CircletOfLogos }),
+          createArtifact({ setId: -1, slot: ArtifactSlot.FlowerOfLife }),
         ],
         artifactSetDataMap,
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: getActiveArtifactSetBonuses, 999]`,
+      `[InvalidOperationError: Invalid operation: Read, name: getActiveArtifactSetBonuses, -1]`,
     );
   });
 });
