@@ -3,7 +3,7 @@ import type { Component } from "vue";
 
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
 import { getTestPinia, removeTestScene } from "#src/test/fixtures/headlessGame.test";
-import { mount } from "@vue/test-utils";
+import { mountInHost } from "#src/test/mountInHost.test";
 import { afterEach, describe } from "vitest";
 
 // Mount returns a wrapper typed against the concrete component instance, which is not assignable
@@ -18,7 +18,7 @@ export const setupGameObjectSuite = () => {
     component: TComponent,
     options?: ComponentMountingOptions<TComponent>,
   ) => {
-    const mountedWrapper = mount(component, {
+    const mountedWrapper = mountInHost(component, {
       ...options,
       global: { plugins: [getTestPinia()], provide: { [InjectionKeyMap.SceneKey]: sceneKey } },
     });

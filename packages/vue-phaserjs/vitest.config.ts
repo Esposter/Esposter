@@ -3,11 +3,12 @@ import { join } from "node:path";
 import { mergeConfig } from "vitest/config";
 
 export default mergeConfig(
-  getVitestConfiguration(import.meta.dirname, { environment: "happy-dom", setupFiles: ["./src/test/setupCanvas.ts"] }),
+  getVitestConfiguration(import.meta.dirname, {
+    environment: "happy-dom",
+    setupFiles: ["./src/test/setupCanvas.ts", "./src/test/setupVaporInterop.ts"],
+  }),
   {
-    // @TODO: https://github.com/vuejs/core/pull/16623
-    // Turn Vapor on here once a released Vue carries it (architecture-vapor-migration task 8.5)
-    plugins: getVuePlugins(),
+    plugins: getVuePlugins({ vapor: true }),
     resolve: {
       alias: {
         // Use the pre-built ESM bundle so phaser3spectorjs (a WebGL inspector referenced

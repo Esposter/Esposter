@@ -1,6 +1,6 @@
 import Game from "#src/components/Game.vue";
 import { usePhaserStore } from "#src/store/index";
-import { mount } from "@vue/test-utils";
+import { mountInHost } from "#src/test/mountInHost.test";
 import { Core, HEADLESS } from "phaser";
 import { createPinia, setActivePinia } from "pinia";
 import { assert, describe, expect, test } from "vitest";
@@ -11,7 +11,7 @@ describe("game", () => {
 
     const pinia = createPinia();
     setActivePinia(pinia);
-    const wrapper = mount(Game, {
+    const wrapper = mountInHost(Game, {
       global: { plugins: [pinia] },
       props: { configuration: { audio: { noAudio: true }, type: HEADLESS } },
     });

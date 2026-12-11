@@ -4,17 +4,17 @@ import Scene from "#src/components/Scene.vue";
 import { useCameraStore } from "#src/store/camera";
 import { useInputStore } from "#src/store/input";
 import { getTestGame, getTestPinia, removeTestScene } from "#src/test/fixtures/headlessGame.test";
-import { mount } from "@vue/test-utils";
+import { mountInHost } from "#src/test/mountInHost.test";
 import { Cameras } from "phaser";
 import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("scene", () => {
   const sceneKey = "a";
-  let wrapper: ReturnType<typeof mount<typeof Scene>> | undefined;
+  let wrapper: ReturnType<typeof mountInHost<typeof Scene>> | undefined;
 
   const mountScene = (props?: Partial<InstanceType<typeof Scene>["$props"]>) => {
-    wrapper = mount(Scene, { global: { plugins: [getTestPinia()] }, props: { sceneKey, ...props } });
+    wrapper = mountInHost(Scene, { global: { plugins: [getTestPinia()] }, props: { sceneKey, ...props } });
     return wrapper;
   };
 
@@ -106,7 +106,7 @@ describe("scene", () => {
 
     const game = getTestGame();
     mountScene();
-    const secondWrapper = mount(Scene, { global: { plugins: [getTestPinia()] }, props: { sceneKey } });
+    const secondWrapper = mountInHost(Scene, { global: { plugins: [getTestPinia()] }, props: { sceneKey } });
     secondWrapper.unmount();
 
     expect(game.scene.getScene(sceneKey)).not.toBeNull();

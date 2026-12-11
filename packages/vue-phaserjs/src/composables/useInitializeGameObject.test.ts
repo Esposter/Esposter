@@ -7,7 +7,7 @@ import { Lifecycle } from "#src/models/lifecycle/Lifecycle";
 import { pushListener } from "#src/services/hooks/pushListener";
 import { startTestScene, stepScene } from "#src/test/fixtures/headlessGame.test";
 import { setupGameObjectSuite } from "#src/test/fixtures/setupGameObjectSuite.test";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 describe(useInitializeGameObject, () => {
   const { mountGameObject, sceneKey, unmountGameObject } = setupGameObjectSuite();
@@ -87,14 +87,20 @@ describe(useInitializeGameObject, () => {
   test("emits the game object's own value when a configuration property updates to undefined, as setup does", async () => {
     expect.hasAssertions();
 
-    const wrapper = mountGameObject(Sprite, { props: { configuration: depthConfiguration } });
+    // @TODO: https://github.com/vuejs/test-utils/pull/3065 — read emitted() once it records a Vapor component's emits
+    // A Vapor component's emits are recorded under its own instance, which the host's wrapper cannot reach, so the
+    // Listener is what collects them
+    const onUpdateDepth = vi.fn<(depth: number | undefined) => void>();
+    const wrapper = mountGameObject(Sprite, {
+      props: { configuration: depthConfiguration, "onUpdate:depth": onUpdateDepth },
+    });
 
     const scene = startTestScene(sceneKey);
 
     await wrapper.setProps({ configuration: { ...configuration, depth: undefined } });
     stepScene(scene);
 
-    expect(wrapper.emitted("update:depth")).toStrictEqual([[depth], [depth]]);
+    expect(onUpdateDepth.mock.calls).toStrictEqual([[depth], [depth]]);
   });
 
   test("leaves a value written outside the configuration alone when a re-render passes an equal configuration", async () => {
