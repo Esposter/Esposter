@@ -41,9 +41,6 @@ export const GIT_GREP_NO_MATCH_STATUS = 1;
 export const REPOSITORY_ROOT: string = findRepositoryRoot(import.meta.dirname);
 // Where `fit` writes the parameters it fits, as data of the world package's own, which its scenes read
 export const WORLD_DATA_DIRECTORY: string = join(REPOSITORY_ROOT, "packages", "genshin-world", "src", "data");
-// The folder under the data root that holds the parity tooling's data, which the parity and fleet defaults both derive
-// From
-export const PARITY_FOLDER_NAME = "genshin-parity";
 // The repository's own formatter, run as its binary over each JSON file a script writes. Its configuration is the
 // Root's, And its ignore rule passes a file under `generated/` through as it was written, so a writer's output there is
 // Kept.

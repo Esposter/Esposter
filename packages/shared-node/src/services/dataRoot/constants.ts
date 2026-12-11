@@ -7,6 +7,9 @@ import { join } from "node:path";
 const NAMESPACE = "workspace-data";
 // What a machine keeps and cannot fetch again. A path under it is written relative to it
 export const DATA_ROOT: string = join(getBaseDirectory("XDG_DATA_HOME", ".local", "share"), NAMESPACE);
+// The folder under the data root that holds the game parity tooling's data: its extracted exports, captures and
+// Reference scratch. Every checkout's defaults derive from it, and the app's scene exports read it too
+export const PARITY_FOLDER_NAME = "genshin-parity";
 // What a machine can fetch again, shared by every checkout on it: a cache under a checkout's `node_modules` is empty in
 // Every new worktree and every ephemeral run, so it is fetched again each time; each consumer derives its own folder
 export const CACHE_ROOT: string = join(getBaseDirectory("XDG_CACHE_HOME", ".cache"), NAMESPACE);

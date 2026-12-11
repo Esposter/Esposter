@@ -1,7 +1,7 @@
 import { getWorktreeName } from "#src/services/genshinParity/shared/getWorktreeName";
-import { NODE_MODULES_FOLDER, PARITY_FOLDER_NAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { MEBIBYTE } from "@esposter/shared";
-import { DATA_ROOT } from "@esposter/shared-node/cache";
+import { DATA_ROOT, PARITY_FOLDER_NAME } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
 // Everything the tool fetches, records and draws lives here, outside the repository.

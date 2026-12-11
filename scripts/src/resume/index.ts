@@ -8,8 +8,11 @@ import { readPluginItems } from "#src/services/resume/readPluginItems";
 import { readQueueItems } from "#src/services/resume/readQueueItems";
 import { readResumeRow } from "#src/services/resume/readResumeRow";
 import { readTreeItems } from "#src/services/resume/readTreeItems";
+import { readUnpushedItems } from "#src/services/resume/readUnpushedItems";
 import { readWatcherItems } from "#src/services/resume/readWatcherItems";
 import { readWorktreeItems } from "#src/services/resume/readWorktreeItems";
+import { runToolAsync } from "#src/services/resume/runToolAsync";
+import { REMOTE_NAME } from "#src/services/shared/constants";
 import { runCommand } from "#src/services/timing/runCommand";
 import { getResult } from "@esposter/shared";
 import { defineCommand } from "citty";
@@ -23,9 +26,18 @@ await runCommand(
       name: "resume",
     },
     run: async () => {
+      // One fetch of origin serves the rows that read it, so two fetches never race on the same refs
+      const fetchingOrigin = runToolAsync("git", ["fetch", "--quiet", REMOTE_NAME]);
       const tree = readResumeRow("tree", readTreeItems);
-      const queue = readResumeRow("queue", readQueueItems);
+      const queue = readResumeRow("queue", async () => {
+        await fetchingOrigin;
+        return readQueueItems();
+      });
       const worktrees = readResumeRow("worktrees", readWorktreeItems);
+      const unpushed = readResumeRow("unpushed", async () => {
+        await fetchingOrigin;
+        return readUnpushedItems();
+      });
       const claimedRefs = getResult(() => readClaimedRefs());
       const requireClaimedRefs = () =>
         claimedRefs.match(
@@ -38,6 +50,7 @@ await runCommand(
         tree,
         queue,
         worktrees,
+        unpushed,
         readResumeRow("claims", () => readClaimItems(requireClaimedRefs())),
         readResumeRow("holds", () => getHoldItems(readHoldFiles(), requireClaimedRefs())),
         readResumeRow("plugins", readPluginItems),

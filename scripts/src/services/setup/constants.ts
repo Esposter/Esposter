@@ -80,6 +80,12 @@ export const SETUP_MACOS_TOOLS: readonly SetupTool[] = [
 export const SETUP_LOGINS: readonly SetupLogin[] = [
   { login: "gh auth login", name: "gh", probe: { args: ["auth", "status"], file: "gh" } },
   { login: "pulumi login", name: "pulumi", probe: { args: ["whoami"], file: "pulumi" } },
+  // `claude auth status` prints its JSON whether or not a login is in place, so the output names the answer
+  {
+    login: "claude auth login",
+    name: "claude",
+    probe: { args: ["auth", "status"], file: "claude", output: /"loggedIn": true/u },
+  },
 ];
 
 export const HOOKS_PATH_KEY = "core.hooksPath";

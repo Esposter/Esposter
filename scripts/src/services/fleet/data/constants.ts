@@ -1,5 +1,4 @@
-import { PARITY_FOLDER_NAME } from "#src/services/shared/constants";
-import { DATA_ROOT, STATE_ROOT } from "@esposter/shared-node/cache";
+import { DATA_ROOT, PARITY_FOLDER_NAME, STATE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
 // The folders a copy takes by default; frames and tmp are never copied, since frames are cut by hand per motion.md
