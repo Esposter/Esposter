@@ -18,6 +18,7 @@ import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
+import { infuseKitHit } from "#src/services/kit/effects/infuseKitHit";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { stepKitTestEffectsForSeconds } from "#src/services/kit/effects/stepKitTestEffectsForSeconds.test";
 import { KitEffectKind } from "#src/services/kit/KitEffectKind";
@@ -26,7 +27,7 @@ import { createDeployedCombatant } from "#src/services/party/createDeployedComba
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const XIAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIAO_CHARACTER_ID);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
@@ -208,14 +209,20 @@ describe("constellation 6", () => {
         context,
         combatant,
       );
-    const plungeHit = (enemy: Enemy): void => strike(enemy, takeOne(XIAO_KIT.elementalBurst.hits));
+    const plungeHit = (enemy: Enemy): void => strike(enemy, takeOne(XIAO_KIT.lowPlunge.hits));
+    // A collision under the infusion, as the strike lands it: the infusion copies the hit, not the kit's own record
+    const infuseCollision = (enemy: Enemy): void => {
+      const infusion = getKitInfusion(kitEffectState.effects, XIAO_CHARACTER_ID);
+      assert.exists(infusion);
+      strike(enemy, infuseKitHit(XIAO_KIT.plungeCollision, infusion));
+    };
     const land = (): void =>
       XIAO_KIT.onKitEvent?.({ characterId: XIAO_CHARACTER_ID, kind: KitEventKind.PlungeStarted }, context, combatant);
     const setSkillCooldown = (seconds: number): void => {
       getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds = seconds;
     };
     const readSkillCooldown = (): number => getPartyMember(party, XIAO_CHARACTER_ID).skillCooldownSeconds;
-    return { land, plungeHit, readSkillCooldown, setSkillCooldown, strike };
+    return { context, infuseCollision, land, plungeHit, readSkillCooldown, setSkillCooldown, strike };
   };
 
   test("The second plunge hit resets the skill's cooldown", () => {
@@ -236,17 +243,23 @@ describe("constellation 6", () => {
   test("Plunge hits in the 1.2 seconds after a reset count for nothing", () => {
     expect.hasAssertions();
 
-    const { plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
+    const { context, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
     plungeHit(enemy);
     plungeHit(enemy);
     setSkillCooldown(5);
+    // Just under the 1.2 seconds the gate holds, then just past them
+    stepKitTestEffectsForSeconds(1.18, context);
     plungeHit(enemy);
     plungeHit(enemy);
     const withinGate = readSkillCooldown();
+    stepKitTestEffectsForSeconds(0.04, context);
+    plungeHit(enemy);
+    plungeHit(enemy);
+    const afterGate = readSkillCooldown();
 
-    expect(withinGate).toStrictEqual(5);
+    expect([withinGate, afterGate]).toStrictEqual([5, 0]);
   });
 
   test("Hits from separate plunges do not add up", () => {
@@ -270,13 +283,13 @@ describe("constellation 6", () => {
   test("A collision during a fall does not count", () => {
     expect.hasAssertions();
 
-    const { land, plungeHit, readSkillCooldown, setSkillCooldown, strike } = setUpPlunges();
+    const { infuseCollision, land, plungeHit, readSkillCooldown, setSkillCooldown } = setUpPlunges();
     const firstEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const secondEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
     setSkillCooldown(5);
-    strike(firstEnemy, XIAO_KIT.plungeCollision);
-    strike(secondEnemy, XIAO_KIT.plungeCollision);
+    infuseCollision(firstEnemy);
+    infuseCollision(secondEnemy);
     const afterCollisions = readSkillCooldown();
     land();
     plungeHit(firstEnemy);

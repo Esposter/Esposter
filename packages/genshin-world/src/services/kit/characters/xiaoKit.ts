@@ -86,12 +86,7 @@ const countConstellation6Plunge = ({ kitEffectState, party }: KitContext, charac
 // Anemo DMG Bonus while it stands
 // Constellations 1, 2, 4 and 6 are built: the second hit of one plunge on an enemy under Bane of All Evil resets the
 // Skill's cooldown, and Constellation 2's Energy Recharge reads whether he is on the field, as a swap leaves it
-export const createXiaoKitBehaviour = ({
-  kit,
-  readHits,
-  readParameter,
-  readSeconds,
-}: KitRecordReader): KitBehaviour => {
+export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const baneOfAllEvilDamageBonus = readParameter("baneOfAllEvilDamageBonus");
   const drainShare = readParameter("drainShare");
   const baneOfAllEvilSeconds = readSeconds("baneOfAllEvil");
@@ -192,7 +187,7 @@ export const createXiaoKitBehaviour = ({
         event.striker.characterId === combatant.characterId &&
         event.attackTag === AttackTag.PlungingAttack &&
         // A collision during a fall is no hit of the plunge it leads to, as gcsim queues the count on the landing only
-        event.hit !== kit.plungeCollision
+        !event.hit.isPlungeCollision
       )
         countConstellation6Plunge(context, combatant.characterId);
     },

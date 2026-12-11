@@ -183,7 +183,7 @@ export const createKitRecordResolver = (talentMultiplierMap: TalentMultiplierMap
     }),
     normalAttacks: record.normalAttacks.map((actionRecord) => toAction(actionRecord)),
     // An infusion deals a collision's element at 0U, with no aura
-    plungeCollision: { ...toHit(record.plungeCollision), infusedGauge: 0 },
+    plungeCollision: { ...toHit(record.plungeCollision), infusedGauge: 0, isPlungeCollision: true },
     skillCooldownSeconds: toParameter(record.skillCooldownSeconds),
     ...(record.stellarJubilee && {
       stellarJubilee: { stellarReactionTypes: record.stellarJubilee.stellarReactionTypes },
