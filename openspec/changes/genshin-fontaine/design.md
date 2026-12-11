@@ -53,7 +53,7 @@ packages/genshin-world/src/services/fontaine/   ← aqueduct, clock tower and ma
 
 **Still to build, in order:**
 
-1. **The aqueduct, clock tower and machinery generators**, each fitted against its exports when the passes reach its shape.
+1. **Fitting the aqueduct, clock tower and machinery generators** against their exports, once the passes reach each one's shape. The generators themselves are built.
 
 ## Sources
 

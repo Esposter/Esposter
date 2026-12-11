@@ -54,3 +54,23 @@ export const FONTAINE_LAMP_POST_SECTIONS: LatheSection[] = [
   { bottomRadius: 0.1, height: 3.2, topRadius: 0.08 },
 ];
 export const FONTAINE_LANTERN_SIZE = 0.4;
+// An aqueduct in metres: square piers carry half-ring arches that spring at the given height, its channel laid along
+// The top of the arches
+export const FONTAINE_AQUEDUCT_PIER_WIDTH = 0.8;
+export const FONTAINE_AQUEDUCT_PIER_DEPTH = 1.2;
+export const FONTAINE_AQUEDUCT_SPRING_HEIGHT = 5;
+export const FONTAINE_AQUEDUCT_CHANNEL_HEIGHT = 1;
+export const FONTAINE_AQUEDUCT_ARCH_TUBE_RADIUS = 0.2;
+export const FONTAINE_AQUEDUCT_ARCH_RADIAL_SEGMENTS = 8;
+export const FONTAINE_AQUEDUCT_ARCH_TUBULAR_SEGMENTS = 24;
+// A clock tower as a stone shaft under a clock face on its front and a four-sided spire
+export const FONTAINE_CLOCK_FACE_RADIUS_RATIO = 0.35;
+export const FONTAINE_CLOCK_FACE_DEPTH = 0.3;
+export const FONTAINE_CLOCK_FACE_HEIGHT_RATIO = 0.7;
+export const FONTAINE_CLOCK_SHAFT_HEIGHT_RATIO = 0.8;
+export const FONTAINE_CLOCK_FACE_RADIAL_SEGMENTS = 16;
+export const FONTAINE_CLOCK_SPIRE_RADIAL_SEGMENTS = 4;
+// A machinery bank in metres: each gear a short cylinder on its axle, its teeth left to the fitted reference
+export const FONTAINE_GEAR_DEPTH = 0.3;
+export const FONTAINE_GEAR_RADIAL_SEGMENTS = 12;
+export const FONTAINE_GEAR_SPACING_RATIO = 2.2;
