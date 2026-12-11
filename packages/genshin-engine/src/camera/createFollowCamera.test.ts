@@ -23,6 +23,8 @@ describe(createFollowCamera, () => {
   // A cliff rising behind a camera facing along -z, two metres back from the pivot
   const CLIFF_Z = 2;
   const LOOK_YAW = 3;
+  // The facing the eye starts behind, a quarter turn from the yaw the camera it takes over is aimed at
+  const FACING = Math.PI / 2;
   const ZOOM_OUT_STEPS = 2;
   // Notches enough to pass both the nearest and the furthest distance from the default
   const STEPS_PAST_LIMIT = 20;
@@ -140,6 +142,24 @@ describe(createFollowCamera, () => {
     followCamera.follow(new Vector3(0, PIVOT_HEIGHT, 0), new Vector3(), FRAME_SECONDS);
 
     expect(camera.position.y).toBeCloseTo(PIVOT_HEIGHT);
+  });
+
+  test("starts its eye behind the facing it is reset to, not the yaw of the camera it takes over", () => {
+    expect.hasAssertions();
+
+    const camera = new PerspectiveCamera();
+    camera.quaternion.setFromEuler(new Euler(Math.PI / 2, 0, 0, "YXZ"));
+    const followCamera = createFollowCamera({
+      camera,
+      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      landmarkCollider: createLandmarkCollider(),
+      settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
+    });
+    followCamera.reset(FACING);
+    followCamera.follow(new Vector3(0, PIVOT_HEIGHT, 0), new Vector3(), FRAME_SECONDS);
+
+    expect(camera.position.x).toBeCloseTo(Math.sin(FACING) * FOLLOW_CAMERA_DEFAULT_SETTINGS.defaultDistance);
+    expect(camera.position.z).toBeCloseTo(Math.cos(FACING) * FOLLOW_CAMERA_DEFAULT_SETTINGS.defaultDistance);
   });
 
   test("resets its eye to the settings' default distance after a zoom", () => {
