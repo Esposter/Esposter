@@ -15,10 +15,7 @@ describe(forwardSocket, () => {
   const identity: SocketIdentity = { deviceId: v7(), sessionExpiresAt: 0, sessionId: v7(), userId: v7() };
   const url = "https://esposter.com/ws/user";
   const createEvent = (headers: Record<string, string>) =>
-    ({
-      req: new Request(url, { headers: { ...headers, Upgrade: "websocket" } }),
-      res: { headers: new Headers({ a: "" }) },
-    }) as unknown as RequestEvent;
+    ({ req: new Request(url, { headers: { ...headers, Upgrade: "websocket" } }) }) as unknown as RequestEvent;
 
   test("replaces an identity header the client sent with the identity the Worker verified", async () => {
     expect.hasAssertions();
@@ -41,15 +38,6 @@ describe(forwardSocket, () => {
     await forwardSocket(createEvent({}), stub, identity);
 
     expect(fetch.mock.calls[0]?.[1].headers.upgrade).toBe("websocket");
-  });
-
-  test("clears the prepared response headers, so h3 returns the object's upgrade with its socket instead of rebuilding it", async () => {
-    expect.hasAssertions();
-
-    const event = createEvent({});
-    await forwardSocket(event, createStub().stub, identity);
-
-    expect([...event.res.headers]).toStrictEqual([]);
   });
 });
 

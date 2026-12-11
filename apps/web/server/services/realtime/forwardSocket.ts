@@ -7,13 +7,8 @@ import { SOCKET_IDENTITY_HEADER, SOCKET_IDENTITY_HEADER_PREFIX } from "@esposter
 // Forwards a socket's upgrade to the object that holds it, with the identity the Worker verified.
 // Every identity header the client sent is dropped first, so the object reads only the identity written here.
 // An upgrade is a bodiless GET, so its address and headers are the whole request.
-// @TODO: https://github.com/h3js/h3/pull/1629 — h3 2.0.8 rebuilds a returned response with prepared headers to merge.
-// The rebuild drops the object's socket, so the headers prepared before the handler are cleared here.
-// The header rule that writes after it is removed on `/ws/**` (`configuration/routeRules.ts`).
-export const forwardSocket = (event: RequestEvent, stub: DurableObjectStub, identity: SocketIdentity) => {
-  // The names are copied first, since deleting while iterating skips the name after each one that is deleted.
-  for (const name of new Set(event.res.headers.keys())) event.res.headers.delete(name);
-  return stub.fetch(event.req.url, {
+export const forwardSocket = (event: RequestEvent, stub: DurableObjectStub, identity: SocketIdentity) =>
+  stub.fetch(event.req.url, {
     headers: {
       ...Object.fromEntries([...event.req.headers].filter(([name]) => !name.startsWith(SOCKET_IDENTITY_HEADER_PREFIX))),
       [SOCKET_IDENTITY_HEADER.deviceId]: identity.deviceId,
@@ -22,4 +17,3 @@ export const forwardSocket = (event: RequestEvent, stub: DurableObjectStub, iden
       [SOCKET_IDENTITY_HEADER.userId]: identity.userId,
     },
   });
-};
