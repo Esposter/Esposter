@@ -172,11 +172,11 @@ A box piece SHALL draw the size it is given, so a changed size rebuilds its geom
 
 The repository SHALL import no TresJS package once its last scene converts, and the published tresjs-nuxt package SHALL be deprecated on npm.
 
-#### Scenario: no file imports the TresJS packages once the last scene converts
+#### Scenario: the build and typecheck fail on an import of an uninstalled package
 
-- **GIVEN** every scene converted to scene pieces
-- **WHEN** the repository's source is searched for TresJS package imports
-- **THEN** no file imports a TresJS package
+- **GIVEN** every scene converted to scene pieces, and no TresJS package in the manifests or the lockfile
+- **WHEN** a file imports a TresJS package and the repository is built and typechecked
+- **THEN** the build and the typecheck fail on that import
 
 #### Scenario: the published tresjs-nuxt package is deprecated
 
@@ -200,11 +200,11 @@ The scene layer SHALL be designed from the upstream audit of TresJS and the phas
 - **WHEN** their names are read
 - **THEN** none is a TresJS export name, and no export re-exports, aliases or adapts one
 
-#### Scenario: an audited defect fixed in the package fails against TresJS first
+#### Scenario: an audited defect fixed in the package has a regression test that fails with its fix reverted
 
-- **GIVEN** an in-scope defect in the TresJS audit
-- **WHEN** its regression test runs against TresJS
-- **THEN** the test fails there, the test passes on the package, and its title names the issue
+- **GIVEN** an in-scope defect in the TresJS audit, fixed in the package
+- **WHEN** its regression test runs with the fix reverted
+- **THEN** the test fails, passes with the fix in place, and its title names the issue
 
 #### Scenario: the layer is judged on parity, frame time, no TresJS import left and the Vapor-only end state, not on bytes
 

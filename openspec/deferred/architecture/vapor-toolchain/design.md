@@ -61,5 +61,5 @@ A probe that fails is one of three things, decided by reading the failure and no
 
 ## Notes
 
-- The Genshin scene's TresJS renderer is the one custom renderer in the app, and the [scene components change](../../../changes/architecture-scene-components/design.md) removes it, so this part's probes never have to cover a custom renderer once that change lands.
+- The app's source holds no custom renderer: the Genshin scene draws through three's renderer, which the [scene canvas](../../../specs/vue-threejs-headless/README.md) takes through a factory, so this part's probes have no custom renderer to cover.
 - Nuxt warns and disables the switch when Vue is older than the Vapor line, so a catalog that regresses silently turns the interop off. The first scenario's test fails in that case, which is why it renders a real marked component and does not read a configuration value.

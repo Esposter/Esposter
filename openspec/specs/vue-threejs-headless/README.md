@@ -12,7 +12,7 @@ The Genshin world's scenes are all built on the package, and none imports TresJS
 
 The library the package replaces is `Tresjs/tres`, with `Tresjs/cientos` for its helpers. Both trackers are read in full in [the upstream audit](upstream/design.md): every issue, open and closed, is named once and given one typed verdict with its evidence. The rules in the audit's last section are the constructions the [scene pieces](scene-pieces/design.md) page sets out, and each in-scope verdict names the rule that excludes it.
 
-The regression test for each in-scope defect, named by its issue number and failing against TresJS, is not yet written. It is the part of the audit's task still open, and the package's suite holds the rule tests that the constructions are built to pass.
+Each in-scope defect has a regression test in the package's suite, named by its issue number in a `// Upstream:` comment above it, and each `MUST` row either has one or carries its reason in the audit. TresJS is no longer installed, so these tests run against the package alone and fail with their fix reverted.
 
 ## Sources
 

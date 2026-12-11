@@ -11,7 +11,7 @@ The record of task 2.1 of the `architecture-scene-components` change, moved here
   - `MUST`: our design must handle it (how).
   - `NA`: not applicable (why).
 - A closed issue's fix is named in the last column, from the pull request that closes it, and an open issue's thread is what the verdict rests on.
-- The in-scope defects' reproductions are the failing tests task 2.3 writes against TresJS, one per issue, named by its number, as `dependency-absorption` requires. Until 2.3 runs them, each `MUST` and `CBC` row rests on the source, the thread and, where the phase 0 record covers it, the probe.
+- The in-scope defects' reproductions are the regression tests task 2.3 names by issue number, run against the package, as `dependency-absorption` requires. A `MUST` or `CBC` row whose test is named in the package's suite rests on that test; any other row rests on the source, the thread and, where the phase 0 record covers it, the probe.
 
 ## Counts
 
@@ -42,7 +42,7 @@ The verdict counts over the in-scope issues:
 - **PACKAGING**: npm install, module format, dependency placement, exports, build tooling of the upstream package.
   - `Tresjs/tres` (17): #96 #167 #453 #619 #903 #947 #1077 #1090 #1099 #1123 #1151 #1154 #1173 #1178 #1179 #1223 #1292
   - `Tresjs/cientos` (4): #236 #364 #387 #608
-- **MODULE**: the tresjs-nuxt module's registration and auto-import; the module is removed in phase 3.
+- **MODULE**: the tresjs-nuxt module's registration and auto-import; the repository no longer holds the module.
   - `Tresjs/tres` (3): #4 #162 #1093
 - **NOTUSED-PHYSICS**: physics add-on (Rapier and its kin); the repository has no physics.
   - `Tresjs/tres` (29): #450 #702 #1291 #1294 #1295 #1296 #1297 #1298 #1299 #1300 #1301 #1302 #1303 #1306 #1307 #1308 #1309 #1310 #1311 #1312 #1313 #1314 #1315 #1316 #1317 #1352 #1401 #1473 #1513

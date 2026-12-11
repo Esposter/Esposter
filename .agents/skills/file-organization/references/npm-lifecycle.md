@@ -33,7 +33,7 @@ The new name is a new package: the sequence above. The old name is kept: once th
 
 ## A removal
 
-No successor, so the package leaves npm as well as the workspace, in the change that removes it: `npm unpublish <name> --force --otp=<code>` where npm allows it (below), and `npm deprecate "<name>@*" "<why it is retired>" --otp=<code>` where it refuses, with the unpublish retried once it would pass. The session reads whether npm still serves the name and whether the test passes, then hands the owner the one command, since the code is the owner's.
+No successor, so the package leaves npm as well as the workspace, in the change that removes it: `npm unpublish <name> --force --otp=<code>` where npm allows it ("What unpublishing costs, and when npm refuses it"), and `npm deprecate "<name>@*" "<why it is retired>" --otp=<code>` where it refuses, with the unpublish retried once it would pass. The session reads whether npm still serves the name and whether the test passes, then hands the owner the one command, since the code is the owner's.
 
 ## What unpublishing costs, and when npm refuses it
 

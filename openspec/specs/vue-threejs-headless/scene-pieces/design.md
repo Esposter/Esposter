@@ -65,6 +65,6 @@ The host's teardown clears the frame lists, the cameras and the draw override, a
 
 ## Not covered
 
-- The per-issue regression tests against TresJS, named by issue number, which the audit requires before the API is final.
+- Reproductions against TresJS itself: TresJS is removed, so each defect's regression test runs against the package only, and its failure is shown by reverting the fix.
 - Hot module reload behaviour (rule 15), which a Vite run checks, not a unit test.
 - Pointer events and raycasting, which no scene here uses, so the audit rows for them are not applicable.
