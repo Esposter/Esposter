@@ -177,3 +177,6 @@ export const FRAME_REQUEST_POLL_MS = 5;
 // The seed a faked clock's page draws its random numbers from, so a scene's lightning and wildlife are the same
 // Each run
 export const PARITY_RANDOM_SEED = 0x5e_ed_00_01;
+// The instant a held frame clock's world starts at: the scripted clock's start in genshin-world's browser suite, which
+// Is not exported to this package, so the value is kept the same here. The world's clock moves only with the held clock
+export const PARITY_WORLD_START_MS: number = Temporal.Instant.from("2026-01-01T00:00:00Z").epochMilliseconds;

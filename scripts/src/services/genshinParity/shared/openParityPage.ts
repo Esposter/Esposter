@@ -9,10 +9,12 @@ import {
   PARITY_FRAME_MS,
   PARITY_RANDOM_SEED,
   PARITY_READY_TIMEOUT_MS,
+  PARITY_WORLD_START_MS,
   RESOURCE_TIMING_BUFFER_SIZE,
   WITNESS_LAYOUT_PATH,
   WITNESS_PATH_PREFIX,
 } from "#src/services/genshinParity/shared/constants";
+import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { reportConsoleError } from "#src/services/genshinParity/shared/reportConsoleError";
 import { resolveParityPageRoot } from "#src/services/genshinParity/shared/resolveParityPageRoot";
 import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
@@ -171,15 +173,9 @@ export const openParityPage = async ({
       }, PARITY_RANDOM_SEED);
       // A held frame clock stands still through the load: the frames a page draws before it is ready move nothing their
       // Animations read, since the time each reads is `performance.now`, and the number of those frames depends on how
-      // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`)
-      if (isFrameClockHeld)
-        await page.addInitScript(() => {
-          let heldNow = 0;
-          performance.now = () => heldNow;
-          window.parityStepFrameClock = (ms: number) => {
-            heldNow += ms;
-          };
-        });
+      // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`), and the
+      // World's clock moves with it (`holdFrameClock`), since `Temporal.Now` is not faked by the clock's `Date`
+      if (isFrameClockHeld) await page.addInitScript(holdFrameClock, PARITY_WORLD_START_MS);
     }
     const pageUrl = pageRoot ?? (await resolveParityPageRoot());
     // Opened at its load event rather than once idle, so a fetch the page issues after ready is not in the readings the
