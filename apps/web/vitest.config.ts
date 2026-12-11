@@ -34,7 +34,7 @@ const { test } = getVitestConfiguration(import.meta.dirname, {
 });
 const vitestConfig = await defineVitestProject({ test });
 // The server modules a suite imports through `nuxt/server` import `#internal/nuxt/host`, which Nuxt's server build
-// Supplies and `@nuxt/test-utils` loads only under its internal `nitroEnvironment`. That option also forces dev mode,
+// Supplies and `@nuxt/test-utils` loads only under its internal "nitroEnvironment". That option also forces dev mode,
 // Which a suite of production behaviour cannot run under, and mocks the Vue compiler, so the one module is aliased here
 // @TODO: no upstream issue — drop once @nuxt/test-utils supplies the host module without dev mode
 const nuxtRequire = createRequire(createRequire(import.meta.url).resolve("nuxt/package.json"));
