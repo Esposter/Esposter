@@ -8,12 +8,15 @@ import { createSunLight } from "genshin-engine";
 import { DirectionalLight, Object3D, PerspectiveCamera } from "three";
 import { describe, expect, test, vi } from "vitest";
 
+const readNeedsUpdate = (lights: ReturnType<typeof createSunLight>["cascadedShadowNode"]["lights"]) =>
+  lights.map(({ shadow }) => shadow?.needsUpdate);
+
 describe(useSunShadow, () => {
   // More cascades than the body reaches, so the body's nearest two are told apart from the rest
   const CASCADE_COUNT = 4;
 
-  // The sun's own factory builds the node, and the test stands in only for what the renderer fills: the node's lights
-  // are made when it is first built for a frame, which no test here does
+  // The sun's own factory builds the node, and the test stands in only for what the renderer fills.
+  // The node's lights are made when it is first built for a frame, which no test here does
   const setUp = () => {
     const onBeforeRender = vi.fn<(callback: () => void) => void>();
     const onFrame = createWorldFrame(onBeforeRender, { value: new PerspectiveCamera() });
@@ -29,8 +32,6 @@ describe(useSunShadow, () => {
     });
     return { body, onBeforeRender, sunLight };
   };
-  const readNeedsUpdate = (lights: readonly DirectionalLight[]): boolean[] =>
-    lights.map(({ shadow }) => shadow.needsUpdate);
 
   test("an idle frame leaves no cascade to be drawn", () => {
     expect.hasAssertions();
@@ -64,7 +65,7 @@ describe(useSunShadow, () => {
     renderFrame(onBeforeRender);
 
     expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual(
-      Array.from({ length: CASCADE_COUNT }, (_, index) => index < BODY_SHADOW_CASCADES),
+      Array.from({ length: CASCADE_COUNT }, (_value, index) => index < BODY_SHADOW_CASCADES),
     );
   });
 });

@@ -41,20 +41,17 @@ describe(selectTerrainTiles, () => {
 
     // The default planes keep only x >= 0, so the coarse tile on the eye's left, from x -4 to -2, is outside
     const outsideKey = getTerrainTileKey(1, -2, 0);
-    const keysOf = (frustum: Frustum | undefined): number[] => {
+    const [withFrustum, withoutFrustum] = [new Frustum(), undefined].map((frustum) => {
       const selection = selectTerrainTiles(
         terrainOptions,
         { x: 0.5, y: 0, z: 0.5 },
         frustum,
         createTerrainSelection(64),
       );
-      return [...selection.keys.subarray(0, selection.count)];
-    };
+      return selection.keys.subarray(0, selection.count).includes(outsideKey);
+    });
 
-    expect({
-      withFrustum: keysOf(new Frustum()).includes(outsideKey),
-      withoutFrustum: keysOf(undefined).includes(outsideKey),
-    }).toStrictEqual({ withFrustum: false, withoutFrustum: true });
+    expect({ withFrustum, withoutFrustum }).toStrictEqual({ withFrustum: false, withoutFrustum: true });
   });
 
   test("draws nothing from beyond the coarsest range", () => {

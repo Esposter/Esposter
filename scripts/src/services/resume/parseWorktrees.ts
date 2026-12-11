@@ -3,7 +3,6 @@ import type { Worktree } from "#src/models/resume/Worktree";
 const WORKTREE_PREFIX = "worktree ";
 const HEAD_PREFIX = "HEAD ";
 const DETACHED_LINE = "detached";
-
 // The worktrees of `git worktree list --porcelain`, the main checkout first
 export const parseWorktrees = (porcelain: string): Worktree[] =>
   porcelain.split("\n\n").flatMap((block) => {

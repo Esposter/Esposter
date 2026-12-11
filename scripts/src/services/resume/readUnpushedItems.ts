@@ -6,8 +6,8 @@ import { runToolAsync } from "#src/services/resume/runToolAsync";
 import { REMOTE_NAME } from "#src/services/shared/constants";
 import { pluralize } from "@esposter/shared";
 
-// Each local branch and detached worktree with commits no remote-tracking ref reaches. The command fetches origin once
-// before this reads, so a push made from another checkout is reached as well
+// Each local branch and detached worktree with commits no remote-tracking ref reaches. The command fetches origin once,
+// Ahead of this read, so a push made from another checkout is reached as well
 export const readUnpushedItems = async (): Promise<ResumeItem[]> => {
   const [branchLines, porcelain] = await Promise.all([
     runToolAsync("git", ["for-each-ref", "--format=%(objectname) %(refname:short)", "refs/heads"]),
