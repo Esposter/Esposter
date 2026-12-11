@@ -67,7 +67,7 @@ ledger of the feature that owns them.
 - `apps/web/app/composables/ui`
 - `apps/web/app/store/ui`
 - `apps/web/app/components/Ui/EditDeleteMenu.test.ts`, `apps/web/app/components/Ui/EditDeleteMenu.vue`, `apps/web/app/components/Ui/getDialogSizeClasses.test.ts`, `apps/web/app/models/post`
-- `apps/web/app/services/shared` — `applyIfUnchanged.ts`, `findButton.test.ts`, `parsePositiveInteger.test.ts`, `parsePositiveInteger.ts`
+- `apps/web/app/services/shared` — `applyIfUnchanged.ts`, `findButton.test.ts`, `parsePositiveInteger.test.ts`, `parsePositiveInteger.ts`, `stubResizeObserver.test.ts`
 - `apps/web/app/services/shared/overlay`
 - `apps/web/app/models/derived`, `apps/web/app/services/derived`
 - `apps/web/app/services/ui` — `getEditDeleteItems.ts`, `handleKeyAction.ts`
