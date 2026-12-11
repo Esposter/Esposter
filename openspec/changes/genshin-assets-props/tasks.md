@@ -23,7 +23,7 @@
 - [ ] 3.5 [phase 4] Read Mondstadt's scene-3 gadget groups from the block scripts the install holds, so its chests, gather points and puzzles take the game's own placements in place of the public map's. The installed client's Lua block holds no group script (genshin-gathering task 2.1), so the first step is to find the block that holds them and write it into the scene-groups design. Verify: a test named after the scenario 'A scene's gadget group is read from its block script', written first and seen failing, then the scene-groups design names the block that holds Mondstadt's groups.
       Waits on the scene-groups open question whether the client's scene 3 block scripts hold any group's members; the settled direction says the client holds none, so there is no block to read yet.
 - [ ] 3.6 [phase 6] Decide where each region's forge is placed. Mondstadt's blacksmith is read from its scene group's Blacksmith point, as [forging](../genshin-forging/design.md) task 1.1 places it, and each other region takes its forge from a source this task names, either the same group records or another. Verify: the props design's Decisions, written there by this task, name the source each region's forge placements come from and the one rejected with its reason, and forging task 2.4 reads its placements from that source.
-      Waits on a research pass that reads each region's scene-group Blacksmith point, as forging task 1.1 reads Mondstadt's, and names the forge source in Decisions.
+      Decided in Decisions: each region's forge is its `Blacksmith_<region>` building point in `sceneGroups/scene3`. Not ticked: forging reads Mondstadt's point alone (`getBlacksmithPlace`), so the verify's forging task 2.4 read is owed to that change.
 
 ## 4. Models
 
