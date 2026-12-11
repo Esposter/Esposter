@@ -33,11 +33,11 @@ The new name is a new package: the sequence above. The old name is kept: once th
 
 ## A removal
 
-No successor: the same `npm deprecate "<name>@*" "<why it is retired>" --otp=<code>`, and the package leaves the workspace in the commit that retires it.
+No successor, so the package leaves npm as well as the workspace, in the change that removes it: `npm unpublish <name> --force --otp=<code>` where npm allows it (below), and `npm deprecate "<name>@*" "<why it is retired>" --otp=<code>` where it refuses, with the unpublish retried once it would pass. The session reads whether npm still serves the name and whether the test passes, then hands the owner the one command, since the code is the owner's.
 
-## Unpublishing is the owner's call, never the default
+## What unpublishing costs, and when npm refuses it
 
-A rename or a removal ends in a deprecation. A name is unpublished only when the owner says so, because it cannot be undone: no version of it can ever be published again, and the name is open to anyone after a day, so a stranger could publish under a name that installs already ask for.
+A rename ends in a deprecation, since published versions still ask for the old name; a removal ends in an unpublish. It cannot be undone: no version of the name can ever be published again, and the name is open to anyone after a day, so a stranger could publish under a name an install still asks for.
 
 npm allows it only while every version is young and nothing depends on it, or while weekly downloads are few and nothing depends on it. Check the dependents first by scanning every published workspace package's versions for the name in `dependencies`, `peerDependencies`, `optionalDependencies` and `devDependencies`, since that is the check npm makes and a release of the dependent never clears it: every older version still names it. Then, in the same code window as the deprecation was, `npm unpublish <name> --force --otp=<code>`. A name with no dependents and only young versions is removed (the registry then answers 200 with an empty `versions`). A name that fails the test is refused with `E422` on the `DELETE` of its packument, and stays deprecated.
 
