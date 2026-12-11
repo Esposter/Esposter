@@ -135,7 +135,7 @@ import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface
 import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
 import { Group, Vector3 } from "three";
-import { useSceneOwned } from "vue-threejs-headless";
+import { SceneNoAreaError, useSceneOwned } from "vue-threejs-headless";
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
@@ -252,6 +252,11 @@ const { inventory, wallet } = storeToRefs(worldSessionStore);
 const onReady = () => {
   markWorldReady();
   emit("ready");
+};
+// A canvas with no area draws nothing, so it is not ready: it waits for a box with area. Any other canvas error means
+// The world cannot start, which is ready all the same
+const onCanvasError = (error: unknown) => {
+  if (!(error instanceof SceneNoAreaError)) onReady();
 };
 start(
   {
@@ -978,7 +983,7 @@ useWorldSaveSync({
       @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
       @drown="respawnParty()"
       @enter-combat="events.emit('enterCombat')"
-      @error="onReady()"
+      @error="onCanvasError"
       @leave-combat="events.emit('leaveCombat')"
       @loop="liftTeleport()"
       @ready="onReady()"

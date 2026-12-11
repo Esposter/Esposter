@@ -179,6 +179,54 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
   );
 
   test(
+    "is not ready paused in a host of no height, since a canvas with no area draws nothing",
+    async () => {
+      expect.hasAssertions();
+
+      // A host with no height: the world's canvas takes its box from it and has no area to draw on
+      const host = appendPage("0px");
+      const onReady = vi.fn<() => void>();
+      const since = performance.now();
+      await render(WorldScreen, {
+        attrs: { onReady },
+        container: host,
+        global: globalOptions,
+        props: { ...props, isPaused: true },
+      });
+      // The session mounts once the tables are read, and its canvas then lays out with no area
+      await waitForLoadStep("world-gate", since);
+      await waitForFrames(settleFrameCount);
+
+      expect(document.querySelector("canvas")).not.toBeNull();
+      expect(onReady).not.toHaveBeenCalled();
+    },
+    timeoutMs,
+  );
+
+  test(
+    "is ready once its host gets height, paused, after it had none",
+    async () => {
+      expect.hasAssertions();
+
+      const host = appendPage("0px");
+      const since = performance.now();
+      await render(WorldScreen, {
+        attrs: { onReady: readiness.resolve },
+        container: host,
+        global: globalOptions,
+        props: { ...props, isPaused: true },
+      });
+      await waitForLoadStep("world-gate", since);
+      await waitForFrames(settleFrameCount);
+      host.style.height = "100dvh";
+      await readiness.promise;
+
+      expectCanvasArea();
+    },
+    timeoutMs,
+  );
+
+  test(
     "held screen reads its tables and mounts no session",
     async () => {
       expect.hasAssertions();

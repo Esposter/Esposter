@@ -43,6 +43,7 @@ describe(createSceneLoop, () => {
       SceneRenderMode.Manual,
     );
 
+    loop.resize({ height: 1, width: 1 });
     loop.advance();
 
     expect(later).not.toHaveBeenCalled();

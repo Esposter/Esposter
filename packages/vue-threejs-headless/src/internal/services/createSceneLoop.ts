@@ -30,6 +30,9 @@ export const createSceneLoop = (
   let previous: number | undefined;
   let isReadyPending = true;
   let isCameraMissingReported = false;
+  // Whether the canvas's box has area as of its last resize. A frame with none runs nothing: a canvas that is not on
+  // Screen runs no callback and draws nothing
+  let hasArea = false;
   // Keyed by name and message, so a callback that throws the same error on every frame is reported once
   const reported = new Set<unknown>();
 
@@ -69,7 +72,8 @@ export const createSceneLoop = (
   // A resize sets the renderer's size and every mounted camera's aspect, with no debounce. A box with no area
   // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN, and says so by returning false
   const resize = ({ height, width }: { height: number; width: number }): boolean => {
-    if (!(height > 0 && width > 0)) return false;
+    hasArea = height > 0 && width > 0;
+    if (!hasArea) return false;
 
     size.height = height;
     size.width = width;
@@ -81,6 +85,8 @@ export const createSceneLoop = (
   };
   // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
   const runFrame = (): void => {
+    if (!hasArea) return;
+
     // A device pixel ratio that changed (a window moved to another screen) resizes the drawing buffer at the new ratio
     if (readPixelRatio() !== size.pixelRatio)
       runIsolated(() => {

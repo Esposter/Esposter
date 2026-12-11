@@ -37,6 +37,7 @@ Each canvas has one loop. In always mode the renderer is handed the frame functi
 - The ready signal fires once, after the first frame that drew. A manual canvas draws its owed frame when it becomes ready, with no timer. Switching from manual to always hands the renderer the frame, so the next tick draws the owed frame by construction.
 - A renderer that fails to be made is logged and emitted as an `error` event, so a host that waits on its canvas can move on.
 - A frame with no active camera draws nothing and reports `SceneCameraMissingError` through `onError`, once until a frame draws.
+- A frame with no area runs no callback, draws nothing and is not ready. A canvas whose box has no area is not on screen, so it runs nothing until a resize gives it area; the owed ready signal and frame then come with that first frame.
 - A frame callback that throws goes to `onError`, and the loop keeps ticking.
 
 A host's frame does not re-render any component, since a frame writes no reactive state. The per-frame values are plain fields on the objects and the size, which a template never reads.
