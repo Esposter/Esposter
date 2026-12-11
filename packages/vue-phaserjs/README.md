@@ -27,11 +27,21 @@ pnpm i vue-phaserjs @esposter/shared parse-tmx vue phaser pinia
 
 Check: the install ends with no peer or version conflict, and `package.json` lists `vue-phaserjs`.
 
-2. Add these type declaration files. The editor shows intellisense for scene keys and custom plugins.
+2. If the app is a virtual-DOM app (`createApp`), install Vue's Vapor interop plugin before it mounts. This package compiles with Vapor.
+
+```ts
+import { createApp, vaporInteropPlugin } from "vue";
+
+createApp(App).use(vaporInteropPlugin).mount("#app");
+```
+
+Check: the app mounts and the `Game` component renders its slot.
+
+3. Add these type declaration files. The editor shows intellisense for scene keys and custom plugins.
    - [`phaser.d.ts`](https://github.com/Esposter/Esposter/blob/main/apps/web/app/types/phaser.d.ts) narrows the scene key types.
    - [`vue-phaserjs.d.ts`](https://github.com/Esposter/Esposter/blob/main/apps/web/app/types/vue-phaserjs.d.ts) provides the custom plugin types.
 
-3. Create a component from this code. The page shows the text `Hello`.
+4. Create a component from this code. The page shows the text `Hello`.
 
 ```vue
 <script setup lang="ts">
