@@ -5,14 +5,14 @@ import { getTsdownConfigurationNode } from "#src/services/getTsdownConfiguration
 import { readPackageManifest } from "#src/services/readPackageManifest";
 import { mergeConfig } from "tsdown";
 
-const { devDependencies } = readPackageManifest();
-// The bootstrap package: private, never published, and its dist imports nothing but its own `devDependencies`, so
+const { dependencies, devDependencies } = readPackageManifest();
+// The bootstrap package: private, never published, and its dist imports nothing but what its own manifest declares, so
 // Everything stays external, `devDependencies` included.
 const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationNode(), {
-  // The base derives `onlyImport` from the manifest's runtime dependency fields, and this package declares none,
-  // So the gate would reject every import it makes. `mergeConfig` replaces a colliding array outright rather
-  // Than merging it — `plugins` is the one exception — so the whole list is stated here.
-  deps: { neverBundle: true, onlyImport: getPackagePatterns(Object.keys(devDependencies ?? {})) },
+  // The base derives `onlyImport` from the manifest's runtime dependency fields, and most of what this package's dist
+  // Imports is a `devDependencies` entry, so the gate would reject it. `mergeConfig` replaces a colliding array
+  // Outright rather than merging it — `plugins` is the one exception — so the whole list is stated here.
+  deps: { neverBundle: true, onlyImport: getPackagePatterns(Object.keys({ ...dependencies, ...devDependencies })) },
   // The `oxfmt/`, `types/` and `vitest/` trees are published surface no bundle produces, and generating an
   // `exports` field is what encapsulates a package: without these, every `@esposter/configuration/oxfmt`
   // Import — the formatter's settings the root config and every
@@ -32,6 +32,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationNode()
       "./generate-exports": "./src/services/generateExports.ts",
       "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
       "./read-exports-generation": "./src/services/readExportsGeneration.ts",
+      "./read-package-manifest": "./src/services/readPackageManifest.ts",
       "./types/global.d.ts": "./types/global.d.ts",
       "./vitest/*": "./vitest/*",
     },
