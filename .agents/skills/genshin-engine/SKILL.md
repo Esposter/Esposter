@@ -20,7 +20,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - **A world system lives in its own composable; the screen only composes them** — `references/world-systems.md`.
 - **The engine has no Vue, no store and no DOM beyond a canvas, and no place** — `references/package-boundary.md`.
 - **A generator is pure and seeded, and returns typed arrays** — `references/generators.md`.
-- **Nothing allocates per vertex or per frame** — `references/generators.md`.
+- **Nothing allocates per vertex or per frame, and no frame rewrites what did not change** — `references/generators.md`.
 - **Every generator and per-frame selection is benched at two scales or more** — `references/generators.md`.
 - **Light is shared uniforms, and the sky writes them** — `references/lighting.md`.
 - **Environment surfaces use `createToonMaterial` over the world's one ramp texture** — `references/lighting.md`.
