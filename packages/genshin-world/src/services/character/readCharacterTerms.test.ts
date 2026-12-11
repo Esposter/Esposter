@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(readCharacterTerms, () => {
   const characterId = 1;
-  const termsText = "terms";
+  const termsText = "a";
 
   test("terms are read from the pack's terms file as they decode", async () => {
     expect.hasAssertions();

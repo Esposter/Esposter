@@ -8,14 +8,14 @@ import { describe, expect, test } from "vitest";
 describe(getTravelerConstellations, () => {
   const ELECTRO_DEPOT_ID = 1;
   const PYRO_DEPOT_ID = 2;
-  const CONSTELLATION = { descriptionTextId: "1", nameTextId: "1", paramList: [] };
-  const STELLA_FORTUNA = { itemId: 1, nameTextId: "1" };
+  const CONSTELLATION = { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] };
+  const STELLA_FORTUNA = { itemId: 1, nameTextId: "nameTextId" };
   const CONSTELLATION_KIT: CharacterConstellationKit = {
     characterId: 1,
     depots: [
       { constellations: [CONSTELLATION], depotId: ELECTRO_DEPOT_ID, stellaFortuna: STELLA_FORTUNA },
       {
-        constellations: [{ ...CONSTELLATION, nameTextId: "2" }],
+        constellations: [{ ...CONSTELLATION, nameTextId: " " }],
         depotId: PYRO_DEPOT_ID,
         stellaFortuna: { ...STELLA_FORTUNA, itemId: 2 },
       },
