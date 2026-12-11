@@ -37,7 +37,8 @@ description: Apply when creating, updating or referencing any spec, design, prop
 2. Validate: `pnpm exec openspec validate <id> --strict --no-interactive`.
 3. Check the scenarios: `pnpm -C scripts exec vitest run src/services/openspec`. Every scenario reads as an optional GIVEN, one WHEN and one THEN, with AND after any of them.
 4. Each task names the test it writes first, and each scenario is that test's name in the suite it lands in; `scripts/src/workspace/docs/openspecScenarioTasks.test.ts` holds the tasks and the delta to each other, and `scripts/src/workspace/docs/openspecTickedTasks.test.ts` holds a ticked task's quoted scenario to a test of that title (`references/spec-tests.md`).
-5. Once it ships: `pnpm exec openspec archive <id> --yes`. The archive merges the deltas into `openspec/specs/`, and the capability's `design.md` is rewritten as built in the same change (`references/page-shapes.md`, "Lifecycle map").
+5. **A task is ticked in the commit that does its work.** The box is the only record that it is done, and no test finds finished work left unticked. A task whose work is in while its Verify clause still waits says on what: a waits marker where the blocker is another change's task (`references/change-metadata.md`), a note on the task otherwise.
+6. Once it ships: `pnpm exec openspec archive <id> --yes`. The archive merges the deltas into `openspec/specs/`, and the capability's `design.md` is rewritten as built in the same change (`references/page-shapes.md`, "Lifecycle map").
 
 ## Rules
 
