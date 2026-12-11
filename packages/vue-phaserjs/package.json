@@ -58,6 +58,7 @@
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
     "@vue/test-utils": "catalog:",
+    "happy-dom": "catalog:",
     "tsdown": "catalog:"
   },
   "peerDependencies": {

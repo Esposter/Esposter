@@ -2198,6 +2198,9 @@ importers:
       '@vue/test-utils':
         specifier: 'catalog:'
         version: 2.6.0(@vue/compiler-dom@3.6.0-rc.18)(vue@3.6.0-rc.18(typescript@6.0.3))
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
       tsdown:
         specifier: 'catalog:'
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.10)(publint@0.3.25)(tsrs@7.1.0-rc.3)(typescript@6.0.3)
