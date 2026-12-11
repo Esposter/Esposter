@@ -8,6 +8,7 @@ import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
 import { takeOne } from "@esposter/shared";
 import { createPinia } from "pinia";
+import { WebGPURenderer } from "three/webgpu";
 import { beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
@@ -47,6 +48,25 @@ const waitForLoadStep = (name: string, since: number): Promise<void> =>
     });
     observer.observe({ type: "measure" });
   });
+
+// A page of the given height, which the world's canvas takes its box from, removed once the case finishes
+const appendPage = (height: string): HTMLElement => {
+  const pageElement = document.createElement("div");
+  pageElement.style.height = height;
+  document.body.append(pageElement);
+  onTestFinished(() => {
+    pageElement.remove();
+  });
+
+  return pageElement;
+};
+// Asserts the page's canvas has an area, which a canvas with none cannot draw on
+const expectCanvasArea = (): void => {
+  const { height, width } = document.querySelector("canvas")?.getBoundingClientRect() ?? { height: 0, width: 0 };
+
+  expect(height).toBeGreaterThan(0);
+  expect(width).toBeGreaterThan(0);
+};
 
 const waitForFrames = async (frameCount: number): Promise<void> => {
   for (let frame = 0; frame < frameCount; frame++)
@@ -130,13 +150,30 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
     async () => {
       expect.hasAssertions();
 
+      // The page's full height, which the world fills, so the canvas has an area to draw on
+      const host = appendPage("100dvh");
+      const renderSpy = vi.spyOn(WebGPURenderer.prototype, "render");
+      onTestFinished(() => {
+        renderSpy.mockRestore();
+      });
       await render(WorldScreen, {
         attrs: { onReady: readiness.resolve },
+        container: host,
         global: globalOptions,
         props: { ...props, isPaused: true },
       });
+      await readiness.promise;
 
-      await expect(readiness.promise).resolves.toBeUndefined();
+      // Ready on a drawn canvas: it has an area, and frames were drawn for its load
+      expectCanvasArea();
+      const framesAtReady = renderSpy.mock.calls.length;
+
+      expect(framesAtReady).toBeGreaterThan(0);
+
+      // Then the paused world draws no further frame
+      await waitForFrames(settleFrameCount);
+
+      expect(renderSpy).toHaveBeenCalledTimes(framesAtReady);
     },
     timeoutMs,
   );
@@ -161,9 +198,16 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
     async () => {
       expect.hasAssertions();
 
+      // The page's full height, which the world fills, so the session's canvas has an area to draw on
+      const host = appendPage("100dvh");
+      const renderSpy = vi.spyOn(WebGPURenderer.prototype, "render");
+      onTestFinished(() => {
+        renderSpy.mockRestore();
+      });
       const tablesRead = waitForLoadStep("world-gate", performance.now());
       const { rerender } = await render(WorldScreen, {
         attrs: { onReady: readiness.resolve },
+        container: host,
         global: globalOptions,
         props: { ...props, isHeld: true, isPaused: true },
       });
@@ -172,6 +216,10 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
       await readiness.promise;
 
       expect(document.querySelector("canvas")).not.toBeNull();
+
+      expectCanvasArea();
+
+      expect(renderSpy).not.toHaveBeenCalledTimes(0);
     },
     timeoutMs,
   );
@@ -220,7 +268,11 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
       });
       await readiness.promise;
 
-      expect(readLoadStepEnd("terrain", since)).toBeGreaterThanOrEqual(readLoadStepEnd("regions", since));
+      // A terrain step never measured reads negative infinity, which passes any comparison, so it must be finite
+      const terrainEnd = readLoadStepEnd("terrain", since);
+
+      expect(Number.isFinite(terrainEnd)).toBe(true);
+      expect(terrainEnd).toBeGreaterThanOrEqual(readLoadStepEnd("regions", since));
     },
     timeoutMs,
   );

@@ -3,7 +3,7 @@ import type { Ref } from "vue";
 
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { getResultAsync, noop } from "@esposter/shared";
-import { whenever } from "@vueuse/core";
+import { useRafFn, whenever } from "@vueuse/core";
 import { ref } from "vue";
 
 interface SceneReadyOptions {
@@ -27,6 +27,12 @@ export const useSceneReady = ({
   postPipeline,
 }: SceneReadyOptions) => {
   const isTerrainSettled = ref(false);
+  // The terrain's selection and the regions' reads run in the frame, so a paused world's load moves only on the frames
+  // It is asked for. While paused and not yet ready, one is asked for each animation tick, and the pump stops at ready,
+  // So a paused world draws only the frames its load needs
+  const { pause: stopLoadFrames } = useRafFn(() => {
+    if (checkIsPaused()) advance();
+  });
   whenever(
     () => isTerrainSettled.value && isRegionDataSettled.value,
     async () => {
@@ -35,14 +41,11 @@ export const useSceneReady = ({
       // Ready
       await getResultAsync(async () => {
         if (!postPipeline.value) return;
-        const compiled = postPipeline.value.compileAsync();
-        // The compile waits on the next frame, and a world paused under the opening draws only the frames it is asked
-        // For, so a paused world asks for that frame; a running world draws it anyway, and its canvas refuses `advance`
-        if (checkIsPaused()) advance();
-        await measureLoadStep("compile", compiled);
+        await measureLoadStep("compile", postPipeline.value.compileAsync());
       }).match(noop, (error) => {
         console.error("The Windrise post pipeline failed to compile", error);
       });
+      stopLoadFrames();
       onReady();
     },
     { once: true },
