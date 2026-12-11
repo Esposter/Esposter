@@ -1,15 +1,17 @@
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { BlossomClaimResinMap } from "#src/services/originalResin/BlossomClaimResinMap";
 import { computeBlossomClaimOffers } from "#src/services/originalResin/computeBlossomClaimOffers";
-import { CONDENSED_RESIN_CLAIM_COUNT } from "#src/services/originalResin/constants";
+import { CONDENSED_RESIN_CLAIM_COUNT, WEEKLY_BOSS_CHEAP_RESIN } from "#src/services/originalResin/constants";
 import { describe, expect, test } from "vitest";
 
 describe(computeBlossomClaimOffers, () => {
   test("a ley line or a domain offers one claim, two claims at twice the price, or a Condensed Resin for its three", () => {
     expect.hasAssertions();
 
+    const claimResin = BlossomClaimResinMap[BlossomKind.LeyLine];
     const offers = [
-      { claimCount: 1, condensedResinCount: 0, resin: 20 },
-      { claimCount: 2, condensedResinCount: 0, resin: 40 },
+      { claimCount: 1, condensedResinCount: 0, resin: claimResin },
+      { claimCount: 2, condensedResinCount: 0, resin: 2 * claimResin },
       { claimCount: CONDENSED_RESIN_CLAIM_COUNT, condensedResinCount: 1, resin: 0 },
     ];
 
@@ -21,10 +23,10 @@ describe(computeBlossomClaimOffers, () => {
     expect.hasAssertions();
 
     expect(computeBlossomClaimOffers(BlossomKind.NormalBoss, 0)).toStrictEqual([
-      { claimCount: 1, condensedResinCount: 0, resin: 40 },
+      { claimCount: 1, condensedResinCount: 0, resin: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     ]);
     expect(computeBlossomClaimOffers(BlossomKind.WeeklyBoss, 0)).toStrictEqual([
-      { claimCount: 1, condensedResinCount: 0, resin: 30 },
+      { claimCount: 1, condensedResinCount: 0, resin: WEEKLY_BOSS_CHEAP_RESIN },
     ]);
   });
 });
