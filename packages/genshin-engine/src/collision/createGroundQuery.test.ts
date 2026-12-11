@@ -7,7 +7,7 @@ describe(createGroundQuery, () => {
   test("reads a height with one height sample, where the normal's slope takes four more", () => {
     expect.hasAssertions();
 
-    const getHeight = vi.fn(() => 2);
+    const getHeight = vi.fn<(x: number, z: number) => number>(() => 2);
     const { getHeight: readHeight } = createGroundQuery(getHeight, WATER_LEVEL);
 
     expect(readHeight(0, 0)).toBe(2);

@@ -4,9 +4,6 @@ import { computeWindrisePlants } from "#src/services/windrise/computeWindrisePla
 import { GroundLayer } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
-// The key of the tile at column 3 and row -2: the terrain grid's index offset is 2 ** 19 and its span 2 ** 20
-const TILE_KEY = 2 ** 19 + 3 + (2 ** 19 - 2) * 2 ** 20;
-
 const createGround = (): WindrisePlantsGround => ({
   getHeight: (x, z) => x * 0.1 + z * 0.05,
   getWeights: () => ({
@@ -21,6 +18,9 @@ const createGround = (): WindrisePlantsGround => ({
 });
 
 describe(computeWindrisePlants, () => {
+  // The key of the tile at column 3 and row -2: the terrain grid's index offset is 2 ** 19 and its span 2 ** 20
+  const TILE_KEY = 2 ** 19 + 3 + (2 ** 19 - 2) * 2 ** 20;
+
   test("a tile's flowers keep the pinned count, matrix and colour", () => {
     expect.hasAssertions();
 

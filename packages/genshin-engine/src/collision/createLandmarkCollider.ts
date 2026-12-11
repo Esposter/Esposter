@@ -103,7 +103,8 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       const stride = radius * SPHERE_CAST_STRIDE_SHARE;
       const strideCount = Math.ceil(distance / stride);
       sphere.radius = radius;
-      // Every stride's sphere lies within the sweep's box grown by the radius, so a volume the box misses is no stride's
+      // Every stride's sphere lies within the sweep's box grown by the radius,
+      // So a volume the box misses is no stride's
       sweepEnd.copy(origin).addScaledVector(direction, distance);
       sweepBox.makeEmpty().expandByPoint(origin).expandByPoint(sweepEnd).expandByScalar(radius);
       sweptVolumes.length = 0;
