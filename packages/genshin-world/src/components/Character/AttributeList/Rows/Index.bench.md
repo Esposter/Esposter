@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 5aa09e0c9f
+- Commit: 4d9ff66613
 - Node: v26.15.0
 - OS: win32 10.0.26300 (x64)
 - CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
@@ -19,5 +19,5 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task                                | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| mount 1,000 rows                    | 1.00×   | 161.8088  | ±17.79% | 325.8579 | 20      |
-| mount 1,000 rows, then reverse them | 0.84×   | 192.5604  | ±16.27% | 370.5068 | 20      |
+| mount 1,000 rows                    | 1.00×   | 223.3023  | ±13.43% | 406.0090 | 20      |
+| mount 1,000 rows, then reverse them | 0.89×   | 251.3169  | ±4.40%  | 288.0733 | 20      |

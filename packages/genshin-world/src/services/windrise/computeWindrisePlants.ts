@@ -36,12 +36,18 @@ export const computeWindrisePlants = (
     waterLevel,
   });
   const plantColors = new Float32Array((points.length / 2) * 3);
-  const plantMatrices = placeTilePlants(points, key, size, getHeight, (plantIndex, random) => {
-    // The terrain worker draws these and loads no package but three, so the colour is picked here, not by a shared
-    // Helper. It is drawn after the scale, the order the plants have always been drawn in
-    const plantScale = MathUtils.lerp(FLOWER_MIN_SIZE, FLOWER_MAX_SIZE, random());
-    flowerColors[Math.floor(random() * flowerColors.length)]?.toArray(plantColors, plantIndex * 3);
-    return plantScale;
+  const plantMatrices = placeTilePlants({
+    drawPlant: (plantIndex, random) => {
+      // The terrain worker draws these and loads no package but three, so the colour is picked here, not by a shared
+      // Helper. It is drawn after the scale, the order the plants have always been drawn in
+      const plantScale = MathUtils.lerp(FLOWER_MIN_SIZE, FLOWER_MAX_SIZE, random());
+      flowerColors[Math.floor(random() * flowerColors.length)]?.toArray(plantColors, plantIndex * 3);
+      return plantScale;
+    },
+    getHeight,
+    key,
+    points,
+    size,
   });
   return { plantColors, plantMatrices };
 };

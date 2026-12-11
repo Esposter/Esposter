@@ -4,14 +4,16 @@ import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { describe, test } from "vitest";
 import { createApp, defineComponent, h, nextTick, ref, vaporInteropPlugin } from "vue";
 
-// A list of this many rows, the list the render gate reads
+// The render benchmark the Vapor migration design names for genshin-world: a list of this many rows
 const ROW_COUNT = 1000;
 const ITERATIONS = 20;
+// Built once, outside the timed runs: the rows are read-only, so every run passes the same list
+const rows = Array.from({ length: ROW_COUNT }, (_value, index) => ({ label: `row ${index}`, value: "" }));
 
-// Each run mounts its own list in a fresh element and unmounts it, so no run reads another's rows. The list is drawn
-// The way the visual suite draws a component: inside a virtual-DOM element, through the interop plugin
+// Each timed run mounts its own list in a fresh element, reverses it when asked, and unmounts it, so no run reads
+// Another's rows. The list is drawn the way the visual suite draws a component: inside a virtual-DOM element, through
+// The interop plugin
 const mountRows = async (isReversed: boolean) => {
-  const rows = Array.from({ length: ROW_COUNT }, (_value, index) => ({ label: `row ${index}`, value: "" }));
   const attributeRows = ref(rows);
   const element = window.document.createElement("div");
   const app = createApp(

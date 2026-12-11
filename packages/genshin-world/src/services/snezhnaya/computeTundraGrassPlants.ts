@@ -38,7 +38,11 @@ export const computeTundraGrassPlants = (
     spacing: TUNDRA_GRASS_SPACING,
     waterLevel,
   });
-  return placeTilePlants(points, key, size, getHeight, (_plantIndex, random) =>
-    MathUtils.lerp(TUNDRA_GRASS_MIN_SIZE, TUNDRA_GRASS_MAX_SIZE, random()),
-  );
+  return placeTilePlants({
+    drawPlant: (_plantIndex, random) => MathUtils.lerp(TUNDRA_GRASS_MIN_SIZE, TUNDRA_GRASS_MAX_SIZE, random()),
+    getHeight,
+    key,
+    points,
+    size,
+  });
 };
