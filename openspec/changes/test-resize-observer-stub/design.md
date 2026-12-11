@@ -6,8 +6,8 @@ Decides whether the two `ResizeObserver` stand-ins in `apps/web` stay apart or b
 
 The two classes are not the same stand-in, so merging them is a contract change rather than a deletion:
 
-- `stubResizeObserver` calls `observe(callback)` in its constructor, and its instance `observe()` is empty. A test gets the callback from the spy's `mock.calls` and reports a box by calling it itself.
-- `stubGridWidth` keeps the callback on the instance, and its `observe(target)` builds an entry with the given width and the observed `target`, then calls the callback on a microtask. The grid's suites never see the callback.
+- `stubResizeObserver`'s instance `observe()` is empty, so a test reads the callback from the spy's `mock.calls` and reports a box itself.
+- The grid's suites never see `stubGridWidth`'s callback.
 
 A merged helper must hand the spy the target, because `stubGridWidth` needs the element to build its entry. That changes what `stubResizeObserver`'s spy receives, and the suites that read `mock.calls` depend on its current shape.
 
