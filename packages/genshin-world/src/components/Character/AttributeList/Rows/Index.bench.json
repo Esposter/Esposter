@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "src/components/Character/AttributeList/Rows/Index.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 161.80881500000012,
+              "name": "mount 1,000 rows",
+              "p99": 325.8579220000008,
+              "rme": 17.790023914626907,
+              "sampleCount": 20
+            },
+            {
+              "mean": 192.56042500000007,
+              "name": "mount 1,000 rows, then reverse them",
+              "p99": 370.50679000000093,
+              "rme": 16.267125368707124,
+              "sampleCount": 20
+            }
+          ],
+          "fullName": "attributeRows > a list of 1,000 rows"
+        }
+      ]
+    }
+  ]
+}
