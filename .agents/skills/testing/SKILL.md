@@ -71,6 +71,10 @@ Environment and running:
 
 Every literal, id, date, path and fixture a test writes is that skill's: the canonical values, dates computed from the epoch, the three checks a string literal passes, and the shared-data shapes. This page assumes them.
 
+## Warnings a suite prints
+
+- **A warning or logged error from a suite is a defect, and the noisiest is traced first.** It buries the failure being diagnosed. Find where it starts and fix that, the test where its setup is unrealistic and the code where the behaviour is wrong; never silence or filter it.
+
 ## Assertions
 
 - **`toStrictEqual` always**, exact counts, and `arrayContaining` never for an argv or an ordered sequence (`references/assertions.md`).
