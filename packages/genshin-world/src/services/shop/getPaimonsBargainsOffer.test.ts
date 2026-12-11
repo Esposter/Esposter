@@ -7,18 +7,18 @@ import { describe, expect, test } from "vitest";
 
 describe(getPaimonsBargainsOffer, () => {
   const rotation: PaimonsBargainsRotation = {
-    blackcliffWeaponIds: [11_408, 12_408, 13_404, 14_408, 15_408],
+    blackcliffWeaponIds: [21, 22, 23, 24, 25],
     characterGoodIds: [41, 42],
     characterPairs: [
-      [10_000_020, 10_000_021],
-      [10_000_032, 10_000_006],
-      [10_000_014, 10_000_015],
-      [10_000_031, 10_000_023],
-      [10_000_024, 10_000_034],
-      [10_000_027, 10_000_025],
+      [1, 2],
+      [3, 4],
+      [5, 6],
+      [7, 8],
+      [9, 10],
+      [11, 12],
     ],
     characterPrice: { buyLimit: 2, costs: [{ count: 5, itemId: 221 }], refresh: ShopRefresh.Monthly },
-    royalWeaponIds: [11_404, 12_404, 13_408, 14_404, 15_404],
+    royalWeaponIds: [31, 32, 33, 34, 35],
     weaponGoodIds: [51, 52, 53, 54, 55],
     weaponPrice: { buyLimit: 3, costs: [{ count: 4, itemId: 221 }], refresh: ShopRefresh.Monthly },
   };
@@ -30,7 +30,7 @@ describe(getPaimonsBargainsOffer, () => {
       getPaimonsBargainsOffer(rotation, monthInstant(index + 1)),
     );
 
-    // January is Fischl and Xiangling, the fourth pair, and the six pairs come round again after six months
+    // January is the fourth pair, and the six pairs come round again after six months
     expect(offers.map(({ characterIds }) => characterIds)).toStrictEqual(
       [3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2].map((pairIndex) => rotation.characterPairs[pairIndex]),
     );
