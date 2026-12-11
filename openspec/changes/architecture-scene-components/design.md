@@ -233,7 +233,7 @@ The prompt a press acts on is dispatched by the interaction store (`store/intera
 
 #### Session root concern map
 
-The root, `components/World/Session/Index.vue`, is 1,470 lines: a script of 908 lines through `</script>`, a template of 509 (910 to 1418) and a style block of 52. The rows below partition every line exactly once. Line ranges are those of the file as the map was taken, before the three screen slices marked "moved" below left it. The root is now 1,435 lines: a script of 906 lines through `</script>`, a template of 476 (908 to 1383) and a style block of 52 (1385 to 1435); the template ranges below are the map's and have shifted with it. A composable's keys are the arguments its call takes, counted from the call. Every store named here owns its own state; a row that names a composable's return values means the composable holds them, not a store.
+The root, `components/World/Session/Index.vue`, is 1,470 lines: a script of 908 lines through `</script>`, a template of 509 (910 to 1418) and a style block of 52. The rows below partition every line exactly once. Line ranges are those of the file as the map was taken, before the three screen slices marked "moved" below left it. The root is now 1,437 lines: a script of 907 lines through `</script>`, a template of 477 (909 to 1385) and a style block of 51 (1387 to 1437); the template ranges below are the map's and have shifted with it. A composable's keys are the arguments its call takes, counted from the call. Every store named here owns its own state; a row that names a composable's return values means the composable holds them, not a store.
 
 Script concerns:
 
