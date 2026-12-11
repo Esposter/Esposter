@@ -8,42 +8,6 @@ import { config } from "@vue/test-utils";
 import { afterAll, afterEach, beforeEach, vi } from "vitest";
 import { vaporInteropPlugin } from "vue";
 
-// The node environment has no storage at all: the shared Vitest configuration switches node's own Web Storage
-// Off, so the `afterEach` clear below — which every file here runs, whichever environment it is in — would die
-// On the missing global. The nuxt environment needs nothing: happy-dom's own working `Storage`
-// Lands on the global, so the assignment is **guarded** rather than unconditional. Assigning over it
-// Would throw `Cannot set property localStorage of #<GlobalWindow> which has only a getter`, because a DOM
-// Global assigned here reaches the window itself, and take down every suite in the environment at load.
-class MemoryStorage implements Storage {
-  get length() {
-    return this.#store.size;
-  }
-
-  readonly #store = new Map<string, string>();
-
-  clear() {
-    this.#store.clear();
-  }
-
-  getItem(key: string) {
-    return this.#store.get(key) ?? null;
-  }
-
-  key(index: number) {
-    return [...this.#store.keys()][index] ?? null;
-  }
-
-  removeItem(key: string) {
-    this.#store.delete(key);
-  }
-
-  setItem(key: string, value: string) {
-    this.#store.set(key, value);
-  }
-}
-
-globalThis.localStorage ??= new MemoryStorage();
-globalThis.sessionStorage ??= new MemoryStorage();
 // Every mount a suite makes is a virtual-DOM tree, so Vue's interop plugin is installed on each one: a Vapor component
 // Mounted in it renders, and a virtual-DOM component inside a Vapor one does too. A virtual-DOM component is unchanged.
 // @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the install once no suite mounts a Vapor component
@@ -164,9 +128,12 @@ afterEach(
   async () => {
     const { waitForSynchronizedFunctions } = await import("@esposter/shared");
     await waitForSynchronizedFunctions();
-    globalThis.localStorage.clear();
-    globalThis.sessionStorage.clear();
+    // The node environment has no storage global, so only a DOM environment has anything to clear
     if (checkIsServer()) vi.useRealTimers();
+    else {
+      globalThis.localStorage.clear();
+      globalThis.sessionStorage.clear();
+    }
   },
   Temporal.Duration.from({ seconds: 10 }).total("milliseconds"),
 );
