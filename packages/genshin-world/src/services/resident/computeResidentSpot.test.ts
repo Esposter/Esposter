@@ -6,7 +6,14 @@ import { DAY_SPOT, NIGHT_SPOT } from "#src/services/resident/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeResidentSpot, () => {
-  const RESIDENT: Resident = { areaId: "1", day: DAY_SPOT, id: "1", nameTextId: "1", night: NIGHT_SPOT, talkId: "1" };
+  const RESIDENT: Resident = {
+    areaId: "areaId",
+    day: DAY_SPOT,
+    id: "id",
+    nameTextId: "nameTextId",
+    night: NIGHT_SPOT,
+    talkId: "talkId",
+  };
 
   test("keeps the day spot from six in the morning until seven at night, and the night spot either side", () => {
     expect.hasAssertions();
