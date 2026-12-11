@@ -17,7 +17,7 @@ import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 
 describe(unequipArtifactToBag, () => {
-  const variantName = "Four Affix Flower Piece";
+  const variantName = " ";
   const variantDefinition: ItemDefinition = { ...FLOWER_ITEM_DEFINITION, id: 102, name: variantName };
   const flowerPiece = {
     itemId: 101,
@@ -37,7 +37,7 @@ describe(unequipArtifactToBag, () => {
   } satisfies ReliquaryPieceData;
   const options = {
     itemRooms,
-    names: { "101": "Flower Piece", "102": variantName },
+    names: { "101": "name", "102": variantName },
     reliquarySets: [
       { id: 1, nameTextId: "1", needCounts: [2, 4], pieces: [flowerPiece, variantPiece] },
     ] satisfies ReliquarySetData[],
