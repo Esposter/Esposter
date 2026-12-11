@@ -1,6 +1,8 @@
 import type { PlantedTerrainTile } from "#src/models/shared/PlantedTerrainTile";
 import type { WindrisePlantsGround } from "#src/models/windrise/WindrisePlantsGround";
 
+import { placeTilePlants } from "#src/services/shared/placeTilePlants";
+import { scatterTilePoints } from "#src/services/shared/scatterTilePoints";
 import {
   FLOWER_CANDIDATE_COUNT,
   FLOWER_COLORS,
@@ -8,25 +10,13 @@ import {
   FLOWER_MIN_GRASS,
   FLOWER_MIN_SIZE,
   FLOWER_SPACING,
-  UP,
 } from "#src/services/windrise/constants";
 import { getSlope } from "#src/services/windrise/getSlope";
-import {
-  computeScatterPoints,
-  createSeededRandom,
-  getTerrainTileColumn,
-  getTerrainTileRow,
-  GroundLayer,
-  takeOne,
-} from "genshin-engine/terrainWorker";
-import { Color, MathUtils, Matrix4, Quaternion, Vector3 } from "three";
+import { GroundLayer } from "genshin-engine/terrainWorker";
+import { Color, MathUtils } from "three";
 
 // Converted to the linear working space once
 const flowerColors = FLOWER_COLORS.map((flowerColor) => new Color(flowerColor));
-const matrix = new Matrix4();
-const rotation = new Quaternion();
-const scale = new Vector3();
-const translation = new Vector3();
 // Windrise's flowers on one finest tile, scattered over its square where the ground is grass above the water, the
 // Tile's key their seed, so the same tile always grows the same flowers. Each stands on the ground, turned and sized
 // At random, in one of the palette's colours
@@ -35,36 +25,23 @@ export const computeWindrisePlants = (
   size: number,
   { getHeight, getWeights, waterLevel }: WindrisePlantsGround,
 ): Pick<PlantedTerrainTile, "plantColors" | "plantMatrices"> => {
-  const left = getTerrainTileColumn(key) * size;
-  const back = getTerrainTileRow(key) * size;
-  const points = computeScatterPoints({
+  const points = scatterTilePoints({
     candidateCount: FLOWER_CANDIDATE_COUNT,
-    checkIsAccepted: (x, z) => {
-      const worldX = left + x;
-      const worldZ = back + z;
-      const height = getHeight(worldX, worldZ);
-      if (height < waterLevel) return false;
-      const weights = getWeights(height, getSlope(getHeight, worldX, worldZ), worldX, worldZ);
-      return weights[GroundLayer.Grass] >= FLOWER_MIN_GRASS;
-    },
-    seed: key,
+    checkIsGround: (height, worldX, worldZ) =>
+      getWeights(height, getSlope(getHeight, worldX, worldZ), worldX, worldZ)[GroundLayer.Grass] >= FLOWER_MIN_GRASS,
+    getHeight,
+    key,
     size,
     spacing: FLOWER_SPACING,
+    waterLevel,
   });
-  const plantCount = points.length / 2;
-  const plantMatrices = new Float32Array(plantCount * 16);
-  const plantColors = new Float32Array(plantCount * 3);
-  const random = createSeededRandom(key + 1);
-  for (let plantIndex = 0; plantIndex < plantCount; plantIndex++) {
-    const x = takeOne(points, plantIndex * 2);
-    const z = takeOne(points, plantIndex * 2 + 1);
-    translation.set(x, getHeight(left + x, back + z), z);
-    rotation.setFromAxisAngle(UP, random() * Math.PI * 2);
-    scale.setScalar(MathUtils.lerp(FLOWER_MIN_SIZE, FLOWER_MAX_SIZE, random()));
-    matrix.compose(translation, rotation, scale).toArray(plantMatrices, plantIndex * 16);
+  const plantColors = new Float32Array((points.length / 2) * 3);
+  const plantMatrices = placeTilePlants(points, key, size, getHeight, (plantIndex, random) => {
     // The terrain worker draws these and loads no package but three, so the colour is picked here, not by a shared
-    // Helper
+    // Helper. It is drawn after the scale, the order the plants have always been drawn in
+    const plantScale = MathUtils.lerp(FLOWER_MIN_SIZE, FLOWER_MAX_SIZE, random());
     flowerColors[Math.floor(random() * flowerColors.length)]?.toArray(plantColors, plantIndex * 3);
-  }
+    return plantScale;
+  });
   return { plantColors, plantMatrices };
 };
