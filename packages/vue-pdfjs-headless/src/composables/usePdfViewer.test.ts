@@ -107,7 +107,7 @@ describe(usePdfViewer, () => {
   let editorManager: EditorManagerStub | undefined;
 
   // The observer the composable makes for its container, kept so a test can report a resize as a browser would
-  const { ResizeObserverStub, report: reportResize } = createResizeObserverStub();
+  const { report: reportResize, ResizeObserverStub } = createResizeObserverStub();
 
   const createEventBus = () => {
     const listeners = new Map<string, Listener[]>();

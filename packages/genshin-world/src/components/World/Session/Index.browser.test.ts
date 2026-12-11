@@ -54,7 +54,7 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?.classList.contains("faded") === true;
 
 // A session culls its instances in a compute pass, which three compiles only for a WebGPU backend: a runner whose
-// browser answers no WebGPU adapter falls back to WebGL2, whose shaders refuse the pass, and every case then hangs
+// Browser answers no WebGPU adapter falls back to WebGL2, whose shaders refuse the pass, and every case then hangs
 /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: this suite runs only in the browser test host
 Its skip is read when the suite is collected */
 const webGpuAdapter = await window.navigator.gpu?.requestAdapter();

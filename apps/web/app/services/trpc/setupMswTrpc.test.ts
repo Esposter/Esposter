@@ -51,7 +51,13 @@ export const setupMswTrpc = () => {
       url: `${request.method} ${request.url}`,
     });
     // A request its caller aborted is answered by no one, so the abort settles it
-    request.signal.addEventListener("abort", () => settleRequest(requestId), { once: true });
+    request.signal.addEventListener(
+      "abort",
+      () => {
+        settleRequest(requestId);
+      },
+      { once: true },
+    );
   });
   server.events.on("request:end", ({ requestId }) => {
     settleRequest(requestId);

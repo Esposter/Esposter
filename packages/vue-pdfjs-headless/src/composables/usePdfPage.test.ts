@@ -39,7 +39,7 @@ const createPage = (render: PDFPageProxy["render"]): PDFPageProxy =>
 
 describe(usePdfPage, () => {
   // The observer the composable makes for its canvas, kept so a test can report the canvas's width as a screen would
-  const { ResizeObserverStub, report } = createResizeObserverStub();
+  const { report, ResizeObserverStub } = createResizeObserverStub();
 
   const reportWidth = (width: number) => {
     report([{ contentRect: { width } }] as ResizeObserverEntry[]);

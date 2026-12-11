@@ -1,4 +1,5 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
+import type { RequestEvent } from "nuxt/server";
 
 import assetRoute from "#server/routes/assets/[bucket]/[...key].get";
 import { TEST_FILENAME } from "#server/routes/assets/[bucket]/constants.test";
@@ -12,7 +13,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 const createEvent = (bucket: string, key: string) => {
   const event = new H3Event(new Request(`${TEST_ORIGIN}/assets/${bucket}/${key}`));
   event.context.params = { bucket, key };
-  return event;
+  return event as unknown as RequestEvent;
 };
 
 describe("routes/assets/[bucket]/[...key]", () => {

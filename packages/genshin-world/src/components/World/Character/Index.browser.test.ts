@@ -36,32 +36,32 @@ const createFieldKitContext = (): KitContext => {
   return fieldKitContext as KitContext;
 };
 
+const renderCharacter = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
+  render(
+    defineComponent({
+      setup: () => () =>
+        h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
+          h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
+          h(WorldCharacterScene, {
+            body,
+            getGroundHeight: () => 0,
+            grassTrail: createGrassTrail(),
+            inputState,
+            isHeld: false,
+            isMoveHeld,
+            isOrbiting: false,
+            kitContext: createFieldKitContext(),
+            landmarkCollider: createLandmarkCollider(),
+            locomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
+            origin: new Vector3(),
+            waterLevel: -100,
+          }),
+        ]),
+    }),
+  );
+
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
-
-  const renderCharacter = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
-    render(
-      defineComponent({
-        setup: () => () =>
-          h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
-            h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
-            h(WorldCharacterScene, {
-              body,
-              getGroundHeight: () => 0,
-              grassTrail: createGrassTrail(),
-              inputState,
-              isHeld: false,
-              isMoveHeld,
-              isOrbiting: false,
-              kitContext: createFieldKitContext(),
-              landmarkCollider: createLandmarkCollider(),
-              locomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
-              origin: new Vector3(),
-              waterLevel: -100,
-            }),
-          ]),
-      }),
-    );
 
   test("the character walks under its move across the canvas's frames, with the camera behind it", async () => {
     expect.hasAssertions();
@@ -78,7 +78,7 @@ describe("worldCharacterScene", () => {
     await screen.unmount();
   });
 
-  test("Holding Tab stops the character walking", async () => {
+  test("holding Tab stops the character walking", async () => {
     expect.hasAssertions();
 
     const body = new Object3D();

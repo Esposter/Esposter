@@ -51,7 +51,7 @@ describe("characterModel", () => {
     await nextTick();
     const [characterMeshRead] = vi.mocked(readCharacterMesh).mock.results;
     assert.exists(characterMeshRead);
-    const characterMeshResult = await characterMeshRead.value;
+    const characterMeshResult: Awaited<ReturnType<typeof readCharacterMesh>> = await characterMeshRead.value;
     await nextTick();
 
     const characterMesh = characterMeshResult.match(
