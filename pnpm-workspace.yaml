@@ -202,15 +202,15 @@ catalog:
 
 catalogMode: strict
 
-# @TODO: https://github.com/renovatebot/renovate/discussions/48746 — replace with `catalog.unused: prune` and move the
-# `catalog` under `catalog.entries` once Renovate reads that shape
-# (`openspec/deferred/architecture/pnpm-catalog-entries/design.md`)
 # `vitest-browser-vue` depends on `@vue/test-utils`, and the browser suites need its copy to be the preview below, which
-# is a URL dependency. A URL reached through a sub-dependency is refused unless this is off; the two overrides below are
+# is a URL dependency. A URL reached through a sub-dependency is refused unless this is off; the three overrides below are
 # the only URLs in the tree
 # @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop this setting once a released @vue/test-utils mounts a native Vapor root (task 7.4)
 blockExoticSubdeps: false
 
+# @TODO: https://github.com/renovatebot/renovate/discussions/48746 — replace with `catalog.unused: prune` and move the
+# `catalog` under `catalog.entries` once Renovate reads that shape
+# (`openspec/deferred/architecture/pnpm-catalog-entries/design.md`)
 cleanupUnusedCatalogs: true
 
 lockfile:
