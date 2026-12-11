@@ -66,7 +66,7 @@ catalog:
   "@nuxt/schema": npm:@nuxt/schema-nightly@5x
   "@nuxt/scripts": ^2.0.0-beta.18
   "@nuxt/test-utils": ^4.5.0
-  "@nuxtjs/seo": ^6.1.0
+  "@nuxtjs/seo": ^6.2.0
   "@oxlint/plugins": ^1.97.0
   "@pinia/nuxt": ^1.0.3
   "@pulumi/cloudflare": ^6.25.0
