@@ -1,3 +1,4 @@
+import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { Mail } from "#src/models/mail/Mail";
 import type { MailboxState } from "#src/models/mail/MailboxState";
 
@@ -14,7 +15,7 @@ describe(claimAllMails, () => {
   const MORA_COUNT = 5;
   const deliveredAt = new Date(0).toISOString();
   const PARTY = createParty([TRAVELER_CHARACTER_ID]);
-  const FRIENDSHIP_LEVELS = [{ exp: 0, level: 1 }];
+  const FRIENDSHIP_LEVELS: FriendshipLevels = [{ exp: 0, level: 1 }];
   const row = (id: number): Mail => ({
     contentTextId: "1",
     expireDays: 365,
