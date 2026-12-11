@@ -10,7 +10,7 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
-const createStatus = (): EnemyStatus => ({ damageTakenBonus: 0, id: "status", secondsRemaining: 2 });
+const createStatus = (): EnemyStatus => ({ damageTakenBonus: 0, id: "id", secondsRemaining: 2 });
 
 describe(addEnemyStatus, () => {
   test("gives each enemy its own copy, so stepping one enemy's status leaves another's as it was", () => {

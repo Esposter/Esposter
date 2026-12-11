@@ -8,7 +8,7 @@ describe(checkIsEnemyRespawned, () => {
   // A member defeated at the epoch is back at the next day's reset.
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const NEXT_DAILY_RESET = computeNextDailyReset(EPOCH);
-  const CAMP_AREA_ID = "1";
+  const CAMP_AREA_ID = "areaId";
   const CAMP_ENEMY_TYPES = [EnemyType.Common, EnemyType.Elite];
   const BOSS_CAMP_ENEMY_TYPES = [EnemyType.Common, EnemyType.Boss];
   const NO_TELEPORTS = new Map<string, Temporal.Instant>();
@@ -40,7 +40,7 @@ describe(checkIsEnemyRespawned, () => {
 
     expect(checkIsEnemyRespawned(BOSS_CAMP_ENEMY_TYPES, EPOCH, teleportedAt, CAMP_AREA_ID, NO_TELEPORTS)).toBe(false);
     expect(
-      checkIsEnemyRespawned(BOSS_CAMP_ENEMY_TYPES, EPOCH, teleportedAt, CAMP_AREA_ID, new Map([["2", teleportedAt]])),
+      checkIsEnemyRespawned(BOSS_CAMP_ENEMY_TYPES, EPOCH, teleportedAt, CAMP_AREA_ID, new Map([["-1", teleportedAt]])),
     ).toBe(true);
   });
 });

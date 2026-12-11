@@ -7,14 +7,14 @@ import { getSpawnKey } from "#src/services/enemy/getSpawnKey";
 import { describe, expect, test } from "vitest";
 
 describe(computeCampLockSources, () => {
-  const FIRST_POSITION = { x: 1, y: 0, z: 2 };
-  const SECOND_POSITION = { x: 4, y: 0, z: 2 };
+  const FIRST_POSITION = { x: 0, y: 0, z: 0 };
+  const SECOND_POSITION = { x: 1, y: 0, z: 0 };
   const camp: EnemyCamp = {
-    areaId: "area",
-    id: "camp",
+    areaId: "areaId",
+    id: "id",
     members: [
-      { enemyKindId: EnemyKindId.HilichurlFighter, id: "first", level: 1, patrol: [], position: FIRST_POSITION },
-      { enemyKindId: EnemyKindId.HilichurlFighter, id: "second", level: 1, patrol: [], position: SECOND_POSITION },
+      { enemyKindId: EnemyKindId.HilichurlFighter, id: "", level: 1, patrol: [], position: FIRST_POSITION },
+      { enemyKindId: EnemyKindId.HilichurlFighter, id: " ", level: 1, patrol: [], position: SECOND_POSITION },
     ],
   };
 
@@ -22,7 +22,7 @@ describe(computeCampLockSources, () => {
     expect.hasAssertions();
 
     expect(
-      computeCampLockSources([camp], new Map([[getSpawnKey("camp", "first"), { state: EnemyState.Dead }]])),
+      computeCampLockSources([camp], new Map([[getSpawnKey("id", ""), { state: EnemyState.Dead }]])),
     ).toStrictEqual([{ isDone: true, positions: [FIRST_POSITION, SECOND_POSITION] }]);
   });
 
@@ -33,8 +33,8 @@ describe(computeCampLockSources, () => {
       computeCampLockSources(
         [camp],
         new Map([
-          [getSpawnKey("camp", "first"), { state: EnemyState.Dead }],
-          [getSpawnKey("camp", "second"), { state: EnemyState.Idle }],
+          [getSpawnKey("id", ""), { state: EnemyState.Dead }],
+          [getSpawnKey("id", " "), { state: EnemyState.Idle }],
         ]),
       ),
     ).toStrictEqual([{ isDone: false, positions: [FIRST_POSITION, SECOND_POSITION] }]);
