@@ -20,7 +20,7 @@ import { Object3D, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
-import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera, useSceneFrame } from "vue-threejs-headless";
 
 // The party's kit with no combatant on the field, so its kit plays nothing and the body's move alone is read
 const createFieldKitContext = (): KitContext => {
@@ -36,12 +36,30 @@ const createFieldKitContext = (): KitContext => {
   return fieldKitContext as KitContext;
 };
 
-const renderCharacter = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
+// Records the active camera's pose on each frame, from the frame's own clock, at the default priority
+const createFramePoseReader = (poses: Vector3[]) =>
+  defineComponent({
+    setup: () => {
+      useSceneFrame(({ camera }) => {
+        if (camera) poses.push(camera.position.clone());
+      });
+      return () => null;
+    },
+  });
+
+// The poses a default-priority frame callback reads, one set beside the character before it and one after it
+const renderCharacter = (
+  body: Object3D,
+  inputState: InputState,
+  isMoveHeld: boolean,
+  framePoses?: { after: Vector3[]; before: Vector3[] },
+) =>
   render(
     defineComponent({
       setup: () => () =>
         h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
           h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
+          ...(framePoses ? [h(createFramePoseReader(framePoses.before))] : []),
           h(WorldCharacterScene, {
             body,
             getGroundHeight: () => 0,
@@ -56,6 +74,7 @@ const renderCharacter = (body: Object3D, inputState: InputState, isMoveHeld: boo
             origin: new Vector3(),
             waterLevel: -100,
           }),
+          ...(framePoses ? [h(createFramePoseReader(framePoses.after))] : []),
         ]),
     }),
   );
@@ -74,6 +93,24 @@ describe("worldCharacterScene", () => {
     await sleep(WALK_MS);
 
     expect(body.position.distanceTo(start)).toBeGreaterThan(0.5);
+
+    await screen.unmount();
+  });
+
+  test("the follow camera moves the camera before a default-priority frame callback reads its pose", async () => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
+    const framePoses = { after: [] as Vector3[], before: [] as Vector3[] };
+    const screen = await renderCharacter(body, inputState, false, framePoses);
+    await sleep(WALK_MS);
+
+    const isCameraMoving = framePoses.after.some(
+      (pose, index) => index > 0 && !pose.equals(framePoses.after[index - 1]),
+    );
+    expect(isCameraMoving).toBe(true);
+    expect(framePoses.before).toStrictEqual(framePoses.after);
 
     await screen.unmount();
   });
