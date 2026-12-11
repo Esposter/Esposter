@@ -83,6 +83,7 @@ interface Props
   landmarkCollider: CharacterProps["landmarkCollider"];
   lastTeleportAts: WindriseProps["lastTeleportAts"];
   locomotion: CharacterProps["locomotion"];
+  materialSources: WindriseProps["materialSources"];
   origin: CharacterProps["origin"];
   questTargetId: WindriseProps["questTargetId"];
   questTargetIds: WindriseProps["questClueTargetIds"];
@@ -227,6 +228,7 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
       :is-paused
       :is-storm-restored
       :landmark-collider
+      :material-sources="materialSources"
       :origin
       :quality-tier="worldQualityTier"
       :quest-clue-target-ids="questTargetIds"

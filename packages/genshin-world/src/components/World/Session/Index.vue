@@ -464,9 +464,9 @@ startMail(savedState.mails, savedState.travelerBirthday);
 onUnmounted(stopMail);
 // The drops and the gathering points the character picks up, taken into the bag or the wallet
 const worldPickupsStore = useWorldPickupsStore();
-const { bagFullHint } = storeToRefs(worldPickupsStore);
+const { bagFullHint, materialSources } = storeToRefs(worldPickupsStore);
 const { start: startPickups, stop: stopPickups, strikeGatheringOres } = worldPickupsStore;
-startPickups();
+startPickups({ getRegionMaterialSourceMap: () => windrise.value?.regionMaterialSourceMap });
 onUnmounted(stopPickups);
 // The Elemental Monuments of Mondstadt, the Seelies, the Time Trial Challenges and the Shrines of Depths, each lit,
 // Led, started or opened by the player, and each settled or solved where the save names it, with the chests they spawn
@@ -950,6 +950,7 @@ useWorldSaveSync({
       :landmark-collider
       :last-teleport-ats
       :locomotion
+      :material-sources="materialSources"
       :origin
       :quest-target-id
       :quest-target-ids

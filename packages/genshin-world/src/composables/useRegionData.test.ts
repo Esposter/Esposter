@@ -13,6 +13,7 @@ import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePla
 import { createWorldFrame } from "#src/services/shared/createWorldFrame.test";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
+import { readRegionMaterialSourcePlaces } from "#src/services/wildlife/readRegionMaterialSourcePlaces";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -25,6 +26,7 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
 
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
+vi.mock(import("#src/services/wildlife/readRegionMaterialSourcePlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
 // No ground piece is laid over either region, so the only reads the camera makes are the regions' own
 vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: () => [] }));
@@ -69,6 +71,7 @@ describe(useRegionData, () => {
   const FAR_POSITION = { x: 10_050, z: 10_050 };
   const CHEST = { id: "made-up-chest", kind: ChestKind.Common, position: { x: 10, z: 10 } };
   const PUZZLE_PLACE = { id: "made-up-seelie", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
+  const MATERIAL_SOURCE = { id: "made-up-critter", kind: { hasStandIn: true, itemId: 1 }, position: { x: 10, z: 10 } };
   const catalogue: Catalogue = {
     regions: [
       { areas: [createArea("made-up-area", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
@@ -159,6 +162,44 @@ describe(useRegionData, () => {
     }).toStrictEqual({
       calls: [["game-data", "puzzles/mondstadt"]],
       nearPlaces: [PUZZLE_PLACE],
+      noRecordPlaces: false,
+    });
+  });
+
+  test("a region's material sources are read by its key once in reach, and a keyless region reads none", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
+      Promise.resolve(createLoadedRegion(id)),
+    );
+    vi.mocked(readRegionMaterialSourcePlaces).mockResolvedValue([MATERIAL_SOURCE]);
+    const { regionMaterialSourceMap } = useRegionData(
+      new Vector3(),
+      "regions",
+      "game-data",
+      catalogue,
+      ref(true),
+      onFrame,
+    );
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    camera.value = { position: FAR_POSITION };
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    expect({
+      calls: vi.mocked(readRegionMaterialSourcePlaces).mock.calls,
+      keys: [...regionMaterialSourceMap.keys()],
+      nearPlaces: regionMaterialSourceMap.get(NEAR_REGION_ID),
+      noRecordPlaces: regionMaterialSourceMap.has(NO_RECORD_REGION_ID),
+    }).toStrictEqual({
+      calls: [
+        ["game-data", "materialSources/mondstadt"],
+        ["game-data", "materialSources/liyue"],
+      ],
+      keys: [NEAR_REGION_ID, FAR_REGION_ID],
+      nearPlaces: [MATERIAL_SOURCE],
       noRecordPlaces: false,
     });
   });

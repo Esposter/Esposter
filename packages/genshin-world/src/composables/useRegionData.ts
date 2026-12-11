@@ -1,6 +1,7 @@
 import type { GameDataKey } from "#src/generated/gameDataKeys";
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
+import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
@@ -15,6 +16,7 @@ import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
 import { readGameData } from "#src/services/data/readGameData";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
+import { readRegionMaterialSourcePlaces } from "#src/services/wildlife/readRegionMaterialSourcePlaces";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
@@ -52,13 +54,18 @@ export const useRegionData = (
   const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
   // Each region's puzzle places by its id, set and kept as its chests are
   const regionPuzzlePlaceMap = shallowReactive(new Map<string, PuzzlePlace[]>());
+  // Each region's material sources by its id, set and kept as its chests are
+  const regionMaterialSourceMap = shallowReactive(new Map<string, MaterialSourcePlace[]>());
   const groundKeys = selectLaidGroundKeys(gameDataLockKeys);
   const pendingGroundKeys = new Set<string>();
   const pendingChestRegionIds = new Set<string>();
   const pendingPuzzleRegionIds = new Set<string>();
-  // The lock's chest and puzzle keys by region id, where a region the lock holds no record for has none
+  const pendingMaterialSourceRegionIds = new Set<string>();
+  // The lock's chest, puzzle and material source keys by region id, where a region the lock holds no record for has
+  // None
   const chestKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.chests;
   const puzzleKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.puzzles;
+  const materialSourceKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.materialSources;
   const pendingRegionIds = new Set<string>();
   const wantedRegionIds = new Set<string>();
   // The regions the camera stands in as of the last check, the only ones the world waits on
@@ -158,6 +165,9 @@ export const useRegionData = (
       requestRegionRecord(puzzleKeys, pendingPuzzleRegionIds, regionPuzzlePlaceMap, id, (key) =>
         readRegionPuzzlePlaces(gameDataBaseUrl, key),
       );
+      requestRegionRecord(materialSourceKeys, pendingMaterialSourceRegionIds, regionMaterialSourceMap, id, (key) =>
+        readRegionMaterialSourcePlaces(gameDataBaseUrl, key),
+      );
       if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
       requestLoad(
         pendingRegionIds,
@@ -173,5 +183,12 @@ export const useRegionData = (
     settle();
   });
 
-  return { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap };
+  return {
+    isRegionDataSettled,
+    regionChestMap,
+    regionDataMap,
+    regionGroundMap,
+    regionMaterialSourceMap,
+    regionPuzzlePlaceMap,
+  };
 };

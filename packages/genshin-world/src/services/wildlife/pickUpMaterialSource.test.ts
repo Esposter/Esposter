@@ -55,21 +55,9 @@ describe(pickUpMaterialSource, () => {
   };
 
   test.each([
-    {
-      itemId: ITEM_ID,
-      materialSources: [otherCrystalfly],
-      name: "Test Crystalfly",
-      pickedId: crystalfly.id,
-      sources: [crystalfly, otherCrystalfly],
-    },
-    {
-      itemId: CRITTER_ITEM_ID,
-      materialSources: [crystalfly],
-      name: "Test Critter",
-      pickedId: critter.id,
-      sources: [critter, crystalfly],
-    },
-  ])("a picked $name gives its item and vanishes", ({ itemId, materialSources, name, pickedId, sources }) => {
+    { itemId: ITEM_ID, name: "Test Crystalfly", pickedId: crystalfly.id, sources: [crystalfly, otherCrystalfly] },
+    { itemId: CRITTER_ITEM_ID, name: "Test Critter", pickedId: critter.id, sources: [critter, crystalfly] },
+  ])("a picked $name gives its item and vanishes", ({ itemId, name, pickedId, sources }) => {
     expect.hasAssertions();
 
     const pickUp = pickUpMaterialSource(sources, pickedId, EMPTY_INVENTORY, names, materialDataMap, itemRooms);
@@ -93,6 +81,6 @@ describe(pickUpMaterialSource, () => {
       quickSwapItemIds: [],
     });
     expect(pickUp.overflow).toBe(0);
-    expect(pickUp.materialSources).toStrictEqual(materialSources);
+    expect(pickUp.isPicked).toBe(true);
   });
 });

@@ -1,4 +1,9 @@
+import type { MaterialData } from "#src/models/inventory/MaterialData";
+import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
+import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
+
 import { Currency } from "#src/models/inventory/Currency";
+import { MaterialType } from "#src/models/inventory/MaterialType";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { startTestWorldGround } from "#src/store/ground.fixture";
 import { useWorldPickupsStore } from "#src/store/pickups";
@@ -12,11 +17,14 @@ describe(useWorldPickupsStore, () => {
   const MORA_COUNT = 40;
   const GROUND_HEIGHT = 5;
 
-  const setUpPickups = () => {
-    const worldSessionStore = startTestWorldSession();
+  const setUpPickups = (
+    regionMaterialSourceMap = new Map<string, MaterialSourcePlace[]>(),
+    overrides: Partial<WorldSessionContext> = {},
+  ) => {
+    const worldSessionStore = startTestWorldSession(overrides);
     startTestWorldGround(GROUND_HEIGHT);
     const worldPickupsStore = useWorldPickupsStore();
-    worldPickupsStore.start();
+    worldPickupsStore.start({ getRegionMaterialSourceMap: () => regionMaterialSourceMap });
     return { worldPickupsStore, worldSessionStore };
   };
 
@@ -55,6 +63,38 @@ describe(useWorldPickupsStore, () => {
       mora: worldSessionStore.wallet[Currency.Mora],
       told: onPickUpMora.mock.calls.length,
     }).toStrictEqual({ drops: [], mora: MORA_COUNT, told: 1 });
+  });
+
+  test("a material source picked up goes into the bag and leaves the world, in whichever region it lies", () => {
+    expect.hasAssertions();
+
+    const MATERIAL_ITEM_ID = 1001;
+    const CRAB = { id: "crab", kind: { hasStandIn: true, itemId: MATERIAL_ITEM_ID }, position: { x: 1, z: 2 } };
+    const materialDataMap = new Map<number, MaterialData>([
+      [
+        MATERIAL_ITEM_ID,
+        {
+          id: MATERIAL_ITEM_ID,
+          materialType: MaterialType.Exchange,
+          nameTextId: "1",
+          rank: 1,
+          rarity: 1,
+          stackLimit: 99,
+        },
+      ],
+    ]);
+    const { worldPickupsStore, worldSessionStore } = setUpPickups(new Map([["liyue", [CRAB]]]), {
+      materialDataMap,
+      nameText: { "1": "Crab" },
+    });
+    const sourceIdsBefore = worldPickupsStore.materialSources.map(({ id }) => id);
+    worldPickupsStore.pickUpMaterialSourcePlace(CRAB.id);
+
+    expect({
+      after: worldPickupsStore.materialSources,
+      before: sourceIdsBefore,
+      items: worldSessionStore.inventory.items.map(({ definition, quantity }) => [definition.name, quantity]),
+    }).toStrictEqual({ after: [], before: [CRAB.id], items: [["Crab", 1]] });
   });
 
   test("stopping the store takes the drops off the ground and numbers the next ones from the start", () => {

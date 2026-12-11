@@ -14,7 +14,7 @@ describe(getCritterStandInPlaces, () => {
     expect(getCritterStandInPlaces([crabA, crabB])).toStrictEqual([crabA, crabB]);
   });
 
-  test("a source without a stand-in stands at no point", () => {
+  test("a critter whose picked item is a chest stands at no point", () => {
     expect.hasAssertions();
 
     expect(getCritterStandInPlaces([crabA, butterfly, crabB])).toStrictEqual([crabA, crabB]);

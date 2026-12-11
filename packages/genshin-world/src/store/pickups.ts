@@ -25,7 +25,6 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { toItemDefinition } from "#src/services/inventory/toItemDefinition";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { pickUpMaterialSource } from "#src/services/wildlife/pickUpMaterialSource";
-import { readMondstadtMaterialSourcePlaces } from "#src/services/wildlife/readMondstadtMaterialSourcePlaces";
 import { useWorldArchiveStore } from "#src/store/archive";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldInteractionStore } from "#src/store/interaction";
@@ -57,8 +56,17 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const gatheringPlaces = shallowRef<GatheringPlace[]>([]);
   const idGatheringItemMap = computed(() => new Map(gatheringItems.value.map((item) => [item.id, item] as const)));
   const gatheringPlaceIdPickedAtMap = shallowRef<ReadonlyMap<string, Temporal.Instant>>(new Map());
-  // Mondstadt's material sources, the crystalflies picked up whole, fetched as the world opens, left off the same way
-  const materialSources = shallowRef<MaterialSourcePlace[]>([]);
+  // The scene's region material source map, read where the sources are derived, since the scene mounts after the
+  // Session starts
+  const getRegionMaterialSourceMap = shallowRef<() => ReadonlyMap<string, MaterialSourcePlace[]> | undefined>();
+  // The material sources picked up this session, which the save does not hold, so a reload places them again
+  const pickedMaterialSourceIds = shallowRef<ReadonlySet<string>>(new Set());
+  // The material sources in the regions in reach, the crystalflies picked up whole and each picked one left out
+  const materialSources = computed(() =>
+    [...(getRegionMaterialSourceMap.value?.()?.values() ?? [])]
+      .flat()
+      .filter(({ id }) => !pickedMaterialSourceIds.value.has(id)),
+  );
   // The broken share of each ore struck and not yet broken, by its point, which the ore breaking takes out
   const oreIdBrokenShareMap = shallowRef<ReadonlyMap<string, number>>(new Map());
   // Each drop, named by its item, and each gathering point that stands now, named by its item, each standing on the
@@ -178,7 +186,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     );
     setInventory(pickUp.inventory);
     setBagFullHint(pickUp.overflow);
-    materialSources.value = pickUp.materialSources;
+    if (pickUp.isPicked) pickedMaterialSourceIds.value = new Set([...pickedMaterialSourceIds.value, placeId]);
   };
   // An ore's break: its drops are placed where it stood and counted as obtained. The gathering ores and the mining
   // Outcrops break alike
@@ -216,7 +224,10 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       oreIdBrokenShareMap.value = new Map([...oreIdBrokenShareMap.value].filter(([oreId]) => oreId !== id));
     }
   };
-  const start = () => {
+  const start = (starting: {
+    getRegionMaterialSourceMap: () => ReadonlyMap<string, MaterialSourcePlace[]> | undefined;
+  }) => {
+    getRegionMaterialSourceMap.value = starting.getRegionMaterialSourceMap;
     // A drop is taken first, then a material source, and a gathering point is the general case of a pick up
     registerInteraction({
       kind: InteractionKind.PickUp,
@@ -259,16 +270,6 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
           },
         ),
       )();
-      getSynchronizedFunction(() =>
-        getResultAsync(() => readMondstadtMaterialSourcePlaces(worldSessionStore.gameDataBaseUrl)).match(
-          (places) => {
-            materialSources.value = places;
-          },
-          (error) => {
-            console.error(error);
-          },
-        ),
-      )();
     });
   };
   const stop = () => {
@@ -276,8 +277,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     gatheringItems.value = [];
     gatheringPlaceIdPickedAtMap.value = new Map();
     gatheringPlaces.value = [];
-    materialSources.value = [];
+    getRegionMaterialSourceMap.value = undefined;
     oreIdBrokenShareMap.value = new Map();
+    pickedMaterialSourceIds.value = new Set();
     placedDropCount = 0;
     worldDrops.value = [];
   };

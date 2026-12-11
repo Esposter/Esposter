@@ -19,6 +19,7 @@ import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
+import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { Wildlife } from "#src/models/wildlife/Wildlife";
 import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
@@ -41,6 +42,7 @@ import FishingSceneFloat from "#src/components/Fishing/Scene/Float/Index.vue";
 import FishingSceneRod from "#src/components/Fishing/Scene/Rod/Index.vue";
 import FishingSceneSplash from "#src/components/Fishing/Scene/Splash/Index.vue";
 import QuestBeam from "#src/components/Quest/Beam/Index.vue";
+import WorldCritter from "#src/components/World/Critter/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
 import WorldFamily from "#src/components/World/Family/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
@@ -207,6 +209,9 @@ interface Props {
   // The last teleport into each area, by the area's id and the one outside every area under the empty id, which holds a
   // Boss down until a teleport lands outside its area after its defeat
   lastTeleportAts: ReadonlyMap<string, Temporal.Instant>;
+  // The material sources in the regions in reach that the character has not picked up, each a critter's stand-in
+  // Unless its item is a chest
+  materialSources: readonly MaterialSourcePlace[];
   // The mining outcrops standing now, each stood in as a rock at its place
   miningOutcropPlaces: GatheringPlace[];
   // The Oculi not yet found, each stood in at its place
@@ -260,6 +265,7 @@ const {
   isHeld,
   isPaused,
   isStormRestored,
+  materialSources,
   origin,
   qualityTier,
   questClueTargetIds,
@@ -355,14 +361,14 @@ const hemisphere = own(new HemisphereLight());
 const worldOffset = useFloatingOrigin(origin, useSceneFrame);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
-const { isRegionDataSettled, regionChestMap, regionDataMap, regionGroundMap, regionPuzzlePlaceMap } = useRegionData(
-  origin,
-  regionDataBaseUrl,
-  gameDataBaseUrl,
-  catalogue,
-  isWorldReady,
-  useSceneFrame,
-);
+const {
+  isRegionDataSettled,
+  regionChestMap,
+  regionDataMap,
+  regionGroundMap,
+  regionMaterialSourceMap,
+  regionPuzzlePlaceMap,
+} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, useSceneFrame);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
 const sceneExportMap = useSceneExports(
@@ -522,6 +528,7 @@ defineExpose({
   regionChestMap,
   regionDataMap,
   regionGroundMap,
+  regionMaterialSourceMap,
   regionPuzzlePlaceMap,
   residentSpots,
 });
@@ -662,6 +669,14 @@ defineExpose({
       :target="characterBody?.position"
       :wildlife-list
       @charge="emit('charge')"
+    />
+    <!-- The critters stand at their material sources' points, which a witness render draws none of -->
+    <WorldCritter
+      v-if="!witness"
+      :get-ground-height="getCurrentGroundHeight"
+      :light-uniforms
+      :material-sources
+      :ramp-texture
     />
     <!-- The reel's pieces are drawn while a cast is out, which a witness render draws none of -->
     <FishingSceneFish
