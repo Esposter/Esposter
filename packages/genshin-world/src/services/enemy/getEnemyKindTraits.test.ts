@@ -12,7 +12,7 @@ import { describe, expect, test } from "vitest";
 const { enemyKindMap } = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(getEnemyKindTraits, () => {
-  const UNPLACED_ENEMY_KIND_ID = 21010201;
+  const UNPLACED_ENEMY_KIND_ID = -1;
   const hilichurlFighter = getEnemyKind(enemyKindMap, EnemyKindId.HilichurlFighter);
   const unplacedKind = { ...hilichurlFighter, id: UNPLACED_ENEMY_KIND_ID };
 
