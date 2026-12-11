@@ -33,7 +33,7 @@ describe(createSceneLoop, () => {
       priority: 0,
     });
     registry.frames.add(laterEntry);
-    const size: SceneSize = { height: 100, pixelRatio: 1, width: 100 };
+    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
     const loop = createSceneLoop(
       renderer as unknown as WebGPURenderer,
       new Scene(),
