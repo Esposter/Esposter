@@ -42,7 +42,27 @@ const material = own(new MeshBasicMaterial({ side: DoubleSide, vertexColors: tru
 // The mesh is never culled by the bounds its first frame gave it
 const mesh = new Mesh(geometry, material);
 mesh.frustumCulled = false;
+// The trails are written only when what they are worked out from has moved: the sight's state, the character's ground
+// Position, the ends and the ground, since a still character and sight leave the ribbon as it was
+let drawnIsOn: boolean | undefined;
+let drawnTargetX: number | undefined;
+let drawnTargetZ: number | undefined;
+let drawnEnds: GroundPoint[] | undefined;
+let drawnGetGroundHeight: ((x: number, z: number) => number) | undefined;
 useSceneFrame(() => {
+  const isOn = elementalSight?.isOn ?? false;
+  const isDrawnStale =
+    isOn !== drawnIsOn ||
+    target?.x !== drawnTargetX ||
+    target?.z !== drawnTargetZ ||
+    ends !== drawnEnds ||
+    getGroundHeight !== drawnGetGroundHeight;
+  if (!isDrawnStale) return;
+  drawnIsOn = isOn;
+  drawnTargetX = target?.x;
+  drawnTargetZ = target?.z;
+  drawnEnds = ends;
+  drawnGetGroundHeight = getGroundHeight;
   const indexCount = writeSightTrails(ribbon, elementalSight, target, ends, getGroundHeight);
   // No trail while the sight is off, and an empty range still makes the draw call, so the mesh is hidden instead
   mesh.visible = indexCount > 0;

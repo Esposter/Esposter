@@ -6,10 +6,11 @@ import type { DataTexture } from "three";
 import { WILDLIFE_CAPACITY, WILDLIFE_COLOR } from "#src/services/wildlife/constants";
 import { getCritterStandInPlaces } from "#src/services/wildlife/getCritterStandInPlaces";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
+import { watchImmediate } from "@vueuse/core";
 import { createCritterGeometry, createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
 import { computed } from "vue";
-import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on
@@ -22,7 +23,8 @@ interface Props {
 
 const { getGroundHeight, lightUniforms, materialSources, rampTexture } = defineProps<Props>();
 // Every critter point is one stand-in of one instanced draw, stood on the ground until its species is fitted. The
-// Points are filtered when the material sources change, not each frame, and the critters stand still
+// Stand-ins are written when the places change or the ground under them is given anew, not each frame, since the
+// Critters stand still
 const standInPlaces = computed(() => getCritterStandInPlaces(materialSources));
 const { own } = useSceneOwned();
 const critterMaterial = own(createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture }));
@@ -32,11 +34,11 @@ critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
-useSceneFrame(() => {
+watchImmediate([standInPlaces, () => getGroundHeight], ([places, groundHeight]) => {
   let count = 0;
-  for (const { position } of standInPlaces.value) {
+  for (const { position } of places) {
     if (count === WILDLIFE_CAPACITY) break;
-    point.set(position.x, getGroundHeight(position.x, position.z), position.z);
+    point.set(position.x, groundHeight(position.x, position.z), position.z);
     critterMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, 0));
     count += 1;
   }

@@ -19,6 +19,8 @@ import type {
 import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
+import { useFollowCameraSettings } from "#src/composables/useFollowCameraSettings";
+import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSettings";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
@@ -26,8 +28,7 @@ import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constan
 import { createKitState } from "#src/services/kit/createKitState";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepActiveKit } from "#src/services/kit/stepActiveKit";
-import { getFollowCameraSettings } from "#src/services/menu/getFollowCameraSettings";
-import { getStoredGenshinSettings } from "#src/services/menu/getStoredGenshinSettings";
+import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { checkIsCharacterDown } from "#src/services/party/checkIsCharacterDown";
 import { PARTY_MEMBER_BURST_INPUT_ACTIONS } from "#src/services/party/constants";
 import { drownParty } from "#src/services/party/drownParty";
@@ -128,6 +129,9 @@ const characterController = createCharacterController({
   ),
   stamina: kitContext.stamina,
 });
+// The stored settings the follow camera reads its sensitivities, distance and slope pitch from, written into the one
+// Object it keeps as the Settings screen changes them
+const followCameraSettings = useFollowCameraSettings(useStoredGenshinSettings(GENSHIN_SETTINGS_DEFAULTS));
 let followCamera: FollowCamera | undefined;
 // The poser of the body's model, which is found again once the model arrives or is taken away, as a pack switch does
 let poser: CharacterPoser | undefined;
@@ -198,7 +202,7 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
   stepActiveKit(
     kitState,
     {
-      height: position.y - ground.getGround(position.x, position.z).height,
+      height: position.y - ground.getHeight(position.x, position.z),
       isAttackHeld: isFieldStanding && inputState.heldActions.has(InputAction.NormalAttack),
       isAttackPressed: isFieldStanding && isAttackPressed,
       isBurstPressed: isFieldStanding && isBurstPressed,
@@ -242,7 +246,7 @@ useSceneFrame(({ delta }) => {
         camera: activeCamera,
         ground,
         landmarkCollider,
-        settings: getFollowCameraSettings(getStoredGenshinSettings()),
+        settings: followCameraSettings,
       });
       // The camera the world hands over may be aimed anywhere, so the follow camera starts behind the character as a
       // Reset does, rather than from the aim it was handed

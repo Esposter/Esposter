@@ -73,9 +73,15 @@ const meshes: InstancedMesh[] = [capsuleMesh, ...silhouetteMeshes.values()];
 for (const mesh of meshes) mesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
-
+// Whether the held picture is written, and the list it was written from. Nothing moves while held, so one write after a
+// Hold begins stands until the list is given anew
+let isHeldPictureSettled = false;
+let drawnWildlifeList: undefined | Wildlife[];
 useSceneFrame(({ delta }) => {
   if (!isHeld) fixedStepLoop.advance(delta);
+  if (isHeld && isHeldPictureSettled && drawnWildlifeList === wildlifeList) return;
+  isHeldPictureSettled = isHeld;
+  drawnWildlifeList = wildlifeList;
   for (const mesh of meshes) mesh.count = 0;
   for (const { heading, kind, position, state } of wildlifeList) {
     if (state === WildlifeState.Struck) continue;

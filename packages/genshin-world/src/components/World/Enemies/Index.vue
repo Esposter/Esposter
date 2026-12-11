@@ -122,6 +122,8 @@ const emit = defineEmits<{
 }>();
 const { own } = useSceneOwned();
 const campLocks = useEnemyCampLocks((locks) => emit("campLocks", locks));
+// Whether a camp loaded, spawned or was removed since the held picture was last written, which that picture must show
+let isLoadChanged = false;
 const { getCampEnemyTypes, getEnemyCamps, spawnKeyDefeatedAtMap } = useEnemySpawns({
   bossDefeatMap,
   enemyMap,
@@ -129,7 +131,10 @@ const { getCampEnemyTypes, getEnemyCamps, spawnKeyDefeatedAtMap } = useEnemySpaw
   enemyTables: () => enemyTables,
   getWorldNow,
   lastTeleportAts: () => lastTeleportAts,
-  onLoad: campLocks.reset,
+  onLoad: () => {
+    isLoadChanged = true;
+    campLocks.reset();
+  },
   onRespawn: (spawnKey) => emit("respawn", spawnKey),
   outcropCamps: () => outcropCamps,
   regionDataMap: () => regionDataMap,
@@ -195,9 +200,20 @@ for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
   enemyMesh.setColorAt(index, color);
   sightProxy.setColorAt(index, sightColor);
 }
-
+// Whether the held picture is written, and the target it was written for. While held or paused nothing moves, so one
+// Write after a hold or a pause begins stands until a load, a spawn, a removal or a move of the target writes it again
+let isHeldPictureSettled = false;
+let drawnTargetX: number | undefined;
+let drawnTargetZ: number | undefined;
 useSceneFrame(({ delta }) => {
+  const isStill = isHeld || isPaused;
   if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
+  const isTargetMoved = target?.x !== drawnTargetX || target?.z !== drawnTargetZ;
+  if (isStill && isHeldPictureSettled && !isTargetMoved && !isLoadChanged) return;
+  isHeldPictureSettled = isStill;
+  isLoadChanged = false;
+  drawnTargetX = target?.x;
+  drawnTargetZ = target?.z;
   let flashCount = 0;
   const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
   for (let index = 0; index < drawnCount; index += 1) {
