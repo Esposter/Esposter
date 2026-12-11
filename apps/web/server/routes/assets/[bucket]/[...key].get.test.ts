@@ -1,15 +1,19 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
-import type { RequestEvent } from "nuxt/server";
 
 import assetRoute from "#server/routes/assets/[bucket]/[...key].get";
 import { TEST_FILENAME } from "#server/routes/assets/[bucket]/constants.test";
 import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { createMockBuckets } from "@esposter/db-mock";
 import { StorageBucket } from "@esposter/db-schema";
+import { H3Event } from "nitro/h3";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
-const createEvent = (bucket: string, key: string) =>
-  ({ context: { params: { bucket, key } }, res: { headers: new Headers() } }) as unknown as RequestEvent;
+const createEvent = (bucket: string, key: string) => {
+  const event = new H3Event(new Request(`${TEST_ORIGIN}/assets/${bucket}/${key}`));
+  event.context.params = { bucket, key };
+  return event;
+};
 
 describe("routes/assets/[bucket]/[...key]", () => {
   const key = TEST_FILENAME;

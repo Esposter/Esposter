@@ -6,7 +6,7 @@ import { TRPC_CLIENT_PATH } from "#src/services/trpc/constants";
 import { initTRPC } from "@trpc/server";
 import { setupServer } from "msw/node";
 import { createTRPCMsw } from "trpc-msw";
-import { afterAll, afterEach, beforeAll, describe, expect, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect } from "vitest";
 
 // What every mocked call is answered with. The headers a resolver appends to it are sent back on the call's response
 interface MswContext {
@@ -39,34 +39,25 @@ export const setupMswTrpc = () => {
     t: initTRPC.context<MswContext>().create(rootConfig),
   });
   const server = setupServer(...handlers);
-  const nuxtFetch = globalThis.fetch;
   // Each request msw has yet to answer, with its method and url, and settled when msw has answered it
   const pendingRequestMap = new Map<string, { settled: PromiseWithResolvers<void>; url: string }>();
+  const settleRequest = (requestId: string) => {
+    pendingRequestMap.get(requestId)?.settled.resolve();
+    pendingRequestMap.delete(requestId);
+  };
   server.events.on("request:start", ({ request, requestId }) => {
     pendingRequestMap.set(requestId, {
       settled: Promise.withResolvers<void>(),
       url: `${request.method} ${request.url}`,
     });
+    // A request its caller aborted is answered by no one, so the abort settles it
+    request.signal.addEventListener("abort", () => settleRequest(requestId), { once: true });
   });
   server.events.on("request:end", ({ requestId }) => {
-    pendingRequestMap.get(requestId)?.settled.resolve();
-    pendingRequestMap.delete(requestId);
+    settleRequest(requestId);
   });
 
   beforeAll(() => {
-    // @TODO: https://github.com/nuxt/test-utils/pull/1892 — the Nuxt test environment's `fetch` hands a happy-dom
-    // `Request` to Node's `fetch` as is, which reads it as `[object Request]`, and msw 3 sends every request as one.
-    // Its parts are sent instead, before msw patches `fetch`. The pull request is merged on main, and issue 1891 closed
-    // With it, but no @nuxt/test-utils release carries it yet, so drop this once one does
-    vi.stubGlobal("fetch", async (input: RequestInfo | URL, init?: RequestInit) =>
-      input instanceof Request
-        ? nuxtFetch(input.url, {
-            ...(input.body ? { body: await input.arrayBuffer() } : {}),
-            headers: [...input.headers],
-            method: input.method,
-          })
-        : nuxtFetch(input, init),
-    );
     server.listen({ onUnhandledFrame: "error" });
   });
 
@@ -106,7 +97,6 @@ export const setupMswTrpc = () => {
 
   afterAll(() => {
     server.close();
-    vi.unstubAllGlobals();
   });
 
   return { server, trpcMsw: trpc };
