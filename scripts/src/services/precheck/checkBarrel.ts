@@ -6,10 +6,11 @@ import { getExpectedLines } from "#src/services/precheck/getExpectedLines";
 import { getLazyDirectories } from "#src/services/precheck/getLazyDirectories";
 import { readSourceBarrels } from "#src/services/precheck/readSourceBarrels";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { ExportsGeneration, getSubpathExclusions, readPackageManifest } from "@esposter/configuration";
+import { ExportsGeneration, getSubpathExclusions } from "@esposter/configuration";
 import { BARREL_FILE, COMPONENTS_DIRECTORY, SOURCE_DIRECTORY_NAME } from "@esposter/configuration/constants";
 import { generateExports } from "@esposter/configuration/generate-exports";
 import { readExportsGeneration } from "@esposter/configuration/read-exports-generation";
+import { readPackageManifest } from "@esposter/configuration/read-package-manifest";
 import { join } from "node:path";
 
 // One package's barrels against what its generator writes, rewritten where they differ. A barrel is build output every

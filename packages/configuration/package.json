@@ -29,6 +29,7 @@
     "./generate-exports": "./src/services/generateExports.ts",
     "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
     "./read-exports-generation": "./src/services/readExportsGeneration.ts",
+    "./read-package-manifest": "./src/services/readPackageManifest.ts",
     "./types/global.d.ts": "./types/global.d.ts",
     "./vitest/*": "./vitest/*"
   },
@@ -41,6 +42,7 @@
       "./generate-exports": "./src/services/generateExports.ts",
       "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
       "./read-exports-generation": "./src/services/readExportsGeneration.ts",
+      "./read-package-manifest": "./src/services/readPackageManifest.ts",
       "./types/global.d.ts": "./types/global.d.ts",
       "./vitest/*": "./vitest/*"
     }
