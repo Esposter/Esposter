@@ -228,7 +228,7 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
       :is-paused
       :is-storm-restored
       :landmark-collider
-      :material-sources="materialSources"
+      :material-sources
       :origin
       :quality-tier="worldQualityTier"
       :quest-clue-target-ids="questTargetIds"

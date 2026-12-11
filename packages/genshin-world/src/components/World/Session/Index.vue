@@ -954,7 +954,7 @@ useWorldSaveSync({
       :landmark-collider
       :last-teleport-ats
       :locomotion
-      :material-sources="materialSources"
+      :material-sources
       :origin
       :quest-target-id
       :quest-target-ids
