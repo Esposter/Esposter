@@ -53,6 +53,15 @@ describe(stepGrassTrail, () => {
     expect(trail.texture.version).toBe(settledVersion + 1);
   });
 
+  test("a still trail's neutral bends are marked for upload before anything moves", () => {
+    expect.hasAssertions();
+
+    const trail = createGrassTrail();
+    stepGrassTrail(trail, new Vector2(0, 0), new Vector2(), FRAME_SECONDS);
+
+    expect(trail.texture.version).toBeGreaterThan(0);
+  });
+
   test("the trail follows the character", () => {
     expect.hasAssertions();
 

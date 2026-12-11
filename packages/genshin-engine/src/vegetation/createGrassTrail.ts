@@ -16,6 +16,8 @@ export const createGrassTrail = (): GrassTrail => {
   texture.minFilter = LinearFilter;
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
+  // A step uploads only the bytes it changes, and a still trail changes none, so the neutral bends are marked here
+  texture.needsUpdate = true;
   return {
     bends: new Float32Array(texelCount * 2),
     cells: new Float64Array(texelCount * 2).fill(Number.NaN),
