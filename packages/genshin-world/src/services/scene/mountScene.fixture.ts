@@ -19,7 +19,11 @@ export const mountScene = async (...pieces: VNode[]) => {
   });
   const screen = await render(
     defineComponent({
-      setup: () => () => h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [...pieces, h(probe)]),
+      setup: () => () =>
+        h(SceneCanvas, { createRenderer: createSceneRenderer, style: { height: "100%", width: "100%" } }, () => [
+          ...pieces,
+          h(probe),
+        ]),
     }),
   );
   const { camera, scene } = await promise;

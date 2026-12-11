@@ -74,7 +74,7 @@ const renderCharacter = (
   render(
     defineComponent({
       setup: () => () =>
-        h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
+        h(SceneCanvas, { createRenderer: createSceneRenderer, style: { height: "100%", width: "100%" } }, () => [
           h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
           ...(framePoses ? [h(createFramePoseReader(framePoses.before))] : []),
           createCharacterScene(body, inputState, isMoveHeld),

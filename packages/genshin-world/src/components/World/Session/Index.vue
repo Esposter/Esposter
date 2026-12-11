@@ -983,7 +983,7 @@ useWorldSaveSync({
       @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
       @drown="respawnParty()"
       @enter-combat="events.emit('enterCombat')"
-      @error="onCanvasError"
+      @error="(error) => onCanvasError(error)"
       @leave-combat="events.emit('leaveCombat')"
       @loop="liftTeleport()"
       @ready="onReady()"

@@ -47,6 +47,8 @@ const mountScene = async (isHeld: boolean) => {
               resolveReady();
             },
             renderMode: SceneRenderMode.Manual,
+            // The headless canvas fills its parent only when told to, and a canvas with no area draws no frame
+            style: { height: "100%", width: "100%" },
           },
           () => [
             h(ScenePerspectiveCamera),

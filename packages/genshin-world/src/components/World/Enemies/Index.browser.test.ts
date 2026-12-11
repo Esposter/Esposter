@@ -26,7 +26,7 @@ describe("worldEnemiesScene", () => {
     const screen = await render(
       defineComponent({
         setup: () => () =>
-          h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
+          h(SceneCanvas, { createRenderer: createSceneRenderer, style: { height: "100%", width: "100%" } }, () => [
             h(EnemiesScene, {
               bossDefeatMap: new Map(),
               enemyMap: new Map(),

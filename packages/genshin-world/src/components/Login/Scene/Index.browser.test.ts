@@ -78,9 +78,16 @@ describe.skipIf(!webGpuAdapter)("loginScene", () => {
       const Host = defineComponent({
         props: { stage: { required: true, type: String as PropType<LoginStage> } },
         setup: (props) => () =>
-          h(SceneCanvas, undefined, {
-            default: () => [h(LoginScene, { ...sceneProps, onReady: resolveSceneReady, stage: props.stage }), h(Probe)],
-          }),
+          h(
+            SceneCanvas,
+            { style: { height: "100%", width: "100%" } },
+            {
+              default: () => [
+                h(LoginScene, { ...sceneProps, onReady: resolveSceneReady, stage: props.stage }),
+                h(Probe),
+              ],
+            },
+          ),
       });
 
       await withFinalizerAsync(

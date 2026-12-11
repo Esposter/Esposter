@@ -141,6 +141,7 @@ describe(useSceneCamera, () => {
   // Upstream: tres #263, #1047.
   test("a resize to a box with no area keeps the last size and every camera's aspect", async () => {
     expect.hasAssertions();
+
     // The mount box has no area too, so the renderer is never sized before the resize under test
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(0);
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(0);

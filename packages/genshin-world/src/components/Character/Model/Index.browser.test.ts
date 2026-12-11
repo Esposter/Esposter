@@ -34,17 +34,26 @@ describe("characterModel", () => {
     await render(
       defineComponent({
         setup: () => () =>
-          h(SceneCanvas, { createRenderer: createSceneRenderer, hasShadows: true, onReady: resolveReady }, () => [
-            h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
-            h(SceneRoot, { object: parent }, () => [
-              h(CharacterModel, {
-                characterId: TRAVELER_CHARACTER_ID,
-                characterPackReader,
-                lightUniforms: createLightUniforms(),
-                rampTexture: new DataTexture(),
-              }),
-            ]),
-          ]),
+          h(
+            SceneCanvas,
+            {
+              createRenderer: createSceneRenderer,
+              hasShadows: true,
+              onReady: resolveReady,
+              style: { height: "100%", width: "100%" },
+            },
+            () => [
+              h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
+              h(SceneRoot, { object: parent }, () => [
+                h(CharacterModel, {
+                  characterId: TRAVELER_CHARACTER_ID,
+                  characterPackReader,
+                  lightUniforms: createLightUniforms(),
+                  rampTexture: new DataTexture(),
+                }),
+              ]),
+            ],
+          ),
       }),
     );
     await isReady;
