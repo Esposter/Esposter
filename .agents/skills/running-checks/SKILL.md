@@ -37,7 +37,18 @@ the spec sweep, the ledger row. The harness delivers a completion notification; 
 a one-file, "quick" suite too** — the habit that survives is the one applied without weighing it.
 
 Which paths, and from which directory, are the `package-scripts` skill's `references/check-suite.md`: the suites
-of the files touched and the workspace tests for a spec edit; a change that grows a bundle adds that package's own suite (`AGENTS.md`, "Finishing a change", step 4). A change to a configuration every suite of a package loads — `apps/web/configuration/`, `nuxt.config.ts`, a Vitest config — touches each of those suites, since Vitest's nuxt environment reads the Nuxt and Nitro options too: its run is the package's suites, not a build alone.
+of the files touched and the workspace tests for a spec edit; a change that grows a bundle adds that package's own suite (`AGENTS.md`, "Finishing a change", step 4). A change to a configuration every suite of a package loads — `apps/web/configuration/`, `nuxt.config.ts`, a Vitest config — touches each of those suites, since Vitest's nuxt environment reads the Nuxt and Nitro options too: a build alone proves none of them, and their run is CI's (the table below).
+
+## Which tests run here, and which are CI's
+
+A local run is the cheapest set that can fail on the change; the first row that fits decides.
+
+| The suites                                                                       | Where they run                                                                                                  |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Node and DOM tests of the files touched                                          | here, in the background                                                                                         |
+| The browser suite of one component touched, drawing no GPU scene                 | here, one file at a time                                                                                        |
+| Many browser suites, a visual suite, a whole package, a switch every suite loads | `Nightly.yaml`, dispatched on the branch after the push (`gh workflow run Nightly.yaml --ref ai/queue`)         |
+| A suite gated on a WebGPU adapter, which the hosted runner skips                 | here, only for a change to what its scene draws, on a machine with a GPU; otherwise a task in the owning change |
 
 ## Never poll a backgrounded check
 
