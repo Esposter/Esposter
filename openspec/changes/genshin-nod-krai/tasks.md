@@ -11,7 +11,7 @@
       Waits on the fit `nod-krai-dieselpunk-fit` in [compute](../../specs/genshin/compute/nod-krai/design.md), which fits the placeholder options to Nasha Town's exports, and on cranes, which the kit does not build yet.
 - [ ] 2.2 Build the Frostmoon Scions' kit for enclaves and stone circles, and fit its values against its own exports. Verify: a test named after the scenario 'The Frostmoon Enclave stands among stone circles'.
       Waits on `nod-krai-scions-fit` in [compute](../../specs/genshin/compute/nod-krai/design.md): no export name on the Mac holds the Nuur Stone Circle or the enclave's works yet.
-- [ ] 2.3 Read the kits' fitted values from the passes once their inventory pass has read them. Verify: the passes' gates for the Nod-Krai references hold, as `pnpm -C scripts genshin:parity passes` reports them.
+- [ ] 2.3 Read the kits' fitted values from the passes once their inventory pass has read them. Verify: the Nod-Krai passes' rows in `scripts/src/services/genshinParity/passes/snapshots/nod-krai.snapshot.md` are within their gates.
       Waits on the Nod-Krai passes in [compute](../../specs/genshin/compute/nod-krai/design.md), each waiting on `nasha-town-location-camera-landmarks` for its camera.
 
 ## 3. Statues and build order

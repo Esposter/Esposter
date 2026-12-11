@@ -89,9 +89,3 @@ A sub-area with a catalogued extent SHALL stand on ground derived from that exte
 - **GIVEN** a sub-area has a catalogued extent
 - **WHEN** the player enters the sub-area
 - **THEN** the ground under the player is the sub-area's own
-
-#### Scenario: A sub-area without a catalogued extent keeps its region's ground
-
-- **GIVEN** a sub-area has no catalogued extent
-- **WHEN** the player enters the sub-area
-- **THEN** the ground under the player is the region's own

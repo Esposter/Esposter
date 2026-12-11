@@ -11,6 +11,12 @@ Liyue's karst pillars and stone forests SHALL rise as layered rock within their 
 - **THEN** layered rock pillars rise within the area's outline
 - **AND** each pillar has a flat top that carries trees and grass
 
+#### Scenario: Minlin stands among Jueyun Karst's pillars
+
+- **GIVEN** the player is in Minlin
+- **WHEN** the player looks across the town
+- **THEN** layered rock pillars rise around it
+
 ### Requirement: A sea of clouds lies below Liyue's high peaks
 
 The area around Jueyun Karst and the high peaks SHALL show a layer of stepped cloud below the summits.
@@ -47,6 +53,16 @@ Liyue Harbor SHALL be a set of landmarks on stepped streets up its cliff, with i
 - **GIVEN** the player stands at a harbour landmark's reference view
 - **WHEN** the player looks at the landmark
 - **THEN** the landmark matches the game's reference of that view
+
+### Requirement: Qingce Village is terraced paddies around a great tree
+
+Qingce Village SHALL be terraced paddies of still water around a great tree.
+
+#### Scenario: Qingce Village's paddies hold still water around a great tree
+
+- **GIVEN** the player is in Qingce Village
+- **WHEN** the player looks across the village
+- **THEN** terraced paddies of still water lie around a great tree
 
 ### Requirement: The Chasm's underground mines are a separate layer
 

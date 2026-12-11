@@ -91,9 +91,9 @@ A fishing point SHALL show a ripple ring at its place only while a stock of its 
 
 A bird or beast that flees or charges SHALL be drawn as one silhouette of its kind instead of a capsule, once a silhouette of that kind exists.
 
-#### Scenario: A fleeing animal is drawn as its kind
+#### Scenario: A kind with a silhouette size is drawn as a silhouette
 
-- **GIVEN** a Crimson Fox is in the character's reach
+- **GIVEN** a Crimson Fox, a kind with a silhouette size, is in the character's reach
 - **WHEN** the fox runs
 - **THEN** it is drawn as a fox silhouette, not a capsule
 

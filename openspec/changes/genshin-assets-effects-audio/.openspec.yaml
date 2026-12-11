@@ -12,4 +12,4 @@ x-touches:
     "scripts/src/services/genshinAssets/particles/**",
     "scripts/src/services/genshinAssets/effects/**",
   ]
-x-waiting: "Tasks 3.2, 3.4 to 3.6, 4.1 to 4.3 and 5.1 to 5.4 are phase 7 work outside this unit, each waiting on the PC or Mac step its line in tasks.md names; 3.5 also waits on the login cloud emitter's shader, which no export names"
+x-waiting: "Tasks 3.2, 3.4 to 3.6, 4.1 to 4.3 and 5.1 to 5.7 are phase 7 work outside this unit, each waiting on the PC or Mac step its line in tasks.md names; 3.5 also waits on the login cloud emitter's shader, which no export names"

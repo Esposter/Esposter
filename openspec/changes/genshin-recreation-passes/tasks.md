@@ -25,7 +25,7 @@ Ahead of the bloom, the surface pass's structure readings are red on the login (
 
 ## 2. Clouds
 
-- [ ] 2.1 Solve the cloud layer's settings on its statistics over the game's own textures, drawn over textures of our own. Verify: tests named after the scenarios 'Each hour's cloud layer matches its reference' and 'An hour whose clouds miss their gate is not accepted', and `pnpm -C scripts genshin:parity passes login` reports the atmosphere gate for each hour.
+- [ ] 2.1 Solve the cloud layer's settings on its statistics over the game's own textures, drawn over textures of our own. Verify: tests named after the scenarios 'Each hour's cloud layer matches its reference' and 'An hour whose clouds miss their gate is not accepted' (both held by `scripts/src/services/genshinParity/sky/toSkyReadings.test.ts`), and `pnpm -C scripts genshin:parity passes login` reports the atmosphere gate for each hour. Open: the solve is not done, so the task is not ticked. It waits on each hour's cloud settings holding their gate, which no hour's do yet (`design.md`, Scope, the cloud layer item), and then on that `passes login` run, which reports the gate.
 
 ## 3. Order and freezing
 

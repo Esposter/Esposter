@@ -16,7 +16,7 @@ Every path an export or a record holds SHALL be relative to the data root, so th
 - **WHEN** its block links are followed
 - **THEN** each resolves to the copied block
 
-#### Scenario: Every machine root derives from one data root
+#### Scenario: Every machine folder derives from its root
 
 - **GIVEN** the cache, parity, tools and fleet folders
 - **WHEN** each folder's default is read
@@ -80,7 +80,7 @@ A writer SHALL leave no file an earlier run wrote in a folder it owns, either by
 - **WHEN** the component is extracted again
 - **THEN** that file is gone
 
-#### Scenario: A failed extraction leaves the previous export in place
+#### Scenario: A run that fails leaves the previous export in place
 
 - **GIVEN** an extraction folder holding the export of an earlier run
 - **WHEN** the component is extracted again and the run fails

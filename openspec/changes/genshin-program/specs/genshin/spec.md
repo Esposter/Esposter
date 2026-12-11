@@ -38,7 +38,7 @@ The app's bundle and its own server SHALL ship no model, texture, sound or image
 
 A character SHALL be drawn only from an official HoYoverse model, which the startup loading screen downloads from the published packs before the world shows.
 
-#### Scenario: Missing pack stops the loading and draws no capsule
+#### Scenario: A failed download does not start the game
 
 - **GIVEN** the character's pack is missing or could not be downloaded after its attempts
 - **WHEN** the loading stops

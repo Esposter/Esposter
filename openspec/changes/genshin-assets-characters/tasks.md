@@ -24,7 +24,7 @@
   - The pack's `まばたき` vertex morph is a morph target of its geometry, and `World/Character` blinks the body's skinned mesh each frame through `applyBlink`. Both tests were seen failing before their code existed.
 - [ ] 4.2 [phase 7] Record the cutscene player's contract in this change's design, naming the scene, the quest step that plays it and the clip set it names, then play that scene's characters' motion from its fitted loops (G10). PC for the export. Verify: the design's decisions name the scene, the step and the clip set; `pnpm -C scripts genshin:assets timings "<the scene's pattern>"` prints each clip's seconds; tests named after the scenarios "A scene's characters play the scene's motion", "A scene with no fitted clip shows its character at rest" and "A scene's end returns each character to the world's motion", written first and seen failing.
   - Waits on the PC for the scene's timings export, which names the scene and its clip set. The contract is written from that export, so nothing of it is decided here.
-- [ ] 4.3 [phase 7] Move the mouth while its character speaks, and blink the Character screen's model. Verify: a test named after the scenario "A speaking character's mouth moves", written first and seen failing.
+- [ ] 4.3 [phase 7] Move the mouth while its character speaks. Verify: a test named after the scenario "A speaking character's mouth moves", written first and seen failing.
   - No character has a speaking state yet, which the design's Decisions open the mouth on. The Character screen mounts no model (the genshin-character-screen change's "Chosen Character Model In The Middle" requirement owns it); once it does, its mesh takes `applyBlink` with that frame's elapsed time, as the body's does, with no second timer.
 
 ## 5. NPCs

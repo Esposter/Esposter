@@ -114,7 +114,7 @@ The Mail screen SHALL offer Delete Read, which removes every read mail whose att
 
 The Mail screen SHALL let the player pin a held mail to the top of the list, and a pinned mail SHALL NOT be removed by Delete Read. A pinned mail SHALL still expire, since the wiki's Mail page says pinned mail "cannot be deleted quickly" and "can still expire" (https://genshin-impact.fandom.com/wiki/Mail).
 
-#### Scenario: Pinning a mail lists it first
+#### Scenario: Pinned mail is listed first and the rest newest first
 
 - **GIVEN** the player holds a mail that is not pinned
 - **WHEN** the player pins it
@@ -126,7 +126,7 @@ The Mail screen SHALL let the player pin a held mail to the top of the list, and
 - **WHEN** the player deletes its pin
 - **THEN** the mail is listed by its delivery again
 
-#### Scenario: A pinned mail still expires
+#### Scenario: A pinned mail is deleted past its expiry
 
 - **GIVEN** the player has pinned a mail that is past its expiry
 - **WHEN** the mailbox loads
@@ -136,7 +136,7 @@ The Mail screen SHALL let the player pin a held mail to the top of the list, and
 
 The Mail screen SHALL move an important mail whose rewards are claimed into the Gift Mail Box, which lists it under its own tab apart from the Mailbox. The important mail is the birthday mail, and the mail the game's mail table flags, which the wiki calls important mail. The wiki's Mail page (https://genshin-impact.fandom.com/wiki/Mail) says birthday wishes "will be automatically transferred into the Gift Mail Box after the player has collected the rewards".
 
-#### Scenario: A claimed birthday mail moves to the Gift Mail Box
+#### Scenario: should list a claimed birthday mail under the gift mail box tab
 
 - **GIVEN** the player holds a birthday mail
 - **WHEN** the player claims its rewards

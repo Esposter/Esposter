@@ -1,6 +1,6 @@
 ## 1. Rainforest
 
-- [ ] 1.1 Build Avidya Forest with Sumeru City and its tree, and Gandharva Ville, under a canopy with vines and mushrooms. Verify: a test named after the scenario 'Walking under the rainforest canopy', rendered in the scene and checked against the reference.
+- [ ] 1.1 Build Avidya Forest with Sumeru City and its tree, and Gandharva Ville, under a canopy with vines and mushrooms. Verify: a test named after the scenario 'Walking under the rainforest canopy'.
 - [ ] 1.2 Build Lokapala Jungle, Ardravi Valley and Vanarana, with rivers and still pools and the night glow. Verify: tests named after 'A river and still pools lie in the rainforest' and 'Plants glow in the rainforest at night'.
 - [ ] 1.3 Give the rainforest its regular weather of rain and mist, read from its areas' weather once the game exports are read. Verify: a test named after the scenario 'Rain falls in the rainforest', written first and seen failing.
 

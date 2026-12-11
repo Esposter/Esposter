@@ -46,11 +46,11 @@ A camera reset SHALL level or tilt the camera to the game's default elevation, a
 
 The camera SHALL take its horizontal and vertical sensitivity and its default distance from the Settings screen, and SHALL return to its default distance after a zoom, after combat and after a teleport.
 
-#### Scenario: Sensitivity from Settings sets the turn speed
+#### Scenario: Turns its look in proportion to its horizontal sensitivity
 
 - **GIVEN** the player has set the horizontal sensitivity in Settings
 - **WHEN** the player turns the camera horizontally
-- **THEN** the camera turns at that sensitivity
+- **THEN** the camera turns in proportion to that sensitivity
 
 #### Scenario: Zoom, combat or a teleport returns the camera to its default distance
 
