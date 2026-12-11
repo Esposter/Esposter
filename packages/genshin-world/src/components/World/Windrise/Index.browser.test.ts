@@ -59,6 +59,7 @@ describe("windriseScene", () => {
         kitEffectState: { effects: [] },
         landmarkCollider: createLandmarkCollider(),
         lastTeleportAts: new Map(),
+        materialSources: [],
         miningOutcropPlaces: [],
         oculusPlaces: [],
         origin: new Vector3(),

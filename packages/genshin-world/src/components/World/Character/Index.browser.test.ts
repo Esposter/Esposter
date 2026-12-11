@@ -8,7 +8,7 @@ import { createParty } from "#src/services/party/createParty";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { BodyTypeLocomotionMap } from "#src/services/world/locomotion/BodyTypeLocomotionMap";
-import { sleep } from "@esposter/shared";
+import { sleep, takeOne } from "@esposter/shared";
 import {
   createGrassTrail,
   createIdleInputState,
@@ -113,7 +113,7 @@ describe("worldCharacterScene", () => {
     await sleep(WALK_MS);
 
     const isCameraMoving = framePoses.after.some(
-      (pose, index) => index > 0 && !pose.equals(framePoses.after[index - 1]),
+      (pose, index) => index > 0 && !pose.equals(takeOne(framePoses.after, index - 1)),
     );
     expect(isCameraMoving).toBe(true);
     expect(framePoses.before).toStrictEqual(framePoses.after);
