@@ -7,6 +7,8 @@ export const ELEMENTAL_MONUMENT_LIT_SECONDS = 60;
 // The chest a Seelie settled in its court spawns: the Seelie page's general rule gives the chest on settling but names
 // No kind, so a court takes the Exquisite Chest the Chest page lists for it, as the puzzles design decides
 export const SEELIE_CHEST_KIND = ChestKind.Exquisite;
+// The id a Seelie's chest takes: this prefix, then the Seelie's own id
+export const SEELIE_CHEST_ID_PREFIX = "seelie-chest-";
 // A Seelie led along its route goes back to where it rests once it has not been followed this many seconds
 // Provisional: a recording of a Seelie left behind, on the roadmap's References sought list, until then
 // The wiki gives no time

@@ -17,6 +17,7 @@ import { computeExplorationProgress } from "#src/services/exploration/computeExp
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { ExplorationKindWeightMap } from "#src/services/exploration/ExplorationKindWeightMap";
 import { placeExplorationDoings } from "#src/services/exploration/placeExplorationDoings";
+import { SEELIE_CHEST_ID_PREFIX } from "#src/services/puzzle/constants";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { useWorldChestsStore } from "#src/store/chests";
 import { startTestWorldGround } from "#src/store/ground.fixture";
@@ -69,7 +70,7 @@ describe(useWorldChestsStore, () => {
   });
 
   const SEELIE_ID = "a";
-  const SEELIE_CHEST_ID = `seelie-chest-${SEELIE_ID}`;
+  const SEELIE_CHEST_ID = `${SEELIE_CHEST_ID_PREFIX}${SEELIE_ID}`;
   const LIYUE_REGION_ID = "a";
   const LIYUE_CHEST_ID = "b";
   const gameDataBaseUrl = "a";
