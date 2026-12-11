@@ -16,8 +16,7 @@ on:
 permissions:
   contents: read
 
-# Each job's `timeout-minutes` is several times its longest run, so a hang there frees the branch instead of holding it
-# for hours.
+# Each job's `timeout-minutes` caps a hang, so a stuck run frees the branch instead of holding it for hours.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/ai/queue' }}
@@ -26,8 +25,8 @@ jobs:
   # `main` only receives commits `ai/queue` runs, so a push there of a commit whose run passed every check skips them
   # all: the run is green and Deploy follows it. `main` is mostly moved while that run is still going, so the run is
   # waited for on one machine rather than repeated on all of them. A run that failed, was cancelled or cannot be read
-  # leaves the commit checked, and so does one still running when the wait gives up before the job's timeout. Only `main`
-  # is asked, which requires no status check
+  # leaves the commit unchecked, and so does one still running when the wait gives up before the job's timeout. Only
+  # `main` is asked, which requires no status check
   commit:
     name: Check Already Passed
     permissions:
@@ -100,7 +99,6 @@ jobs:
       contents: read
     outputs:
       base: ${{ steps.base.outputs.base }}
-      browsers: ${{ steps.browsers.outputs.packages }}
       shards: ${{ steps.shards.outputs.shards }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -184,13 +182,6 @@ jobs:
           path: .vitest/timings.json
           if-no-files-found: ignore
           include-hidden-files: true
-      # The browser suites are left out of every run above (`getVitestConfiguration` excludes them), and out of a push
-      # altogether: the `browser` job runs one matrix entry per package with a browser configuration, on the nightly run
-      # and on dispatch alone
-      - name: 🧮 List the packages with browser suites
-        id: browsers
-        if: ${{ github.event_name != 'push' }}
-        run: echo "packages=$(git ls-files '*vitest.browser.config.ts' | xargs -n1 dirname | jq -R . | jq -sc .)" | tee -a "$GITHUB_OUTPUT"
       - name: 💾 Save the Vitest module cache
         if: ${{ steps.shards.outputs.walked == 'true' && steps.module-cache.outputs.cache-hit != 'true' && github.ref_name == 'ai/queue' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -280,40 +271,6 @@ jobs:
           path: .vitest/timings/*
           if-no-files-found: error
           include-hidden-files: true
-
-  # The browser suites (`*.browser.test.ts`) run in headless Chromium on this runner, one matrix entry per package
-  # `Select Tests` lists. Never on a push, since a break found within a day is soon enough, as for the bench. The
-  # `--exclude` keeps the visual suites, which compare images drawn on a developer's machine and stay with `test:visual`
-  browser:
-    name: Browser
-    needs: [build-packages, select]
-    if: ${{ github.event_name != 'push' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        package: ${{ fromJSON(needs.select.outputs.browsers) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: 📥 Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: 🔧 Setup Project Dependencies
-        uses: ./.github/actions/setup-project-dependencies
-
-      - name: 📦 Setup Packages
-        uses: ./.github/actions/setup-packages
-
-      # The same headless Chromium the hydration check installs in Deploy, from the app's own Playwright
-      - name: 🎭 Install the browser
-        run: pnpm -C apps/web hydration:browser
-
-      - name: 🧪 Test
-        env:
-          PACKAGE: ${{ matrix.package }}
-        run: pnpm -C "$PACKAGE" exec vitest run --config vitest.browser.config.ts --exclude "**/*.visual.ts" --reporter=default
 
   coverage-merge:
     name: Merge Coverage
@@ -405,7 +362,7 @@ jobs:
           path: .vitest/timings.json
           key: vitest-timings-${{ github.sha }}
 
-      # `Select Tests` reads this report's commit as one whose tests passed, so it is uploaded on success alone
+      # `Select Tests` reads this report's commit as one whose Vitest shards passed, so it is uploaded on success alone
       - name: 📊 Upload Coverage
         if: ${{ env.HAS_TESTS == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -477,32 +434,3 @@ jobs:
         uses: ./.github/actions/run-cached-task
         with:
           task: ${{ matrix.task }}
-
-  # Proves each `*.bench.ts` still executes; the committed `*.bench.md` stay the offline walltime gate. Never on a push,
-  # since a break found within a day is soon enough
-  bench:
-    name: Bench
-    needs: build-packages
-    if: ${{ github.event_name != 'push' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - name: 📥 Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: 🔧 Setup Project Dependencies
-        uses: ./.github/actions/setup-project-dependencies
-
-      - name: 📦 Setup Packages
-        uses: ./.github/actions/setup-packages
-      # `bench:ci`, not `bench`: one root `vitest bench --run` over every project's `*.bench.ts` in one process,
-      # where `pnpm bench` is each member's own run in turn, and a smoke run, so each bench executes once and no
-      # report is written. Unsharded because a smoke test gains nothing from splitting but repeated setup.
-      #
-      # `scripts/src/workspace/packages/buildPackages.bench.ts` opts out on `CI` itself: it measures cold builds by
-      # deleting each `dist` — here the `package-builds` artifact just downloaded, including the smoke provider
-      # this run executes through.
-      - name: 🏎️ Run benchmarks
-        run: pnpm bench:ci

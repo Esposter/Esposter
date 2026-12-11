@@ -33,6 +33,6 @@ A benchmark in CI only shows that each one still executes, so it is a job of the
 
 ## Key files
 
-| File                        | Role                                                      |
-| :-------------------------- | :-------------------------------------------------------- |
-| `.github/workflows/CI.yaml` | The waiting job, the conditions on it and the `Bench` job |
+| File                        | Role                                     |
+| :-------------------------- | :--------------------------------------- |
+| `.github/workflows/CI.yaml` | The waiting job and the conditions on it |

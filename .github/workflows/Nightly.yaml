@@ -1,0 +1,109 @@
+name: 🌙 Nightly
+# The job shape is `openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`, and the full suite's
+# read of it is `openspec/specs/architecture/full-suite/design.md`. Comments here keep only what those pages do not say.
+
+on:
+  # Between CI's nightly run and the release's, so both nightly verdicts are read before the release is cut
+  schedule:
+    - cron: "16 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Each job's `timeout-minutes` caps a hang, so a stuck run frees its runner instead of holding it for hours.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/ai/queue' }}
+
+jobs:
+  build-packages:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/build-packages.yaml
+
+  # The browser suites (`*.browser.test.ts`) are left out of every run of CI.yaml (`getVitestConfiguration` excludes
+  # them), so this job is the only place they run. The list is the packages with a browser configuration, one matrix
+  # entry each
+  select:
+    name: Select Browser Packages
+    permissions:
+      contents: read
+    outputs:
+      browsers: ${{ steps.browsers.outputs.packages }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # `-r`, so an empty list is `[]` and not one run of `dirname` with no argument
+      - name: 🧮 List the packages with browser suites
+        id: browsers
+        run: echo "packages=$(git ls-files '*vitest.browser.config.ts' | xargs -r -n1 dirname | jq -R . | jq -sc .)" | tee -a "$GITHUB_OUTPUT"
+
+  # Proves each `*.bench.ts` still executes; the committed `*.bench.md` stay the offline walltime gate
+  bench:
+    name: Bench
+    needs: build-packages
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🔧 Setup Project Dependencies
+        uses: ./.github/actions/setup-project-dependencies
+
+      - name: 📦 Setup Packages
+        uses: ./.github/actions/setup-packages
+      # `bench:ci`, not `bench`: one root `vitest bench --run` over every project's `*.bench.ts` in one process,
+      # where `pnpm bench` is each member's own run in turn, and a smoke run, so each bench executes once and no
+      # report is written. Unsharded because a smoke test gains nothing from splitting but repeated setup.
+      #
+      # `scripts/src/workspace/packages/buildPackages.bench.ts` opts out on `CI` itself: it measures cold builds by
+      # deleting each `dist` — here the `package-builds` artifact just downloaded, including the smoke provider
+      # this run executes through.
+      - name: 🏎️ Run benchmarks
+        run: pnpm bench:ci
+
+  browser:
+    name: Browser
+    needs: [build-packages, select]
+    if: ${{ needs.select.outputs.browsers != '[]' }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.select.outputs.browsers) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 🔧 Setup Project Dependencies
+        uses: ./.github/actions/setup-project-dependencies
+
+      - name: 📦 Setup Packages
+        uses: ./.github/actions/setup-packages
+
+      # The same headless Chromium the hydration check installs in Deploy, from the app's own Playwright
+      - name: 🎭 Install the browser
+        run: pnpm -C apps/web hydration:browser
+
+      # `--exclude` keeps the visual suites, which compare images drawn on a developer's machine and stay with
+      # `test:visual`
+      - name: 🧪 Test
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: pnpm -C "$PACKAGE" exec vitest run --config vitest.browser.config.ts --exclude "**/*.visual.ts" --passWithNoTests --reporter=default

@@ -44,7 +44,7 @@ Vitest has no run-once mode of its own, and its provider option is the one place
 
 ## Notes
 
-- The reports are committed and read in review, not gated in CI. CI's `Bench` job, in `.github/workflows/CI.yaml`, runs every bench with the nightly and dispatched runs as a smoke run, to prove each still executes, and it commits nothing. A push runs none, since a break found within a day is soon enough. Thresholds are the `bench` skill's to set.
+- The reports are committed and read in review, not gated in CI. The `Bench` job, in `.github/workflows/Nightly.yaml`, runs every bench on its nightly schedule and on dispatch as a smoke run, to prove each still executes, and it commits nothing. No push runs it. Thresholds are the `bench` skill's to set.
 - Every bench file must commit its report pair. `scripts/src/workspace/ci/benchArtifacts.test.ts` fails a bench that does not, and a file that only declares `describe.todo` beside shared code is exempt.
 - The package's sizes are in the [bundle sizes](../bundle-sizes/design.md) record, which lists the bench and reporter entrypoints, since the reporter is the one that a Vitest run loads, and each declaration file the package emits.
 - A committed number is only comparable within one host, which is why the environment block travels with it.
