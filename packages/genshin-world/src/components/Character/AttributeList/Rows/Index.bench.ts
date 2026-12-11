@@ -11,7 +11,7 @@ const ITERATIONS = 20;
 // Each run mounts its own list in a fresh element and unmounts it, so no run reads another's rows. The list is drawn
 // The way the visual suite draws a component: inside a virtual-DOM element, through the interop plugin
 const mountRows = async (isReversed: boolean) => {
-  const rows = Array.from({ length: ROW_COUNT }, (_, index) => ({ label: `row ${index}`, value: "" }));
+  const rows = Array.from({ length: ROW_COUNT }, (_value, index) => ({ label: `row ${index}`, value: "" }));
   const attributeRows = ref(rows);
   const element = window.document.createElement("div");
   const app = createApp(
