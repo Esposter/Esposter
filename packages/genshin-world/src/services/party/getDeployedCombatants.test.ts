@@ -47,10 +47,10 @@ describe(getDeployedCombatants, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    getPartyMember(party, 1).energy = 40;
+    getPartyMember(party, 1).energy = 1;
 
     expect(getDeployedCombatants(party, new Map([[1, pyro]]))).toStrictEqual([
-      createDeployedCombatant(pyro, { energy: 40, isOnField: true }),
+      createDeployedCombatant(pyro, { energy: 1, isOnField: true }),
     ]);
   });
 
