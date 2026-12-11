@@ -9,7 +9,7 @@ Two helpers stub the same `ResizeObserver` global with near-identical classes. `
 Decide whether the two stand-ins stay apart or become one helper, then make that decision true in the code. The options are:
 
 - **Keep both helpers.** Each suite keeps the stand-in that matches how it reads the observer: `stubResizeObserver` for suites that report a box by hand, and `stubGridWidth` for suites that need every observed element to report a width. The decision records why the split is kept, so the next review does not reopen it.
-- **Merge into one helper that feeds on observe.** `stubResizeObserver` returns a spy that receives the observed target as well as the callback, and `stubGridWidth` becomes a thin call that feeds that spy a width. This changes `stubResizeObserver`'s contract from a callback-only spy to a target-aware one, so every suite that reads its `mock.calls` moves with it.
+- **Merge into one helper that feeds on observe.** `stubResizeObserver` returns a spy that receives the observed target as well as the callback, and `stubGridWidth` becomes a thin call that feeds that spy a width. This makes `stubResizeObserver`'s spy target-aware, but the callback stays the first argument of every call, so the suites that read `mock.calls[n][0]` do not move.
 
 Whichever is chosen, both files keep their `describe.todo` placeholder: a helper-only `.test.ts` has no suite of its own, and the `testing` skill requires the placeholder form.
 
