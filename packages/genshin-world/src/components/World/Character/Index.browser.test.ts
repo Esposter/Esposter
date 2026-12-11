@@ -39,12 +39,8 @@ const createFieldKitContext = (): KitContext => {
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
 
-  test("the character walks under its move across the canvas's frames, with the camera behind it", async () => {
-    expect.hasAssertions();
-
-    const body = new Object3D();
-    const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
-    const screen = await render(
+  const renderCharacter = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
+    render(
       defineComponent({
         setup: () => () =>
           h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
@@ -55,7 +51,7 @@ describe("worldCharacterScene", () => {
               grassTrail: createGrassTrail(),
               inputState,
               isHeld: false,
-              isMoveHeld: false,
+              isMoveHeld,
               isOrbiting: false,
               kitContext: createFieldKitContext(),
               landmarkCollider: createLandmarkCollider(),
@@ -66,11 +62,33 @@ describe("worldCharacterScene", () => {
           ]),
       }),
     );
+
+  test("the character walks under its move across the canvas's frames, with the camera behind it", async () => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
+    const screen = await renderCharacter(body, inputState, false);
     await sleep(WALK_MS);
     const start = body.position.clone();
     await sleep(WALK_MS);
 
     expect(body.position.distanceTo(start)).toBeGreaterThan(0.5);
+
+    await screen.unmount();
+  });
+
+  test("Holding Tab stops the character walking", async () => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
+    const screen = await renderCharacter(body, inputState, true);
+    await sleep(WALK_MS);
+    const start = body.position.clone();
+    await sleep(WALK_MS);
+
+    expect(body.position.distanceTo(start)).toBe(0);
 
     await screen.unmount();
   });
