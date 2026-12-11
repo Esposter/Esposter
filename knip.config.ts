@@ -53,6 +53,9 @@ const knipConfiguration: KnipConfig = {
         // Knip does not read as a use, and Nuxt resolves it from the app, so the app declares the package and nothing
         // Imports it
         "genshin-interface",
+        // Nitro's dev runner loads `miniflare` by name from the app root, so the app declares it and nothing in the app
+        // Imports it. Nitro's own error names this as the fix for a missing runner package
+        "miniflare",
         // @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — knip reads an `#app` import as the package it
         // Resolves to, which is the `nuxt-nightly` alias until the catalog's `nuxt` is a range again
         "nuxt-nightly",

@@ -170,6 +170,7 @@
     "citty": "catalog:",
     "fake-indexeddb": "catalog:",
     "happy-dom": "catalog:",
+    "miniflare": "catalog:",
     "msw": "catalog:",
     "neverthrow": "catalog:",
     "nitro": "catalog:",

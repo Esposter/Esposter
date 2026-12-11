@@ -10,7 +10,7 @@ import { GENSHIN_REGION_DATA_BASE_URL } from "#shared/services/genshin/constants
 import { PDF_CMAP_BASE_URL, PDF_STANDARD_FONT_DATA_BASE_URL, PDF_WASM_BASE_URL } from "#src/services/pdf/constants";
 import { readdir, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
 import { MEBIBYTE } from "../../../packages/shared/src/services/app/constants.ts";
 
@@ -18,12 +18,6 @@ import { MEBIBYTE } from "../../../packages/shared/src/services/app/constants.ts
 const genshinWorldDirectory = getDependencyDirectory("genshin-world/package.json");
 // The PDF renderer's own folder of character maps, fonts and decoders, served from its install rather than a copy
 const pdfjsDistDirectory = getDependencyDirectory("pdfjs-dist/package.json");
-// The Workers runtime the dev runner emulates Workers with: the catalog's miniflare, which `@esposter/db-mock`
-// Installs, reached through that package's manifest since the app declares no miniflare of its own
-const dbMockDirectory = getDependencyDirectory("@esposter/db-mock/package.json");
-const miniflareDirectory = dirname(
-  createRequire(join(dbMockDirectory, "package.json")).resolve("miniflare/package.json"),
-);
 
 export const nitro: NonNullable<NuxtConfig["nitro"]> = {
   // The Worker's own wrangler configuration, written beside the build. A build is made for one environment (CI sets
@@ -33,9 +27,6 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
   cloudflare: {
     wrangler: { compatibility_date: compatibilityDate, ...getEnvironmentWrangler(getCloudflareEnvironment()) },
   },
-  // The dev runner loads `miniflare` by name from the app root, where nothing resolves it, so it is pointed at the
-  // Install of the catalog's miniflare that `@esposter/db-mock` holds
-  deps: { paths: { miniflare: miniflareDirectory } },
   // A package resolves the build the Workers runtime runs, as wrangler's own bundler resolves it: a Worker is a web
   // Runtime, so a package's browser build is taken over its Node one. The preset names `workerd` and `worker` alone, so
   // Cheerio, which mjml reaches through juice, resolved its Node build, whose undici compiles WebAssembly the
