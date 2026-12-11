@@ -8,10 +8,10 @@ import { describe, expect, test } from "vitest";
 describe(computeAvailableMoveIndex, () => {
   // Two normal moves, then two enraged ones
   const MOVES: BossMove[] = [
-    { atkPercent: 100, name: "Made-up Pulse", phase: BossMovePhase.Normal, recoverySeconds: 1, windupSeconds: 1 },
-    { atkPercent: 100, name: "Made-up Sweep", phase: BossMovePhase.Normal, recoverySeconds: 1, windupSeconds: 1 },
-    { atkPercent: 100, name: "Made-up Burst", phase: BossMovePhase.Enraged, recoverySeconds: 1, windupSeconds: 1 },
-    { atkPercent: 100, name: "Made-up Flare", phase: BossMovePhase.Enraged, recoverySeconds: 1, windupSeconds: 1 },
+    { atkPercent: 0, name: "name", phase: BossMovePhase.Normal, recoverySeconds: 0, windupSeconds: 0 },
+    { atkPercent: 0, name: "name", phase: BossMovePhase.Normal, recoverySeconds: 0, windupSeconds: 0 },
+    { atkPercent: 0, name: "name", phase: BossMovePhase.Enraged, recoverySeconds: 0, windupSeconds: 0 },
+    { atkPercent: 0, name: "name", phase: BossMovePhase.Enraged, recoverySeconds: 0, windupSeconds: 0 },
   ];
 
   test("an enraged boss skips its normal moves, a normal boss its enraged ones, wrapping round the list", () => {
