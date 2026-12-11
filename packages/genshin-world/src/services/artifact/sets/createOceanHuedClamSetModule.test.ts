@@ -31,7 +31,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 // Sturdy, so no hit is clamped to the health the camp member starts with, and standing at the wearer's feet unless
 // Placed
-const createSturdyEnemy = (id = "enemy", position = { x: 0, z: 0 }) => ({
+const createSturdyEnemy = (id = "", position = { x: 0, z: 0 }) => ({
   ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
   health: 1e9,
   id,
@@ -132,8 +132,8 @@ describe(createOceanHuedClamSetModule, () => {
     expect.hasAssertions();
 
     const wearer = createWearer();
-    const edge = createSturdyEnemy("edge", { x: 6, z: 0 });
-    const beyond = createSturdyEnemy("beyond", { x: 6.01, z: 0 });
+    const edge = createSturdyEnemy("", { x: 6, z: 0 });
+    const beyond = createSturdyEnemy(" ", { x: 6.01, z: 0 });
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, {
       enemyMap: new Map([
@@ -228,8 +228,8 @@ describe(createOceanHuedClamSetModule, () => {
     expect.hasAssertions();
 
     const wearer = createWearer();
-    const atCast = createSturdyEnemy("atCast", { x: 3, z: 0 });
-    const atPop = createSturdyEnemy("atPop", { x: 22, z: 0 });
+    const atCast = createSturdyEnemy("", { x: 3, z: 0 });
+    const atPop = createSturdyEnemy(" ", { x: 22, z: 0 });
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, {
       enemyMap: new Map([
