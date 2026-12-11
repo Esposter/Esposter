@@ -3,13 +3,12 @@ import type { TerrainOptions, TerrainRing, TileStreamer } from "genshin-engine";
 import type { BufferAttribute, Camera, Group, Material, Scene } from "three";
 import type { WebGPURenderer } from "three/webgpu";
 
+import { getTileOrigin } from "#src/services/shared/getTileOrigin";
 import { getResultAsync } from "@esposter/shared";
 import {
   createFlowerTileGeometry,
   createTerrainTileGeometry,
-  getTerrainTileColumn,
   getTerrainTileLevel,
-  getTerrainTileRow,
   TERRAIN_LAYER,
 } from "genshin-engine";
 import { Box3, Mesh } from "three";
@@ -60,7 +59,8 @@ export const useTerrainReceive = ({
       createTerrainTileGeometry(terrainTile, index, new Box3().setFromArray(terrainTile.positions)),
       terrainMaterial,
     );
-    mesh.position.set(getTerrainTileColumn(key) * size, 0, getTerrainTileRow(key) * size);
+    const { back, left } = getTileOrigin(key, size);
+    mesh.position.set(left, 0, back);
     mesh.matrixAutoUpdate = false;
     mesh.updateMatrix();
     mesh.castShadow = true;
