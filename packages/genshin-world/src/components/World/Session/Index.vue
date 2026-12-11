@@ -84,7 +84,6 @@ import { useWorldSpiralAbyss } from "#src/composables/useWorldSpiralAbyss";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { useWorldTeleportPlacement } from "#src/composables/useWorldTeleportPlacement";
 import { useWorldTips } from "#src/composables/useWorldTips";
-import { useWorldTrials } from "#src/composables/useWorldTrials";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
@@ -127,6 +126,7 @@ import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldTrialsStore } from "#src/store/trials";
 import { useWorldWeatherStore } from "#src/store/weather";
 import { useWorldWishStore } from "#src/store/wish";
 import { useMediaQuery } from "@vueuse/core";
@@ -586,13 +586,15 @@ const { start: startRecords, stop: stopRecords } = worldRecordsStore;
 startRecords(gameDataBaseUrl);
 onUnmounted(stopRecords);
 // The character trials: a trial takes the player's roster for its fight, and the claims its first clears make are saved
-const { openTrial, playerRoster, stepTrial, trialArena, trialClaimedStageIds, trials, trialSecondsRemaining } =
-  useWorldTrials({
-    characterBody,
-    characterDataMap: statTables.characterDataMap,
-    claimedStageIds: savedState.characterTrialClaimedStageIds,
-    trialTables: computed(() => records.value.characterTrials),
-  });
+const worldTrialsStore = useWorldTrialsStore();
+const { playerRoster, trialArena, trials, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
+const { openTrial, start: startTrials, stepTrial, stop: stopTrials } = worldTrialsStore;
+startTrials({
+  characterBody,
+  characterDataMap: statTables.characterDataMap,
+  claimedStageIds: savedState.characterTrialClaimedStageIds,
+});
+onUnmounted(stopTrials);
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
 const { grantRewards } = useWorldQuestRewards({
   characterExpToNext: statTables.characterExpToNext,
@@ -878,7 +880,6 @@ useWorldSaveSync({
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
     characterCopyCountMap: characterCopyCountMap.value,
     characters: playerRoster.value?.characters ?? characters.value,
-    characterTrialClaimedStageIds: trialClaimedStageIds.value,
     clearedCamps: clearedCamps.value,
     clearedDomainIds: clearedDomainIds.value,
     commissionDay: commissionDay.value,

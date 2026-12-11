@@ -4,30 +4,29 @@ import type { Trial } from "#src/models/trial/Trial";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 
-import { useWorldTrials } from "#src/composables/useWorldTrials";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
 import { CurrencyItemIdMap, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { createParty } from "#src/services/party/createParty";
-import { toCharacterTrialSave } from "#src/services/save/toCharacterTrialSave";
-import { flushReads } from "#src/services/shared/flushReads.test";
 import { TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS } from "#src/services/trial/constants";
 import { startTestWorldGround } from "#src/store/ground.fixture";
 import { useWorldMapStore } from "#src/store/map";
 import { startTestWorldParty } from "#src/store/party.fixture";
+import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldScreenStore } from "#src/store/screen";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldTrialsStore } from "#src/store/trials";
 import { takeOne } from "@esposter/shared";
+import { storeToRefs } from "pinia";
 import { Object3D } from "three";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { shallowRef } from "vue";
 
 vi.mock(import("#src/services/kit/readCharacterKits"), () => ({
   readCharacterKits: vi.fn<() => Promise<Map<number, Kit>>>(),
 }));
 
-describe(useWorldTrials, () => {
+describe(useWorldTrialsStore, () => {
   const CHARACTER_ID = 1001;
   const TRIAL_AVATAR_ID = 1022;
   const STAGE_ID = 51_001;
@@ -50,14 +49,7 @@ describe(useWorldTrials, () => {
     },
     templates: [{ level: 1, reliquaryIds: [], talentLevel: 1 }],
   };
-
-  // The world's inputs the trials read and write, each a fresh one a test can keep a hold of
-  const createDependencies = () => ({
-    characterBody: new Object3D(),
-    characterDataMap: new Map([[CHARACTER_ID, { ascensionPhases: [{ attributeLines: [], maxLevel: 90 }] }]]),
-    claimedStageIds: new Set<number>(),
-    trialTables: shallowRef<CharacterTrialTables | undefined>(TABLES),
-  });
+  const CHARACTER_DATA_MAP = new Map([[CHARACTER_ID, { ascensionPhases: [{ attributeLines: [], maxLevel: 90 }] }]]);
 
   const OWNED_CHARACTER_ID = 1002;
   const OWNED_KIT = {} as Kit;
@@ -69,7 +61,8 @@ describe(useWorldTrials, () => {
     isPlaying: true,
   };
 
-  const setUpTrials = (overrides: Partial<ReturnType<typeof createDependencies>> = {}) => {
+  // A session's trials started over the save's claims, with the trial tables the records hold
+  const setUpTrials = ({ claimedStageIds = new Set<number>() }: { claimedStageIds?: ReadonlySet<number> } = {}) => {
     const worldSessionStore = startTestWorldSession({
       gameDataBaseUrl: "https://example.test/game-data/",
       weaponDataMap: new Map([
@@ -86,14 +79,30 @@ describe(useWorldTrials, () => {
       characterIdKitMap: new Map([[OWNED_CHARACTER_ID, OWNED_KIT]]),
       party: createParty([OWNED_CHARACTER_ID]),
     });
+    const worldRecordsStore = useWorldRecordsStore();
+    const { records } = storeToRefs(worldRecordsStore);
+    records.value.characterTrials = TABLES;
     const worldMapStore = useWorldMapStore();
     const jumpTo = vi.spyOn(worldMapStore, "jumpTo").mockImplementation(() => {});
     const worldScreenStore = useWorldScreenStore();
     const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
+    const worldTrialsStore = useWorldTrialsStore();
+    const { enterTrial, openTrial, start, stepTrial, toSave } = worldTrialsStore;
+    const { playerRoster, trialArena, trialClaimedStageIds, trials, trialSecondsRemaining } =
+      storeToRefs(worldTrialsStore);
+    start({ characterBody: new Object3D(), characterDataMap: CHARACTER_DATA_MAP, claimedStageIds });
     return {
-      ...useWorldTrials({ ...createDependencies(), ...overrides }),
       closeScreen,
+      enterTrial,
       jumpTo,
+      openTrial,
+      playerRoster,
+      stepTrial,
+      toSave,
+      trialArena,
+      trialClaimedStageIds,
+      trials,
+      trialSecondsRemaining,
       worldPartyStore,
       worldSessionStore,
     };
@@ -108,7 +117,6 @@ describe(useWorldTrials, () => {
 
     const reward = { ...EMPTY_WALLET, [Currency.Primogem]: PRIMOGEM_COUNT };
     const { enterTrial, stepTrial, trialArena, trialClaimedStageIds, trials, worldSessionStore } = setUpTrials();
-    await flushReads();
 
     expect(trials.value).toHaveLength(1);
 
@@ -133,7 +141,6 @@ describe(useWorldTrials, () => {
     expect.hasAssertions();
 
     const { closeScreen, jumpTo, openTrial, trialArena, trials } = setUpTrials();
-    await flushReads();
 
     await openTrial(takeOne(trials.value));
 
@@ -149,7 +156,6 @@ describe(useWorldTrials, () => {
     const { party } = worldPartyStore;
     const ownedCharacters = worldPartyStore.characters;
     const ownedKitMap = worldPartyStore.characterIdKitMap;
-    await flushReads();
 
     await enterTrial(takeOne(trials.value), RETURN_POSE);
 
@@ -171,7 +177,6 @@ describe(useWorldTrials, () => {
     const { enterTrial, stepTrial, trialArena, trialClaimedStageIds, trials, worldPartyStore, worldSessionStore } =
       setUpTrials();
     const ownedCharacters = worldPartyStore.characters;
-    await flushReads();
 
     await enterTrial(takeOne(trials.value), RETURN_POSE);
     stepTrial({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
@@ -186,17 +191,15 @@ describe(useWorldTrials, () => {
     expect.hasAssertions();
 
     const first = setUpTrials();
-    await flushReads();
     const trial: Trial = takeOne(first.trials.value);
     await first.enterTrial(trial, RETURN_POSE);
     first.stepTrial(TIMED_OUT_STEP);
-    const save = toCharacterTrialSave(first.trialClaimedStageIds.value);
+    const save = first.toSave();
 
-    expect(save).toStrictEqual({ claimedStageIds: [STAGE_ID] });
+    expect(save).toStrictEqual({ characterTrials: { claimedStageIds: [STAGE_ID] } });
 
     // A reload starts the world with the save's claims, so the stage's clear pays nothing the second time
-    const second = setUpTrials({ claimedStageIds: new Set(save.claimedStageIds) });
-    await flushReads();
+    const second = setUpTrials({ claimedStageIds: new Set(save.characterTrials.claimedStageIds) });
     await second.enterTrial(trial, RETURN_POSE);
     second.stepTrial(TIMED_OUT_STEP);
 
@@ -208,7 +211,6 @@ describe(useWorldTrials, () => {
     expect.hasAssertions();
 
     const { enterTrial, stepTrial, trials } = setUpTrials();
-    await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
 
     expect(stepTrial({ deltaMilliseconds: 1, isPartyDown: false, isPlaying: true })).toBeUndefined();
@@ -219,7 +221,6 @@ describe(useWorldTrials, () => {
     expect.hasAssertions();
 
     const { enterTrial, stepTrial, trials } = setUpTrials();
-    await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
 
     expect(stepTrial({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false })).toStrictEqual(RETURN_POSE);
@@ -229,7 +230,6 @@ describe(useWorldTrials, () => {
     expect.hasAssertions();
 
     const { enterTrial, stepTrial, trials, trialSecondsRemaining } = setUpTrials();
-    await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
 
     expect(trialSecondsRemaining.value).toBe(300);

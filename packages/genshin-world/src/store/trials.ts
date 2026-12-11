@@ -1,12 +1,11 @@
 import type { CharacterData } from "#src/models/character/CharacterData";
-import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { Trial } from "#src/models/trial/Trial";
 import type { TrialArena } from "#src/models/world/TrialArena";
 import type { TrialRoster } from "#src/models/world/TrialRoster";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { Object3D } from "three";
-import type { Ref } from "vue";
 
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
@@ -18,6 +17,7 @@ import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { computeStandingPose } from "#src/services/map/computeStandingPose";
 import { createParty } from "#src/services/party/createParty";
 import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
+import { toCharacterTrialSave } from "#src/services/save/toCharacterTrialSave";
 import { claimTrialStageReward } from "#src/services/trial/claimTrialStageReward";
 import { TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS } from "#src/services/trial/constants";
 import { createTrialCharacter } from "#src/services/trial/createTrialCharacter";
@@ -25,28 +25,19 @@ import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldGroundStore } from "#src/store/ground";
 import { useWorldMapStore } from "#src/store/map";
 import { useWorldPartyStore } from "#src/store/party";
+import { useWorldRecordsStore } from "#src/store/records";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
-import { storeToRefs } from "pinia";
+import { defineStore, storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The character trials on the world: a trial entered in place of the player's roster with its party Member alone and no
 // Enemies, and its clock stepped each frame. The arena's clock is the only clear there is, so its end pays The stage's
 // `first-clear` reward once (PROVISIONAL, until the design names the rule). A party down ends the arena with no Reward,
-// And either end gives the player's roster back as it was
-export const useWorldTrials = ({
-  characterBody,
-  characterDataMap,
-  claimedStageIds,
-  trialTables,
-}: {
-  characterBody: Object3D;
-  characterDataMap: ReadonlyMap<number, Pick<CharacterData, "ascensionPhases">>;
-  claimedStageIds: ReadonlySet<number>;
-  // The character trials' tables, read as the Wish screen opens, which the banners and the arena are built from
-  trialTables: Readonly<Ref<CharacterTrialTables | undefined>>;
-}) => {
+// And either end gives the player's roster back as it was. The session starts it with the save's claims and the body
+// The trial's pose is read from, and stops it as it unmounts
+export const useWorldTrialsStore = defineStore("world/trials", () => {
   const worldPartyStore = useWorldPartyStore();
   const { characterIdKitMap, characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
@@ -54,16 +45,21 @@ export const useWorldTrials = ({
   const { getGroundHeight } = worldGroundStore;
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
-  const worldScreenStore = useWorldScreenStore();
-  const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldMapStore = useWorldMapStore();
   const { jumpTo } = worldMapStore;
+  const worldRecordsStore = useWorldRecordsStore();
+  const { records } = storeToRefs(worldRecordsStore);
+  const worldScreenStore = useWorldScreenStore();
+  const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { setInventory, setWallet } = worldSessionStore;
+  // The body the trial's pose is read from, and the table of each character's stats a trial's member is built from
+  let characterBody: Object3D | undefined;
+  let characterDataMap: ReadonlyMap<number, Pick<CharacterData, "ascensionPhases">> = new Map();
   // The stages whose first clear has paid, which the save keeps: the ones the save held when the world loaded, and each
   // First Clear since
-  const trialClaimedStageIds = shallowRef<ReadonlySet<number>>(claimedStageIds);
+  const trialClaimedStageIds = shallowRef<ReadonlySet<number>>(new Set());
   const trialArena = shallowRef<TrialArena>();
   // The player's roster while a trial holds its place, which the save keeps in the trial's stead and the trial's end
   // Restores
@@ -77,7 +73,7 @@ export const useWorldTrials = ({
   );
   // The trials the banners can offer, each as the character it tries, the level it fights at and its trial id
   const trials = computed<Trial[]>(() =>
-    Object.values(trialTables.value?.avatars ?? {}).map(({ characterId, level, trialAvatarId }) => ({
+    Object.values(records.value.characterTrials?.avatars ?? {}).map(({ characterId, level, trialAvatarId }) => ({
       characterId,
       level,
       trialId: trialAvatarId,
@@ -89,7 +85,7 @@ export const useWorldTrials = ({
   // Whose stage is not named, whose character has no build or whose kit is not read does not enter, and an arena
   // Already entered is not entered again. Resolves whether the trial entered
   const enterTrial = async (trial: Trial, returnPose: WorldJumpPose): Promise<boolean> => {
-    const tables = trialTables.value;
+    const tables = records.value.characterTrials;
     if (!tables || trialArena.value) return false;
     const stage = Object.values(tables.stages).find(({ trialAvatarId }) => trialAvatarId === trial.trialId);
     const character = createTrialCharacter(trial, tables, {
@@ -136,7 +132,7 @@ export const useWorldTrials = ({
   // A trial's first clear pays its stage's reward into the bag and the wallet and records the claim. A later clear pays
   // Nothing, And a bag with no room for the reward records nothing, and the console names it
   const clearTrial = (stageId: number) => {
-    const tables = trialTables.value;
+    const tables = records.value.characterTrials;
     if (!tables || trialClaimedStageIds.value.has(stageId)) return;
     const claim = claimTrialStageReward(
       stageId,
@@ -185,6 +181,7 @@ export const useWorldTrials = ({
   // A banner's trial, opened from the Wish screen: the trial takes the player's roster and the world opens on its
   // `stand-in` arena, East of where the player stands (PROVISIONAL until the trial's scene is read)
   const openTrial = async (trial: Trial) => {
+    if (!characterBody) return;
     const returnPose = computeStandingPose(
       { position: characterBody.position, yaw: characterBody.rotation.y },
       getGroundHeight(characterBody.position.x, characterBody.position.z),
@@ -199,22 +196,52 @@ export const useWorldTrials = ({
       }),
     );
   };
-  register(WorldFrameSlot.Trial, ({ delta }) => {
-    const returnPose = stepTrial({
-      deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
-      isPartyDown: false,
-      isPlaying: checkIsWorldInPlay(),
+  // The save's claims, and the body and the stats a trial reads, as the session starts. The arena's clock steps on the
+  // Frame from here, and the trial is cleared off the frame once the session has stopped
+  const start = ({
+    characterBody: nextCharacterBody,
+    characterDataMap: nextCharacterDataMap,
+    claimedStageIds,
+  }: {
+    characterBody: Object3D;
+    characterDataMap: ReadonlyMap<number, Pick<CharacterData, "ascensionPhases">>;
+    claimedStageIds: ReadonlySet<number>;
+  }) => {
+    characterBody = nextCharacterBody;
+    characterDataMap = nextCharacterDataMap;
+    trialClaimedStageIds.value = claimedStageIds;
+    register(WorldFrameSlot.Trial, ({ delta }) => {
+      const returnPose = stepTrial({
+        deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
+        isPartyDown: false,
+        isPlaying: checkIsWorldInPlay(),
+      });
+      if (returnPose) jumpTo(returnPose);
     });
-    if (returnPose) jumpTo(returnPose);
+  };
+  const stop = () => {
+    characterBody = undefined;
+    characterDataMap = new Map();
+    trialArena.value = undefined;
+    playerRoster.value = undefined;
+    trialClaimedStageIds.value = new Set();
+  };
+  // The claims the save keeps, as the save's character trials
+  const toSave = (): Pick<GenshinSave, "characterTrials"> => ({
+    characterTrials: toCharacterTrialSave(trialClaimedStageIds.value),
   });
+
   return {
     enterTrial,
     openTrial,
     playerRoster,
+    start,
     stepTrial,
+    stop,
+    toSave,
     trialArena,
     trialClaimedStageIds,
     trials,
     trialSecondsRemaining,
   };
-};
+});

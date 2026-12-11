@@ -16,6 +16,7 @@ import { useWorldReputationStore } from "#src/store/reputation";
 import { useWorldSessionStore } from "#src/store/session";
 import { useWorldShopStore } from "#src/store/shop";
 import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldTrialsStore } from "#src/store/trials";
 import { useWorldWishStore } from "#src/store/wish";
 import { computed, watch } from "vue";
 
@@ -59,6 +60,8 @@ export const useWorldSaveSync = ({
   const { toSave: toShopSave } = worldShopStore;
   const worldStatuesStore = useWorldStatuesStore();
   const { toSave: toStatuesSave } = worldStatuesStore;
+  const worldTrialsStore = useWorldTrialsStore();
+  const { toSave: toTrialsSave } = worldTrialsStore;
   const worldWishStore = useWorldWishStore();
   const { toSave: toWishSave } = worldWishStore;
   const gameSave = computed(() => ({
@@ -77,6 +80,7 @@ export const useWorldSaveSync = ({
     ...toSessionSave(),
     ...toShopSave(),
     ...toStatuesSave(),
+    ...toTrialsSave(),
     ...toWishSave(),
     ...toComposableGenshinSave(getSaveState()),
   }));

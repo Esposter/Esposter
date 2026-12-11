@@ -2,7 +2,6 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { toCharacterSaves } from "#src/services/save/toCharacterSaves";
-import { toCharacterTrialSave } from "#src/services/save/toCharacterTrialSave";
 import { toCommissionDaySave } from "#src/services/save/toCommissionDaySave";
 import { toEncounterPointsSave } from "#src/services/save/toEncounterPointsSave";
 import { toHomePlantingSave } from "#src/services/save/toHomePlantingSave";
@@ -19,7 +18,6 @@ export const toComposableGenshinSave = ({
   cardGameRewardedGameIds,
   characterCopyCountMap,
   characters,
-  characterTrialClaimedStageIds,
   clearedCamps,
   clearedDomainIds,
   commissionDay,
@@ -50,7 +48,6 @@ export const toComposableGenshinSave = ({
   | "cardGameRewardedGameIds"
   | "characterCopyCountMap"
   | "characters"
-  | "characterTrialClaimedStageIds"
   | "clearedCamps"
   | "clearedDomainIds"
   | "commissionDay"
@@ -80,7 +77,6 @@ export const toComposableGenshinSave = ({
   | "cardGameExp"
   | "cardGameRewardedGameIds"
   | "characters"
-  | "characterTrials"
   | "clearedCamps"
   | "clearedDomains"
   | "commissionDay"
@@ -108,7 +104,6 @@ export const toComposableGenshinSave = ({
   cardGameExp,
   cardGameRewardedGameIds,
   characters: toCharacterSaves(characters, characterCopyCountMap),
-  characterTrials: toCharacterTrialSave(characterTrialClaimedStageIds),
   clearedCamps: [...clearedCamps],
   clearedDomains: [...clearedDomainIds],
   commissionDay: toCommissionDaySave(commissionDay),
