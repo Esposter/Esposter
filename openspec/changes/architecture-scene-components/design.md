@@ -356,7 +356,7 @@ The change is done when the scene layer is judged on four measures, and not on b
 
 Bundle size is recorded in the [bundle size record](../../specs/architecture/bundle-sizes/design.md) and is not a gate: the walk of TresJS importers moves it without a saving of its own. A measure that misses stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
 
-`tresjs-nuxt` is published to npm. Its removal from the repository is a deprecation on npm, by the owner's hand, never an unpublish from a session, following the file-organization skill's npm lifecycle.
+`tresjs-nuxt` is published to npm. Its removal from the repository retires it on npm by the owner's hand, following the file-organization skill's npm lifecycle: deprecated, and unpublished once npm allows it.
 
 ### The scene set and the measures today
 
@@ -526,7 +526,7 @@ The batches are those of [the API sketch](api.md). Each batch converts every cal
 | B10c | `apps/web/configuration/modules.ts`, `apps/web/package.json`, `knip.config.ts` (the `tresjs-nuxt` ignore and entry)                                                              | 3 places                                                  |
 | B10d | the `tresjs-nuxt` package (10 source files and its tests and CHANGELOG), its spec area, and the `tresjs-nuxt` entry in `scripts/src/workspace/packages/buildPackages.bench.json` | 1 package                                                 |
 | B10e | the `@tresjs/core` catalog pin in `pnpm-workspace.yaml`, then `pnpm i` as a `chore(deps)` commit                                                                                 | 2 places                                                  |
-| B10f | the owner deprecates `tresjs-nuxt` on npm, never an unpublish                                                                                                                    | by hand                                                   |
+| B10f | the owner deprecates `tresjs-nuxt` on npm                                                                                                                                        | by hand                                                   |
 
 The genshin-world TresJS importers at the review's commit: 33 non-test files import or name a TresJS symbol (`useLoop` in 23 files, `useTres` in 19, `TresCanvas` in 5, `isWebGPURenderer` in 5, `TresCanvasInstance` in 3, `TresRendererSetupContext` and `templateCompilerOptions` in one each). Their batches sum to those 33 files, and the Tres tags they hold are `TresMesh` (8 lines in 6 files), `TresGroup` (8 in 4), `TresBoxGeometry` (3 in 2), `TresCylinderGeometry` (1), `TresPlaneGeometry` (1), `TresMeshStandardMaterial` (4 in 2), `TresPerspectiveCamera` (2 in 2), `TresAmbientLight` (3 in 3), `TresDirectionalLight` (4 in 3) and `TresCanvas` (3 in 3). Step 7 is the check: `git grep` for `@tresjs/`, `tresjs-nuxt`, `<Tres`, `<primitive` and `customElements` finds only the history and the deprecated package's CHANGELOG.
 

@@ -20,4 +20,4 @@ This change does not make the Genshin world's frames faster. It removes boilerpl
 
 ## Impact
 
-The published `tresjs-nuxt` package is deprecated on npm in phase 3 by the owner's hand and never unpublished. No user-visible behaviour changes: every phase that changes a scene keeps its parity captures unchanged.
+The published `tresjs-nuxt` package is deprecated on npm in phase 3 by the owner's hand, and unpublished once npm allows it. No user-visible behaviour changes: every phase that changes a scene keeps its parity captures unchanged.
