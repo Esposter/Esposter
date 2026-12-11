@@ -93,7 +93,7 @@ catalog:
   "@tsrs/win32-x64": ^7.1.0-rc.3
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
-  "@types/node": ^26.6.11
+  "@types/node": ^26.6.12
   "@types/three": ^0.187.0
   "@types/web-push": ^3.6.4
   "@typesafe-ai/sdk": ^0.7.0
