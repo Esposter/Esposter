@@ -285,7 +285,7 @@ jobs:
     needs: [commit, build-packages, select, coverage]
     # A skipped job satisfies its required check, so the aggregate gate must run when a dependency failed —
     # `!cancelled()` rather than `always()` so a cancelled run still reads as cancelled
-    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.commit.outputs.checked != 'true' }}
+    if: ${{ !cancelled() && needs.commit.outputs.checked != 'true' }}
     env:
       HAS_TESTS: ${{ needs.select.outputs.shards != '[]' }}
     runs-on: ubuntu-latest
