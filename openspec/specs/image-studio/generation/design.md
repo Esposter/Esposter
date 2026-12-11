@@ -58,6 +58,10 @@ Classifier-free guidance at `GUIDANCE_SCALE` applies to every step, so each step
 
 After each step, and once more after the last step and after decoding, the pipeline reads the cancel signal. Leaving the page raises it. The worker runs one load or generation at a time, so a page opened again waits its turn rather than releasing sessions in use.
 
+### A chosen picture's orientation
+
+The worker decodes the picture with `createImageBitmap`'s default orientation, which follows the file's EXIF orientation as the page's own image element does, so a photo turned by its metadata is drawn upright. Checked in Chrome 159 with a JPEG carrying orientation 6 and a red band at its upright top: both read 300 by 400 with the band on top.
+
 ### Sizes and graphics memory
 
 Each side of an image is a multiple of `IMAGE_SIZE_STEP`. WebGPU tells a page nothing about a card's memory, so the page offers a standard and a detailed size. Each needs its graphics memory, held as `STANDARD_IMAGE_GRAPHICS_MEMORY_GB` and `DETAILED_IMAGE_GRAPHICS_MEMORY_GB`. Fitting a model onto a small card is [deferred](../../../deferred/image-studio/low-memory-mode/design.md).

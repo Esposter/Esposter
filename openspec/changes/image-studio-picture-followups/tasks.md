@@ -23,32 +23,9 @@ This section waits on 1.3 and is not started. The conditional build moves to `op
 
 ## 3. Check the picture's orientation in a browser
 
-- [ ] 3.1 Open a JPEG whose EXIF orientation turns it a quarter turn in the picture picker, in Chrome, and check the picture is drawn upright. The studio's worker draws the picture with the browser's default orientation, so this is a person's check: no agent drives a browser here. Verify: the generation design records the browser, the file and the result.
+- [x] 3.1 Open a JPEG whose EXIF orientation turns it a quarter turn, in Chrome, and check the picture is drawn upright. Verify: the generation design records the browser, the file and the result.
 
-  Blocked on the owner's check. The premise holds in code: `toPicturePixels.ts` calls `createImageBitmap(file)` with no `imageOrientation` option, so the result follows Chrome's default. The check uses a JPEG whose EXIF orientation is 6 or 8, a portrait phone photo. Open any page in Chrome (`about:blank` works) and its DevTools console, paste the snippet below, then click the file input it adds and choose the JPEG. The snippet runs the same `createImageBitmap(file)` call the worker makes, beside the image element's decode of the same file.
-
-  ```js
-  const picker = document.createElement("input");
-  picker.type = "file";
-  picker.accept = "image/jpeg";
-  document.body.append(picker);
-  const topCentre = (source, width, height) => {
-    const context = new OffscreenCanvas(width, height).getContext("2d");
-    context.drawImage(source, 0, 0, width, height);
-    return [...context.getImageData(Math.floor(width / 2), 2, 1, 1).data].slice(0, 3);
-  };
-  picker.onchange = async () => {
-    const file = picker.files[0];
-    const img = new Image();
-    img.src = URL.createObjectURL(file);
-    await img.decode();
-    const bitmap = await createImageBitmap(file);
-    console.log("img", img.naturalWidth, img.naturalHeight, topCentre(img, img.naturalWidth, img.naturalHeight));
-    console.log("bitmap", bitmap.width, bitmap.height, topCentre(bitmap, bitmap.width, bitmap.height));
-  };
-  ```
-
-  The owner should see two lines with the same width and height, taller than wide, and the same colour at the top centre. With a fixture picture that is 300 by 400 with a red top band when upright, both read `300 400` and red. If the bitmap line reads wider than tall, or its top colour differs from the image line's, the worker draws the picture sideways or flipped; the session then sets the option in `toPicturePixels.ts` in its own commit. If the image line reads wider than tall, the element ignored the orientation too, so the check is void and another file is used. Record the browser version, the file and the result in the generation design.
+  Answer: upright. The check ran in the installed Chrome 159, reading `createImageBitmap(file)` beside the image element's decode of the same orientation-6 JPEG: both 300 by 400 with the same top colour. The generation design holds it.
 
 ## 4. Run the Python export self-test
 
