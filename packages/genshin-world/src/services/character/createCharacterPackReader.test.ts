@@ -31,9 +31,9 @@ describe(createCharacterPackReader, () => {
   const modelUrl = `${gameDataBaseUrl}/characterPacks/1/folder/model.pmx?sha256=${sha256}`;
   const textureUrl = `${gameDataBaseUrl}/characterPacks/1/folder/tex.png?sha256=${sha256}`;
   const termsUrl = `${gameDataBaseUrl}/characterPacks/1/terms.txt?sha256=${sha256}`;
-  const modelText = "model";
-  const textureText = "texture";
-  const termsText = "terms";
+  const modelText = "a";
+  const textureText = "b";
+  const termsText = "c";
   const avatar: CharacterPackIndex["avatars"][number] = {
     avatarId: 1,
     files: [
