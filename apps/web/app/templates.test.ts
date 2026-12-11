@@ -72,11 +72,10 @@ const getMatchingLines = (checkIsMatch: (line: string) => boolean, checkIsKept: 
 // One, because a valued attribute on a native element is HTML's own
 describe("attributify", () => {
   // Built-in elements that are spelt like a native tag but resolve to a component, so an attribute on one is
-  // That component's prop — vue's own, plus TresJS's `primitive`, whose `dispose` is a prop
+  // That component's prop — vue's own
   const NON_NATIVE_ELEMENTS = new Set([
     "component",
     "keep-alive",
-    "primitive",
     "slot",
     "suspense",
     "teleport",

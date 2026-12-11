@@ -75,9 +75,8 @@ export const VUE_OPTIONS: VueOptions = {
       // Every script is TypeScript and no template or style block takes a lang, so the rule reports any other lang
       "vue/block-lang": { script: { lang: "ts" }, style: { allowNoLang: true }, template: { allowNoLang: true } },
       // A tag is PascalCase as its component is named, every tag checked rather than only the registered ones.
-      // `component` is Vue's lowercase built-in; `primitive` is TresJS's, and its entry leaves with the last
-      // `primitive` tag (architecture-scene-components, task 6.1)
-      "vue/component-name-in-template-casing": { ignores: ["component", "primitive"], registeredComponentsOnly: false },
+      // `component` is Vue's lowercase built-in, the only lowercase tag the rule ignores
+      "vue/component-name-in-template-casing": { ignores: ["component"], registeredComponentsOnly: false },
       // A global style block (transition classes for slotted content, third-party DOM on the body) carries a disable
       // Comment with its reason; library CSS is a script-setup import, code-split with the component
       "vue/enforce-style-attribute": { allow: ["scoped"] },
