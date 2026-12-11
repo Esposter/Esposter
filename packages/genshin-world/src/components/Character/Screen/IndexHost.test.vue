@@ -13,9 +13,9 @@ defineProps<Props>();
 </script>
 
 <template>
-  <CharacterScreenContainer v-bind="screenProps">
+  <CharacterScreenContainer :="screenProps">
     <template #default="{ characterId }">
-      <CharacterTerms :character-id="characterId" :character-id-pack-reader-map="characterIdPackReaderMap" />
+      <CharacterTerms :character-id :character-id-pack-reader-map />
     </template>
   </CharacterScreenContainer>
 </template>
