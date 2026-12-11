@@ -29,7 +29,7 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
   let isWorldReady = false;
   let lastSave: GenshinSave | undefined;
   let savedSave: GenshinSave | undefined;
-  let unmountScreen: (() => Promise<void>) | undefined;
+  let unmountScreen: (() => Promise<void> | void) | undefined;
   // One scripted frame, then one real frame, so the worker's answers land between two frames
   const frame = async () => {
     scriptedClock.stepFrame();
@@ -57,6 +57,10 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
     const host = window.document.createElement("div");
     host.style.height = "100dvh";
     window.document.body.append(host);
+    // A render that fails leaves no screen to unmount, so the host is taken away by the next mount or the teardown
+    unmountScreen = () => {
+      host.remove();
+    };
     const screen = await render(WorldScreen, {
       attrs: {
         onReady: () => {
