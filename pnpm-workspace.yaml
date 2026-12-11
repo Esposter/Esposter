@@ -198,6 +198,7 @@ catalog:
   web-push: ^4.0.0
   wrangler: ^4.173.1
   write-excel-file: ^4.1.12
+  yaml: ^2.9.1
   zod: ^4.6.7
 
 catalogMode: strict

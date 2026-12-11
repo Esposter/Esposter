@@ -52,6 +52,9 @@
     "test": "vitest",
     "typecheck": "tsrs --fast"
   },
+  "dependencies": {
+    "yaml": "catalog:"
+  },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
     "@types/node": "catalog:",
