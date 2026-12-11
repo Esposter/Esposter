@@ -24,8 +24,8 @@ describe(routeCommissionClaim, () => {
   const ADVENTURE_EXP = 50;
   const COMPANIONSHIP_EXP = 10;
   const STARTING_MORA = 500;
-  const NAME_TEXT_ID = "1";
-  const names: Readonly<Record<string, string>> = { [NAME_TEXT_ID]: "Test Item" };
+  const NAME_TEXT_ID = "nameTextId";
+  const names: Readonly<Record<string, string>> = { [NAME_TEXT_ID]: "name" };
   const materialDataMap = new Map<number, MaterialData>([
     [
       ITEM_ID,
@@ -35,7 +35,7 @@ describe(routeCommissionClaim, () => {
   const ITEM_DEFINITION = {
     category: ItemCategory.Material,
     id: ITEM_ID,
-    name: "Test Item",
+    name: "name",
     rank: 1,
     rarity: 1,
     stackLimit: 5,
