@@ -9,11 +9,10 @@ import { ChestKind } from "#src/models/chest/ChestKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
-import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
+import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { createWorldFrame } from "#src/services/shared/createWorldFrame.test";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
-import { readRegionMaterialSourcePlaces } from "#src/services/wildlife/readRegionMaterialSourcePlaces";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -25,8 +24,7 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
 }));
 
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
-vi.mock(import("#src/services/puzzle/readRegionPuzzlePlaces"));
-vi.mock(import("#src/services/wildlife/readRegionMaterialSourcePlaces"));
+vi.mock(import("#src/services/data/readRegionPlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
 // No ground piece is laid over either region, so the only reads the camera makes are the regions' own
 vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: () => [] }));
@@ -139,7 +137,9 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    vi.mocked(readRegionPuzzlePlaces).mockResolvedValue([PUZZLE_PLACE]);
+    vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
+      Promise.resolve(key.startsWith("puzzles/") ? [PUZZLE_PLACE] : []),
+    );
     const { regionPuzzlePlaceMap } = useRegionData(
       new Vector3(),
       "regions",
@@ -152,7 +152,10 @@ describe(useRegionData, () => {
     await flushReads();
 
     expect({
-      calls: vi.mocked(readRegionPuzzlePlaces).mock.calls,
+      calls: vi
+        .mocked(readRegionPlaces)
+        .mock.calls.filter(([, key]) => key.startsWith("puzzles/"))
+        .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID),
       noRecordPlaces: regionPuzzlePlaceMap.has(NO_RECORD_REGION_ID),
     }).toStrictEqual({
@@ -168,7 +171,9 @@ describe(useRegionData, () => {
     vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
       Promise.resolve(createLoadedRegion(id)),
     );
-    vi.mocked(readRegionMaterialSourcePlaces).mockResolvedValue([MATERIAL_SOURCE]);
+    vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
+      Promise.resolve(key.startsWith("materialSources/") ? [MATERIAL_SOURCE] : []),
+    );
     const { regionMaterialSourceMap } = useRegionData(
       new Vector3(),
       "regions",
@@ -185,7 +190,10 @@ describe(useRegionData, () => {
     await flushReads();
 
     expect({
-      calls: vi.mocked(readRegionMaterialSourcePlaces).mock.calls,
+      calls: vi
+        .mocked(readRegionPlaces)
+        .mock.calls.filter(([, key]) => key.startsWith("materialSources/"))
+        .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       keys: [...regionMaterialSourceMap.keys()],
       nearPlaces: regionMaterialSourceMap.get(NEAR_REGION_ID),
       noRecordPlaces: regionMaterialSourceMap.has(NO_RECORD_REGION_ID),

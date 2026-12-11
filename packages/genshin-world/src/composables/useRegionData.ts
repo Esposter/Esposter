@@ -10,13 +10,14 @@ import type { Vector3 } from "three";
 import type { Ref } from "vue";
 
 import { GameDataKeys } from "#src/generated/gameDataKeys";
+import { puzzlePlaceSchema } from "#src/models/puzzle/PuzzlePlace";
+import { materialSourcePlaceSchema } from "#src/models/wildlife/MaterialSourcePlace";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
 import { readGameData } from "#src/services/data/readGameData";
+import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
-import { readRegionPuzzlePlaces } from "#src/services/puzzle/readRegionPuzzlePlaces";
-import { readRegionMaterialSourcePlaces } from "#src/services/wildlife/readRegionMaterialSourcePlaces";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
@@ -163,10 +164,10 @@ export const useRegionData = (
         readRegionChestPlaces(gameDataBaseUrl, key),
       );
       requestRegionRecord(puzzleKeys, pendingPuzzleRegionIds, regionPuzzlePlaceMap, id, (key) =>
-        readRegionPuzzlePlaces(gameDataBaseUrl, key),
+        readRegionPlaces(gameDataBaseUrl, key, puzzlePlaceSchema),
       );
       requestRegionRecord(materialSourceKeys, pendingMaterialSourceRegionIds, regionMaterialSourceMap, id, (key) =>
-        readRegionMaterialSourcePlaces(gameDataBaseUrl, key),
+        readRegionPlaces(gameDataBaseUrl, key, materialSourcePlaceSchema),
       );
       if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
       requestLoad(
