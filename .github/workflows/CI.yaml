@@ -24,9 +24,9 @@ concurrency:
 jobs:
   # `main` only receives commits `ai/queue` runs, so a push there of a commit whose run passed every check skips them
   # all: the run is green and Deploy follows it. `main` is mostly moved while that run is still going, so the run is
-  # waited for on one machine rather than repeated on all of them. A run that failed, was cancelled or cannot be read
-  # leaves the commit unchecked, and so does one still running when the wait gives up before the job's timeout. Only
-  # `main` is asked, which requires no status check
+  # waited for on one machine rather than repeated on all of them. A run that failed fails this job, so nothing runs on
+  # the same code again. One that was cancelled or cannot be read leaves the commit unchecked, and so does one still
+  # running when the wait gives up before the job's timeout. Only `main` is asked, which requires no status check
   commit:
     name: Check Already Passed
     permissions:
@@ -47,7 +47,15 @@ jobs:
         run: |
           checked=false
           run=$(gh run list --workflow CI.yaml --branch ai/queue --event push --commit "$GITHUB_SHA" --limit 1 --json databaseId --jq '.[].databaseId') || run=
-          if [ -n "$run" ] && timeout 25m gh run watch "$run" --exit-status --interval 60 > /dev/null; then checked=true; fi
+          if [ -n "$run" ]; then
+            timeout 25m gh run watch "$run" --interval 60 > /dev/null || true
+            conclusion=$(gh run view "$run" --json conclusion --jq .conclusion) || conclusion=
+            if [ "$conclusion" = success ]; then checked=true; fi
+            if [ "$conclusion" = failure ]; then
+              echo "::error::The queue's run of this commit failed: https://github.com/$GH_REPO/actions/runs/$run"
+              exit 1
+            fi
+          fi
           echo "checked=$checked" | tee -a "$GITHUB_OUTPUT"
 
   build-packages:
@@ -277,7 +285,7 @@ jobs:
     needs: [commit, build-packages, select, coverage]
     # A skipped job satisfies its required check, so the aggregate gate must run when a dependency failed —
     # `!cancelled()` rather than `always()` so a cancelled run still reads as cancelled
-    if: ${{ !cancelled() && needs.commit.outputs.checked != 'true' }}
+    if: ${{ !cancelled() && needs.commit.result == 'success' && needs.commit.outputs.checked != 'true' }}
     env:
       HAS_TESTS: ${{ needs.select.outputs.shards != '[]' }}
     runs-on: ubuntu-latest
