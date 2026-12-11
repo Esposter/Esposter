@@ -15,7 +15,7 @@ describe("sceneBoxGeometry", () => {
     const renderer = createFakeRenderer();
     const wrapper = mount(SceneBoxGeometryHost, {
       experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 1 },
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
     });
     await flushPromises();
 
@@ -41,7 +41,7 @@ describe("sceneBoxGeometry", () => {
     const renderer = createFakeRenderer();
     const wrapper = mount(SceneBoxGeometryHost, {
       experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0 },
     });
     await flushPromises();
 
@@ -54,13 +54,13 @@ describe("sceneBoxGeometry", () => {
     assert.instanceOf(replaced, BoxGeometry);
     const disposed = vi.spyOn(replaced, "dispose");
 
-    await wrapper.setProps({ width: 0.2 });
+    await wrapper.setProps({ width: 0.1 });
     await nextTick();
 
     assert.instanceOf(mesh.geometry, BoxGeometry);
 
     expect(mesh.geometry).not.toBe(replaced);
-    expect(mesh.geometry.parameters.width).toBe(0.2);
+    expect(mesh.geometry.parameters.width).toBe(0.1);
     expect(disposed).toHaveBeenCalledExactlyOnceWith();
   });
 });

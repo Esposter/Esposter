@@ -58,7 +58,7 @@ describe("sceneGroup", () => {
     const renderer = createFakeRenderer();
     mount(SceneGroupHost, {
       experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, width: 1 },
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, width: 0.1 },
     });
     await flushPromises();
 

@@ -54,8 +54,8 @@ describe("scenePerspectiveCamera", () => {
       experimentalVapor: true,
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
-        far: 2000,
-        fov: 50,
+        far: 0,
+        fov: 0.1,
         lookAt: [0, 0, 0],
         position: [0, 0, 0.1],
         rotation: [0, 0.1, 0],

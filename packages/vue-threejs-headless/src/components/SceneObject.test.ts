@@ -41,15 +41,15 @@ describe("sceneObject", () => {
 
     // Upstream: tres #72, #446.
     const group = new Group();
-    const instances = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 2);
+    const instances = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 0);
     const renderer = createFakeRenderer();
     mount(SceneObjectHost, {
       experimentalVapor: true,
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         entries: [
-          { key: "group", object: group },
-          { key: "instances", object: instances },
+          { key: "", object: group },
+          { key: " ", object: instances },
         ],
       },
     });

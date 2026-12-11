@@ -34,7 +34,7 @@ describe("sceneCanvas", () => {
   test("a renderer that fails to be made is reported through the error event", async () => {
     expect.hasAssertions();
 
-    const error = new Error("no renderer");
+    const error = new Error(" ");
     const wrapper = mount(SceneCanvas, {
       experimentalVapor: true,
       props: {
