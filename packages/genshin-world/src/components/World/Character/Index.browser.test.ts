@@ -6,6 +6,7 @@ import { BodyType } from "#src/models/character/BodyType";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createParty } from "#src/services/party/createParty";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { BodyTypeLocomotionMap } from "#src/services/world/locomotion/BodyTypeLocomotionMap";
 import { sleep } from "@esposter/shared";
 import {
@@ -17,7 +18,7 @@ import {
   STAMINA_MAX,
 } from "genshin-engine";
 import { Object3D, Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera, useSceneFrame } from "vue-threejs-headless";
@@ -47,6 +48,22 @@ const createFramePoseReader = (poses: Vector3[]) =>
     },
   });
 
+const createCharacterScene = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
+  h(WorldCharacterScene, {
+    body,
+    getGroundHeight: () => 0,
+    grassTrail: createGrassTrail(),
+    inputState,
+    isHeld: false,
+    isMoveHeld,
+    isOrbiting: false,
+    kitContext: createFieldKitContext(),
+    landmarkCollider: createLandmarkCollider(),
+    locomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
+    origin: new Vector3(),
+    waterLevel: -100,
+  });
+
 // The poses a default-priority frame callback reads, one set beside the character before it and one after it
 const renderCharacter = (
   body: Object3D,
@@ -60,20 +77,7 @@ const renderCharacter = (
         h(SceneCanvas, { createRenderer: createSceneRenderer }, () => [
           h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
           ...(framePoses ? [h(createFramePoseReader(framePoses.before))] : []),
-          h(WorldCharacterScene, {
-            body,
-            getGroundHeight: () => 0,
-            grassTrail: createGrassTrail(),
-            inputState,
-            isHeld: false,
-            isMoveHeld,
-            isOrbiting: false,
-            kitContext: createFieldKitContext(),
-            landmarkCollider: createLandmarkCollider(),
-            locomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
-            origin: new Vector3(),
-            waterLevel: -100,
-          }),
+          createCharacterScene(body, inputState, isMoveHeld),
           ...(framePoses ? [h(createFramePoseReader(framePoses.after))] : []),
         ]),
     }),
@@ -81,6 +85,8 @@ const renderCharacter = (
 
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
+  // The frames the follow camera takes its start in, before its eye is read off the body
+  const SETTLE_MS = 500;
 
   test("the character walks under its move across the canvas's frames, with the camera behind it", async () => {
     expect.hasAssertions();
@@ -126,6 +132,30 @@ describe("worldCharacterScene", () => {
     await sleep(WALK_MS);
 
     expect(body.position.distanceTo(start)).toBe(0);
+
+    await screen.unmount();
+  });
+
+  test("the follow camera starts behind the character's facing, not the aim the camera was handed", async () => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    // The camera is handed an aim along +X, a yaw of -PI / 2, and the character faces 0 at the start. A follow camera
+    // That kept the handed aim would stand its eye on that yaw, so the bearing of the eye from the body is what is read
+    const { camera, screen } = await mountScene(
+      h(ScenePerspectiveCamera, { far: 2000, fov: 45, lookAt: [10, 2, 0], position: [0, 2, 0] }),
+      createCharacterScene(body, createIdleInputState(), false),
+    );
+    await sleep(SETTLE_MS);
+    const sceneCamera = camera.value;
+    assert.exists(sceneCamera);
+    // The eye stands on the arm out from the body's pivot, so the bearing of its offset from the body is the yaw the
+    // Camera starts from
+    const offset = sceneCamera.position.clone().sub(body.position);
+
+    // A bearing reads 0 for an eye on the body's own column, so the arm's length is checked before the bearing
+    expect(Math.hypot(offset.x, offset.z)).toBeGreaterThan(0);
+    expect(Math.atan2(offset.x, offset.z)).toBeCloseTo(body.rotation.y);
 
     await screen.unmount();
   });
