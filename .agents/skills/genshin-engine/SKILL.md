@@ -1,6 +1,6 @@
 ---
 name: genshin-engine
-description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, TresJS components under components/Genshin, or any TSL material, post pass, generator or kit for it.
+description: Apply when writing or reviewing code in packages/genshin-engine or packages/genshin-world, the app's components under components/Genshin, or any TSL material, post pass, generator or kit for it.
 ---
 
 # Genshin Engine
@@ -66,7 +66,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - `references/camera-and-floating-origin.md` — when a frame callback moves the camera, or the character's body is placed against the world's ground.
 - `references/screens.md` — when a screen opens over the world, or a fixed-step loop must stand still while one is open.
 - `references/game-rules.md` — when a rule moves over time, an enemy's AI steps, or a hit is priced.
-- `references/world-package.md` — when the world package's build, or the Tres tags its templates compile to, is in question.
+- `references/world-package.md` — when the world package's build, or how its templates compile, is in question.
 - `references/world-systems.md` — when a world system is added, or one system reacts to another.
 - `references/package-boundary.md` — when code is placed in the engine, the world package or the app, or a world component is handed a prop by the app.
 - `references/tuning.md` — when a look value is tuned in development's panel and copied into a region's constants.

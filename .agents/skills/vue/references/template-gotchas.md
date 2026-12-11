@@ -44,9 +44,9 @@ A template comment is a node. The server renders it, but the client's transition
 
 `apps/web/app/templates.test.ts` ("transition slots") fails on a comment directly inside a `Transition*` or `KeepAlive` tag, since vize's template AST holds no comment node for a selector ban to match. The cause is recorded in `openspec/specs/architecture/hydration/design.md`.
 
-## A Tres element takes its whole transform, never a pierced prop
+## A scene piece takes its whole transform, never a pierced prop
 
-The type check runs with `strictTemplates`, so a prop a component does not declare is an error, and a Tres element declares `rotation`, `position` and `scale` but none of their pierced forms. Pass the whole value instead: `:rotation="[0, yaw, 0]"`, with the Euler order as the fourth element where it is not the default (`[pitch, yaw, 0, "YXZ"]`). Tres applies an array through the target's `fromArray`, so the order lands with the angles. A `<primitive>` is untyped, so a pierced prop on one is not checked.
+The type check runs with `strictTemplates`, so a prop a component does not declare is an error, and a scene piece (`vue-threejs-headless`) declares `rotation`, `position` and `scale` as whole tuples but none of their pierced forms. Pass the whole value instead: `:rotation="[0, yaw, 0]"`. A rotation is three numbers, and the piece sets the object's transform from them (`packages/vue-threejs-headless/src/internal/services/attachSceneObject.ts`), so the Euler order is the object's own and is not passed.
 
 ## A global a package's host registers is declared in the package
 

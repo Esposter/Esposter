@@ -88,7 +88,7 @@ Every rendered date is a `<NuxtTime>`; the date-formatting ban inside a `.vue` a
 
 - `references/template-bindings.md` — when writing a `v-for` or an event modifier.
 - `references/props.md` — when declaring props, binding a local to a prop, or typing props from a third-party component.
-- `references/template-refs.md` — when taking a ref to an element, a child component or a Tres element.
+- `references/template-refs.md` — when taking a ref to an element, a child component or a Three object.
 - `references/ordering.md` — when laying out a `<script setup>` block's macros and declarations, or an element's attributes.
 - `references/inline-handlers.md` — when naming, extracting or reviewing a function used once.
 - `references/forms.md` — when an input needs the split binding, or a form handles both create and edit.

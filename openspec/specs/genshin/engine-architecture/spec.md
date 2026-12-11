@@ -1,6 +1,6 @@
 ## Purpose
 
-How the Genshin engine is divided so every system is built, tested and replaced on its own — a published package of plain TypeScript and TSL modules, each with one job, under a world package that holds every place by name and the TresJS components that mount it (`packages/genshin-engine/package.json`, `packages/genshin-world/src/components/World/Session/Index.vue`). State flows one way, generators are pure and seeded, and every module is judged by what it costs a mid-range laptop.
+How the Genshin engine is divided so every system is built, tested and replaced on its own — a published package of plain TypeScript and TSL modules, each with one job, under a world package that holds every place by name and the Vue components that mount it (`packages/genshin-engine/package.json`, `packages/genshin-world/src/components/World/Session/Index.vue`). State flows one way, generators are pure and seeded, and every module is judged by what it costs a mid-range laptop.
 
 ## Requirements
 

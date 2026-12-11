@@ -61,7 +61,7 @@ The host's teardown clears the frame lists, the cameras and the draw override, a
 
 - **Renderless single-file components, with a composable that attaches the object.** Custom elements standing in for the objects were rejected: a Vapor template sets each prop by `key in el`, and an element that has not upgraded takes an array prop as an attribute string.
 - **Each canvas owns its registry.** Nothing lives at module scope, so two canvases share no frame, camera or draw.
-- **Done is measured, not declared.** The phase 3 gate compares the converted scenes with the TresJS build on the four named measures.
+- **Done is measured, not declared.** A conversion is judged on the four named measures against the build it replaces.
 
 ## Not covered
 

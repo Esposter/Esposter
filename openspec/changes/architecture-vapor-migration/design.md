@@ -92,7 +92,7 @@ Recorded in the order the tasks name them. The baseline is the package on the vi
   - The compiled `SceneCanvas` is Vapor output: a `template("<div ...")` call and no `createVNode`.
 - **Interop boundary, the named mixed tree.** `SceneCanvasInterop.test.ts` mounts a virtual-DOM parent that provides a key and fills the canvas's default slot with a camera and a compiled probe, under `vaporInteropPlugin`. It passes: the canvas draws once, the probe reads the parent's provide (`fromVirtualDom`), and the run logs no warning. A throwaway copy without the plugin fails with Vue's "vapor-in-vdom interop was not installed" warning and a `TypeError`, so the gate can miss.
 - **Runtime answer (task 6.3).** Yes, with interop installed: a virtual-DOM parent that fills `SceneCanvas`'s default slot renders its pieces, and a `provide` from the parent reaches a compiled Vapor component in that slot, with no `shapeFlag` error and no warning. The canvas injects nothing from above, so the provide is observed through a slot child, not the canvas itself. The caller therefore need not be Vapor for this path, but the plugin it needs is the temporary bridge that task 7.8 removes.
-- **Decision (task 6.4).** Every gate passes, so the option is on in `tsdown.config.ts` and `vitest.config.ts`. The render and test gates bind; the build size is the recorded price of the switch.
+- **Decision (task 6.4).** Every gate passes, so the option is on in `tsdown.config.ts` and the Vitest configs (`vitest.config.ts`, and `vitest.browser.config.ts` where the package has one). The render and test gates bind; the build size is the recorded price of the switch.
 
 ## Phase 2: the conversion plan
 

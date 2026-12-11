@@ -6,7 +6,7 @@ The package's capabilities, each with its own design page:
 
 - [Scene pieces](scene-pieces/design.md) covers the canvas and its mount order, the render loop and its owed frames, the attach-and-dispose of each piece's objects, and the teardown in either order.
 
-The change that builds the package, `architecture-scene-components`, converts the scenes to it and removes TresJS. The package, its components and its suite exist; the scenes are not yet converted.
+The Genshin world's scenes are all built on the package, and none imports TresJS.
 
 ## Upstream
 
