@@ -35,7 +35,7 @@ flowchart TD
   GD -->|"any measure worse"| S
   GD -->|"all measures better"| A["Replace TresJS under the absorption flow"]
   A --> G3{"Nothing imports TresJS"}
-  G3 -->|"yes"| D["Deprecate tresjs-nuxt on npm, by the owner, then unpublish it once npm allows"]
+  G3 -->|"yes"| D["Deprecate tresjs-nuxt on npm, by the owner"]
 ```
 
 ### Phase 0: probes
@@ -437,7 +437,7 @@ The change is done when the scene layer is judged on four measures, and not on b
 
 Bundle size is recorded in the [bundle size record](../../specs/architecture/bundle-sizes/design.md) and is not a gate: the walk of TresJS importers moves it without a saving of its own. A measure that misses stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
 
-`tresjs-nuxt` is published to npm. Its removal from the repository retires it on npm by the owner's hand, following the file-organization skill's npm lifecycle: deprecated, and unpublished once npm allows it.
+`tresjs-nuxt` is published to npm. Its removal from the repository retires it on npm by the owner's hand, following the file-organization skill's npm lifecycle: deprecated. Its unpublish is [deferred](../../deferred/architecture/tresjs-nuxt-npm-unpublish/design.md).
 
 ### The scene set and the measures today
 
