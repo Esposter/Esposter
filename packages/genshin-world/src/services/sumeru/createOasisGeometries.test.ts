@@ -4,7 +4,7 @@ import { Box3 } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(createOasisGeometries, () => {
-  test("An oasis holds water and palms", () => {
+  test("an oasis holds water and palms", () => {
     expect.hasAssertions();
 
     const POND_RADIUS = 5;

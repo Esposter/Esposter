@@ -23,9 +23,9 @@ interface SheerColdGaugeOptions {
   getWeather: () => WeatherKind;
   // The damage of each interval once the gauge is full
   onColdDamage: (damage: number) => void;
+  onFrame: WorldFrame;
   // The gauge's value, emitted each time it changes
   onSheerCold: (value: number) => void;
-  onFrame: WorldFrame;
 }
 // The Sheer Cold gauge of the character on the field, which the HUD reads from the value emitted each change. No
 // Campfire is placed in the world yet, so no heat source drains it

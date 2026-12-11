@@ -15,7 +15,7 @@ describe(checkIsProcessRunning, () => {
     expect.hasAssertions();
 
     vi.spyOn(process, "kill").mockImplementation(() => {
-      throw Object.assign(new Error(""), { code: "EPERM" });
+      throw Object.assign(new Error("operation not permitted"), { code: "EPERM" });
     });
 
     expect(checkIsProcessRunning(1)).toBe(true);

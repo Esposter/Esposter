@@ -11,13 +11,13 @@ import { Matrix4, Vector3 } from "three";
 
 interface SunShadowOptions {
   enemyMap: Map<string, Enemy>;
-  // Registers the shadow's frame, which runs after the sky has turned the sun
-  onFrame: WorldFrame;
   // The character's body, whose moves redraw the shadow it casts where a character stands on the field, read each frame
   // Since the body is given only once the character's locomotion has loaded
   getCharacterBody: () => Object3D | undefined;
   // How the character on the body moves, whose body's height lifts the cascades' anchor to the camera's pivot
   getCharacterLocomotion: () => Locomotion | undefined;
+  // Registers the shadow's frame, which runs after the sky has turned the sun
+  onFrame: WorldFrame;
   sunLight: SunLight;
 }
 // The sun's cascades are drawn only when something they show has turned: the sun, the character's body or an enemy.

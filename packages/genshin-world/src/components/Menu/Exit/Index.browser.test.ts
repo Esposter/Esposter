@@ -7,7 +7,7 @@ import { page } from "vitest/browser";
 
 describe("menuExit", () => {
   // The panel is 910 by 576 of the game's own pixels, and a 1920 by 1080 window draws those one to one
-  test("The prompt opens over the menu at the game's scale", async () => {
+  test("the prompt opens over the menu at the game's scale", async () => {
     expect.hasAssertions();
 
     await page.viewport(1920, 1080);
@@ -16,6 +16,7 @@ describe("menuExit", () => {
     const dialog = document.querySelector(".exit .dialog");
 
     assert.exists(dialog);
+
     expect(dialog.getBoundingClientRect().width).toBe(910);
     expect(dialog.getBoundingClientRect().height).toBe(576);
   });

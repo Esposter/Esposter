@@ -21,7 +21,7 @@ describe(getNextAreaWeather, () => {
     expect(getNextAreaWeather(WeatherKind.Clear, AREA_WEATHERS, () => 0.99)).toBe(WeatherKind.Thunderstorm);
   });
 
-  test("Rain turns to clear or cloudy at the next change where the area's weathers hold one", () => {
+  test("rain turns to clear or cloudy at the next change where the area's weathers hold one", () => {
     expect.hasAssertions();
 
     expect(drawTurns(WeatherKind.Rain, AREA_WEATHERS)).toStrictEqual(
@@ -46,7 +46,7 @@ describe(getNextAreaWeather, () => {
     expect(drawTurns(WeatherKind.Sandstorm, desertWeathers)).toStrictEqual(new Set([WeatherKind.Clear]));
   });
 
-  test("Snow and mist do not turn at a change", () => {
+  test("snow and mist do not turn at a change", () => {
     expect.hasAssertions();
 
     expect(drawTurns(WeatherKind.Snow, [WeatherKind.Snow, WeatherKind.Clear])).toStrictEqual(

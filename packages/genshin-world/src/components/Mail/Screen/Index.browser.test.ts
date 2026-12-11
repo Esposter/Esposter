@@ -90,7 +90,7 @@ describe("mailScreen", () => {
   });
 
   // The held mail is listed under its title and sender, the list's tab name in the game's words
-  test("The Mail screen lists the held mails", async () => {
+  test("the Mail screen lists the held mails", async () => {
     expect.hasAssertions();
 
     await render(MailScreen, { props: unclaimedMailProps });
@@ -99,7 +99,7 @@ describe("mailScreen", () => {
   });
 
   // Opening the mail shows its text, and the item it holds as a tile labelled with the item's name and count
-  test("Opening a mail shows its text and attachments", async () => {
+  test("opening a mail shows its text and attachments", async () => {
     expect.hasAssertions();
 
     await render(MailScreen, { props: unclaimedMailProps });

@@ -2,7 +2,7 @@
 // Where it leaves them out
 export const SUMERU_TERRACE_COLOR = 0xc9b48a;
 // An oasis in metres: its pool lies at the water level, and each palm is a tapering trunk under a crown of fronds,
-// the ring of palms set out at a share of the pool's radius beyond its rim
+// The ring of palms set out at a share of the pool's radius beyond its rim
 export const OASIS_WATER_LEVEL = 0;
 export const OASIS_WATER_SEGMENTS = 32;
 export const OASIS_PALM_HEIGHT = 7;

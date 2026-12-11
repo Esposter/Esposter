@@ -49,6 +49,8 @@ export const FIXED_STEP_SECONDS = 1 / 60;
 // The seed of the world's one seeded random source, which every roll the combat and the kit make draws on, so a
 // Session's rolls repeat
 export const WORLD_RANDOM_SEED = 1;
+// The frame priority the session's steps run at, below the camera's, so they land before the camera follows the character
+export const BEFORE_LOOP_FRAME_PRIORITY = -2;
 // The frame priority what moves the camera runs at, ahead of the floating origin's shift at TresJS's default of none,
 // Whatever order it mounts in, so the shift reads where the camera now stands
 export const CAMERA_FRAME_PRIORITY = -1;

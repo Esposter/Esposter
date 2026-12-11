@@ -28,10 +28,6 @@ interface WindriseSkyOptions {
   // The enemies in the world, whose moves redraw the sun's shadow
   enemyMap: Map<string, Enemy>;
   fogUniforms: FogUniforms;
-  // Registers the sky's and the sun shadow's frames
-  onFrame: WorldFrame;
-  // The scene the sky is the background of
-  scene: Scene;
   // The character's body, whose moves redraw the shadow it casts where a character stands on the field
   getCharacterBody: () => Object3D | undefined;
   // How the character on the field moves, whose body's height lifts the cascades' anchor to the camera's pivot
@@ -40,7 +36,11 @@ interface WindriseSkyOptions {
   getHeldMinutes: () => number | undefined;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
+  // Registers the sky's and the sun shadow's frames
+  onFrame: WorldFrame;
   postUniforms: PostUniforms;
+  // The scene the sky is the background of
+  scene: Scene;
   skyUniforms: SkyUniforms;
   sunLight: SunLight;
   windUniforms: WindUniforms;

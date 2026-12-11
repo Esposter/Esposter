@@ -24,7 +24,7 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { Euler, Quaternion } from "three";
 import { computed } from "vue";
-import { ScenePerspectiveCamera, SceneCanvas } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
 // The world on its canvas: the camera and the character the player walks, and the free camera the tuning panel moves.
@@ -127,7 +127,8 @@ const emit = defineEmits<{
   triggerHealthChange: [change: PartyHealthChange];
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
-// The camera's pose is a YXZ rotation, and a scene piece takes an XYZ one, so the rotation is converted through a quaternion
+// The camera's pose is a YXZ rotation, and a scene piece takes an XYZ one, so the rotation is converted
+// Through a quaternion
 const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
   if (!cameraRotation) return undefined;
   const rotation = new Euler().setFromQuaternion(new Quaternion().setFromEuler(cameraRotation), "XYZ");

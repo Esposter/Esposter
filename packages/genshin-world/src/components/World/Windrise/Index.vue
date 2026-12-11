@@ -106,6 +106,7 @@ import { LandmarkKindWindrisePartFamilyMap } from "#src/services/windrise/Landma
 import { createTreeGeometryCache } from "#src/services/world/createTreeGeometryCache";
 import { createTreeSpeciesOptionsMap } from "#src/services/world/createTreeSpeciesOptionsMap";
 import { WorldSceneExportFamilyMeshRegexMap } from "#src/services/world/WorldSceneExportFamilyMeshRegexMap";
+import { watchImmediate } from "@vueuse/core";
 import {
   createFogUniforms,
   createGradeLutTexture,
@@ -135,7 +136,7 @@ import {
 
 /* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reaches a published scene's own parts
    with no prop for a host to see */
-import { computed, inject, reactive, ref, shallowRef, watch, watchEffect } from "vue";
+import { computed, inject, reactive, ref, shallowRef, watch } from "vue";
 
 interface Props {
   // The character on the field, whose game model the host's exports draw in place of the pack's when it is the Traveler
@@ -302,12 +303,14 @@ const drawnCharacterAvatar = useCharacterAvatar(sceneExportBaseUrl, () => active
   rampTexture,
 });
 // The avatar's model casts and takes the sun's shadow, as the world's character does
-watchEffect(() => {
-  const model = drawnCharacterAvatar.value?.model;
-  if (!model) return;
-  model.castShadow = true;
-  model.receiveShadow = true;
-});
+watchImmediate(
+  () => drawnCharacterAvatar.value?.model,
+  (model) => {
+    if (!model) return;
+    model.castShadow = true;
+    model.receiveShadow = true;
+  },
+);
 const { baseGrounds, groundLayers, oak, paving, plants, statue, surfaces, water } = windriseData;
 // The ground's quadtree, which the terrain streams and the grass reads, bounded by the heights Windrise's ground and
 // Each region's ground laid over it stand between, and the records each terrain worker computes its tiles over

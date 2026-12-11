@@ -17,7 +17,9 @@ describe(getSynchronizedFunction, () => {
   test("reports nothing when the original function rejects", async () => {
     expect.hasAssertions();
 
-    const originalFunction = vi.fn<() => Promise<void>>().mockRejectedValue(new Error(""));
+    const originalFunction = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValue(new Error("the original function rejected"));
 
     getSynchronizedFunction(originalFunction)();
 

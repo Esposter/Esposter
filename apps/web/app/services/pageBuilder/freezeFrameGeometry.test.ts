@@ -62,7 +62,7 @@ describe(freezeFrameGeometry, () => {
 
     const frozen = freezeFrameGeometry(
       createGeometry(
-        { b: { height: 200, left: 0, top: 0, width: 800 }, a: { height: 20, left: 0, top: 50, width: 800 } },
+        { a: { height: 20, left: 0, top: 50, width: 800 }, b: { height: 200, left: 0, top: 0, width: 800 } },
         () => 0,
       ),
       ["b", "a"],

@@ -12,7 +12,7 @@ import { DataTexture, Object3D } from "three";
 import { assert, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h, nextTick } from "vue";
-import { SceneCanvas, SceneRoot, ScenePerspectiveCamera } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera, SceneRoot } from "vue-threejs-headless";
 
 // The mesh read is spied on, not replaced, so the test awaits the read the model itself starts from its real pack
 vi.mock(import("#src/services/character/readCharacterMesh"), { spy: true });
@@ -22,8 +22,8 @@ describe("characterModel", () => {
     expect.hasAssertions();
 
     startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
-    // The Traveler is the party's member the index holds a pack of, so the field draws that pack; the world screen reads
-    // every pack the same way
+    // The Traveler is the party's member the index holds a pack of, so the field draws that pack
+    // The world screen reads every pack the same way
     const characterPackReaderMap = await readCharacterPackReaders(GAME_DATA_LOCAL_BASE_URL);
     const characterPackReader: CharacterPackReader | undefined = characterPackReaderMap.get(TRAVELER_CHARACTER_ID);
     assert.exists(characterPackReader);
@@ -54,7 +54,13 @@ describe("characterModel", () => {
     const characterMeshResult = await characterMeshRead.value;
     await nextTick();
 
-    assert.ok(characterMeshResult.isOk());
-    expect(parent.children).toStrictEqual([characterMeshResult.value]);
+    const characterMesh = characterMeshResult.match(
+      (mesh) => mesh,
+      (error) => {
+        throw error;
+      },
+    );
+
+    expect(parent.children).toStrictEqual([characterMesh]);
   });
 });

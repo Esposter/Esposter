@@ -14,8 +14,8 @@ import {
 import { createLatheStackGeometry, mergeGeometryParts } from "genshin-engine";
 import { CircleGeometry } from "three";
 
-// An oasis as its pool of still water, lying flat at the water level, and a ring of palms standing round its rim, each a
-// Tapering trunk under a crown of fronds
+// An oasis as its pool of still water, lying flat at the water level, and a ring of palms standing round its rim
+// Each a tapering trunk under a crown of fronds
 export const createOasisGeometries = ({ palmCount, pondRadius, position }: OasisOptions) => {
   const waterGeometry = new CircleGeometry(pondRadius, OASIS_WATER_SEGMENTS)
     .rotateX(-Math.PI / 2)

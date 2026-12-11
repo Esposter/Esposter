@@ -55,6 +55,8 @@ const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?
 
 // A session culls its instances in a compute pass, which three compiles only for a WebGPU backend: a runner with no
 // WebGPU adapter falls back to WebGL2, whose shaders refuse the pass, and every case then waits out its timeout
+/* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: this suite runs only in the browser test host
+Its skip is read when the suite is collected */
 const isWebGpuAvailable = window.navigator.gpu !== undefined;
 
 describe.skipIf(!isWebGpuAvailable)("worldSession", () => {

@@ -245,7 +245,7 @@ useSceneFrame(({ delta }) => {
         settings: getFollowCameraSettings(getStoredGenshinSettings()),
       });
       // The camera the world hands over may be aimed anywhere, so the follow camera starts behind the character as a
-      // reset does, rather than from the aim it was handed
+      // Reset does, rather than from the aim it was handed
       followCamera.reset(characterController.facing);
     }
     followCamera.look(inputState, characterController.facing);
