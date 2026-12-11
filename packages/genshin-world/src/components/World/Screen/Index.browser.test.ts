@@ -89,7 +89,7 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
       // In the body's flow its host is as tall as its content.
       // A canvas with no height of its own takes its 2:1 intrinsic ratio, leaving the page white under the world
       const host = document.createElement("div");
-      host.style.height = "100vh";
+      host.style.height = "100dvh";
       document.body.append(host);
       onTestFinished(() => {
         host.remove();
@@ -185,7 +185,7 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
       // The page's full height, which the world fills. A scene canvas takes its box from its container, which draws
       // Nothing in a container with no height
       const host = document.createElement("div");
-      host.style.height = "100vh";
+      host.style.height = "100dvh";
       document.body.append(host);
       onTestFinished(() => {
         host.remove();
