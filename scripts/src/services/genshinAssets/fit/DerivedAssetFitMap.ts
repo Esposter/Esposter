@@ -23,6 +23,11 @@ const createRegionPlantsRocksFits = (region: DerivedAssetComponent) => ({
   plants: createRegionPlantsFit(region),
   rocks: createRegionRocksFit(region),
 });
+// A playable character's motion, fitted as its one entry
+const createMotionFit =
+  (character: DerivedAssetComponent): DerivedAssetFit =>
+  (only, options) =>
+    runFits([createCharacterMotionEntry(character)], only, options);
 // Each component's fit, which reads its exports and returns the parameters of ours they fit as records under their
 // Keys: every fit of the component's, or only those named. A component with no fit yet has no entry
 export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAssetFit>> = {
@@ -63,8 +68,7 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     DerivedAssetComponent.NodKrai,
     createRegionPlantsRocksFits(DerivedAssetComponent.NodKrai),
   ),
-  [DerivedAssetComponent.PlayerGirl]: (only, options) =>
-    runFits([createCharacterMotionEntry(DerivedAssetComponent.PlayerGirl)], only, options),
+  [DerivedAssetComponent.PlayerGirl]: createMotionFit(DerivedAssetComponent.PlayerGirl),
   [DerivedAssetComponent.Props]: fitProps,
   [DerivedAssetComponent.Snezhnaya]: createRegionFit(DerivedAssetComponent.Snezhnaya, {
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Snezhnaya),
@@ -78,8 +82,7 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
   }),
   // The Traveler's motion: her locomotion clips, each sampled over its own span at the fewest knots the tolerance
   // Allows
-  [DerivedAssetComponent.Traveler]: (only, options) =>
-    runFits([createCharacterMotionEntry(DerivedAssetComponent.Traveler)], only, options),
+  [DerivedAssetComponent.Traveler]: createMotionFit(DerivedAssetComponent.Traveler),
   [DerivedAssetComponent.Weapons]: fitWeaponShapes,
   [DerivedAssetComponent.Windrise]: fitWindriseScene,
 };
