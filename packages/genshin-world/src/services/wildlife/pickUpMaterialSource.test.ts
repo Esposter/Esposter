@@ -83,4 +83,24 @@ describe(pickUpMaterialSource, () => {
     expect(pickUp.overflow).toBe(0);
     expect(pickUp.isPicked).toBe(true);
   });
+
+  test("a bag with no room for the item keeps the source in the world and counts it as overflow", () => {
+    expect.hasAssertions();
+
+    // The item's tab has no room left, so the bag takes nothing and the pick up is not made
+    const noRoomItemRooms = { ...itemRooms, [MaterialTypeItemCategoryMap[MaterialType.Exchange]]: 0 };
+
+    const pickUp = pickUpMaterialSource(
+      [crystalfly],
+      crystalfly.id,
+      EMPTY_INVENTORY,
+      names,
+      materialDataMap,
+      noRoomItemRooms,
+    );
+
+    expect(pickUp.inventory).toStrictEqual(EMPTY_INVENTORY);
+    expect(pickUp.overflow).toBe(1);
+    expect(pickUp.isPicked).toBe(false);
+  });
 });

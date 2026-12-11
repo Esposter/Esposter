@@ -84,6 +84,8 @@ describe(useWorldMapStore, () => {
   });
 
   const REGION_ID = "a";
+  const REGION_DATA_BASE_URL = "c";
+  const GAME_DATA_BASE_URL = "d";
   const AREA_ID = "b";
   const WAYPOINT_ID = "40";
   const WAYPOINT_WEIGHT = 40;
@@ -207,7 +209,7 @@ describe(useWorldMapStore, () => {
     const placedDoings = shallowRef<PlacedDoing[]>([]);
     const recordedDoingIds = shallowRef<ReadonlySet<string>>(new Set<string>());
     const worldSessionStore = startTestWorldSession(
-      { gameDataBaseUrl: "a", getWorldNow: () => epoch },
+      { gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const { events } = worldSessionStore;
@@ -223,7 +225,7 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(catalogue, "a", savedUnlockedLandmarkIds);
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, savedUnlockedLandmarkIds);
     useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
     const { reputation } = storeToRefs(worldReputationStore);
@@ -621,7 +623,7 @@ describe(useWorldMapStore, () => {
     createWorldMap();
     await flushReads();
 
-    expect(readRegionLandmarks).toHaveBeenCalledWith("a", REGION_ID);
+    expect(readRegionLandmarks).toHaveBeenCalledWith(REGION_DATA_BASE_URL, REGION_ID);
     expect(readRegionData).not.toHaveBeenCalled();
   });
 

@@ -63,7 +63,7 @@ describe(readGenshinSave, () => {
   const FOUND_OCULUS_ID = "2";
   // A Seelie settled in its court and a puzzle solved, each by its id
   const SETTLED_SEELIE_ID = "a";
-  const SOLVED_PUZZLE_ID = "a";
+  const SOLVED_PUZZLE_ID = "b";
   // A furnishing placed in the realm: its item, the area of its scene it stands in and where, and the turn it faces
   const PLACEMENT = { areaId: 1, furnishingItemId: 3, position: { x: 1, y: 0, z: 2 }, rotation: 0.5, sceneId: 2001 };
   // The realm's progress and a seed in its garden, each instant as the save holds it, at a made-up moment after the

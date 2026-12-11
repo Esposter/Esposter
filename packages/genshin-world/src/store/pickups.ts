@@ -61,7 +61,8 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const getRegionMaterialSourceMap = shallowRef<() => ReadonlyMap<string, MaterialSourcePlace[]> | undefined>();
   // The material sources picked up this session, which the save does not hold, so a reload places them again
   const pickedMaterialSourceIds = shallowRef<ReadonlySet<string>>(new Set());
-  // The material sources in the regions in reach, the crystalflies picked up whole and each picked one left out
+  // The material sources of every region loaded so far, which stay once loaded, the crystalflies picked up whole and
+  // Each picked one left out
   const materialSources = computed(() =>
     [...(getRegionMaterialSourceMap.value?.()?.values() ?? [])]
       .flat()

@@ -61,13 +61,14 @@ describe(createBanners, () => {
   test("two character banners are offered in schedule order, each with its kind number", () => {
     expect.hasAssertions();
 
+    // The second scheduled event is listed first, so schedule order is not the order of their ids
     const second: WishScheduleEvent = { ...event, id: "b", kindNumber: 2 };
-    const banners = createBanners(statTables, {}, [event, second]);
+    const banners = createBanners(statTables, {}, [second, event]);
     const characterBanners = banners.filter(({ kind }) => kind === BannerKind.CharacterEvent);
 
     expect(characterBanners.map(({ id, kindNumber }) => ({ id, kindNumber }))).toStrictEqual([
-      { id: event.id, kindNumber: 1 },
       { id: second.id, kindNumber: 2 },
+      { id: event.id, kindNumber: 1 },
     ]);
   });
 

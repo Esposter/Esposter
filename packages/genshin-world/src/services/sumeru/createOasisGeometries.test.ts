@@ -7,7 +7,8 @@ describe(createOasisGeometries, () => {
   test("an oasis holds water and palms", () => {
     expect.hasAssertions();
 
-    const POND_RADIUS = 1;
+    // Wider than a palm's crown, so a palm standing at the centre would not reach past the pond's rim
+    const POND_RADIUS = 5;
     const POSITION = { x: 1, z: -1 };
     const { palmGeometry, waterGeometry } = createOasisGeometries({
       palmCount: 3,

@@ -83,10 +83,14 @@ describe(useWorldPickupsStore, () => {
         },
       ],
     ]);
-    const { worldPickupsStore, worldSessionStore } = setUpPickups(new Map([["liyue", [CRAB]]]), {
-      materialDataMap,
-      nameText: { "1": "Crab" },
-    });
+    // The source lies in the second region, so a pick up that reads only the first region would miss it
+    const { worldPickupsStore, worldSessionStore } = setUpPickups(
+      new Map([
+        ["mondstadt", []],
+        ["liyue", [CRAB]],
+      ]),
+      { materialDataMap, nameText: { "1": "Crab" } },
+    );
     const sourceIdsBefore = worldPickupsStore.materialSources.map(({ id }) => id);
     worldPickupsStore.pickUpMaterialSourcePlace(CRAB.id);
 
