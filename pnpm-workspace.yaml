@@ -266,12 +266,12 @@ overrides:
   # compiler beside the 3.6 candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
   # them declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
-  "@vue/compiler-sfc": ^3.6.0-rc.18
-  "@vue/compiler-dom": ^3.6.0-rc.18
+  "@vue/compiler-sfc": ^3.6.0-rc.19
+  "@vue/compiler-dom": ^3.6.0-rc.19
   # `@nuxt/schema@4.7.1` declares `@vue/shared` as `^3.5.46`, a range a prerelease never satisfies, so the lockfile held a 3.5
   # shared beside the candidate's. Drop once no package declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
-  "@vue/shared": ^3.6.0-rc.18
+  "@vue/shared": ^3.6.0-rc.19
   # The pilot's tests mount Vapor roots natively, which the released test utilities do not do, so this pins the preview
   # build of PR 3065 for the pilot alone. No update pass touches it, by bot or by hand: `renovate.json` holds it, and it goes
   # only with the marker below
