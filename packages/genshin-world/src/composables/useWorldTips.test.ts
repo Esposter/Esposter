@@ -6,11 +6,12 @@ import type { Tip, TipTrigger } from "#src/models/tip/Tip";
 import { useWorldTips } from "#src/composables/useWorldTips";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
+import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
+import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
-import { shallowRef } from "vue";
 
 const quest = (id: string): Quest => ({
   descriptionTextId: "",
@@ -35,10 +36,11 @@ const inventoryOf = (itemIds: number[]): Inventory => ({
 });
 const createWorldTips = (tips: Tip[], shown: ReadonlySet<number> = new Set(), queued: readonly number[] = []) => {
   const { events } = startTestWorldSession();
-  const queuedTipIds = shallowRef<readonly number[]>(queued);
-  const shownTipIds = shallowRef<ReadonlySet<number>>(shown);
+  const worldTipsStore = useWorldTipsStore();
+  worldTipsStore.start({ queuedTipIds: queued, shownTipIds: shown });
+  const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
   const loadTipTables = () => Promise.resolve({ tips, tipText: {} });
-  return { events, queuedTipIds, shownTipIds, ...useWorldTips({ loadTipTables, queuedTipIds, shownTipIds }) };
+  return { events, queuedTipIds, shownTipIds, ...useWorldTips({ loadTipTables }) };
 };
 
 describe(useWorldTips, () => {
@@ -221,13 +223,14 @@ describe(useWorldTips, () => {
     expect.hasAssertions();
 
     const { events } = startTestWorldSession();
-    const queuedTipIds = shallowRef<readonly number[]>([]);
-    const shownTipIds = shallowRef<ReadonlySet<number>>(new Set());
+    const worldTipsStore = useWorldTipsStore();
+    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
+    const { shownTipIds } = storeToRefs(worldTipsStore);
     const loadTipTables = vi
       .fn<() => Promise<{ tips: Tip[]; tipText: Record<string, string> }>>()
       .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue({ tips: [tip(1)], tipText: {} });
-    const { showingTip } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
+    const { showingTip } = useWorldTips({ loadTipTables });
 
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
     await waitForSynchronizedFunctions();

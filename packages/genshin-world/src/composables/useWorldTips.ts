@@ -1,29 +1,24 @@
 import type { Tip } from "#src/models/tip/Tip";
 import type { TipTables } from "#src/models/world/WorldTables";
-import type { ShallowRef } from "vue";
 
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
+import { useWorldTipsStore } from "#src/store/progression/tips";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { storeToRefs } from "pinia";
 import { shallowRef } from "vue";
 
 // The tips the world shows: each tip a world event triggers and the save has not shown is shown in turn, the next only
 // Once the one on screen is closed. A tip is kept in the save once it is shown, so it is shown once per save. A tip
 // Still waiting in the queue is kept in the save too, so a reload shows it on the next event, as the save left it
 // The tip tables are read once, at the first event that can trigger a tip, since no tip is shown before one fires
-export const useWorldTips = ({
-  loadTipTables,
-  queuedTipIds,
-  shownTipIds,
-}: {
-  loadTipTables: () => Promise<TipTables>;
-  queuedTipIds: ShallowRef<readonly number[]>;
-  shownTipIds: ShallowRef<ReadonlySet<number>>;
-}) => {
+export const useWorldTips = ({ loadTipTables }: { loadTipTables: () => Promise<TipTables> }) => {
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
+  const worldTipsStore = useWorldTipsStore();
+  const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
   const showingTip = shallowRef<Tip>();
   const tipText = shallowRef<Readonly<Record<string, string>>>({});
   let tipTablesRequest: Promise<TipTables> | undefined;

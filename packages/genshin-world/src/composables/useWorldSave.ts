@@ -40,8 +40,6 @@ export const useWorldSave = ({
     | "homeProgress"
     | "namecardItemId"
     | "offeringProgressMap"
-    | "queuedTipIds"
-    | "shownTipIds"
     | "travelerBirthday"
   >;
 }) => {
@@ -56,10 +54,6 @@ export const useWorldSave = ({
   const namecardItemId = ref(savedState.namecardItemId);
   // The Traveler's birthday, set once from the profile and kept with the save once it is set
   const travelerBirthday = shallowRef<TravelerBirthdaySave | undefined>(savedState.travelerBirthday);
-  // The tips the world has shown, each once by its id, kept with the save, and the tips it has triggered and not yet
-  // Shown
-  const shownTipIds = shallowRef<ReadonlySet<number>>(savedState.shownTipIds);
-  const queuedTipIds = shallowRef<readonly number[]>(savedState.queuedTipIds);
   // The camps cleared, each once: a camp whose last enemy falls is kept, and one cleared again is not added twice
   const clearedCamps = shallowRef<readonly ClearedCamp[]>(savedState.clearedCamps);
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
@@ -142,11 +136,9 @@ export const useWorldSave = ({
     homeProgress,
     namecardItemId,
     offeringProgressMap,
-    queuedTipIds,
     setBossDefeatAt,
     setEnemyRespawnAt,
     setNamecardItemId,
-    shownTipIds,
     travelerBirthday,
   };
 };

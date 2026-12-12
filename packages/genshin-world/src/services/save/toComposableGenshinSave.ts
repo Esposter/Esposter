@@ -35,8 +35,6 @@ export const toComposableGenshinSave = ({
   namecardItemId,
   offeringProgressMap,
   party,
-  queuedTipIds,
-  shownTipIds,
   spiralAbyssProgressMap,
   travelerBirthday,
   travelerName,
@@ -65,8 +63,6 @@ export const toComposableGenshinSave = ({
   | "namecardItemId"
   | "offeringProgressMap"
   | "party"
-  | "queuedTipIds"
-  | "shownTipIds"
   | "spiralAbyssProgressMap"
   | "travelerBirthday"
   | "travelerName"
@@ -95,7 +91,6 @@ export const toComposableGenshinSave = ({
   | "offerings"
   | "party"
   | "spiralAbyss"
-  | "tips"
   | "travelerBirthday"
   | "travelerName"
   | "trounceBlossoms"
@@ -138,7 +133,6 @@ export const toComposableGenshinSave = ({
   offerings: Object.fromEntries(offeringProgressMap),
   party: toPartySave(party),
   spiralAbyss: toSpiralAbyssSave(spiralAbyssProgressMap),
-  tips: { queued: [...queuedTipIds], shown: [...shownTipIds] },
   ...(travelerBirthday && { travelerBirthday }),
   travelerName,
   ...(trounceBlossoms.size > 0 && {

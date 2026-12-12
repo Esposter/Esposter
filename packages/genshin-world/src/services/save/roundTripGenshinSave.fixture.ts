@@ -16,6 +16,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
@@ -36,6 +37,9 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   scope.run(() => {
     useWorldSaveSync({ emitSave, getSaveState: () => savedState });
   });
+  const worldTipsStore = useWorldTipsStore();
+  const { start: startTips } = worldTipsStore;
+  startTips(savedState);
   const worldAchievementsStore = useWorldAchievementsStore();
   const { start: startAchievements } = worldAchievementsStore;
   startAchievements(savedState.achievementProgressMap);

@@ -117,6 +117,7 @@ import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldTipsStore } from "#src/store/progression/tips";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldRecordsStore } from "#src/store/session/records";
@@ -358,15 +359,18 @@ const {
   homeProgress,
   namecardItemId,
   offeringProgressMap,
-  queuedTipIds,
   setBossDefeatAt,
   setEnemyRespawnAt,
   setNamecardItemId,
-  shownTipIds,
   travelerBirthday,
 } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
+// The tips the world's save holds start as the world does, so a reload shows the queue as the save left it
+const worldTipsStore = useWorldTipsStore();
+const { start: startTips, stop: stopTips } = worldTipsStore;
+startTips(savedState);
+onUnmounted(stopTips);
 // The tips the world shows, each once per save, in the order the quests that trigger them finish
-const { closeTip, showingTip, tipText } = useWorldTips({ loadTipTables, queuedTipIds, shownTipIds });
+const { closeTip, showingTip, tipText } = useWorldTips({ loadTipTables });
 // The carried quests, read as the world starts with their words in the reader's language, and how far each has come
 const worldQuestsStore = useWorldQuestsStore();
 const {
@@ -914,8 +918,6 @@ useWorldSaveSync({
     namecardItemId: namecardItemId.value,
     offeringProgressMap: offeringProgressMap.value,
     party: playerRoster.value?.party ?? party,
-    queuedTipIds: queuedTipIds.value,
-    shownTipIds: shownTipIds.value,
     spiralAbyssProgressMap: abyssProgressMap.value,
     travelerBirthday: travelerBirthday.value,
     travelerName: savedState.travelerName,
