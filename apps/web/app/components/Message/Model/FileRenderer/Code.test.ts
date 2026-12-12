@@ -2,7 +2,7 @@
 import type { Extension } from "@codemirror/state";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { mountSuspendedInHost, mountWithParentProp } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelFileRendererCode from "#src/components/Message/Model/FileRenderer/Code.vue";
 import { getLanguageExtension } from "#src/services/codemirror/getLanguageExtension";
 import { PREVIEW_MAX_HEIGHT } from "#src/services/message/file/constants";
@@ -41,15 +41,6 @@ describe("messageModelFileRendererCode", () => {
       attachTo: document.body,
       props: { ...props, ...propsOverride },
     });
-  // The viewer is mounted under a parent that owns its url, so a change to the url reaches it as the parent's re-render
-  const mountWithParentUrl = async (initialUrl: string) => {
-    const mountedUrl = ref(initialUrl);
-    await mountSuspendedInHost(
-      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
-      { attachTo: document.body },
-    );
-    return mountedUrl;
-  };
 
   beforeEach(() => {
     vi.stubGlobal(
@@ -179,7 +170,7 @@ describe("messageModelFileRendererCode", () => {
   test("the text waits for the attachment's url", async () => {
     expect.hasAssertions();
 
-    const mountedUrl = await mountWithParentUrl("");
+    const mountedUrl = await mountWithParentProp(MessageModelFileRendererCode, props, "url", "");
 
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
 
@@ -194,7 +185,7 @@ describe("messageModelFileRendererCode", () => {
   test("a re-minted url keeps the text on screen", async () => {
     expect.hasAssertions();
 
-    const mountedUrl = await mountWithParentUrl(url);
+    const mountedUrl = await mountWithParentProp(MessageModelFileRendererCode, props, "url", url);
     mountedUrl.value = `${url}?sig=`;
     await flushPromises();
 
