@@ -1,3 +1,4 @@
+import type { CharacterData } from "#src/models/character/CharacterData";
 import type { Kit } from "#src/models/kit/Kit";
 import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
 import type { Trial } from "#src/models/trial/Trial";
@@ -15,6 +16,8 @@ import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { takeOne } from "@esposter/shared";
@@ -49,7 +52,9 @@ describe(useWorldTrialsStore, () => {
     },
     templates: [{ level: 1, reliquaryIds: [], talentLevel: 1 }],
   };
-  const CHARACTER_DATA_MAP = new Map([[CHARACTER_ID, { ascensionPhases: [{ attributeLines: [], maxLevel: 90 }] }]]);
+  const CHARACTER_DATA_MAP = new Map([
+    [CHARACTER_ID, { ascensionPhases: [{ attributeLines: [], maxLevel: 90 }] }],
+  ]) as unknown as ReadonlyMap<number, CharacterData>;
 
   const OWNED_CHARACTER_ID = 1002;
   const OWNED_KIT = {} as Kit;
@@ -90,7 +95,11 @@ describe(useWorldTrialsStore, () => {
     const { enterTrial, openTrial, start, stepTrial, toSave } = worldTrialsStore;
     const { playerRoster, trialArena, trialClaimedStageIds, trials, trialSecondsRemaining } =
       storeToRefs(worldTrialsStore);
-    start({ characterBody: new Object3D(), characterDataMap: CHARACTER_DATA_MAP, claimedStageIds });
+    useWorldTablesStore().fill({
+      ...worldTables,
+      statTables: { ...worldTables.statTables, characterDataMap: CHARACTER_DATA_MAP },
+    });
+    start({ characterBody: new Object3D(), claimedStageIds });
     return {
       closeScreen,
       enterTrial,

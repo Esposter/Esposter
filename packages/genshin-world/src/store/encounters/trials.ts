@@ -1,4 +1,3 @@
-import type { CharacterData } from "#src/models/character/CharacterData";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { Trial } from "#src/models/trial/Trial";
 import type { TrialArena } from "#src/models/world/TrialArena";
@@ -28,6 +27,7 @@ import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
 import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
@@ -55,9 +55,9 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const { setInventory, setWallet } = worldSessionStore;
-  // The body the trial's pose is read from, and the table of each character's stats a trial's member is built from
+  const worldTablesStore = useWorldTablesStore();
+  // The body the trial's pose is read from
   let characterBody: Object3D | undefined;
-  let characterDataMap: ReadonlyMap<number, Pick<CharacterData, "ascensionPhases">> = new Map();
   // The stages whose first clear has paid, which the save keeps: the ones the save held when the world loaded, and each
   // First Clear since
   const trialClaimedStageIds = shallowRef<ReadonlySet<number>>(new Set());
@@ -89,7 +89,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     const stage = Object.values(tables.stages).find(({ trialAvatarId }) => trialAvatarId === trial.trialId);
     const character = createTrialCharacter(trial, tables, {
       artifactRarityDataMap: worldSessionStore.artifactRarityDataMap,
-      characterDataMap,
+      characterDataMap: worldTablesStore.statTables.characterDataMap,
       weaponDataMap: worldSessionStore.weaponDataMap,
     });
     if (!stage || !character) return false;
@@ -207,15 +207,12 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   // Frame from here, and the trial is cleared off the frame once the session has stopped
   const start = ({
     characterBody: nextCharacterBody,
-    characterDataMap: nextCharacterDataMap,
     claimedStageIds,
   }: {
     characterBody: Object3D;
-    characterDataMap: ReadonlyMap<number, Pick<CharacterData, "ascensionPhases">>;
     claimedStageIds: ReadonlySet<number>;
   }) => {
     characterBody = nextCharacterBody;
-    characterDataMap = nextCharacterDataMap;
     trialClaimedStageIds.value = claimedStageIds;
     register(WorldFrameSlot.Trial, ({ delta }) => {
       const returnPose = stepTrial({
@@ -229,7 +226,6 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   };
   const stop = () => {
     characterBody = undefined;
-    characterDataMap = new Map();
     trialArena.value = undefined;
     playerRoster.value = undefined;
     trialClaimedStageIds.value = new Set();

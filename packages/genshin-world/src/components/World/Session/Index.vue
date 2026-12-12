@@ -672,11 +672,7 @@ onUnmounted(stopRecords);
 const worldTrialsStore = useWorldTrialsStore();
 const { playerRoster, trials, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
 const { openTrial, start: startTrials, stop: stopTrials } = worldTrialsStore;
-startTrials({
-  characterBody,
-  characterDataMap: statTables.characterDataMap,
-  claimedStageIds: savedState.characterTrialClaimedStageIds,
-});
+startTrials({ characterBody, claimedStageIds: savedState.characterTrialClaimedStageIds });
 onUnmounted(stopTrials);
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
 const { grantRewards } = useWorldQuestRewards({
