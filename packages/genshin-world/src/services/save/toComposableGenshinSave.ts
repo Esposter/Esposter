@@ -13,7 +13,6 @@ import { toTrounceBlossomSave } from "#src/services/save/toTrounceBlossomSave";
 
 // The save slices the world's composables hold, the stores' slices being collected beside them by the save sync
 export const toComposableGenshinSave = ({
-  bossDefeatMap,
   cardGameExp,
   cardGameRewardedGameIds,
   characterCopyCountMap,
@@ -22,7 +21,6 @@ export const toComposableGenshinSave = ({
   commissionDay,
   companionshipExpMap,
   encounterPoints,
-  enemyRespawnMap,
   fishingCatchAts,
   homePlacements,
   homePlantings,
@@ -40,7 +38,6 @@ export const toComposableGenshinSave = ({
   trounceBlossoms,
 }: Pick<
   GenshinSaveState,
-  | "bossDefeatMap"
   | "cardGameExp"
   | "cardGameRewardedGameIds"
   | "characterCopyCountMap"
@@ -49,7 +46,6 @@ export const toComposableGenshinSave = ({
   | "commissionDay"
   | "companionshipExpMap"
   | "encounterPoints"
-  | "enemyRespawnMap"
   | "fishingCatchAts"
   | "homePlacements"
   | "homePlantings"
@@ -67,7 +63,6 @@ export const toComposableGenshinSave = ({
   | "trounceBlossoms"
 >): Pick<
   GenshinSave,
-  | "bossDefeats"
   | "cardGameExp"
   | "cardGameRewardedGameIds"
   | "characters"
@@ -75,7 +70,6 @@ export const toComposableGenshinSave = ({
   | "commissionDay"
   | "companionshipExp"
   | "encounterPoints"
-  | "enemyRespawns"
   | "fishingCatchAts"
   | "homePlacements"
   | "homePlantings"
@@ -92,7 +86,6 @@ export const toComposableGenshinSave = ({
   | "travelerName"
   | "trounceBlossoms"
 > => ({
-  ...(bossDefeatMap.size > 0 && { bossDefeats: Object.fromEntries(bossDefeatMap) }),
   cardGameExp,
   cardGameRewardedGameIds,
   characters: toCharacterSaves(characters, characterCopyCountMap),
@@ -103,7 +96,6 @@ export const toComposableGenshinSave = ({
     ...characters.map(({ friendshipExp, id }): [number, number] => [id, friendshipExp]),
   ]),
   encounterPoints: toEncounterPointsSave(encounterPoints),
-  enemyRespawns: Object.fromEntries(enemyRespawnMap),
   ...(fishingCatchAts.size > 0 && {
     fishingCatchAts: Object.fromEntries(
       Array.from(fishingCatchAts, ([stockKey, caughtAts]) => [

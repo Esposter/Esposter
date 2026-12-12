@@ -5,12 +5,12 @@ import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
 import { setTravelerBirthday } from "#src/services/profile/setTravelerBirthday";
-import { withoutMapEntry } from "#src/services/shared/withoutMapEntry";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
+import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
@@ -32,19 +32,15 @@ export const useWorldSave = ({
   emitGrant: () => void;
   savedState: Pick<
     GenshinSaveState,
-    | "bossDefeatMap"
-    | "clearedDomainIds"
-    | "enemyRespawnMap"
-    | "homeProgress"
-    | "namecardItemId"
-    | "offeringProgressMap"
-    | "travelerBirthday"
+    "clearedDomainIds" | "homeProgress" | "namecardItemId" | "offeringProgressMap" | "travelerBirthday"
   >;
 }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
   const worldArchiveStore = useWorldArchiveStore();
   const worldCampsStore = useWorldCampsStore();
   const { clearedCamps } = storeToRefs(worldCampsStore);
+  const worldDefeatsStore = useWorldDefeatsStore();
+  const { bossDefeatMap, enemyRespawnMap } = storeToRefs(worldDefeatsStore);
   const worldChestsStore = useWorldChestsStore();
   const worldCookingStore = useWorldCookingStore();
   const worldSessionStore = useWorldSessionStore();
@@ -60,8 +56,6 @@ export const useWorldSave = ({
   const worldForgeStore = useWorldForgeStore();
   const { forgeProgress } = storeToRefs(worldForgeStore);
   const homeProgress = shallowRef<HomeProgress>(savedState.homeProgress);
-  const bossDefeatMap = shallowRef<ReadonlyMap<string, string>>(savedState.bossDefeatMap);
-  const enemyRespawnMap = shallowRef<ReadonlyMap<string, string>>(savedState.enemyRespawnMap);
   // Each offering's progress by its kind, which an offering the player has not offered to holds none of
   const offeringProgressMap = shallowRef<ReadonlyMap<string, OfferingProgressSave>>(savedState.offeringProgressMap);
   watch(
@@ -98,19 +92,6 @@ export const useWorldSave = ({
     worldSessionStore.setInventory(nextInventory);
     worldSessionStore.setWallet(nextWallet);
   };
-  // A defeated enemy's moment of coming back is the save's, so a defeat in a camp with no boss adds it
-  const setEnemyRespawnAt = (spawnKey: string, respawnAt: string) => {
-    enemyRespawnMap.value = new Map([...enemyRespawnMap.value, [spawnKey, respawnAt]]);
-  };
-  // A defeated boss's moment of defeat is the save's too, since its return waits on a claim or a teleport the save
-  // Keeps
-  const setBossDefeatAt = (spawnKey: string, defeatedAt: string) => {
-    bossDefeatMap.value = new Map([...bossDefeatMap.value, [spawnKey, defeatedAt]]);
-  };
-  // A boss that comes back has no defeat left in the save, its blossom having been claimed or left behind by a teleport
-  const forgetBossDefeat = (spawnKey: string) => {
-    bossDefeatMap.value = withoutMapEntry(bossDefeatMap.value, spawnKey);
-  };
   const setNamecardItemId = (nextItemId: number) => {
     namecardItemId.value = nextItemId;
   };
@@ -121,16 +102,11 @@ export const useWorldSave = ({
   };
   return {
     applyDestruction,
-    bossDefeatMap,
     chooseTravelerBirthday,
     clearedDomainIds,
-    enemyRespawnMap,
-    forgetBossDefeat,
     homeProgress,
     namecardItemId,
     offeringProgressMap,
-    setBossDefeatAt,
-    setEnemyRespawnAt,
     setNamecardItemId,
     travelerBirthday,
   };

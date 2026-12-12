@@ -105,6 +105,7 @@ import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
+import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldFishingStore } from "#src/store/encounters/fishing";
 import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
@@ -357,18 +358,26 @@ const worldCampsStore = useWorldCampsStore();
 const { start: startCamps, stop: stopCamps } = worldCampsStore;
 startCamps(savedState.clearedCamps);
 onUnmounted(stopCamps);
+// The defeats and respawns the save holds, which the save grants and the enemies' camps record. They start before the
+// Save watches them
+const worldDefeatsStore = useWorldDefeatsStore();
+const { bossDefeatMap, enemyRespawnMap } = storeToRefs(worldDefeatsStore);
+const {
+  forgetBossDefeat,
+  setBossDefeatAt,
+  setEnemyRespawnAt,
+  start: startDefeats,
+  stop: stopDefeats,
+} = worldDefeatsStore;
+startDefeats(savedState);
+onUnmounted(stopDefeats);
 const {
   applyDestruction,
-  bossDefeatMap,
   chooseTravelerBirthday,
   clearedDomainIds,
-  enemyRespawnMap,
-  forgetBossDefeat,
   homeProgress,
   namecardItemId,
   offeringProgressMap,
-  setBossDefeatAt,
-  setEnemyRespawnAt,
   setNamecardItemId,
   travelerBirthday,
 } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
@@ -893,7 +902,6 @@ defineExpose({ jumpTo, readCameraPosition });
 useWorldSaveSync({
   emitSave: (newSave) => emit("save", newSave),
   getSaveState: () => ({
-    bossDefeatMap: bossDefeatMap.value,
     cardGameExp: cardGameExp.value,
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
     characterCopyCountMap: characterCopyCountMap.value,
@@ -902,7 +910,6 @@ useWorldSaveSync({
     commissionDay: commissionDay.value,
     companionshipExpMap: savedState.companionshipExpMap,
     encounterPoints: encounterPoints.value,
-    enemyRespawnMap: enemyRespawnMap.value,
     fishingCatchAts: fishingCatchAts.value,
     homePlacements: savedState.homePlacements,
     homePlantings: savedState.homePlantings,

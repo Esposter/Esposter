@@ -691,7 +691,7 @@
 - `packages/genshin-world/src/store/progression` — `achievements.test.ts`, `achievements.ts`, `adventureRank.fixture.ts`, `adventureRank.test.ts`, `adventureRank.ts`, `archive.test.ts`, `archive.ts`, `constellations.ts`, `expedition.ts`, `friendship.fixture.ts`, `friendship.test.ts`, `friendship.ts`, `party.fixture.ts`, `party.test.ts`, `party.ts`, `quests.fixture.ts`, `quests.test.ts`, `quests.ts`, `reputation.ts`, `tips.ts`
 - `packages/genshin-world/src/store/economy` — `cooking.test.ts`, `cooking.ts`, `crafting.ts`, `forge.test.ts`, `forge.ts`, `mail.test.ts`, `mail.ts`, `shop.ts`, `wish.ts`
 - `packages/genshin-world/src/store/world` — `ground.fixture.ts`, `ground.test.ts`, `ground.ts`, `map.test.ts`, `map.ts`, `puzzles.test.ts`, `puzzles.ts`, `restorativePower.test.ts`, `restorativePower.ts`, `statues.test.ts`, `statues.ts`, `weather.ts`
-- `packages/genshin-world/src/store/encounters` — `camps.test.ts`, `camps.ts`, `enemyKindMoves.test.ts`, `enemyKindMoves.ts`, `fishing.ts`, `spiralAbyss.test.ts`, `spiralAbyss.ts`, `trials.test.ts`, `trials.ts`
+- `packages/genshin-world/src/store/encounters` — `camps.test.ts`, `camps.ts`, `defeats.test.ts`, `defeats.ts`, `enemyKindMoves.test.ts`, `enemyKindMoves.ts`, `fishing.ts`, `spiralAbyss.test.ts`, `spiralAbyss.ts`, `trials.test.ts`, `trials.ts`
 - `packages/genshin-world/src/store/gathering` — `chests.test.ts`, `chests.ts`, `pickups.test.ts`, `pickups.ts`
 - `packages/genshin-world/src/styles`
 - `packages/grid-engine-headless` — `CHANGELOG.md`

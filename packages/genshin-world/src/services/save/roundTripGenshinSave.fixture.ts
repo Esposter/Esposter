@@ -11,6 +11,7 @@ import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
+import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
@@ -41,6 +42,9 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const worldCampsStore = useWorldCampsStore();
   const { start: startCamps } = worldCampsStore;
   startCamps(savedState.clearedCamps);
+  const worldDefeatsStore = useWorldDefeatsStore();
+  const { start: startDefeats } = worldDefeatsStore;
+  startDefeats(savedState);
   const worldTipsStore = useWorldTipsStore();
   const { start: startTips } = worldTipsStore;
   startTips(savedState);
