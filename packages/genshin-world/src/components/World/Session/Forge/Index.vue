@@ -8,6 +8,7 @@ import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props extends Pick<WorldTables, "resinParam" | "statTables"> {
@@ -26,8 +27,10 @@ const worldPartyStore = useWorldPartyStore();
 const { deployedCharacterIds } = storeToRefs(worldPartyStore);
 const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { events, setInventory, setWallet } = worldSessionStore;
-const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { inventory, wallet } = storeToRefs(worldSessionStore);
 </script>
 
 <template>

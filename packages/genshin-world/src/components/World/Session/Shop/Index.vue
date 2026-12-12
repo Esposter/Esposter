@@ -7,6 +7,7 @@ import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 // The vendor's shop, opened over the world by a talk with a vendor or the Tubby. Its goods are the records, the vendor
@@ -23,8 +24,10 @@ const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
 const { screenKind } = storeToRefs(worldScreenStore);
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { getWorldNow, setInventory, setWallet } = worldSessionStore;
-const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
 </script>
 
 <template>

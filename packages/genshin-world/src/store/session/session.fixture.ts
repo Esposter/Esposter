@@ -37,25 +37,6 @@ export const startTestWorldSession = (
     ...overrides,
   });
   const worldSessionStore = useWorldSessionStore();
-  worldSessionStore.start(
-    {
-      artifactMainAffixPools: [],
-      artifactRarityDataMap: new Map(),
-      gameDataBaseUrl: "",
-      gameText: ENGLISH_GAME_TEXT,
-      getWorldNow,
-      itemRooms,
-      language: GameLanguage.English,
-      materialDataMap: new Map(),
-      nameText: {},
-      reliquaryPieceEntryMap: new Map(),
-      reliquarySets: [],
-      resinParam,
-      weaponDataMap: new Map(),
-      worldNow: shallowRef(getWorldNow()),
-      ...overrides,
-    },
-    savedBag,
-  );
+  worldSessionStore.start({ getWorldNow, worldNow: shallowRef(getWorldNow()), ...overrides }, savedBag);
   return worldSessionStore;
 };

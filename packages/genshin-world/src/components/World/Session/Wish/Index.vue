@@ -7,6 +7,7 @@ import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -27,8 +28,10 @@ const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
 const { closeScreen, records } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { getWorldNow, setInventory } = worldSessionStore;
-const { gameText, inventory, itemRooms, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, nameText } = storeToRefs(worldTablesStore);
+const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
 </script>
 
 <template>

@@ -6,6 +6,7 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -23,8 +24,10 @@ const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId } = storeToRefs(worldPartyStore);
 const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { getWorldNow, setInventory } = worldSessionStore;
-const { gameText, inventory, itemRooms, materialDataMap, nameText } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { inventory } = storeToRefs(worldSessionStore);
 </script>
 
 <template>

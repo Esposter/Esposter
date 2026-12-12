@@ -8,6 +8,7 @@ import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -26,8 +27,10 @@ const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
 const { closeScreen, records } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { getWorldNow, setInventory, setWallet } = worldSessionStore;
-const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
 </script>
 
 <template>

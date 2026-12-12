@@ -20,6 +20,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 
@@ -54,7 +55,9 @@ export const useWorldDevHandles = ({
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
   const worldSessionStore = useWorldSessionStore();
-  const { gameText, inventory, materialDataMap, nameText, wallet } = storeToRefs(worldSessionStore);
+  const worldTablesStore = useWorldTablesStore();
+  const { gameText, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+  const { inventory, wallet } = storeToRefs(worldSessionStore);
   const options: Except<WorldDevHandleOptions, "devRegistry" | "inputTarget"> = {
     body,
     catalogue,

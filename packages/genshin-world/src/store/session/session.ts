@@ -29,18 +29,6 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     if (!context.value) throw new NotInitializedError("WorldSessionStore");
     return context.value;
   };
-  const artifactMainAffixPools = computed(() => getContext().artifactMainAffixPools);
-  const artifactRarityDataMap = computed(() => getContext().artifactRarityDataMap);
-  const gameDataBaseUrl = computed(() => getContext().gameDataBaseUrl);
-  const gameText = computed(() => getContext().gameText);
-  const language = computed(() => getContext().language);
-  const itemRooms = computed(() => getContext().itemRooms);
-  const materialDataMap = computed(() => getContext().materialDataMap);
-  const nameText = computed(() => getContext().nameText);
-  const reliquaryPieceEntryMap = computed(() => getContext().reliquaryPieceEntryMap);
-  const reliquarySets = computed(() => getContext().reliquarySets);
-  const resinParam = computed(() => getContext().resinParam);
-  const weaponDataMap = computed(() => getContext().weaponDataMap);
   const worldNow = computed(() => getContext().worldNow.value);
   const getWorldNow = () => getContext().getWorldNow();
   // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
@@ -94,28 +82,16 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   register(toSave);
   return {
     applyDestruction,
-    artifactMainAffixPools,
-    artifactRarityDataMap,
     events,
-    gameDataBaseUrl,
-    gameText,
     getWorldNow,
     inventory,
-    itemRooms,
-    language,
     markWorldReady,
-    materialDataMap,
-    nameText,
     onWorldReady,
-    reliquaryPieceEntryMap,
-    reliquarySets,
-    resinParam,
     setInventory,
     setWallet,
     start,
     stop,
     wallet,
-    weaponDataMap,
     worldNow,
   };
 });

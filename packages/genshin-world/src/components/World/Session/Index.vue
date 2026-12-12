@@ -303,25 +303,7 @@ const onReady = () => {
 const onCanvasError = (error: unknown) => {
   if (!(error instanceof SceneNoAreaError)) onReady();
 };
-start(
-  {
-    artifactMainAffixPools,
-    artifactRarityDataMap,
-    gameDataBaseUrl,
-    gameText,
-    getWorldNow,
-    itemRooms,
-    language,
-    materialDataMap,
-    nameText,
-    reliquaryPieceEntryMap,
-    reliquarySets,
-    resinParam,
-    weaponDataMap: statTables.weaponDataMap,
-    worldNow,
-  },
-  { inventory: savedState.inventory, wallet: savedState.wallet },
-);
+start({ getWorldNow, worldNow }, { inventory: savedState.inventory, wallet: savedState.wallet });
 onUnmounted(stop);
 // Every region's chests, each unopened one a row to open beneath its point, and opened on the key with the
 // World's random. The store reads them from the scene's region chest map as each record arrives.

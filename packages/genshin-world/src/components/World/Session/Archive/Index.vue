@@ -5,7 +5,7 @@ import BookReaderScreen from "#src/components/Archive/BookReader/Index.vue";
 import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -20,8 +20,8 @@ const { archiveData, archiveKillsMap, archiveProgressMap, bookReading } = storeT
 const { readBook } = worldArchiveStore;
 const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
-const worldSessionStore = useWorldSessionStore();
-const { gameText } = storeToRefs(worldSessionStore);
+const worldTablesStore = useWorldTablesStore();
+const { gameText } = storeToRefs(worldTablesStore);
 </script>
 
 <template>

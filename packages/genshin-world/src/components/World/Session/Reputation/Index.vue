@@ -3,7 +3,7 @@ import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -25,8 +25,8 @@ const { acceptReputationOffer } = worldReputationStore;
 const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
 const { screenKind } = storeToRefs(worldScreenStore);
-const worldSessionStore = useWorldSessionStore();
-const { gameText, materialDataMap, nameText } = storeToRefs(worldSessionStore);
+const worldTablesStore = useWorldTablesStore();
+const { gameText, materialDataMap, nameText } = storeToRefs(worldTablesStore);
 </script>
 
 <template>

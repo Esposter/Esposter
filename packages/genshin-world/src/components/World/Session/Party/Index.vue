@@ -5,7 +5,7 @@ import type { StatTables } from "#src/models/character/StatTables";
 import PartyScreen from "#src/components/Party/Screen/Index.vue";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -23,8 +23,8 @@ const worldPartyStore = useWorldPartyStore();
 const { characters, party } = storeToRefs(worldPartyStore);
 const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
-const worldSessionStore = useWorldSessionStore();
-const { gameText, nameText } = storeToRefs(worldSessionStore);
+const worldTablesStore = useWorldTablesStore();
+const { gameText, nameText } = storeToRefs(worldTablesStore);
 </script>
 
 <template>

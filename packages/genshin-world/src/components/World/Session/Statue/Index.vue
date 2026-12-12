@@ -5,6 +5,7 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
@@ -31,8 +32,10 @@ const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
 const { screenKind } = storeToRefs(worldScreenStore);
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { getWorldNow } = worldSessionStore;
-const { gameText, worldNow } = storeToRefs(worldSessionStore);
+const { gameText } = storeToRefs(worldTablesStore);
+const { worldNow } = storeToRefs(worldSessionStore);
 // A character's level in the roster the player holds, which the Blessing's member cards show
 const getLevel = (characterId: number) => characters.value.find(({ id }) => id === characterId)?.level;
 </script>

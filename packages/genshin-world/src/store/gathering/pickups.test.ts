@@ -1,6 +1,7 @@
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
@@ -19,7 +20,7 @@ describe(useWorldPickupsStore, () => {
 
   const setUpPickups = (
     regionMaterialSourceMap = new Map<string, MaterialSourcePlace[]>(),
-    overrides: Partial<WorldSessionContext> = {},
+    overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
   ) => {
     const worldSessionStore = startTestWorldSession(overrides);
     startTestWorldGround(GROUND_HEIGHT);

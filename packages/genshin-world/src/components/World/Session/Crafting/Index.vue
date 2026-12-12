@@ -9,6 +9,7 @@ import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
@@ -40,8 +41,10 @@ const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, deployedCharacterIds } = storeToRefs(worldPartyStore);
 const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
+const worldTablesStore = useWorldTablesStore();
 const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
-const { gameText, inventory, itemRooms, materialDataMap, nameText, wallet, worldNow } = storeToRefs(worldSessionStore);
+const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
 // The party's crafters, each named by the game's text, and the one on the field, who is picked as the bench opens
 const crafting = computed(() =>
   computeCraftingCrafters(deployedCharacterIds.value, activeCharacterId.value, getCharacterName),

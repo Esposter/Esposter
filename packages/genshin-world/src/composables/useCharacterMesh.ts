@@ -6,7 +6,7 @@ import type { ShallowRef } from "vue";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { disposeCharacterMesh } from "#src/services/character/disposeCharacterMesh";
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { shallowRef } from "vue";
@@ -19,8 +19,8 @@ export const useCharacterMesh = (
   { characterId, characterPackReader, lightUniforms, rampTexture }: CharacterMeshOptions,
   onError: (characterId: number) => void,
 ): ShallowRef<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]> | undefined> => {
-  const worldSessionStore = useWorldSessionStore();
-  const { gameDataBaseUrl } = storeToRefs(worldSessionStore);
+  const worldTablesStore = useWorldTablesStore();
+  const { gameDataBaseUrl } = storeToRefs(worldTablesStore);
   const { own } = useSceneOwned();
   const mesh = shallowRef<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]>>();
   const loadCharacterMesh = getSynchronizedFunction(() =>
