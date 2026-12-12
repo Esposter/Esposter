@@ -19,5 +19,6 @@ export const useWorldSaveStore = defineStore("world/save", () => {
     for (const saver of savers.value) Object.assign(save, saver());
     return save;
   };
-  return { register, toSave };
+  // The registered list is read by the key guard in save.test.ts, which the collected save alone cannot run
+  return { register, savers, toSave };
 });
