@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import type { DevCommand } from "genshin-world";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import GenshinDevConsole from "#src/components/Genshin/Dev/Console/Index.vue";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createDevRegistry } from "genshin-world";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -33,7 +34,7 @@ describe("genshinDevConsole", () => {
       },
     };
     registry.register({ commands: [timeCommand], variables: [] });
-    const component = mount(GenshinDevConsole, { props: { modelValue: true, registry } });
+    const component = mountInHost(GenshinDevConsole, { props: { modelValue: true, registry } });
 
     await component.get("input").setValue("time 21");
     await component.get("form").trigger("submit");
@@ -58,7 +59,7 @@ describe("genshinDevConsole", () => {
       },
     };
     registry.register({ commands: [giveCommand], variables: [] });
-    const component = mount(GenshinDevConsole, { props: { modelValue: true, registry } });
+    const component = mountInHost(GenshinDevConsole, { props: { modelValue: true, registry } });
 
     await component.get("input").setValue("give Mora lots");
     await component.get("form").trigger("submit");

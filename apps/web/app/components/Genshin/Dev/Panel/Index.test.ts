@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
 import type { DevVariable } from "genshin-world";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import GenshinDevPanel from "#src/components/Genshin/Dev/Panel/Index.vue";
 import { GENSHIN_DEV_SCENARIOS_TAB, GENSHIN_DEV_STATS_GROUP } from "#src/services/genshin/dev/constants";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { noop, takeOne } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createDevRegistry, DevVariableKind } from "genshin-world";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -36,7 +37,7 @@ describe("genshinDevPanel", () => {
         { get: () => false, group: GENSHIN_DEV_STATS_GROUP, kind: DevVariableKind.Boolean, name: "stat", set: noop },
       ],
     });
-    const component = mount(GenshinDevPanel, { props: { modelValue: true, registry } });
+    const component = mountInHost(GenshinDevPanel, { props: { modelValue: true, registry } });
 
     expect(component.findAll('[role="tab"]').map((tab) => tab.text())).toStrictEqual([
       "Stats",
@@ -55,7 +56,7 @@ describe("genshinDevPanel", () => {
     const state = { isFogShown: false };
     const registry = createDevRegistry();
     registry.register({ commands: [], variables: [createFogVariable(state)] });
-    const component = mount(GenshinDevPanel, { props: { modelValue: true, registry } });
+    const component = mountInHost(GenshinDevPanel, { props: { modelValue: true, registry } });
 
     await component.get('[role="switch"]').trigger("click");
     await flushPromises();
@@ -68,7 +69,7 @@ describe("genshinDevPanel", () => {
 
     const registry = createDevRegistry();
     registry.register({ commands: [], variables: [createFogVariable({ isFogShown: false })] });
-    const component = mount(GenshinDevPanel, { props: { modelValue: true, registry } });
+    const component = mountInHost(GenshinDevPanel, { props: { modelValue: true, registry } });
 
     await component.get('[role="switch"]').trigger("click");
     await flushPromises();
@@ -82,7 +83,7 @@ describe("genshinDevPanel", () => {
     // A reload builds the game again from its own value, and the panel shows that value
     const reloaded = createDevRegistry();
     reloaded.register({ commands: [], variables: [createFogVariable({ isFogShown: false })] });
-    const reloadedComponent = mount(GenshinDevPanel, { props: { modelValue: true, registry: reloaded } });
+    const reloadedComponent = mountInHost(GenshinDevPanel, { props: { modelValue: true, registry: reloaded } });
 
     expect(reloadedComponent.get('[role="switch"]').attributes("aria-checked")).toBe("false");
   });
