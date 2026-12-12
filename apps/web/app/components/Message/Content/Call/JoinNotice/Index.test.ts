@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createCallRoomMember } from "#src/components/Message/Content/Call/JoinNotice/createCallRoomMember.test";
 import MessageContentCallJoinNotice from "#src/components/Message/Content/Call/JoinNotice/Index.vue";
 import { useParticipantStore } from "#src/store/message/room/call/participant";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -25,7 +25,7 @@ describe("messageContentCallJoinNotice", () => {
       userId: user.id,
       version: 1,
     });
-    const wrapper = await mountSuspended(MessageContentCallJoinNotice);
+    const wrapper = await mountSuspendedInHost(MessageContentCallJoinNotice);
 
     expect(wrapper.text()).toContain("displayName joined the call");
   });

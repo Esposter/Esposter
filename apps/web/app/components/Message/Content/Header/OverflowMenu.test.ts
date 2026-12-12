@@ -2,6 +2,7 @@
 import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateUserToRoomInput";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageContentHeaderOverflowMenu from "#src/components/Message/Content/Header/OverflowMenu.vue";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { RightDrawer } from "#src/models/message/RightDrawer";
@@ -13,7 +14,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { NotificationType, NotificationTypes } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -25,7 +25,9 @@ describe("messageContentHeaderOverflowMenu", () => {
   test("from sm up, the menu leaves the call and the toggles to the header", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageContentHeaderOverflowMenu, { props: { isToolsInHeader: true } });
+    const component = await mountSuspendedInHost(MessageContentHeaderOverflowMenu, {
+      props: { isToolsInHeader: true },
+    });
     const items = component.findComponent(UiOverflowMenu).props("items");
 
     expect(items.map(({ title }) => title)).toStrictEqual([
@@ -37,7 +39,9 @@ describe("messageContentHeaderOverflowMenu", () => {
   test("a phone's menu carries the header's toggles as rows", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageContentHeaderOverflowMenu, { props: { isToolsInHeader: false } });
+    const component = await mountSuspendedInHost(MessageContentHeaderOverflowMenu, {
+      props: { isToolsInHeader: false },
+    });
     const items = component.findComponent(UiOverflowMenu).props("items");
 
     expect(items.map(({ isChecked, isGroupStart, title }) => ({ isChecked, isGroupStart, title }))).toStrictEqual([
@@ -73,7 +77,9 @@ describe("messageContentHeaderOverflowMenu", () => {
       return { ...userToRoom, notificationType: input.notificationType ?? userToRoom.notificationType, version: 1 };
     });
     updateUserToRoom({ displayName: "a", roomId });
-    const component = await mountSuspended(MessageContentHeaderOverflowMenu, { props: { isToolsInHeader: true } });
+    const component = await mountSuspendedInHost(MessageContentHeaderOverflowMenu, {
+      props: { isToolsInHeader: true },
+    });
     // Set after mounting, which resets the route the room is read from
     setRouteId(roomId);
     const item = component

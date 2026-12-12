@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createCallRoomMember } from "#src/components/Message/Content/Call/JoinNotice/createCallRoomMember.test";
 import MessageContentCallJoinNoticeKnockerItem from "#src/components/Message/Content/Call/JoinNotice/KnockerItem.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -11,7 +11,7 @@ describe("messageContentCallJoinNoticeKnockerItem", () => {
     expect.hasAssertions();
 
     const user = createCallRoomMember();
-    const component = await mountSuspended(MessageContentCallJoinNoticeKnockerItem, {
+    const component = await mountSuspendedInHost(MessageContentCallJoinNoticeKnockerItem, {
       props: {
         knocker: {
           id: v7(),

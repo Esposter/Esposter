@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { CreateDirectMessageParticipantsInput } from "#shared/models/db/room/CreateDirectMessageParticipantsInput";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/components/Message/Content/Header/CreateDirectMessageParticipantDialog.vue";
 import MessageModelRoomDirectMessageFriendPicker from "#src/components/Message/Model/Room/DirectMessage/FriendPicker.vue";
 import { useSession } from "#src/services/auth/authClient.test";
@@ -10,20 +11,22 @@ import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
-// Mounts the dialog over a room, picks the first friend the picker offers, and submits the add
+// Mounts the dialog over a room, picks the first friend the picker offers, and submits the add. The update the dialog
+// Emits is recorded through a listener, since the mounted dialog is the host's child and holds no emitted events itself
 const submitAdd = async (roomId: string) => {
-  const component = await mountSuspended(MessageContentHeaderCreateDirectMessageParticipantDialog, {
+  const onUpdateModelValue = vi.fn<(modelValue: boolean) => void>();
+  const component = await mountSuspendedInHost(MessageContentHeaderCreateDirectMessageParticipantDialog, {
     attachTo: document.body,
+    attrs: { "onUpdate:modelValue": onUpdateModelValue },
     props: { modelValue: true, roomId },
   });
   await takeOne(component.findAll('[role="option"]'), 0).trigger("click");
   await component.get('button[type="submit"]').trigger("click");
-  return component;
+  return { component, onUpdateModelValue };
 };
 
 describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
@@ -71,11 +74,11 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
       onRequested();
       throw TEST_TRPC_ERROR;
     });
-    const component = await submitAdd(v7());
+    const submitted = await submitAdd(v7());
     await requested;
     await flushPromises();
 
-    return component;
+    return submitted;
   };
 
   // The write is the dialog's own, so a refusal is raised by the dialog's write and nowhere else: without its error
@@ -93,9 +96,9 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
   test("a refused add keeps the dialog open on the friend picked", async () => {
     expect.hasAssertions();
 
-    const component = await submitRefusedAdd();
+    const { component, onUpdateModelValue } = await submitRefusedAdd();
 
-    expect(component.emitted("update:modelValue")).toBeUndefined();
+    expect(onUpdateModelValue).not.toHaveBeenCalled();
     expect(component.findComponent(MessageModelRoomDirectMessageFriendPicker).props("modelValue")).toStrictEqual([
       friend.id,
     ]);
