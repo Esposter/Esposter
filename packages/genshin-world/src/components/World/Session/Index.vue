@@ -117,6 +117,7 @@ import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
 import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
+import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
@@ -371,11 +372,16 @@ const {
 } = worldDefeatsStore;
 startDefeats(savedState);
 onUnmounted(stopDefeats);
+// The realm's progress the save holds, which the save grants and the realm changes. It starts before the save watches it
+const worldHomeStore = useWorldHomeStore();
+const { homeProgress } = storeToRefs(worldHomeStore);
+const { start: startHome, stop: stopHome } = worldHomeStore;
+startHome(savedState);
+onUnmounted(stopHome);
 const {
   applyDestruction,
   chooseTravelerBirthday,
   clearedDomainIds,
-  homeProgress,
   namecardItemId,
   offeringProgressMap,
   setNamecardItemId,
@@ -913,7 +919,6 @@ useWorldSaveSync({
     fishingCatchAts: fishingCatchAts.value,
     homePlacements: savedState.homePlacements,
     homePlantings: savedState.homePlantings,
-    homeProgress: homeProgress.value,
     investigationDay: savedState.investigationDay,
     lastTeleportAts: lastTeleportAts.value,
     longTermEncounterPoints: longTermEncounterPoints.value,

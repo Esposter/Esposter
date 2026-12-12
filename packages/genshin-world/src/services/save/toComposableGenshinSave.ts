@@ -5,7 +5,6 @@ import { toCharacterSaves } from "#src/services/save/toCharacterSaves";
 import { toCommissionDaySave } from "#src/services/save/toCommissionDaySave";
 import { toEncounterPointsSave } from "#src/services/save/toEncounterPointsSave";
 import { toHomePlantingSave } from "#src/services/save/toHomePlantingSave";
-import { toHomeProgressSave } from "#src/services/save/toHomeProgressSave";
 import { toInvestigationDaySave } from "#src/services/save/toInvestigationDaySave";
 import { toPartySave } from "#src/services/save/toPartySave";
 import { toSpiralAbyssSave } from "#src/services/save/toSpiralAbyssSave";
@@ -24,7 +23,6 @@ export const toComposableGenshinSave = ({
   fishingCatchAts,
   homePlacements,
   homePlantings,
-  homeProgress,
   investigationDay,
   lastTeleportAts,
   longTermEncounterPoints,
@@ -49,7 +47,6 @@ export const toComposableGenshinSave = ({
   | "fishingCatchAts"
   | "homePlacements"
   | "homePlantings"
-  | "homeProgress"
   | "investigationDay"
   | "lastTeleportAts"
   | "longTermEncounterPoints"
@@ -73,7 +70,6 @@ export const toComposableGenshinSave = ({
   | "fishingCatchAts"
   | "homePlacements"
   | "homePlantings"
-  | "homeProgress"
   | "investigationDay"
   | "lastTeleportAts"
   | "longTermEncounterPoints"
@@ -106,7 +102,6 @@ export const toComposableGenshinSave = ({
   }),
   homePlacements,
   homePlantings: homePlantings.map((planting) => toHomePlantingSave(planting)),
-  homeProgress: toHomeProgressSave(homeProgress),
   investigationDay: toInvestigationDaySave(investigationDay),
   ...(lastTeleportAts.size > 0 && {
     lastTeleportAts: Object.fromEntries(

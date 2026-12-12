@@ -16,6 +16,7 @@ import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
@@ -45,6 +46,9 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const worldDefeatsStore = useWorldDefeatsStore();
   const { start: startDefeats } = worldDefeatsStore;
   startDefeats(savedState);
+  const worldHomeStore = useWorldHomeStore();
+  const { start: startHome } = worldHomeStore;
+  startHome(savedState);
   const worldTipsStore = useWorldTipsStore();
   const { start: startTips } = worldTipsStore;
   startTips(savedState);
