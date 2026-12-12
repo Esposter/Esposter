@@ -5,7 +5,7 @@ import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The game's tables and the world's own records, which the session root fills before any other store starts. A store
-// Reads a table by dot at its setup root, so a table is read only once it is filled and is never read as an empty value
+// Reads a table by dot in a computed or a function, and `getTables` throws before the fill, so none is read empty
 export const useWorldTablesStore = defineStore("world/tables", () => {
   const tables = shallowRef<WorldStaticTables>();
   const getTables = () => {

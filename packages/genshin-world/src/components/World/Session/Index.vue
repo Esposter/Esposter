@@ -193,7 +193,7 @@ const {
 // Counters or the achievements' progress, which the host saves once per tick, and a save is every change to what the
 // World holds, which the host saves on its own cadence
 const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
-// The game's tables, which every store reads by dot at its setup root, so they are filled before any store starts
+// The game's tables, which the stores read by dot in a computed or a function, are filled before any store starts
 const worldTablesStore = useWorldTablesStore();
 const { fill: fillTables, stop: stopTables } = worldTablesStore;
 fillTables({
