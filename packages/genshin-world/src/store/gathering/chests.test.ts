@@ -1,5 +1,4 @@
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
-import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
 import type { Catalogue } from "#src/models/world/Catalogue";
 
@@ -26,7 +25,7 @@ import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { getHostedAssetUrl } from "hosted-assets";
 import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { ref, shallowReactive } from "vue";
+import { shallowReactive } from "vue";
 
 // Each region's record is served from the fetch the reader makes, so a record is read through its reader and its schema
 const { urlRecordsMap } = vi.hoisted(() => ({ urlRecordsMap: new Map<string, unknown[]>() }));
@@ -177,11 +176,7 @@ describe(useWorldChestsStore, () => {
   const area: ExplorationArea = { areaId: AREA_ID, doings: [], reputationRatio: 0, total: 100 };
   // The area's progress, counted the way the world counts its doings: the chests placed and the ids recorded as opened
   const countAreaExploration = () => {
-    const { placedDoings, recordedDoingIds } = useWorldDoings({
-      clearedCamps: ref<ClearedCamp[]>([]),
-      monumentPlaces: [],
-      timeTrialPlaces: [],
-    });
+    const { placedDoings, recordedDoingIds } = useWorldDoings({ monumentPlaces: [], timeTrialPlaces: [] });
 
     return placeExplorationDoings([area], catalogue, placedDoings.value).map((placedArea) =>
       computeExplorationProgress(placedArea, computeExploredDoingIds(placedArea, [], recordedDoingIds.value)),

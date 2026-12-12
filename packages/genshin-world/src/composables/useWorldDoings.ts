@@ -2,6 +2,7 @@ import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { WorldDoingsOptions } from "#src/models/exploration/WorldDoingsOptions";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
+import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
@@ -9,7 +10,9 @@ import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 // The doings the world places and the ids the save records of them as done, which the exploration of each area counts
-export const useWorldDoings = ({ clearedCamps, monumentPlaces, timeTrialPlaces }: WorldDoingsOptions) => {
+export const useWorldDoings = ({ monumentPlaces, timeTrialPlaces }: WorldDoingsOptions) => {
+  const worldCampsStore = useWorldCampsStore();
+  const { clearedCamps } = storeToRefs(worldCampsStore);
   const worldChestsStore = useWorldChestsStore();
   const { openedChestIds, worldChestPlaces } = storeToRefs(worldChestsStore);
   const worldStatuesStore = useWorldStatuesStore();

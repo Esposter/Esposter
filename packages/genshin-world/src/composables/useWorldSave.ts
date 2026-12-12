@@ -1,4 +1,3 @@
-import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
 import type { HomeProgress } from "#src/models/home/HomeProgress";
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
@@ -11,6 +10,7 @@ import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
@@ -33,7 +33,6 @@ export const useWorldSave = ({
   savedState: Pick<
     GenshinSaveState,
     | "bossDefeatMap"
-    | "clearedCamps"
     | "clearedDomainIds"
     | "enemyRespawnMap"
     | "forgeLearnedRecipeIds"
@@ -45,6 +44,8 @@ export const useWorldSave = ({
 }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
   const worldArchiveStore = useWorldArchiveStore();
+  const worldCampsStore = useWorldCampsStore();
+  const { clearedCamps } = storeToRefs(worldCampsStore);
   const worldChestsStore = useWorldChestsStore();
   const worldCookingStore = useWorldCookingStore();
   const worldSessionStore = useWorldSessionStore();
@@ -54,8 +55,6 @@ export const useWorldSave = ({
   const namecardItemId = ref(savedState.namecardItemId);
   // The Traveler's birthday, set once from the profile and kept with the save once it is set
   const travelerBirthday = shallowRef<TravelerBirthdaySave | undefined>(savedState.travelerBirthday);
-  // The camps cleared, each once: a camp whose last enemy falls is kept, and one cleared again is not added twice
-  const clearedCamps = shallowRef<readonly ClearedCamp[]>(savedState.clearedCamps);
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
   const worldCraftingStore = useWorldCraftingStore();
   const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
@@ -100,10 +99,6 @@ export const useWorldSave = ({
     worldSessionStore.setInventory(nextInventory);
     worldSessionStore.setWallet(nextWallet);
   };
-  worldSessionStore.events.on("clearCamp", (camp) => {
-    if (clearedCamps.value.some(({ id }) => id === camp.id)) return;
-    clearedCamps.value = [...clearedCamps.value, camp];
-  });
   // A defeated enemy's moment of coming back is the save's, so a defeat in a camp with no boss adds it
   const setEnemyRespawnAt = (spawnKey: string, respawnAt: string) => {
     enemyRespawnMap.value = new Map([...enemyRespawnMap.value, [spawnKey, respawnAt]]);
@@ -129,7 +124,6 @@ export const useWorldSave = ({
     applyDestruction,
     bossDefeatMap,
     chooseTravelerBirthday,
-    clearedCamps,
     clearedDomainIds,
     enemyRespawnMap,
     forgetBossDefeat,

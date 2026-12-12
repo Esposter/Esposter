@@ -51,21 +51,6 @@ describe(useWorldSave, () => {
     scope.stop();
   });
 
-  test("keeps a camp cleared again once", () => {
-    expect.hasAssertions();
-
-    const { events } = startTestWorldSession();
-    const scope = effectScope();
-    const worldSave = scope.run(() => useWorldSave({ emitGrant: vi.fn<() => void>(), savedState }));
-    assert.exists(worldSave);
-    const camp = { id: "id", position: { x: 1, z: 2 } };
-
-    events.emit("clearCamp", camp);
-    events.emit("clearCamp", camp);
-
-    expect(worldSave.clearedCamps.value).toStrictEqual([camp]);
-  });
-
   test("emits no grant before anything changes", async () => {
     expect.hasAssertions();
 

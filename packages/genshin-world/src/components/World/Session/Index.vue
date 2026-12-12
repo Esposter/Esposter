@@ -103,6 +103,7 @@ import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldFishingStore } from "#src/store/encounters/fishing";
 import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
@@ -348,11 +349,16 @@ const worldForgeStore = useWorldForgeStore();
 const { start: startForge, stop: stopForge } = worldForgeStore;
 startForge(savedState);
 onUnmounted(stopForge);
+// The camps the player has cleared, which the save grants and the enemies' camps clear. They start before the save
+// Watches them
+const worldCampsStore = useWorldCampsStore();
+const { start: startCamps, stop: stopCamps } = worldCampsStore;
+startCamps(savedState.clearedCamps);
+onUnmounted(stopCamps);
 const {
   applyDestruction,
   bossDefeatMap,
   chooseTravelerBirthday,
-  clearedCamps,
   clearedDomainIds,
   enemyRespawnMap,
   forgetBossDefeat,
@@ -704,7 +710,7 @@ startSpiralAbyss({
 });
 onUnmounted(stopSpiralAbyss);
 // The doings the world places and the ids the save records of them as done, which each area's exploration counts
-const { placedDoings, recordedDoingIds } = useWorldDoings({ clearedCamps, monumentPlaces, timeTrialPlaces });
+const { placedDoings, recordedDoingIds } = useWorldDoings({ monumentPlaces, timeTrialPlaces });
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();
@@ -901,7 +907,6 @@ useWorldSaveSync({
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
     characterCopyCountMap: characterCopyCountMap.value,
     characters: playerRoster.value?.characters ?? characters.value,
-    clearedCamps: clearedCamps.value,
     clearedDomainIds: clearedDomainIds.value,
     commissionDay: commissionDay.value,
     companionshipExpMap: savedState.companionshipExpMap,
