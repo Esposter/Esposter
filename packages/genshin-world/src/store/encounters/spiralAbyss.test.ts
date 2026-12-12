@@ -9,7 +9,6 @@ import type { readAbyssFloors as readAbyssFloorsFn } from "#src/services/spiralA
 import type { readAbyssPeriods as readAbyssPeriodsFn } from "#src/services/spiralAbyss/readAbyssPeriods";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { useWorldSpiralAbyss } from "#src/composables/useWorldSpiralAbyss";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { Currency } from "#src/models/inventory/Currency";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -22,11 +21,12 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { readAbyssFloorRewards } from "#src/services/spiralAbyss/readAbyssFloorRewards";
 import { readAbyssPeriods } from "#src/services/spiralAbyss/readAbyssPeriods";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
+import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { takeOne } from "@esposter/shared";
+import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
-import { shallowRef } from "vue";
 
 vi.mock(import("#src/services/spiralAbyss/readAbyssPeriods"), () => ({
   readAbyssPeriods: vi.fn<typeof readAbyssPeriodsFn>(() => Promise.resolve([period])),
@@ -98,7 +98,7 @@ const reward: AbyssFloorReward = {
 };
 const otherGroupReward: AbyssFloorReward = { ...reward, chamberRewardIds: [OTHER_REWARD_ID], rewardGroup: 1 };
 
-describe(useWorldSpiralAbyss, () => {
+describe(useWorldSpiralAbyssStore, () => {
   const AREA_ID = "areaId";
 
   test("reads the tables as the entrance first opens, once even when it opens again before they land, and holds them after", async () => {
@@ -109,15 +109,17 @@ describe(useWorldSpiralAbyss, () => {
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
-    const abyss = useWorldSpiralAbyss({ areaId: AREA_ID, bonusLines: shallowRef([]), savedProgressMap: new Map() });
+    const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
+    const { openAbyssEntrance, start } = worldSpiralAbyssStore;
+    start({ areaId: AREA_ID, savedProgressMap: new Map() });
     await flushReads();
 
     expect(readAbyssPeriods).not.toHaveBeenCalled();
 
-    abyss.openAbyssEntrance();
-    abyss.openAbyssEntrance();
+    openAbyssEntrance();
+    openAbyssEntrance();
     await flushReads();
-    abyss.openAbyssEntrance();
+    openAbyssEntrance();
     await flushReads();
 
     expect(readAbyssPeriods).toHaveBeenCalledExactlyOnceWith(worldSessionStore.gameDataBaseUrl);
@@ -133,21 +135,24 @@ describe(useWorldSpiralAbyss, () => {
     );
     const { events } = worldSessionStore;
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
-    const abyss = useWorldSpiralAbyss({ areaId: AREA_ID, bonusLines: shallowRef([]), savedProgressMap: new Map() });
+    const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
+    const { abyssCamps, abyssProgressMap } = storeToRefs(worldSpiralAbyssStore);
+    const { enterAbyssChamber, openAbyssEntrance, start } = worldSpiralAbyssStore;
+    start({ areaId: AREA_ID, savedProgressMap: new Map() });
     await flushReads();
 
-    abyss.openAbyssEntrance();
+    openAbyssEntrance();
     await flushReads();
-    abyss.enterAbyssChamber(FLOOR_ID, CHAMBER_ID);
-    const camp = takeOne(abyss.abyssCamps.value);
+    enterAbyssChamber(FLOOR_ID, CHAMBER_ID);
+    const camp = takeOne(abyssCamps.value);
     events.emit("defeatEnemy", createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, camp.id));
 
-    expect(abyss.abyssProgressMap.value.get(String(PERIOD_ID))).toStrictEqual({
+    expect(abyssProgressMap.value.get(String(PERIOD_ID))).toStrictEqual({
       chamberIdProgressMap: new Map([[CHAMBER_ID, { isCleared: true, stars: 0 }]]),
       claimedRewardIds: new Set([REWARD_ID]),
     });
     expect(worldSessionStore.wallet).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: PRIMOGEM_COUNT });
     expect(worldSessionStore.inventory).toStrictEqual(EMPTY_INVENTORY);
-    expect(abyss.abyssCamps.value).toStrictEqual([]);
+    expect(abyssCamps.value).toStrictEqual([]);
   });
 });

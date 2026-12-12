@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type WorldCharacter from "#src/components/World/Character/Index.vue";
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
-import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldCanvasInstance } from "#src/models/world/WorldCanvasInstance";
@@ -78,7 +77,6 @@ import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
 import { useWorldShortcutWheel } from "#src/composables/useWorldShortcutWheel";
 import { useWorldShrines } from "#src/composables/useWorldShrines";
-import { useWorldSpiralAbyss } from "#src/composables/useWorldSpiralAbyss";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { useWorldTeleportPlacement } from "#src/composables/useWorldTeleportPlacement";
 import { useWorldTips } from "#src/composables/useWorldTips";
@@ -106,6 +104,7 @@ import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldFishingStore } from "#src/store/encounters/fishing";
+import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
@@ -524,9 +523,25 @@ const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowe
 const { start: startRestorativePower, stop: stopRestorativePower } = worldRestorativePowerStore;
 startRestorativePower(savedState.unlockedLandmarkIds);
 onUnmounted(stopRestorativePower);
-// The bonus lines the Spiral Abyss's chamber gives the whole party, held here as the combat and the chamber both read
-// Them
-const abyssBonusLines = shallowRef<AttributeLine[]>([]);
+// The Spiral Abyss on the world: its entry, its chambers in the arena beside the entrance, and the bonus lines a
+// Chamber's Benediction gives the whole party, which the combat reads
+const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
+const {
+  abyssBlessing,
+  abyssCamps,
+  abyssChoiceChamberIndex,
+  abyssChoiceFloorIndex,
+  abyssChoices,
+  abyssFloorsOffered,
+  abyssProgressMap,
+  bonusLines: abyssBonusLines,
+} = storeToRefs(worldSpiralAbyssStore);
+const {
+  chooseAbyssBenediction,
+  enterAbyssChamber,
+  start: startSpiralAbyss,
+  stop: stopSpiralAbyss,
+} = worldSpiralAbyssStore;
 // The constellations each character holds and the name of its own Stella Fortuna, which the character screen and the
 // Wish read
 const worldConstellationsStore = useWorldConstellationsStore();
@@ -677,23 +692,13 @@ const worldShopStore = useWorldShopStore();
 const { start: startShop, stop: stopShop } = worldShopStore;
 startShop(savedState.shopPurchases);
 onUnmounted(stopShop);
-// The Spiral Abyss on the world: its entry, its chambers in the arena beside the entrance, and the Benediction a
-// Corridor chamber offers
-const {
-  abyssBlessing,
-  abyssCamps,
-  abyssChoiceChamberIndex,
-  abyssChoiceFloorIndex,
-  abyssChoices,
-  abyssFloorsOffered,
-  abyssProgressMap,
-  chooseAbyssBenediction,
-  enterAbyssChamber,
-} = useWorldSpiralAbyss({
+// The Spiral Abyss starts over the area its entrance stands in and the progress the save holds, and stops as the
+// Session unmounts
+startSpiralAbyss({
   areaId: findAreaAt(catalogue, ABYSS_ENTRANCE_POSITION.x, ABYSS_ENTRANCE_POSITION.z)?.id ?? "",
-  bonusLines: abyssBonusLines,
   savedProgressMap: savedState.spiralAbyssProgressMap,
 });
+onUnmounted(stopSpiralAbyss);
 // The doings the world places and the ids the save records of them as done, which each area's exploration counts
 const { placedDoings, recordedDoingIds } = useWorldDoings({ clearedCamps, monumentPlaces, timeTrialPlaces });
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a

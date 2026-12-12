@@ -9,7 +9,6 @@ import type { AbyssPeriod } from "#src/models/spiralAbyss/AbyssPeriod";
 import type { AbyssProgress } from "#src/models/spiralAbyss/AbyssProgress";
 import type { AbyssTables } from "#src/models/spiralAbyss/AbyssTables";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
-import type { Ref } from "vue";
 
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
@@ -43,7 +42,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
-import { storeToRefs } from "pinia";
+import { defineStore, storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // A Benediction a Corridor chamber offers before it starts, with the chamber and floor it starts
@@ -56,16 +55,9 @@ interface AbyssPendingChoice {
 // Entered in the arena beside the entrance, and the bonus lines the chamber's Benediction gives the party. The arena's
 // Camp is fought on the domain's mechanism. A clear is settled into the progress of its cycle, its rewards paid and its
 // Health and energy carried into the next chamber, and a reaction in a Moon Spire chamber is answered by the period's
-// Blessing
-export const useWorldSpiralAbyss = ({
-  areaId,
-  bonusLines,
-  savedProgressMap,
-}: {
-  areaId: string;
-  bonusLines: Ref<AttributeLine[]>;
-  savedProgressMap: ReadonlyMap<string, AbyssProgress>;
-}) => {
+// Blessing. The session starts it over the area its entrance stands in and the progress the save holds, and stops it as
+// It unmounts
+export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
@@ -91,13 +83,17 @@ export const useWorldSpiralAbyss = ({
   const abyssArena = shallowRef<AbyssArena>();
   // The progress of each cycle, keyed as the save keys it, replaced whole on each clear so the save sync sees the
   // Change
-  const abyssProgressMap = shallowRef<ReadonlyMap<string, AbyssProgress>>(new Map(savedProgressMap));
+  const abyssProgressMap = shallowRef<ReadonlyMap<string, AbyssProgress>>(new Map());
   // The Moon Spire period the running chamber is fought in, none for a Corridor chamber, and what the blessing has done
   // In its arena
   const abyssChamberPeriod = shallowRef<AbyssPeriod>();
   const abyssBlessingState = shallowRef<AbyssBlessingState>(createInitialAbyssBlessingState());
   // The health and energy the last clear leaves the party with, which the next chamber starts from
   const abyssCarry = shallowRef<AbyssCarryMember[]>([]);
+  // The area the entrance stands in, which the arena is entered in, and the bonus lines a chamber's Benediction gives
+  // The whole party, which the combat reads
+  let areaId = "";
+  const bonusLines = shallowRef<AttributeLine[]>([]);
 
   const abyssBlessing = computed(() => abyssEntrancePeriod.value?.blessing);
   const abyssArenaBlessing = computed(() => abyssChamberPeriod.value?.blessing);
@@ -241,25 +237,6 @@ export const useWorldSpiralAbyss = ({
       endAbyssChamber(arena);
     else abyssArena.value = arena;
   };
-  // A defeat of the camp in play counts toward its half, and the chamber settles when its last enemy falls
-  events.on("defeatEnemy", (enemy) => {
-    const arena = abyssArena.value;
-    if (!arena?.camp || enemy.campId !== arena.camp.id) return;
-    settleAbyssArena(defeatAbyssArenaEnemy(arena, enemy.campId));
-  });
-  // A reaction on an enemy of the camp in play is answered by the chamber's period blessing, on the chamber's clock
-  events.on("reactionTriggered", (enemy, reactions) => {
-    const arena = abyssArena.value;
-    if (!arena?.camp || enemy.campId !== arena.camp.id) return;
-    const seconds = getAbyssChamberSeconds(arena.floor.index) - arena.challenge.secondsLeft;
-    abyssBlessingState.value = applyAbyssBlessingReaction(
-      abyssArenaBlessing.value,
-      abyssBlessingState.value,
-      enemy.position,
-      reactions,
-      seconds,
-    );
-  });
   // The arena's clock, stepped each frame and when the party falls. The clock counts only while the world is open, and
   // A Party down ends the chamber without its stars
   const stepAbyss = ({ deltaMilliseconds, isPartyDown, isPlaying }: WorldChallengeStep) => {
@@ -272,23 +249,67 @@ export const useWorldSpiralAbyss = ({
     if (!isPlaying) return;
     settleAbyssArena(stepAbyssArena(arena, deltaMilliseconds / 1000));
   };
-  register(WorldFrameSlot.Abyss, ({ delta }) => {
-    stepAbyss({
-      deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
-      isPartyDown: false,
-      isPlaying: checkIsWorldInPlay() && abyssChoices.value === undefined,
+  // The steps, entrance and listeners of a session register as it starts, and the frame, the interactions and the
+  // Events are cleared as it stops, so a second session registers them afresh
+  const start = ({
+    areaId: nextAreaId,
+    savedProgressMap,
+  }: {
+    areaId: string;
+    savedProgressMap: ReadonlyMap<string, AbyssProgress>;
+  }) => {
+    areaId = nextAreaId;
+    abyssProgressMap.value = new Map(savedProgressMap);
+    // A defeat of the camp in play counts toward its half, and the chamber settles when its last enemy falls
+    events.on("defeatEnemy", (enemy) => {
+      const arena = abyssArena.value;
+      if (!arena?.camp || enemy.campId !== arena.camp.id) return;
+      settleAbyssArena(defeatAbyssArenaEnemy(arena, enemy.campId));
     });
-  });
-  // The Abyss's entrance opens its screen, with the entry begun
-  registerInteraction({
-    kind: InteractionKind.Activate,
-    matches: ({ id }) => id === ABYSS_ENTRANCE_INTERACTABLE_ID,
-    order: InteractionDispatchOrder.ActivateAbyssEntrance,
-    run: () => {
-      openAbyssEntrance();
-      screenKind.value = ScreenKind.SpiralAbyss;
-    },
-  });
+    // A reaction on an enemy of the camp in play is answered by the chamber's period blessing, on the chamber's clock
+    events.on("reactionTriggered", (enemy, reactions) => {
+      const arena = abyssArena.value;
+      if (!arena?.camp || enemy.campId !== arena.camp.id) return;
+      const seconds = getAbyssChamberSeconds(arena.floor.index) - arena.challenge.secondsLeft;
+      abyssBlessingState.value = applyAbyssBlessingReaction(
+        abyssArenaBlessing.value,
+        abyssBlessingState.value,
+        enemy.position,
+        reactions,
+        seconds,
+      );
+    });
+    register(WorldFrameSlot.Abyss, ({ delta }) => {
+      stepAbyss({
+        deltaMilliseconds: delta * MILLISECONDS_PER_SECOND,
+        isPartyDown: false,
+        isPlaying: checkIsWorldInPlay() && abyssChoices.value === undefined,
+      });
+    });
+    // The Abyss's entrance opens its screen, with the entry begun
+    registerInteraction({
+      kind: InteractionKind.Activate,
+      matches: ({ id }) => id === ABYSS_ENTRANCE_INTERACTABLE_ID,
+      order: InteractionDispatchOrder.ActivateAbyssEntrance,
+      run: () => {
+        openAbyssEntrance();
+        screenKind.value = ScreenKind.SpiralAbyss;
+      },
+    });
+  };
+  // The arena and the Benediction's lines are the session's, so they end with it. The progress is the save's, and the
+  // Next session's start replaces it, so it is kept until then for the save sync to read
+  const stop = () => {
+    areaId = "";
+    abyssEntrancePeriod.value = undefined;
+    abyssPendingChoice.value = undefined;
+    abyssArena.value = undefined;
+    abyssChamberPeriod.value = undefined;
+    abyssBlessingState.value = createInitialAbyssBlessingState();
+    abyssCarry.value = [];
+    bonusLines.value = [];
+  };
+
   return {
     abyssBlessing,
     abyssCamps,
@@ -297,8 +318,11 @@ export const useWorldSpiralAbyss = ({
     abyssChoices,
     abyssFloorsOffered,
     abyssProgressMap,
+    bonusLines,
     chooseAbyssBenediction,
     enterAbyssChamber,
     openAbyssEntrance,
+    start,
+    stop,
   };
-};
+});

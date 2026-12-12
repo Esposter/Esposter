@@ -70,14 +70,14 @@ flowchart TD
 
 ## Not built yet
 
-- **The chambers' scenes.** Each half's wave is the table's list for that half, spawned as a camp beside the entrance, not in the chamber's own scene, which is not derived (`packages/genshin-world/src/services/spiralAbyss/createAbyssArena.ts`). Each defeat of that camp counts toward its half (`packages/genshin-world/src/composables/useWorldSpiralAbyss.ts`).
+- **The chambers' scenes.** Each half's wave is the table's list for that half, spawned as a camp beside the entrance, not in the chamber's own scene, which is not derived (`packages/genshin-world/src/services/spiralAbyss/createAbyssArena.ts`). Each defeat of that camp counts toward its half (`packages/genshin-world/src/store/encounters/spiralAbyss.ts`).
 - **The wormhole at Cape Oath.** The entrance stands at the centre of Cape Oath's outline, provisionally, until the wormhole's own place is read from the game's scene export (`packages/genshin-world/src/services/spiralAbyss/constants.ts`). It waits on Musk Reef's scene being derived.
 - **The blessings beyond the Stardread Moon.** The Moon Spire's blessing is named only by a text hash and an icon, its effect is not in the tables, and the wiki could not be read. Only the Stardread Moon has a module (`packages/genshin-world/src/services/spiralAbyss/blessings/stardreadBlessing.ts`), so a reaction under another period's blessing leaves the state as it was (`packages/genshin-world/src/services/spiralAbyss/applyAbyssBlessingReaction.ts`).
 
 ## Notes
 
 - **The dump ends at a period.** The community dump's schedule ends with the period of scheduleId 124, so the Moon Spire runs that period until a newer dump holds the later ones.
-- **The readers are called when the entrance opens.** `readAbyssTables` (`packages/genshin-world/src/services/spiralAbyss/readAbyssTables.ts`) reads the five slices together the first time the entrance opens, an open while that read is still on its way starting no second one, and `useWorldSpiralAbyss` (`packages/genshin-world/src/composables/useWorldSpiralAbyss.ts`) holds them after, so the world's first frame reads none of them. The benedictions are read with the entrance rather than at a chamber's start: a chamber's start is synchronous, and reading there would let two starts race.
+- **The readers are called when the entrance opens.** `readAbyssTables` (`packages/genshin-world/src/services/spiralAbyss/readAbyssTables.ts`) reads the five slices together the first time the entrance opens, an open while that read is still on its way starting no second one, and the Spiral Abyss store (`packages/genshin-world/src/store/encounters/spiralAbyss.ts`) holds them after, so the world's first frame reads none of them. The benedictions are read with the entrance rather than at a chamber's start: a chamber's start is synchronous, and reading there would let two starts race.
 
 ## Sources
 
