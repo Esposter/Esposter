@@ -306,6 +306,46 @@ Those rows are the map the next sittings draw from. A row whose takes are only h
 
 No template slice still in the root meets that rule. Each waits on the composable named here: the Quests slot takes `questDistanceMap` (row 37); the Character slot takes the constellation maps (row 20); the Wish slot takes them and the trials (rows 20, 23); the Map slot takes the camera and the exploration and doing values (rows 27, 36); the Time slot takes the canvas's `windrise` ref (row 34); the Settings slot takes the device composable (row 2); the Cooking, Crafting, Forge and Expedition slots take `kitContext.random` (row 22), and the Expedition slot also the roster (row 29); the Dialogue, card duel, fishing, domain, Abyss, handbook, inventory and game-over slots take the talks, fishing, domain, Abyss, commission, bag and combat composables (rows 12, 13, 14, 22, 24, 25, 26, 32).
 
+### Why the session root is tangled, and the order that unties it
+
+The session root (`packages/genshin-world/src/components/World/Session/Index.vue`) is a hand-written composition root. It builds about sixty composables and stores, and it passes each one the outputs of the others as arguments, in an order it keeps by hand. A concern that moves into a store keeps its start call in the root, and the call still names the values the concern reads, so moving a concern does not shorten the root by the concern's size. Four structures hold the tangle together. Each has its own fix, and the fixes run in the order given after the table.
+
+| Structure                | What it is now                                                                                                                                                                                                                                                                    | What unties it                                                                                                                                   |
+| :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wiring by argument       | A unit's start call takes the outputs of other units, in a root order kept by hand.                                                                                                                                                                                               | Each store declares the stores it reads at its own setup root, so the root holds no wiring lines.                                                |
+| The save hub             | `useWorldSave` owns about thirty keys, among them the tips' shown and queued ids, the cleared camps, the cleared domain ids, the boss defeats, the enemy respawns, the home and offering progress, the namecard and the birthday. Every feature with its own slice depends on it. | Each feature owns its slice and registers a `toSave`, and the collector keeps only the keys that no feature owns.                                |
+| One back-edge in a cycle | Combat's `onPartyDown` callback branches on the trial and domain arenas and otherwise ends the game. The domain composable takes combat's `kitEffectState`, `queueBossAttacks` and `random`.                                                                                      | The arenas register a party-down claim with combat, and the game-over screen is the fallback. Combat names no arena, and the arenas read combat. |
+| Start-built members      | Combat's members built at start read the static tables, the stamina maximum and the bonus lines as arguments. A placeholder or a forwarding wrapper fills any value not yet known.                                                                                                | The tables sit in one store the root fills first, which the stores read by dot, so a member built at start is valid by construction.             |
+
+The dependency edges today, and once the fixes land, are drawn together below. Only the edges that carry the hub and the cycle are drawn.
+
+```mermaid
+flowchart LR
+  subgraph Today
+    RootNow["Session root"] -->|"starts with ten values"| CombatNow["Combat"]
+    CombatNow -->|"onPartyDown names the arenas"| ArenasNow["Trial and domain arenas"]
+    ArenasNow -->|"takes kitEffectState, queueBossAttacks and random"| CombatNow
+    RootNow -->|"save sync collects about thirty keys"| HubNow["useWorldSave hub"]
+    FeatureNow["Feature with its own slice"] -->|"reads and writes its slice"| HubNow
+  end
+  subgraph Target
+    RootNext["Session root"] -->|"starts and stops"| StoresNext["Stores"]
+    ArenasNext["Trial and domain stores"] -->|"read combat's outputs and register a party-down claim"| CombatNext["Combat store"]
+    TablesNext["Static table store"] -->|"read by dot at setup root"| CombatNext
+    FeatureNext["Feature store"] -->|"exposes toSave"| CollectorNext["Save collector"]
+  end
+```
+
+The fixes run in five sub-tasks under task 1.5 in `tasks.md`, one at a time, and each lands on its own:
+
+1. **1.5a, the save becomes a collector.** Each feature store owns its slice and exposes its `toSave`. The slices move one at a time, starting with the tips, then the camps and bosses with the enemy respawns, the domains' cleared ids, the home progress, the offerings and the profile. The collector keeps what no feature owns.
+2. **1.5b, the static tables.** One store holds the tables the root already passes as props. The root fills it before any other store starts, and each store reads it by dot at its setup root, so no store takes a start argument for static data.
+3. **1.5c, party-down claims.** Combat stops naming the arenas. The arenas register a party-down claim with combat, and the game-over screen runs when no claim takes the party down.
+4. **1.5d, combat as one store, then the domain store.** Combat's start-built cluster moves into one store together, since its members read one another. The domain store then reads combat's outputs by dot.
+5. **1.5e, the template slices.** The HUD, map and menu slices move to components that read the stores. The root then holds the template, the session's start and stop, and the canvas and HUD glue. Its line count is measured against the target, and the target is restated from that measure.
+
+Each sub-task closes on the checks written in its Verify line in `tasks.md`, and the typecheck check of 1.5a is held to the file it touches, since the package's baseline errors stand until they are cleared. The three forms the fixes use are written in `.agents/skills/pinia/references/store-composition.md`, and the steps that found this tangle are in the [session composition standard](../../specs/architecture/session-composition/design.md).
+
 ### Phase 2: the headless package
 
 Phase 2 opens with the upstream audit, before any API is written. Its first task reads every TresJS issue, open and closed, with its comments, under the dependency absorption flow's upstream audit, and gives each one a verdict with its evidence. The findings are inputs to the API design, not a step left for the removal. An in-scope defect's reproduction is its failing test in task 2.3, named by its issue number, and the audit records its verdict.

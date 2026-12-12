@@ -1,0 +1,31 @@
+# Store composition
+
+Read when a store owns a slice of persisted state, when a store must notify a consumer it should not name, or when a store takes static tables or another store's outputs as start arguments. Each form below answers a tangle that a composition root grows when it wires stores by hand. The last section is the rule that lets the root drop its wiring lines.
+
+## A store owns its slice and exposes `toSave`
+
+- **Problem.** A composable that gathers the save owns the slices of features that have nothing to do with one another. Every feature that needs its own slice then depends on that composable, and its keys cannot leave it while any feature's slice is still inside.
+- **Form.** The store holds the state of its slice and exposes `toSave`, a function that returns the slice's part of the save. The collector gathers the `toSave` of every store that registers one, and it keeps only the keys that no feature owns. Each slice moves on its own, so the collector shrinks as the features move out of it.
+- **When.** The state is persisted and only one feature writes it.
+- **Replaces.** A hub that lists every feature's keys, and a feature that reads the hub to write its own slice.
+- **Example.** `packages/genshin-world/src/store/encounters/trials.ts` owns its `characterTrials` slice, and its `toSave` returns that slice. The session root's save sync collects it for now. Collection by registration is pending [pending: architecture-scene-components task 1.5].
+
+## A source calls a handler the owner registers, and names no consumer
+
+- **Problem.** A source calls back into its consumers by name. Its callback branches on the consumers it knows, so each new consumer edits the source, and the source depends on everything it notifies.
+- **Form.** The owner that must be notified registers a handler with the source, and the source runs the handlers it holds. The source keeps its own fallback for the case where no handler takes the event, so it names no consumer. The frame store, `packages/genshin-world/src/store/session/frame.ts`, takes a step with `register(slot, run)`, and the frame runs the steps in slot order and then in registration order. The interaction store, `packages/genshin-world/src/store/session/interaction.ts`, takes an entry with `register({ kind, matches, order, run })`. Both registries replace their list rather than push to it, so a registration made while the source runs waits for the next run.
+- **When.** A source must notify an owner whose identity it should not know, and the owner's answer decides what the source does next.
+- **Replaces.** A callback in the source that branches on consumers by name.
+- **Example.** The party-down callback in `packages/genshin-world/src/composables/useWorldCombat.ts` branches on the trial and domain arenas today. Its registration form is pending [pending: architecture-scene-components task 1.5]. A registry that fans a mutation out to another store's side effect is covered by `references/hook-registries.md`.
+
+## A store is given static data by the store that holds it
+
+- **Problem.** A store takes its static tables as start arguments. Its start call grows with every table it reads. A member the store builds at start needs a value the root has not passed yet, so the root supplies a placeholder, or a wrapper that forwards the value to the store.
+- **Form.** One store holds the static tables, and the root fills that store before any other store starts. Each store that reads a table declares that store at its setup root and reads its refs by dot. A store takes no start argument for static data. A member built at start reads a table that already exists, so it is valid by construction and needs no placeholder and no forwarding wrapper.
+- **When.** Two or more stores read the same table, or a store's start call grows with a table it only reads.
+- **Replaces.** Start arguments that carry static data, and the wrapper that passes a store's table through a composable.
+- **Example.** `packages/genshin-world/src/store/session/session.ts` holds the session context's tables as computeds, and the session root calls its `start` with that context. Its consumers still take most of those tables as arguments, so reading them by dot is pending [pending: architecture-scene-components task 1.5].
+
+## The composition root holds no wiring
+
+A store that reads the stores it depends on at its own setup root, as `references/consuming-a-store.md` requires, needs no call from elsewhere to pass them those stores. A composition root that only starts and stops stores, and holds the template and the glue that a canvas or a HUD needs, has no wiring lines left. A root line that passes one store's output into another is a dependency that the receiving store should declare itself.
