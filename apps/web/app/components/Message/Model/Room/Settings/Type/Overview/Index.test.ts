@@ -17,6 +17,15 @@ import { assert, describe, expect, test } from "vitest";
 describe("messageModelRoomSettingsTypeOverviewIndex", () => {
   const { trpcMsw } = setupMswTrpc();
   const room = createRoom("name");
+  // The panel is mounted under a parent that owns its room, so a change to the room reaches it as the parent's
+  // Re-render
+  const mountWithParentRoom = async () => {
+    const mountedRoom = ref(room);
+    const component = await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelRoomSettingsTypeOverviewIndex, { room: mountedRoom.value }) }),
+    );
+    return { component, mountedRoom };
+  };
 
   // Another admin's topic change reaches a panel the reader has not touched, so the field shows it rather than the
   // Topic the panel was opened on
@@ -24,11 +33,7 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.readRoomCategories.query(() => []);
-    // The panel is mounted under a parent that owns its room, since a host's props cannot be changed after mounting
-    const mountedRoom = ref(room);
-    const component = await mountSuspendedInHost(
-      defineComponent({ render: () => h(MessageModelRoomSettingsTypeOverviewIndex, { room: mountedRoom.value }) }),
-    );
+    const { component, mountedRoom } = await mountWithParentRoom();
     mountedRoom.value = { ...room, topic: "a" };
     await flushPromises();
 
@@ -66,10 +71,7 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
       resolveSaved();
       return { ...room, ...omitUndefined(input) };
     });
-    const mountedRoom = ref(room);
-    const component = await mountSuspendedInHost(
-      defineComponent({ render: () => h(MessageModelRoomSettingsTypeOverviewIndex, { room: mountedRoom.value }) }),
-    );
+    const { component, mountedRoom } = await mountWithParentRoom();
     mountedRoom.value = { ...room, topic: "a" };
     await flushPromises();
     const slowmodeInput = component.findComponent(MessageModelRoomSettingsTypeOverviewSlowmodeField).get("input");

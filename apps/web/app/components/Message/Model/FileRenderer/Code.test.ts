@@ -41,6 +41,15 @@ describe("messageModelFileRendererCode", () => {
       attachTo: document.body,
       props: { ...props, ...propsOverride },
     });
+  // The viewer is mounted under a parent that owns its url, so a change to the url reaches it as the parent's re-render
+  const mountWithParentUrl = async (initialUrl: string) => {
+    const mountedUrl = ref(initialUrl);
+    await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
+      { attachTo: document.body },
+    );
+    return mountedUrl;
+  };
 
   beforeEach(() => {
     vi.stubGlobal(
@@ -170,12 +179,7 @@ describe("messageModelFileRendererCode", () => {
   test("the text waits for the attachment's url", async () => {
     expect.hasAssertions();
 
-    // The attachment is mounted under a parent that owns its url, since a host's props cannot be changed after mounting
-    const mountedUrl = ref("");
-    await mountSuspendedInHost(
-      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
-      { attachTo: document.body },
-    );
+    const mountedUrl = await mountWithParentUrl("");
 
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
 
@@ -190,11 +194,7 @@ describe("messageModelFileRendererCode", () => {
   test("a re-minted url keeps the text on screen", async () => {
     expect.hasAssertions();
 
-    const mountedUrl = ref(url);
-    await mountSuspendedInHost(
-      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
-      { attachTo: document.body },
-    );
+    const mountedUrl = await mountWithParentUrl(url);
     mountedUrl.value = `${url}?sig=`;
     await flushPromises();
 
