@@ -3,6 +3,7 @@ import type { useSurveyResponse } from "#src/composables/survey/useSurveyRespons
 
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { DEFAULT_COMPLETED_MESSAGE, INVITE_ONLY_MESSAGE } from "#shared/services/resource/survey/constants";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyRunner from "#src/components/Resource/Survey/Runner.vue";
 import ResourceSurveyView from "#src/components/Resource/Survey/View.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
@@ -11,7 +12,7 @@ import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { SurveyResponseMode } from "@esposter/db-schema";
-import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -51,7 +52,7 @@ describe("resourceSurveyView", () => {
   // Mounts the one-page survey and submits it, so a test states only what the submit did
   const submitSurvey = async (completedHtml?: string) => {
     mockPublishedSurvey({}, completedHtml);
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceSurveyView, { props: { id } });
     await flushPromises();
     await component.get("button").trigger("click");
     await flushPromises();
@@ -63,7 +64,7 @@ describe("resourceSurveyView", () => {
     expect.hasAssertions();
 
     mockPublishedSurvey({ closedMessage: "b", isAcceptingResponses: false });
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceSurveyView, { props: { id } });
     await flushPromises();
 
     expect(component.findComponent(UiEmptyState).props("description")).toBe("b");
@@ -73,7 +74,7 @@ describe("resourceSurveyView", () => {
     expect.hasAssertions();
 
     mockPublishedSurvey({ responseMode: SurveyResponseMode.Identified });
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceSurveyView, { props: { id } });
     await flushPromises();
 
     expect(component.findComponent(UiEmptyState).props("description")).toBe(INVITE_ONLY_MESSAGE);

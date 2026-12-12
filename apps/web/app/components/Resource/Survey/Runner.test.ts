@@ -7,16 +7,16 @@ import type {
   SurveyTemplateNode,
 } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import Runner from "#src/components/Resource/Survey/Runner.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, beforeAll, describe, expect, test } from "vitest";
+import { assert, beforeAll, describe, expect, test, vi } from "vitest";
 import {
   SURVEY_REQUIRED_MESSAGE,
   SurveyNodeType,
@@ -68,7 +68,7 @@ describe("runner", () => {
     test("a failed next shows its message and moves focus to the page's first blocking question", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         attachTo: document.body,
         props: {
           document: createSurveyTestDocument([
@@ -90,7 +90,7 @@ describe("runner", () => {
     test("walks a two-page document forward and back, keeping the first page's answer, and offers Complete on the last page", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createSurveyTestDocument([
             createSurveyTestPage([createSurveyTestQuestion("first")]),
@@ -117,18 +117,20 @@ describe("runner", () => {
     test("completing a page that passes emits its answers", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const onComplete = vi.fn<(answers: Record<string, string>) => void>();
+      const component = await mountSuspendedInHost(Runner, {
+        attrs: { onComplete },
         props: { document: createOneQuestionDocument(), initialAnswers: { first: "a" } },
       });
       await component.get("button").trigger("click");
 
-      expect(component.emitted("complete")).toStrictEqual([[{ first: "a" }]]);
+      expect(onComplete.mock.calls).toStrictEqual([[{ first: "a" }]]);
     });
 
     test("a question whose condition hides it is not rendered", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createSurveyTestDocument([
             createSurveyTestPage([
@@ -145,7 +147,7 @@ describe("runner", () => {
     test("a question whose requiring condition holds draws the required mark and blocks the next page", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createSurveyTestDocument([
             createSurveyTestPage([
@@ -185,7 +187,7 @@ describe("runner", () => {
     test("a question stops drawing the required mark when its requiring condition stops holding", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createSurveyTestDocument([
             createSurveyTestPage([
@@ -217,7 +219,7 @@ describe("runner", () => {
     test("a row shows only the template question its own answer shows", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createRowsDocument([
             createSurveyTestQuestion("a"),
@@ -234,7 +236,7 @@ describe("runner", () => {
     test("a row disables a template question its own answer does not enable", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createRowsDocument([
             createSurveyTestQuestion("a"),
@@ -260,7 +262,7 @@ describe("runner", () => {
     test("a row marks a template question required when its own answer requires it", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createRowsDocument([
             createSurveyTestQuestion("a"),
@@ -287,7 +289,7 @@ describe("runner", () => {
     test("answering a row's question reveals the question in that row only", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: {
           document: createRowsDocument([
             createSurveyTestQuestion("a"),
@@ -318,7 +320,7 @@ describe("runner", () => {
         },
         type: SurveyNodeType.Panel,
       };
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: { document: createSurveyTestDocument([createSurveyTestPage([panel])]) },
       });
       const labelledBy = component.get('[role="group"]').attributes("aria-labelledby");
@@ -331,7 +333,7 @@ describe("runner", () => {
 
       const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Bottom;
-      const component = await mountSuspended(Runner, { props: { document: surveyDocument } });
+      const component = await mountSuspendedInHost(Runner, { props: { document: surveyDocument } });
 
       expect(component.element.lastElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
     });
@@ -341,7 +343,7 @@ describe("runner", () => {
 
       const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Top;
-      const component = await mountSuspended(Runner, { props: { document: surveyDocument } });
+      const component = await mountSuspendedInHost(Runner, { props: { document: surveyDocument } });
 
       expect(component.element.firstElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
     });
@@ -349,7 +351,7 @@ describe("runner", () => {
     test("a survey with its progress bar off shows none", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, { props: { document: createOneQuestionDocument() } });
+      const component = await mountSuspendedInHost(Runner, { props: { document: createOneQuestionDocument() } });
 
       expect(component.find('[role="progressbar"]').exists()).toBe(false);
     });
@@ -357,25 +359,31 @@ describe("runner", () => {
     test("a background picture is drawn behind the respondent page's questions", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: { document: createRootedDocument({ backgroundImage: "a" }) },
       });
 
       const picture = component.get("img");
 
+      const root = component.element.firstElementChild;
+      assert.exists(root);
+
       expect(picture.attributes("src")).toBe("/a");
-      expect(component.element.firstElementChild).toBe(picture.element);
+      expect(root.firstElementChild).toBe(picture.element);
     });
 
     test("a survey without a background picture draws its colour alone", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
+      const component = await mountSuspendedInHost(Runner, {
         props: { document: createRootedDocument({ backgroundColor: "#112233" }) },
       });
 
       expect(component.find("img").exists()).toBe(false);
-      expect(component.attributes("style")).toBe("--ui-background: #112233;");
+      const root = component.element.firstElementChild;
+      assert.exists(root);
+
+      expect(root.getAttribute("style")).toBe("--ui-background: #112233;");
     });
   });
 });

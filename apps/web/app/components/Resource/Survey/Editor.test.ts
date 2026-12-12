@@ -4,6 +4,7 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyEditor from "#src/components/Resource/Survey/Editor.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { useSurveyCreatorCommands } from "#src/composables/survey/useSurveyCreatorCommands";
@@ -18,7 +19,6 @@ import { useResourceStore } from "#src/store/resource/index";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { checkSurveyDocument } from "vue-survey-engine-headless";
@@ -78,7 +78,7 @@ describe("resourceSurveyEditor", () => {
   test("the loaded document is the one the creator holds, and its files are tracked", async () => {
     expect.hasAssertions();
 
-    await mountSuspended(ResourceSurveyEditor);
+    await mountSuspendedInHost(ResourceSurveyEditor);
     const creatorDocument = getCreatorDocument();
 
     expect(creatorDocument.value).toStrictEqual(surveyDocument);
@@ -89,7 +89,7 @@ describe("resourceSurveyEditor", () => {
   test("a document the survey check refuses is not saved, and its first issue is shown", async () => {
     expect.hasAssertions();
 
-    await mountSuspended(ResourceSurveyEditor);
+    await mountSuspendedInHost(ResourceSurveyEditor);
     pointRouteAtResource();
     const creatorDocument = getCreatorDocument();
     // Two questions sharing a name is a refusal the check reports, which no creator edit leaves in the document
@@ -111,7 +111,7 @@ describe("resourceSurveyEditor", () => {
   test("a refused save leaves the findings in view", async () => {
     expect.hasAssertions();
 
-    await mountSuspended(ResourceSurveyEditor);
+    await mountSuspendedInHost(ResourceSurveyEditor);
     pointRouteAtResource();
     const creatorDocument = getCreatorDocument();
     const resourceStore = useResourceStore();
@@ -141,7 +141,7 @@ describe("resourceSurveyEditor", () => {
   test("closing the editor sweeps the document as it stands, once", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyEditor);
+    const component = await mountSuspendedInHost(ResourceSurveyEditor);
     const creatorDocument = getCreatorDocument();
     const { updateRootProps } = useSurveyCreatorCommands();
     updateRootProps({ title: "a" });
