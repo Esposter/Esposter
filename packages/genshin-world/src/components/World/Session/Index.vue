@@ -475,7 +475,7 @@ const worldAdventureRankStore = useWorldAdventureRankStore();
 const { adventureExpProgress, completedMainQuestIds, isWorldLevelAdjustable, rank, worldLevel, worldLevelAdjustment } =
   storeToRefs(worldAdventureRankStore);
 const { start: startAdventureRank, stop: stopAdventureRank, toggleWorldLevel } = worldAdventureRankStore;
-startAdventureRank(adventureRankTables, {
+startAdventureRank({
   adventureExp: savedState.adventureExp,
   adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
   worldLevelAdjustment: savedState.worldLevelAdjustment,

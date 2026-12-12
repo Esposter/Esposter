@@ -41,6 +41,8 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { takeOne } from "@esposter/shared";
@@ -252,7 +254,8 @@ describe(useWorldTrounceBlossoms, () => {
     finishTestMainQuests(...ascensionQuestIds);
     const worldAdventureRankStore = useWorldAdventureRankStore();
     vi.mocked(worldAdventureRankStore.gainWorldAdventureExp).mockRestore();
-    worldAdventureRankStore.start(adventureRankTables, {
+    useWorldTablesStore().fill({ ...worldTables, adventureRankTables });
+    worldAdventureRankStore.start({
       adventureExp: maxAdventureExp,
       adventureRankRewardsClaimed: [],
       worldLevelAdjustment: savedState.worldLevelAdjustment,

@@ -25,6 +25,8 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
@@ -99,14 +101,19 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { start: startAdventureRank } = worldAdventureRankStore;
   const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
-  startAdventureRank(
-    { levels, locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }], worldLevelRows: [] },
-    {
-      adventureExp: savedState.adventureExp,
-      adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
-      worldLevelAdjustment: savedState.worldLevelAdjustment,
+  useWorldTablesStore().fill({
+    ...worldTables,
+    adventureRankTables: {
+      levels,
+      locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],
+      worldLevelRows: [],
     },
-  );
+  });
+  startAdventureRank({
+    adventureExp: savedState.adventureExp,
+    adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
+    worldLevelAdjustment: savedState.worldLevelAdjustment,
+  });
   const worldReputationStore = useWorldReputationStore();
   const { start: startReputation } = worldReputationStore;
   startReputation({
