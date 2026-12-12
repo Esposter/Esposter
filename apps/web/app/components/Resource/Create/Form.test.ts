@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceCreateForm from "#src/components/Resource/Create/Form.vue";
 import ResourceWhiteboardEditor from "#src/components/Resource/Whiteboard/Editor/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
@@ -7,7 +8,7 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
 import { ResourceType } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
-import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -31,7 +32,7 @@ describe("resourceCreateForm", () => {
     trpcMsw.whiteboard.createResource.mutation(() =>
       createResourceListItem({ id: resourceId, name, resourceType: ResourceType.Whiteboard }),
     );
-    const form = await mountSuspended(ResourceCreateForm, { props: { type: ResourceType.Whiteboard } });
+    const form = await mountSuspendedInHost(ResourceCreateForm, { props: { type: ResourceType.Whiteboard } });
     await form.get("input").setValue(name);
     await form.get("form").trigger("submit");
     await flushPromises();
@@ -48,7 +49,7 @@ describe("resourceCreateForm", () => {
     trpcMsw.whiteboard.readResourceContent.query(() => undefined);
     const { readResource } = useReadOpenResource();
     await readResource();
-    await mountSuspended(ResourceWhiteboardEditor);
+    await mountSuspendedInHost(ResourceWhiteboardEditor);
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
 
