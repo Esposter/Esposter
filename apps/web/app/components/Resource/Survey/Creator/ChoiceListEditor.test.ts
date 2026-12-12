@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Survey/Creator/ChoiceListEditor.vue";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { submitForm } from "#src/components/Ui/driveFields.test";
 import UiTextField from "#src/components/Ui/TextField.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 
 describe("resourceSurveyCreatorChoiceListEditor", () => {
@@ -15,7 +15,7 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
   test("an added choice is written, and moving it up one place is a second write", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
     await wrapper.find('input[placeholder="Value or value|text"]').setValue("green");
@@ -24,13 +24,16 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await wrapper.findAll('[role="group"]')[2]?.trigger("keydown", { altKey: true, key: "ArrowUp" });
     await nextTick();
 
-    expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[red, blue, green]], [[red, green, blue]]]);
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toStrictEqual([
+      [[red, blue, green]],
+      [[red, green, blue]],
+    ]);
   });
 
   test("a repeated value is flagged on its row and the list is not written", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red] },
     });
     await wrapper.find('input[placeholder="Value or value|text"]').setValue("red");
@@ -38,13 +41,13 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await nextTick();
 
     expect(wrapper.get('[role="alert"]').text()).toBe("Choice values must be unique");
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toBeUndefined();
   });
 
   test("lines pasted into the add field become a row each", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [] },
     });
     const paste = new Event("paste", { bubbles: true, cancelable: true });
@@ -53,30 +56,34 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await nextTick();
 
     expect(paste.defaultPrevented).toBe(true);
-    expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[green, { text: "Yellow", value: "yellow" }]]]);
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toStrictEqual([
+      [[green, { text: "Yellow", value: "yellow" }]],
+    ]);
   });
 
   test("removing a row asks first, and removes it once confirmed", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
     await wrapper.find('button[aria-label="Remove choice 1"]').trigger("click");
     await nextTick();
 
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toBeUndefined();
 
     await getButtonByText(wrapper, "Remove")?.trigger("click");
     await nextTick();
 
-    expect(wrapper.emitted("update:modelValue")).toStrictEqual([[[blue]]]);
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toStrictEqual([
+      [[blue]],
+    ]);
   });
 
   test("declining leaves the row", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue] },
     });
     await wrapper.find('button[aria-label="Remove choice 1"]').trigger("click");
@@ -89,26 +96,26 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await nextTick();
 
     expect(wrapper.find('button[aria-label="Remove choice 1"]').exists()).toBe(true);
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toBeUndefined();
   });
 
   test("an edited value that is refused stays in its field, unwritten", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red] },
     });
     await wrapper.findAllComponents(UiTextField)[0]?.get("input").setValue("");
     await nextTick();
 
     expect(wrapper.get('[role="alert"]').text()).toBe("A choice needs a value");
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toBeUndefined();
   });
 
   test("an outside change that removes the row a removal asks about closes its confirm", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue, green] },
     });
     await wrapper.find('button[aria-label="Remove choice 2"]').trigger("click");
@@ -118,14 +125,14 @@ describe("resourceSurveyCreatorChoiceListEditor", () => {
     await wrapper.setProps({ modelValue: [red, green] });
 
     expect(wrapper.findComponent(UiConfirmDialog).exists()).toBe(false);
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).emitted("update:modelValue")).toBeUndefined();
   });
 
   test("an outside change that inserts a row above the one a removal asks about renumbers the confirm's title", async () => {
     expect.hasAssertions();
 
     const pink = { text: "", value: "pink" };
-    const wrapper = await mountSuspended(ResourceSurveyCreatorChoiceListEditor, {
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorChoiceListEditor, {
       props: { label: "Choices", modelValue: [red, blue, green] },
     });
     await wrapper.find('button[aria-label="Remove choice 2"]').trigger("click");

@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { Page, ResourceActivityInResource } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceActivityLog from "#src/components/Resource/ActivityLog.vue";
 import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useActivityStore } from "#src/store/resource/activity";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -31,7 +31,11 @@ describe("resourceActivityLog", () => {
       await readGate;
       return data;
     });
-    const wrapper = await mountSuspended(ResourceActivityLog, { props: { resourceId }, shallow: true });
+    // The row's component is stubbed: the read's fake activity carries no type for it to draw
+    const wrapper = await mountSuspendedInHost(ResourceActivityLog, {
+      global: { stubs: { ResourceActivityLogListItem: true } },
+      props: { resourceId },
+    });
     // Set on the route after the mount, which lands on its own route
     setRouteId(resourceId);
     const activityStore = useActivityStore();

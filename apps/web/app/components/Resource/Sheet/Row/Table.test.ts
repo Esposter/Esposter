@@ -11,6 +11,7 @@ import { NumberFormat } from "#shared/models/resource/sheet/column/NumberFormat"
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { createRow } from "#shared/models/resource/sheet/datasource/createRow.test";
 import { USD_CURRENCY_FORMATTER } from "#shared/services/intl/constants";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSheetRowColumnFilterInput from "#src/components/Resource/Sheet/Row/ColumnFilterInput/Index.vue";
 import ResourceSheetRowTable from "#src/components/Resource/Sheet/Row/Table.vue";
 import { createBooleanColumn } from "#src/composables/resource/sheet/commands/createBooleanColumn.test";
@@ -20,7 +21,6 @@ import { useFilterStore } from "#src/store/resource/sheet/filter";
 import { useRowStore } from "#src/store/resource/sheet/row";
 import { useRowDialogStore } from "#src/store/resource/sheet/rowDialog";
 import { SortOrder } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, test } from "vitest";
 
 describe("resourceSheetRowTable", () => {
@@ -28,7 +28,7 @@ describe("resourceSheetRowTable", () => {
   const name = "name";
 
   const mountWithDataSource = async (dataSource: DataSource) => {
-    wrapper = await mountSuspended(ResourceSheetRowTable, { props: { dataSource } });
+    wrapper = await mountSuspendedInHost(ResourceSheetRowTable, { props: { dataSource } });
     setupWithDataSource(dataSource);
     await nextTick();
     return useRowStore();
@@ -58,7 +58,7 @@ describe("resourceSheetRowTable", () => {
 
     const row = createRow({ [name]: "" });
     const dataSource = createDataSource([createColumn(name)], [row]);
-    wrapper = await mountSuspended(ResourceSheetRowTable, { props: { dataSource }, shallow: true });
+    wrapper = await mountSuspendedInHost(ResourceSheetRowTable, { props: { dataSource } });
     setupWithDataSource(dataSource);
     const rowDialogStore = useRowDialogStore();
     const { editingId } = storeToRefs(rowDialogStore);

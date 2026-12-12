@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceHomeList from "#src/components/Resource/Home/List.vue";
 import ResourceHomeRecentsList from "#src/components/Resource/Home/RecentsList.vue";
 import { CacheTag } from "#src/models/cache/CacheTag";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCacheStore } from "#src/store/cache";
 import { useRecentStore } from "#src/store/resource/recent";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -34,7 +34,7 @@ describe("resourceHomeRecentsList", () => {
     const cacheStore = useCacheStore();
     const { invalidateTags } = cacheStore;
     await invalidateTags([CacheTag.Recents]);
-    const wrapper = await mountSuspended(ResourceHomeRecentsList, { shallow: true });
+    const wrapper = await mountSuspendedInHost(ResourceHomeRecentsList);
     await flushPromises();
 
     const list = wrapper.findComponent(ResourceHomeList);

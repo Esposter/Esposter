@@ -6,6 +6,7 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyResponseSummaryCard from "#src/components/Resource/Survey/Response/SummaryCard.vue";
 import ResourceSurveyResponses from "#src/components/Resource/Survey/Responses.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
@@ -17,7 +18,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -105,7 +105,7 @@ describe("resourceSurveyResponses", () => {
       rows: [],
       totalRows: 0,
     }));
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
     expect(component.findComponent(UiEmptyState).props("title")).toBe("No responses yet");
   });
@@ -113,7 +113,7 @@ describe("resourceSurveyResponses", () => {
   test("summarises each question the responses answer", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
     const cards = component.findAllComponents(ResourceSurveyResponseSummaryCard);
 
@@ -129,7 +129,7 @@ describe("resourceSurveyResponses", () => {
     trpcMsw.survey.readResourceContent.query(() => {
       throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Survey unavailable" });
     });
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
     expect(component.findComponent(UiErrorState).props("error")).toBe("Survey unavailable");
 
@@ -151,7 +151,7 @@ describe("resourceSurveyResponses", () => {
       rows: [{ actions: "Teal", responseId }],
       totalRows: 1,
     }));
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
 
     const cellTexts = component.findAll("td").map((cell) => cell.text());
@@ -167,7 +167,7 @@ describe("resourceSurveyResponses", () => {
     trpcMsw.survey.deleteSurveyResponse.mutation(async () => {
       await isDeleted.promise;
     });
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
     chooseDelete(component);
     await flushPromises();
@@ -198,11 +198,11 @@ describe("resourceSurveyResponses", () => {
       isRefreshing.resolve();
       return { columns: records.columns, isCountCapped: false, rows: [], totalRows: 0 };
     });
-    const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
     // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
     // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed refresh starts the late read
-    const lateRefresh = component.vm.refreshResponses();
+    const lateRefresh = component.findComponent(ResourceSurveyResponses).vm.refreshResponses();
     chooseDelete(component);
     // The delete's answer refreshes the table, so the refresh is in flight before the late read is released
     await isRefreshing.promise;

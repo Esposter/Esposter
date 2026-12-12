@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { ArrowElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesArrow from "#src/components/Resource/Whiteboard/Editor/Properties/Arrow.vue";
 import {
   createWhiteboardEditState,
@@ -8,7 +9,6 @@ import {
   WHITEBOARD_PROCESS,
 } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 import { ArrowheadKind } from "vue-block-editor-headless";
 
@@ -22,7 +22,7 @@ describe("resourceWhiteboardEditorPropertiesArrow", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS, WHITEBOARD_ARROW] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrow, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesArrow, {
       props: { arrow: WHITEBOARD_ARROW, index: 1 },
     });
 
@@ -51,7 +51,7 @@ describe("resourceWhiteboardEditorPropertiesArrow", () => {
     const { editState } = storeToRefs(whiteboardStore);
     const arrow: ArrowElement = { ...WHITEBOARD_ARROW, end: { point: END_POINT }, start: { point: START_POINT } };
     editState.value = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS, arrow] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrow, { props: { arrow, index: 1 } });
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesArrow, { props: { arrow, index: 1 } });
 
     // Checking an end's box sets its triangle, and the head choice for that end appears beside it
     await wrapper.get('[role="checkbox"][aria-label="Arrowhead at start"]').trigger("click");

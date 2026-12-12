@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import type { ImageElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesAltText from "#src/components/Resource/Whiteboard/Editor/Properties/AltText.vue";
 import { createWhiteboardEditState } from "#src/services/whiteboard/constants.test";
 import { createWhiteboardImageElement } from "#src/services/whiteboard/createWhiteboardImageElement";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("resourceWhiteboardEditorPropertiesAltText", () => {
@@ -18,7 +18,7 @@ describe("resourceWhiteboardEditorPropertiesAltText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [image] });
-    const panel = await mountSuspended(ResourceWhiteboardEditorPropertiesAltText, {
+    const panel = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesAltText, {
       props: { element: image, index: 0 },
     });
 
@@ -37,7 +37,7 @@ describe("resourceWhiteboardEditorPropertiesAltText", () => {
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [image] });
     const editStateBefore = editState.value;
-    const panel = await mountSuspended(ResourceWhiteboardEditorPropertiesAltText, {
+    const panel = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesAltText, {
       props: { element: image, index: 0 },
     });
 
@@ -51,7 +51,7 @@ describe("resourceWhiteboardEditorPropertiesAltText", () => {
 
     const image = createWhiteboardImageElement(FILE_ID, { x: 0, y: 0 });
     const namedImage: ImageElement = { ...image, altText: "a" };
-    const panel = await mountSuspended(ResourceWhiteboardEditorPropertiesAltText, {
+    const panel = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesAltText, {
       props: { element: namedImage, index: 0 },
     });
 
