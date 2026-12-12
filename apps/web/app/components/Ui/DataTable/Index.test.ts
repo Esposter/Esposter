@@ -1,14 +1,16 @@
 // @vitest-environment happy-dom
 import type { SortItem } from "#shared/models/pagination/sorting/SortItem";
+import type { UiDataTableCell } from "#src/models/ui/UiDataTableCell";
 import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiDataTable from "#src/components/Ui/DataTable/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { MAX_DATA_TABLE_COLUMN_WIDTH, MIN_DATA_TABLE_COLUMN_WIDTH } from "#src/services/ui/constants";
 import { SortOrder } from "@esposter/db-schema";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test, vi } from "vitest";
 
 interface Cell {
@@ -44,7 +46,7 @@ describe("uiDataTable", () => {
       { group: "group", id: "1", name: "1" },
     ];
     const mountTable = (groupBy?: "group", onOpen?: (item: Row) => void) => {
-      const component = mount(UiDataTable<Row, "name">, {
+      const component = mountInHost(UiDataTable<Row, "name">, {
         props: {
           columns,
           getItemTitle: ({ name }: Row) => name,
@@ -77,7 +79,9 @@ describe("uiDataTable", () => {
 
       await header.get("button").trigger("click");
 
-      expect(component.props("sortBy")).toStrictEqual([{ key: "name", order: SortOrder.Asc }]);
+      expect(component.findComponent(UiDataTable).props("sortBy")).toStrictEqual([
+        { key: "name", order: SortOrder.Asc },
+      ]);
       expect(header.attributes("aria-sort")).toBe("ascending");
 
       await header.get("button").trigger("click");
@@ -95,19 +99,19 @@ describe("uiDataTable", () => {
 
       await firstRowCheckbox?.trigger("click");
 
-      expect(component.props("selectedIds")).toStrictEqual(["0"]);
+      expect(component.findComponent(UiDataTable).props("selectedIds")).toStrictEqual(["0"]);
       expect(pageCheckbox?.attributes("aria-checked")).toBe("mixed");
 
       await pageCheckbox?.trigger("click");
 
-      expect(component.props("selectedIds")).toStrictEqual(["0", "1"]);
+      expect(component.findComponent(UiDataTable).props("selectedIds")).toStrictEqual(["0", "1"]);
       expect(pageCheckbox?.attributes("aria-checked")).toBe("true");
     });
 
     test("hands each header cell and data cell the props its call site gives them", () => {
       expect.hasAssertions();
 
-      const component = mount(UiDataTable<Row, "name">, {
+      const component = mountInHost(UiDataTable<Row, "name">, {
         props: {
           columns,
           getCellProps: ({ key }: UiDataTableColumn<Row, "name">, { id }: Row) => ({ "data-cell": `${key}${id}` }),
@@ -136,18 +140,19 @@ describe("uiDataTable", () => {
     test("moves a row one place by Alt and an arrow, and not while it is sorted", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDataTable<Row, "name">, {
-        props: { columns, getItemTitle: ({ name }: Row) => name, isReorderable: true, items, label },
+      const onReorder = vi.fn<(ids: string[]) => void>();
+      const component = mountInHost(UiDataTable<Row, "name">, {
+        props: { columns, getItemTitle: ({ name }: Row) => name, isReorderable: true, items, label, onReorder },
       });
       await component.get("tbody tr").trigger("keydown", { altKey: true, key: "ArrowDown" });
 
-      expect(component.emitted<[string[]]>("reorder")?.map(([ids]) => ids)).toStrictEqual([["1", "0"]]);
+      expect(onReorder.mock.calls.map(([ids]) => ids)).toStrictEqual([["1", "0"]]);
       expect(component.get("[aria-live]").text()).toBe("Moved to position 2 of 2");
 
       await component.setProps({ sortBy: [{ key: "name", order: SortOrder.Asc }] });
       await component.get("tbody tr").trigger("keydown", { altKey: true, key: "ArrowDown" });
 
-      expect(component.emitted("reorder")).toHaveLength(1);
+      expect(onReorder).toHaveBeenCalledTimes(1);
     });
 
     test("opens a row on a click, and not on a click that belongs to its checkbox", async () => {
@@ -170,7 +175,7 @@ describe("uiDataTable", () => {
       const next = component.get('button[aria-label="Next page"]');
       await next.trigger("click");
 
-      expect(component.props("page")).toBe(2);
+      expect(component.findComponent(UiDataTable).props("page")).toBe(2);
       expect(next.attributes("disabled")).toBe("");
     });
 
@@ -180,12 +185,12 @@ describe("uiDataTable", () => {
       const component = mountTable();
       await component.setProps({ itemsLength: 0, page: 2 });
 
-      expect(component.props("page")).toBe(2);
+      expect(component.findComponent(UiDataTable).props("page")).toBe(2);
 
       await component.setProps({ itemsLength: 3 });
       await component.setProps({ itemsLength: 2 });
 
-      expect(component.props("page")).toBe(1);
+      expect(component.findComponent(UiDataTable).props("page")).toBe(1);
     });
 
     test("closes a group from its header, which says whether it is open", async () => {
@@ -212,7 +217,7 @@ describe("uiDataTable", () => {
       { id: "2", name: "0", value: "10" },
     ];
     const mountClientTable = (search = "") => {
-      const component = mount(UiDataTable<Cell, string>, {
+      const component = mountInHost(UiDataTable<Cell, string>, {
         props: {
           columns: cellColumns,
           getItemTitle: ({ name }: Cell) => name,
@@ -256,7 +261,7 @@ describe("uiDataTable", () => {
       await nameHeader?.trigger("click");
       await valueHeader?.trigger("click");
 
-      expect(component.props("sortBy")).toStrictEqual([
+      expect(component.findComponent(UiDataTable).props("sortBy")).toStrictEqual([
         { key: "name", order: SortOrder.Asc },
         { key: "value", order: SortOrder.Asc },
       ]);
@@ -273,14 +278,14 @@ describe("uiDataTable", () => {
       const component = mountClientTable();
       await component.setProps({ page: 2, search: "9" });
 
-      expect(component.props("page")).toBe(1);
+      expect(component.findComponent(UiDataTable).props("page")).toBe(1);
       expect(getRowTexts(component)).toStrictEqual([["0", "9"]]);
     });
 
     test("names each column's separator after its column and says the width's range", () => {
       expect.hasAssertions();
 
-      const component = mount(UiDataTable<Cell, string>, {
+      const component = mountInHost(UiDataTable<Cell, string>, {
         props: {
           columns: cellColumns,
           getItemTitle: ({ name }: Cell) => name,
@@ -319,8 +324,11 @@ describe("uiDataTable", () => {
       second: `${id}1`,
       third: `${id}2`,
     }));
-    const mountGrid = (onEditCell?: (column: UiDataTableColumn<GridRow>, item: GridRow) => void) =>
-      mount(UiDataTable<GridRow, string>, {
+    const mountGrid = (
+      onEditCell?: (column: UiDataTableColumn<GridRow>, item: GridRow) => void,
+      onUpdateActiveCell?: (activeCell: UiDataTableCell) => void,
+    ) =>
+      mountInHost(UiDataTable<GridRow, string>, {
         attachTo: document.body,
         props: {
           columns: gridColumns,
@@ -329,6 +337,7 @@ describe("uiDataTable", () => {
           items: gridRows,
           label,
           onEditCell,
+          "onUpdate:activeCell": onUpdateActiveCell,
         },
       });
 
@@ -375,11 +384,12 @@ describe("uiDataTable", () => {
     test("leaves a chord it does not read to the page's commands", async () => {
       expect.hasAssertions();
 
-      const component = mountGrid();
+      const onUpdateActiveCell = vi.fn<(activeCell: UiDataTableCell) => void>();
+      const component = mountGrid(undefined, onUpdateActiveCell);
       const firstCell = component.get('[role="gridcell"]');
       await firstCell.trigger("keydown", { key: "ArrowRight", shiftKey: true });
 
-      expect(component.emitted("update:activeCell")).toBeUndefined();
+      expect(onUpdateActiveCell).not.toHaveBeenCalled();
     });
 
     test("hands the active cell to its editor on Enter", async () => {
