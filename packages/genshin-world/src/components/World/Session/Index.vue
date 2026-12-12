@@ -567,7 +567,7 @@ startPuzzles({
 });
 onUnmounted(stopPuzzles);
 // Each shut shrine is offered beneath its point while the bag holds a key of its region, and opened with that key
-const { shrineInteractables } = useWorldShrines({ shrineKeySources });
+const { shrineInteractables } = useWorldShrines();
 const { campLockSources, openedChestIds } = storeToRefs(worldChestsStore);
 // The gadget equipped to the quick-use slot, which Z uses once its cooldown group is ready
 const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen } = useWorldGadgets({

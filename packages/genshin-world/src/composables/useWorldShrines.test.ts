@@ -12,6 +12,8 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { SHRINE_REGION_ID } from "#src/services/puzzle/constants";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
@@ -74,7 +76,8 @@ describe(useWorldShrines, () => {
     const { puzzleChestPlaces } = storeToRefs(worldPuzzlesStore);
     const { shrineMarkers } = worldPuzzlesStore;
     startTestWorldGround(GROUND_HEIGHT);
-    const { openShrineById, shrineInteractables } = useWorldShrines({ shrineKeySources: keySources });
+    useWorldTablesStore().fill({ ...worldTables, shrineKeySources: keySources });
+    const { openShrineById, shrineInteractables } = useWorldShrines();
     return { inventory, openShrineById, puzzleChestPlaces, setInventory, shrineInteractables, shrineMarkers };
   };
 
