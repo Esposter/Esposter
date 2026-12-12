@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiSwitch from "#src/components/Ui/Switch.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiSwitch", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -14,7 +15,10 @@ describe("uiSwitch", () => {
     test("is a named switch that says whether it is on and flips when pressed", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiSwitch, { props: { label, modelValue: false } });
+      const onUpdateModelValue = vi.fn<(modelValue: boolean) => void>();
+      const component = mountInHost(UiSwitch, {
+        props: { label, modelValue: false, "onUpdate:modelValue": onUpdateModelValue },
+      });
       const control = component.get('[role="switch"]');
 
       expect(control.attributes("aria-label")).toBe(label);
@@ -23,7 +27,7 @@ describe("uiSwitch", () => {
       await control.trigger("click");
       await flushPromises();
 
-      expect(component.emitted<[boolean]>("update:modelValue")).toStrictEqual([[true]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(true);
     });
   });
 });

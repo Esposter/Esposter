@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiLoadingLine from "#src/components/Ui/LoadingLine.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiLoadingLine", () => {
@@ -14,7 +15,7 @@ describe("uiLoadingLine", () => {
 
       const label = "label";
       const value = 1;
-      const component = mount(UiLoadingLine, { props: { label, value } });
+      const component = mountInHost(UiLoadingLine, { props: { label, value } });
       await flushPromises();
       const progressbar = component.get('[role="progressbar"]');
 

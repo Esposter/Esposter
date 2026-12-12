@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiInlineAction from "#src/components/Ui/InlineAction.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiInlineAction", () => {
@@ -13,7 +13,7 @@ describe("uiInlineAction", () => {
       expect.hasAssertions();
 
       const text = "a";
-      const button = mount(UiInlineAction, { slots: { default: text } }).get("button");
+      const button = mountInHost(UiInlineAction, { slots: { default: text } }).get("button");
 
       expect(button.attributes("type")).toBe("button");
       expect(button.text()).toBe(text);

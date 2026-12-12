@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import type { Item } from "#src/models/shared/Item";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiIconMap } from "#src/services/ui/UiIconMap";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
 describe("uiOverflowMenu", () => {
@@ -23,7 +24,7 @@ describe("uiOverflowMenu", () => {
         { icon: "", onClick: rename, title: "a" },
         { icon: "", isDanger: true, title: "b" },
       ];
-      const component = mount(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
+      const component = mountInHost(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
       const trigger = component.get("button");
 
       expect(trigger.attributes("aria-label")).toBe(label);
@@ -45,7 +46,7 @@ describe("uiOverflowMenu", () => {
       expect.hasAssertions();
 
       const items: Item[] = [{ meaning: UiIconMeaning.Download, title: "a" }];
-      const component = mount(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
+      const component = mountInHost(UiOverflowMenu, { attachTo: document.body, props: { items, label } });
       await component.get("button").trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
 
