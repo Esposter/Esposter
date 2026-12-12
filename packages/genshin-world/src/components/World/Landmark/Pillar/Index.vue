@@ -2,9 +2,9 @@
 import type { LandmarkArrival } from "#src/models/world/LandmarkArrival";
 import type { ToonNodeMaterial } from "genshin-engine";
 
-import { createObjectSurfaceUserData } from "genshin-engine";
+import LandmarkPart from "#src/components/World/Landmark/Part/Index.vue";
 import { BoxGeometry } from "three";
-import { SceneGroup, SceneMesh, useSceneOwned } from "vue-threejs-headless";
+import { SceneGroup } from "vue-threejs-headless";
 
 interface Props {
   arrival: LandmarkArrival;
@@ -19,9 +19,7 @@ interface Props {
 
 const { arrival, color, getGroundHeight, height, width } = defineProps<Props>();
 const groundHeight = getGroundHeight(arrival.position.x, arrival.position.z);
-const { own } = useSceneOwned();
-const geometry = own(new BoxGeometry(width, height, width));
-const userData = createObjectSurfaceUserData(color);
+const geometry = new BoxGeometry(width, height, width);
 </script>
 
 <template>
@@ -29,13 +27,6 @@ const userData = createObjectSurfaceUserData(color);
     :position="[arrival.position.x, groundHeight + arrival.heightOffset, arrival.position.z]"
     :rotation="[0, arrival.rotation, 0]"
   >
-    <SceneMesh
-      :geometry
-      :material="partMaterial"
-      :position="[0, height / 2, 0]"
-      :user-data
-      is-casting-shadow
-      is-receiving-shadow
-    />
+    <LandmarkPart :color :geometry :material="partMaterial" :position="[0, height / 2, 0]" />
   </SceneGroup>
 </template>

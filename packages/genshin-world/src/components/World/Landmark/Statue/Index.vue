@@ -4,9 +4,10 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
+import LandmarkPart from "#src/components/World/Landmark/Part/Index.vue";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
-import { createObjectSurfaceUserData, createStatueGeometries } from "genshin-engine";
-import { SceneGroup, SceneMesh, useSceneOwned } from "vue-threejs-headless";
+import { createStatueGeometries } from "genshin-engine";
+import { SceneGroup } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the statue stands on
@@ -23,25 +24,24 @@ interface Props {
 const { getGroundHeight, landmark, statue, surfaces } = defineProps<Props>();
 const { heightOffset, position, rotation } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
-const { own } = useSceneOwned();
 // Each part of the statue is drawn in the colours its stacks carry, read off its export mesh's textures where each of
 // Their vertices stands, unscaled, and in its own detail
 const statueParts = Object.entries(createStatueGeometries(statue.parts)).map(([part, geometry]) => ({
-  geometry: own(geometry),
-  userData: createObjectSurfaceUserData(0xffffff, getWindrisePartDetail(surfaces.Statue, part)),
+  color: 0xffffff,
+  detail: getWindrisePartDetail(surfaces.Statue, part),
+  geometry,
 }));
 </script>
 
 <template>
   <SceneGroup :position="[position.x, groundHeight + heightOffset, position.z]" :rotation="[0, rotation, 0]">
-    <SceneMesh
-      v-for="({ geometry, userData }, index) of statueParts"
+    <LandmarkPart
+      v-for="({ color, detail, geometry }, index) of statueParts"
       :key="index"
+      :color
+      :detail
       :geometry
       :material="partMaterial"
-      :user-data
-      is-casting-shadow
-      is-receiving-shadow
     />
   </SceneGroup>
 </template>
