@@ -48,7 +48,7 @@ describe("uiButton", () => {
 
       expect(button.attributes("disabled")).toBe("");
       expect(button.attributes("aria-busy")).toBe("true");
-      expect(component.findComponent({ name: "UiSpinner" }).exists()).toBe(true);
+      expect(button.find(".spinner").exists()).toBe(true);
     });
   });
 });
