@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { SurveyAnswerValue, SurveyPanelDynamicNode } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyFieldPanelDynamic from "#src/components/Resource/Survey/Field/PanelDynamic/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, describe, expect, test } from "vitest";
@@ -16,7 +16,7 @@ import {
 } from "vue-survey-engine-headless";
 
 const mountPanelDynamic = async (node: SurveyPanelDynamicNode, error = "") => {
-  const component = await mountSuspended(ResourceSurveyFieldPanelDynamic, {
+  const component = await mountSuspendedInHost(ResourceSurveyFieldPanelDynamic, {
     props: {
       error,
       isDisabled: false,

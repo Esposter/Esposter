@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyFieldImage from "#src/components/Resource/Survey/Field/Image.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { surveyImageNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
@@ -16,7 +16,7 @@ describe("resourceSurveyFieldImage", () => {
     test("draws its picture with its alternative text", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImage, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImage, {
         props: {
           error: "",
           isDisabled: false,
@@ -35,7 +35,7 @@ describe("resourceSurveyFieldImage", () => {
     test("is decorative, with an empty alternative text, when it has none", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImage, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImage, {
         props: {
           error: "",
           isDisabled: false,

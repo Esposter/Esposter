@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { SurveyAnswerValue, SurveyMultipleTextNode } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyFieldMultipleText from "#src/components/Resource/Survey/Field/MultipleText.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { surveyMultipleTextNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldMultipleText", () => {
@@ -34,7 +34,7 @@ describe("resourceSurveyFieldMultipleText", () => {
     test("is a group named by the question's title, whose inputs are named by their titles", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
         props: { error: "", isDisabled: false, node },
       });
 
@@ -47,7 +47,7 @@ describe("resourceSurveyFieldMultipleText", () => {
     test("marks an item required by its own flag, though its question is optional", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
         props: { error: "", isDisabled: false, node: createNode(false, true) },
       });
 
@@ -61,7 +61,7 @@ describe("resourceSurveyFieldMultipleText", () => {
     test("leaves an item optional inside a required question, since each item says whether it is required", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
         props: { error: "", isDisabled: false, node: createNode(true) },
       });
 
@@ -75,7 +75,7 @@ describe("resourceSurveyFieldMultipleText", () => {
     test("draws an email item as an email field", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
         props: {
           error: "",
           isDisabled: false,
@@ -89,21 +89,21 @@ describe("resourceSurveyFieldMultipleText", () => {
     test("takes the text typed into an item as that item's answer", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const onUpdate = vi.fn<(answer: Record<string, SurveyAnswerValue>) => void>();
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
+        attrs: { "onUpdate:modelValue": onUpdate },
         props: { error: "", isDisabled: false, node },
       });
       const [first] = component.findAll("input");
       await first?.setValue(text);
 
-      expect(
-        component.emitted<[Record<string, SurveyAnswerValue>]>("update:modelValue")?.map(([answer]) => answer),
-      ).toStrictEqual([{ a: text }]);
+      expect(onUpdate.mock.calls.map(([answer]) => answer)).toStrictEqual([{ a: text }]);
     });
 
     test("shows its error beside the group and marks each item invalid, not the group", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldMultipleText, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldMultipleText, {
         props: { error, isDisabled: false, node },
       });
 

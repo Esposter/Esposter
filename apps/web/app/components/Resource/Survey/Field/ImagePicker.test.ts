@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { SurveyAnswerValue, SurveyImagePickerNode } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyFieldImagePicker from "#src/components/Resource/Survey/Field/ImagePicker.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { surveyImagePickerNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldImagePicker", () => {
@@ -29,7 +29,7 @@ describe("resourceSurveyFieldImagePicker", () => {
     test("is a list named by the question's title", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
         props: { error: "", isDisabled: false, node: createNode(false) },
       });
 
@@ -40,7 +40,7 @@ describe("resourceSurveyFieldImagePicker", () => {
       expect.hasAssertions();
 
       const node = createNode(false);
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
         props: {
           error: "",
           isDisabled: false,
@@ -58,7 +58,7 @@ describe("resourceSurveyFieldImagePicker", () => {
     test("draws a picture left unsized in the default mark box, with no size of its own", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
         props: { error: "", isDisabled: false, node: createNode(false) },
       });
       const picture = component.get("img").element;
@@ -70,38 +70,37 @@ describe("resourceSurveyFieldImagePicker", () => {
     test("picks a picture by click, which becomes the answer", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const onUpdate = vi.fn<(answer: SurveyAnswerValue) => void>();
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
         attachTo: document.body,
+        attrs: { "onUpdate:modelValue": onUpdate },
         props: { error: "", isDisabled: false, node: createNode(false) },
       });
       const [, second] = component.findAll('[role="option"]');
       await second?.trigger("click");
 
-      expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")?.map(([answer]) => answer)).toStrictEqual([
-        0.1,
-      ]);
+      expect(onUpdate.mock.calls.map(([answer]) => answer)).toStrictEqual([0.1]);
     });
 
     test("answers a list of the pictures picked when several may be picked", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const onUpdate = vi.fn<(answer: SurveyAnswerValue[]) => void>();
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
+        attrs: { "onUpdate:modelValue": onUpdate },
         props: { error: "", isDisabled: false, node: createNode(true) },
       });
       const [first, second] = component.findAll('[role="option"]');
       await first?.trigger("click");
       await second?.trigger("click");
 
-      expect(component.emitted<[SurveyAnswerValue[]]>("update:modelValue")?.map(([answer]) => answer)).toStrictEqual([
-        [0],
-        [0, 0.1],
-      ]);
+      expect(onUpdate.mock.calls.map(([answer]) => answer)).toStrictEqual([[0], [0, 0.1]]);
     });
 
     test("shows its error beside the list and marks the list invalid", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
+      const component = await mountSuspendedInHost(ResourceSurveyFieldImagePicker, {
         props: { error, isDisabled: false, node: createNode(false) },
       });
 
