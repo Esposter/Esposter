@@ -5,9 +5,8 @@ import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { ToonNodeMaterial } from "genshin-engine";
 
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
-import { createStatueGeometries, setObjectSurface } from "genshin-engine";
-import { Mesh } from "three";
-import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { createObjectSurfaceUserData, createStatueGeometries } from "genshin-engine";
+import { SceneGroup, SceneMesh, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the statue stands on
@@ -21,23 +20,28 @@ interface Props {
   surfaces: WindriseSurfaces;
 }
 
-const { getGroundHeight, landmark, partMaterial, statue, surfaces } = defineProps<Props>();
+const { getGroundHeight, landmark, statue, surfaces } = defineProps<Props>();
 const { heightOffset, position, rotation } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
 const { own } = useSceneOwned();
 // Each part of the statue is drawn in the colours its stacks carry, read off its export mesh's textures where each of
 // Their vertices stands, unscaled, and in its own detail
-const statueMeshes = Object.entries(createStatueGeometries(statue.parts)).map(([part, geometry]) => {
-  const mesh = new Mesh(own(geometry), partMaterial);
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  setObjectSurface(mesh, 0xffffff, getWindrisePartDetail(surfaces.Statue, part));
-  return mesh;
-});
+const statueParts = Object.entries(createStatueGeometries(statue.parts)).map(([part, geometry]) => ({
+  geometry: own(geometry),
+  userData: createObjectSurfaceUserData(0xffffff, getWindrisePartDetail(surfaces.Statue, part)),
+}));
 </script>
 
 <template>
   <SceneGroup :position="[position.x, groundHeight + heightOffset, position.z]" :rotation="[0, rotation, 0]">
-    <SceneObject v-for="(mesh, index) of statueMeshes" :key="index" :object="mesh" />
+    <SceneMesh
+      v-for="({ geometry, userData }, index) of statueParts"
+      :key="index"
+      :geometry
+      :material="partMaterial"
+      :user-data
+      is-casting-shadow
+      is-receiving-shadow
+    />
   </SceneGroup>
 </template>

@@ -2,9 +2,9 @@
 import type { LandmarkArrival } from "#src/models/world/LandmarkArrival";
 import type { ToonNodeMaterial } from "genshin-engine";
 
-import { setObjectSurface } from "genshin-engine";
-import { BoxGeometry, Mesh } from "three";
-import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { createObjectSurfaceUserData } from "genshin-engine";
+import { BoxGeometry } from "three";
+import { SceneGroup, SceneMesh, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   arrival: LandmarkArrival;
@@ -17,15 +17,11 @@ interface Props {
   width: number;
 }
 
-const { arrival, color, getGroundHeight, height, partMaterial, width } = defineProps<Props>();
+const { arrival, color, getGroundHeight, height, width } = defineProps<Props>();
 const groundHeight = getGroundHeight(arrival.position.x, arrival.position.z);
 const { own } = useSceneOwned();
 const geometry = own(new BoxGeometry(width, height, width));
-const mesh = new Mesh(geometry, partMaterial);
-mesh.position.y = height / 2;
-mesh.castShadow = true;
-mesh.receiveShadow = true;
-setObjectSurface(mesh, color);
+const userData = createObjectSurfaceUserData(color);
 </script>
 
 <template>
@@ -33,6 +29,13 @@ setObjectSurface(mesh, color);
     :position="[arrival.position.x, groundHeight + arrival.heightOffset, arrival.position.z]"
     :rotation="[0, arrival.rotation, 0]"
   >
-    <SceneObject :object="mesh" />
+    <SceneMesh
+      :geometry
+      :material="partMaterial"
+      :position="[0, height / 2, 0]"
+      :user-data
+      is-casting-shadow
+      is-receiving-shadow
+    />
   </SceneGroup>
 </template>
