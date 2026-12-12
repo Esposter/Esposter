@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createFailOnceThenReturn } from "#src/components/Resource/createFailOnceThenReturn.test";
 import ResourceRelatedResources from "#src/components/Resource/RelatedResources.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -12,7 +12,7 @@ describe("resourceRelatedResources", () => {
   const { trpcMsw } = setupMswTrpc();
   const id = v7();
   const references = { consumers: [], dependencies: [], missingDependencyCount: 0 };
-  const mountRelatedResources = () => mountSuspended(ResourceRelatedResources, { props: { id } });
+  const mountRelatedResources = () => mountSuspendedInHost(ResourceRelatedResources, { props: { id } });
 
   test("draws the loading columns while the references are out", async () => {
     expect.hasAssertions();

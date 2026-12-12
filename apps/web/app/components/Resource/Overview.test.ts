@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceOverview from "#src/components/Resource/Overview.vue";
 import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { SnapshotChannel } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("resourceOverview", () => {
@@ -24,7 +24,7 @@ describe("resourceOverview", () => {
   test("draws no skeleton over the essentials while the resource is re-read", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceOverview, {
+    const wrapper = await mountSuspendedInHost(ResourceOverview, {
       global,
       props: { isPending: true, resource: createResourceListItem() },
     });
@@ -42,7 +42,7 @@ describe("resourceOverview", () => {
 
     const { maxAgeMs } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
     const revisionTakenAt = new Date(-maxAgeMs + direction * maxAgeMs * 0.5);
-    const wrapper = await mountSuspended(ResourceOverview, {
+    const wrapper = await mountSuspendedInHost(ResourceOverview, {
       global,
       props: { isPending: false, resource: createResourceListItem({ revisionTakenAt, revisionVersion: 1 }) },
     });

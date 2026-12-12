@@ -1,14 +1,14 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceServiceMenu from "#src/components/Resource/ServiceMenu.vue";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("resourceServiceMenu", () => {
   test("renders nothing until it is opened", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceServiceMenu, { props: { modelValue: false } });
+    const component = await mountSuspendedInHost(ResourceServiceMenu, { props: { modelValue: false } });
 
     expect(component.find("nav").exists()).toBe(false);
   });
@@ -18,9 +18,13 @@ describe("resourceServiceMenu", () => {
   test("closes itself on the entry that was picked", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceServiceMenu, { props: { modelValue: true } });
+    const onUpdate = vi.fn<(isOpen: boolean) => void>();
+    const component = await mountSuspendedInHost(ResourceServiceMenu, {
+      attrs: { "onUpdate:modelValue": onUpdate },
+      props: { modelValue: true },
+    });
     await takeOne(component.findAll("nav a")).trigger("click");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+    expect(onUpdate.mock.calls).toStrictEqual([[false]]);
   });
 });

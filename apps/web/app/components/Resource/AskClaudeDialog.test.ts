@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceAskClaudeDialog from "#src/components/Resource/AskClaudeDialog.vue";
 import { apiKeyList } from "#src/services/auth/authClient.test";
 import { getAssistantPrompt } from "#src/services/resource/getAssistantPrompt";
 import { McpScope } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, assert, describe, expect, test } from "vitest";
 
@@ -19,7 +19,7 @@ describe("resourceAskClaudeDialog", () => {
     expect.hasAssertions();
 
     apiKeyList.mockResolvedValue({ data: { apiKeys: [{ permissions: null }] }, error: null });
-    await mountSuspended(ResourceAskClaudeDialog, {
+    await mountSuspendedInHost(ResourceAskClaudeDialog, {
       attachTo: document.body,
       props: { modelValue: true, resource: createResourceListItem() },
     });
@@ -36,7 +36,10 @@ describe("resourceAskClaudeDialog", () => {
 
     apiKeyList.mockResolvedValue(resourcesKeyList);
     const resource = createResourceListItem();
-    await mountSuspended(ResourceAskClaudeDialog, { attachTo: document.body, props: { modelValue: true, resource } });
+    await mountSuspendedInHost(ResourceAskClaudeDialog, {
+      attachTo: document.body,
+      props: { modelValue: true, resource },
+    });
     await flushPromises();
     const input = document.body.querySelector("input");
     assert.exists(input);
@@ -54,7 +57,7 @@ describe("resourceAskClaudeDialog", () => {
     expect.hasAssertions();
 
     apiKeyList.mockResolvedValue(resourcesKeyList);
-    await mountSuspended(ResourceAskClaudeDialog, {
+    await mountSuspendedInHost(ResourceAskClaudeDialog, {
       attachTo: document.body,
       props: { modelValue: true, resource: createResourceListItem() },
     });
@@ -70,7 +73,7 @@ describe("resourceAskClaudeDialog", () => {
     expect.hasAssertions();
 
     apiKeyList.mockResolvedValue({ data: null, error: { message: " " } });
-    await mountSuspended(ResourceAskClaudeDialog, {
+    await mountSuspendedInHost(ResourceAskClaudeDialog, {
       attachTo: document.body,
       props: { modelValue: true, resource: createResourceListItem() },
     });

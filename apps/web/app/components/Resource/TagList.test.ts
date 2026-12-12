@@ -1,13 +1,13 @@
 // @vitest-environment nuxt
 import type { ResourceTagCount } from "#shared/models/resource/ResourceTagCount";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createFailOnceThenReturn } from "#src/components/Resource/createFailOnceThenReturn.test";
 import ResourceTagList from "#src/components/Resource/TagList.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UiItemContent from "#src/components/Ui/ItemContent.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -22,7 +22,7 @@ describe("resourceTagList", () => {
       await readGate;
       return [];
     });
-    const component = await mountSuspended(ResourceTagList);
+    const component = await mountSuspendedInHost(ResourceTagList);
 
     expect(component.find(".skeleton").exists()).toBe(true);
     expect(component.findComponent(UiItemContent).exists()).toBe(false);
@@ -38,7 +38,7 @@ describe("resourceTagList", () => {
     const count = 1;
     const readResourceTagCounts = createFailOnceThenReturn<ResourceTagCount[]>([{ count, name }]);
     trpcMsw.resource.readResourceTagCounts.query(readResourceTagCounts);
-    const component = await mountSuspended(ResourceTagList);
+    const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
     expect(component.findComponent(UiErrorState).exists()).toBe(true);
@@ -54,7 +54,7 @@ describe("resourceTagList", () => {
     expect.hasAssertions();
 
     trpcMsw.resource.readResourceTagCounts.query(() => []);
-    const component = await mountSuspended(ResourceTagList);
+    const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
     expect(component.findComponent(UiEmptyState).props("title")).toBe("No tags yet");
@@ -65,7 +65,7 @@ describe("resourceTagList", () => {
 
     const name = "a";
     trpcMsw.resource.readResourceTagCounts.query(() => [{ count: 1, name }]);
-    const component = await mountSuspended(ResourceTagList);
+    const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
     expect(component.findAllComponents(UiItemContent).map((item) => item.props("title"))).toStrictEqual([name]);

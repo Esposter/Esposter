@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import type { ResourceActivityInResource } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceActivityLogListItem from "#src/components/Resource/ActivityLogListItem.vue";
 import { ResourceActivityType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -28,7 +28,7 @@ describe("resourceActivityLogListItem", () => {
       userId: v7(),
       version: 0,
     };
-    const component = await mountSuspended(ResourceActivityLogListItem, { props: { activity } });
+    const component = await mountSuspendedInHost(ResourceActivityLogListItem, { props: { activity } });
 
     expect(component.text()).toContain(`Through the API key "${name}"`);
   });

@@ -2,6 +2,7 @@
 import type { PageCursor, ResourceInResource } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceShareDialog from "#src/components/Resource/ShareDialog.vue";
 import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
@@ -12,7 +13,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { encodePageCursor, MessageType, NotificationSeverity, ResourceType } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -26,7 +26,7 @@ describe("resourceShareDialog", () => {
   const shareTo = async (roomId: string) => {
     const notificationStore = useNotificationStore();
     const createNotification = vi.spyOn(notificationStore, "createNotification");
-    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
+    const component = await mountSuspendedInHost(ResourceShareDialog, { props: { modelValue: true, resource } });
     await flushPromises();
     await chooseOption(component.getComponent(UiSelect), roomId);
     await submitForm(component);
@@ -90,7 +90,7 @@ describe("resourceShareDialog", () => {
     trpcMsw.room.readRooms.query(() => {
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
+    const component = await mountSuspendedInHost(ResourceShareDialog, { props: { modelValue: true, resource } });
     await flushPromises();
 
     expect(component.text()).toMatchInlineSnapshot(`"Share “Survey”Full screenCloseSomething went wrong Try again"`);
