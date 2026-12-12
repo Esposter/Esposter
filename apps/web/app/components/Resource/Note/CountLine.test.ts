@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensions";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceNoteCountLine from "#src/components/Resource/Note/CountLine.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -20,7 +20,7 @@ describe("resourceNoteCountLine", () => {
   test("the line counts the whole note at a caret and only the range under a selection", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceNoteCountLine, { props: { editor } });
+    const component = await mountSuspendedInHost(ResourceNoteCountLine, { props: { editor } });
 
     expect(component.text()).toBe("3 words · 5 characters");
 

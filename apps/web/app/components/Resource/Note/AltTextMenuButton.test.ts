@@ -2,9 +2,9 @@
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensions";
 import { renderNoteHtml } from "#shared/services/resource/note/renderNoteHtml";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceNoteAltTextMenuButton from "#src/components/Resource/Note/AltTextMenuButton.vue";
 import { getResourceFileBlobName } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -25,7 +25,7 @@ describe("resourceNoteAltTextMenuButton", () => {
       extensions: getNoteExtensions(),
     });
     editor.commands.setNodeSelection(0);
-    const wrapper = await mountSuspended(ResourceNoteAltTextMenuButton, { props: { editor } });
+    const wrapper = await mountSuspendedInHost(ResourceNoteAltTextMenuButton, { props: { editor } });
     await wrapper.get("button").trigger("click");
     await wrapper.get("input").setValue(alt);
     await wrapper.get("form").trigger("submit");

@@ -3,13 +3,13 @@ import type { JSONContent } from "@tiptap/core";
 
 import { EMPTY_NOTE_DOC } from "#shared/services/resource/constants";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceNoteDialogs from "#src/components/Resource/Note/Dialogs.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNoteStore } from "#src/store/resource/note/index";
 import { useNotePortableDialogStore } from "#src/store/resource/note/portableDialog";
 import { ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test } from "vitest";
@@ -44,7 +44,7 @@ describe("resourceNoteDialogs", () => {
     await loadContent();
     const notePortableDialogStore = useNotePortableDialogStore();
     const { openPreview } = notePortableDialogStore;
-    const wrapper = await mountSuspended(ResourceNoteDialogs);
+    const wrapper = await mountSuspendedInHost(ResourceNoteDialogs);
     openPreview(resourceId, importedDoc);
     await flushPromises();
 
@@ -63,7 +63,7 @@ describe("resourceNoteDialogs", () => {
     await loadContent();
     const notePortableDialogStore = useNotePortableDialogStore();
     const { openPreview } = notePortableDialogStore;
-    const wrapper = await mountSuspended(ResourceNoteDialogs);
+    const wrapper = await mountSuspendedInHost(ResourceNoteDialogs);
     openPreview(resourceId, importedDoc);
     await flushPromises();
     const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
@@ -84,7 +84,7 @@ describe("resourceNoteDialogs", () => {
     const notePortableDialogStore = useNotePortableDialogStore();
     const { openPreview } = notePortableDialogStore;
     const { isPreviewOpen } = storeToRefs(notePortableDialogStore);
-    const wrapper = await mountSuspended(ResourceNoteDialogs);
+    const wrapper = await mountSuspendedInHost(ResourceNoteDialogs);
     openPreview(resourceId, importedDoc);
     await flushPromises();
     const cancelButton = wrapper.findAll("button").find((button) => button.text() === "Cancel");
@@ -120,7 +120,7 @@ describe("resourceNoteDialogs", () => {
     await loadContent();
     const notePortableDialogStore = useNotePortableDialogStore();
     const { openPreview } = notePortableDialogStore;
-    const wrapper = await mountSuspended(ResourceNoteDialogs);
+    const wrapper = await mountSuspendedInHost(ResourceNoteDialogs);
     openPreview(resourceId, importedDoc);
     await flushPromises();
     const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
