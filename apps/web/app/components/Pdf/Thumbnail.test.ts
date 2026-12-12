@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PdfThumbnail from "#src/components/Pdf/Thumbnail.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("pdfThumbnail", () => {
@@ -8,7 +8,7 @@ describe("pdfThumbnail", () => {
   test("a PDF that fails to load says so in place of its page", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(PdfThumbnail, { attachTo: document.body, props: { isFailed: true } });
+    const component = await mountSuspendedInHost(PdfThumbnail, { attachTo: document.body, props: { isFailed: true } });
 
     expect(component.text()).toContain("The PDF could not be loaded.");
     expect(component.find("canvas").isVisible()).toBe(false);

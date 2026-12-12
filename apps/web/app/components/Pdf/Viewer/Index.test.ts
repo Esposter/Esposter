@@ -1,13 +1,13 @@
 // @vitest-environment nuxt
 import type { PDFDocumentProxy } from "pdfjs-dist";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PdfViewer from "#src/components/Pdf/Viewer/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiSpinner from "#src/components/Ui/Spinner.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { loadPdfViewer } from "#src/services/pdf/loadPdfViewer";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { usePdfViewer } from "vue-pdfjs-headless";
@@ -83,9 +83,10 @@ const mountViewer = (props: {
   isFailed?: boolean;
   isPasswordRequested?: boolean;
   isPasswordWrong?: boolean;
+  onSubmitPassword?: (password: string) => void;
   pdfDocument?: PDFDocumentProxy;
 }) =>
-  mountSuspended(PdfViewer, {
+  mountSuspendedInHost(PdfViewer, {
     props: { filename: "a.pdf", isFailed: false, isPasswordRequested: false, isPasswordWrong: false, ...props },
   });
 
@@ -175,7 +176,8 @@ describe("pdfViewer", () => {
     test("a password request shows the prompt in place of the spinner and hands the password back to the document", async () => {
       expect.hasAssertions();
 
-      const component = await mountViewer({ isPasswordRequested: true });
+      const onSubmitPassword = vi.fn<(password: string) => void>();
+      const component = await mountViewer({ isPasswordRequested: true, onSubmitPassword });
 
       expect(component.findComponent(UiSpinner).exists()).toBe(false);
       expect(component.find('input[type="password"]').exists()).toBe(true);
@@ -187,7 +189,7 @@ describe("pdfViewer", () => {
         ?.trigger("submit");
       await flushPromises();
 
-      expect(component.emitted("submitPassword")).toStrictEqual([["a"]]);
+      expect(onSubmitPassword.mock.calls).toStrictEqual([["a"]]);
     });
 
     test("a wide screen starts with the sidebar open and keeps it open on choosing a page", async () => {
