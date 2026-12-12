@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiIconButton from "#src/components/Ui/IconButton.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiTooltip from "#src/components/Ui/Tooltip/Index.vue";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiTooltip", () => {
@@ -16,7 +16,7 @@ describe("uiTooltip", () => {
     test("draws its label as a manual popover, leaving the element's own type and state alone", () => {
       expect.hasAssertions();
 
-      const component = mount(UiIconButton, {
+      const component = mountInHost(UiIconButton, {
         attrs: { disabled: true, type: "submit" },
         props: { label, meaning: UiIconMeaning.Remove },
       });
@@ -34,7 +34,7 @@ describe("uiTooltip", () => {
       expect.hasAssertions();
 
       const content = "a";
-      const component = mount(UiTooltip, {
+      const component = mountInHost(UiTooltip, {
         props: { label },
         slots: { content: () => content, default: () => h("button") },
       });
