@@ -67,4 +67,44 @@ describe("sceneMesh", () => {
     expect(geometryDisposed).not.toHaveBeenCalled();
     expect(materialDisposed).not.toHaveBeenCalled();
   });
+
+  test("a mesh piece casts and receives the shadows it is told to, and neither by default", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, isCastingShadow: true, show: true },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.castShadow).toBe(true);
+    expect(mesh.receiveShadow).toBe(false);
+  });
+
+  test("a mesh piece draws with the user data it is handed", async () => {
+    expect.hasAssertions();
+
+    const userData = { surface: "surface" };
+    const renderer = createFakeRenderer();
+    mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, userData },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.userData).toBe(userData);
+  });
 });

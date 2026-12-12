@@ -9,8 +9,11 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
   geometry?: BufferGeometry | undefined;
+  isCastingShadow?: boolean;
+  isReceivingShadow?: boolean;
   material?: Material | undefined;
   show?: boolean | undefined;
+  userData?: Record<string, unknown> | undefined;
 }
 
 defineProps<Props>();
@@ -20,6 +23,6 @@ const renderMode = SceneRenderMode.Manual;
 <template>
   <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
-    <SceneMesh v-if="show" :geometry :material />
+    <SceneMesh v-if="show" :geometry :is-casting-shadow :is-receiving-shadow :material :user-data />
   </SceneCanvas>
 </template>
