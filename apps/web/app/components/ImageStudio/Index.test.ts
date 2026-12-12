@@ -5,6 +5,7 @@ import type { GeneratedImage } from "image-diffusion";
 import type { Mock } from "vitest";
 
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
 import ImageStudioPage from "#src/pages/image-studio.vue";
 import {
@@ -20,7 +21,6 @@ import { useAlertStore } from "#src/store/alert";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 import { useLayoutStore } from "#src/store/layout";
 import { createMockCache } from "@esposter/db-mock/cache";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { getHostedAssetUrl, HOSTED_ASSETS_DOWNLOAD_CONCURRENCY } from "hosted-assets";
 import { GUIDANCE_SCALE } from "image-diffusion";
@@ -157,7 +157,7 @@ const findField = (component: VueWrapper, label: string) => {
 // Mounts the page on a browser with WebGPU, which is the only kind the download is offered on
 const mountImageStudio = async () => {
   stubWebGpu();
-  const component = await mountSuspended(ImageStudioPage);
+  const component = await mountSuspendedInHost(ImageStudioPage);
   await flushPromises();
   return component;
 };
@@ -201,7 +201,7 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     // The test browser has no navigator.gpu, as a browser without WebGPU has none
-    const component = await mountSuspended(ImageStudioPage);
+    const component = await mountSuspendedInHost(ImageStudioPage);
     await flushPromises();
 
     expect(component.text()).toContain("WebGPU");
