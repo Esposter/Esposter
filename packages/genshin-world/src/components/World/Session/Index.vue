@@ -3,9 +3,9 @@ import type WorldCharacter from "#src/components/World/Character/Index.vue";
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
-import type { WorldCanvasInstance } from "#src/models/world/WorldCanvasInstance";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
+import type { SceneContext } from "vue-threejs-headless";
 
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
@@ -249,7 +249,7 @@ const canvasDpr: [number, number] = [1, maxPixelRatio];
 // The world on its own canvas: the camera circling Windrise's oak, and the scene it looks at. It is ready once the
 // Scene has the ground and the landmarks of its first view, which keep loading while the world is paused. A world that
 // Cannot start, where neither WebGPU nor WebGL 2 is available, is ready all the same, so a host waiting on it moves on
-const canvas = shallowRef<null | WorldCanvasInstance>(null);
+const context = shallowRef<null | SceneContext>(null);
 const windrise = shallowRef<InstanceType<typeof WorldWindrise> | null>(null);
 // The bends the character leaves as it walks through the grass, written by the character and read by the grass
 const grassTrail = createGrassTrail();
@@ -846,7 +846,7 @@ const { interactables, interactionPrompts, pressInteractable } = useWorldInterac
 // What using the interactable the player is prompted on does, joined from the features that act on it
 const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 // The scene's parts by their refs, which the canvas binds to them and the session reads through
-const sceneRefs = { canvas, character, windrise };
+const sceneRefs = { character, windrise };
 // Entering combat returns the camera to its default distance, keeping the look it has
 events.on("enterCombat", () => character.value?.returnToDefaultDistance());
 // The team the game over screen revives is jumped to the nearest waypoint, where the revive places it
@@ -871,8 +871,8 @@ const { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedInd
 const isTouch = useMediaQuery("(pointer: coarse)");
 // The camera the world is drawn through, where it stands and the rotation a reference holds it at
 const { cameraRotation, getCamera, readCameraPosition } = useWorldCamera({
-  canvas,
   checkIsPaused: () => isPaused,
+  context,
   getCameraPose: () => cameraPose,
   origin,
 });
@@ -992,6 +992,7 @@ useWorldSaveSync({
       @clear-camp="(camp) => events.emit('clearCamp', camp)"
       @clear-kit-effects="clearKitEffects()"
       @cold-damage="(damage) => coldDamageParty(damage)"
+      @context="(sceneContext) => (context = sceneContext)"
       @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
       @drown="respawnParty()"
       @enter-combat="events.emit('enterCombat')"

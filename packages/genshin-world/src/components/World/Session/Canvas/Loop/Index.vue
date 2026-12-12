@@ -1,10 +1,21 @@
 <script setup lang="ts">
-import type { SceneClock } from "vue-threejs-headless";
+import type { SceneClock, SceneContext } from "vue-threejs-headless";
 
 import { BEFORE_LOOP_FRAME_PRIORITY } from "#src/services/constants";
-import { useSceneFrame, useSceneFrameDrawn } from "vue-threejs-headless";
+import { onUnmounted } from "vue";
+import { useSceneContext, useSceneFrame, useSceneFrameDrawn } from "vue-threejs-headless";
 
-const emit = defineEmits<{ beforeLoop: [clock: SceneClock]; loop: [clock: SceneClock] }>();
+const emit = defineEmits<{
+  beforeLoop: [clock: SceneClock];
+  context: [context: null | SceneContext];
+  loop: [clock: SceneClock];
+}>();
+// The canvas's context is handed up as this child mounts, the first child a canvas mounts once its renderer is ready,
+// And cleared as it unmounts
+emit("context", useSceneContext());
+onUnmounted(() => {
+  emit("context", null);
+});
 // The canvas's frame events: `beforeLoop` ahead of every frame's steps, and `loop` once each frame is drawn
 useSceneFrame((clock) => {
   emit("beforeLoop", clock);

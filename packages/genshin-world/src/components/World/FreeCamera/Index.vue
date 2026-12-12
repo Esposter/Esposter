@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { getGroundHeight, inputState, isHeld, origin, waterLevel } = defineProps<Props>();
-const { renderer } = useSceneContext();
+const { camera, renderer } = useSceneContext();
 // The ground is the terrain's own height function, read at the world coordinate the scene's origin shifts the camera to
 const ground = createGroundQuery((x, z) => getGroundHeight(x + origin.x, z + origin.z), waterLevel);
 let freeCamera: FreeCamera | undefined;
@@ -30,9 +30,10 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
 });
 // Ahead of the floating origin's shift, so the camera is moved before anything reads where it stands. Made on its first
 // Frame, it flies from wherever the camera stands then
-useSceneFrame(({ camera, delta }) => {
-  if (isHeld || !camera) return;
-  freeCamera ??= createFreeCamera({ camera, ground });
+useSceneFrame(({ delta }) => {
+  const activeCamera = camera.value;
+  if (isHeld || !activeCamera) return;
+  freeCamera ??= createFreeCamera({ camera: activeCamera, ground });
   freeCamera.look(inputState);
   fixedStepLoop.advance(delta);
 }, CAMERA_FRAME_PRIORITY);

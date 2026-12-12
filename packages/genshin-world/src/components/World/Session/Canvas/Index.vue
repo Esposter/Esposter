@@ -10,10 +10,10 @@ import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { PartyHealthChange } from "#src/models/party/PartyHealthChange";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
-import type { WorldCanvasInstance } from "#src/models/world/WorldCanvasInstance";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 import type { ShallowRef } from "vue";
+import type { SceneContext } from "vue-threejs-headless";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
 import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
@@ -89,7 +89,6 @@ interface Props
   questTargetIds: WindriseProps["questClueTargetIds"];
   // The session holds the scene's parts by these refs, which the children are bound to here
   sceneRefs: {
-    canvas: ShallowRef<null | WorldCanvasInstance>;
     character: ShallowRef<InstanceType<typeof WorldCharacter> | null>;
     windrise: ShallowRef<InstanceType<typeof WorldWindrise> | null>;
   };
@@ -111,6 +110,7 @@ const emit = defineEmits<{
   clearCamp: [camp: ClearedCamp];
   clearKitEffects: [];
   coldDamage: [damage: number];
+  context: [context: null | SceneContext];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];
@@ -140,14 +140,17 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
 
 <template>
   <SceneCanvas
-    :ref="sceneRefs.canvas"
     :create-renderer="createSceneRenderer"
     has-shadows
     :pixel-ratio="canvasDpr"
     :render-mode="isPaused ? 'manual' : 'always'"
     @error="(error) => emit('error', error)"
   >
-    <WorldSessionLoop @before-loop="(clock) => emit('beforeLoop', clock)" @loop="(clock) => emit('loop', clock)" />
+    <WorldSessionLoop
+      @before-loop="(clock) => emit('beforeLoop', clock)"
+      @context="(sceneContext) => emit('context', sceneContext)"
+      @loop="(clock) => emit('loop', clock)"
+    />
     <ScenePerspectiveCamera
       v-if="cameraPose && cameraRotationXYZ"
       :far="2000"

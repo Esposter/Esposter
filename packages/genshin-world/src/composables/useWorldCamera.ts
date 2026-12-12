@@ -6,8 +6,8 @@ import { computed, watch } from "vue";
 // The camera the world is drawn through: the one the enemies' name tags project through, where it stands in world
 // Metres, which the world's host reads to know where a player is, the rotation a reference holds it still at, and the
 // Frame owed to a canvas the pause was lifted from
-export const useWorldCamera = ({ canvas, checkIsPaused, getCameraPose, origin }: WorldCameraOptions) => {
-  const getCamera = () => canvas.value?.context.camera.value;
+export const useWorldCamera = ({ checkIsPaused, context, getCameraPose, origin }: WorldCameraOptions) => {
+  const getCamera = () => context.value?.camera.value;
   const readCameraPosition = () => {
     const activeCamera = getCamera();
     return activeCamera ? activeCamera.position.clone().add(origin) : origin.clone();
@@ -23,7 +23,7 @@ export const useWorldCamera = ({ canvas, checkIsPaused, getCameraPose, origin }:
   watch(
     checkIsPaused,
     (newIsPaused) => {
-      if (!newIsPaused) canvas.value?.context.advance();
+      if (!newIsPaused) context.value?.advance();
     },
     { flush: "sync" },
   );
