@@ -687,11 +687,11 @@
 - `packages/genshin-world/src/services/weapon` — `reportRefusal.ts`
 - `packages/genshin-world/src/services` — `weekly`, `wildlife`
 - `packages/genshin-world/src/services/wish`, `packages/genshin-world/src/services/world/createBuildingParts.ts`
-- `packages/genshin-world/src/store/session` — `frame.test.ts`, `frame.ts`, `interaction.test.ts`, `interaction.ts`, `itemRooms.fixture.ts`, `records.test.ts`, `records.ts`, `screen.ts`, `session.bench.json`, `session.bench.md`, `session.bench.ts`, `session.fixture.ts`, `session.test.ts`, `session.ts`
-- `packages/genshin-world/src/store/progression` — `achievements.test.ts`, `achievements.ts`, `adventureRank.fixture.ts`, `adventureRank.test.ts`, `adventureRank.ts`, `archive.test.ts`, `archive.ts`, `constellations.ts`, `expedition.ts`, `friendship.fixture.ts`, `friendship.test.ts`, `friendship.ts`, `party.fixture.ts`, `party.test.ts`, `party.ts`, `quests.fixture.ts`, `quests.test.ts`, `quests.ts`, `reputation.ts`
+- `packages/genshin-world/src/store/session` — `frame.test.ts`, `frame.ts`, `interaction.test.ts`, `interaction.ts`, `itemRooms.fixture.ts`, `records.test.ts`, `records.ts`, `save.test.ts`, `save.ts`, `screen.ts`, `session.bench.json`, `session.bench.md`, `session.bench.ts`, `session.fixture.ts`, `session.test.ts`, `session.ts`
+- `packages/genshin-world/src/store/progression` — `achievements.test.ts`, `achievements.ts`, `adventureRank.fixture.ts`, `adventureRank.test.ts`, `adventureRank.ts`, `archive.test.ts`, `archive.ts`, `constellations.ts`, `expedition.ts`, `friendship.fixture.ts`, `friendship.test.ts`, `friendship.ts`, `party.fixture.ts`, `party.test.ts`, `party.ts`, `quests.fixture.ts`, `quests.test.ts`, `quests.ts`, `reputation.ts`, `tips.ts`
 - `packages/genshin-world/src/store/economy` — `cooking.test.ts`, `cooking.ts`, `crafting.ts`, `forge.test.ts`, `forge.ts`, `mail.test.ts`, `mail.ts`, `shop.ts`, `wish.ts`
 - `packages/genshin-world/src/store/world` — `ground.fixture.ts`, `ground.test.ts`, `ground.ts`, `map.test.ts`, `map.ts`, `puzzles.test.ts`, `puzzles.ts`, `restorativePower.test.ts`, `restorativePower.ts`, `statues.test.ts`, `statues.ts`, `weather.ts`
-- `packages/genshin-world/src/store/encounters` — `enemyKindMoves.test.ts`, `enemyKindMoves.ts`, `fishing.ts`, `spiralAbyss.test.ts`, `spiralAbyss.ts`, `trials.test.ts`, `trials.ts`
+- `packages/genshin-world/src/store/encounters` — `camps.test.ts`, `camps.ts`, `enemyKindMoves.test.ts`, `enemyKindMoves.ts`, `fishing.ts`, `spiralAbyss.test.ts`, `spiralAbyss.ts`, `trials.test.ts`, `trials.ts`
 - `packages/genshin-world/src/store/gathering` — `chests.test.ts`, `chests.ts`, `pickups.test.ts`, `pickups.ts`
 - `packages/genshin-world/src/styles`
 - `packages/grid-engine-headless` — `CHANGELOG.md`
