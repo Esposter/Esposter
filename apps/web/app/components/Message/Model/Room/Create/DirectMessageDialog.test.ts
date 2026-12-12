@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomCreateDirectMessageDialog from "#src/components/Message/Model/Room/Create/DirectMessageDialog.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
@@ -6,7 +7,6 @@ import { createUser } from "#src/services/message/user/createUser.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -33,7 +33,7 @@ describe("messageModelRoomCreateDirectMessageDialog", () => {
       onCreateRequested(input);
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageModelRoomCreateDirectMessageDialog, {
+    const component = await mountSuspendedInHost(MessageModelRoomCreateDirectMessageDialog, {
       attachTo: document.body,
       props: { modelValue: true },
     });

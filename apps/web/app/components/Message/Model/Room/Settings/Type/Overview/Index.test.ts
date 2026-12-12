@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { UpdateRoomInput } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeOverviewIndex from "#src/components/Message/Model/Room/Settings/Type/Overview/Index.vue";
 import MessageModelRoomSettingsTypeOverviewSlowmodeField from "#src/components/Message/Model/Room/Settings/Type/Overview/SlowmodeField.vue";
 import MessageModelRoomSettingsTypeOverviewTopicField from "#src/components/Message/Model/Room/Settings/Type/Overview/TopicField.vue";
@@ -10,7 +11,6 @@ import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomStore } from "#src/store/message/room/index";
 import { omitUndefined } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 
@@ -24,8 +24,13 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.readRoomCategories.query(() => []);
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewIndex, { props: { room } });
-    await component.setProps({ room: { ...room, topic: "a" } });
+    // The panel is mounted under a parent that owns its room, since a host's props cannot be changed after mounting
+    const mountedRoom = ref(room);
+    const component = await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelRoomSettingsTypeOverviewIndex, { room: mountedRoom.value }) }),
+    );
+    mountedRoom.value = { ...room, topic: "a" };
+    await flushPromises();
 
     expect(component.findComponent(MessageModelRoomSettingsTypeOverviewTopicField).get("input").element.value).toBe(
       "a",
@@ -40,7 +45,7 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
     trpcMsw.room.category.readRoomCategories.query(() => {
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewIndex, { props: { room } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeOverviewIndex, { props: { room } });
     await flushPromises();
 
     expect(component.text()).toMatchInlineSnapshot(
@@ -61,8 +66,12 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
       resolveSaved();
       return { ...room, ...omitUndefined(input) };
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewIndex, { props: { room } });
-    await component.setProps({ room: { ...room, topic: "a" } });
+    const mountedRoom = ref(room);
+    const component = await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelRoomSettingsTypeOverviewIndex, { room: mountedRoom.value }) }),
+    );
+    mountedRoom.value = { ...room, topic: "a" };
+    await flushPromises();
     const slowmodeInput = component.findComponent(MessageModelRoomSettingsTypeOverviewSlowmodeField).get("input");
     await slowmodeInput.setValue("1");
     await slowmodeInput.trigger("focusout");
@@ -97,7 +106,7 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
     assert.exists(storedRoom);
 
     // The dialog hands the panel the room the store holds at each render, so a saved topic reaches the panel's prop
-    const component = await mountSuspended(
+    const component = await mountSuspendedInHost(
       defineComponent({
         render: () =>
           h(MessageModelRoomSettingsTypeOverviewIndex, {

@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomEmojiNameField from "#src/components/Message/Model/Room/Emoji/NameField.vue";
 import { SuggestionTrigger } from "#src/models/shared/SuggestionTrigger";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("messageModelRoomEmojiNameField", () => {
@@ -12,7 +12,7 @@ describe("messageModelRoomEmojiNameField", () => {
     expect.hasAssertions();
 
     const modelValue = "";
-    const component = await mountSuspended(MessageModelRoomEmojiNameField, {
+    const component = await mountSuspendedInHost(MessageModelRoomEmojiNameField, {
       props: { modelValue, "onUpdate:modelValue": noop },
     });
     const input = component.get("input");

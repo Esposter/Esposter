@@ -1,11 +1,12 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeRoleEditor from "#src/components/Message/Model/Room/Settings/Type/Role/Editor.vue";
 import MessageModelRoomSettingsTypeRolePermissionList from "#src/components/Message/Model/Room/Settings/Type/Role/Permission/List.vue";
 import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("messageModelRoomSettingsTypeRoleEditor", () => {
@@ -17,11 +18,16 @@ describe("messageModelRoomSettingsTypeRoleEditor", () => {
   test("shows a permission change another client made to a role the reader has not edited", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeRoleEditor, {
-      props: { role, roomId: role.roomId },
-    });
+    // The editor is mounted under a parent that owns its role, since a host's props cannot be changed after mounting
+    const mountedRole = ref(role);
+    const component = await mountSuspendedInHost(
+      defineComponent({
+        render: () => h(MessageModelRoomSettingsTypeRoleEditor, { role: mountedRole.value, roomId: role.roomId }),
+      }),
+    );
     const permissions = RoomPermission.ReadMessages | RoomPermission.SendMessages;
-    await component.setProps({ role: { ...role, permissions } });
+    mountedRole.value = { ...role, permissions };
+    await flushPromises();
 
     expect(component.findComponent(MessageModelRoomSettingsTypeRolePermissionList).props("modelValue")).toBe(
       permissions,
@@ -41,7 +47,7 @@ describe("messageModelRoomSettingsTypeRoleEditor", () => {
     const roleStore = useRoleStore();
     const { readMyPermissions } = roleStore;
     await readMyPermissions({ roomIds: [role.roomId] });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeRoleEditor, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeRoleEditor, {
       props: { role, roomId: role.roomId },
     });
 

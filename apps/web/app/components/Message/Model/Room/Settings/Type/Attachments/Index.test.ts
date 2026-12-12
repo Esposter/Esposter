@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { RoomInMessage, UpdateRoomInput } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeAttachmentsIndex from "#src/components/Message/Model/Room/Settings/Type/Attachments/Index.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
@@ -9,7 +10,6 @@ import { useAlertStore } from "#src/store/alert";
 import { useRoomStore } from "#src/store/message/room/index";
 import { MimeCategory } from "@esposter/db-schema";
 import { MEBIBYTE, omitUndefined } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
@@ -36,7 +36,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
       // A distinct message per call, so the alert store keeps both instead of refreshing one
       throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: String(saveCount) });
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
     const input = component.get("input");
@@ -76,7 +76,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
 
     assert.exists(storedRoom);
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeAttachmentsIndex, {
       props: { room: storedRoom },
     });
     const enteredMegabytes = String(maxFileSizeBytes / MEBIBYTE + 1);
@@ -106,8 +106,12 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
       resolveSaved();
       return { ...room, ...omitUndefined(input) };
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
-    await component.setProps({ room: { ...room, allowedMimeCategories: [MimeCategory.Audio] } });
+    // The panel is mounted under a parent that owns its room, since a host's props cannot be changed after mounting
+    const mountedRoom = ref(room);
+    const component = await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelRoomSettingsTypeAttachmentsIndex, { room: mountedRoom.value }) }),
+    );
+    mountedRoom.value = { ...room, allowedMimeCategories: [MimeCategory.Audio] };
     const input = component.get("input");
     await input.setValue(String(maxFileSizeBytes / MEBIBYTE + 1));
     await input.trigger("focusout");
@@ -125,7 +129,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
       inputs.push(input);
       return { ...room, ...omitUndefined(input) };
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
     const input = component.get("input");
     await input.setValue(String(maxFileSizeBytes / MEBIBYTE / 2));
     await input.trigger("focusout");

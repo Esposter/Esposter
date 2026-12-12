@@ -2,11 +2,11 @@
 import type { RoomFilterInMessage } from "@esposter/db-schema";
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeWordFilterForm from "#src/components/Message/Model/Room/Settings/Type/WordFilter/Form.vue";
 import MessageModelRoomSettingsTypeWordFilterWordsInput from "#src/components/Message/Model/Room/Settings/Type/WordFilter/WordsInput.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { WordFilterAction } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -43,7 +43,7 @@ describe("messageModelRoomSettingsTypeWordFilterForm", () => {
       resolveUpsertedWords(input.words);
       return createFilter(input.words);
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeWordFilterForm, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeWordFilterForm, {
       props: { filter: createFilter(["a"]), roomId },
     });
     const wordInput = component.get('input[placeholder="Add a word..."]');
@@ -69,7 +69,7 @@ describe("messageModelRoomSettingsTypeWordFilterForm", () => {
       upsertedWords.push(input.words);
       return upsertedWords.length === 1 ? isFirstAnswered : createFilter(input.words);
     });
-    const component = await mountSuspended(MessageModelRoomSettingsTypeWordFilterForm, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeWordFilterForm, {
       props: { filter: createFilter(["a"]), roomId },
     });
     const wordInput = component.get('input[placeholder="Add a word..."]');
@@ -96,7 +96,7 @@ describe("messageModelRoomSettingsTypeWordFilterForm", () => {
     const { promise: isAnswered, resolve: answerSave } = Promise.withResolvers<RoomFilterInMessage>();
     trpcMsw.room.filter.readRoomFilter.query(() => createFilter(["a", "b"]));
     trpcMsw.room.filter.upsertRoomFilter.mutation(() => isAnswered);
-    const component = await mountSuspended(MessageModelRoomSettingsTypeWordFilterForm, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeWordFilterForm, {
       props: { filter: createFilter(["a"]), roomId },
     });
     const wordInput = component.get('input[placeholder="Add a word..."]');

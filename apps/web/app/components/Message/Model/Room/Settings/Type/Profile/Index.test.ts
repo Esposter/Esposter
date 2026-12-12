@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeProfileIndex from "#src/components/Message/Model/Room/Settings/Type/Profile/Index.vue";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -32,7 +32,7 @@ describe("messageModelRoomSettingsTypeProfileIndex", () => {
     const { arriveUserToRooms } = userToRoomStore;
     arriveUserToRooms([userToRoom]);
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeProfileIndex, { props: { room } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeProfileIndex, { props: { room } });
     const input = component.get("input");
     await input.setValue(displayName);
     await input.trigger("keydown", { key: "Enter" });
@@ -56,7 +56,7 @@ describe("messageModelRoomSettingsTypeProfileIndex", () => {
     const { arriveUserToRooms } = userToRoomStore;
     arriveUserToRooms([userToRoom]);
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeProfileIndex, { props: { room } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeProfileIndex, { props: { room } });
     arriveUserToRooms([{ ...userToRoom, displayName: "renamed", version: 1 }]);
     await flushPromises();
     await component.get("input").trigger("focusout");

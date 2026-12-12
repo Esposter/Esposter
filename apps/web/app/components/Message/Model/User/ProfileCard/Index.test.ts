@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { FriendRequestInSocialWithRelations } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelUserProfileCard from "#src/components/Message/Model/User/ProfileCard/Index.vue";
 import { createFriendRequest } from "#src/services/message/user/createFriendRequest.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -23,7 +23,9 @@ describe("messageModelUserProfileCard", () => {
     expect.hasAssertions();
 
     trpcMsw.room.readMutualRooms.query(() => []);
-    const component = await mountSuspended(MessageModelUserProfileCard, { props: { user: { ...user, displayName } } });
+    const component = await mountSuspendedInHost(MessageModelUserProfileCard, {
+      props: { user: { ...user, displayName } },
+    });
     setRouteId(roomId);
     await flushPromises();
 
@@ -37,7 +39,9 @@ describe("messageModelUserProfileCard", () => {
     const { promise: sendAnswered, resolve: answerSend } = Promise.withResolvers<FriendRequestInSocialWithRelations>();
     trpcMsw.room.readMutualRooms.query(() => []);
     trpcMsw.friendRequest.sendFriendRequest.mutation(() => sendAnswered);
-    const component = await mountSuspended(MessageModelUserProfileCard, { props: { user: { ...user, displayName } } });
+    const component = await mountSuspendedInHost(MessageModelUserProfileCard, {
+      props: { user: { ...user, displayName } },
+    });
     setRouteId(roomId);
     await flushPromises();
     const addFriendButton = component.findAll("button").find((button) => button.text() === "Add friend");

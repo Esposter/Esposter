@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import type { ModerationLogInRoom } from "#shared/models/db/room/ModerationLogInRoom";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeAuditLogListItem from "#src/components/Message/Model/Room/Settings/Type/AuditLog/ListItem.vue";
 import UiItemContent from "#src/components/Ui/ItemContent.vue";
 import { UNKNOWN_USER_NAME } from "#src/services/message/constants";
 import { AdminActionType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -28,7 +28,7 @@ describe("messageModelRoomSettingsTypeAuditLogListItem", () => {
       updatedAt: new Date(0),
       version: 0,
     };
-    const component = await mountSuspended(MessageModelRoomSettingsTypeAuditLogListItem, { props: { item } });
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeAuditLogListItem, { props: { item } });
 
     expect(component.findComponent(UiItemContent).props("title")).toBe(
       `${AdminActionType.Warn} — ${UNKNOWN_USER_NAME} acted on ${UNKNOWN_USER_NAME}`,

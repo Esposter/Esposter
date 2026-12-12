@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { InviteInMessageWithCreator } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomInviteEditButton from "#src/components/Message/Model/Room/Invite/EditButton.vue";
 import MessageModelRoomInviteRow from "#src/components/Message/Model/Room/Invite/Row.vue";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -8,7 +9,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -44,7 +44,9 @@ describe("messageModelRoomInviteRow", () => {
       const roleStore = useRoleStore();
       const { readMyPermissions } = roleStore;
       await readMyPermissions({ roomIds: [roomId] });
-      const component = await mountSuspended(MessageModelRoomInviteRow, { props: { invite, isCreator: true, roomId } });
+      const component = await mountSuspendedInHost(MessageModelRoomInviteRow, {
+        props: { invite, isCreator: true, roomId },
+      });
 
       expect(component.findComponent(MessageModelRoomInviteEditButton).exists()).toBe(isOffered);
     },

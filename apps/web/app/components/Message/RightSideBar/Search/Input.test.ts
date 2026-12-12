@@ -2,12 +2,12 @@
 import type { searchMessagesInputSchema } from "#shared/models/db/message/SearchMessagesInput";
 import type { z } from "zod";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageRightSideBarSearchInput from "#src/components/Message/RightSideBar/Search/Input.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useSearchMessageStore } from "#src/store/message/search/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { DEFAULT_PAGE_LIMIT, FilterType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -59,7 +59,7 @@ describe("messageRightSideBarSearchInput", () => {
         userId: v7(),
       };
     });
-    const component = await mountSuspended(MessageRightSideBarSearchInput);
+    const component = await mountSuspendedInHost(MessageRightSideBarSearchInput);
     setRouteId(roomId);
     const searchMessageStore = useSearchMessageStore();
     const { searchQuery, selectedFilters } = storeToRefs(searchMessageStore);

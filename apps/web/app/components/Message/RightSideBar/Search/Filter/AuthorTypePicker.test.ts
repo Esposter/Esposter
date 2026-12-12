@@ -2,13 +2,13 @@
 
 import type { SerializableValue } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import AuthorTypePicker from "#src/components/Message/RightSideBar/Search/Filter/AuthorTypePicker.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { FilterTypeAuthorType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 describe("authorTypePicker", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -17,7 +17,8 @@ describe("authorTypePicker", () => {
     test("is a named list and selects an author type", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(AuthorTypePicker, { attachTo: document.body });
+      const onSelect = vi.fn<(value: SerializableValue) => void>();
+      const component = await mountSuspendedInHost(AuthorTypePicker, { attachTo: document.body, attrs: { onSelect } });
       const list = component.get('[role="list"]');
       const firstOption = list.get("button");
       firstOption.element.focus();
@@ -32,7 +33,7 @@ describe("authorTypePicker", () => {
 
       await secondOption.trigger("click");
 
-      expect(component.emitted<[SerializableValue]>("select")).toStrictEqual([[FilterTypeAuthorType.Webhook]]);
+      expect(onSelect).toHaveBeenCalledExactlyOnceWith(FilterTypeAuthorType.Webhook);
 
       component.unmount();
     });

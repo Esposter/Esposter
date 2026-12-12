@@ -1,9 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeOverviewSlowmodeField from "#src/components/Message/Model/Room/Settings/Type/Overview/SlowmodeField.vue";
 import { MAX_SLOWMODE_MS } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
+// The update the field emits is recorded through a listener, since the mounted field is the host's child and holds no
+// Emitted events of its own
 describe("messageModelRoomSettingsTypeOverviewSlowmodeField", () => {
   // The model only emits when the value changes, so the field starts enabled and every case below moves it
   const modelValue = Temporal.Duration.from({ seconds: 5 }).total("milliseconds");
@@ -14,14 +16,16 @@ describe("messageModelRoomSettingsTypeOverviewSlowmodeField", () => {
   test("resolves a fractional entry to its whole-second duration", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+    const onUpdateModelValue = vi.fn<(modelValue: number) => void>();
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue },
     });
     await component.get("input").setValue("1.5");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([
-      [Temporal.Duration.from({ seconds: 1 }).total("milliseconds")],
-    ]);
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(
+      Temporal.Duration.from({ seconds: 1 }).total("milliseconds"),
+    );
   });
 
   // An entry the field refuses keeps the stored slowmode: the form saves on blur, and a 0 written here would switch
@@ -31,24 +35,28 @@ describe("messageModelRoomSettingsTypeOverviewSlowmodeField", () => {
     async (typedSeconds) => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+      const onUpdateModelValue = vi.fn<(modelValue: number) => void>();
+      const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue },
       });
       await component.get("input").setValue(typedSeconds);
 
-      expect(component.emitted("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
     },
   );
 
   test("turns slowmode off when the field is emptied", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+    const onUpdateModelValue = vi.fn<(modelValue: number) => void>();
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue },
     });
     await component.get("input").setValue("");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([[0]]);
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(0);
   });
 
   // An untruncated display renders the largest storable duration as a fraction of a second, which no whole-second
@@ -56,7 +64,7 @@ describe("messageModelRoomSettingsTypeOverviewSlowmodeField", () => {
   test("displays the largest storable duration as whole seconds within it", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
+    const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeOverviewSlowmodeField, {
       props: { modelValue: MAX_SLOWMODE_MS },
     });
     const displaySeconds = Number(component.get("input").element.value);

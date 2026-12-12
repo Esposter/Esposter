@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeInviteCreateButton from "#src/components/Message/Model/Room/Settings/Type/Invite/CreateButton.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -24,7 +24,9 @@ describe("messageModelRoomSettingsTypeInviteCreateButton", () => {
       const roleStore = useRoleStore();
       const { readMyPermissions } = roleStore;
       await readMyPermissions({ roomIds: [roomId] });
-      const component = await mountSuspended(MessageModelRoomSettingsTypeInviteCreateButton, { props: { roomId } });
+      const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeInviteCreateButton, {
+        props: { roomId },
+      });
 
       expect(component.text()).toBe(isOffered ? "Create invite" : "");
     },

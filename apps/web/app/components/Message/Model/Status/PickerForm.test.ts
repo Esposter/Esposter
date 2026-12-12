@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelStatusPickerForm from "#src/components/Message/Model/Status/PickerForm.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -6,7 +7,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useStatusStore } from "#src/store/message/user/status";
 import { UserStatus } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -48,7 +48,7 @@ describe("messageModelStatusPickerForm", () => {
       storeStatus({ ...storedStatus, status: UserStatus.Idle, version: 1 });
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageModelStatusPickerForm);
+    const component = await mountSuspendedInHost(MessageModelStatusPickerForm);
     await component.get("input").setValue(rejectedMessage);
     await component.get("form").trigger("submit");
     await waitForSynchronizedFunctions();
@@ -67,7 +67,7 @@ describe("messageModelStatusPickerForm", () => {
     const { storeStatus } = statusStore;
     const storedStatus = createStoredStatus(false);
     storeStatus(storedStatus);
-    const component = await mountSuspended(MessageModelStatusPickerForm);
+    const component = await mountSuspendedInHost(MessageModelStatusPickerForm);
     const messageField = component.get("input");
     await messageField.setValue(draftMessage);
     storeStatus({ ...storedStatus, isConnected: true, version: 1 });
@@ -86,7 +86,7 @@ describe("messageModelStatusPickerForm", () => {
       throw TEST_TRPC_ERROR;
     });
     trpcMsw.user.upsertStatus.mutation(upsertStatus);
-    const component = await mountSuspended(MessageModelStatusPickerForm);
+    const component = await mountSuspendedInHost(MessageModelStatusPickerForm);
     await component.get("form").trigger("submit");
     await flushPromises();
 
