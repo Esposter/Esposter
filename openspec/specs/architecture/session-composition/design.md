@@ -37,7 +37,7 @@ flowchart TD
 | `packages/genshin-world/src/store/session/interaction.ts`       | A source that runs the entries its features register                                                       |
 | `packages/genshin-world/src/store/encounters/combat.ts`         | The unit that hands a team's fall to the party-down claims, so it names no arena                           |
 | `packages/genshin-world/src/store/session/partyDown.ts`         | A source that asks the party-down claims its owners register, and falls back to game over                  |
-| `packages/genshin-world/src/store/session/session.ts`           | The store that holds the session context's tables for the units that read them                             |
+| `packages/genshin-world/src/store/session/tables.ts`            | The store that holds the game's tables, which the root fills before any other store starts                 |
 
 ## Notes
 
