@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageLinkPreviewConfirmRemoveDialog from "#src/components/Message/Model/Message/LinkPreview/ConfirmRemoveDialog.vue";
 import MessageModelMessageLinkPreviewContainer from "#src/components/Message/Model/Message/LinkPreview/Container.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
@@ -8,7 +9,6 @@ import { useLinkPreviewDialogStore } from "#src/store/message/linkPreviewDialog"
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -37,7 +37,7 @@ describe("messageModelMessageLinkPreviewContainer", () => {
       await deleteGate;
       return { ...message, linkPreviewResponse: null, version: 1 };
     });
-    const component = await mountSuspended(MessageModelMessageLinkPreviewConfirmRemoveDialog);
+    const component = await mountSuspendedInHost(MessageModelMessageLinkPreviewConfirmRemoveDialog);
     setRouteId(roomId);
     const dataStore = useDataStore();
     const { getSlice } = dataStore;
@@ -64,18 +64,20 @@ describe("messageModelMessageLinkPreviewContainer", () => {
     expect.hasAssertions();
 
     const message = createOptimisticMessage({ roomId, type: MessageType.Message }, v7());
-    const component = await mountSuspended(MessageModelMessageLinkPreviewContainer, {
+    const component = await mountSuspendedInHost(MessageModelMessageLinkPreviewContainer, {
       props: { linkPreviewResponse, messageId: message.id, roomId: message.roomId },
     });
+    // The hover is the container's own, so it is triggered on the container rather than on the host around it
+    const embed = component.findComponent(MessageModelMessageLinkPreviewContainer);
     const removeButton = component.get('[aria-label="Remove embeds"]');
 
     expect(removeButton.classes()).toContain(hiddenClass);
 
-    await component.trigger("mouseenter");
+    await embed.trigger("mouseenter");
 
     expect(removeButton.classes()).not.toContain(hiddenClass);
 
-    await component.trigger("mouseleave");
+    await embed.trigger("mouseleave");
 
     expect(removeButton.classes()).toContain(hiddenClass);
   });

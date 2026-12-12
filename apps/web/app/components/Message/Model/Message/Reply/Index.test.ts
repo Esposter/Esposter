@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageReply from "#src/components/Message/Model/Message/Reply/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -8,7 +9,6 @@ import { useReplyStore } from "#src/store/message/input/reply";
 import { useUserStore } from "#src/store/message/user/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -20,7 +20,7 @@ describe("messageModelMessageReply", () => {
   const message = "message";
   // The preview of one replied message, read with `currentRoomId` on screen
   const readPreviewText = async (repliedMessage: ClientMessage, currentRoomId: string) => {
-    const component = await mountSuspended(MessageModelMessageReply, {
+    const component = await mountSuspendedInHost(MessageModelMessageReply, {
       props: { messageId: repliedMessage.id, roomId },
     });
     setRouteId(currentRoomId);

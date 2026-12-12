@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageEditor from "#src/components/Message/Model/Message/Editor.vue";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { findButton } from "#src/services/shared/findButton.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -23,8 +23,8 @@ describe("messageModelMessageEditor", () => {
     const roomId = v7();
     const message = createMessage(roomId, "<p>original</p>");
     const onUpdateMode = vi.fn<() => void>();
-    const component = await mountSuspended({
-      render: () => h(MessageModelMessageEditor, { message, "onUpdate:update-mode": onUpdateMode }),
+    const component = await mountSuspendedInHost(MessageModelMessageEditor, {
+      attrs: { message, "onUpdate:update-mode": onUpdateMode },
     });
     await flushPromises();
     const paste = new Event("paste", { bubbles: true, cancelable: true });

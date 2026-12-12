@@ -1,14 +1,14 @@
 // @vitest-environment nuxt
 import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageSuggestionMentionList from "#src/components/Message/Model/Message/Suggestion/MentionList.vue";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 const getOptionTexts = async (member: MemberInRoom) => {
-  const component = await mountSuspended(MessageModelMessageSuggestionMentionList, {
+  const component = await mountSuspendedInHost(MessageModelMessageSuggestionMentionList, {
     props: { command: noop, items: [member], query: "" },
   });
   return component.findAll('[role="option"]').map((option) => option.text());

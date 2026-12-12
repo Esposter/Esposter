@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { ScheduledRoomMessage } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageInputScheduledMessageJobDialog from "#src/components/Message/Model/Message/Input/ScheduledMessageJobDialog.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -9,7 +10,6 @@ import { useScheduledMessageJobDialogStore } from "#src/store/message/input/sche
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { ScheduledMessageJobType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
@@ -25,7 +25,7 @@ describe("messageModelMessageInputScheduledMessageJobDialog", () => {
     const scheduledMessageJobDialogStore = useScheduledMessageJobDialogStore();
     const { open } = scheduledMessageJobDialogStore;
     open(ScheduledMessageJobType.ScheduledMessage);
-    const component = await mountSuspended(MessageModelMessageInputScheduledMessageJobDialog, {
+    const component = await mountSuspendedInHost(MessageModelMessageInputScheduledMessageJobDialog, {
       attachTo: document.body,
     });
     setRouteId(room.id);

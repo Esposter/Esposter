@@ -1,11 +1,12 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageList from "#src/components/Message/Model/Message/List/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { useDataStore } from "#src/store/message/data";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
-import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -34,7 +35,7 @@ describe("messageModelMessageList", () => {
     expect.hasAssertions();
 
     // The room and its messages are set inside the mount, so the rows' async message components load within it
-    const component = await mountSuspended(
+    const component = await mountSuspendedInHost(
       defineComponent({
         setup: () => {
           setRouteId(roomId);

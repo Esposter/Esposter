@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageInputSlashCommandParameters from "#src/components/Message/Model/Message/Input/SlashCommandParameters/Index.vue";
 import { SlashCommandType } from "#src/models/message/slashCommands/SlashCommandType";
 import { COMMAND_INPUT_INDEX } from "#src/services/message/slashCommands/constants";
@@ -7,7 +8,6 @@ import { useInputStore } from "#src/store/message/input/index";
 import { useSlashCommandStore } from "#src/store/message/input/slashCommand";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -20,7 +20,9 @@ describe("messageModelMessageInputSlashCommandParameters", () => {
   // A room's store is keyed by the room in the route, which mounting resets, so the room is set after the mount. The
   // Row is attached to the document, since a keystroke in a detached tree never reaches the window's listeners
   const mountWithPendingCommand = async () => {
-    const component = await mountSuspended(MessageModelMessageInputSlashCommandParameters, { attachTo: document.body });
+    const component = await mountSuspendedInHost(MessageModelMessageInputSlashCommandParameters, {
+      attachTo: document.body,
+    });
     setRouteId(roomId);
     const slashCommandStore = useSlashCommandStore();
     const { setPendingSlashCommand } = slashCommandStore;

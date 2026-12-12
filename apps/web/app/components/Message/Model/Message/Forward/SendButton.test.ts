@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageForwardSendButton from "#src/components/Message/Model/Message/Forward/SendButton.vue";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useForwardStore } from "#src/store/message/input/forward";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -34,7 +34,7 @@ describe("messageModelMessageForwardSendButton", () => {
       return isAnswered;
     });
     const forward = createMessage(roomId);
-    const sentDialog = await mountSuspended(MessageModelMessageForwardSendButton, { props: { forward } });
+    const sentDialog = await mountSuspendedInHost(MessageModelMessageForwardSendButton, { props: { forward } });
     setRouteId(roomId);
     const forwardStore = useForwardStore();
     const { roomIds } = storeToRefs(forwardStore);
@@ -42,7 +42,7 @@ describe("messageModelMessageForwardSendButton", () => {
     await flushPromises();
     clickSend(sentDialog);
     sentDialog.unmount();
-    const reopenedDialog = await mountSuspended(MessageModelMessageForwardSendButton, { props: { forward } });
+    const reopenedDialog = await mountSuspendedInHost(MessageModelMessageForwardSendButton, { props: { forward } });
     setRouteId(roomId);
     await flushPromises();
     clickSend(reopenedDialog);

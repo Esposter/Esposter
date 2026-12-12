@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageTypeIndex from "#src/components/Message/Model/Message/Type/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { MessageType } from "@esposter/db-schema";
 import { getZonedDateTime } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -38,7 +38,7 @@ describe("messageModelMessageTypeIndex", () => {
     expect.hasAssertions();
 
     vi.setSystemTime(createdAt);
-    const component = await mountSuspended(MessageModelMessageTypeIndex, {
+    const component = await mountSuspendedInHost(MessageModelMessageTypeIndex, {
       props: { creator, message: createMessage(false) },
     });
 
@@ -49,7 +49,7 @@ describe("messageModelMessageTypeIndex", () => {
     expect.hasAssertions();
 
     vi.setSystemTime(createdAt);
-    const component = await mountSuspended(MessageModelMessageTypeIndex, {
+    const component = await mountSuspendedInHost(MessageModelMessageTypeIndex, {
       props: { creator, message: createMessage(true) },
     });
 
@@ -60,7 +60,7 @@ describe("messageModelMessageTypeIndex", () => {
     expect.hasAssertions();
 
     vi.setSystemTime(createdAt);
-    const component = await mountSuspended(MessageModelMessageTypeIndex, {
+    const component = await mountSuspendedInHost(MessageModelMessageTypeIndex, {
       props: { creator, message: createMessage(false) },
       slots: { default: editor },
     });
@@ -72,7 +72,7 @@ describe("messageModelMessageTypeIndex", () => {
     expect.hasAssertions();
 
     vi.setSystemTime(createdAt);
-    const component = await mountSuspended(MessageModelMessageTypeIndex, {
+    const component = await mountSuspendedInHost(MessageModelMessageTypeIndex, {
       props: { creator, message: createMessage(true) },
       slots: { default: editor },
     });

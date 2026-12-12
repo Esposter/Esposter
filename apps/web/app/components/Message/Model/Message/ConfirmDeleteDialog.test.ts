@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageConfirmDeleteDialog from "#src/components/Message/Model/Message/ConfirmDeleteDialog.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
@@ -10,7 +11,6 @@ import { useMessageDialogStore } from "#src/store/message/dialog";
 import { useUserStore } from "#src/store/message/user/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -32,7 +32,10 @@ describe("messageModelMessageConfirmDeleteDialog", () => {
       await deleteReleased;
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageModelMessageConfirmDeleteDialog, { shallow: true });
+    // Only the confirm dialog is stubbed: a shallow mount would stub the component under test, now the host's child
+    const component = await mountSuspendedInHost(MessageModelMessageConfirmDeleteDialog, {
+      global: { stubs: { UiConfirmDialog: true } },
+    });
     setRouteId(roomId);
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
