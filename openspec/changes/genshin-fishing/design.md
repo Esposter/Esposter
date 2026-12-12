@@ -72,7 +72,7 @@ packages/genshin-world/src/
 | `packages/genshin-world/src/services/inventory/addInventoryItem.ts`            | Each reward item, into the bag                            |
 | `packages/genshin-world/src/models/screen/ScreenKind.ts`                       | Gains the fishing view                                    |
 | `packages/genshin-world/src/services/fishing/stepFishingCast.ts`               | Steps the cast's bite, reel and zone                      |
-| `packages/genshin-world/src/composables/useWorldFishing.ts`                    | Holds the cast and the fishing loop                       |
+| `packages/genshin-world/src/store/encounters/fishing.ts`                       | Holds the cast and the fishing loop                       |
 | `packages/genshin-world/src/components/Fishing/Screen/Index.vue`               | The fishing view's tension bar                            |
 
 ## Sources
