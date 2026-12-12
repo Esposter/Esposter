@@ -10,6 +10,7 @@ import {
   TEST_THIRD_ID,
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStylePanel from "#src/components/PageBuilder/Email/StylePanel.vue";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
@@ -21,7 +22,6 @@ import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
@@ -116,7 +116,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
     const labels = component.findAll("label").map((label) => label.text());
 
     expect(component.text()).not.toContain("Style state");
@@ -154,7 +154,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
     const getFontSizeInput = () => {
       const forId = component
         .findAll("label")
@@ -183,7 +183,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
     await chooseFile(component.getComponent(PageBuilderMediaField), new File([], "a", { type: MimeType.Png }));
     await flushPromises();
     await nextTick();
@@ -205,7 +205,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
 
     expect(getSectorTitle(component, "font-size")).toBe("Typography");
     expect(getSectorTitle(component, "padding")).toBe("Spacing");
@@ -221,7 +221,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
     const sectorTitles = component.findAll("button").map((button) => button.text());
 
     expect(sectorTitles).toMatchInlineSnapshot(`
@@ -251,7 +251,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId: TEST_ID } });
 
     expect(getSectorTitle(component, "href")).toBe("Other");
   });
@@ -271,7 +271,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
     await flushPromises();
 
     const select = component.findComponent(PageBuilderFilePicker).findComponent(UiSelect);
@@ -294,7 +294,7 @@ describe("pageBuilderEmailStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderEmailStylePanel, { props: { resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
     await flushPromises();
     await chooseOption(component.getComponent(PageBuilderFilePicker), TEST_URL);
     await flushPromises();

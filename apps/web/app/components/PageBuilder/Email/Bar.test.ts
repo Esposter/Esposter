@@ -2,6 +2,7 @@
 import type { EditorFinding } from "#src/models/editor/EditorFinding";
 
 import { TEST_ID } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailBar from "#src/components/PageBuilder/Email/Bar.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
 import { EditorFindingSeverity } from "#src/models/editor/EditorFindingSeverity";
@@ -10,14 +11,13 @@ import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, onTestFinished, test } from "vitest";
 
 const getNodeTitle = (nodeId: string) => nodeId;
 const mountBar = async (findings: EditorFinding[] = []) => {
-  const component = await mountSuspended(PageBuilderEmailBar, {
+  const component = await mountSuspendedInHost(PageBuilderEmailBar, {
     attachTo: document.body,
     props: { error: "", findings, getNodeTitle, modelValue: EmailView.Design, resourceId: TEST_ID },
   });
