@@ -55,11 +55,11 @@ import { createSeededRandom, createStamina, LocomotionState } from "genshin-engi
 import { defineStore } from "pinia";
 import { computed, markRaw, shallowReactive, watch } from "vue";
 
-// The combat of the party the player fields: the kit context the character on the field steps in, with the enemies the
-// World holds and the kit's effects on the team. A defeat places its drops and counts toward the quests, and a team that
-// Falls is handed to the party-down claims, which the game over screen takes when none does. The store is built once the
-// Tables, the party and the statues are read, and its start rebuilds the session's state in place, so a session leaves
-// Nothing behind for the next one
+// The combat of the party the player fields: the kit context the character on the field steps in, with the enemies
+// The World holds and the kit's effects on the team. A defeat places its drops and counts toward the quests, and a team
+// That falls is handed to the party-down claims, which the game over screen takes when none does. The store is built
+// Once the tables, the party and the statues are read, and its start rebuilds the session's state in place, so a
+// Session leaves nothing behind for the next one
 export const useWorldCombatStore = defineStore("world/combat", () => {
   const worldTablesStore = useWorldTablesStore();
   const worldPartyStore = useWorldPartyStore();
@@ -136,9 +136,12 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
         IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER,
       ),
     );
-  // The state a session builds as it starts, with the character on the field standing at the origin, its enemies written
-  // In as their Camps load and as they die, and its random source the world's one seeded source, so a session's rolls
-  // Repeat. The start builds it afresh, so nothing a session left reaches the next
+  // Reactive as a shallow object, so the HUD's Max HP follows the team's effects as they start and lapse. It is built
+  // Once and never replaced, so the HUD's computed reads the object the kit context holds in every session
+  const kitEffectState = shallowReactive<KitEffectState>({ effects: [] });
+  // The state a session builds as it starts, with the character on the field standing at the origin, its enemies
+  // Written in as their camps load and as they die, and its random source the world's one seeded source, so a
+  // Session's rolls repeat. The start builds it afresh, so nothing a session left reaches the next
   const createKitSession = (startingCombatant: Combatant) => ({
     activeCombatant: startingCombatant,
     body: { facing: 0, height: 0, position: { x: 0, z: 0 } },
@@ -146,14 +149,12 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
     enemyTables: worldTablesStore.enemyTables,
     expiredEffects: [],
     isSkillHeld: false,
-    // Reactive as a shallow object, so the HUD's Max HP follows the team's effects as they start and lapse
-    kitEffectState: shallowReactive<KitEffectState>({ effects: [] }),
+    levelCoefficientTables: worldTablesStore.statTables.levelCoefficientTables,
     locomotionState: LocomotionState.Idle,
     oreStrikes: [],
     outbox: [],
     random: createSeededRandom(WORLD_RANDOM_SEED),
     reactionTriggers: [],
-    levelCoefficientTables: worldTablesStore.statTables.levelCoefficientTables,
     stamina: createStaminaPool(),
     strikes: [],
     wildlifeList: worldTablesStore.wildlifePlaces.map((wildlifePlace) => createWildlife(wildlifePlace)),
@@ -164,6 +165,7 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
     get characterIdCombatantMap() {
       return characterIdCombatantMap.value;
     },
+    kitEffectState,
     party,
     placeWildlifeDrops: (wildlife, droppedItems) => {
       placeWorldDrops({ id: wildlife.id, position: wildlife.position }, droppedItems);
@@ -305,6 +307,8 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
   // Registers the steps and the listeners the combat runs, which the frame and the session clear as each session stops
   const start = () => {
     Object.assign(kitContext, createKitSession(getStartingCombatant()));
+    // The effect state is kept across sessions, so its effects are cleared in place for the HUD to see the change
+    clearKitEffects();
     pendingBossAttacks = [];
     register(WorldFrameSlot.BossMoves, () => {
       const attacks = pendingBossAttacks;

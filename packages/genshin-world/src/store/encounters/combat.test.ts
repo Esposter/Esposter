@@ -125,6 +125,28 @@ describe(useWorldCombatStore, () => {
     expect(hudMember.value?.maxHealth).toStrictEqual(unbuffedMaxHealth);
   });
 
+  test("a second session's HUD shows its own Max HP, not the one the first session's buff left behind", () => {
+    expect.hasAssertions();
+
+    const { worldCombatStore } = startTestWorldCombat();
+    const { hudMember } = storeToRefs(worldCombatStore);
+    const unbuffedMaxHealth = hudMember.value?.maxHealth;
+    assert(unbuffedMaxHealth !== undefined);
+    const BUFF_AMOUNT = 1;
+    buffKitMember(worldCombatStore.kitContext.kitEffectState, TRAVELER_CHARACTER_ID, {
+      amount: BUFF_AMOUNT,
+      attribute: Attribute.Health,
+      secondsRemaining: 1,
+    });
+
+    expect(hudMember.value?.maxHealth).toStrictEqual(unbuffedMaxHealth + BUFF_AMOUNT);
+
+    // The next session starts over the same store, and the buff has lapsed with the first session
+    worldCombatStore.start();
+
+    expect(hudMember.value?.maxHealth).toStrictEqual(unbuffedMaxHealth);
+  });
+
   test("a team that falls with no claim to take it opens game over, which offers revive at the nearest waypoint", () => {
     expect.hasAssertions();
 
