@@ -173,6 +173,18 @@ A load step waited for the page's frame request for two seconds at most (`FRAME_
 
 Five runs of the untouched tree against a baseline written by the same harness: LoginScreen 0.0000 and PropsFixture 0.0000 in five of five. WorldScreen 0.0069, 0.0523, 0.0654, 0.0067 and 0.0952 percent (3.9 to 15.4 percent of pixels). The WorldScreen split between about 0.007 and about 0.05 to 0.10 remains and its source is not isolated, so it is the floor this change measured rather than a removed cause. Pairwise, the five WorldScreen captures differ by 0.0008 to 0.0962 percent (0.5 to 16.1 percent of pixels), the largest pairs being run five against runs one and four. The bound stays at 0.1 because the largest run is 0.0952: it is not lowered further, and it is not raised. The largest pair sits at the bound, so a sixth run may read past it, and that is the gate's floor rather than a margin.
 
+#### Desktop compare at the queue's tip
+
+`genshin:parity scenes compare` on the desktop GPU, from `scripts/` of a worktree at `c6badafd21`, against the baselines and the 0.1 WorldScreen bound. LoginScreen reads 0.0000 percent with no pixel differing, PropsFixture 0.0000 percent with no pixel differing, and WorldScreen 0.0449 percent, with 11.58 percent of pixels differing, inside the bound. The page's console logs `Temporal error: Expected finite integer` from `@vite/client` during the run; the figures above are the scene captures' own.
+
+#### Five pinned runs at the queue's tip
+
+Five `scenes compare` runs on the desktop GPU at the queue's tip (`c6badafd21`), each run's captures kept beside the others. Against the baselines, WorldScreen reads 0.0805, 0.0800, 0.0477, 0.0945 and 0.0955 percent (14.90, 14.87, 11.53, 15.33 and 15.52 percent of pixels). LoginScreen and PropsFixture read 0.0000 with no pixel differing in every run, and their captures are byte-identical across the five runs and to their baselines (LoginScreen `82fe30c2`, PropsFixture `36e28207`).
+
+Pairwise, the five WorldScreen captures differ by 0.0030 to 0.1093 percent. The largest pairs are runs three against four and five, at 0.1093 percent (16.3 percent of pixels), and runs one against three and two against three sit at 0.085 to 0.086. The criterion of task 1.6, every pair under a tenth of the bound, is 0.01, so it is not met. The bound stays at 0.1: the largest run is 0.0955, so 0.1 is still the smallest round bound above every run, and no run of this tree exceeds it.
+
+Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the source of that spread is not isolated, so task 1.6b's pin is not found.
+
 #### Login batch on the fixed harness
 
 The converted Login (`Login/Screen`, `Login/Scene`, and the post pipeline's host) is the conversion the batch record accepts as B3. Its canvas wrapper took the package's inline `position: relative` over the host's class rule, so it had no box and some runs drew no scene: a black frame with only the interface, 37.85 percent of `LoginScreen` differing. The host now gives the wrapper `height: 100%` and `width: 100%` and leaves its position to the package. The first five-run attempt on the fixed harness was void: two `scenes compare` series overlapped on one parity page, and its captures were discarded.
