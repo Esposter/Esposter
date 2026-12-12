@@ -11,9 +11,11 @@ import { defineComponent, getCurrentInstance, h, ref } from "vue";
 // uses. Its root is an element, since a Vapor child has no subtree for the utilities to walk
 // @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the host once @vue/test-utils can mount a Vapor root
 // @TODO: https://github.com/nuxt/test-utils/issues/1912 — and once mountSuspended accepts a Vapor root
-export const mountSuspendedInHost = (
-  component: Component,
-  options?: Parameters<typeof mountSuspended<Component>>[1],
+// The component is generic over its own type, so a generic SFC's typed slots and props reach the mount's options. The host
+// is typed as the component only so its wrapper keeps that component's result type; the host itself is what mounts
+export const mountSuspendedInHost = <TComponent extends object>(
+  component: TComponent,
+  options?: Parameters<typeof mountSuspended<TComponent>>[1],
 ) => {
   const host = defineComponent({
     inheritAttrs: false,
@@ -21,10 +23,10 @@ export const mountSuspendedInHost = (
       // The attrs the setup context hands over belong to the mount's wrapper, which a setProps never reaches: mountSuspended
       // clones this host and renders the clone with the props and setProps it owns, so the host reads the clone's own attrs
       const instance = getCurrentInstance();
-      return () => h("div", [h(component, { ...instance?.attrs }, slots)]);
+      return () => h("div", [h(component as Component, { ...instance?.attrs }, slots)]);
     },
   });
-  return mountSuspended<Component>(host, options);
+  return mountSuspended<TComponent>(host as TComponent, options);
 };
 
 // A parent owns the prop, so a change to the ref reaches the component as its re-render. The ref is returned
