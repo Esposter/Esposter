@@ -1,14 +1,15 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import PdfViewerWatermarkDialog from "#src/components/Pdf/Viewer/WatermarkDialog.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test } from "vitest";
 
 const mountDialog = (viewer = createPdfViewerState()) => {
-  const component = mount(PdfViewerWatermarkDialog, {
+  const component = mountInHost(PdfViewerWatermarkDialog, {
     attachTo: document.body,
     props: { filename: "a.pdf", modelValue: true, viewer },
   });

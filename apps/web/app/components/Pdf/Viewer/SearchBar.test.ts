@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import PdfViewerSearchBar from "#src/components/Pdf/Viewer/SearchBar.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
-const mountSearchBar = (viewer = createPdfViewerState()) => mount(PdfViewerSearchBar, { props: { viewer } });
+const mountSearchBar = (viewer = createPdfViewerState()) => mountInHost(PdfViewerSearchBar, { props: { viewer } });
 
 describe("pdfViewerSearchBar", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {

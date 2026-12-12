@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 import type { PdfOutline } from "vue-pdfjs-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import PdfViewerOutline from "#src/components/Pdf/Viewer/Outline.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 const createNode = (title: string, items: PdfOutline = []): PdfOutline[number] => ({
@@ -21,7 +21,7 @@ const createNode = (title: string, items: PdfOutline = []): PdfOutline[number] =
   url: null,
 });
 const mountOutline = (outline: PdfOutline | undefined) =>
-  mount(PdfViewerOutline, {
+  mountInHost(PdfViewerOutline, {
     props: { viewer: createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>(outline) }) },
   });
 
@@ -34,7 +34,7 @@ describe("pdfViewerOutline", () => {
 
       const chapter = createNode("a");
       const viewer = createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>([chapter]) });
-      const component = mount(PdfViewerOutline, { props: { viewer } });
+      const component = mountInHost(PdfViewerOutline, { props: { viewer } });
       await component
         .findAll("button")
         .find((button) => button.text() === "a")
@@ -48,7 +48,7 @@ describe("pdfViewerOutline", () => {
 
       const link: PdfOutline[number] = { ...createNode("b"), dest: null, url: "https://example.com" };
       const viewer = createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>([link]) });
-      const component = mount(PdfViewerOutline, { props: { viewer } });
+      const component = mountInHost(PdfViewerOutline, { props: { viewer } });
       await component.get("span[style]").trigger("click");
 
       expect(component.findAll("button")).toHaveLength(0);

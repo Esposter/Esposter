@@ -2,6 +2,7 @@
 import type { PdfAnnotationsState, PdfViewerState } from "vue-pdfjs-headless";
 
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { createPdfAnnotationsState } from "#src/components/Pdf/Viewer/createPdfAnnotationsState.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import PdfViewerToolbar from "#src/components/Pdf/Viewer/Toolbar.vue";
@@ -9,7 +10,7 @@ import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { useAlertStore } from "#src/store/alert";
 import { downloadFile } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { err } from "neverthrow";
 import { createPinia, setActivePinia, storeToRefs } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -23,14 +24,23 @@ vi.mock(import("@esposter/shared"), async (importOriginal) => ({
 const mountToolbar = ({
   annotations = createPdfAnnotationsState(),
   isSidebarOpen = true,
+  onUpdateIsSidebarOpen = vi.fn<(isOpen: boolean) => void>(),
+  onWatermark = vi.fn<() => void>(),
   viewer = createPdfViewerState(),
-}: { annotations?: PdfAnnotationsState; isSidebarOpen?: boolean; viewer?: PdfViewerState } = {}) =>
-  mount(PdfViewerToolbar, {
+}: {
+  annotations?: PdfAnnotationsState;
+  isSidebarOpen?: boolean;
+  onUpdateIsSidebarOpen?: (isOpen: boolean) => void;
+  onWatermark?: () => void;
+  viewer?: PdfViewerState;
+} = {}) =>
+  mountInHost(PdfViewerToolbar, {
     props: {
       annotations,
       filename: "a.pdf",
       isSidebarOpen,
-      "onUpdate:isSidebarOpen": vi.fn<(isOpen: boolean) => void>(),
+      "onUpdate:isSidebarOpen": onUpdateIsSidebarOpen,
+      onWatermark,
       viewer,
     },
   });
@@ -73,12 +83,13 @@ describe("pdfViewerToolbar", () => {
     test("the sidebar toggle is pressed while the sidebar is open, and shuts it when pressed", async () => {
       expect.hasAssertions();
 
-      const component = mountToolbar({ isSidebarOpen: true });
+      const onUpdateIsSidebarOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountToolbar({ isSidebarOpen: true, onUpdateIsSidebarOpen });
       const toggle = component.get('[aria-label="Sidebar"]');
       await toggle.trigger("click");
 
       expect(toggle.attributes("aria-pressed")).toBe("true");
-      expect(component.emitted("update:isSidebarOpen")).toStrictEqual([[false]]);
+      expect(onUpdateIsSidebarOpen).toHaveBeenCalledExactlyOnceWith(false);
     });
 
     test("rotating right", async () => {
@@ -104,12 +115,13 @@ describe("pdfViewerToolbar", () => {
     test("download with watermark asks for the text rather than saving", async () => {
       expect.hasAssertions();
 
+      const onWatermark = vi.fn<() => void>();
       const viewer = createPdfViewerState();
-      const component = await openMenu(mountToolbar({ viewer }));
+      const component = await openMenu(mountToolbar({ onWatermark, viewer }));
       await getMenuItem(component, "Download with watermark")?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("watermark")).toHaveLength(1);
+      expect(onWatermark).toHaveBeenCalledExactlyOnceWith();
       expect(viewer.download).not.toHaveBeenCalled();
     });
 

@@ -1,16 +1,16 @@
 // @vitest-environment happy-dom
 import type { PdfComment } from "vue-pdfjs-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import PdfViewerComments from "#src/components/Pdf/Viewer/Comments.vue";
 import { createPdfAnnotationsState } from "#src/components/Pdf/Viewer/createPdfAnnotationsState.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 const mountComments = (comments: PdfComment[] | undefined, viewer = createPdfViewerState()) =>
-  mount(PdfViewerComments, {
+  mountInHost(PdfViewerComments, {
     props: { annotations: createPdfAnnotationsState({ comments: shallowRef(comments) }), viewer },
   });
 
