@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import MessageRightSideBarPane from "#src/components/Message/RightSideBar/Pane.vue";
-import { mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 describe("messageRightSideBarPane", () => {
   const title = "title";
@@ -10,10 +10,12 @@ describe("messageRightSideBarPane", () => {
   test("a pane draws its header above a padded body that scrolls", () => {
     expect.hasAssertions();
 
-    const component = mount(MessageRightSideBarPane, { props: { title }, slots: { default: () => h("p", "a") } });
+    const component = mountInHost(MessageRightSideBarPane, { props: { title }, slots: { default: () => h("p", "a") } });
     const body = component.get("[ui-region-body]");
+    const pane = component.element.firstElementChild;
 
-    expect([...component.element.children]).toStrictEqual([component.get("header").element, body.element]);
+    assert.exists(pane);
+    expect([...pane.children]).toStrictEqual([component.get("header").element, body.element]);
     expect(body.classes()).toStrictEqual(["p-3"]);
   });
 
@@ -22,20 +24,17 @@ describe("messageRightSideBarPane", () => {
   test("a pane's header and footer stay outside the scrolling body", () => {
     expect.hasAssertions();
 
-    const component = mount(MessageRightSideBarPane, {
+    const component = mountInHost(MessageRightSideBarPane, {
       props: { title },
       slots: { default: () => h("p", "a"), footer: () => h("output", "a"), header: () => h("section", "a") },
     });
     const body = component.get("[ui-region-body]");
     const header = component.get("section").element.parentElement;
     const footer = component.get("output").element.parentElement;
+    const pane = component.element.firstElementChild;
 
-    expect([...component.element.children]).toStrictEqual([
-      component.get("header").element,
-      header,
-      body.element,
-      footer,
-    ]);
+    assert.exists(pane);
+    expect([...pane.children]).toStrictEqual([component.get("header").element, header, body.element, footer]);
     expect(body.element.contains(component.get("section").element)).toBe(false);
     expect(body.element.contains(component.get("output").element)).toBe(false);
   });
@@ -44,7 +43,7 @@ describe("messageRightSideBarPane", () => {
   test("a bare pane body keeps the scroll without the padding", () => {
     expect.hasAssertions();
 
-    const component = mount(MessageRightSideBarPane, {
+    const component = mountInHost(MessageRightSideBarPane, {
       props: { isBodyBare: true, title },
       slots: { default: () => h("ul", [h("li", "a")]) },
     });
@@ -55,9 +54,10 @@ describe("messageRightSideBarPane", () => {
   test("closing the pane's title bar emits close", async () => {
     expect.hasAssertions();
 
-    const component = mount(MessageRightSideBarPane, { props: { title } });
+    const onClose = vi.fn<() => void>();
+    const component = mountInHost(MessageRightSideBarPane, { props: { onClose, title } });
     await component.get('[aria-label="Close title"]').trigger("click");
 
-    expect(component.emitted("close")).toStrictEqual([[]]);
+    expect(onClose).toHaveBeenCalledExactlyOnceWith();
   });
 });
