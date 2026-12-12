@@ -7,13 +7,13 @@ import { DatasetOrderDirection } from "#shared/models/dataset/DatasetOrderDirect
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewDatasetBindingForm from "#src/components/Dashboard/Visual/Preview/DatasetBindingForm/Index.vue";
 import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -54,7 +54,9 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       } else secondReferenceReadCount += 1;
       return emptyDataset;
     });
-    const wrapper = await mountSuspended(DashboardVisualPreviewDatasetBindingForm, {
+    const onUpdateModelValue = vi.fn<(binding: undefined | VisualDatasetBinding) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewDatasetBindingForm, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue: undefined },
     });
     const [typeSelect, sourceSelect] = wrapper.getComponent(DatasetReferencePicker).findAllComponents(UiSelect);
@@ -67,10 +69,8 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
     await flushPromises();
     releaseRead();
     await flushPromises();
-    const emittedBindings = wrapper.emitted<[undefined | VisualDatasetBinding]>("update:modelValue");
-    assert.exists(emittedBindings);
 
-    expect(emittedBindings.map(([binding]) => binding?.reference)).toStrictEqual([secondReference]);
+    expect(onUpdateModelValue.mock.calls.map(([binding]) => binding?.reference)).toStrictEqual([secondReference]);
     expect(secondReferenceReadCount).toBe(1);
   });
 
@@ -92,7 +92,7 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
     });
     // The read's request carries the signal its call was given, which is what an abort reaches
     const fetchSpy = vi.spyOn(globalThis, "fetch");
-    const wrapper = await mountSuspended(DashboardVisualPreviewDatasetBindingForm, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewDatasetBindingForm, {
       props: { modelValue: undefined },
     });
     const [typeSelect, sourceSelect] = wrapper.getComponent(DatasetReferencePicker).findAllComponents(UiSelect);
@@ -138,7 +138,7 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       },
       reference: { id: v7(), type: DatasetProviderType.Sheet },
     });
-    const wrapper = await mountSuspended(DashboardVisualPreviewDatasetBindingForm, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewDatasetBindingForm, {
       global: { stubs: { DatasetReferencePicker: true } },
       props: { modelValue: binding },
     });

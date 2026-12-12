@@ -5,9 +5,9 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualTable from "#src/components/Dashboard/Visual/Table.vue";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -37,7 +37,7 @@ describe("dashboardVisualTable", () => {
   test("a table lists each category as a row, and a second press on a header sorts it descending", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardVisualTable, { props: { data, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualTable, { props: { data, visual } });
 
     expect(wrapper.findAll("tbody tr").map((row) => row.findAll("td").map((cell) => cell.text()))).toStrictEqual([
       ["a", "1", "3"],
@@ -58,7 +58,7 @@ describe("dashboardVisualTable", () => {
   test("a totals row leaves averages blank", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardVisualTable, { props: { data, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualTable, { props: { data, visual } });
 
     expect(wrapper.findAll("tfoot td").map((cell) => cell.text())).toStrictEqual(["Total", "3", ""]);
   });

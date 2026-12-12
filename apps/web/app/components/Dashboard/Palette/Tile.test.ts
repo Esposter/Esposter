@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import type { DashboardVisualEmits } from "#src/models/dashboard/DashboardVisualEmits";
 import type { VueWrapper } from "@vue/test-utils";
 
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
@@ -7,6 +8,7 @@ import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { MAX_VISUAL_GROUP_DEPTH } from "#shared/services/dashboard/constants";
 import { createGroupChain } from "#shared/services/dashboard/createGroupChain.test";
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
 import DashboardPaletteTile from "#src/components/Dashboard/Palette/Tile.vue";
 import { DASHBOARD_EDITOR_ROW_HEIGHT, DASHBOARD_NO_COLUMNS } from "#src/services/dashboard/constants";
@@ -15,7 +17,6 @@ import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { CollisionMode, CompactType } from "vue-grid-layout-headless";
@@ -36,7 +37,7 @@ describe("dashboardPaletteTile", () => {
   const cellPoint = { x: 170, y: 10 };
   const outsidePoint = { x: -50, y: -50 };
   const createGrid = async (visuals: Visual[] = [], collision: CollisionMode = CollisionMode.Push) => {
-    const grid = await mountSuspended(DashboardGrid, {
+    const grid = await mountSuspendedInHost(DashboardGrid, {
       attachTo: document.body,
       props: {
         collision,
@@ -75,7 +76,7 @@ describe("dashboardPaletteTile", () => {
     expect.hasAssertions();
 
     loadDashboard();
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Bar },
     });
@@ -94,7 +95,7 @@ describe("dashboardPaletteTile", () => {
     expect.hasAssertions();
 
     loadDashboard([new Visual({ type: VisualType.Card })]);
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Table },
     });
@@ -116,11 +117,11 @@ describe("dashboardPaletteTile", () => {
 
     loadDashboard();
     const grid = await createGrid();
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Bar },
     });
-    await dragTileTo(tile, cellPoint, grid.element);
+    await dragTileTo(tile, cellPoint, grid.get(".dashboard-grid").element);
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -136,7 +137,7 @@ describe("dashboardPaletteTile", () => {
 
     loadDashboard();
     await createGrid();
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Line },
     });
@@ -154,11 +155,11 @@ describe("dashboardPaletteTile", () => {
 
     loadDashboard();
     const grid = await createGrid([new Visual({ h: 4, w: 4, x: 2, y: 0 })], CollisionMode.Prevent);
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Bar },
     });
-    await dragTileTo(tile, cellPoint, grid.element);
+    await dragTileTo(tile, cellPoint, grid.get(".dashboard-grid").element);
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -174,7 +175,7 @@ describe("dashboardPaletteTile", () => {
 
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     loadDashboard([group]);
-    const groupGrid = await mountSuspended(DashboardGrid, {
+    const groupGrid = await mountSuspendedInHost(DashboardGrid, {
       attachTo: document.body,
       attrs: { "data-group-id": group.id },
       props: {
@@ -189,11 +190,11 @@ describe("dashboardPaletteTile", () => {
     onTestFinished(() => {
       groupGrid.unmount();
     });
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Bar },
     });
-    await dragTileTo(tile, cellPoint, groupGrid.element);
+    await dragTileTo(tile, cellPoint, groupGrid.get(".dashboard-grid").element);
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -218,9 +219,10 @@ describe("dashboardPaletteTile", () => {
     const { visuals } = storeToRefs(visualStore);
     const getCells = () => listVisuals(visuals.value).map(({ h, id, w, x, y }) => ({ h, id, w, x, y }));
     const cellsBefore = getCells();
-    const groupGrid = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const groupGrid = await mountSuspendedInHost(DashboardGrid, {
       attachTo: document.body,
-      attrs: { "data-group-id": cappedGroup.id },
+      attrs: { "data-group-id": cappedGroup.id, onCommit },
       props: {
         collision: CollisionMode.Push,
         columnNumber,
@@ -233,13 +235,13 @@ describe("dashboardPaletteTile", () => {
     onTestFinished(() => {
       groupGrid.unmount();
     });
-    const tile = await mountSuspended(DashboardPaletteTile, {
+    const tile = await mountSuspendedInHost(DashboardPaletteTile, {
       attachTo: document.body,
       props: { title: "a", type: VisualType.Group },
     });
-    await dragTileTo(tile, cellPoint, groupGrid.element);
+    await dragTileTo(tile, cellPoint, groupGrid.get(".dashboard-grid").element);
 
-    expect(groupGrid.emitted("commit")).toBeUndefined();
+    expect(onCommit).not.toHaveBeenCalled();
     expect(getCells()).toStrictEqual(cellsBefore);
 
     tile.unmount();

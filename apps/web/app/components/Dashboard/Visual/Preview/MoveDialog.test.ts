@@ -2,11 +2,11 @@
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewMoveDialog from "#src/components/Dashboard/Visual/Preview/MoveDialog.vue";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 // The move writes into the dashboard the store holds, so the test starts from the visuals it names
 const loadDashboard = (visuals: Visual[]) => {
@@ -22,14 +22,18 @@ describe("dashboardVisualPreviewMoveDialog", () => {
     const visual = new Visual({ type: VisualType.Card });
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     loadDashboard([visual, group]);
-    const wrapper = await mountSuspended(DashboardVisualPreviewMoveDialog, { props: { modelValue: true, visual } });
+    const onUpdateModelValue = vi.fn<(modelValue: boolean) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewMoveDialog, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
+      props: { modelValue: true, visual },
+    });
     // The visual's only target is the group, so its option is the one the dialog lists
     await wrapper.get("[ui-item]").trigger("click");
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
     expect({
-      closed: wrapper.emitted("update:modelValue"),
+      closed: onUpdateModelValue.mock.calls,
       layout: visuals.value.map((top) => top.visuals?.map(({ id }) => id)),
     }).toStrictEqual({ closed: [[false]], layout: [[visual.id]] });
   });
@@ -42,7 +46,9 @@ describe("dashboardVisualPreviewMoveDialog", () => {
     const group = new Visual({ type: VisualType.Group, visuals: [groupCard] });
     const visual = new Visual({ type: VisualType.Card, x: 4 });
     loadDashboard([group, visual]);
-    const wrapper = await mountSuspended(DashboardVisualPreviewMoveDialog, { props: { modelValue: true, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewMoveDialog, {
+      props: { modelValue: true, visual },
+    });
     // The visual's only target is the group, so its option is the one the dialog lists
     await wrapper.get("[ui-item]").trigger("click");
     const visualStore = useVisualStore();
@@ -63,7 +69,9 @@ describe("dashboardVisualPreviewMoveDialog", () => {
     const visual = new Visual({ type: VisualType.Card });
     const group = new Visual({ type: VisualType.Group, visuals: [] });
     loadDashboard([visual, group]);
-    const wrapper = await mountSuspended(DashboardVisualPreviewMoveDialog, { props: { modelValue: true, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewMoveDialog, {
+      props: { modelValue: true, visual },
+    });
 
     expect(wrapper.get("[ui-item]").element.parentElement?.parentElement).toBe(wrapper.get("[ui-region-body]").element);
   });

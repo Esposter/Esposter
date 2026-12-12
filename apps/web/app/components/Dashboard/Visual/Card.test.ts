@@ -3,8 +3,8 @@ import type { AxisVisualPropsData } from "#src/models/dashboard/AxisVisualPropsD
 
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualCard from "#src/components/Dashboard/Visual/Card.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("dashboardVisualCard", () => {
@@ -14,7 +14,7 @@ describe("dashboardVisualCard", () => {
     expect.hasAssertions();
 
     const data: AxisVisualPropsData = { series: [{ data: [1000], name }] };
-    const wrapper = await mountSuspended(DashboardVisualCard, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualCard, {
       props: { data, visual: new Visual({ type: VisualType.Card }) },
     });
 
@@ -27,7 +27,7 @@ describe("dashboardVisualCard", () => {
     const data: AxisVisualPropsData = { series: [{ data: [412], name }] };
     const visual = new Visual({ type: VisualType.Card });
     visual.chart.configuration.title = "a";
-    const wrapper = await mountSuspended(DashboardVisualCard, { props: { data, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualCard, { props: { data, visual } });
 
     expect(wrapper.findAll("span").map((span) => span.text())).toStrictEqual(["412", "a"]);
   });

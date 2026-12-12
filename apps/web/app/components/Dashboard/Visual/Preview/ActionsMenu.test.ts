@@ -5,6 +5,7 @@ import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
@@ -15,14 +16,13 @@ import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, onTestFinished, test } from "vitest";
 
 // Each menu is mounted alone, so the rows read are its own and no other visual's menu is open beside it
 const mountMenu = async (visual: Visual, menuDataset?: Dataset) => {
-  const wrapper = await mountSuspended(DashboardVisualPreviewActionsMenu, {
+  const wrapper = await mountSuspendedInHost(DashboardVisualPreviewActionsMenu, {
     attachTo: document.body,
     props: { dataset: menuDataset, visual },
   });

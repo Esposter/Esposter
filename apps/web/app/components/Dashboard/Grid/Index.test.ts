@@ -1,10 +1,13 @@
 // @vitest-environment nuxt
+import type { DashboardVisualEmits } from "#src/models/dashboard/DashboardVisualEmits";
+
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { MAX_VISUAL_GROUP_DEPTH } from "#shared/services/dashboard/constants";
 import { createGroupChain } from "#shared/services/dashboard/createGroupChain.test";
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
 import { DASHBOARD_EDITOR_ROW_HEIGHT, DASHBOARD_NO_COLUMNS } from "#src/services/dashboard/constants";
 import { readTileRectangles } from "#src/services/dashboard/grid/readTileRectangles.test";
@@ -12,7 +15,6 @@ import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPo
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -53,11 +55,13 @@ describe("dashboardGrid", () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     // A DOM without layout has no hit test, so the release hits the grid it was pressed on, as a browser would
-    stubElementAtPoint(wrapper.element);
+    stubElementAtPoint(wrapper.get(".dashboard-grid").element);
     const tile = wrapper.get(".dashboard-grid-tile");
     await tile.trigger("pointerdown", { clientX: 0, clientY: 0, pointerId });
     await tile.trigger("pointermove", { buttons: 1, clientX: columnPitch, clientY: 0, pointerId });
@@ -65,14 +69,14 @@ describe("dashboardGrid", () => {
     const placeholder = wrapper.get(".dashboard-grid-placeholder");
     assert(placeholder.element instanceof HTMLElement);
 
-    expect({ commits: wrapper.emitted("commit"), left: placeholder.element.style.left }).toStrictEqual({
-      commits: undefined,
+    expect({ commits: onCommit.mock.calls, left: placeholder.element.style.left }).toStrictEqual({
+      commits: [],
       left: "170px",
     });
 
     await tile.trigger("pointerup", { clientX: columnPitch * 2, clientY: 0, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 2, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 2, y: 0 }]]]);
   });
 
   // The full-width visual holds the first row, so the target stays in its row
@@ -80,7 +84,7 @@ describe("dashboardGrid", () => {
   test("opening a dashboard", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
       props: {
         collision,
         columnNumber,
@@ -104,7 +108,7 @@ describe("dashboardGrid", () => {
   test("scrolling a published dashboard on a phone", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
       props: { collision, columnNumber, compactType, rowHeight, visuals: [new Visual({ h: 2, w: 2, x: 0, y: 0 })] },
     });
 
@@ -114,7 +118,7 @@ describe("dashboardGrid", () => {
   test("an editable tile takes a touch as its drag, so the page does not scroll under it", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
       props: {
         collision,
         columnNumber,
@@ -133,7 +137,9 @@ describe("dashboardGrid", () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 4, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     const handle = wrapper.get('[data-edge="SouthWest"]');
@@ -141,56 +147,64 @@ describe("dashboardGrid", () => {
     await handle.trigger("pointermove", { buttons: 1, clientX: -columnPitch, clientY: 50, pointerId });
     await handle.trigger("pointerup", { clientX: -columnPitch, clientY: 50, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 3, id: visual.id, w: 3, x: 3, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 3, id: visual.id, w: 3, x: 3, y: 0 }]]]);
   });
 
   test("a touch press on a handle moves the visual", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     // A touch moves the visual, so the release asks which grid is under the pointer, and this DOM has no hit test to
     // Answer
-    stubElementAtPoint(wrapper.element);
+    stubElementAtPoint(wrapper.get(".dashboard-grid").element);
     const handle = wrapper.get('[data-edge="SouthEast"]');
     await handle.trigger("pointerdown", { button: 0, clientX: 0, clientY: 0, pointerId, pointerType: "touch" });
     await handle.trigger("pointermove", { buttons: 1, clientX: columnPitch, clientY: 0, pointerId });
     await handle.trigger("pointerup", { clientX: columnPitch, clientY: 0, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 1, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 1, y: 0 }]]]);
   });
 
   test("shift with the down arrow saves a focused visual one row taller", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowDown", shiftKey: true });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 3, id: visual.id, w: 2, x: 0, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 3, id: visual.id, w: 2, x: 0, y: 0 }]]]);
   });
 
   test("an arrow key that would move a visual past the grid's last column saves nothing", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: columnNumber - 2, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowRight" });
 
-    expect(wrapper.emitted("commit")).toBeUndefined();
+    expect(onCommit).not.toHaveBeenCalled();
   });
 
   test("an arrow key onto another visual under block overlap saves nothing", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: {
         collision: CollisionMode.Prevent,
         columnNumber,
@@ -202,19 +216,21 @@ describe("dashboardGrid", () => {
     });
     await takeOne(wrapper.findAll(".dashboard-grid-tile")).trigger("keydown", { key: "ArrowRight" });
 
-    expect(wrapper.emitted("commit")).toBeUndefined();
+    expect(onCommit).not.toHaveBeenCalled();
   });
 
   test("enter opens the focused visual", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onOpen = vi.fn<(...args: DashboardVisualEmits["open"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onOpen },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "Enter" });
 
-    expect(wrapper.emitted<[Visual]>("open")?.map(([emitted]) => emitted.id)).toStrictEqual([visual.id]);
+    expect(onOpen.mock.calls.map(([emitted]) => emitted.id)).toStrictEqual([visual.id]);
   });
 
   // A body drag released over another grid is handed to it with the group that grid stands for, read from its root. The
@@ -229,14 +245,16 @@ describe("dashboardGrid", () => {
       expect.hasAssertions();
 
       const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-      const wrapper = await mountSuspended(DashboardGrid, {
+      const onTransfer = vi.fn<(...args: DashboardVisualEmits["transfer"]) => void>();
+      const wrapper = await mountSuspendedInHost(DashboardGrid, {
+        attrs: { onTransfer },
         props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
       });
-      const target = await mountSuspended(DashboardGrid, {
+      const target = await mountSuspendedInHost(DashboardGrid, {
         attrs: { "data-group-id": targetGroupId },
         props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [] },
       });
-      stubElementAtPoint(target.element);
+      stubElementAtPoint(target.get(".dashboard-grid").element);
       // The release lands in the target's first cell, past its padding
       const releasePoint = { clientX: 10, clientY: 10 };
       const tile = wrapper.get(".dashboard-grid-tile");
@@ -244,7 +262,7 @@ describe("dashboardGrid", () => {
       await tile.trigger("pointermove", { buttons: 1, ...releasePoint, pointerId });
       await tile.trigger("pointerup", { ...releasePoint, pointerId });
 
-      expect(wrapper.emitted("transfer")).toStrictEqual([
+      expect(onTransfer.mock.calls).toStrictEqual([
         [{ cell: { h: 2, w: 2, x: 0, y: 0 }, id: visual.id, targetGroupId }],
       ]);
     },
@@ -274,14 +292,17 @@ describe("dashboardGrid", () => {
     dashboard.value = new Dashboard({ visuals });
     const getCells = () => listVisuals(visuals).map(({ h, id, w, x, y }) => ({ h, id, w, x, y }));
     const cellsBefore = getCells();
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const onTransfer = vi.fn<(...args: DashboardVisualEmits["transfer"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onTransfer },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [movedGroup] },
     });
-    const target = await mountSuspended(DashboardGrid, {
-      attrs: { "data-group-id": cappedGroup.id },
+    const target = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { "data-group-id": cappedGroup.id, onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [child] },
     });
-    stubElementAtPoint(target.element);
+    stubElementAtPoint(target.get(".dashboard-grid").element);
     // The release lands on the child's cell, past the target's padding
     const releasePoint = { clientX: 10, clientY: 10 };
     const tile = wrapper.get(".dashboard-grid-tile");
@@ -289,8 +310,8 @@ describe("dashboardGrid", () => {
     await tile.trigger("pointermove", { buttons: 1, ...releasePoint, pointerId });
     await tile.trigger("pointerup", { ...releasePoint, pointerId });
 
-    expect(target.emitted("commit")).toBeUndefined();
-    expect(wrapper.emitted("transfer")).toBeUndefined();
+    expect(onCommit).not.toHaveBeenCalled();
+    expect(onTransfer).not.toHaveBeenCalled();
     expect(getCells()).toStrictEqual(cellsBefore);
   });
 
@@ -299,16 +320,18 @@ describe("dashboardGrid", () => {
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
     const other = new Visual({ h: 2, w: 2, x: 2, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual, other] },
     });
-    stubElementAtPoint(wrapper.element);
+    stubElementAtPoint(wrapper.get(".dashboard-grid").element);
     const tile = wrapper.get(".dashboard-grid-tile");
     await tile.trigger("pointerdown", { clientX: 0, clientY: 0, pointerId });
     await tile.trigger("pointermove", { buttons: 1, clientX: columnPitch * 2, clientY: 0, pointerId });
     await tile.trigger("pointerup", { clientX: columnPitch * 2, clientY: 0, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([
+    expect(onCommit.mock.calls).toStrictEqual([
       [
         [
           { h: 2, id: visual.id, w: 2, x: 2, y: 0 },
@@ -323,7 +346,9 @@ describe("dashboardGrid", () => {
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
     const other = new Visual({ h: 2, w: 2, x: 2, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: {
         collision: CollisionMode.Swap,
         columnNumber,
@@ -333,13 +358,13 @@ describe("dashboardGrid", () => {
         visuals: [visual, other],
       },
     });
-    stubElementAtPoint(wrapper.element);
+    stubElementAtPoint(wrapper.get(".dashboard-grid").element);
     const tile = wrapper.get(".dashboard-grid-tile");
     await tile.trigger("pointerdown", { clientX: 0, clientY: 0, pointerId });
     await tile.trigger("pointermove", { buttons: 1, clientX: columnPitch * 2, clientY: 0, pointerId });
     await tile.trigger("pointerup", { clientX: columnPitch * 2, clientY: 0, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([
+    expect(onCommit.mock.calls).toStrictEqual([
       [
         [
           { h: 2, id: other.id, w: 2, x: 0, y: 0 },
@@ -355,7 +380,9 @@ describe("dashboardGrid", () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 2, y: 1 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType: CompactType.None, isEditable: true, rowHeight, visuals: [visual] },
     });
     const handle = wrapper.get('[data-edge="NorthWest"]');
@@ -363,14 +390,16 @@ describe("dashboardGrid", () => {
     await handle.trigger("pointermove", { buttons: 1, clientX: columnPitch * 3, clientY: 150, pointerId });
     await handle.trigger("pointerup", { clientX: columnPitch * 3, clientY: 150, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 1, id: visual.id, w: 1, x: 3, y: 2 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 1, id: visual.id, w: 1, x: 3, y: 2 }]]]);
   });
 
   test("resizing from a side", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 2, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     const handle = wrapper.get('[data-edge="West"]');
@@ -378,14 +407,16 @@ describe("dashboardGrid", () => {
     await handle.trigger("pointermove", { buttons: 1, clientX: -columnPitch, clientY: 0, pointerId });
     await handle.trigger("pointerup", { clientX: -columnPitch, clientY: 0, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: visual.id, w: 3, x: 1, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 2, id: visual.id, w: 3, x: 1, y: 0 }]]]);
   });
 
   test("resizing from a corner", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 1 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType: CompactType.None, isEditable: true, rowHeight, visuals: [visual] },
     });
     const handle = wrapper.get('[data-edge="NorthEast"]');
@@ -393,38 +424,41 @@ describe("dashboardGrid", () => {
     await handle.trigger("pointermove", { buttons: 1, clientX: columnPitch, clientY: -50, pointerId });
     await handle.trigger("pointerup", { clientX: columnPitch, clientY: -50, pointerId });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 3, id: visual.id, w: 3, x: 0, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 3, id: visual.id, w: 3, x: 0, y: 0 }]]]);
   });
 
   test("moving with the arrow keys", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowRight" });
 
-    expect(wrapper.emitted("commit")).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 1, y: 0 }]]]);
+    expect(onCommit.mock.calls).toStrictEqual([[[{ h: 2, id: visual.id, w: 2, x: 1, y: 0 }]]]);
   });
 
   test("a step that changes a sized-to-content visual's height changes nothing", async () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, isAutoHeight: true, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const onCommit = vi.fn<(...args: DashboardVisualEmits["commit"]) => void>();
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
+      attrs: { onCommit },
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
     // The tile's content is measured once it mounts, and that measure is a commit of its own, so the step is read
     // Against it
     await flushPromises();
-    const commits = wrapper.emitted("commit");
-    assert.exists(commits);
-    // The array emitted() returns is the one the wrapper keeps appending to, so the commits are copied before the step
-    const commitsBeforeStep = [...commits];
+    expect(onCommit).toHaveBeenCalled();
+    // The array the spy keeps is the one it keeps appending to, so the commits are copied before the step
+    const commitsBeforeStep = [...onCommit.mock.calls];
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowDown", shiftKey: true });
 
-    expect(wrapper.emitted("commit")).toStrictEqual(commitsBeforeStep);
+    expect(onCommit.mock.calls).toStrictEqual(commitsBeforeStep);
   });
 
   // A sized-to-content visual draws handles only on its sides, so its bottom edge has no handle to drag
@@ -432,7 +466,7 @@ describe("dashboardGrid", () => {
     expect.hasAssertions();
 
     const visual = new Visual({ h: 2, isAutoHeight: true, w: 2, x: 0, y: 0 });
-    const wrapper = await mountSuspended(DashboardGrid, {
+    const wrapper = await mountSuspendedInHost(DashboardGrid, {
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [visual] },
     });
 
@@ -446,7 +480,7 @@ describe("dashboardGrid", () => {
   test("a group is solid to its grid and no other visual type is", async () => {
     expect.hasAssertions();
 
-    await mountSuspended(DashboardGrid, {
+    await mountSuspendedInHost(DashboardGrid, {
       props: { collision, columnNumber, compactType, isEditable: true, rowHeight, visuals: [] },
     });
     const [, getOptions] = takeOne(vi.mocked(useGridLayout).mock.calls);

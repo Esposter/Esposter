@@ -4,13 +4,13 @@ import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { MimeType } from "#shared/models/file/MimeType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardIndex from "#src/components/Dashboard/Index.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
 import { readTileRectangles } from "#src/services/dashboard/grid/readTileRectangles.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CollisionMode, CompactType } from "vue-grid-layout-headless";
@@ -52,7 +52,7 @@ describe("dashboardIndex", () => {
     const readDataset = vi.fn<() => never>();
     trpcMsw.dataset.readDataset.query(readDataset);
     const visual = createSnapshotCard();
-    const wrapper = await mountSuspended(DashboardIndex, {
+    const wrapper = await mountSuspendedInHost(DashboardIndex, {
       props: { collision: CollisionMode.Push, compactType: CompactType.Vertical, visuals: [visual] },
     });
     await flushPromises();
@@ -73,7 +73,7 @@ describe("dashboardIndex", () => {
     expect.hasAssertions();
 
     stubGridWidth(phoneWidth);
-    const wrapper = await mountSuspended(DashboardIndex, {
+    const wrapper = await mountSuspendedInHost(DashboardIndex, {
       props: {
         collision: CollisionMode.Push,
         compactType: CompactType.Vertical,
@@ -97,7 +97,7 @@ describe("dashboardIndex", () => {
     expect.hasAssertions();
 
     const group = new Visual({ type: VisualType.Group, visuals: [createSnapshotCard()] });
-    const wrapper = await mountSuspended(DashboardIndex, {
+    const wrapper = await mountSuspendedInHost(DashboardIndex, {
       props: { collision: CollisionMode.Push, compactType: CompactType.Vertical, visuals: [group] },
     });
     await flushPromises();

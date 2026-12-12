@@ -7,6 +7,7 @@ import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorContent from "#src/components/Dashboard/Editor/Content.vue";
 import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
@@ -18,7 +19,6 @@ import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, describe, expect, test, vi } from "vitest";
@@ -76,8 +76,8 @@ describe("dashboardEditorSettings", () => {
       new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 0 }),
       new Visual({ h: 2, type: VisualType.Card, w: 2, x: 2, y: 0 }),
     ]);
-    const settings = await mountSuspended(DashboardEditorSettings);
-    const editor = await mountSuspended(DashboardEditorContent);
+    const settings = await mountSuspendedInHost(DashboardEditorSettings);
+    const editor = await mountSuspendedInHost(DashboardEditorContent);
     await chooseRadio(settings, "Block overlap");
     stubElementAtPoint(editor.get(".dashboard-grid").element);
     const tile = takeOne(editor.findAll(".dashboard-grid-tile"));
@@ -108,8 +108,8 @@ describe("dashboardEditorSettings", () => {
     expect.hasAssertions();
 
     await loadDashboard([new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 2 })]);
-    const settings = await mountSuspended(DashboardEditorSettings);
-    const editor = await mountSuspended(DashboardEditorContent);
+    const settings = await mountSuspendedInHost(DashboardEditorSettings);
+    const editor = await mountSuspendedInHost(DashboardEditorContent);
     await flushPromises();
     const tile = takeOne(editor.findAll(".dashboard-grid-tile"));
     assert(tile.element instanceof HTMLElement);
@@ -130,7 +130,7 @@ describe("dashboardEditorSettings", () => {
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
-    const wrapper = await mountSuspended(DashboardEditorSettings);
+    const wrapper = await mountSuspendedInHost(DashboardEditorSettings);
     await chooseRadio(wrapper, "Swap places");
     const dashboardStore = useDashboardStore();
     const { dashboard } = storeToRefs(dashboardStore);

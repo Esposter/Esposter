@@ -3,13 +3,13 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualCard from "#src/components/Dashboard/Visual/Card.vue";
 import DashboardVisualIndex from "#src/components/Dashboard/Visual/Index.vue";
 import DashboardVisualTable from "#src/components/Dashboard/Visual/Table.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -31,7 +31,7 @@ describe("dashboardVisualIndex", () => {
       },
       type: VisualType.Table,
     });
-    const wrapper = await mountSuspended(DashboardVisualIndex, { props: { ...gridProps, visual } });
+    const wrapper = await mountSuspendedInHost(DashboardVisualIndex, { props: { ...gridProps, visual } });
     await readAnswered;
     await flushPromises();
 
@@ -42,7 +42,7 @@ describe("dashboardVisualIndex", () => {
   test("a card with no binding shows the demo value", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardVisualIndex, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualIndex, {
       props: { ...gridProps, visual: new Visual({ type: VisualType.Card }) },
     });
 

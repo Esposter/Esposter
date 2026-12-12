@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorVisualFormFields from "#src/components/Dashboard/Editor/VisualFormFields.vue";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 
 describe("dashboardEditorVisualFormFields", () => {
@@ -13,7 +13,7 @@ describe("dashboardEditorVisualFormFields", () => {
   test("editing a card offers its label and its alternative text", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardEditorVisualFormFields, {
+    const wrapper = await mountSuspendedInHost(DashboardEditorVisualFormFields, {
       props: { modelValue: new Visual({ type: VisualType.Card }) },
     });
 
@@ -30,7 +30,7 @@ describe("dashboardEditorVisualFormFields", () => {
   test("editing a table offers no extra settings", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardEditorVisualFormFields, {
+    const wrapper = await mountSuspendedInHost(DashboardEditorVisualFormFields, {
       props: { modelValue: new Visual({ type: VisualType.Table }) },
     });
 
@@ -47,7 +47,7 @@ describe("dashboardEditorVisualFormFields", () => {
     expect.hasAssertions();
 
     const visual = new Visual({ type: VisualType.Bar });
-    const wrapper = await mountSuspended(DashboardEditorVisualFormFields, { props: { modelValue: visual } });
+    const wrapper = await mountSuspendedInHost(DashboardEditorVisualFormFields, { props: { modelValue: visual } });
     const altTextField = wrapper
       .findAllComponents(UiTextField)
       .find((field) => field.props("label") === "Alternative text");

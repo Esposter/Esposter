@@ -3,6 +3,7 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { MimeType } from "#shared/models/file/MimeType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
@@ -10,7 +11,6 @@ import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
 import { openVisualMenu } from "#src/services/dashboard/openVisualMenu.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import { CollisionMode, CompactType } from "vue-grid-layout-headless";
@@ -37,7 +37,7 @@ describe("dashboardVisualPreviewContainer", () => {
         rows: [{ [responseColumn]: "a" }, { [responseColumn]: "b" }],
       };
     });
-    const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: createBoundVisual() },
     });
     await readAnswered;
@@ -56,7 +56,7 @@ describe("dashboardVisualPreviewContainer", () => {
   test("a static visual's menu offers no Export CSV", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: new Visual({ type: VisualType.Card }) },
     });
     const items = await openVisualMenu(wrapper);
@@ -69,7 +69,7 @@ describe("dashboardVisualPreviewContainer", () => {
     expect.hasAssertions();
 
     const readAnswered = failDatasetRead(trpcMsw);
-    const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
+    const wrapper = await mountSuspendedInHost(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: createBoundVisual() },
     });
     await readAnswered;
