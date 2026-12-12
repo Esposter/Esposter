@@ -130,6 +130,7 @@ import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
@@ -156,6 +157,7 @@ const {
   artifactRarityDataMap,
   cameraPose,
   catalogue,
+  characterIdPackReaderMap,
   characterTalentKits,
   craftingBenchPlace,
   devRegistry,
@@ -164,6 +166,7 @@ const {
   frostbearingTreePlaces,
   gameDataBaseUrl,
   gameText,
+  hudInterfaceRects,
   isPaused,
   itemRooms,
   language,
@@ -188,6 +191,40 @@ const {
   wildlifePlaces,
   windriseData,
 } = defineProps<Props>();
+// The game's tables, which every store reads by dot at its setup root, so they are filled before any store starts
+const worldTablesStore = useWorldTablesStore();
+const { fill: fillTables, stop: stopTables } = worldTablesStore;
+fillTables({
+  adventureRankTables,
+  artifactMainAffixPools,
+  artifactRarityDataMap,
+  catalogue,
+  characterIdPackReaderMap,
+  characterTalentKits,
+  craftingBenchPlace,
+  enemyTables,
+  frostbearingTreeLevels,
+  frostbearingTreePlaces,
+  hudInterfaceRects,
+  itemRooms,
+  loadTipTables,
+  materialDataMap,
+  monumentPlaces,
+  nameText,
+  regionCityIds,
+  reliquaryPieceEntryMap,
+  reliquarySets,
+  resinParam,
+  seelies,
+  shrineKeySources,
+  shrinePlaces,
+  startingCharacterIdKitMap,
+  statTables,
+  timeTrialPlaces,
+  wildlifePlaces,
+  windriseData,
+});
+onUnmounted(stopTables);
 // Quitting the game leaves the world, which its host does. A grant is a change to the bag, the wallet, the wish
 // Counters or the achievements' progress, which the host saves once per tick, and a save is every change to what the
 // World holds, which the host saves on its own cadence
