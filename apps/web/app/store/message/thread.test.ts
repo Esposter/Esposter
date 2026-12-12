@@ -4,6 +4,7 @@ import type { ClientMessage } from "#src/models/message/ClientMessage";
 import { MimeType } from "#shared/models/file/MimeType";
 import { TOPICS_HEADER } from "#shared/services/realtime/constants";
 import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsHeaderValue";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageRightSideBarThreadIndex from "#src/components/Message/RightSideBar/Thread/Index.vue";
 import { goOnline } from "#src/composables/shared/network.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
@@ -17,7 +18,6 @@ import { useThreadStore } from "#src/store/message/thread";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { getTopic, MessageType, TopicKind } from "@esposter/db-schema";
 import { Operation, waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -28,7 +28,7 @@ vi.mock(
 
 // The store reaches the layout store, which reads the library's breakpoints — an injection that needs a component
 // Instance. Shallow because only the store wiring is under test here, not the drawer's own markup
-const mountThreadDrawer = () => mountSuspended(MessageRightSideBarThreadIndex, { shallow: true });
+const mountThreadDrawer = () => mountSuspendedInHost(MessageRightSideBarThreadIndex, { shallow: true });
 
 describe(useThreadStore, () => {
   const { trpcMsw } = setupMswTrpc();
