@@ -5,8 +5,9 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
-// The tips the world has shown, each once by its id, and the tips it has triggered and not yet shown. Both are kept
-// With the save. The composable that triggers and shows them reads these, and the save collects them as they change
+// The tips the world has shown, each once by its id, and the tips it has triggered and not yet shown.
+// Both are kept with the save. The composable that triggers and shows them reads these.
+// The save collects them as they change
 export const useWorldTipsStore = defineStore("world/tips", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
