@@ -1,10 +1,10 @@
+/* oxlint-disable no-restricted-imports -- exception: the one place that constructs the reactive Vue editor */
 import type { Editor, EditorOptions } from "@tiptap/core";
-import type { ShallowRef } from "vue";
 
-import { ReactiveEditor } from "#src/services/richTextEditor/ReactiveEditor";
+import { Editor as VueEditor } from "@tiptap/vue-3";
 
-// Mounts a Tiptap editor into the element a template ref names: created once the element exists, destroyed with the
-// component. The editor is held shallow, since its reactivity comes from ReactiveEditor, not from Vue deep-tracking it
+// Mounts a Tiptap editor into the element a template ref names: created once it exists, destroyed on unmount.
+// The Vue editor keeps the state and storage a template reads reactive, which a plain core editor does not
 export const useEditorMount = (
   element: Readonly<ShallowRef<HTMLDivElement | null>>,
   options: Partial<EditorOptions>,
@@ -14,7 +14,7 @@ export const useEditorMount = (
   onMounted(() => {
     if (!element.value) return;
 
-    editor.value = new ReactiveEditor({ ...options, element: element.value });
+    editor.value = new VueEditor({ ...options, element: element.value });
   });
   onBeforeUnmount(() => {
     editor.value?.destroy();

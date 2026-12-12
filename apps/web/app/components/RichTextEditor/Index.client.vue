@@ -2,7 +2,6 @@
 import type { FooterBarSlotProps } from "#src/components/RichTextEditor/FooterBarSlotProps";
 import type { AnyExtension, FocusPosition } from "@tiptap/core";
 import type { FileHandlePluginOptions } from "@tiptap/extension-file-handler";
-import type { FileHandlePluginOptions } from "@tiptap/extension-file-handler";
 import type { CSSProperties } from "vue";
 
 import { autofocusEditor } from "#src/services/richTextEditor/autofocusEditor";

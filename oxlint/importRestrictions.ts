@@ -61,7 +61,7 @@ export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
   {
     importNames: ["Editor"],
     message:
-      "Type an editor as `@tiptap/core`'s `Editor`: every tiptap callback hands that one over, and the Vue editor extends it, so either passes where it is named. See the tiptap skill.",
+      "Type an editor as `@tiptap/core`'s `Editor`: every tiptap callback hands that one over, and the Vue editor extends it, so either passes where it is named. Only `useEditorMount` constructs the Vue editor, for its reactive state and storage. See the tiptap skill.",
     name: "@tiptap/vue-3",
   },
 ];
