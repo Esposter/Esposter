@@ -10,6 +10,14 @@ Read when a store owns a slice of persisted state, when a store must notify a co
 - **Replaces.** A hub that lists every feature's keys, and a feature that reads the hub to write its own slice.
 - **Example.** `packages/genshin-world/src/store/encounters/trials.ts` owns its `characterTrials` slice, and its `toSave` returns that slice. The store registers that `toSave` at its setup root, and the save collector gathers it with every other registration.
 
+## A store that holds per-session state rebuilds it in `start`
+
+- **Problem.** A store is app-lifetime, but a session's state (its random source, its enemies, its effects, its stamina pool) must start fresh each session. A store that builds that state once at setup keeps the first session's state into the next, and a store that builds it only at `start` leaves its members nullable until the session starts.
+- **Form.** The setup builds the whole state from the stores it reads, valid by construction, so no member is nullable. Its `start` builds the same per-session fields again and assigns them onto the same object, so the object's identity holds for the consumers that captured it. The `start` also registers the steps and listeners the session runs, which the frame and the session clear as they stop. Anything that cannot be built at setup because it needs a started store is read at setup with a throw when it is absent, as the tables store's getter does, so the store must be first used after the stores it reads are started.
+- **When.** A store holds the state of one session, and its members are built from other stores that a session starts.
+- **Replaces.** A composable built per session that a root wires by argument, and a session state held nullable until its start.
+- **Example.** `packages/genshin-world/src/store/encounters/combat.ts` builds its kit context at setup and rebuilds it in `start`, and `packages/genshin-world/src/store/session/frame.ts` holds the input state behind a getter that throws before the session starts. The test `combat.test.ts` starts the store, mutates the session's state, and starts it again to prove the second session begins from none of it.
+
 ## A source calls a handler the owner registers, and names no consumer
 
 - **Problem.** A source calls back into its consumers by name. Its callback branches on the consumers it knows, so each new consumer edits the source, and the source depends on everything it notifies.

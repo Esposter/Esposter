@@ -15,7 +15,7 @@ import type { Party } from "#src/models/party/Party";
 import type { Wildlife } from "#src/models/wildlife/Wildlife";
 import type { LocomotionState, Stamina } from "genshin-engine";
 
-// The world's combat state, which every call of a kit reads and writes: built once by useWorldCombat and written in
+// The world's combat state, which every call of a kit reads and writes: built by the combat store and written in
 // Place each step, it holds the character on the field as its combatant and the body it stands as, every built
 // Combatant of the deployed team by its id, the enemies with the tables they are priced by, the effects on the team,
 // The events raised outside a kit's own calls, which the step sends in the order they were raised, the deployed team's

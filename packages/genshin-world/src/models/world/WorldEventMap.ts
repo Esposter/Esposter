@@ -36,6 +36,8 @@ export interface WorldEventMap {
   // A main quest finished, by its id, once its last step is done. A Reputation request finishes no main quest
   parentQuestFinish: [mainId: string];
   partyHealthChanged: [change: PartyHealthChange];
+  // The team brought back by the game over screen's revive, which the session jumps to the nearest waypoint
+  partyRevived: [];
   pickUpMora: [];
   questEvent: [QuestEvent];
   // A reaction a hit or a tick triggered on an enemy, which the Spiral Abyss's period blessings answer

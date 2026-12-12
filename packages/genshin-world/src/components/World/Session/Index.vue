@@ -51,7 +51,6 @@ import { useWorldBagUse } from "#src/composables/useWorldBagUse";
 import { useWorldCamera } from "#src/composables/useWorldCamera";
 import { useWorldCardGame } from "#src/composables/useWorldCardGame";
 import { useWorldClock } from "#src/composables/useWorldClock";
-import { useWorldCombat } from "#src/composables/useWorldCombat";
 import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
 import { useWorldCommissions } from "#src/composables/useWorldCommissions";
 import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
@@ -104,6 +103,7 @@ import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
+import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldFishingStore } from "#src/store/encounters/fishing";
@@ -263,7 +263,7 @@ const inputState = input.readInput(0);
 // Cleared as the session unmounts, so no step outlives the features it moves
 const worldFrameStore = useWorldFrameStore();
 const { start: startFrame, stepFrame, stop: stopFrame } = worldFrameStore;
-startFrame(input);
+startFrame(input, inputState);
 onUnmounted(stopFrame);
 const worldInteractionStore = useWorldInteractionStore();
 const { stop: stopInteraction } = worldInteractionStore;
@@ -603,7 +603,6 @@ const {
   abyssChoices,
   abyssFloorsOffered,
   abyssProgressMap,
-  bonusLines: abyssBonusLines,
 } = storeToRefs(worldSpiralAbyssStore);
 const {
   chooseAbyssBenediction,
@@ -624,34 +623,23 @@ const { party, start: startParty, stop: stopParty } = worldPartyStore;
 startParty({ characterIdConstellationsMap, savedCharacters: savedState.characters, savedParty: savedState.party });
 onUnmounted(stopParty);
 // The combat of the party, the enemies and the kit's effects, which a defeat places drops among, and whose team's fall
-// Is handed to the party-down claims
+// Is handed to the party-down claims. It starts once the party, the frame and the statues are read
+const worldCombatStore = useWorldCombatStore();
+const { hudMember, locomotion } = storeToRefs(worldCombatStore);
 const {
   chargeParty,
   clearKitEffects,
   coldDamageParty,
   defeatEnemy,
   getMemberMaxHealth,
-  hudMember,
   kitContext,
-  locomotion,
   queueBossAttacks,
   respawnParty,
   reviveFallenParty,
+  start: startCombat,
   strikeParty,
-} = useWorldCombat({
-  enemyTables,
-  inputState,
-  onPartyRevived: () => {
-    const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
-    if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
-  },
-  partyBonusLines: abyssBonusLines,
-  staminaMaximum,
-  statTables,
-  travelerBonusLines,
-  travelerElement,
-  wildlifePlaces,
-});
+} = worldCombatStore;
+startCombat();
 // The claims a team's fall is handed to, the trial's and the domain's, and the game over screen when neither takes it
 const worldPartyDownStore = useWorldPartyDownStore();
 const { register: registerPartyDown, stop: stopPartyDown } = worldPartyDownStore;
@@ -885,6 +873,11 @@ const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 const sceneRefs = { canvas, character, windrise };
 // Entering combat returns the camera to its default distance, keeping the look it has
 events.on("enterCombat", () => character.value?.returnToDefaultDistance());
+// The team the game over screen revives is jumped to the nearest waypoint, where the revive places it
+events.on("partyRevived", () => {
+  const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
+  if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
+});
 // Whether the world is paused, read as the HUD's visibility and the frame step
 const checkIsPaused = () => isPaused;
 // Whether the HUD is hidden, and drawn over the world

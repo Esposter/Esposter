@@ -17,6 +17,7 @@ export const createWorldEvents = (): WorldEvents => {
     oculusFound: [],
     parentQuestFinish: [],
     partyHealthChanged: [],
+    partyRevived: [],
     pickUpMora: [],
     questEvent: [],
     reactionTriggered: [],

@@ -35,7 +35,7 @@ flowchart TD
 | `packages/genshin-world/src/store/encounters/trials.ts`         | A feature store that owns its slice and exposes `toSave`                                                   |
 | `packages/genshin-world/src/store/session/frame.ts`             | A source that runs the steps its features register                                                         |
 | `packages/genshin-world/src/store/session/interaction.ts`       | A source that runs the entries its features register                                                       |
-| `packages/genshin-world/src/composables/useWorldCombat.ts`      | The unit that hands a team's fall to the party-down claims, so it names no arena                           |
+| `packages/genshin-world/src/store/encounters/combat.ts`         | The unit that hands a team's fall to the party-down claims, so it names no arena                           |
 | `packages/genshin-world/src/store/session/partyDown.ts`         | A source that asks the party-down claims its owners register, and falls back to game over                  |
 | `packages/genshin-world/src/store/session/session.ts`           | The store that holds the session context's tables for the units that read them                             |
 

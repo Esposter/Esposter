@@ -1,8 +1,9 @@
 import type { WorldFrameContext } from "#src/models/world/WorldFrameContext";
-import type { Input } from "genshin-engine";
+import type { Input, InputState } from "genshin-engine";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { insertByOrder } from "#src/services/shared/insertByOrder";
+import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
 
 interface RegisteredFrameStep {
@@ -21,14 +22,23 @@ export const useWorldFrameStore = defineStore("world/frame", () => {
   const stepFrame = (frame: WorldFrameContext) => {
     for (const { run } of steps) run(frame);
   };
+  // The one input state the session reads, held from its start for the steps that act on the player's input. It is
+  // Read through the getter, which throws before the session starts, since no step runs before then
+  let inputState: InputState | undefined;
+  const getInputState = (): InputState => {
+    if (!inputState) throw new NotInitializedError("WorldFrameStore");
+    return inputState;
+  };
   // The frame's first step reads the keys, the pointer and the gamepad once, ahead of every step that reads them
-  const start = (input: Input) => {
+  const start = (input: Input, nextInputState: InputState) => {
+    inputState = nextInputState;
     register(WorldFrameSlot.ReadInput, ({ delta }) => {
       input.readInput(delta);
     });
   };
   const stop = () => {
     steps = [];
+    inputState = undefined;
   };
-  return { register, start, stepFrame, stop };
+  return { getInputState, register, start, stepFrame, stop };
 });

@@ -104,4 +104,4 @@ Never expose `sessionId` or any raw session identifier as a store state field. A
 - `references/reuse-store-maps.md` — when an action receives entities another store already caches.
 - `references/awaiting-singleton-components.md` — when a caller has to await something a singleton component finishes.
 - `references/hook-registries.md` — when a mutation must fan out to a side effect owned by another store, or a hook registry is created or fired.
-- `references/store-composition.md` — when a store owns a slice of persisted state for the save, must notify an owner it should not name, or takes static tables or another store's outputs as start arguments.
+- `references/store-composition.md` — when a store owns a slice of persisted state for the save, must notify an owner it should not name, takes static tables or another store's outputs as start arguments, or holds the state of one session and must rebuild it in `start`.
