@@ -10,8 +10,8 @@ import { Mesh } from "three/webgpu";
 import { provide, watch } from "vue";
 
 // The geometry, material, shadows and user data a mesh draws with when they are handed in, rather than made by a child
-// Piece. The mesh draws them as they arrive and as they change, and never disposes the geometry or material: the one
-// That handed them owns them
+// Piece. The mesh draws them as they arrive and as they change, and never disposes the geometry or material.
+// The caller that handed them owns them
 interface Props extends SceneTransform {
   geometry?: BufferGeometry | undefined;
   isCastingShadow?: boolean;
@@ -37,23 +37,11 @@ const mesh = new Mesh();
 // A handed resource that is withdrawn falls back to the mesh's own, so the mesh stops drawing what it no longer holds
 const { geometry: ownGeometry, material: ownMaterial, userData: ownUserData } = mesh;
 watch(
-  () => geometry,
-  (next) => {
-    mesh.geometry = next ?? ownGeometry;
-  },
-  { immediate: true },
-);
-watch(
-  () => material,
-  (next) => {
-    mesh.material = next ?? ownMaterial;
-  },
-  { immediate: true },
-);
-watch(
-  () => userData,
-  (next) => {
-    mesh.userData = next ?? ownUserData;
+  () => [geometry, material, userData] as const,
+  ([nextGeometry, nextMaterial, nextUserData]) => {
+    mesh.geometry = nextGeometry ?? ownGeometry;
+    mesh.material = nextMaterial ?? ownMaterial;
+    mesh.userData = nextUserData ?? ownUserData;
   },
   { immediate: true },
 );
