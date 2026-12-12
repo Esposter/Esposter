@@ -622,13 +622,7 @@ startConstellations();
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, characterIdSkillGlyphsMap, characters } = storeToRefs(worldPartyStore);
 const { party, start: startParty, stop: stopParty } = worldPartyStore;
-startParty({
-  characterDataMap: statTables.characterDataMap,
-  characterIdConstellationsMap,
-  savedCharacters: savedState.characters,
-  savedParty: savedState.party,
-  startingCharacterIdKitMap,
-});
+startParty({ characterIdConstellationsMap, savedCharacters: savedState.characters, savedParty: savedState.party });
 onUnmounted(stopParty);
 // The combat of the party, the enemies and the kit's effects, which a defeat places drops among, and whose team's fall
 // Is handed to the party-down claims

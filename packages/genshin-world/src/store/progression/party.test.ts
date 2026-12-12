@@ -7,6 +7,8 @@ import { createParty } from "#src/services/party/createParty";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 
@@ -20,14 +22,16 @@ describe(useWorldPartyStore, () => {
   const KIT = {} as Kit;
   const startRoster = (characterIds: number[]) => {
     startTestWorldSession();
+    useWorldTablesStore().fill({
+      ...worldTables,
+      startingCharacterIdKitMap: new Map(characterIds.map((id) => [id, KIT])),
+    });
     const worldPartyStore = useWorldPartyStore();
     const heldParty = worldPartyStore.party;
     worldPartyStore.start({
-      characterDataMap: new Map(),
       characterIdConstellationsMap: shallowRef(new Map()),
       savedCharacters: charactersOf(...characterIds),
       savedParty: createParty(characterIds),
-      startingCharacterIdKitMap: new Map(characterIds.map((id) => [id, KIT])),
     });
     return { heldParty, worldPartyStore };
   };

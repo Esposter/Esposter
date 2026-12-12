@@ -1,3 +1,4 @@
+import type { Kit } from "#src/models/kit/Kit";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 
@@ -29,6 +30,8 @@ import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { createIdleInputState, STAMINA_MAX } from "genshin-engine";
 import { assert, describe, expect, test, vi } from "vitest";
 import { nextTick, shallowRef } from "vue";
@@ -38,16 +41,20 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const createCombat = (
   overrides: Partial<Parameters<typeof useWorldCombat>[0]> = {},
-  roster: Partial<Parameters<ReturnType<typeof useWorldPartyStore>["start"]>[0]> = {},
+  {
+    startingCharacterIdKitMap = new Map<number, Kit>([[TRAVELER_CHARACTER_ID, TRAVELER_KIT]]),
+    ...roster
+  }: Partial<Parameters<ReturnType<typeof useWorldPartyStore>["start"]>[0]> & {
+    startingCharacterIdKitMap?: ReadonlyMap<number, Kit>;
+  } = {},
 ) => {
   startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
+  useWorldTablesStore().fill({ ...worldTables, startingCharacterIdKitMap, statTables });
   const worldPartyStore = useWorldPartyStore();
   worldPartyStore.start({
-    characterDataMap: statTables.characterDataMap,
     characterIdConstellationsMap: shallowRef(new Map()),
     savedCharacters: [],
     savedParty: createParty([TRAVELER_CHARACTER_ID]),
-    startingCharacterIdKitMap: new Map([[TRAVELER_CHARACTER_ID, TRAVELER_KIT]]),
     ...roster,
   });
   const combat = useWorldCombat({

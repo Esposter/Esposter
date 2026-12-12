@@ -1,5 +1,4 @@
 import type { Character } from "#src/models/character/Character";
-import type { CharacterData } from "#src/models/character/CharacterData";
 import type { Constellation } from "#src/models/character/Constellation";
 import type { Kit } from "#src/models/kit/Kit";
 import type { Party } from "#src/models/party/Party";
@@ -16,6 +15,7 @@ import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useTimeoutFn } from "@vueuse/core";
 import { defineStore } from "pinia";
@@ -28,6 +28,7 @@ import { computed, shallowRef, watch } from "vue";
 // Before the combat and every feature that reads the team, and stops it as it unmounts
 export const useWorldPartyStore = defineStore("world/party", () => {
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const characters = shallowRef<Character[]>([]);
   const party = createWorldParty(createParty([TRAVELER_CHARACTER_ID]));
   // The deployed team's kits, each character's built once as the team takes it in, its module and multipliers read on
@@ -83,19 +84,17 @@ export const useWorldPartyStore = defineStore("world/party", () => {
   };
   watch(deployedCharacterIds, readUnloadedCharacterKits);
   const start = (starting: {
-    characterDataMap: ReadonlyMap<number, CharacterData>;
     characterIdConstellationsMap: Readonly<Ref<ReadonlyMap<number, Constellation[]>>>;
     savedCharacters: Character[];
     savedParty: Party;
-    startingCharacterIdKitMap: ReadonlyMap<number, Kit>;
   }) => {
     characterIdConstellationsMap = starting.characterIdConstellationsMap;
-    characterIdKitMap.value = starting.startingCharacterIdKitMap;
+    characterIdKitMap.value = worldTablesStore.startingCharacterIdKitMap;
     // A new player starts with the Traveler alone
     characters.value =
       starting.savedCharacters.length > 0
         ? starting.savedCharacters
-        : [createCharacter(TRAVELER_CHARACTER_ID, starting.characterDataMap)];
+        : [createCharacter(TRAVELER_CHARACTER_ID, worldTablesStore.statTables.characterDataMap)];
     replaceWorldParty(party, starting.savedParty);
   };
   const stop = () => {
