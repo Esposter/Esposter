@@ -1,4 +1,3 @@
-import type { ScreenKind } from "#src/models/screen/ScreenKind";
 import type { ScreenRecords } from "#src/models/screen/ScreenRecords";
 
 import { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
@@ -11,9 +10,9 @@ import { defineStore } from "pinia";
 import { shallowReactive, watch } from "vue";
 
 // The records a screen reads, read the first time its screen opens and held after, so the world's first frame reads
-// None of them. A record that fails to read is logged and its screen closed, since a screen left open without its
-// Record has nothing to draw, and the next open reads it again. The session starts it with the game's data base and
-// Stops it as it unmounts, so a second session reads its own records
+// None of them. A record that fails to read is logged and every screen that lists it closed, since a screen left open
+// Without its record has nothing to draw, and the next open reads it again. The session starts it with the game's
+// Data base and stops it as it unmounts, so a second session reads its own records
 export const useWorldRecordsStore = defineStore("world/records", () => {
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
@@ -24,7 +23,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
   let generation = 0;
   let gameDataBaseUrl = "";
   let stopWatch: (() => void) | undefined;
-  const readRecord = (screen: ScreenKind, key: ScreenRecordKey) => {
+  const readRecord = (key: ScreenRecordKey) => {
     if (records[key] !== undefined || readingKeys.has(key)) return;
     readingKeys.add(key);
     const readGeneration = generation;
@@ -37,7 +36,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
           console.error(error);
           if (readGeneration !== generation) return;
           readingKeys.delete(key);
-          if (worldScreenStore.screenKind === screen) closeScreen();
+          if (ScreenKindRecordKeysMap[worldScreenStore.screenKind]?.includes(key)) closeScreen();
         },
       ),
     )();
@@ -47,7 +46,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     stopWatch = watch(
       () => worldScreenStore.screenKind,
       (kind) => {
-        for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(kind, key);
+        for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(key);
       },
     );
   };

@@ -277,6 +277,27 @@ describe(useWorldRecordsStore, () => {
     expect(readDomainChallengeLevels).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
+  test("closes a screen sharing a record whose read fails, not only the screen that started the read", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
+    vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
+    startRecords();
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Crafting;
+    await nextTick();
+    worldScreenStore.screenKind = ScreenKind.World;
+    await nextTick();
+    worldScreenStore.screenKind = ScreenKind.Inventory;
+    await nextTick();
+    pendingRead.reject(new Error("unreadable recipes"));
+    await flushReads();
+
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
+  });
+
   test("closes a screen whose record fails to read, and reads it again on the next open", async () => {
     expect.hasAssertions();
 
