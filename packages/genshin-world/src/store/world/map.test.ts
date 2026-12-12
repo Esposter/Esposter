@@ -635,13 +635,13 @@ describe(useWorldMapStore, () => {
     const staleRegionRead = Promise.withResolvers<RegionLandmarks>();
     vi.mocked(readRegionLandmarks).mockReturnValueOnce(staleRegionRead.promise);
     startTestWorldSession(
-      { gameDataBaseUrl: "a", getWorldNow: () => epoch },
+      { gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const worldMapStore = useWorldMapStore();
-    worldMapStore.start(catalogue, "a", new Set());
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set());
     worldMapStore.stop();
-    worldMapStore.start(catalogue, "a", new Set());
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set());
     await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;
