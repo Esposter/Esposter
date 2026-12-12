@@ -185,7 +185,8 @@
 - `.agents/skills` — `genshin-parity`, `genshin-text`, `git`, `github-actions`
 - `.agents/skills` — `invariants`, `llm-delegation`, `naming`, `no-compatibility-debt`
 - `.agents/skills` — `openspec`, `over-engineering`, `oxlint`, `package-scripts`, `page-builder`
-- `.agents/skills` — `pagination`, `pinia`, `product-review`, `pulumi-infra`, `readme-standards`
+- `.agents/skills` — `pagination`, `product-review`, `pulumi-infra`, `readme-standards`
+- `.agents/skills/pinia`
 - `.agents/skills` — `recreation-tooling`, `responsive`, `resuming`, `reverse-engineering`, `review-queue`, `routing`, `run-app`, `running-checks`, `runtime-efficiency`, `score`, `security`, `settle`
 - `.agents/skills` — `skill-authoring`, `skill-sweep`, `slash-commands`, `string-utils`, `styling`
 - `.agents/skills` — `sweeps`, `test-values`
