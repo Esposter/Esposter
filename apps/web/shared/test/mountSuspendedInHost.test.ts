@@ -10,6 +10,7 @@ import { defineComponent, h } from "vue";
 // props, attrs and slots as attrs and slots and hands them on, the same shape `packages/vue-phaserjs`'s `mountInHost`
 // uses. Its root is an element, since a Vapor child has no subtree for the utilities to walk
 // @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the host once @vue/test-utils can mount a Vapor root
+// @TODO: https://github.com/nuxt/test-utils/issues/1912 — and once mountSuspended accepts a Vapor root
 export const mountSuspendedInHost = (
   component: Component,
   options?: Parameters<typeof mountSuspended<Component>>[1],
