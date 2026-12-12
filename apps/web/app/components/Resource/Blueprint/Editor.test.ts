@@ -3,6 +3,7 @@ import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
 import { createEmptyBlueprint } from "#shared/services/resource/blueprint/createEmptyBlueprint";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceBlueprintEditor from "#src/components/Resource/Blueprint/Editor.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
@@ -11,7 +12,6 @@ import { PortableFormatMap } from "#src/services/resource/PortableFormatMap";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -43,7 +43,7 @@ describe("resourceBlueprintEditor", () => {
   test("keeps Deploy from running while the manifest has unsaved edits", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceBlueprintEditor);
+    const component = await mountSuspendedInHost(ResourceBlueprintEditor);
     const findDeployButton = () => component.findAll("button").find((button) => button.text() === "Deploy");
     const deployButton = findDeployButton();
     assert.exists(deployButton);
@@ -66,7 +66,7 @@ describe("resourceBlueprintEditor", () => {
     vi.mocked(showOpenFilePicker).mockResolvedValue([
       { getFile: () => Promise.resolve(new File([importedJson], "a.json")) },
     ] as never);
-    const component = await mountSuspended(ResourceBlueprintEditor);
+    const component = await mountSuspendedInHost(ResourceBlueprintEditor);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
     await manifestFormat.import();
@@ -90,7 +90,7 @@ describe("resourceBlueprintEditor", () => {
       await saveReleased;
       return createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint });
     });
-    const component = await mountSuspended(ResourceBlueprintEditor);
+    const component = await mountSuspendedInHost(ResourceBlueprintEditor);
     const blueprintStore = useBlueprintStore();
     const { isManifestDirty } = storeToRefs(blueprintStore);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
@@ -140,7 +140,7 @@ describe("resourceBlueprintEditor", () => {
       onContentSaved();
       return createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint });
     });
-    const component = await mountSuspended(ResourceBlueprintEditor);
+    const component = await mountSuspendedInHost(ResourceBlueprintEditor);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
     await manifestFormat.import();
@@ -162,7 +162,7 @@ describe("resourceBlueprintEditor", () => {
       entries: [{ key: "a", name: "{{parameter:a}}", type: ResourceType.Webpage }],
       parameters: [{ allowedValues: ["a", " "], defaultValue: "a", description: "", key: "a", title: "" }],
     }));
-    const component = await mountSuspended(ResourceBlueprintEditor);
+    const component = await mountSuspendedInHost(ResourceBlueprintEditor);
     const deployButton = component.findAll("button").find((button) => button.text() === "Deploy");
     assert.exists(deployButton);
     await deployButton.trigger("click");
