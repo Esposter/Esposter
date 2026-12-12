@@ -6,14 +6,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
-describe(readTaskCacheDirectory, () => {
-  // A version folder of the checkout's task cache, holding a database when asked to
-  const createVersionFolder = (checkout: string, version: string, hasDatabase: boolean): void => {
-    const directory = join(checkout, TASK_CACHE_ROOT, version);
-    mkdirSync(directory, { recursive: true });
-    if (hasDatabase) writeFileSync(join(directory, TASK_CACHE_DATABASE_NAME), "");
-  };
+// A version folder of the checkout's task cache, holding a database when asked to
+const createVersionFolder = (checkout: string, version: string, hasDatabase: boolean): void => {
+  const directory = join(checkout, TASK_CACHE_ROOT, version);
+  mkdirSync(directory, { recursive: true });
+  if (hasDatabase) writeFileSync(join(directory, TASK_CACHE_DATABASE_NAME), "");
+};
 
+describe(readTaskCacheDirectory, () => {
   let checkout: string;
 
   beforeEach(() => {

@@ -15,7 +15,8 @@ export const LOCKED_REF_REGEX: RegExp = /cannot lock ref/u;
 // A folder and a branch take the name, so it is kept to the lowercase characters a branch and a folder both allow
 export const WORKTREE_NAME_REGEX: RegExp = /^[\da-z][\da-z-]*$/u;
 // The root of the task cache a checkout's `vp run` records into, which holds one folder per cache-format version.
-// The installed vp names its own folder, so a checkout's folder is read off it (`readTaskCacheDirectory`), never named here.
+// The installed vp names its own folder, so a checkout's folder is read off it (`readTaskCacheDirectory`).
+// Nothing here names it.
 export const TASK_CACHE_ROOT = `${NODE_MODULES_FOLDER}/.vite/task-cache`;
 // A cache-format version's folder is named `v` and the version's number
 export const TASK_CACHE_VERSION_REGEX: RegExp = /^v\d+$/u;

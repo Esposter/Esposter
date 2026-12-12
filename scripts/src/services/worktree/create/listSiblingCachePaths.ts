@@ -4,7 +4,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 // The sibling worktrees under the main checkout's worktrees folder that have a task cache folder, which is every one a
-// run has recorded into. A folder holding no database is dropped where its version folder is read.
+// Run has recorded into. A folder holding no database is dropped where its version folder is read.
 export const listSiblingCachePaths = (mainCheckoutRoot: string, worktreePath: string): string[] => {
   const worktreesDirectory = join(mainCheckoutRoot, AGENT_WORKTREES_DIRECTORY);
   if (!existsSync(worktreesDirectory)) return [];
