@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PostCommentCreateRichTextEditor from "#src/components/Post/Comment/CreateRichTextEditor.vue";
 import { findButton } from "#src/services/shared/findButton.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -24,7 +24,7 @@ describe("postCommentCreateRichTextEditor", () => {
   test("disables Comment while the comment shows no text", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(PostCommentCreateRichTextEditor, { props: { parentId: v7() } });
+    const component = await mountSuspendedInHost(PostCommentCreateRichTextEditor, { props: { parentId: v7() } });
     await pasteText(component, " ");
 
     expect(findButton(component, "Comment").disabled).toBe(true);

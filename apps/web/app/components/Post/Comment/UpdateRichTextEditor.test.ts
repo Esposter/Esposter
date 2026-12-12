@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import type { PostInPostWithRelations } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PostCommentUpdateRichTextEditor from "#src/components/Post/Comment/UpdateRichTextEditor.vue";
 import { createPost } from "#src/services/post/createPost.test";
 import { findButton } from "#src/services/shared/findButton.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -21,7 +21,7 @@ describe("postCommentUpdateRichTextEditor", () => {
     const { promise: answer, resolve: answerUpdate } = Promise.withResolvers<PostInPostWithRelations>();
     trpcMsw.post.updateComment.mutation(() => answer);
     const comment = createPost({ parentId: v7() });
-    const component = await mountSuspended(PostCommentUpdateRichTextEditor, { props: { comment } });
+    const component = await mountSuspendedInHost(PostCommentUpdateRichTextEditor, { props: { comment } });
     const paste = new Event("paste", { bubbles: true, cancelable: true });
     Object.defineProperty(paste, "clipboardData", {
       value: { files: [], getData: (format: string) => (format === "text/plain" ? "a" : "") },

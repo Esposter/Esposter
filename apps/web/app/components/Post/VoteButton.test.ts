@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { LikeInPost } from "@esposter/db-schema";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PostVoteButton from "#src/components/Post/VoteButton.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -58,7 +58,7 @@ describe("postVoteButton", () => {
       return answer();
     });
     trpcMsw.derived.readFields.query(() => []);
-    const component = await mountSuspended(PostVoteButton, { props: { post, value } });
+    const component = await mountSuspendedInHost(PostVoteButton, { props: { post, value } });
     await component.find("button").trigger("click");
     await waitForSynchronizedFunctions();
 
