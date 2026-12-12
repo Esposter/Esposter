@@ -438,23 +438,28 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
       worldTablesStore.itemRooms,
     );
     if (!claim) return;
-    // Each artifact goes into the bag as an entry of its own with the stats it rolled, so each one keeps its own
-    const nextInventory = artifacts.reduce(
-      (bag, dropped) =>
-        addDroppedItem(
-          bag,
-          dropped,
-          getDroppedItemDefinition(
-            dropped.itemId,
-            worldTablesStore.nameText,
-            worldTablesStore.weaponDataMap,
-            worldTablesStore.materialDataMap,
-            worldTablesStore.reliquaryPieceEntryMap,
-          ),
-          worldTablesStore.itemRooms,
-        ).inventory,
-      claim.inventory,
-    );
+    // Each artifact goes into the bag as an entry of its own with the stats it rolled, so each one keeps its own.
+    // An artifact the bag has no room for refuses the claim, the resin still held, as a claim with no artifact to
+    // Draw does
+    let nextInventory = claim.inventory;
+    let artifactOverflow = 0;
+    for (const dropped of artifacts) {
+      const addition = addDroppedItem(
+        nextInventory,
+        dropped,
+        getDroppedItemDefinition(
+          dropped.itemId,
+          worldTablesStore.nameText,
+          worldTablesStore.weaponDataMap,
+          worldTablesStore.materialDataMap,
+          worldTablesStore.reliquaryPieceEntryMap,
+        ),
+        worldTablesStore.itemRooms,
+      );
+      nextInventory = addition.inventory;
+      artifactOverflow += addition.overflow;
+    }
+    if (artifactOverflow > 0) return;
     setWallet(claim.wallet);
     setInventory(nextInventory);
     worldPartyStore.characters = claim.characters;
