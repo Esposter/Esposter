@@ -1,14 +1,14 @@
 // @vitest-environment nuxt
 import type { UiListItem } from "#src/models/ui/UiListItem";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiAvatar from "#src/components/Ui/Avatar.vue";
 import UiList from "#src/components/Ui/List/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { sleep } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { RouterLink } from "vue-router";
 
 const getFocusedTitle = () => document.activeElement?.textContent.trim();
@@ -36,7 +36,7 @@ describe("uiList", () => {
     test("is a named list of links and buttons, one stop in the tab order on the current row", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         global: { components: { RouterLink } },
         props: {
           items: [
@@ -68,7 +68,10 @@ describe("uiList", () => {
     test("walks its rows by arrow, Home and End, and jumps by a title's first letters", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, { attachTo: document.body, props: { items, label } });
+      const component = await mountSuspendedInHost(UiList<string>, {
+        attachTo: document.body,
+        props: { items, label },
+      });
       const list = component.get('[role="list"]');
       const firstRow = list.get("button");
       firstRow.element.focus();
@@ -84,10 +87,11 @@ describe("uiList", () => {
     test("picks a row by click", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, { props: { items, label } });
+      const onSelect = vi.fn<(value: string, event: MouseEvent) => void>();
+      const component = await mountSuspendedInHost(UiList<string>, { attrs: { onSelect }, props: { items, label } });
       await component.get("button").trigger("click");
 
-      expect(component.emitted<[string, MouseEvent]>("select")?.map(([value]) => value)).toStrictEqual(["a"]);
+      expect(onSelect.mock.calls.map(([value]) => value)).toStrictEqual(["a"]);
     });
 
     test.each([
@@ -98,7 +102,7 @@ describe("uiList", () => {
       async (_selection, isMultiple, multiselectable) => {
         expect.hasAssertions();
 
-        const component = await mountSuspended(UiList<string>, {
+        const component = await mountSuspendedInHost(UiList<string>, {
           props: { isMultiple, items, label, modelValue: ["b"] },
         });
         const listbox = component.get('[role="listbox"]');
@@ -126,14 +130,18 @@ describe("uiList", () => {
     ] as const)("selects %s by click, Enter and Space", async (_selection, isMultiple, modelValues) => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const onUpdateModelValue = vi.fn<(modelValue: string[] | undefined) => void>();
+      const component = await mountSuspendedInHost(UiList<string>, {
         attachTo: document.body,
         props: {
           isMultiple,
           items,
           label,
           modelValue: ["a"],
-          "onUpdate:modelValue": (modelValue: string[] | undefined) => component.setProps({ modelValue }),
+          "onUpdate:modelValue": (modelValue: string[] | undefined) => {
+            onUpdateModelValue(modelValue);
+            return component.setProps({ modelValue });
+          },
         },
       });
       const [first, second, third] = component.findAll('[role="option"]');
@@ -141,17 +149,17 @@ describe("uiList", () => {
       await first?.trigger("keydown", { key: "Enter" });
       await third?.trigger("keydown", { key: " " });
 
-      expect(component.emitted<[string[]]>("update:modelValue")?.map(([modelValue]) => modelValue)).toStrictEqual(
-        modelValues,
-      );
+      expect(onUpdateModelValue.mock.calls.map(([modelValue]) => modelValue)).toStrictEqual(modelValues);
     });
 
     test("draws a danger row in the error colour, as a list row and as an option", async () => {
       expect.hasAssertions();
 
       const dangerItems: UiListItem<string>[] = [{ icon: "", isDanger: true, title: "a", value: "a" }];
-      const list = await mountSuspended(UiList<string>, { props: { items: dangerItems, label } });
-      const listbox = await mountSuspended(UiList<string>, { props: { items: dangerItems, label, modelValue: [] } });
+      const list = await mountSuspendedInHost(UiList<string>, { props: { items: dangerItems, label } });
+      const listbox = await mountSuspendedInHost(UiList<string>, {
+        props: { items: dangerItems, label, modelValue: [] },
+      });
 
       expect(list.get('[role="listitem"] button').classes()).toContain("text-error");
       expect(listbox.get('[role="option"]').classes()).toContain("text-error");
@@ -160,7 +168,7 @@ describe("uiList", () => {
     test("names each group of rows by its heading", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         props: {
           items: [
             { group, icon: "", title: "a", value: "a" },
@@ -179,7 +187,7 @@ describe("uiList", () => {
     test("leads a row with an avatar, its picture named by the title in the mark's hidden column", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         props: { items: [{ image, title, value: title }], label },
       });
       await flushPromises();
@@ -194,7 +202,7 @@ describe("uiList", () => {
     test("draws an avatar a row's mark slot passes in the same hidden column", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         props: { items: [{ image, title, value: title }], label },
         slots: {
           mark: ({ item }: { item: UiListItem<string> }) =>
@@ -211,7 +219,7 @@ describe("uiList", () => {
       expect.hasAssertions();
 
       const actionLabel = "a";
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         attachTo: document.body,
         props: { items, label },
         slots: { actions: () => h("button", { "aria-label": actionLabel, type: "button" }) },
@@ -232,7 +240,7 @@ describe("uiList", () => {
       expect.hasAssertions();
 
       const leadingLabel = "a";
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         props: { items: [{ hasLeadingSlot: true, title, value: title }], label },
         slots: { leading: () => h("button", { "aria-label": leadingLabel, type: "button" }) },
       });
@@ -249,15 +257,17 @@ describe("uiList", () => {
     test("moves a row one place by Alt and an arrow, and reads out where it went", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const onReorder = vi.fn<(values: string[]) => void>();
+      const component = await mountSuspendedInHost(UiList<string>, {
         attachTo: document.body,
+        attrs: { onReorder },
         props: { isReorderable: true, items, label },
       });
       const row = component.get('[role="listitem"] > :first-child');
       await row.trigger("keydown", { altKey: true, key: "ArrowDown" });
       await flushPromises();
 
-      expect(component.emitted<[string[]]>("reorder")?.map(([values]) => values)).toStrictEqual([["b", "a", "ba"]]);
+      expect(onReorder.mock.calls.map(([values]) => values)).toStrictEqual([["b", "a", "ba"]]);
       expect(component.get("[aria-live]").text()).toBe("Moved to position 2 of 3");
 
       component.unmount();
@@ -267,7 +277,7 @@ describe("uiList", () => {
     test("keeps its live region out of the list, which holds its rows alone", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         attachTo: document.body,
         props: { isReorderable: true, items, label },
       });
@@ -282,7 +292,7 @@ describe("uiList", () => {
     test("reads out a second move to the same position again", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         attachTo: document.body,
         props: { isReorderable: true, items, label },
       });
@@ -303,7 +313,7 @@ describe("uiList", () => {
     test("hands each row the props its call site gives it, and draws the title its slot does", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiList<string>, {
+      const component = await mountSuspendedInHost(UiList<string>, {
         props: { getRowProps: ({ value }) => ({ "data-value": value }), items, label },
         slots: { title: ({ item }: { item: UiListItem<string> }) => h("strong", item.title) },
       });

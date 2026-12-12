@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiAvatar from "#src/components/Ui/Avatar.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("uiAvatar", () => {
@@ -24,7 +24,7 @@ describe("uiAvatar", () => {
     test("shows the name's first letter, hidden from assistive technology, until an image loads", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiAvatar, { attachTo: document.body, props: { image, name } });
+      const component = await mountSuspendedInHost(UiAvatar, { attachTo: document.body, props: { image, name } });
       const fallback = component.get('[aria-hidden="true"]');
 
       expect(fallback.text()).toBe("N");
@@ -34,7 +34,7 @@ describe("uiAvatar", () => {
     test("swaps the letter for the image once it loads", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiAvatar, { attachTo: document.body, props: { image, name } });
+      const component = await mountSuspendedInHost(UiAvatar, { attachTo: document.body, props: { image, name } });
       await component.get("img").trigger("load");
 
       expect(component.find('[aria-hidden="true"]').exists()).toBe(false);
@@ -45,7 +45,7 @@ describe("uiAvatar", () => {
       expect.hasAssertions();
 
       vi.spyOn(HTMLImageElement.prototype, "complete", "get").mockReturnValue(true);
-      const component = await mountSuspended(
+      const component = await mountSuspendedInHost(
         defineComponent({
           render: () => h(UiAvatar, { image, name }),
           setup: () => {

@@ -1,13 +1,13 @@
 // @vitest-environment nuxt
 import type { UiCalendarEvent } from "#src/models/ui/UiCalendarEvent";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiEventCalendar from "#src/components/Ui/EventCalendar/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiCalendarView } from "#src/models/ui/UiCalendarView";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { CALENDAR_DAY_EVENT_LIMIT, CALENDAR_OPENING_HOUR, CALENDAR_SLOT_DURATION } from "#src/services/ui/constants";
 import { getZonedDateTime, takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -30,7 +30,7 @@ describe("uiEventCalendar", () => {
     const event: UiCalendarEvent = { id: v7(), start: epoch, title: "title" };
     const mountEventCalendar = async (props: Partial<InstanceType<typeof UiEventCalendar>["$props"]> = {}) => {
       // Attached, so a key that moves the focus can be read off the document
-      const component = await mountSuspended(UiEventCalendar, {
+      const component = await mountSuspendedInHost(UiEventCalendar, {
         attachTo: document.body,
         props: { date, events: [event], label, ...props },
       });
@@ -67,20 +67,22 @@ describe("uiEventCalendar", () => {
     test("opens an event on a click", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar();
+      const onOpen = vi.fn<(id: string) => void>();
+      const component = await mountEventCalendar({ onOpen });
       await component.get(".event").trigger("click");
 
-      expect(component.emitted("open")).toStrictEqual([[event.id]]);
+      expect(onOpen.mock.calls).toStrictEqual([[event.id]]);
     });
 
     test("moves an event dropped on another day there, keeping its time", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar();
+      const onMove = vi.fn<(id: string, start: Date) => void>();
+      const component = await mountEventCalendar({ onMove });
       await component.get(".event").trigger("dragstart");
       await component.get(getDaySelector(nextDay.toString())).trigger("drop");
 
-      expect(component.emitted<[string, Date]>("move")?.map(([id, start]) => [id, start.getTime()])).toStrictEqual([
+      expect(onMove.mock.calls.map(([id, start]) => [id, start.getTime()])).toStrictEqual([
         [event.id, epochZonedDateTime.add({ days: 1 }).epochMilliseconds],
       ]);
     });
@@ -88,12 +90,13 @@ describe("uiEventCalendar", () => {
     test("moves nothing on a drop after a drag that ended elsewhere", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar();
+      const onMove = vi.fn<(id: string, start: Date) => void>();
+      const component = await mountEventCalendar({ onMove });
       await component.get(".event").trigger("dragstart");
       await component.get(".event").trigger("dragend");
       await component.get(getDaySelector(nextDay.toString())).trigger("drop");
 
-      expect(component.emitted("move")).toBeUndefined();
+      expect(onMove).not.toHaveBeenCalled();
     });
 
     test("draws a column per day of the week, and the working days, Monday to Friday, alone in a work week", async () => {
@@ -165,12 +168,11 @@ describe("uiEventCalendar", () => {
     test("steps a view at a time", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar({ view: UiCalendarView.Day });
+      const onUpdateDate = vi.fn<(day: Temporal.PlainDate) => void>();
+      const component = await mountEventCalendar({ "onUpdate:date": onUpdateDate, view: UiCalendarView.Day });
       await component.get('[aria-label="Next day"]').trigger("click");
 
-      expect(component.emitted<[Temporal.PlainDate]>("update:date")?.map(([day]) => day.toString())).toStrictEqual([
-        nextDay.toString(),
-      ]);
+      expect(onUpdateDate.mock.calls.map(([day]) => day.toString())).toStrictEqual([nextDay.toString()]);
     });
 
     test("creates at the start of the working day on a double click of an empty day, only where it can", async () => {
@@ -195,7 +197,8 @@ describe("uiEventCalendar", () => {
       expect.hasAssertions();
 
       const onCreate = vi.fn<(start: Date) => void>();
-      const component = await mountEventCalendar({ onCreate });
+      const onUpdateDate = vi.fn<(day: Temporal.PlainDate) => void>();
+      const component = await mountEventCalendar({ "onUpdate:date": onUpdateDate, onCreate });
       const grid = component.get('[role="grid"][aria-label="Month"]');
 
       expect(grid.findAll('[tabindex="0"]').map((day) => day.attributes("data-date"))).toStrictEqual([date.toString()]);
@@ -205,9 +208,7 @@ describe("uiEventCalendar", () => {
 
       expect(document.activeElement).toBe(component.get(getDaySelector(nextDay.toString())).element);
       expect(component.get(getDaySelector(nextDay.toString())).attributes("aria-selected")).toBe("true");
-      expect(component.emitted<[Temporal.PlainDate]>("update:date")?.map(([day]) => day.toString())).toStrictEqual([
-        nextDay.toString(),
-      ]);
+      expect(onUpdateDate.mock.calls.map(([day]) => day.toString())).toStrictEqual([nextDay.toString()]);
 
       await component.get(getDaySelector(nextDay.toString())).trigger("keydown", { key: "Enter" });
 
@@ -219,11 +220,12 @@ describe("uiEventCalendar", () => {
     test("moves an event a day by Alt and an arrow in the month, and reads out its new time", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar();
+      const onMove = vi.fn<(id: string, start: Date) => void>();
+      const component = await mountEventCalendar({ onMove });
       await component.get(".event").trigger("keydown", { altKey: true, key: "ArrowRight" });
       const start = new Date(epochZonedDateTime.add({ days: 1 }).epochMilliseconds);
 
-      expect(component.emitted("move")).toStrictEqual([[event.id, start]]);
+      expect(onMove.mock.calls).toStrictEqual([[event.id, start]]);
       expect(getAnnouncedStart(component)).toBe(start.toISOString());
     });
 
@@ -257,7 +259,8 @@ describe("uiEventCalendar", () => {
     test("moves an event a slot by Alt and an arrow in the hours, onto the slot after its own", async () => {
       expect.hasAssertions();
 
-      const component = await mountEventCalendar({ view: UiCalendarView.Day });
+      const onMove = vi.fn<(id: string, start: Date) => void>();
+      const component = await mountEventCalendar({ onMove, view: UiCalendarView.Day });
       await component.get(".event").trigger("keydown", { altKey: true, key: "ArrowDown" });
       const slotStart = epochZonedDateTime.round({
         roundingIncrement: CALENDAR_SLOT_DURATION.total("minutes"),
@@ -266,7 +269,7 @@ describe("uiEventCalendar", () => {
       });
       const start = new Date(slotStart.add(CALENDAR_SLOT_DURATION).epochMilliseconds);
 
-      expect(component.emitted("move")).toStrictEqual([[event.id, start]]);
+      expect(onMove.mock.calls).toStrictEqual([[event.id, start]]);
       expect(getAnnouncedStart(component)).toBe(start.toISOString());
     });
 

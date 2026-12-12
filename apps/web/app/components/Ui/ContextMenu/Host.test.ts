@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { Item } from "#src/models/shared/Item";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiContextMenuHost from "#src/components/Ui/ContextMenu/Host.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { LONG_PRESS_MOVE_TOLERANCE, LONG_PRESS_MS } from "#src/services/ui/constants";
 import { useContextMenuStore } from "#src/store/ui/contextMenu";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -27,7 +27,7 @@ describe("uiContextMenuHost", () => {
       { icon: "", isDanger: true, isGroupStart: true, onClick: vi.fn<NonNullable<Item["onClick"]>>(), title: "b" },
     ];
     const mountTarget = async () => {
-      const component = await mountSuspended(
+      const component = await mountSuspendedInHost(
         defineComponent({
           setup: () => {
             const { getContextMenuProps } = useContextMenu();

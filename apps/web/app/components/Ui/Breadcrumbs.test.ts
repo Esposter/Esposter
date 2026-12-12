@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiBreadcrumbs from "#src/components/Ui/Breadcrumbs.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 import { RouterLink } from "vue-router";
 
@@ -18,7 +18,7 @@ describe("uiBreadcrumbs", () => {
         { title: "b", to: "/b" },
       ];
       // A crumb is a real link, so the trail needs the real RouterLink — mountSuspended otherwise swaps in a stub
-      const component = await mountSuspended(UiBreadcrumbs, {
+      const component = await mountSuspendedInHost(UiBreadcrumbs, {
         global: { components: { RouterLink } },
         props: { items },
       });

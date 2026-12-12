@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { UiTabLink } from "#src/models/ui/UiTabLink";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiTabLinks from "#src/components/Ui/TabLinks.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 import { RouterLink } from "vue-router";
 
@@ -22,7 +22,7 @@ describe("uiTabLinks", () => {
     test("names its navigation and marks the current link alone, wherever the router is", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiTabLinks, {
+      const component = await mountSuspendedInHost(UiTabLinks, {
         global: { components: { RouterLink } },
         props: { items, label },
         route: "/",
@@ -46,7 +46,7 @@ describe("uiTabLinks", () => {
     test("names each link by its title when it shows its icon alone", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiTabLinks, { props: { isIconOnly: true, items, label } });
+      const component = await mountSuspendedInHost(UiTabLinks, { props: { isIconOnly: true, items, label } });
 
       expect(
         component.findAll("a").map((link) => ({ label: link.attributes("aria-label"), text: link.text() })),

@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiCalendar from "#src/components/Ui/Calendar.vue";
 import { getDaySelector } from "#src/components/Ui/getDaySelector.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -6,7 +7,6 @@ import { UiStyles } from "#src/models/ui/UiStyle";
 import { CALENDAR_CLOCK_INTERVAL_MS } from "#src/services/ui/constants";
 import { TEST_EPOCH_DATE } from "#src/services/ui/constants.test";
 import { getZonedDateTime } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -25,7 +25,7 @@ describe("uiCalendar", () => {
     test("is a grid of six weeks named by its label, the chosen day selected and its one tab stop", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { label, modelValue: epoch } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { label, modelValue: epoch } });
       const grid = component.get('[role="grid"]');
       const day = component.get(getDaySelector(epoch.toString()));
 
@@ -41,7 +41,7 @@ describe("uiCalendar", () => {
     test("walks the days by arrow and the months by Page Down, moving focus with it", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, {
+      const component = await mountSuspendedInHost(UiCalendar, {
         attachTo: document.body,
         props: { label, modelValue: epoch },
       });
@@ -61,18 +61,20 @@ describe("uiCalendar", () => {
     test("chooses a day on click", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { label, modelValue: epoch } });
+      const onUpdateModelValue = vi.fn<(date: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { label, modelValue: epoch },
+      });
       await component.get(getDaySelector(nextDay.toString())).trigger("click");
 
-      expect(
-        component.emitted<[Temporal.PlainDate]>("update:modelValue")?.map(([date]) => date.toString()),
-      ).toStrictEqual([nextDay.toString()]);
+      expect(onUpdateModelValue.mock.calls.map(([date]) => date.toString())).toStrictEqual([nextDay.toString()]);
     });
 
     test("keeps the month a reader paged to when its day is set again as a new value", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { label, modelValue: epoch } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { label, modelValue: epoch } });
       await component.get('[aria-label="Next month"]').trigger("click");
       await component.setProps({ modelValue: Temporal.PlainDate.from(epoch.toString()) });
 
@@ -85,7 +87,7 @@ describe("uiCalendar", () => {
       expect.hasAssertions();
 
       const to = nextDay.add({ days: 1 });
-      const component = await mountSuspended(UiCalendar, { props: { from: epoch, isRange: true, label, to } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { from: epoch, isRange: true, label, to } });
 
       expect(component.get('[role="grid"]').attributes("aria-multiselectable")).toBe("true");
       expect(
@@ -96,33 +98,41 @@ describe("uiCalendar", () => {
     test("ends a range on the second press, a day before its start becoming the start", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { from: nextDay, isRange: true, label } });
+      const onUpdateFrom = vi.fn<(date: Temporal.PlainDate) => void>();
+      const onUpdateTo = vi.fn<(date: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:from": onUpdateFrom, "onUpdate:to": onUpdateTo },
+        props: { from: nextDay, isRange: true, label },
+      });
       await component.get(getDaySelector(epoch.toString())).trigger("click");
 
-      expect(component.emitted<[Temporal.PlainDate]>("update:to")?.map(([date]) => date.toString())).toStrictEqual([
-        nextDay.toString(),
-      ]);
-      expect(component.emitted<[Temporal.PlainDate]>("update:from")?.map(([date]) => date.toString())).toStrictEqual([
-        epoch.toString(),
-      ]);
+      expect(onUpdateTo.mock.calls.map(([date]) => date.toString())).toStrictEqual([nextDay.toString()]);
+      expect(onUpdateFrom.mock.calls.map(([date]) => date.toString())).toStrictEqual([epoch.toString()]);
     });
 
     test("starts a new range on a press after a range has its end", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { from: epoch, isRange: true, label, to: epoch } });
+      const onUpdateFrom = vi.fn<(date: Temporal.PlainDate) => void>();
+      const onUpdateTo = vi.fn<(date?: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:from": onUpdateFrom, "onUpdate:to": onUpdateTo },
+        props: { from: epoch, isRange: true, label, to: epoch },
+      });
       await component.get(getDaySelector(nextDay.toString())).trigger("click");
 
-      expect(component.emitted<[Temporal.PlainDate]>("update:from")?.map(([date]) => date.toString())).toStrictEqual([
-        nextDay.toString(),
-      ]);
-      expect(component.emitted("update:to")).toStrictEqual([[undefined]]);
+      expect(onUpdateFrom.mock.calls.map(([date]) => date.toString())).toStrictEqual([nextDay.toString()]);
+      expect(onUpdateTo.mock.calls).toStrictEqual([[undefined]]);
     });
 
     test("previews the span out to the day under the pointer, which Escape lets go of while keeping the start", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { from: epoch, isRange: true, label } });
+      const onUpdateFrom = vi.fn<(date: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:from": onUpdateFrom },
+        props: { from: epoch, isRange: true, label },
+      });
       await component.get(getDaySelector(nextDay.toString())).trigger("mouseenter");
 
       expect(component.findAll("[data-preview]").map((button) => button.attributes("data-date"))).toStrictEqual([
@@ -136,7 +146,7 @@ describe("uiCalendar", () => {
       await component.get(getDaySelector(nextDay.toString())).trigger("keydown", { key: "Escape" });
 
       expect(component.find("[data-preview]").exists()).toBe(false);
-      expect(component.emitted("update:from")).toBeUndefined();
+      expect(onUpdateFrom).not.toHaveBeenCalled();
     });
 
     test("shows a range's two months side by side, walking out of the first into the second without turning the page", async () => {
@@ -144,7 +154,7 @@ describe("uiCalendar", () => {
 
       const lastDay = epoch.add({ days: epoch.daysInMonth - 1 });
       const nextMonthDay = lastDay.add({ days: 1 });
-      const component = await mountSuspended(UiCalendar, {
+      const component = await mountSuspendedInHost(UiCalendar, {
         attachTo: document.body,
         props: { from: lastDay, isRange: true, label },
       });
@@ -173,7 +183,7 @@ describe("uiCalendar", () => {
       expect.hasAssertions();
 
       const laterDay = epoch.add({ months: 3 });
-      const component = await mountSuspended(UiCalendar, { props: { from: epoch, isRange: true, label } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { from: epoch, isRange: true, label } });
       await component.setProps({ from: laterDay });
 
       expect(component.find(getDaySelector(epoch.toString())).exists()).toBe(false);
@@ -183,19 +193,23 @@ describe("uiCalendar", () => {
     test("says a day before its minimum is disabled and never chooses it", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiCalendar, { props: { label, max: nextDay, min: nextDay } });
+      const onUpdateModelValue = vi.fn<(date: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { label, max: nextDay, min: nextDay },
+      });
       const day = component.get(getDaySelector(epoch.toString()));
       await day.trigger("click");
 
       expect(day.attributes("aria-disabled")).toBe("true");
-      expect(component.emitted("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
     });
 
     test("starts each week on Monday, so the first row opens on the Monday before the month's first day", async () => {
       expect.hasAssertions();
 
       const monday = epoch.subtract({ days: epoch.dayOfWeek - 1 });
-      const component = await mountSuspended(UiCalendar, { props: { label, modelValue: epoch } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { label, modelValue: epoch } });
 
       expect(component.get("tbody [data-date]").attributes("data-date")).toBe(monday.toString());
     });
@@ -204,15 +218,17 @@ describe("uiCalendar", () => {
       expect.hasAssertions();
 
       const previousDay = epoch.subtract({ days: 1 });
-      const component = await mountSuspended(UiCalendar, { props: { label, modelValue: epoch } });
+      const onUpdateModelValue = vi.fn<(date: Temporal.PlainDate) => void>();
+      const component = await mountSuspendedInHost(UiCalendar, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { label, modelValue: epoch },
+      });
 
       expect(component.get(getDaySelector(previousDay.toString())).attributes("data-outside")).toBe("true");
 
       await component.get(getDaySelector(previousDay.toString())).trigger("click");
 
-      expect(
-        component.emitted<[Temporal.PlainDate]>("update:modelValue")?.map(([date]) => date.toString()),
-      ).toStrictEqual([previousDay.toString()]);
+      expect(onUpdateModelValue.mock.calls.map(([date]) => date.toString())).toStrictEqual([previousDay.toString()]);
       expect(component.get(getDaySelector(previousDay.toString())).attributes("data-outside")).toBeUndefined();
     });
 
@@ -221,7 +237,7 @@ describe("uiCalendar", () => {
 
       vi.useFakeTimers({ now: 0, toFake: ["Date", "setInterval", "clearInterval"] });
       const epochDay = getZonedDateTime(new Date(0)).toPlainDate();
-      const component = await mountSuspended(UiCalendar, { props: { label } });
+      const component = await mountSuspendedInHost(UiCalendar, { props: { label } });
 
       expect(component.get('[aria-current="date"]').attributes("data-date")).toBe(epochDay.toString());
 

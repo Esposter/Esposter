@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
@@ -12,7 +13,6 @@ import { UiStyles } from "#src/models/ui/UiStyle";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { ResourceLinkType, ResourceType } from "@esposter/db-schema";
 import { noop, takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";
@@ -39,7 +39,7 @@ describe("uiSchemaForm", () => {
       const surveyRow = { ...survey, favorite: null, publication: null };
       trpcMsw.survey.readResources.query(() => ({ items: [surveyRow], nextCursor: "" }));
       trpcMsw.resource.readResource.query(() => surveyRow);
-      const component = await mountSuspended(UiSchemaForm, {
+      const component = await mountSuspendedInHost(UiSchemaForm, {
         props: { modelValue: { name: "", surveyId: survey.id }, schema: linkSchema },
       });
       await flushPromises();
@@ -54,21 +54,25 @@ describe("uiSchemaForm", () => {
     test("draws a string as the library's text field named by its title, and writes what is typed", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, { props: { modelValue: { name: "" }, schema } });
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { modelValue: { name: "" }, schema },
+      });
       await flushPromises();
       const input = component.get("input");
       await input.setValue("a");
       await flushPromises();
 
       expect(component.text()).toBe("Name");
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ name: "a" }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ name: "a" }]);
     });
 
     test("#2025 and PR 2623: renders its fields without Vue proxying the renderer components", async () => {
       expect.hasAssertions();
 
       const warn = vi.spyOn(console, "warn").mockImplementation(noop);
-      await mountSuspended(UiSchemaForm, { props: { modelValue: { name: "" }, schema } });
+      await mountSuspendedInHost(UiSchemaForm, { props: { modelValue: { name: "" }, schema } });
       await flushPromises();
 
       // Only the proxy warning: Nuxt's mount always hands Vue Test Utils its mocks, which it applies as a mixin that an
@@ -85,10 +89,14 @@ describe("uiSchemaForm", () => {
         z.object({ name: z.string().min(1), type: z.literal("Text").readonly() }),
         z.object({ name: z.string().min(1), step: z.number(), type: z.literal("Count").readonly() }),
       ]);
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
         props: {
           modelValue: { id: "id", name: "", step: 1, type: "Count" },
-          "onUpdate:modelValue": (modelValue: unknown) => component.setProps({ modelValue }),
+          "onUpdate:modelValue": (modelValue: unknown) => {
+            onUpdateModelValue(modelValue);
+            return component.setProps({ modelValue });
+          },
           schema: unionValidationSchema,
         },
       });
@@ -103,7 +111,7 @@ describe("uiSchemaForm", () => {
       await chooseOption(component, "0");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ id: "id", name: "", type: "Text" }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ id: "id", name: "", type: "Text" }]);
       expect(getSelectModelValue()).toBe("0");
       expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(1);
     });
@@ -111,7 +119,7 @@ describe("uiSchemaForm", () => {
     test("draws the options a schema names as plain titles, with no mark the schema never gave them", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const component = await mountSuspendedInHost(UiSchemaForm, {
         props: { modelValue: { size: "standard" }, schema: z.object({ size: z.enum(["standard", "detailed"]) }) },
       });
       await flushPromises();
@@ -126,7 +134,7 @@ describe("uiSchemaForm", () => {
       expect.hasAssertions();
 
       const nothingSchema = z.object({ name: z.string(), nothing: z.null() });
-      const component = await mountSuspended(UiSchemaForm, {
+      const component = await mountSuspendedInHost(UiSchemaForm, {
         props: { modelValue: { name: "", nothing: null }, schema: nothingSchema },
       });
       await flushPromises();
@@ -138,7 +146,9 @@ describe("uiSchemaForm", () => {
     test("#2003: editing a field nested in a list changes the form's value once, at its own path", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue: { items: [{ name: "" }, { name: "" }] }, schema: arraySchema },
       });
       await flushPromises();
@@ -146,13 +156,13 @@ describe("uiSchemaForm", () => {
       await secondItemInput.setValue("a");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[{ items: [{ name: "" }, { name: "a" }] }]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([[{ items: [{ name: "" }, { name: "a" }] }]]);
     });
 
     test("shows the Zod schema's issue on the field at its path once the field is changed", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const component = await mountSuspendedInHost(UiSchemaForm, {
         props: {
           modelValue: { name: "" },
           "onUpdate:modelValue": (modelValue: unknown) => component.setProps({ modelValue }),
@@ -174,7 +184,9 @@ describe("uiSchemaForm", () => {
       expect.hasAssertions();
 
       const nestedSchema = z.object({ nested: z.object({ name: z.string() }) });
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue: { nested: { name: "" } }, schema: nestedSchema },
       });
       await flushPromises();
@@ -184,46 +196,52 @@ describe("uiSchemaForm", () => {
       const group = component.get('[role="group"]');
 
       expect(component.get(`#${group.attributes("aria-labelledby")}`).text()).toBe("Nested");
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ nested: { name: "a" } }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ nested: { name: "a" } }]);
     });
 
     test("adds an array item at the end", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue: { items: [] }, schema: arraySchema },
       });
       await flushPromises();
       await component.get('button[aria-label="Add Items"]').trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ items: [{}] }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [{}] }]);
     });
 
     test("moves an array item down", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue: { items: [{ name: "" }, { name: " " }] }, schema: arraySchema },
       });
       await flushPromises();
       await component.get('button[aria-label="Move Items 1 down"]').trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ items: [{ name: " " }, { name: "" }] }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [{ name: " " }, { name: "" }] }]);
     });
 
     test("removes an array item", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiSchemaForm, {
+      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
+      const component = await mountSuspendedInHost(UiSchemaForm, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
         props: { modelValue: { items: [{ name: "" }] }, schema: arraySchema },
       });
       await flushPromises();
       await component.get('button[aria-label="Remove Items 1"]').trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")?.at(-1)).toStrictEqual([{ items: [] }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [] }]);
     });
   });
 });

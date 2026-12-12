@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiDateField from "#src/components/Ui/DateField.vue";
 import { getDaySelector } from "#src/components/Ui/getDaySelector.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { getZonedDateTime } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiDateField", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -19,7 +19,7 @@ describe("uiDateField", () => {
     test("is a trigger named by its label, described by what it holds, that opens a calendar named the same", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiDateField, { props: { label, modelValue: epoch } });
+      const component = await mountSuspendedInHost(UiDateField, { props: { label, modelValue: epoch } });
       const trigger = component.get("button[aria-describedby]");
 
       expect(trigger.attributes("aria-label")).toBe(label);
@@ -35,7 +35,7 @@ describe("uiDateField", () => {
     test("passes what a call site sets, such as an invalid mark, on its trigger", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiDateField, {
+      const component = await mountSuspendedInHost(UiDateField, {
         attrs: { "aria-invalid": "true" },
         props: { label, modelValue: undefined },
       });
@@ -46,7 +46,7 @@ describe("uiDateField", () => {
     test("cannot be opened or emptied while it is disabled", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiDateField, {
+      const component = await mountSuspendedInHost(UiDateField, {
         props: { isClearable: true, isDisabled: true, label, modelValue: epoch },
       });
 
@@ -57,11 +57,15 @@ describe("uiDateField", () => {
     test("moves to the day chosen and keeps the time it held", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiDateField, { props: { isTime: true, label, modelValue: epoch } });
+      const onUpdateModelValue = vi.fn<(date: Date) => void>();
+      const component = await mountSuspendedInHost(UiDateField, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { isTime: true, label, modelValue: epoch },
+      });
       await component.get(getDaySelector(nextDay.toString())).trigger("click");
 
       expect(
-        component.emitted<[Date]>("update:modelValue")?.map(([date]) => {
+        onUpdateModelValue.mock.calls.map(([date]) => {
           const zonedDateTime = getZonedDateTime(date);
           return [zonedDateTime.toPlainDate().toString(), zonedDateTime.toPlainTime().toString()];
         }),
@@ -73,24 +77,32 @@ describe("uiDateField", () => {
 
       // A minute past the epoch's next day, so its own day at the epoch's time is a minute too early
       const min = new Date(Temporal.Duration.from({ days: 1, minutes: 1 }).total("milliseconds"));
-      const component = await mountSuspended(UiDateField, { props: { isTime: true, label, min, modelValue: epoch } });
+      const onUpdateModelValue = vi.fn<(date: Date) => void>();
+      const component = await mountSuspendedInHost(UiDateField, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { isTime: true, label, min, modelValue: epoch },
+      });
       const minDate = getZonedDateTime(min).toPlainDate();
       await component.get(getDaySelector(minDate.toString())).trigger("click");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[min]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([[min]]);
     });
 
     test("empties on its clear button only where it may be empty", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiDateField, { props: { label, modelValue: epoch } });
+      const onUpdateModelValue = vi.fn<(date?: Date) => void>();
+      const component = await mountSuspendedInHost(UiDateField, {
+        attrs: { "onUpdate:modelValue": onUpdateModelValue },
+        props: { label, modelValue: epoch },
+      });
 
       expect(component.find(`[aria-label="Clear ${label}"]`).exists()).toBe(false);
 
       await component.setProps({ isClearable: true });
       await component.get(`[aria-label="Clear ${label}"]`).trigger("click");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[undefined]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([[undefined]]);
     });
   });
 });

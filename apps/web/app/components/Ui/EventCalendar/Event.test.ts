@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { UiCalendarEvent } from "#src/models/ui/UiCalendarEvent";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiEventCalendarEvent from "#src/components/Ui/EventCalendar/Event.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -24,7 +24,10 @@ describe("uiEventCalendarEvent", () => {
         title: "title",
       };
       const now = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC");
-      const component = await mountSuspended(UiEventCalendarEvent, { attachTo: document.body, props: { event, now } });
+      const component = await mountSuspendedInHost(UiEventCalendarEvent, {
+        attachTo: document.body,
+        props: { event, now },
+      });
       await component.get("button").trigger("pointerenter");
       await flushPromises();
 

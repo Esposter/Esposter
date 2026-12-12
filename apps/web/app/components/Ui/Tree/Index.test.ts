@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import type { UiTreeItem } from "#src/models/ui/UiTreeItem";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { press } from "#src/components/Ui/press.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiTree from "#src/components/Ui/Tree/Index.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("uiTree", () => {
@@ -28,7 +28,7 @@ describe("uiTree", () => {
     test("arrow down moves focus to the next item and selects it", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiTree, {
+      const component = await mountSuspendedInHost(UiTree, {
         attachTo: document.body,
         props: {
           items,
@@ -40,7 +40,7 @@ describe("uiTree", () => {
       component.get<HTMLElement>('[data-item-id="a"]').element.focus();
 
       await expect(press("ArrowDown")).resolves.toBe("b");
-      expect(component.props("modelValue")).toBe("b");
+      expect(component.findComponent(UiTree).props("modelValue")).toBe("b");
 
       component.unmount();
     });
@@ -48,7 +48,7 @@ describe("uiTree", () => {
     test("a click selects the item it lands on, though the click does not take focus", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiTree, {
+      const component = await mountSuspendedInHost(UiTree, {
         attachTo: document.body,
         props: {
           items,
@@ -59,7 +59,7 @@ describe("uiTree", () => {
       });
       await component.get('[data-item-id="ba"] button').trigger("click");
 
-      expect(component.props("modelValue")).toBe("ba");
+      expect(component.findComponent(UiTree).props("modelValue")).toBe("ba");
 
       component.unmount();
     });
@@ -67,7 +67,7 @@ describe("uiTree", () => {
     test("typing the start of a title moves focus to that item", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(UiTree, {
+      const component = await mountSuspendedInHost(UiTree, {
         attachTo: document.body,
         props: { items, label, modelValue: "" },
       });
