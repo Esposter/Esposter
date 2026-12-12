@@ -1,6 +1,5 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Vector3 } from "three";
 
 import { ChillLevel } from "#src/models/snezhnaya/ChillLevel";
@@ -14,6 +13,7 @@ import { getAreaWeathers } from "#src/services/world/getAreaWeathers";
 import { getNextAreaWeather } from "#src/services/world/getNextAreaWeather";
 import { createSeededRandom, WeatherKind } from "genshin-engine";
 import { computed, shallowRef } from "vue";
+import { useSceneFrame } from "vue-threejs-headless";
 
 // The weather of the area the camera stands in, its own first one, as the game draws only the weather where the
 // Player stands, and clear where no drawn outline holds the camera or where it stands in one of the area's cities. It
@@ -21,12 +21,7 @@ import { computed, shallowRef } from "vue";
 // To the next of them in turn each AREA_WEATHER_CHANGE_SECONDS, drawn by the game's chain among them, and a special
 // Climate with one holds it. The turn goes on while the camera is in a city, so leaving it finds the area's weather as
 // It has turned
-export const useAreaWeather = (
-  origin: Vector3,
-  catalogue: Catalogue,
-  getIsStormRestored: () => boolean,
-  onFrame: WorldFrame,
-) => {
+export const useAreaWeather = (origin: Vector3, catalogue: Catalogue, getIsStormRestored: () => boolean) => {
   const areaWeather = shallowRef<WeatherKind>(WeatherKind.Clear);
   const areaChillLevel = shallowRef<ChillLevel>(ChillLevel.Cold);
   const isInCity = shallowRef(false);
@@ -50,7 +45,7 @@ export const useAreaWeather = (
     areaWeather.value = checkedWeathers[0] ?? WeatherKind.Clear;
   };
 
-  onFrame(({ camera: activeCamera, delta }) => {
+  useSceneFrame(({ camera: activeCamera, delta }) => {
     if (!activeCamera) return;
     const x = activeCamera.position.x + origin.x;
     const z = activeCamera.position.z + origin.z;

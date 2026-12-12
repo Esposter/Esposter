@@ -5,7 +5,6 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Vector3 } from "three";
 import type { Ref } from "vue";
 
@@ -28,6 +27,7 @@ import { toLaidGround } from "#src/services/world/toLaidGround";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { computeOutlineDistance } from "genshin-engine/pure";
 import { ref, shallowReactive } from "vue";
+import { useSceneFrame } from "vue-threejs-headless";
 
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
 // Of its areas' outlines, and released when it leaves. Each region's ground, its own record or its areas' pieces, is
@@ -45,7 +45,6 @@ export const useRegionData = (
   gameDataBaseUrl: string,
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
-  onFrame: WorldFrame,
 ) => {
   const regionDataMap = shallowReactive(new Map<string, LoadedRegion>());
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
@@ -128,7 +127,7 @@ export const useRegionData = (
   };
   const checkIsRecheckDue = createRecheckDueCheck();
 
-  onFrame(({ camera: activeCamera }) => {
+  useSceneFrame(({ camera: activeCamera }) => {
     if (!activeCamera) return;
     const x = activeCamera.position.x + origin.x;
     const z = activeCamera.position.z + origin.z;

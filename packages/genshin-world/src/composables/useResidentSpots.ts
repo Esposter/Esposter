@@ -1,6 +1,5 @@
 import type { RegionData } from "#src/models/world/RegionData";
 import type { ResidentSpot } from "#src/models/world/ResidentSpot";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GameClock } from "genshin-engine";
 
 import { computeResidentSpot } from "#src/services/resident/computeResidentSpot";
@@ -8,6 +7,7 @@ import { computeShownResidentSpot } from "#src/services/resident/computeShownRes
 import { createFrustumSetter } from "#src/services/world/createFrustumSetter";
 import { Frustum, Vector3 } from "three";
 import { shallowRef } from "vue";
+import { useSceneFrame } from "vue-threejs-headless";
 
 // Where each resident of the regions in reach stands at the clock's minute, a change of spot held while the resident is
 // In view. Read each frame from the clock and the camera, so an hour passing moves them with no watch, and the map is
@@ -18,7 +18,6 @@ export const useResidentSpots = (
   gameClock: GameClock,
   origin: Vector3,
   getGroundHeight: (x: number, z: number) => number,
-  onFrame: WorldFrame,
 ) => {
   const frustum = new Frustum();
   const setFrustum = createFrustumSetter();
@@ -40,7 +39,7 @@ export const useResidentSpots = (
     return frustum.containsPoint(point);
   };
 
-  onFrame(({ camera: activeCamera }) => {
+  useSceneFrame(({ camera: activeCamera }) => {
     if (!activeCamera) return;
     setFrustum(frustum, activeCamera, origin);
     let isChanged = false;

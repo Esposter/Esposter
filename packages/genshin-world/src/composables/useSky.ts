@@ -1,4 +1,3 @@
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GameClock, SkyKeyframe, SkyTargets, WindUniforms } from "genshin-engine";
 import type { Scene } from "three";
 
@@ -14,12 +13,11 @@ import {
   sampleSkyState,
 } from "genshin-engine";
 import { onUnmounted } from "vue";
+import { useSceneFrame } from "vue-threejs-headless";
 
 interface SkyOptions {
   // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame
   checkIsHeld?: () => boolean;
-  // Registers the clock's frame, which steps the day on by each frame's time
-  onFrame: WorldFrame;
   // The scene the sky is the background of
   scene: Scene;
   skyKeyframes: readonly SkyKeyframe[];
@@ -34,7 +32,6 @@ interface SkyOptions {
 // Set
 export const useSky = ({
   checkIsHeld,
-  onFrame,
   scene,
   skyKeyframes,
   skyTargets,
@@ -53,8 +50,8 @@ export const useSky = ({
   const gradient = createSkyGradientTexture(DEFAULT_SKY_GRADIENT);
   scene.backgroundNode = createSkyNode(skyTargets.skyUniforms, gradient);
   writeSky();
-
-  onFrame(({ delta: frameDelta }) => {
+  // Registers the clock's frame, which steps the day on by each frame's time
+  useSceneFrame(({ delta: frameDelta }) => {
     const delta = checkIsHeld?.() ? 0 : frameDelta;
     advanceGameClock(gameClock, delta);
     cloudDrift.value.addScaledVector(

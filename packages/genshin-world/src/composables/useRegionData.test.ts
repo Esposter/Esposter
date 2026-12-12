@@ -1,7 +1,8 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { GroundPoint } from "genshin-engine";
+import type { PerspectiveCamera } from "three";
+import type { SceneClock } from "vue-threejs-headless";
 
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { useRegionData } from "#src/composables/useRegionData";
@@ -10,7 +11,6 @@ import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
-import { createWorldFrame } from "#src/services/shared/createWorldFrame.test";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
@@ -21,6 +21,15 @@ import { ref, shallowReactive } from "vue";
 const { camera, onBeforeRender } = vi.hoisted(() => ({
   camera: { value: { position: { x: 0, z: 0 } } },
   onBeforeRender: vi.fn<(callback: () => void) => void>(),
+}));
+
+vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSceneFrame: (callback: (clock: SceneClock) => void) => {
+    onBeforeRender(() => {
+      callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 });
+    });
+  },
 }));
 
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
@@ -47,9 +56,6 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
 });
 
 describe(useRegionData, () => {
-  // Each frame hands the composable's callback the camera the test stands, as a frame of the scene does
-  const onFrame: WorldFrame = createWorldFrame(onBeforeRender, camera);
-
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
     vi.stubGlobal("ref", ref);
@@ -89,7 +95,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true), onFrame);
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -120,7 +126,7 @@ describe(useRegionData, () => {
       Promise.resolve(createLoadedRegion(id)),
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true), onFrame);
+    const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -140,14 +146,7 @@ describe(useRegionData, () => {
     vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
       Promise.resolve(key.startsWith("puzzles/") ? [PUZZLE_PLACE] : []),
     );
-    const { regionPuzzlePlaceMap } = useRegionData(
-      new Vector3(),
-      "regions",
-      "game-data",
-      catalogue,
-      ref(true),
-      onFrame,
-    );
+    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -174,14 +173,7 @@ describe(useRegionData, () => {
     vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
       Promise.resolve(key.startsWith("materialSources/") ? [MATERIAL_SOURCE] : []),
     );
-    const { regionMaterialSourceMap } = useRegionData(
-      new Vector3(),
-      "regions",
-      "game-data",
-      catalogue,
-      ref(true),
-      onFrame,
-    );
+    const { regionMaterialSourceMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue, ref(true));
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -227,7 +219,6 @@ describe(useRegionData, () => {
       "game-data",
       neighbourCatalogue,
       ref(false),
-      onFrame,
     );
     renderFrame(onBeforeRender);
     await flushReads();

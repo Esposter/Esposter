@@ -2,7 +2,6 @@ import type { HeatSource } from "#src/models/sheerCold/HeatSource";
 import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 import type { SheerColdStep } from "#src/models/sheerCold/SheerColdStep";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { LocomotionPhase } from "genshin-engine";
 
 import { findAreaAt } from "#src/services/map/findAreaAt";
@@ -13,6 +12,7 @@ import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { LocomotionState, WeatherKind } from "genshin-engine";
 import { shallowRef } from "vue";
+import { useSceneFrame } from "vue-threejs-headless";
 
 // The Sheer Cold gauge of the character, stepped each frame: the subzero climate of the area the character stands in
 // Fills it, a lit heat source near it drains it wherever it stands, and swimming or a snowstorm fills it faster, and an
@@ -29,7 +29,6 @@ export const useSheerCold = (
   getAntiColdRatio: () => number,
   getWeather: () => WeatherKind,
   onDamage: (damage: number) => void,
-  onFrame: WorldFrame,
 ) => {
   const value = shallowRef(0);
   const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
@@ -44,7 +43,7 @@ export const useSheerCold = (
   const checkIsRecheckDue = createRecheckDueCheck();
   let isInCold = false;
 
-  onFrame(({ delta }) => {
+  useSceneFrame(({ delta }) => {
     const phase = getPhase();
     const position = getPosition();
     if (!phase || !position) return;

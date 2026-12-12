@@ -1,5 +1,4 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type {
   FogUniforms,
   GameClock,
@@ -36,8 +35,6 @@ interface WindriseSkyOptions {
   getHeldMinutes: () => number | undefined;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
-  // Registers the sky's and the sun shadow's frames
-  onFrame: WorldFrame;
   postUniforms: PostUniforms;
   // The scene the sky is the background of
   scene: Scene;
@@ -57,7 +54,6 @@ export const useWindriseSky = ({
   getHeldMinutes,
   hemisphere,
   lightUniforms,
-  onFrame,
   postUniforms,
   scene,
   skyUniforms,
@@ -66,7 +62,6 @@ export const useWindriseSky = ({
 }: WindriseSkyOptions): GameClock => {
   const gameClock = useSky({
     checkIsHeld,
-    onFrame,
     scene,
     skyKeyframes: WINDRISE_SKY_KEYFRAMES,
     skyTargets: {
@@ -84,7 +79,7 @@ export const useWindriseSky = ({
   });
   // The sun's shadows are drawn again only when the sun, the view or a caster has moved, after the sky has turned the
   // Sun
-  useSunShadow({ enemyMap, getCharacterBody, getCharacterLocomotion, onFrame, sunLight });
+  useSunShadow({ enemyMap, getCharacterBody, getCharacterLocomotion, sunLight });
   // The clock only starts at its held minute, so a minute held anew is set on it
   watch(getHeldMinutes, (minutes) => {
     if (minutes !== undefined) gameClock.minutes = minutes;

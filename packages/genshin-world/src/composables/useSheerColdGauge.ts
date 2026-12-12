@@ -1,6 +1,5 @@
 import type { HeatSource } from "#src/models/sheerCold/HeatSource";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { LocomotionPhase, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
 
@@ -23,7 +22,6 @@ interface SheerColdGaugeOptions {
   getWeather: () => WeatherKind;
   // The damage of each interval once the gauge is full
   onColdDamage: (damage: number) => void;
-  onFrame: WorldFrame;
   // The gauge's value, emitted each time it changes
   onSheerCold: (value: number) => void;
 }
@@ -37,7 +35,6 @@ export const useSheerColdGauge = ({
   getPhase,
   getWeather,
   onColdDamage,
-  onFrame,
   onSheerCold,
 }: SheerColdGaugeOptions) => {
   const heatSources: readonly HeatSource[] = [];
@@ -50,7 +47,6 @@ export const useSheerColdGauge = ({
     getAntiColdRatio,
     getWeather,
     onColdDamage,
-    onFrame,
   );
   watch(sheerCold, (value) => {
     onSheerCold(value);

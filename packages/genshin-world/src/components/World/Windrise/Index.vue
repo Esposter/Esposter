@@ -356,7 +356,7 @@ own(cascadedShadowNode);
 own(sun);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = own(new HemisphereLight());
-const worldOffset = useFloatingOrigin(origin, useSceneFrame);
+const worldOffset = useFloatingOrigin(origin);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
 const {
@@ -366,7 +366,7 @@ const {
   regionGroundMap,
   regionMaterialSourceMap,
   regionPuzzlePlaceMap,
-} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, useSceneFrame);
+} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
 const sceneExportMap = useSceneExports(
@@ -426,7 +426,6 @@ const gameClock = useWindriseSky({
   getHeldMinutes: () => heldMinutes,
   hemisphere,
   lightUniforms,
-  onFrame: useSceneFrame,
   postUniforms,
   scene,
   skyUniforms,
@@ -434,7 +433,7 @@ const gameClock = useWindriseSky({
   windUniforms,
 });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
-const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight, useSceneFrame);
+const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight);
 const questTargetPosition = computed(() =>
   questTargetId ? findQuestTargetPosition(regionDataMap, residentSpots.value, questTargetId) : undefined,
 );
@@ -460,7 +459,7 @@ const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESO
 own(groundCapture.renderTarget);
 own(groundCapture.material);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
-const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored, useSceneFrame);
+const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
@@ -469,7 +468,6 @@ useSheerColdGauge({
   getPhase,
   getWeather: () => areaWeather.value,
   onColdDamage: (damage) => emit("coldDamage", damage),
-  onFrame: useSceneFrame,
   onSheerCold: (value) => emit("sheerCold", value),
 });
 const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));

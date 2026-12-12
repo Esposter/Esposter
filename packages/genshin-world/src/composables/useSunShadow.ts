@@ -1,5 +1,4 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
-import type { WorldFrame } from "#src/models/world/WorldFrame";
 import type { Locomotion, SunLight } from "genshin-engine";
 import type { Object3D } from "three";
 
@@ -8,6 +7,7 @@ import { checkEnemiesMoved } from "#src/services/shadow/checkEnemiesMoved";
 import { writeEnemyPoses } from "#src/services/shadow/writeEnemyPoses";
 import { checkSunTurned, FOLLOW_CAMERA_PIVOT_SHARE } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
+import { useSceneFrame } from "vue-threejs-headless";
 
 interface SunShadowOptions {
   enemyMap: Map<string, Enemy>;
@@ -16,8 +16,6 @@ interface SunShadowOptions {
   getCharacterBody: () => Object3D | undefined;
   // How the character on the body moves, whose body's height lifts the cascades' anchor to the camera's pivot
   getCharacterLocomotion: () => Locomotion | undefined;
-  // Registers the shadow's frame, which runs after the sky has turned the sun
-  onFrame: WorldFrame;
   sunLight: SunLight;
 }
 // The sun's cascades are drawn only when something they show has turned: the sun, the character's body or an enemy.
@@ -28,7 +26,6 @@ export const useSunShadow = ({
   enemyMap,
   getCharacterBody,
   getCharacterLocomotion,
-  onFrame,
   sunLight,
 }: SunShadowOptions): void => {
   const { cascadedShadowNode, light } = sunLight;
@@ -37,7 +34,8 @@ export const useSunShadow = ({
   const sunDirection = new Vector3();
   const drawnBodyMatrix = new Matrix4();
   const drawnEnemyPoses: number[] = [];
-  onFrame(() => {
+  // Registers the shadow's frame, which runs after the sky has turned the sun
+  useSceneFrame(() => {
     sunDirection.subVectors(light.position, light.target.position).normalize();
     const characterBody = getCharacterBody();
     const characterLocomotion = getCharacterLocomotion();
