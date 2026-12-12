@@ -30,7 +30,11 @@ import { GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/services/data/readGameDataEntry"));
+// @ts-expect-error -- Vitest types a mock of a generic function with its type parameter erased, so the reader is never assignable to its mock
+vi.mock(import("#src/services/data/readGameDataEntry"), async (importOriginal) => {
+  const original = await importOriginal();
+  return { readGameDataEntry: vi.fn(original.readGameDataEntry) };
+});
 vi.mock(import("#src/services/domains/readWeeklyBossDomains"), () => ({
   readWeeklyBossDomains: vi.fn<typeof readWeeklyBossDomains>(() =>
     Promise.resolve({ "1006": { levels: [{ dungeonId: 1, enemyLevel: 1, recommendedRank: 40 }] } }),

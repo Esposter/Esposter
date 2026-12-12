@@ -1,4 +1,3 @@
-import type { Kit } from "#src/models/kit/Kit";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 
