@@ -57,7 +57,7 @@ packages/genshin-world/src/components/Party/Screen/Index.vue
 | `packages/genshin-world/src/services/party/disbandPartyTeam.ts`          | The team rules Configure Team's disband goes through |
 | `packages/genshin-world/src/components/World/Session/Index.vue`          | Fills Party Setup's screen slot                      |
 | `packages/genshin-world/src/services/screen/ScreenKindGameTextKeyMap.ts` | Party Setup's title, already the game's              |
-| `packages/genshin-world/src/composables/useWorldCombat.ts`               | Opens the game over when the team falls, and revives |
+| `packages/genshin-world/src/store/encounters/combat.ts`                  | Opens the game over when the team falls, and revives |
 | `packages/genshin-world/src/components/GameOver/Index.vue`               | The game over screen and its Revive                  |
 | `packages/genshin-world/src/components/Hud/Party/Index.vue`              | The next-member prompt under the team                |
 | `packages/genshin-world/src/services/party/applyPartyMemberElement.ts`   | A member's element, shortened by a Resonance         |

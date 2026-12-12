@@ -8,7 +8,7 @@
 ## 2. Falls and game over
 
 - [x] 2.1 Lock switching while a fall plays, and ask the player for the next member when it ends. The HUD prompt is wired: `Hud/Party/Index.vue` shows it from `checkIsNextMemberAsked`, and `Character/Index.vue` steps the fall each fixed step with `stepPartyFall`. Verify: tests named after the scenarios 'Switching is locked while the fall plays' and 'The player chooses the next member after a fall'.
-- [x] 2.2 Replace the statue's revive with the game over screen's revive at the nearest waypoint. The game over screen is built (`components/GameOver/Index.vue`): the session opens it once the whole team has fallen, its Revive runs `reviveFallenParty`, as [party](../../specs/genshin/party/design.md) gives. Verify: the test 'game over offers revive at the nearest waypoint' in `useWorldCombat.test.ts`, which passes and holds the scenario "Game over offers revive at the nearest waypoint" (lowercase in the test's name only). A domain's challenge revives without the screen, as [party](../../specs/genshin/party/design.md) gives.
+- [x] 2.2 Replace the statue's revive with the game over screen's revive at the nearest waypoint. The game over screen is built (`components/GameOver/Index.vue`): the session opens it once the whole team has fallen, its Revive runs `reviveFallenParty`, as [party](../../specs/genshin/party/design.md) gives. Verify: the test 'game over offers revive at the nearest waypoint' in `store/encounters/combat.test.ts`, which passes and holds the scenario "Game over offers revive at the nearest waypoint" (lowercase in the test's name only). A domain's challenge revives without the screen, as [party](../../specs/genshin/party/design.md) gives.
 
 ## 3. Memory
 
