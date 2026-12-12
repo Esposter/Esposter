@@ -1,8 +1,6 @@
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
-import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
-import { setTravelerBirthday } from "#src/services/profile/setTravelerBirthday";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
@@ -14,10 +12,11 @@ import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldOfferingsStore } from "#src/store/progression/offerings";
+import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
-import { ref, shallowRef, watch } from "vue";
+import { shallowRef, watch } from "vue";
 
 // The crafting and forge recipes and the wish counters the player holds, which their stores hold, beside the bag and
 // The wallet the session Store holds, and the progress and defeats the achievements', the cooking's, the Archive's,
@@ -30,7 +29,7 @@ export const useWorldSave = ({
   savedState,
 }: {
   emitGrant: () => void;
-  savedState: Pick<GenshinSaveState, "clearedDomainIds" | "namecardItemId" | "travelerBirthday">;
+  savedState: Pick<GenshinSaveState, "clearedDomainIds">;
 }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
   const worldArchiveStore = useWorldArchiveStore();
@@ -48,9 +47,8 @@ export const useWorldSave = ({
   const worldStatuesStore = useWorldStatuesStore();
   const worldWishStore = useWorldWishStore();
   const { wishPityMap } = storeToRefs(worldWishStore);
-  const namecardItemId = ref(savedState.namecardItemId);
-  // The Traveler's birthday, set once from the profile and kept with the save once it is set
-  const travelerBirthday = shallowRef<TravelerBirthdaySave | undefined>(savedState.travelerBirthday);
+  const worldProfileStore = useWorldProfileStore();
+  const { travelerBirthday } = storeToRefs(worldProfileStore);
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
   const worldCraftingStore = useWorldCraftingStore();
   const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
@@ -90,20 +88,5 @@ export const useWorldSave = ({
     worldSessionStore.setInventory(nextInventory);
     worldSessionStore.setWallet(nextWallet);
   };
-  const setNamecardItemId = (nextItemId: number) => {
-    namecardItemId.value = nextItemId;
-  };
-  // The birthday the profile's dialog confirms is set once: a held one is kept, and a date its month does not hold is
-  // Refused
-  const chooseTravelerBirthday = (chosen: TravelerBirthdaySave) => {
-    travelerBirthday.value = setTravelerBirthday(travelerBirthday.value, chosen);
-  };
-  return {
-    applyDestruction,
-    chooseTravelerBirthday,
-    clearedDomainIds,
-    namecardItemId,
-    setNamecardItemId,
-    travelerBirthday,
-  };
+  return { applyDestruction, clearedDomainIds };
 };

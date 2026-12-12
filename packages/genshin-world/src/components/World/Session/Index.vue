@@ -120,6 +120,7 @@ import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldOfferingsStore } from "#src/store/progression/offerings";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
@@ -385,14 +386,13 @@ const { offeringProgressMap } = storeToRefs(worldOfferingsStore);
 const { start: startOfferings, stop: stopOfferings } = worldOfferingsStore;
 startOfferings(savedState);
 onUnmounted(stopOfferings);
-const {
-  applyDestruction,
-  chooseTravelerBirthday,
-  clearedDomainIds,
-  namecardItemId,
-  setNamecardItemId,
-  travelerBirthday,
-} = useWorldSave({ emitGrant: () => emit("grant"), savedState });
+// The namecard and the Traveler's birthday the save holds, which the profile sets. They start before the save watches them
+const worldProfileStore = useWorldProfileStore();
+const { namecardItemId, travelerBirthday } = storeToRefs(worldProfileStore);
+const { chooseTravelerBirthday, setNamecardItemId, start: startProfile, stop: stopProfile } = worldProfileStore;
+startProfile(savedState);
+onUnmounted(stopProfile);
+const { applyDestruction, clearedDomainIds } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
 // The tips the world's save holds start as the world does, so a reload shows the queue as the save left it
 const worldTipsStore = useWorldTipsStore();
 const { start: startTips, stop: stopTips } = worldTipsStore;
@@ -929,10 +929,8 @@ useWorldSaveSync({
     lastTeleportAts: lastTeleportAts.value,
     longTermEncounterPoints: longTermEncounterPoints.value,
     minedOutcrops: minedOutcrops.value,
-    namecardItemId: namecardItemId.value,
     party: playerRoster.value?.party ?? party,
     spiralAbyssProgressMap: abyssProgressMap.value,
-    travelerBirthday: travelerBirthday.value,
     travelerName: savedState.travelerName,
     trounceBlossoms: trounceBlossoms.value,
   }),

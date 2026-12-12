@@ -27,10 +27,8 @@ export const toComposableGenshinSave = ({
   lastTeleportAts,
   longTermEncounterPoints,
   minedOutcrops,
-  namecardItemId,
   party,
   spiralAbyssProgressMap,
-  travelerBirthday,
   travelerName,
   trounceBlossoms,
 }: Pick<
@@ -50,10 +48,8 @@ export const toComposableGenshinSave = ({
   | "lastTeleportAts"
   | "longTermEncounterPoints"
   | "minedOutcrops"
-  | "namecardItemId"
   | "party"
   | "spiralAbyssProgressMap"
-  | "travelerBirthday"
   | "travelerName"
   | "trounceBlossoms"
 >): Pick<
@@ -72,10 +68,8 @@ export const toComposableGenshinSave = ({
   | "lastTeleportAts"
   | "longTermEncounterPoints"
   | "minedOutcrops"
-  | "namecardItemId"
   | "party"
   | "spiralAbyss"
-  | "travelerBirthday"
   | "travelerName"
   | "trounceBlossoms"
 > => ({
@@ -109,10 +103,8 @@ export const toComposableGenshinSave = ({
   ...(minedOutcrops.length > 0 && {
     minedOutcrops: minedOutcrops.map(({ id, minedAt }) => ({ id, minedAt: minedAt.toString() })),
   }),
-  namecardItemId,
   party: toPartySave(party),
   spiralAbyss: toSpiralAbyssSave(spiralAbyssProgressMap),
-  ...(travelerBirthday && { travelerBirthday }),
   travelerName,
   ...(trounceBlossoms.size > 0 && {
     trounceBlossoms: Object.fromEntries(
