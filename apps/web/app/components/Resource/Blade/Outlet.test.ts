@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
 import type { ResourceInResource } from "@esposter/db-schema";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceBladeOutlet from "#src/components/Resource/Blade/Outlet.vue";
 import { ResourceBladeSlug } from "#src/models/resource/ResourceBladeSlug";
 import { ResourceBladeType } from "#src/models/resource/ResourceBladeType";
 import { ResourceType } from "@esposter/db-schema";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
 // A type's own blade is a stub that draws one paragraph, so the outlet's wrapper is what is under test
@@ -32,7 +33,7 @@ describe("resourceBladeOutlet", () => {
   test("a blade's content is padded inside the outlet's body", async () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceBladeOutlet, {
+    const component = mountInHost(ResourceBladeOutlet, {
       props: { activeBlade: ResourceBladeSlug.Data, isPending: false, resource },
     });
     await flushPromises();
@@ -47,7 +48,7 @@ describe("resourceBladeOutlet", () => {
   test("the editor blade is full-bleed and keeps no wrapper", async () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceBladeOutlet, {
+    const component = mountInHost(ResourceBladeOutlet, {
       props: { activeBlade: ResourceBladeType.Editor, isPending: false, resource },
     });
     await flushPromises();
