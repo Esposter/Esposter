@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getMissingResourceMessage } from "#src/services/resource/getMissingResourceMessage";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -15,7 +15,7 @@ describe("resourceLinkSelect", () => {
   test("says a binding whose resource is gone can't be found", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceLinkSelect, {
+    const wrapper = await mountSuspendedInHost(ResourceLinkSelect, {
       props: { label, modelValue: v7(), resources: { items, nextCursor: "" } },
     });
 
@@ -30,7 +30,7 @@ describe("resourceLinkSelect", () => {
   ])("claims nothing %s", async (_title, resources) => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceLinkSelect, { props: { label, modelValue: v7(), resources } });
+    const wrapper = await mountSuspendedInHost(ResourceLinkSelect, { props: { label, modelValue: v7(), resources } });
 
     expect(wrapper.find("[role='alert']").exists()).toBe(false);
   });
