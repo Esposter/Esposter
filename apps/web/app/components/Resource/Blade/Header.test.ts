@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceBladeHeader from "#src/components/Resource/Blade/Header.vue";
 import { useCommandStore } from "#src/store/ui/command";
 import { ResourceType } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("resourceBladeHeader", () => {
@@ -15,7 +15,7 @@ describe("resourceBladeHeader", () => {
     expect.hasAssertions();
 
     const group = ResourceDefinitionMap[type].title;
-    const component = await mountSuspended(ResourceBladeHeader, {
+    const component = await mountSuspendedInHost(ResourceBladeHeader, {
       props: { isPending: false, read: noop, resource: createResourceListItem({ resourceType: type }) },
     });
 
