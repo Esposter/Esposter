@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSheetDialogs from "#src/components/Resource/Sheet/Dialogs.vue";
 import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
@@ -7,7 +8,6 @@ import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSheetPortableDialogStore } from "#src/store/resource/sheet/portableDialog";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -18,7 +18,7 @@ const mountPreview = async () => {
   const { currentResourceId } = storeToRefs(resourceStore);
   const sheetPortableDialogStore = useSheetPortableDialogStore();
   const { openPreview } = sheetPortableDialogStore;
-  const wrapper = await mountSuspended(ResourceSheetDialogs);
+  const wrapper = await mountSuspendedInHost(ResourceSheetDialogs);
   openPreview(currentResourceId.value, createDataSource(), "");
   await flushPromises();
   return wrapper;

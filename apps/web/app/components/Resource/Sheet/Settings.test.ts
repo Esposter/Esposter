@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
 import { createDefaultSheetSettings } from "#shared/services/resource/sheet/createDefaultSheetSettings";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSheetSettings from "#src/components/Resource/Sheet/Settings.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { useSheetStore } from "#src/store/resource/sheet/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -12,7 +12,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 const mountSettings = async () => {
   const sheetStore = useSheetStore();
   vi.spyOn(sheetStore, "loadContent").mockResolvedValue();
-  const component = await mountSuspended(ResourceSheetSettings);
+  const component = await mountSuspendedInHost(ResourceSheetSettings);
   await flushPromises();
   return { component, sheetStore };
 };

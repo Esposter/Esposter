@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import { DateColumn } from "#shared/models/resource/sheet/column/DateColumn";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { formatDate } from "#shared/util/date/formatDate";
 import ResourceSheetRowFieldInputDate from "#src/components/Resource/Sheet/Row/Field/Input/Date.vue";
 import { getDaySelector } from "#src/components/Ui/getDaySelector.test";
 import { getZonedDateTime } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("resourceSheetRowFieldInputDate", () => {
   const column = new DateColumn();
@@ -15,12 +15,14 @@ describe("resourceSheetRowFieldInputDate", () => {
   test("writes the day chosen in the column's own format", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSheetRowFieldInputDate, {
+    const onUpdateModelValue = vi.fn<(modelValue: null | string) => void>();
+    const component = await mountSuspendedInHost(ResourceSheetRowFieldInputDate, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { column, modelValue: formatDate(epoch, column.format) },
     });
     await component.get(getDaySelector(nextDay.toString())).trigger("click");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([
+    expect(onUpdateModelValue.mock.calls).toStrictEqual([
       [formatDate(new Date(getZonedDateTime(epoch).add({ days: 1 }).epochMilliseconds), column.format)],
     ]);
   });
@@ -28,11 +30,13 @@ describe("resourceSheetRowFieldInputDate", () => {
   test("empties the cell on its clear button", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSheetRowFieldInputDate, {
+    const onUpdateModelValue = vi.fn<(modelValue: null | string) => void>();
+    const component = await mountSuspendedInHost(ResourceSheetRowFieldInputDate, {
+      attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { column, modelValue: formatDate(epoch, column.format) },
     });
     await component.get(`[aria-label="Clear ${column.name}"]`).trigger("click");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([[null]]);
+    expect(onUpdateModelValue.mock.calls).toStrictEqual([[null]]);
   });
 });
