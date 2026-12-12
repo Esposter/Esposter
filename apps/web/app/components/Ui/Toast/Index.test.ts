@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiToast from "#src/components/Ui/Toast/Index.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("uiToast", () => {
@@ -22,56 +22,59 @@ describe("uiToast", () => {
     test("announces an error at once and anything else politely through its stack", () => {
       expect.hasAssertions();
 
-      const errorToast = mount(UiToast, { props: { status: "error" } });
-      const successToast = mount(UiToast, { props: { status: "success" } });
+      const errorToast = mountInHost(UiToast, { props: { status: "error" } });
+      const successToast = mountInHost(UiToast, { props: { status: "success" } });
 
-      expect(errorToast.attributes("role")).toBe("alert");
-      expect(successToast.attributes("role")).toBeUndefined();
+      expect(errorToast.get(".toast").attributes("role")).toBe("alert");
+      expect(successToast.get(".toast").attributes("role")).toBeUndefined();
     });
 
     test("closes itself once its time is up, but not while the pointer is over it", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiToast, { props: { durationMs, status: "success" } });
-      await component.trigger("pointerenter");
+      const onClose = vi.fn<() => void>();
+      const component = mountInHost(UiToast, { props: { durationMs, onClose, status: "success" } });
+      await component.get(".toast").trigger("pointerenter");
       vi.advanceTimersByTime(durationMs);
 
-      expect(component.emitted("close")).toBeUndefined();
+      expect(onClose).not.toHaveBeenCalled();
 
-      await component.trigger("pointerleave");
+      await component.get(".toast").trigger("pointerleave");
       vi.advanceTimersByTime(durationMs);
 
-      expect(component.emitted("close")).toStrictEqual([[]]);
+      expect(onClose).toHaveBeenCalledExactlyOnceWith();
     });
 
     test("stays while focus is inside it after the pointer leaves", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiToast, { props: { durationMs, status: "success" } });
-      await component.trigger("focusin");
-      await component.trigger("pointerenter");
-      await component.trigger("pointerleave");
+      const onClose = vi.fn<() => void>();
+      const component = mountInHost(UiToast, { props: { durationMs, onClose, status: "success" } });
+      await component.get(".toast").trigger("focusin");
+      await component.get(".toast").trigger("pointerenter");
+      await component.get(".toast").trigger("pointerleave");
       vi.advanceTimersByTime(durationMs);
 
-      expect(component.emitted("close")).toBeUndefined();
+      expect(onClose).not.toHaveBeenCalled();
 
-      await component.trigger("focusout");
+      await component.get(".toast").trigger("focusout");
       vi.advanceTimersByTime(durationMs);
 
-      expect(component.emitted("close")).toStrictEqual([[]]);
+      expect(onClose).toHaveBeenCalledExactlyOnceWith();
     });
 
     test("offers a labelled dismissal only when it is dismissible", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiToast, { props: { status: "success" } });
+      const onClose = vi.fn<() => void>();
+      const component = mountInHost(UiToast, { props: { onClose, status: "success" } });
 
       expect(component.find('[aria-label="Dismiss"]').exists()).toBe(false);
 
       await component.setProps({ isDismissible: true });
       await component.get('[aria-label="Dismiss"]').trigger("click");
 
-      expect(component.emitted("close")).toStrictEqual([[]]);
+      expect(onClose).toHaveBeenCalledExactlyOnceWith();
     });
   });
 });
