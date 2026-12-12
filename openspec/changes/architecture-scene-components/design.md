@@ -185,6 +185,16 @@ Pairwise, the five WorldScreen captures differ by 0.0030 to 0.1093 percent. The 
 
 Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the source of that spread is not isolated, so task 1.6b's pin is not found.
 
+#### Frame time on the queue's tip
+
+`genshin:parity scenes bench` on the desktop GPU at the queue's tip (`c6badafd21`), 600 frames on the real clock at 1920 by 1080, after a three-second warm.
+
+- **LoginScreen:** median 12.20 ms (82 fps), slowest tenth 13.70 ms, slowest 17.10 ms; main thread busy 10.3 ms a frame; 20 passes, 119 draw calls, 3.55 million triangles a frame. The Login scene's record above reads 3.4 to 4.5 ms on earlier runs, so this reading is well above it. Its cause is not isolated.
+- **PropsFixture:** not read. The bench timed out at its 120-second ready wait: `checkSceneRendered` needs the scene context, which only the post pipeline hands up, and the converted fixture does not use that pipeline. The harness cannot bench a `SceneCanvas` scene that renders no post pass.
+- **WorldScreen:** median 16.10 ms (62 fps), slowest tenth 32.60 ms, slowest 35.40 ms; main thread busy 17.7 ms a frame; 5 passes, 215 draw calls, 1.07 million triangles a frame. The record above reads 15.8 to 15.9 ms, so this is within run-to-run variation of that figure.
+
+The sky's write share of a frame is not measured here: it needs a trace of the same frame, which the `genshin-program` change's task 2.3 decides on.
+
 #### Login batch on the fixed harness
 
 The converted Login (`Login/Screen`, `Login/Scene`, and the post pipeline's host) is the conversion the batch record accepts as B3. Its canvas wrapper took the package's inline `position: relative` over the host's class rule, so it had no box and some runs drew no scene: a black frame with only the interface, 37.85 percent of `LoginScreen` differing. The host now gives the wrapper `height: 100%` and `width: 100%` and leaves its position to the package. The first five-run attempt on the fixed harness was void: two `scenes compare` series overlapped on one parity page, and its captures were discarded.
