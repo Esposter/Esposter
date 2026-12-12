@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
 import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiSelect", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -19,7 +20,11 @@ describe("uiSelect", () => {
     ];
     const label = "label";
     const mountSelect = async () => {
-      const component = mount(UiSelect, { attachTo: document.body, props: { items, label, modelValue: "plan" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string | string[]) => void>();
+      const component = mountInHost(UiSelect, {
+        attachTo: document.body,
+        props: { items, label, modelValue: "plan", "onUpdate:modelValue": onUpdateModelValue },
+      });
       const activator = component.get('[role="combobox"]');
       await activator.trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
@@ -29,13 +34,13 @@ describe("uiSelect", () => {
         const highlightedId = activator.attributes("aria-activedescendant");
         return highlightedId ? document.getElementById(highlightedId)?.textContent.trim() : undefined;
       };
-      return { activator, component, press };
+      return { activator, component, onUpdateModelValue, press };
     };
 
     test("shows the selected title on a trigger named by its label", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, { props: { items, label, modelValue: "plan" } });
+      const component = mountInHost(UiSelect, { props: { items, label, modelValue: "plan" } });
       const activator = component.get('[role="combobox"]');
 
       expect(activator.text()).toBe("Plan");
@@ -47,7 +52,7 @@ describe("uiSelect", () => {
       expect.hasAssertions();
 
       const placeholder = "a";
-      const component = mount(UiSelect, { props: { items, label, modelValue: "", placeholder } });
+      const component = mountInHost(UiSelect, { props: { items, label, modelValue: "", placeholder } });
       const activator = component.get('[role="combobox"]');
 
       expect(activator.text()).toBe(placeholder);
@@ -57,7 +62,7 @@ describe("uiSelect", () => {
     test("lists only its choices, never the placeholder", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, {
+      const component = mountInHost(UiSelect, {
         attachTo: document.body,
         props: { items, label, modelValue: "", placeholder: "a" },
       });
@@ -70,7 +75,10 @@ describe("uiSelect", () => {
     test("passes what a call site sets, such as an invalid mark, on its trigger", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, { attrs: { "aria-invalid": "true" }, props: { items, label, modelValue: "" } });
+      const component = mountInHost(UiSelect, {
+        attrs: { "aria-invalid": "true" },
+        props: { items, label, modelValue: "" },
+      });
 
       expect(component.get('[role="combobox"]').attributes("aria-invalid")).toBe("true");
     });
@@ -78,7 +86,7 @@ describe("uiSelect", () => {
     test("keeps no mark column on a trigger whose chosen option carries no mark", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, { props: { items, label, modelValue: "plan" } });
+      const component = mountInHost(UiSelect, { props: { items, label, modelValue: "plan" } });
       const activator = component.get('[role="combobox"]');
 
       expect(activator.element.firstElementChild?.textContent.trim()).toBe("Plan");
@@ -88,7 +96,7 @@ describe("uiSelect", () => {
       expect.hasAssertions();
 
       const marked: UiSelectItem<string>[] = [{ icon: "i-test-plan", title: "Plan", value: "plan" }];
-      const component = mount(UiSelect, { props: { items: marked, label, modelValue: "plan" } });
+      const component = mountInHost(UiSelect, { props: { items: marked, label, modelValue: "plan" } });
       const activator = component.get('[role="combobox"]');
 
       expect(activator.element.querySelector(".i-test-plan")).not.toBeNull();
@@ -98,7 +106,7 @@ describe("uiSelect", () => {
       expect.hasAssertions();
 
       const lettered: UiSelectItem<string>[] = [{ image: "", title: "Room", value: "room" }];
-      const component = mount(UiSelect, { props: { items: lettered, label, modelValue: "room" } });
+      const component = mountInHost(UiSelect, { props: { items: lettered, label, modelValue: "room" } });
       const activator = component.get('[role="combobox"]');
 
       expect(activator.element.firstElementChild?.textContent.trim()).toBe("R");
@@ -120,11 +128,11 @@ describe("uiSelect", () => {
     test("selects the highlighted option on Enter and marks it selected", async () => {
       expect.hasAssertions();
 
-      const { activator, component, press } = await mountSelect();
+      const { activator, component, onUpdateModelValue, press } = await mountSelect();
       await press("End");
       await press("Enter");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([["auto"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("auto");
       expect(activator.attributes("aria-expanded")).toBe("false");
       expect(component.get('[aria-selected="true"]').text()).toBe("Auto");
     });
@@ -133,7 +141,7 @@ describe("uiSelect", () => {
     test("opens on a tap and closes on the next, even once light dismiss closed it before the click", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, { attachTo: document.body, props: { items, label, modelValue: "plan" } });
+      const component = mountInHost(UiSelect, { attachTo: document.body, props: { items, label, modelValue: "plan" } });
       const activator = component.get('[role="combobox"]');
       const tap = async (isLightDismissed: boolean) => {
         await activator.trigger("pointerdown");
@@ -161,7 +169,7 @@ describe("uiSelect", () => {
     ])("holding %j, shows the chosen titles on its trigger, or how many past a few", (modelValue, title) => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, { props: { items, label, modelValue } });
+      const component = mountInHost(UiSelect, { props: { items, label, modelValue } });
 
       expect(component.get('[role="combobox"]').text()).toBe(title);
     });
@@ -169,13 +177,17 @@ describe("uiSelect", () => {
     test("bound to several choices, is a multiselectable listbox that toggles its options and stays open", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiSelect, {
+      const onUpdateModelValue = vi.fn<(modelValue: string | string[]) => void>();
+      const component = mountInHost(UiSelect, {
         attachTo: document.body,
         props: {
           items,
           label,
           modelValue: ["plan"],
-          "onUpdate:modelValue": (modelValue: string | string[]) => component.setProps({ modelValue }),
+          "onUpdate:modelValue": (modelValue: string | string[]) => {
+            onUpdateModelValue(modelValue);
+            return component.setProps({ modelValue });
+          },
         },
       });
       const activator = component.get('[role="combobox"]');
@@ -191,7 +203,7 @@ describe("uiSelect", () => {
       await press("Enter");
 
       expect(component.get('[role="listbox"]').attributes("aria-multiselectable")).toBe("true");
-      expect(component.emitted<[string[]]>("update:modelValue")?.map(([modelValue]) => modelValue)).toStrictEqual([
+      expect(onUpdateModelValue.mock.calls.map(([modelValue]) => modelValue)).toStrictEqual([
         ["plan", "auto"],
         ["auto"],
       ]);
