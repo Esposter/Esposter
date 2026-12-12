@@ -28,7 +28,7 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, setWallet } = worldSessionStore;
+  const { events, getGeneration, getWorldNow, setWallet } = worldSessionStore;
   const achievementProgressMap = shallowRef<ReadonlyMap<number, AchievementProgress>>(new Map());
   const achievementData = shallowRef<{
     achievements: Achievement[];
@@ -63,9 +63,13 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   );
   const advanceAchievementsWith = (achievementEvents: AchievementEvent[]) => {
     if (achievementEvents.length === 0) return;
+    const startedGeneration = getGeneration();
     getSynchronizedFunction(() =>
       getResultAsync(() => readAchievements(worldTablesStore.gameDataBaseUrl)).match(
         ({ achievements }) => {
+          // Events whose read arrives after their session has stopped advance nothing, as the store outlives
+          // The session
+          if (startedGeneration !== getGeneration()) return;
           const now = getWorldNow();
           let primogems = 0;
           let nextProgressMap = achievementProgressMap.value;
