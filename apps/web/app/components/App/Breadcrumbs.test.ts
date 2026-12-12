@@ -1,10 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import AppBreadcrumbs from "#src/components/App/Breadcrumbs.vue";
 import { NavigationTrailPage } from "#src/models/shared/NavigationTrailPage";
 import { RESOURCE_EXPLORER_DISPLAY_NAME } from "#src/services/resource/constants";
 import { useNavigationTrailStore } from "#src/store/navigationTrail";
 import { RoutePath } from "@esposter/shared";
-import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { describe, expect, test, vi } from "vitest";
 import { RouterLink } from "vue-router";
 
@@ -23,7 +24,7 @@ const mountBreadcrumbs = (route: string, trail: NavigationTrailPage[]) => {
   const { setTrail } = navigationTrailStore;
   setTrail(trail);
   currentRoute.path = route;
-  return mountSuspended(AppBreadcrumbs, { global: { components: { RouterLink } }, route });
+  return mountSuspendedInHost(AppBreadcrumbs, { global: { components: { RouterLink } }, route });
 };
 
 describe("appBreadcrumbs", () => {
