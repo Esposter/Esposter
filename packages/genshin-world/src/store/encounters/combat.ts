@@ -153,6 +153,7 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
     locomotionState: LocomotionState.Idle,
     oreStrikes: [],
     outbox: [],
+    primaryTarget: undefined,
     random: createSeededRandom(WORLD_RANDOM_SEED),
     reactionTriggers: [],
     stamina: createStaminaPool(),
@@ -309,6 +310,10 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
     Object.assign(kitContext, createKitSession(getStartingCombatant()));
     // The effect state is kept across sessions, so its effects are cleared in place for the HUD to see the change
     clearKitEffects();
+    // The field character and its body at the last step are the session's too, so the start lets them go as a fresh
+    // Session has them
+    delete kitEffectState.fieldCharacterId;
+    delete kitEffectState.fieldPosition;
     pendingBossAttacks = [];
     register(WorldFrameSlot.BossMoves, () => {
       const attacks = pendingBossAttacks;

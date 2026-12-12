@@ -232,7 +232,11 @@ describe(useWorldCombatStore, () => {
 
     const { worldCombatStore } = startTestWorldCombat();
     const { kitContext, start } = worldCombatStore;
-    kitContext.enemyMap.set("enemy", createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    kitContext.enemyMap.set("enemy", enemy);
+    kitContext.primaryTarget = enemy;
+    kitContext.kitEffectState.fieldCharacterId = TRAVELER_CHARACTER_ID;
+    kitContext.kitEffectState.fieldPosition = { x: 1, z: 2 };
     buffKitMember(kitContext.kitEffectState, TRAVELER_CHARACTER_ID, {
       amount: 1,
       attribute: Attribute.Health,
@@ -245,8 +249,11 @@ describe(useWorldCombatStore, () => {
     expect([
       kitContext.enemyMap.size,
       kitContext.kitEffectState.effects,
+      kitContext.kitEffectState.fieldCharacterId,
+      kitContext.kitEffectState.fieldPosition,
       kitContext.outbox,
+      kitContext.primaryTarget,
       kitContext.stamina.value,
-    ]).toStrictEqual([0, [], [], kitContext.stamina.maximum]);
+    ]).toStrictEqual([0, [], undefined, undefined, [], undefined, kitContext.stamina.maximum]);
   });
 });
