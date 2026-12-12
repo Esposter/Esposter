@@ -42,7 +42,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
-import { defineStore, storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // A Benediction a Corridor chamber offers before it starts, with the chamber and floor it starts
@@ -62,13 +62,11 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
-  const { screenKind } = storeToRefs(worldScreenStore);
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
-  const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   // The tables the entrance reads as it first opens, and holds after
   const abyssTables = shallowRef<AbyssTables>();
@@ -211,7 +209,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
       chamber: arena.chamber,
       characterIdMemberMap: party.characterIdMemberMap,
       floor: arena.floor,
-      inventory: inventory.value,
+      inventory: worldSessionStore.inventory,
       itemRooms: worldSessionStore.itemRooms,
       materialDataMap: worldSessionStore.materialDataMap,
       names: worldSessionStore.nameText,
@@ -221,7 +219,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
       },
       reward,
       rewardItems: rewards.rewardItems,
-      wallet: wallet.value,
+      wallet: worldSessionStore.wallet,
     });
     if (settlement === undefined) {
       console.error(`the bag has no room for floor ${arena.floor.index}'s rewards, so its clear is not recorded`);
@@ -293,7 +291,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
       order: InteractionDispatchOrder.ActivateAbyssEntrance,
       run: () => {
         openAbyssEntrance();
-        screenKind.value = ScreenKind.SpiralAbyss;
+        worldScreenStore.screenKind = ScreenKind.SpiralAbyss;
       },
     });
   };

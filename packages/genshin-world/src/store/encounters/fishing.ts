@@ -51,6 +51,8 @@ import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
+const getNoRegionIds = (): string[] => [];
+const getNoRandom = (): number => 0;
 // The fishing of the world: the points in reach and whether fishing is open at them, the one cast held while a point is
 // Fished, and the catch it puts in the bag. Each stock's catches are held until they return, so a stock refills fish by
 // Fish. The game's tables are read once the world is ready. The session starts it with the pause, the regions in reach,
@@ -65,8 +67,8 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow, onWorldReady, setInventory } = worldSessionStore;
   // The regions in reach and the random draw, which the session sets as it starts
-  let getRegionIds: () => string[] = () => [];
-  let random: () => number = () => 0;
+  let getRegionIds: () => string[] = getNoRegionIds;
+  let random: () => number = getNoRandom;
   const fishingPoints = shallowRef<Readonly<Record<string, FishingPointPlace[]>>>({});
   const fishingProps = shallowRef<Readonly<Record<string, FishingPropPlace[]>>>({});
   const pools = shallowRef<Readonly<Record<string, FishingPool[]>>>({});
@@ -287,7 +289,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   };
   // The catches are left as they are, since the save reads them as the session stops, and the next start replaces them
   const stop = () => {
-    getRegionIds = () => [];
+    getRegionIds = getNoRegionIds;
     pointId.value = "";
     cast.value = undefined;
   };

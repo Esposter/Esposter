@@ -45,10 +45,11 @@ describe(useWorldPartyDownStore, () => {
 
     const worldPartyDownStore = useWorldPartyDownStore();
     const { dispatchPartyDown, register } = worldPartyDownStore;
+    const worldScreenStore = useWorldScreenStore();
     register(PartyDownClaimOrder.Domain, () => false);
     dispatchPartyDown();
 
-    expect(useWorldScreenStore().screenKind).toBe(ScreenKind.GameOver);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.GameOver);
   });
 
   test("a claim handling the fall leaves the screen where it is", () => {
@@ -56,10 +57,11 @@ describe(useWorldPartyDownStore, () => {
 
     const worldPartyDownStore = useWorldPartyDownStore();
     const { dispatchPartyDown, register } = worldPartyDownStore;
+    const worldScreenStore = useWorldScreenStore();
     register(PartyDownClaimOrder.Trial, () => true);
     dispatchPartyDown();
 
-    expect(useWorldScreenStore().screenKind).toBe(ScreenKind.World);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
   });
 
   test("registering an order again replaces the claim there rather than doubling it", () => {
@@ -82,12 +84,13 @@ describe(useWorldPartyDownStore, () => {
 
     const worldPartyDownStore = useWorldPartyDownStore();
     const { dispatchPartyDown, register, stop } = worldPartyDownStore;
+    const worldScreenStore = useWorldScreenStore();
     const trial = vi.fn<() => boolean>(() => true);
     register(PartyDownClaimOrder.Trial, trial);
     stop();
     dispatchPartyDown();
 
     expect(trial).not.toHaveBeenCalled();
-    expect(useWorldScreenStore().screenKind).toBe(ScreenKind.GameOver);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.GameOver);
   });
 });

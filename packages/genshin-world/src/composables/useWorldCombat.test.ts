@@ -152,10 +152,11 @@ describe(useWorldCombat, () => {
     const onPartyRevived = vi.fn<() => void>();
     const { respawnParty, reviveFallenParty, worldPartyStore } = createCombat({ onPartyRevived });
     const { party } = worldPartyStore;
+    const worldScreenStore = useWorldScreenStore();
     getPartyMember(party, TRAVELER_CHARACTER_ID).healthShare = 0;
     respawnParty();
 
-    expect(useWorldScreenStore().screenKind).toBe(ScreenKind.GameOver);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.GameOver);
     expect(onPartyRevived).not.toHaveBeenCalled();
 
     reviveFallenParty();
