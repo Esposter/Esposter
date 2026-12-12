@@ -21,6 +21,7 @@ import {
   createTestTextNode,
   TEST_GREY_RGB_VALUE,
 } from "#shared/services/pageBuilder/critique/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvasFrame from "#src/components/PageBuilder/Canvas/Frame.vue";
 import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";
 import PageBuilderEditor from "#src/components/PageBuilder/Editor.vue";
@@ -43,7 +44,6 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { createEmptyPage } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -117,7 +117,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
 
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.findAll("button[aria-expanded]").map((heading) => heading.text())).toStrictEqual(
       WEBPAGE_PALETTE_CATEGORIES.map(({ category }) => category),
@@ -142,7 +142,7 @@ describe("pageBuilderEditor", () => {
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
 
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.findAll(settingsTabs).map((tab) => tab.text())).toStrictEqual(["Content", "Style"]);
   });
@@ -155,7 +155,7 @@ describe("pageBuilderEditor", () => {
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(resourceId, webpageKind, { content: [], root: TEST_ROOT });
 
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.findAll(settingsTabs).map((tab) => tab.text())).toStrictEqual(["Page", "Theme"]);
     expect(component.findAll('[role="tab"]').map((tab) => tab.text())).toStrictEqual([
@@ -183,7 +183,7 @@ describe("pageBuilderEditor", () => {
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
     setDevice(resourceId, PageBuilderDevice.Desktop);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     const mobile = component.findAll('[role="radio"]').find((option) => option.text() === "Mobile");
     await mobile?.trigger("click");
@@ -209,7 +209,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     const inspector = findSheet(component, PAGE_BUILDER_REGION_NAME_MAP[PAGE_BUILDER_REGION_ID_MAP.Inspector]);
 
     expect(inspector?.element.open).toBe(false);
@@ -241,7 +241,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     const inspector = component.get<HTMLDialogElement>(`dialog[data-placement="${UiDialogPlacement.DrawerEnd}"]`);
 
     expect(inspector.element.open).toBe(false);
@@ -272,7 +272,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
 
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.findAll(problemRows).map((row) => row.text())).toStrictEqual([
       "Text Contrast 1.61 to 1, under the 4.5 to 1 a text needs",
@@ -296,7 +296,7 @@ describe("pageBuilderEditor", () => {
       ],
       root: TEST_ROOT,
     });
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await takeOne(component.findAll(problemRows)).trigger("click");
 
@@ -314,7 +314,7 @@ describe("pageBuilderEditor", () => {
 
     const resourceId = v7();
     setDocument(resourceId, webpageKind, { content: [createTestTextNode(TEST_OTHER_ID, {})], root: TEST_ROOT });
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     const findingsBeforeEdit = component.findAll(problemRows).map((row) => row.text());
     setDocument(resourceId, webpageKind, {
       content: [
@@ -349,7 +349,7 @@ describe("pageBuilderEditor", () => {
       content: [createTestSurveyInviteNode(TEST_OTHER_ID, TEST_SURVEY_ID)],
       root: TEST_ROOT,
     });
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     // The survey list is read through the mock server, so the invite reads as unchecked until its answer arrives.
     // The test waits on the list's read, then on its render
@@ -371,7 +371,7 @@ describe("pageBuilderEditor", () => {
 
     const resourceId = v7();
     setDocument(resourceId, webpageKind, { content: [createTestTextNode(TEST_OTHER_ID, {})], root: TEST_ROOT });
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     await flushPromises();
 
     expect(readResources).not.toHaveBeenCalled();
@@ -395,7 +395,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await pressKey({ altKey: true, key: "ArrowDown" });
 
@@ -422,7 +422,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await pressKey({ key: "Delete" });
 
@@ -446,7 +446,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     const input = document.createElement("input");
     document.body.append(input);
     onTestFinished(() => {
@@ -479,7 +479,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await pressKey({ altKey: true, key: "ArrowDown" });
     await nextTick();
@@ -505,9 +505,9 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    await component.trigger("keydown", { key: "Enter" });
+    await component.findComponent(PageBuilderEditor).trigger("keydown", { key: "Enter" });
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });
@@ -531,9 +531,9 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    await component.trigger("keydown", { key: "Enter" });
+    await component.findComponent(PageBuilderEditor).trigger("keydown", { key: "Enter" });
 
     expect(getEditingNodeId(resourceId)).toBe("");
   });
@@ -554,7 +554,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await component.get("button").trigger("keydown", { key: "Enter" });
 
@@ -577,7 +577,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
     // An element of the frame's document comes from another realm, so it fails instanceof Element against this window's
     const frameButton: { closest: () => unknown; tagName: string } = { closest: () => frameButton, tagName: "BUTTON" };
     const event = new KeyboardEvent("keydown", { key: "Enter" });
@@ -604,7 +604,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, {
+    const component = await mountSuspendedInHost(PageBuilderEditor, {
       attachTo: document.body,
       props: { kind: webpageKind, resourceId },
     });
@@ -639,7 +639,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     const canvas = component.findComponent(PageBuilderCanvas);
     canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Delete" }));
@@ -663,7 +663,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     const canvas = component.findComponent(PageBuilderCanvas);
     canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Enter" }));
@@ -688,7 +688,7 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     await pressKey({ ctrlKey: true, key: "c" });
 
@@ -706,7 +706,7 @@ describe("pageBuilderEditor", () => {
     const resourceId = v7();
     setDocument(resourceId, webpageKind, { content: [], root: TEST_ROOT });
 
-    const component = await mountSuspended(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.find("iframe").exists()).toBe(false);
     expect(component.findComponent(PageBuilderEmptyPage).exists()).toBe(true);

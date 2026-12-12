@@ -1,13 +1,13 @@
 // @vitest-environment nuxt
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvasOverlays from "#src/components/PageBuilder/Canvas/Overlays.vue";
 import { WEBPAGE_NODE_TYPE_TITLE_MAP } from "#src/services/pageBuilder/constants";
 import { TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { DRAG_PREVIEW_NODE_ID } from "#src/services/pageBuilder/withDragPreview";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // A page holding one text node under the test id, the node the hover outline names
@@ -46,7 +46,7 @@ describe("pageBuilderCanvasOverlays", () => {
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 
@@ -74,7 +74,7 @@ describe("pageBuilderCanvasOverlays", () => {
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 
@@ -100,7 +100,7 @@ describe("pageBuilderCanvasOverlays", () => {
     const { setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: { props: { lang: "en", tokens: {} } } });
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 
@@ -125,7 +125,7 @@ describe("pageBuilderCanvasOverlays", () => {
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 
@@ -148,7 +148,7 @@ describe("pageBuilderCanvasOverlays", () => {
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(120, 0, 80, 20));
     setTextDocument();
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 
@@ -175,7 +175,7 @@ describe("pageBuilderCanvasOverlays", () => {
     vi.spyOn(element, "getBoundingClientRect").mockReturnValue(ELEMENT_RECT);
     setTextDocument();
 
-    const component = await mountSuspended(PageBuilderCanvasOverlays, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasOverlays, {
       props: {
         checkIsHorizontalOwner: () => false,
 

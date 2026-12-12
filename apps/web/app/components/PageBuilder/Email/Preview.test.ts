@@ -5,13 +5,13 @@ import type { EmailDocument } from "#src/models/pageBuilder/EmailDocument";
 import { EmailValidationLevel } from "#shared/models/pageBuilder/EmailValidationLevel";
 import { PageBuilderDevice } from "#shared/models/pageBuilder/PageBuilderDevice";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailPreview from "#src/components/PageBuilder/Email/Preview.vue";
 import { EditorFindingSeverity } from "#src/models/editor/EditorFindingSeverity";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { TRPC_CLIENT_PATH } from "#src/services/trpc/constants";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import http from "node:http";
@@ -35,7 +35,7 @@ describe("pageBuilderEmailPreview", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ html }));
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Mobile, emailDocument },
     });
     await waitForSynchronizedFunctions();
@@ -53,7 +53,7 @@ describe("pageBuilderEmailPreview", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ html }));
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Desktop, emailDocument },
     });
     await waitForSynchronizedFunctions();
@@ -76,7 +76,9 @@ describe("pageBuilderEmailPreview", () => {
     await flushPromises();
 
     expect(wrapper.find("iframe").attributes("srcdoc")).toBe(html);
-    expect(wrapper.vm.findings).toStrictEqual([{ message, nodeId: "", severity: EditorFindingSeverity.Error }]);
+    expect(wrapper.findComponent(PageBuilderEmailPreview).vm.findings).toStrictEqual([
+      { message, nodeId: "", severity: EditorFindingSeverity.Error },
+    ]);
 
     wrapper.unmount();
   });
@@ -91,13 +93,13 @@ describe("pageBuilderEmailPreview", () => {
         { level: EmailValidationLevel.Soft, message: warningMessage },
       ],
     }));
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Desktop, emailDocument },
     });
     await waitForSynchronizedFunctions();
     await flushPromises();
 
-    expect(wrapper.vm.findings).toStrictEqual([
+    expect(wrapper.findComponent(PageBuilderEmailPreview).vm.findings).toStrictEqual([
       { message, nodeId: "", severity: EditorFindingSeverity.Error },
       { message: warningMessage, nodeId: "", severity: EditorFindingSeverity.Warning },
     ]);
@@ -109,7 +111,7 @@ describe("pageBuilderEmailPreview", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ html }));
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Desktop, emailDocument },
     });
     await waitForSynchronizedFunctions();
@@ -166,7 +168,7 @@ describe("pageBuilderEmailPreview", () => {
       return { html };
     });
     server.events.on("request:start", onRequestStart);
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Desktop, emailDocument: longEmailDocument },
     });
     await waitForSynchronizedFunctions();
@@ -187,7 +189,7 @@ describe("pageBuilderEmailPreview", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ html }));
-    const wrapper = await mountSuspended(PageBuilderEmailPreview, {
+    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
       props: { device: PageBuilderDevice.Desktop, emailDocument },
     });
     await waitForSynchronizedFunctions();
