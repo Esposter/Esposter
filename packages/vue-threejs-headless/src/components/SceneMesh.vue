@@ -1,16 +1,38 @@
 <script setup lang="ts">
 import type { SceneTransform } from "#src/models/SceneTransform";
+import type { BufferGeometry, Material } from "three/webgpu";
 
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { SCENE_MESH_KEY } from "#src/internal/services/constants";
 import { Mesh } from "three/webgpu";
 
 // oxlint-disable-next-line no-restricted-imports -- exception: a mesh provides itself to its parts
-import { provide } from "vue";
+import { provide, watch } from "vue";
+
+// The geometry and material a mesh draws when they are handed in, rather than made by a child piece. The mesh draws
+// Them as they arrive and as they change, and never disposes either: the one that handed them owns them
+interface Props extends SceneTransform {
+  geometry?: BufferGeometry | undefined;
+  material?: Material | undefined;
+}
 
 defineSlots<{ default: () => unknown }>();
-const { isVisible = true, position, renderOrder, rotation, scale } = defineProps<SceneTransform>();
+const { geometry, isVisible = true, material, position, renderOrder, rotation, scale } = defineProps<Props>();
 const mesh = new Mesh();
+watch(
+  () => geometry,
+  (next) => {
+    if (next) mesh.geometry = next;
+  },
+  { immediate: true },
+);
+watch(
+  () => material,
+  (next) => {
+    if (next) mesh.material = next;
+  },
+  { immediate: true },
+);
 provide(SCENE_MESH_KEY, mesh);
 useSceneObject(mesh, () => ({ isVisible, position, renderOrder, rotation, scale }));
 </script>

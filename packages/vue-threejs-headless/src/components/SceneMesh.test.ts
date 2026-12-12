@@ -1,0 +1,41 @@
+// @vitest-environment happy-dom
+import type { WebGPURenderer } from "three/webgpu";
+
+import SceneMeshHost from "#src/components/SceneMeshHost.test.vue";
+import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
+import { flushPromises, mount } from "@vue/test-utils";
+import { BoxGeometry, Mesh, MeshBasicMaterial } from "three/webgpu";
+import { assert, describe, expect, test, vi } from "vitest";
+import { nextTick } from "vue";
+
+describe("sceneMesh", () => {
+  test("a mesh piece never disposes the geometry or material it is handed", async () => {
+    expect.hasAssertions();
+
+    const geometry = new BoxGeometry();
+    const material = new MeshBasicMaterial();
+    const geometryDisposed = vi.spyOn(geometry, "dispose");
+    const materialDisposed = vi.spyOn(material, "dispose");
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, geometry, material, show: true },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.geometry).toBe(geometry);
+    expect(mesh.material).toBe(material);
+
+    await wrapper.setProps({ show: false });
+    await nextTick();
+
+    expect(geometryDisposed).not.toHaveBeenCalled();
+    expect(materialDisposed).not.toHaveBeenCalled();
+  });
+});
