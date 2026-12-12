@@ -1,9 +1,10 @@
 import type { WindriseSurface } from "#src/models/windrise/WindriseSurface";
-import type { WorldTables } from "#src/models/world/WorldTables";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 import type { FittedInterfaceRect } from "genshin-interface";
 
 import { HudInterfaceRectName } from "#src/models/hud/HudInterfaceRectName";
 import { WindrisePartFamily } from "#src/models/windrise/WindrisePartFamily";
+import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 
 // A rect with no extent at the origin, the empty value of each piece of the HUD's interface
 const emptyInterfaceRect: FittedInterfaceRect = {
@@ -22,7 +23,7 @@ const emptyWindriseSurface: WindriseSurface = {
 };
 // The world's tables with every table empty, which a suite that tests one store reads from. Every object type of the
 // Tables has its empty value here, and a suite that needs a table's entries overrides that table alone
-export const worldTables: WorldTables = {
+export const worldTables: WorldStaticTables = {
   adventureRankTables: { levels: [], locks: [], worldLevelRows: [] },
   artifactMainAffixPools: [],
   artifactRarityDataMap: new Map(),
@@ -38,6 +39,8 @@ export const worldTables: WorldTables = {
   },
   frostbearingTreeLevels: [],
   frostbearingTreePlaces: [],
+  gameDataBaseUrl: "",
+  gameText: ENGLISH_GAME_TEXT,
   hudInterfaceRects: {
     [HudInterfaceRectName.ActionButtons]: emptyInterfaceRect,
     [HudInterfaceRectName.BackMap]: emptyInterfaceRect,
@@ -57,6 +60,7 @@ export const worldTables: WorldTables = {
     [HudInterfaceRectName.TopPanel]: emptyInterfaceRect,
   },
   itemRooms: {},
+  language: GameLanguage.English,
   loadTipTables: async () => ({ tips: [], tipText: {} }),
   materialDataMap: new Map(),
   monumentPlaces: [],

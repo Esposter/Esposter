@@ -1,4 +1,4 @@
-import type { WorldTables } from "#src/models/world/WorldTables";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -7,7 +7,7 @@ import { computed, shallowRef } from "vue";
 // The game's tables and the world's own records, which the session root fills before any other store starts. A store
 // Reads a table by dot at its setup root, so a table is read only once it is filled and is never read as an empty value
 export const useWorldTablesStore = defineStore("world/tables", () => {
-  const tables = shallowRef<WorldTables>();
+  const tables = shallowRef<WorldStaticTables>();
   const getTables = () => {
     if (!tables.value) throw new NotInitializedError("WorldTablesStore");
     return tables.value;
@@ -22,8 +22,11 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   const enemyTables = computed(() => getTables().enemyTables);
   const frostbearingTreeLevels = computed(() => getTables().frostbearingTreeLevels);
   const frostbearingTreePlaces = computed(() => getTables().frostbearingTreePlaces);
+  const gameDataBaseUrl = computed(() => getTables().gameDataBaseUrl);
+  const gameText = computed(() => getTables().gameText);
   const hudInterfaceRects = computed(() => getTables().hudInterfaceRects);
   const itemRooms = computed(() => getTables().itemRooms);
+  const language = computed(() => getTables().language);
   const loadTipTables = computed(() => getTables().loadTipTables);
   const materialDataMap = computed(() => getTables().materialDataMap);
   const monumentPlaces = computed(() => getTables().monumentPlaces);
@@ -38,9 +41,10 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   const startingCharacterIdKitMap = computed(() => getTables().startingCharacterIdKitMap);
   const statTables = computed(() => getTables().statTables);
   const timeTrialPlaces = computed(() => getTables().timeTrialPlaces);
+  const weaponDataMap = computed(() => getTables().statTables.weaponDataMap);
   const wildlifePlaces = computed(() => getTables().wildlifePlaces);
   const windriseData = computed(() => getTables().windriseData);
-  const fill = (nextTables: WorldTables) => {
+  const fill = (nextTables: WorldStaticTables) => {
     tables.value = nextTables;
   };
   const stop = () => {
@@ -58,8 +62,11 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     fill,
     frostbearingTreeLevels,
     frostbearingTreePlaces,
+    gameDataBaseUrl,
+    gameText,
     hudInterfaceRects,
     itemRooms,
+    language,
     loadTipTables,
     materialDataMap,
     monumentPlaces,
@@ -75,6 +82,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     statTables,
     stop,
     timeTrialPlaces,
+    weaponDataMap,
     wildlifePlaces,
     windriseData,
   };
