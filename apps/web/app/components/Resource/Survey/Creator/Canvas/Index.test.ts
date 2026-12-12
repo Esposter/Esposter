@@ -2,10 +2,10 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { surveyDocumentSchema } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorCanvas from "#src/components/Resource/Survey/Creator/Canvas/Index.vue";
 import { createSurveyOnePageTestDocument } from "#src/services/survey/createSurveyOnePageTestDocument.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeAll, describe, expect, test } from "vitest";
 import { SurveyNodeType } from "vue-survey-engine-headless";
@@ -30,7 +30,7 @@ describe("resourceSurveyCreatorCanvasIndex", () => {
     const { document, selectedPointer } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
     load(createSurveyOnePageTestDocument([textQuestion("first"), textQuestion("second")]));
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findButton(component, "Add question")?.trigger("click");
     await flushPromises();
 
@@ -51,7 +51,7 @@ describe("resourceSurveyCreatorCanvasIndex", () => {
     const { document, selectedPointer } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
     load(createSurveyOnePageTestDocument([textQuestion("first")]));
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findButton(component, "Add page")?.trigger("click");
     await flushPromises();
 

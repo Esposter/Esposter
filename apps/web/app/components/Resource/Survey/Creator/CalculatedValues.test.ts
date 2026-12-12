@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import CalculatedValues from "#src/components/Resource/Survey/Creator/CalculatedValues.vue";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
@@ -9,7 +10,6 @@ import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestD
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 import { checkSurveyDocument, surveyRootPropsSchema } from "vue-survey-engine-headless";
@@ -34,7 +34,7 @@ describe("resourceSurveyCreatorCalculatedValues", () => {
     const { load } = surveyCreatorStore;
     load(createCalculatedValuesDocument(["b"]));
     const [issue] = checkSurveyDocument(createCalculatedValuesDocument(["a"]));
-    const component = await mountSuspended(CalculatedValues);
+    const component = await mountSuspendedInHost(CalculatedValues);
 
     await getFieldByLabel(component, "Name").setValue("a");
 
@@ -51,7 +51,7 @@ describe("resourceSurveyCreatorCalculatedValues", () => {
     const { document } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
     load(createCalculatedValuesDocument(["b"]));
-    const component = await mountSuspended(CalculatedValues);
+    const component = await mountSuspendedInHost(CalculatedValues);
 
     await getButtonByText(component, "Add a calculated value")?.trigger("click");
 
@@ -67,7 +67,7 @@ describe("resourceSurveyCreatorCalculatedValues", () => {
     const { document } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
     load(createCalculatedValuesDocument(["b", "c"]));
-    const component = await mountSuspended(CalculatedValues);
+    const component = await mountSuspendedInHost(CalculatedValues);
 
     await component.findAll('[aria-label="Remove calculated value"]')[0]?.trigger("click");
     await flushPromises();
@@ -89,7 +89,7 @@ describe("resourceSurveyCreatorCalculatedValues", () => {
     const { document } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
     load(createCalculatedValuesDocument(["b", "c"]));
-    const component = await mountSuspended(CalculatedValues);
+    const component = await mountSuspendedInHost(CalculatedValues);
 
     await component.get('[aria-label="Remove calculated value"]').trigger("click");
 

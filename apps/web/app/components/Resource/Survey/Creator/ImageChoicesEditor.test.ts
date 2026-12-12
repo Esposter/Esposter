@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
@@ -11,7 +12,6 @@ import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { useAlertStore } from "#src/store/alert";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test, vi } from "vitest";
@@ -69,7 +69,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const url = "b";
     uploadFile.mockResolvedValue(url);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
 
     const choices = getChoices(surveyDocument.value, pointer);
@@ -87,7 +87,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const { load } = surveyCreatorStore;
     load(createDocument(["a"]));
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
 
     expect(component.get('[role="group"]').attributes("aria-label")).toBe("Choice 1");
   });
@@ -100,7 +100,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     load(createDocument(["a", "b"]));
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await component.get('[aria-label="Move choice 1 down"]').trigger("click");
     await flushPromises();
 
@@ -115,7 +115,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     load(createDocument(["a", "b"]));
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
     await flushPromises();
@@ -131,7 +131,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     load(createDocument(["a", "b"]));
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
     await flushPromises();
 
@@ -151,7 +151,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     load(createDocument(["a", "b"]));
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
 
     expect(component.findComponent(UiConfirmDialog).props("title")).toBe("Remove choice 1?");
@@ -172,7 +172,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     load(createDocument(["a", "b"]));
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     const valueField = component
       .findAllComponents(UiTextField)
       .find((field) => field.props("label") === "Value of choice 2");
@@ -198,7 +198,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const url = "b";
     uploadFile.mockResolvedValue(url);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
@@ -221,7 +221,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const { promise, resolve } = Promise.withResolvers<string>();
     uploadFile.mockReturnValue(promise);
 
-    const component = await mountSuspended(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     const replaceField = component
       .findAllComponents(UiFileField)
       .find((field) => field.props("label") === "Replace image of choice 2");

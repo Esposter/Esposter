@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorCanvas from "#src/components/Resource/Survey/Creator/Canvas/Index.vue";
 import { useSurveyCreatorCommands } from "#src/composables/survey/useSurveyCreatorCommands";
 import { createSurveyOnePageTestDocument } from "#src/services/survey/createSurveyOnePageTestDocument.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeAll, describe, expect, test } from "vitest";
 import { SurveyNodeType } from "vue-survey-engine-headless";
@@ -35,7 +35,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     const surveyCreatorStore = loadSurvey();
     const { document } = storeToRefs(surveyCreatorStore);
     useSurveyCreatorCommands().select(FIRST_POINTER);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await component.get('button[aria-label="Title"]').trigger("click");
     await component.get('input[aria-label="Title"]').setValue("a");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
@@ -50,7 +50,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     const surveyCreatorStore = loadSurvey();
     const { document } = storeToRefs(surveyCreatorStore);
     useSurveyCreatorCommands().select(FIRST_POINTER);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await component.get('button[aria-label="Title"]').trigger("click");
     await component.get('input[aria-label="Title"]').setValue("a");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
@@ -65,7 +65,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
 
     const surveyCreatorStore = loadSurvey();
     const { selectedPointer } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     // The canvas draws the page first, then its two questions
     await component.findAll('[tabindex="0"]').at(2)?.trigger("click");
     await flushPromises();
@@ -78,7 +78,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     expect.hasAssertions();
 
     loadSurvey();
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
 
     expect(component.find('[aria-label="Element actions"]').exists()).toBe(false);
   });

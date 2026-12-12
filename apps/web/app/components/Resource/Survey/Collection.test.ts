@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCollection from "#src/components/Resource/Survey/Collection.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("resourceSurveyCollection", () => {
@@ -9,7 +9,7 @@ describe("resourceSurveyCollection", () => {
   test("mounts against the store's reactive settings", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCollection);
+    const component = await mountSuspendedInHost(ResourceSurveyCollection);
 
     expect(component.find(`[role="switch"]`).exists()).toBe(true);
   });

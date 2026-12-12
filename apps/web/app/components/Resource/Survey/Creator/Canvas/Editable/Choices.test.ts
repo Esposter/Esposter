@@ -2,11 +2,11 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { SurveyChoice } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorCanvas from "#src/components/Resource/Survey/Creator/Canvas/Index.vue";
 import { useSurveyCreatorCommands } from "#src/composables/survey/useSurveyCreatorCommands";
 import { createSurveyOnePageTestDocument } from "#src/services/survey/createSurveyOnePageTestDocument.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import { SurveyNodeType } from "vue-survey-engine-headless";
@@ -31,7 +31,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
 
     const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
@@ -53,7 +53,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
       { text: " ", value: 2 },
     ]);
     const { document } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 2).trigger("click");
     await component.get('input[aria-label="Choice 2"]').setValue("");
     await component.get('input[aria-label="Choice 2"]').trigger("keydown", { key: "Enter" });
@@ -67,7 +67,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
 
     const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
@@ -81,7 +81,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     expect.hasAssertions();
 
     loadChoiceQuestion([{ text: "a", value: 1 }]);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
@@ -103,7 +103,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
 
     const surveyCreatorStore = loadChoiceQuestion([{ text: "a", value: 1 }]);
     const { document } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("click");
     await component.get('input[aria-label="Choice 1"]').setValue("");
     await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
@@ -121,7 +121,7 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
       { text: " ", value: 2 },
     ]);
     const { document } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorCanvas);
     await findChoice(component, 1).trigger("keydown", { altKey: true, key: "ArrowDown" });
     await flushPromises();
 
