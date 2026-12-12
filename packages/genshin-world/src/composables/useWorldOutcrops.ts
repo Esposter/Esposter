@@ -42,6 +42,7 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -88,6 +89,7 @@ export const useWorldOutcrops = ({
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { events, setInventory, setWallet } = worldSessionStore;
   const { getWorldNow } = worldSessionStore;
@@ -112,7 +114,7 @@ export const useWorldOutcrops = ({
       const regionKey: `leyLine/regions/${string}` = `leyLine/regions/${cityId}`;
       if (checkIsGameDataKey(regionKey))
         getSynchronizedFunction(() =>
-          getResultAsync(() => readOutcropRegion(worldSessionStore.gameDataBaseUrl, regionKey)).match(
+          getResultAsync(() => readOutcropRegion(worldTablesStore.gameDataBaseUrl, regionKey)).match(
             ({ kinds }) => {
               kindRulesMap.value = new Map([...kindRulesMap.value, [regionId, kinds]]);
             },
@@ -132,7 +134,7 @@ export const useWorldOutcrops = ({
     }),
   );
   const outcropInteractables = computed(() =>
-    computeOutcropInteractables(outcrops.value, placements.value, worldSessionStore.gameText, getGroundHeight),
+    computeOutcropInteractables(outcrops.value, placements.value, worldTablesStore.gameText, getGroundHeight),
   );
   // The claims F offers at a cleared outcrop's blossom, and the place they are offered at, none where the held resin
   // Affords none and no Fragile Resin can restore it
@@ -220,7 +222,7 @@ export const useWorldOutcrops = ({
   // Pressing F at a cleared outcrop's blossom offers the claims the held resin affords, and offers none where it
   // Affords none
   const showOutcropClaim = (placeId: number, held: Wallet, bag: Inventory, now: Temporal.Instant) => {
-    const prompt = computeBlossomClaimPrompt(BlossomKind.LeyLine, 0, held, bag, now, worldSessionStore.resinParam);
+    const prompt = computeBlossomClaimPrompt(BlossomKind.LeyLine, 0, held, bag, now, worldTablesStore.resinParam);
     claimPrompt.value = prompt.offers.length > 0 || prompt.canRestore ? { ...prompt, placeId } : undefined;
   };
   const openOutcropClaim = (placeId: number, now: Temporal.Instant) => {
@@ -239,7 +241,7 @@ export const useWorldOutcrops = ({
       inventory.value,
       wallet.value,
       now,
-      worldSessionStore.resinParam,
+      worldTablesStore.resinParam,
     );
     if (!restored) return;
     setWallet(restored.wallet);
@@ -268,10 +270,10 @@ export const useWorldOutcrops = ({
       offer,
       rewards,
       now,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.resinParam,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.resinParam,
+      worldTablesStore.itemRooms,
     );
     if (!claim) return;
     setWallet(claim.wallet);

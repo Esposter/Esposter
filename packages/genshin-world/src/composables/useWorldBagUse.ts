@@ -6,6 +6,7 @@ import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 // Using an entry of the bag: the entry's use is read off the bag, the dishes, the recipes and the blueprints, and what
@@ -27,6 +28,7 @@ export const useWorldBagUse = ({
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const useBagEntry = (entryId: number, count: number) => {
@@ -49,7 +51,7 @@ export const useWorldBagUse = ({
       kitEffectState: kitContext.kitEffectState,
       now: getWorldNow(),
       party,
-      resinParam: worldSessionStore.resinParam,
+      resinParam: worldTablesStore.resinParam,
       wallet: wallet.value,
     });
     if (!use) return;

@@ -18,6 +18,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
@@ -46,6 +47,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, setInventory, setWallet } = worldSessionStore;
   // The scene's region chest map, read where the chests are derived, since the scene mounts after the session starts
   const getRegionChestMap = shallowRef<() => ReadonlyMap<string, ChestPlace[]> | undefined>();
@@ -71,7 +73,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       worldChestPlaces.value,
       openedChestIds.value,
       dugChestIds.value,
-      worldSessionStore.gameText,
+      worldTablesStore.gameText,
       getGroundHeight,
       lockSources.value,
     ),
@@ -97,9 +99,9 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       Currency.AnemoSigil,
       checkIsDropFallingAway(getGroundHeight(x, z), waterLevel),
       {
-        artifactMainAffixPools: worldSessionStore.artifactMainAffixPools,
-        artifactRarityDataMap: worldSessionStore.artifactRarityDataMap,
-        reliquarySets: worldSessionStore.reliquarySets,
+        artifactMainAffixPools: worldTablesStore.artifactMainAffixPools,
+        artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,
+        reliquarySets: worldTablesStore.reliquarySets,
       },
     );
     setWallet(opening.wallet);
@@ -111,12 +113,12 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       const { itemId } = dropped;
       const definition = getDroppedItemDefinition(
         itemId,
-        worldSessionStore.nameText,
-        worldSessionStore.weaponDataMap,
-        worldSessionStore.materialDataMap,
-        worldSessionStore.reliquaryPieceEntryMap,
+        worldTablesStore.nameText,
+        worldTablesStore.weaponDataMap,
+        worldTablesStore.materialDataMap,
+        worldTablesStore.reliquaryPieceEntryMap,
       );
-      const addition = addDroppedItem(nextInventory, dropped, definition, worldSessionStore.itemRooms);
+      const addition = addDroppedItem(nextInventory, dropped, definition, worldTablesStore.itemRooms);
       nextInventory = addition.inventory;
       if (addition.overflow > 0) overflowDrops.push({ ...dropped, count: addition.overflow });
       events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });

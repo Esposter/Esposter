@@ -28,6 +28,7 @@ import { pickUpMaterialSource } from "#src/services/wildlife/pickUpMaterialSourc
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -44,6 +45,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   // The drops lying in the world, which each defeated enemy's are placed among, and how many drops the page has placed,
   // Which numbers the next ones
@@ -78,13 +80,13 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       kind: InteractionKind.PickUp,
       name:
         itemId === MORA_ITEM_ID
-          ? worldSessionStore.gameText[GameTextKey.Mora]
+          ? worldTablesStore.gameText[GameTextKey.Mora]
           : getDroppedItemDefinition(
               itemId,
-              worldSessionStore.nameText,
-              worldSessionStore.weaponDataMap,
-              worldSessionStore.materialDataMap,
-              worldSessionStore.reliquaryPieceEntryMap,
+              worldTablesStore.nameText,
+              worldTablesStore.weaponDataMap,
+              worldTablesStore.materialDataMap,
+              worldTablesStore.reliquaryPieceEntryMap,
             ).name,
       position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
     }));
@@ -102,7 +104,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
         {
           id,
           kind: InteractionKind.PickUp,
-          name: toItemDefinition(item, worldSessionStore.nameText).name,
+          name: toItemDefinition(item, worldTablesStore.nameText).name,
           position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
         },
       ];
@@ -110,7 +112,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     const sources = materialSources.value.map(({ id, kind, position: { x, z } }) => ({
       id,
       kind: InteractionKind.PickUp,
-      name: getItemDefinition(kind.itemId, worldSessionStore.nameText, worldSessionStore.materialDataMap).name,
+      name: getItemDefinition(kind.itemId, worldTablesStore.nameText, worldTablesStore.materialDataMap).name,
       position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
     }));
     return [...drops, ...gatherings, ...sources];
@@ -124,7 +126,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   // The game's hint over the world for a pick up the bag had no room for, cleared by the next pick up that fits
   const bagFullHint = ref("");
   const setBagFullHint = (overflow: number) => {
-    bagFullHint.value = overflow > 0 ? worldSessionStore.gameText[GameTextKey.BagFull] : "";
+    bagFullHint.value = overflow > 0 ? worldTablesStore.gameText[GameTextKey.BagFull] : "";
   };
   // A pick up takes the drop's Mora or item into the wallet or the bag, and what the bag has no room for stays on the
   // Ground as a smaller drop. Mora picked up is told to the team's kits, which an artifact set answers
@@ -138,11 +140,11 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       worldDrop,
       worldSessionStore.inventory,
       worldSessionStore.wallet,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
-      worldSessionStore.reliquaryPieceEntryMap,
-      worldSessionStore.weaponDataMap,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
+      worldTablesStore.reliquaryPieceEntryMap,
+      worldTablesStore.weaponDataMap,
     );
     setInventory(pickUp.inventory);
     setWallet(pickUp.wallet);
@@ -162,9 +164,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     if (!item) return;
     const addition = addInventoryItem(
       worldSessionStore.inventory,
-      toItemDefinition(item, worldSessionStore.nameText),
+      toItemDefinition(item, worldTablesStore.nameText),
       1,
-      worldSessionStore.itemRooms,
+      worldTablesStore.itemRooms,
     );
     setInventory(addition.inventory);
     setBagFullHint(addition.overflow);
@@ -181,9 +183,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       materialSources.value,
       placeId,
       worldSessionStore.inventory,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
     );
     setInventory(pickUp.inventory);
     setBagFullHint(pickUp.overflow);
@@ -258,8 +260,8 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       getSynchronizedFunction(() =>
         getResultAsync(() =>
           Promise.all([
-            readMondstadtGatheringPlaces(worldSessionStore.gameDataBaseUrl),
-            readGatheringItems(worldSessionStore.gameDataBaseUrl),
+            readMondstadtGatheringPlaces(worldTablesStore.gameDataBaseUrl),
+            readGatheringItems(worldTablesStore.gameDataBaseUrl),
           ]),
         ).match(
           ([places, items]) => {

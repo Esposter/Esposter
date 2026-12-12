@@ -26,6 +26,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import {
   getResultAsync,
   getSynchronizedFunction,
@@ -45,6 +46,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldQuestsStore = useWorldQuestsStore();
@@ -201,8 +203,8 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     getSynchronizedFunction(() =>
       getResultAsync(() =>
         Promise.all([
-          readMondstadtReputation(worldSessionStore.gameDataBaseUrl),
-          readReputationFunctionTextIds(worldSessionStore.gameDataBaseUrl),
+          readMondstadtReputation(worldTablesStore.gameDataBaseUrl),
+          readReputationFunctionTextIds(worldTablesStore.gameDataBaseUrl),
         ]),
       ).match(
         ([city, functionTextIds]) => {

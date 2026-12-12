@@ -36,7 +36,7 @@ export interface WorldTables {
   // The game's rank, lock and world level tables, which the rank, the World Level and the camps' levels are read from
   adventureRankTables: AdventureRankTables;
   // The main affix pool of each artifact slot, which an artifact a chest drops rolls its main affix from
-  artifactMainAffixPools: ArtifactMainAffixPool[];
+  artifactMainAffixPools: readonly ArtifactMainAffixPool[];
   // The rarity data of each star count of artifact, which an artifact a chest drops rolls its stats from
   artifactRarityDataMap: ReadonlyMap<number, ArtifactRarityData>;
   // The regions and their areas, which the map draws, the region data is fetched by and the weather is read from

@@ -11,8 +11,6 @@ import { Element } from "#src/models/shared/Element";
 import { SEELIE_FOLLOW_DISTANCE, TIME_TRIAL_MARKER_REACH_DISTANCE } from "#src/services/puzzle/constants";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { storeToRefs } from "pinia";
 import { describe, expect, test } from "vitest";
@@ -36,8 +34,7 @@ const createPuzzles = ({
   Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces"> &
     Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0]
 > = {}) => {
-  startTestWorldSession();
-  useWorldTablesStore().fill({ ...worldTables, monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
+  startTestWorldSession({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start({
     getCharacterPosition: () => ({ x: 0, z: 0 }),

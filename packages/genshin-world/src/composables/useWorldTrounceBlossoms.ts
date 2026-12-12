@@ -36,6 +36,7 @@ import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { takeOne } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -61,6 +62,7 @@ export const useWorldTrounceBlossoms = ({
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   const worldInteractionStore = useWorldInteractionStore();
@@ -79,7 +81,7 @@ export const useWorldTrounceBlossoms = ({
   const trounceBlossomInteractables = computed(() =>
     computeTrounceBlossomInteractables(
       trounceBlossoms.value,
-      worldSessionStore.gameText,
+      worldTablesStore.gameText,
       getGroundHeight,
       worldNow.value,
     ),
@@ -129,7 +131,7 @@ export const useWorldTrounceBlossoms = ({
       wallet.value,
       inventory.value,
       now,
-      worldSessionStore.resinParam,
+      worldTablesStore.resinParam,
     );
     claimPrompt.value = offers.length > 0 ? { offers, spawnKey } : undefined;
   };
@@ -175,10 +177,10 @@ export const useWorldTrounceBlossoms = ({
       resin,
       rewards,
       now,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.resinParam,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.resinParam,
+      worldTablesStore.itemRooms,
     );
     if (!claim) return;
     setWallet(claim.wallet);

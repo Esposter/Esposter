@@ -30,9 +30,9 @@ export const useWorldQuestRewards = () => {
       rewards,
       inventory.value,
       wallet.value,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
     );
     setInventory(granted.inventory);
     setWallet(granted.wallet);

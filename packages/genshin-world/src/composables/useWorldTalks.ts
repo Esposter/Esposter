@@ -32,6 +32,7 @@ import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -84,6 +85,7 @@ export const useWorldTalks = ({
   const worldQuestsStore = useWorldQuestsStore();
   const { questProgressMap, questsInProgress, questsOffered, questTextMap } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events } = worldSessionStore;
   const talk = shallowRef<Talk>();
   // The game of the card game the resident's talk offers a duel of, if it offers one, and the game being played now
@@ -107,7 +109,7 @@ export const useWorldTalks = ({
           import("#src/services/gcg/readGcgLevels"),
         ]);
         gcgDuelRule.value = findDuelGameId;
-        return readGcgLevels(worldSessionStore.gameDataBaseUrl);
+        return readGcgLevels(worldTablesStore.gameDataBaseUrl);
       }).match(
         (newGcgLevels) => {
           gcgLevels.value = newGcgLevels;
@@ -118,7 +120,7 @@ export const useWorldTalks = ({
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => readStandingTalks(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readStandingTalks(worldTablesStore.gameDataBaseUrl)).match(
         (newStandingTalks) => {
           standingTalks.value = newStandingTalks;
         },
@@ -129,7 +131,7 @@ export const useWorldTalks = ({
     )();
     getSynchronizedFunction(() =>
       getResultAsync(() =>
-        StandingTalkTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
+        StandingTalkTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
       ).match(
         (newStandingTalkTextMap) => {
           standingTalkTextMap.value = newStandingTalkTextMap;
@@ -141,7 +143,7 @@ export const useWorldTalks = ({
     )();
   });
   getSynchronizedFunction(() =>
-    getResultAsync(() => readResidentBodies(worldSessionStore.gameDataBaseUrl)).match(
+    getResultAsync(() => readResidentBodies(worldTablesStore.gameDataBaseUrl)).match(
       (newResidentBodies) => {
         residentBodies.value = newResidentBodies;
       },
@@ -199,7 +201,7 @@ export const useWorldTalks = ({
           bodyType: residentBodies.value[id] || undefined,
           id: residentTalkId,
           kind: InteractionKind.Talk,
-          name: worldSessionStore.nameText[nameTextId] ?? "",
+          name: worldTablesStore.nameText[nameTextId] ?? "",
           position: { x, y: getGroundHeight(x, z), z },
         },
       ];

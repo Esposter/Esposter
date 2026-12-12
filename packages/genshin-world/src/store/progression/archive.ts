@@ -36,6 +36,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -52,6 +53,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   const worldQuestsStore = useWorldQuestsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events } = worldSessionStore;
   const archiveProgressMap = shallowRef<ArchiveProgress>(new Map());
   const archiveKillsMap = shallowRef<ArchiveKills>(new Map());
@@ -81,8 +83,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     loadingBookId = bookId;
     await getResultAsync(() =>
       readGameDataEntry(
-        worldSessionStore.gameDataBaseUrl,
-        `${GameDataset.BookBody}/${worldSessionStore.language}`,
+        worldTablesStore.gameDataBaseUrl,
+        `${GameDataset.BookBody}/${worldTablesStore.language}`,
         String(book.bodyId),
         bookBodySchema,
       ),
@@ -106,9 +108,9 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     );
     archiveProgressMap.value = openArchiveArtifactSets(
       archiveProgressMap.value,
-      getArchiveArtifacts(items, worldSessionStore.reliquaryPieceEntryMap),
+      getArchiveArtifacts(items, worldTablesStore.reliquaryPieceEntryMap),
       equipmentEntryIds,
-      worldSessionStore.reliquarySets,
+      worldTablesStore.reliquarySets,
     );
   };
   const isArchiveUnlocked = computed(() => worldQuestsStore.finishedMainQuestIds.has(ARCHIVE_UNLOCK_QUEST_ID));
@@ -116,9 +118,9 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     if (archiveData.value) return;
     await getResultAsync(async () => {
       const [sectionEntriesMap, textMap, sceneGroups] = await Promise.all([
-        readArchiveEntries(worldSessionStore.gameDataBaseUrl),
-        ArchiveTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
-        readSceneGroups(worldSessionStore.gameDataBaseUrl),
+        readArchiveEntries(worldTablesStore.gameDataBaseUrl),
+        ArchiveTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
+        readSceneGroups(worldTablesStore.gameDataBaseUrl),
       ]);
       return {
         placeMap: getViewpointPlaces(sceneGroups, sectionEntriesMap[ArchiveSection.Geography]),
@@ -164,7 +166,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // When first needed, since the Archive's own screen may not have been opened
     events.on("parentQuestFinish", () => {
       getSynchronizedFunction(() =>
-        getResultAsync(() => readTravelLogEntries(worldSessionStore.gameDataBaseUrl)).match(
+        getResultAsync(() => readTravelLogEntries(worldTablesStore.gameDataBaseUrl)).match(
           (entries) => {
             archiveProgressMap.value = openTravelLogEntries(
               archiveProgressMap.value,

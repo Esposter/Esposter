@@ -15,6 +15,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
@@ -42,6 +43,7 @@ export const useWorldCommissionClaims = ({
   const { rank } = storeToRefs(worldAdventureRankStore);
   const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   // Where a routing's items land: the characters, the bag and the wallet, then the Adventure EXP at the rank, which
@@ -64,9 +66,9 @@ export const useWorldCommissionClaims = ({
       encounterPoints: encounterPoints.value,
       friendshipLevels: friendshipLevels.value,
       inventory: inventory.value,
-      itemRooms: worldSessionStore.itemRooms,
-      materialDataMap: worldSessionStore.materialDataMap,
-      names: worldSessionStore.nameText,
+      itemRooms: worldTablesStore.itemRooms,
+      materialDataMap: worldTablesStore.materialDataMap,
+      names: worldTablesStore.nameText,
       now: getWorldNow(),
       party,
       random: Math.random,
@@ -90,11 +92,11 @@ export const useWorldCommissionClaims = ({
       bonusClaim.bonus,
       friendshipLevels.value,
       inventory.value,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.nameText,
       party,
       wallet.value,
-      worldSessionStore.itemRooms,
+      worldTablesStore.itemRooms,
     );
     if (!routing) return;
     commissionDay.value = bonusClaim.day;
@@ -108,7 +110,7 @@ export const useWorldCommissionClaims = ({
       longTermEncounterPoints: longTermEncounterPoints.value,
       majorVersion: LONG_TERM_MAJOR_VERSION,
       now,
-      resinParam: worldSessionStore.resinParam,
+      resinParam: worldTablesStore.resinParam,
       storage: computeEncounterPointStorage(commissionDay.value, commissionSlice.value),
       wallet: wallet.value,
     });

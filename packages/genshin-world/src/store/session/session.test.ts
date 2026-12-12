@@ -4,6 +4,7 @@ import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
@@ -11,20 +12,21 @@ describe(useWorldSessionStore, () => {
   test("reads the context it started with", () => {
     expect.hasAssertions();
 
-    const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: " ", nameText: { 0: " " } });
+    startTestWorldSession({ gameDataBaseUrl: " ", nameText: { 0: " " } });
+    const worldTablesStore = useWorldTablesStore();
 
-    expect(worldSessionStore.gameDataBaseUrl).toBe(" ");
-    expect(worldSessionStore.nameText).toStrictEqual({ 0: " " });
+    expect(worldTablesStore.gameDataBaseUrl).toBe(" ");
+    expect(worldTablesStore.nameText).toStrictEqual({ 0: " " });
   });
 
   test("refuses a read of the context before the session has started", () => {
     expect.hasAssertions();
 
     setActivePinia(createPinia());
-    const worldSessionStore = useWorldSessionStore();
+    const worldTablesStore = useWorldTablesStore();
 
-    expect(() => worldSessionStore.gameDataBaseUrl).toThrowErrorMatchingInlineSnapshot(
-      `[NotInitializedError: WorldSessionStore is not initialized]`,
+    expect(() => worldTablesStore.gameDataBaseUrl).toThrowErrorMatchingInlineSnapshot(
+      `[NotInitializedError: WorldTablesStore is not initialized]`,
     );
   });
 
@@ -74,14 +76,16 @@ describe(useWorldSessionStore, () => {
       {},
       { inventory: { ...EMPTY_INVENTORY, nextId: 1 }, wallet: EMPTY_WALLET },
     );
+    const worldTablesStore = useWorldTablesStore();
     const onBagChange = vi.fn<(inventory: Inventory) => void>();
     worldSessionStore.events.on("bagChange", onBagChange);
 
     worldSessionStore.stop();
+    worldTablesStore.stop();
 
     expect(worldSessionStore.inventory).toStrictEqual(EMPTY_INVENTORY);
-    expect(() => worldSessionStore.language).toThrowErrorMatchingInlineSnapshot(
-      `[NotInitializedError: WorldSessionStore is not initialized]`,
+    expect(() => worldTablesStore.language).toThrowErrorMatchingInlineSnapshot(
+      `[NotInitializedError: WorldTablesStore is not initialized]`,
     );
 
     worldSessionStore.events.emit("bagChange", EMPTY_INVENTORY);

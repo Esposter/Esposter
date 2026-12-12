@@ -23,6 +23,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -34,6 +35,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { events, setWallet } = worldSessionStore;
@@ -104,7 +106,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     };
     for (const { id } of catalogue.regions) readRegion(id);
     getSynchronizedFunction(() =>
-      getResultAsync(() => readMapSubareaLabels(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl)).match(
         (labels) => {
           if (startedGeneration === generation) subareaLabels.value = labels;
         },
@@ -114,7 +116,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => readOpenWorldTransPointUnlocks(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readOpenWorldTransPointUnlocks(worldTablesStore.gameDataBaseUrl)).match(
         (unlocks) => {
           if (startedGeneration === generation) transPointUnlocks.value = unlocks;
         },
@@ -139,7 +141,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const payFirstUnlockReward = getSynchronizedFunction(async (landmarkId: string) => {
     const pointId = computeLandmarkPointId(landmarkId);
     if (pointId === undefined) return;
-    await getResultAsync(() => readOpenWorldTransPointRewards(worldSessionStore.gameDataBaseUrl)).match(
+    await getResultAsync(() => readOpenWorldTransPointRewards(worldTablesStore.gameDataBaseUrl)).match(
       (rewards) => {
         const reward = rewards.find((transPointReward) => transPointReward.pointId === pointId);
         if (!reward) return;

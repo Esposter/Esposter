@@ -12,8 +12,6 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { SHRINE_REGION_ID } from "#src/services/puzzle/constants";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
@@ -58,16 +56,15 @@ describe(useWorldShrines, () => {
 
   const setup = (bag: Inventory, keySources: ShrineKeySource[]) => {
     const worldSessionStore = startTestWorldSession(
-      { gameText: GAME_TEXT },
+      {
+        gameText: GAME_TEXT,
+        shrineKeySources: keySources,
+        shrinePlaces: [{ id: SHRINE_ID, kind: PuzzleKind.ShrineOfDepths, position: SHRINE_POSITION }],
+      },
       { inventory: bag, wallet: { ...EMPTY_WALLET } },
     );
     const setInventory = vi.spyOn(worldSessionStore, "setInventory");
     const { inventory } = storeToRefs(worldSessionStore);
-    useWorldTablesStore().fill({
-      ...worldTables,
-      shrineKeySources: keySources,
-      shrinePlaces: [{ id: SHRINE_ID, kind: PuzzleKind.ShrineOfDepths, position: SHRINE_POSITION }],
-    });
     const worldPuzzlesStore = useWorldPuzzlesStore();
     worldPuzzlesStore.start({
       getCharacterPosition: () => ({ x: 0, z: 0 }),

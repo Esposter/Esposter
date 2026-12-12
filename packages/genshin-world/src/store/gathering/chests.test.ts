@@ -21,8 +21,6 @@ import { SEELIE_CHEST_ID_PREFIX } from "#src/services/puzzle/constants";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { getHostedAssetUrl } from "hosted-assets";
@@ -48,9 +46,8 @@ type PuzzleOptions = Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePla
   Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0];
 
 const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, ...puzzleOptions }: PuzzleOptions) => {
-  startTestWorldSession();
+  startTestWorldSession({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   startTestWorldGround();
-  useWorldTablesStore().fill({ ...worldTables, monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start(puzzleOptions);
   const worldAdventureRankStore = useWorldAdventureRankStore();

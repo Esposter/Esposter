@@ -1,6 +1,7 @@
 import type { WorldCardGameOptions } from "#src/models/gcg/WorldCardGameOptions";
 
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";
@@ -8,6 +9,7 @@ import { ref } from "vue";
 // The card game's EXP and the games whose one-time reward is paid, which a won week game's duel pays into
 export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewardedGameIds }: WorldCardGameOptions) => {
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { setInventory, setWallet } = worldSessionStore;
   const cardGameExp = ref(savedCardGameExp);
@@ -33,9 +35,9 @@ export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewarded
           },
           weekGame.gameId,
           toGcgWeekGameRewards(weekGame),
-          worldSessionStore.nameText,
-          worldSessionStore.materialDataMap,
-          worldSessionStore.itemRooms,
+          worldTablesStore.nameText,
+          worldTablesStore.materialDataMap,
+          worldTablesStore.itemRooms,
         );
         cardGameExp.value = granted.cardGameExp;
         cardGameRewardedGameIds.value = granted.rewardedGameIds;

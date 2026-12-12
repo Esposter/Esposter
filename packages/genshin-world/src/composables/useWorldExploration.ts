@@ -7,7 +7,7 @@ import { computeNationExplorationPercentage } from "#src/services/exploration/co
 import { placeExplorationDoings } from "#src/services/exploration/placeExplorationDoings";
 import { computeReputationExploresReached } from "#src/services/reputation/computeReputationExploresReached";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 import { computed, watch } from "vue";
@@ -33,8 +33,8 @@ export const useWorldExploration = ({
   const worldReputationStore = useWorldReputationStore();
   const { reputationCity } = storeToRefs(worldReputationStore);
   const { payReputationReward } = worldReputationStore;
-  const worldSessionStore = useWorldSessionStore();
-  const explorationAreas = useExplorationAreas(worldSessionStore.gameDataBaseUrl);
+  const worldTablesStore = useWorldTablesStore();
+  const explorationAreas = useExplorationAreas(worldTablesStore.gameDataBaseUrl);
   const placedExplorationAreas = computed(() =>
     placeExplorationDoings(explorationAreas.value, catalogue, placedDoings.value),
   );

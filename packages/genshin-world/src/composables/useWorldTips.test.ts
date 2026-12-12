@@ -8,8 +8,6 @@ import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -37,11 +35,10 @@ const inventoryOf = (itemIds: number[]): Inventory => ({
   quickSwapItemIds: [],
 });
 const createWorldTips = (tips: Tip[], shown: ReadonlySet<number> = new Set(), queued: readonly number[] = []) => {
-  const { events } = startTestWorldSession();
+  const { events } = startTestWorldSession({ loadTipTables: () => Promise.resolve({ tips, tipText: {} }) });
   const worldTipsStore = useWorldTipsStore();
   worldTipsStore.start({ queuedTipIds: queued, shownTipIds: shown });
   const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
-  useWorldTablesStore().fill({ ...worldTables, loadTipTables: () => Promise.resolve({ tips, tipText: {} }) });
   return { events, queuedTipIds, shownTipIds, ...useWorldTips() };
 };
 
@@ -224,15 +221,14 @@ describe(useWorldTips, () => {
   test("a tip-table read that fails is read again by the next event, so one transient failure does not silence the tips", async () => {
     expect.hasAssertions();
 
-    const { events } = startTestWorldSession();
-    const worldTipsStore = useWorldTipsStore();
-    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
-    const { shownTipIds } = storeToRefs(worldTipsStore);
     const loadTipTables = vi
       .fn<() => Promise<{ tips: Tip[]; tipText: Record<string, string> }>>()
       .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue({ tips: [tip(1)], tipText: {} });
-    useWorldTablesStore().fill({ ...worldTables, loadTipTables });
+    const { events } = startTestWorldSession({ loadTipTables });
+    const worldTipsStore = useWorldTipsStore();
+    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
+    const { shownTipIds } = storeToRefs(worldTipsStore);
     const { showingTip } = useWorldTips();
 
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);

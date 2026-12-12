@@ -13,6 +13,7 @@ import { toAchievementProgressSave } from "#src/services/save/toAchievementProgr
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef, watch } from "vue";
@@ -26,6 +27,7 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   const { register } = worldSaveStore;
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
   const achievementProgressMap = shallowRef<ReadonlyMap<number, AchievementProgress>>(new Map());
   const achievementData = shallowRef<{
@@ -44,8 +46,8 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
       getSynchronizedFunction(() =>
         getResultAsync(async () => {
           const [{ achievements, categories }, textMap] = await Promise.all([
-            readAchievements(worldSessionStore.gameDataBaseUrl),
-            AchievementTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl),
+            readAchievements(worldTablesStore.gameDataBaseUrl),
+            AchievementTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
           ]);
           return { achievements, categories, textMap };
         }).match(
@@ -62,7 +64,7 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   const advanceAchievementsWith = (achievementEvents: AchievementEvent[]) => {
     if (achievementEvents.length === 0) return;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readAchievements(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readAchievements(worldTablesStore.gameDataBaseUrl)).match(
         ({ achievements }) => {
           const now = getWorldNow();
           let primogems = 0;

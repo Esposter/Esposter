@@ -16,7 +16,6 @@ import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
 import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
@@ -70,14 +69,20 @@ describe(useWorldTrialsStore, () => {
   const setUpTrials = ({ claimedStageIds = new Set<number>() }: { claimedStageIds?: ReadonlySet<number> } = {}) => {
     const worldSessionStore = startTestWorldSession({
       gameDataBaseUrl: "https://example.test/game-data/",
-      weaponDataMap: new Map([
-        [
-          2001,
-          {
-            ascensionPhases: [{ attributeLines: [], coinCost: 0, costItems: [], maxLevel: 90, requiredPlayerLevel: 0 }],
-          } as unknown as WeaponData,
-        ],
-      ]),
+      statTables: {
+        ...worldTables.statTables,
+        characterDataMap: CHARACTER_DATA_MAP,
+        weaponDataMap: new Map([
+          [
+            2001,
+            {
+              ascensionPhases: [
+                { attributeLines: [], coinCost: 0, costItems: [], maxLevel: 90, requiredPlayerLevel: 0 },
+              ],
+            } as unknown as WeaponData,
+          ],
+        ]),
+      },
     });
     startTestWorldGround();
     const worldPartyStore = startTestWorldParty({
@@ -95,10 +100,6 @@ describe(useWorldTrialsStore, () => {
     const { enterTrial, openTrial, start, stepTrial, toSave } = worldTrialsStore;
     const { playerRoster, trialArena, trialClaimedStageIds, trials, trialSecondsRemaining } =
       storeToRefs(worldTrialsStore);
-    useWorldTablesStore().fill({
-      ...worldTables,
-      statTables: { ...worldTables.statTables, characterDataMap: CHARACTER_DATA_MAP },
-    });
     start({ characterBody: new Object3D(), claimedStageIds });
     return {
       closeScreen,

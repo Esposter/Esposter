@@ -52,6 +52,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   };
   return {
     adventureRankTables,
+    getTables,
     artifactMainAffixPools,
     artifactRarityDataMap,
     catalogue,

@@ -25,8 +25,6 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
@@ -38,8 +36,25 @@ import { effectScope } from "vue";
 // Sync collects what they hold. The save it emits last is the round trip, so every field a store holds comes back as it
 // Was read
 export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave => {
+  // A Seelie settles where the save names it, so each settled id stands for one Seelie
+  const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
   startTestWorldSession(
-    { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL },
+    {
+      adventureRankTables: {
+        levels,
+        locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],
+        worldLevelRows: [],
+      },
+      gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
+      seelies: Array.from(savedState.settledSeelieIds, (id) => ({
+        court: { x: 0, z: 0 },
+        id,
+        progress: 0,
+        start: { x: 0, z: 0 },
+        state: SeelieState.Resting,
+        unfollowedSeconds: 0,
+      })),
+    },
     { inventory: savedState.inventory, wallet: savedState.wallet },
   );
   const emitSave = vi.fn<(save: GenshinSave) => void>();
@@ -100,24 +115,6 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startWish(savedState);
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { start: startAdventureRank } = worldAdventureRankStore;
-  const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
-  // A Seelie settles where the save names it, so each settled id stands for one Seelie
-  useWorldTablesStore().fill({
-    ...worldTables,
-    adventureRankTables: {
-      levels,
-      locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],
-      worldLevelRows: [],
-    },
-    seelies: Array.from(savedState.settledSeelieIds, (id) => ({
-      court: { x: 0, z: 0 },
-      id,
-      progress: 0,
-      start: { x: 0, z: 0 },
-      state: SeelieState.Resting,
-      unfollowedSeconds: 0,
-    })),
-  });
   startAdventureRank({
     adventureExp: savedState.adventureExp,
     adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,

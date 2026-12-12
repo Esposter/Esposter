@@ -17,6 +17,7 @@ import { startQuests } from "#src/services/quest/startQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
@@ -29,6 +30,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events } = worldSessionStore;
   const quests = shallowRef<Quest[]>([]);
   const questChapters = shallowRef<QuestChapter[]>([]);
@@ -102,8 +104,8 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     getSynchronizedFunction(() =>
       getResultAsync(() =>
         Promise.all([
-          readQuests(worldSessionStore.gameDataBaseUrl),
-          readQuestChaptersOrEmpty(worldSessionStore.gameDataBaseUrl),
+          readQuests(worldTablesStore.gameDataBaseUrl),
+          readQuestChaptersOrEmpty(worldTablesStore.gameDataBaseUrl),
         ]),
       ).match(
         ([newQuests, newQuestChapters]) => {
@@ -117,7 +119,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => QuestTextLoaderMap[worldSessionStore.language](worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl)).match(
         (newQuestTextMap) => {
           questTextMap.value = newQuestTextMap;
         },

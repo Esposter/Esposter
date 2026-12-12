@@ -21,6 +21,7 @@ import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
@@ -34,6 +35,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldFriendshipStore = useWorldFriendshipStore();
   const worldPartyStore = useWorldPartyStore();
@@ -54,7 +56,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     mails.value = savedMails;
     // The load waits for the world to be ready, and a stop before then retires it with the session's callbacks
     worldSessionStore.onWorldReady(() => {
-      const { gameDataBaseUrl, language } = worldSessionStore;
+      const { gameDataBaseUrl, language } = worldTablesStore;
       const load = Symbol("mail load");
       loading = load;
       getSynchronizedFunction(() =>
@@ -108,9 +110,9 @@ export const useWorldMailStore = defineStore("world/mail", () => {
       getMailboxState(),
       held,
       mailRow,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
       worldPartyStore.party,
       friendshipLevels,
     );
@@ -128,9 +130,9 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     const nextState = claimAllMails(
       getMailboxState(),
       mailRows,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
       worldPartyStore.party,
       friendshipLevels,
     );

@@ -40,6 +40,7 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -67,6 +68,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   // The tables the entrance reads as it first opens, and holds after
   const abyssTables = shallowRef<AbyssTables>();
@@ -118,7 +120,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
     if (isReadingAbyssTables) return;
     isReadingAbyssTables = true;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readAbyssTables(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readAbyssTables(worldTablesStore.gameDataBaseUrl)).match(
         (tables) => {
           abyssTables.value = tables;
           abyssEntrancePeriod.value = findAbyssPeriodAt(tables.periods, openedAt);
@@ -210,9 +212,9 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
       characterIdMemberMap: party.characterIdMemberMap,
       floor: arena.floor,
       inventory: worldSessionStore.inventory,
-      itemRooms: worldSessionStore.itemRooms,
-      materialDataMap: worldSessionStore.materialDataMap,
-      names: worldSessionStore.nameText,
+      itemRooms: worldTablesStore.itemRooms,
+      materialDataMap: worldTablesStore.materialDataMap,
+      names: worldTablesStore.nameText,
       progress: abyssProgressMap.value.get(cycleKey) ?? {
         chamberIdProgressMap: new Map(),
         claimedRewardIds: new Set(),

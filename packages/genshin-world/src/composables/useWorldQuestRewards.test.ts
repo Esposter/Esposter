@@ -15,8 +15,6 @@ import { createParty } from "#src/services/party/createParty";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -55,10 +53,9 @@ describe(useWorldQuestRewards, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startTestWorldSession(
-      { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "" } },
+      { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "" }, statTables },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
-    useWorldTablesStore().fill({ ...worldTables, statTables });
     const { events } = worldSessionStore;
     const { inventory, wallet } = storeToRefs(worldSessionStore);
     const { characters } = storeToRefs(

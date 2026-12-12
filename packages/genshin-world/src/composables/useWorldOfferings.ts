@@ -49,20 +49,20 @@ export const useWorldOfferings = ({
   const { events, setInventory, setWallet } = worldSessionStore;
   // Each offering in reach is a prompt on the ground beneath its point, named by its kind
   const offeringInteractables = computed(() =>
-    computeOfferingInteractables(offeringLandmarks.value, worldSessionStore.gameText, getGroundHeight),
+    computeOfferingInteractables(offeringLandmarks.value, worldTablesStore.gameText, getGroundHeight),
   );
   // Levels that fail to arrive are logged and the bag is left as it was
   const offerOffering = (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) =>
-    getResultAsync(() => readOfferingLevels(worldSessionStore.gameDataBaseUrl, offeringKind)).match(
+    getResultAsync(() => readOfferingLevels(worldTablesStore.gameDataBaseUrl, offeringKind)).match(
       (levels) => {
         const progress = getOfferingProgress(offeringProgressMap.value, offeringKind);
         const offer = offerBagItems(
           inventory.value,
           wallet.value,
           { ...progress, levels },
-          worldSessionStore.nameText,
-          worldSessionStore.materialDataMap,
-          worldSessionStore.itemRooms,
+          worldTablesStore.nameText,
+          worldTablesStore.materialDataMap,
+          worldTablesStore.itemRooms,
         );
         setInventory(offer.inventory);
         setWallet(offer.wallet);

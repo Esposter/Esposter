@@ -16,6 +16,7 @@ import { stepQuickUseHeldSeconds } from "#src/services/gadget/stepQuickUseHeldSe
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
@@ -50,11 +51,12 @@ export const useWorldGadgets = ({
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { inventory } = storeToRefs(worldSessionStore);
   const { getWorldNow } = worldSessionStore;
   const gadgetRows = shallowRef<GadgetRow[]>([]);
   getSynchronizedFunction(() =>
-    getResultAsync(() => readGadgetRows(worldSessionStore.gameDataBaseUrl)).match(
+    getResultAsync(() => readGadgetRows(worldTablesStore.gameDataBaseUrl)).match(
       (rows) => {
         gadgetRows.value = rows;
       },

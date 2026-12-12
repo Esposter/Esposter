@@ -10,8 +10,6 @@ import { createParty } from "#src/services/party/createParty";
 import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { shallowRef } from "vue";
 
@@ -31,8 +29,13 @@ export const startTestWorldCombat = ({
   startingCharacterIdKitMap?: ReadonlyMap<number, Kit>;
   unlockedLandmarkIds?: ReadonlySet<string>;
 } = {}) => {
-  startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, ...session });
-  useWorldTablesStore().fill({ ...worldTables, enemyTables, startingCharacterIdKitMap, statTables });
+  startTestWorldSession({
+    gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
+    ...session,
+    enemyTables,
+    startingCharacterIdKitMap,
+    statTables,
+  });
   const worldRestorativePowerStore = useWorldRestorativePowerStore();
   worldRestorativePowerStore.start(unlockedLandmarkIds);
   const worldPartyStore = useWorldPartyStore();

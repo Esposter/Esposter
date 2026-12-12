@@ -91,14 +91,14 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     if (!tables || trialArena.value) return false;
     const stage = Object.values(tables.stages).find(({ trialAvatarId }) => trialAvatarId === trial.trialId);
     const character = createTrialCharacter(trial, tables, {
-      artifactRarityDataMap: worldSessionStore.artifactRarityDataMap,
+      artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,
       characterDataMap: worldTablesStore.statTables.characterDataMap,
-      weaponDataMap: worldSessionStore.weaponDataMap,
+      weaponDataMap: worldTablesStore.weaponDataMap,
     });
     if (!stage || !character) return false;
     const kits = await getResultAsync(() =>
       readCharacterKits(
-        worldSessionStore.gameDataBaseUrl,
+        worldTablesStore.gameDataBaseUrl,
         new Map([[character.id, getPlayedTalentLevels(character, [])]]),
       ),
     ).match(
@@ -142,9 +142,9 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
       trialClaimedStageIds.value,
       worldSessionStore.inventory,
       worldSessionStore.wallet,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
     );
     if (!claim) {
       console.error(`the bag has no room for trial stage ${stageId}'s reward, so its clear is not recorded`);

@@ -9,8 +9,6 @@ import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
@@ -25,11 +23,10 @@ describe(useWorldAdventureRankStore, () => {
 
   const createAdventureRank = (savedAdventureExp: number, finishedMainQuestIds: ReadonlySet<number>) => {
     const worldSessionStore = startTestWorldSession(
-      { getWorldNow: () => Temporal.Instant.fromEpochMilliseconds(0) },
+      { adventureRankTables, getWorldNow: () => Temporal.Instant.fromEpochMilliseconds(0) },
       { inventory: { ...EMPTY_INVENTORY }, wallet: savedState.wallet },
     );
     finishTestMainQuests(...finishedMainQuestIds);
-    useWorldTablesStore().fill({ ...worldTables, adventureRankTables });
     const worldAdventureRankStore = useWorldAdventureRankStore();
     worldAdventureRankStore.start({
       adventureExp: savedAdventureExp,

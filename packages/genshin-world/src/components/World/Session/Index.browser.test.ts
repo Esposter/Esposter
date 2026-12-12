@@ -18,6 +18,7 @@ import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
@@ -160,6 +161,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const firstSaved = await sessionDriver.save();
       // Read from the pinia the screen mounted on, as the app's next mount would find the store
       const worldSessionStore = useWorldSessionStore(sessionDriver.pinia);
+      const worldTablesStore = useWorldTablesStore(sessionDriver.pinia);
       const firstStopped = { inventory: worldSessionStore.inventory, wallet: worldSessionStore.wallet };
       const secondMounted = await sessionDriver.mount();
       const secondMora = readHolds(devRegistry).mora;
@@ -170,8 +172,8 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(firstMora).toStrictEqual({ ok: true, value: 1 });
       expect(firstSaved).toStrictEqual({ ok: true });
       expect(firstStopped).toStrictEqual({ inventory: EMPTY_INVENTORY, wallet: EMPTY_WALLET });
-      expect(() => worldSessionStore.language).toThrowErrorMatchingInlineSnapshot(
-        `[NotInitializedError: WorldSessionStore is not initialized]`,
+      expect(() => worldTablesStore.language).toThrowErrorMatchingInlineSnapshot(
+        `[NotInitializedError: WorldTablesStore is not initialized]`,
       );
       expect(secondMounted).toStrictEqual({ ok: true });
       expect(secondMora).toStrictEqual({ ok: true, value: 0 });

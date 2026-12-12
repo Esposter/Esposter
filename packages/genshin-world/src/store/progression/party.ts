@@ -14,7 +14,6 @@ import { createWorldParty } from "#src/services/party/createWorldParty";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
-import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useTimeoutFn } from "@vueuse/core";
@@ -27,7 +26,6 @@ import { computed, shallowRef, watch } from "vue";
 // The save's and changes where it stands, so everything that was handed it keeps the same one. The session starts it
 // Before the combat and every feature that reads the team, and stops it as it unmounts
 export const useWorldPartyStore = defineStore("world/party", () => {
-  const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const characters = shallowRef<Character[]>([]);
   const party = createWorldParty(createParty([TRAVELER_CHARACTER_ID]));
@@ -70,7 +68,7 @@ export const useWorldPartyStore = defineStore("world/party", () => {
       ),
     );
     getSynchronizedFunction(() =>
-      getResultAsync(() => readCharacterKits(worldSessionStore.gameDataBaseUrl, characterTalentLevelMap)).match(
+      getResultAsync(() => readCharacterKits(worldTablesStore.gameDataBaseUrl, characterTalentLevelMap)).match(
         (newCharacterIdKitMap) => {
           // A kit already built is kept over one a read overlapping it built again, since a kit in play holds its state
           characterIdKitMap.value = new Map([...newCharacterIdKitMap, ...characterIdKitMap.value]);

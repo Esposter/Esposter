@@ -25,6 +25,7 @@ import { toHandbookDayCommissions } from "#src/services/handbook/toHandbookDayCo
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -47,6 +48,7 @@ export const useWorldCommissions = ({
   const worldQuestsStore = useWorldQuestsStore();
   const { finishedMainQuestIds, questTargetIds } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow } = worldSessionStore;
   const commissionSlices = shallowRef<CommissionSlice[]>([]);
@@ -66,7 +68,7 @@ export const useWorldCommissions = ({
   // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
   worldSessionStore.onWorldReady(() => {
     getSynchronizedFunction(() =>
-      getResultAsync(() => readCommissionSlices(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readCommissionSlices(worldTablesStore.gameDataBaseUrl)).match(
         (slices) => {
           commissionSlices.value = slices;
           const now = getWorldNow();

@@ -3,7 +3,7 @@ import { computeProfileNamecardItemIds } from "#src/services/profile/computeProf
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
@@ -16,7 +16,7 @@ export const useWorldProfileNamecards = () => {
   const { friendshipLevels, friendshipNamecards } = storeToRefs(worldFriendshipStore);
   const worldPartyStore = useWorldPartyStore();
   const { characters } = storeToRefs(worldPartyStore);
-  const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const profileNamecards = computed(() =>
     computeProfileNamecardItemIds({
       achievements: achievementData.value?.achievements ?? [],
@@ -26,10 +26,10 @@ export const useWorldProfileNamecards = () => {
       friendshipNamecards: friendshipNamecards.value,
       progressMap: achievementProgressMap.value,
     })
-      .filter((itemId) => worldSessionStore.materialDataMap.has(itemId))
+      .filter((itemId) => worldTablesStore.materialDataMap.has(itemId))
       .map((itemId) => ({
         itemId,
-        name: getItemDefinition(itemId, worldSessionStore.nameText, worldSessionStore.materialDataMap).name,
+        name: getItemDefinition(itemId, worldTablesStore.nameText, worldTablesStore.materialDataMap).name,
       })),
   );
   return { profileNamecards };

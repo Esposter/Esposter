@@ -31,7 +31,7 @@ import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
@@ -76,7 +76,7 @@ export const useWorldInteractables = ({
   const { archiveData, offeredViewpoints, viewpointPlaceMap } = storeToRefs(worldArchiveStore);
   const worldMapStore = useWorldMapStore();
   const { lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
-  const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   // The arena's leave prompt, and the Petrified Tree's prompt once a clear has raised it, both beside the arena's
   // Centre
   const domainArenaInteractables = computed<Interactable[]>(() => {
@@ -87,7 +87,7 @@ export const useWorldInteractables = ({
       {
         id: DOMAIN_LEAVE_INTERACTABLE_ID,
         kind: InteractionKind.Activate,
-        name: worldSessionStore.gameText[GameTextKey.DomainLeave],
+        name: worldTablesStore.gameText[GameTextKey.DomainLeave],
         position: { x: x - DOMAIN_ARENA_PROMPT_OFFSET, y, z },
       },
       ...(isDomainTreeRaised.value
@@ -95,7 +95,7 @@ export const useWorldInteractables = ({
             {
               id: DOMAIN_TREE_INTERACTABLE_ID,
               kind: InteractionKind.Activate,
-              name: worldSessionStore.gameText[GameTextKey.PetrifiedTree],
+              name: worldTablesStore.gameText[GameTextKey.PetrifiedTree],
               position: { x: x + DOMAIN_ARENA_PROMPT_OFFSET, y, z },
             },
           ]
@@ -115,7 +115,7 @@ export const useWorldInteractables = ({
       : [],
   );
   const interactables = computed<Interactable[]>(() => {
-    if (homeRealmVisit.value) return computeHomeRealmInteractables(worldSessionStore.gameText);
+    if (homeRealmVisit.value) return computeHomeRealmInteractables(worldTablesStore.gameText);
     // A locked landmark is resonated with on the key, named by the game's text for its kind
     const toLandmarkInteractable = (
       { id, position: { x, z } }: Pick<PlaceLandmark, "id" | "position">,
@@ -123,7 +123,7 @@ export const useWorldInteractables = ({
     ): Interactable => ({
       id,
       kind: InteractionKind.Activate,
-      name: worldSessionStore.gameText[textKey],
+      name: worldTablesStore.gameText[textKey],
       position: { x, y: getGroundHeight(x, z), z },
     });
     // The Spiral Abyss's entrance is offered on the key as the Moon Spire's, standing provisionally at the centre of
@@ -150,7 +150,7 @@ export const useWorldInteractables = ({
       abyssEntrance,
       ...computeStatueInteractables(
         unlockedLandmarks.value,
-        worldSessionStore.gameText[GameTextKey.StatueWorship],
+        worldTablesStore.gameText[GameTextKey.StatueWorship],
         getGroundHeight,
       ),
       ...lockedJumpLandmarks.value.map((landmark) =>
@@ -162,31 +162,31 @@ export const useWorldInteractables = ({
       ...computePlaceInteractables(
         CRAFTING_BENCH_INTERACTABLE_ID,
         craftingBenchPlace,
-        worldSessionStore.gameText[GameTextKey.CraftingTitle],
+        worldTablesStore.gameText[GameTextKey.CraftingTitle],
         getGroundHeight,
       ),
       ...computeCookingStoveInteractables(
         worldCookingStore.cookingStovePlace,
         {
-          cooking: worldSessionStore.gameText[GameTextKey.CookingTitle],
-          processing: worldSessionStore.gameText[GameTextKey.ProcessingStart],
+          cooking: worldTablesStore.gameText[GameTextKey.CookingTitle],
+          processing: worldTablesStore.gameText[GameTextKey.ProcessingStart],
         },
         getGroundHeight,
       ),
       ...computePlaceInteractables(
         FORGE_INTERACTABLE_ID,
         blacksmithPlace.value,
-        worldSessionStore.gameText[GameTextKey.ForgeTitle],
+        worldTablesStore.gameText[GameTextKey.ForgeTitle],
         getGroundHeight,
       ),
       ...computeFishingInteractables({
         fishingPoints: fishingPointPlaces.value,
-        gameText: worldSessionStore.gameText,
+        gameText: worldTablesStore.gameText,
         getHeight: getGroundHeight,
         isFishingOpen: isFishingOpen.value,
       }),
       ...(homePotPoint.value
-        ? [computeHomePotInteractable(worldSessionStore.gameText, homePotPoint.value, getGroundHeight)]
+        ? [computeHomePotInteractable(worldTablesStore.gameText, homePotPoint.value, getGroundHeight)]
         : []),
     ];
   });

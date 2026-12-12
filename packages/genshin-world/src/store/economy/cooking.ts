@@ -16,6 +16,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -41,6 +42,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const cookingProgress = shallowRef<CookingProgress>(createCookingProgress());
   const processingJobs = shallowRef<Record<number, ProcessingJob>>({});
   const cookingRecipes = shallowRef<CookingRecipe[]>([]);
@@ -72,7 +74,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
       },
     });
     worldSessionStore.onWorldReady(() => {
-      const { gameDataBaseUrl } = worldSessionStore;
+      const { gameDataBaseUrl } = worldTablesStore;
       read(
         () => readCookingRecipes(gameDataBaseUrl),
         (recipes) => {

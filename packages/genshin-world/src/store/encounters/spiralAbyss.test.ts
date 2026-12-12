@@ -24,6 +24,7 @@ import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -104,10 +105,11 @@ describe(useWorldSpiralAbyssStore, () => {
   test("reads the tables as the entrance first opens, once even when it opens again before they land, and holds them after", async () => {
     expect.hasAssertions();
 
-    const worldSessionStore = startTestWorldSession(
+    startTestWorldSession(
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
+    const worldTablesStore = useWorldTablesStore();
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
     const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
     const { openAbyssEntrance, start } = worldSpiralAbyssStore;
@@ -122,8 +124,8 @@ describe(useWorldSpiralAbyssStore, () => {
     openAbyssEntrance();
     await flushReads();
 
-    expect(readAbyssPeriods).toHaveBeenCalledExactlyOnceWith(worldSessionStore.gameDataBaseUrl);
-    expect(readAbyssFloorRewards).toHaveBeenCalledExactlyOnceWith(worldSessionStore.gameDataBaseUrl);
+    expect(readAbyssPeriods).toHaveBeenCalledExactlyOnceWith(worldTablesStore.gameDataBaseUrl);
+    expect(readAbyssFloorRewards).toHaveBeenCalledExactlyOnceWith(worldTablesStore.gameDataBaseUrl);
   });
 
   test("a Moon Spire chamber's clear is recorded in its period's cycle, and its period's group pays", async () => {

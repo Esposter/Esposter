@@ -16,6 +16,7 @@ import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useIntervalFn } from "@vueuse/core";
 import { ForgeTab, InteractionKind } from "genshin-interface";
@@ -33,6 +34,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   const worldRecordsStore = useWorldRecordsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { getWorldNow, onWorldReady } = worldSessionStore;
   const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
   const forgeAmount = ref(1);
@@ -42,11 +44,11 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   const forgeRecipes = computed(() => worldRecordsStore.records.forgeRecipes ?? []);
   const forgeTab = ref<ForgeTab>(ForgeTab.Materials);
   const forgeDefinitions = computed(() =>
-    computeForgeDefinitions(forgeRecipes.value, worldSessionStore.materialDataMap, worldSessionStore.nameText),
+    computeForgeDefinitions(forgeRecipes.value, worldTablesStore.materialDataMap, worldTablesStore.nameText),
   );
   const forgeRecipeMap = computed(() => createUnlockItemMap(forgeRecipes.value));
   const forgeWeapons = computed(() =>
-    computeForgeWeapons(forgeRecipes.value, worldSessionStore.weaponDataMap, worldSessionStore.nameText),
+    computeForgeWeapons(forgeRecipes.value, worldTablesStore.weaponDataMap, worldTablesStore.nameText),
   );
   const setForgeNow = (nextNow: Temporal.Instant) => {
     forgeNow.value = nextNow;
@@ -77,7 +79,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     forgeClock.resume();
     onWorldReady(() => {
       getSynchronizedFunction(() =>
-        getResultAsync(() => readMondstadtBlacksmithPlace(worldSessionStore.gameDataBaseUrl)).match(
+        getResultAsync(() => readMondstadtBlacksmithPlace(worldTablesStore.gameDataBaseUrl)).match(
           (place) => {
             blacksmithPlace.value = place;
           },

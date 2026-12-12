@@ -45,6 +45,7 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
@@ -65,6 +66,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldScreenStore = useWorldScreenStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { getWorldNow, onWorldReady, setInventory } = worldSessionStore;
   // The regions in reach and the random draw, which the session sets as it starts
   let getRegionIds: () => string[] = getNoRegionIds;
@@ -165,9 +167,9 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
         worldSessionStore.inventory,
         next.fish,
         rewardMap.value,
-        worldSessionStore.nameText,
-        worldSessionStore.materialDataMap,
-        worldSessionStore.itemRooms,
+        worldTablesStore.nameText,
+        worldTablesStore.materialDataMap,
+        worldTablesStore.itemRooms,
       );
       // A catch the bag has no room for is refused, and the fish stays in its stock
       if (caughtInventory) {
@@ -228,7 +230,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
     fishingCatchAts.value = savedFishingCatchAts;
     // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
     getSynchronizedFunction(() =>
-      getResultAsync(() => readFishingProps(worldSessionStore.gameDataBaseUrl)).match(
+      getResultAsync(() => readFishingProps(worldTablesStore.gameDataBaseUrl)).match(
         (props) => {
           fishingProps.value = props;
         },
@@ -241,14 +243,14 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
       getSynchronizedFunction(() =>
         getResultAsync(() =>
           Promise.all([
-            readFishingPoints(worldSessionStore.gameDataBaseUrl),
-            readFishingPools(worldSessionStore.gameDataBaseUrl),
-            readFish(worldSessionStore.gameDataBaseUrl),
-            readFishBaits(worldSessionStore.gameDataBaseUrl),
-            readFishRods(worldSessionStore.gameDataBaseUrl),
-            readFishProficiencies(worldSessionStore.gameDataBaseUrl),
-            readFishRewards(worldSessionStore.gameDataBaseUrl),
-            readFishingUnlock(worldSessionStore.gameDataBaseUrl),
+            readFishingPoints(worldTablesStore.gameDataBaseUrl),
+            readFishingPools(worldTablesStore.gameDataBaseUrl),
+            readFish(worldTablesStore.gameDataBaseUrl),
+            readFishBaits(worldTablesStore.gameDataBaseUrl),
+            readFishRods(worldTablesStore.gameDataBaseUrl),
+            readFishProficiencies(worldTablesStore.gameDataBaseUrl),
+            readFishRewards(worldTablesStore.gameDataBaseUrl),
+            readFishingUnlock(worldTablesStore.gameDataBaseUrl),
           ]),
         ).match(
           ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {

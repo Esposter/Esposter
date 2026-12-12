@@ -3,6 +3,7 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
@@ -41,8 +42,6 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { takeOne } from "@esposter/shared";
@@ -92,7 +91,10 @@ describe(useWorldTrounceBlossoms, () => {
   });
 
   // The session as it stands at the epoch, with the given context and a wallet to pay and spend from
-  const startEpochSession = (overrides: Partial<WorldSessionContext> = {}, wallet: Wallet = { ...EMPTY_WALLET }) => {
+  const startEpochSession = (
+    overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
+    wallet: Wallet = { ...EMPTY_WALLET },
+  ) => {
     const worldSessionStore = startTestWorldSession(
       { getWorldNow: () => epoch, worldNow: shallowRef(epoch), ...overrides },
       { inventory: { ...EMPTY_INVENTORY }, wallet },
@@ -247,14 +249,13 @@ describe(useWorldTrounceBlossoms, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startEpochSession(
-      { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "" } },
+      { adventureRankTables, materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "" } },
       { ...EMPTY_WALLET, [Currency.OriginalResin]: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     );
     const { wallet } = storeToRefs(worldSessionStore);
     finishTestMainQuests(...ascensionQuestIds);
     const worldAdventureRankStore = useWorldAdventureRankStore();
     vi.mocked(worldAdventureRankStore.gainWorldAdventureExp).mockRestore();
-    useWorldTablesStore().fill({ ...worldTables, adventureRankTables });
     worldAdventureRankStore.start({
       adventureExp: maxAdventureExp,
       adventureRankRewardsClaimed: [],

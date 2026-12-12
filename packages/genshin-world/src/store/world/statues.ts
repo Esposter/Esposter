@@ -29,6 +29,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -52,6 +53,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   const worldPickupsStore = useWorldPickupsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events } = worldSessionStore;
   const foundOculusIds = shallowRef<ReadonlySet<string>>(new Set());
   const regionStatueProgressMap = shallowRef<ReadonlyMap<string, StatueRegionProgressSave>>(new Map());
@@ -92,9 +94,9 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
       gainedLevels,
       worldSessionStore.inventory,
       worldSessionStore.wallet,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
     );
     worldSessionStore.setInventory(paid.inventory);
     worldSessionStore.setWallet(paid.wallet);
@@ -107,7 +109,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   // Wrote has no levels to pay
   const readRegionStatueLevels = async (regionId: string): Promise<StatueLevel[]> => {
     const key: `statueLevels/${string}` = `statueLevels/${regionId}`;
-    const levels = checkIsGameDataKey(key) ? await readStatueLevels(worldSessionStore.gameDataBaseUrl, key) : [];
+    const levels = checkIsGameDataKey(key) ? await readStatueLevels(worldTablesStore.gameDataBaseUrl, key) : [];
     regionLevelsMap.value = new Map([...regionLevelsMap.value, [regionId, levels]]);
     return levels;
   };
@@ -210,7 +212,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   };
   // The name of a reward's item in the reader's language, which a level pays by its material
   const getWorshipItemName = (itemId: number) =>
-    worldSessionStore.nameText[worldSessionStore.materialDataMap.get(itemId)?.nameTextId ?? ""] ?? "";
+    worldTablesStore.nameText[worldTablesStore.materialDataMap.get(itemId)?.nameTextId ?? ""] ?? "";
   const start = (saved: {
     characterBody: { position: GroundPoint };
     foundOculusIds: ReadonlySet<string>;
@@ -241,7 +243,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     foundOculusIds.value = saved.foundOculusIds;
     regionStatueProgressMap.value = saved.regionStatueProgressMap;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readOculusPlaces(worldSessionStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`)).match(
+      getResultAsync(() => readOculusPlaces(worldTablesStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`)).match(
         (places) => {
           oculusPlaces.value = places;
         },

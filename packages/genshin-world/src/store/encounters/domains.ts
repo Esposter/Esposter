@@ -60,6 +60,7 @@ import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -96,6 +97,7 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
+  const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(new Set());
   const random = () => kitContext.random();
@@ -119,11 +121,11 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
   // Is empty then
   const readDomainSchedule = async (landmark: DomainEntranceLandmark): Promise<DomainSchedule> => {
     if (landmark.domainKind === DomainKind.Trounce) {
-      const domains = await readWeeklyBossDomains(worldSessionStore.gameDataBaseUrl);
+      const domains = await readWeeklyBossDomains(worldTablesStore.gameDataBaseUrl);
       return toWeeklyBossSchedule(domains[String(landmark.entryId)] ?? { levels: [] });
     }
     return readGameDataEntry(
-      worldSessionStore.gameDataBaseUrl,
+      worldTablesStore.gameDataBaseUrl,
       GameDataset.Domains,
       String(landmark.entryId),
       domainScheduleSchema,
@@ -334,9 +336,9 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
       worldSessionStore.wallet,
       worldSessionStore.inventory,
       claim.rewards,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.itemRooms,
     );
     if (granted.overflow.length > 0) return;
     setWallet(granted.wallet);
@@ -398,7 +400,7 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
       worldSessionStore.wallet,
       worldSessionStore.inventory,
       now,
-      worldSessionStore.resinParam,
+      worldTablesStore.resinParam,
     );
     domainClaimOffers.value = offers.length > 0 ? offers : undefined;
   };
@@ -415,9 +417,9 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
     // Each claim draws its artifacts apart from the domain's sets before the resin is spent, so a domain with none to
     // Draw from is refused with the resin still held
     const artifacts = Array.from({ length: offer.claimCount }, () =>
-      drawDomainArtifacts(arena.treeArtifacts, arena.artifactSetIds, worldSessionStore.reliquarySets, random, {
-        artifactMainAffixPools: worldSessionStore.artifactMainAffixPools,
-        artifactRarityDataMap: worldSessionStore.artifactRarityDataMap,
+      drawDomainArtifacts(arena.treeArtifacts, arena.artifactSetIds, worldTablesStore.reliquarySets, random, {
+        artifactMainAffixPools: worldTablesStore.artifactMainAffixPools,
+        artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,
       }),
     ).flat();
     const claim = claimPetrifiedTree(
@@ -430,10 +432,10 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
       arena.treeRewards,
       random,
       now,
-      worldSessionStore.nameText,
-      worldSessionStore.materialDataMap,
-      worldSessionStore.resinParam,
-      worldSessionStore.itemRooms,
+      worldTablesStore.nameText,
+      worldTablesStore.materialDataMap,
+      worldTablesStore.resinParam,
+      worldTablesStore.itemRooms,
     );
     if (!claim) return;
     // Each artifact goes into the bag as an entry of its own with the stats it rolled, so each one keeps its own
@@ -444,12 +446,12 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
           dropped,
           getDroppedItemDefinition(
             dropped.itemId,
-            worldSessionStore.nameText,
-            worldSessionStore.weaponDataMap,
-            worldSessionStore.materialDataMap,
-            worldSessionStore.reliquaryPieceEntryMap,
+            worldTablesStore.nameText,
+            worldTablesStore.weaponDataMap,
+            worldTablesStore.materialDataMap,
+            worldTablesStore.reliquaryPieceEntryMap,
           ),
-          worldSessionStore.itemRooms,
+          worldTablesStore.itemRooms,
         ).inventory,
       claim.inventory,
     );
