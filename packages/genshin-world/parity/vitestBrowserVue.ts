@@ -1,3 +1,4 @@
+// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the flag once a released test-utils mounts a native Vapor root (task 7.4)
 import type { GlobalMountOptions } from "@vue/test-utils";
 
 import { mount } from "@vue/test-utils";

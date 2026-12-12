@@ -33,6 +33,7 @@ beforeAll(() => {
 
 // A Vapor tree mounts through the virtual DOM's wrapper only with interop installed, and a stub below is a
 // Virtual-DOM component that a Vapor child builds through it
+// @TODO: https://github.com/vuejs/test-utils/issues/3054 — drop the install and the stubs once their gaps close
 config.global.plugins = [...(config.global.plugins ?? []), vaporInteropPlugin, nuxtComponents];
 // A browser test whose body logs a Vue warning fails by name, as a visual case does for its fixture
 aroundEach(async (runTest) => {

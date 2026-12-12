@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the flag once a released test-utils mounts a native Vapor root (task 7.4)
 import type { WebGPURenderer } from "three/webgpu";
 
 import SceneRootHost from "#src/components/SceneRootHost.test.vue";
