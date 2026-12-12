@@ -453,7 +453,9 @@ describe("dashboardGrid", () => {
     // The tile's content is measured once it mounts, and that measure is a commit of its own, so the step is read
     // Against it
     await flushPromises();
-    expect(onCommit).toHaveBeenCalled();
+
+    expect(onCommit.mock.calls.length).toBeGreaterThan(0);
+
     // The array the spy keeps is the one it keeps appending to, so the commits are copied before the step
     const commitsBeforeStep = [...onCommit.mock.calls];
     await wrapper.get(".dashboard-grid-tile").trigger("keydown", { key: "ArrowDown", shiftKey: true });

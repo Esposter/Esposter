@@ -380,6 +380,7 @@ describe("runner", () => {
       });
 
       expect(component.find("img").exists()).toBe(false);
+
       const root = component.element.firstElementChild;
       assert.exists(root);
 

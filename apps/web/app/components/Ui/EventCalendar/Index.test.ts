@@ -198,7 +198,7 @@ describe("uiEventCalendar", () => {
 
       const onCreate = vi.fn<(start: Date) => void>();
       const onUpdateDate = vi.fn<(day: Temporal.PlainDate) => void>();
-      const component = await mountEventCalendar({ "onUpdate:date": onUpdateDate, onCreate });
+      const component = await mountEventCalendar({ onCreate, "onUpdate:date": onUpdateDate });
       const grid = component.get('[role="grid"][aria-label="Month"]');
 
       expect(grid.findAll('[tabindex="0"]').map((day) => day.attributes("data-date"))).toStrictEqual([date.toString()]);

@@ -15,6 +15,7 @@ describe("messageRightSideBarPane", () => {
     const pane = component.element.firstElementChild;
 
     assert.exists(pane);
+
     expect([...pane.children]).toStrictEqual([component.get("header").element, body.element]);
     expect(body.classes()).toStrictEqual(["p-3"]);
   });
@@ -34,6 +35,7 @@ describe("messageRightSideBarPane", () => {
     const pane = component.element.firstElementChild;
 
     assert.exists(pane);
+
     expect([...pane.children]).toStrictEqual([component.get("header").element, header, body.element, footer]);
     expect(body.element.contains(component.get("section").element)).toBe(false);
     expect(body.element.contains(component.get("output").element)).toBe(false);
