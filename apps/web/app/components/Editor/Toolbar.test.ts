@@ -41,9 +41,9 @@ describe("editorToolbar", () => {
         groups,
         label,
         modelValue,
-        "onUpdate:modelValue": (newModelValue: string) => {
+        "onUpdate:modelValue": async (newModelValue: string) => {
           onUpdateModelValue(newModelValue);
-          component.setProps({ modelValue: newModelValue });
+          await component.setProps({ modelValue: newModelValue });
         },
       },
     });

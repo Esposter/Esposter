@@ -63,8 +63,6 @@ describe("interface screens", () => {
   });
 
   const shootCase = async ({ component, directory, imageName, props, readyEvent, title }: (typeof cases)[number]) => {
-    expect.hasAssertions();
-
     const warnings = await recordConsoleWarnings(async () => {
       // The screen drawn the way the parity page draws it: in the page's box over the grey backdrop, so the image is
       // The box And not the body around it
@@ -105,12 +103,29 @@ describe("interface screens", () => {
       );
     });
 
-    expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
+    return warnings;
   };
   // A test.for takes one timeout for every case it runs, so the screens that declare a timeout are shot together under
   // The longest of theirs, and the rest under the default
   const timedCases = cases.filter(({ timeoutMs }) => timeoutMs !== undefined);
   const timedTimeoutMs = Math.max(...timedCases.map(({ timeoutMs }) => timeoutMs ?? 0));
-  test.for(cases.filter(({ timeoutMs }) => timeoutMs === undefined))("$title", shootCase);
-  test.for(timedCases)("$title", { timeout: timedTimeoutMs }, shootCase);
+
+  test.for(cases.filter(({ timeoutMs }) => timeoutMs === undefined))(
+    "$title, under the default timeout",
+    async (screenCase) => {
+      expect.hasAssertions();
+
+      const warnings = await shootCase(screenCase);
+
+      expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
+    },
+  );
+
+  test.for(timedCases)("$title, with its own timeout", { timeout: timedTimeoutMs }, async (screenCase) => {
+    expect.hasAssertions();
+
+    const warnings = await shootCase(screenCase);
+
+    expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
+  });
 });

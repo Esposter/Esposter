@@ -11,13 +11,13 @@ export interface ScreenFixture {
   // The event a screen emits once it has drawn, for one that draws later than it mounts (a 3D scene compiling its
   // Pipelines), which the page and the suite wait on before a shot
   readyEvent?: string;
-  // The milliseconds the visual suite allows each shot of this screen, for a scene whose first mount compiles pipelines
-  // Longer than the default test timeout, so the budget is declared beside the screen and not loosened for every shot
-  timeoutMs?: number;
   // Props the visual suite alone draws a moving screen under to hold it still, over its own and each variant's: a
   // Scene's glide held and drawn at a tier whose anti-aliasing does not jitter from frame to frame, so a screenshot
   // Settles where the parity page and the references keep drawing it as it moves
   stillProps?: Record<string, unknown>;
+  // The milliseconds the visual suite allows each shot of this screen, for a scene whose first mount compiles pipelines
+  // Longer than the default test timeout, so the budget is declared beside the screen and not loosened for every shot
+  timeoutMs?: number;
   // Other states the screen is drawn in, each its props over `props` by a name its image is kept under
   variants?: Record<string, Record<string, unknown>>;
   // For a scene, the claims on each component's exports a witness render draws in place of its parts, by the

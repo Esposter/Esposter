@@ -31,9 +31,9 @@ describe("styledEditFormDialog", () => {
         name,
         onClose,
         // The parent answers the update as a v-model does, so the dialog closes as it does under a bare mount
-        "onUpdate:modelValue": (value: boolean) => {
+        "onUpdate:modelValue": async (value: boolean) => {
           onUpdateModelValue(value);
-          component.setProps({ modelValue: value });
+          await component.setProps({ modelValue: value });
         },
         save: noop,
         schema,

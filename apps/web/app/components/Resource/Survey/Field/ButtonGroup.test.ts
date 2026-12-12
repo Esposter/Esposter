@@ -41,9 +41,7 @@ describe("resourceSurveyFieldButtonGroup", () => {
     test("answers with the choice clicked", async () => {
       expect.hasAssertions();
 
-      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>((modelValue) =>
-        component.setProps({ modelValue }),
-      );
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
       const component = mountInHost(ResourceSurveyFieldButtonGroup, {
         attachTo: document.body,
         props: { error: "", isDisabled: false, modelValue: 1, node, "onUpdate:modelValue": onUpdateModelValue },

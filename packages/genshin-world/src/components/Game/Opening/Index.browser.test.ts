@@ -103,8 +103,8 @@ describe("gameOpening", () => {
     expect(container.querySelector(".game-screen")).not.toBeNull();
   });
 
-  // Each file starts with the origin's hosted cache holding no pack index, as a file run alone does: a read of it that an
-  // Earlier file stored is answered from the cache with no request, so the click's download never asks for the index
+  // Each file starts with the origin's hosted cache holding no pack index, as a file run alone does: a read of it that
+  // An earlier file stored is answered from the cache with no request, so the click's download never asks for the index
   test("starts with the character pack index unheld, so the click's download fetches it", async () => {
     expect.hasAssertions();
 

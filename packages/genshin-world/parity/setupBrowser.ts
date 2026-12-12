@@ -8,9 +8,9 @@ import { aroundEach, beforeAll, expect } from "vitest";
 import { config } from "vitest-browser-vue";
 import { vaporInteropPlugin } from "vue";
 
-// Cache Storage belongs to the origin, which every file of the suite shares, so a hosted object an earlier file stored is
-// Answered from the cache by a later file, with no request. The suite's own hosted cache is emptied before each file's
-// Imports run, so every file starts from the state it has run alone from
+// Cache Storage belongs to the origin, which every file of the suite shares, so a hosted object an earlier file stored
+// Is answered from the cache by a later file, with no request. The suite's own hosted cache is emptied before each
+// File's imports run, so every file starts from the state it has run alone from
 await caches.delete(HOSTED_ASSETS_CACHE_NAME);
 
 // The app registers NuxtImg and NuxtTime globally, so the suites do too. A stub in `global.stubs` is applied to the

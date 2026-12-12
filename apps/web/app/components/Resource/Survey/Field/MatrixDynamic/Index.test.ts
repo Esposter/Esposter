@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { DOMWrapper } from "@vue/test-utils";
+import type { Promisable } from "type-fest";
 import type { SurveyAnswerValue, SurveyMatrixColumn, SurveyMatrixDynamicNode } from "vue-survey-engine-headless";
 
 import { mountInHost } from "#shared/test/mountInHost.test";
@@ -18,9 +19,9 @@ import {
 } from "vue-survey-engine-headless";
 
 const mountMatrixDynamic = (node: SurveyMatrixDynamicNode, modelValue?: SurveyAnswerValue, error = "") => {
-  const onUpdateModelValue = vi.fn<(answer?: SurveyAnswerValue) => void>((answer) =>
-    component.setProps({ modelValue: answer }),
-  );
+  const onUpdateModelValue = vi.fn<(answer?: SurveyAnswerValue) => Promisable<void>>(async (answer) => {
+    await component.setProps({ modelValue: answer });
+  });
   const component = mountInHost(ResourceSurveyFieldMatrixDynamic, {
     props: { error, isDisabled: false, modelValue, node, "onUpdate:modelValue": onUpdateModelValue },
   });
