@@ -3,12 +3,12 @@ import type { UiSelectItem } from "#src/models/ui/UiSelectItem";
 
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
@@ -33,7 +33,7 @@ describe("datasetReferencePicker", () => {
       nextCursor: "",
     }));
     useSession.mockReturnValue(ref({ data: { user: { id: v7() } } }));
-    const wrapper = await mountSuspended(DatasetReferencePicker, { props: { error: "", modelValue: undefined } });
+    const wrapper = await mountSuspendedInHost(DatasetReferencePicker, { props: { error: "", modelValue: undefined } });
     const [typeSelect, sourceSelect] = wrapper.findAllComponents(UiSelect);
     assert.exists(typeSelect);
     assert.exists(sourceSelect);
