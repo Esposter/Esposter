@@ -11,7 +11,7 @@ import {
 } from "#src/services/offering/constants";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry } from "three";
-import { SceneObject } from "vue-threejs-headless";
+import { useSceneObject } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each stand-in stands on
@@ -36,8 +36,7 @@ const treeMesh = createInstancedMesh(
 treeMesh.frustumCulled = false;
 // The places are read once as the world opens, so the instances are written once for them
 useStandInInstances(treeMesh, () => places, getGroundHeight, FROSTBEARING_TREE_STAND_IN_HEIGHT / 2);
+useSceneObject(treeMesh);
 </script>
 
-<template>
-  <SceneObject :object="treeMesh" />
-</template>
+<template></template>

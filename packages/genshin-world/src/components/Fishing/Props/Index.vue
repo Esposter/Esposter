@@ -5,7 +5,7 @@ import type { DataTexture } from "three";
 
 import { createFishingPropGroup } from "#src/services/fishingProps/createFishingPropGroup";
 import { createToonMaterial } from "genshin-engine";
-import { SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   lightUniforms: LightUniforms;
@@ -21,8 +21,7 @@ const { own } = useSceneOwned();
 const partMaterial = own(createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture }));
 const { geometries, group: propsGroup } = createFishingPropGroup(places, partMaterial);
 for (const geometry of geometries) own(geometry);
+useSceneObject(propsGroup);
 </script>
 
-<template>
-  <SceneObject :object="propsGroup" />
-</template>
+<template></template>

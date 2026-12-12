@@ -7,7 +7,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createInstancedMesh, createRippleRingGeometry } from "genshin-engine";
 import { Matrix4 } from "three";
 import { float } from "three/tsl";
-import { SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water each ring lies on stands at
@@ -24,6 +24,7 @@ const material = own(createFishingRippleMaterial({ age: float(0), lightUniforms 
 const ringMesh = own(createInstancedMesh(geometry, material, FISHING_POINT_CAPACITY));
 // The rings sit where the points are placed, so the mesh's bounds, measured once at its origin, would cull them
 ringMesh.frustumCulled = false;
+useSceneObject(ringMesh);
 const matrix = new Matrix4();
 watchImmediate(
   // The instanced draw holds at most its capacity of rings, so a point past it is not drawn
@@ -37,6 +38,4 @@ watchImmediate(
 );
 </script>
 
-<template>
-  <SceneObject :object="ringMesh" />
-</template>
+<template></template>

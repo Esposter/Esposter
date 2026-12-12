@@ -6,7 +6,7 @@ import { FISHING_SPLASH_OPTIONS } from "#src/services/fishing/constants";
 import { watchImmediate } from "@vueuse/core";
 import { createFishingRippleMaterial, createSplashGeometry } from "genshin-engine";
 import { uniform } from "three/tsl";
-import { SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the water the splash breaks on stands at
@@ -24,6 +24,7 @@ const { own } = useSceneOwned();
 const material = own(createFishingRippleMaterial({ age, lightUniforms }));
 const geometry = own(createSplashGeometry(FISHING_SPLASH_OPTIONS));
 const mesh = useLureMesh(geometry, material, () => lure, getGroundHeight);
+useSceneObject(mesh);
 watchImmediate(
   () => splash.age,
   (newAge) => {
@@ -32,6 +33,4 @@ watchImmediate(
 );
 </script>
 
-<template>
-  <SceneObject :object="mesh" />
-</template>
+<template></template>

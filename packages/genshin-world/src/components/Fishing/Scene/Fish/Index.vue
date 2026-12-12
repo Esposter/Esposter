@@ -8,7 +8,7 @@ import { watchImmediate } from "@vueuse/core";
 import { createFishGeometry, createToonMaterial } from "genshin-engine";
 import { Mesh } from "three";
 import { onUnmounted, watch } from "vue";
-import { SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { useSceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The fish hooked at the lure, and the body it is drawn with
@@ -23,6 +23,7 @@ const { fish, getGroundHeight, lightUniforms, rampTexture } = defineProps<Props>
 const { own } = useSceneOwned();
 const material = own(createToonMaterial({ color: FISHING_FISH_COLOR, lightUniforms, rampTexture }));
 const mesh = new Mesh(createFishGeometry(fish.shape), material);
+useSceneObject(mesh);
 // A fish's body changes with its stand-in, so the geometry is rebuilt when the body does, and the one it replaces freed
 watch(
   () => fish.shape,
@@ -45,6 +46,4 @@ onUnmounted(() => {
 });
 </script>
 
-<template>
-  <SceneObject :object="mesh" />
-</template>
+<template></template>

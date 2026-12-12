@@ -6,7 +6,7 @@ import { useStandInInstances } from "#src/composables/useStandInInstances";
 import { StandInShape } from "#src/models/world/StandInShape";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { DodecahedronGeometry, SphereGeometry } from "three";
-import { SceneObject } from "vue-threejs-headless";
+import { useSceneObject } from "vue-threejs-headless";
 
 interface Props {
   // The stand-in's colour
@@ -36,8 +36,7 @@ standInMesh.frustumCulled = false;
 // The places change as the stand-ins are found, mined or drawn again, so the instances are written for the ones
 // Standing
 useStandInInstances(standInMesh, () => places, getGroundHeight, radius);
+useSceneObject(standInMesh);
 </script>
 
-<template>
-  <SceneObject :object="standInMesh" />
-</template>
+<template></template>
