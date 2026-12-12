@@ -669,11 +669,7 @@ const { openTrial, start: startTrials, stop: stopTrials } = worldTrialsStore;
 startTrials({ characterBody, claimedStageIds: savedState.characterTrialClaimedStageIds });
 onUnmounted(stopTrials);
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
-const { grantRewards } = useWorldQuestRewards({
-  characterExpToNext: statTables.characterExpToNext,
-  getMaxLevel: (character) =>
-    statTables.characterDataMap.get(character.id)?.ascensionPhases[character.ascension]?.maxLevel ?? 0,
-});
+const { grantRewards } = useWorldQuestRewards();
 // The dishes' uses, read as the bag opens. A food the bag uses is eaten by the character on the field, through its use
 const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.value.dishes) });
 const { blacksmithPlace, forgeProgress, forgeRecipeMap } = storeToRefs(worldForgeStore);

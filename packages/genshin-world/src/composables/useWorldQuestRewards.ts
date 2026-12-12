@@ -6,19 +6,17 @@ import { grantQuestRewards } from "#src/services/quest/grantQuestRewards";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 // Each quest's finish pays its rewards as it finishes: the bag and the wallet take the items, the Adventure Rank takes
 // The Adventure EXP after them, so the rank reads the wallet they left, and the deployed team's characters take the
 // Character EXP. A finish is recorded once, so a reload pays nothing
-export const useWorldQuestRewards = ({
-  characterExpToNext,
-  getMaxLevel,
-}: {
-  // The EXP each character level needs to rise past it, by its level less one
-  characterExpToNext: readonly number[];
-  getMaxLevel: (character: Character) => number;
-}) => {
+export const useWorldQuestRewards = () => {
+  const worldTablesStore = useWorldTablesStore();
+  // A character's level cap is the max level of its ascension phase in the game's stat tables
+  const getMaxLevel = (character: Character) =>
+    worldTablesStore.statTables.characterDataMap.get(character.id)?.ascensionPhases[character.ascension]?.maxLevel ?? 0;
   const worldPartyStore = useWorldPartyStore();
   const { characters, deployedCharacterIds } = storeToRefs(worldPartyStore);
   const worldSessionStore = useWorldSessionStore();
@@ -44,7 +42,7 @@ export const useWorldQuestRewards = ({
         deployedCharacterIds.value,
         granted.characterExp,
         getMaxLevel,
-        characterExpToNext,
+        worldTablesStore.statTables.characterExpToNext,
       );
     if (granted.adventureExp > 0) gainWorldAdventureExp(granted.adventureExp);
   };

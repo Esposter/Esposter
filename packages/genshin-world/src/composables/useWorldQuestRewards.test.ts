@@ -15,18 +15,22 @@ import { createParty } from "#src/services/party/createParty";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
+import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
-const { characterExpToNext } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+const { characterDataMap, characterExpToNext } = statTables;
 
 describe(useWorldQuestRewards, () => {
   // A made-up item and quest, since no record is copied into a test. Its rewards are Mora, a made-up item, Adventure
   // EXP and the Character EXP one level at level one takes
   const ITEM_ID = 900_001;
-  const MAX_LEVEL = 20;
   const MATERIAL_DATA = createMaterialData(ITEM_ID);
-  const CHARACTER = createTestCharacter(1);
+  // A character the game's stat tables hold, so its level cap is read from them
+  const CHARACTER = createTestCharacter(takeOne([...characterDataMap.keys()], 0));
   const QUEST: Quest = {
     descriptionTextId: "",
     id: "1",
@@ -54,6 +58,7 @@ describe(useWorldQuestRewards, () => {
       { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "" } },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
+    useWorldTablesStore().fill({ ...worldTables, statTables });
     const { events } = worldSessionStore;
     const { inventory, wallet } = storeToRefs(worldSessionStore);
     const { characters } = storeToRefs(
@@ -61,7 +66,7 @@ describe(useWorldQuestRewards, () => {
     );
     const worldAdventureRankStore = useWorldAdventureRankStore();
     const gainAdventureExp = vi.spyOn(worldAdventureRankStore, "gainWorldAdventureExp").mockImplementation(() => {});
-    useWorldQuestRewards({ characterExpToNext, getMaxLevel: () => MAX_LEVEL });
+    useWorldQuestRewards();
     events.emit("finishQuest", QUEST, PROGRESS, PROGRESS);
 
     expect(wallet.value[Currency.Mora]).toBe(EMPTY_WALLET[Currency.Mora] + 2);
