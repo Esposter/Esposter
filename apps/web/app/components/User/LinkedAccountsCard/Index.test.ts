@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { SocialProvider } from "#shared/models/auth/SocialProvider";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UserLinkedAccountsCardConfirmUnlinkDialog from "#src/components/User/LinkedAccountsCard/ConfirmUnlinkDialog.vue";
 import UserLinkedAccountsCard from "#src/components/User/LinkedAccountsCard/Index.vue";
@@ -7,13 +8,12 @@ import UserLinkedAccountsCardRow from "#src/components/User/LinkedAccountsCard/R
 import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { listAccounts, unlinkAccount } from "#src/services/auth/authClient.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 const mountCard = () =>
-  mountSuspended(UserLinkedAccountsCard, { props: { section: UserSettingsPageSection.LinkedAccounts } });
+  mountSuspendedInHost(UserLinkedAccountsCard, { props: { section: UserSettingsPageSection.LinkedAccounts } });
 
 const findRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: SocialProvider) =>
   component.findAllComponents(UserLinkedAccountsCardRow).find((row) => row.props("provider") === provider);

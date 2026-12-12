@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { SessionSummary } from "#server/models/session/SessionSummary";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UserSessionsCardConfirmRevokeDialog from "#src/components/User/SessionsCard/ConfirmRevokeDialog.vue";
 import UserSessionsCard from "#src/components/User/SessionsCard/Index.vue";
@@ -9,12 +10,12 @@ import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
 
-const mountCard = () => mountSuspended(UserSessionsCard, { props: { section: UserSettingsPageSection.Sessions } });
+const mountCard = () =>
+  mountSuspendedInHost(UserSessionsCard, { props: { section: UserSettingsPageSection.Sessions } });
 
 describe("userSessionsCard", () => {
   const { trpcMsw } = setupMswTrpc();

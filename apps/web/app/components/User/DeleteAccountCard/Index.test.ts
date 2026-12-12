@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import UserDeleteAccountCard from "#src/components/User/DeleteAccountCard/Index.vue";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
@@ -8,7 +9,6 @@ import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { RoutePath } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
@@ -40,7 +40,7 @@ describe("userDeleteAccountCard", () => {
   const name = "name";
   const mountCard = () => {
     useSession.mockReturnValue({ data: ref({ user: { name } }) });
-    return mountSuspended(UserDeleteAccountCard, {
+    return mountSuspendedInHost(UserDeleteAccountCard, {
       attachTo: document.body,
       props: { section: UserSettingsPageSection.DeleteAccount },
     });

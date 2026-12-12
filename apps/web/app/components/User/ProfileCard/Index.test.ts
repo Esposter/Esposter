@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UserProfileCard from "#src/components/User/ProfileCard/Index.vue";
 import { updateUser, useSession } from "#src/services/auth/authClient.test";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -20,7 +20,7 @@ describe("userProfileCard", () => {
       return { data: null, error: { message: " ", status: 500, statusText: " " } };
     });
     useSession.mockReturnValue({ data: ref({ user: { biography: "", image: "", name: "a" } }) });
-    const wrapper = await mountSuspended(UserProfileCard, { attachTo: document.body });
+    const wrapper = await mountSuspendedInHost(UserProfileCard, { attachTo: document.body });
     await wrapper.get("button").trigger("click");
     await wrapper.get("input").setValue("b");
     await wrapper.get('button[type="submit"]').trigger("click");

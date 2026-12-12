@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UserApiKeysCardConfirmDeleteDialog from "#src/components/User/ApiKeysCard/ConfirmDeleteDialog.vue";
@@ -7,12 +8,11 @@ import UserApiKeysCardRow from "#src/components/User/ApiKeysCard/Row.vue";
 import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { apiKeyDelete, apiKeyList } from "#src/services/auth/authClient.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
-const mountCard = () => mountSuspended(UserApiKeysCard, { props: { section: UserSettingsPageSection.ApiKeys } });
+const mountCard = () => mountSuspendedInHost(UserApiKeysCard, { props: { section: UserSettingsPageSection.ApiKeys } });
 
 describe("userApiKeysCard", () => {
   const apiKey = { createdAt: new Date(0), id: v7(), name: "name", permissions: null, start: "start" };

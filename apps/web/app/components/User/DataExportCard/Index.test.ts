@@ -2,11 +2,11 @@
 import type { DataExportInUser } from "@esposter/db-schema";
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UserDataExportCard from "#src/components/User/DataExportCard/Index.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { DataExportStatus } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -19,7 +19,7 @@ const getButton = (component: VueWrapper, label: string) => {
   return button;
 };
 const mountCard = () =>
-  mountSuspended(UserDataExportCard, {
+  mountSuspendedInHost(UserDataExportCard, {
     attachTo: document.body,
     props: { section: UserSettingsPageSection.DataExport },
   });
