@@ -55,6 +55,7 @@ The moves are shared helpers, so a test reads as what a person does:
 
 - `setFieldValue`, `chooseOption`, `chooseFile` and `submitForm` in `apps/web/app/components/Ui/driveFields.test.ts` find a field by its label, open a select and click its option by value, pick a file through the file input, and submit through the form's own submit. `UiFileField` refuses a file its `accept` rejects before it speaks, so a picked file carries a type the field takes.
 - `mountComposable` in `apps/web/app/composables/shared/mountComposable.test.ts` composes a composable inside a mounted component and hands back what it returned with its refs unwrapped, so a test reads the result and never the component's instance.
+- `mountSuspendedInHost` in `apps/web/shared/test/mountSuspendedInHost.ts` takes `mountSuspended`'s options and mounts the component as the child of a virtual-DOM host, so the mount is the same whether the component compiles as virtual DOM or as Vapor.
 - A read the DOM cannot reach stays, under a directive whose reason opens with its kind: `exception` for a binding the component exposes on purpose and the test is about, `runtime` for what the test environment cannot supply, such as the canvas frame's document under happy-dom. One such read in a file is a file-level directive, the form the comments rule asks for.
 
 `props()`, `setProps()` and `emitted()` are not part of this rule. Whether they work on a component compiled without a virtual DOM is decided by the test utilities' own support for it, which has not shipped, so they are revisited when it does.
