@@ -21,7 +21,7 @@ process.stdout.write(await renderToString(createSSRApp({ render: () => h(SceneCa
     });
 
     expect(markup).toBe(
-      '<div class="scene-canvas" style="position:relative;"><canvas style="height:100%;inset:0;position:absolute;width:100%;"></canvas><!----></div>',
+      '<div class="scene-canvas" style="height:100%;position:relative;width:100%;"><canvas style="height:100%;inset:0;position:absolute;width:100%;"></canvas><!----></div>',
     );
   });
 });
