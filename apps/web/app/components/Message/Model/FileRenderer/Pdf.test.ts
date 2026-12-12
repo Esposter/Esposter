@@ -117,7 +117,7 @@ describe("messageModelFileRendererPdf", () => {
       workerSrc: "",
     };
     vi.mocked(loadPdfRenderer).mockResolvedValueOnce(renderer);
-    // The viewer is mounted under a parent that owns its url, since a host's props cannot be changed after mounting
+    // The viewer is mounted under a parent that owns its url, so the change reaches it as the parent's re-render
     const mountedUrl = ref(url);
     await mountSuspendedInHost(
       defineComponent({

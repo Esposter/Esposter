@@ -106,7 +106,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
       resolveSaved();
       return { ...room, ...omitUndefined(input) };
     });
-    // The panel is mounted under a parent that owns its room, since a host's props cannot be changed after mounting
+    // The panel is mounted under a parent that owns its room, so the change reaches it as the parent's re-render
     const mountedRoom = ref(room);
     const component = await mountSuspendedInHost(
       defineComponent({ render: () => h(MessageModelRoomSettingsTypeAttachmentsIndex, { room: mountedRoom.value }) }),

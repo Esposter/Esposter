@@ -18,7 +18,7 @@ describe("messageModelRoomSettingsTypeRoleEditor", () => {
   test("shows a permission change another client made to a role the reader has not edited", async () => {
     expect.hasAssertions();
 
-    // The editor is mounted under a parent that owns its role, since a host's props cannot be changed after mounting
+    // The editor is mounted under a parent that owns its role, so the change reaches it as the parent's re-render
     const mountedRole = ref(role);
     const component = await mountSuspendedInHost(
       defineComponent({
