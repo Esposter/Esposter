@@ -16,7 +16,7 @@ import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { GameLanguageTitleLogoMap } from "#src/services/splash/GameLanguageTitleLogoMap";
 import { readTitleLogoPath } from "#src/services/splash/readTitleLogoPath";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
-import { getHostedAssetUrl } from "hosted-assets";
+import { getHostedAssetUrl, HOSTED_ASSETS_CACHE_NAME } from "hosted-assets";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { nextTick } from "vue";
@@ -70,6 +70,12 @@ describe("gameOpening", () => {
       : browserFetch(input, init),
   );
 
+  // The character pack index, whose request the click's download makes only while the hosted cache does not hold it
+  const packIndexUrl = getHostedAssetUrl(
+    GAME_DATA_LOCAL_BASE_URL,
+    getGameDataRecord(GameDataKeys.characterPackIndex.index),
+  );
+
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -97,6 +103,17 @@ describe("gameOpening", () => {
     expect(container.querySelector(".game-screen")).not.toBeNull();
   });
 
+  // Each file starts with the origin's hosted cache holding no pack index, as a file run alone does: a read of it that an
+  // Earlier file stored is answered from the cache with no request, so the click's download never asks for the index
+  test("starts with the character pack index unheld, so the click's download fetches it", async () => {
+    expect.hasAssertions();
+
+    const cache = await caches.open(HOSTED_ASSETS_CACHE_NAME);
+    const held = await cache.match(packIndexUrl);
+
+    expect(held).toBeUndefined();
+  });
+
   // The game's opening end to end with the page already loaded, the order a console that loads quickly sees it in:
   // Each splash hands on to the next, the login screen's title waits for a click, the camera flies to the door, which
   // Waits for another and fades into white, the startup screen's marks are shown rather than skipped, and the
@@ -109,10 +126,6 @@ describe("gameOpening", () => {
 
       const requestRealFrame = window.requestAnimationFrame.bind(window);
       const realFetch = window.fetch.bind(window);
-      const packIndexUrl = getHostedAssetUrl(
-        GAME_DATA_LOCAL_BASE_URL,
-        getGameDataRecord(GameDataKeys.characterPackIndex.index),
-      );
       const { promise: packIndexRequested, resolve: resolvePackIndexRequested } = Promise.withResolvers<void>();
       const fetchSpy = vi.fn<typeof fetch>((input, init) => {
         if (input === packIndexUrl) resolvePackIndexRequested();
