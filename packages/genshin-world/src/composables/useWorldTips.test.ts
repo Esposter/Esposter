@@ -2,6 +2,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { Tip, TipTrigger } from "#src/models/tip/Tip";
+import type { TipTables } from "#src/models/world/WorldTables";
 
 import { useWorldTips } from "#src/composables/useWorldTips";
 import { QuestKind } from "#src/models/quest/QuestKind";
@@ -242,5 +243,25 @@ describe(useWorldTips, () => {
     expect(showingTip.value?.id).toBe(1);
     expect(loadTipTables).toHaveBeenCalledTimes(2);
     expect(shownTipIds.value.has(1)).toBe(true);
+  });
+
+  test("an event whose tip tables arrive after its session has stopped queues no tip into the next session", async () => {
+    expect.hasAssertions();
+
+    const { promise, resolve } = Promise.withResolvers<TipTables>();
+    const worldSessionStore = startTestWorldSession({ loadTipTables: () => promise });
+    const worldTipsStore = useWorldTipsStore();
+    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
+    const { queuedTipIds } = storeToRefs(worldTipsStore);
+    const { showingTip } = useWorldTips();
+
+    worldSessionStore.events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    worldSessionStore.stop();
+    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
+    resolve({ tips: [tip(1)], tipText: {} });
+    await waitForSynchronizedFunctions();
+
+    expect(queuedTipIds.value).toStrictEqual([]);
+    expect(showingTip.value).toBeUndefined();
   });
 });

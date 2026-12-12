@@ -46,15 +46,19 @@ export const useWorldOfferings = ({
   const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
-  const { events, setInventory, setWallet } = worldSessionStore;
+  const { events, getGeneration, setInventory, setWallet } = worldSessionStore;
   // Each offering in reach is a prompt on the ground beneath its point, named by its kind
   const offeringInteractables = computed(() =>
     computeOfferingInteractables(offeringLandmarks.value, worldTablesStore.gameText, getGroundHeight),
   );
   // Levels that fail to arrive are logged and the bag is left as it was
-  const offerOffering = (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) =>
-    getResultAsync(() => readOfferingLevels(worldTablesStore.gameDataBaseUrl, offeringKind)).match(
+  const offerOffering = (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) => {
+    const startedGeneration = getGeneration();
+    return getResultAsync(() => readOfferingLevels(worldTablesStore.gameDataBaseUrl, offeringKind)).match(
       (levels) => {
+        // An offer whose levels arrive after its session has stopped offers nothing, since the stores it writes outlive
+        // The session and the next one reads them
+        if (startedGeneration !== getGeneration()) return;
         const progress = getOfferingProgress(offeringProgressMap.value, offeringKind);
         const offer = offerBagItems(
           inventory.value,
@@ -88,6 +92,7 @@ export const useWorldOfferings = ({
         console.error(error);
       },
     );
+  };
   // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
   registerInteraction({
     kind: InteractionKind.Activate,

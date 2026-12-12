@@ -18,7 +18,7 @@ import { shallowRef } from "vue";
 export const useWorldTips = () => {
   const worldTablesStore = useWorldTablesStore();
   const worldSessionStore = useWorldSessionStore();
-  const { events } = worldSessionStore;
+  const { events, getGeneration } = worldSessionStore;
   const worldTipsStore = useWorldTipsStore();
   const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
   const showingTip = shallowRef<Tip>();
@@ -56,10 +56,13 @@ export const useWorldTips = () => {
     if (!showingTip.value) showNextTip();
   };
   // Each event's tips are queued once the tables have arrived, in the order the events fired. A read that fails is
-  // Logged, the event triggers nothing, and the next event reads the tables again
-  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) =>
-    getResultAsync(getTipTables).match(
+  // Logged, the event triggers nothing, and the next event reads the tables again. Tips queued by an event whose tables
+  // Arrive after its session has stopped are dropped, as the tips store outlives the session and the next reads it
+  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) => {
+    const startedGeneration = getGeneration();
+    return getResultAsync(getTipTables).match(
       ({ tips: nextTips, tipText: nextTipText }) => {
+        if (startedGeneration !== getGeneration()) return;
         tips = nextTips;
         tipText.value = nextTipText;
         queueTips(getTriggeredTips(nextTips));
@@ -68,8 +71,8 @@ export const useWorldTips = () => {
         tipTablesRequest = undefined;
         console.error(error);
       },
-    ),
-  );
+    );
+  });
   // A finished quest triggers the quest-or tips naming it, and the quest-all tips naming only it: a quest-all tip
   // Naming several quests never fires, since the world reads one finished quest at a time
   events.on("finishQuest", ({ id: questId }) => {

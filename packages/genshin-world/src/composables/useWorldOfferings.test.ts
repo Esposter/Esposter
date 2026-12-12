@@ -106,4 +106,42 @@ describe(useWorldOfferings, () => {
       ],
     ]);
   });
+
+  test("an offer whose levels arrive after its session has stopped offers nothing into the next session's bag", async () => {
+    expect.hasAssertions();
+
+    const offeringLevel = levels.find(({ items }) => items.length > 0);
+    assert.exists(offeringLevel);
+    const offeringItem = offeringLevel.items[0];
+    assert.exists(offeringItem);
+    const definition = getItemDefinition(offeringItem.itemId, englishNameText, materialDataMap);
+    const worldSessionStore = startTestWorldSession({
+      gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
+      materialDataMap,
+      nameText: englishNameText,
+    });
+    const { inventory } = storeToRefs(worldSessionStore);
+    const offeringProgressMap = shallowRef<ReadonlyMap<string, OfferingProgressSave>>(new Map());
+    const { offerOffering } = useWorldOfferings({
+      offeringLandmarks: shallowRef<OfferingLandmark[]>([]),
+      offeringProgressMap,
+    });
+    const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
+    const offer = offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace);
+    const worldNow = shallowRef(Temporal.Instant.fromEpochMilliseconds(0));
+    const nextOfferedBag = {
+      items: [{ definition, id: 0, quantity: offeringItem.itemCount }],
+      nextId: 1,
+      quickSwapItemIds: [],
+    };
+    worldSessionStore.stop();
+    worldSessionStore.start(
+      { getWorldNow: () => worldNow.value, worldNow },
+      { inventory: nextOfferedBag, wallet: EMPTY_WALLET },
+    );
+    await offer;
+
+    expect(inventory.value).toStrictEqual(nextOfferedBag);
+    expect(offeringProgressMap.value).toStrictEqual(new Map());
+  });
 });

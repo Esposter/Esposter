@@ -34,6 +34,10 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
   const isWorldReady = ref(false);
   let readyCallbacks: (() => void)[] = [];
+  // Counts the sessions stopped, so a read a session began settles into nothing once that session has stopped, rather
+  // Than into the bag, the wallet or the events of the one that replaced it
+  let generation = 0;
+  const getGeneration = () => generation;
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();
     else readyCallbacks = [...readyCallbacks, callback];
@@ -51,6 +55,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     wallet.value = savedBag.wallet;
   };
   const stop = () => {
+    generation++;
     events.clear();
     context.value = undefined;
     inventory.value = structuredClone(EMPTY_INVENTORY);
@@ -83,6 +88,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   return {
     applyDestruction,
     events,
+    getGeneration,
     getWorldNow,
     inventory,
     markWorldReady,
