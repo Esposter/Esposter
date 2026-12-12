@@ -101,7 +101,7 @@ packages/genshin-world/src/services/bosses/
 | `packages/genshin-world/src/services/bosses/claimTrounceBlossom.ts`                        | The claim both blossoms share: the resin spent through `spendOriginalResin`, then the rewards granted             |
 | `scripts/src/services/genshinAssets/domains/toWeeklyBossDomains.ts`                        | Each weekly boss's trounce domain, its levels read from the entry's dungeons                                      |
 | `packages/genshin-world/src/services/bosses/stormterror.ts`                                | Stormterror's moves, phases, shield and wind currents, from the wiki                                              |
-| `packages/genshin-world/src/composables/useWorldDomains.ts`                                | Steps the arena each frame, counting shield breaks into Stormterror's fight and returning its transition attacks  |
+| `packages/genshin-world/src/store/encounters/domains.ts`                                   | Steps the arena each frame, counting shield breaks into Stormterror's fight and returning its transition attacks  |
 | `packages/genshin-world/src/services/bosses/startBossMove.ts`                              | Starts a named move as a boss's next, while the boss is chasing                                                   |
 | `packages/genshin-world/src/models/bosses/BossMovePhase.ts`                                | The phase a boss makes a move in, normal or enraged                                                               |
 | `packages/genshin-world/src/services/bosses/checkIsBossMoveAvailable.ts`                   | Whether a boss makes a move in its current phase                                                                  |

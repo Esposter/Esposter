@@ -80,7 +80,7 @@ packages/genshin-world/src/
 | `packages/genshin-world/src/services/inventory/sumItemCount.ts`                        | The sum of one item's counts in a set of item counts, which a commission's and a tree's Companionship EXP, and a recipe's cost, are read with                        |
 | `packages/genshin-world/src/models/reward/RewardRouting.ts`                            | What a commission claim's or a tree's rewards leave where they are kept: the Adventure EXP, the characters a Companionship EXP is granted to, the bag and the wallet |
 | `packages/genshin-world/src/services/domains/claimPetrifiedTree.ts`                    | The tree's claim: its drawn items through the resin claim, its Companionship EXP to the deployed team through `gainDeployedCompanionshipExp`                         |
-| `packages/genshin-world/src/composables/useWorldDomains.ts`                            | Gives the tree's claim the characters, the party and the Friendship levels it routes to, and writes the characters back                                              |
+| `packages/genshin-world/src/store/encounters/domains.ts`                               | Gives the tree's claim the characters, the party and the Friendship levels it routes to, and writes the characters back                                              |
 
 ## Sources
 

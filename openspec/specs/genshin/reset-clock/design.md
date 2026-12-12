@@ -73,7 +73,7 @@ flowchart TD
 
 - Each enemy respawn is checked against the world clock, so no moment is read from the device.
 - A computed that reads the clock takes `worldNow`, a ref `useWorldClock` sets from `getWorldNow` once each `WORLD_CLOCK_INTERVAL_MS` (`packages/genshin-world/src/composables/useWorldClock.ts`), so a reset or a regeneration that passes with no write reaches it within the minute. A function that runs on a click reads `getWorldNow` at the moment it runs, and re-checks a row a computed showed before it acts on the row.
-- `checkIsDomainKindOpenOnDay` and `checkIsDomainLevelOpen` take the moment checked, not a date, and read its game day from the reset clock. `checkIsDomainLevelOpen` is called by `useWorldDomains`'s `enterDomain` when a level is entered (`packages/genshin-world/src/composables/useWorldDomains.ts`) and by `computeDomainLevelRows` (`packages/genshin-world/src/services/domains/computeDomainLevelRows.ts`) ([domains](../domains/design.md)).
+- `checkIsDomainKindOpenOnDay` and `checkIsDomainLevelOpen` take the moment checked, not a date, and read its game day from the reset clock. `checkIsDomainLevelOpen` is called by `useWorldDomainsStore`'s `enterDomain` when a level is entered (`packages/genshin-world/src/store/encounters/domains.ts`) and by `computeDomainLevelRows` (`packages/genshin-world/src/services/domains/computeDomainLevelRows.ts`) ([domains](../domains/design.md)).
 - Gathering's daily points read the next midnight through `computeNextHourOfDay` (`computeGatheringRespawn` in `packages/genshin-world/src/services/gathering/computeGatheringRespawn.ts`), respawning at the hour `GATHERING_DAILY_RESPAWN_HOUR` names after the pick.
 
 ## Sources
