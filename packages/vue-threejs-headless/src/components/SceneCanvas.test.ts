@@ -8,7 +8,7 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { createResizeObserverStub } from "#src/services/createResizeObserverStub.test";
 import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, onTestFinished, test, vi } from "vitest";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 
 describe("sceneCanvas", () => {
   test("its pieces mount once the renderer is ready, and ready is emitted", async () => {
@@ -112,5 +112,20 @@ describe("sceneCanvas", () => {
     renderer.tick();
 
     expect(renderer.setPixelRatio).toHaveBeenLastCalledWith(0);
+  });
+
+  test("a canvas's wrapper takes the size of its parent", async () => {
+    expect.hasAssertions();
+
+    const wrapper = mount(SceneCanvas, {
+      experimentalVapor: true,
+      props: { createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer },
+    });
+    await flushPromises();
+
+    assert.instanceOf(wrapper.element, HTMLDivElement);
+
+    expect(wrapper.element.style.height).toBe("100%");
+    expect(wrapper.element.style.width).toBe("100%");
   });
 });

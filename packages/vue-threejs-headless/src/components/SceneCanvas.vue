@@ -43,7 +43,7 @@ defineExpose({ context });
 
 <template>
   <!-- oxlint-disable-next-line vue/no-static-inline-styles -- runtime: no stylesheet ships, so this is inline -->
-  <div class="scene-canvas" :style="{ position: 'relative' }">
+  <div class="scene-canvas" :style="{ height: '100%', position: 'relative', width: '100%' }">
     <!-- The canvas fills its parent and takes no space in it, so the parent's box is the one the renderer sizes to -->
     <!-- oxlint-disable-next-line vue/no-static-inline-styles -- runtime: no stylesheet ships, so this is inline -->
     <canvas ref="canvas" :style="{ height: '100%', inset: '0', position: 'absolute', width: '100%' }" />
