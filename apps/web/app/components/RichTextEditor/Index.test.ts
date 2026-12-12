@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import RichTextEditor from "#src/components/RichTextEditor/Index.client.vue";
 import { waitForEditorRender } from "#src/services/richTextEditor/waitForEditorRender.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -14,7 +14,7 @@ describe("richTextEditor", () => {
     expect.hasAssertions();
 
     const destroy = vi.spyOn(Editor.prototype, "destroy");
-    const component = await mountSuspended(RichTextEditor, { props: { limit: 100, modelValue: "" } });
+    const component = await mountSuspendedInHost(RichTextEditor, { props: { limit: 100, modelValue: "" } });
     component.unmount();
 
     expect(destroy).toHaveBeenCalledExactlyOnceWith();
@@ -23,7 +23,9 @@ describe("richTextEditor", () => {
   test("shows a placeholder set after mount", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(RichTextEditor, { props: { limit: 0, modelValue: "", placeholder: "a" } });
+    const component = await mountSuspendedInHost(RichTextEditor, {
+      props: { limit: 0, modelValue: "", placeholder: "a" },
+    });
     await component.setProps({ placeholder: "b" });
 
     expect(component.find("[data-placeholder]").attributes("data-placeholder")).toBe("b");
@@ -33,7 +35,7 @@ describe("richTextEditor", () => {
     expect.hasAssertions();
 
     const setOptions = vi.spyOn(Editor.prototype, "setOptions");
-    const component = await mountSuspended(RichTextEditor, { props: { limit: 0, modelValue: "a" } });
+    const component = await mountSuspendedInHost(RichTextEditor, { props: { limit: 0, modelValue: "a" } });
     await component.setProps({ limit: 1 });
     const editor = setOptions.mock.contexts.at(-1) as Editor;
     editor.view.dispatch(editor.state.tr.insertText("b"));
@@ -45,7 +47,7 @@ describe("richTextEditor", () => {
   test("enables the formatting buttons only while the editor is focused", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(RichTextEditor, {
+    const component = await mountSuspendedInHost(RichTextEditor, {
       attachTo: document.body,
       props: { limit: 100, modelValue: "" },
     });
