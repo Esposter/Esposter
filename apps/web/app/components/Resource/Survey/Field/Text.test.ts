@@ -19,8 +19,8 @@ describe("resourceSurveyFieldText", () => {
       props: { ...surveyTextNodePropsSchema.parse({ inputType, name: "a", title }), id: v7() },
       type: SurveyNodeType.Text,
     });
-    const mountText = () =>
-      mountSuspendedInHost(SurveyFieldText, { props: { error: "", isDisabled: false, node: createNode() } });
+    const mountText = (attrs: Record<string, unknown> = {}) =>
+      mountSuspendedInHost(SurveyFieldText, { attrs, props: { error: "", isDisabled: false, node: createNode() } });
 
     test("is named by the question's title", async () => {
       expect.hasAssertions();
@@ -43,10 +43,7 @@ describe("resourceSurveyFieldText", () => {
       expect.hasAssertions();
 
       const onUpdate = vi.fn<(answer?: string) => void>();
-      const component = await mountSuspendedInHost(SurveyFieldText, {
-        attrs: { "onUpdate:modelValue": onUpdate },
-        props: { error: "", isDisabled: false, node: createNode() },
-      });
+      const component = await mountText({ "onUpdate:modelValue": onUpdate });
       const control = component.get("input");
       await control.setValue("a");
       await control.setValue("");
