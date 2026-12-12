@@ -11,7 +11,6 @@ import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { worldTables } from "#src/store/session/worldTables.fixture";
-import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 import { createPinia, setActivePinia } from "pinia";
 import { shallowRef } from "vue";
 
@@ -28,14 +27,7 @@ export const startTestWorldSession = (
   },
 ) => {
   setActivePinia(createPinia());
-  useWorldTablesStore().fill({
-    ...worldTables,
-    gameText: ENGLISH_GAME_TEXT,
-    itemRooms,
-    language: GameLanguage.English,
-    resinParam,
-    ...overrides,
-  });
+  useWorldTablesStore().fill({ ...worldTables, itemRooms, resinParam, ...overrides });
   const worldSessionStore = useWorldSessionStore();
   worldSessionStore.start({ getWorldNow, worldNow: shallowRef(getWorldNow()), ...overrides }, savedBag);
   return worldSessionStore;
