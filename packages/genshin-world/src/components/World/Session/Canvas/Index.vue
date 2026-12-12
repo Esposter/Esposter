@@ -141,7 +141,6 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
 <template>
   <SceneCanvas
     :ref="sceneRefs.canvas"
-    class="world-canvas"
     :create-renderer="createSceneRenderer"
     has-shadows
     :pixel-ratio="canvasDpr"
@@ -261,12 +260,3 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
     />
   </SceneCanvas>
 </template>
-
-<style scoped>
-/* The canvas's wrapper takes its box from the screen, which the renderer sizes to. The package sets the wrapper's
-   position inline, so only its size is the host's to give */
-.world-canvas {
-  height: 100%;
-  width: 100%;
-}
-</style>
