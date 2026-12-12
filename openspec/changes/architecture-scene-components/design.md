@@ -175,7 +175,7 @@ Five runs of the untouched tree against a baseline written by the same harness: 
 
 #### Desktop compare at the queue's tip
 
-`genshin:parity scenes compare` on the desktop GPU, from `scripts/` of a worktree at `c6badafd21`, against the baselines and the 0.1 WorldScreen bound. LoginScreen reads 0.0000 percent with no pixel differing, PropsFixture 0.0000 percent with no pixel differing, and WorldScreen 0.0449 percent, with 11.58 percent of pixels differing, inside the bound. The page's console logs `Temporal error: Expected finite integer` from `@vite/client` during the run; the figures above are the scene captures' own.
+`genshin:parity scenes compare` on the desktop GPU, from `scripts/` of a worktree at `e72253472f`, against the baselines and the 0.1 WorldScreen bound. LoginScreen reads 0.0000 percent with no pixel differing, PropsFixture 0.0000 percent with no pixel differing, and WorldScreen 0.0455 percent, with 11.57 percent of pixels differing, inside the bound. This is one run, so WorldScreen's run-to-run spread is not yet pinned (task 1.6). The page's console logs `Temporal error: Expected finite integer` from `@vite/client` during the run; the figures above are the scene captures' own.
 
 #### Five pinned runs at the queue's tip
 
@@ -187,11 +187,11 @@ Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the
 
 #### Frame time on the queue's tip
 
-`genshin:parity scenes bench` on the desktop GPU at the queue's tip (`c6badafd21`), 600 frames on the real clock at 1920 by 1080, after a three-second warm.
+`genshin:parity scenes bench` on the desktop GPU at `e72253472f`, 600 frames on the real clock at 1920 by 1080, after a three-second warm, with no other run on the GPU during each run. The command stops at PropsFixture, whose bench times out, so LoginScreen and WorldScreen are benched through the same `benchScreen` the command calls, with the command's parameters.
 
-- **LoginScreen:** median 12.20 ms (82 fps), slowest tenth 13.70 ms, slowest 17.10 ms; main thread busy 10.3 ms a frame; 20 passes, 119 draw calls, 3.55 million triangles a frame. The Login scene's record above reads 3.4 to 4.5 ms on earlier runs, so this reading is well above it. Its cause is not isolated.
+- **LoginScreen:** median 4.40 ms (227 fps) in each of three runs, slowest tenth 5.00 to 6.30 ms, slowest 6.80 to 6.90 ms; main thread busy 4.4 ms a frame; 20 passes, 119 draw calls, 3.55 million triangles a frame. This is inside the 3.4 to 4.5 ms of the Login scene's record.
 - **PropsFixture:** not read. The bench timed out at its 120-second ready wait: `checkSceneRendered` needs the scene context, which only the post pipeline hands up, and the converted fixture does not use that pipeline. The harness cannot bench a `SceneCanvas` scene that renders no post pass.
-- **WorldScreen:** median 16.10 ms (62 fps), slowest tenth 32.60 ms, slowest 35.40 ms; main thread busy 17.7 ms a frame; 5 passes, 215 draw calls, 1.07 million triangles a frame. The record above reads 15.8 to 15.9 ms, so this is within run-to-run variation of that figure.
+- **WorldScreen:** median 13.00 ms (77 fps), slowest tenth 13.50 ms, slowest 31.80 ms; main thread busy 11.4 ms a frame; 5 passes, 214 draw calls, 1.07 million triangles a frame.
 
 The sky's write share of a frame is not measured here: it needs a trace of the same frame, which the `genshin-program` change's task 2.3 decides on.
 
