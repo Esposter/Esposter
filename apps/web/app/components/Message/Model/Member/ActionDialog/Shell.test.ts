@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import type { useExecuteAdminAction } from "#src/composables/message/moderation/useExecuteAdminAction";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import Shell from "#src/components/Message/Model/Member/ActionDialog/Shell.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { AdminActionType } from "@esposter/db-schema";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -15,7 +16,7 @@ vi.mock(import("#src/composables/message/moderation/useExecuteAdminAction"), () 
 }));
 
 const mountShell = () =>
-  mount(Shell, {
+  mountInHost(Shell, {
     attachTo: document.body,
     props: {
       getInput: () => ({ roomId: "", targetUserId: "", type: AdminActionType.Warn }),
