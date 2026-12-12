@@ -1,7 +1,6 @@
 import type { ArchiveData } from "#src/models/archive/ArchiveData";
 import type { ArchiveKills } from "#src/models/archive/ArchiveKills";
 import type { ArchiveProgress } from "#src/models/archive/ArchiveProgress";
-import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
@@ -57,8 +56,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   const { events } = worldSessionStore;
   const archiveProgressMap = shallowRef<ArchiveProgress>(new Map());
   const archiveKillsMap = shallowRef<ArchiveKills>(new Map());
-  // The tables an entry opens against, held for the session once it starts
-  let enemyKindMap: ReadonlyMap<number, EnemyKind> = new Map();
   const archiveData = shallowRef<ArchiveData>();
   // The place each viewpoint stands at, as the scene group record gives it, read with the Archive's entries
   const viewpointPlaceMap = shallowRef<ReadonlyMap<number, SceneGroupPlace>>(new Map());
@@ -143,11 +140,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   });
   const findOfferedViewpoint = (id: string) =>
     offeredViewpoints.value.find((viewpoint) => getViewpointInteractableId(viewpoint.id) === id);
-  const start = (saved: {
-    archiveKillsMap: ArchiveKills;
-    archiveProgressMap: ArchiveProgress;
-    enemyKindMap: ReadonlyMap<number, EnemyKind>;
-  }) => {
+  const start = (saved: { archiveKillsMap: ArchiveKills; archiveProgressMap: ArchiveProgress }) => {
     // A viewpoint offered in the world is read from its prompt, which carries the viewpoint's own id
     registerInteraction({
       kind: InteractionKind.Activate,
@@ -159,7 +152,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     });
     archiveKillsMap.value = saved.archiveKillsMap;
     archiveProgressMap.value = saved.archiveProgressMap;
-    ({ enemyKindMap } = saved);
     // The quest may already be done as the world opens, when the watch above has nothing to change to
     if (isArchiveUnlocked.value) loadArchive();
     // The Travel Log entries of the main quests finished are opened as each one finishes, read off the Archive's table
@@ -192,7 +184,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     });
     // A defeated enemy's entry is opened and its defeat counted
     events.on("defeatEnemy", (enemy) => {
-      const { archiveEntryId } = getEnemyKind(enemyKindMap, enemy.enemyKindId);
+      const { archiveEntryId } = getEnemyKind(worldTablesStore.enemyTables.enemyKindMap, enemy.enemyKindId);
       archiveProgressMap.value = openArchiveEntry(
         archiveProgressMap.value,
         ArchiveSection.LivingBeings,

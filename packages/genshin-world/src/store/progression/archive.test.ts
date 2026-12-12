@@ -4,6 +4,7 @@ import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(useWorldArchiveStore, () => {
@@ -13,9 +14,9 @@ describe(useWorldArchiveStore, () => {
   const enemyKindMap = new Map([[ENEMY_KIND_ID, { archiveEntryId: ENTRY_ID } as EnemyKind]]);
 
   const setUpArchive = () => {
-    const worldSessionStore = startTestWorldSession();
+    const worldSessionStore = startTestWorldSession({ enemyTables: { ...worldTables.enemyTables, enemyKindMap } });
     const worldArchiveStore = useWorldArchiveStore();
-    worldArchiveStore.start({ archiveKillsMap: new Map(), archiveProgressMap: new Map(), enemyKindMap });
+    worldArchiveStore.start({ archiveKillsMap: new Map(), archiveProgressMap: new Map() });
     return { worldArchiveStore, worldSessionStore };
   };
 

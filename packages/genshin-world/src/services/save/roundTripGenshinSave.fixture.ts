@@ -88,11 +88,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startAchievements(savedState.achievementProgressMap);
   const worldArchiveStore = useWorldArchiveStore();
   const { start: startArchive } = worldArchiveStore;
-  startArchive({
-    archiveKillsMap: savedState.archiveKillsMap,
-    archiveProgressMap: savedState.archiveProgressMap,
-    enemyKindMap: new Map(),
-  });
+  startArchive({ archiveKillsMap: savedState.archiveKillsMap, archiveProgressMap: savedState.archiveProgressMap });
   const worldChestsStore = useWorldChestsStore();
   const { start: startChests } = worldChestsStore;
   startChests({

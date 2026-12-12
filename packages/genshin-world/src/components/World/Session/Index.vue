@@ -324,11 +324,7 @@ const characterBody = new Group();
 // They start before the save watches them, as the chests do
 const worldArchiveStore = useWorldArchiveStore();
 const { start: startArchive, stop: stopArchive } = worldArchiveStore;
-startArchive({
-  archiveKillsMap: savedState.archiveKillsMap,
-  archiveProgressMap: savedState.archiveProgressMap,
-  enemyKindMap: enemyTables.enemyKindMap,
-});
+startArchive({ archiveKillsMap: savedState.archiveKillsMap, archiveProgressMap: savedState.archiveProgressMap });
 onUnmounted(stopArchive);
 // The statues' Oculi and resonances, which pay their levels as the bag's offers do, with the Oculi of the
 // Region published. They start before the save watches them, as the chests do
