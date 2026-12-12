@@ -1,13 +1,14 @@
 // @vitest-environment happy-dom
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiMenu from "#src/components/Ui/Menu/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiIconMap } from "#src/services/ui/UiIconMap";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiMenu", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -21,17 +22,18 @@ describe("uiMenu", () => {
     ];
     const label = "label";
     const mountMenu = async () => {
-      const component = mount(UiMenu, { attachTo: document.body, props: { items, label } });
+      const onSelect = vi.fn<(value: string, event: KeyboardEvent | MouseEvent) => void>();
+      const component = mountInHost(UiMenu, { attachTo: document.body, props: { items, label, onSelect } });
       const trigger = component.get("button");
       await trigger.trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
-      return { component, trigger };
+      return { component, onSelect, trigger };
     };
 
     test("a setting is a checkbox, marked by its selected icon while it is on", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiMenu, {
+      const component = mountInHost(UiMenu, {
         attachTo: document.body,
         props: {
           items: [
@@ -54,7 +56,7 @@ describe("uiMenu", () => {
     test("names its trigger and ties it to the menu it opens", () => {
       expect.hasAssertions();
 
-      const component = mount(UiMenu, { props: { items, label } });
+      const component = mountInHost(UiMenu, { props: { items, label } });
       const trigger = component.get("button");
       const menu = component.get('[role="menu"]');
 
@@ -104,10 +106,10 @@ describe("uiMenu", () => {
     test("picks the focused item on Enter, then closes with focus back on its trigger", async () => {
       expect.hasAssertions();
 
-      const { component, trigger } = await mountMenu();
+      const { component, onSelect, trigger } = await mountMenu();
       await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
 
-      expect(component.emitted<[string, KeyboardEvent]>("select")?.map(([value]) => value)).toStrictEqual(["copy"]);
+      expect(onSelect.mock.calls.map(([value]) => value)).toStrictEqual(["copy"]);
       expect(trigger.attributes("aria-expanded")).toBe("false");
       expect(document.activeElement).toBe(trigger.element);
     });
@@ -115,9 +117,10 @@ describe("uiMenu", () => {
     test("reaches a disabled item and says so, but never picks it", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiMenu, {
+      const onSelect = vi.fn<(value: string, event: KeyboardEvent | MouseEvent) => void>();
+      const component = mountInHost(UiMenu, {
         attachTo: document.body,
-        props: { items: [{ isDisabled: true, title: "Copy", value: "copy" }], label },
+        props: { items: [{ isDisabled: true, title: "Copy", value: "copy" }], label, onSelect },
       });
       const trigger = component.get("button");
       await trigger.trigger("keydown", { key: "ArrowDown" });
@@ -130,7 +133,7 @@ describe("uiMenu", () => {
       await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
       await item.trigger("click");
 
-      expect(component.emitted("select")).toBeUndefined();
+      expect(onSelect).not.toHaveBeenCalled();
       expect(trigger.attributes("aria-expanded")).toBe("true");
     });
 
@@ -148,7 +151,8 @@ describe("uiMenu", () => {
         },
         { title: "Copy", value: "copy" },
       ];
-      const component = mount(UiMenu, { attachTo: document.body, props: { items: groupItems, label } });
+      const onSelect = vi.fn<(value: string, event: KeyboardEvent | MouseEvent) => void>();
+      const component = mountInHost(UiMenu, { attachTo: document.body, props: { items: groupItems, label, onSelect } });
       const trigger = component.get("button");
       await trigger.trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
@@ -162,7 +166,7 @@ describe("uiMenu", () => {
 
       expect(getTitles()).toStrictEqual(["Import", "Csv", "Json", "Copy"]);
       expect(component.get('[role="menuitem"]').attributes("aria-expanded")).toBe("true");
-      expect(component.emitted("select")).toBeUndefined();
+      expect(onSelect).not.toHaveBeenCalled();
       expect(trigger.attributes("aria-expanded")).toBe("true");
 
       await menu.trigger("keydown", { key: "ArrowDown" });
@@ -182,9 +186,7 @@ describe("uiMenu", () => {
       await menu.trigger("keydown", { key: "ArrowDown" });
       await menu.trigger("keydown", { key: "Enter" });
 
-      expect(component.emitted<[string, KeyboardEvent]>("select")?.map(([value]) => value)).toStrictEqual([
-        "import/json",
-      ]);
+      expect(onSelect.mock.calls.map(([value]) => value)).toStrictEqual(["import/json"]);
       expect(trigger.attributes("aria-expanded")).toBe("false");
     });
 
@@ -192,7 +194,7 @@ describe("uiMenu", () => {
     test("draws a choice's members as radios, the chosen one checked", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiMenu, {
+      const component = mountInHost(UiMenu, {
         attachTo: document.body,
         props: {
           items: [
@@ -214,10 +216,10 @@ describe("uiMenu", () => {
     test("closes on Escape with focus back on its trigger", async () => {
       expect.hasAssertions();
 
-      const { component, trigger } = await mountMenu();
+      const { component, onSelect, trigger } = await mountMenu();
       await component.get('[role="menu"]').trigger("keydown", { key: "Escape" });
 
-      expect(component.emitted("select")).toBeUndefined();
+      expect(onSelect).not.toHaveBeenCalled();
       expect(trigger.attributes("aria-expanded")).toBe("false");
       expect(document.activeElement).toBe(trigger.element);
     });
@@ -225,12 +227,19 @@ describe("uiMenu", () => {
     test("says it opened and closed through its model, and opens from it", async () => {
       expect.hasAssertions();
 
-      const { component, trigger } = await mountMenu();
+      const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountInHost(UiMenu, {
+        attachTo: document.body,
+        props: { items, label, "onUpdate:isOpen": onUpdateIsOpen },
+      });
+      const trigger = component.get("button");
+      await trigger.trigger("keydown", { key: "ArrowDown" });
+      await flushPromises();
       await component.get('[role="menu"]').trigger("keydown", { key: "Escape" });
       await component.setProps({ isOpen: true });
       await flushPromises();
 
-      expect(component.emitted("update:isOpen")).toStrictEqual([[true], [false]]);
+      expect(onUpdateIsOpen.mock.calls).toStrictEqual([[true], [false]]);
       expect(trigger.attributes("aria-expanded")).toBe("true");
     });
   });
