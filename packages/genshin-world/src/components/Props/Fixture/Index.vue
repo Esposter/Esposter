@@ -32,12 +32,7 @@ const cameraRotation = computed((): [number, number, number] => {
 </script>
 
 <template>
-  <SceneCanvas
-    class="props-fixture"
-    :create-renderer="createSceneRenderer"
-    :tone-mapping="ACESFilmicToneMapping"
-    @ready="emit('ready')"
-  >
+  <SceneCanvas :create-renderer="createSceneRenderer" :tone-mapping="ACESFilmicToneMapping" @ready="emit('ready')">
     <ScenePerspectiveCamera
       :far="2000"
       :fov="cameraPose.fov"
@@ -53,11 +48,3 @@ const cameraRotation = computed((): [number, number, number] => {
     </SceneMesh>
   </SceneCanvas>
 </template>
-
-<style scoped>
-/* The game screen's own box, 1920 by 1080 units, so the canvas is drawn at the frame's size and not the page's */
-.props-fixture {
-  height: 1080px;
-  width: 1920px;
-}
-</style>

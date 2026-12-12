@@ -42,7 +42,7 @@ const cameraPosition: [number, number, number] = [0, MODEL_CAMERA_HEIGHT, -MODEL
     :data-tab="tab"
     :style="{ '--nebula-centre': ElementNebulaMap[element].centre, '--nebula-edge': ElementNebulaMap[element].edge }"
   >
-    <SceneCanvas v-if="characterPackReader" class="character-canvas" :create-renderer="createSceneRenderer">
+    <SceneCanvas v-if="characterPackReader" :create-renderer="createSceneRenderer">
       <ScenePerspectiveCamera :fov="MODEL_CAMERA_FOV" :look-at="cameraLookAt" :position="cameraPosition" />
       <CharacterModel
         :key="characterPackReader.key"
@@ -64,13 +64,6 @@ const cameraPosition: [number, number, number] = [0, MODEL_CAMERA_HEIGHT, -MODEL
   position: absolute;
   inset: 0;
   background: radial-gradient(ellipse at 50% 55%, var(--nebula-centre), var(--nebula-edge));
-}
-
-/* The canvas's wrapper takes its box from the scene, which the renderer sizes to. The package sets the wrapper's
-   position inline, so only its size is the host's to give */
-.character-canvas {
-  height: 100%;
-  width: 100%;
 }
 
 /* The model's canvas fills the nebula, so the nebula shows wherever the model is not drawn */

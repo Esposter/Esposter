@@ -155,7 +155,7 @@ watchImmediate(stage, (newStage) => {
       else if (stage === LoginStage.Door && isDoorFormed) stage = LoginStage.Entering;
     }"
   >
-    <SceneCanvas class="login-canvas" :create-renderer="createSceneRenderer" has-shadows>
+    <SceneCanvas :create-renderer="createSceneRenderer" has-shadows>
       <LoginScene
         :cloud-layer-textures="loginData.cloudLayerTextures"
         :clouds="loginData.clouds"
@@ -213,12 +213,5 @@ watchImmediate(stage, (newStage) => {
 <style scoped>
 .login-screen {
   background: #000;
-}
-
-/* The canvas's wrapper takes its box from the screen, which the renderer sizes to. The package sets the wrapper's
-   position inline, so only its size is the host's to give */
-.login-canvas {
-  height: 100%;
-  width: 100%;
 }
 </style>
