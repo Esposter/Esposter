@@ -8,6 +8,8 @@ import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -39,8 +41,8 @@ const createWorldTips = (tips: Tip[], shown: ReadonlySet<number> = new Set(), qu
   const worldTipsStore = useWorldTipsStore();
   worldTipsStore.start({ queuedTipIds: queued, shownTipIds: shown });
   const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
-  const loadTipTables = () => Promise.resolve({ tips, tipText: {} });
-  return { events, queuedTipIds, shownTipIds, ...useWorldTips({ loadTipTables }) };
+  useWorldTablesStore().fill({ ...worldTables, loadTipTables: () => Promise.resolve({ tips, tipText: {} }) });
+  return { events, queuedTipIds, shownTipIds, ...useWorldTips() };
 };
 
 describe(useWorldTips, () => {
@@ -230,7 +232,8 @@ describe(useWorldTips, () => {
       .fn<() => Promise<{ tips: Tip[]; tipText: Record<string, string> }>>()
       .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue({ tips: [tip(1)], tipText: {} });
-    const { showingTip } = useWorldTips({ loadTipTables });
+    useWorldTablesStore().fill({ ...worldTables, loadTipTables });
+    const { showingTip } = useWorldTips();
 
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
     await waitForSynchronizedFunctions();

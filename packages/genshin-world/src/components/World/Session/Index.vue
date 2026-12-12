@@ -439,7 +439,7 @@ const { start: startTips, stop: stopTips } = worldTipsStore;
 startTips(savedState);
 onUnmounted(stopTips);
 // The tips the world shows, each once per save, in the order the quests that trigger them finish
-const { closeTip, showingTip, tipText } = useWorldTips({ loadTipTables });
+const { closeTip, showingTip, tipText } = useWorldTips();
 // The carried quests, read as the world starts with their words in the reader's language, and how far each has come
 const worldQuestsStore = useWorldQuestsStore();
 const {
