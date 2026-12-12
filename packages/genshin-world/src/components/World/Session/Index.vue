@@ -56,7 +56,6 @@ import { useWorldCommissions } from "#src/composables/useWorldCommissions";
 import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
 import { useWorldDishes } from "#src/composables/useWorldDishes";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
-import { useWorldDomains } from "#src/composables/useWorldDomains";
 import { useWorldElementalSight } from "#src/composables/useWorldElementalSight";
 import { useWorldExpeditionRoster } from "#src/composables/useWorldExpeditionRoster";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
@@ -81,7 +80,6 @@ import { useWorldTips } from "#src/composables/useWorldTips";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
-import { PartyDownClaimOrder } from "#src/models/world/PartyDownClaimOrder";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -432,10 +430,6 @@ const { namecardItemId, travelerBirthday } = storeToRefs(worldProfileStore);
 const { chooseTravelerBirthday, setNamecardItemId, start: startProfile, stop: stopProfile } = worldProfileStore;
 startProfile(savedState);
 onUnmounted(stopProfile);
-const worldDomainsStore = useWorldDomainsStore();
-const { start: startDomains, stop: stopDomains } = worldDomainsStore;
-startDomains(savedState);
-onUnmounted(stopDomains);
 // The tips the world's save holds start as the world does, so a reload shows the queue as the save left it
 const worldTipsStore = useWorldTipsStore();
 const { start: startTips, stop: stopTips } = worldTipsStore;
@@ -636,7 +630,6 @@ const {
   defeatEnemy,
   getMemberMaxHealth,
   kitContext,
-  queueBossAttacks,
   respawnParty,
   reviveFallenParty,
   start: startCombat,
@@ -645,7 +638,7 @@ const {
 startCombat();
 // The claims a team's fall is handed to, the trial's and the domain's, and the game over screen when neither takes it
 const worldPartyDownStore = useWorldPartyDownStore();
-const { register: registerPartyDown, stop: stopPartyDown } = worldPartyDownStore;
+const { stop: stopPartyDown } = worldPartyDownStore;
 onUnmounted(stopPartyDown);
 // The records the screens read as they open, held after: the character trials' tables among them
 const worldRecordsStore = useWorldRecordsStore();
@@ -814,29 +807,28 @@ const {
   enemyKindMap: enemyTables.enemyKindMap,
   savedState,
 });
+const worldDomainsStore = useWorldDomainsStore();
 const {
   challengeWeeklyBoss,
   chooseDomainTreeClaim,
   claimWeeklyBossFirstClearReward,
   closeDomainTreeClaim,
+  enterDomainLevel,
+  leaveDomain,
+  start: startDomains,
+  stop: stopDomains,
+} = worldDomainsStore;
+const {
   domainArena,
   domainCamps,
   domainClaimOffers,
   domainLevelRows,
-  enterDomainLevel,
   handbookDomains,
   isDomainTreeRaised,
-  leaveDomain,
-  partyDownClaim,
   unlockedDomainEntrances,
-} = useWorldDomains({
-  domainChallengeLevels: computed(() => records.value.domainChallengeLevels ?? {}),
-  kitEffectState: kitContext.kitEffectState,
-  queueBossAttacks,
-  random: () => kitContext.random(),
-  reviveFallenParty,
-});
-registerPartyDown(PartyDownClaimOrder.Domain, partyDownClaim);
+} = storeToRefs(worldDomainsStore);
+startDomains(savedState);
+onUnmounted(stopDomains);
 // The enemies in the world are the ley line outcrops' fighting camps, the domain challenge's camp and the taken
 // Bounty's camp
 const fightingCamps = computed(() => [
