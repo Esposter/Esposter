@@ -556,12 +556,8 @@ const { puzzleSeelies, settledSeelieIds } = storeToRefs(worldPuzzlesStore);
 const { start: startPuzzles, stop: stopPuzzles, strikeWorldPuzzles } = worldPuzzlesStore;
 startPuzzles({
   getCharacterPosition: () => characterBody.position,
-  monumentPlaces,
   savedSettledSeelieIds: savedState.settledSeelieIds,
   savedSolvedPuzzleIds: savedState.solvedPuzzleIds,
-  seelies,
-  shrinePlaces,
-  timeTrialPlaces,
 });
 onUnmounted(stopPuzzles);
 // Each shut shrine is offered beneath its point while the bag holds a key of its region, and opened with that key

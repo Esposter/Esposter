@@ -101,6 +101,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { start: startAdventureRank } = worldAdventureRankStore;
   const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
+  // A Seelie settles where the save names it, so each settled id stands for one Seelie
   useWorldTablesStore().fill({
     ...worldTables,
     adventureRankTables: {
@@ -108,6 +109,14 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
       locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],
       worldLevelRows: [],
     },
+    seelies: Array.from(savedState.settledSeelieIds, (id) => ({
+      court: { x: 0, z: 0 },
+      id,
+      progress: 0,
+      start: { x: 0, z: 0 },
+      state: SeelieState.Resting,
+      unfollowedSeconds: 0,
+    })),
   });
   startAdventureRank({
     adventureExp: savedState.adventureExp,
@@ -136,22 +145,10 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startMap({ regions: [] }, GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds);
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const { start: startPuzzles } = worldPuzzlesStore;
-  // A Seelie settles where the save names it, so each settled id stands for one Seelie
   startPuzzles({
     getCharacterPosition: () => ({ x: 0, z: 0 }),
-    monumentPlaces: [],
     savedSettledSeelieIds: savedState.settledSeelieIds,
     savedSolvedPuzzleIds: savedState.solvedPuzzleIds,
-    seelies: Array.from(savedState.settledSeelieIds, (id) => ({
-      court: { x: 0, z: 0 },
-      id,
-      progress: 0,
-      start: { x: 0, z: 0 },
-      state: SeelieState.Resting,
-      unfollowedSeconds: 0,
-    })),
-    shrinePlaces: [],
-    timeTrialPlaces: [],
   });
   const worldStatuesStore = useWorldStatuesStore();
   const { start: startStatues } = worldStatuesStore;

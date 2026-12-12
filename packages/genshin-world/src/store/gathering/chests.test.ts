@@ -1,6 +1,7 @@
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { WorldTables } from "#src/models/world/WorldTables";
 
 import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
@@ -20,6 +21,8 @@ import { SEELIE_CHEST_ID_PREFIX } from "#src/services/puzzle/constants";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { getHostedAssetUrl } from "hosted-assets";
@@ -41,9 +44,13 @@ vi.mock(import("#src/services/data/readGameDataObject"), async (importOriginal) 
   };
 });
 
-const createChests = (puzzleOptions: Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0]) => {
+type PuzzleOptions = Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces"> &
+  Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0];
+
+const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, ...puzzleOptions }: PuzzleOptions) => {
   startTestWorldSession();
   startTestWorldGround();
+  useWorldTablesStore().fill({ ...worldTables, monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start(puzzleOptions);
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -75,7 +82,7 @@ describe(useWorldChestsStore, () => {
   const gameDataBaseUrl = "a";
   const LIYUE_CHESTS_URL = getHostedAssetUrl(gameDataBaseUrl, getGameDataRecord(GameDataKeys.chests.liyue));
   const TIME_TRIAL_ID = "a";
-  const puzzleOptions: Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0] = {
+  const puzzleOptions: PuzzleOptions = {
     getCharacterPosition: () => ({ x: 0, z: 0 }),
     monumentPlaces: [],
     savedSettledSeelieIds: new Set([SEELIE_ID]),

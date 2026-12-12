@@ -1,7 +1,6 @@
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { MonumentMarker } from "#src/models/puzzle/MonumentMarker";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
-import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
 import type { ShrineMarker } from "#src/models/puzzle/ShrineMarker";
 import type { TimeTrialChallenge } from "#src/models/puzzle/TimeTrialChallenge";
@@ -31,6 +30,7 @@ import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarge
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -47,6 +47,7 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
+  const worldTablesStore = useWorldTablesStore();
   const puzzleSeelies = ref<Seelie[]>([]);
   const monumentMarkers = ref<MonumentMarker[]>([]);
   const timeTrialMarkers = ref<TimeTrialMarker[]>([]);
@@ -107,33 +108,29 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
   };
   const start = (starting: {
     getCharacterPosition: () => GroundPoint;
-    monumentPlaces: readonly PuzzlePlace[];
     savedSettledSeelieIds: ReadonlySet<string>;
     savedSolvedPuzzleIds: ReadonlySet<string>;
-    seelies: Seelie[];
-    shrinePlaces: readonly PuzzlePlace[];
-    timeTrialPlaces: readonly PuzzlePlace[];
   }) => {
     register(WorldFrameSlot.Puzzles, ({ delta }) => {
       if (checkIsWorldInPlay()) stepWorldPuzzles(delta, starting.getCharacterPosition());
     });
     savedSolvedPuzzleIds.value = starting.savedSolvedPuzzleIds;
-    puzzleSeelies.value = starting.seelies.map((seelie) =>
+    puzzleSeelies.value = worldTablesStore.seelies.map((seelie) =>
       starting.savedSettledSeelieIds.has(seelie.id) ? { ...seelie, progress: 1, state: SeelieState.Settled } : seelie,
     );
     // Each monument mark is a puzzle of its own, as the world's data does not group the monuments into puzzles
-    monumentMarkers.value = starting.monumentPlaces.flatMap(({ id, monument, position }) => {
+    monumentMarkers.value = worldTablesStore.monumentPlaces.flatMap(({ id, monument, position }) => {
       if (!monument) return [];
       const puzzle = createMonumentPuzzle(monument);
       puzzle.isSolved = starting.savedSolvedPuzzleIds.has(id);
       return [{ id, position, puzzle }];
     });
-    timeTrialMarkers.value = starting.timeTrialPlaces.map(({ id, position }) => ({
+    timeTrialMarkers.value = worldTablesStore.timeTrialPlaces.map(({ id, position }) => ({
       challenge: createMarkerChallenge(id),
       id,
       position,
     }));
-    shrineMarkers.value = starting.shrinePlaces.map(({ id, position }) => ({
+    shrineMarkers.value = worldTablesStore.shrinePlaces.map(({ id, position }) => ({
       id,
       position,
       shrine: { isOpen: starting.savedSolvedPuzzleIds.has(id), region: SHRINE_REGION_ID },

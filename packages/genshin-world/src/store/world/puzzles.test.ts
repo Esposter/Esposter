@@ -2,6 +2,7 @@ import type { KitBody } from "#src/models/kit/KitBody";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
+import type { WorldTables } from "#src/models/world/WorldTables";
 
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { SeelieState } from "#src/models/puzzle/SeelieState";
@@ -10,6 +11,8 @@ import { Element } from "#src/models/shared/Element";
 import { SEELIE_FOLLOW_DISTANCE, TIME_TRIAL_MARKER_REACH_DISTANCE } from "#src/services/puzzle/constants";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { storeToRefs } from "pinia";
 import { describe, expect, test } from "vitest";
@@ -23,17 +26,23 @@ const createSeelie = (id: string): Seelie => ({
   unfollowedSeconds: 0,
 });
 
-const createPuzzles = (overrides: Partial<Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0]> = {}) => {
+const createPuzzles = ({
+  monumentPlaces = [],
+  seelies = [],
+  shrinePlaces = [],
+  timeTrialPlaces = [],
+  ...overrides
+}: Partial<
+  Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces"> &
+    Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0]
+> = {}) => {
   startTestWorldSession();
+  useWorldTablesStore().fill({ ...worldTables, monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start({
     getCharacterPosition: () => ({ x: 0, z: 0 }),
-    monumentPlaces: [],
     savedSettledSeelieIds: new Set(),
     savedSolvedPuzzleIds: new Set(),
-    seelies: [],
-    shrinePlaces: [],
-    timeTrialPlaces: [],
     ...overrides,
   });
   const { stepWorldPuzzles, strikeWorldPuzzles } = worldPuzzlesStore;

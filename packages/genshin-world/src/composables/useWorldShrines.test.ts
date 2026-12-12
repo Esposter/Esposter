@@ -63,20 +63,20 @@ describe(useWorldShrines, () => {
     );
     const setInventory = vi.spyOn(worldSessionStore, "setInventory");
     const { inventory } = storeToRefs(worldSessionStore);
+    useWorldTablesStore().fill({
+      ...worldTables,
+      shrineKeySources: keySources,
+      shrinePlaces: [{ id: SHRINE_ID, kind: PuzzleKind.ShrineOfDepths, position: SHRINE_POSITION }],
+    });
     const worldPuzzlesStore = useWorldPuzzlesStore();
     worldPuzzlesStore.start({
       getCharacterPosition: () => ({ x: 0, z: 0 }),
-      monumentPlaces: [],
       savedSettledSeelieIds: new Set(),
       savedSolvedPuzzleIds: new Set(),
-      seelies: [],
-      shrinePlaces: [{ id: SHRINE_ID, kind: PuzzleKind.ShrineOfDepths, position: SHRINE_POSITION }],
-      timeTrialPlaces: [],
     });
     const { puzzleChestPlaces } = storeToRefs(worldPuzzlesStore);
     const { shrineMarkers } = worldPuzzlesStore;
     startTestWorldGround(GROUND_HEIGHT);
-    useWorldTablesStore().fill({ ...worldTables, shrineKeySources: keySources });
     const { openShrineById, shrineInteractables } = useWorldShrines();
     return { inventory, openShrineById, puzzleChestPlaces, setInventory, shrineInteractables, shrineMarkers };
   };
