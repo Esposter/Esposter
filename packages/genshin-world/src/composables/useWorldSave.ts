@@ -35,7 +35,6 @@ export const useWorldSave = ({
     | "bossDefeatMap"
     | "clearedDomainIds"
     | "enemyRespawnMap"
-    | "forgeLearnedRecipeIds"
     | "homeProgress"
     | "namecardItemId"
     | "offeringProgressMap"
