@@ -2,12 +2,12 @@
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
 import EditorShell from "#src/components/Editor/Shell.vue";
 import ResourceDashboardView from "#src/components/Resource/Dashboard/View.vue";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, describe, expect, test } from "vitest";
@@ -38,7 +38,7 @@ describe("resourceDashboardView", () => {
         visuals: [new Visual({ h: 2, type: VisualType.Card, w: 2, x: 4, y: 0 })],
       }),
     );
-    const component = await mountSuspended(ResourceDashboardView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceDashboardView, { props: { id } });
     await flushPromises();
     const tile = component.get(".dashboard-grid-tile");
     assert(tile.element instanceof HTMLElement);
@@ -51,7 +51,7 @@ describe("resourceDashboardView", () => {
     expect.hasAssertions();
 
     mockPublishedDashboard(new Dashboard({ visuals: [cardVisual] }));
-    const component = await mountSuspended(ResourceDashboardView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceDashboardView, { props: { id } });
     await flushPromises();
 
     expect({
@@ -66,7 +66,7 @@ describe("resourceDashboardView", () => {
     expect.hasAssertions();
 
     mockPublishedDashboard(new Dashboard({ visuals: [cardVisual] }));
-    const component = await mountSuspended(ResourceDashboardView, { props: { id } });
+    const component = await mountSuspendedInHost(ResourceDashboardView, { props: { id } });
     await flushPromises();
     const buttonTexts = new Set(component.findAll("button").map((button) => button.text()));
 

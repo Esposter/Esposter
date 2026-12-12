@@ -5,6 +5,7 @@ import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorGroupForm from "#src/components/Dashboard/Editor/GroupForm.vue";
 import DashboardEditorPalette from "#src/components/Dashboard/Editor/Palette.vue";
 import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.vue";
@@ -26,7 +27,6 @@ import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
@@ -95,7 +95,7 @@ describe("resourceDashboardEditor", () => {
     trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
     const { readResource } = useReadOpenResource();
     await readResource();
-    const wrapper = await mountSuspended(ResourceDashboardEditor);
+    const wrapper = await mountSuspendedInHost(ResourceDashboardEditor);
     await flushPromises();
     return wrapper;
   };
@@ -115,7 +115,7 @@ describe("resourceDashboardEditor", () => {
     vi.spyOn(dashboardStore, "saveDashboard").mockImplementation(() => {
       savedVisualTypes.push(dashboard.value.visuals.map(({ type }) => type));
     });
-    await mountSuspended(ResourceDashboardEditor);
+    await mountSuspendedInHost(ResourceDashboardEditor);
     // The autosave debounce is counted by the clock
     vi.useFakeTimers({ now: 0, toFake: ["setTimeout", "clearTimeout"] });
     const visualStore = useVisualStore();
