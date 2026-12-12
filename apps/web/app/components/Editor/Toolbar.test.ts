@@ -2,6 +2,7 @@
 import type { EditorToolbarGroup } from "#src/models/editor/EditorToolbarGroup";
 import type { EditorToolbarItem } from "#src/models/editor/EditorToolbarItem";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import EditorToolbar from "#src/components/Editor/Toolbar.vue";
 import UiIcon from "#src/components/Ui/Icon.vue";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
@@ -9,7 +10,7 @@ import { EditorToolbarGroupKind } from "#src/models/editor/EditorToolbarGroupKin
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { stubResizeObserver } from "#src/services/shared/stubResizeObserver.test";
 import { takeOne } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("editorToolbar", () => {
@@ -29,14 +30,21 @@ describe("editorToolbar", () => {
     value: `variant${index}`,
   }));
   const shape = { meaning: UiIconMeaning.Arrow, title: "shape", value: "shape", variants };
-  const mountToolbar = (groups: EditorToolbarGroup[], modelValue: string) => {
-    const component = mount(EditorToolbar, {
+  const mountToolbar = (
+    groups: EditorToolbarGroup[],
+    modelValue: string,
+    onUpdateModelValue = vi.fn<(newModelValue: string) => void>(),
+  ) => {
+    const component = mountInHost(EditorToolbar, {
       attachTo: document.body,
       props: {
         groups,
         label,
         modelValue,
-        "onUpdate:modelValue": (newModelValue: string) => component.setProps({ modelValue: newModelValue }),
+        "onUpdate:modelValue": (newModelValue: string) => {
+          onUpdateModelValue(newModelValue);
+          component.setProps({ modelValue: newModelValue });
+        },
       },
     });
     return component;
@@ -46,9 +54,11 @@ describe("editorToolbar", () => {
     expect.hasAssertions();
 
     const firstTool = takeOne(tools, 0);
+    const onUpdateModelValue = vi.fn<(newModelValue: string) => void>();
     const component = mountToolbar(
       [{ items: tools, kind: EditorToolbarGroupKind.Tool, label: groupLabel }],
       firstTool.value,
+      onUpdateModelValue,
     );
     await flushPromises();
     const radios = component.findAll('[role="radio"]');
@@ -57,7 +67,7 @@ describe("editorToolbar", () => {
     await flushPromises();
 
     expect(tabIndexes).toStrictEqual(["0", "-1", "-1", "-1"]);
-    expect(component.emitted("update:modelValue")).toStrictEqual([[takeOne(tools, 1).value]]);
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(takeOne(tools, 1).value);
   });
 
   test("variants of a tool share one slot", async () => {

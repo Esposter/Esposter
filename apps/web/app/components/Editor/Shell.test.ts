@@ -2,11 +2,12 @@
 import type { EditorRegistry } from "#src/models/editor/EditorRegistry";
 import type { Context, Layout, Region } from "vue-editor-layout-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import EditorShell from "#src/components/Editor/Shell.vue";
 import { EditorType } from "#src/models/editor/EditorType";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { RESIZE_HANDLE_KEYBOARD_STEP } from "#src/services/ui/constants";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { RegionEdge, RegionOpening, RegionPresentation, SizeClass } from "vue-editor-layout-headless";
@@ -105,7 +106,7 @@ describe("editorShell", () => {
     layout: shellLayout = layout,
     panelNameMap = {},
   }: { context?: Context; layout?: Layout; panelNameMap?: Record<string, string> } = {}) =>
-    mount(EditorShell, {
+    mountInHost(EditorShell, {
       attachTo: document.body,
       props: {
         context: shellContext,
@@ -297,15 +298,20 @@ describe("editorShell", () => {
   test("a compact window places the tool region at the bottom", () => {
     expect.hasAssertions();
 
+    // The shell's root is the host's child, so the children are read from that root rather than from the host
     const expandedComponent = mountShell({ layout: toolLayout });
+    const expandedShell = expandedComponent.element.firstElementChild;
+    assert.exists(expandedShell);
 
-    expect(expandedComponent.element.firstElementChild).toBe(expandedComponent.get("aside").element);
+    expect(expandedShell.firstElementChild).toBe(expandedComponent.get("aside").element);
 
     display.isCompact = true;
     display.isMobile = true;
     const compactComponent = mountShell({ layout: toolLayout });
+    const compactShell = compactComponent.element.firstElementChild;
+    assert.exists(compactShell);
 
-    expect(compactComponent.element.lastElementChild).toBe(compactComponent.get("aside").element);
+    expect(compactShell.lastElementChild).toBe(compactComponent.get("aside").element);
   });
 
   test("escape closes a sheet and returns focus", async () => {

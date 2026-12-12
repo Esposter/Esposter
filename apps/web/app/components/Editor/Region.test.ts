@@ -2,8 +2,8 @@
 import type { EditorRegistry } from "#src/models/editor/EditorRegistry";
 import type { ResolvedRegion } from "vue-editor-layout-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import EditorRegion from "#src/components/Editor/Region.vue";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import { RegionEdge, RegionPresentation, SizeClass } from "vue-editor-layout-headless";
 
@@ -31,10 +31,10 @@ describe("editorRegion", () => {
   test("a full-bleed region opts out of the padding", () => {
     expect.hasAssertions();
 
-    const bar = mount(EditorRegion, {
+    const bar = mountInHost(EditorRegion, {
       props: { name: "Bar", panelNameMap: {}, region: createRegion(RegionEdge.Top), registry },
     });
-    const column = mount(EditorRegion, {
+    const column = mountInHost(EditorRegion, {
       props: { name: "Column", panelNameMap: {}, region: createRegion(RegionEdge.Start), registry },
     });
 
