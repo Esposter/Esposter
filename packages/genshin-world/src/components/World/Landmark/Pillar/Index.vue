@@ -17,7 +17,7 @@ interface Props {
   width: number;
 }
 
-const { arrival, color, getGroundHeight, height, width } = defineProps<Props>();
+const { arrival, getGroundHeight, height, width } = defineProps<Props>();
 const groundHeight = getGroundHeight(arrival.position.x, arrival.position.z);
 const geometry = new BoxGeometry(width, height, width);
 </script>

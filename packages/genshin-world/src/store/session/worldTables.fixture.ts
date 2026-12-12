@@ -61,7 +61,7 @@ export const worldTables: WorldStaticTables = {
   },
   itemRooms: {},
   language: GameLanguage.English,
-  loadTipTables: async () => ({ tips: [], tipText: {} }),
+  loadTipTables: () => Promise.resolve({ tips: [], tipText: {} }),
   materialDataMap: new Map(),
   monumentPlaces: [],
   nameText: {},

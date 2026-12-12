@@ -18,7 +18,7 @@ interface Props {
   position?: readonly [x: number, y: number, z: number] | undefined;
 }
 
-const { color, detail, geometry, material, position } = defineProps<Props>();
+const { color, detail, geometry } = defineProps<Props>();
 const { own } = useSceneOwned();
 own(geometry);
 const userData = createObjectSurfaceUserData(color, detail);

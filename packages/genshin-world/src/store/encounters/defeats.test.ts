@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(useWorldDefeatsStore, () => {
   const SPAWN_KEY = "spawnKey";
-  const DEFEATED_AT = "2026-12-12T00:00:00Z";
+  const DEFEATED_AT = new Date(0).toISOString();
 
   test("forgets a boss defeat once its boss comes back", () => {
     expect.hasAssertions();
@@ -28,7 +28,8 @@ describe(useWorldDefeatsStore, () => {
     startTestWorldSession();
     const worldDefeatsStore = useWorldDefeatsStore();
     const { setBossDefeatAt, start } = worldDefeatsStore;
-    const { toSave } = useWorldSaveStore();
+    const worldSaveStore = useWorldSaveStore();
+    const { toSave } = worldSaveStore;
     start({ bossDefeatMap: new Map(), enemyRespawnMap: new Map() });
 
     expect(toSave()).not.toHaveProperty("bossDefeats");

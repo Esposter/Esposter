@@ -67,12 +67,12 @@ import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
-// The domains the player has cleared, each by its id, and the weekly bosses' top clears and first claims kept with them,
-// and the domain entrances the player has unlocked, the one whose screen is open, and the arena its level runs in. A
-// Level's waves spawn one after another at the arena, the defeats of the wave in play count toward the level's target,
-// And the challenge ends as the rule says. A clear raises the Petrified Tree the player claims before leaving the
-// Domain. The session starts it with the save's cleared domains and rebuilds its own state, and the save collects the
-// Cleared domains as they change
+// The domains the player has cleared are kept by id, with the weekly bosses' top clears and first claims beside them.
+// The domain entrances the player has unlocked, the one whose screen is open, and the arena its level runs in.
+// A Level's waves spawn one after another at the arena, and the defeats of the wave in play count toward its target.
+// The challenge ends as the rule says. A clear raises the Petrified Tree the player claims before leaving the Domain.
+// The session starts it with the save's cleared domains and rebuilds its own state.
+// The save collects the cleared domains as they change
 export const useWorldDomainsStore = defineStore("world/domains", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const { gainWorldAdventureExp } = worldAdventureRankStore;

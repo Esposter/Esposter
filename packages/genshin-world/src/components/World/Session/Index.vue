@@ -189,6 +189,10 @@ const {
   wildlifePlaces,
   windriseData,
 } = defineProps<Props>();
+// Quitting the game leaves the world, which its host does. A grant is a change to the bag, the wallet, the wish
+// Counters or the achievements' progress, which the host saves once per tick, and a save is every change to what the
+// World holds, which the host saves on its own cadence
+const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
 // The game's tables, which every store reads by dot at its setup root, so they are filled before any store starts
 const worldTablesStore = useWorldTablesStore();
 const { fill: fillTables, stop: stopTables } = worldTablesStore;
@@ -226,10 +230,6 @@ fillTables({
   windriseData,
 });
 onUnmounted(stopTables);
-// Quitting the game leaves the world, which its host does. A grant is a change to the bag, the wallet, the wish
-// Counters or the achievements' progress, which the host saves once per tick, and a save is every change to what the
-// World holds, which the host saves on its own cadence
-const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
 // The card game's session loads when a duel opens, so the world's first screen does not load the game's modules
 const GcgSession = defineAsyncComponent(() => import("#src/components/Gcg/Session/Index.vue"));
 // The settings the device keeps, read over the host's defaults. The world renders at the quality tier it started with,
@@ -390,19 +390,22 @@ const {
 } = worldDefeatsStore;
 startDefeats(savedState);
 onUnmounted(stopDefeats);
-// The realm's progress the save holds, which the save grants and the realm changes. It starts before the save watches it
+// The realm's progress the save holds, which the save grants and the realm changes.
+// It starts before the save watches it.
 const worldHomeStore = useWorldHomeStore();
 const { homeProgress } = storeToRefs(worldHomeStore);
 const { start: startHome, stop: stopHome } = worldHomeStore;
 startHome(savedState);
 onUnmounted(stopHome);
-// The offerings the save holds, which the save grants and the player's offerings change. They start before the save watches them
+// The offerings the save holds, which the save grants and the player's offerings change.
+// They start before the save watches them.
 const worldOfferingsStore = useWorldOfferingsStore();
 const { offeringProgressMap } = storeToRefs(worldOfferingsStore);
 const { start: startOfferings, stop: stopOfferings } = worldOfferingsStore;
 startOfferings(savedState);
 onUnmounted(stopOfferings);
-// The namecard and the Traveler's birthday the save holds, which the profile sets. They start before the save watches them
+// The namecard and the Traveler's birthday the save holds, which the profile sets.
+// They start before the save watches them.
 const worldProfileStore = useWorldProfileStore();
 const { namecardItemId, travelerBirthday } = storeToRefs(worldProfileStore);
 const { chooseTravelerBirthday, setNamecardItemId, start: startProfile, stop: stopProfile } = worldProfileStore;

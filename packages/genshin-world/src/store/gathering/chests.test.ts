@@ -42,8 +42,8 @@ vi.mock(import("#src/services/data/readGameDataObject"), async (importOriginal) 
   };
 });
 
-type PuzzleOptions = Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces"> &
-  Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0];
+type PuzzleOptions = Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0] &
+  Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces">;
 
 const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, ...puzzleOptions }: PuzzleOptions) => {
   startTestWorldSession({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });

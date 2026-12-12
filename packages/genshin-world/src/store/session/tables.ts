@@ -52,7 +52,6 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   };
   return {
     adventureRankTables,
-    getTables,
     artifactMainAffixPools,
     artifactRarityDataMap,
     catalogue,
@@ -65,6 +64,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     frostbearingTreePlaces,
     gameDataBaseUrl,
     gameText,
+    getTables,
     hudInterfaceRects,
     itemRooms,
     language,

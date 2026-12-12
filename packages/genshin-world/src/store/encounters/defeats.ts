@@ -7,8 +7,8 @@ import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
 // The moments the defeated enemies and bosses come back, by spawn key, on the server's clock, kept with the save. An
-// Enemy's moment is the save's, so a defeat in a camp with no boss adds it. A boss's moment is the save's too, since its
-// Return waits on a claim or a teleport the save keeps. The save collects them as they change
+// Enemy's moment is the save's, so a defeat in a camp with no boss adds it. A boss's moment is the save's too,
+// Since its Return waits on a claim or a teleport the save keeps. The save collects them as they change
 export const useWorldDefeatsStore = defineStore("world/defeats", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;

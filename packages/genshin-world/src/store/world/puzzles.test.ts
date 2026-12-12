@@ -31,8 +31,8 @@ const createPuzzles = ({
   timeTrialPlaces = [],
   ...overrides
 }: Partial<
-  Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces"> &
-    Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0]
+  Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]>[0] &
+    Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces">
 > = {}) => {
   startTestWorldSession({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
   const worldPuzzlesStore = useWorldPuzzlesStore();

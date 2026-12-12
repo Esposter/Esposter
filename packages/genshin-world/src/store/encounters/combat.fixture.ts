@@ -16,19 +16,19 @@ import { shallowRef } from "vue";
 export const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 export const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 export const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-// The combat store started the way the session starts it: a session started over the given overrides, its tables filled
-// and its party and restorative power started, then the combat, for a suite that tests a store reading the combat. The
-// Party is the Traveler alone unless the suite gives its roster
+// The combat store started the way the session starts it: a session over the given overrides, with its tables filled.
+// Its party and restorative power are started, then the combat, for a suite that tests a store reading the combat.
+// The party is the Traveler alone unless the suite gives its roster
 export const startTestWorldCombat = ({
   session = {},
   startingCharacterIdKitMap = new Map<number, Kit>([[TRAVELER_CHARACTER_ID, TRAVELER_KIT]]),
   unlockedLandmarkIds = new Set<string>(),
   ...roster
-}: Partial<Parameters<ReturnType<typeof useWorldPartyStore>["start"]>[0]> & {
+}: {
   session?: Partial<WorldSessionContext>;
   startingCharacterIdKitMap?: ReadonlyMap<number, Kit>;
   unlockedLandmarkIds?: ReadonlySet<string>;
-} = {}) => {
+} & Partial<Parameters<ReturnType<typeof useWorldPartyStore>["start"]>[0]> = {}) => {
   startTestWorldSession({
     gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
     ...session,

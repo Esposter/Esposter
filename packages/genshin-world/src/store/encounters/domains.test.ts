@@ -30,10 +30,10 @@ import { GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
-// @ts-expect-error -- Vitest types a mock of a generic function with its type parameter erased, so the reader is never assignable to its mock
+// @ts-expect-error -- Vitest erases a generic mock's type parameter, so the reader is never assignable to its mock
 vi.mock(import("#src/services/data/readGameDataEntry"), async (importOriginal) => {
   const original = await importOriginal();
-  return { readGameDataEntry: vi.fn(original.readGameDataEntry) };
+  return { readGameDataEntry: vi.fn<typeof original.readGameDataEntry>(original.readGameDataEntry) };
 });
 vi.mock(import("#src/services/domains/readWeeklyBossDomains"), () => ({
   readWeeklyBossDomains: vi.fn<typeof readWeeklyBossDomains>(() =>
@@ -75,7 +75,8 @@ describe(useWorldDomainsStore, () => {
       "1006": { "40": stormterrorLevel },
     };
     startTestWorldCombat({ session: { getWorldNow: clock.getWorldNow, worldNow: clock.worldNow } });
-    const { events } = useWorldSessionStore();
+    const worldSessionStore = useWorldSessionStore();
+    const { events } = worldSessionStore;
     startTestAdventureRank(40);
     const worldMapStore = useWorldMapStore();
     const entrance = createDomainEntrance();
@@ -84,11 +85,12 @@ describe(useWorldDomainsStore, () => {
     const jumpTo = vi.spyOn(worldMapStore, "jumpTo").mockImplementation(() => {});
     const worldScreenStore = useWorldScreenStore();
     const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
-    useWorldRecordsStore().records.domainChallengeLevels = domainChallengeLevels;
-    const domains = useWorldDomainsStore();
-    const { start: startDomains } = domains;
+    const worldRecordsStore = useWorldRecordsStore();
+    worldRecordsStore.records.domainChallengeLevels = domainChallengeLevels;
+    const worldDomainsStore = useWorldDomainsStore();
+    const { start: startDomains } = worldDomainsStore;
     startDomains({ clearedDomainIds: new Set<string>() });
-    return { closeScreen, domains, events, jumpTo };
+    return { closeScreen, domains: worldDomainsStore, events, jumpTo };
   };
 
   const domainEntrance = createDomainEntrance();
@@ -128,7 +130,8 @@ describe(useWorldDomainsStore, () => {
     const worldDomainsStore = useWorldDomainsStore();
     const { clearedDomainIds } = storeToRefs(worldDomainsStore);
     const { start } = worldDomainsStore;
-    const { toSave } = useWorldSaveStore();
+    const worldSaveStore = useWorldSaveStore();
+    const { toSave } = worldSaveStore;
     start({ clearedDomainIds: new Set([DOMAIN_ID]) });
 
     expect(clearedDomainIds.value).toStrictEqual(new Set([DOMAIN_ID]));
@@ -142,7 +145,8 @@ describe(useWorldDomainsStore, () => {
     const worldDomainsStore = useWorldDomainsStore();
     const { clearedDomainIds } = storeToRefs(worldDomainsStore);
     const { start } = worldDomainsStore;
-    const { toSave } = useWorldSaveStore();
+    const worldSaveStore = useWorldSaveStore();
+    const { toSave } = worldSaveStore;
     start({ clearedDomainIds: new Set() });
 
     expect(toSave().clearedDomains).toStrictEqual([]);
