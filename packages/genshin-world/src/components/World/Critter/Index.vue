@@ -34,8 +34,14 @@ critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
+const writeInputs: unknown[] = [undefined, undefined];
 useWriteOnChange(
-  () => [standInPlaces.value, getGroundHeight],
+  writeInputs,
+  () => {
+    writeInputs[0] = standInPlaces.value;
+    writeInputs[1] = getGroundHeight;
+    return true;
+  },
   () => {
     let count = 0;
     for (const { position } of standInPlaces.value) {

@@ -1,26 +1,35 @@
 import { useSceneFrame } from "vue-threejs-headless";
 
+// Whether each input is, by identity, the one at its index in the written copy, with no closure built per frame
+const checkSameInputs = (inputs: unknown[], writtenInputs: unknown[]): boolean => {
+  for (let index = 0; index < inputs.length; index += 1)
+    if (!Object.is(inputs[index], writtenInputs[index])) return false;
+
+  return true;
+};
 // Writes on a frame's callback whenever its inputs differ, by identity, from the ones it last wrote, so a piece writes
-// Only what moved. Inputs that are undefined mark a frame that always writes, and clear what was written, so the next
-// Frame with inputs writes again. The callback runs at the given priority, as a frame callback does
+// Only what moved. The reader fills the caller's inputs in place, and returns false for a frame with none: such a frame
+// Always writes and clears what was written, so the next frame with inputs writes again. The written copy is made once
+// Here, so a frame builds no array. The callback runs at the given priority, as a frame callback does
 export const useWriteOnChange = (
-  getInputs: () => readonly unknown[] | undefined,
+  inputs: unknown[],
+  readInputs: () => boolean,
   write: () => void,
   priority?: number,
 ): void => {
-  let writtenInputs: readonly unknown[] | undefined;
+  const writtenInputs = [...inputs];
+  let isWritten = false;
   useSceneFrame(() => {
-    const inputs = getInputs();
-    if (!inputs) {
-      writtenInputs = undefined;
+    if (!readInputs()) {
+      isWritten = false;
       write();
       return;
     }
 
-    const previousInputs = writtenInputs;
-    if (previousInputs && inputs.every((input, index) => Object.is(input, previousInputs[index]))) return;
+    if (isWritten && checkSameInputs(inputs, writtenInputs)) return;
 
-    writtenInputs = inputs;
+    for (let index = 0; index < inputs.length; index += 1) writtenInputs[index] = inputs[index];
+    isWritten = true;
     write();
   }, priority);
 };

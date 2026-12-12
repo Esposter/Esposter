@@ -72,8 +72,14 @@ const morphEye = uniform(new Vector3());
 // The box the terrain is bounded by, read by the material's lift as its uniforms, which follow the options as a ground
 // Widens them
 const terrainBox = { maxHeight: uniform(terrainOptions.maxHeight), minHeight: uniform(terrainOptions.minHeight) };
+const terrainBoxInputs: unknown[] = [undefined, undefined];
 useWriteOnChange(
-  () => [terrainOptions.maxHeight, terrainOptions.minHeight],
+  terrainBoxInputs,
+  () => {
+    terrainBoxInputs[0] = terrainOptions.maxHeight;
+    terrainBoxInputs[1] = terrainOptions.minHeight;
+    return true;
+  },
   () => {
     terrainBox.maxHeight.value = terrainOptions.maxHeight;
     terrainBox.minHeight.value = terrainOptions.minHeight;

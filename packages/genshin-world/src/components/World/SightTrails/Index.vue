@@ -45,8 +45,17 @@ const mesh = new Mesh(geometry, material);
 mesh.frustumCulled = false;
 // The trails are written only when what they are worked out from has moved: the sight's state, the character's ground
 // Position, the ends and the ground, since a still character and sight leave the ribbon as it was
+const trailInputs: unknown[] = [undefined, undefined, undefined, undefined, undefined];
 useWriteOnChange(
-  () => [elementalSight?.isOn ?? false, target?.x, target?.z, ends, getGroundHeight],
+  trailInputs,
+  () => {
+    trailInputs[0] = elementalSight?.isOn ?? false;
+    trailInputs[1] = target?.x;
+    trailInputs[2] = target?.z;
+    trailInputs[3] = ends;
+    trailInputs[4] = getGroundHeight;
+    return true;
+  },
   () => {
     const indexCount = writeSightTrails(ribbon, elementalSight, target, ends, getGroundHeight);
     // No trail while the sight is off, and an empty range still makes the draw call, so the mesh is hidden instead
