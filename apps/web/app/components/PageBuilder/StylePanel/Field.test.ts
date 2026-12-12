@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiStyleField from "#src/components/PageBuilder/StylePanel/Field.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { STYLE_BORDER_WIDTH_UNITS } from "#src/services/pageBuilder/constants";
-import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderStylePanelField", () => {
@@ -18,22 +18,28 @@ describe("pageBuilderStylePanelField", () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "", property: "color" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "", "onUpdate:modelValue": onUpdateModelValue, property: "color" },
+      });
 
       await component.get("input").setValue("red");
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([["red"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("red");
     });
 
     test("an unsupported style value stays in its field unsaved", async () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => false });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "red", property: "color" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "red", "onUpdate:modelValue": onUpdateModelValue, property: "color" },
+      });
 
       await component.get("input").setValue("a");
 
-      expect(component.emitted<[string]>("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
       expect((component.get("input").element as HTMLInputElement).value).toBe("a");
     });
 
@@ -41,30 +47,36 @@ describe("pageBuilderStylePanelField", () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "10rem", property: "width" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "10rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
+      });
 
       await component.get("input").trigger("keydown", { key: "ArrowUp" });
       await component.get("input").trigger("keydown", { key: "ArrowDown", shiftKey: true });
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([["11rem"], ["1rem"]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([["11rem"], ["1rem"]]);
     });
 
     test("the arrows step a decimal length without float noise", async () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "0.14rem", property: "width" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "0.14rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
+      });
 
       await component.get("input").trigger("keydown", { key: "ArrowUp" });
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([["1.14rem"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("1.14rem");
     });
 
     test("a length with no number has its unit select disabled until a number is typed", async () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "", property: "width" } });
+      const component = mountInHost(UiStyleField, { props: { label: "a", modelValue: "", property: "width" } });
 
       expect(component.get('[role="combobox"]').attributes("aria-disabled")).toBe("true");
 
@@ -77,23 +89,29 @@ describe("pageBuilderStylePanelField", () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "10rem", property: "width" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "10rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
+      });
 
       await component.get("input").setValue("");
       await component.get("input").setValue("5");
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([[""], ["5rem"]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([[""], ["5rem"]]);
     });
 
     test("a style value with a brace is refused", async () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "red", property: "color" } });
+      const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "red", "onUpdate:modelValue": onUpdateModelValue, property: "color" },
+      });
 
       await component.get("input").setValue("red} body { display: none");
 
-      expect(component.emitted<[string]>("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
       expect((component.get("input").element as HTMLInputElement).value).toBe("red} body { display: none");
     });
 
@@ -103,7 +121,7 @@ describe("pageBuilderStylePanelField", () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, {
+      const component = mountInHost(UiStyleField, {
         attachTo: document.body,
         props: { label: "a", modelValue: "auto", property: "width" },
       });
@@ -121,7 +139,9 @@ describe("pageBuilderStylePanelField", () => {
       expect.hasAssertions();
 
       vi.stubGlobal("CSS", { supports: () => true });
-      const component = mount(UiStyleField, { props: { label: "a", modelValue: "2px", property: "border-width" } });
+      const component = mountInHost(UiStyleField, {
+        props: { label: "a", modelValue: "2px", property: "border-width" },
+      });
 
       expect(component.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual(
         STYLE_BORDER_WIDTH_UNITS.map((lengthUnit) => ({ title: lengthUnit, value: lengthUnit })),

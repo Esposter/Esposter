@@ -23,6 +23,7 @@ import {
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vue";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
@@ -46,7 +47,7 @@ import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { createEmptyPage, ResourceType } from "@esposter/db-schema";
 import { MAX_FILE_REQUEST_SIZE } from "@esposter/shared";
 import { mockNuxtImport } from "@nuxt/test-utils/runtime";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -161,7 +162,7 @@ describe("pageBuilderContentPanel", () => {
       },
     ]);
 
-    const canvas = mount(
+    const canvas = mountInHost(
       defineComponent({ render: () => h("div", renderCanvasVNodes(webpageKind, document, TEST_CONTEXT)) }),
     );
 
