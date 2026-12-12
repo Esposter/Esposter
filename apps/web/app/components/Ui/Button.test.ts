@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UiButton from "#src/components/Ui/Button.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
