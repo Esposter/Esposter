@@ -175,8 +175,7 @@ describe(useWorldChestsStore, () => {
     ],
   };
   const area: ExplorationArea = { areaId: AREA_ID, doings: [], reputationRatio: 0, total: 100 };
-  // The area's progress, counted the way the world counts its doings
-  // The chests the store places, and the ids it records as opened
+  // The area's progress, counted the way the world counts its doings: the chests placed and the ids recorded as opened
   const countAreaExploration = () => {
     const { placedDoings, recordedDoingIds } = useWorldDoings({
       clearedCamps: ref<ClearedCamp[]>([]),
