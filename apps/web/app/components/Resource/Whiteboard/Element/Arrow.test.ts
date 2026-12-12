@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import type { ArrowElement } from "vue-block-editor-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardElementArrow from "#src/components/Resource/Whiteboard/Element/Arrow.vue";
 import { WHITEBOARD_TEXT_COLOR } from "#src/services/whiteboard/palette/constants";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import {
@@ -38,7 +38,7 @@ describe("resourceWhiteboardElementArrow", () => {
   test("an arrow draws at the width it holds", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementArrow, {
+    const component = mountInHost(ResourceWhiteboardElementArrow, {
       props: { arrow: { ...arrow, strokeWidth: StrokeWidth.Bold } },
     });
 
@@ -48,7 +48,7 @@ describe("resourceWhiteboardElementArrow", () => {
   test("an arrow route draws dotted when the owner chooses dotted", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementArrow, {
+    const component = mountInHost(ResourceWhiteboardElementArrow, {
       props: { arrow: { ...arrow, dashPattern: DashPattern.Dotted } },
     });
 
@@ -62,7 +62,7 @@ describe("resourceWhiteboardElementArrow", () => {
   test("an arrow route is drawn straight at the architect level", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementArrow, {
+    const component = mountInHost(ResourceWhiteboardElementArrow, {
       props: { arrow: { ...arrow, sketchLevel: SketchLevel.Architect } },
     });
 

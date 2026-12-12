@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardElementStickyNote from "#src/components/Resource/Whiteboard/Element/StickyNote.vue";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { DashPattern, PositionedElementType, SketchLevel, StrokeWidth, TextSize } from "vue-block-editor-headless";
@@ -28,7 +28,7 @@ describe("resourceWhiteboardElementStickyNote", () => {
       y: 0,
     } as const;
 
-    const wrapper = mount(ResourceWhiteboardElementStickyNote, { props: { stickyNote } });
+    const wrapper = mountInHost(ResourceWhiteboardElementStickyNote, { props: { stickyNote } });
 
     expect(wrapper.find("path").attributes("fill")).toBe(stickyNote.fill);
     expect(wrapper.find("text").text()).toBe(stickyNote.text);

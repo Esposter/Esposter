@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardLabel from "#src/components/Resource/Whiteboard/Label.vue";
 import { createWhiteboardElement } from "#src/services/whiteboard/createWhiteboardElement";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { PositionedElementType, ShapeKind, TextSize, toElementTextSvg } from "vue-block-editor-headless";
@@ -24,7 +24,7 @@ describe("resourceWhiteboardLabel", () => {
     expect.hasAssertions();
 
     const shape = { ...createShape(24), text: "a b c d" };
-    const editorLines = mount(ResourceWhiteboardLabel, { props: { element: shape } })
+    const editorLines = mountInHost(ResourceWhiteboardLabel, { props: { element: shape } })
       .findAll("tspan")
       .map((tspan) => tspan.text());
     const exportLines = Array.from(
@@ -42,7 +42,7 @@ describe("resourceWhiteboardLabel", () => {
     const shape = { ...createShape(100), text: "a" };
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { setTextEditElementId } = whiteboardEditorStore;
-    const component = mount(ResourceWhiteboardLabel, { props: { element: shape } });
+    const component = mountInHost(ResourceWhiteboardLabel, { props: { element: shape } });
 
     expect(component.findAll("text")).toHaveLength(1);
 
@@ -56,7 +56,7 @@ describe("resourceWhiteboardLabel", () => {
     expect.hasAssertions();
 
     const shape = { ...createShape(100), text: "a", textSize: TextSize.ExtraLarge };
-    const label = mount(ResourceWhiteboardLabel, { props: { element: shape } }).get("text");
+    const label = mountInHost(ResourceWhiteboardLabel, { props: { element: shape } }).get("text");
 
     const exportFontSize = /font-size="(?<size>[^"]*)"/u.exec(toElementTextSvg(shape))?.groups?.size;
 

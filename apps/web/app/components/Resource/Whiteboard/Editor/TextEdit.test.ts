@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardEditorTextEdit from "#src/components/Resource/Whiteboard/Editor/TextEdit.vue";
 import { WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { HorizontalAlignment, PositionedElementType, TextSize } from "vue-block-editor-headless";
@@ -18,9 +18,9 @@ describe("resourceWhiteboardEditorTextEdit", () => {
     const { viewport } = storeToRefs(whiteboardEditorStore);
     viewport.value = { scale: 2, x: 0, y: 0 };
     const shape = { ...WHITEBOARD_PROCESS, textSize: TextSize.Large };
-    const { element } = mount(ResourceWhiteboardEditorTextEdit, { props: { element: shape, modelValue: "a" } }).get(
-      "textarea",
-    );
+    const { element } = mountInHost(ResourceWhiteboardEditorTextEdit, {
+      props: { element: shape, modelValue: "a" },
+    }).get("textarea");
 
     expect(element.style.fontSize).toBe(`${TextSize.Large * 2}px`);
     expect(element.style.textAlign).toBe("center");
@@ -43,9 +43,9 @@ describe("resourceWhiteboardEditorTextEdit", () => {
       x: 5,
       y: 5,
     } as const;
-    const { element } = mount(ResourceWhiteboardEditorTextEdit, { props: { element: textBox, modelValue: "a b" } }).get(
-      "textarea",
-    );
+    const { element } = mountInHost(ResourceWhiteboardEditorTextEdit, {
+      props: { element: textBox, modelValue: "a b" },
+    }).get("textarea");
 
     expect(element.style.width).toBe("");
     expect(element.style.whiteSpace).toBe("pre");

@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardElementShape from "#src/components/Resource/Whiteboard/Element/Shape.vue";
 import { WHITEBOARD_TEXT_COLOR } from "#src/services/whiteboard/palette/constants";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import {
@@ -49,7 +49,7 @@ describe("resourceWhiteboardElementShape", () => {
 
     const filledShape = { ...shape, fill: "#ffffff", text: "" } as const;
     const renderOutline = () =>
-      mount(ResourceWhiteboardElementShape, { props: { shape: filledShape } })
+      mountInHost(ResourceWhiteboardElementShape, { props: { shape: filledShape } })
         .find("path")
         .attributes("d");
 
@@ -64,7 +64,7 @@ describe("resourceWhiteboardElementShape", () => {
   test("a chosen colour draws the outline and the text", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape: { ...shape, color: "#ff0000" } } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape: { ...shape, color: "#ff0000" } } });
 
     expect(component.find("path").attributes("stroke")).toBe("#ff0000");
     expect(component.find("text").attributes("fill")).toBe("#ff0000");
@@ -73,7 +73,7 @@ describe("resourceWhiteboardElementShape", () => {
   test("an element with no colour draws in the page text colour", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape } });
 
     expect(component.find("path").attributes("stroke")).toBe(WHITEBOARD_TEXT_COLOR);
     expect(component.find("text").attributes("fill")).toBe(WHITEBOARD_TEXT_COLOR);
@@ -82,7 +82,7 @@ describe("resourceWhiteboardElementShape", () => {
   test("a shape with no fill draws an open outline", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape } });
 
     expect(component.find("path").attributes("fill")).toBe("none");
     expect(readExportAttribute(toShapeSvg(shape), "fill")).toBe("none");
@@ -92,8 +92,8 @@ describe("resourceWhiteboardElementShape", () => {
     expect.hasAssertions();
 
     const filledShape = { ...shape, fill: "#ffffff" } as const;
-    const openComponent = mount(ResourceWhiteboardElementShape, { props: { shape } });
-    const filledComponent = mount(ResourceWhiteboardElementShape, { props: { shape: filledShape } });
+    const openComponent = mountInHost(ResourceWhiteboardElementShape, { props: { shape } });
+    const filledComponent = mountInHost(ResourceWhiteboardElementShape, { props: { shape: filledShape } });
 
     expect(openComponent.find("path").attributes("stroke")).toBe(WHITEBOARD_TEXT_COLOR);
     expect(filledComponent.find("path").attributes("stroke")).toBe(EXPORT_LINE_COLOR);
@@ -104,7 +104,7 @@ describe("resourceWhiteboardElementShape", () => {
     expect.hasAssertions();
 
     const dashedShape = { ...shape, dashPattern: DashPattern.Dashed } as const;
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape: dashedShape } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape: dashedShape } });
 
     expect(component.find("path").attributes("stroke-dasharray")).toBe(`${STROKE_DASH_LENGTH} ${STROKE_GAP_LENGTH}`);
     expect(component.find("path").attributes("stroke-dasharray")).toBe(
@@ -116,7 +116,7 @@ describe("resourceWhiteboardElementShape", () => {
     expect.hasAssertions();
 
     const boldShape = { ...shape, strokeWidth: StrokeWidth.Bold } as const;
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape: boldShape } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape: boldShape } });
 
     expect(component.find("path").attributes("stroke-width")).toBe(`${StrokeWidth.Bold}`);
     expect(readExportAttribute(toShapeSvg(boldShape), "stroke-width")).toBe(`${StrokeWidth.Bold}`);
@@ -126,7 +126,7 @@ describe("resourceWhiteboardElementShape", () => {
     expect.hasAssertions();
 
     const architectShape = { ...shape, sketchLevel: SketchLevel.Architect } as const;
-    const component = mount(ResourceWhiteboardElementShape, { props: { shape: architectShape } });
+    const component = mountInHost(ResourceWhiteboardElementShape, { props: { shape: architectShape } });
 
     expect(component.find("path").attributes("d")).toBe("M0 0 L120 0 L120 80 L0 80 Z");
   });
@@ -136,7 +136,7 @@ describe("resourceWhiteboardElementShape", () => {
 
     // Architect, so the sketch draws no offset and the corners land on the same points every run
     const roundShape = { ...shape, cornerStyle: CornerStyle.Round, sketchLevel: SketchLevel.Architect } as const;
-    const outline = mount(ResourceWhiteboardElementShape, { props: { shape: roundShape } })
+    const outline = mountInHost(ResourceWhiteboardElementShape, { props: { shape: roundShape } })
       .find("path")
       .attributes("d");
 

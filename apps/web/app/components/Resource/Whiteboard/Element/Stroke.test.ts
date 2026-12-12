@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import type { StrokeElement } from "vue-block-editor-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceWhiteboardElementStroke from "#src/components/Resource/Whiteboard/Element/Stroke.vue";
 import { setupPinia } from "#src/store/setupPinia.test";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { PositionedElementType, StrokeWidth } from "vue-block-editor-headless";
@@ -27,7 +27,7 @@ describe("resourceWhiteboardElementStroke", () => {
   test("a freehand stroke draws smoothed", () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceWhiteboardElementStroke, { props: { stroke } });
+    const component = mountInHost(ResourceWhiteboardElementStroke, { props: { stroke } });
 
     expect(component.find("path").attributes("d")).toBe("M0 0 Q100 0 100 50 L100 100");
   });
