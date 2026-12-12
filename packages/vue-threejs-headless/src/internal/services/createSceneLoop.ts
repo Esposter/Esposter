@@ -73,7 +73,12 @@ export const createSceneLoop = (
   // (hidden, or not laid out yet) keeps the last size, so no aspect is ever NaN, and says so by returning false
   const resize = ({ height, width }: { height: number; width: number }): boolean => {
     hasArea = height > 0 && width > 0;
-    if (!hasArea) return false;
+    // A box that lost its area ends the gap the timer ran through, as a mode change does, so the first frame after it
+    // Carries no delta
+    if (!hasArea) {
+      previous = undefined;
+      return false;
+    }
 
     size.height = height;
     size.width = width;

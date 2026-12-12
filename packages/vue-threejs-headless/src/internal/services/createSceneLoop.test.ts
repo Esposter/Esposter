@@ -79,4 +79,42 @@ describe(createSceneLoop, () => {
 
     expect(onReady).toHaveBeenCalledTimes(1);
   });
+
+  // A canvas hidden for a while must not hand its first visible frame the whole gap as one step
+  test("the first frame after the canvas had no area carries no delta", () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const registry = createRegistry(new PerspectiveCamera());
+    const deltas: number[] = [];
+    registry.frames.add({
+      callback: ({ delta }) => {
+        deltas.push(delta);
+      },
+      priority: 0,
+    });
+    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
+    const loop = createSceneLoop(
+      renderer as unknown as WebGPURenderer,
+      new Scene(),
+      registry,
+      size,
+      { onError: vi.fn<(error: unknown) => void>() },
+      SceneRenderMode.Manual,
+    );
+    const now = vi.spyOn(performance, "now");
+
+    loop.resize({ height: 1, width: 1 });
+    now.mockReturnValue(1000);
+    loop.advance();
+    now.mockReturnValue(2000);
+    loop.advance();
+    loop.resize({ height: 0, width: 0 });
+    now.mockReturnValue(32_000);
+    loop.resize({ height: 1, width: 1 });
+    loop.advance();
+    now.mockRestore();
+
+    expect(deltas).toStrictEqual([0, 1, 0]);
+  });
 });
