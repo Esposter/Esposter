@@ -9,7 +9,7 @@ import {
   OFFERING_STAND_IN_RADIUS,
 } from "#src/services/offering/constants";
 import { CapsuleGeometry } from "three";
-import { SceneGroup } from "vue-threejs-headless";
+import { SceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the offering stands on
@@ -22,7 +22,10 @@ interface Props {
 const { getGroundHeight, landmark } = defineProps<Props>();
 const { position } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
-const geometry = new CapsuleGeometry(OFFERING_STAND_IN_RADIUS, OFFERING_STAND_IN_HEIGHT - OFFERING_STAND_IN_RADIUS * 2);
+const { own } = useSceneOwned();
+const geometry = own(
+  new CapsuleGeometry(OFFERING_STAND_IN_RADIUS, OFFERING_STAND_IN_HEIGHT - OFFERING_STAND_IN_RADIUS * 2),
+);
 </script>
 
 <template>

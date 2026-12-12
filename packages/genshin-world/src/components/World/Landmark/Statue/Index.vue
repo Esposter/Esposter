@@ -7,7 +7,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 import LandmarkPart from "#src/components/World/Landmark/Part/Index.vue";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
 import { createStatueGeometries } from "genshin-engine";
-import { SceneGroup } from "vue-threejs-headless";
+import { SceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the statue stands on
@@ -24,12 +24,13 @@ interface Props {
 const { getGroundHeight, landmark, statue, surfaces } = defineProps<Props>();
 const { heightOffset, position, rotation } = landmark;
 const groundHeight = getGroundHeight(position.x, position.z);
+const { own } = useSceneOwned();
 // Each part of the statue is drawn in the colours its stacks carry, read off its export mesh's textures where each of
 // Their vertices stands, unscaled, and in its own detail
 const statueParts = Object.entries(createStatueGeometries(statue.parts)).map(([part, geometry]) => ({
   color: 0xffffff,
   detail: getWindrisePartDetail(surfaces.Statue, part),
-  geometry,
+  geometry: own(geometry),
 }));
 </script>
 

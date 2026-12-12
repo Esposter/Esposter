@@ -4,7 +4,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 
 import LandmarkPart from "#src/components/World/Landmark/Part/Index.vue";
 import { BoxGeometry } from "three";
-import { SceneGroup } from "vue-threejs-headless";
+import { SceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   arrival: LandmarkArrival;
@@ -19,7 +19,8 @@ interface Props {
 
 const { arrival, getGroundHeight, height, width } = defineProps<Props>();
 const groundHeight = getGroundHeight(arrival.position.x, arrival.position.z);
-const geometry = new BoxGeometry(width, height, width);
+const { own } = useSceneOwned();
+const geometry = own(new BoxGeometry(width, height, width));
 </script>
 
 <template>

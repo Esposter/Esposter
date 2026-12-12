@@ -46,7 +46,7 @@ describe("worldLandmarkStatueScene", () => {
     expect(scene.children).toHaveLength(0);
   });
 
-  test("the statue's part attaches to the group with its part inside, the part casts and receives shadows, and its geometry is disposed when it unmounts", async () => {
+  test("the statue's parts attach to the group with each part inside, the parts cast and receive shadows, and each part's geometry is disposed exactly once when it unmounts", async () => {
     expect.hasAssertions();
 
     const landmark: StatueLandmark = {
@@ -57,6 +57,10 @@ describe("worldLandmarkStatueScene", () => {
       position: { x: 0, z: 0 },
       rotation: 0,
     };
+    const [shaft] = createWindriseStatue().parts;
+
+    assert.exists(shaft);
+
     const { scene, screen } = await mountScene(
       h(StatueScene, {
         getGroundHeight: () => 0,
@@ -66,27 +70,27 @@ describe("worldLandmarkStatueScene", () => {
           lightUniforms: createLightUniforms(),
           rampTexture: new DataTexture(),
         }),
-        statue: createWindriseStatue(),
+        statue: { parts: [shaft, { ...shaft, part: "Head" }] },
         surfaces: createWindriseSurfaces(),
       }),
     );
     const groups = scene.children.filter((child): child is Group => child instanceof Group);
 
     expect(groups).toHaveLength(1);
-    expect(groups[0]?.children).toHaveLength(1);
+    expect(groups[0]?.children).toHaveLength(2);
 
-    const [mesh] = groups[0]?.children ?? [];
+    const meshes = (groups[0]?.children ?? []).filter((child): child is Mesh => child instanceof Mesh);
 
-    assert.instanceOf(mesh, Mesh);
+    expect(meshes).toHaveLength(2);
 
-    const geometryDisposed = vi.spyOn(mesh.geometry, "dispose");
+    const geometryDisposals = meshes.map(({ geometry }) => vi.spyOn(geometry, "dispose"));
 
-    expect(mesh.castShadow).toBe(true);
-    expect(mesh.receiveShadow).toBe(true);
+    expect(meshes.map(({ castShadow }) => castShadow)).toStrictEqual([true, true]);
+    expect(meshes.map(({ receiveShadow }) => receiveShadow)).toStrictEqual([true, true]);
 
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
-    expect(geometryDisposed).toHaveBeenCalledExactlyOnceWith();
+    expect(geometryDisposals.map(({ mock }) => mock.calls.length)).toStrictEqual([1, 1]);
   });
 });

@@ -5,7 +5,7 @@ import type { ToonNodeMaterial } from "genshin-engine";
 
 import LandmarkPart from "#src/components/World/Landmark/Part/Index.vue";
 import { createBuildingParts } from "#src/services/world/createBuildingParts";
-import { SceneGroup } from "vue-threejs-headless";
+import { SceneGroup, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which the building stands on
@@ -24,6 +24,8 @@ const groundHeight = getGroundHeight(position.x, position.z);
 // The building's region kit decides its parts, each drawn in its own colour, from its own kit's palette, which arrived
 // With the building's region
 const buildingParts = createBuildingParts(building, regionPalettes as RegionPaletteMap);
+const { own } = useSceneOwned();
+for (const { geometry } of buildingParts) own(geometry);
 </script>
 
 <template>
