@@ -1,13 +1,13 @@
 // @vitest-environment nuxt
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceProgramSetup from "#src/components/Resource/Program/Setup.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage, ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -39,7 +39,7 @@ describe("resourceProgramSetup", () => {
   test("warns that an anonymous survey's responses cannot be matched to participants", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceProgramSetup, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramSetup, { route: RoutePath.Resource(resourceId) });
     await flushPromises();
 
     expect(component.text()).toContain("Anonymous mode drops participant tokens");

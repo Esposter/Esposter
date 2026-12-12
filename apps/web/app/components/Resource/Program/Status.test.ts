@@ -7,6 +7,7 @@ import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType"
 import { MimeType } from "#shared/models/file/MimeType";
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceProgramStatus from "#src/components/Resource/Program/Status.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
@@ -18,7 +19,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { downloadFile, generateSecretToken, RoutePath, takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { strToU8, unzipSync } from "fflate";
 import { v7 } from "uuid";
@@ -102,7 +102,7 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).toContain(keyValue);
     expect(component.text()).toContain("1 of 1 responded");
@@ -116,7 +116,7 @@ describe("resourceProgramStatus", () => {
 
     setSurveyMode(SurveyResponseMode.Anonymous);
     trpcMsw.program.readProgramStatus.query(() => createStatusResponse(rows, false));
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).toContain("Anonymous mode drops participant tokens");
   });
@@ -130,7 +130,7 @@ describe("resourceProgramStatus", () => {
       if (isFailing) throw TEST_TRPC_ERROR;
       return createStatusResponse([statusRow], false);
     });
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).toContain("The participants could not be loaded.");
     expect(component.text()).not.toContain("No participants yet");
@@ -147,7 +147,7 @@ describe("resourceProgramStatus", () => {
 
     setSurveyMode(SurveyResponseMode.Identified);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).not.toContain("Anonymous mode drops participant tokens");
   });
@@ -158,7 +158,7 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     setStatus(true);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).toContain("at least 1 of 1 responded");
     expect(component.get('[role="meter"]').attributes("aria-valuetext")).toBe("at least 100% responded");
@@ -173,7 +173,7 @@ describe("resourceProgramStatus", () => {
     const participants = [{ keyValue, token: generateSecretToken() }];
     setStatus(false);
     trpcMsw.program.generateProgramParticipants.mutation(() => ({ participants }));
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     const generateButton = findButton(component, "Generate participants");
     // The click's last call is the status re-read after the download, so the test holds until it lands — a test
     // Ending at the download leaves that read in flight past msw's close, and its log races the worker's teardown
@@ -217,7 +217,7 @@ describe("resourceProgramStatus", () => {
     const invite = { keyValue, row: { [keyColumn]: keyValue }, token };
     trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export invites", { emailHtml, invites: [invite], unmatchedCount: 0 });
 
     const [fileName, invitesZip, mimeType] = takeOne(vi.mocked(downloadFile).mock.calls);
@@ -234,7 +234,7 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await findButton(component, "Export invites").trigger("click");
     await confirmExport(component);
     await flushPromises();
@@ -250,7 +250,7 @@ describe("resourceProgramStatus", () => {
 
     trpcMsw.program.readResourceContent.query(() => programContent);
     trpcMsw.program.readProgramStatus.query(() => createStatusResponse([], false));
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await findButton(component, "Export invites").trigger("click");
     await confirmExport(component);
     await flushPromises();
@@ -264,7 +264,7 @@ describe("resourceProgramStatus", () => {
 
     trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export invites", { emailHtml: "", invites: [], unmatchedCount: 0 });
 
     expect(downloadFile).not.toHaveBeenCalled();
@@ -276,7 +276,7 @@ describe("resourceProgramStatus", () => {
 
     trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export reminders", { emailHtml: "", invites: [], unmatchedCount: 0 });
 
     expect(downloadFile).not.toHaveBeenCalled();
@@ -293,7 +293,7 @@ describe("resourceProgramStatus", () => {
     const invite = { keyValue, row: { [keyColumn]: keyValue }, token: generateSecretToken() };
     trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export invites", { emailHtml: "", invites: [invite], unmatchedCount: 2 });
 
     expect(downloadFile).toHaveBeenCalledTimes(1);
@@ -309,7 +309,7 @@ describe("resourceProgramStatus", () => {
     const invite = { keyValue, row: { [keyColumn]: keyValue }, token: generateSecretToken() };
     trpcMsw.program.readResourceContent.query(() => programContent);
     setStatus(false);
-    const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+    const component = await mountSuspendedInHost(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await clickExportWithInvites(component, "Export reminders", {
       emailHtml: "",
       invites: [invite],
