@@ -21,20 +21,22 @@ flowchart TD
 
 ## Key files
 
-| File                                                                                 | Role                                                                         |
-| :----------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-| `packages/genshin-world/src/store/session/session.ts`                                | The session store: the context, the events emitter, the bag and the wallet   |
-| `packages/genshin-world/src/store/session/session.fixture.ts`                        | `startTestWorldSession`, a fresh Pinia with a started session for a suite    |
-| `packages/genshin-world/src/store/session/session.test.ts`                           | The store's start, reads, bag change and stop                                |
-| `packages/genshin-world/src/store/session/session.bench.ts`                          | The cost of a store read against a ref read                                  |
-| `packages/genshin-world/src/store/economy/mail.ts`                                   | The mailbox, the first feature store, reading the session store              |
-| `packages/genshin-world/src/components/World/Session/Index.vue`                      | The session root: starts the stores on setup and stops them on unmount       |
-| `packages/genshin-world/src/composables/useWorldSave.ts`                             | Calls the bag's setter when the save's bag changes                           |
-| `packages/genshin-world/src/composables/useWorldSaveSync.ts`                         | Collects the stores' `toSave` slices into the save                           |
-| `packages/genshin-world/src/store/session/frame.ts`                                  | The per-frame registry: each feature's step, run in slot order               |
-| `packages/genshin-world/src/store/session/frame.test.ts`                             | The slot order of the steps, and the clear when the session stops            |
-| `packages/genshin-world/src/components/World/Session/createSessionDriver.fixture.ts` | The browser driver of a scripted session, with one Pinia for its mounts      |
-| `packages/genshin-world/src/components/World/Session/Index.browser.test.ts`          | The session's browser cases, including a store read empty between two mounts |
+| File                                                                                 | Role                                                                                       |
+| :----------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/store/session/session.ts`                                | The session store: the context, the events emitter, the bag and the wallet                 |
+| `packages/genshin-world/src/store/session/session.fixture.ts`                        | `startTestWorldSession`, a fresh Pinia with a started session for a suite                  |
+| `packages/genshin-world/src/store/session/session.test.ts`                           | The store's start, reads, bag change and stop                                              |
+| `packages/genshin-world/src/store/session/session.bench.ts`                          | The cost of a store read against a ref read                                                |
+| `packages/genshin-world/src/store/economy/mail.ts`                                   | The mailbox, the first feature store, reading the session store                            |
+| `packages/genshin-world/src/components/World/Session/Index.vue`                      | The session root: starts the stores on setup and stops them on unmount                     |
+| `packages/genshin-world/src/composables/useWorldSave.ts`                             | Calls the bag's setter when the save's bag changes                                         |
+| `packages/genshin-world/src/composables/useWorldSaveSync.ts`                         | Collects the stores' `toSave` slices into the save                                         |
+| `packages/genshin-world/src/store/session/frame.ts`                                  | The per-frame registry: each feature's step, run in slot order                             |
+| `packages/genshin-world/src/store/session/frame.test.ts`                             | The slot order of the steps, and the clear when the session stops                          |
+| `packages/genshin-world/src/store/session/partyDown.ts`                              | The party-down registry: each arena's claim in order, game over when none takes the fall   |
+| `packages/genshin-world/src/store/session/partyDown.test.ts`                         | The claims' order, the first to take a fall, the game over fallback, and the clear on stop |
+| `packages/genshin-world/src/components/World/Session/createSessionDriver.fixture.ts` | The browser driver of a scripted session, with one Pinia for its mounts                    |
+| `packages/genshin-world/src/components/World/Session/Index.browser.test.ts`          | The session's browser cases, including a store read empty between two mounts               |
 
 ## Notes
 
