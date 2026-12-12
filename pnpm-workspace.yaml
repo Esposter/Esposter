@@ -43,7 +43,7 @@ catalog:
   "@codemirror/state": ^6.7.6
   "@dxup/nuxt": ^0.5.11
   "@dxup/unimport": ^0.1.2
-  "@fission-ai/openspec": ^2.4.0
+  "@fission-ai/openspec": ^2.4.1
   "@fontsource/signika": ^5.3.1
   "@hpcc-js/wasm-graphviz": ^1.32.1
   "@huggingface/tokenizers": ^0.2.0
@@ -53,8 +53,8 @@ catalog:
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.9.0
   "@kjanat/actionlint": ^1.17.1
-  "@lerna-lite/cli": ^5.9.1
-  "@lerna-lite/publish": ^5.9.1
+  "@lerna-lite/cli": ^5.9.2
+  "@lerna-lite/publish": ^5.9.2
   "@lezer/highlight": ^1.2.5
   "@modelcontextprotocol/sdk": ^1.32.2
   "@nuxt/fonts": ^1.2.2
@@ -87,10 +87,10 @@ catalog:
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
   "@tiptap/vue-3": ^3.35.2
-  "@trpc/client": ^11.36.13
-  "@trpc/server": ^11.36.13
+  "@trpc/client": ^11.36.14
+  "@trpc/server": ^11.36.14
   "@tsdown/css": ^0.23.10
-  "@tsrs/win32-x64": ^7.1.0-rc.3
+  "@tsrs/win32-x64": ^7.1.0-rc.4
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.12
@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.884.0
-  "@vizejs/nuxt": ^0.884.0
-  "@vizejs/unplugin": ^0.884.0
-  "@vizejs/vite-plugin": ^0.884.0
+  "@vizejs/native": ^0.890.0
+  "@vizejs/nuxt": ^0.890.0
+  "@vizejs/unplugin": ^0.890.0
+  "@vizejs/vite-plugin": ^0.890.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -123,7 +123,7 @@ catalog:
   "@vueuse/core": ^15.1.0
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
-  apexcharts: ^8.10.0
+  apexcharts: ^8.10.1
   better-auth: ^1.7.30
   citty: ^0.2.2
   codemirror: ^6.0.2
@@ -183,7 +183,7 @@ catalog:
   three-mesh-bvh: ^0.10.1
   tinybench: ^6.2.5
   tsdown: ^0.23.10
-  tsrs: ^7.1.0-rc.3
+  tsrs: ^7.1.0-rc.4
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
   unocss: ^66.14.0
@@ -192,7 +192,7 @@ catalog:
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.884.0
+  vize: ^0.890.0
   vue: ^3.6.0-rc.19
   vue-router: ^5.7.1
   web-push: ^4.0.0
@@ -232,7 +232,7 @@ overrides:
   # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.12
+  "minimatch@<11.0.1": ^11.0.13
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.3
