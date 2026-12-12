@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import StyledApexChart from "#src/components/Styled/ApexChart.client.vue";
 import { stubApexChartEngine } from "#src/services/styled/stubApexChartEngine.test";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -17,19 +17,20 @@ describe(StyledApexChart, () => {
     expect.hasAssertions();
 
     const { render } = stubApexChartEngine();
-    const component = await mountSuspended(StyledApexChart, { props: { series: [] } });
+    const onLoad = vi.fn<() => void>();
+    const component = await mountSuspendedInHost(StyledApexChart, { attrs: { onLoad }, props: { series: [] } });
     await flushPromises();
 
-    expect(component.emitted("load")).toStrictEqual([[]]);
+    expect(onLoad.mock.calls).toStrictEqual([[]]);
     // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed chart getter is the subject
-    expect(component.vm.getChart()).toBe(takeOne(render.mock.contexts));
+    expect(component.findComponent(StyledApexChart).vm.getChart()).toBe(takeOne(render.mock.contexts));
   });
 
   test("#129 rebuilds the chart when its options change the chart type", async () => {
     expect.hasAssertions();
 
     const { destroy, render, updateOptions } = stubApexChartEngine();
-    const component = await mountSuspended(StyledApexChart, {
+    const component = await mountSuspendedInHost(StyledApexChart, {
       props: { options: { chart: { type: "bar" } }, series: [] },
     });
     await flushPromises();

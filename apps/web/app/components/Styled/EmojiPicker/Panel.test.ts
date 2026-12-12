@@ -4,6 +4,7 @@
 import type { CustomEmoji } from "#src/models/message/emoji/CustomEmoji";
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import StyledEmojiPickerGrid from "#src/components/Styled/EmojiPicker/Grid.vue";
 import StyledEmojiPickerPanel from "#src/components/Styled/EmojiPicker/Panel.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
@@ -16,10 +17,9 @@ import { getEmojiIndex } from "#src/services/message/emoji/getEmojiIndex";
 import { searchEmojis } from "#src/services/message/emoji/searchEmojis";
 import { useEmojiPickerStore } from "#src/store/message/emojiPicker";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, beforeEach, describe, expect, test } from "vitest";
+import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The aria-label is what makes a grid cell identifiable, so selecting on it also asserts every button has one.
 // Scoped to the grid because the rail's categories are aria-labelled buttons as well — they are icon-only, so the
@@ -55,7 +55,7 @@ describe("styledEmojiPickerPanel", () => {
   test("opens on the first category with its emoji rendered, a rail button per category and one tab stop", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel);
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel);
 
     expect(getGridEmojis(component)).toStrictEqual(getCategoryCharacters(EmojiGroup.SmileysAndEmotion));
     expect(component.findAll(RAIL_BUTTON_SELECTOR).map((button) => button.attributes("aria-label"))).toStrictEqual(
@@ -70,7 +70,7 @@ describe("styledEmojiPickerPanel", () => {
   test("replaces the grid with results while a query is running", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel);
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel);
     await component.find("input").setValue("thumbs_up");
 
     expect(getGridEmojis(component)).toStrictEqual(["👍"]);
@@ -79,7 +79,7 @@ describe("styledEmojiPickerPanel", () => {
   test("shows the empty state rather than an empty grid when nothing matches", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel);
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel);
     await component.find("input").setValue("-");
 
     expect(getGridEmojis(component)).toStrictEqual([]);
@@ -94,11 +94,12 @@ describe("styledEmojiPickerPanel", () => {
     const emojiPickerStore = useEmojiPickerStore();
     const { recentEmojiSlugs, skinTone } = storeToRefs(emojiPickerStore);
     skinTone.value = SkinTone.Medium;
-    const component = await mountSuspended(StyledEmojiPickerPanel);
+    const onSelect = vi.fn<(tag: string, record: unknown) => void>();
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, { attrs: { onSelect } });
     await component.find("input").setValue("technologist");
     await component.findComponent(StyledEmojiPickerGrid).find("button[aria-label]").trigger("click");
 
-    expect(component.emitted("select")).toStrictEqual([["🧑🏽‍💻", takeOne(searchEmojis("technologist"))]]);
+    expect(onSelect.mock.calls).toStrictEqual([["🧑🏽‍💻", takeOne(searchEmojis("technologist"))]]);
     expect(recentEmojiSlugs.value).toStrictEqual(["technologist"]);
   });
 
@@ -106,11 +107,15 @@ describe("styledEmojiPickerPanel", () => {
   test("emits a custom emoji as its id tag with its record", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel, { props: { customEmojis: [customEmoji] } });
+    const onSelect = vi.fn<(tag: string, record: unknown) => void>();
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, {
+      attrs: { onSelect },
+      props: { customEmojis: [customEmoji] },
+    });
     await component.find("input").setValue(name);
     await component.findComponent(StyledEmojiPickerGrid).find("button[aria-label]").trigger("click");
 
-    expect(component.emitted("select")).toStrictEqual([[getCustomEmojiTag(customEmoji.id), customEmoji]]);
+    expect(onSelect.mock.calls).toStrictEqual([[getCustomEmojiTag(customEmoji.id), customEmoji]]);
   });
 
   // The room's last emoji can be deleted while the picker sits on its category, so the rail has to fall back with the
@@ -118,7 +123,7 @@ describe("styledEmojiPickerPanel", () => {
   test("falls back to the first category when the active one leaves the rail", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel, { props: { customEmojis: [customEmoji] } });
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, { props: { customEmojis: [customEmoji] } });
     await component.find(`${RAIL_BUTTON_SELECTOR}[aria-label="${ROOM_EMOJI_CATEGORY_TITLE}"]`).trigger("click");
 
     expect(component.find(`${RAIL_BUTTON_SELECTOR}[aria-checked="true"]`).attributes("aria-label")).toBe(
@@ -139,7 +144,7 @@ describe("styledEmojiPickerPanel", () => {
   test("#136 picking a category during a search clears the search and shows that category", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel);
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel);
     await component.find("input").setValue("thumbs_up");
     await component.find(`${RAIL_BUTTON_SELECTOR}[aria-label="${EmojiGroup.AnimalsAndNature}"]`).trigger("click");
 
@@ -154,7 +159,7 @@ describe("styledEmojiPickerPanel", () => {
 
     const smileys = getEmojiIndex().groupEmojisMap.get(EmojiGroup.SmileysAndEmotion);
     assert.exists(smileys);
-    const component = await mountSuspended(StyledEmojiPickerPanel, { attachTo: document.body });
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, { attachTo: document.body });
     const getCell = (index: number) => component.get(`button[data-index="${index}"]`);
     const pressOn = async (index: number, key: string) => {
       await getCell(index).trigger("keydown", { key });
@@ -190,7 +195,7 @@ describe("styledEmojiPickerPanel", () => {
   test("a new result list starts its tab stop at its first emoji", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(StyledEmojiPickerPanel, { attachTo: document.body });
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, { attachTo: document.body });
     const getCell = (index: number) => component.get(`button[data-index="${index}"]`);
     for (let index = 0; index < 15; index++) {
       await getCell(index).trigger("keydown", { key: "ArrowRight" });
@@ -210,11 +215,15 @@ describe("styledEmojiPickerPanel", () => {
     const emojiPickerStore = useEmojiPickerStore();
     const { recentEmojiSlugs, skinTone } = storeToRefs(emojiPickerStore);
     skinTone.value = SkinTone.Medium;
-    const component = await mountSuspended(StyledEmojiPickerPanel, { attachTo: document.body });
+    const onSelect = vi.fn<(tag: string, record: unknown) => void>();
+    const component = await mountSuspendedInHost(StyledEmojiPickerPanel, {
+      attachTo: document.body,
+      attrs: { onSelect },
+    });
     await component.find("input").setValue("technologist");
     await component.get('button[data-index="0"]').trigger("keydown", { key: "Enter" });
 
-    expect(component.emitted("select")).toStrictEqual([["🧑🏽‍💻", takeOne(searchEmojis("technologist"))]]);
+    expect(onSelect.mock.calls).toStrictEqual([["🧑🏽‍💻", takeOne(searchEmojis("technologist"))]]);
     expect(recentEmojiSlugs.value).toStrictEqual(["technologist"]);
   });
 });
