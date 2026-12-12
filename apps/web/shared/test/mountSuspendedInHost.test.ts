@@ -20,7 +20,7 @@ export const mountSuspendedInHost = (
     setup:
       (_props, { attrs, slots }) =>
       () =>
-        h("div", [h(component, attrs, slots)]),
+        h("div", [h(component, { ...attrs }, slots)]),
   });
   return mountSuspended<Component>(host, options);
 };
