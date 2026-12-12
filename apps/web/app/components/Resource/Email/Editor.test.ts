@@ -4,6 +4,7 @@ import { EmailValidationLevel } from "#shared/models/pageBuilder/EmailValidation
 import { PageBuilderDevice } from "#shared/models/pageBuilder/PageBuilderDevice";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceEmailEditor from "#src/components/Resource/Email/Editor.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { createEmailResourceListItem } from "#src/services/emailEditor/createEmailResourceListItem.test";
@@ -12,7 +13,6 @@ import { createEmailButtonSection } from "#src/services/pageBuilder/email/create
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
@@ -44,7 +44,7 @@ describe("resourceEmailEditor", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ message, messages: [{ level: EmailValidationLevel.Strict, message }] }));
-    const component = await mountSuspended(ResourceEmailEditor);
+    const component = await mountSuspendedInHost(ResourceEmailEditor);
     await waitForSynchronizedFunctions();
     await flushPromises();
 
@@ -54,7 +54,7 @@ describe("resourceEmailEditor", () => {
   test("nothing selected asks for a selection", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceEmailEditor);
+    const component = await mountSuspendedInHost(ResourceEmailEditor);
     await waitForSynchronizedFunctions();
     await flushPromises();
 
@@ -73,7 +73,7 @@ describe("resourceEmailEditor", () => {
       () =>
         new EmailEditor({ content: [createEmailButtonSection(undefined)], root: { props: { lang: "", title: "" } } }),
     );
-    const component = await mountSuspended(ResourceEmailEditor);
+    const component = await mountSuspendedInHost(ResourceEmailEditor);
     await waitForSynchronizedFunctions();
     await flushPromises();
 
@@ -86,7 +86,7 @@ describe("resourceEmailEditor", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setDevice } = pageBuilderCanvasStore;
     setDevice(resourceId, PageBuilderDevice.Mobile);
-    const component = await mountSuspended(ResourceEmailEditor);
+    const component = await mountSuspendedInHost(ResourceEmailEditor);
     await waitForSynchronizedFunctions();
     await flushPromises();
     const previewOption = component.findAll('[role="radio"]').find((option) => option.text() === "Preview");
@@ -128,11 +128,11 @@ describe("resourceEmailEditor", () => {
         }),
     );
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(ResourceEmailEditor);
+    const component = await mountSuspendedInHost(ResourceEmailEditor);
     await waitForSynchronizedFunctions();
     await flushPromises();
 
-    await component.trigger("keydown", { key: "Enter" });
+    await component.findComponent(ResourceEmailEditor).trigger("keydown", { key: "Enter" });
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });

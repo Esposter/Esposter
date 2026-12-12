@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceEmailImportDialog from "#src/components/Resource/Email/ImportDialog.vue";
 import { createEmailResourceListItem } from "#src/services/emailEditor/createEmailResourceListItem.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmailImportDialogStore } from "#src/store/emailEditor/importDialog";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -35,7 +35,7 @@ describe("resourceEmailImportDialog", () => {
     const { openImport } = emailImportDialogStore;
     const { isImportOpen } = storeToRefs(emailImportDialogStore);
     openImport(resourceId);
-    const component = await mountSuspended(ResourceEmailImportDialog, { attachTo: document.body });
+    const component = await mountSuspendedInHost(ResourceEmailImportDialog, { attachTo: document.body });
     await component
       .find("textarea")
       .setValue('<mjml><mj-head><mj-include path="a"></mj-include></mj-head><mj-body></mj-body></mjml>');
