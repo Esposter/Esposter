@@ -14,6 +14,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
@@ -30,6 +31,8 @@ export const useWorldSaveSync = ({
   emitSave: (save: GenshinSave) => void;
   getSaveState: () => Parameters<typeof toComposableGenshinSave>[0];
 }) => {
+  const worldSaveStore = useWorldSaveStore();
+  const { toSave: toRegisteredSave } = worldSaveStore;
   const worldAchievementsStore = useWorldAchievementsStore();
   const { toSave: toAchievementsSave } = worldAchievementsStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -65,6 +68,7 @@ export const useWorldSaveSync = ({
   const worldWishStore = useWorldWishStore();
   const { toSave: toWishSave } = worldWishStore;
   const gameSave = computed(() => ({
+    ...toRegisteredSave(),
     ...toAchievementsSave(),
     ...toAdventureRankSave(),
     ...toArchiveSave(),
