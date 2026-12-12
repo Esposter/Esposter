@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ErrorPage from "#src/error.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 // The two states are the whole component: a route that never existed, and a failure that might not repeat. What
@@ -8,7 +8,7 @@ import { describe, expect, test } from "vitest";
 // Is the plain object the server renders the page with, not a `createError` instance, whose deprecated getters hid a
 // Page that read `statusCode` and showed every 404 as a failure
 const mountErrorPage = (status: number, statusText: string) =>
-  mountSuspended(ErrorPage, { props: { error: { status, statusText } } });
+  mountSuspendedInHost(ErrorPage, { props: { error: { status, statusText } } });
 
 describe("errorPage", () => {
   test("offers a missing page only the way home", async () => {
