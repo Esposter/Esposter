@@ -6,13 +6,13 @@ import {
   TEST_ROOT,
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvasNodeToolbar from "#src/components/PageBuilder/Canvas/NodeToolbar.vue";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { TEST_NESTED_TEXT_ID, TEST_SECTION_ID, TEST_WEBPAGE } from "#src/services/pageBuilder/constants.test";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderCanvasNodeToolbar", () => {
@@ -26,7 +26,7 @@ describe("pageBuilderCanvasNodeToolbar", () => {
     setDocument(TEST_ID, webpageKind, { content: [createTestImageNode(TEST_URL, TEST_OTHER_ID)], root: TEST_ROOT });
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderCanvasNodeToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasNodeToolbar, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         kind: webpageKind,
@@ -69,7 +69,7 @@ describe("pageBuilderCanvasNodeToolbar", () => {
     setDocument(TEST_ID, webpageKind, { content: [createTestImageNode(TEST_URL, TEST_OTHER_ID)], root: TEST_ROOT });
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderCanvasNodeToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasNodeToolbar, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         kind: webpageKind,
@@ -97,7 +97,7 @@ describe("pageBuilderCanvasNodeToolbar", () => {
     setDocument(TEST_ID, webpageKind, TEST_WEBPAGE);
     setSelectedNodeId(TEST_ID, TEST_NESTED_TEXT_ID);
 
-    const component = await mountSuspended(PageBuilderCanvasNodeToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasNodeToolbar, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         kind: webpageKind,
@@ -122,7 +122,7 @@ describe("pageBuilderCanvasNodeToolbar", () => {
     setDocument(TEST_ID, webpageKind, { content: [createTestImageNode(TEST_URL, TEST_OTHER_ID)], root: TEST_ROOT });
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderCanvasNodeToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasNodeToolbar, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         isDeleteOpen: true,

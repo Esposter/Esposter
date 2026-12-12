@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensions";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvasTextToolbar from "#src/components/PageBuilder/Canvas/TextToolbar.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -26,7 +26,7 @@ describe("pageBuilderCanvasTextToolbar", () => {
     expect.hasAssertions();
 
     const editor = createFocusedEditor("<p>one two</p>", { from: 1, to: 4 });
-    const component = await mountSuspended(PageBuilderCanvasTextToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextToolbar, {
       props: { editor, position: { left: 0, top: 0 } },
     });
 
@@ -39,7 +39,7 @@ describe("pageBuilderCanvasTextToolbar", () => {
     expect.hasAssertions();
 
     const editor = createFocusedEditor("<p>one two</p>", { from: 1, to: 4 });
-    const component = await mountSuspended(PageBuilderCanvasTextToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextToolbar, {
       props: { editor, position: { left: 0, top: 0 } },
     });
 
@@ -58,7 +58,7 @@ describe("pageBuilderCanvasTextToolbar", () => {
 
     const editor = createFocusedEditor('<p><a href="https://example.com">one</a> two</p>', 2);
     // In the document, since the panel takes a toggle only while it is connected
-    const component = await mountSuspended(PageBuilderCanvasTextToolbar, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextToolbar, {
       attachTo: document.body,
       props: { editor, position: { left: 0, top: 0 } },
     });

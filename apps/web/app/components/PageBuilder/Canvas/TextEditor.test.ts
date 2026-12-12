@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_ROOT } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvasTextEditor from "#src/components/PageBuilder/Canvas/TextEditor.vue";
 import { TEST_ROOT_TEXT_ID, TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -9,7 +10,6 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
 import { useRichTextSuggestionStore } from "#src/store/richTextEditor/suggestion";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
@@ -26,7 +26,7 @@ const mountEditingText = async () => {
     ],
     root: TEST_ROOT,
   });
-  const component = await mountSuspended(PageBuilderCanvasTextEditor, {
+  const component = await mountSuspendedInHost(PageBuilderCanvasTextEditor, {
     props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
   });
   await vi.advanceTimersByTimeAsync(0);
@@ -87,7 +87,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       root: TEST_ROOT,
     });
 
-    const component = await mountSuspended(PageBuilderCanvasTextEditor, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextEditor, {
       props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
     await nextTick();
@@ -114,7 +114,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       root: TEST_ROOT,
     });
     setEditingNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspended(PageBuilderCanvasTextEditor, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextEditor, {
       props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
     await nextTick();
@@ -124,7 +124,7 @@ describe("pageBuilderCanvasTextEditor", () => {
     // Two updates in one session are one history entry
     editor.commands.insertContent("a");
     editor.commands.insertContent("b");
-    await component.trigger("keydown", { key: "Escape" });
+    await component.get("[data-text-editor]").trigger("keydown", { key: "Escape" });
 
     expect(getEditingNodeId(resourceId)).toBe("");
     expect(getDocument(resourceId)?.content).toStrictEqual([
@@ -154,7 +154,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       root: TEST_ROOT,
     });
     const editSession = async (text: string) => {
-      const component = await mountSuspended(PageBuilderCanvasTextEditor, {
+      const component = await mountSuspendedInHost(PageBuilderCanvasTextEditor, {
         props: { kind: webpageKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
       });
       await nextTick();
@@ -162,7 +162,7 @@ describe("pageBuilderCanvasTextEditor", () => {
       assert.exists(editor);
 
       editor.commands.insertContent(text);
-      await component.trigger("keydown", { key: "Escape" });
+      await component.get("[data-text-editor]").trigger("keydown", { key: "Escape" });
       component.unmount();
     };
 
@@ -207,7 +207,7 @@ describe("pageBuilderCanvasTextEditor", () => {
     });
     const { setMergeFieldColumns } = pageBuilderDocumentStore;
     setMergeFieldColumns(resourceId, ["a", "b"]);
-    const component = await mountSuspended(PageBuilderCanvasTextEditor, {
+    const component = await mountSuspendedInHost(PageBuilderCanvasTextEditor, {
       props: { kind: emailKind, nodeId: TEST_ROOT_TEXT_ID, resourceId },
     });
     await vi.advanceTimersByTimeAsync(0);

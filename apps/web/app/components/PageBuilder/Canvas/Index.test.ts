@@ -4,6 +4,7 @@ import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT } from "#shared/services/pageBuilder/constants.test";
 import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";
 import { TEST_ROOT_TEXT_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -12,7 +13,6 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 // Enter begins a text edit through the key commands, which set the edit the way this helper does
@@ -59,7 +59,7 @@ describe("pageBuilderCanvas", () => {
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
       return this.dataset.nodeId ? TEXT_RECT : FRAME_RECT;
     });
-    const component = await mountSuspended(PageBuilderCanvas, {
+    const component = await mountSuspendedInHost(PageBuilderCanvas, {
       attachTo: document.body,
       global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
       props: {
@@ -126,7 +126,7 @@ describe("pageBuilderCanvas", () => {
     const { setDevice } = pageBuilderCanvasStore;
     setDevice(TEST_ID, PageBuilderDevice.Tablet);
 
-    const component = await mountSuspended(PageBuilderCanvas, {
+    const component = await mountSuspendedInHost(PageBuilderCanvas, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         draggedNodeId: "",
@@ -143,7 +143,7 @@ describe("pageBuilderCanvas", () => {
   test("a page with no document draws nothing", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(PageBuilderCanvas, {
+    const component = await mountSuspendedInHost(PageBuilderCanvas, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         draggedNodeId: "",
