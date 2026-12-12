@@ -160,9 +160,9 @@ The sky is held by the same clock, and nothing else in the capture pins it. The 
 
 #### Held frame clock, five runs
 
-The frame clock is held through the load (`performance.now` stands still in an init script, and each settle frame moves it on before the frame runs: `isFrameClockHeld`, `captureScene`). Every figure is `scenes compare` on a fresh worktree at the queue's tip, the captures served from its own source.
+The frame clock is held through the load (`performance.now` stands still in an init script, and each settle frame moves it on before the frame runs: `isFrameClockHeld`, `captureScene`). Every figure is `scenes compare` on a fresh worktree, the captures served from its own source.
 
-- **Untouched, the baseline as written before this change.** LoginScreen 0.0000 in five runs of five, PropsFixture 0.0000. WorldScreen against its baseline 0.1176, 0.2284, 0.2516, 0.2892 and 0.2144 percent. Pairwise, the five WorldScreen captures differ by 0.08 to 0.18 percent (20 to 61 percent of pixels). The brief's 0.0275 LoginScreen reading in three of five runs did not recur here.
+- **Untouched, the baseline as written before this change.** LoginScreen 0.0000 in five runs of five, PropsFixture 0.0000. WorldScreen against its baseline 0.1176, 0.2284, 0.2516, 0.2892 and 0.2144 percent. Pairwise, the five WorldScreen captures differ by 0.08 to 0.18 percent (20 to 61 percent of pixels). No run of this series reads LoginScreen above zero.
 - **Held, with the baseline rewritten from one held run.** LoginScreen 0.0000 and PropsFixture 0.0000 in ten runs of ten. WorldScreen against the rewritten baseline 0.0654, 0.0656, 0.0524, 0.0526 and 0.0007 percent; pairwise 0.0024 to 0.0690 (up to 13.8 percent of pixels). The runs split into two clusters, about 0.065 and about 0.001, and the source of that split is not isolated. Tasks 1.6a to 1.6c stay open.
 - **The bound** `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.1, the smallest round value above the largest run of the fixed load wait series below (0.0952 percent), and the constant's comment says so. LoginScreen and PropsFixture stay at zero.
 - **Environment, not the scene.** Commit 35533ac6d9 made `genshin-interface` build as Vapor, and its dist imports Vapor helpers that Vue 3.6.0-rc.18 does not export, so Node's import of the parity scripts fails (`genshin-world/definitions` reaches the interface root). The captures were run against the pre-Vapor interface dist, copied into the worktree for the Node side only; the parity page itself is served from source. The main checkout's interface dist is that same pre-Vapor build.
@@ -173,19 +173,19 @@ A load step waited for the page's frame request for two seconds at most (`FRAME_
 
 Five runs of the untouched tree against a baseline written by the same harness: LoginScreen 0.0000 and PropsFixture 0.0000 in five of five. WorldScreen 0.0069, 0.0523, 0.0654, 0.0067 and 0.0952 percent (3.9 to 15.4 percent of pixels). The WorldScreen split between about 0.007 and about 0.05 to 0.10 remains and its source is not isolated, so it is the floor this change measured rather than a removed cause. Pairwise, the five WorldScreen captures differ by 0.0008 to 0.0962 percent (0.5 to 16.1 percent of pixels), the largest pairs being run five against runs one and four. The bound stays at 0.1 because the largest run is 0.0952: it is not lowered further, and it is not raised. The largest pair sits at the bound, so a sixth run may read past it, and that is the gate's floor rather than a margin.
 
-#### Desktop compare at the queue's tip
+#### Desktop compare
 
 `genshin:parity scenes compare` on the desktop GPU, from `scripts/` of a worktree at `e72253472f`, against the baselines and the 0.1 WorldScreen bound. LoginScreen reads 0.0000 percent with no pixel differing, PropsFixture 0.0000 percent with no pixel differing, and WorldScreen 0.0455 percent, with 11.57 percent of pixels differing, inside the bound. This is one run, so WorldScreen's run-to-run spread is not yet pinned (task 1.6). The page's console logs `Temporal error: Expected finite integer` from `@vite/client` during the run; the figures above are the scene captures' own.
 
-#### Five pinned runs at the queue's tip
+#### Five pinned runs
 
-Five `scenes compare` runs on the desktop GPU at the queue's tip (`c6badafd21`), each run's captures kept beside the others. Against the baselines, WorldScreen reads 0.0805, 0.0800, 0.0477, 0.0945 and 0.0955 percent (14.90, 14.87, 11.53, 15.33 and 15.52 percent of pixels). LoginScreen and PropsFixture read 0.0000 with no pixel differing in every run, and their captures are byte-identical across the five runs and to their baselines (LoginScreen `82fe30c2`, PropsFixture `36e28207`).
+Five `scenes compare` runs on the desktop GPU at `c6badafd21`, each run's captures kept beside the others. Against the baselines, WorldScreen reads 0.0805, 0.0800, 0.0477, 0.0945 and 0.0955 percent (14.90, 14.87, 11.53, 15.33 and 15.52 percent of pixels). LoginScreen and PropsFixture read 0.0000 with no pixel differing in every run, and their captures are byte-identical across the five runs and to their baselines (LoginScreen `82fe30c2`, PropsFixture `36e28207`).
 
 Pairwise, the five WorldScreen captures differ by 0.0030 to 0.1093 percent. The largest pairs are runs three against four and five, at 0.1093 percent (16.3 percent of pixels), and runs one against three and two against three sit at 0.085 to 0.086. The criterion of task 1.6, every pair under a tenth of the bound, is 0.01, so it is not met. The bound stays at 0.1: the largest run is 0.0955, so 0.1 is still the smallest round bound above every run, and no run of this tree exceeds it.
 
 Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the source of that spread is not isolated, so task 1.6b's pin is not found.
 
-#### Frame time on the queue's tip
+#### Frame time
 
 `genshin:parity scenes bench` on the desktop GPU at `e72253472f`, 600 frames on the real clock at 1920 by 1080, after a three-second warm, with no other run on the GPU during each run. The command stops at PropsFixture, whose bench times out, so LoginScreen and WorldScreen are benched through the same `benchScreen` the command calls, with the command's parameters.
 
@@ -193,7 +193,7 @@ Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the
 - **PropsFixture:** not read. The bench timed out at its 120-second ready wait: `checkSceneRendered` needs the scene context, which only the post pipeline hands up, and the converted fixture does not use that pipeline. The harness cannot bench a `SceneCanvas` scene that renders no post pass.
 - **WorldScreen:** median 13.00 ms (77 fps), slowest tenth 13.50 ms, slowest 31.80 ms; main thread busy 11.4 ms a frame; 5 passes, 214 draw calls, 1.07 million triangles a frame.
 
-- **Earlier reading, not reproduced:** at `c6badafd21`, a LoginScreen run read median 12.20 ms (82 fps), slowest tenth 13.70 ms, slowest 17.10 ms, main thread busy 10.3 ms a frame, 20 passes, 119 draw calls. The Login scene's record reads 3.4 to 4.5 ms, so this reading is well above it. Its cause is not isolated: no recorded run shows that another run held the GPU during it, and the idle-GPU runs above do not reproduce it.
+- **Not reproduced:** a LoginScreen run at `c6badafd21` read median 12.20 ms (82 fps), slowest tenth 13.70 ms, slowest 17.10 ms, main thread busy 10.3 ms a frame, 20 passes, 119 draw calls. The Login scene's record reads 3.4 to 4.5 ms, so this reading is well above it. Its cause is not isolated: no recorded run shows that another run held the GPU during it, and the idle-GPU runs above do not reproduce it.
 
 The sky's write share of a frame is not measured here: it needs a trace of the same frame, which the `genshin-program` change's task 2.3 decides on.
 
@@ -334,32 +334,25 @@ No template slice still in the root meets that rule. Each waits on the composabl
 
 The session root (`packages/genshin-world/src/components/World/Session/Index.vue`) is a hand-written composition root. It builds about sixty composables and stores, and it passes each one the outputs of the others as arguments, in an order it keeps by hand. A concern that moves into a store keeps its start call in the root, and the call still names the values the concern reads, so moving a concern does not shorten the root by the concern's size. Four structures hold the tangle together. Each has its own fix, and the fixes run in the order given after the table.
 
-| Structure                | What it is now                                                                                                                                                                                                                                                                    | What unties it                                                                                                                                                                                                                |
-| :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wiring by argument       | A unit's start call takes the outputs of other units, in a root order kept by hand.                                                                                                                                                                                               | Each store declares the stores it reads at its own setup root, so the root holds no wiring lines.                                                                                                                             |
-| The save hub             | `useWorldSave` owns about thirty keys, among them the tips' shown and queued ids, the cleared camps, the cleared domain ids, the boss defeats, the enemy respawns, the home and offering progress, the namecard and the birthday. Every feature with its own slice depends on it. | Each feature owns its slice and registers a `toSave`, and the collector keeps only the keys that no feature owns.                                                                                                             |
-| One back-edge in a cycle | Combat's `onPartyDown` callback branches on the trial and domain arenas and otherwise ends the game. The domain composable takes combat's `kitEffectState`, `queueBossAttacks` and `random`.                                                                                      | The arenas register their party-down claims with a registry store, and combat reads the registry and dispatches a team's fall to it. The game-over screen is the fallback. Combat names no arena, and the arenas read combat. |
-| Start-built members      | Combat's members built at start read the static tables, the stamina maximum and the bonus lines as arguments. A placeholder or a forwarding wrapper fills any value not yet known.                                                                                                | The tables sit in one store the root fills first, which the stores read by dot, so a member built at start is valid by construction.                                                                                          |
+| Structure                | What it is now                                                                                                                                                                                                               | What unties it                                                                                                                                                                                                                |
+| :----------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wiring by argument       | The root still passes some units the outputs of others, in an order kept by hand. The trials' start takes the character body, and the composable calls take values the root holds.                                           | Each store declares the stores it reads at its own setup root, so the root holds no wiring lines.                                                                                                                             |
+| The save hub             | `useWorldSave` is gone. `useWorldSaveSync` collects the `toSave` slices that the feature stores register, and the root passes it, through `getSaveState`, the values that no store holds yet.                                | Each feature owns its slice and registers a `toSave`, and the collector keeps only the keys that no feature owns.                                                                                                             |
+| One back-edge in a cycle | Combat hands a team's fall to the party-down store, which runs the claims the trial and domain stores registered, and otherwise opens the game over screen. Combat names no arena, and the domain store reads combat by dot. | The arenas register their party-down claims with a registry store, and combat reads the registry and dispatches a team's fall to it. The game-over screen is the fallback. Combat names no arena, and the arenas read combat. |
+| Start-built members      | Combat is built at setup from the tables, party and frame stores, and its `start` takes no argument: it rebuilds the kit context in place.                                                                                   | The tables sit in one store the root fills first, which the stores read by dot, so a member built at start is valid by construction.                                                                                          |
 
-The dependency edges today, and once the fixes land, are drawn together below. Only the edges that carry the hub and the cycle are drawn.
+The dependency edges the code holds now are drawn below. Only the edges that carry the hub and the cycle are drawn, and the cycle is broken: combat names no arena, and the domain store reads combat.
 
 ```mermaid
 flowchart LR
-  subgraph Today
-    RootNow["Session root"] -->|"starts with ten values"| CombatNow["Combat"]
-    CombatNow -->|"onPartyDown names the arenas"| ArenasNow["Trial and domain arenas"]
-    ArenasNow -->|"takes kitEffectState, queueBossAttacks and random"| CombatNow
-    RootNow -->|"save sync collects about thirty keys"| HubNow["useWorldSave hub"]
-    FeatureNow["Feature with its own slice"] -->|"reads and writes its slice"| HubNow
-  end
-  subgraph Target
-    RootNext["Session root"] -->|"starts and stops"| StoresNext["Stores"]
-    ArenasNext["Trial and domain stores"] -->|"read combat's outputs"| CombatNext["Combat store"]
-    ArenasNext -->|"register a party-down claim"| RegistryNext["Party-down registry store"]
-    CombatNext -->|"read the registry and dispatch a team's fall"| RegistryNext
-    TablesNext["Static table store"] -->|"read by dot at setup root"| CombatNext
-    FeatureNext["Feature store"] -->|"exposes toSave"| CollectorNext["Save collector"]
-  end
+  RootNow["Session root"] -->|"passes the values no store holds yet"| SaveNow["Save sync"]
+  FeatureNow["Feature store"] -->|"exposes toSave"| SaveNow
+  RootNow -->|"passes the character body"| TrialNow["Trial store"]
+  TablesNow["Tables store"] -->|"read by dot at setup root"| CombatNow["Combat store"]
+  CombatNow -->|"dispatches a team's fall"| RegistryNow["Party-down store"]
+  TrialNow -->|"registers a party-down claim"| RegistryNow
+  DomainNow["Domain store"] -->|"registers a party-down claim"| RegistryNow
+  DomainNow -->|"reads combat's outputs by dot"| CombatNow
 ```
 
 The fixes run in five sub-tasks under task 1.5 in `tasks.md`, one at a time, and each lands on its own:
