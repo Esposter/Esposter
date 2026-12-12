@@ -52,7 +52,7 @@ A building SHALL be merged into one geometry per material, so that it is drawn i
 #### Scenario: Building is drawn
 
 - **WHEN** a building is drawn
-- **THEN** it takes three draws, one for each material (the `BuildingKit.Liyue` entry of `BuildingKitPartsMap` in `packages/genshin-world/src/services/world/BuildingKitPartsMap.ts` returns three parts, and `buildingMeshes` in `packages/genshin-world/src/components/World/Landmark/Building/Index.vue` makes one mesh of each)
+- **THEN** it takes three draws, one for each material (the `BuildingKit.Liyue` entry of `BuildingKitPartsMap` in `packages/genshin-world/src/services/world/BuildingKitPartsMap.ts` returns three parts, and the `SceneMesh` loop over `buildingParts` in `packages/genshin-world/src/components/World/Landmark/Building/Index.vue` draws one mesh of each)
 
 ### Requirement: Palette hues
 
