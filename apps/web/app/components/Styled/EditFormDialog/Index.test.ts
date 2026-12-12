@@ -16,7 +16,7 @@ describe("styledEditFormDialog", () => {
   const name = "a";
   // Raw, as a prop hands it over: the mount would otherwise proxy it deeply, which a schema does not survive
   const schema = markRaw(z.object({ name: z.string() }));
-  const mountDialog = (isDirty: boolean) => {
+  const mountDialog = (isDirty: boolean, isParentAnswering = true) => {
     const onClose = vi.fn<() => void>();
     const onUpdateModelValue = vi.fn<(isOpen: boolean) => void>();
     const component = mountInHost(StyledEditFormDialog, {
@@ -30,11 +30,16 @@ describe("styledEditFormDialog", () => {
         modelValue: true,
         name,
         onClose,
-        // The parent answers the update as a v-model does, so the dialog closes as it does under a bare mount
-        "onUpdate:modelValue": async (value: boolean) => {
-          onUpdateModelValue(value);
-          await component.setProps({ modelValue: value });
-        },
+        // A listener turns off the dialog's own close, so a parent must answer the update to close it.
+        // With none, the dialog closes itself
+        ...(isParentAnswering
+          ? {
+              "onUpdate:modelValue": async (value: boolean) => {
+                onUpdateModelValue(value);
+                await component.setProps({ modelValue: value });
+              },
+            }
+          : {}),
         save: noop,
         schema,
         title: name,
@@ -69,6 +74,19 @@ describe("styledEditFormDialog", () => {
 
     expect(onUpdateModelValue.mock.calls).toStrictEqual(updates);
     expect(openDialogs).toHaveLength(openDialogCount);
+  });
+
+  // With no parent answering, the close is the dialog's own, so a dialog that only emits would stay open
+  test("closes itself when there is nothing to lose and no parent answers", async () => {
+    expect.hasAssertions();
+
+    const { component } = mountDialog(false, false);
+    await flushPromises();
+    await component.get('[aria-label="Close"]').trigger("click");
+    await flushPromises();
+    const openDialogs = component.findAll<HTMLDialogElement>("dialog").filter(({ element }) => element.open);
+
+    expect(openDialogs).toHaveLength(0);
   });
 
   // A close resets the item once the dialog has left, so a reopen inside the leave would otherwise lose it

@@ -27,6 +27,24 @@ describe("uiPopover", () => {
       expect(panel.attributes("aria-label")).toBe(label);
     });
 
+    // No parent answers the update, so the panel closes itself: a component that only emits would leave it open
+    test("closes on Escape by itself, with focus back on its trigger, when no parent answers", async () => {
+      expect.hasAssertions();
+
+      const component = mountInHost(UiPopover, { attachTo: document.body, props: { label }, slots });
+      await component.setProps({ isOpen: true });
+      await flushPromises();
+      const trigger = component.get("button");
+
+      expect(trigger.attributes("aria-expanded")).toBe("true");
+
+      await component.get('[role="dialog"]').trigger("keydown", { key: "Escape" });
+      await flushPromises();
+
+      expect(trigger.attributes("aria-expanded")).toBe("false");
+      expect(document.activeElement).toBe(trigger.element);
+    });
+
     test("opens from its model, and closes on Escape with focus back on its trigger", async () => {
       expect.hasAssertions();
 
