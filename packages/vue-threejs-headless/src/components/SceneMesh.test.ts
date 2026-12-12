@@ -38,4 +38,33 @@ describe("sceneMesh", () => {
     expect(geometryDisposed).not.toHaveBeenCalled();
     expect(materialDisposed).not.toHaveBeenCalled();
   });
+
+  test("a withdrawn geometry or material is no longer drawn, and is not disposed", async () => {
+    expect.hasAssertions();
+
+    const geometry = new BoxGeometry();
+    const material = new MeshBasicMaterial();
+    const geometryDisposed = vi.spyOn(geometry, "dispose");
+    const materialDisposed = vi.spyOn(material, "dispose");
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, geometry, material, show: true },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    await wrapper.setProps({ geometry: undefined, material: undefined });
+    await nextTick();
+
+    expect(mesh.geometry).not.toBe(geometry);
+    expect(mesh.material).not.toBe(material);
+    expect(geometryDisposed).not.toHaveBeenCalled();
+    expect(materialDisposed).not.toHaveBeenCalled();
+  });
 });

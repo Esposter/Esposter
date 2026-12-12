@@ -8,8 +8,8 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  geometry: BufferGeometry;
-  material: Material;
+  geometry?: BufferGeometry | undefined;
+  material?: Material | undefined;
   show?: boolean | undefined;
 }
 

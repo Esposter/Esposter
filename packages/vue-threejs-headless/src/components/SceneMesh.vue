@@ -19,17 +19,19 @@ interface Props extends SceneTransform {
 defineSlots<{ default: () => unknown }>();
 const { geometry, isVisible = true, material, position, renderOrder, rotation, scale } = defineProps<Props>();
 const mesh = new Mesh();
+// A handed resource that is withdrawn falls back to the mesh's own, so the mesh stops drawing what it no longer holds
+const { geometry: ownGeometry, material: ownMaterial } = mesh;
 watch(
   () => geometry,
   (next) => {
-    if (next) mesh.geometry = next;
+    mesh.geometry = next ?? ownGeometry;
   },
   { immediate: true },
 );
 watch(
   () => material,
   (next) => {
-    if (next) mesh.material = next;
+    mesh.material = next ?? ownMaterial;
   },
   { immediate: true },
 );
