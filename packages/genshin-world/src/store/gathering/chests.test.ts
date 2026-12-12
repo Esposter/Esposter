@@ -183,7 +183,7 @@ describe(useWorldChestsStore, () => {
   const area: ExplorationArea = { areaId: AREA_ID, doings: [], reputationRatio: 0, total: 100 };
   // The area's progress, counted the way the world counts its doings: the chests placed and the ids recorded as opened
   const countAreaExploration = () => {
-    const { placedDoings, recordedDoingIds } = useWorldDoings({ monumentPlaces: [], timeTrialPlaces: [] });
+    const { placedDoings, recordedDoingIds } = useWorldDoings();
 
     return placeExplorationDoings([area], catalogue, placedDoings.value).map((placedArea) =>
       computeExplorationProgress(placedArea, computeExploredDoingIds(placedArea, [], recordedDoingIds.value)),

@@ -746,7 +746,7 @@ startSpiralAbyss({
 });
 onUnmounted(stopSpiralAbyss);
 // The doings the world places and the ids the save records of them as done, which each area's exploration counts
-const { placedDoings, recordedDoingIds } = useWorldDoings({ monumentPlaces, timeTrialPlaces });
+const { placedDoings, recordedDoingIds } = useWorldDoings();
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();

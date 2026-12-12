@@ -1,16 +1,17 @@
 import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
-import type { WorldDoingsOptions } from "#src/models/exploration/WorldDoingsOptions";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 // The doings the world places and the ids the save records of them as done, which the exploration of each area counts
-export const useWorldDoings = ({ monumentPlaces, timeTrialPlaces }: WorldDoingsOptions) => {
+export const useWorldDoings = () => {
+  const worldTablesStore = useWorldTablesStore();
   const worldCampsStore = useWorldCampsStore();
   const { clearedCamps } = storeToRefs(worldCampsStore);
   const worldChestsStore = useWorldChestsStore();
@@ -24,9 +25,10 @@ export const useWorldDoings = ({ monumentPlaces, timeTrialPlaces }: WorldDoingsO
   const placedDoings = computed<PlacedDoing[]>(() => [
     ...worldChestPlaces.value.map(({ id, position }) => ({ id, kind: ExplorationKind.Chest, position })),
     ...oculusPlaces.value.map(({ id, position }) => ({ id, kind: ExplorationKind.Oculus, position })),
-    ...[...monumentPlaces.filter(({ monument }) => monument !== undefined), ...timeTrialPlaces].map(
-      ({ id, position }) => ({ id, kind: ExplorationKind.Puzzle, position }),
-    ),
+    ...[
+      ...worldTablesStore.monumentPlaces.filter(({ monument }) => monument !== undefined),
+      ...worldTablesStore.timeTrialPlaces,
+    ].map(({ id, position }) => ({ id, kind: ExplorationKind.Puzzle, position })),
     ...puzzleSeelies.value.map(({ court, id }) => ({ id, kind: ExplorationKind.Puzzle, position: court })),
     ...clearedCamps.value.map(({ id, position }) => ({ id, kind: ExplorationKind.Camp, position })),
   ]);
