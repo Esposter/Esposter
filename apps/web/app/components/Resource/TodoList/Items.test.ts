@@ -4,12 +4,12 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceTodoListItems from "#src/components/Resource/TodoList/Items.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -42,7 +42,7 @@ describe("resourceTodoListItems", () => {
     const todoListStore = useTodoListStore();
     const { searchQuery } = storeToRefs(todoListStore);
     searchQuery.value = "  ";
-    const wrapper = await mountSuspended(ResourceTodoListItems);
+    const wrapper = await mountSuspendedInHost(ResourceTodoListItems);
     await flushPromises();
 
     expect(wrapper.find(`[aria-label="${itemName}"]`).exists()).toBe(true);
@@ -54,7 +54,7 @@ describe("resourceTodoListItems", () => {
 
     const { promise, resolve } = Promise.withResolvers<ResourceInResource>();
     trpcMsw.todoList.saveResourceContent.mutation(() => promise);
-    const wrapper = await mountSuspended(ResourceTodoListItems);
+    const wrapper = await mountSuspendedInHost(ResourceTodoListItems);
     await wrapper.get(`[aria-label="${itemName}"]`).trigger("click");
     await flushPromises();
     const completedNames = wrapper
