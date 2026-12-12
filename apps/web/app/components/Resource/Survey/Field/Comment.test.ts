@@ -1,12 +1,12 @@
 // @vitest-environment happy-dom
-import type { SurveyCommentNode } from "vue-survey-engine-headless";
+import type { SurveyAnswerValue, SurveyCommentNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import SurveyFieldComment from "#src/components/Resource/Survey/Field/Comment.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { surveyCommentNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldComment", () => {
@@ -24,7 +24,7 @@ describe("resourceSurveyFieldComment", () => {
       expect.hasAssertions();
 
       const node = createNode();
-      const component = mount(SurveyFieldComment, { props: { error: "", isDisabled: false, node } });
+      const component = mountInHost(SurveyFieldComment, { props: { error: "", isDisabled: false, node } });
       const control = component.get("textarea");
 
       expect(component.get(`label[for="${control.attributes("id")}"]`).text()).toBe(title);
@@ -34,18 +34,21 @@ describe("resourceSurveyFieldComment", () => {
     test("answers with the text typed, and no answer once it is emptied", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldComment, { props: { error: "", isDisabled: false, node: createNode() } });
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldComment, {
+        props: { error: "", isDisabled: false, node: createNode(), "onUpdate:modelValue": onUpdateModelValue },
+      });
       const control = component.get("textarea");
       await control.setValue("a");
       await control.setValue("");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([["a"], [undefined]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([["a"], [undefined]]);
     });
 
     test("shows its error beside it and marks it invalid", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldComment, { props: { error, isDisabled: false, node: createNode() } });
+      const component = mountInHost(SurveyFieldComment, { props: { error, isDisabled: false, node: createNode() } });
 
       expect(component.get('[role="alert"]').text()).toBe(error);
       expect(component.get("textarea").attributes("aria-invalid")).toBe("true");

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceSurveyFieldShell from "#src/components/Resource/Survey/Field/Shell.vue";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { surveyTextNodePropsSchema } from "vue-survey-engine-headless";
@@ -13,7 +13,7 @@ describe("resourceSurveyFieldShell", () => {
   const error = "message";
   const title = "title";
   const mountShell = (props: { description?: string; error?: string; isRequired?: boolean } = {}) =>
-    mount(ResourceSurveyFieldShell, {
+    mountInHost(ResourceSurveyFieldShell, {
       props: {
         error: props.error ?? "",
         question: {

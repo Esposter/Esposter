@@ -1,15 +1,16 @@
 // @vitest-environment happy-dom
 import type { SurveyAnswerValue, SurveyRatingNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceSurveyFieldRating from "#src/components/Resource/Survey/Field/Rating.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { SURVEY_SMILEY_MEANINGS } from "#src/services/resource/survey/constants";
 import { UiIconMap } from "#src/services/ui/UiIconMap";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { SurveyNodeType, surveyRatingNodePropsSchema, SurveyRatingType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldRating", () => {
@@ -31,7 +32,7 @@ describe("resourceSurveyFieldRating", () => {
     test("is a named radio group of as many steps as its scale counts", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const component = mountInHost(ResourceSurveyFieldRating, {
         props: { error: "", isDisabled: false, modelValue: undefined, node },
       });
       await flushPromises();
@@ -43,7 +44,7 @@ describe("resourceSurveyFieldRating", () => {
     test("names its steps from the first step of a scale that starts at zero", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const component = mountInHost(ResourceSurveyFieldRating, {
         props: {
           error: "",
           isDisabled: false,
@@ -59,28 +60,25 @@ describe("resourceSurveyFieldRating", () => {
     test("answers with the step clicked", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>((modelValue) =>
+        component.setProps({ modelValue }),
+      );
+      const component = mountInHost(ResourceSurveyFieldRating, {
         attachTo: document.body,
-        props: {
-          error: "",
-          isDisabled: false,
-          modelValue: 1,
-          node,
-          "onUpdate:modelValue": (modelValue: SurveyAnswerValue | undefined) => component.setProps({ modelValue }),
-        },
+        props: { error: "", isDisabled: false, modelValue: 1, node, "onUpdate:modelValue": onUpdateModelValue },
       });
       await flushPromises();
       const [, second] = component.findAll('[role="radio"]');
       await second?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[2]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(2);
     });
 
     test("draws a star for each step, the steps up to its answer filled", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const component = mountInHost(ResourceSurveyFieldRating, {
         props: { error: "", isDisabled: false, modelValue: 3, node: createNode(SurveyRatingType.Stars, 5) },
       });
       await flushPromises();
@@ -102,7 +100,7 @@ describe("resourceSurveyFieldRating", () => {
     test("draws one face per step from the angriest at the first to the happiest at the last, the chosen one in the accent", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const component = mountInHost(ResourceSurveyFieldRating, {
         props: { error: "", isDisabled: false, modelValue: 4, node: createNode(SurveyRatingType.Smileys, 5) },
       });
       await flushPromises();
@@ -124,7 +122,7 @@ describe("resourceSurveyFieldRating", () => {
     test("shows its error beside the scale and marks the group invalid", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldRating, {
+      const component = mountInHost(ResourceSurveyFieldRating, {
         props: { error, isDisabled: false, modelValue: undefined, node },
       });
       await flushPromises();

@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import type { SurveyAnswerValue, SurveyButtonGroupNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceSurveyFieldButtonGroup from "#src/components/Resource/Survey/Field/ButtonGroup.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { surveyButtonGroupNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldButtonGroup", () => {
@@ -27,7 +28,7 @@ describe("resourceSurveyFieldButtonGroup", () => {
     test("is a named radio group that holds the chosen value", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldButtonGroup, {
+      const component = mountInHost(ResourceSurveyFieldButtonGroup, {
         props: { error: "", isDisabled: false, modelValue: 2, node },
       });
       await flushPromises();
@@ -40,28 +41,25 @@ describe("resourceSurveyFieldButtonGroup", () => {
     test("answers with the choice clicked", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldButtonGroup, {
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>((modelValue) =>
+        component.setProps({ modelValue }),
+      );
+      const component = mountInHost(ResourceSurveyFieldButtonGroup, {
         attachTo: document.body,
-        props: {
-          error: "",
-          isDisabled: false,
-          modelValue: 1,
-          node,
-          "onUpdate:modelValue": (modelValue: SurveyAnswerValue | undefined) => component.setProps({ modelValue }),
-        },
+        props: { error: "", isDisabled: false, modelValue: 1, node, "onUpdate:modelValue": onUpdateModelValue },
       });
       await flushPromises();
       const [, second] = component.findAll('[role="radio"]');
       await second?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[2]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(2);
     });
 
     test("shows its error beside the group and marks the group invalid", async () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldButtonGroup, {
+      const component = mountInHost(ResourceSurveyFieldButtonGroup, {
         props: { error, isDisabled: false, modelValue: undefined, node },
       });
       await flushPromises();

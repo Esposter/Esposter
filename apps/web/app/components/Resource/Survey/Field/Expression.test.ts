@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import type { SurveyExpressionNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceSurveyFieldExpression from "#src/components/Resource/Survey/Field/Expression.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { mount } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import {
@@ -32,7 +32,7 @@ describe("resourceSurveyFieldExpression", () => {
     test("is named by its title and shows its value rounded to the places its format keeps", () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldExpression, {
+      const component = mountInHost(ResourceSurveyFieldExpression, {
         props: {
           error: "",
           isDisabled: true,
@@ -49,7 +49,7 @@ describe("resourceSurveyFieldExpression", () => {
     test("shows its value as it is while no format is chosen", () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldExpression, {
+      const component = mountInHost(ResourceSurveyFieldExpression, {
         props: {
           error: "",
           isDisabled: true,
@@ -64,7 +64,7 @@ describe("resourceSurveyFieldExpression", () => {
     test("shows nothing while it holds no value", () => {
       expect.hasAssertions();
 
-      const component = mount(ResourceSurveyFieldExpression, {
+      const component = mountInHost(ResourceSurveyFieldExpression, {
         props: {
           error: "",
           isDisabled: true,

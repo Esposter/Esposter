@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
-import type { SurveyBooleanNode } from "vue-survey-engine-headless";
+import type { SurveyAnswerValue, SurveyBooleanNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import SurveyFieldBoolean from "#src/components/Resource/Survey/Field/Boolean.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { SurveyBooleanDisplayStyle, surveyBooleanNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldBoolean", () => {
@@ -23,7 +24,10 @@ describe("resourceSurveyFieldBoolean", () => {
     test("is a switch named by the question's title that answers true when pressed", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldBoolean, { props: { error: "", isDisabled: false, node: createNode() } });
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldBoolean, {
+        props: { error: "", isDisabled: false, node: createNode(), "onUpdate:modelValue": onUpdateModelValue },
+      });
       const control = component.get('[role="switch"]');
       const labelledBy = control.attributes("aria-labelledby");
 
@@ -32,14 +36,20 @@ describe("resourceSurveyFieldBoolean", () => {
       await control.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[true]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(true);
     });
 
     test("is a radio group named by the question's title whose two options answer booleans", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldBoolean, {
-        props: { error: "", isDisabled: false, node: createNode(SurveyBooleanDisplayStyle.Radio) },
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldBoolean, {
+        props: {
+          error: "",
+          isDisabled: false,
+          node: createNode(SurveyBooleanDisplayStyle.Radio),
+          "onUpdate:modelValue": onUpdateModelValue,
+        },
       });
       const [, no] = component.findAll('[role="radio"]');
 
@@ -48,13 +58,13 @@ describe("resourceSurveyFieldBoolean", () => {
       await no?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(false);
     });
 
     test("shows its error beside it and marks the switch invalid", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldBoolean, { props: { error, isDisabled: false, node: createNode() } });
+      const component = mountInHost(SurveyFieldBoolean, { props: { error, isDisabled: false, node: createNode() } });
 
       expect(component.get('[role="alert"]').text()).toBe(error);
       expect(component.get('[role="switch"]').attributes("aria-invalid")).toBe("true");

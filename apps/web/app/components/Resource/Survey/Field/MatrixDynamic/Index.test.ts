@@ -2,13 +2,14 @@
 import type { DOMWrapper } from "@vue/test-utils";
 import type { SurveyAnswerValue, SurveyMatrixColumn, SurveyMatrixDynamicNode } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import ResourceSurveyFieldMatrixDynamic from "#src/components/Resource/Survey/Field/MatrixDynamic/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { takeOne } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import {
   MATRIX_CELL_RATING_COUNT,
   SurveyMatrixCellType,
@@ -17,20 +18,17 @@ import {
 } from "vue-survey-engine-headless";
 
 const mountMatrixDynamic = (node: SurveyMatrixDynamicNode, modelValue?: SurveyAnswerValue, error = "") => {
-  const component = mount(ResourceSurveyFieldMatrixDynamic, {
-    props: {
-      error,
-      isDisabled: false,
-      modelValue,
-      node,
-      "onUpdate:modelValue": (answer?: SurveyAnswerValue) => component.setProps({ modelValue: answer }),
-    },
+  const onUpdateModelValue = vi.fn<(answer?: SurveyAnswerValue) => void>((answer) =>
+    component.setProps({ modelValue: answer }),
+  );
+  const component = mountInHost(ResourceSurveyFieldMatrixDynamic, {
+    props: { error, isDisabled: false, modelValue, node, "onUpdate:modelValue": onUpdateModelValue },
   });
-  return component;
+  return { component, onUpdateModelValue };
 };
 
 const getLabelText = (
-  component: ReturnType<typeof mountMatrixDynamic>,
+  component: ReturnType<typeof mountMatrixDynamic>["component"],
   element: Pick<DOMWrapper<Element>, "attributes">,
 ) => {
   const labelledBy = element.attributes("aria-labelledby");
@@ -39,7 +37,7 @@ const getLabelText = (
   return component.get(`[id="${labelledBy}"]`).text();
 };
 
-const findButton = (component: ReturnType<typeof mountMatrixDynamic>, text: string) => {
+const findButton = (component: ReturnType<typeof mountMatrixDynamic>["component"], text: string) => {
   const button = component.findAll("button").find((item) => item.text() === text);
   assert.exists(button);
 
@@ -85,7 +83,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("is a table captioned by its title, with one row of cells per answer row", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 0, 2));
+      const { component } = mountMatrixDynamic(createNode(1, 0, 2));
 
       expect(component.get("caption").text()).toBe(label);
       expect(component.findAll("tbody tr")).toHaveLength(1);
@@ -94,7 +92,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("adds and removes rows only within its bounds", async () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 1, 2));
+      const { component } = mountMatrixDynamic(createNode(1, 1, 2));
 
       expect(component.get('[aria-label="Remove row"]').attributes("disabled")).toBe("");
       expect(findButton(component, "Add row").attributes("disabled")).toBeUndefined();
@@ -102,7 +100,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
       await findButton(component, "Add row").trigger("click");
       await flushPromises();
 
-      expect(component.props("modelValue")).toStrictEqual([{}, {}]);
+      expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([{}, {}]);
       expect(component.get('[aria-label="Remove row"]').attributes("disabled")).toBeUndefined();
       expect(findButton(component, "Add row").attributes("disabled")).toBe("");
     });
@@ -110,35 +108,39 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("writes a text cell's answer into the record of its row", async () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 0, 2));
+      const { component, onUpdateModelValue } = mountMatrixDynamic(createNode(1, 0, 2));
       await component.get("input").setValue(value);
 
-      expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")).toStrictEqual([[[{ [columnName]: value }]]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith([{ [columnName]: value }]);
     });
 
     test("draws a comment cell as a box of two rows, and writes its text into its row", async () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Comment)]));
+      const { component, onUpdateModelValue } = mountMatrixDynamic(
+        createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Comment)]),
+      );
       await component.get("textarea").setValue(value);
 
       expect(component.get("textarea").attributes("rows")).toBe("2");
-      expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")).toStrictEqual([[[{ [columnName]: value }]]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith([{ [columnName]: value }]);
     });
 
     test("removes a row by its remove button, leaving the other rows in their order", async () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(2, 0, 2), [{ [columnName]: "x" }, { [columnName]: value }]);
+      const { component } = mountMatrixDynamic(createNode(2, 0, 2), [{ [columnName]: "x" }, { [columnName]: value }]);
       await takeOne(component.findAll('[aria-label="Remove row"]'), 0).trigger("click");
 
-      expect(component.props("modelValue")).toStrictEqual([{ [columnName]: value }]);
+      expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([
+        { [columnName]: value },
+      ]);
     });
 
     test("names a rating cell's steps from one, one for each step of its scale", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]));
+      const { component } = mountMatrixDynamic(createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]));
 
       expect(component.findAll('[role="radio"]').map((step) => step.text())).toStrictEqual(
         Array.from({ length: MATRIX_CELL_RATING_COUNT }, (_value, index) => String(index + 1)),
@@ -149,16 +151,18 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
       expect.hasAssertions();
 
       const step = 3;
-      const component = mountMatrixDynamic(createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]));
+      const { component, onUpdateModelValue } = mountMatrixDynamic(
+        createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]),
+      );
       await takeOne(component.findAll('[role="radio"]'), step - 1).trigger("click");
 
-      expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")).toStrictEqual([[[{ [columnName]: step }]]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith([{ [columnName]: step }]);
     });
 
     test("marks a required column's header, and gives its text and dropdown cells aria-required", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(
+      const { component } = mountMatrixDynamic(
         createNode(1, 0, 2, [
           { cellType: SurveyMatrixCellType.Text, choices: [], isRequired: true, name: "a", title: "a" },
           {
@@ -179,7 +183,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("names a required column's checkbox, boolean and rating cells by its header, which carries the word, and gives none aria-required", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(
+      const { component } = mountMatrixDynamic(
         createNode(1, 0, 2, [
           {
             cellType: SurveyMatrixCellType.Checkbox,
@@ -204,7 +208,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("leaves an optional column's header and cells unmarked", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(
+      const { component } = mountMatrixDynamic(
         createNode(1, 0, 2, [
           { cellType: SurveyMatrixCellType.Text, choices: [], isRequired: false, name: "a", title: "a" },
           {
@@ -225,7 +229,7 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     test("shows its error beside the table, which describes itself by it, and marks each cell invalid", () => {
       expect.hasAssertions();
 
-      const component = mountMatrixDynamic(createNode(1, 0, 2), undefined, message);
+      const { component } = mountMatrixDynamic(createNode(1, 0, 2), undefined, message);
       const alert = component.get('[role="alert"]');
 
       expect(alert.text()).toBe(message);
@@ -238,12 +242,14 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
   test("a disabled rating cell keeps its answer, which a press does not change", async () => {
     expect.hasAssertions();
 
-    const component = mount(ResourceSurveyFieldMatrixDynamic, {
+    const onUpdateModelValue = vi.fn<(answer?: SurveyAnswerValue) => void>();
+    const component = mountInHost(ResourceSurveyFieldMatrixDynamic, {
       props: {
         error: "",
         isDisabled: true,
         modelValue: [{ [columnName]: 1 }],
         node: createNode(1, 0, 2, [createColumn(SurveyMatrixCellType.Rating)]),
+        "onUpdate:modelValue": onUpdateModelValue,
       },
     });
     await flushPromises();
@@ -251,7 +257,9 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     assert.exists(step);
     await step.trigger("click");
 
-    expect(component.props("modelValue")).toStrictEqual([{ [columnName]: 1 }]);
-    expect(component.emitted("update:modelValue")).toBeUndefined();
+    expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([
+      { [columnName]: 1 },
+    ]);
+    expect(onUpdateModelValue).not.toHaveBeenCalled();
   });
 });

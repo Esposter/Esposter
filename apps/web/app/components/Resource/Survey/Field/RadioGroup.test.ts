@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
-import type { SurveyRadioGroupNode, SurveyRadioGroupNodeProps } from "vue-survey-engine-headless";
+import type { SurveyAnswerValue, SurveyRadioGroupNode, SurveyRadioGroupNodeProps } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import SurveyFieldRadioGroup from "#src/components/Resource/Survey/Field/RadioGroup.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { SurveyChoicesOrder, SurveyNodeType, surveyRadioGroupNodePropsSchema } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldRadioGroup", () => {
@@ -30,7 +31,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
     test("is a radio group named by the question's title, with a radio for each choice", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, {
+      const component = mountInHost(SurveyFieldRadioGroup, {
         props: { error: "", isDisabled: false, node: createNode(), seed },
       });
 
@@ -42,7 +43,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
       expect.hasAssertions();
 
       const node = createNode();
-      const component = mount(SurveyFieldRadioGroup, {
+      const component = mountInHost(SurveyFieldRadioGroup, {
         props: { error: "", isDisabled: false, node: { ...node, props: { ...node.props, isRequired: true } }, seed },
       });
 
@@ -52,7 +53,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
     test("lists its choices in descending text order when its choices are ordered so", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, {
+      const component = mountInHost(SurveyFieldRadioGroup, {
         props: {
           error: "",
           isDisabled: false,
@@ -68,34 +69,44 @@ describe("resourceSurveyFieldRadioGroup", () => {
     test("answers with the choice clicked", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, {
-        props: { error: "", isDisabled: false, node: createNode(), seed },
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldRadioGroup, {
+        props: { error: "", isDisabled: false, node: createNode(), "onUpdate:modelValue": onUpdateModelValue, seed },
       });
       const [, second] = component.findAll('[role="radio"]');
       await second?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([["b"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("b");
     });
 
     test("reveals a text field for the other option, whose text is the answer", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, {
-        props: { error: "", isDisabled: false, node: createNode({ hasOther: true }), seed },
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldRadioGroup, {
+        props: {
+          error: "",
+          isDisabled: false,
+          node: createNode({ hasOther: true }),
+          "onUpdate:modelValue": onUpdateModelValue,
+          seed,
+        },
       });
       const other = component.findAll('[role="radio"]')[choices.length];
       await other?.trigger("click");
       await flushPromises();
       await component.get("input").setValue("a");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([["a"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("a");
     });
 
     test("shows its error beside it", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, { props: { error, isDisabled: false, node: createNode(), seed } });
+      const component = mountInHost(SurveyFieldRadioGroup, {
+        props: { error, isDisabled: false, node: createNode(), seed },
+      });
 
       expect(component.get('[role="alert"]').text()).toBe(error);
     });
@@ -103,7 +114,7 @@ describe("resourceSurveyFieldRadioGroup", () => {
     test("is described by the question's description, then its error", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldRadioGroup, {
+      const component = mountInHost(SurveyFieldRadioGroup, {
         props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
       const describedBy = component.get('[role="radiogroup"]').attributes("aria-describedby");

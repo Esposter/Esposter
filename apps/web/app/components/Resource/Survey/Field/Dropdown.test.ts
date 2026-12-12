@@ -1,13 +1,14 @@
 // @vitest-environment happy-dom
-import type { SurveyDropdownNode, SurveyDropdownNodeProps } from "vue-survey-engine-headless";
+import type { SurveyAnswerValue, SurveyDropdownNode, SurveyDropdownNodeProps } from "vue-survey-engine-headless";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import SurveyFieldDropdown from "#src/components/Resource/Survey/Field/Dropdown.vue";
 import { readDescribedByTexts } from "#src/components/Resource/Survey/Field/readDescribedByTexts.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { surveyDropdownNodePropsSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
 describe("resourceSurveyFieldDropdown", () => {
@@ -31,7 +32,7 @@ describe("resourceSurveyFieldDropdown", () => {
     test("is a select named by the question's title", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldDropdown, {
+      const component = mountInHost(SurveyFieldDropdown, {
         props: { error: "", isDisabled: false, node: createNode(), seed },
       });
 
@@ -42,7 +43,7 @@ describe("resourceSurveyFieldDropdown", () => {
       expect.hasAssertions();
 
       const placeholder = "a";
-      const component = mount(SurveyFieldDropdown, {
+      const component = mountInHost(SurveyFieldDropdown, {
         props: { error: "", isDisabled: false, node: createNode({ placeholder }), seed },
       });
 
@@ -52,9 +53,10 @@ describe("resourceSurveyFieldDropdown", () => {
     test("answers with the choice clicked from its open list", async () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldDropdown, {
+      const onUpdateModelValue = vi.fn<(modelValue: SurveyAnswerValue | undefined) => void>();
+      const component = mountInHost(SurveyFieldDropdown, {
         attachTo: document.body,
-        props: { error: "", isDisabled: false, node: createNode(), seed },
+        props: { error: "", isDisabled: false, node: createNode(), "onUpdate:modelValue": onUpdateModelValue, seed },
       });
       const activator = component.get('[role="combobox"]');
       await activator.trigger("click");
@@ -63,13 +65,15 @@ describe("resourceSurveyFieldDropdown", () => {
       await last?.trigger("click");
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([["c"]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith("c");
     });
 
     test("shows its error beside it", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldDropdown, { props: { error, isDisabled: false, node: createNode(), seed } });
+      const component = mountInHost(SurveyFieldDropdown, {
+        props: { error, isDisabled: false, node: createNode(), seed },
+      });
 
       expect(component.get('[role="alert"]').text()).toBe(error);
     });
@@ -77,7 +81,7 @@ describe("resourceSurveyFieldDropdown", () => {
     test("is described by the question's description, then its error", () => {
       expect.hasAssertions();
 
-      const component = mount(SurveyFieldDropdown, {
+      const component = mountInHost(SurveyFieldDropdown, {
         props: { error, isDisabled: false, node: createNode({ description }), seed },
       });
 
