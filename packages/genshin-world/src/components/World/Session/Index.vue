@@ -118,6 +118,7 @@ import { useWorldConstellationsStore } from "#src/store/progression/constellatio
 import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldHomeStore } from "#src/store/progression/home";
+import { useWorldOfferingsStore } from "#src/store/progression/offerings";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
@@ -378,12 +379,17 @@ const { homeProgress } = storeToRefs(worldHomeStore);
 const { start: startHome, stop: stopHome } = worldHomeStore;
 startHome(savedState);
 onUnmounted(stopHome);
+// The offerings the save holds, which the save grants and the player's offerings change. They start before the save watches them
+const worldOfferingsStore = useWorldOfferingsStore();
+const { offeringProgressMap } = storeToRefs(worldOfferingsStore);
+const { start: startOfferings, stop: stopOfferings } = worldOfferingsStore;
+startOfferings(savedState);
+onUnmounted(stopOfferings);
 const {
   applyDestruction,
   chooseTravelerBirthday,
   clearedDomainIds,
   namecardItemId,
-  offeringProgressMap,
   setNamecardItemId,
   travelerBirthday,
 } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
@@ -924,7 +930,6 @@ useWorldSaveSync({
     longTermEncounterPoints: longTermEncounterPoints.value,
     minedOutcrops: minedOutcrops.value,
     namecardItemId: namecardItemId.value,
-    offeringProgressMap: offeringProgressMap.value,
     party: playerRoster.value?.party ?? party,
     spiralAbyssProgressMap: abyssProgressMap.value,
     travelerBirthday: travelerBirthday.value,

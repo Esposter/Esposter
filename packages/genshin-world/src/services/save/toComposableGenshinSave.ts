@@ -28,7 +28,6 @@ export const toComposableGenshinSave = ({
   longTermEncounterPoints,
   minedOutcrops,
   namecardItemId,
-  offeringProgressMap,
   party,
   spiralAbyssProgressMap,
   travelerBirthday,
@@ -52,7 +51,6 @@ export const toComposableGenshinSave = ({
   | "longTermEncounterPoints"
   | "minedOutcrops"
   | "namecardItemId"
-  | "offeringProgressMap"
   | "party"
   | "spiralAbyssProgressMap"
   | "travelerBirthday"
@@ -75,7 +73,6 @@ export const toComposableGenshinSave = ({
   | "longTermEncounterPoints"
   | "minedOutcrops"
   | "namecardItemId"
-  | "offerings"
   | "party"
   | "spiralAbyss"
   | "travelerBirthday"
@@ -113,7 +110,6 @@ export const toComposableGenshinSave = ({
     minedOutcrops: minedOutcrops.map(({ id, minedAt }) => ({ id, minedAt: minedAt.toString() })),
   }),
   namecardItemId,
-  offerings: Object.fromEntries(offeringProgressMap),
   party: toPartySave(party),
   spiralAbyss: toSpiralAbyssSave(spiralAbyssProgressMap),
   ...(travelerBirthday && { travelerBirthday }),

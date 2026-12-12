@@ -1,5 +1,4 @@
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
-import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
@@ -14,6 +13,7 @@ import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldHomeStore } from "#src/store/progression/home";
+import { useWorldOfferingsStore } from "#src/store/progression/offerings";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
@@ -30,10 +30,7 @@ export const useWorldSave = ({
   savedState,
 }: {
   emitGrant: () => void;
-  savedState: Pick<
-    GenshinSaveState,
-    "clearedDomainIds" | "namecardItemId" | "offeringProgressMap" | "travelerBirthday"
-  >;
+  savedState: Pick<GenshinSaveState, "clearedDomainIds" | "namecardItemId" | "travelerBirthday">;
 }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
   const worldArchiveStore = useWorldArchiveStore();
@@ -43,6 +40,8 @@ export const useWorldSave = ({
   const { bossDefeatMap, enemyRespawnMap } = storeToRefs(worldDefeatsStore);
   const worldHomeStore = useWorldHomeStore();
   const { homeProgress } = storeToRefs(worldHomeStore);
+  const worldOfferingsStore = useWorldOfferingsStore();
+  const { offeringProgressMap } = storeToRefs(worldOfferingsStore);
   const worldChestsStore = useWorldChestsStore();
   const worldCookingStore = useWorldCookingStore();
   const worldSessionStore = useWorldSessionStore();
@@ -57,8 +56,6 @@ export const useWorldSave = ({
   const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
   const worldForgeStore = useWorldForgeStore();
   const { forgeProgress } = storeToRefs(worldForgeStore);
-  // Each offering's progress by its kind, which an offering the player has not offered to holds none of
-  const offeringProgressMap = shallowRef<ReadonlyMap<string, OfferingProgressSave>>(savedState.offeringProgressMap);
   watch(
     [
       () => worldSessionStore.inventory,
@@ -106,7 +103,6 @@ export const useWorldSave = ({
     chooseTravelerBirthday,
     clearedDomainIds,
     namecardItemId,
-    offeringProgressMap,
     setNamecardItemId,
     travelerBirthday,
   };
