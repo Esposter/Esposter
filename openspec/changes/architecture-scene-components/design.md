@@ -193,6 +193,8 @@ Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the
 - **PropsFixture:** not read. The bench timed out at its 120-second ready wait: `checkSceneRendered` needs the scene context, which only the post pipeline hands up, and the converted fixture does not use that pipeline. The harness cannot bench a `SceneCanvas` scene that renders no post pass.
 - **WorldScreen:** median 13.00 ms (77 fps), slowest tenth 13.50 ms, slowest 31.80 ms; main thread busy 11.4 ms a frame; 5 passes, 214 draw calls, 1.07 million triangles a frame.
 
+- **Earlier reading, not reproduced:** at `c6badafd21`, a LoginScreen run read median 12.20 ms (82 fps), slowest tenth 13.70 ms, slowest 17.10 ms, main thread busy 10.3 ms a frame, 20 passes, 119 draw calls. The Login scene's record reads 3.4 to 4.5 ms, so this reading is well above it. Its cause is not isolated: no recorded run shows that another run held the GPU during it, and the idle-GPU runs above do not reproduce it.
+
 The sky's write share of a frame is not measured here: it needs a trace of the same frame, which the `genshin-program` change's task 2.3 decides on.
 
 #### Login batch on the fixed harness
