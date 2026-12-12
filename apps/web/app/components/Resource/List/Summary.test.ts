@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceListSummary from "#src/components/Resource/List/Summary.vue";
 import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("resourceListSummary", () => {
@@ -11,7 +11,7 @@ describe("resourceListSummary", () => {
   test("draws no skeleton over the counts while a re-read is out", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceListSummary, {
+    const wrapper = await mountSuspendedInHost(ResourceListSummary, {
       props: { counts: [{ count: 0, type: ResourceType.Sheet }], error: "", isPending: true },
     });
 
