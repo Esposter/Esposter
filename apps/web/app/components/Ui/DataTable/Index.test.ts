@@ -34,6 +34,9 @@ interface Row {
 
 const getRowTexts = (component: VueWrapper) =>
   component.findAll("tbody tr").map((row) => row.findAll("td").map((cell) => cell.text()));
+// A generic SFC's model props do not reach the typed `props(key)`, so the table's props are read whole
+const getTableProps = (component: VueWrapper) =>
+  component.findComponent(UiDataTable).props() as Record<string, unknown>;
 
 describe("uiDataTable", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -79,9 +82,7 @@ describe("uiDataTable", () => {
 
       await header.get("button").trigger("click");
 
-      expect(component.findComponent(UiDataTable).props("sortBy")).toStrictEqual([
-        { key: "name", order: SortOrder.Asc },
-      ]);
+      expect(getTableProps(component).sortBy).toStrictEqual([{ key: "name", order: SortOrder.Asc }]);
       expect(header.attributes("aria-sort")).toBe("ascending");
 
       await header.get("button").trigger("click");
@@ -99,12 +100,12 @@ describe("uiDataTable", () => {
 
       await firstRowCheckbox?.trigger("click");
 
-      expect(component.findComponent(UiDataTable).props("selectedIds")).toStrictEqual(["0"]);
+      expect(getTableProps(component).selectedIds).toStrictEqual(["0"]);
       expect(pageCheckbox?.attributes("aria-checked")).toBe("mixed");
 
       await pageCheckbox?.trigger("click");
 
-      expect(component.findComponent(UiDataTable).props("selectedIds")).toStrictEqual(["0", "1"]);
+      expect(getTableProps(component).selectedIds).toStrictEqual(["0", "1"]);
       expect(pageCheckbox?.attributes("aria-checked")).toBe("true");
     });
 
@@ -175,7 +176,7 @@ describe("uiDataTable", () => {
       const next = component.get('button[aria-label="Next page"]');
       await next.trigger("click");
 
-      expect(component.findComponent(UiDataTable).props("page")).toBe(2);
+      expect(getTableProps(component).page).toBe(2);
       expect(next.attributes("disabled")).toBe("");
     });
 
@@ -185,12 +186,12 @@ describe("uiDataTable", () => {
       const component = mountTable();
       await component.setProps({ itemsLength: 0, page: 2 });
 
-      expect(component.findComponent(UiDataTable).props("page")).toBe(2);
+      expect(getTableProps(component).page).toBe(2);
 
       await component.setProps({ itemsLength: 3 });
       await component.setProps({ itemsLength: 2 });
 
-      expect(component.findComponent(UiDataTable).props("page")).toBe(1);
+      expect(getTableProps(component).page).toBe(1);
     });
 
     test("closes a group from its header, which says whether it is open", async () => {
@@ -261,7 +262,7 @@ describe("uiDataTable", () => {
       await nameHeader?.trigger("click");
       await valueHeader?.trigger("click");
 
-      expect(component.findComponent(UiDataTable).props("sortBy")).toStrictEqual([
+      expect(getTableProps(component).sortBy).toStrictEqual([
         { key: "name", order: SortOrder.Asc },
         { key: "value", order: SortOrder.Asc },
       ]);
@@ -278,7 +279,7 @@ describe("uiDataTable", () => {
       const component = mountClientTable();
       await component.setProps({ page: 2, search: "9" });
 
-      expect(component.findComponent(UiDataTable).props("page")).toBe(1);
+      expect(getTableProps(component).page).toBe(1);
       expect(getRowTexts(component)).toStrictEqual([["0", "9"]]);
     });
 
@@ -325,8 +326,8 @@ describe("uiDataTable", () => {
       third: `${id}2`,
     }));
     const mountGrid = (
-      onEditCell?: (column: UiDataTableColumn<GridRow>, item: GridRow) => void,
-      onUpdateActiveCell?: (activeCell: UiDataTableCell) => void,
+      onEditCell = vi.fn<(column: UiDataTableColumn<GridRow>, item: GridRow) => void>(),
+      onUpdateActiveCell = vi.fn<(activeCell: UiDataTableCell | undefined) => void>(),
     ) =>
       mountInHost(UiDataTable<GridRow, string>, {
         attachTo: document.body,
@@ -384,7 +385,7 @@ describe("uiDataTable", () => {
     test("leaves a chord it does not read to the page's commands", async () => {
       expect.hasAssertions();
 
-      const onUpdateActiveCell = vi.fn<(activeCell: UiDataTableCell) => void>();
+      const onUpdateActiveCell = vi.fn<(activeCell: UiDataTableCell | undefined) => void>();
       const component = mountGrid(undefined, onUpdateActiveCell);
       const firstCell = component.get('[role="gridcell"]');
       await firstCell.trigger("keydown", { key: "ArrowRight", shiftKey: true });
