@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
 import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWebpageView from "#src/components/Resource/Webpage/View.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
@@ -31,7 +31,7 @@ describe("resourceWebpageView", () => {
     expect.hasAssertions();
 
     mockPublishedWebpage(new WebpageEditor({ isIndexable: false }));
-    await mountSuspended(ResourceWebpageView, { props: { id } });
+    await mountSuspendedInHost(ResourceWebpageView, { props: { id } });
     await flushPromises();
 
     expect(readMetasNamed("robots")).toStrictEqual([{ content: "noindex", name: "robots" }]);
@@ -41,7 +41,7 @@ describe("resourceWebpageView", () => {
     expect.hasAssertions();
 
     mockPublishedWebpage(new WebpageEditor({ isIndexable: true }));
-    await mountSuspended(ResourceWebpageView, { props: { id } });
+    await mountSuspendedInHost(ResourceWebpageView, { props: { id } });
     await flushPromises();
 
     expect(readMetasNamed("robots")).toStrictEqual([]);
@@ -51,7 +51,7 @@ describe("resourceWebpageView", () => {
     expect.hasAssertions();
 
     mockPublishedWebpage(new WebpageEditor({ description: " " }));
-    await mountSuspended(ResourceWebpageView, { props: { id } });
+    await mountSuspendedInHost(ResourceWebpageView, { props: { id } });
     await flushPromises();
 
     expect(readMetasNamed("description")).toStrictEqual([]);

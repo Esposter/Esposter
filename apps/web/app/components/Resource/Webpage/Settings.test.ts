@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWebpageSettings from "#src/components/Resource/Webpage/Settings.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";
 import { ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -30,7 +30,7 @@ describe("resourceWebpageSettings", () => {
   test("the owner turns search listing off", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceWebpageSettings);
+    const component = await mountSuspendedInHost(ResourceWebpageSettings);
     await flushPromises();
     await component.get('[role="switch"]').trigger("click");
     await flushPromises();
