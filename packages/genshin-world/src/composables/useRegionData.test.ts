@@ -13,6 +13,7 @@ import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces
 import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
+import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -26,9 +27,7 @@ const { camera, onBeforeRender } = vi.hoisted(() => ({
 vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
   ...(await importOriginal()),
   useSceneFrame: (callback: (clock: SceneClock) => void) => {
-    onBeforeRender(() => {
-      callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 });
-    });
+    stubSceneFrame(callback, onBeforeRender, () => camera.value as PerspectiveCamera);
   },
 }));
 

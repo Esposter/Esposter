@@ -7,6 +7,7 @@ import type { SceneClock } from "vue-threejs-headless";
 import { useResidentSpots } from "#src/composables/useResidentSpots";
 import { DAY_END_MINUTES, DAY_START_MINUTES } from "#src/services/resident/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
+import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { PerspectiveCamera, Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -18,9 +19,7 @@ const { camera, onBeforeRender } = vi.hoisted(() => {
 vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
   ...(await importOriginal()),
   useSceneFrame: (callback: (clock: SceneClock) => void) => {
-    onBeforeRender(() => {
-      callback({ camera: camera.value as PerspectiveCamera, delta: 0, elapsed: 0 });
-    });
+    stubSceneFrame(callback, onBeforeRender, () => camera.value as PerspectiveCamera);
   },
 }));
 

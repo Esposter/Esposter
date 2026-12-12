@@ -4,6 +4,7 @@ import type { SceneClock } from "vue-threejs-headless";
 import { useSunShadow } from "#src/composables/useSunShadow";
 import { BODY_SHADOW_CASCADES } from "#src/services/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
+import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { createSunLight } from "genshin-engine";
 import { DirectionalLight, Object3D } from "three";
 import { describe, expect, test, vi } from "vitest";
@@ -16,9 +17,7 @@ const { onBeforeRender } = vi.hoisted(() => ({ onBeforeRender: vi.fn<(callback: 
 vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
   ...(await importOriginal()),
   useSceneFrame: (callback: (clock: SceneClock) => void) => {
-    onBeforeRender(() => {
-      callback({ camera: undefined, delta: 0, elapsed: 0 });
-    });
+    stubSceneFrame(callback, onBeforeRender, () => undefined);
   },
 }));
 
