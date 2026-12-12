@@ -195,8 +195,8 @@ const {
 const emit = defineEmits<{ grant: []; quit: []; ready: []; save: [save: GenshinSave] }>();
 // The game's tables, which the stores read by dot in a computed or a function, are filled before any store starts
 const worldTablesStore = useWorldTablesStore();
-const { fill: fillTables, stop: stopTables } = worldTablesStore;
-fillTables({
+const { setTables, stop: stopTables } = worldTablesStore;
+setTables({
   adventureRankTables,
   artifactMainAffixPools,
   artifactRarityDataMap,

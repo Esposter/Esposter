@@ -7,8 +7,9 @@ import { useWorldTablesStore } from "#src/store/session/tables";
 export const startTestAdventureRank = (rank = 1) => {
   const levels = Array.from({ length: rank }, (_value, index) => ({ exp: 1000, level: index + 1, rewardItems: [] }));
   const worldTablesStore = useWorldTablesStore();
-  worldTablesStore.fill({
-    ...worldTablesStore.getTables(),
+  const { getTables, setTables } = worldTablesStore;
+  setTables({
+    ...getTables(),
     adventureRankTables: {
       levels,
       locks: [{ rankCap: rank, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],

@@ -27,7 +27,9 @@ export const startTestWorldSession = (
   },
 ) => {
   setActivePinia(createPinia());
-  useWorldTablesStore().fill({ ...worldTables, itemRooms, resinParam, ...overrides });
+  const worldTablesStore = useWorldTablesStore();
+  const { setTables } = worldTablesStore;
+  setTables({ ...worldTables, itemRooms, resinParam, ...overrides });
   const worldSessionStore = useWorldSessionStore();
   worldSessionStore.start({ getWorldNow, worldNow: shallowRef(getWorldNow()), ...overrides }, savedBag);
   return worldSessionStore;

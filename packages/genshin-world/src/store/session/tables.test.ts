@@ -20,7 +20,8 @@ describe(useWorldTablesStore, () => {
 
     setActivePinia(createPinia());
     const worldTablesStore = useWorldTablesStore();
-    worldTablesStore.fill(worldTables);
+    const { setTables } = worldTablesStore;
+    setTables(worldTables);
 
     expect(worldTablesStore.statTables).toBe(worldTables.statTables);
   });

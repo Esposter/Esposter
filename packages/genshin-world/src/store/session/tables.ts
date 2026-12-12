@@ -44,7 +44,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   const weaponDataMap = computed(() => getTables().statTables.weaponDataMap);
   const wildlifePlaces = computed(() => getTables().wildlifePlaces);
   const windriseData = computed(() => getTables().windriseData);
-  const fill = (nextTables: WorldStaticTables) => {
+  const setTables = (nextTables: WorldStaticTables) => {
     tables.value = nextTables;
   };
   const stop = () => {
@@ -59,7 +59,6 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     characterTalentKits,
     craftingBenchPlace,
     enemyTables,
-    fill,
     frostbearingTreeLevels,
     frostbearingTreePlaces,
     gameDataBaseUrl,
@@ -77,6 +76,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     reliquarySets,
     resinParam,
     seelies,
+    setTables,
     shrineKeySources,
     shrinePlaces,
     startingCharacterIdKitMap,
