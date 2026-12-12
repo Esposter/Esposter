@@ -21,9 +21,12 @@ describe("uiMenu", () => {
       { title: "Rewind files", value: "rewindFiles" },
     ];
     const label = "label";
-    const mountMenu = async () => {
+    const mountMenu = async (extraProps: { "onUpdate:isOpen"?: (isOpen: boolean) => void } = {}) => {
       const onSelect = vi.fn<(value: string, event: KeyboardEvent | MouseEvent) => void>();
-      const component = mountInHost(UiMenu, { attachTo: document.body, props: { items, label, onSelect } });
+      const component = mountInHost(UiMenu, {
+        attachTo: document.body,
+        props: { items, label, onSelect, ...extraProps },
+      });
       const trigger = component.get("button");
       await trigger.trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
@@ -228,13 +231,7 @@ describe("uiMenu", () => {
       expect.hasAssertions();
 
       const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
-      const component = mountInHost(UiMenu, {
-        attachTo: document.body,
-        props: { items, label, "onUpdate:isOpen": onUpdateIsOpen },
-      });
-      const trigger = component.get("button");
-      await trigger.trigger("keydown", { key: "ArrowDown" });
-      await flushPromises();
+      const { component, trigger } = await mountMenu({ "onUpdate:isOpen": onUpdateIsOpen });
       await component.get('[role="menu"]').trigger("keydown", { key: "Escape" });
       await component.setProps({ isOpen: true });
       await flushPromises();
