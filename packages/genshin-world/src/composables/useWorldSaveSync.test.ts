@@ -7,9 +7,10 @@ import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { useWorldWishStore } from "#src/store/economy/wish";
+import { startTestWorldCombat } from "#src/store/encounters/combat.fixture";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { createPinia, setActivePinia, storeToRefs } from "pinia";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick, shallowRef } from "vue";
 
@@ -47,7 +48,7 @@ describe(useWorldSaveSync, () => {
     const characters = shallowRef(savedState.characters);
     const characterCopyCountMap = shallowRef(savedState.characterCopyCountMap);
     const emitSave = vi.fn<(save: GenshinSave) => void>();
-    setActivePinia(createPinia());
+    startTestWorldCombat();
     const scope = effectScope();
     scope.run(() => {
       useWorldSaveSync({
@@ -73,7 +74,8 @@ describe(useWorldSaveSync, () => {
   test("emits one grant for every change made in one tick", async () => {
     expect.hasAssertions();
 
-    const worldSessionStore = startTestWorldSession();
+    startTestWorldCombat();
+    const worldSessionStore = useWorldSessionStore();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
     scope.run(() => {
@@ -99,7 +101,7 @@ describe(useWorldSaveSync, () => {
   test("emits a grant for an achievement's progress, which carries no bag or wallet change", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldCombat();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
     scope.run(() => {
@@ -122,7 +124,7 @@ describe(useWorldSaveSync, () => {
   test("emits no grant before anything changes", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldCombat();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
     scope.run(() => {

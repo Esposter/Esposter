@@ -11,6 +11,7 @@ import { useWorldMailStore } from "#src/store/economy/mail";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
+import { startTestWorldCombat } from "#src/store/encounters/combat.fixture";
 import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
@@ -24,7 +25,6 @@ import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
@@ -37,14 +37,14 @@ import { effectScope } from "vue";
 // Was read
 export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave => {
   const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
-  startTestWorldSession(
-    {
+  startTestWorldCombat({
+    savedBag: { inventory: savedState.inventory, wallet: savedState.wallet },
+    session: {
       adventureRankTables: {
         levels,
         locks: [{ rankCap: 1, unlockMainQuestId: "", unlockPlayerLevel: 0, worldLevel: 1 }],
         worldLevelRows: [],
       },
-      gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
       // A Seelie settles where the save names it, so each settled id stands for one Seelie
       seelies: Array.from(savedState.settledSeelieIds, (id) => ({
         court: { x: 0, z: 0 },
@@ -55,8 +55,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
         unfollowedSeconds: 0,
       })),
     },
-    { inventory: savedState.inventory, wallet: savedState.wallet },
-  );
+  });
   const emitSave = vi.fn<(save: GenshinSave) => void>();
   const scope = effectScope();
   scope.run(() => {
