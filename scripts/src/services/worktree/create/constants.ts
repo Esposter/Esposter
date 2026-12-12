@@ -14,10 +14,12 @@ export const INSTALL_ARGUMENTS: readonly string[] = ["i", "--prefer-offline"];
 export const LOCKED_REF_REGEX: RegExp = /cannot lock ref/u;
 // A folder and a branch take the name, so it is kept to the lowercase characters a branch and a folder both allow
 export const WORKTREE_NAME_REGEX: RegExp = /^[\da-z][\da-z-]*$/u;
-// The task cache a checkout's `vp run` records into.
-// Its database names each recorded run, and the output archives sit beside it.
-// The `v23` folder is the cache format's version, which a vp that reads another format does not share.
-export const TASK_CACHE_PATH = `${NODE_MODULES_FOLDER}/.vite/task-cache/v23`;
+// The root of the task cache a checkout's `vp run` records into, which holds one folder per cache-format version.
+// The installed vp names its own folder, so a checkout's folder is read off it (`readTaskCacheDirectory`), never named here.
+export const TASK_CACHE_ROOT = `${NODE_MODULES_FOLDER}/.vite/task-cache`;
+// A cache-format version's folder is named `v` and the version's number
+export const TASK_CACHE_VERSION_REGEX: RegExp = /^v\d+$/u;
+// A version folder's database names each recorded run, and the output archives sit beside it.
 export const TASK_CACHE_DATABASE_NAME = "cache.db";
 export const TASK_CACHE_ARCHIVE_EXTENSION = ".tar.zst";
 // The UUID a recorded run's stored value names its output archive by, which is the archive's name before its extension

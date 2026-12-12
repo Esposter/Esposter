@@ -1,14 +1,15 @@
 import { PACKAGES_DIRECTORY } from "#src/services/package/new/constants";
-import { TASK_CACHE_PATH } from "#src/services/worktree/create/constants";
+import { TASK_CACHE_ROOT } from "#src/services/worktree/create/constants";
 import { copyTaskCache } from "#src/services/worktree/create/copyTaskCache";
 import { listSiblingCachePaths } from "#src/services/worktree/create/listSiblingCachePaths";
 import { rankCacheSources } from "#src/services/worktree/create/rankCacheSources";
 import { readChangedDirectoryCount } from "#src/services/worktree/create/readChangedDirectoryCount";
 import { readInstallLayout } from "#src/services/worktree/create/readInstallLayout";
 import { readRecordedAt } from "#src/services/worktree/create/readRecordedAt";
+import { readTaskCacheDirectory } from "#src/services/worktree/create/readTaskCacheDirectory";
 import { getResult, getResultAsync } from "@esposter/shared";
 import { mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 // Copies the task cache of the sibling worktree that suits this one best, and returns its path.
 // It returns none when no sibling shares this one's install layout.
@@ -49,11 +50,13 @@ export const seedTaskCache = async (
     ),
   );
 
-  const destinationCachePath = join(worktreePath, TASK_CACHE_PATH);
   let failure: Error | undefined;
   for (const sourcePath of rankCacheSources(candidates)) {
+    const sourceCachePath = readTaskCacheDirectory(sourcePath);
+    // The copy takes the version folder the source's vp wrote, which is the one the install here reads
+    const destinationCachePath = join(worktreePath, TASK_CACHE_ROOT, basename(sourceCachePath));
     mkdirSync(destinationCachePath, { recursive: true });
-    const copied = await getResultAsync(() => copyTaskCache(join(sourcePath, TASK_CACHE_PATH), destinationCachePath));
+    const copied = await getResultAsync(() => copyTaskCache(sourceCachePath, destinationCachePath));
     const copyFailure = copied.match(
       () => undefined,
       (error) => error,
