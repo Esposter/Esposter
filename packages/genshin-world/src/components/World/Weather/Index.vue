@@ -12,8 +12,8 @@ import type {
 } from "genshin-engine";
 import type { HemisphereLight, Vector3 } from "three";
 
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { getChillWeatherSettings } from "#src/services/snezhnaya/getChillWeatherSettings";
-import { watchImmediate } from "@vueuse/core";
 import {
   applyLightningFlash,
   applyWeatherState,
@@ -117,11 +117,14 @@ blendWeatherState(fromWeatherState, getChillWeatherSettings(weather, chillLevel)
 let transitionSeconds = WEATHER_TRANSITION_SECONDS;
 // Long past any strike, so the world loads dark
 let strikeSeconds = Infinity;
-watchImmediate(
+// Written ahead of every frame callback, as the watch it replaces wrote ahead of any frame, so the sky and the
+// Transition below lay over it as they did
+useWriteOnChange(
   () => [baseCloudCoverage, baseFogDensity],
   () => {
     applyWeatherState(weatherState, weatherTargets, baseCloudCoverage, baseFogDensity);
   },
+  -1,
 );
 watch(
   () => getChillWeatherSettings(weather, chillLevel),

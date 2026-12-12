@@ -4,6 +4,7 @@ import type { WildlifeKind } from "#src/models/wildlife/WildlifeKind";
 import type { GroundPoint, LightUniforms, SilhouetteSize } from "genshin-engine";
 import type { DataTexture, InstancedMesh } from "three";
 
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { WildlifeKinds } from "#src/models/wildlife/WildlifeKind";
 import { WildlifeShape } from "#src/models/wildlife/WildlifeShape";
 import { WildlifeState } from "#src/models/wildlife/WildlifeState";
@@ -73,33 +74,30 @@ const meshes: InstancedMesh[] = [capsuleMesh, ...silhouetteMeshes.values()];
 for (const mesh of meshes) mesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
-// Whether the held picture is written, and the list and the ground it was written from. Nothing moves while held,
-// So one write after a hold begins stands until the list is given anew or the ground's heights change
-let isHeldPictureSettled = false;
-let drawnWildlifeList: undefined | Wildlife[];
-let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
 useSceneFrame(({ delta }) => {
   if (!isHeld) fixedStepLoop.advance(delta);
-  const isGroundChanged = getGroundHeight !== drawnGroundHeight;
-  if (isHeld && isHeldPictureSettled && drawnWildlifeList === wildlifeList && !isGroundChanged) return;
-  isHeldPictureSettled = isHeld;
-  drawnWildlifeList = wildlifeList;
-  drawnGroundHeight = getGroundHeight;
-  for (const mesh of meshes) mesh.count = 0;
-  for (const { heading, kind, position, state } of wildlifeList) {
-    if (state === WildlifeState.Struck) continue;
-    const shape = getWildlifeShape(kind, silhouetteSizes);
-    const mesh = shape === WildlifeShape.Silhouette ? silhouetteMeshes.get(kind) : capsuleMesh;
-    if (!mesh || mesh.count === WILDLIFE_CAPACITY) continue;
-    // A capsule is centred on its height, and a silhouette stands on its base
-    const lift = shape === WildlifeShape.Capsule ? WILDLIFE_CAPSULE_HEIGHT / 2 : 0;
-    point.set(position.x, getGroundHeight(position.x, position.z) + lift, position.z);
-    mesh.setMatrixAt(mesh.count, composeHeadingMatrix(matrix, point, heading));
-    mesh.count += 1;
-  }
-
-  for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
 });
+// The picture is written on each frame the world is not held, since the animals move then. While held nothing moves, so
+// It is written once a hold begins, and stands until the list is given anew or the ground's heights change
+useWriteOnChange(
+  () => (isHeld ? [wildlifeList, getGroundHeight] : undefined),
+  () => {
+    for (const mesh of meshes) mesh.count = 0;
+    for (const { heading, kind, position, state } of wildlifeList) {
+      if (state === WildlifeState.Struck) continue;
+      const shape = getWildlifeShape(kind, silhouetteSizes);
+      const mesh = shape === WildlifeShape.Silhouette ? silhouetteMeshes.get(kind) : capsuleMesh;
+      if (!mesh || mesh.count === WILDLIFE_CAPACITY) continue;
+      // A capsule is centred on its height, and a silhouette stands on its base
+      const lift = shape === WildlifeShape.Capsule ? WILDLIFE_CAPSULE_HEIGHT / 2 : 0;
+      point.set(position.x, getGroundHeight(position.x, position.z) + lift, position.z);
+      mesh.setMatrixAt(mesh.count, composeHeadingMatrix(matrix, point, heading));
+      mesh.count += 1;
+    }
+
+    for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
+  },
+);
 </script>
 
 <template>

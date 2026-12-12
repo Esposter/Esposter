@@ -3,10 +3,10 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { WILDLIFE_CAPACITY, WILDLIFE_COLOR } from "#src/services/wildlife/constants";
 import { getCritterStandInPlaces } from "#src/services/wildlife/getCritterStandInPlaces";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { watchImmediate } from "@vueuse/core";
 import { createCritterGeometry, createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
 import { computed } from "vue";
@@ -34,18 +34,21 @@ critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
-watchImmediate([standInPlaces, () => getGroundHeight], ([places, groundHeight]) => {
-  let count = 0;
-  for (const { position } of places) {
-    if (count === WILDLIFE_CAPACITY) break;
-    point.set(position.x, groundHeight(position.x, position.z), position.z);
-    critterMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, 0));
-    count += 1;
-  }
+useWriteOnChange(
+  () => [standInPlaces.value, getGroundHeight],
+  () => {
+    let count = 0;
+    for (const { position } of standInPlaces.value) {
+      if (count === WILDLIFE_CAPACITY) break;
+      point.set(position.x, getGroundHeight(position.x, position.z), position.z);
+      critterMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, 0));
+      count += 1;
+    }
 
-  critterMesh.count = count;
-  critterMesh.instanceMatrix.needsUpdate = true;
-});
+    critterMesh.count = count;
+    critterMesh.instanceMatrix.needsUpdate = true;
+  },
+);
 </script>
 
 <template>

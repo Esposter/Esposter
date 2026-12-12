@@ -9,6 +9,7 @@ import { useTerrainReceive } from "#src/composables/useTerrainReceive";
 import { useTerrainResidency } from "#src/composables/useTerrainResidency";
 import { useTerrainSelection } from "#src/composables/useTerrainSelection";
 import { useTerrainWorkers } from "#src/composables/useTerrainWorkers";
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { takeOne } from "@esposter/shared";
 import {
   checkTerrainTileCasts,
@@ -19,7 +20,6 @@ import {
 } from "genshin-engine";
 import { BufferAttribute, Group, Mesh, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { onUnmounted, watch } from "vue";
 import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
@@ -72,10 +72,13 @@ const morphEye = uniform(new Vector3());
 // The box the terrain is bounded by, read by the material's lift as its uniforms, which follow the options as a ground
 // Widens them
 const terrainBox = { maxHeight: uniform(terrainOptions.maxHeight), minHeight: uniform(terrainOptions.minHeight) };
-watch([() => terrainOptions.maxHeight, () => terrainOptions.minHeight], ([maxHeight, minHeight]) => {
-  terrainBox.maxHeight.value = maxHeight;
-  terrainBox.minHeight.value = minHeight;
-});
+useWriteOnChange(
+  () => [terrainOptions.maxHeight, terrainOptions.minHeight],
+  () => {
+    terrainBox.maxHeight.value = terrainOptions.maxHeight;
+    terrainBox.minHeight.value = terrainOptions.minHeight;
+  },
+);
 const { own } = useSceneOwned();
 const terrainMaterial = createTerrainMaterial(
   terrainOptions,
@@ -101,6 +104,7 @@ const workers = useTerrainWorkers({
   onTileFailed: (key) => failTile(key),
   terrainWorkerGround,
 });
+own({ dispose: () => workers.terminate() });
 const { disposeTileMesh, endRefresh, failTile, getRing, ringDrawnKeysMap, ringMap, tileStreamer } = useTerrainResidency(
   {
     // The selection is made below, so the residency reads its check through this closure, once the selection exists
@@ -162,10 +166,6 @@ useSceneFrame(({ camera: activeCamera }) => {
   shown.keys.set(draws.keys.subarray(0, draws.count));
   shown.count = draws.count;
   settle();
-});
-
-onUnmounted(() => {
-  workers.terminate();
 });
 </script>
 

@@ -4,10 +4,11 @@ import type { SightTrailRibbon } from "#src/models/sight/SightTrailRibbon";
 import type { GroundPoint } from "genshin-engine";
 import type { Scene, Vector3 } from "three";
 
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { SIGHT_TRAIL_CAPACITY, SIGHT_TRAIL_POINT_CAPACITY } from "#src/services/elementalSight/constants";
 import { writeSightTrails } from "#src/services/elementalSight/writeSightTrails";
 import { BufferAttribute, BufferGeometry, DoubleSide, Mesh, MeshBasicMaterial } from "three";
-import { SceneObject, SceneRoot, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, SceneRoot, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // The sight the screen turns on and off, whose trails are drawn only while it is on, none where no screen holds one
@@ -44,34 +45,19 @@ const mesh = new Mesh(geometry, material);
 mesh.frustumCulled = false;
 // The trails are written only when what they are worked out from has moved: the sight's state, the character's ground
 // Position, the ends and the ground, since a still character and sight leave the ribbon as it was
-let drawnIsOn: boolean | undefined;
-let drawnTargetX: number | undefined;
-let drawnTargetZ: number | undefined;
-let drawnEnds: GroundPoint[] | undefined;
-let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
-useSceneFrame(() => {
-  const isOn = elementalSight?.isOn ?? false;
-  const isDrawnStale =
-    isOn !== drawnIsOn ||
-    target?.x !== drawnTargetX ||
-    target?.z !== drawnTargetZ ||
-    ends !== drawnEnds ||
-    getGroundHeight !== drawnGroundHeight;
-  if (!isDrawnStale) return;
-  drawnIsOn = isOn;
-  drawnTargetX = target?.x;
-  drawnTargetZ = target?.z;
-  drawnEnds = ends;
-  drawnGroundHeight = getGroundHeight;
-  const indexCount = writeSightTrails(ribbon, elementalSight, target, ends, getGroundHeight);
-  // No trail while the sight is off, and an empty range still makes the draw call, so the mesh is hidden instead
-  mesh.visible = indexCount > 0;
-  if (indexCount === 0) return;
-  geometry.setDrawRange(0, indexCount);
-  positionAttribute.needsUpdate = true;
-  colorAttribute.needsUpdate = true;
-  indexAttribute.needsUpdate = true;
-});
+useWriteOnChange(
+  () => [elementalSight?.isOn ?? false, target?.x, target?.z, ends, getGroundHeight],
+  () => {
+    const indexCount = writeSightTrails(ribbon, elementalSight, target, ends, getGroundHeight);
+    // No trail while the sight is off, and an empty range still makes the draw call, so the mesh is hidden instead
+    mesh.visible = indexCount > 0;
+    if (indexCount === 0) return;
+    geometry.setDrawRange(0, indexCount);
+    positionAttribute.needsUpdate = true;
+    colorAttribute.needsUpdate = true;
+    indexAttribute.needsUpdate = true;
+  },
+);
 </script>
 
 <template>
