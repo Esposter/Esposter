@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { PointsLeaderboard } from "#shared/models/achievement/PointsLeaderboard";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import AchievementLeaderboardCard from "#src/components/Achievement/Leaderboard/Card.vue";
 import AchievementLeaderboard from "#src/components/Achievement/Leaderboard/Index.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
@@ -22,7 +22,7 @@ describe("achievementLeaderboard", () => {
       await readGate;
       return leaderboard;
     });
-    const component = await mountSuspended(AchievementLeaderboard);
+    const component = await mountSuspendedInHost(AchievementLeaderboard);
 
     expect(component.find('[aria-busy="true"]').exists()).toBe(true);
     expect(component.findComponent(AchievementLeaderboardCard).exists()).toBe(false);
@@ -41,7 +41,7 @@ describe("achievementLeaderboard", () => {
       })
       .mockReturnValue(leaderboard);
     trpcMsw.achievement.readPointsLeaderboard.query(readPointsLeaderboard);
-    const component = await mountSuspended(AchievementLeaderboard);
+    const component = await mountSuspendedInHost(AchievementLeaderboard);
     await flushPromises();
 
     expect(component.findComponent(UiErrorState).exists()).toBe(true);
