@@ -4,7 +4,6 @@ import type { ResourceListPage } from "#shared/models/resource/ResourceListPage"
 import type { PageCursor } from "@esposter/db-schema";
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
-import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
@@ -14,6 +13,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { encodePageCursor } from "@esposter/db-schema";
+import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -31,12 +31,9 @@ describe("resourceSheetImportDatasetDialog", () => {
     return promise;
   };
   // Opens the dialog over the survey list once it is read, then picks the survey
-  const openAndPick = async (survey: ResourceListItem, attrs: Record<string, unknown> = {}) => {
+  const openAndPick = async (survey: ResourceListItem) => {
     const surveysRead = answerSurveysRead([survey]);
-    const wrapper = await mountSuspendedInHost(ResourceSheetImportDatasetDialog, {
-      attrs,
-      props: { modelValue: false },
-    });
+    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
     await wrapper.setProps({ modelValue: true });
     await surveysRead;
     await flushPromises();
@@ -56,13 +53,12 @@ describe("resourceSheetImportDatasetDialog", () => {
       onDatasetRead();
       throw TEST_TRPC_ERROR;
     });
-    const onUpdateModelValue = vi.fn<(isOpen: boolean) => void>();
-    const wrapper = await openAndPick(createResourceListItem(), { "onUpdate:modelValue": onUpdateModelValue });
+    const wrapper = await openAndPick(createResourceListItem());
     await findImportButton(wrapper).trigger("click");
     await datasetRead;
     await flushPromises();
 
-    expect(onUpdateModelValue).not.toHaveBeenCalled();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
   // A Sheet import keeps the sheet's working copy as a revision first, so a revision that fails reads no survey and
@@ -78,14 +74,13 @@ describe("resourceSheetImportDatasetDialog", () => {
     });
     const readDataset = vi.fn<() => never>();
     trpcMsw.dataset.readDataset.query(readDataset);
-    const onUpdateModelValue = vi.fn<(isOpen: boolean) => void>();
-    const wrapper = await openAndPick(createResourceListItem(), { "onUpdate:modelValue": onUpdateModelValue });
+    const wrapper = await openAndPick(createResourceListItem());
     await findImportButton(wrapper).trigger("click");
     await revisionRejected;
     await flushPromises();
 
     expect(readDataset).not.toHaveBeenCalled();
-    expect(onUpdateModelValue).not.toHaveBeenCalled();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
   // The survey list is read to its end, so a survey past the first page is still offered to import
@@ -107,7 +102,7 @@ describe("resourceSheetImportDatasetDialog", () => {
           return { items: [{ ...lastSurvey, favorite: null }], nextCursor: "" };
         }),
     );
-    const wrapper = await mountSuspendedInHost(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
+    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
     await wrapper.setProps({ modelValue: true });
     await lastPageRead;
     await flushPromises();
@@ -121,7 +116,7 @@ describe("resourceSheetImportDatasetDialog", () => {
   test("draws its actions in the footer", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspendedInHost(ResourceSheetImportDatasetDialog, { props: { modelValue: true } });
+    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: true } });
 
     expect(findImportButton(wrapper).element.closest("[ui-region-footer]")).not.toBeNull();
   });
