@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import GenshinDevConsole from "#src/components/Genshin/Dev/Console/Index.vue";
 import GenshinDev from "#src/components/Genshin/Dev/Index.vue";
 import GenshinDevPanel from "#src/components/Genshin/Dev/Panel/Index.vue";
 import GenshinWorld from "#src/components/Genshin/World.vue";
 import { useGenshinDevSaveCommands } from "#src/composables/genshin/useGenshinDevSaveCommands";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 import { WorldScreen } from "genshin-world";
@@ -28,7 +28,7 @@ vi.mock(import("#shared/util/environment/constants"), async (importOriginal) => 
 
 // The developer surface on its own, since the world mounts none where the test environment strips its block
 const mountDevSurface = () =>
-  mountSuspended(GenshinDev, {
+  mountSuspendedInHost(GenshinDev, {
     props: {
       applySave: noop,
       gameDataBaseUrl: "",
@@ -45,7 +45,7 @@ describe("genshinWorld", () => {
   // Unit environment compiles its templates the same way, so the world mounts no surface here. The development cases
   // Mount the surface on its own
   const mountWorld = () =>
-    mountSuspended(GenshinWorld, {
+    mountSuspendedInHost(GenshinWorld, {
       global: { stubs: { WorldScreen: true } },
       props: {
         gameText: ENGLISH_GAME_TEXT,
