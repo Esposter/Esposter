@@ -20,6 +20,8 @@ import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
@@ -40,6 +42,7 @@ describe(useWorldOfferings, () => {
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, materialDataMap, nameText: englishNameText },
       { inventory: { items: [], nextId: 0, quickSwapItemIds: [] }, wallet: EMPTY_WALLET },
     );
+    useWorldTablesStore().fill(worldTables);
     const { events } = worldSessionStore;
     const { inventory, wallet } = storeToRefs(worldSessionStore);
     const offeringProgressMap = shallowRef<ReadonlyMap<string, OfferingProgressSave>>(
@@ -61,7 +64,6 @@ describe(useWorldOfferings, () => {
       placedDrops.push([source, droppedItems]);
     });
     const { offerOffering } = useWorldOfferings({
-      frostbearingTreePlaces: [],
       offeringLandmarks: shallowRef<OfferingLandmark[]>([]),
       offeringProgressMap,
     });

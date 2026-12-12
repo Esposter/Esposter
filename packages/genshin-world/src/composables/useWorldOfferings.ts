@@ -1,4 +1,3 @@
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
@@ -16,6 +15,7 @@ import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -29,14 +29,13 @@ import { computed } from "vue";
 // Is read once they have arrived, so an offer made while another's levels are still arriving offers the bag that one
 // Left
 export const useWorldOfferings = ({
-  frostbearingTreePlaces,
   offeringLandmarks,
   offeringProgressMap,
 }: {
-  frostbearingTreePlaces: readonly FrostbearingTreePlace[];
   offeringLandmarks: Readonly<Ref<OfferingLandmark[]>>;
   offeringProgressMap: ShallowRef<ReadonlyMap<string, OfferingProgressSave>>;
 }) => {
+  const worldTablesStore = useWorldTablesStore();
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
@@ -92,7 +91,7 @@ export const useWorldOfferings = ({
   // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
   registerInteraction({
     kind: InteractionKind.Activate,
-    matches: ({ id }) => frostbearingTreePlaces.find((place) => place.id === id),
+    matches: ({ id }) => worldTablesStore.frostbearingTreePlaces.find((place) => place.id === id),
     order: InteractionDispatchOrder.ActivateFrostbearingTree,
     run: (_interactable, frostbearingTreePlace) => {
       getSynchronizedFunction(() => offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace))();

@@ -584,7 +584,7 @@ const offeringLandmarks = computed(() =>
     landmarks.flatMap((landmark) => (landmark.kind === LandmarkKind.Offering ? [landmark] : [])),
   ),
 );
-const { offeringInteractables } = useWorldOfferings({ frostbearingTreePlaces, offeringLandmarks, offeringProgressMap });
+const { offeringInteractables } = useWorldOfferings({ offeringLandmarks, offeringProgressMap });
 // The Traveler's resonated regions, Restorative Power and auto-recover, and the element and bonuses they give it. They
 // Start over the landmarks the save unlocked, and stop as the session unmounts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
