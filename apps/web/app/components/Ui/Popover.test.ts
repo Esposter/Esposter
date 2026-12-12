@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiPopover from "#src/components/Ui/Popover.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
 describe("uiPopover", () => {
@@ -15,7 +16,7 @@ describe("uiPopover", () => {
     test("names its trigger and ties it to the panel it opens", () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, { props: { label }, slots });
+      const component = mountInHost(UiPopover, { props: { label }, slots });
       const trigger = component.get("button");
       const panel = component.get('[role="dialog"]');
 
@@ -29,7 +30,18 @@ describe("uiPopover", () => {
     test("opens from its model, and closes on Escape with focus back on its trigger", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, { attachTo: document.body, props: { label }, slots });
+      const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountInHost(UiPopover, {
+        attachTo: document.body,
+        props: {
+          label,
+          "onUpdate:isOpen": (isOpen: boolean) => {
+            onUpdateIsOpen(isOpen);
+            return component.setProps({ isOpen });
+          },
+        },
+        slots,
+      });
       await component.setProps({ isOpen: true });
       await flushPromises();
       const trigger = component.get("button");
@@ -40,14 +52,14 @@ describe("uiPopover", () => {
       await flushPromises();
 
       expect(trigger.attributes("aria-expanded")).toBe("false");
-      expect(component.emitted("update:isOpen")).toStrictEqual([[false]]);
+      expect(onUpdateIsOpen).toHaveBeenCalledExactlyOnceWith(false);
       expect(document.activeElement).toBe(trigger.element);
     });
 
     test("draws its footer beneath the body, outside the region that scrolls", () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, { props: { label }, slots: { ...slots, footer: "b" } });
+      const component = mountInHost(UiPopover, { props: { label }, slots: { ...slots, footer: "b" } });
 
       expect(component.get("[ui-region-body]").find("footer").exists()).toBe(false);
       expect(component.get('[role="dialog"] footer').text()).toBe("b");
@@ -61,7 +73,7 @@ describe("uiPopover", () => {
       onTestFinished(() => {
         anchor.remove();
       });
-      const component = mount(UiPopover, { attachTo: document.body, props: { anchor, isOpen: true, label } });
+      const component = mountInHost(UiPopover, { attachTo: document.body, props: { anchor, isOpen: true, label } });
       await flushPromises();
       await component.get('[role="dialog"]').trigger("keydown", { key: "Escape" });
       await flushPromises();
@@ -83,9 +95,10 @@ describe("uiPopover", () => {
         firstAnchor.remove();
         secondAnchor.remove();
       });
-      const component = mount(UiPopover, {
+      const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountInHost(UiPopover, {
         attachTo: document.body,
-        props: { anchor: firstAnchor, isOpen: true, label },
+        props: { anchor: firstAnchor, isOpen: true, label, "onUpdate:isOpen": onUpdateIsOpen },
       });
       await flushPromises();
       const panel = component.get<HTMLElement>('[role="dialog"]').element;
@@ -95,7 +108,7 @@ describe("uiPopover", () => {
       panel.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
       await flushPromises();
 
-      expect(component.emitted("update:isOpen")).toBeUndefined();
+      expect(onUpdateIsOpen).not.toHaveBeenCalled();
       expect(showPopover).toHaveBeenCalledExactlyOnceWith();
     });
 
@@ -109,9 +122,10 @@ describe("uiPopover", () => {
         firstAnchor.remove();
         secondAnchor.remove();
       });
-      const component = mount(UiPopover, {
+      const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountInHost(UiPopover, {
         attachTo: document.body,
-        props: { anchor: firstAnchor, isOpen: true, label },
+        props: { anchor: firstAnchor, isOpen: true, label, "onUpdate:isOpen": onUpdateIsOpen },
       });
       await flushPromises();
       const panel = component.get<HTMLElement>('[role="dialog"]').element;
@@ -122,7 +136,7 @@ describe("uiPopover", () => {
       panel.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
       await flushPromises();
 
-      expect(component.emitted("update:isOpen")).toStrictEqual([[false]]);
+      expect(onUpdateIsOpen).toHaveBeenCalledExactlyOnceWith(false);
       expect(showPopover).not.toHaveBeenCalled();
     });
 
@@ -134,20 +148,24 @@ describe("uiPopover", () => {
       onTestFinished(() => {
         anchor.remove();
       });
-      const component = mount(UiPopover, { attachTo: document.body, props: { anchor, isOpen: true, label } });
+      const onUpdateIsOpen = vi.fn<(isOpen: boolean) => void>();
+      const component = mountInHost(UiPopover, {
+        attachTo: document.body,
+        props: { anchor, isOpen: true, label, "onUpdate:isOpen": onUpdateIsOpen },
+      });
       await flushPromises();
       component
         .get('[role="dialog"]')
         .element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
       await flushPromises();
 
-      expect(component.emitted("update:isOpen")).toStrictEqual([[false]]);
+      expect(onUpdateIsOpen).toHaveBeenCalledExactlyOnceWith(false);
     });
 
     test("draws no trigger of its own while the element it hangs off is not there yet", () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, { props: { anchor: undefined, label } });
+      const component = mountInHost(UiPopover, { props: { anchor: undefined, label } });
 
       expect(component.find("button").exists()).toBe(false);
     });
@@ -156,7 +174,7 @@ describe("uiPopover", () => {
     test("a long list scrolls inside the popover", () => {
       expect.hasAssertions();
 
-      const component = mount(UiPopover, {
+      const component = mountInHost(UiPopover, {
         props: { label },
         slots: { ...slots, default: () => h("ul", [h("li", "a")]) },
       });

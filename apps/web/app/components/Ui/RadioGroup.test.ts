@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiRadioGroup from "#src/components/Ui/RadioGroup.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiRadioGroup", () => {
@@ -16,7 +17,7 @@ describe("uiRadioGroup", () => {
       { title: "b", value: "b" },
     ];
     const mountRadioGroup = (modelValue?: string, isDisabled?: boolean) => {
-      const component = mount(UiRadioGroup<string>, {
+      const component = mountInHost(UiRadioGroup<string>, {
         attachTo: document.body,
         props: {
           isDisabled,
@@ -74,18 +75,17 @@ describe("uiRadioGroup", () => {
       const [first, second] = component.findAll('[role="radio"]');
       await first?.trigger("click");
 
-      expect(component.props("modelValue")).toBe("a");
+      expect(first?.attributes("aria-checked")).toBe("true");
 
       await first?.trigger("keydown", { key: "ArrowUp" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe("b");
       expect(second?.attributes("aria-checked")).toBe("true");
 
       await second?.trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe("a");
+      expect(first?.attributes("aria-checked")).toBe("true");
     });
 
     test("takes no choice while disabled", async () => {
@@ -93,17 +93,17 @@ describe("uiRadioGroup", () => {
 
       const component = mountRadioGroup("a", true);
       await flushPromises();
-      const second = component.findAll('[role="radio"]')[1];
+      const [first, second] = component.findAll('[role="radio"]');
       await second?.trigger("click");
 
       expect(second?.attributes("aria-disabled")).toBe("true");
-      expect(component.props("modelValue")).toBe("a");
+      expect(component.findComponent(UiRadioGroup).props("modelValue")).toBe("a");
     });
 
     test("passes what a call site sets, such as an invalid mark, on the group's own element", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiRadioGroup<string>, {
+      const component = mountInHost(UiRadioGroup<string>, {
         attrs: { "aria-invalid": "true" },
         props: { items, label, modelValue: "a" },
       });

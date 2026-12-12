@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiSlider from "#src/components/Ui/Slider.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiSlider", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -12,7 +13,8 @@ describe("uiSlider", () => {
     const label = "label";
     const valueText = "a";
     const mountSlider = () => {
-      const component = mount(UiSlider, {
+      const onEnd = vi.fn<(value: number) => void>();
+      const component = mountInHost(UiSlider, {
         attachTo: document.body,
         props: {
           label,
@@ -20,17 +22,18 @@ describe("uiSlider", () => {
           min: 0,
           modelValue: 0,
           "onUpdate:modelValue": (modelValue: number) => component.setProps({ modelValue }),
+          onEnd,
           step: 1,
           valueText,
         },
       });
-      return component;
+      return { component, onEnd };
     };
 
     test("is a named slider that says its range, its value and its reading", () => {
       expect.hasAssertions();
 
-      const component = mountSlider();
+      const { component } = mountSlider();
       const slider = component.get('[role="slider"]');
 
       expect(slider.attributes("aria-label")).toBe(label);
@@ -44,80 +47,89 @@ describe("uiSlider", () => {
     test("steps by the arrows, further by the page keys and to its ends by Home and End, settling each", async () => {
       expect.hasAssertions();
 
-      const component = mountSlider();
+      const { component, onEnd } = mountSlider();
       const slider = component.get('[role="slider"]');
       await slider.trigger("keydown", { key: "ArrowRight" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe(1);
+      expect(slider.attributes("aria-valuenow")).toBe("1");
 
       await slider.trigger("keydown", { key: "PageUp" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe(11);
+      expect(slider.attributes("aria-valuenow")).toBe("11");
 
       await slider.trigger("keydown", { key: "ArrowLeft" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe(10);
+      expect(slider.attributes("aria-valuenow")).toBe("10");
 
       await slider.trigger("keydown", { key: "End" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe(100);
       expect(slider.attributes("aria-valuenow")).toBe("100");
 
       await slider.trigger("keydown", { key: "Home" });
       await flushPromises();
 
-      expect(component.props("modelValue")).toBe(0);
-      expect(component.emitted<[number]>("end")).toStrictEqual([[1], [11], [10], [100], [0]]);
+      expect(slider.attributes("aria-valuenow")).toBe("0");
+      expect(onEnd.mock.calls).toStrictEqual([[1], [11], [10], [100], [0]]);
     });
 
     test("settles once a drag lets go", async () => {
       expect.hasAssertions();
 
-      const component = mountSlider();
+      const { component, onEnd } = mountSlider();
       await component.get('[role="slider"]').trigger("pointerdown", { button: 0 });
 
-      expect(component.emitted("end")).toBeUndefined();
+      expect(onEnd).not.toHaveBeenCalled();
 
       document.dispatchEvent(new PointerEvent("pointerup"));
       await flushPromises();
 
-      expect(component.emitted<[number]>("end")).toStrictEqual([[0]]);
+      expect(onEnd).toHaveBeenCalledExactlyOnceWith(0);
     });
 
     test("settles a key's change after a press in the band around the track, which never becomes a drag", async () => {
       expect.hasAssertions();
 
-      const component = mountSlider();
+      const { component, onEnd } = mountSlider();
       await component.get(".slider").trigger("pointerdown", { button: 0 });
       document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
       await flushPromises();
       await component.get('[role="slider"]').trigger("keydown", { key: "ArrowRight" });
       await flushPromises();
 
-      expect(component.emitted<[number]>("end")).toStrictEqual([[1]]);
+      expect(onEnd).toHaveBeenCalledExactlyOnceWith(1);
     });
 
     test("takes no key while disabled, and is drawn faded", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiSlider, {
-        props: { isDisabled: true, label, max: 10, min: 0, modelValue: 5, step: 1, valueText: "5" },
+      const onUpdateModelValue = vi.fn<(modelValue: number) => void>();
+      const component = mountInHost(UiSlider, {
+        props: {
+          isDisabled: true,
+          label,
+          max: 10,
+          min: 0,
+          modelValue: 5,
+          "onUpdate:modelValue": onUpdateModelValue,
+          step: 1,
+          valueText: "5",
+        },
       });
       await flushPromises();
       await component.get('[role="slider"]').trigger("keydown", { key: "ArrowRight" });
 
-      expect(component.emitted("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
       expect(component.get('[role="group"]').classes()).toContain("op-disabled");
     });
 
     test("marks its thumb invalid and tints its track, leaving the group unmarked", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSlider, {
+      const component = mountInHost(UiSlider, {
         props: { isInvalid: true, label, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
 
@@ -129,7 +141,7 @@ describe("uiSlider", () => {
     test("names a required thumb by its label and the required word", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSlider, {
+      const component = mountInHost(UiSlider, {
         props: { isRequired: true, label, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
       const labelledBy = component.get('[role="slider"]').attributes("aria-labelledby");
@@ -140,7 +152,7 @@ describe("uiSlider", () => {
     test("hides its label but keeps it as its name", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSlider, {
+      const component = mountInHost(UiSlider, {
         props: { isLabelHidden: true, label, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
 
@@ -151,7 +163,7 @@ describe("uiSlider", () => {
     test("names a required thumb with its label hidden by the label and the required word", () => {
       expect.hasAssertions();
 
-      const component = mount(UiSlider, {
+      const component = mountInHost(UiSlider, {
         props: { isLabelHidden: true, isRequired: true, label, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
       const labelledBy = component.get('[role="slider"]').attributes("aria-labelledby");
@@ -163,7 +175,7 @@ describe("uiSlider", () => {
       expect.hasAssertions();
 
       const levelLabel = "a";
-      const component = mount(UiSlider, {
+      const component = mountInHost(UiSlider, {
         props: { label, level: 2, levelLabel, max: 100, min: 0, modelValue: 0, step: 1, valueText },
       });
       const level = component.get<HTMLElement>(`[aria-label="${levelLabel}"]`);

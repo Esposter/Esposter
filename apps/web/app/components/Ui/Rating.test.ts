@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiRating from "#src/components/Ui/Rating.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiRating", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -12,26 +13,30 @@ describe("uiRating", () => {
     const count = 5;
     const label = "label";
     const mountRating = (props: { firstStep?: number; isDisabled?: true; modelValue: number | string }) => {
-      const component = mount(UiRating, {
+      const onUpdateModelValue = vi.fn<(modelValue: number | string) => void>();
+      const component = mountInHost(UiRating, {
         attachTo: document.body,
         props: {
           count,
           firstStep: 1,
           label,
           ...props,
-          "onUpdate:modelValue": (modelValue: number | string) => component.setProps({ modelValue }),
+          "onUpdate:modelValue": (modelValue: number | string) => {
+            onUpdateModelValue(modelValue);
+            return component.setProps({ modelValue });
+          },
         },
         slots: { mark: ({ isOn, value }) => h("i", { "data-filled": String(isOn), "data-value": value }) },
       });
-      return component;
+      return { component, onUpdateModelValue };
     };
-    const getFilled = (component: ReturnType<typeof mountRating>) =>
+    const getFilled = (component: ReturnType<typeof mountRating>["component"]) =>
       component.findAll("i").map((mark) => mark.attributes("data-filled") === "true");
 
     test("is a named radio group with a step for each count, each named by its number", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ modelValue: "" });
+      const { component } = mountRating({ modelValue: "" });
       await flushPromises();
       const steps = component.findAll('[role="radio"]');
 
@@ -42,7 +47,7 @@ describe("uiRating", () => {
     test("a scale starting at zero with nothing chosen fills no step", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ firstStep: 0, modelValue: "" });
+      const { component } = mountRating({ firstStep: 0, modelValue: "" });
       await flushPromises();
 
       expect(component.findAll('[role="radio"]').map((step) => step.attributes("aria-label"))).toStrictEqual([
@@ -58,7 +63,7 @@ describe("uiRating", () => {
     test("fills the steps up to the one under the pointer until the pointer leaves", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ modelValue: 2 });
+      const { component } = mountRating({ modelValue: 2 });
       await flushPromises();
       await component.findAll('[role="radio"]')[3]?.trigger("pointerenter");
       const previewed = getFilled(component);
@@ -71,37 +76,37 @@ describe("uiRating", () => {
     test("chooses a step by a click and moves the choice by the arrows", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ modelValue: 1 });
+      const { component, onUpdateModelValue } = mountRating({ modelValue: 1 });
       await flushPromises();
       await component.findAll('[role="radio"]')[3]?.trigger("click");
       await component.findAll('[role="radio"]')[3]?.trigger("keydown", { key: "ArrowRight" });
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[4], [5]]);
+      expect(onUpdateModelValue.mock.calls).toStrictEqual([[4], [5]]);
     });
 
     test("ends its hover preview when a key moves the choice, so the steps show the choice it moved to", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ modelValue: 2 });
+      const { component, onUpdateModelValue } = mountRating({ modelValue: 2 });
       await flushPromises();
       await component.findAll('[role="radio"]')[3]?.trigger("pointerenter");
       await component.findAll('[role="radio"]')[1]?.trigger("keydown", { key: "ArrowRight" });
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[3]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(3);
       expect(getFilled(component)).toStrictEqual([true, true, true, false, false]);
     });
 
     test("neither changes its choice nor previews a step while disabled", async () => {
       expect.hasAssertions();
 
-      const component = mountRating({ isDisabled: true, modelValue: 2 });
+      const { component, onUpdateModelValue } = mountRating({ isDisabled: true, modelValue: 2 });
       await flushPromises();
       await component.findAll('[role="radio"]')[3]?.trigger("click");
       await component.findAll('[role="radio"]')[3]?.trigger("pointerenter");
 
-      expect(component.emitted("update:modelValue")).toBeUndefined();
+      expect(onUpdateModelValue).not.toHaveBeenCalled();
       expect(getFilled(component)).toStrictEqual([true, true, false, false, false]);
     });
 
@@ -109,7 +114,7 @@ describe("uiRating", () => {
       expect.hasAssertions();
 
       const attribute = "aria-invalid";
-      const component = mount(UiRating, {
+      const component = mountInHost(UiRating, {
         attrs: { [attribute]: "true" },
         props: { count, firstStep: 1, label, modelValue: "" },
         slots: { mark: () => h("i") },

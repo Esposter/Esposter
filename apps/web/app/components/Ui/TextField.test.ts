@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiForm from "#src/components/Ui/Form.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiTextField from "#src/components/Ui/TextField.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiTextField", () => {
@@ -16,7 +17,7 @@ describe("uiTextField", () => {
     const mountForm = (rows?: number) => {
       const isValid = ref(true);
       const modelValue = ref("");
-      const component = mount(
+      const component = mountInHost(
         defineComponent(
           () => () =>
             h(
@@ -55,10 +56,10 @@ describe("uiTextField", () => {
     test("exposes its control, which a completion attaches to", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { label, modelValue: "" } });
+      const component = mountInHost(UiTextField, { props: { label, modelValue: "" } });
 
       // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed control is the subject
-      expect(component.vm.element).toBe(component.get("input").element);
+      expect(component.findComponent(UiTextField).vm.element).toBe(component.get("input").element);
     });
 
     test("takes focus as it mounts when it is asked to, unless the reader is typing elsewhere", async () => {
@@ -67,13 +68,13 @@ describe("uiTextField", () => {
       const typing = window.document.createElement("textarea");
       window.document.body.append(typing);
       typing.focus();
-      mount(UiTextField, { attachTo: window.document.body, props: { isAutofocus: true, label, modelValue: "" } });
+      mountInHost(UiTextField, { attachTo: window.document.body, props: { isAutofocus: true, label, modelValue: "" } });
       await flushPromises();
 
       expect(window.document.activeElement).toBe(typing);
 
       typing.remove();
-      const component = mount(UiTextField, {
+      const component = mountInHost(UiTextField, {
         attachTo: window.document.body,
         props: { isAutofocus: true, label, modelValue: "" },
       });
@@ -85,7 +86,7 @@ describe("uiTextField", () => {
     test("marks the control invalid with no message of its own, where a call site says so", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { isInvalid: true, label, modelValue: "" } });
+      const component = mountInHost(UiTextField, { props: { isInvalid: true, label, modelValue: "" } });
 
       expect(component.get("input").attributes("aria-invalid")).toBe("true");
     });
@@ -93,7 +94,7 @@ describe("uiTextField", () => {
     test("says it is required through aria-required, and draws its label's mark for sight alone", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { isRequired: true, label, modelValue: "" } });
+      const component = mountInHost(UiTextField, { props: { isRequired: true, label, modelValue: "" } });
 
       expect(component.get("input").attributes("aria-required")).toBe("true");
       expect(component.get("label").text()).toBe(`${label} *`);
@@ -130,7 +131,7 @@ describe("uiTextField", () => {
       expect.hasAssertions();
 
       const hint = "hint";
-      const component = mount(UiTextField, {
+      const component = mountInHost(UiTextField, {
         attachTo: document.body,
         props: { hint, label, modelValue: "", rules: [(value: unknown) => value !== " " || message] },
       });
@@ -149,7 +150,7 @@ describe("uiTextField", () => {
     test("is described by the message a call site gives it, so the message is read with the control", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { error: message, label, modelValue: "" } });
+      const component = mountInHost(UiTextField, { props: { error: message, label, modelValue: "" } });
       const control = component.get("input");
 
       expect(component.get(`#${control.attributes("aria-describedby")}`).text()).toBe(message);
@@ -158,7 +159,7 @@ describe("uiTextField", () => {
     test("counts what is typed against the most it takes", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { counter: 1, label, modelValue: " " } });
+      const component = mountInHost(UiTextField, { props: { counter: 1, label, modelValue: " " } });
 
       expect(component.get("[text-muted]:not(label)").text()).toBe("1 / 1");
     });
@@ -166,7 +167,7 @@ describe("uiTextField", () => {
     test("stops typing at its most characters, counted under it", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { label, maxlength: 1, modelValue: " " } });
+      const component = mountInHost(UiTextField, { props: { label, maxlength: 1, modelValue: " " } });
 
       expect(component.get("input").attributes("maxlength")).toBe("1");
       expect(component.get("[text-muted]:not(label)").text()).toBe("1 / 1");
@@ -175,7 +176,7 @@ describe("uiTextField", () => {
     test("takes no input while disabled", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { isDisabled: true, label, modelValue: "" } });
+      const component = mountInHost(UiTextField, { props: { isDisabled: true, label, modelValue: "" } });
 
       expect(component.get("input").attributes("disabled")).toBe("");
     });
@@ -183,7 +184,7 @@ describe("uiTextField", () => {
     test("keeps a hidden label as its name beside its hint, and takes a number's type", () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, {
+      const component = mountInHost(UiTextField, {
         props: { isLabelHidden: true, label, modelValue: "", placeholder: label, type: UiTextFieldType.Number },
       });
       const control = component.get("input");
@@ -202,7 +203,7 @@ describe("uiTextField", () => {
     ])("takes the %s type, with the autofill of the same name", (type, autocomplete) => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, { props: { label, modelValue: "", type } });
+      const component = mountInHost(UiTextField, { props: { label, modelValue: "", type } });
       const control = component.get("input");
 
       expect(control.attributes("type")).toBe(type);
@@ -212,7 +213,7 @@ describe("uiTextField", () => {
     test("names a search by its label, and clears it from inside the field once it holds text", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, {
+      const component = mountInHost(UiTextField, {
         props: {
           label,
           modelValue: " ",
@@ -220,21 +221,21 @@ describe("uiTextField", () => {
           type: UiTextFieldType.Search,
         },
       });
-      const field = component.get("input");
+      const field = component.get<HTMLInputElement>("input");
 
       expect(field.attributes("placeholder")).toBe(label);
       expect(component.get(`label[for="${field.attributes("id")}"]`).text()).toBe(label);
 
       await component.get('[aria-label="Clear search"]').trigger("click");
 
-      expect(component.props("modelValue")).toBe("");
+      expect(field.element.value).toBe("");
       expect(component.find('[aria-label="Clear search"]').exists()).toBe(false);
     });
 
     test("clears a search on Escape", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiTextField, {
+      const component = mountInHost(UiTextField, {
         props: {
           label,
           modelValue: "a",
@@ -244,7 +245,7 @@ describe("uiTextField", () => {
       });
       await component.get("input").trigger("keydown", { key: "Escape" });
 
-      expect(component.props("modelValue")).toBe("");
+      expect(component.get<HTMLInputElement>("input").element.value).toBe("");
     });
   });
 });
