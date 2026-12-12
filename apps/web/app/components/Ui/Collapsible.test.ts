@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiCollapsible from "#src/components/Ui/Collapsible.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
 describe("uiCollapsible", () => {
@@ -11,8 +12,11 @@ describe("uiCollapsible", () => {
 
     const title = "b";
     const content = "a";
-    const mountCollapsible = (modelValue: boolean) =>
-      mount(UiCollapsible, { props: { modelValue }, slots: { default: content, title } });
+    const mountCollapsible = (modelValue: boolean, onUpdate = vi.fn<(modelValue: boolean) => void>()) =>
+      mountInHost(UiCollapsible, {
+        props: { modelValue, "onUpdate:modelValue": onUpdate },
+        slots: { default: content, title },
+      });
 
     test("ties its trigger to the content it shows, which is no landmark", () => {
       expect.hasAssertions();
@@ -31,7 +35,8 @@ describe("uiCollapsible", () => {
     test("hides its content while closed and toggles its model when pressed", async () => {
       expect.hasAssertions();
 
-      const component = mountCollapsible(false);
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const component = mountCollapsible(false, onUpdate);
       const trigger = component.get("button");
 
       expect(trigger.attributes("aria-expanded")).toBe("false");
@@ -40,13 +45,13 @@ describe("uiCollapsible", () => {
       await trigger.trigger("click");
       await flushPromises();
 
-      expect(component.emitted<[boolean]>("update:modelValue")).toStrictEqual([[true]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith(true);
     });
 
     test("keeps its actions beside the trigger rather than inside it", () => {
       expect.hasAssertions();
 
-      const component = mount(UiCollapsible, {
+      const component = mountInHost(UiCollapsible, {
         props: { modelValue: true },
         slots: { actions: "<a href>a</a>", default: content, title },
       });
@@ -60,7 +65,7 @@ describe("uiCollapsible", () => {
       expect.hasAssertions();
 
       const onContextmenu = vi.fn<(event: MouseEvent) => void>();
-      const component = mount(UiCollapsible, {
+      const component = mountInHost(UiCollapsible, {
         props: { headerAttrs: { onContextmenu }, modelValue: true },
         slots: { default: content, title },
       });

@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import type { VueWrapper } from "@vue/test-utils";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { getDialogSizeClasses } from "#src/components/Ui/getDialogSizeClasses.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -10,7 +11,7 @@ import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiDialogSizeClassMap } from "#src/services/ui/UiDialogSizeClassMap";
 import { noop } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -29,7 +30,7 @@ describe("uiConfirmDialog", () => {
     const confirmLabel = "a";
     const title = "a";
     const mountDialog = async (props: Partial<InstanceType<typeof UiConfirmDialog>["$props"]> = {}) => {
-      const component = mount(UiConfirmDialog, {
+      const component = mountInHost(UiConfirmDialog, {
         attachTo: document.body,
         props: { confirm: noop, confirmLabel, modelValue: true, title, ...props },
       });
@@ -70,23 +71,28 @@ describe("uiConfirmDialog", () => {
     test("the dialog stays locked while the delete is pending", async () => {
       expect.hasAssertions();
 
-      const { component, resolve } = await mountAnswering({ awaitedBecause: AwaitedReason.ServerDecidedOutcome });
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const { component, resolve } = await mountAnswering({
+        awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+        "onUpdate:modelValue": onUpdate,
+      });
 
       expect(getConfirmButton(component).attributes("disabled")).toBe("");
 
       resolve(undefined);
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith(false);
     });
 
     test("an optimistic delete closes as soon as it is confirmed", async () => {
       expect.hasAssertions();
 
-      const { component, confirm } = await mountAnswering();
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const { confirm } = await mountAnswering({ "onUpdate:modelValue": onUpdate });
 
       expect(confirm).toHaveBeenCalledExactlyOnceWith();
-      expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith(false);
     });
 
     test("sends one optimistic answer however many times it is pressed", async () => {
@@ -118,11 +124,15 @@ describe("uiConfirmDialog", () => {
     test("a refused or failed delete leaves the dialog open to try again", async () => {
       expect.hasAssertions();
 
-      const { component, resolve } = await mountAnswering({ awaitedBecause: AwaitedReason.ServerDecidedOutcome });
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const { component, resolve } = await mountAnswering({
+        awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+        "onUpdate:modelValue": onUpdate,
+      });
       resolve(false);
       await flushPromises();
 
-      expect(component.emitted("update:modelValue")).toBeUndefined();
+      expect(onUpdate).not.toHaveBeenCalled();
       expect(getConfirmButton(component).attributes("disabled")).toBeUndefined();
     });
   });

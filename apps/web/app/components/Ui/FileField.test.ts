@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiFileField from "#src/components/Ui/FileField.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { KIBIBYTE } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const createDropEvent = (files: File[]) => {
@@ -28,7 +29,7 @@ describe("uiFileField", () => {
     const image = new File([new Uint8Array(KIBIBYTE)], "a", { type: MimeType.Png });
     const text = new File([""], "b", { type: MimeType.PlainText });
     const mountFileField = (isMultiple?: true) => {
-      const component = mount(UiFileField, {
+      const component = mountInHost(UiFileField, {
         attachTo: document.body,
         props: {
           accept,
@@ -66,14 +67,14 @@ describe("uiFileField", () => {
       await input.trigger("change");
 
       expect(input.attributes("multiple")).toBe("");
-      expect(component.props("modelValue")).toStrictEqual([image]);
+      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
       expect(component.get(`#${component.get("button").attributes("aria-describedby")}`).text()).toBe(
         `${image.name} 1 KB`,
       );
 
       await component.get(`[aria-label="Clear ${label}"]`).trigger("click");
 
-      expect(component.props("modelValue")).toStrictEqual([]);
+      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([]);
       expect(component.find(`[aria-label="Clear ${label}"]`).exists()).toBe(false);
     });
 
@@ -87,7 +88,7 @@ describe("uiFileField", () => {
       Object.defineProperty(input.element, "files", { configurable: true, value: [text] });
       await input.trigger("change");
 
-      expect(component.props("modelValue")).toStrictEqual([image]);
+      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
     });
 
     test("takes what is dropped onto it that it accepts", async () => {
@@ -98,7 +99,7 @@ describe("uiFileField", () => {
       component.get("button").element.dispatchEvent(createDropEvent([text, image]));
       await flushPromises();
 
-      expect(component.props("modelValue")).toStrictEqual([image]);
+      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
     });
   });
 });

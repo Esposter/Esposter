@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiButton from "#src/components/Ui/Button.vue";
 import UiDialog from "#src/components/Ui/Dialog.vue";
 import { getDialogSizeClasses } from "#src/components/Ui/getDialogSizeClasses.test";
@@ -8,8 +9,7 @@ import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiDialogFrameClassMap } from "#src/services/ui/UiDialogFrameClassMap";
 import { UiDialogSizeClassMap } from "#src/services/ui/UiDialogSizeClassMap";
-import { noop } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
 describe("uiDialog", () => {
@@ -21,7 +21,7 @@ describe("uiDialog", () => {
     test("opens holding focus itself, so no control reads as chosen", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h("button", { type: "button" }) },
@@ -34,7 +34,7 @@ describe("uiDialog", () => {
     test("leaves focus to a control that asks for it", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h(UiButton, { isAutofocus: true }) },
@@ -47,14 +47,20 @@ describe("uiDialog", () => {
     test("stands over the whole page while expanded", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const onUpdateIsExpanded = vi.fn<(isExpanded: boolean) => void>();
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
-        props: { modelValue: true, placement: UiDialogPlacement.Middle, title },
+        props: {
+          modelValue: true,
+          "onUpdate:isExpanded": onUpdateIsExpanded,
+          placement: UiDialogPlacement.Middle,
+          title,
+        },
       });
       await flushPromises();
       await component.get('[aria-label="Full screen"]').trigger("click");
 
-      expect(component.emitted("update:isExpanded")).toStrictEqual([[true]]);
+      expect(onUpdateIsExpanded).toHaveBeenCalledExactlyOnceWith(true);
 
       await component.setProps({ isExpanded: true });
 
@@ -65,7 +71,7 @@ describe("uiDialog", () => {
     test("a decision keeps its size, with no full screen to take", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { isSizeFixed: true, modelValue: true, placement: UiDialogPlacement.Middle, title },
       });
@@ -77,7 +83,7 @@ describe("uiDialog", () => {
     test("a drawer stands at its edge, with no full screen to take", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, placement: UiDialogPlacement.DrawerEnd, title },
       });
@@ -91,7 +97,7 @@ describe("uiDialog", () => {
     test.each(Object.values(UiDialogSize))("each named size draws its own width class: %s", async (size) => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, placement: UiDialogPlacement.Middle, size, title },
       });
@@ -104,7 +110,7 @@ describe("uiDialog", () => {
     test("draws no size class when no size is given", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, placement: UiDialogPlacement.Middle, title },
       });
@@ -123,7 +129,7 @@ describe("uiDialog", () => {
     ])("a named size leaves a drawer or the full screen to its own width: %s", async (placement) => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, placement, size: UiDialogSize.Large, title },
       });
@@ -137,14 +143,15 @@ describe("uiDialog", () => {
     test("stays open when a caller refuses the close its close button asks for", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
-        props: { modelValue: true, "onUpdate:modelValue": noop, title },
+        props: { modelValue: true, "onUpdate:modelValue": onUpdate, title },
       });
       await flushPromises();
       await component.get('[aria-label="Close"]').trigger("click");
 
-      expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith(false);
       expect(component.get<HTMLDialogElement>("dialog").element.open).toBe(true);
     });
 
@@ -152,10 +159,11 @@ describe("uiDialog", () => {
     test("stays open when a caller refuses the close Escape asks for", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const onUpdate = vi.fn<(modelValue: boolean) => void>();
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         // A listener that leaves the model where it is is the caller refusing
-        props: { modelValue: true, "onUpdate:modelValue": noop, title },
+        props: { modelValue: true, "onUpdate:modelValue": onUpdate, title },
       });
       await flushPromises();
       const dialog = component.get<HTMLDialogElement>("dialog").element;
@@ -164,7 +172,7 @@ describe("uiDialog", () => {
       await flushPromises();
 
       expect(cancelEvent.defaultPrevented).toBe(true);
-      expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith(false);
       expect(dialog.open).toBe(true);
     });
 
@@ -175,7 +183,7 @@ describe("uiDialog", () => {
       async (placement) => {
         expect.hasAssertions();
 
-        const component = mount(UiDialog, {
+        const component = mountInHost(UiDialog, {
           attachTo: document.body,
           props: { isTall: true, modelValue: true, placement, title },
         });
@@ -192,7 +200,10 @@ describe("uiDialog", () => {
       async (placement) => {
         expect.hasAssertions();
 
-        const component = mount(UiDialog, { attachTo: document.body, props: { modelValue: true, placement, title } });
+        const component = mountInHost(UiDialog, {
+          attachTo: document.body,
+          props: { modelValue: true, placement, title },
+        });
         await flushPromises();
         const frameClasses = component.get("section").classes();
 
@@ -210,7 +221,7 @@ describe("uiDialog", () => {
     ])("a tall drawer or the full screen keeps its own height: %s", async (placement) => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { isTall: true, modelValue: true, placement, title },
       });
@@ -224,7 +235,7 @@ describe("uiDialog", () => {
     test("a short body does not scroll", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h("p", "a") },
@@ -237,7 +248,7 @@ describe("uiDialog", () => {
     test("a bare body keeps the scroll without the padding", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { isBodyBare: true, modelValue: true, title },
         slots: { default: () => h("ul", [h("li", "a")]) },
@@ -252,7 +263,7 @@ describe("uiDialog", () => {
     test("the footer stays in view", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h("p", "a"), footer: () => h("button", { type: "button" }) },
@@ -269,7 +280,7 @@ describe("uiDialog", () => {
       expect.hasAssertions();
 
       const submit = vi.fn<() => void>();
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: {
@@ -294,7 +305,7 @@ describe("uiDialog", () => {
     test("a dialog with an extra footer action keeps it beside the submit", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: {
@@ -322,7 +333,7 @@ describe("uiDialog", () => {
     test("no footer content draws no region", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h("p", "a") },
@@ -337,7 +348,7 @@ describe("uiDialog", () => {
     test("a dialog shows its title with a close control", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, { attachTo: document.body, props: { modelValue: true, title } });
+      const component = mountInHost(UiDialog, { attachTo: document.body, props: { modelValue: true, title } });
       await flushPromises();
 
       expect(component.get("hgroup").text()).toBe(title);
@@ -349,7 +360,7 @@ describe("uiDialog", () => {
     test("a long body scrolls inside the dialog, which holds it and not the title bar or footer", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiDialog, {
+      const component = mountInHost(UiDialog, {
         attachTo: document.body,
         props: { modelValue: true, title },
         slots: { default: () => h("ul", [h("li", "a")]), footer: () => h("button", { type: "button" }) },

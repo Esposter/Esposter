@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiChip from "#src/components/Ui/Chip.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiToken } from "#src/models/ui/UiToken";
-import { mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiChip", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -15,7 +15,7 @@ describe("uiChip", () => {
       expect.hasAssertions();
 
       const text = "a";
-      const component = mount(UiChip, {
+      const component = mountInHost(UiChip, {
         props: { meaning: UiIconMeaning.Filter, token: UiToken.Info },
         slots: { default: text },
       });
@@ -32,10 +32,11 @@ describe("uiChip", () => {
       expect.hasAssertions();
 
       const removeLabel = "a";
-      const component = mount(UiChip, { props: { removeLabel }, slots: { default: "" } });
+      const onRemove = vi.fn<() => void>();
+      const component = mountInHost(UiChip, { props: { onRemove, removeLabel }, slots: { default: "" } });
       await component.get(`button[aria-label="${removeLabel}"]`).trigger("click");
 
-      expect(component.emitted("remove")).toStrictEqual([[]]);
+      expect(onRemove).toHaveBeenCalledExactlyOnceWith();
 
       await component.setProps({ removeLabel: undefined });
 

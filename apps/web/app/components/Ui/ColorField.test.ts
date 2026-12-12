@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiColorField from "#src/components/Ui/ColorField.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { UiIconMap } from "#src/services/ui/UiIconMap";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 // `happy-dom` keeps a named colour as it was written, where a browser computes red in rgb, so the computed colour is
@@ -28,7 +29,10 @@ describe("uiColorField", () => {
     test("is a colour input named by its label, showing the value it holds", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, { props: { label, modelValue: "#000000" } });
+      const onUpdate = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiColorField, {
+        props: { label, modelValue: "#000000", "onUpdate:modelValue": onUpdate },
+      });
       const control = component.get('input[type="color"]');
 
       expect(component.get(`label[for="${control.attributes("id")}"]`).text()).toBe(label);
@@ -36,13 +40,13 @@ describe("uiColorField", () => {
 
       await control.setValue("#ffffff");
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([["#ffffff"]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith("#ffffff");
     });
 
     test("a held reference shows the colour of the swatch it names in the picker, which holds only a colour", () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, {
+      const component = mountInHost(UiColorField, {
         props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#ff0000" }] },
       });
 
@@ -52,19 +56,25 @@ describe("uiColorField", () => {
     test("picking a swatch stores a reference to its colour rather than the colour", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, {
-        props: { label, modelValue: "#000000", swatches: [{ name: "color-brand", value: "#ff0000" }] },
+      const onUpdate = vi.fn<(modelValue: string) => void>();
+      const component = mountInHost(UiColorField, {
+        props: {
+          label,
+          modelValue: "#000000",
+          "onUpdate:modelValue": onUpdate,
+          swatches: [{ name: "color-brand", value: "#ff0000" }],
+        },
       });
 
       await component.get('button[aria-label="color-brand"]').trigger("click");
 
-      expect(component.emitted<[string]>("update:modelValue")).toStrictEqual([["var(--color-brand)"]]);
+      expect(onUpdate).toHaveBeenCalledExactlyOnceWith("var(--color-brand)");
     });
 
     test("a selected swatch draws a check mark over its fill, and an unselected one does not", () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, {
+      const component = mountInHost(UiColorField, {
         props: {
           label,
           modelValue: "var(--color-brand)",
@@ -83,7 +93,7 @@ describe("uiColorField", () => {
     test("a selected swatch is pressed, and its check mark is hidden from assistive technology", () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, {
+      const component = mountInHost(UiColorField, {
         props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#ff0000" }] },
       });
       const swatch = component.get('button[aria-label="color-brand"]');
@@ -96,7 +106,7 @@ describe("uiColorField", () => {
     test("the check mark takes the colour that contrasts more with the selected swatch's fill", () => {
       expect.hasAssertions();
 
-      const component = mount(UiColorField, {
+      const component = mountInHost(UiColorField, {
         props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "#000000" }] },
       });
 
@@ -109,7 +119,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       stubComputedRed();
-      const component = mount(UiColorField, { props: { label, modelValue: "red" } });
+      const component = mountInHost(UiColorField, { props: { label, modelValue: "red" } });
 
       await flushPromises();
 
@@ -120,7 +130,7 @@ describe("uiColorField", () => {
       expect.hasAssertions();
 
       stubComputedRed();
-      const component = mount(UiColorField, {
+      const component = mountInHost(UiColorField, {
         props: { label, modelValue: "var(--color-brand)", swatches: [{ name: "color-brand", value: "red" }] },
       });
 

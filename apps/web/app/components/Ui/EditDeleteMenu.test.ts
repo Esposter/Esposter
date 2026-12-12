@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiEditDeleteMenu from "#src/components/Ui/EditDeleteMenu.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { flushPromises } from "@vue/test-utils";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiEditDeleteMenu", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -16,7 +17,10 @@ describe("uiEditDeleteMenu", () => {
     test("lists Edit above a Delete drawn in the error colour, under the trigger's label", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiEditDeleteMenu, { attachTo: document.body, props: { deleteLabel, editLabel, label } });
+      const component = mountInHost(UiEditDeleteMenu, {
+        attachTo: document.body,
+        props: { deleteLabel, editLabel, label },
+      });
       const trigger = component.get("button");
 
       expect(trigger.attributes("aria-label")).toBe(label);
@@ -32,21 +36,31 @@ describe("uiEditDeleteMenu", () => {
     test("emits edit alone when Edit is picked from the keyboard", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiEditDeleteMenu, { attachTo: document.body, props: { deleteLabel, editLabel, label } });
+      const onDelete = vi.fn<() => void>();
+      const onEdit = vi.fn<() => void>();
+      const component = mountInHost(UiEditDeleteMenu, {
+        attachTo: document.body,
+        props: { deleteLabel, editLabel, label, onDelete, onEdit },
+      });
 
       await component.get("button").trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
       await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
       await flushPromises();
 
-      expect(component.emitted("edit")).toStrictEqual([[]]);
-      expect(component.emitted("delete")).toBeUndefined();
+      expect(onEdit).toHaveBeenCalledExactlyOnceWith();
+      expect(onDelete).not.toHaveBeenCalled();
     });
 
     test("emits delete alone when Delete is picked from the keyboard", async () => {
       expect.hasAssertions();
 
-      const component = mount(UiEditDeleteMenu, { attachTo: document.body, props: { deleteLabel, editLabel, label } });
+      const onDelete = vi.fn<() => void>();
+      const onEdit = vi.fn<() => void>();
+      const component = mountInHost(UiEditDeleteMenu, {
+        attachTo: document.body,
+        props: { deleteLabel, editLabel, label, onDelete, onEdit },
+      });
 
       await component.get("button").trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
@@ -55,8 +69,8 @@ describe("uiEditDeleteMenu", () => {
       await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
       await flushPromises();
 
-      expect(component.emitted("delete")).toStrictEqual([[]]);
-      expect(component.emitted("edit")).toBeUndefined();
+      expect(onDelete).toHaveBeenCalledExactlyOnceWith();
+      expect(onEdit).not.toHaveBeenCalled();
     });
   });
 });

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiFrame from "#src/components/Ui/Frame.vue";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
 describe("uiFrame", () => {
@@ -10,7 +10,7 @@ describe("uiFrame", () => {
   test("a long body scrolls under a pinned title bar and footer", () => {
     expect.hasAssertions();
 
-    const component = mount(UiFrame, {
+    const component = mountInHost(UiFrame, {
       props: { title: "a" },
       slots: { default: () => h("p", "a"), footer: () => h("button", { type: "button" }) },
     });
@@ -29,7 +29,7 @@ describe("uiFrame", () => {
   test("a frame with no title draws only the body", () => {
     expect.hasAssertions();
 
-    const component = mount(UiFrame, { slots: { default: () => h("p", "a") } });
+    const component = mountInHost(UiFrame, { slots: { default: () => h("p", "a") } });
 
     expect(component.find("header").exists()).toBe(false);
     expect(component.find("footer").exists()).toBe(false);
