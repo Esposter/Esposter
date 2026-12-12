@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import EditorProblems from "#src/components/Editor/Problems.vue";
 import { EditorFindingSeverity } from "#src/models/editor/EditorFindingSeverity";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 // The layers tree titles a node; the id stands in for its title, so a row's title reads back the node it names
 const getNodeTitle = (nodeId: string) => nodeId;
@@ -22,7 +22,7 @@ describe("editorProblems", () => {
   test("the problems surface lists each finding with its node", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(EditorProblems, { props: { findings, getNodeTitle } });
+    const component = await mountSuspendedInHost(EditorProblems, { props: { findings, getNodeTitle } });
     const rows = component.get('[role="dialog"]').findAll("button");
 
     expect(rows).toHaveLength(2);
@@ -35,7 +35,7 @@ describe("editorProblems", () => {
   test("a document with no findings shows no count", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(EditorProblems, { props: { findings: [], getNodeTitle } });
+    const component = await mountSuspendedInHost(EditorProblems, { props: { findings: [], getNodeTitle } });
 
     expect(component.find("button").exists()).toBe(false);
   });
@@ -43,9 +43,13 @@ describe("editorProblems", () => {
   test("choosing a finding selects its node", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(EditorProblems, { props: { findings, getNodeTitle } });
+    const onSelect = vi.fn<(nodeId: string) => void>();
+    const component = await mountSuspendedInHost(EditorProblems, {
+      attrs: { onSelect },
+      props: { findings, getNodeTitle },
+    });
     await takeOne(component.get('[role="dialog"]').findAll("button"), 1).trigger("click");
 
-    expect(component.emitted("select")).toStrictEqual([[secondNodeId]]);
+    expect(onSelect.mock.calls).toStrictEqual([[secondNodeId]]);
   });
 });
