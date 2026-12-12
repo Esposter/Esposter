@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { DEFAULT_UI_STYLE } from "#configuration/constants";
+import { mountInHost } from "#shared/test/mountInHost.test";
 import StyledDialog from "#src/components/Styled/Dialog.vue";
 import StyledFormDialog from "#src/components/Styled/FormDialog.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
@@ -9,7 +10,7 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiDialogSizeClassMap } from "#src/services/ui/UiDialogSizeClassMap";
 import { noop, omitUndefined } from "@esposter/shared";
-import { flushPromises, mount } from "@vue/test-utils";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -35,7 +36,7 @@ describe("styledDialog", () => {
     slots?: Partial<Record<string, string>>,
     modelValue = true,
   ) => {
-    const component = mount(StyledDialog, {
+    const component = mountInHost(StyledDialog, {
       attachTo: document.body,
       props: { modelValue, title, ...props },
       ...omitUndefined({ slots }),
@@ -102,7 +103,7 @@ describe("styledDialog", () => {
     expect.hasAssertions();
 
     const isActionShown = ref(false);
-    mount(
+    mountInHost(
       defineComponent(
         () => () =>
           h(
@@ -152,10 +153,15 @@ describe("styledDialog", () => {
     expect.hasAssertions();
 
     const { promise } = Promise.withResolvers<void>();
-    const component = await mountDialog({ confirm: () => promise, confirmLabel });
+    const onUpdateModelValue = vi.fn<(isOpen: boolean) => void>();
+    const component = await mountDialog({
+      confirm: () => promise,
+      confirmLabel,
+      "onUpdate:modelValue": onUpdateModelValue,
+    });
     await component.get("footer button:last-child").trigger("click");
 
-    expect(component.emitted("update:modelValue")).toStrictEqual([[false]]);
+    expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(false);
   });
 });
 
@@ -175,7 +181,7 @@ describe("styledFormDialog", () => {
     expect.hasAssertions();
 
     const submit = vi.fn<() => boolean>(() => true);
-    const component = mount(StyledFormDialog, {
+    const component = mountInHost(StyledFormDialog, {
       attachTo: document.body,
       props: { confirmLabel, modelValue: true, submit, title },
       slots: { default: "<p>a</p>" },
@@ -196,9 +202,17 @@ describe("styledFormDialog", () => {
     expect.hasAssertions();
 
     const submit = vi.fn<() => boolean>(() => false);
-    const component = mount(StyledFormDialog, {
+    const onUpdateModelValue = vi.fn<(isOpen: boolean) => void>();
+    const component = mountInHost(StyledFormDialog, {
       attachTo: document.body,
-      props: { awaitedBecause: AwaitedReason.ServerIssuedValue, confirmLabel, modelValue: true, submit, title },
+      props: {
+        awaitedBecause: AwaitedReason.ServerIssuedValue,
+        confirmLabel,
+        modelValue: true,
+        "onUpdate:modelValue": onUpdateModelValue,
+        submit,
+        title,
+      },
       slots: { default: "<p>a</p>" },
     });
     await flushPromises();
@@ -207,7 +221,7 @@ describe("styledFormDialog", () => {
     await flushPromises();
 
     expect(submit).toHaveBeenCalledTimes(1);
-    expect(component.emitted("update:modelValue")).toBeUndefined();
+    expect(onUpdateModelValue).not.toHaveBeenCalled();
   });
 
   // A field the rule rejects reports to the form, and the form's verdict holds the footer's submit disabled
@@ -217,7 +231,7 @@ describe("styledFormDialog", () => {
     const label = "a";
     const message = "b";
     const fieldValue = ref("");
-    const component = mount(StyledFormDialog, {
+    const component = mountInHost(StyledFormDialog, {
       attachTo: document.body,
       props: { confirmLabel, modelValue: true, submit: noop, title },
       slots: {

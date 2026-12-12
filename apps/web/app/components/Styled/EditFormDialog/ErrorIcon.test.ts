@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { DEFAULT_UI_STYLE } from "#configuration/constants";
+import { mountInHost } from "#shared/test/mountInHost.test";
 import StyledEditFormDialogErrorIcon from "#src/components/Styled/EditFormDialog/ErrorIcon.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
-import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
 
@@ -20,7 +20,7 @@ describe("styledEditFormDialogErrorIcon", () => {
   ])("reads $isValid from the form's $isFormValid and the schema", ({ editedValue, isFormValid, isValid }) => {
     expect.hasAssertions();
 
-    const component = mount(StyledEditFormDialogErrorIcon, { props: { editedValue, isFormValid, schema } });
+    const component = mountInHost(StyledEditFormDialogErrorIcon, { props: { editedValue, isFormValid, schema } });
 
     expect(component.get("span").classes()).toContain(isValid ? "text-muted" : "text-error");
   });
