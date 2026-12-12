@@ -152,17 +152,11 @@ Before (`Props/Fixture/Index.vue`, TresJS, 47 lines):
 </TresCanvas>
 ```
 
-After, the template takes the form the api shows: every piece is a component in the template. The file as it sits on the pilot branch carries two host pieces beyond that, both measured below:
+After, the template takes the form the api shows: every piece is a component in the template. The canvas fills its parent, so the page or screen that mounts it gives the box. The file carries two host pieces beyond that, both measured below:
 
 ```vue
 <template>
-  <SceneCanvas
-    ref="sceneCanvas"
-    class="props-fixture"
-    :clear-alpha="1"
-    :tone-mapping="ACESFilmicToneMapping"
-    @ready="onReady"
-  >
+  <SceneCanvas ref="sceneCanvas" :clear-alpha="1" :tone-mapping="ACESFilmicToneMapping" @ready="onReady">
     <ScenePerspectiveCamera
       :far="2000"
       :fov="cameraPose.fov"
