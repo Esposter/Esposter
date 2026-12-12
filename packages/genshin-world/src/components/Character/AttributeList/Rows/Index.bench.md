@@ -9,15 +9,15 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 4d9ff66613
+- Commit: 80388e79fa
 - Node: v26.15.0
-- OS: win32 10.0.26300 (x64)
-- CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
-- RAM: 38.8 GiB
+- OS: win32 10.0.19045 (x64)
+- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
+- RAM: 31.9 GiB
 
 ## attributeRows > a list of 1,000 rows
 
 | task                                | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| mount 1,000 rows                    | 1.00×   | 223.3023  | ±13.43% | 406.0090 | 20      |
-| mount 1,000 rows, then reverse them | 0.89×   | 251.3169  | ±4.40%  | 288.0733 | 20      |
+| mount 1,000 rows                    | 1.00×   | 100.9768  | ±10.13% | 153.8215 | 20      |
+| mount 1,000 rows, then reverse them | 0.85×   | 118.2233  | ±4.75%  | 148.7264 | 20      |
