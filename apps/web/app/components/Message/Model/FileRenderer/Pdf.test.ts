@@ -4,12 +4,12 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy } from "pdf
 import type { PdfApi, PdfRenderer } from "vue-pdfjs-headless";
 
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelFileRendererPdf from "#src/components/Message/Model/FileRenderer/Pdf.vue";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { loadPdfRenderer } from "#src/services/pdf/loadPdfRenderer";
 import { UiDialogFrameClassMap } from "#src/services/ui/UiDialogFrameClassMap";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -32,7 +32,7 @@ describe("messageModelFileRendererPdf", () => {
   };
   const url = "/document.pdf";
   const mountPdf = (isPreview: boolean, mountedUrl = "") =>
-    mountSuspended(MessageModelFileRendererPdf, {
+    mountSuspendedInHost(MessageModelFileRendererPdf, {
       attachTo: document.body,
       props: { file, isPreview, url: mountedUrl },
     });
@@ -117,9 +117,16 @@ describe("messageModelFileRendererPdf", () => {
       workerSrc: "",
     };
     vi.mocked(loadPdfRenderer).mockResolvedValueOnce(renderer);
-    const component = await mountPdf(false, url);
+    // The viewer is mounted under a parent that owns its url, since a host's props cannot be changed after mounting
+    const mountedUrl = ref(url);
+    await mountSuspendedInHost(
+      defineComponent({
+        render: () => h(MessageModelFileRendererPdf, { file, isPreview: false, url: mountedUrl.value }),
+      }),
+      { attachTo: document.body },
+    );
     await flushPromises();
-    await component.setProps({ url: `${url}?sig=` });
+    mountedUrl.value = `${url}?sig=`;
     await flushPromises();
 
     expect(getDocument).toHaveBeenCalledExactlyOnceWith({

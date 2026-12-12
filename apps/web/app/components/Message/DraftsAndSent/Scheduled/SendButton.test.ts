@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageDraftsAndSentScheduledSendButton from "#src/components/Message/DraftsAndSent/Scheduled/SendButton.vue";
 import { createScheduledMessageJob } from "#src/services/message/draftsAndSent/createScheduledMessageJob.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useScheduledMessageJobStore } from "#src/store/message/scheduledMessageJob";
 import { ScheduledMessageJobType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -52,7 +52,7 @@ describe("messageDraftsAndSentScheduledSendButton", () => {
     );
     scheduledMessageJobCount.value = 2;
 
-    const component = await mountSuspended(MessageDraftsAndSentScheduledSendButton, {
+    const component = await mountSuspendedInHost(MessageDraftsAndSentScheduledSendButton, {
       props: { scheduledMessageJob: sentScheduledMessageJob },
     });
     await component.get("button").trigger("click");

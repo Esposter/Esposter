@@ -2,13 +2,13 @@
 import type { Extension } from "@codemirror/state";
 
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelFileRendererCode from "#src/components/Message/Model/FileRenderer/Code.vue";
 import { getLanguageExtension } from "#src/services/codemirror/getLanguageExtension";
 import { PREVIEW_MAX_HEIGHT } from "#src/services/message/file/constants";
 import { language, StreamLanguage } from "@codemirror/language";
 import { FileEntity } from "@esposter/db-schema";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { EditorView } from "codemirror";
 import { v7 } from "uuid";
@@ -37,7 +37,10 @@ describe("messageModelFileRendererCode", () => {
   const file = new FileEntity({ filename: "filename", id: v7(), mimetype: MimeType.PlainText, size: 1 });
   const props = { file, isPreview: false, language: languageName, url };
   const mountCode = (propsOverride?: Partial<typeof props>) =>
-    mountSuspended(MessageModelFileRendererCode, { attachTo: document.body, props: { ...props, ...propsOverride } });
+    mountSuspendedInHost(MessageModelFileRendererCode, {
+      attachTo: document.body,
+      props: { ...props, ...propsOverride },
+    });
 
   beforeEach(() => {
     vi.stubGlobal(
@@ -114,7 +117,7 @@ describe("messageModelFileRendererCode", () => {
     });
 
     // Test utils stubs Transition by default, and the stub drops the leave hook this test holds
-    await mountSuspended(host, { attachTo: document.body, global: { stubs: { transition: false } } });
+    await mountSuspendedInHost(host, { attachTo: document.body, global: { stubs: { transition: false } } });
     isShown.value = false;
     const finishLeave = await leaveStarted;
 
@@ -167,11 +170,16 @@ describe("messageModelFileRendererCode", () => {
   test("the text waits for the attachment's url", async () => {
     expect.hasAssertions();
 
-    const component = await mountCode({ url: "" });
+    // The attachment is mounted under a parent that owns its url, since a host's props cannot be changed after mounting
+    const mountedUrl = ref("");
+    await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
+      { attachTo: document.body },
+    );
 
     expect(vi.mocked(fetch)).not.toHaveBeenCalled();
 
-    await component.setProps({ url });
+    mountedUrl.value = url;
     await flushPromises();
 
     expect(vi.mocked(fetch)).toHaveBeenCalledExactlyOnceWith(url);
@@ -182,8 +190,12 @@ describe("messageModelFileRendererCode", () => {
   test("a re-minted url keeps the text on screen", async () => {
     expect.hasAssertions();
 
-    const component = await mountCode();
-    await component.setProps({ url: `${url}?sig=` });
+    const mountedUrl = ref(url);
+    await mountSuspendedInHost(
+      defineComponent({ render: () => h(MessageModelFileRendererCode, { ...props, url: mountedUrl.value }) }),
+      { attachTo: document.body },
+    );
+    mountedUrl.value = `${url}?sig=`;
     await flushPromises();
 
     expect(vi.mocked(fetch)).toHaveBeenCalledExactlyOnceWith(url);

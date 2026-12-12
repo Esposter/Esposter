@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMemberList from "#src/components/Message/Model/Member/List.vue";
 import UiPopover from "#src/components/Ui/Popover.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
@@ -6,7 +7,6 @@ import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -36,7 +36,7 @@ describe("messageModelMemberList", () => {
     trpcMsw.user.readStatuses.query(() => []);
     trpcMsw.role.readMemberRoles.query(() => []);
     pushRooms({ ...room });
-    const component = await mountSuspended(
+    const component = await mountSuspendedInHost(
       defineComponent({
         setup() {
           setRouteId(room.id);

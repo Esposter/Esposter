@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageDraftsAndSentScheduleDialog from "#src/components/Message/DraftsAndSent/ScheduleDialog.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -6,7 +7,6 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDraftsAndSentScheduleDialogStore } from "#src/store/message/draftsAndSent/scheduleDialog";
 import { useInputStore } from "#src/store/message/input/index";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 
@@ -33,7 +33,7 @@ describe("messageDraftsAndSentScheduleDialog", () => {
     const { isOpen, target } = storeToRefs(draftsAndSentScheduleDialogStore);
     const { open } = draftsAndSentScheduleDialogStore;
     setDraft(room.id, content);
-    const component = await mountSuspended(MessageDraftsAndSentScheduleDialog, { attachTo: document.body });
+    const component = await mountSuspendedInHost(MessageDraftsAndSentScheduleDialog, { attachTo: document.body });
     open({ content, ...composerTarget });
     await flushPromises();
     const confirmButton = component.findAll("button").find((button) => button.text() === "Schedule Message");

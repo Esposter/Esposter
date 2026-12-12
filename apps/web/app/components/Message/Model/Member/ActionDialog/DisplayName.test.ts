@@ -2,6 +2,7 @@
 import type { MemberRowInRoom } from "#shared/models/db/room/MemberRowInRoom";
 import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateUserToRoomInput";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMemberActionDialogDisplayName from "#src/components/Message/Model/Member/ActionDialog/DisplayName.vue";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -11,7 +12,6 @@ import { useUserStore } from "#src/store/message/user/index";
 import { useMemberStore } from "#src/store/message/user/member";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -30,7 +30,7 @@ describe("messageModelMemberActionDialogDisplayName", () => {
   const displayName = "displayName";
   const newDisplayName = "newDisplayName";
   const mountDialog = () =>
-    mountSuspended(MessageModelMemberActionDialogDisplayName, {
+    mountSuspendedInHost(MessageModelMemberActionDialogDisplayName, {
       attachTo: document.body,
       props: { displayName, modelValue: true, roomId, user },
     });

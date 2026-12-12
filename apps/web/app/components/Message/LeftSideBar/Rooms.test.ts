@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageLeftSideBarRooms from "#src/components/Message/LeftSideBar/Rooms.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -23,7 +23,7 @@ describe("messageLeftSideBarRooms", () => {
       throw TEST_TRPC_ERROR;
     });
     trpcMsw.room.category.readRoomCategories.query(() => []);
-    const component = await mountSuspended(MessageLeftSideBarRooms, { attachTo: document.body });
+    const component = await mountSuspendedInHost(MessageLeftSideBarRooms, { attachTo: document.body });
     await flushPromises();
 
     expect(component.text()).toMatchInlineSnapshot(
@@ -41,7 +41,7 @@ describe("messageLeftSideBarRooms", () => {
     trpcMsw.room.category.readRoomCategories.query(() => {
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageLeftSideBarRooms, { attachTo: document.body });
+    const component = await mountSuspendedInHost(MessageLeftSideBarRooms, { attachTo: document.body });
     await flushPromises();
 
     expect(component.text()).toMatchInlineSnapshot(
