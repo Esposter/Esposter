@@ -2,7 +2,7 @@ import type { Component } from "vue";
 
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe } from "vitest";
-import { defineComponent, h } from "vue";
+import { defineComponent, getCurrentInstance, h } from "vue";
 
 // A component mounted by `mountSuspended` under a virtual-DOM host, so a suite works whether the component compiles as
 // virtual DOM or as Vapor. The released test utilities read a mounted root's setup state and walk its subtree, which a
@@ -17,10 +17,12 @@ export const mountSuspendedInHost = (
 ) => {
   const host = defineComponent({
     inheritAttrs: false,
-    setup:
-      (_props, { attrs, slots }) =>
-      () =>
-        h("div", [h(component, { ...attrs }, slots)]),
+    setup: (_props, { slots }) => {
+      // The attrs the setup context hands over belong to the mount's wrapper, which a setProps never reaches: mountSuspended
+      // clones this host and renders the clone with the props and setProps it owns, so the host reads the clone's own attrs
+      const instance = getCurrentInstance();
+      return () => h("div", [h(component, { ...instance?.attrs }, slots)]);
+    },
   });
   return mountSuspended<Component>(host, options);
 };
