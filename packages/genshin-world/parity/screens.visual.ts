@@ -62,7 +62,7 @@ describe("interface screens", () => {
     visualComparison.report();
   });
 
-  test.for(cases)("$title", async ({ component, directory, imageName, props, readyEvent, title }) => {
+  const shootCase = async ({ component, directory, imageName, props, readyEvent, title }: (typeof cases)[number]) => {
     expect.hasAssertions();
 
     const warnings = await recordConsoleWarnings(async () => {
@@ -106,5 +106,11 @@ describe("interface screens", () => {
     });
 
     expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
-  });
+  };
+  // A test.for takes one timeout for every case it runs, so the screens that declare a timeout are shot together under
+  // The longest of theirs, and the rest under the default
+  const timedCases = cases.filter(({ timeoutMs }) => timeoutMs !== undefined);
+  const timedTimeoutMs = Math.max(...timedCases.map(({ timeoutMs }) => timeoutMs ?? 0));
+  test.for(cases.filter(({ timeoutMs }) => timeoutMs === undefined))("$title", shootCase);
+  test.for(timedCases)("$title", { timeout: timedTimeoutMs }, shootCase);
 });
