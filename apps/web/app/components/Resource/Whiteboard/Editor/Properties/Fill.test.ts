@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { ShapeElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesFill from "#src/components/Resource/Whiteboard/Editor/Properties/Fill.vue";
 import { createWhiteboardEditState, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 
 describe("resourceWhiteboardEditorPropertiesFill", () => {
@@ -15,7 +15,7 @@ describe("resourceWhiteboardEditorPropertiesFill", () => {
     const { editState } = storeToRefs(whiteboardStore);
     const shape: ShapeElement = { ...WHITEBOARD_PROCESS, fill: "#0000ff" };
     editState.value = createWhiteboardEditState({ elements: [shape] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesFill, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesFill, {
       props: { element: shape, index: 0 },
     });
 

@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import type { ArrowElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesArrange from "#src/components/Resource/Whiteboard/Editor/Properties/Arrange.vue";
 import { createWhiteboardEditState, WHITEBOARD_ARROW } from "#src/services/whiteboard/constants.test";
 import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -28,7 +28,7 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
     const { selectedIds } = storeToRefs(whiteboardEditorStore);
     editState.value = createWhiteboardEditState({ elements: [createProcessShape(FIRST_ID, { x: 0 }), FREE_ARROW] });
     selectedIds.value = [FIRST_ID, ARROW_ID];
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesArrange);
 
     for (const label of [...ALIGN_LABELS, ...DISTRIBUTE_LABELS])
       expect(wrapper.get(`button[aria-label="${label}"]`).attributes("disabled")).toBe("");
@@ -45,7 +45,7 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
       elements: [createProcessShape(FIRST_ID, { x: 0 }), createProcessShape(SECOND_ID, { x: 200 })],
     });
     selectedIds.value = [FIRST_ID, SECOND_ID];
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesArrange);
 
     // The two shapes differ in x alone, so the left, centre and right edges would move one and the top, middle and
     // Bottom edges already line up
@@ -67,7 +67,7 @@ describe("resourceWhiteboardEditorPropertiesArrange", () => {
     const second = createProcessShape(SECOND_ID, { x: 200 });
     editState.value = createWhiteboardEditState({ elements: [createProcessShape(FIRST_ID, { x: 0 }), second] });
     selectedIds.value = [FIRST_ID, SECOND_ID];
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesArrange);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesArrange);
 
     await wrapper.get('button[aria-label="Align left"]').trigger("click");
 

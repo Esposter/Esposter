@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import { MimeType } from "#shared/models/file/MimeType";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorCanvas from "#src/components/Resource/Whiteboard/Editor/Canvas.vue";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { WHITEBOARD_IMAGE_SIZE } from "#src/services/whiteboard/palette/constants";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 const { uploadResourceFileMock } = vi.hoisted(() => ({
   uploadResourceFileMock: vi.fn<(file: File, hash?: string) => Promise<string>>(),
@@ -39,9 +39,11 @@ describe("resourceWhiteboardEditorCanvas", () => {
         return Promise.resolve(hash ?? "");
       });
     });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorCanvas);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorCanvas);
+    const canvas = wrapper.element.firstElementChild;
+    assert.exists(canvas);
 
-    dropFiles(wrapper.element, [imageFile], 300, 200);
+    dropFiles(canvas, [imageFile], 300, 200);
     await uploadCalled;
     await flushPromises();
 
@@ -59,9 +61,11 @@ describe("resourceWhiteboardEditorCanvas", () => {
     expect.hasAssertions();
 
     const textFile = new File(["a"], "a.txt", { type: MimeType.PlainText });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorCanvas);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorCanvas);
+    const canvas = wrapper.element.firstElementChild;
+    assert.exists(canvas);
 
-    dropFiles(wrapper.element, [textFile], 300, 200);
+    dropFiles(canvas, [textFile], 300, 200);
     await flushPromises();
 
     const whiteboardStore = useWhiteboardStore();
@@ -74,11 +78,13 @@ describe("resourceWhiteboardEditorCanvas", () => {
   test("a drop that carries no file is left to its target", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorCanvas);
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorCanvas);
+    const canvas = wrapper.element.firstElementChild;
+    assert.exists(canvas);
     const event = new MouseEvent("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(event, "dataTransfer", { value: { files: [] } });
 
-    wrapper.element.dispatchEvent(event);
+    canvas.dispatchEvent(event);
 
     expect(event.defaultPrevented).toBe(false);
   });

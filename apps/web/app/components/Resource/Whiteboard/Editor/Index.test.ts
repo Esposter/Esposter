@@ -5,6 +5,7 @@ import type { ArrowElement, Point, PositionedElement } from "vue-block-editor-he
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditor from "#src/components/Resource/Whiteboard/Editor/Index.vue";
 import ResourceWhiteboardEditorPropertiesArrow from "#src/components/Resource/Whiteboard/Editor/Properties/Arrow.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
@@ -23,7 +24,6 @@ import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
 import { useContextMenuStore } from "#src/store/ui/contextMenu";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
@@ -112,7 +112,7 @@ describe("resourceWhiteboardEditor", () => {
   // An edit's timer is set once the editor has mounted, so the clock is faked from there.
   const mountEditor = async (elements: PositionedElement[]) => {
     trpcMsw.whiteboard.readResourceContent.query(() => ({ elements }));
-    const component = await mountSuspended(ResourceWhiteboardEditor);
+    const component = await mountSuspendedInHost(ResourceWhiteboardEditor);
     // The afterEach writes any edit still held, then restores the real timers
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     return component;

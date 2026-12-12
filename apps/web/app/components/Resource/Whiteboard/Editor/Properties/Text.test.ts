@@ -2,6 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { TextElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesText from "#src/components/Resource/Whiteboard/Editor/Properties/Text.vue";
 import {
   createWhiteboardEditState,
@@ -9,7 +10,6 @@ import {
   WHITEBOARD_PROCESS,
 } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
 import {
@@ -46,7 +46,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: WHITEBOARD_PROCESS, index: 0 },
     });
 
@@ -63,7 +63,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [TEXT_BOX] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: TEXT_BOX, index: 0 },
     });
 
@@ -81,7 +81,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [autoWidthBox] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: autoWidthBox, index: 0 },
     });
 
@@ -96,7 +96,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: WHITEBOARD_PROCESS, index: 0 },
     });
 
@@ -120,7 +120,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [TEXT_BOX] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: TEXT_BOX, index: 0 },
     });
 
@@ -134,7 +134,7 @@ describe("resourceWhiteboardEditorPropertiesText", () => {
   test("an arrow label has no alignment control", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesText, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesText, {
       props: { element: WHITEBOARD_ARROW, index: 0 },
     });
     const labels = wrapper.findAll("button").map((button) => button.text());

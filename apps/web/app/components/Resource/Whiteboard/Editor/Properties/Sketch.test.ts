@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { ShapeElement } from "vue-block-editor-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditorPropertiesSketch from "#src/components/Resource/Whiteboard/Editor/Properties/Sketch.vue";
 import { createWhiteboardEditState, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { assert, describe, expect, test } from "vitest";
 import { ShapeKind, SketchLevel } from "vue-block-editor-headless";
 
@@ -15,7 +15,7 @@ describe("resourceWhiteboardEditorPropertiesSketch", () => {
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
     editState.value = createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] });
-    const wrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesSketch, {
+    const wrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesSketch, {
       props: { element: WHITEBOARD_PROCESS, index: 0 },
     });
 
@@ -32,10 +32,10 @@ describe("resourceWhiteboardEditorPropertiesSketch", () => {
     expect.hasAssertions();
 
     const ellipse: ShapeElement = { ...WHITEBOARD_PROCESS, kind: ShapeKind.Ellipse };
-    const processWrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesSketch, {
+    const processWrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesSketch, {
       props: { element: WHITEBOARD_PROCESS, index: 0 },
     });
-    const ellipseWrapper = await mountSuspended(ResourceWhiteboardEditorPropertiesSketch, {
+    const ellipseWrapper = await mountSuspendedInHost(ResourceWhiteboardEditorPropertiesSketch, {
       props: { element: ellipse, index: 0 },
     });
 
