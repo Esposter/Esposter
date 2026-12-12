@@ -36,7 +36,6 @@ import { effectScope } from "vue";
 // Sync collects what they hold. The save it emits last is the round trip, so every field a store holds comes back as it
 // Was read
 export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave => {
-  // A Seelie settles where the save names it, so each settled id stands for one Seelie
   const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
   startTestWorldSession(
     {
@@ -46,6 +45,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
         worldLevelRows: [],
       },
       gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
+      // A Seelie settles where the save names it, so each settled id stands for one Seelie
       seelies: Array.from(savedState.settledSeelieIds, (id) => ({
         court: { x: 0, z: 0 },
         id,
