@@ -88,7 +88,7 @@ flowchart LR
   Map[useWorldMapStore] -->|questEvent| Quests
 ```
 
-The edges are emitted by `packages/genshin-world/src/store/gathering/pickups.ts`, `store/encounters/combat.ts`, `packages/genshin-world/src/store/world/map.ts` and `packages/genshin-world/src/store/progression/quests.ts`. The Session's edge is the bag change that `setInventory` in `packages/genshin-world/src/store/session/session.ts` emits. `packages/genshin-world/src/composables/useWorldTalks.ts` raises the talk-to quest event as a talk ends, an edge the diagram leaves out.
+The edges are emitted by `packages/genshin-world/src/store/gathering/pickups.ts`, `packages/genshin-world/src/store/encounters/combat.ts`, `packages/genshin-world/src/store/world/map.ts` and `packages/genshin-world/src/store/progression/quests.ts`. The Session's edge is the bag change that `setInventory` in `packages/genshin-world/src/store/session/session.ts` emits. `packages/genshin-world/src/composables/useWorldTalks.ts` raises the talk-to quest event as a talk ends, an edge the diagram leaves out.
 
 ## Key files
 
