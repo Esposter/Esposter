@@ -29,7 +29,6 @@ flowchart TD
 | `packages/genshin-world/src/store/session/session.bench.ts`                          | The cost of a store read against a ref read                                                |
 | `packages/genshin-world/src/store/economy/mail.ts`                                   | The mailbox, the first feature store, reading the session store                            |
 | `packages/genshin-world/src/components/World/Session/Index.vue`                      | The session root: starts the stores on setup and stops them on unmount                     |
-| `packages/genshin-world/src/composables/useWorldSave.ts`                             | Calls the bag's setter when the save's bag changes                                         |
 | `packages/genshin-world/src/composables/useWorldSaveSync.ts`                         | Collects the stores' `toSave` slices into the save                                         |
 | `packages/genshin-world/src/store/session/frame.ts`                                  | The per-frame registry: each feature's step, run in slot order                             |
 | `packages/genshin-world/src/store/session/frame.test.ts`                             | The slot order of the steps, and the clear when the session stops                          |

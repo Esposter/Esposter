@@ -1,4 +1,5 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
+import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldEvents } from "#src/models/world/WorldEvents";
@@ -77,12 +78,18 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const setWallet = (nextWallet: Wallet) => {
     wallet.value = nextWallet;
   };
+  // A destroy's bag and wallet are applied together, since what it returns may be currency
+  const applyDestruction = ({ inventory: nextInventory, wallet: nextWallet }: InventoryDestruction) => {
+    setInventory(nextInventory);
+    setWallet(nextWallet);
+  };
   // The bag and the wallet as the save holds them
   const toSave = (): Pick<GenshinSave, "inventory" | "wallet"> => ({
     inventory: toInventorySave(inventory.value),
     wallet: toWalletSave(wallet.value),
   });
   return {
+    applyDestruction,
     artifactMainAffixPools,
     artifactRarityDataMap,
     events,

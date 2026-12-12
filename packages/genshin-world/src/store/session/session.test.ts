@@ -53,6 +53,20 @@ describe(useWorldSessionStore, () => {
     expect(onBagChange).toHaveBeenCalledExactlyOnceWith(nextInventory);
   });
 
+  test("applies a destruction's bag and wallet together", () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession();
+    const inventory: Inventory = { ...EMPTY_INVENTORY, nextId: 1 };
+    const wallet = { ...EMPTY_WALLET, [Currency.Primogem]: 1 };
+    const { applyDestruction } = worldSessionStore;
+
+    applyDestruction({ inventory, wallet });
+
+    expect(worldSessionStore.inventory).toStrictEqual(inventory);
+    expect(worldSessionStore.wallet).toStrictEqual(wallet);
+  });
+
   test("stops clean, so a second session starts from nothing", () => {
     expect.hasAssertions();
 

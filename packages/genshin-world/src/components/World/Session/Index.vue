@@ -72,7 +72,6 @@ import { useWorldPointedLandmark } from "#src/composables/useWorldPointedLandmar
 import { useWorldProfileNamecards } from "#src/composables/useWorldProfileNamecards";
 import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
 import { useWorldQuestTargets } from "#src/composables/useWorldQuestTargets";
-import { useWorldSave } from "#src/composables/useWorldSave";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
 import { useWorldShortcutWheel } from "#src/composables/useWorldShortcutWheel";
@@ -291,7 +290,7 @@ const { getWorldNow, worldNow } = useWorldClock(() => serverClockOffsetMs);
 // What the systems share and none owns: the context the world starts with, the one emitter they react through, and the
 // Bag and the wallet, which the session stops as it unmounts so a second session starts from nothing
 const worldSessionStore = useWorldSessionStore();
-const { events, markWorldReady, setInventory, setWallet, start, stop } = worldSessionStore;
+const { applyDestruction, events, markWorldReady, setInventory, setWallet, start, stop } = worldSessionStore;
 const { inventory, wallet } = storeToRefs(worldSessionStore);
 // The world's first frame is drawn, or cannot be drawn: the reads a first frame does not need are made from here on
 const onReady = () => {
@@ -434,7 +433,6 @@ const worldDomainsStore = useWorldDomainsStore();
 const { start: startDomains, stop: stopDomains } = worldDomainsStore;
 startDomains(savedState);
 onUnmounted(stopDomains);
-const { applyDestruction } = useWorldSave({ emitGrant: () => emit("grant") });
 // The tips the world's save holds start as the world does, so a reload shows the queue as the save left it
 const worldTipsStore = useWorldTipsStore();
 const { start: startTips, stop: stopTips } = worldTipsStore;
@@ -943,6 +941,7 @@ defineExpose({ jumpTo, readCameraPosition });
 // Here, and so do the systems the save carries as it was read: the Companionship EXP, the realm's placements and
 // Plantings, the investigation day and the Traveler's name have no source that changes them yet
 useWorldSaveSync({
+  emitGrant: () => emit("grant"),
   emitSave: (newSave) => emit("save", newSave),
   getSaveState: () => ({
     cardGameExp: cardGameExp.value,

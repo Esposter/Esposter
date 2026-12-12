@@ -41,7 +41,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const emitSave = vi.fn<(save: GenshinSave) => void>();
   const scope = effectScope();
   scope.run(() => {
-    useWorldSaveSync({ emitSave, getSaveState: () => savedState });
+    useWorldSaveSync({ emitGrant: vi.fn<() => void>(), emitSave, getSaveState: () => savedState });
   });
   const worldCampsStore = useWorldCampsStore();
   const { start: startCamps } = worldCampsStore;

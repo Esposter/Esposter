@@ -3,14 +3,19 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { CombatTalent } from "#src/models/character/CombatTalent";
+import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
-import { createPinia, setActivePinia } from "pinia";
+import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { createPinia, setActivePinia, storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
-import { effectScope, shallowRef } from "vue";
+import { effectScope, nextTick, shallowRef } from "vue";
 
 describe(useWorldSaveSync, () => {
   const CHARACTER_ID = 6;
+  const PRIMOGEMS = 1;
   const COPY_COUNT = 2;
   const LEVEL = 5;
   const HELD_CHARACTER: CharacterSave = {
@@ -33,6 +38,7 @@ describe(useWorldSaveSync, () => {
     characters: [HELD_CHARACTER],
     companionshipExp: { [CHARACTER_ID]: 0 },
   };
+  const EMPTY_SAVED_STATE = readGenshinSave(EMPTY_GENSHIN_SAVE, {}, new Map(), new Map(), new Map());
 
   test("a held character survives a reload", () => {
     expect.hasAssertions();
@@ -45,6 +51,7 @@ describe(useWorldSaveSync, () => {
     const scope = effectScope();
     scope.run(() => {
       useWorldSaveSync({
+        emitGrant: vi.fn<() => void>(),
         emitSave,
         getSaveState: () => ({
           ...savedState,
@@ -61,5 +68,74 @@ describe(useWorldSaveSync, () => {
     const [emittedSave] = emitSave.mock.lastCall;
 
     expect(readGenshinSave(emittedSave, {}, new Map(), new Map(), new Map())).toStrictEqual(savedState);
+  });
+
+  test("emits one grant for every change made in one tick", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession();
+    const emitGrant = vi.fn<() => void>();
+    const scope = effectScope();
+    scope.run(() => {
+      useWorldSaveSync({
+        emitGrant,
+        emitSave: vi.fn<(save: GenshinSave) => void>(),
+        getSaveState: () => EMPTY_SAVED_STATE,
+      });
+    });
+    const worldWishStore = useWorldWishStore();
+    const { wishPityMap } = storeToRefs(worldWishStore);
+
+    worldSessionStore.setWallet({ ...worldSessionStore.wallet, [Currency.Primogem]: PRIMOGEMS });
+    worldSessionStore.setInventory({ ...worldSessionStore.inventory });
+    wishPityMap.value = { ...wishPityMap.value };
+    await nextTick();
+
+    expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
+
+    scope.stop();
+  });
+
+  test("emits a grant for an achievement's progress, which carries no bag or wallet change", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession();
+    const emitGrant = vi.fn<() => void>();
+    const scope = effectScope();
+    scope.run(() => {
+      useWorldSaveSync({
+        emitGrant,
+        emitSave: vi.fn<(save: GenshinSave) => void>(),
+        getSaveState: () => EMPTY_SAVED_STATE,
+      });
+    });
+
+    const worldAchievementsStore = useWorldAchievementsStore();
+    worldAchievementsStore.achievementProgressMap = new Map();
+    await nextTick();
+
+    expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
+
+    scope.stop();
+  });
+
+  test("emits no grant before anything changes", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession();
+    const emitGrant = vi.fn<() => void>();
+    const scope = effectScope();
+    scope.run(() => {
+      useWorldSaveSync({
+        emitGrant,
+        emitSave: vi.fn<(save: GenshinSave) => void>(),
+        getSaveState: () => EMPTY_SAVED_STATE,
+      });
+    });
+    await nextTick();
+
+    expect(emitGrant).not.toHaveBeenCalled();
+
+    scope.stop();
   });
 });
