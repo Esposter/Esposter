@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
 import type { Card } from "#src/models/visual/Card";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import VisualCardCarousel from "#src/components/Visual/Card/Carousel.vue";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -17,7 +17,7 @@ describe("visualCardCarousel", () => {
   const DURATION_MS = 1000;
   const cards: Card[] = [{ text: "a" }, { text: "a" }, { text: "a" }];
   // The cards are the root's children in the order given, so each card's classes are read where it sits
-  const mountCarousel = () => mountSuspended(VisualCardCarousel, { props: { cards, durationMs: DURATION_MS } });
+  const mountCarousel = () => mountSuspendedInHost(VisualCardCarousel, { props: { cards, durationMs: DURATION_MS } });
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -31,7 +31,7 @@ describe("visualCardCarousel", () => {
     expect.hasAssertions();
 
     const component = await mountCarousel();
-    const [first, second] = [...(component.element as HTMLElement).children];
+    const [first, second] = [...(component.element.firstElementChild as HTMLElement).children];
 
     expect(first?.className).toBe("active-card");
     expect(second?.className).toBe("normal-card normal-card-even");
@@ -44,7 +44,7 @@ describe("visualCardCarousel", () => {
     const component = await mountCarousel();
     vi.advanceTimersByTime(DURATION_MS);
     await flushPromises();
-    const [first, second] = [...(component.element as HTMLElement).children];
+    const [first, second] = [...(component.element.firstElementChild as HTMLElement).children];
 
     expect(second?.className).toBe("active-card");
     expect(first?.className).toBe("inactive-card");

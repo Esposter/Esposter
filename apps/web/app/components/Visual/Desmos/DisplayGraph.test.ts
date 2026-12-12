@@ -2,10 +2,10 @@
 import type { useDesmos } from "#src/composables/desmos/useDesmos";
 import type { Expression } from "#src/models/desmos/Expression";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import VisualDesmosDisplayGraph from "#src/components/Visual/Desmos/DisplayGraph.vue";
 import { Colors } from "#src/models/desmos/Colors";
 import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -23,7 +23,7 @@ vi.mock(import("#src/composables/desmos/useDesmos"), () => ({
 }));
 
 const mountGraph = (expressions: Expression[]) =>
-  mountSuspended(VisualDesmosDisplayGraph, { attachTo: document.body, props: { expressions, id: "a" } });
+  mountSuspendedInHost(VisualDesmosDisplayGraph, { attachTo: document.body, props: { expressions, id: "a" } });
 
 describe("visualDesmosDisplayGraph", () => {
   afterEach(() => {
