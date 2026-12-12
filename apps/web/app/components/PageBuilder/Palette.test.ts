@@ -4,6 +4,7 @@ import type { BlockNode } from "vue-block-editor-headless";
 
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderPalette from "#src/components/PageBuilder/Palette.vue";
 import UiPalette from "#src/components/Ui/Palette/Index.vue";
 import { WEBPAGE_NODE_TYPE_TITLE_MAP } from "#src/services/pageBuilder/constants";
@@ -13,7 +14,6 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -55,7 +55,7 @@ describe("pageBuilderPalette", () => {
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: TEST_ROOT });
     const announce = vi.fn<(message: string) => void>();
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: { announce, getDocument: () => getDocument(TEST_ID), kind: webpageKind, resourceId: TEST_ID },
     });
 
@@ -73,7 +73,7 @@ describe("pageBuilderPalette", () => {
   ])("the $kindName palette lists each block of its categories with its icon and its title", async ({ kind }) => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: { announce: vi.fn<(message: string) => void>(), getDocument: () => undefined, kind, resourceId: TEST_ID },
     });
 
@@ -123,7 +123,7 @@ describe("pageBuilderPalette", () => {
     setSelectedNodeId(TEST_ID, columnId);
     const { setMergeFieldColumns } = pageBuilderDocumentStore;
     setMergeFieldColumns(TEST_ID, ["a"]);
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         getDocument: () => getEmailDocument(TEST_ID),
@@ -174,7 +174,7 @@ describe("pageBuilderPalette", () => {
     const frameGeometry = createFrameGeometry();
     const getFrameGeometry = () => frameGeometry;
     const startPaletteDrag = vi.fn<StartPaletteDrag>();
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         getDocument: () => undefined,
@@ -200,7 +200,7 @@ describe("pageBuilderPalette", () => {
     expect.hasAssertions();
 
     const startPaletteDrag = vi.fn<StartPaletteDrag>();
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         getDocument: () => undefined,
@@ -228,7 +228,7 @@ describe("pageBuilderPalette", () => {
     const frameGeometry = createFrameGeometry();
     const getFrameGeometry = () => frameGeometry;
     const startMergeFieldDrag = vi.fn<StartMergeFieldDrag>();
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         getDocument: () => undefined,
@@ -286,7 +286,7 @@ describe("pageBuilderPalette", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
-    const component = await mountSuspended(PageBuilderPalette, {
+    const component = await mountSuspendedInHost(PageBuilderPalette, {
       props: {
         announce: vi.fn<(message: string) => void>(),
         getDocument: () => getDocument(TEST_ID),

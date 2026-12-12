@@ -2,11 +2,11 @@
 import type { ResourceFile } from "#shared/models/resource/ResourceFile";
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -22,7 +22,7 @@ describe("pageBuilderFilePicker", () => {
     expect.hasAssertions();
 
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, OTHER_IMAGE_FILE]);
-    const component = await mountSuspended(PageBuilderFilePicker, {
+    const component = await mountSuspendedInHost(PageBuilderFilePicker, {
       props: { category: MimeCategory.Image, resourceId, type: ResourceType.Webpage },
     });
     await flushPromises();
@@ -37,7 +37,7 @@ describe("pageBuilderFilePicker", () => {
     expect.hasAssertions();
 
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, VIDEO_FILE]);
-    const component = await mountSuspended(PageBuilderFilePicker, {
+    const component = await mountSuspendedInHost(PageBuilderFilePicker, {
       props: { category: MimeCategory.Video, resourceId, type: ResourceType.Webpage },
     });
     await flushPromises();

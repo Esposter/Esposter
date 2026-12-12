@@ -23,6 +23,7 @@ import {
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vue";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
@@ -44,7 +45,7 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { createEmptyPage, ResourceType } from "@esposter/db-schema";
 import { MAX_FILE_REQUEST_SIZE } from "@esposter/shared";
-import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
+import { mockNuxtImport } from "@nuxt/test-utils/runtime";
 import { flushPromises, mount } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
@@ -116,7 +117,7 @@ const mountMediaPanel = async (resourceId: string, node: ImageNode | VideoNode) 
   const { setSelectedNodeId } = pageBuilderCanvasStore;
   setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
-  const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+  const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
   await flushPromises();
   return component;
 };
@@ -147,7 +148,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
     await setFieldValue(component, "Label", "a");
 
@@ -180,7 +181,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
     await setFieldValue(component, "Label", "");
 
@@ -199,7 +200,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
 
     expect(component.findComponent({ name: "UiSchemaForm" }).props("modelValue")).toStrictEqual({ content: "a" });
 
@@ -220,7 +221,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_NESTED_TEXT_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
 
     expect(component.findComponent(UiSchemaForm).exists()).toBe(false);
     expect(component.getComponent(UiEmptyState).props("title")).toBe("No content settings");
@@ -238,7 +239,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(resourceId, webpageKind, createButtonDocument());
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
     await setFieldValue(component, "Lang", "a");
 
@@ -266,7 +267,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind, resourceId } });
     await flushPromises();
 
     return { component, pageBuilderDocumentStore, published, resourceId };
@@ -322,7 +323,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
     await flushPromises();
 
     expect(component.findAll('[role="alert"]').map((alert) => alert.text())).toStrictEqual([
@@ -346,7 +347,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
     await flushPromises();
 
     expect(component.get('[role="status"]').text()).toBe("A survey must be published before it can be chosen");
@@ -366,7 +367,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
     await chooseOption(component.getComponent(UiSelect), ButtonTarget.NewTab);
 
@@ -390,7 +391,7 @@ describe("pageBuilderContentPanel", () => {
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(resourceId, TEST_ID);
-    const component = await mountSuspended(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
     await setFieldValue(component, "Element Id", "a");
 

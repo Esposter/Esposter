@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderLayers from "#src/components/PageBuilder/Layers.vue";
 import { press } from "#src/components/Ui/press.test";
 import { TEST_NESTED_TEXT_ID, TEST_SECTION_ID, TEST_WEBPAGE } from "#src/services/pageBuilder/constants.test";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -17,7 +17,7 @@ describe("pageBuilderLayers", () => {
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(resourceId, webpageKind, TEST_WEBPAGE);
-    const component = await mountSuspended(PageBuilderLayers, {
+    const component = await mountSuspendedInHost(PageBuilderLayers, {
       attachTo: document.body,
       props: { getDocument: () => getDocument(resourceId), kind: webpageKind, resourceId },
     });
@@ -40,7 +40,7 @@ describe("pageBuilderLayers", () => {
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(resourceId, webpageKind, TEST_WEBPAGE);
-    const component = await mountSuspended(PageBuilderLayers, {
+    const component = await mountSuspendedInHost(PageBuilderLayers, {
       attachTo: document.body,
       props: { getDocument: () => getDocument(resourceId), kind: webpageKind, resourceId },
     });

@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { TEST_ID, TEST_LANG } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderThemePanel from "#src/components/PageBuilder/ThemePanel/Index.vue";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
 describe("pageBuilderThemePanel", () => {
@@ -20,7 +20,7 @@ describe("pageBuilderThemePanel", () => {
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { getUndoLabel } = pageBuilderHistoryStore;
 
-    const component = await mountSuspended(PageBuilderThemePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderThemePanel, { props: { resourceId: TEST_ID } });
     const forId = component
       .findAll("label")
       .find((label) => label.text() === "font-body")

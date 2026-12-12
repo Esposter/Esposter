@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
 import { MimeType } from "#shared/models/file/MimeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
 import { chooseFile } from "#src/components/Ui/driveFields.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
@@ -26,14 +26,16 @@ describe("pageBuilderMediaField", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderMediaField, {
+    const onUpdate = vi.fn<(url: string, nodeId: string) => void>();
+    const component = await mountSuspendedInHost(PageBuilderMediaField, {
+      attrs: { onUpdate },
       global,
       props: { category: MimeCategory.Image, resourceId: TEST_ID, type: ResourceType.Email },
     });
     await chooseFile(component, new File([], TEST_IMAGE_FILE_NAME, { type: MimeType.Png }));
     await flushPromises();
 
-    expect(component.emitted("update")).toStrictEqual([[assetUrl, TEST_OTHER_ID]]);
+    expect(onUpdate).toHaveBeenCalledExactlyOnceWith(assetUrl, TEST_OTHER_ID);
   });
 
   test("an upload that lands after the selection moved still names the node its image was picked for", async () => {
@@ -45,7 +47,9 @@ describe("pageBuilderMediaField", () => {
     const { promise, resolve } = Promise.withResolvers<string>();
     upload.result = promise;
 
-    const component = await mountSuspended(PageBuilderMediaField, {
+    const onUpdate = vi.fn<(url: string, nodeId: string) => void>();
+    const component = await mountSuspendedInHost(PageBuilderMediaField, {
+      attrs: { onUpdate },
       global,
       props: { category: MimeCategory.Image, resourceId: TEST_ID, type: ResourceType.Email },
     });
@@ -54,6 +58,6 @@ describe("pageBuilderMediaField", () => {
     resolve(assetUrl);
     await flushPromises();
 
-    expect(component.emitted("update")).toStrictEqual([[assetUrl, TEST_OTHER_ID]]);
+    expect(onUpdate).toHaveBeenCalledExactlyOnceWith(assetUrl, TEST_OTHER_ID);
   });
 });

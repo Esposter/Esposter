@@ -17,6 +17,7 @@ import {
   TEST_URL,
 } from "#shared/services/pageBuilder/constants.test";
 import { createButton } from "#shared/services/pageBuilder/createButton.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { getSectorTitle } from "#src/components/PageBuilder/StylePanel/getSectorTitle.test";
 import PageBuilderStylePanel from "#src/components/PageBuilder/StylePanel/Index.vue";
@@ -24,7 +25,6 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -61,7 +61,7 @@ describe("pageBuilderStylePanel", () => {
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { getUndoLabel } = pageBuilderHistoryStore;
 
-    const component = await mountSuspended(PageBuilderStylePanel, { props: { resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId } });
 
     // A mandatory toggle group may pick its first choice on mount, which an edit would then record against the node
     await flushPromises();
@@ -132,7 +132,7 @@ describe("pageBuilderStylePanel", () => {
     });
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     const getWidthInput = () => {
       const forId = component
         .findAll("label")
@@ -164,7 +164,7 @@ describe("pageBuilderStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "flex-wrap").setValue("wrap");
 
     expect(getSectorTitle(component, "flex-wrap")).toBe("Layout");
@@ -184,7 +184,7 @@ describe("pageBuilderStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "transform").setValue("rotate(10deg)");
 
     expect(getSectorTitle(component, "transform")).toBe("Effects");
@@ -207,7 +207,7 @@ describe("pageBuilderStylePanel", () => {
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
-    const component = await mountSuspended(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
+    const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "z-index").setValue("2px");
     await flushPromises();
 
