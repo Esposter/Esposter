@@ -28,15 +28,15 @@ flowchart TD
 
 ## Key files
 
-| File                                                            | Role                                                                                     |
-| :-------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/components/World/Session/Index.vue` | The session root, the composition root these steps are run on                            |
-| `packages/genshin-world/src/composables/useWorldSave.ts`        | The save hub, which owns the keys of features that have their own state                  |
-| `packages/genshin-world/src/store/encounters/trials.ts`         | A feature store that owns its slice and exposes `toSave`                                 |
-| `packages/genshin-world/src/store/session/frame.ts`             | A source that runs the steps its features register                                       |
-| `packages/genshin-world/src/store/session/interaction.ts`       | A source that runs the entries its features register                                     |
-| `packages/genshin-world/src/composables/useWorldCombat.ts`      | The unit whose party-down callback names the arenas, the back-edge the third count finds |
-| `packages/genshin-world/src/store/session/session.ts`           | The store that holds the session context's tables for the units that read them           |
+| File                                                            | Role                                                                           |
+| :-------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| `packages/genshin-world/src/components/World/Session/Index.vue` | The session root, the composition root these steps are run on                  |
+| `packages/genshin-world/src/composables/useWorldSave.ts`        | The save hub, which owns the keys of features that have their own state        |
+| `packages/genshin-world/src/store/encounters/trials.ts`         | A feature store that owns its slice and exposes `toSave`                       |
+| `packages/genshin-world/src/store/session/frame.ts`             | A source that runs the steps its features register                             |
+| `packages/genshin-world/src/store/session/interaction.ts`       | A source that runs the entries its features register                           |
+| `packages/genshin-world/src/components/World/Session/Index.vue` | The party-down callback naming the arenas, the back-edge the third count finds |
+| `packages/genshin-world/src/store/session/session.ts`           | The store that holds the session context's tables for the units that read them |
 
 ## Notes
 
