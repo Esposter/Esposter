@@ -1,11 +1,11 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorPalette from "#src/components/Resource/Survey/Creator/Palette.vue";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestPanelDynamic } from "#src/services/survey/createSurveyTestPanelDynamic.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 import {
   createSurveyDocument,
@@ -18,7 +18,7 @@ describe("resourceSurveyCreatorPalette", () => {
   test("the palette offers every kind but the page, each under its own label", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCreatorPalette);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPalette);
     const kinds = Object.values(SurveyNodeType).filter((type) => type !== SurveyNodeType.Page);
 
     expect(
@@ -59,7 +59,7 @@ describe("resourceSurveyCreatorPalette", () => {
     );
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const component = await mountSuspended(ResourceSurveyCreatorPalette);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPalette);
 
     await component
       .findAll("button:not([aria-expanded])")
@@ -87,7 +87,7 @@ describe("resourceSurveyCreatorPalette", () => {
     );
     const { select } = useSurveyCreatorCommands();
     select("/content/0");
-    const component = await mountSuspended(ResourceSurveyCreatorPalette);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPalette);
 
     await component
       .findAll("button:not([aria-expanded])")
@@ -110,7 +110,7 @@ describe("resourceSurveyCreatorPalette", () => {
     );
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0/props/template/0");
-    const component = await mountSuspended(ResourceSurveyCreatorPalette);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPalette);
     // A dynamic panel's template takes every kind but a page and the two panels
     const untakenKinds = new Set<SurveyNodeType>([
       SurveyNodeType.Page,
@@ -139,7 +139,7 @@ describe("resourceSurveyCreatorPalette", () => {
     // A survey with no page has nothing selected to insert after, so the insertion point is the survey's top level,
     // Which takes pages alone
     load({ ...createSurveyDocument(), content: [] });
-    const component = await mountSuspended(ResourceSurveyCreatorPalette);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPalette);
 
     expect(component.findAll("button:not([aria-expanded])").map((button) => button.text())).toStrictEqual([]);
   });

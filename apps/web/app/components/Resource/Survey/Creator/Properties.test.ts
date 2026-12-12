@@ -2,6 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { z } from "zod";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Survey/Creator/ChoiceListEditor.vue";
 import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
 import ResourceSurveyCreatorImageUpload from "#src/components/Resource/Survey/Creator/ImageUpload.vue";
@@ -11,7 +12,6 @@ import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { takeOne } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 import { surveyDocumentSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
@@ -61,7 +61,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const renamedProps = { ...question.props, name: "renamed" };
     await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "renamed");
@@ -79,7 +79,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const initialProps = { ...question.props };
     await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "a{b");
@@ -96,7 +96,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument(SurveyNodeType.Rating, { rateMin: 1 }));
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getSelectItems(findFirstStepSelect(wrapper)).map(({ title, value }) => ({ title, value }))).toStrictEqual([
       { title: "0", value: "0" },
@@ -113,7 +113,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument(SurveyNodeType.Rating, { rateMin: 1 }));
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     await chooseOption(findFirstStepSelect(wrapper), "0");
     await nextTick();
 
@@ -128,7 +128,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnKeys(wrapper)).not.toContain("choices");
     expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).exists()).toBe(true);
@@ -142,7 +142,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument(SurveyNodeType.Image));
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(wrapper.findComponent(ResourceSurveyCreatorImageUpload).props("pointer")).toBe(
       "/content/0/props/children/0",
@@ -158,7 +158,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument(SurveyNodeType.ImagePicker));
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnKeys(wrapper)).not.toContain("choices");
     expect(wrapper.findComponent(ResourceSurveyCreatorImageChoicesEditor).props("pointer")).toBe(
@@ -175,7 +175,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument(SurveyNodeType.Text));
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(wrapper.findComponent(ResourceSurveyCreatorImageUpload).exists()).toBe(false);
     expect(wrapper.findComponent(ResourceSurveyCreatorImageChoicesEditor).exists()).toBe(false);
@@ -190,7 +190,7 @@ describe("resourceSurveyCreatorProperties", () => {
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
     select("");
-    const wrapper = await mountSuspended(ResourceSurveyCreatorProperties);
+    const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const rootKeys = getDrawnKeys(wrapper);
     const renamedRootProps = { ...surveyDocument.value.root.props, title: "Renamed survey" };
     await setFieldValue(wrapper.getComponent(UiSchemaForm), "Title", "Renamed survey");

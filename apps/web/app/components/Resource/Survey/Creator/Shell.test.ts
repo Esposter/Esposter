@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorCanvas from "#src/components/Resource/Survey/Creator/Canvas/Index.vue";
 import ResourceSurveyCreatorShell from "#src/components/Resource/Survey/Creator/Shell.vue";
 import ResourceSurveyRunner from "#src/components/Resource/Survey/Runner.vue";
@@ -9,7 +10,6 @@ import { SurveyEditorLayout } from "#src/services/resource/survey/SurveyEditorLa
 import { SurveyEditorRegionNameMap } from "#src/services/resource/survey/SurveyEditorRegionNameMap";
 import { SurveyEditorRegistry } from "#src/services/resource/survey/SurveyEditorRegistry";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { checkLayout } from "vue-editor-layout-headless";
@@ -77,7 +77,7 @@ describe("resourceSurveyCreatorShell", () => {
     expect.hasAssertions();
 
     loadSurvey();
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
     // The canvas draws the page first, then its two questions
     await component.getComponent(ResourceSurveyCreatorCanvas).findAll('[tabindex="0"]').at(2)?.trigger("click");
 
@@ -93,7 +93,7 @@ describe("resourceSurveyCreatorShell", () => {
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
     const { select } = useSurveyCreatorCommands();
     select(secondQuestionPointer);
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
 
     // A key press bubbles to the window, where the commands bind their shortcuts
     document.body.dispatchEvent(new KeyboardEvent("keydown", { altKey: true, bubbles: true, key: "ArrowUp" }));
@@ -118,7 +118,7 @@ describe("resourceSurveyCreatorShell", () => {
 
     const surveyCreatorStore = loadSurvey();
     const { isPreview } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
 
     expect(component.findAll(structureSelector)).toHaveLength(1);
     expect(component.findAll(inspectorSelector)).toHaveLength(1);
@@ -138,7 +138,7 @@ describe("resourceSurveyCreatorShell", () => {
 
     const surveyCreatorStore = loadSurvey();
     const { isPreview } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
     isPreview.value = true;
     await nextTick();
     await component
@@ -165,7 +165,7 @@ describe("resourceSurveyCreatorShell", () => {
     expect.hasAssertions();
 
     loadSurvey();
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
 
     expect(component.findAll(`${structureSelector} [role="tab"]`).map((tab) => tab.text())).toStrictEqual([
       "Outline",
@@ -186,7 +186,7 @@ describe("resourceSurveyCreatorShell", () => {
     loadSurvey();
     const { select } = useSurveyCreatorCommands();
     select(firstQuestionPointer);
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
 
     expect(component.findAll(`${inspectorSelector} [role="tab"]`).map((tab) => tab.text())).toStrictEqual([
       "Properties",
@@ -205,7 +205,7 @@ describe("resourceSurveyCreatorShell", () => {
     loadSurvey();
     const { select } = useSurveyCreatorCommands();
     select(firstQuestionPointer);
-    const component = await mountSuspended(ResourceSurveyCreatorShell);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
     const inspectorSheet = findSheet(component, SurveyEditorRegionNameMap[SurveyEditorRegion.Inspector]);
 
     expect(inspectorSheet?.element.open).toBe(false);

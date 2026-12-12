@@ -2,12 +2,12 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { SurveyDocument, SurveyPageNode, SurveyPlaceableNode } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
 import LogicBuilder from "#src/components/Resource/Survey/Creator/LogicBuilder.vue";
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
@@ -62,7 +62,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
       root: { props: surveyRootPropsSchema.parse({ backgroundImage: "" }) },
     });
     selectedPointer.value = "/content/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
 
     await getSectionField(component, "Enabled if", "Expression").setValue("{a} = 1");
 
@@ -82,7 +82,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
       root: { props: surveyRootPropsSchema.parse({ backgroundImage: "" }) },
     });
     selectedPointer.value = "/content/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
 
     await getSectionField(component, "Enabled if", "Expression").setValue("{a} =");
 
@@ -100,7 +100,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyTestDocument([createQuestion("a", ""), createQuestion("b", "")]));
     selectedPointer.value = "/content/0/props/children/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
     await getButtonByText(component, "Add a condition")?.trigger("click");
 
     await getFieldByLabel(component, "Value").setValue("yes");
@@ -118,7 +118,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyTestDocument([createQuestion("a", ""), createQuestion("b", "{a} > 5")]));
     selectedPointer.value = "/content/0/props/children/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
 
     await getFieldByLabel(component, "Expression").setValue("{a} >");
 
@@ -136,7 +136,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyTestDocument([createQuestion("a", ""), createQuestion("b", "{a} = 'yes'")]));
     selectedPointer.value = "/content/0/props/children/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
 
     await component.get('[aria-label="Remove condition"]').trigger("click");
     await flushPromises();
@@ -159,7 +159,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyTestDocument([createQuestion("a", ""), createQuestion("b", "{a} = 'yes'")]));
     selectedPointer.value = "/content/0/props/children/1";
-    const component = await mountSuspended(LogicBuilder);
+    const component = await mountSuspendedInHost(LogicBuilder);
 
     await component.get('[aria-label="Remove condition"]').trigger("click");
 

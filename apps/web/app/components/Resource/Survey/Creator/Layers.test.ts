@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorLayers from "#src/components/Resource/Survey/Creator/Layers.vue";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 import { surveyDocumentSchema, SurveyNodeType } from "vue-survey-engine-headless";
@@ -48,7 +48,7 @@ describe("resourceSurveyCreatorLayers", () => {
     expect.hasAssertions();
 
     loadSurvey();
-    const component = await mountSuspended(ResourceSurveyCreatorLayers);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorLayers);
 
     expect(component.findAll("[data-pointer]").map((row) => row.attributes("data-pointer"))).toStrictEqual([
       "/content/0",
@@ -64,7 +64,7 @@ describe("resourceSurveyCreatorLayers", () => {
 
     const surveyCreatorStore = loadSurvey();
     const { selectedPointer } = storeToRefs(surveyCreatorStore);
-    const component = await mountSuspended(ResourceSurveyCreatorLayers);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorLayers);
 
     await component.get(`[data-pointer="${pointer}"]`).trigger("click");
 
@@ -85,7 +85,7 @@ describe("resourceSurveyCreatorLayers", () => {
     );
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/1");
-    const component = await mountSuspended(ResourceSurveyCreatorLayers);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorLayers);
     await component.get('[aria-label="question2 actions"]').trigger("keydown", { key: "ArrowDown" });
     await flushPromises();
     const moveDown = component.findAll('[role="menuitem"]').find((item) => item.text().startsWith("Move down"));
@@ -111,7 +111,7 @@ describe("resourceSurveyCreatorLayers", () => {
     );
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/1");
-    const component = await mountSuspended(ResourceSurveyCreatorLayers);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorLayers);
     await component.get('[aria-label="question2 actions"]').trigger("keydown", { key: "ArrowDown" });
     await flushPromises();
     const moveTo = component.findAll('[role="menuitem"]').find((item) => item.text().startsWith("Move to"));

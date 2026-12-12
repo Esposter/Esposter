@@ -2,13 +2,13 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { SurveyRatingNode } from "vue-survey-engine-headless";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorPreviewRun from "#src/components/Resource/Survey/Creator/PreviewRun.vue";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { jsonDateParse } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, describe, expect, test } from "vitest";
@@ -48,7 +48,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
   test("completing a preview shows its answers as a table", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: { document: createTwoQuestionDocument() },
     });
     await flushPromises();
@@ -61,7 +61,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
   test("the JSON view shows the same answers", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: { document: createTwoQuestionDocument() },
     });
     await flushPromises();
@@ -75,7 +75,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
     expect.hasAssertions();
 
     const document = createTwoQuestionDocument();
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: {
         document: {
           ...document,
@@ -98,7 +98,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
   test("preview Survey Again starts the survey from its first page", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: {
         document: createSurveyTestDocument([
           createSurveyTestPage([createSurveyTestQuestion("first")]),
@@ -122,7 +122,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
   test("a preview blocked by an error shows the error and no results", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: {
         document: createSurveyTestDocument([
           createSurveyTestPage([createSurveyTestQuestion("first")]),
@@ -149,7 +149,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
       requestUrls.push(request.url);
     };
     server.events.on("request:start", onRequestStart);
-    const component = await mountSuspended(ResourceSurveyCreatorPreviewRun, {
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorPreviewRun, {
       props: { document: createTwoQuestionDocument() },
     });
     await flushPromises();

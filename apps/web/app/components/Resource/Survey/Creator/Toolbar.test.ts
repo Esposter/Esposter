@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorToolbar from "#src/components/Resource/Survey/Creator/Toolbar.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import { surveyDocumentSchema, SurveyNodeType } from "vue-survey-engine-headless";
@@ -13,7 +13,7 @@ describe("resourceSurveyCreatorToolbar", () => {
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
-    const component = await mountSuspended(ResourceSurveyCreatorToolbar);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorToolbar);
 
     expect(component.get('[aria-label="Undo"]').attributes("aria-disabled")).toBe("true");
     expect(component.get('[aria-label="Redo"]').attributes("aria-disabled")).toBe("true");
@@ -31,7 +31,7 @@ describe("resourceSurveyCreatorToolbar", () => {
         root: { props: { backgroundImage: "" } },
       }),
     );
-    const component = await mountSuspended(ResourceSurveyCreatorToolbar);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorToolbar);
 
     await component.get('[aria-label="Preview"]').trigger("click");
 
@@ -48,7 +48,7 @@ describe("resourceSurveyCreatorToolbar", () => {
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
-    const component = await mountSuspended(ResourceSurveyCreatorToolbar);
+    const component = await mountSuspendedInHost(ResourceSurveyCreatorToolbar);
 
     expect(component.find('[aria-label="Import"]').exists()).toBe(false);
     expect(component.find('[aria-label="Export"]').exists()).toBe(false);
