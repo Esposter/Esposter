@@ -334,8 +334,10 @@ describe("runner", () => {
       const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Bottom;
       const component = await mountSuspendedInHost(Runner, { props: { document: surveyDocument } });
+      const root = component.element.firstElementChild;
+      assert.exists(root);
 
-      expect(component.element.lastElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
+      expect(root.lastElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
     });
 
     test("a progress bar set to the top is drawn before the page", async () => {
@@ -344,8 +346,10 @@ describe("runner", () => {
       const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Top;
       const component = await mountSuspendedInHost(Runner, { props: { document: surveyDocument } });
+      const root = component.element.firstElementChild;
+      assert.exists(root);
 
-      expect(component.element.firstElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
+      expect(root.firstElementChild?.contains(component.get('[role="progressbar"]').element)).toBe(true);
     });
 
     test("a survey with its progress bar off shows none", async () => {
