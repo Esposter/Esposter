@@ -9,5 +9,5 @@ x-touches:
     "packages/genshin-world/src/models/puzzle/**",
     "packages/genshin-world/src/services/puzzle/**",
     "packages/genshin-world/src/components/World/Puzzles/**",
-    "packages/genshin-world/src/store/puzzles.ts",
+    "packages/genshin-world/src/store/world/puzzles.ts",
   ]

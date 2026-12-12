@@ -38,7 +38,7 @@ flowchart TD
 
 | File                                                   | Role after the change                                             |
 | :----------------------------------------------------- | :---------------------------------------------------------------- |
-| `packages/genshin-world/src/store/map.ts`              | Splits the unlocked jump landmarks off the ones the pointer reads |
+| `packages/genshin-world/src/store/world/map.ts`        | Splits the unlocked jump landmarks off the ones the pointer reads |
 | `packages/genshin-world/src/services/map/constants.ts` | The pointer's two distances and the mark's edge inset             |
 
 ## Sources

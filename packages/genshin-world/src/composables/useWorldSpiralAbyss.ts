@@ -36,11 +36,11 @@ import { getAbyssFloorsOffered } from "#src/services/spiralAbyss/getAbyssFloorsO
 import { readAbyssTables } from "#src/services/spiralAbyss/readAbyssTables";
 import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
 import { stepAbyssArena } from "#src/services/spiralAbyss/stepAbyssArena";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldInteractionStore } from "#src/store/interaction";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";

@@ -1,23 +1,23 @@
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 
 import { toComposableGenshinSave } from "#src/services/save/toComposableGenshinSave";
-import { useWorldAchievementsStore } from "#src/store/achievements";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldArchiveStore } from "#src/store/archive";
-import { useWorldChestsStore } from "#src/store/chests";
-import { useWorldCookingStore } from "#src/store/cooking";
-import { useWorldCraftingStore } from "#src/store/crafting";
-import { useWorldForgeStore } from "#src/store/forge";
-import { useWorldMailStore } from "#src/store/mail";
-import { useWorldMapStore } from "#src/store/map";
-import { useWorldPuzzlesStore } from "#src/store/puzzles";
-import { useWorldQuestsStore } from "#src/store/quests";
-import { useWorldReputationStore } from "#src/store/reputation";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldShopStore } from "#src/store/shop";
-import { useWorldStatuesStore } from "#src/store/statues";
-import { useWorldTrialsStore } from "#src/store/trials";
-import { useWorldWishStore } from "#src/store/wish";
+import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldCraftingStore } from "#src/store/economy/crafting";
+import { useWorldForgeStore } from "#src/store/economy/forge";
+import { useWorldMailStore } from "#src/store/economy/mail";
+import { useWorldShopStore } from "#src/store/economy/shop";
+import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldTrialsStore } from "#src/store/encounters/trials";
+import { useWorldChestsStore } from "#src/store/gathering/chests";
+import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldMapStore } from "#src/store/world/map";
+import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
+import { useWorldStatuesStore } from "#src/store/world/statues";
 import { computed, watch } from "vue";
 
 // The systems as the save holds them, emitted on every change at once, so a grant's emit after its change carries it.

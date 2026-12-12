@@ -22,9 +22,9 @@ import { readCommissionSlices } from "#src/services/commission/readCommissionSli
 import { readEncounterPoints } from "#src/services/commission/readEncounterPoints";
 import { readLongTermEncounterPoints } from "#src/services/commission/readLongTermEncounterPoints";
 import { toHandbookDayCommissions } from "#src/services/handbook/toHandbookDayCommissions";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldQuestsStore } from "#src/store/quests";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";

@@ -9,7 +9,7 @@ import { getPaimonsBargainsGoods } from "#src/services/shop/getPaimonsBargainsGo
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { takeOne } from "@esposter/shared";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 

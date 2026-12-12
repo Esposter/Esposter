@@ -1,0 +1,197 @@
+import type { MaterialData } from "#src/models/inventory/MaterialData";
+import type { Mail } from "#src/models/mail/Mail";
+import type { MailSave } from "#src/models/mail/MailSave";
+import type { readBirthdayMailRows } from "#src/services/mail/readBirthdayMailRows";
+import type { readMailMaxCount } from "#src/services/mail/readMailMaxCount";
+import type { readMailRows } from "#src/services/mail/readMailRows";
+import type { readMailText } from "#src/services/mail/readMailText";
+
+import { Currency } from "#src/models/inventory/Currency";
+import { MaterialType } from "#src/models/inventory/MaterialType";
+import { CurrencyItemIdMap } from "#src/services/inventory/constants";
+import { sortMails } from "#src/services/mail/sortMails";
+import { flushReads } from "#src/services/shared/flushReads.test";
+import { useWorldMailStore } from "#src/store/economy/mail";
+import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { noop } from "@esposter/shared";
+import { afterEach, describe, expect, test, vi } from "vitest";
+
+type BirthdayMailRows = Awaited<ReturnType<typeof readBirthdayMailRows>>;
+
+const { readBirthdayMailRowsMock, readMailMaxCountMock, readMailRowsMock, readMailTextMock } = vi.hoisted(() => ({
+  readBirthdayMailRowsMock: vi.fn<typeof readBirthdayMailRows>(),
+  readMailMaxCountMock: vi.fn<typeof readMailMaxCount>(),
+  readMailRowsMock: vi.fn<typeof readMailRows>(),
+  readMailTextMock: vi.fn<typeof readMailText>(),
+}));
+
+vi.mock(import("#src/services/mail/readBirthdayMailRows"), () => ({ readBirthdayMailRows: readBirthdayMailRowsMock }));
+vi.mock(import("#src/services/mail/readMailMaxCount"), () => ({ readMailMaxCount: readMailMaxCountMock }));
+vi.mock(import("#src/services/mail/readMailRows"), () => ({ readMailRows: readMailRowsMock }));
+vi.mock(import("#src/services/mail/readMailText"), () => ({ readMailText: readMailTextMock }));
+
+const createHeld = (id: number): MailSave => ({
+  deliveredAt: new Date(0).toISOString(),
+  id,
+  isClaimed: false,
+  isPinned: false,
+  isRead: false,
+});
+
+describe(useWorldMailStore, () => {
+  const MORA_COUNT = 5;
+  const MATERIAL_ID = 900_001;
+  const MATERIAL: MaterialData = {
+    id: MATERIAL_ID,
+    materialType: MaterialType.Consume,
+    nameTextId: "1",
+    rank: 1,
+    rarity: 1,
+    stackLimit: 99,
+  };
+  const MORA_ROW: Mail = {
+    contentTextId: "1",
+    expireDays: 365,
+    id: 1,
+    isStar: false,
+    items: [{ itemId: CurrencyItemIdMap[Currency.Mora], quantity: MORA_COUNT }],
+    senderTextId: "2",
+    titleTextId: "3",
+  };
+  const OVERFLOW_ROW: Mail = { ...MORA_ROW, id: 2, items: [{ itemId: MATERIAL_ID, quantity: 100_000 }] };
+  const setUpMailbox = (row: Mail) => {
+    const worldSessionStore = startTestWorldSession({
+      materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
+      nameText: { "1": "a" },
+    });
+    startTestWorldFriendship([{ exp: 0, level: 1 }]);
+    const worldMailStore = useWorldMailStore();
+    const held = createHeld(row.id);
+    worldMailStore.mails = [held];
+    worldMailStore.mailData = {
+      birthdayMailIds: new Set(),
+      mailRows: new Map([[row.id, row]]),
+      maxMailCount: 100,
+      textMap: {},
+    };
+    return { held, worldMailStore, worldSessionStore };
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  test("a claim pays the mail's items into the session's wallet and marks the mail claimed", () => {
+    expect.hasAssertions();
+
+    const { held, worldMailStore, worldSessionStore } = setUpMailbox(MORA_ROW);
+    worldMailStore.claim(held);
+
+    expect({
+      isBagFull: worldMailStore.isBagFull,
+      mails: worldMailStore.mails,
+      mora: worldSessionStore.wallet[Currency.Mora],
+    }).toStrictEqual({ isBagFull: false, mails: [{ ...held, isClaimed: true, isRead: true }], mora: MORA_COUNT });
+  });
+
+  test("a claim the bag cannot hold whole leaves the mail held and says the bag is full", () => {
+    expect.hasAssertions();
+
+    const { held, worldMailStore } = setUpMailbox(OVERFLOW_ROW);
+    worldMailStore.claim(held);
+
+    expect({ isBagFull: worldMailStore.isBagFull, mails: worldMailStore.mails }).toStrictEqual({
+      isBagFull: true,
+      mails: [held],
+    });
+  });
+
+  test("a mail pinned and read is held pinned and read", () => {
+    expect.hasAssertions();
+
+    const { held, worldMailStore } = setUpMailbox(MORA_ROW);
+    worldMailStore.toggleMailPin(held);
+    worldMailStore.markMailRead(held);
+
+    expect(worldMailStore.mails).toStrictEqual([{ ...held, isPinned: true, isRead: true }]);
+  });
+
+  // The mailbox sorts on each mail's current pin, so deleting a pin returns the mail to its place by delivery
+  test("deleting a pin returns the mail to its place by delivery", () => {
+    expect.hasAssertions();
+
+    const { worldMailStore } = setUpMailbox(MORA_ROW);
+    const pinned: MailSave = { ...createHeld(1), isPinned: true };
+    worldMailStore.mails = [pinned, { ...createHeld(2), deliveredAt: new Date(1).toISOString() }];
+
+    expect(sortMails(worldMailStore.mails).map(({ id }) => id)).toStrictEqual([1, 2]);
+
+    worldMailStore.toggleMailPin(pinned);
+
+    expect(sortMails(worldMailStore.mails).map(({ id }) => id)).toStrictEqual([2, 1]);
+  });
+
+  test("stopping the store empties the mailbox", () => {
+    expect.hasAssertions();
+
+    const { worldMailStore } = setUpMailbox(MORA_ROW);
+    worldMailStore.stop();
+
+    expect({ mailData: worldMailStore.mailData, mails: worldMailStore.mails }).toStrictEqual({
+      mailData: undefined,
+      mails: [],
+    });
+  });
+
+  test("a load in flight when the session stops ends quietly, without reading the stopped session", async () => {
+    expect.hasAssertions();
+
+    const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
+    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
+    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
+    readMailRowsMock.mockResolvedValueOnce(new Map());
+    readMailMaxCountMock.mockResolvedValueOnce(100);
+    readMailTextMock.mockResolvedValueOnce({});
+    const worldSessionStore = startTestWorldSession();
+    const worldMailStore = useWorldMailStore();
+    worldMailStore.start([], undefined);
+    worldSessionStore.markWorldReady();
+    // The Session page stops the session before the mailbox, as it unmounts
+    worldSessionStore.stop();
+    worldMailStore.stop();
+    birthdayMailRowsRead.resolve([]);
+    await flushReads();
+
+    const { calls } = consoleError.mock;
+
+    expect({ errors: calls, mailData: worldMailStore.mailData, mails: worldMailStore.mails }).toStrictEqual({
+      errors: [],
+      mailData: undefined,
+      mails: [],
+    });
+  });
+
+  test("a read that fails after the session stops is dropped without a log", async () => {
+    expect.hasAssertions();
+
+    const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
+    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
+    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
+    readMailRowsMock.mockResolvedValueOnce(new Map());
+    readMailMaxCountMock.mockResolvedValueOnce(100);
+    readMailTextMock.mockResolvedValueOnce({});
+    const worldSessionStore = startTestWorldSession();
+    const worldMailStore = useWorldMailStore();
+    worldMailStore.start([], undefined);
+    worldSessionStore.markWorldReady();
+    worldSessionStore.stop();
+    worldMailStore.stop();
+    birthdayMailRowsRead.reject(new Error(" "));
+    await flushReads();
+
+    const { calls } = consoleError.mock;
+
+    expect(calls).toStrictEqual([]);
+  });
+});

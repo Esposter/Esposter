@@ -12,11 +12,11 @@ import { FROSTBEARING_TREE_OFFERING_ID } from "#src/services/offering/constants"
 import { getOfferingProgress } from "#src/services/offering/getOfferingProgress";
 import { offerBagItems } from "#src/services/offering/offerBagItems";
 import { readOfferingLevels } from "#src/services/offering/readOfferingLevels";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldGroundStore } from "#src/store/ground";
-import { useWorldInteractionStore } from "#src/store/interaction";
-import { useWorldPickupsStore } from "#src/store/pickups";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldPickupsStore } from "#src/store/gathering/pickups";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldGroundStore } from "#src/store/world/ground";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";

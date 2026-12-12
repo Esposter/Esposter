@@ -7,7 +7,7 @@ import { grantGcgGameReward } from "#src/services/gcg/grantGcgGameReward";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { GCG_LUCKY_COIN_ITEM_ID } from "#src/services/shop/constants";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(grantGcgGameReward, () => {

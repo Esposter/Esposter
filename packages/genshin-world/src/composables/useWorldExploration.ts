@@ -6,9 +6,9 @@ import { useExplorationAreas } from "#src/composables/useExplorationAreas";
 import { computeNationExplorationPercentage } from "#src/services/exploration/computeNationExplorationPercentage";
 import { placeExplorationDoings } from "#src/services/exploration/placeExplorationDoings";
 import { computeReputationExploresReached } from "#src/services/reputation/computeReputationExploresReached";
-import { useWorldMapStore } from "#src/store/map";
-import { useWorldReputationStore } from "#src/store/reputation";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 import { computed, watch } from "vue";
 

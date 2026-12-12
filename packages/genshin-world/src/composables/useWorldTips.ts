@@ -5,7 +5,7 @@ import type { ShallowRef } from "vue";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { shallowRef } from "vue";
 

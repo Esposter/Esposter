@@ -5,7 +5,7 @@ import { MaterialType } from "#src/models/inventory/MaterialType";
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
 import { MaterialTypeItemCategoryMap } from "#src/services/inventory/MaterialTypeItemCategoryMap";
 import { pickUpMaterialSource } from "#src/services/wildlife/pickUpMaterialSource";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(pickUpMaterialSource, () => {

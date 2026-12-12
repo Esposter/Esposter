@@ -11,7 +11,7 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { createSeededRandom } from "genshin-engine";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 

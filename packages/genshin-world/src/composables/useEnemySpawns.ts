@@ -12,7 +12,7 @@ import { checkIsEnemyRespawned } from "#src/services/enemy/checkIsEnemyRespawned
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getSpawnKey } from "#src/services/enemy/getSpawnKey";
-import { useWorldEnemyKindMovesStore } from "#src/store/enemyKindMoves";
+import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
 import { watchImmediate } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { toValue } from "vue";

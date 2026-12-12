@@ -6,7 +6,7 @@ import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { collectHomeOrder } from "#src/services/home/collectHomeOrder";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 

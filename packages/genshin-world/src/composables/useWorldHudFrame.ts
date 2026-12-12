@@ -3,8 +3,8 @@ import type { WorldHudFrameOptions } from "#src/models/hud/WorldHudFrameOptions"
 import type { MapCamera } from "#src/models/map/MapCamera";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { useRafFn } from "@vueuse/core";
 import { FOLLOW_CAMERA_PIVOT_SHARE } from "genshin-engine";
 import { Euler, Vector3 } from "three";

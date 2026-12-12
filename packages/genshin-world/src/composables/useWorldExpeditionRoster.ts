@@ -1,7 +1,7 @@
 import type { WorldExpeditionRosterOptions } from "#src/models/expedition/WorldExpeditionRosterOptions";
 
 import { checkIsCharacterDown } from "#src/services/party/checkIsCharacterDown";
-import { useWorldPartyStore } from "#src/store/party";
+import { useWorldPartyStore } from "#src/store/progression/party";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 

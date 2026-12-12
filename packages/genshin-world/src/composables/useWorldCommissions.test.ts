@@ -13,8 +13,8 @@ import { readCommissionSlices } from "#src/services/commission/readCommissionSli
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
-import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { computed } from "vue";
 

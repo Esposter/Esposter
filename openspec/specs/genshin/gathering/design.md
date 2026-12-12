@@ -60,7 +60,7 @@ Each kind of attack takes the hits below to break an ore, its kit's poise run th
 
 ## The pick
 
-F on a gathering point's row picks one of its item into the bag, through the same `addInventoryItem` a drop uses (`packages/genshin-world/src/store/pickups.ts`, `pickUpGatheringPlace`). The point is kept as picked only when the bag takes the item, so a full bag leaves it standing. The picked points are kept for the page's life only, as the drops are. An ore's point is never offered here: it is struck, not picked.
+F on a gathering point's row picks one of its item into the bag, through the same `addInventoryItem` a drop uses (`packages/genshin-world/src/store/gathering/pickups.ts`, `pickUpGatheringPlace`). The point is kept as picked only when the bag takes the item, so a full bag leaves it standing. The picked points are kept for the page's life only, as the drops are. An ore's point is never offered here: it is struck, not picked.
 
 ## Key files
 
@@ -79,7 +79,7 @@ F on a gathering point's row picks one of its item into the bag, through the sam
 | `packages/genshin-world/src/services/gathering/readReactionOreHit.ts`            | The hit an ore takes from a reaction's explosion, Overloaded's alone                                             |
 | `packages/genshin-world/src/services/gathering/rollOreDropCount.ts`              | The pieces an ore drops                                                                                          |
 | `packages/genshin-world/src/services/gathering/checkIsGatheringPlaceStanding.ts` | Whether a point stands at an instant                                                                             |
-| `packages/genshin-world/src/store/pickups.ts`                                    | Mondstadt's points and items read as the world opens, each ore's broken share, and the pieces a broken ore drops |
+| `packages/genshin-world/src/store/gathering/pickups.ts`                          | Mondstadt's points and items read as the world opens, each ore's broken share, and the pieces a broken ore drops |
 | `packages/genshin-world/src/services/kit/stepActiveKit.ts`                       | The character's landed hits and an Overloaded's explosion, fed to the ores                                       |
 | `packages/genshin-world/src/services/inventory/toItemDefinition.ts`              | An item's definition from its materials row, shared with drops                                                   |
 | `packages/genshin-world/src/components/World/Session/Index.vue`                  | Starts the pickups store, and strikes the ores with the hits that land                                           |

@@ -4,7 +4,7 @@ import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { addInventoryArtifact } from "#src/services/inventory/addInventoryArtifact";
 import { ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 

@@ -7,7 +7,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { LIYUE_GENERAL_GOODS_SHOP_ID } from "#src/services/shop/constants";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 import { z } from "zod";
 

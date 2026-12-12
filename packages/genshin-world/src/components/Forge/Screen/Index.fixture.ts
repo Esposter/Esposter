@@ -20,7 +20,7 @@ import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap
 import { toWeaponDefinition } from "#src/services/inventory/toWeaponDefinition";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { computeGameDay } from "#src/services/time/computeGameDay";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { createSeededRandom } from "genshin-engine";
 import { ForgeTab } from "genshin-interface";

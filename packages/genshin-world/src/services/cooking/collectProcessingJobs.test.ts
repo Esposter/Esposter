@@ -3,7 +3,7 @@ import { createProcessingRecipe } from "#src/services/cooking/createProcessingRe
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(collectProcessingJobs, () => {

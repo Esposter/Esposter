@@ -7,7 +7,7 @@ import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { payOfferingLevels } from "#src/services/offering/payOfferingLevels";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(payOfferingLevels, () => {

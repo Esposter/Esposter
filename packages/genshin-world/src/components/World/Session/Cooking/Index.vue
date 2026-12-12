@@ -3,9 +3,9 @@ import ProcessingScreen from "#src/components/Cooking/Processing/Index.vue";
 import CookingScreen from "#src/components/Cooking/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { useWorldCookingStore } from "#src/store/cooking";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props {

@@ -7,15 +7,15 @@ import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave
 
 import { setTravelerBirthday } from "#src/services/profile/setTravelerBirthday";
 import { withoutMapEntry } from "#src/services/shared/withoutMapEntry";
-import { useWorldAchievementsStore } from "#src/store/achievements";
-import { useWorldArchiveStore } from "#src/store/archive";
-import { useWorldChestsStore } from "#src/store/chests";
-import { useWorldCookingStore } from "#src/store/cooking";
-import { useWorldCraftingStore } from "#src/store/crafting";
-import { useWorldForgeStore } from "#src/store/forge";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldStatuesStore } from "#src/store/statues";
-import { useWorldWishStore } from "#src/store/wish";
+import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldCraftingStore } from "#src/store/economy/crafting";
+import { useWorldForgeStore } from "#src/store/economy/forge";
+import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldChestsStore } from "#src/store/gathering/chests";
+import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
 import { ref, shallowRef, watch } from "vue";
 

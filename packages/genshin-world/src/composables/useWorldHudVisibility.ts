@@ -3,8 +3,8 @@ import type { InputState } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { InputAction } from "genshin-engine";
 import { computed, ref } from "vue";
 

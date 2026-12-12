@@ -8,7 +8,7 @@ import { QUICK_SWAP_HOLD_SECONDS } from "#src/services/gadget/constants";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { createIdleInputState } from "genshin-engine";
 import { Object3D } from "three";
 import { describe, expect, test, vi } from "vitest";

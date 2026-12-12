@@ -6,7 +6,7 @@ import type { ShallowRef } from "vue";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { disposeCharacterMesh } from "#src/services/character/disposeCharacterMesh";
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { shallowRef } from "vue";

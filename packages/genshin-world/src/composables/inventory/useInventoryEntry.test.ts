@@ -36,7 +36,7 @@ import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { grantQuestRewards } from "#src/services/quest/grantQuestRewards";
 import { buyShopGood } from "#src/services/shop/buyShopGood";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 

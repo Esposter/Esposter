@@ -2,11 +2,11 @@
 import StatueScreen from "#src/components/Statue/Screen/Index.vue";
 import StatueWorshipScreen from "#src/components/Statue/Worship/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldRestorativePowerStore } from "#src/store/restorativePower";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
+import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
 
 interface Props {

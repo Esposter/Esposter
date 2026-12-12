@@ -1,6 +1,6 @@
 import type { WorldCardGameOptions } from "#src/models/gcg/WorldCardGameOptions";
 
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";

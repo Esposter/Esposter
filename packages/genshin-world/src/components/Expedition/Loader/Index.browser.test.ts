@@ -1,6 +1,6 @@
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";

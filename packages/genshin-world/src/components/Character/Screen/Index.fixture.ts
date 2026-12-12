@@ -17,7 +17,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { readReliquarySets } from "#src/services/reliquary/readReliquarySets";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { CharacterMenuTab } from "genshin-interface";
 import { ENGLISH_GAME_TEXT } from "genshin-text";

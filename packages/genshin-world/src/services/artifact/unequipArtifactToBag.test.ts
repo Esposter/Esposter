@@ -12,7 +12,7 @@ import { equipBagArtifact } from "#src/services/artifact/equipBagArtifact";
 import { rollPieceArtifact } from "#src/services/artifact/rollPieceArtifact";
 import { unequipArtifactToBag } from "#src/services/artifact/unequipArtifactToBag";
 import { addDroppedItem } from "#src/services/inventory/addDroppedItem";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 

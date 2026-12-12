@@ -13,7 +13,7 @@ import { ARTIFACT_SLOT_ORDER } from "#src/services/character/constants";
 import { WORLD_RANDOM_SEED } from "#src/services/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItemDefinition";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { createSeededRandom } from "genshin-engine";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 

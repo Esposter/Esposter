@@ -18,10 +18,10 @@ import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inven
 import { resinParam } from "#src/services/originalResin/constants.test";
 import { createParty } from "#src/services/party/createParty";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
-import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
-import { startTestWorldFriendship } from "#src/store/friendship.fixture";
-import { startTestWorldParty } from "#src/store/party.fixture";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
+import { startTestWorldParty } from "#src/store/progression/party.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { storeToRefs } from "pinia";
 import { describe, expect, test } from "vitest";
 import { computed, shallowRef } from "vue";

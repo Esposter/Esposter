@@ -5,7 +5,7 @@ import { ShopRefresh } from "#src/models/shop/ShopRefresh";
 import { buyHomeDepotGood } from "#src/services/home/buyHomeDepotGood";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 

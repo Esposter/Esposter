@@ -3,9 +3,9 @@ import type { StatTables } from "#src/models/character/StatTables";
 
 import BookReaderScreen from "#src/components/Archive/BookReader/Index.vue";
 import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
-import { useWorldArchiveStore } from "#src/store/archive";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props {

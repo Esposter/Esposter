@@ -1,9 +1,9 @@
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { computeProfileNamecardItemIds } from "#src/services/profile/computeProfileNamecardItemIds";
-import { useWorldAchievementsStore } from "#src/store/achievements";
-import { useWorldFriendshipStore } from "#src/store/friendship";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { useWorldFriendshipStore } from "#src/store/progression/friendship";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 

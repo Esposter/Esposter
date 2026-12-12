@@ -14,13 +14,13 @@ import { createTeleportCommand } from "#src/services/dev/commands/createTeleport
 import { createTimeCommand } from "#src/services/dev/commands/createTimeCommand";
 import { createTimescaleCommand } from "#src/services/dev/commands/createTimescaleCommand";
 import { DEV_SCENARIOS } from "#src/services/dev/scenarios/constants";
-import { useWorldArchiveStore } from "#src/store/archive";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldMapStore } from "#src/store/map";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldQuestsStore } from "#src/store/quests";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 
 // The world's developer commands, joined to the registry by the session that holds the state they read and change: they

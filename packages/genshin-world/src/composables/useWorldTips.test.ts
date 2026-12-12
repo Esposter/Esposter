@@ -6,7 +6,7 @@ import type { Tip, TipTrigger } from "#src/models/tip/Tip";
 import { useWorldTips } from "#src/composables/useWorldTips";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test, vi } from "vitest";

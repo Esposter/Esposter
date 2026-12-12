@@ -12,7 +12,7 @@ import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { EMPTY_PROGRESS, REWARD } from "#src/services/spiralAbyss/constants.test";
 import { settleAbyssClear } from "#src/services/spiralAbyss/settleAbyssClear";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(settleAbyssClear, () => {

@@ -2,7 +2,7 @@ import CraftingScreenContainer from "#src/components/Crafting/Screen/Index.vue";
 import { MYSTIC_OFFERING_ADVENTURE_RANK } from "#src/services/crafting/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
 import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";

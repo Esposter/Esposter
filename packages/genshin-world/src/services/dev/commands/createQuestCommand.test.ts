@@ -2,7 +2,7 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 
 import { createQuestCommand } from "#src/services/dev/commands/createQuestCommand";
-import { createMainQuest } from "#src/store/quests.fixture";
+import { createMainQuest } from "#src/store/progression/quests.fixture";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

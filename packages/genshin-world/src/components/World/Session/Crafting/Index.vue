@@ -5,10 +5,10 @@ import CraftingScreen from "#src/components/Crafting/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldCraftingStore } from "#src/store/crafting";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldCraftingStore } from "#src/store/economy/crafting";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 

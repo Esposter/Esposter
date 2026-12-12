@@ -3,7 +3,7 @@ import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { Ref } from "vue";
 
 import { findPointedLandmark } from "#src/services/map/findPointedLandmark";
-import { useWorldMapStore } from "#src/store/map";
+import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 import { shallowRef, watch } from "vue";
 

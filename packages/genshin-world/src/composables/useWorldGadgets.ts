@@ -13,9 +13,9 @@ import { getGadgetCooldownSeconds } from "#src/services/gadget/getGadgetCooldown
 import { quickUseGadget } from "#src/services/gadget/quickUseGadget";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { stepQuickUseHeldSeconds } from "#src/services/gadget/stepQuickUseHeldSeconds";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";

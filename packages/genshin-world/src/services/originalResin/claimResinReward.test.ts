@@ -9,7 +9,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inven
 import { claimResinReward } from "#src/services/originalResin/claimResinReward";
 import { ADVENTURE_EXP_PER_RESIN } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 

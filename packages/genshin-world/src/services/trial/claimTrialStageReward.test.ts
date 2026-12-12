@@ -4,7 +4,7 @@ import type { TrialStage } from "#src/models/trial/TrialStage";
 import { Currency } from "#src/models/inventory/Currency";
 import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { claimTrialStageReward } from "#src/services/trial/claimTrialStageReward";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(claimTrialStageReward, () => {

@@ -7,7 +7,7 @@ x-touches:
   [
     "packages/genshin-world/src/services/trial/**",
     "packages/genshin-world/src/models/trial/**",
-    "packages/genshin-world/src/store/trials.ts",
+    "packages/genshin-world/src/store/encounters/trials.ts",
     "packages/genshin-world/src/components/Wish/Screen/**",
   ]
 x-waiting: "Task 3.2 waits on a source for each trial's waves: the dungeon rows carry no monsters, and the wiki's wave lists join only 11 of the 80 cited builds."

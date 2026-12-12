@@ -3,9 +3,9 @@ import type { WorldBagUseOptions } from "#src/models/inventory/WorldBagUseOption
 
 import { useInventoryEntry } from "#src/composables/inventory/useInventoryEntry";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
-import { useWorldCookingStore } from "#src/store/cooking";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 // Using an entry of the bag: the entry's use is read off the bag, the dishes, the recipes and the blueprints, and what

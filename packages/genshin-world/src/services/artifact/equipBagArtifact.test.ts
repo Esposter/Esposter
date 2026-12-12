@@ -7,7 +7,7 @@ import { FLOWER_ITEM_DEFINITION } from "#src/services/artifact/constants.test";
 import { createArtifact } from "#src/services/artifact/createArtifact.test";
 import { createCharacter } from "#src/services/artifact/createCharacter.test";
 import { equipBagArtifact } from "#src/services/artifact/equipBagArtifact";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 

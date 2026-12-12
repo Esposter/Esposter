@@ -11,10 +11,10 @@ import { LONG_TERM_MAJOR_VERSION } from "#src/services/commission/constants";
 import { convertLongTermEncounterPoint } from "#src/services/commission/convertLongTermEncounterPoint";
 import { routeCommissionClaim } from "#src/services/commission/routeCommissionClaim";
 import { takeKatheryneBonus } from "#src/services/commission/takeKatheryneBonus";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldFriendshipStore } from "#src/store/friendship";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldFriendshipStore } from "#src/store/progression/friendship";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 

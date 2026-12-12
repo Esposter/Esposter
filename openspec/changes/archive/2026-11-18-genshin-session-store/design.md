@@ -127,10 +127,10 @@ Where state lives changes and the player sees no difference; the session's parit
 | :-------------------------------------------------------------------------- | :-------------------------------------------------------------- |
 | `packages/genshin-world/src/components/World/Session/Index.vue`             | The root whose options lists the stores replace                 |
 | `packages/genshin-world/src/composables/useWorldSave.ts`                    | Owns the bag today, and emits its events                        |
-| `packages/genshin-world/src/store/mail.ts`                                  | The first feature                                               |
+| `packages/genshin-world/src/store/economy/mail.ts`                          | The first feature                                               |
 | `packages/genshin-world/src/composables/useWorldFrame.ts`                   | The per-frame step the change must not slow                     |
 | `packages/genshin-world/src/composables/useWorldFrame.bench.ts`             | The frame step's canvas-free bench, the baseline's frame figure |
-| `packages/genshin-world/src/store/session.bench.ts`                         | The read comparison, ref against store                          |
+| `packages/genshin-world/src/store/session/session.bench.ts`                 | The read comparison, ref against store                          |
 | `.agents/skills/vue-component-patterns/references/splitting-a-component.md` | The measure every cut is judged by                              |
 | `.agents/skills/pinia/SKILL.md`                                             | How a store is consumed, owned and torn down                    |
 | `openspec/rejected/genshin/session-menu-layer/design.md`                    | The measurements this change is the way out of                  |

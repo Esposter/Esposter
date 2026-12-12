@@ -7,7 +7,7 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { claimAllMails } from "#src/services/mail/claimAllMails";
 import { createParty } from "#src/services/party/createParty";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

@@ -3,9 +3,9 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 import type { StatTables } from "#src/models/character/StatTables";
 
 import PartyScreen from "#src/components/Party/Screen/Index.vue";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props {

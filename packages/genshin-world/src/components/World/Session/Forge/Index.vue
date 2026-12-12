@@ -4,10 +4,10 @@ import type { WorldTables } from "#src/models/world/WorldTables";
 import ForgeScreen from "#src/components/Forge/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldForgeStore } from "#src/store/forge";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldForgeStore } from "#src/store/economy/forge";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props extends Pick<WorldTables, "resinParam" | "statTables"> {

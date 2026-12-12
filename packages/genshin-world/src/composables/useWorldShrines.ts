@@ -5,10 +5,10 @@ import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDis
 import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
 import { findShrineKeySource } from "#src/services/puzzle/findShrineKeySource";
 import { openShrineOfDepths } from "#src/services/puzzle/openShrineOfDepths";
-import { useWorldGroundStore } from "#src/store/ground";
-import { useWorldInteractionStore } from "#src/store/interaction";
-import { useWorldPuzzlesStore } from "#src/store/puzzles";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldGroundStore } from "#src/store/world/ground";
+import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";

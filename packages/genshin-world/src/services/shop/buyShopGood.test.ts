@@ -20,7 +20,7 @@ import { buyShopGood } from "#src/services/shop/buyShopGood";
 import { MONTHLY_NOW } from "#src/services/shop/constants.test";
 import { getFishDefinition } from "#src/services/shop/getFishDefinition.test";
 import { getNoItemDefinition } from "#src/services/shop/getNoItemDefinition.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 

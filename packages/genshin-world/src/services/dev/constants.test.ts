@@ -5,7 +5,7 @@ import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 import { describe } from "vitest";
 

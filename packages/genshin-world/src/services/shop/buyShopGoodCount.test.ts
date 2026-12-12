@@ -6,7 +6,7 @@ import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "
 import { buyShopGoodCount } from "#src/services/shop/buyShopGoodCount";
 import { MONTHLY_NOW } from "#src/services/shop/constants.test";
 import { getNoItemDefinition } from "#src/services/shop/getNoItemDefinition.test";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(buyShopGoodCount, () => {

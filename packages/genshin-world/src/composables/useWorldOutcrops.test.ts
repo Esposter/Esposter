@@ -24,12 +24,12 @@ import { BlossomClaimResinMap } from "#src/services/originalResin/BlossomClaimRe
 import { BlossomCompanionshipExpMap } from "#src/services/originalResin/BlossomCompanionshipExpMap";
 import { ADVENTURE_EXP_PER_RESIN, FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
 import { createParty } from "#src/services/party/createParty";
-import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
-import { startTestWorldFriendship } from "#src/store/friendship.fixture";
-import { startTestWorldGround } from "#src/store/ground.fixture";
-import { startTestWorldParty } from "#src/store/party.fixture";
-import { startTestWorldSession } from "#src/store/session.fixture";
-import { useWorldStatuesStore } from "#src/store/statues";
+import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
+import { startTestWorldParty } from "#src/store/progression/party.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { startTestWorldGround } from "#src/store/world/ground.fixture";
+import { useWorldStatuesStore } from "#src/store/world/statues";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";

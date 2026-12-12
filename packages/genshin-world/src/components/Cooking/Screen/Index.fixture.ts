@@ -4,7 +4,7 @@ import { englishNameText } from "#parity/englishNameText";
 import { CookingFoodType } from "#src/models/cooking/CookingFoodType";
 import { CookingQuality } from "#src/models/cooking/CookingQuality";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 
 // A Sticky Honey Roast-shaped recipe with its zone parameters, the cooking clip's indicator laid out from them

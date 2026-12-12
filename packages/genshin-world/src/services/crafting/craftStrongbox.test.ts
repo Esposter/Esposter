@@ -13,7 +13,7 @@ import { craftStrongbox } from "#src/services/crafting/craftStrongbox";
 import { rollStrongboxArtifact } from "#src/services/crafting/rollStrongboxArtifact";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItemDefinition";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 const RANDOM = (): number => 0.5;

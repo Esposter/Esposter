@@ -2,9 +2,9 @@ import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { WorldDoingsOptions } from "#src/models/exploration/WorldDoingsOptions";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
-import { useWorldChestsStore } from "#src/store/chests";
-import { useWorldPuzzlesStore } from "#src/store/puzzles";
-import { useWorldStatuesStore } from "#src/store/statues";
+import { useWorldChestsStore } from "#src/store/gathering/chests";
+import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
+import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import AchievementScreen from "#src/components/Achievement/Screen/Index.vue";
-import { useWorldAchievementsStore } from "#src/store/achievements";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 // The achievements the finished steps and quests move, and their data, which the store reads as the screen opens

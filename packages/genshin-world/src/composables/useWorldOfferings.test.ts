@@ -16,10 +16,10 @@ import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap
 import { FROSTBEARING_TREE_OFFERING_ID } from "#src/services/offering/constants";
 import { offerBagItems } from "#src/services/offering/offerBagItems";
 import { readFrostbearingTreeLevels } from "#src/services/offering/readFrostbearingTreeLevels";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { itemRooms } from "#src/store/itemRooms.fixture";
-import { useWorldPickupsStore } from "#src/store/pickups";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldPickupsStore } from "#src/store/gathering/pickups";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";

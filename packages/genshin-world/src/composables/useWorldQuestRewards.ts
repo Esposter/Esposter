@@ -3,9 +3,9 @@ import type { QuestRewardItem } from "#src/models/quest/QuestRewardItem";
 
 import { gainCharacterExp } from "#src/services/character/gainCharacterExp";
 import { grantQuestRewards } from "#src/services/quest/grantQuestRewards";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 // Each quest's finish pays its rewards as it finishes: the bag and the wallet take the items, the Adventure Rank takes

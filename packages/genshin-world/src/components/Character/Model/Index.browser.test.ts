@@ -6,7 +6,7 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
 import { readCharacterPackReaders } from "#src/services/character/readCharacterPackReaders";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { createLightUniforms } from "genshin-engine";
 import { DataTexture, Object3D } from "three";
 import { assert, describe, expect, test, vi } from "vitest";

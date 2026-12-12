@@ -26,7 +26,7 @@ import { stepCombat } from "#src/services/enemy/stepCombat";
 import { stepEnemy } from "#src/services/enemy/stepEnemy";
 import { wakeEnemyCamps } from "#src/services/enemy/wakeEnemyCamps";
 import { selectEnemyTaunt } from "#src/services/kit/selectEnemyTaunt";
-import { useWorldEnemyKindMovesStore } from "#src/store/enemyKindMoves";
+import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
 import { createFixedStepLoop } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { toValue } from "vue";

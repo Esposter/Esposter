@@ -3,7 +3,7 @@ import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { ShallowRef } from "vue";
 
-import { useWorldMapStore } from "#src/store/map";
+import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 
 // The character is placed as the teleport's fade covers the view, and the fade lifts only once the regions the camera

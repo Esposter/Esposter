@@ -1,5 +1,5 @@
-import { useWorldRecordsStore } from "#src/store/records";
-import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { storeToRefs } from "pinia";
 
 // The records a world screen shows and the screen it closes and reads the kind of. Every screen over the world reads

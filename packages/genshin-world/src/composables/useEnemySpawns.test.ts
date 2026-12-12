@@ -10,8 +10,8 @@ import { readAdventureRankTables } from "#src/services/adventureRank/readAdventu
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { useWorldEnemyKindMovesStore } from "#src/store/enemyKindMoves";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 

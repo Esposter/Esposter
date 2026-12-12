@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import ShopScreen from "#src/components/Shop/Screen/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldRecordsStore } from "#src/store/records";
-import { useWorldReputationStore } from "#src/store/reputation";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldShopStore } from "#src/store/shop";
+import { useWorldShopStore } from "#src/store/economy/shop";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 // The vendor's shop, opened over the world by a talk with a vendor or the Tubby. Its goods are the records, the vendor

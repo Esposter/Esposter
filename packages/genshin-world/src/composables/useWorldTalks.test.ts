@@ -13,12 +13,12 @@ import { readGcgLevels } from "#src/services/gcg/readGcgLevels";
 import { GCG_TUTORIAL_QUEST_ID } from "#src/services/quest/constants";
 import { readStandingTalks } from "#src/services/resident/readStandingTalks";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { startTestAdventureRank } from "#src/store/adventureRank.fixture";
-import { startTestWorldGround } from "#src/store/ground.fixture";
-import { finishTestMainQuests } from "#src/store/quests.fixture";
-import { useWorldScreenStore } from "#src/store/screen";
-import { useWorldSessionStore } from "#src/store/session";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
+import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 

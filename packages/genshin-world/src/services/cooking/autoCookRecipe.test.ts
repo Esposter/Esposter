@@ -6,7 +6,7 @@ import { COOKING_INGREDIENT_ID, createCookingRecipe } from "#src/services/cookin
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { createIngredientInventory } from "#src/services/cooking/createIngredientInventory.test";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 describe(autoCookRecipe, () => {

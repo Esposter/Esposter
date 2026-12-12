@@ -4,9 +4,9 @@ import type { Trial } from "#src/models/trial/Trial";
 
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldWishStore } from "#src/store/wish";
+import { useWorldWishStore } from "#src/store/economy/wish";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props {

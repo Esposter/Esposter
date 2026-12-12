@@ -14,7 +14,7 @@ import { LISA_CHARACTER_ID } from "#src/services/kit/characters/lisaKit";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { SUCROSE_CHARACTER_ID } from "#src/services/kit/characters/sucroseKit";
 import { XINGQIU_CHARACTER_ID } from "#src/services/kit/characters/xingqiuKit";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { createSeededRandom } from "genshin-engine";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 

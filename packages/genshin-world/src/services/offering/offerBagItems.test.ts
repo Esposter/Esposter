@@ -9,7 +9,7 @@ import { CurrencyItemIdMap, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inv
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { offerBagItems } from "#src/services/offering/offerBagItems";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);

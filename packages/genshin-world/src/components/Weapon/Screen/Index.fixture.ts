@@ -11,7 +11,7 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { toWeaponDefinition } from "#src/services/inventory/toWeaponDefinition";
 import { readWeaponLevelRequiredExps } from "#src/services/weapon/readWeaponLevelRequiredExps";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { WeaponMenuTab } from "genshin-interface";
 import { ENGLISH_GAME_TEXT } from "genshin-text";

@@ -12,7 +12,7 @@ import { CurrencyItemIdMap, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/
 import { claimMail } from "#src/services/mail/claimMail";
 import { COMPANIONSHIP_EXP_ITEM_ID } from "#src/services/originalResin/constants";
 import { createParty } from "#src/services/party/createParty";
-import { itemRooms } from "#src/store/itemRooms.fixture";
+import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { assert, describe, expect, test } from "vitest";
 
 describe(claimMail, () => {

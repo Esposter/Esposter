@@ -12,8 +12,8 @@ import {
 } from "#src/services/menu/constants";
 import { findMenuFocusTarget } from "#src/services/menu/findMenuFocusTarget";
 import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { INTERACTION_PRESS_MS } from "genshin-interface/constants";

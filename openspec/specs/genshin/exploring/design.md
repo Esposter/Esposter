@@ -32,7 +32,7 @@ Mondstadt is the first region fitted. The waypoints command writes the Teleport 
 - **Four kinds jump.** `JUMP_LANDMARK_KINDS` holds the Statue of The Seven, the Statue of the New Moon, the Teleport Waypoint and the domain entrance (`packages/genshin-world/src/services/map/constants.ts`). A tree or a building is never a jump target.
 - **A waypoint always has an arrival.** `WaypointLandmark` requires its `arrival` in its schema (`packages/genshin-world/src/models/world/WaypointLandmark.ts`), and a Statue of the New Moon requires it likewise (`packages/genshin-world/src/models/world/StatueOfTheNewMoonLandmark.ts`). Every landmark's base allows one, and `computeJumpPose` treats a jump to a landmark without one as an error, since there is nowhere to land (`packages/genshin-world/src/services/map/computeJumpPose.ts`).
 - **The landing is the arrival.** `computeJumpPose` puts the character at the arrival's place, at its height offset and facing its rotation (`packages/genshin-world/src/services/map/computeJumpPose.ts`).
-- **Only unlocked landmarks are offered.** `useWorldMapStore` gives the map, the minimap, the jump list and a revive the unlocked jump landmarks alone, whether they are statues, waypoints or domain entrances (`packages/genshin-world/src/store/map.ts`). A locked one is offered to F under its own title, a Teleport Waypoint's "Teleport Waypoint" and a statue's "Statue of The Seven" (`computeJumpLandmarkTextKey`; `packages/genshin-text/src/generated/text/English.json`), and activating it unlocks it.
+- **Only unlocked landmarks are offered.** `useWorldMapStore` gives the map, the minimap, the jump list and a revive the unlocked jump landmarks alone, whether they are statues, waypoints or domain entrances (`packages/genshin-world/src/store/world/map.ts`). A locked one is offered to F under its own title, a Teleport Waypoint's "Teleport Waypoint" and a statue's "Statue of The Seven" (`computeJumpLandmarkTextKey`; `packages/genshin-text/src/generated/text/English.json`), and activating it unlocks it.
 - **The jump list names by area.** It groups the jumps by region, and each is named by its area's name, so a waypoint and a statue in one area read alike (`packages/genshin-world/src/components/Map/JumpList/Index.vue`).
 
 ## Data and measures
@@ -61,7 +61,7 @@ Mondstadt is the first region fitted. The waypoints command writes the Teleport 
 | `packages/genshin-world/src/models/world/BaseLandmark.ts`                  | The fields every landmark has, and the optional arrival                                               |
 | `packages/genshin-world/src/services/map/constants.ts`                     | `JUMP_LANDMARK_KINDS`, the kinds a jump lands at                                                      |
 | `packages/genshin-world/src/services/map/computeJumpPose.ts`               | Where a jump lands and which way it faces                                                             |
-| `packages/genshin-world/src/store/map.ts`                                  | Unlocks landmarks, reads every region's jump landmarks once, and offers the unlocked ones             |
+| `packages/genshin-world/src/store/world/map.ts`                            | Unlocks landmarks, reads every region's jump landmarks once, and offers the unlocked ones             |
 | `packages/genshin-world/src/data/regions/mondstadt.json`                   | Mondstadt's landmarks, its waypoints among them                                                       |
 
 ## Notes

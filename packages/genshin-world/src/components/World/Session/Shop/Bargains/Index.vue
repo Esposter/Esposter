@@ -4,10 +4,10 @@ import type { WorldTables } from "#src/models/world/WorldTables";
 import PaimonsBargainsScreen from "#src/components/PaimonsBargains/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { useWorldPartyStore } from "#src/store/party";
-import { useWorldSessionStore } from "#src/store/session";
-import { useWorldShopStore } from "#src/store/shop";
+import { useWorldShopStore } from "#src/store/economy/shop";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { storeToRefs } from "pinia";
 
 interface Props {

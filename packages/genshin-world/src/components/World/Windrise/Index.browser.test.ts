@@ -10,7 +10,7 @@ import { getServerNow } from "#src/services/time/getServerNow";
 import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { BodyTypeLocomotionMap } from "#src/services/world/locomotion/BodyTypeLocomotionMap";
 import { readCatalogue } from "#src/services/world/readCatalogue";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { createGrassTrail, createLandmarkCollider, QualityTier } from "genshin-engine";
 import { Object3D, Vector3 } from "three";
 import { assert, describe, expect, test, vi } from "vitest";

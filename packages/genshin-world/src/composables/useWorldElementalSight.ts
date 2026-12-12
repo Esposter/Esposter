@@ -4,8 +4,8 @@ import type { Object3D } from "three";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { stepElementalSight } from "#src/services/elementalSight/stepElementalSight";
-import { useWorldFrameStore } from "#src/store/frame";
-import { useWorldScreenStore } from "#src/store/screen";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { InputAction } from "genshin-engine";
 
 // Elemental Sight, which its binding turns on and off where the world is open, spreading from the place it was turned

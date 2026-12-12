@@ -12,9 +12,9 @@ import { readStatTables } from "#src/services/character/readStatTables";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { CHARACTER_EXP_ITEM_ID, EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { createParty } from "#src/services/party/createParty";
-import { useWorldAdventureRankStore } from "#src/store/adventureRank";
-import { startTestWorldParty } from "#src/store/party.fixture";
-import { startTestWorldSession } from "#src/store/session.fixture";
+import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
+import { startTestWorldParty } from "#src/store/progression/party.fixture";
+import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
