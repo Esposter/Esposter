@@ -62,7 +62,6 @@ import { useWorldDomains } from "#src/composables/useWorldDomains";
 import { useWorldElementalSight } from "#src/composables/useWorldElementalSight";
 import { useWorldExpeditionRoster } from "#src/composables/useWorldExpeditionRoster";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
-import { useWorldFishing } from "#src/composables/useWorldFishing";
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
 import { useWorldHudFrame } from "#src/composables/useWorldHudFrame";
@@ -108,6 +107,7 @@ import { useWorldConstellationsStore } from "#src/store/constellations";
 import { useWorldCookingStore } from "#src/store/cooking";
 import { useWorldCraftingStore } from "#src/store/crafting";
 import { useWorldExpeditionStore } from "#src/store/expedition";
+import { useWorldFishingStore } from "#src/store/fishing";
 import { useWorldForgeStore } from "#src/store/forge";
 import { useWorldFrameStore } from "#src/store/frame";
 import { useWorldFriendshipStore } from "#src/store/friendship";
@@ -385,14 +385,18 @@ const { start: startQuests, stop: stopQuests } = worldQuestsStore;
 startQuests(savedState.quests);
 onUnmounted(stopQuests);
 // The fishing points in reach, whether fishing is open at them, and the cast held while a point is fished
-const { castView, closeFishing, fishingCatchAts, fishingPointPlaces, fishingProps, fishingScene, isFishingOpen } =
-  useWorldFishing({
-    checkIsPaused: () => isPaused,
-    getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
-    inputState,
-    random: () => kitContext.random(),
-    savedFishingCatchAts: savedState.fishingCatchAts,
-  });
+const worldFishingStore = useWorldFishingStore();
+const { castView, fishingCatchAts, fishingPointPlaces, fishingProps, fishingScene, isFishingOpen } =
+  storeToRefs(worldFishingStore);
+const { closeFishing, start: startFishing, stop: stopFishing } = worldFishingStore;
+startFishing({
+  checkIsPaused: () => isPaused,
+  getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
+  inputState,
+  random: () => kitContext.random(),
+  savedFishingCatchAts: savedState.fishingCatchAts,
+});
+onUnmounted(stopFishing);
 // The Adventure EXP the session holds live, and the rank and the World Level the camps spawn at from it and the main
 // Quests
 const worldAdventureRankStore = useWorldAdventureRankStore();

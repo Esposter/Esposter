@@ -48,36 +48,25 @@ import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
-import { storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The fishing of the world: the points in reach and whether fishing is open at them, the one cast held while a point is
 // Fished, and the catch it puts in the bag. Each stock's catches are held until they return, so a stock refills fish by
-// Fish. The game's tables are read once as the world starts
-export const useWorldFishing = ({
-  checkIsPaused,
-  getRegionIds,
-  inputState,
-  random,
-  savedFishingCatchAts,
-}: {
-  checkIsPaused: () => boolean;
-  getRegionIds: () => string[];
-  inputState: InputState;
-  random: () => number;
-  savedFishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;
-}) => {
+// Fish. The game's tables are read once the world is ready. The session starts it with the pause, the regions in reach,
+// The input and the random draw, and the catches the save holds, and stops it as it unmounts
+export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
-  const { screenKind } = storeToRefs(worldScreenStore);
   const worldQuestsStore = useWorldQuestsStore();
-  const { questProgressMap, quests } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
-  const { inventory, worldNow } = storeToRefs(worldSessionStore);
-  const { getWorldNow, setInventory } = worldSessionStore;
+  const { getWorldNow, onWorldReady, setInventory } = worldSessionStore;
+  // The regions in reach and the random draw, which the session sets as it starts
+  let getRegionIds: () => string[] = () => [];
+  let random: () => number = () => 0;
   const fishingPoints = shallowRef<Readonly<Record<string, FishingPointPlace[]>>>({});
   const fishingProps = shallowRef<Readonly<Record<string, FishingPropPlace[]>>>({});
   const pools = shallowRef<Readonly<Record<string, FishingPool[]>>>({});
@@ -88,67 +77,27 @@ export const useWorldFishing = ({
   const rewardMap = shallowRef<ReadonlyMap<number, FishReward>>(new Map());
   const fishingUnlock = shallowRef<FishingUnlock | undefined>();
   // The catches each stock holds that are not yet back, by the stock's key
-  const caughtAtMap = shallowRef<ReadonlyMap<string, readonly Temporal.Instant[]>>(savedFishingCatchAts);
-  // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
-  getSynchronizedFunction(() =>
-    getResultAsync(() => readFishingProps(worldSessionStore.gameDataBaseUrl)).match(
-      (props) => {
-        fishingProps.value = props;
-      },
-      (error) => {
-        console.error(error);
-      },
-    ),
-  )();
-  // The rest wait for the world to be ready: a first frame draws none of the points, pools or fish as objects
-  worldSessionStore.onWorldReady(() => {
-    getSynchronizedFunction(() =>
-      getResultAsync(() =>
-        Promise.all([
-          readFishingPoints(worldSessionStore.gameDataBaseUrl),
-          readFishingPools(worldSessionStore.gameDataBaseUrl),
-          readFish(worldSessionStore.gameDataBaseUrl),
-          readFishBaits(worldSessionStore.gameDataBaseUrl),
-          readFishRods(worldSessionStore.gameDataBaseUrl),
-          readFishProficiencies(worldSessionStore.gameDataBaseUrl),
-          readFishRewards(worldSessionStore.gameDataBaseUrl),
-          readFishingUnlock(worldSessionStore.gameDataBaseUrl),
-        ]),
-      ).match(
-        ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
-          fishingPoints.value = points;
-          fishingUnlock.value = unlock;
-          pools.value = regionPools;
-          fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
-          baits.value = fishBaits;
-          rods.value = fishRods;
-          proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
-          rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
-        },
-        (error) => {
-          console.error(error);
-        },
-      ),
-    )();
-  });
+  const fishingCatchAts = shallowRef<ReadonlyMap<string, readonly Temporal.Instant[]>>(new Map());
   // The Serenitea Pot is held in the bag, and the quest that unlocks fishing is finished once it is carried. A quest
   // Not carried leaves the gate to the Pot alone
   const isFishingOpen = computed(() => {
     const unlock = fishingUnlock.value;
-    const quest = unlock && quests.value.find(({ id }) => id === String(unlock.questId));
+    const quest = unlock && worldQuestsStore.quests.find(({ id }) => id === String(unlock.questId));
     return checkIsFishingOpen({
-      isSereniteaPotOwned: inventory.value.items.some(({ definition }) => definition.id === unlock?.potItemId),
+      isSereniteaPotOwned: worldSessionStore.inventory.items.some(
+        ({ definition }) => definition.id === unlock?.potItemId,
+      ),
       isSereniteaPotQuestFinished:
-        quest === undefined ? undefined : checkIsQuestFinished(quest, questProgressMap.value.get(quest.id)),
+        quest === undefined ? undefined : checkIsQuestFinished(quest, worldQuestsStore.questProgressMap.get(quest.id)),
     });
   });
   // The stocks of a region's pools standing at the moment, the game hour taken from the moment itself
   const getStandingStocks = (region: string, now: Temporal.Instant) =>
-    computeStandingFishingStocks(pools.value, region, computeGameHour(now), caughtAtMap.value, now);
+    computeStandingFishingStocks(pools.value, region, computeGameHour(now), fishingCatchAts.value, now);
   // A point draws from every pool of its region, so its points are in reach only while their region has a stock
   // Standing at the hour, the ripple the wiki's Fishing page puts on the spot as the fish are caught
   const fishingPointPlaces = computed(() => {
-    const now = worldNow.value;
+    const now = worldSessionStore.worldNow;
     return computeFishingPointPlaces(
       fishingPoints.value,
       getRegionIds(),
@@ -164,7 +113,7 @@ export const useWorldFishing = ({
   );
   // The bag's entries that are records of the table, in the bag's order
   const heldRecords = <T extends { id: number }>(records: readonly T[]): T[] =>
-    inventory.value.items.flatMap(({ definition }) => records.filter(({ id }) => id === definition.id));
+    worldSessionStore.inventory.items.flatMap(({ definition }) => records.filter(({ id }) => id === definition.id));
   const heldBaits = computed(() => heldRecords(baits.value));
   const heldRod = computed(() => heldRecords(rods.value)[0]);
   const pointId = shallowRef("");
@@ -211,7 +160,7 @@ export const useWorldFishing = ({
     const next = stepFishingCast(cast.value, { isReeling, isStruck, seconds });
     if (next.phase === FishingPhase.Caught) {
       const caughtInventory = addFishingCatch(
-        inventory.value,
+        worldSessionStore.inventory,
         next.fish,
         rewardMap.value,
         worldSessionStore.nameText,
@@ -221,19 +170,11 @@ export const useWorldFishing = ({
       // A catch the bag has no room for is refused, and the fish stays in its stock
       if (caughtInventory) {
         setInventory(caughtInventory);
-        caughtAtMap.value = computeFishingCatchAts(caughtAtMap.value, next.stockKey, getWorldNow());
+        fishingCatchAts.value = computeFishingCatchAts(fishingCatchAts.value, next.stockKey, getWorldNow());
       }
       cast.value = undefined;
     } else cast.value = next.phase === FishingPhase.Aiming || next.phase === FishingPhase.Lost ? undefined : next;
   };
-  register(WorldFrameSlot.Fishing, ({ delta }) => {
-    if (!checkIsPaused() && screenKind.value === ScreenKind.Fishing)
-      stepFishing({
-        isReeling: inputState.heldActions.has(InputAction.NormalAttack),
-        isStruck: inputState.pressedActions.has(InputAction.NormalAttack),
-        seconds: delta,
-      });
-  });
   // The cast as the fishing view shows it: its phase, the tension on the bar and the zone it is held in
   const castView = computed(() =>
     cast.value === undefined
@@ -265,25 +206,101 @@ export const useWorldFishing = ({
     pointId.value = "";
     cast.value = undefined;
   };
-  // A fishing point's prompt, which is a use, opens the fishing screen at the point
-  registerInteraction({
-    kind: InteractionKind.Use,
-    matches: ({ id }) => checkIsFishingPoint(id),
-    order: InteractionDispatchOrder.UseFishingPoint,
-    run: ({ id }) => {
-      openFishingPoint(id);
-      screenKind.value = ScreenKind.Fishing;
-    },
-  });
+  // The fishing points' tables are read as the world starts, and the rest once the world is ready: a first frame draws
+  // None of the points, pools or fish as objects
+  const start = ({
+    checkIsPaused,
+    getRegionIds: nextGetRegionIds,
+    inputState,
+    random: nextRandom,
+    savedFishingCatchAts,
+  }: {
+    checkIsPaused: () => boolean;
+    getRegionIds: () => string[];
+    inputState: InputState;
+    random: () => number;
+    savedFishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;
+  }) => {
+    getRegionIds = nextGetRegionIds;
+    random = nextRandom;
+    fishingCatchAts.value = savedFishingCatchAts;
+    // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readFishingProps(worldSessionStore.gameDataBaseUrl)).match(
+        (props) => {
+          fishingProps.value = props;
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+    onWorldReady(() => {
+      getSynchronizedFunction(() =>
+        getResultAsync(() =>
+          Promise.all([
+            readFishingPoints(worldSessionStore.gameDataBaseUrl),
+            readFishingPools(worldSessionStore.gameDataBaseUrl),
+            readFish(worldSessionStore.gameDataBaseUrl),
+            readFishBaits(worldSessionStore.gameDataBaseUrl),
+            readFishRods(worldSessionStore.gameDataBaseUrl),
+            readFishProficiencies(worldSessionStore.gameDataBaseUrl),
+            readFishRewards(worldSessionStore.gameDataBaseUrl),
+            readFishingUnlock(worldSessionStore.gameDataBaseUrl),
+          ]),
+        ).match(
+          ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
+            fishingPoints.value = points;
+            fishingUnlock.value = unlock;
+            pools.value = regionPools;
+            fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
+            baits.value = fishBaits;
+            rods.value = fishRods;
+            proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
+            rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
+          },
+          (error) => {
+            console.error(error);
+          },
+        ),
+      )();
+    });
+    // The cast steps while the fishing screen is open and the world is not paused
+    register(WorldFrameSlot.Fishing, ({ delta }) => {
+      if (!checkIsPaused() && worldScreenStore.screenKind === ScreenKind.Fishing)
+        stepFishing({
+          isReeling: inputState.heldActions.has(InputAction.NormalAttack),
+          isStruck: inputState.pressedActions.has(InputAction.NormalAttack),
+          seconds: delta,
+        });
+    });
+    // A fishing point's prompt, which is a use, opens the fishing screen at the point
+    registerInteraction({
+      kind: InteractionKind.Use,
+      matches: ({ id }) => checkIsFishingPoint(id),
+      order: InteractionDispatchOrder.UseFishingPoint,
+      run: ({ id }) => {
+        openFishingPoint(id);
+        worldScreenStore.screenKind = ScreenKind.Fishing;
+      },
+    });
+  };
+  // The catches are left as they are, since the save reads them as the session stops, and the next start replaces them
+  const stop = () => {
+    getRegionIds = () => [];
+    pointId.value = "";
+    cast.value = undefined;
+  };
+
   return {
     castView,
-    checkIsFishingPoint,
     closeFishing,
-    fishingCatchAts: caughtAtMap,
+    fishingCatchAts,
     fishingPointPlaces,
     fishingProps,
     fishingScene,
     isFishingOpen,
-    openFishingPoint,
+    start,
+    stop,
   };
-};
+});
