@@ -85,6 +85,7 @@ describe(useWorldDomains, () => {
       domainChallengeLevels: shallowRef(domainChallengeLevels),
       kitEffectState: { effects: [] },
       random: () => 0.5,
+      reviveFallenParty: () => {},
     });
     return { closeScreen, domains, events, jumpTo };
   };

@@ -71,6 +71,7 @@ export const useWorldDomains = ({
   kitEffectState,
   queueBossAttacks,
   random,
+  reviveFallenParty,
 }: {
   clearedDomainIds: Ref<ReadonlySet<string>>;
   domainChallengeLevels: Readonly<Ref<DomainChallengeLevelMap>>;
@@ -78,6 +79,8 @@ export const useWorldDomains = ({
   // Takes the boss attacks a challenge's step names, which the combat starts in its own frame step
   queueBossAttacks: (attacks: string[]) => void;
   random: () => number;
+  // Revives the party where the world's revive places it, ahead of the challenge that the party's fall ends
+  reviveFallenParty: () => void;
 }) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
@@ -323,6 +326,14 @@ export const useWorldDomains = ({
     leaveDomain();
     return [];
   };
+  // A party's fall inside the arena revives the party first, so the jump to the nearest waypoint comes before the leave
+  // To the entrance, which is where the player lands. Outside the arena the fall is not this claim's
+  const partyDownClaim = () => {
+    if (!domainArena.value) return false;
+    reviveFallenParty();
+    stepDomainChallenge({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
+    return true;
+  };
   // The challenge's step each frame, which starts the boss attacks a phase's end names once the frame's boss moves run
   register(WorldFrameSlot.Domain, ({ delta }) => {
     queueBossAttacks(
@@ -509,6 +520,7 @@ export const useWorldDomains = ({
     leaveDomain,
     openDomain,
     openDomainTreeClaim,
+    partyDownClaim,
     quickChallengeDomain,
     stepDomainChallenge,
     unlockedDomainEntrances,

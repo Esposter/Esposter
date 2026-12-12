@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useWorldCombat } from "#src/composables/useWorldCombat";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createCharacter } from "#src/services/character/createCharacter";
@@ -25,6 +26,7 @@ import { SHEER_COLD_DAMAGE_INTERVAL_SECONDS, SHEER_COLD_MAXIMUM } from "#src/ser
 import { getSheerColdDamage } from "#src/services/sheerCold/getSheerColdDamage";
 import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { createIdleInputState, STAMINA_MAX } from "genshin-engine";
@@ -51,7 +53,6 @@ const createCombat = (
   const combat = useWorldCombat({
     inputState: createIdleInputState(),
     enemyTables,
-    onPartyDown: () => {},
     onPartyRevived: () => {},
     partyBonusLines: shallowRef([]),
     staminaMaximum: shallowRef(STAMINA_MAX),
@@ -145,17 +146,16 @@ describe(useWorldCombat, () => {
     expect(hudMember.value?.maxHealth).toStrictEqual(unbuffedMaxHealth);
   });
 
-  test("game over offers revive at the nearest waypoint", () => {
+  test("a team that falls with no claim to take it opens game over, which offers revive at the nearest waypoint", () => {
     expect.hasAssertions();
 
-    const onPartyDown = vi.fn<() => void>();
     const onPartyRevived = vi.fn<() => void>();
-    const { respawnParty, reviveFallenParty, worldPartyStore } = createCombat({ onPartyDown, onPartyRevived });
+    const { respawnParty, reviveFallenParty, worldPartyStore } = createCombat({ onPartyRevived });
     const { party } = worldPartyStore;
     getPartyMember(party, TRAVELER_CHARACTER_ID).healthShare = 0;
     respawnParty();
 
-    expect(onPartyDown).toHaveBeenCalledExactlyOnceWith();
+    expect(useWorldScreenStore().screenKind).toBe(ScreenKind.GameOver);
     expect(onPartyRevived).not.toHaveBeenCalled();
 
     reviveFallenParty();

@@ -8,6 +8,7 @@ import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { Object3D } from "three";
 
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
+import { PartyDownClaimOrder } from "#src/models/world/PartyDownClaimOrder";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLevels";
 import { computeDomainChallengeElapsed } from "#src/services/domains/computeDomainChallengeElapsed";
@@ -23,6 +24,7 @@ import { TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS } from "#src/services/trial/c
 import { createTrialCharacter } from "#src/services/trial/createTrialCharacter";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -44,6 +46,8 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   const { getGroundHeight } = worldGroundStore;
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
+  const worldPartyDownStore = useWorldPartyDownStore();
+  const { register: registerPartyDown } = worldPartyDownStore;
   const worldMapStore = useWorldMapStore();
   const { jumpTo } = worldMapStore;
   const worldRecordsStore = useWorldRecordsStore();
@@ -173,6 +177,14 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     if (outcome === DomainChallengeOutcome.TimedOut) clearTrial(arena.stageId);
     return arena.returnPose;
   };
+  // A party's fall ends the arena, as a fall the clock is stepped with, and the player is jumped back to the pose the
+  // Trial was entered from. A fall with no arena entered is not this claim's, so the next claim is asked
+  const partyDownClaim = () => {
+    if (!trialArena.value) return false;
+    const returnPose = stepTrial({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
+    if (returnPose) jumpTo(returnPose);
+    return true;
+  };
   // A banner's trial, opened from the Wish screen: the trial takes the player's roster and the world opens on its
   // `stand-in` arena, East of where the player stands (PROVISIONAL until the trial's scene is read)
   const openTrial = async (trial: Trial) => {
@@ -213,6 +225,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
       });
       if (returnPose) jumpTo(returnPose);
     });
+    registerPartyDown(PartyDownClaimOrder.Trial, partyDownClaim);
   };
   const stop = () => {
     characterBody = undefined;

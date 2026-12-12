@@ -83,6 +83,7 @@ import { useWorldTips } from "#src/composables/useWorldTips";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { PartyDownClaimOrder } from "#src/models/world/PartyDownClaimOrder";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -121,6 +122,7 @@ import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -570,8 +572,8 @@ startParty({
   startingCharacterIdKitMap,
 });
 onUnmounted(stopParty);
-// The combat of the party, the enemies and the kit's effects, which a defeat places drops among and a team's fall
-// Revives
+// The combat of the party, the enemies and the kit's effects, which a defeat places drops among, and whose team's fall
+// Is handed to the party-down claims
 const {
   chargeParty,
   clearKitEffects,
@@ -588,23 +590,6 @@ const {
 } = useWorldCombat({
   enemyTables,
   inputState,
-  onPartyDown: () => {
-    // A trial's fall ends the trial, which gives the player's roster back in place of the fallen one, so nothing
-    // Revives
-    if (trialArena.value) {
-      const returnPose = stepTrial({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
-      if (returnPose) jumpTo(returnPose);
-      return;
-    }
-    // A domain's challenge ends in the party's fall: the team revives, and the leave to the entrance comes after the
-    // Revive's jump to the nearest waypoint, so the entrance is where the player lands
-    if (!domainArena.value) {
-      screenKind.value = ScreenKind.GameOver;
-      return;
-    }
-    reviveFallenParty();
-    stepDomainChallenge({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
-  },
   onPartyRevived: () => {
     const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
     if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
@@ -616,6 +601,10 @@ const {
   travelerElement,
   wildlifePlaces,
 });
+// The claims a team's fall is handed to, the trial's and the domain's, and the game over screen when neither takes it
+const worldPartyDownStore = useWorldPartyDownStore();
+const { register: registerPartyDown, stop: stopPartyDown } = worldPartyDownStore;
+onUnmounted(stopPartyDown);
 // The records the screens read as they open, held after: the character trials' tables among them
 const worldRecordsStore = useWorldRecordsStore();
 const { records } = storeToRefs(worldRecordsStore);
@@ -624,8 +613,8 @@ startRecords(gameDataBaseUrl);
 onUnmounted(stopRecords);
 // The character trials: a trial takes the player's roster for its fight, and the claims its first clears make are saved
 const worldTrialsStore = useWorldTrialsStore();
-const { playerRoster, trialArena, trials, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
-const { openTrial, start: startTrials, stepTrial, stop: stopTrials } = worldTrialsStore;
+const { playerRoster, trials, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
+const { openTrial, start: startTrials, stop: stopTrials } = worldTrialsStore;
 startTrials({
   characterBody,
   characterDataMap: statTables.characterDataMap,
@@ -804,7 +793,7 @@ const {
   handbookDomains,
   isDomainTreeRaised,
   leaveDomain,
-  stepDomainChallenge,
+  partyDownClaim,
   unlockedDomainEntrances,
 } = useWorldDomains({
   clearedDomainIds,
@@ -812,7 +801,9 @@ const {
   kitEffectState: kitContext.kitEffectState,
   queueBossAttacks,
   random: () => kitContext.random(),
+  reviveFallenParty,
 });
+registerPartyDown(PartyDownClaimOrder.Domain, partyDownClaim);
 // The enemies in the world are the ley line outcrops' fighting camps, the domain challenge's camp and the taken
 // Bounty's camp
 const fightingCamps = computed(() => [

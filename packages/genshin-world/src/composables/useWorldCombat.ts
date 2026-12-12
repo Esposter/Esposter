@@ -50,6 +50,7 @@ import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMove
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { InvalidOperationError, Operation } from "@esposter/shared";
@@ -59,11 +60,11 @@ import { computed, shallowReactive, watch } from "vue";
 
 // The combat of the party the player fields, and the world's combat state the kit on the
 // Field steps in, with the enemies the world holds and the kit's effects on the team. A defeat places its drops and is
-// A doing the quests count, and a team that falls opens the game over screen, whose revive the host places
+// A doing the quests count, and a team that falls is handed to the party-down claims, which the game over screen takes
+// When none does, and the revive the host places once the team is brought back
 export const useWorldCombat = ({
   enemyTables,
   inputState,
-  onPartyDown,
   onPartyRevived,
   partyBonusLines,
   staminaMaximum,
@@ -74,7 +75,6 @@ export const useWorldCombat = ({
 }: {
   enemyTables: EnemyTables;
   inputState: InputState;
-  onPartyDown: () => void;
   onPartyRevived: () => void;
   // The bonuses the whole party holds from the Spiral Abyss's chamber, which every character of the party takes
   partyBonusLines: Readonly<Ref<AttributeLine[]>>;
@@ -97,6 +97,8 @@ export const useWorldCombat = ({
   const { party } = worldPartyStore;
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
+  const worldPartyDownStore = useWorldPartyDownStore();
+  const { dispatchPartyDown } = worldPartyDownStore;
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay } = worldScreenStore;
   const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
@@ -233,9 +235,9 @@ export const useWorldCombat = ({
     ]);
     events.emit("questEvent", { kind: QuestObjectiveKind.Defeat, targetId: String(enemy.enemyKindId) });
   };
-  // A team that has all fallen opens the game over screen, which offers its revive
+  // A team that has all fallen is handed to the party-down claims, and the game over screen takes it when none does
   const respawnParty = () => {
-    if (checkIsPartyDown(party)) onPartyDown();
+    if (checkIsPartyDown(party)) dispatchPartyDown();
   };
   // The game over screen's revive: the team comes back at the share the game brings it back with, and is jumped to
   // Where the host places it
