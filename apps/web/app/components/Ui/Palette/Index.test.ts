@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import type { PaletteGroup } from "#src/models/ui/palette/PaletteGroup";
 
+import { mountInHost } from "#shared/test/mountInHost.test";
 import UiPalette from "#src/components/Ui/Palette/Index.vue";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("uiPalette", () => {
   const groups: PaletteGroup[] = [
@@ -21,7 +21,7 @@ describe("uiPalette", () => {
   test("a search hides the groups with no match", async () => {
     expect.hasAssertions();
 
-    const component = mount(UiPalette, { props: { groups } });
+    const component = mountInHost(UiPalette, { props: { groups } });
 
     await component.get("input").setValue("b");
 
@@ -33,7 +33,7 @@ describe("uiPalette", () => {
   test("a search holds every group's header disabled, since a search opens each group", async () => {
     expect.hasAssertions();
 
-    const component = mount(UiPalette, { props: { groups } });
+    const component = mountInHost(UiPalette, { props: { groups } });
 
     await component.get("input").setValue("b");
 
@@ -48,13 +48,14 @@ describe("uiPalette", () => {
   test("a tile click emits the kind it carries", async () => {
     expect.hasAssertions();
 
-    const component = mount(UiPalette, { props: { groups } });
+    const onInsert = vi.fn<(kind: string) => void>();
+    const component = mountInHost(UiPalette, { props: { groups, onInsert } });
 
     await component
       .findAll("button")
       .find((button) => button.text() === "b")
       ?.trigger("click");
 
-    expect(component.emitted("insert")).toStrictEqual([["image"]]);
+    expect(onInsert).toHaveBeenCalledExactlyOnceWith("image");
   });
 });
