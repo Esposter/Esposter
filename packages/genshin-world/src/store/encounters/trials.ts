@@ -25,6 +25,7 @@ import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
@@ -40,6 +41,8 @@ import { computed, shallowRef } from "vue";
 // And either end gives the player's roster back as it was. The session starts it with the save's claims and the body
 // The trial's pose is read from, and stops it as it unmounts
 export const useWorldTrialsStore = defineStore("world/trials", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register: registerSave } = worldSaveStore;
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldGroundStore = useWorldGroundStore();
@@ -235,6 +238,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     characterTrials: toCharacterTrialSave(trialClaimedStageIds.value),
   });
 
+  registerSave(toSave);
   return {
     enterTrial,
     openTrial,

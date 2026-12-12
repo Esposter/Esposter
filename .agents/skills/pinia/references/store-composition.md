@@ -8,7 +8,7 @@ Read when a store owns a slice of persisted state, when a store must notify a co
 - **Form.** The store holds the state of its slice and exposes `toSave`, a function that returns the slice's part of the save. The collector gathers the `toSave` of every store that registers one, and it keeps only the keys that no feature owns. Each slice moves on its own, so the collector shrinks as the features move out of it.
 - **When.** The state is persisted and only one feature writes it.
 - **Replaces.** A hub that lists every feature's keys, and a feature that reads the hub to write its own slice.
-- **Example.** `packages/genshin-world/src/store/encounters/trials.ts` owns its `characterTrials` slice, and its `toSave` returns that slice. The session root's save sync collects it for now. Collection by registration is pending [pending: architecture-scene-components task 1.5].
+- **Example.** `packages/genshin-world/src/store/encounters/trials.ts` owns its `characterTrials` slice, and its `toSave` returns that slice. The store registers that `toSave` at its setup root, and the save collector gathers it with every other registration.
 
 ## A source calls a handler the owner registers, and names no consumer
 

@@ -29,6 +29,7 @@ import { stepTimeTrialChallenge } from "#src/services/puzzle/stepTimeTrialChalle
 import { strikeElementalMonument } from "#src/services/puzzle/strikeElementalMonument";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
 import { useWorldFrameStore } from "#src/store/session/frame";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
@@ -40,6 +41,8 @@ import { computed, ref, shallowRef } from "vue";
 // Solved, and the puzzles solved are the saved ones with each challenge solved in play added. The session starts it
 // With the places the regions hold and the save's, and stops it as it unmounts
 export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register: registerSave } = worldSaveStore;
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
@@ -147,6 +150,7 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
   const toSave = (): Pick<GenshinSave, "puzzles"> => ({
     puzzles: { settledSeelieIds: [...settledSeelieIds.value], solvedPuzzleIds: [...solvedPuzzleIds.value] },
   });
+  registerSave(toSave);
   return {
     monumentMarkers,
     puzzleChestPlaces,
@@ -159,6 +163,5 @@ export const useWorldPuzzlesStore = defineStore("world/puzzles", () => {
     stop,
     strikeWorldPuzzles,
     timeTrialMarkers,
-    toSave,
   };
 });

@@ -24,6 +24,7 @@ import { recordWeeklyReputationClaim } from "#src/services/reputation/recordWeek
 import { takeReputationBounty } from "#src/services/reputation/takeReputationBounty";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import {
   getResultAsync,
@@ -41,6 +42,8 @@ import { computed, shallowRef, watch } from "vue";
 // Taken hunts until its claim pays, and the request waits on the bounty. The session starts it after the session,
 // Adventure rank and quests stores, and stops it as it unmounts
 export const useWorldReputationStore = defineStore("world/reputation", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -235,6 +238,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     ...(bountyHunt.value && { reputationBountyHunt: bountyHunt.value }),
   });
 
+  register(toSave);
   return {
     acceptReputationOffer,
     bountyCamps,
@@ -252,6 +256,5 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
     requestClaimedAts,
     start,
     stop,
-    toSave,
   };
 });

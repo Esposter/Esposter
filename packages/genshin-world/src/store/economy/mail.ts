@@ -19,6 +19,7 @@ import { removeExpiredMails } from "#src/services/mail/removeExpiredMails";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -30,6 +31,8 @@ import { ref, shallowRef } from "vue";
 // Claim made before the Friendship levels load is refused. The session starts it after the session store, and stops it
 // As it unmounts
 export const useWorldMailStore = defineStore("world/mail", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldFriendshipStore = useWorldFriendshipStore();
@@ -155,6 +158,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     );
   };
 
+  register(toSave);
   return {
     claim,
     claimAll,
@@ -167,6 +171,5 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     start,
     stop,
     toggleMailPin,
-    toSave,
   };
 });

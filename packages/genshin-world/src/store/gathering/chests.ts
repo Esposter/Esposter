@@ -16,6 +16,7 @@ import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItem
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
@@ -35,6 +36,8 @@ import { computed, shallowRef } from "vue";
  * the water's level, and stops it as it unmounts
  */
 export const useWorldChestsStore = defineStore("world/chests", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const worldPickupsStore = useWorldPickupsStore();
   const { placeWorldDrops } = worldPickupsStore;
@@ -162,6 +165,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   };
   // The chests opened, as the save holds them
   const toSave = (): Pick<GenshinSave, "openedChests"> => ({ openedChests: [...openedChestIds.value] });
+  register(toSave);
   return {
     campLockSources,
     chestInteractables,
@@ -170,7 +174,6 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     openedChestIds,
     start,
     stop,
-    toSave,
     worldChestPlaces,
   };
 });

@@ -21,6 +21,7 @@ import { readOpenWorldTransPointUnlocks } from "#src/services/transPoint/readOpe
 import { readRegionLandmarks } from "#src/services/world/readRegionLandmarks";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -30,6 +31,8 @@ import { computed, shallowRef } from "vue";
 // Jump lands at. A landmark is unlocked by resonating with it, and each is paid once. The session starts it after the
 // Quests and the adventure rank and stops it as it unmounts
 export const useWorldMapStore = defineStore("world/map", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -180,6 +183,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // The landmarks unlocked, as the save holds them
   const toSave = (): Pick<GenshinSave, "unlockedLandmarks"> => ({ unlockedLandmarks: [...unlockedLandmarkIds.value] });
 
+  register(toSave);
   return {
     activateLandmark,
     isJumpLandmarksLoaded,
@@ -191,7 +195,6 @@ export const useWorldMapStore = defineStore("world/map", () => {
     start,
     stop,
     subareaLabels,
-    toSave,
     unlockedLandmarkIds,
     unlockedLandmarks,
   };

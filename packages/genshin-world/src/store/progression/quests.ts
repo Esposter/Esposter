@@ -15,6 +15,7 @@ import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
 import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -25,6 +26,8 @@ import { computed, ref, shallowRef } from "vue";
 // Yet finished. Each quest event the world records is handed to every quest in progress, the steps and quests it
 // Finishes reach the achievements and the Travel Log, and a talk that ends starts each quest it offers
 export const useWorldQuestsStore = defineStore("world/quests", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
   const quests = shallowRef<Quest[]>([]);
@@ -133,6 +136,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   };
   // The progress of each carried quest by its id, as the save holds it
   const toSave = (): Pick<GenshinSave, "quests"> => ({ quests: Object.fromEntries(questProgressMap.value) });
+  register(toSave);
   return {
     acceptQuest,
     doQuestEvent,
@@ -148,7 +152,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questTextMap,
     start,
     stop,
-    toSave,
     trackedQuestId,
     trackerQuest,
   };

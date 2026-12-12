@@ -5,6 +5,7 @@ import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -14,6 +15,8 @@ const createCraftingProgress = (): CraftingProgress => ({ learnedRecipeIds: [] }
 // The bench's crafting the player holds: the instructions learned and the count each recipe has crafted. The session
 // Starts it with the save's and stops it as it unmounts, and a craft or a learned instruction is a grant the save takes
 export const useWorldCraftingStore = defineStore("world/crafting", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const craftedCountMap = shallowRef<ReadonlyMap<number, number>>(new Map());
   const craftingProgress = shallowRef<CraftingProgress>(createCraftingProgress());
   const worldInteractionStore = useWorldInteractionStore();
@@ -44,5 +47,6 @@ export const useWorldCraftingStore = defineStore("world/crafting", () => {
     },
   });
 
-  return { craftedCountMap, craftingProgress, start, stop, toSave };
+  register(toSave);
+  return { craftedCountMap, craftingProgress, start, stop };
 });

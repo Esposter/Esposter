@@ -13,6 +13,7 @@ import { readMondstadtBlacksmithPlace } from "#src/services/forging/readMondstad
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -25,6 +26,8 @@ import { computed, ref, shallowRef } from "vue";
 // Ready, and the amount, recipe and tab the player has picked. The progress holds the recipes learned, which the save
 // Keeps, while its queues start empty on each load. The session starts it with the save's learned recipes
 export const useWorldForgeStore = defineStore("world/forge", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldRecordsStore = useWorldRecordsStore();
@@ -99,6 +102,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     return learnedRecipeIds.length > 0 ? { forging: { learnedRecipeIds } } : {};
   };
 
+  register(toSave);
   return {
     blacksmithPlace,
     forgeAmount,
@@ -113,6 +117,5 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     setForgeNow,
     start,
     stop,
-    toSave,
   };
 });

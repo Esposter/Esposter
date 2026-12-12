@@ -33,6 +33,7 @@ import { toArchiveProgressSave } from "#src/services/save/toArchiveProgressSave"
 import { readSceneGroups } from "#src/services/sceneGroup/readSceneGroups";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -44,6 +45,8 @@ import { computed, shallowRef, watch } from "vue";
 // After is done, as the game opens it, and its progress and defeats are the save's, the bag's items and the defeats
 // Opening its entries as they come in. The session starts it after the quests store and stops it as it unmounts
 export const useWorldArchiveStore = defineStore("world/archive", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldQuestsStore = useWorldQuestsStore();
@@ -231,6 +234,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
       progress: toArchiveProgressSave(archiveProgressMap.value),
     },
   });
+  register(toSave);
   return {
     archiveData,
     archiveKillsMap,
@@ -241,7 +245,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     start,
     stop,
     takeBook,
-    toSave,
     viewpointPlaceMap,
     viewViewpoint,
   };

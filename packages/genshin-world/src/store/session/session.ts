@@ -10,6 +10,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
 import { createWorldEvents } from "#src/services/world/createWorldEvents";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
@@ -18,6 +19,8 @@ import { computed, markRaw, ref, shallowRef } from "vue";
 // React through, and the bag and wallet that pay for and take in nearly every one of them. The session starts it as it
 // Mounts and stops it as it unmounts, so a second session starts from nothing
 export const useWorldSessionStore = defineStore("world/session", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const events: WorldEvents = markRaw(createWorldEvents());
   const context = shallowRef<WorldSessionContext>();
   const inventory = ref<Inventory>(structuredClone(EMPTY_INVENTORY));
@@ -88,6 +91,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     inventory: toInventorySave(inventory.value),
     wallet: toWalletSave(wallet.value),
   });
+  register(toSave);
   return {
     applyDestruction,
     artifactMainAffixPools,
@@ -110,7 +114,6 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     setWallet,
     start,
     stop,
-    toSave,
     wallet,
     weaponDataMap,
     worldNow,

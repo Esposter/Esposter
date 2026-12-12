@@ -13,6 +13,7 @@ import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
+import { useWorldTrialsStore } from "#src/store/encounters/trials";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
@@ -27,6 +28,7 @@ import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldStatuesStore } from "#src/store/world/statues";
+import { Object3D } from "three";
 import { assert, vi } from "vitest";
 import { effectScope } from "vue";
 
@@ -153,6 +155,9 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
     regionCityIds: {},
     regionStatueProgressMap: savedState.regionStatueProgressMap,
   });
+  const worldTrialsStore = useWorldTrialsStore();
+  const { start: startTrials } = worldTrialsStore;
+  startTrials({ characterBody: new Object3D(), claimedStageIds: savedState.characterTrialClaimedStageIds });
   scope.stop();
   assert.exists(emitSave.mock.lastCall);
   const [save] = emitSave.mock.lastCall;

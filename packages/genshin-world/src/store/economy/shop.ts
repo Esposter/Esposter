@@ -2,6 +2,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 
 import { toShopPurchaseSaves } from "#src/services/save/toShopPurchaseSaves";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -9,6 +10,8 @@ import { shallowRef } from "vue";
 // Player has made at each shop the save holds. The session starts it with the saved purchases and stops it as it
 // Unmounts
 export const useWorldShopStore = defineStore("world/shop", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const shopId = shallowRef(0);
   const shopPurchases = shallowRef<ShopPurchase[]>([]);
   const setShopId = (nextShopId: number) => {
@@ -26,5 +29,6 @@ export const useWorldShopStore = defineStore("world/shop", () => {
     shopPurchases: toShopPurchaseSaves(shopPurchases.value),
   });
 
-  return { setShopId, shopId, shopPurchases, start, stop, toSave };
+  register(toSave);
+  return { setShopId, shopId, shopPurchases, start, stop };
 });

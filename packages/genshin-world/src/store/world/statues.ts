@@ -26,6 +26,7 @@ import { toStatueRegionProgress, toStatueRegionProgressSave } from "#src/service
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldMapStore } from "#src/store/world/map";
@@ -41,6 +42,8 @@ import { computed, ref, shallowRef } from "vue";
 // Bag has no Room for drops where the claim was made. The session starts it after the pickups and the adventure rank,
 // And stops it as It unmounts
 export const useWorldStatuesStore = defineStore("world/statues", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
@@ -268,6 +271,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   const toSave = (): Pick<GenshinSave, "statues"> => ({
     statues: { foundOculusIds: [...foundOculusIds.value], regions: Object.fromEntries(regionStatueProgressMap.value) },
   });
+  register(toSave);
   return {
     claimWorship,
     collectOculus,
@@ -284,7 +288,6 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     staminaMaximum,
     start,
     stop,
-    toSave,
     unfoundOculusPlaces,
     worshipLevels,
     worshipRegionId,

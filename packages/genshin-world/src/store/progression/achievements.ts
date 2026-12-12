@@ -10,6 +10,7 @@ import { AchievementTextLoaderMap } from "#src/services/achievement/AchievementT
 import { advanceAchievements } from "#src/services/achievement/advanceAchievements";
 import { readAchievements } from "#src/services/achievement/readAchievements";
 import { toAchievementProgressSave } from "#src/services/save/toAchievementProgressSave";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -21,6 +22,8 @@ import { shallowRef, watch } from "vue";
 // The Primogems of those finished are paid into the wallet. The session starts it with the progress the save holds and
 // Stops it as it unmounts
 export const useWorldAchievementsStore = defineStore("world/achievements", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
@@ -94,5 +97,6 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
     achievements: toAchievementProgressSave(achievementProgressMap.value),
   });
 
-  return { achievementData, achievementProgressMap, start, stop, toSave };
+  register(toSave);
+  return { achievementData, achievementProgressMap, start, stop };
 });

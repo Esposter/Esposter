@@ -13,6 +13,7 @@ import { readMondstadtCookingStovePlace } from "#src/services/cooking/readMondst
 import { toProcessingJobSaves } from "#src/services/save/toProcessingJobSaves";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
@@ -34,6 +35,8 @@ const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
 // The proficiency in each, and the processing jobs running. The bag's use of an instruction item and the stove's prompt
 // Read it, and the session starts it before the save watches it and stops it as it unmounts
 export const useWorldCookingStore = defineStore("world/cooking", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
@@ -101,6 +104,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
     },
   });
 
+  register(toSave);
   return {
     cookingProgress,
     cookingRecipe,
@@ -111,6 +115,5 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
     processingJobs,
     start,
     stop,
-    toSave,
   };
 });

@@ -12,6 +12,7 @@ import { gainAdventureExp } from "#src/services/adventureRank/gainAdventureExp";
 import { toggleWorldLevelLowering } from "#src/services/adventureRank/toggleWorldLevelLowering";
 import { toWorldLevelAdjustmentSave } from "#src/services/save/toWorldLevelAdjustmentSave";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
@@ -21,6 +22,8 @@ import { computed, shallowRef, watch } from "vue";
 // That passes rank 60 is paid into the wallet as Mora, and the World Level the world plays at is that one less the
 // Step the player has lowered it by
 export const useWorldAdventureRankStore = defineStore("world/adventureRank", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldQuestsStore = useWorldQuestsStore();
   const { events, getWorldNow, setWallet } = worldSessionStore;
@@ -97,6 +100,7 @@ export const useWorldAdventureRankStore = defineStore("world/adventureRank", () 
     adventureRankRewardsClaimed: claimedRanks.value,
     worldLevelAdjustment: toWorldLevelAdjustmentSave(worldLevelAdjustment.value),
   });
+  register(toSave);
   return {
     adventureExp,
     adventureExpProgress,
@@ -109,7 +113,6 @@ export const useWorldAdventureRankStore = defineStore("world/adventureRank", () 
     start,
     stop,
     toggleWorldLevel,
-    toSave,
     worldLevel: computed(() => computeWorldLevel(unlockedWorldLevel.value, worldLevelAdjustment.value)),
     worldLevelAdjustment,
   };

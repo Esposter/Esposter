@@ -2,6 +2,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { InitialBannerKindWishPityMap } from "#src/services/wish/InitialBannerKindWishPityMap";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
@@ -11,6 +12,8 @@ const createWishPityMap = (): GenshinSaveState["wishPityMap"] => structuredClone
 // Wishes have built, and the wishes made. A Wish's spend and its pity are one save, and the session starts the store
 // With the save's and stops it as it unmounts
 export const useWorldWishStore = defineStore("world/wish", () => {
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const characterCopyCountMap = shallowRef<ReadonlyMap<number, number>>(new Map());
   const wishHistory = ref<GenshinSaveState["wishHistory"]>([]);
   const wishPityMap = ref<GenshinSaveState["wishPityMap"]>(createWishPityMap());
@@ -31,5 +34,6 @@ export const useWorldWishStore = defineStore("world/wish", () => {
     wishPity: wishPityMap.value,
   });
 
-  return { characterCopyCountMap, start, stop, toSave, wishHistory, wishPityMap };
+  register(toSave);
+  return { characterCopyCountMap, start, stop, wishHistory, wishPityMap };
 });
