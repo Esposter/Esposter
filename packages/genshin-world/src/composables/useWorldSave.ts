@@ -1,5 +1,4 @@
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
-import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
@@ -7,6 +6,7 @@ import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
+import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
@@ -16,7 +16,7 @@ import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { storeToRefs } from "pinia";
-import { shallowRef, watch } from "vue";
+import { watch } from "vue";
 
 // The crafting and forge recipes and the wish counters the player holds, which their stores hold, beside the bag and
 // The wallet the session Store holds, and the progress and defeats the achievements', the cooking's, the Archive's,
@@ -24,13 +24,7 @@ import { shallowRef, watch } from "vue";
 // A change to any of them is a grant the host saves: the changes made in one tick are one grant, so a pickup is
 // One save, a Wish is one save with its spend and its pity, and an achievement's progress is saved with the Primogems
 // It paid
-export const useWorldSave = ({
-  emitGrant,
-  savedState,
-}: {
-  emitGrant: () => void;
-  savedState: Pick<GenshinSaveState, "clearedDomainIds">;
-}) => {
+export const useWorldSave = ({ emitGrant }: { emitGrant: () => void }) => {
   const worldAchievementsStore = useWorldAchievementsStore();
   const worldArchiveStore = useWorldArchiveStore();
   const worldCampsStore = useWorldCampsStore();
@@ -49,7 +43,8 @@ export const useWorldSave = ({
   const { wishPityMap } = storeToRefs(worldWishStore);
   const worldProfileStore = useWorldProfileStore();
   const { travelerBirthday } = storeToRefs(worldProfileStore);
-  const clearedDomainIds = shallowRef<ReadonlySet<string>>(savedState.clearedDomainIds);
+  const worldDomainsStore = useWorldDomainsStore();
+  const { clearedDomainIds } = storeToRefs(worldDomainsStore);
   const worldCraftingStore = useWorldCraftingStore();
   const { craftedCountMap, craftingProgress } = storeToRefs(worldCraftingStore);
   const worldForgeStore = useWorldForgeStore();
@@ -88,5 +83,5 @@ export const useWorldSave = ({
     worldSessionStore.setInventory(nextInventory);
     worldSessionStore.setWallet(nextWallet);
   };
-  return { applyDestruction, clearedDomainIds };
+  return { applyDestruction };
 };

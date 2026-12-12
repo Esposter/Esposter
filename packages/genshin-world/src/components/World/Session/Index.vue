@@ -106,6 +106,7 @@ import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldCampsStore } from "#src/store/encounters/camps";
 import { useWorldDefeatsStore } from "#src/store/encounters/defeats";
+import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldFishingStore } from "#src/store/encounters/fishing";
 import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
@@ -429,7 +430,11 @@ const { namecardItemId, travelerBirthday } = storeToRefs(worldProfileStore);
 const { chooseTravelerBirthday, setNamecardItemId, start: startProfile, stop: stopProfile } = worldProfileStore;
 startProfile(savedState);
 onUnmounted(stopProfile);
-const { applyDestruction, clearedDomainIds } = useWorldSave({ emitGrant: () => emit("grant"), savedState });
+const worldDomainsStore = useWorldDomainsStore();
+const { start: startDomains, stop: stopDomains } = worldDomainsStore;
+startDomains(savedState);
+onUnmounted(stopDomains);
+const { applyDestruction } = useWorldSave({ emitGrant: () => emit("grant") });
 // The tips the world's save holds start as the world does, so a reload shows the queue as the save left it
 const worldTipsStore = useWorldTipsStore();
 const { start: startTips, stop: stopTips } = worldTipsStore;
@@ -848,7 +853,6 @@ const {
   partyDownClaim,
   unlockedDomainEntrances,
 } = useWorldDomains({
-  clearedDomainIds,
   domainChallengeLevels: computed(() => records.value.domainChallengeLevels ?? {}),
   kitEffectState: kitContext.kitEffectState,
   queueBossAttacks,
@@ -949,7 +953,6 @@ useWorldSaveSync({
     cardGameRewardedGameIds: cardGameRewardedGameIds.value,
     characterCopyCountMap: characterCopyCountMap.value,
     characters: playerRoster.value?.characters ?? characters.value,
-    clearedDomainIds: clearedDomainIds.value,
     commissionDay: commissionDay.value,
     companionshipExpMap: savedState.companionshipExpMap,
     encounterPoints: encounterPoints.value,

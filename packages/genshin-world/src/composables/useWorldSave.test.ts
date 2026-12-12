@@ -1,7 +1,5 @@
 import { useWorldSave } from "#src/composables/useWorldSave";
 import { Currency } from "#src/models/inventory/Currency";
-import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
-import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -11,7 +9,6 @@ import { effectScope, nextTick } from "vue";
 
 describe(useWorldSave, () => {
   const PRIMOGEMS = 1;
-  const savedState = readGenshinSave(EMPTY_GENSHIN_SAVE, {}, new Map(), new Map(), new Map());
 
   test("emits one grant for every change made in one tick", async () => {
     expect.hasAssertions();
@@ -19,7 +16,7 @@ describe(useWorldSave, () => {
     const worldSessionStore = startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
-    scope.run(() => useWorldSave({ emitGrant, savedState }));
+    scope.run(() => useWorldSave({ emitGrant }));
     const worldWishStore = useWorldWishStore();
     const { wishPityMap } = storeToRefs(worldWishStore);
 
@@ -39,7 +36,7 @@ describe(useWorldSave, () => {
     startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
-    const worldSave = scope.run(() => useWorldSave({ emitGrant, savedState }));
+    const worldSave = scope.run(() => useWorldSave({ emitGrant }));
     assert.exists(worldSave);
 
     const worldAchievementsStore = useWorldAchievementsStore();
@@ -57,7 +54,7 @@ describe(useWorldSave, () => {
     startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
-    scope.run(() => useWorldSave({ emitGrant, savedState }));
+    scope.run(() => useWorldSave({ emitGrant }));
     await nextTick();
 
     expect(emitGrant).not.toHaveBeenCalled();

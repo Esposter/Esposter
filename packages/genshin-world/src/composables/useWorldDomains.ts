@@ -48,6 +48,7 @@ import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { computeBlossomClaimPrompt } from "#src/services/originalResin/computeBlossomClaimPrompt";
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 import { checkIsDomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
+import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
@@ -66,14 +67,12 @@ import { computed, shallowRef } from "vue";
 // And the challenge ends as the rule says. A clear raises the Petrified Tree the player claims before leaving the
 // Domain
 export const useWorldDomains = ({
-  clearedDomainIds,
   domainChallengeLevels,
   kitEffectState,
   queueBossAttacks,
   random,
   reviveFallenParty,
 }: {
-  clearedDomainIds: Ref<ReadonlySet<string>>;
   domainChallengeLevels: Readonly<Ref<DomainChallengeLevelMap>>;
   kitEffectState: KitEffectState;
   // Takes the boss attacks a challenge's step names, which the combat starts in its own frame step
@@ -82,6 +81,8 @@ export const useWorldDomains = ({
   // Revives the party where the world's revive places it, ahead of the challenge that the party's fall ends
   reviveFallenParty: () => void;
 }) => {
+  const worldDomainsStore = useWorldDomainsStore();
+  const { clearedDomainIds } = storeToRefs(worldDomainsStore);
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldPartyStore = useWorldPartyStore();

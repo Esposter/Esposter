@@ -16,7 +16,6 @@ export const toComposableGenshinSave = ({
   cardGameRewardedGameIds,
   characterCopyCountMap,
   characters,
-  clearedDomainIds,
   commissionDay,
   companionshipExpMap,
   encounterPoints,
@@ -37,7 +36,6 @@ export const toComposableGenshinSave = ({
   | "cardGameRewardedGameIds"
   | "characterCopyCountMap"
   | "characters"
-  | "clearedDomainIds"
   | "commissionDay"
   | "companionshipExpMap"
   | "encounterPoints"
@@ -57,7 +55,6 @@ export const toComposableGenshinSave = ({
   | "cardGameExp"
   | "cardGameRewardedGameIds"
   | "characters"
-  | "clearedDomains"
   | "commissionDay"
   | "companionshipExp"
   | "encounterPoints"
@@ -76,7 +73,6 @@ export const toComposableGenshinSave = ({
   cardGameExp,
   cardGameRewardedGameIds,
   characters: toCharacterSaves(characters, characterCopyCountMap),
-  clearedDomains: [...clearedDomainIds],
   commissionDay: toCommissionDaySave(commissionDay),
   companionshipExp: Object.fromEntries([
     ...companionshipExpMap,

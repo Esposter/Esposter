@@ -20,6 +20,7 @@ import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { createParty } from "#src/services/party/createParty";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
+import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { useWorldScreenStore } from "#src/store/session/screen";
@@ -79,9 +80,11 @@ describe(useWorldDomains, () => {
     const worldScreenStore = useWorldScreenStore();
     const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
+    const worldDomainsStore = useWorldDomainsStore();
+    const { start: startDomains } = worldDomainsStore;
+    startDomains({ clearedDomainIds: new Set<string>() });
     const domains = useWorldDomains({
       queueBossAttacks: () => {},
-      clearedDomainIds: shallowRef(new Set<string>()),
       domainChallengeLevels: shallowRef(domainChallengeLevels),
       kitEffectState: { effects: [] },
       random: () => 0.5,
