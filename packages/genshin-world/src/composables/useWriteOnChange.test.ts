@@ -25,15 +25,7 @@ describe(useWriteOnChange, () => {
 
     const write = vi.fn<() => void>();
     const input = {};
-    const inputs: unknown[] = [undefined];
-    useWriteOnChange(
-      inputs,
-      () => {
-        inputs[0] = input;
-        return true;
-      },
-      write,
-    );
+    useWriteOnChange([() => input], write);
     const frame = takeOne(frames, 0);
 
     frame(clock);
@@ -48,16 +40,7 @@ describe(useWriteOnChange, () => {
     const write = vi.fn<() => void>();
     const first = {};
     let second = {};
-    const inputs: unknown[] = [undefined, undefined];
-    useWriteOnChange(
-      inputs,
-      () => {
-        inputs[0] = first;
-        inputs[1] = second;
-        return true;
-      },
-      write,
-    );
+    useWriteOnChange([() => first, () => second], write);
     const frame = takeOne(frames, 0);
 
     frame(clock);
@@ -69,23 +52,13 @@ describe(useWriteOnChange, () => {
     expect(write).toHaveBeenCalledTimes(2);
   });
 
-  test("writes on every frame its reader gives no inputs, and again on the first frame it gives them", () => {
+  test("writes on every frame it is not given its inputs, and again on the first frame it is", () => {
     expect.hasAssertions();
 
     const write = vi.fn<() => void>();
     const input = {};
-    const inputs: unknown[] = [undefined];
     let isGiven = true;
-    useWriteOnChange(
-      inputs,
-      () => {
-        if (!isGiven) return false;
-
-        inputs[0] = input;
-        return true;
-      },
-      write,
-    );
+    useWriteOnChange([() => input], write, { checkIsGiven: () => isGiven });
     const frame = takeOne(frames, 0);
 
     frame(clock);

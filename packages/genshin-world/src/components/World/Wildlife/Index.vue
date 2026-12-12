@@ -79,16 +79,8 @@ useSceneFrame(({ delta }) => {
 });
 // The picture is written on each frame the world is not held, since the animals move then. While held nothing moves, so
 // It is written once a hold begins, and stands until the list is given anew or the ground's heights change
-const wildlifeInputs: unknown[] = [undefined, undefined];
 useWriteOnChange(
-  wildlifeInputs,
-  () => {
-    if (!isHeld) return false;
-
-    wildlifeInputs[0] = wildlifeList;
-    wildlifeInputs[1] = getGroundHeight;
-    return true;
-  },
+  [() => wildlifeList, () => getGroundHeight],
   () => {
     for (const mesh of meshes) mesh.count = 0;
     for (const { heading, kind, position, state } of wildlifeList) {
@@ -105,6 +97,7 @@ useWriteOnChange(
 
     for (const mesh of meshes) mesh.instanceMatrix.needsUpdate = true;
   },
+  { checkIsGiven: () => isHeld },
 );
 </script>
 

@@ -1,34 +1,34 @@
+import { takeOne } from "@esposter/shared";
 import { useSceneFrame } from "vue-threejs-headless";
 
-// Whether each input is, by identity, the one at its index in the written copy, with no closure built per frame
-const checkSameInputs = (inputs: unknown[], writtenInputs: unknown[]): boolean => {
-  for (let index = 0; index < inputs.length; index += 1)
-    if (!Object.is(inputs[index], writtenInputs[index])) return false;
-
-  return true;
-};
 // Writes on a frame's callback whenever its inputs differ, by identity, from the ones it last wrote, so a piece writes
-// Only what moved. The reader fills the caller's inputs in place, and returns false for a frame with none: such a frame
-// Always writes and clears what was written, so the next frame with inputs writes again. The written copy is made once
-// Here, so a frame builds no array. The callback runs at the given priority, as a frame callback does
+// Only what moved. Each input is a getter the composable reads once a frame into a copy it keeps, so a piece declares
+// No tuple and copies nothing, and a frame builds no array. A frame that `checkIsGiven` finds false writes and clears
+// What was written, so the next frame that finds it true writes again. The callback runs at the given priority
 export const useWriteOnChange = (
-  inputs: unknown[],
-  readInputs: () => boolean,
+  inputs: (() => unknown)[],
   write: () => void,
-  priority?: number,
+  { checkIsGiven = () => true, priority }: { checkIsGiven?: () => boolean; priority?: number } = {},
 ): void => {
-  const writtenInputs = [...inputs];
+  const writtenInputs: unknown[] = inputs.map(() => undefined);
   let isWritten = false;
   useSceneFrame(() => {
-    if (!readInputs()) {
+    if (!checkIsGiven()) {
       isWritten = false;
       write();
       return;
     }
 
-    if (isWritten && checkSameInputs(inputs, writtenInputs)) return;
+    let isChanged = !isWritten;
+    for (let index = 0; index < inputs.length; index += 1) {
+      const read = takeOne(inputs, index);
+      const input = read();
+      if (!Object.is(input, takeOne(writtenInputs, index))) isChanged = true;
+      writtenInputs[index] = input;
+    }
 
-    for (let index = 0; index < inputs.length; index += 1) writtenInputs[index] = inputs[index];
+    if (!isChanged) return;
+
     isWritten = true;
     write();
   }, priority);

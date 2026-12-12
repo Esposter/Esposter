@@ -34,27 +34,18 @@ critterMesh.frustumCulled = false;
 const matrix = new Matrix4();
 const point = new Vector3();
 
-const writeInputs: unknown[] = [undefined, undefined];
-useWriteOnChange(
-  writeInputs,
-  () => {
-    writeInputs[0] = standInPlaces.value;
-    writeInputs[1] = getGroundHeight;
-    return true;
-  },
-  () => {
-    let count = 0;
-    for (const { position } of standInPlaces.value) {
-      if (count === WILDLIFE_CAPACITY) break;
-      point.set(position.x, getGroundHeight(position.x, position.z), position.z);
-      critterMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, 0));
-      count += 1;
-    }
+useWriteOnChange([() => standInPlaces.value, () => getGroundHeight], () => {
+  let count = 0;
+  for (const { position } of standInPlaces.value) {
+    if (count === WILDLIFE_CAPACITY) break;
+    point.set(position.x, getGroundHeight(position.x, position.z), position.z);
+    critterMesh.setMatrixAt(count, composeHeadingMatrix(matrix, point, 0));
+    count += 1;
+  }
 
-    critterMesh.count = count;
-    critterMesh.instanceMatrix.needsUpdate = true;
-  },
-);
+  critterMesh.count = count;
+  critterMesh.instanceMatrix.needsUpdate = true;
+});
 </script>
 
 <template>

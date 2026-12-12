@@ -119,18 +119,12 @@ let transitionSeconds = WEATHER_TRANSITION_SECONDS;
 let strikeSeconds = Infinity;
 // Written ahead of every frame callback, as the watch it replaces wrote ahead of any frame, so the sky and the
 // Transition below lay over it as they did
-const baseInputs: unknown[] = [undefined, undefined];
 useWriteOnChange(
-  baseInputs,
-  () => {
-    baseInputs[0] = baseCloudCoverage;
-    baseInputs[1] = baseFogDensity;
-    return true;
-  },
+  [() => baseCloudCoverage, () => baseFogDensity],
   () => {
     applyWeatherState(weatherState, weatherTargets, baseCloudCoverage, baseFogDensity);
   },
-  -1,
+  { priority: -1 },
 );
 watch(
   () => getChillWeatherSettings(weather, chillLevel),
