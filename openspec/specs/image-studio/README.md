@@ -16,7 +16,7 @@ Image Studio is the Labs route where a prompt becomes an image on the visitor's 
 - [Workspace](workspace/design.md) — the studio page: the landing page, the image, the composer and the settings panel.
 - [Saved image](saved-image/design.md) — the settings written into the PNG the visitor saves.
 
-Open work: [picture follow-ups](../../changes/image-studio-picture-followups/proposal.md). Decided ideas: [deferred](../../deferred/image-studio/), such as [reference models](../../deferred/image-studio/reference-models/design.md), and [rejected](../../rejected/image-studio/), such as visitor LoRA files.
+Decided ideas: [deferred](../../deferred/image-studio/), such as [reference models](../../deferred/image-studio/reference-models/design.md), and [rejected](../../rejected/image-studio/), such as visitor LoRA files and a [lazy encoder](../../rejected/image-studio/lazy-encoder/design.md).
 
 ## Shipped log
 

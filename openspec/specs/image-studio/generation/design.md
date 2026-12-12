@@ -68,6 +68,8 @@ Each side of an image is a multiple of `IMAGE_SIZE_STEP`. WebGPU tells a page no
 
 The encoder is downloaded and held with the model, so every visitor's load and resident memory include it. Measured on an AMD Radeon RX 7900 XT, a 20 GiB card, in Chrome 158, from the card's dedicated memory sampled about once a second: with the browser open and no model the card reads 1.99 GiB; the four sessions' load peaks at 8.47 GiB; and the model held with no generation reads 8.45 GiB, so a visitor who never chooses a picture holds about 6.5 GiB above idle. Against the 8.25 GiB load peak measured without the encoder over 1.9 GiB at idle, the difference is 0.13 GiB, matching the encoder's build size. The card budget a Detailed image is set against is `DETAILED_IMAGE_GRAPHICS_MEMORY_GB`, 20 GiB.
 
+With the encoder held, a Detailed 1024 px image started from a picture at the default strength was measured on the same card in Chrome 159.0.8154.58, from the card's dedicated memory sampled about every 1.7 seconds. The browser open with no model reads 2.85 GiB; the four sessions' load peaks at 8.91 GiB; the five denoising steps the default strength runs, of thirty scheduled, peak at 19.45 GiB; and the decoder's single pass peaks at 19.59 GiB, which is the run's peak. The encoder's run lasts under the sampling interval, so its own peak is not separated. The decode peak is within the 20 GiB budget, so the encoder stays with the model, and the lazy load is [rejected](../../../rejected/image-studio/lazy-encoder/design.md).
+
 ### GPU failures
 
 A lost device or a refused allocation releases the sessions, and the next generation creates them again. The reader sees `GPU_STOPPED_MESSAGE`.
