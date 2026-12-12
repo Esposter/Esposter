@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ClickerModelItemList from "#src/components/Clicker/Model/ItemList.vue";
 import UiPopover from "#src/components/Ui/Popover.vue";
 import { DIALOG_CLOSE_DURATION_MS } from "#src/services/ui/constants";
 import { ID_SEPARATOR } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 // A row is found by the key it carries, which the list draws from its label and the item's id
@@ -25,7 +25,7 @@ describe("clickerModelItemList", () => {
   test("closes an item's details once the item leaves the list", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ClickerModelItemList, {
+    const component = await mountSuspendedInHost(ClickerModelItemList, {
       attachTo: document.body,
       props: { items: [item, otherItem], label: "label", positionArea: "" },
       slots: {
@@ -50,7 +50,7 @@ describe("clickerModelItemList", () => {
   test("keeps the details of the row pressed next when the first row's dismissal is reported after the move", async () => {
     expect.hasAssertions();
 
-    const component = await mountSuspended(ClickerModelItemList, {
+    const component = await mountSuspendedInHost(ClickerModelItemList, {
       attachTo: document.body,
       props: { items: [item, otherItem], label: "label", positionArea: "" },
       slots: {
