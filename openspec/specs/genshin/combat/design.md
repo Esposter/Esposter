@@ -302,6 +302,8 @@ The enemies' strikes go the other way: `strikePartyMember` prices an enemy's ATK
 | `packages/genshin-world/src/services/party/gainPartyEnergy.ts`                                             | Particle energy, as [party](../party/design.md) gives it                                                                       |
 | `packages/genshin-world/src/services/kit/gainKitAttackEnergy.ts`                                           | The energy the normal and charged attacks that struck give, rolled by `rollKitAttackEnergy`                                    |
 
+- **A new session starts the combat with no field character, body or target.** The start rebuilds the kit session on the starting combatant with no primary target, and drops the last session's field character and its body position from the kit's effect state, so the first step of the next session reads none of the session that ended (`packages/genshin-world/src/store/encounters/combat.ts`, `start`).
+
 ## Notes
 
 - A leftover aura from an attack is taxed and decays as an attack of the gauge left would ([Auras](#auras)), since the sources give no rate for it; a self aura is the exception and is untaxed.
