@@ -10,7 +10,6 @@ import type { SceneContext } from "vue-threejs-headless";
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
-import GameOverScreen from "#src/components/GameOver/Index.vue";
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
 import HudScreen from "#src/components/Hud/Screen/Index.vue";
@@ -32,6 +31,7 @@ import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionDomain from "#src/components/World/Session/Domain/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
+import WorldSessionGameOver from "#src/components/World/Session/GameOver/Index.vue";
 import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
@@ -589,7 +589,6 @@ const {
   getMemberMaxHealth,
   kitContext,
   respawnParty,
-  reviveFallenParty,
   start: startCombat,
   strikeParty,
 } = worldCombatStore;
@@ -1205,14 +1204,7 @@ useWorldSaveSync({
         <WorldSessionParty :traveler-name="savedState.travelerName" />
       </template>
     </MenuScreen>
-    <GameOverScreen
-      v-if="screenKind === ScreenKind.GameOver"
-      :game-text
-      @revive="
-        reviveFallenParty();
-        closeScreen();
-      "
-    />
+    <WorldSessionGameOver />
     <DialogueTalk
       v-if="screenKind === ScreenKind.Dialogue && talk"
       :key="talk.id"
