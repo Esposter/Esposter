@@ -257,15 +257,6 @@ const pivot = new Vector3();
 // Move the body, and the body is drawn and the camera follows it at its place between its last two steps, by how far
 // The frame has come into the next. A held body stays drawn where it stands, and only an orbit turns its camera
 useSceneFrame(({ delta }) => {
-  const skinnedMesh = skinnedMeshFinder.find();
-  if (skinnedMesh !== posedMesh) {
-    posedMesh = skinnedMesh;
-    poser = skinnedMesh && createCharacterPoser(skinnedMesh);
-  }
-  // The model is posed from the body's state, whether it moves, stands or is held, before it is drawn
-  poser?.update({ delta, locomotion, phase: characterController.phase });
-  elapsed += delta;
-  if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   const activeCamera = camera.value;
   const isFollowing = (!isHeld || isOrbiting) && activeCamera instanceof PerspectiveCamera;
   if (isFollowing) {
@@ -287,6 +278,15 @@ useSceneFrame(({ delta }) => {
     }
   }
 
+  const skinnedMesh = skinnedMeshFinder.find();
+  if (skinnedMesh !== posedMesh) {
+    posedMesh = skinnedMesh;
+    poser = skinnedMesh && createCharacterPoser(skinnedMesh);
+  }
+  // Read the phase after the fixed steps so a transition and its pose start on the same frame
+  poser?.update({ delta, locomotion, phase: characterController.phase });
+  elapsed += delta;
+  if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   body.position.lerpVectors(
     characterController.previousPosition,
     characterController.position,
