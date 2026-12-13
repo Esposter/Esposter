@@ -22,6 +22,7 @@ import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionAchievement from "#src/components/World/Session/Achievement/Index.vue";
 import WorldSessionArchive from "#src/components/World/Session/Archive/Index.vue";
+import WorldSessionBagFullHint from "#src/components/World/Session/BagFullHint/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCharacter from "#src/components/World/Session/Character/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
@@ -130,7 +131,6 @@ import { useWorldWeatherStore } from "#src/store/world/weather";
 import { useMediaQuery } from "@vueuse/core";
 import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
 import { InventorySort, ItemCategory } from "genshin-interface";
-import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
 import { Group, Vector3 } from "three";
 import { SceneNoAreaError, useSceneOwned } from "vue-threejs-headless";
@@ -504,7 +504,7 @@ startMail(savedState.mails, savedState.travelerBirthday);
 onUnmounted(stopMail);
 // The drops and the gathering points the character picks up, taken into the bag or the wallet
 const worldPickupsStore = useWorldPickupsStore();
-const { bagFullHint, materialSources } = storeToRefs(worldPickupsStore);
+const { materialSources } = storeToRefs(worldPickupsStore);
 const { start: startPickups, stop: stopPickups, strikeGatheringOres } = worldPickupsStore;
 startPickups({ getRegionMaterialSourceMap: () => windrise.value?.regionMaterialSourceMap });
 onUnmounted(stopPickups);
@@ -1015,7 +1015,7 @@ useWorldSaveSync({
           @close="closeTrounceBlossomClaim()"
         />
         <WorldSessionDomainClaim />
-        <p v-if="bagFullHint" class="bag-full-hint">{{ bagFullHint }}</p>
+        <WorldSessionBagFullHint />
       </template>
     </HudScreen>
     <MenuScreen
@@ -1188,18 +1188,6 @@ useWorldSaveSync({
 </template>
 
 <style scoped>
-/* Provisional: where the game's hint sits and how long it stays wait on the bag-full hint clip in the roadmap's
-   References sought list, of the English client at 1080 high */
-.bag-full-hint {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-  color: v-bind(GAME_CREAM);
-  text-shadow: 0 0 4px rgb(0 0 0 / 0.8);
-}
-
 /* The package carries no utility classes, so the screen fills its host with a style of its own */
 .world-screen {
   position: relative;
