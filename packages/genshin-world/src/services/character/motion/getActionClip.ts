@@ -18,13 +18,13 @@ export const getActionClip = (
   if (index !== -1) return clips.get(AttackTag.NormalAttack + (index + 1)) ?? clips.get(AttackTag.NormalAttack);
   if (action === kit.chargedAttack || action === kit.chargedAttackVariant?.action)
     return clips.get(AttackTag.ChargedAttack);
-  if (action === kit.elementalBurst || action === kit.elementalBurstVariant?.action)
+  else if (action === kit.elementalBurst || action === kit.elementalBurstVariant?.action)
     return clips.get(AttackTag.ElementalBurst);
-  if (action === kit.dash) return clips.get(LocomotionState.Dash);
-  if (action === kit.jump) return clips.get(LocomotionState.Jump);
-  if (getKitSkillActions(kit).includes(action)) return clips.get(AttackTag.ElementalSkill);
-  if (action === kit.lowPlunge) return clips.get("LowPlunge") ?? clips.get("PlungeLanding");
-  if (action === kit.highPlunge) return clips.get("HighPlunge") ?? clips.get("PlungeLanding");
-  if (getKitPlungeActions(kit).includes(action)) return clips.get("PlungeLanding");
+  else if (action === kit.dash) return clips.get(LocomotionState.Dash);
+  else if (action === kit.jump) return clips.get(LocomotionState.Jump);
+  else if (getKitSkillActions(kit).includes(action)) return clips.get(AttackTag.ElementalSkill);
+  else if (action === kit.lowPlunge) return clips.get("LowPlunge") ?? clips.get("PlungeLanding");
+  else if (action === kit.highPlunge) return clips.get("HighPlunge") ?? clips.get("PlungeLanding");
+  else if (getKitPlungeActions(kit).includes(action)) return clips.get("PlungeLanding");
   return undefined;
 };
