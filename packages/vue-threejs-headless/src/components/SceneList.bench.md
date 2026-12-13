@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: a6ed8f02e6
+- Commit: 96bc40daea
 - Node: v26.15.0
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
@@ -19,5 +19,5 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task                                  | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------------------------------------- | ------- | --------- | ------ | -------- | ------- |
-| mount 1,000 pieces, then reverse them | 1.00×   | 48.2516   | ±6.52% | 63.1721  | 20      |
-| mount 1,000 pieces                    | 0.98×   | 49.2864   | ±5.59% | 60.2340  | 20      |
+| mount 1,000 pieces, then reverse them | 1.00×   | 45.2961   | ±4.03% | 57.3943  | 20      |
+| mount 1,000 pieces                    | 0.98×   | 46.2320   | ±5.57% | 61.3283  | 20      |
