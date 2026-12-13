@@ -51,6 +51,12 @@ The player SHALL schedule the notes due in the next two seconds every half secon
 - **THEN** notes due in the next two seconds are scheduled every half second
 - **AND** the playlist loops
 
+#### Scenario: Playback restarts while notes remain scheduled
+
+- **WHEN** playback starts again
+- **THEN** only the new playlist and timer SHALL remain active
+- **AND** stopping SHALL silence the output and clear the timer
+
 ### Requirement: Segment rendered offline
 
 A segment SHALL render offline through the same notes the player uses, so the parity score judges what the player plays.

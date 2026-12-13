@@ -24,7 +24,7 @@ export const createMusicPlayer = (
   recordingBufferMap: ReadonlyMap<string, AudioBuffer>,
   destination: AudioNode = context.destination,
 ): MusicPlayer => {
-  const output = new GainNode(context);
+  let output: GainNode | undefined;
   const instrumentSoundMap = new Map<Instrument, { noiseBuffer?: AudioBuffer | undefined; wave: PeriodicWave }>();
   const getSound = (instrument: Instrument) => {
     let sound = instrumentSoundMap.get(instrument);
@@ -42,8 +42,18 @@ export const createMusicPlayer = (
   // The gain of each segment still being scheduled, by its start in the playlist
   let startSegmentOutputMap = new Map<number, GainNode>();
   let timer: ReturnType<typeof setInterval> | undefined;
+  const stop = (): void => {
+    clearInterval(timer);
+    timer = undefined;
+    output?.disconnect();
+    output = undefined;
+    startSegmentOutputMap.clear();
+  };
   const schedule = (): void => {
+    if (!output) return;
     const until = context.currentTime - origin + MUSIC_LOOKAHEAD_SECONDS;
+    // A suspended context holds its clock. Keep the pending window intact until the clock advances.
+    if (until <= scheduledUntil) return;
     const nextStartSegmentOutputMap = new Map<number, GainNode>();
     for (const scheduledSegment of collectMusicSegments(music, scheduledUntil, until)) {
       let segmentOutput = startSegmentOutputMap.get(scheduledSegment.start);
@@ -70,23 +80,20 @@ export const createMusicPlayer = (
   };
   return {
     start: () => {
+      stop();
       // Building the opening waves and noise buffers can take longer than a note's attack on a running context.
       // Prepare only instruments due in the first window before choosing the playlist's origin.
       for (const scheduledSegment of collectMusicSegments(music, 0, MUSIC_LOOKAHEAD_SECONDS))
         for (const { voice } of collectMusicNotes(scheduledSegment, 0, MUSIC_LOOKAHEAD_SECONDS))
           getSound(voice.instrument);
+      // Sources already scheduled on the previous output may still be ringing when playback starts again.
+      output = new GainNode(context);
       output.connect(destination);
       origin = context.currentTime;
-      startSegmentOutputMap = new Map();
       scheduledUntil = 0;
       schedule();
-      timer = setInterval(() => {
-        schedule();
-      }, MUSIC_SCHEDULE_INTERVAL_MS);
+      timer = setInterval(schedule, MUSIC_SCHEDULE_INTERVAL_MS);
     },
-    stop: () => {
-      clearInterval(timer);
-      output.disconnect();
-    },
+    stop,
   };
 };

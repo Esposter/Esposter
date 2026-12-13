@@ -6,8 +6,41 @@ vi.mock("#src/audio/scheduleMusicNote", () => ({ scheduleMusicNote: vi.fn() }));
 
 describe(createMusicPlayer, () => {
   afterEach(() => {
+    vi.clearAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();
+  });
+
+  test("restarting replaces the scheduled output and stopping clears every timer", () => {
+    expect.hasAssertions();
+
+    vi.useFakeTimers();
+    const connected: object[] = [];
+    const disconnected: object[] = [];
+    vi.stubGlobal(
+      "GainNode",
+      class {
+        connect() {
+          connected.push(this);
+        }
+        disconnect() {
+          disconnected.push(this);
+        }
+      },
+    );
+    const context = { currentTime: 0 } as AudioContext;
+    const player = createMusicPlayer(context, { isLooping: false, order: [], segments: [] }, new Map());
+
+    player.start();
+    player.start();
+    expect(vi.getTimerCount()).toBe(1);
+    player.stop();
+    player.start();
+    player.stop();
+
+    expect(vi.getTimerCount()).toBe(0);
+    expect(new Set(connected).size).toBe(3);
+    expect(disconnected).toStrictEqual(connected);
   });
 
   test("preparing a second instrument takes no time from either opening note", () => {

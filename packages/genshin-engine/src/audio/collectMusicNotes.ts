@@ -7,10 +7,12 @@ export const collectMusicNotes = (
   { segment, start }: ScheduledMusicSegment,
   from: number,
   to: number,
-): ScheduledMusicNote[] =>
-  segment.voices.flatMap((voice) =>
-    voice.notes.flatMap((note) => {
+): ScheduledMusicNote[] => {
+  const due: ScheduledMusicNote[] = [];
+  for (const voice of segment.voices)
+    for (const note of voice.notes) {
       const time = start + note.start;
-      return time >= from && time < to ? [{ note, time, voice }] : [];
-    }),
-  );
+      if (time >= from && time < to) due.push({ note, time, voice });
+    }
+  return due;
+};
