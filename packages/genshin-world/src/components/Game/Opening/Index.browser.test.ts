@@ -51,10 +51,10 @@ describe("gameOpening", () => {
   const splashCount = 3;
   // The frames the flight's loop needs past its length to see it has arrived, at the fake clock's 16 ms a frame
   const flightFrameMs = 100;
-  // The budget is the frames this case drives times what one of them costs, not a figure set from a run's load.
-  // Alone on the desktop it requests 627 frames and takes
-  // 12,035 ms, so a frame costs 19.2 ms here (the login scene's own draw is 4.40 ms of that).
-  // The budget is twice the product, so a machine that takes half again as long a frame still passes
+  // The budget is the frames this case drives times what one of them costs, not a figure set from a run's load. Alone
+  // On the desktop it requests 627 frames and takes 12,035 ms, so a frame costs 19.2 ms here (the login scene's own
+  // Draw is 4.40 ms of that). The budget is twice the product, so a machine that takes half again as long a frame still
+  // Passes
   const openingFrameCount = 627;
   const openingFrameCostMs = 19.2;
   const timeoutMs = openingFrameCount * openingFrameCostMs * 2;
