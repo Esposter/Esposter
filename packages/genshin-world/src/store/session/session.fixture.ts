@@ -18,8 +18,8 @@ import { shallowRef } from "vue";
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const getWorldNow = () => getServerNow(0);
-// The session started again over the Pinia the suite already holds, as the world's root mounts it after its unmount:
-// the stores keep whatever they held, and only the tables and the session's context are filled again
+// The session started again over the Pinia the suite already holds, as the world's root mounts it after its unmount.
+// The stores keep whatever they held, and only the tables and the session's context are filled again
 export const restartTestWorldSession = (
   overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
   savedBag: { inventory: Inventory; wallet: Wallet } = {

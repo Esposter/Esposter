@@ -26,7 +26,8 @@ describe(useWorldSettingsStore, () => {
     expect(settings.value.qualityTier).toBe(QualityTier.High);
     expect(settings.value.language).toBe(GameLanguage.English);
 
-    useWorldSessionStore().stop();
+    const worldSessionStore = useWorldSessionStore();
+    worldSessionStore.stop();
     restartTestWorldSession({ language: GameLanguage.Japanese, qualityTier: QualityTier.Low });
 
     start();
