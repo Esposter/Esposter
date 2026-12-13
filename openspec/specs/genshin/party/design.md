@@ -97,7 +97,7 @@ The character on the field fights through its kit, which prices every character'
 | `packages/genshin-world/src/components/World/Character/Index.vue`                  | Steps the cooldowns, a drowning, a burst on a switch, the stamina cut and the field's kit                                                                    |
 | `packages/genshin-world/src/services/kit/stepActiveKit.ts`                         | The field's kit at the step, its strikes landed through `strikeKitEnemies`                                                                                   |
 | `packages/genshin-world/src/services/kit/strikeKitEnemies.ts`                      | A strike's resonances: Enduring Rock's status and pricing, and Sprawling Greenery's buffs on its reactions                                                   |
-| `packages/genshin-world/src/components/World/Session/Index.vue`                    | Keeps the characters and the party, and respawns a fallen team                                                                                               |
+| `packages/genshin-world/src/components/World/Session/Index.vue`                    | Starts the party and combat stores, which keep the characters and the party; the game over child's Revive respawns a fallen team                             |
 
 ## Notes
 

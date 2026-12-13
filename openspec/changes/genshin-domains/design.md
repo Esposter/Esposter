@@ -77,7 +77,7 @@ scripts/src/services/genshinAssets/domains/
 | :---------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/models/world/LandmarkKind.ts`                     | Gains the domain entrance                                                                       |
 | `packages/genshin-world/src/services/map/constants.ts`                        | `JUMP_LANDMARK_KINDS` gains the domain entrance                                                 |
-| `packages/genshin-world/src/components/World/Session/Index.vue`               | Enters a domain's scene and returns to the world                                                |
+| `packages/genshin-world/src/components/World/Session/Domain/Index.vue`        | Enters a domain's scene and returns to the world                                                |
 | `packages/genshin-world/src/store/encounters/domains.ts`                      | The domain screen's levels and the challenge's run                                              |
 | `packages/genshin-world/src/services/domains/DisorderDefinitionMap.ts`        | The ley line disorders' table, each with its kind and its bonus                                 |
 | `packages/genshin-world/src/services/domains/applyDomainDisorder.ts`          | A constant disorder's bonus over the team, given on enter                                       |
