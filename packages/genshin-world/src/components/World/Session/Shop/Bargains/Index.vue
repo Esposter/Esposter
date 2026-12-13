@@ -7,8 +7,6 @@ import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
-import { useWorldSessionStore } from "#src/store/session/session";
-import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 interface Props {
@@ -25,12 +23,20 @@ const worldAdventureRankStore = useWorldAdventureRankStore();
 const { rank } = storeToRefs(worldAdventureRankStore);
 const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
-const { closeScreen, records } = useWorldScreenContext();
-const worldSessionStore = useWorldSessionStore();
-const worldTablesStore = useWorldTablesStore();
-const { getWorldNow, setInventory, setWallet } = worldSessionStore;
-const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
-const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
+const {
+  closeScreen,
+  gameText,
+  getWorldNow,
+  inventory,
+  itemRooms,
+  materialDataMap,
+  nameText,
+  records,
+  setInventory,
+  setWallet,
+  wallet,
+  worldNow,
+} = useWorldScreenContext();
 </script>
 
 <template>
