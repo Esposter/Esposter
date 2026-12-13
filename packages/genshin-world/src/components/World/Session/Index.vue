@@ -8,7 +8,6 @@ import type { WorldTables } from "#src/models/world/WorldTables";
 import type { SceneContext } from "vue-threejs-headless";
 
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
-import DomainScreen from "#src/components/Domain/Screen/Index.vue";
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
 import GameOverScreen from "#src/components/GameOver/Index.vue";
@@ -31,6 +30,7 @@ import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
 import WorldSessionCharacter from "#src/components/World/Session/Character/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
+import WorldSessionDomain from "#src/components/World/Session/Domain/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
@@ -64,7 +64,6 @@ import { useWorldInteractables } from "#src/composables/useWorldInteractables";
 import { useWorldOfferings } from "#src/composables/useWorldOfferings";
 import { useWorldOutcrops } from "#src/composables/useWorldOutcrops";
 import { useWorldPointedLandmark } from "#src/composables/useWorldPointedLandmark";
-import { useWorldProfileNamecards } from "#src/composables/useWorldProfileNamecards";
 import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
 import { useWorldQuestTargets } from "#src/composables/useWorldQuestTargets";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
@@ -400,7 +399,7 @@ onUnmounted(stopOfferings);
 // The namecard and the Traveler's birthday the save holds, which the profile sets.
 // They start before the save watches them.
 const worldProfileStore = useWorldProfileStore();
-const { namecardItemId, travelerBirthday } = storeToRefs(worldProfileStore);
+const { namecardItemId, profileNamecards, travelerBirthday } = storeToRefs(worldProfileStore);
 const { chooseTravelerBirthday, setNamecardItemId, start: startProfile, stop: stopProfile } = worldProfileStore;
 startProfile(savedState);
 onUnmounted(stopProfile);
@@ -623,8 +622,6 @@ onUnmounted(stopFriendship);
 // The claims a commission makes with the points held, from the handbook's Commissions tab
 const { claimCommission, claimKatheryneBonus, convertLongTermPoint, isLongTermPointConvertible } =
   useWorldCommissionClaims({ commissionDay, commissionSlice, encounterPoints, longTermEncounterPoints });
-// The namecards the profile holds, which the profile's screen lists
-const { profileNamecards } = useWorldProfileNamecards();
 // The recipes and blueprints a diagram or an instruction opens, by the item's Id, and the progress each is learned in
 const blueprintMap = computed(() => createUnlockItemMap(records.value.homeBlueprints ?? []));
 const craftingRecipeMap = computed(() => createUnlockItemMap(records.value.craftingRecipes ?? []));
@@ -762,20 +759,11 @@ const {
   chooseDomainTreeClaim,
   claimWeeklyBossFirstClearReward,
   closeDomainTreeClaim,
-  enterDomainLevel,
-  leaveDomain,
   start: startDomains,
   stop: stopDomains,
 } = worldDomainsStore;
-const {
-  domainArena,
-  domainCamps,
-  domainClaimOffers,
-  domainLevelRows,
-  handbookDomains,
-  isDomainTreeRaised,
-  unlockedDomainEntrances,
-} = storeToRefs(worldDomainsStore);
+const { domainArena, domainCamps, domainClaimOffers, handbookDomains, isDomainTreeRaised, unlockedDomainEntrances } =
+  storeToRefs(worldDomainsStore);
 startDomains(savedState);
 onUnmounted(stopDomains);
 // The enemies in the world are the ley line outcrops' fighting camps, the domain challenge's camp and the taken
@@ -1278,18 +1266,7 @@ useWorldSaveSync({
       @update:wallet="(nextWallet) => setWallet(nextWallet)"
     />
     <WorldSessionStatue :get-max-health="getStatueMaxHealth" :get-name="getCharacterName" />
-    <DomainScreen
-      v-if="screenKind === ScreenKind.Domain && records.domainChallengeLevels"
-      :game-text
-      :is-in-domain="domainArena !== undefined"
-      :levels="domainLevelRows"
-      @close="closeScreen()"
-      @enter="(dungeonId) => enterDomainLevel(dungeonId)"
-      @leave="
-        leaveDomain();
-        closeScreen();
-      "
-    />
+    <WorldSessionDomain />
     <WorldSessionSpiralAbyss />
     <WorldSessionCooking />
     <WorldSessionCrafting :get-character-name />
