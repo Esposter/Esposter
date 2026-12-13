@@ -39,11 +39,11 @@ describe(useWorldSaveStore, () => {
 
   // A slice store that forgets its register leaves its key at the empty save's default, and the collected save
   // Still holds every key, so the save's keys alone cannot show it. The owners are read from the registered list
-  test("every key of the empty save is written by exactly one owner, a registered slice or the composable slice", () => {
+  test("every key of the empty save is written by exactly one owner, a registered slice or the composable slice", async () => {
     expect.hasAssertions();
 
     const savedState = readGenshinSave(EMPTY_GENSHIN_SAVE, {}, new Map(), new Map(), new Map());
-    roundTripGenshinSave(savedState);
+    await roundTripGenshinSave(savedState);
     const worldSaveStore = useWorldSaveStore();
     const { savers } = storeToRefs(worldSaveStore);
     const ownedKeys = [

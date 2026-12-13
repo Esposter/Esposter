@@ -4,6 +4,7 @@ import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { SeelieState } from "#src/models/puzzle/SeelieState";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
@@ -33,9 +34,9 @@ import { assert, vi } from "vitest";
 import { effectScope } from "vue";
 
 // The save a session writes back once its stores hold the save read: each store starts over its own part of it, and the
-// Sync collects what they hold. The save it emits last is the round trip, so every field a store holds comes back as it
-// Was read
-export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave => {
+// Sync collects what they hold. The save it emits last, once the stores' reads have landed, is the round trip, so every
+// Field a store holds comes back as it was read, or as the read it waited on moves it on
+export const roundTripGenshinSave = async (savedState: GenshinSaveState): Promise<GenshinSave> => {
   const levels = [{ exp: 1000, level: 1, rewardItems: [] }];
   startTestWorldCombat({
     savedBag: { inventory: savedState.inventory, wallet: savedState.wallet },
@@ -148,6 +149,8 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   const worldTrialsStore = useWorldTrialsStore();
   const { start: startTrials } = worldTrialsStore;
   startTrials({ characterBody: new Object3D(), claimedStageIds: savedState.characterTrialClaimedStageIds });
+  // The reads the stores began are part of the visit, so the save is the one held once they have landed
+  await flushReads();
   scope.stop();
   assert.exists(emitSave.mock.lastCall);
   const [save] = emitSave.mock.lastCall;
