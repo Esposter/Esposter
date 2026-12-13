@@ -8,17 +8,17 @@ import { getShortcutWheelStep } from "#src/services/shortcutWheel/getShortcutWhe
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { InputAction } from "genshin-engine";
-import { storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { ref } from "vue";
 
-export const useWorldShortcutWheel = ({ inputState }: { inputState: InputState }) => {
+// The shortcut wheel is open while its key is held in the world: the move points at an entry, and letting the key go
+// Opens that entry's screen. Its step runs from the frame, which the session registers as it starts and clears as it
+// Stops, and the wheel closes as the session ends, so a second session starts with it shut
+export const useWorldShortcutWheelStore = defineStore("world/shortcutWheel", () => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
-  const { screenKind } = storeToRefs(worldScreenStore);
   const { checkIsWorldInPlay } = worldScreenStore;
-  // The shortcut wheel is open while its key is held in the world: the move points at an entry, and letting the key go
-  // Opens that entry's screen
   const shortcutWheelDirectionCount = ShortcutWheelDirectionCount.Eight;
   const isShortcutWheelOpen = ref(false);
   const shortcutWheelPickedIndex = ref<number>();
@@ -32,30 +32,32 @@ export const useWorldShortcutWheel = ({ inputState }: { inputState: InputState }
     shortcutWheelStep = getShortcutWheelStep(shortcutWheelStep, isHeld, { x, y }, shortcutWheelDirectionCount);
     isShortcutWheelOpen.value = shortcutWheelStep.isOpen;
     shortcutWheelPickedIndex.value = shortcutWheelStep.pickedIndex;
-    if (shortcutWheelStep.openedScreenKind !== undefined) screenKind.value = shortcutWheelStep.openedScreenKind;
+    if (shortcutWheelStep.openedScreenKind !== undefined)
+      worldScreenStore.screenKind = shortcutWheelStep.openedScreenKind;
   };
   // A screen that takes the world closes the wheel without opening the entry its key was let go on, so the wheel does
   // Not open on the world's first frame after the screen
   const closeShortcutWheel = (): void => {
     if (!shortcutWheelStep.isOpen) return;
-    shortcutWheelStep = {
-      isOpen: false,
-      move: shortcutWheelStep.move,
-      openedScreenKind: undefined,
-      pickedIndex: undefined,
-    };
+    shortcutWheelStep = { ...shortcutWheelStep, isOpen: false, openedScreenKind: undefined, pickedIndex: undefined };
     isShortcutWheelOpen.value = false;
     shortcutWheelPickedIndex.value = undefined;
   };
-  register(WorldFrameSlot.ShortcutWheel, () => {
-    if (checkIsWorldInPlay())
-      stepShortcutWheel(
-        inputState.heldActions.has(InputAction.OpenShortcutWheel),
-        inputState.moveRight,
-        -inputState.moveForward,
-      );
-    else if (screenKind.value !== ScreenKind.World) closeShortcutWheel();
-  });
-
-  return { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedIndex };
-};
+  const start = (inputState: InputState): void => {
+    register(WorldFrameSlot.ShortcutWheel, () => {
+      if (checkIsWorldInPlay())
+        stepShortcutWheel(
+          inputState.heldActions.has(InputAction.OpenShortcutWheel),
+          inputState.moveRight,
+          -inputState.moveForward,
+        );
+      else if (worldScreenStore.screenKind !== ScreenKind.World) closeShortcutWheel();
+    });
+  };
+  // The session's end shuts the wheel and forgets the stick's last move, so the next session's first step reads none
+  const stop = (): void => {
+    closeShortcutWheel();
+    shortcutWheelStep = { ...shortcutWheelStep, move: { x: 0, y: 0 } };
+  };
+  return { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedIndex, start, stop };
+});

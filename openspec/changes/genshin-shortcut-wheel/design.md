@@ -36,7 +36,7 @@ The session file already exists and changes; the wheel's new files sit in a tree
 packages/genshin-world/src/services/shortcutWheel/   ← the entries, the direction and the hold and release step, pure and tested
 packages/genshin-world/src/models/shortcutWheel/     ← the direction count, as an enum, and the step between two frames
 packages/genshin-world/src/components/Hud/ShortcutWheel/ ← the wheel drawn from the picked direction count, with its browser test
-packages/genshin-world/src/composables/useWorldShortcutWheel.ts ← the wheel's state and its step, which the session holds beside its other composables
+packages/genshin-world/src/store/session/shortcutWheel.ts ← the wheel's state and its step, which the session starts with its other stores and stops as it ends
 ```
 
 ## Notes

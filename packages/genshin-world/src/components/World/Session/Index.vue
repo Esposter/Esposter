@@ -18,7 +18,6 @@ import GameOverScreen from "#src/components/GameOver/Index.vue";
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
 import HudScreen from "#src/components/Hud/Screen/Index.vue";
-import HudShortcutWheel from "#src/components/Hud/ShortcutWheel/Index.vue";
 import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
@@ -41,6 +40,7 @@ import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
+import WorldSessionShortcutWheel from "#src/components/World/Session/ShortcutWheel/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
 import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
@@ -72,7 +72,6 @@ import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
 import { useWorldQuestTargets } from "#src/composables/useWorldQuestTargets";
 import { useWorldSaveSync } from "#src/composables/useWorldSaveSync";
 import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviour";
-import { useWorldShortcutWheel } from "#src/composables/useWorldShortcutWheel";
 import { useWorldShrines } from "#src/composables/useWorldShrines";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { useWorldTeleportPlacement } from "#src/composables/useWorldTeleportPlacement";
@@ -126,6 +125,7 @@ import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
@@ -843,9 +843,11 @@ const { isHudShown } = useWorldHudVisibility({
   inputState,
   screenBehaviour,
 });
-const { isShortcutWheelOpen, shortcutWheelDirectionCount, shortcutWheelPickedIndex } = useWorldShortcutWheel({
-  inputState,
-});
+const worldShortcutWheelStore = useWorldShortcutWheelStore();
+const { isShortcutWheelOpen } = storeToRefs(worldShortcutWheelStore);
+const { start: startShortcutWheel, stop: stopShortcutWheel } = worldShortcutWheelStore;
+startShortcutWheel(inputState);
+onUnmounted(stopShortcutWheel);
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
 // The camera the world is drawn through, where it stands and the rotation a reference holds it at
@@ -1006,13 +1008,7 @@ useWorldSaveSync({
       :origin
     />
     <WorldEffects :effects="kitContext.worldEffects" :get-camera :get-ground-height :origin />
-    <div v-if="isShortcutWheelOpen" class="shortcut-wheel">
-      <HudShortcutWheel
-        :direction-count="shortcutWheelDirectionCount"
-        :game-text
-        :picked-index="shortcutWheelPickedIndex"
-      />
-    </div>
+    <WorldSessionShortcutWheel />
     <HudNavigation
       v-if="isHudShown && pointedLandmark"
       :get-camera
@@ -1383,17 +1379,6 @@ useWorldSaveSync({
   margin: 0;
   color: v-bind(GAME_CREAM);
   text-shadow: 0 0 4px rgb(0 0 0 / 0.8);
-}
-
-/* The shortcut wheel centred over the world, its size the shorter side of the view so it fits any window */
-.shortcut-wheel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(60dvh, 60vw);
-  aspect-ratio: 1;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
 }
 
 /* The package carries no utility classes, so the screen fills its host with a style of its own */
