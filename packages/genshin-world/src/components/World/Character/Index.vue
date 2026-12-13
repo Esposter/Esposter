@@ -26,6 +26,7 @@ import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSetti
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
+import { createCharacterClipPlayer } from "#src/services/character/motion/createCharacterClipPlayer";
 import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createKitState } from "#src/services/kit/createKitState";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
@@ -173,6 +174,7 @@ const followCameraSettings = useFollowCameraSettings(useStoredGenshinSettings(GE
 let followCamera: FollowCamera | undefined;
 // The poser of the body's model, which is found again once the model arrives or is taken away, as a pack switch does
 let poser: CharacterPoser | undefined;
+let clipPlayer: ReturnType<typeof createCharacterClipPlayer>;
 let posedMesh: SkinnedMesh | undefined;
 // The seconds the body has been drawn for, which times its blink
 let elapsed = 0;
@@ -280,11 +282,22 @@ useSceneFrame(({ delta }) => {
 
   const skinnedMesh = skinnedMeshFinder.find();
   if (skinnedMesh !== posedMesh) {
+    clipPlayer?.dispose();
     posedMesh = skinnedMesh;
+    clipPlayer = skinnedMesh && createCharacterClipPlayer(skinnedMesh);
     poser = skinnedMesh && createCharacterPoser(skinnedMesh);
   }
   // Read the phase after the fixed steps so a transition and its pose start on the same frame
-  poser?.update({ delta, locomotion, phase: characterController.phase });
+  const { phase } = characterController;
+  if (
+    !clipPlayer?.update(
+      phase,
+      kitState,
+      kitState.action ? kitContext.activeCombatant.kit : undefined,
+      isHeld ? 0 : delta,
+    )
+  )
+    poser?.update({ delta, locomotion, phase });
   elapsed += delta;
   if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   body.position.lerpVectors(
@@ -300,6 +313,7 @@ useSceneFrame(({ delta }) => {
 }, CAMERA_FRAME_PRIORITY);
 // The effects are the screen's, and they stop with the character that steps them, so none outlives its unmount
 onBeforeUnmount(() => {
+  clipPlayer?.dispose();
   emit("clearKitEffects");
 });
 useCanvasPointerLock(renderer.domElement);

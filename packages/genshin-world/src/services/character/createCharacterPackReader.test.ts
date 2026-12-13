@@ -1,7 +1,7 @@
 import type { CharacterPackIndex } from "#src/models/character/CharacterPackIndex";
 
 import { chooseCharacterPackModel } from "#src/services/character/chooseCharacterPackModel";
-import { CHARACTER_MODEL_PATH, CHARACTER_TERMS_PATH } from "#src/services/character/constants";
+import { CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH, CHARACTER_TERMS_PATH } from "#src/services/character/constants";
 import { createCharacterPackReader } from "#src/services/character/createCharacterPackReader";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -66,6 +66,26 @@ describe(createCharacterPackReader, () => {
 
     expect(fetchSpy).not.toHaveBeenCalled();
     await expect(modelBlob?.text()).resolves.toBe(modelText);
+  });
+
+  test("optional motion is read beside the selected model and an absent file makes no request", async () => {
+    expect.hasAssertions();
+
+    const path = "folder/" + CHARACTER_MOTION_PATH;
+    const url = gameDataBaseUrl + "/characterPacks/1/" + path + "?sha256=" + sha256;
+    stubHostedFiles({ [url]: "{}" });
+    const reader = createCharacterPackReader(gameDataBaseUrl, {
+      ...avatar,
+      files: [...avatar.files, { bytes: 2, path, sha256 }],
+    });
+
+    await expect(
+      createCharacterPackReader(gameDataBaseUrl, avatar).readFile(CHARACTER_MOTION_PATH),
+    ).resolves.toBeUndefined();
+    const motion = await reader.readFile(CHARACTER_MOTION_PATH);
+
+    await expect(motion?.text()).resolves.toBe("{}");
+    expect(fetch).toHaveBeenCalledOnce();
   });
 
   test("the model is chosen by the first read, not when the reader is made", async () => {

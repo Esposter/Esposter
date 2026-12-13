@@ -2,12 +2,14 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 import type { CharacterMaterialOptions, ToonNodeMaterial } from "genshin-engine";
 import type { BufferGeometry, SkinnedMesh } from "three";
 
-import { CHARACTER_MODEL_PATH } from "#src/services/character/constants";
+import { characterMotionRecordSchema } from "#src/models/character/CharacterMotion";
+import { CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH } from "#src/services/character/constants";
 import { decodeCharacterTextures } from "#src/services/character/decodeCharacterTextures";
 import { getCharacterColourTextureIndices } from "#src/services/character/getCharacterColourTextureIndices";
 import { getCharacterMaterialTextureIndices } from "#src/services/character/getCharacterMaterialTextureIndices";
 import { getCharacterPmxUnitMetres } from "#src/services/character/getCharacterPmxUnitMetres";
-import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
+import { createCharacterClips } from "#src/services/character/motion/createCharacterClips";
+import { getResultAsync, InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import {
   checkTransparentTexels,
   createCharacterMaterial,
@@ -22,7 +24,7 @@ import {
 // Each is decoded for each role it is drawn in, as a colour and as a toon ramp, since a toon is read differently.
 // A material's shared toon ramp is the world's own, so no file of it is read.
 // A texture the pack does not hold draws its material without it, logged once for the model.
-// A file the pack lists that fails to arrive rejects, so the model is drawn whole or not at all.
+// A listed texture that fails to arrive rejects. Optional motion can fail without losing the model.
 // The model stands at its character's unit of metres, which the published measure gives its id.
 export const readCharacterMesh = (
   characterPackReader: CharacterPackReader,
@@ -34,9 +36,20 @@ export const readCharacterMesh = (
   }: { characterId: number; gameDataBaseUrl: string } & Pick<CharacterMaterialOptions, "lightUniforms" | "rampTexture">,
 ): ReturnType<typeof getResultAsync<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]>>> =>
   getResultAsync(async () => {
-    const [modelBlob, unitMetres] = await Promise.all([
+    const [modelBlob, unitMetres, motion] = await Promise.all([
       characterPackReader.readFile(CHARACTER_MODEL_PATH),
       getCharacterPmxUnitMetres(gameDataBaseUrl, characterId),
+      getResultAsync(async () => {
+        const file = await characterPackReader.readFile(CHARACTER_MOTION_PATH);
+        return file && characterMotionRecordSchema.parse(jsonDateParse(await file.text()));
+      }).match(
+        (record) => record,
+        (error) => {
+          // Optional motion must never make a usable model disappear.
+          console.error(error);
+          return undefined;
+        },
+      ),
     ]);
     if (modelBlob === undefined)
       throw new InvalidOperationError(Operation.Read, CHARACTER_MODEL_PATH, "is no file of the pack");
@@ -82,5 +95,7 @@ export const readCharacterMesh = (
         toonTexture: pmxMaterial.isToonShared ? undefined : toonTextures[pmxMaterial.toonIndex],
       }),
     );
-    return createPmxMesh(pmxModel, materials, unitMetres);
+    const mesh = createPmxMesh(pmxModel, materials, unitMetres);
+    if (motion) mesh.animations = createCharacterClips(mesh.skeleton, motion);
+    return mesh;
   });

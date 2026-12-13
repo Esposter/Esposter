@@ -17,7 +17,7 @@ import {
   LocomotionState,
   STAMINA_MAX,
 } from "genshin-engine";
-import { Object3D, Vector3 } from "three";
+import { AnimationClip, Bone, Object3D, Skeleton, SkinnedMesh, Vector3, VectorKeyframeTrack } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
@@ -87,6 +87,26 @@ describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
   // The frames the follow camera takes its start in, before its eye is read off the body
   const SETTLE_MS = 500;
+
+  test("a model attached after mount plays its idle clip and releases it when detached", async () => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    const screen = await renderCharacter(body, createIdleInputState(), false);
+    const mesh = new SkinnedMesh();
+    const bone = new Bone();
+    mesh.add(bone);
+    mesh.bind(new Skeleton([bone]));
+    mesh.animations = [
+      new AnimationClip(LocomotionState.Idle, 1, [new VectorKeyframeTrack(bone.uuid + ".position", [0], [1, 0, 0])]),
+    ];
+    body.add(mesh);
+
+    await expect.poll(() => bone.position.x).toBe(1);
+    body.remove(mesh);
+    await expect.poll(() => bone.position.x).toBe(0);
+    await screen.unmount();
+  });
 
   test("the character walks under its move across the canvas's frames, with the camera behind it", async () => {
     expect.hasAssertions();

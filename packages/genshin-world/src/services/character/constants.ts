@@ -29,6 +29,7 @@ export const TALENT_START_LEVELS: TalentLevels = {
 // The names a pack's model and its terms are read under, whatever the pack calls them in its own folder. The model's
 // Textures keep the paths the model names them by
 export const CHARACTER_MODEL_PATH = "model.pmx";
+export const CHARACTER_MOTION_PATH = "motion.json";
 export const CHARACTER_TERMS_PATH = "terms.txt";
 // What a pack's terms file is found by in its name, the earliest preferred where several match: the Japanese terms, the
 // Readme they are often bundled in, the Chinese instructions, terms and rules, and an English name

@@ -9,6 +9,8 @@
 - [x] 2.3 Pick the Traveler's movement clip by the body's state: the walk cycle while it walks, the standing motion while it is still. Verify: tests named after the scenarios 'the Traveler's walk cycle plays while it walks' and 'the Traveler's standing motion plays while it is still', in `selectTravelerLocomotionClip.test.ts`. Built: `selectTravelerLocomotionClip`. Nothing calls it yet, so the Traveler still plays the code pose; the fit, the publish and the playing are task 2.4.
 - [ ] 2.4 Fit the Traveler's movement clips, publish them, and play them by the body's state in place of the code pose. Verify: `pnpm -C scripts genshin:data verify` passes after the publish, with the Traveler's clips in the lock, and the Traveler's model plays the clip `selectTravelerLocomotionClip` picks from them, the two scenarios of task 2.3 holding that choice. Not built: the fit and the publish, which read the Traveler's exported clips from the game install (task 1.1's `genshin:assets clips traveler`), and the model's playing of them.
 
+The [optional pack playback path](../../specs/genshin/characters/drawing/design.md#optional-motion-for-a-field-model) now accepts rig-local tracks for any field model. This does not complete the character-specific asset work in 2.4.
+
 ## 3. Scale
 
 - [x] 3.1 Measure the Traveler's height from the game's own model and replace the reckoned unit with it. Verify: a test named after the scenario 'the Traveler's model stands at its game model's height', seen failing first.

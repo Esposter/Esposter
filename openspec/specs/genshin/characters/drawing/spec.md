@@ -23,9 +23,25 @@ A character's model SHALL be drawn as one skinned mesh, with each material shade
 - **WHEN** it is drawn
 - **THEN** it takes the world's shared toon ramp
 
-### Requirement: The drawn character takes its pose from its movement state
+### Requirement: Optional motion follows the simulation
 
-The drawn character SHALL take its pose from its movement state and SHALL cross-fade from one pose to the next as the state changes.
+The field model SHALL play a bound action clip ahead of its movement clip, using the action's elapsed fraction, and SHALL use the procedural pose when neither has a bound clip.
+
+#### Scenario: A pack supplies a strike
+
+- **GIVEN** a model with a numbered strike and an idle clip
+- **WHEN** the simulation starts that strike while standing still
+- **THEN** the strike plays at the simulation's action time
+- **AND** the model returns to its movement clip when the action ends
+
+#### Scenario: A model leaves the field
+
+- **WHEN** the model is detached or its scene unmounts
+- **THEN** the mixer releases its bindings and stops writing to that skeleton
+
+### Requirement: The procedural pose follows movement
+
+In the absence of a matching clip, the drawn character SHALL take its pose from its movement state and SHALL cross-fade from one pose to the next as the state changes.
 
 #### Scenario: Walking, running and sprinting swing the limbs
 

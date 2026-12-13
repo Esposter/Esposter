@@ -7,7 +7,7 @@ export interface CharacterMotionClip {
   bones: Record<string, CharacterMotionTrack>;
   duration: number;
 }
-// One record of the game data, under `characters/motion/<component>`: each of the component's clips by its name
+// Clips by name, also read from a model's optional motion.json
 export type CharacterMotionRecord = Record<string, CharacterMotionClip>;
 // One bone's position, rotation and scale as lists: [x, y, z] for a position or scale, [x, y, z, w] for a rotation
 export interface CharacterMotionTrack {
@@ -17,9 +17,9 @@ export interface CharacterMotionTrack {
 }
 
 const characterMotionTrackSchema = z.object({
-  position: z.array(z.array(z.number())),
-  rotation: z.array(z.array(z.number())),
-  scale: z.array(z.array(z.number())),
+  position: z.array(z.array(z.number()).length(3)),
+  rotation: z.array(z.array(z.number()).length(4)),
+  scale: z.array(z.array(z.number()).length(3)),
 }) satisfies z.ZodType<CharacterMotionTrack>;
 
 export const characterMotionRecordSchema = z.record(

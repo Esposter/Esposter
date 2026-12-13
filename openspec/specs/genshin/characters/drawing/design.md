@@ -8,13 +8,17 @@ The model [read from a pack](../pmx-reader/design.md) becomes one skinned mesh, 
 - **The defaults a pack does not supply.** A PMX file has no lightmap, so every material takes the flat one the page proposes: red 0 (no metal, no specular), green the neutral middle, alpha 0 (region one). No region tint is set, so each region takes the material's colour. The light area and the band width are the ones the shading page derives from MMD's toon lookup, so a pack's toon is read as MMD reads it. Where the page leaves a value unfitted, the material takes a stand-in and says so in the code: the brightness, desaturation and contrast are 1, 0 and 0, and the outline's knots are unit scales, so the width is as drawn (`packages/genshin-engine/src/character/createCharacterShadingInputs.ts`: brightness 1, contrast and desaturate 0, and the unit outline knots).
 - **One open stand-in.** The light's colour scales the lit colour and the specular, as the game's main light colour does, but the light factor `f` is left out, as [Lumine's shading](../shading/design.md) sets out (`packages/genshin-engine/src/character/shading/createCharacterShadingNode.ts`).
 - **Hair and face are their own paths.** `CharacterMaterialKind` selects the body (with its metal branch), the hair (the body's path without the metal branch) or the face, which takes its shade from the face map's window in place of the ramp. A pack's material is always a body, since a PMX file names no kind; the other two paths are built and tested but not yet fed a face map or a hair lightmap (`packages/genshin-engine/src/character/createCharacterShadingInputs.ts`, which defaults `kind` to `CharacterMaterialKind.Body`; `packages/genshin-engine/src/character/shading/createCharacterShadingNode.ts`, which branches on Face and Body).
-- **Posed from the body's state.** The pose reads the movement phase after the frame's fixed steps, so a transition reaches the skeleton on the frame the controller reports it. Nothing in the file drives the skeleton, so `createCharacterPoser` poses its standard bones, each found in the skeleton under the name a bone name map gives it (MMD's Japanese names for a pack, the rig's own names for the game's model) and skipped where a model lacks one. A bone's pose is written in its rest frame, so a model whose bones rest turned holds the same pose as one whose rests are the identity, and each arm's rest is taken raised to the T, the elbow laid along it from the shoulder, so a model resting in an A-pose, as both Lumine's pack and the game's model do, holds the same pose as one in the T (`packages/genshin-engine/src/character/pose/createCharacterPoser.ts`). Each frame `computeCharacterPose` turns them from the controller's state: the arms come down from the T, the chest and shoulders breathe, a walk, run or sprint swings the legs and arms opposite each other, a jump, a fall or a glide holds a fixed stance, and a state's pose cross-fades from the one before (`packages/genshin-engine/src/character/pose/computeCharacterPose.ts`, `packages/genshin-engine/src/character/pose/createCharacterPoser.ts`). A gait's stride is `advanceStridePhase`, a full turn for each stride the state's speed covers, so the feet keep pace with the ground they cross (`packages/genshin-engine/src/character/pose/advanceStridePhase.ts`). Its angles are provisional, not yet measured against a still or a capture, and the stance and cycles are procedural rather than the game's clips. The body's skinned mesh is looked for again only once a child is added to or taken from a node of the body's tree, which three reports on that node as `childadded` and `childremoved` at any depth, so the model is found when it arrives rather than every frame, and a skinned mesh attached under a model later is found too (`packages/genshin-world/src/services/character/createSkinnedMeshFinder.ts`).
+- **Posed from the body's state.** The pose reads the movement phase after the frame's fixed steps, so a transition reaches the skeleton on the frame the controller reports it. When no supplied clip matches, `createCharacterPoser` poses the standard bones, each found in the skeleton under the name a bone name map gives it (MMD's Japanese names for a pack, the rig's own names for the game's model) and skipped where a model lacks one. A bone's pose is written in its rest frame, so a model whose bones rest turned holds the same pose as one whose rests are the identity, and each arm's rest is taken raised to the T, the elbow laid along it from the shoulder, so a model resting in an A-pose, as both Lumine's pack and the game's model do, holds the same pose as one in the T (`packages/genshin-engine/src/character/pose/createCharacterPoser.ts`). Each frame `computeCharacterPose` turns them from the controller's state: the arms come down from the T, the chest and shoulders breathe, a walk, run or sprint swings the legs and arms opposite each other, a jump, a fall or a glide holds a fixed stance, and a state's pose cross-fades from the one before (`packages/genshin-engine/src/character/pose/computeCharacterPose.ts`, `packages/genshin-engine/src/character/pose/createCharacterPoser.ts`). A gait's stride is `advanceStridePhase`, a full turn for each stride the state's speed covers, so the feet keep pace with the ground they cross (`packages/genshin-engine/src/character/pose/advanceStridePhase.ts`). Its angles are provisional, not yet measured against a still or a capture, and the stance and cycles are procedural rather than the game's clips. The body's skinned mesh is looked for again only once a child is added to or taken from a node of the body's tree, which three reports on that node as `childadded` and `childremoved` at any depth, so the model is found when it arrives rather than every frame, and a skinned mesh attached under a model later is found too (`packages/genshin-world/src/services/character/createSkinnedMeshFinder.ts`).
 
 ```mermaid
 flowchart LR
-  STATE["the controller's state"] --> COMPUTE["computeCharacterPose"]
+  STATE["movement phase and current action"] --> SELECT{"matching clip?"}
+  SELECT -->|"no"| COMPUTE["computeCharacterPose"]
+  SELECT -->|"yes"| PLAYER["createCharacterClipPlayer"]
+  PLAYER --> BONES
+  SKIN --> SELECT
   COMPUTE --> POSER["createCharacterPoser"]
-  POSER -->|"each frame"| BONES["the model's standard bones"]
+  POSER --> BONES["skeleton"]
   TREE{"child added or removed"} --> FINDER["createSkinnedMeshFinder"]
   FINDER --> SKIN["the body's skinned mesh"]
 ```
@@ -24,6 +28,35 @@ flowchart LR
 - **Textures as the model samples them.** `createPmxTexture` decodes a texture unpremultiplied and unconverted, leaving the blend and the colour space to three, and unflipped, since a PMX model's texture coordinates run from the image's top left. Past its edges it repeats. A toon texture is the exception: it is one column lit at its first row, read flipped, so the shading reads it up the column with the lit end at the top, as the MMD loader reads it. A texture a material draws in two roles is decoded once for each, as the [PMX reader](../pmx-reader/design.md) gives (`packages/genshin-engine/src/character/createPmxTexture.ts`).
 - **It faces where its holder faces.** `CharacterModel` stands the model at the origin of whatever holds it, turned half round to face -z, as a yaw of none does (`packages/genshin-world/src/components/Character/Model/Index.vue`, which sets `rotation-y` to `Math.PI`). The [character controller](../../character-controller/design.md)'s body faces the same way, so whatever moves the body moves the model by holding it.
 - **The Traveler rides the controller's body.** The world plays the Traveler (`TRAVELER_CHARACTER_ID`), drawn on the character controller's body from where Windrise starts, from its published pack (`packages/genshin-world/src/services/character/constants.ts` for `TRAVELER_CHARACTER_ID`; `packages/genshin-world/src/components/World/Windrise/Index.vue`).
+
+## Optional motion for a field model
+
+The pack index can list `motion.json` beside the chosen PMX file. Its contents follow `characterMotionRecordSchema`. Each clip has a positive duration in seconds and local bone tracks. The model's coordinate frame and units apply. A track uses a unique bone name or its slash-separated path from the skeleton root. An empty channel leaves that property alone. A single sample is constant. Longer channels span the duration evenly, including both endpoints. Rotations use normalized XYZW quaternions. The controller owns the mesh transform.
+
+For example, this synthetic joint moves one unit and returns in two seconds.
+
+```json
+{
+  "Idle": {
+    "duration": 2,
+    "bones": {
+      "joint": {
+        "position": [
+          [0, 0, 0],
+          [0, 1, 0],
+          [0, 0, 0]
+        ],
+        "rotation": [],
+        "scale": []
+      }
+    }
+  }
+}
+```
+
+- A movement clip takes its name from `LocomotionState`. Idle, walk, run, sprint, climb, swim, fall and glide cycle. Other movement clips hold their last frame. The simulation supplies the elapsed time.
+- A started action takes priority for its duration. The player's time is the fraction of the action elapsed, including a skipped charge. A numbered `NormalAttack1`, `NormalAttack2` and so on overrides `NormalAttack`. The other slots are `ChargedAttack`, `ElementalSkill`, `ElementalBurst`, `Jump` and `Dash`. The airborne `Plunge` is a movement state. On landing `LowPlunge` and `HighPlunge` take precedence over `PlungeLanding`.
+- Absent or unreadable motion leaves the procedural path available. An unbound track is skipped. Clips with no bound tracks do not claim the pose. The mixer blends successive clips and releases its bindings on a model swap or unmount. This contract assumes a matching rig and supplies no character animation data.
 
 ## Notes
 
@@ -42,6 +75,9 @@ flowchart LR
 | `packages/genshin-engine/src/character/createPmxMesh.ts`                            | The skinned mesh: the geometry's groups, the skeleton, and the scale to metres                                                                                                      |
 | `packages/genshin-engine/src/character/createPmxSkeleton.ts`                        | Each bone nested and placed from its parent, and bound where it stands                                                                                                              |
 | `packages/genshin-engine/src/character/pose/computeCharacterPose.ts`                | The standard bones' rotations for a state, a pure function                                                                                                                          |
+| `packages/genshin-world/src/services/character/motion/createCharacterClips.ts`      | Binds local channels to the loaded skeleton                                                                                                                                         |
+| `packages/genshin-world/src/services/character/motion/createCharacterClipPlayer.ts` | Samples the current action or movement phase and releases the mixer                                                                                                                 |
+| `packages/genshin-world/src/services/character/motion/getActionClip.ts`             | Resolves the active kit action to a clip                                                                                                                                            |
 | `packages/genshin-engine/src/character/pose/createCharacterPoser.ts`                | Drives the model's bones each frame, cross-fading between states                                                                                                                    |
 | `packages/genshin-engine/src/character/checkIsPmxSphereDrawn.ts`                    | Whether a sphere mode is drawn: Multiply and Add, never Disabled or AdditionalUv                                                                                                    |
 | `packages/genshin-engine/src/character/createCharacterMaterial.ts`                  | A PMX material as the game's shader: its inputs, its outline edge, its transparency and its draw                                                                                    |
