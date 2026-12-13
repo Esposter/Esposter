@@ -66,4 +66,43 @@ describe(useResidentSpots, () => {
 
     expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.night);
   });
+
+  test("a resident spot follows ground that arrives later", () => {
+    expect.hasAssertions();
+
+    const resident: Resident = {
+      areaId: "areaId",
+      day: { position: { x: 0, z: -10 }, rotation: 0 },
+      id: "id",
+      nameTextId: "nameTextId",
+      night: { position: { x: 1, z: -10 }, rotation: 0 },
+      talkId: "talkId",
+    };
+    const regionData: RegionData = {
+      enemyCamps: [],
+      goToPlaces: [],
+      id: "id",
+      landmarks: [],
+      outcropPlaces: [],
+      residents: [resident],
+      rivers: [],
+      waterfalls: [],
+    };
+    const regionDataMap = new Map([[regionData.id, regionData]]);
+    const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
+    // The day spot is in view on the ground there is at first, so its change to night waits
+    let getGroundHeight: (x: number, z: number) => number = () => 0;
+    const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => getGroundHeight);
+    renderFrame(onBeforeRender);
+    gameClock.minutes = DAY_END_MINUTES;
+    renderFrame(onBeforeRender);
+
+    expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.day);
+
+    // The ground arrives higher, which puts the day spot out of view, so the change goes through
+    getGroundHeight = () => 20;
+    renderFrame(onBeforeRender);
+
+    expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.night);
+  });
 });
