@@ -23,7 +23,7 @@
   // The Windows build of tsrs, whose root holds the `tsgo.exe` the extension looks for; macOS and Linux start no
   // tsrs language server, since `./node_modules/tsrs/tsdk` carries no `tsgo.exe`
   // @TODO: https://github.com/oxc-project/tsrs/issues/970 — one path for every platform, once `tsrs/tsdk` carries
-  // A `tsgo.exe`
+  // a `tsgo.exe`
   "js/ts.tsdk.path": "./node_modules/@tsrs/win32-x64",
   "js/ts.updateImportsOnFileMove.enabled": "always",
   "oxc.enable": true,
