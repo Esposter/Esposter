@@ -12,7 +12,8 @@ const previousClearColor = new Color();
 // Each part's own colour and once in its normal, both unlit, each into a target framing the mesh from its axis out to
 // Its widest on either side and from its lowest point to its highest. A part with a mask is cut by it, as a leaf card
 // Is, and both faces are drawn, as the crown's cards are, each in its geometry's normal unturned on its back, as the
-// Leaf material lights it. The renderer's target and clear colour are given back as they were
+// Leaf material lights it. The renderer's target and clear colour are given back as they were once the bake returns;
+// A render that throws leaves them as the bake set them, so a caller that must recover them restores them
 export const bakeImpostor = (renderer: Renderer, parts: readonly ImpostorPart[], resolution: number): Impostor => {
   const bounds = new Box3();
   for (const { geometry } of parts) {
