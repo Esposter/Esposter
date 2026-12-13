@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 // The smallest Nuxt app the module builds: one page, one server route, a service worker written in TypeScript and a
 // Manifest icon, which the engine reads from the app's public folder
 export default defineNuxtConfig({
-  compatibilityDate: "2026-11-01",
+  compatibilityDate: "2026-12-08",
   modules: [resolve(import.meta.dirname, "../../src/module.ts")],
   pwa: {
     buildSW: { swSrc: resolve(import.meta.dirname, "service-worker/sw.ts") },

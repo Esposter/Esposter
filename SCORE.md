@@ -1,6 +1,6 @@
 # Esposter — Repository Score
 
-> Nuxt `compatibilityDate`: `2026-11-16` · Overall: **95 / 100**
+> Nuxt `compatibilityDate`: `2026-12-08` · Overall: **95 / 100**
 
 | Area                 | Score   | Notes                                                                             |
 | -------------------- | ------- | --------------------------------------------------------------------------------- |
