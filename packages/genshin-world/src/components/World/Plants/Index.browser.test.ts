@@ -3,6 +3,7 @@ import type { StorageBufferAttribute } from "three/webgpu";
 
 import PlantsScene from "#src/components/World/Plants/Index.vue";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
+import { nextFrame } from "#src/services/scene/nextFrame.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
 import { takeOne } from "@esposter/shared";
 import { createLightUniforms } from "genshin-engine";
@@ -89,9 +90,7 @@ describe("worldPlantsScene", () => {
 
     getGroundHeight.value = () => 1;
     await nextTick();
-    await new Promise((resolve) => {
-      requestAnimationFrame(resolve);
-    });
+    await nextFrame();
 
     expect(attribute.array[13]).toBe(1);
 
