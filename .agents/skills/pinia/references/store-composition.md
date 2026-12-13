@@ -32,7 +32,7 @@ Read when a store owns a slice of persisted state, when a store must notify a co
 - **Form.** One store holds the static tables, and the root fills that store before any other store starts. Each store that reads a table declares that store at its setup root and reads its refs by dot. A store takes no start argument for static data. A member built at start reads a table that already exists, so it is valid by construction and needs no placeholder and no forwarding wrapper.
 - **When.** Two or more stores read the same table, or a store's start call grows with a table it only reads.
 - **Replaces.** Start arguments that carry static data, and the wrapper that passes a store's table through a composable.
-- **Example.** `useWorldTablesStore`, in `packages/genshin-world/src/store/session/tables.ts`, holds the game's tables as computeds. Its getter throws before the session root's `fill` runs, so no store reads an empty table, and the root fills it before any other store starts. Its consumers still take most of those tables as arguments, so reading them by dot is pending [pending: architecture-scene-components task 1.5].
+- **Example.** `useWorldTablesStore`, in `packages/genshin-world/src/store/session/tables.ts`, holds the game's tables as computeds. Its getter throws before the session root's `setTables` runs, so no store reads an empty table, and the root fills it before any other store starts. Its consumers still take most of those tables as arguments, so reading them by dot is pending [pending: architecture-scene-components task 1.5].
 
 ## The composition root holds no wiring
 
