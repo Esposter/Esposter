@@ -113,13 +113,13 @@ A scenario SHALL run its commands in order, show each result, and stop at the fi
 
 ### Requirement: The stats overlay reads the renderer's counters
 
-The stats overlay SHALL show the median frame time over the last sixty frames, the draw calls and the triangles, and SHALL hide when toggled off.
+The stats overlay SHALL show the median and longest frame intervals over the last sixty frames and the latest frame's draw calls and triangles, and SHALL hide when toggled off.
 
 #### Scenario: Overlay shows the counters
 
 - **GIVEN** the world is running
 - **WHEN** the owner enters `stat on`
-- **THEN** the overlay shows the frame time, draw calls and triangles
+- **THEN** the overlay shows the median and maximum frame intervals, draw calls and triangles
 
 #### Scenario: Toggle hides it
 

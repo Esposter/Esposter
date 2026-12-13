@@ -303,7 +303,7 @@ describe(createDevRegistry, () => {
   test("a renderer is read while the handle that holds it is registered", () => {
     expect.hasAssertions();
 
-    const renderer = { info: { render: { calls: 0, triangles: 0 } } };
+    const renderer = { info: { render: { drawCalls: 0, triangles: 0 } } };
     const registry = createDevRegistry();
     const dispose = registry.register({ commands: [], renderer: () => renderer, variables: [] });
     const registered = registry.getRenderer();
@@ -316,8 +316,8 @@ describe(createDevRegistry, () => {
   test("disposing the newest renderer falls back to the one registered before it", () => {
     expect.hasAssertions();
 
-    const earlier = { info: { render: { calls: 1, triangles: 1 } } };
-    const later = { info: { render: { calls: 2, triangles: 2 } } };
+    const earlier = { info: { render: { drawCalls: 1, triangles: 1 } } };
+    const later = { info: { render: { drawCalls: 2, triangles: 2 } } };
     const registry = createDevRegistry();
     registry.register({ commands: [], renderer: () => earlier, variables: [] });
     const disposeLater = registry.register({ commands: [], renderer: () => later, variables: [] });
