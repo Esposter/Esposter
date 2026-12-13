@@ -38,7 +38,7 @@ So a cut is made in this order, and each step is judged by the lines it leaves b
 3. **Cut a group only when it has fewer inputs than statements.** A group with a short options list (a handful of values)
    and a name that says one feature is a composable; a group whose list runs to twenty values is the root's wiring under
    another name. The root that stays long because of its arguments is the integration root the form allows, and it is
-   dated with that reading.
+   accepted on that reading.
 4. **A root's size is not cut by moving a call**; a call is moved when its state and its handlers move with it.
 
 ## A layer that forwards is not a cut
