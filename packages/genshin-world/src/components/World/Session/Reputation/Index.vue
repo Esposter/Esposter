@@ -1,17 +1,15 @@
 <script setup lang="ts">
 import ReputationScreen from "#src/components/Reputation/Screen/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-interface Props {
-  // The world's seeded random source, which a bounty taken draws its target from
-  random: () => number;
-}
-
-defineProps<Props>();
+// The world's seeded random source, which a bounty taken draws its target from, is the combat's kit's
+const worldCombatStore = useWorldCombatStore();
+const { kitContext } = worldCombatStore;
 const worldReputationStore = useWorldReputationStore();
 const {
   reputation,
@@ -41,7 +39,7 @@ const { gameText, materialDataMap, nameText } = storeToRefs(worldTablesStore);
     :offer-title="reputationOfferTitle"
     :progress="reputation"
     :reputation="reputationCity"
-    @accept="acceptReputationOffer(random)"
+    @accept="acceptReputationOffer(kitContext.random)"
     @close="closeScreen()"
   />
 </template>

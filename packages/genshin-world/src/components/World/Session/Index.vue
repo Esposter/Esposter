@@ -1294,7 +1294,7 @@ useWorldSaveSync({
       "
       @end="endTalk()"
     />
-    <WorldSessionReputation :random="kitContext.random" />
+    <WorldSessionReputation />
     <GcgSession
       v-if="screenKind === ScreenKind.GcgDuel && gcgGameId !== undefined"
       :game-data-base-url
@@ -1365,18 +1365,9 @@ useWorldSaveSync({
       :name-text
       @choose="(towerBuffId) => chooseAbyssBenediction(towerBuffId)"
     />
-    <WorldSessionCooking :random="kitContext.random" />
-    <WorldSessionCrafting
-      :artifact-main-affix-pools
-      :artifact-rarity-data-map
-      :get-character-name
-      :random="kitContext.random"
-      :reliquary-piece-entry-map
-      :reliquary-sets
-      :resin-param
-      :stat-tables
-    />
-    <WorldSessionForge :random="kitContext.random" :resin-param :stat-tables />
+    <WorldSessionCooking />
+    <WorldSessionCrafting :get-character-name />
+    <WorldSessionForge />
     <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
   </div>
 </template>

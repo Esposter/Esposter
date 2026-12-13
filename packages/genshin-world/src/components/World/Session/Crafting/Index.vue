@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import type { WorldTables } from "#src/models/world/WorldTables";
-
 import CraftingScreen from "#src/components/Crafting/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
+import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -13,24 +12,15 @@ import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
-interface Props extends Pick<
-  WorldTables,
-  | "artifactMainAffixPools"
-  | "artifactRarityDataMap"
-  | "reliquaryPieceEntryMap"
-  | "reliquarySets"
-  | "resinParam"
-  | "statTables"
-> {
+interface Props {
   // A character's name in the reader's language, which each crafter is named by
   getCharacterName: (characterId: number) => string;
-  // The world's seeded random source, which each craft's talent draws from
-  random: () => number;
 }
 
-const { artifactMainAffixPools, artifactRarityDataMap, getCharacterName, reliquarySets } = defineProps<Props>();
-// The tables the Mystic Offering rolls its strongbox's artifact from, the same ones the chests draw from
-const artifactDropTables = { artifactMainAffixPools, artifactRarityDataMap, reliquarySets };
+const { getCharacterName } = defineProps<Props>();
+// The world's seeded random source, which each craft's talent draws from, is the combat's kit's
+const worldCombatStore = useWorldCombatStore();
+const { kitContext } = worldCombatStore;
 // The bench's progress and its counts are the crafting store's, the party's crafters are the party's, and the rank, the
 // Recipes and the bag are read as the bench opens
 const worldCraftingStore = useWorldCraftingStore();
@@ -43,7 +33,24 @@ const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const worldTablesStore = useWorldTablesStore();
 const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
-const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const {
+  artifactMainAffixPools,
+  artifactRarityDataMap,
+  gameText,
+  itemRooms,
+  materialDataMap,
+  nameText,
+  reliquaryPieceEntryMap,
+  reliquarySets,
+  resinParam,
+  statTables,
+} = storeToRefs(worldTablesStore);
+// The tables the Mystic Offering rolls its strongbox's artifact from, the same ones the chests draw from
+const artifactDropTables = {
+  artifactMainAffixPools: artifactMainAffixPools.value,
+  artifactRarityDataMap: artifactRarityDataMap.value,
+  reliquarySets: reliquarySets.value,
+};
 const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
 // The party's crafters, each named by the game's text, and the one on the field, who is picked as the bench opens
 const crafting = computed(() =>
@@ -67,7 +74,7 @@ const crafting = computed(() =>
     :name-text
     :now="worldNow"
     :progress="craftingProgress"
-    :random
+    :random="kitContext.random"
     :recipes="records.craftingRecipes"
     :reliquary-piece-entry-map
     :resin-param

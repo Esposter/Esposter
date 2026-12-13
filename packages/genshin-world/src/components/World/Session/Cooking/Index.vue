@@ -4,17 +4,15 @@ import CookingScreen from "#src/components/Cooking/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-interface Props {
-  // The world's seeded random source, which the dish's quality and the talent's roll draw from
-  random: () => number;
-}
-
-defineProps<Props>();
+// The world's seeded random source, which the dish's quality and the talent's roll draw from, is the combat's kit's
+const worldCombatStore = useWorldCombatStore();
+const { kitContext } = worldCombatStore;
 // The stove's cooking screen and the processing bench's screen, opened over the world. The recipes, the progress
 // And the jobs are the cooking store's, whose recipes are read once the world is ready, the talents are the records'
 // Read as the screens open, and the bag is the session's
@@ -41,7 +39,7 @@ const { inventory } = storeToRefs(worldSessionStore);
     :item-rooms
     :material-data-map
     :name-text
-    :random
+    :random="kitContext.random"
     :recipes="openCookingRecipes"
     :talent="records.cookingTalents[activeCharacterId]"
     @close="closeScreen()"

@@ -1,22 +1,18 @@
 <script setup lang="ts">
-import type { WorldTables } from "#src/models/world/WorldTables";
-
 import ForgeScreen from "#src/components/Forge/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldForgeStore } from "#src/store/economy/forge";
+import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-interface Props extends Pick<WorldTables, "resinParam" | "statTables"> {
-  // The world's seeded random source, which each forged item's talent draws from
-  random: () => number;
-}
-
-defineProps<Props>();
+// The world's seeded random source, which each forged item's talent draws from, is the combat's kit's
+const worldCombatStore = useWorldCombatStore();
+const { kitContext } = worldCombatStore;
 const worldForgeStore = useWorldForgeStore();
 const { forgeAmount, forgeDefinitions, forgeNow, forgeProgress, forgeRecipeId, forgeRecipes, forgeTab, forgeWeapons } =
   storeToRefs(worldForgeStore);
@@ -29,7 +25,7 @@ const { closeScreen, records, screenKind } = useWorldScreenContext();
 const worldSessionStore = useWorldSessionStore();
 const worldTablesStore = useWorldTablesStore();
 const { events, setInventory, setWallet } = worldSessionStore;
-const { gameText, itemRooms, materialDataMap, nameText } = storeToRefs(worldTablesStore);
+const { gameText, itemRooms, materialDataMap, nameText, resinParam, statTables } = storeToRefs(worldTablesStore);
 const { inventory, wallet } = storeToRefs(worldSessionStore);
 </script>
 
@@ -53,7 +49,7 @@ const { inventory, wallet } = storeToRefs(worldSessionStore);
     :names="nameText"
     :now="forgeNow"
     :party-character-ids="deployedCharacterIds"
-    :random
+    :random="kitContext.random"
     :recipes="forgeRecipes"
     :resin-param
     :wallet
