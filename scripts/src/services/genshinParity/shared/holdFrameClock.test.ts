@@ -2,7 +2,7 @@ import { PARITY_FRAME_MS, PARITY_WORLD_START_MS } from "#src/services/genshinPar
 import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-describe("holdFrameClock", () => {
+describe(holdFrameClock, () => {
   // The machine's clock reads a different instant, which the held world must not read
   const MACHINE_MS = 9_999_999;
   const machineTemporal = {
