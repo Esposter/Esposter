@@ -294,7 +294,7 @@ describe(useWorldRecordsStore, () => {
     await nextTick();
     worldScreenStore.screenKind = ScreenKind.Inventory;
     await nextTick();
-    pendingRead.reject(new Error("unreadable recipes"));
+    pendingRead.reject(new Error(" "));
     await flushReads();
 
     expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
@@ -305,7 +305,7 @@ describe(useWorldRecordsStore, () => {
 
     startTestWorldSession({ gameDataBaseUrl });
     vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.mocked(readCraftingRecipes).mockRejectedValueOnce(new Error("unreadable recipes"));
+    vi.mocked(readCraftingRecipes).mockRejectedValueOnce(new Error(" "));
     const records = startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Crafting;
