@@ -69,6 +69,7 @@ flowchart TD
 | `packages/genshin-world/src/models/world/TerrainWorkerFailure.ts`              | What a worker answers a tile it could not build with: the tile's key                              |
 | `packages/genshin-world/src/models/world/TerrainWorkerGround.ts`               | The records a worker is loaded with before its first tile                                         |
 | `packages/genshin-world/src/composables/useFloatingOrigin.ts`                  | The shift applied to the camera, its controls and the world's group                               |
+| `packages/genshin-world/src/components/World/OriginGroup/Index.vue`            | The group every placed thing stands in, moved directly by the shift                               |
 | `packages/genshin-world/src/services/windrise/createWindriseTerrainOptions.ts` | The quadtree: tile size, levels, ranges, the box of Windrise's base and every laid ground         |
 | `packages/genshin-engine/src/terrain/createTerrainShapeHeight.ts`              | A ground composed in layers: hills, sharp features and residual                                   |
 | `packages/genshin-world/src/services/world/createWorldHeight.ts`               | The world's ground: Windrise's base, plateaus summed on it, each piece its outline's surface      |
