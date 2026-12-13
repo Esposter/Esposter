@@ -6,7 +6,7 @@ import { join } from "node:path";
 export const SCENE_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
 // The scenes the bench times: the page's bench reads the scene context a screen's scene hands up once it has drawn,
 // Which every scene here does
-export const SCENE_BENCH_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
+export const SCENE_BENCH_SCREENS: readonly string[] = SCENE_SCREENS;
 // A scene is drawn at the window's full size, the one a screen is judged at
 export const SCENE_WIDTH = 1920;
 export const SCENE_HEIGHT = 1080;
