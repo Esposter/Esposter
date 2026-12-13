@@ -244,7 +244,7 @@ Task 1.5 measured the root on `ai/queue` at `49054ffa73`, before any concern mov
 
 | Concern                                                                             | Script lines | Template lines | Keys fed                                         |
 | :---------------------------------------------------------------------------------- | -----------: | -------------: | :----------------------------------------------- |
-| Save sync: the save read, `useWorldSave`, `useWorldSaveSync`                        |           95 |              0 | 59 (57 state, 2 callbacks)                       |
+| Save sync: the save read, `useWorldSaveSync`                                        |           95 |              0 | 59 (57 state, 2 callbacks)                       |
 | Frame loop: `useWorldFrameStore`                                                    |           33 |              0 | 30                                               |
 | Interaction dispatch: `useWorldInteractionStore`                                    |           29 |              0 | 26                                               |
 | Interactables: `useWorldInteractables`                                              |           23 |              0 | 17                                               |
