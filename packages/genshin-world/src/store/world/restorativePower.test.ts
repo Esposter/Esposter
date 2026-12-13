@@ -10,6 +10,7 @@ import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { storeToRefs } from "pinia";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { nextTick } from "vue";
 
@@ -32,7 +33,7 @@ describe(useWorldRestorativePowerStore, () => {
 
     stop();
     // Another landmark's unlock changes the set a listener left behind would count the statue from again
-    activateLandmark("a");
+    activateLandmark(v7());
     await nextTick();
 
     expect(resonatedRegionIds.value).toStrictEqual([]);
