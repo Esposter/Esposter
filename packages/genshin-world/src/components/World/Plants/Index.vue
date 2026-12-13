@@ -158,15 +158,15 @@ watch(
       writeInstanceMatrices(attribute, placeMatrices(prefabs, factor, groundHeight));
   },
 );
-// Every batch's pass runs each frame, its clip matrix taken from the camera the frame draws with, as the grass's is
+// All batches share the camera transform. The cull reuses its survivors until its inputs move.
+const clipFromWorld = new Matrix4();
 useSceneFrame(({ camera: activeCamera }) => {
   if (!oakImpostor) bakeOakImpostor(renderer);
   if (!activeCamera) return;
   eye.value.copy(activeCamera.position).add(origin);
+  clipFromWorld.multiplyMatrices(activeCamera.projectionMatrix, activeCamera.matrixWorldInverse);
   for (const { clipFromModel, culling, mesh } of batches) {
-    clipFromModel.value
-      .multiplyMatrices(activeCamera.projectionMatrix, activeCamera.matrixWorldInverse)
-      .multiply(mesh.matrixWorld);
+    clipFromModel.value.multiplyMatrices(clipFromWorld, mesh.matrixWorld);
     culling.cull(renderer);
   }
 });

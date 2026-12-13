@@ -1,10 +1,12 @@
 import type { InstanceCulling } from "#src/models/culling/InstanceCulling";
 import type { PlantCullingOptions } from "#src/models/culling/PlantCullingOptions";
+import type { Renderer } from "three/webgpu";
 
 import { CULLING_MATRIX_COLUMN_COUNT } from "#src/culling/constants";
 import { createFrustumVisibility } from "#src/culling/createFrustumVisibility";
 import { createInstanceCulling } from "#src/culling/createInstanceCulling";
 import { createInstanceMatrixNode } from "#src/culling/createInstanceMatrixNode";
+import { Matrix4, Vector3 } from "three";
 import { distance, max, step, vec4 } from "three/tsl";
 
 // The cull of one kind of plant, the grass cull's own pass over each place's matrix: a place is drawn when its base
@@ -27,7 +29,7 @@ export const createPlantCulling = ({
     [0, middle, halfWidth],
     [0, middle, -halfWidth],
   ];
-  return createInstanceCulling({
+  const pass = createInstanceCulling({
     count: attribute.count / CULLING_MATRIX_COLUMN_COUNT,
     indexCount,
     isVisible: (instance) => {
@@ -39,4 +41,27 @@ export const createPlantCulling = ({
       return isInView.mul(isNear);
     },
   });
+  // The indirect count and survivor list stay on the GPU. Only a new view or a placement upload changes membership.
+  const previousClip = new Matrix4();
+  const previousEye = new Vector3();
+  let previousRenderer: Renderer | undefined;
+  let previousVersion = -1;
+  return {
+    ...pass,
+    cull: (renderer) => {
+      if (
+        renderer === previousRenderer &&
+        attribute.version === previousVersion &&
+        previousEye.equals(eye.value) &&
+        previousClip.equals(clipFromModel.value)
+      )
+        return;
+
+      pass.cull(renderer);
+      previousRenderer = renderer;
+      previousVersion = attribute.version;
+      previousEye.copy(eye.value);
+      previousClip.copy(clipFromModel.value);
+    },
+  };
 };
