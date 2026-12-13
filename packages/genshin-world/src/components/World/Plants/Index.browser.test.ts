@@ -29,6 +29,11 @@ vi.mock(import("genshin-engine"), async (importOriginal) => {
 });
 
 describe("worldPlantsScene", () => {
+  const treeGeometryCache = {
+    dispose: vi.fn<() => void>(),
+    get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
+  };
+
   test("the plants' group attaches to the canvas's scene and detaches when it unmounts", async () => {
     expect.hasAssertions();
 
@@ -40,10 +45,7 @@ describe("worldPlantsScene", () => {
         plants: [],
         rampTexture: new DataTexture(),
         surfaces: createWindriseSurfaces(),
-        treeGeometryCache: {
-          dispose: vi.fn<() => void>(),
-          get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
-        },
+        treeGeometryCache,
       }),
     );
     const groups = scene.children.filter((child): child is Group => child instanceof Group);
@@ -62,10 +64,6 @@ describe("worldPlantsScene", () => {
     // The ground is a new function each time a height it gives changes, as the world's is
     const getGroundHeight = shallowRef<() => number>(() => 0);
     const plants = [{ name: "Grass", places: [{ position: { x: 0, z: 0 }, rotation: 0, scale: [1, 1, 1] }] }];
-    const treeGeometryCache = {
-      dispose: vi.fn<() => void>(),
-      get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
-    };
     const { screen } = await mountScene(
       h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
       h(

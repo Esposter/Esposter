@@ -11,26 +11,28 @@ import { assert, describe, expect, test, vi } from "vitest";
 import { h } from "vue";
 
 describe("worldLandmarkStatueScene", () => {
+  const landmark: StatueLandmark = {
+    areaId: "areaId",
+    heightOffset: 1,
+    id: "id",
+    kind: LandmarkKind.StatueOfTheSeven,
+    position: { x: 0, z: 0 },
+    rotation: 0,
+  };
+  const partMaterial = createToonMaterial({
+    color: "#ffffff",
+    lightUniforms: createLightUniforms(),
+    rampTexture: new DataTexture(),
+  });
+
   test("the statue's group attaches to the canvas's scene at its place and detaches when it unmounts", async () => {
     expect.hasAssertions();
 
-    const landmark: StatueLandmark = {
-      areaId: "areaId",
-      heightOffset: 1,
-      id: "id",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
     const { scene, screen } = await mountScene(
       h(StatueScene, {
         getGroundHeight: () => 0,
         landmark,
-        partMaterial: createToonMaterial({
-          color: "#ffffff",
-          lightUniforms: createLightUniforms(),
-          rampTexture: new DataTexture(),
-        }),
+        partMaterial,
         statue: { parts: [] },
         surfaces: createWindriseSurfaces(),
       }),
@@ -49,14 +51,6 @@ describe("worldLandmarkStatueScene", () => {
   test("the statue's parts attach to the group with each part inside, the parts cast and receive shadows, and each part's geometry is disposed exactly once when it unmounts", async () => {
     expect.hasAssertions();
 
-    const landmark: StatueLandmark = {
-      areaId: "areaId",
-      heightOffset: 1,
-      id: "id",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
     const [shaft] = createWindriseStatue().parts;
 
     assert.exists(shaft);
@@ -65,11 +59,7 @@ describe("worldLandmarkStatueScene", () => {
       h(StatueScene, {
         getGroundHeight: () => 0,
         landmark,
-        partMaterial: createToonMaterial({
-          color: "#ffffff",
-          lightUniforms: createLightUniforms(),
-          rampTexture: new DataTexture(),
-        }),
+        partMaterial,
         statue: { parts: [shaft, { ...shaft, part: "Head" }] },
         surfaces: createWindriseSurfaces(),
       }),

@@ -16,27 +16,33 @@ import { describe, expect, test } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 describe("worldLandmarksScene", () => {
+  const offering: OfferingLandmark = {
+    id: "id",
+    kind: LandmarkKind.Offering,
+    offeringKind: OfferingKind.MemoryCore,
+    position: { x: 0, z: 0 },
+  };
+  const offeringRegion: LoadedRegion = {
+    enemyCamps: [],
+    goToPlaces: [],
+    id: "id",
+    landmarks: [offering],
+    outcropPlaces: [],
+    regionPalettes: {},
+    residents: [],
+    rivers: [],
+    waterfalls: [],
+  };
+  const statue = { parts: [] };
+  const treeGeometryCache = {
+    dispose: () => undefined,
+    get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
+  };
+
   test("each landmark's group attaches under the landmarks' group with its family marked and its piece inside, and the landmarks detach when they unmount", async () => {
     expect.hasAssertions();
 
     const family = " ";
-    const offering: OfferingLandmark = {
-      id: "id",
-      kind: LandmarkKind.Offering,
-      offeringKind: OfferingKind.MemoryCore,
-      position: { x: 0, z: 0 },
-    };
-    const region: LoadedRegion = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: "id",
-      landmarks: [offering],
-      outcropPlaces: [],
-      regionPalettes: {},
-      residents: [],
-      rivers: [],
-      waterfalls: [],
-    };
     const { scene, screen } = await mountScene(
       h(WorldLandmarksScene, {
         getGroundHeight: () => 0,
@@ -45,14 +51,11 @@ describe("worldLandmarksScene", () => {
         landmarkCollider: createLandmarkCollider(),
         lightUniforms: createLightUniforms(),
         rampTexture: new DataTexture(),
-        regionDataMap: new Map([[region.id, region]]),
+        regionDataMap: new Map([[offeringRegion.id, offeringRegion]]),
         sceneExportMap: new Map(),
-        statue: { parts: [] },
+        statue,
         surfaces: createWindriseSurfaces(),
-        treeGeometryCache: {
-          dispose: () => undefined,
-          get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
-        },
+        treeGeometryCache,
         windUniforms: createWindUniforms(),
       }),
     );
@@ -74,36 +77,14 @@ describe("worldLandmarksScene", () => {
   test("a landmark and its collider follow the ground that arrives after them", async () => {
     expect.hasAssertions();
 
-    const offering: OfferingLandmark = {
-      id: "id",
-      kind: LandmarkKind.Offering,
-      offeringKind: OfferingKind.MemoryCore,
-      position: { x: 0, z: 0 },
-    };
-    const region: LoadedRegion = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: "id",
-      landmarks: [offering],
-      outcropPlaces: [],
-      regionPalettes: {},
-      residents: [],
-      rivers: [],
-      waterfalls: [],
-    };
     // The ground is a new function each time a height it gives changes, as the world's is
     const getGroundHeight = shallowRef<() => number>(() => 0);
     const landmarkCollider = createLandmarkCollider();
     const lightUniforms = createLightUniforms();
     const rampTexture = new DataTexture();
-    const regionDataMap = new Map([[region.id, region]]);
+    const regionDataMap = new Map([[offeringRegion.id, offeringRegion]]);
     const sceneExportMap = new Map();
-    const statue = { parts: [] };
     const surfaces = createWindriseSurfaces();
-    const treeGeometryCache = {
-      dispose: () => undefined,
-      get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
-    };
     const windUniforms = createWindUniforms();
     const { screen } = await mountScene(
       h(
@@ -173,12 +154,7 @@ describe("worldLandmarksScene", () => {
     const rampTexture = new DataTexture();
     const regionDataMap = new Map([[region.id, region]]);
     const sceneExportMap = new Map();
-    const statue = { parts: [] };
     const surfaces = createWindriseSurfaces();
-    const treeGeometryCache = {
-      dispose: () => undefined,
-      get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
-    };
     const windUniforms = createWindUniforms();
     const { screen } = await mountScene(
       h(
