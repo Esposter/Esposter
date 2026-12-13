@@ -9,6 +9,9 @@ import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
 describe(useWorldSessionStore, () => {
+  const SAVED_INVENTORY: Inventory = { ...EMPTY_INVENTORY, nextId: 1 };
+  const SAVED_WALLET = { ...EMPTY_WALLET, [Currency.Primogem]: 1 };
+
   test("reads the context it started with", () => {
     expect.hasAssertions();
 
@@ -33,12 +36,10 @@ describe(useWorldSessionStore, () => {
   test("starts from the saved bag and wallet", () => {
     expect.hasAssertions();
 
-    const inventory: Inventory = { ...EMPTY_INVENTORY, nextId: 1 };
-    const wallet = { ...EMPTY_WALLET, [Currency.Primogem]: 1 };
-    const worldSessionStore = startTestWorldSession({}, { inventory, wallet });
+    const worldSessionStore = startTestWorldSession({}, { inventory: SAVED_INVENTORY, wallet: SAVED_WALLET });
 
-    expect(worldSessionStore.inventory).toStrictEqual(inventory);
-    expect(worldSessionStore.wallet).toStrictEqual(wallet);
+    expect(worldSessionStore.inventory).toStrictEqual(SAVED_INVENTORY);
+    expect(worldSessionStore.wallet).toStrictEqual(SAVED_WALLET);
   });
 
   test("announces a bag change to the systems that react to it", () => {
@@ -59,14 +60,12 @@ describe(useWorldSessionStore, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startTestWorldSession();
-    const inventory: Inventory = { ...EMPTY_INVENTORY, nextId: 1 };
-    const wallet = { ...EMPTY_WALLET, [Currency.Primogem]: 1 };
     const { applyDestruction } = worldSessionStore;
 
-    applyDestruction({ inventory, wallet });
+    applyDestruction({ inventory: SAVED_INVENTORY, wallet: SAVED_WALLET });
 
-    expect(worldSessionStore.inventory).toStrictEqual(inventory);
-    expect(worldSessionStore.wallet).toStrictEqual(wallet);
+    expect(worldSessionStore.inventory).toStrictEqual(SAVED_INVENTORY);
+    expect(worldSessionStore.wallet).toStrictEqual(SAVED_WALLET);
   });
 
   test("stops clean, so a second session starts from nothing", () => {

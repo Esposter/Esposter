@@ -74,6 +74,7 @@ describe(useWorldCommissionsStore, () => {
   // The epoch is eight in the morning in the server's zone, four hours past that day's 04:00 reset, whatever the
   // Reader's zone
   const todayReset = Temporal.Instant.fromEpochMilliseconds(0).subtract({ hours: GAME_DAY_START_HOUR });
+  const UNDEALT_DAY = { claimedCommissionIds: [], dealtAt: todayReset, dealtCommissions: [], isBonusClaimed: false };
   const afterReset = todayReset.add({ hours: 1 });
   const nextReset = todayReset.add({ hours: 24 });
   const baseCommissions = { savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: LONG_TERM_MAJOR_VERSION } };
@@ -86,16 +87,7 @@ describe(useWorldCommissionsStore, () => {
   ) => {
     const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: "", getWorldNow, worldNow });
     startTestAdventureRank(RANK);
-    const commissions = startCommissions({
-      ...baseCommissions,
-      savedCommissionDay: {
-        claimedCommissionIds: [],
-        dealtAt: todayReset,
-        dealtCommissions: [],
-        isBonusClaimed: false,
-      },
-      savedEncounterPoints,
-    });
+    const commissions = startCommissions({ ...baseCommissions, savedCommissionDay: UNDEALT_DAY, savedEncounterPoints });
     worldSessionStore.markWorldReady();
     return { ...commissions, events: worldSessionStore.events };
   };
@@ -171,12 +163,7 @@ describe(useWorldCommissionsStore, () => {
     worldQuestsStore.questProgressMap = new Map([[heldQuest.id, { objectiveCounts: [0], stepIndex: 0 }]]);
     const { commissionDay } = startCommissions({
       ...baseCommissions,
-      savedCommissionDay: {
-        claimedCommissionIds: [],
-        dealtAt: todayReset,
-        dealtCommissions: [],
-        isBonusClaimed: false,
-      },
+      savedCommissionDay: UNDEALT_DAY,
       savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
     });
     worldSessionStore.markWorldReady();
@@ -321,12 +308,7 @@ describe(useWorldCommissionsStore, () => {
     vi.mocked(readCommissionSlices).mockReturnValueOnce(slicesRead.promise);
     const { commissionSlice } = startCommissions({
       ...baseCommissions,
-      savedCommissionDay: {
-        claimedCommissionIds: [],
-        dealtAt: todayReset,
-        dealtCommissions: [],
-        isBonusClaimed: false,
-      },
+      savedCommissionDay: UNDEALT_DAY,
       savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
     });
     worldSessionStore.markWorldReady();

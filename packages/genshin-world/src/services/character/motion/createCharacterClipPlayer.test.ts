@@ -9,6 +9,8 @@ import { LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
 import { Bone, Skeleton, SkinnedMesh } from "three";
 import { assert, describe, expect, test } from "vitest";
 
+const TARGETING_AREA = { angle: 1, height: 1, radius: 1 };
+
 const clip = (end: number) => ({
   bones: {
     a: {
@@ -59,7 +61,7 @@ describe(createCharacterClipPlayer, () => {
     expect.hasAssertions();
 
     const { bone, player } = createFixture({ Idle: clip(1), NormalAttack: clip(2), NormalAttack2: clip(4) });
-    const first: KitAction = { hits: [], seconds: 2, targetingArea: { angle: 1, height: 1, radius: 1 } };
+    const first: KitAction = { hits: [], seconds: 2, targetingArea: TARGETING_AREA };
     const second = { ...first };
     const kit = { normalAttacks: [first, second] } as Kit;
     const phase = { state: LocomotionState.Idle, stateSeconds: 0 };
@@ -85,7 +87,7 @@ describe(createCharacterClipPlayer, () => {
     expect.hasAssertions();
 
     const { bone, player } = createFixture({ Fall: clip(2), HighPlunge: clip(4) });
-    const highPlunge: KitAction = { hits: [], seconds: 1, targetingArea: { angle: 1, height: 1, radius: 1 } };
+    const highPlunge: KitAction = { hits: [], seconds: 1, targetingArea: TARGETING_AREA };
     const kit = { highPlunge, normalAttacks: [] as KitAction[] } as Kit;
     const phase = { state: LocomotionState.Fall, stateSeconds: 0.5 };
     player.update(phase, createKitState(), kit, 1);
