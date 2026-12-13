@@ -9,16 +9,16 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: e432ba77b5
-- Node: v26.13.1
-- OS: darwin 27.0.0 (arm64)
-- CPU: Apple M1 × 8
-- RAM: 16.0 GiB
+- Commit: 0a9b971aec
+- Node: v26.15.0
+- OS: win32 10.0.19045 (x64)
+- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
+- RAM: 31.9 GiB
 
 ## a read of the session's context > read one thousand times
 
-| task                     | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
-| ------------------------ | ------- | --------- | ------ | -------- | ------- |
-| a ref                    | 1.00×   | 0.2917    | ±2.29% | 0.3122   | 10      |
-| a store's getter         | 0.67×   | 0.4366    | ±3.26% | 0.4755   | 10      |
-| a field of a store's ref | 0.44×   | 0.6577    | ±2.96% | 0.7243   | 10      |
+| task                     | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| ------------------------ | ------- | --------- | ------- | -------- | ------- |
+| a ref                    | 1.00×   | 0.0090    | ±2.28%  | 0.0097   | 10      |
+| a store's getter         | 0.054×  | 0.1656    | ±1.13%  | 0.1707   | 10      |
+| a field of a store's ref | 0.019×  | 0.4656    | ±10.57% | 0.5788   | 10      |
