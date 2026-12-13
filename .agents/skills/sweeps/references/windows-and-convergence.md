@@ -52,7 +52,7 @@ A sitting loads a unit once and judges it against each question whose `Scope` ho
 
 ## Sampled clean
 
-`pnpm ai:sweep:sample` draws the next sample: thirty open cells per question, or every one where a question holds fewer, taken by units with the rarest question first, each unit printed with the questions it is judged for. A sample sitting runs these steps in order, with one directory for its batch files and the readers' output, and one for the fixers':
+`pnpm ai:sweep:sample` draws the next sample: thirty open cells per question, or every one where a question holds fewer, in the same seeded unit order. Each question takes its own first thirty eligible units. Only then does the command group shared reads, rarest question first. Counting every unit drawn for a narrow question toward a wider question would overrepresent their overlap. A sample sitting runs these steps in order, with one directory for its batch files and the readers' output, and one for the fixers':
 
 1. `pnpm ai:sweep:sample > sample.txt`: the draw, saved to a file.
 2. `pnpm ai:sweep:batch sample.txt <directory>`: batch files `01.txt`, `02.txt`…, each holding whole units up to twenty judgements (`--judgements`).

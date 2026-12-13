@@ -9,6 +9,21 @@ const getOpenUnits = (start: number, end: number): UnitCoverage[] =>
   Array.from({ length: end - start }, (_cell, index) => ({ state: UnitState.Open, unit: `\`u${start + index}\`` }));
 
 describe(getLedgerSample, () => {
+  test("adding a narrower question leaves the wider question's draw unchanged", () => {
+    expect.hasAssertions();
+
+    const wide = { ledger: "wide", units: getOpenUnits(0, 40) };
+    const alone = getLedgerSample([wide], "seed", 10);
+    const together = getLedgerSample([wide, { ledger: "narrow", units: getOpenUnits(0, 10) }], "seed", 10);
+
+    expect(
+      together
+        .filter(({ ledgers }) => ledgers.includes("wide"))
+        .map(({ unit }) => unit)
+        .sort(),
+    ).toStrictEqual(alone.map(({ unit }) => unit).sort());
+  });
+
   test("draws thirty cells for each question holding thirty, rarest question first", () => {
     expect.hasAssertions();
 
