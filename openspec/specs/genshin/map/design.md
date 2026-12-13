@@ -6,16 +6,16 @@ The game's map opens on M and is how a player crosses the continent: they choose
 
 ```mermaid
 flowchart TD
-  M["M, or the HUD's minimap"] --> SCR["The screen kind becomes Map, which holds the world as a menu does"]
-  SCR --> OV["The overlay: the map on the player, its names, pointer and controls"]
+  M["M, or the HUD's minimap"] --> SCR["Map screen<br/>holds the world as a menu does"]
+  SCR --> OV["Overlay<br/>the map on the player, its names, pointer and controls"]
   REG["Every region's landmarks file, read once"] --> LM["The landmarks a jump lands at"]
   LM --> OV
-  OV -->|"a landmark chosen, on the map or in the jump list"| PANEL["The teleport panel: the area's name, its kind and Teleport"]
-  PANEL -->|"Teleport"| POSE["The jump's pose: the landmark's arrival, facing its turn"]
+  OV -->|"a landmark chosen, on the map or in the jump list"| PANEL["Teleport panel<br/>the area's name, its kind and Teleport"]
+  PANEL -->|"Teleport"| POSE["The jump's pose<br/>the landmark's arrival, facing its turn"]
   POSE --> CLOSE["The map closes to the world"]
-  CLOSE --> FADE["The screen fades to the loading screen's pale grey"]
-  FADE -->|"the fade covers the view"| PLACE["The character placed on the ground there, the camera behind it"]
-  PLACE --> HOLD["The veil holds until the regions the camera stands in have settled"]
+  CLOSE --> FADE["Fade<br/>to the loading screen's pale grey"]
+  FADE -->|"the fade covers the view"| PLACE["Character placed on the ground<br/>the camera behind it"]
+  PLACE --> HOLD["Veil holds<br/>until the camera's regions have settled"]
   HOLD -->|"settled, a failed read counting"| IN["The screen fades back in"]
 ```
 

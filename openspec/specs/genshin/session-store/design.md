@@ -6,9 +6,9 @@ The world session's shared state lives in Pinia stores rather than in its root: 
 
 ```mermaid
 flowchart TD
-  Screen["World screen (loads the tables, mounts the session)"] --> Session["Session root"]
-  Session -->|"start on setup, stop on unmount"| SessionStore["Session store: context, events, bag, wallet"]
-  FeatureStores["Feature stores: mail, quests, adventure rank, ..."] -->|"read"| SessionStore
+  Screen["World screen<br/>loads the tables, mounts the session"] --> Session["Session root"]
+  Session -->|"start on setup, stop on unmount"| SessionStore["Session store<br/>context, events, bag, wallet"]
+  FeatureStores["Feature stores<br/>mail, quests, adventure rank, ..."] -->|"read"| SessionStore
   Session -->|"mounts the pages, reads the stores for the save"| FeatureStores
   Frame["Per-frame state"] -.->|"stays out of the stores"| SessionStore
 ```

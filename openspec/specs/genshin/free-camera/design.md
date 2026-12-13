@@ -4,8 +4,8 @@ Photo mode's camera is the follow camera's orbit round the held character, as [f
 
 ```mermaid
 sequenceDiagram
-  participant WS as World screen (useSceneFrame, the session's beforeLoop)
-  participant F as Frame (useSceneFrame, by priority)
+  participant WS as World screen<br/>useSceneFrame, the session's beforeLoop
+  participant F as Frame<br/>useSceneFrame, by priority
   participant FC as World free camera
   participant IN as input
   participant SIM as simulation

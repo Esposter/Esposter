@@ -6,9 +6,9 @@ The game's people keep hours. A resident stands at one spot in the day and anoth
 
 ```mermaid
 flowchart TD
-  CLOCK["The world's clock, in minutes past midnight"] --> PERIOD{"From six to seven?"}
+  CLOCK["The world's clock<br/>in minutes past midnight"] --> PERIOD{"From six to seven?"}
   PERIOD -->|"yes"| DAY["The day spot"]
-  PERIOD -->|"no"| NIGHT["The night spot, or the day spot when none is kept"]
+  PERIOD -->|"no"| NIGHT["The night spot<br/>or the day spot when none is kept"]
   PERIOD -->|"no, absent at night"| ABSENT["Absent"]
   DAY --> TARGET["The spot the clock gives, or absent"]
   NIGHT --> TARGET
@@ -36,7 +36,7 @@ flowchart TD
   FIRST -->|"no"| REPEAT["Left out, counted"]
   FIRST -->|"yes"| TALK{"The NPC has a name and a talk?"}
   TALK -->|"no"| SKIP["Left out, counted"]
-  TALK -->|"yes"| DAY["A resident, its place the day spot"]
+  TALK -->|"yes"| DAY["A resident<br/>its place the day spot"]
   DAY --> DATA["The region's residents in its data"]
 ```
 

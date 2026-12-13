@@ -8,7 +8,7 @@ The interface is measured from stills and recordings first, as the [derived asse
 
 ```mermaid
 flowchart TD
-  A["A piece a screen draws"] --> P{"Is it a picture: a portrait, card face, banner or hall picture?"}
+  A["A piece a screen draws"] --> P{"Is it a picture?<br/>a portrait, card face, banner or hall picture"}
   P -->|"yes"| S["Stand-in: the measured colour of its place"]
   S --> M["Missing asset: an Asset line on its roadmap item"]
   P -->|"no: a mark, icon or ornament"| R{"Is it drawn whole in a still?"}

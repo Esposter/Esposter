@@ -6,23 +6,23 @@ The game's combat is one small set of rules every character and enemy shares, an
 
 ```mermaid
 flowchart TD
-  HIT["A hit: its element, gauge and internal cooldown tag"] --> ICD{"applyInternalCooldown: does this hit apply its element?"}
-  BLUNT["A blunt hit"] --> SHATTER["applyBluntHit: poise drains the Freeze, and what is left shatters"]
+  HIT["A hit<br/>element, gauge, internal cooldown tag"] --> ICD{"applyInternalCooldown<br/>does this hit apply its element?"}
+  BLUNT["A blunt hit"] --> SHATTER["applyBluntHit<br/>poise drains Freeze, the rest shatters"]
   SHATTER --> APPLY
-  ICD -->|"its share of the gauge"| APPLY["applyElement: the element's reactions, in the game's priority"]
+  ICD -->|"its share of the gauge"| APPLY["applyElement<br/>reactions, in the game's priority"]
   APPLY --> STEP{"An aura this step reacts with?"}
-  STEP -->|"yes"| CONSUME["Consume the auras by coefficient × what is left of the trigger, record the reaction once"]
+  STEP -->|"yes"| CONSUME["Consume the auras<br/>by coefficient × the trigger's remainder, reaction recorded once"]
   CONSUME --> LEFT{"Any trigger left?"}
   LEFT -->|"yes"| STEP
   STEP -->|"none left to try"| AURA{"Left over, and nothing it consumes remains?"}
   LEFT -->|"no"| AURA
-  AURA -->|"yes"| TAX["Left as an aura: taxed to 0.8, decaying"]
+  AURA -->|"yes"| TAX["Left as an aura<br/>taxed to 0.8, decaying"]
   AURA -->|"no"| EC
   TAX --> EC{"Electro now beside Hydro?"}
   EC -->|"yes"| TICK["Electro-Charged ticks at once"]
   EC -->|"no"| OUT["The reactions"]
   TICK --> OUT
-  FIXED["Each fixed step"] --> ADVANCE["advanceElementalState: auras decay, Electro-Charged and Burning tick"]
+  FIXED["Each fixed step"] --> ADVANCE["advanceElementalState<br/>auras decay, Electro-Charged and Burning tick"]
   ADVANCE --> OUT
   OUT --> DAMAGE["getDamage, getAmplifyingMultiplier, getCatalyzeBonus or getTransformativeDamage"]
 ```
@@ -119,23 +119,23 @@ Stellar-Conduct and Stellar Swirl are the two Stellar Glimmer reactions, and the
 
 ```mermaid
 flowchart TD
-  STEP["A reaction step: a Cryo Swirl or a Superconduct"] --> APPLY{"applyElement: does the party enable its Stellar form?"}
-  ENABLE["Deployed Stellar Jubilee passives, Odette's the only one built"] -->|"enables"| APPLY
+  STEP["A reaction step<br/>a Cryo Swirl or a Superconduct"] --> APPLY{"applyElement<br/>does the party enable its Stellar form?"}
+  ENABLE["Stellar Jubilee passives<br/>deployed, Odette's the only one built"] -->|"enables"| APPLY
   APPLY -->|"no"| ORDINARY["The ordinary Swirl or Superconduct"]
-  APPLY -->|"Swirl"| SSW["Stellar Swirl: Cryo element, spreads no Cryo"]
-  APPLY -->|"Superconduct"| SC["Stellar-Conduct: deals no damage of its own"]
-  SSW --> ANEMO["strikeStellarReaction: Anemo instance, Glimmer formula"]
-  SSW --> VORTEX["Odette's kit: a Stellar Vortex, one stack a swirl"]
+  APPLY -->|"Swirl"| SSW["Stellar Swirl<br/>Cryo element, spreads no Cryo"]
+  APPLY -->|"Superconduct"| SC["Stellar-Conduct<br/>deals no damage of its own"]
+  SSW --> ANEMO["strikeStellarReaction<br/>Anemo instance, Glimmer formula"]
+  SSW --> VORTEX["Stellar Vortex<br/>Odette's kit, one stack a swirl"]
   VORTEX -->|"third stack"| LV2["Lv. 2 vortex"]
-  VORTEX -->|"sixth stack or expiry"| BLAST["detonateStellarVortex: Cryo at the stack's coefficient"]
-  SC --> FIELD{"addPolestarField: is the body inside a standing field?"}
-  FIELD -->|"yes"| REFRESH["That field's time set back to full"]
+  VORTEX -->|"sixth stack or expiry"| BLAST["detonateStellarVortex<br/>Cryo at the stack's coefficient"]
+  SC --> FIELD{"addPolestarField<br/>is the body inside a standing field?"}
+  FIELD -->|"yes"| REFRESH["Field time reset to full"]
   FIELD -->|"no"| PLACE["A new Polestar Field at the body"]
-  REFRESH --> TICK["Each tick: the recorded Cryo and Electro hits become the count"]
+  REFRESH --> TICK["Each tick<br/>recorded Cryo and Electro hits become the count"]
   PLACE --> TICK
-  TICK --> RADIANCE["Deployed members' Radiance and the body's Cryo and Electro DMG Bonus carry the count"]
-  TICK --> SHRED["shredPolestarEnemies: Physical RES down for each enemy inside"]
-  DIRECT["A kit's hit naming a Stellar reaction: strikeEnemy"] --> PRICE["getDirectStellarDamage: Glimmer formula, RES only, no Defence"]
+  TICK --> RADIANCE["Radiance and DMG Bonus<br/>deployed members' and the body's carry the count"]
+  TICK --> SHRED["shredPolestarEnemies<br/>Physical RES down for each enemy inside"]
+  DIRECT["A kit's hit naming a Stellar reaction<br/>strikeEnemy"] --> PRICE["getDirectStellarDamage<br/>Glimmer formula, RES only, no Defence"]
   RADIANCE -->|"Stellar-Conduct's coefficient"| PRICE
 ```
 
@@ -186,22 +186,22 @@ The character on the field runs its kit at the world's fixed step ([character co
 
 ```mermaid
 flowchart TD
-  PRESS["A frame's presses, held for the step, and the attack held"] --> GATE{"Allowed to start?"}
+  PRESS["A frame's presses<br/>held for the step, and the attack held"] --> GATE{"Allowed to start?"}
   GATE -->|"no"| IDLE["Nothing starts"]
   GATE -->|"yes"| ACTION["The kit's action"]
-  ACTION -->|"it starts"| AIM["The body turns to the enemy its area scores highest"]
-  ACTION -->|"each hitmark, past the action's end too"| HIT["A hit lands on each enemy in its area"]
-  HIT --> STRIKE["strikeEnemy: the hit priced and applied"]
-  STRIKE -->|"an Overloaded, Superconduct, Swirl or Electro-Charged that lands"| REACH["landReactionReach: the enemies round it"]
+  ACTION -->|"it starts"| AIM["The body turns<br/>to the enemy its area scores highest"]
+  ACTION -->|"each hitmark, past the action's end too"| HIT["A hit<br/>lands on each enemy in its area"]
+  HIT --> STRIKE["strikeEnemy<br/>the hit priced and applied"]
+  STRIKE -->|"an Overloaded, Superconduct, Swirl or Electro-Charged that lands"| REACH["landReactionReach<br/>the enemies round it"]
   REACH -->|"a reaction its Swirl triggers that reaches"| REACH
-  TICKS["strikeElementalTicks: each enemy's ticks"] -->|"an arc or a Burning tick's Pyro"| REACH
-  STRIKE -->|"a Bloom"| CORE["addDendroCores: a Dendro Core by the enemy"]
+  TICKS["strikeElementalTicks<br/>each enemy's ticks"] -->|"an arc or a Burning tick's Pyro"| REACH
+  STRIKE -->|"a Bloom"| CORE["addDendroCores<br/>a Dendro Core by the enemy"]
   HIT -->|"its Electro or Pyro on a standing core"| CORE
   CORE -->|"its seconds run out: burstKitDendroCores"| REACH
-  STRIKE -->|"particles"| ENERGY["gainPartyEnergy: each standing member, up to its burst's cost"]
-  STRIKE -->|"a normal or charged attack's that struck"| ATTACK_ENERGY["gainKitAttackEnergy: its weapon's chance of 1 energy"]
-  ENEMY["An enemy's strike reaches the body"] --> HURT["strikePartyMember: getDamage, then the shields, then Max HP"]
-  HURT -->|"the team all down"| RESPAWN["reviveParty at 35%, jumped to the nearest statue"]
+  STRIKE -->|"particles"| ENERGY["gainPartyEnergy<br/>each standing member, up to its burst's cost"]
+  STRIKE -->|"a normal or charged attack's that struck"| ATTACK_ENERGY["gainKitAttackEnergy<br/>its weapon's chance of 1 energy"]
+  ENEMY["An enemy's strike reaches the body"] --> HURT["strikePartyMember<br/>getDamage, then the shields, then Max HP"]
+  HURT -->|"the team all down"| RESPAWN["reviveParty<br/>at 35%, jumped to the nearest statue"]
 ```
 
 The enemies' strikes go the other way: `strikePartyMember` prices an enemy's ATK through `getDamage` against the member on the field as the team's buffs leave it, takes it from the team's shields first, all at once, through `absorbKitShield`, and the world screen respawns the deployed team when all of it has fallen. It returns a `ShieldAbsorbed` event for each shield that took any of it, then one `PartyMemberStruck` for the strike itself, with the enemy, the member and whether a shield took any of it, which the world screen puts on the kit outbox. A strike a shield absorbed whole sends it too, as gcsim emits "OnPlayerHit" ahead of the shields (`{cache-root}/gcsim-v2.47.2/pkg/avatar/avatar.go:31`), so a kit counting the attacks a member takes reads it rather than `HealthChanged`, which has no striker and misses an absorbed strike. A live taunt in aggro range takes the strike through `damageKitTaunt`.
