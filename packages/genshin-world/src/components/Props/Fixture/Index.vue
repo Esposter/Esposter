@@ -46,7 +46,7 @@ const onReady = () => {
     ref="sceneCanvas"
     :create-renderer="createSceneRenderer"
     :tone-mapping="ACESFilmicToneMapping"
-    @ready="onReady"
+    @ready="onReady()"
   >
     <ScenePerspectiveCamera
       :far="2000"
