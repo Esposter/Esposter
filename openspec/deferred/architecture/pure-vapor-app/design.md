@@ -19,4 +19,4 @@ All five blockers in the sections above must hold at once: Nuxt documents full V
 
 ## Cheaper interim
 
-The interop tree the program builds. Every component the repo owns is Vapor and only the root and the renderer-bound components stay in the virtual DOM, which gives the per-component rendering gain and leaves the bundle-size gain for this idea.
+The interop tree the Vapor migration builds. Every component the repo owns is Vapor and only the root and the renderer-bound components stay in the virtual DOM, which gives the per-component rendering gain and leaves the bundle-size gain for this idea.
