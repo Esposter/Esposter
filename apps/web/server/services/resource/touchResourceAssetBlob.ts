@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { omitUndefined } from "@esposter/shared";
 
@@ -8,7 +8,7 @@ import { omitUndefined } from "@esposter/shared";
 // Content type, when one is given, replaces the stored one, so a re-upload's declared type is the one the blob lists;
 // An empty one keeps the stored type, as a presigned PUT with no declared type would
 export const touchResourceAssetBlob = async (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   blobName: string,
   contentType: string,
 ): Promise<boolean> => {

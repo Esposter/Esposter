@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 import type { Database } from "@esposter/db-schema";
 
 import { chargeAndCopyBlob } from "@esposter/db";
@@ -12,7 +12,7 @@ import { getResultAsync } from "@esposter/shared";
 export const cloneAsset = async (
   db: Database,
   userId: string,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   blobName: string,
   destinationBlobName: string,
 ): Promise<boolean> => {

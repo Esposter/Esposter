@@ -27,7 +27,7 @@ export const generateReservedResourceAssetPresignedUrlEntities = async (
   const fileEntries = await Promise.all(
     files.map(async (file) => {
       const blobName = getResourceFileBlobName(resourceId, file.hash);
-      const isHeld = await checkIsResourceAssetHeld(bucket, blobName, file.hash, file.mimetype);
+      const isHeld = await checkIsResourceAssetHeld(db, bucket, blobName, file.hash, file.mimetype);
       return { ...file, blobName, isHeld };
     }),
   );

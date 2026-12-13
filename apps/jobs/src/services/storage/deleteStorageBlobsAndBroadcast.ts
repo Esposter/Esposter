@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 import type { StorageBucket } from "@esposter/db-schema";
 
 import { getDb } from "#src/services/shared/getDb";
@@ -6,9 +6,9 @@ import { broadcastStorageUsage } from "#src/services/storage/broadcastStorageUsa
 import { deleteStorageBlobs } from "@esposter/db";
 
 // A blob's delete and its release are one operation, and every owner it gave bytes back to is told.
-// Only this helper calls `deleteStorageBlobs` in this Worker, so no caller can pass a release that tells nobody
+// Every caller of `deleteStorageBlobs` in this Worker passes the broadcast, so no release tells nobody
 export const deleteStorageBlobsAndBroadcast = (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   storageBucket: StorageBucket,
   blobNames: string[],
 ): Promise<void> => deleteStorageBlobs(getDb(), bucket, storageBucket, blobNames, broadcastStorageUsage);

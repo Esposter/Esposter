@@ -1,3 +1,5 @@
+import { getDb } from "#src/services/shared/getDb";
+import { broadcastStorageUsage } from "#src/services/storage/broadcastStorageUsage";
 import { RESOURCE_ASSET_BLOB_NAME_REGEX } from "#src/services/storage/constants";
 import { getBucket } from "#src/services/storage/getBucket";
 import { findMismatchedResourceAssetHash } from "@esposter/db";
@@ -13,7 +15,13 @@ export const verifyResourceAssetBlob = async (blobName: string): Promise<void> =
   if (!nameMatch) return;
 
   const bucket = getBucket(StorageBucket.ResourceAssets);
-  const actualHash = await findMismatchedResourceAssetHash(bucket, blobName, takeOne(nameMatch, 1));
+  const actualHash = await findMismatchedResourceAssetHash(
+    getDb(),
+    bucket,
+    blobName,
+    takeOne(nameMatch, 1),
+    broadcastStorageUsage,
+  );
   if (actualHash === undefined) return;
 
   const mismatch = JSON.stringify({ actualHash, blobName });

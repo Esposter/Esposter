@@ -194,14 +194,17 @@ describe(reconcileStorageLedgerEntryHandler, () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  test("a resource asset whose bytes do not match its name is deleted", async () => {
+  test("a resource asset whose bytes do not match its name is deleted and its charge given back", async () => {
     expect.hasAssertions();
 
     await seedResourceAsset(mismatchedResourceAssetName);
+    await createStorageLedgerEntry({ blobName: mismatchedResourceAssetName, storageBucket });
     const errorSpy = vi.spyOn(console, "error");
     await reconcileStorageLedgerEntryHandler(createObjectCreatedMessage(mismatchedResourceAssetName));
 
     await expect(readResourceAssetNames()).resolves.toStrictEqual([]);
+    await expect(readStorageBytesUsed()).resolves.toBe(0);
+    await expect(mockDb.select().from(storageLedgerInStorage)).resolves.toStrictEqual([]);
     expect(errorSpy).toHaveBeenCalledExactlyOnceWith(mismatchedResourceAssetLog);
   });
 

@@ -1,5 +1,5 @@
 import type { UserDataArchive } from "#src/models/user/UserDataArchive";
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
@@ -9,7 +9,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 export const writeBlobEntry = async (
   archive: UserDataArchive,
   entryName: string,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   blobName: string,
 ): Promise<void> => {
   const blobObject = await bucket.get(blobName);

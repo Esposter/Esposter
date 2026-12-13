@@ -46,6 +46,7 @@
     "link-preview-js": "catalog:",
     "linkifyjs": "catalog:",
     "node-html-parser": "catalog:",
+    "type-fest": "catalog:",
     "uuid": "catalog:"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 import type { GenshinSaveEnvelope } from "#server/models/genshin/GenshinSaveEnvelope";
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { writeBlobState } from "#server/services/blobState/writeBlobState";
 import { getGenshinSessionReplacedError } from "#server/services/genshin/getGenshinSessionReplacedError";
@@ -11,7 +11,7 @@ import { TRPCError } from "@trpc/server";
 // Means the lease was lost, to a save or a start from another session alike, so its CONFLICT is refused as a
 // Replacement rather than retried
 export const writeGenshinSaveEnvelope = (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   userId: string,
   envelope: GenshinSaveEnvelope,
   etag: string | undefined,

@@ -28,7 +28,6 @@ export const reconcileStorageLedgerEntryHandler = async (body: unknown): Promise
     eventTime,
   );
   if (chargedUserId) await broadcastStorageUsage([chargedUserId]);
-  // Verified after the ledger step so a mismatched blob is charged before its deletion raises an object-delete
-  // Notification, which releases the charge
+  // Verified after the ledger step, so a mismatched blob's charge is on the row its removal releases
   if (storageBucket === StorageBucket.ResourceAssets) await verifyResourceAssetBlob(object.key);
 };

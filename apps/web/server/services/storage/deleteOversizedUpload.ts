@@ -1,4 +1,4 @@
-import type { StorageBucket } from "@esposter/db-schema";
+import type { ChargedStorageBucket, StorageBucket } from "@esposter/db-schema";
 
 import { getBucket } from "#server/services/storage/getBucket";
 import { getResultAsync, noop } from "@esposter/shared";
@@ -7,7 +7,8 @@ import { getResultAsync, noop } from "@esposter/shared";
 // Size is the one the cap holds. An object over the cap is deleted, so no later save can name it, and the caller
 // Refuses the save. A missing object is left to the caller, since a save may name a blob the row already holds
 export const deleteOversizedUpload = async (
-  storageBucket: StorageBucket,
+  // A charged bucket's objects leave only through the release, so none is deleted here
+  storageBucket: Exclude<StorageBucket, ChargedStorageBucket>,
   blobName: string,
   maxSizeBytes: number,
 ): Promise<boolean> => {

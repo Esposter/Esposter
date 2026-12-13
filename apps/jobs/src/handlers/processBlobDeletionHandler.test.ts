@@ -213,7 +213,8 @@ describe(processBlobDeletionHandler, () => {
     await Promise.all(blobNames.map(async (name) => seedBlob(StorageBucket.MessageAssets, name)));
     await Promise.all(blobNames.map(async (name) => seedStorageLedgerEntry(name)));
     await mockDb.update(usersInAuth).set({ storageBytesUsed: countedBytes * blobNames.length });
-    const bucket = getBucket(StorageBucket.MessageAssets);
+    // The mock bucket deletes, which the handler's handle for a charged bucket cannot
+    const bucket = getBucket(StorageBucket.MessageAssets) as R2Bucket;
     vi.mocked(getBucket).mockReturnValueOnce(
       createDeletingBucket(async (names) =>
         Array.isArray(names) && names.includes(lastBlobName) ? Promise.reject(new Error(" ")) : bucket.delete(names),

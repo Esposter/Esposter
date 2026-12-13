@@ -1,5 +1,6 @@
 /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: MAX_CONCURRENT_BLOB_DELETIONS at a time, a
    chunk per wave */
+import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucket";
 import type { R2Bucket } from "@cloudflare/workers-types";
 import type { Database, StorageBucket, UserInAuth } from "@esposter/db-schema";
 
@@ -22,7 +23,7 @@ import { chunk, getResultAsync, rethrowRejections } from "@esposter/shared";
 // Directory-sized deletion costs its owner one re-read rather than one per wave.
 export const deleteStorageBlobs = async (
   db: Database,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   bucketName: StorageBucket,
   blobNames: string[],
   onReleased: (userIds: UserInAuth["id"][]) => Promise<void>,
@@ -31,7 +32,7 @@ export const deleteStorageBlobs = async (
   for (const blobNamesChunk of chunk(blobNames, MAX_CONCURRENT_BLOB_DELETIONS)) {
     const errors: Error[] = [];
     // A wave that fails removed nothing it can vouch for, so only a wave that landed is released
-    const deletedBlobNames = await getResultAsync(() => deleteBlobs(bucket, blobNamesChunk)).match(
+    const deletedBlobNames = await getResultAsync(() => deleteBlobs(bucket as R2Bucket, blobNamesChunk)).match(
       () => blobNamesChunk,
       (error) => {
         errors.push(error);

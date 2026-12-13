@@ -1,10 +1,9 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucket";
 import type { Database, FileEntity, StorageBucket, UserInAuth } from "@esposter/db-schema";
 
 import { chargeAndCopyBlob } from "#src/services/storage/chargeAndCopyBlob";
-import { deleteBlobs } from "#src/services/storage/deleteBlobs";
+import { deleteStorageBlobs } from "#src/services/storage/deleteStorageBlobs";
 import { getFileBlobNames } from "#src/services/storage/getFileBlobNames";
-import { releaseStorageLedgerEntries } from "#src/services/storage/releaseStorageLedgerEntries";
 import { getResultAsync, InvalidOperationError, Operation, settleAll } from "@esposter/shared";
 import { v7 } from "uuid";
 
@@ -15,7 +14,7 @@ export const cloneFiles = async (
   db: Database,
   userId: UserInAuth["id"],
   bucketName: StorageBucket,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   files: FileEntity[],
   sourcePrefix: string,
   destinationPrefix: string,
@@ -59,8 +58,7 @@ export const cloneFiles = async (
     // Land after it and strand the blob it wrote. The charges go with the blobs, so nothing stays counted for a
     // Blob that no longer exists
     async (error) => {
-      await deleteBlobs(bucket, writtenBlobNames);
-      await releaseStorageLedgerEntries(db, bucketName, writtenBlobNames);
+      await deleteStorageBlobs(db, bucket, bucketName, writtenBlobNames, () => Promise.resolve());
       throw error;
     },
   );

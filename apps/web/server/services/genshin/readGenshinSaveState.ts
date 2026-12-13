@@ -1,6 +1,6 @@
 import type { GenshinSaveEnvelope } from "#server/models/genshin/GenshinSaveEnvelope";
 import type { GenshinSaveState } from "#server/models/genshin/GenshinSaveState";
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { genshinSaveEnvelopeSchema } from "#server/models/genshin/GenshinSaveEnvelope";
 import { getUnreadableSaveError } from "#server/services/blobState/getUnreadableSaveError";
@@ -25,7 +25,7 @@ const parseEnvelope = (json: Buffer): GenshinSaveEnvelope =>
       },
     );
 
-export const readGenshinSaveState = async (bucket: R2Bucket, userId: string): Promise<GenshinSaveState> => {
+export const readGenshinSaveState = async (bucket: UndeletableR2Bucket, userId: string): Promise<GenshinSaveState> => {
   const { etag, json } = await readBlobState(bucket, getSaveBlobName(userId));
   return { envelope: json ? parseEnvelope(json) : undefined, etag };
 };

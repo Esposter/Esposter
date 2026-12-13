@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucket";
 import type { Database, StorageBucket, UserInAuth } from "@esposter/db-schema";
 
 import { chargeStorageLedgerEntry } from "#src/services/storage/chargeStorageLedgerEntry";
@@ -14,7 +14,7 @@ export const chargeAndCopyBlob = async (
   db: Database,
   userId: UserInAuth["id"],
   bucketName: StorageBucket,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   sourceBlobName: string,
   destinationBlobName: string,
   contentLength: number,

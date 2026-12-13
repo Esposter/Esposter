@@ -1,5 +1,5 @@
 import type { CallBackgroundBlob } from "#server/models/message/call/CallBackgroundBlob";
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 import type { UserInAuth } from "@esposter/db-schema";
 
 import { MAX_CALL_BACKGROUNDS } from "#shared/services/message/constants";
@@ -10,7 +10,7 @@ import { getCallBackgroundPrefix } from "@esposter/db-schema";
 // Size the background takes - so a background needs no row, no id and nothing to reconcile, and reading the set back
 // Costs one request per page rather than one per slot
 export const readCallBackgroundBlobs = async (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   userId: UserInAuth["id"],
 ): Promise<CallBackgroundBlob[]> => {
   const prefix = getCallBackgroundPrefix(userId);

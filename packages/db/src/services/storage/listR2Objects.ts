@@ -1,4 +1,5 @@
-import type { R2Bucket, R2ListOptions, R2Object } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucket";
+import type { R2ListOptions, R2Object } from "@cloudflare/workers-types";
 
 import { omitUndefined } from "@esposter/shared";
 
@@ -6,7 +7,7 @@ import { omitUndefined } from "@esposter/shared";
 // Passed, so the listing is flat: a prefix names a directory without its trailing slash, and a delimited listing would
 // Report everything below it as a prefix and no object
 export const listR2Objects = async (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   prefix: string,
   include?: R2ListOptions["include"],
   limit?: number,

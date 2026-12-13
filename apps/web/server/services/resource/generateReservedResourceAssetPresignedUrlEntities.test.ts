@@ -7,12 +7,13 @@ import { generateReservedResourceAssetPresignedUrlEntities } from "#server/servi
 import { readResourceFiles } from "#server/services/resource/readResourceFiles";
 import { mockBuckets } from "#server/services/storage/getBucket.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { FILES_DIRECTORY_SEGMENT, StorageBucket } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { createHash } from "node:crypto";
 import { v7 } from "uuid";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 const { reserveStorageBytesMock } = vi.hoisted(() => ({
   reserveStorageBytesMock: vi.fn<typeof reserveStorageBytes>(),
@@ -42,8 +43,13 @@ describe(generateReservedResourceAssetPresignedUrlEntities, () => {
   const hash = createHash("sha256").update(bytes).digest("hex");
   const blobName = `${resourceId}/${FILES_DIRECTORY_SEGMENT}/${hash}`;
   const file = { hash, mimetype: "image/png", size: bytes.byteLength };
-  const db = {} as Context["db"];
+  let db: Context["db"];
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.ResourceAssets);
+
+  // The mismatch path releases what the removed blob was charged, so the database is a real one
+  beforeAll(async () => {
+    ({ db } = await createMockContext());
+  });
 
   beforeEach(() => {
     mockBuckets[StorageBucket.ResourceAssets] = getMockBucket();

@@ -1,5 +1,5 @@
 import type { UserDataArchive } from "#src/models/user/UserDataArchive";
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { writeBlobEntry } from "#src/services/user/writeBlobEntry";
 import { listBlobNames } from "@esposter/db";
@@ -8,7 +8,7 @@ import { listBlobNames } from "@esposter/db";
 // Prefix lists the blobs and is cut from each name, so the entry names cannot drift from the listing
 export const writeBlobEntriesUnderPrefix = async (
   archive: UserDataArchive,
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   prefix: string,
   entryDirectory: string,
 ): Promise<void> => {

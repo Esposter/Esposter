@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { decompressJsonBlob } from "@esposter/db";
 
@@ -11,7 +11,7 @@ interface BlobStateRead {
   json?: Buffer;
 }
 
-export const readBlobState = async (bucket: R2Bucket, blobName: string): Promise<BlobStateRead> => {
+export const readBlobState = async (bucket: UndeletableR2Bucket, blobName: string): Promise<BlobStateRead> => {
   const object = await bucket.get(blobName);
   if (!object) return {};
   const compressedJson = Buffer.from(await object.arrayBuffer());

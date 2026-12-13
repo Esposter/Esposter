@@ -2,7 +2,7 @@ import type { Context } from "#server/trpc/context";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { getStagingContentBlobName } from "#server/services/resource/getStagingContentBlobName";
-import { emitStorageUsage } from "#server/services/storage/emitStorageUsage";
+import { emitReleasedStorageUsage } from "#server/services/storage/emitReleasedStorageUsage";
 import { getBucket } from "#server/services/storage/getBucket";
 import { deleteStorageBlobs } from "@esposter/db";
 import { StorageBucket } from "@esposter/db-schema";
@@ -14,8 +14,8 @@ import { getResultAsync, noop } from "@esposter/shared";
 export const deleteStagingContentBlob = async (db: Context["db"], id: ResourceInResource["id"]): Promise<void> => {
   const bucket = getBucket(StorageBucket.ResourceAssets);
   await getResultAsync(() =>
-    deleteStorageBlobs(db, bucket, StorageBucket.ResourceAssets, [getStagingContentBlobName(id)], async (userIds) => {
-      await Promise.all(userIds.map((userId) => emitStorageUsage(db, userId)));
-    }),
+    deleteStorageBlobs(db, bucket, StorageBucket.ResourceAssets, [getStagingContentBlobName(id)], (userIds) =>
+      emitReleasedStorageUsage(db, userIds),
+    ),
   ).match(noop, console.error);
 };

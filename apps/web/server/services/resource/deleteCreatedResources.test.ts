@@ -7,12 +7,14 @@ import { mockBuckets } from "#server/services/storage/getBucket.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { chargeStorageLedgerEntry } from "@esposter/db";
 import {
   resourceActivitiesInResource,
   ResourceActivityType,
   resourcesInResource,
   ResourceType,
   StorageBucket,
+  usersInAuth,
 } from "@esposter/db-schema";
 import { noop, takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
@@ -87,6 +89,24 @@ describe(deleteCreatedResources, () => {
 
     await expect(readActivityIds(resource.id)).resolves.toStrictEqual([]);
     await expect(readResourceRow(resource.id)).resolves.toBeUndefined();
+  });
+
+  test("gives the rolled back resource's bytes back to its owner", async () => {
+    expect.hasAssertions();
+
+    const resource = await createResource();
+    await chargeStorageLedgerEntry(
+      mockContext.db,
+      ctx.user.id,
+      StorageBucket.ResourceAssets,
+      `${resource.id}/${name}`,
+      1,
+    );
+    await deleteCreatedResources(ctx, [resource.id]);
+
+    await expect(
+      mockContext.db.select({ storageBytesUsed: usersInAuth.storageBytesUsed }).from(usersInAuth),
+    ).resolves.toStrictEqual([{ storageBytesUsed: 0 }]);
   });
 
   test("asks for nothing when no resource was created", async () => {

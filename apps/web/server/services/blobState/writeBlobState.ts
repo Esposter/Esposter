@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { writeJsonBlob } from "@esposter/db";
 import { TRPCError } from "@trpc/server";
@@ -7,7 +7,7 @@ import { TRPCError } from "@trpc/server";
 // An absent one means the blob must not exist yet. A write refused for either is a CONFLICT, because the blob changed
 // Since it was read, and the caller answers it by reading again
 export const writeBlobState = async (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   blobName: string,
   serializedJson: string,
   etag: string | undefined,

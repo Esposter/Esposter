@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 
 import { MAX_CONCURRENT_BLOB_COPIES } from "@esposter/db-schema";
 import { settleAll } from "@esposter/shared";
@@ -8,7 +8,7 @@ import { settleAll } from "@esposter/shared";
 // It. A blob already gone has no time to compare and stays in the set, so its storage ledger row is released exactly
 // As a missing blob always has been
 export const dropBlobNamesWrittenAfter = async (
-  bucket: R2Bucket,
+  bucket: UndeletableR2Bucket,
   blobNames: string[],
   decidedAt: Date | undefined,
 ): Promise<string[]> => {
