@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { WebGPURenderer } from "three/webgpu";
+import type { Material, WebGPURenderer } from "three/webgpu";
 
 import SceneCanvas from "#src/components/SceneCanvas.vue";
 import SceneMesh from "#src/components/SceneMesh.vue";
@@ -9,6 +9,7 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
+  handed?: Material | undefined;
   show?: boolean | undefined;
 }
 
@@ -19,7 +20,7 @@ const renderMode = SceneRenderMode.Manual;
 <template>
   <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
-    <SceneMesh>
+    <SceneMesh :material="handed">
       <SceneStandardMaterial v-if="show" color="#c9a25a" />
     </SceneMesh>
   </SceneCanvas>

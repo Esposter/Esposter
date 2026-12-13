@@ -14,9 +14,9 @@ const mesh = injectSceneMesh();
 const material = own(new MeshStandardMaterial());
 const previousMaterial = mesh.material;
 mesh.material = material;
-// The mesh draws the material it drew before this piece mounted once the piece unmounts
+// Once the piece unmounts, the mesh draws its earlier material, unless the parent has since handed it another
 onScopeDispose(() => {
-  mesh.material = previousMaterial;
+  if (mesh.material === material) mesh.material = previousMaterial;
 });
 watch(
   () => color,

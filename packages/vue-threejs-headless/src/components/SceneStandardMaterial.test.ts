@@ -38,4 +38,32 @@ describe("sceneStandardMaterial", () => {
 
     expect(mesh.material).toBe(drawn);
   });
+
+  test("a material that unmounts leaves alone a material the parent handed in while it was mounted", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneStandardMaterialHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    const handed = new MeshStandardMaterial();
+    await wrapper.setProps({ handed });
+    await nextTick();
+
+    expect(mesh.material).toBe(handed);
+
+    await wrapper.setProps({ show: false });
+    await nextTick();
+
+    expect(mesh.material).toBe(handed);
+  });
 });
