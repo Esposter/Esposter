@@ -185,6 +185,29 @@ Pairwise, the five WorldScreen captures differ by 0.0030 to 0.1093 percent. The 
 
 Against the baseline the five runs spread from 0.0477 to 0.0955 percent, and the source of that spread is not isolated, so task 1.6b's pin is not found.
 
+#### Settle-window source and the pins that did not hold
+
+Tasks 1.6a to 1.6e on the queue's tip (`1999b6393d`). The probes were a scratch build that counts the outline pass's materials and draws, and a copy of the capture's steps that reads the count after each one; nothing of them is committed.
+
+- **The outline is not the source (1.6a).** Three probe runs built two outline materials each, all of them before the settle frames, so the materials built per run do not differ. The outline pass drew 29, 32 and 34 times before ready, so the load's frame count varies from run to run.
+- **The still follows the drawn count (1.6a).** Each probe still is paired with the count of draws at the end of its settle window. Stills that ended at the same count agree to 0.0012 and 0.0014 percent of full scale, while stills one count apart differ by 0.077 percent. The difference is on edges across the whole frame, not on one object. WorldScreen's temporal anti-aliasing steps its jitter by the frames drawn, so the frames drawn before the settle decide the jitter the still shows.
+- **Reseeding the random source (1.6b, not kept).** The page's random source is drawn once a frame, since the weather's lightning check draws even in clear weather. Seeding it again at the settle start brought three probe stills to 0.0008 to 0.0017 percent of one another. Five `scenes compare` runs with that reseed still split into two clusters, 0.0038 to 0.1055 percent pairwise, and one run read 0.1055 against the 0.1 bound, so the reseed is not the pin and was not kept.
+- **Pinning the drawn count (1.6b, not landed).** A pin that pads the frames drawn before the settle to a fixed count was tried. The page's requested frames, the count the harness can read, passed 40 during WorldScreen's load, so that count is not the scene's own draw count, and the pin was not landed. The shared baselines are unchanged, and the harness is at its committed state.
+- **The bound (1.6c).** `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` stays at 0.1. The unpinned tree's five runs read 0.0477 to 0.0955 against the baseline, so 0.1 is still the smallest round bound above them, and the reseed tree's 0.1055 run is one more reason that pin is not kept.
+- **LoginScreen (1.6d).** LoginScreen is byte-identical to its baseline (sha256 `82fe30c2`) in every run of this sitting, including the five reseed runs and the committed tree's compare, so the two-state reading does not recur.
+- **The clock.pauseAt failure (1.6e).** Not reproduced in about sixteen browser runs of this sitting, and no run is excluded for it, so its cause is not traced.
+
+No committed tree meets task 1.6's criterion of every pair under 0.01 percent, so 1.6 stays open.
+
+#### Sky write share and the tip's frame time
+
+Task 3.2 on `1999b6393d`. The sky write's share comes from the CPU profile of WorldScreen's 600 bench frames, summed by the inclusive samples under the frame's `writeSky` callback (the sample and apply the sky does each frame).
+
+- **The sky write (3.2).** `writeSky` takes 0.0148 ms a frame, of which `sampleSkyState` takes 0.0053 ms and `applySkyState` 0.0069 ms. That is about 0.1 percent of the 13 ms frame. The figure is for the genshin-program change's task 2.3, which builds the skip only where the write is a measurable share.
+- **The bench (3.2).** LoginScreen's median is 4.40 ms (227 fps, slowest tenth 4.70 ms), and WorldScreen's is 13.30 ms (75 fps, slowest tenth 13.90 ms). The recorded TresJS-era WorldScreen was 15.8 to 15.9 ms, so the world is faster; LoginScreen matches the recorded 4.4 to 4.5 ms. PropsFixture is not benched. The TresJS build was not run beside this tip, so these are comparisons against the recorded figures.
+- **No TresJS import (3.2, read from 3.3).** `git grep` finds no import of a TresJS package in the tip.
+- **The Vapor-only clause does not hold.** `apps/web/configuration/vue.ts` declares `VueRenderMode.Interop`, so the client bundle keeps the virtual-DOM renderer. The Vapor-only end state is the architecture-vapor-migration change's. The bundle check is not run under the Vapor-only mode, since the app does not declare it.
+
 #### Frame time
 
 `genshin:parity scenes bench` on the desktop GPU at `e72253472f`, 600 frames on the real clock at 1920 by 1080, after a three-second warm, with no other run on the GPU during each run. The command stops at PropsFixture, whose bench times out, so LoginScreen and WorldScreen are benched through the same `benchScreen` the command calls, with the command's parameters.
