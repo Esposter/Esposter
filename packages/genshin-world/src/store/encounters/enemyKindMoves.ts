@@ -28,6 +28,7 @@ export const useWorldEnemyKindMovesStore = defineStore("world/enemyKindMoves", (
       isLoading = true;
       if (requestedEnemyKindIds.has(enemyKindId)) continue;
       requestedEnemyKindIds.add(enemyKindId);
+      // A kind's module is the same in every session, so a load its session has outlived is held as any other
       getSynchronizedFunction(() =>
         getResultAsync(loadMoves).match(
           (moves) => {

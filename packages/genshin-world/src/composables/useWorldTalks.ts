@@ -112,9 +112,6 @@ export const useWorldTalks = ({
         (newGcgLevels) => {
           gcgLevels.value = newGcgLevels;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
     getSynchronizedFunction(() =>
@@ -122,9 +119,6 @@ export const useWorldTalks = ({
         () => readStandingTalks(worldTablesStore.gameDataBaseUrl),
         (newStandingTalks) => {
           standingTalks.value = newStandingTalks;
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();
@@ -134,9 +128,6 @@ export const useWorldTalks = ({
         (newStandingTalkTextMap) => {
           standingTalkTextMap.value = newStandingTalkTextMap;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
   });
@@ -145,9 +136,6 @@ export const useWorldTalks = ({
       () => readResidentBodies(worldTablesStore.gameDataBaseUrl),
       (newResidentBodies) => {
         residentBodies.value = newResidentBodies;
-      },
-      (error) => {
-        console.error(error);
       },
     ),
   )();

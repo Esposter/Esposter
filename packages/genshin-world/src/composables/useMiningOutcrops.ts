@@ -66,9 +66,6 @@ export const useMiningOutcrops = ({
           (places) => {
             placesMap.value = new Map([...placesMap.value, [regionId, places]]);
           },
-          (error) => {
-            console.error(error);
-          },
         ),
       );
     }

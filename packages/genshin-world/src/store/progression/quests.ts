@@ -113,9 +113,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
           questChapters.value = newQuestChapters;
           questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
     getSynchronizedFunction(() =>
@@ -123,9 +120,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
         () => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
         (newQuestTextMap) => {
           questTextMap.value = newQuestTextMap;
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();

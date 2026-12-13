@@ -61,9 +61,6 @@ export const useWorldGadgets = ({
       (rows) => {
         gadgetRows.value = rows;
       },
-      (error) => {
-        console.error(error);
-      },
     ),
   )();
   const cooldownGroupReadyAtMap = shallowRef<CooldownGroupReadyAtMap>(new Map());

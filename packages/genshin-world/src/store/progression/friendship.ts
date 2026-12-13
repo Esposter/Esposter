@@ -26,9 +26,6 @@ export const useWorldFriendshipStore = defineStore("world/friendship", () => {
         (levels) => {
           friendshipLevels.value = levels;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
     getSynchronizedFunction(() =>
@@ -36,9 +33,6 @@ export const useWorldFriendshipStore = defineStore("world/friendship", () => {
         () => readFriendshipNamecards(worldTablesStore.gameDataBaseUrl),
         (namecards) => {
           friendshipNamecards.value = namecards;
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();

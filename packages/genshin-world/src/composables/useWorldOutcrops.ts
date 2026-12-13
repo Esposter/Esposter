@@ -116,9 +116,6 @@ export const useWorldOutcrops = ({
             ({ kinds }) => {
               kindRulesMap.value = new Map([...kindRulesMap.value, [regionId, kinds]]);
             },
-            (error) => {
-              console.error(error);
-            },
           ),
         )();
     }

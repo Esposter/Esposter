@@ -35,9 +35,6 @@ export const useWorldConstellationsStore = defineStore("world/constellations", (
         (kits) => {
           constellationKits.value = kits;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
   };

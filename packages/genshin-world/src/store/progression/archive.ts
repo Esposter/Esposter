@@ -91,9 +91,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
         loadingBookId = undefined;
         bookReading.value = { body, title: textMap[book.nameTextId] || "" };
       },
-      (error) => {
-        console.error(error);
-      },
     );
   };
   // The Equipment entry of each artifact set the bag holds every piece of is opened, once the Archive's entries are
@@ -131,9 +128,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
         viewpointPlaceMap.value = placeMap;
         openHeldArtifactSets(worldSessionStore.inventory.items);
       },
-      (error) => {
-        console.error(error);
-      },
     );
   });
   watch(isArchiveUnlocked, (newIsArchiveUnlocked) => {
@@ -167,9 +161,6 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
               entries,
               worldQuestsStore.finishedMainQuestIds,
             );
-          },
-          (error) => {
-            console.error(error);
           },
         ),
       )();

@@ -140,9 +140,6 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
         (schedule) => {
           if (domainEntrance.value?.id === landmark.id) domainSchedule.value = schedule;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
   };
@@ -363,9 +360,6 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
         if (dungeonId === undefined) return;
         enterDomain(dungeonId);
         isEntered = domainArena.value !== undefined;
-      },
-      (error) => {
-        console.error(error);
       },
     );
     return isEntered;

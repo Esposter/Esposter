@@ -205,9 +205,6 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
           reputationCity.value = city;
           reputationFunctionTextIds.value = functionTextIds;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
   };

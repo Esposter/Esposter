@@ -84,9 +84,6 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
           (place) => {
             blacksmithPlace.value = place;
           },
-          (error) => {
-            console.error(error);
-          },
         ),
       )();
     });

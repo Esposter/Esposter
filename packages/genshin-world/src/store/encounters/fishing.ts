@@ -235,9 +235,6 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
         (props) => {
           fishingProps.value = props;
         },
-        (error) => {
-          console.error(error);
-        },
       ),
     )();
     onWorldReady(() => {
@@ -263,9 +260,6 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
             rods.value = fishRods;
             proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
             rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
-          },
-          (error) => {
-            console.error(error);
           },
         ),
       )();

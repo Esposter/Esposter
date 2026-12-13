@@ -268,9 +268,6 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
             gatheringItems.value = items;
             gatheringPlaces.value = places;
           },
-          (error) => {
-            console.error(error);
-          },
         ),
       )();
     });
