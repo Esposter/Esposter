@@ -57,7 +57,7 @@ The frame clock is held through the load (`performance.now` stands still in an i
 
 - **Untouched, against the baseline written before the hold.** LoginScreen 0.0000 in five runs of five, PropsFixture 0.0000. WorldScreen against its baseline 0.1176, 0.2284, 0.2516, 0.2892 and 0.2144 percent. Pairwise, the five WorldScreen captures differ by 0.08 to 0.18 percent (20 to 61 percent of pixels). No run of this series reads LoginScreen above zero.
 - **Held, with the baseline rewritten from one held run.** LoginScreen 0.0000 and PropsFixture 0.0000 in ten runs of ten. WorldScreen against the rewritten baseline 0.0654, 0.0656, 0.0524, 0.0526 and 0.0007 percent; pairwise 0.0024 to 0.0690 (up to 13.8 percent of pixels). The runs split into two clusters, about 0.065 and about 0.001, and the source of that split is not isolated. Tasks 1.1a to 1.1c stay open.
-- **The bound** `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.1, the smallest round value above the largest run of the fixed load wait series below (0.0952 percent), and the constant's comment says so. LoginScreen and PropsFixture stay at zero.
+- **The bound** `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.001 on the pinned tree (see "Pinned draw count"). On the held-clock trees measured here it was 0.1, the smallest round value above the largest run of the fixed load wait series below (0.0952 percent). LoginScreen and PropsFixture stay at zero.
 - **Environment, not the scene.** Commit 35533ac6d9 made `genshin-interface` build as Vapor, and its dist imports Vapor helpers that Vue 3.6.0-rc.18 does not export, so Node's import of the parity scripts fails (`genshin-world/definitions` reaches the interface root). The captures were run against the pre-Vapor interface dist, copied into the worktree for the Node side only; the parity page itself is served from source. The main checkout's interface dist is that same pre-Vapor build.
 
 ## Fixed load wait, five runs
@@ -92,7 +92,45 @@ Tasks 1.1a to 1.1e on the queue's tip (`1999b6393d`). The probes were a scratch 
 - **The clock.pauseAt failure (1.1e).** Not reproduced in about sixteen browser runs of this sitting, and no run is excluded for it, so its cause is not traced. The hang of the TRAA-count tree's first run was the pad loop on PropsFixture, not this failure.
 - **The jitter-cycle pin with a discarded warm-up (1.1b, not kept).** WorldScreen's page was padded, after its load, to the next multiple of 32 frame requests, the length of three's anti-aliasing jitter cycle (`TRAANode`), and it was loaded once and discarded before the measured load. The other two screens were not padded. A count fixed at 320 was tried first and refused: the load requested 949 frames before ready in a probe, so a fixed count below the load cannot be reached. Five `scenes compare` runs against a baseline written by this tree read WorldScreen at 0.0171, 0.0712, 0.0598, 0.0634 and 0.0833 percent of full scale, and pairwise at 0.0447 to 0.0982 percent, so no pair is under 0.01 and the 0.0017 agreement the TRAA-count tree recorded did not recur. LoginScreen and PropsFixture read 0.0000 in all five runs. The pin is discarded, and the three baselines are the committed ones (LoginScreen `82fe30c2`, PropsFixture `36e28207`, WorldScreen `67ede6e9`).
 
-No committed tree meets task 1.1's criterion of every pair under 0.01 percent, so 1.1 stays open. Two sources are not yet separated: the requested frames may not be one-to-one with the anti-aliasing's own frames (the count the jitter follows was not read, so the cycle pin may align the wrong count), and the weather's per-frame lightning draw from `Math.random` (`packages/genshin-world/src/components/World/Weather/Index.vue`), probed on the pinned tree.
+The pinned tree meets task 1.1's criterion: its runs and the mechanism are in "Pinned draw count", which supersedes the open sources named above.
+
+## Pinned draw count
+
+The still follows the temporal anti-aliasing's jitter. `TRAANode` advances its jitter index in `clearViewOffset`, which the render pipeline calls once per draw (`three/examples/jsm/tsl/display/TRAANode.js`), and the still's jitter is that index mod 32. So the draw count is the input to the still, and a pin fixes it.
+
+The untouched tree's draws come from three sources, each read from a per-draw log (scratch probe, not committed):
+
+- **Draws inside frames before ready.** The load steps the page to ready one frame each. Its last 26 to 28 steps draw 28 to 30 frames in all, and the steps to ready vary from 122 to 205 across runs with real time.
+- **Settle draws.** The settle's 30 steps draw 31 or 32 frames. The page's fake clock fires a requested frame at each 16 ms boundary (`16 - ticks % 16`), and a 1000 / 60 ms step crosses two boundaries at a phase the load's steps set, so a step can draw twice.
+- **Real-time draws.** A resize redraw draws a frame outside any clock step: the scene canvas's `ResizeObserver` calls `sceneLoop.redraw()` (`useSceneCanvas`) when its notification lands after the camera has mounted. In two of six runs of the pad below without the mount wait, one such draw landed in the load, and those two moved 0.064 percent from the other four though their totals matched.
+
+Runs with equal totals agree (0.0075 percent for 61 against 61 on the untouched tree), and a total one draw apart differs by 0.065 to 0.069 percent.
+
+The pin is in the harness only (`scripts/src/services/genshinParity/`):
+
+1. `openParityPage` waits for the scene to mount (`checkSceneRendered`) and then `PARITY_MOUNT_SETTLE_MS` (1000 ms) of real time before its first held step, so the canvas's first resize notification lands before any frame is stepped.
+2. `captureScene` pads with one-frame clock steps (`PARITY_CLOCK_STEP_MS`, 16 ms, the held clock unmoved) until `SCENE_DRAWN_FRAMES` (64) frames have drawn. `countDrawnFrames` counts a requested frame that submits GPU work. The pad is bounded by `SCENE_PAD_MAX_STEPS` (256), and a scene that draws too few frames is refused.
+3. The settle moves the held clock by `PARITY_FRAME_MS` and the faked clock by 16 ms, so each settle step draws exactly one frame.
+
+Measured on the pinned tree (base `60e0404692` with this change), with five official `scenes compare` runs in a private parity folder:
+
+- WorldScreen against its pinned baseline: 0.000024, 0.000038, 0.000024, 0.000018 and 0.000073 percent of full scale (0.01 to 0.05 percent of pixels).
+- WorldScreen pairwise: 0.000000 to 0.000067 percent, the largest between runs four and five.
+- LoginScreen and PropsFixture: 0.0000 percent in all five runs, and their captures byte-identical across the five.
+
+Five probe runs of the same flow with the mount wait logged 94 draws each, none outside a frame, and 28 or 29 load steps. Their pairwise differences were 0.0000 to 0.0001 percent.
+
+The bound `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` is 0.001: the smallest round bound above the largest run (0.000073) that also holds every pair under a tenth of it (0.000067 is under 0.0001). LoginScreen and PropsFixture stay at zero.
+
+The pin moves two baselines, so both are rewritten from the pinned tree: LoginScreen `82fe30c2` becomes `54d65f2e`, and WorldScreen `67ede6e9` becomes `5ddb8183`. PropsFixture stays `36e28207`. The pin moves LoginScreen because its draw count goes from 42 (10 load draws and 32 settle draws) to 94.
+
+The untouched tree is the control: six probe runs in the same session read 0.0452 to 0.0957 percent against the old baseline, and their pairwise values reach 0.1026. Three further untouched runs with the per-draw log read 0.0078, 0.0659 and 0.0020 percent against it.
+
+Known limits:
+
+- The mount wait is a fixed real-time allowance, measured on this machine only. On a slower machine the first resize notification may still land after the camera, and a real-time draw would then go uncounted by the pad, since the pad counts only frames that submit GPU work.
+- The WorldScreen captures are not byte-identical from run to run: a few pixels differ, inside the bound. That residual is not isolated.
+- Task 1.1e is not traced: no run of this pass failed in `clock.pauseAt`.
 
 ## Key files
 
@@ -101,6 +139,7 @@ No committed tree meets task 1.1's criterion of every pair under 0.01 percent, s
 | `scripts/src/services/genshinParity/shared/holdFrameClock.ts`        | the held frame clock and world clock the capture steps                                    |
 | `scripts/src/services/genshinParity/shared/waitForRequestedFrame.ts` | the wait for each frame request during a load or a settle step                            |
 | `scripts/src/services/genshinParity/shared/openParityPage.ts`        | the faked clock, the frame wait and the seeded random source, shared with the motion pass |
+| `scripts/src/services/genshinParity/shared/countDrawnFrames.ts`      | the page's count of frames that submit GPU work, which a capture pads to its drawn count  |
 | `scripts/src/services/genshinParity/shared/constants.ts`             | the settle steps, the frame request wait and its poll                                     |
 | `scripts/src/services/genshinParity/scenes/captureScene.ts`          | a scene's load and settle steps, then its shot                                            |
 | `scripts/src/services/genshinParity/scenes/compareSceneCaptures.ts`  | the mean difference of a capture against its baseline                                     |

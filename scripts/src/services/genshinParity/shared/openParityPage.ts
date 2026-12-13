@@ -7,6 +7,7 @@ import {
   INTERFACE_HEIGHT,
   PARITY_BACKDROP_FILE,
   PARITY_FRAME_MS,
+  PARITY_MOUNT_SETTLE_MS,
   PARITY_RANDOM_SEED,
   PARITY_READY_TIMEOUT_MS,
   PARITY_WORLD_START_MS,
@@ -14,6 +15,7 @@ import {
   WITNESS_LAYOUT_PATH,
   WITNESS_PATH_PREFIX,
 } from "#src/services/genshinParity/shared/constants";
+import { countDrawnFrames } from "#src/services/genshinParity/shared/countDrawnFrames";
 import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { reportConsoleError } from "#src/services/genshinParity/shared/reportConsoleError";
 import { resolveParityPageRoot } from "#src/services/genshinParity/shared/resolveParityPageRoot";
@@ -31,6 +33,10 @@ declare global {
   interface Window {
     // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
     parityFrameRequested?: boolean;
+    // The frames a held-clock page has drawn, counted from the GPU submissions each requested frame makes (`countDrawnFrames`)
+    parityFramesDrawn?: number;
+    // Set by a scene's page once the scene has mounted, which `openParityPage` waits for before the first held step
+    checkSceneRendered?: () => boolean;
     // Moves a held frame clock on by the milliseconds given, where `isFrameClockHeld` holds it
     parityStepFrameClock: (ms: number) => void;
   }
@@ -176,6 +182,7 @@ export const openParityPage = async ({
       // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`), and the
       // World's clock moves with it (`holdFrameClock`), since `Temporal.Now` is not faked by the clock's `Date`
       if (isFrameClockHeld) await page.addInitScript(holdFrameClock, PARITY_WORLD_START_MS);
+      if (isFrameClockHeld) await page.addInitScript(countDrawnFrames);
     }
     const pageUrl = pageRoot ?? (await resolveParityPageRoot());
     // Opened at its load event rather than once idle, so a fetch the page issues after ready is not in the readings the
@@ -193,6 +200,17 @@ export const openParityPage = async ({
       await page
         .locator("body[data-parity-ready], body[data-parity-error]")
         .waitFor({ timeout: PARITY_READY_TIMEOUT_MS });
+    // A held-clock scene is given its mount, and the real time its canvas takes to settle, before its first step: the
+    // Canvas's first resize notification redraws a frame outside the clock when it lands after the camera, which would
+    // Draw one more frame than the pad counts, so the wait lets it land first (`PARITY_MOUNT_SETTLE_MS`)
+    if (isFrameClockHeld) {
+      await page.waitForFunction(
+        () => window.checkSceneRendered?.() === true || window.document.body.dataset.parityError !== undefined,
+        undefined,
+        { timeout: PARITY_READY_TIMEOUT_MS },
+      );
+      await page.waitForTimeout(PARITY_MOUNT_SETTLE_MS);
+    }
     let { parityError, parityReady: readyScreen } = await readPageState();
     // A faked clock's steps wait for the page's frame requests. The wait is the ready timeout, not a frame's: a first
     // Frame that comes late (a renderer still initialising, its first pipelines compiling) would otherwise expire the

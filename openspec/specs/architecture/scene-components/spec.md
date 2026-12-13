@@ -93,7 +93,7 @@ A scene converted to scene pieces SHALL keep each parity capture within the boun
 - **GIVEN** a scene converted to scene pieces
 - **WHEN** its parity captures are compared with its baselines
 - **THEN** the `LoginScreen` and `PropsFixture` captures match their baselines in every colour channel
-- **AND** the `WorldScreen` capture's mean difference over every colour channel is no more than 0.1 percent of full scale
+- **AND** the `WorldScreen` capture's mean difference over every colour channel is no more than 0.001 percent of full scale
 
 #### Scenario: a converted scene's frame time is not worse
 

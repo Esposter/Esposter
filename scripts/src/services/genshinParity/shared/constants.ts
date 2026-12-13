@@ -16,8 +16,15 @@ export const REFERENCE_SCRATCH_DIRECTORY: string = join(PARITY_DIRECTORY, "refer
 export const SHOTS_DIRECTORY: string = join(PARITY_DIRECTORY, "shots", getWorktreeName(REPOSITORY_ROOT));
 // Each run of the frame stall measure: its states' frame times, programs and their growth, as JSON
 export const STALLS_DIRECTORY: string = join(PARITY_DIRECTORY, "stalls");
-// A frame at 60 a second, the step a faked clock is moved by
+// A frame at 60 a second, the step the held frame clock is moved by
 export const PARITY_FRAME_MS: number = 1000 / 60;
+// The step a scene's faked clock is run by between settled frames: an animation frame is drawn at each 16 ms boundary,
+// So a step of 16 draws exactly one frame, where a step of a frame's 1000 / 60 draws one or two at a phase that the
+// Steps before it set
+export const PARITY_CLOCK_STEP_MS = 16;
+// The real time a scene is given after its camera mounts, before its first held step. The canvas's first resize
+// Notification redraws the frame outside the clock when it lands after the camera, so the wait lets it land first
+export const PARITY_MOUNT_SETTLE_MS = 1000;
 // A frame is slow past this many milliseconds, the line the stall and GPU summaries count by
 export const SLOW_FRAME_MS = 50;
 // How long a page may take to draw its first frame, a full window at 1080 high on a machine running several pages at
