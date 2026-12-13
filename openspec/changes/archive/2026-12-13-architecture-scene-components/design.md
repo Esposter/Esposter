@@ -6,7 +6,7 @@ A scene piece is an ordinary single-file component that renders no element of it
 
 The Genshin world's scene is written two ways at once. A minority of its objects are declared as TresJS tags, and the rest are built in script and mounted through `primitive` wrappers, some fifty of them. Each component then disposes what it built by hand: dispose calls in about thirty files, in two styles, the genshin-world ownership helper and a hand-written unmount beside it. Per-frame motion is written in one place to Vue refs, and one component, the login scene, does so every frame.
 
-The renderer is the blocker. TresJS builds on Vue's custom renderer, and the Vapor mode in the 3.6 release candidate has no custom renderer hook, so the scene stays virtual DOM for as long as TresJS is in it. The [Vapor program](../../../deferred/architecture/vapor-mode-program/design.md) records that boundary.
+The renderer is the blocker. TresJS builds on Vue's custom renderer, and the Vapor mode in the 3.6 release candidate has no custom renderer hook, so the scene stays virtual DOM for as long as TresJS is in it. The [pure Vapor app](../../../deferred/architecture/pure-vapor-app/design.md) records that boundary.
 
 This change does not make the Genshin world's frames faster. The per-frame cost is three.js and TSL draw work, which a component style does not touch, and the one component that writes Vue refs every frame does so through two refs that phase 1 removes. What the change buys is less boilerplate, one disposal rule, and the removal of the scene as a blocker to a Vapor tree.
 
