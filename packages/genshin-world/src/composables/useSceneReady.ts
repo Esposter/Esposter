@@ -4,7 +4,7 @@ import type { Ref } from "vue";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { getResultAsync, noop } from "@esposter/shared";
 import { useRafFn, whenever } from "@vueuse/core";
-import { ref } from "vue";
+import { onScopeDispose, ref } from "vue";
 
 interface SceneReadyOptions {
   // Asks the canvas for a frame, which a paused world draws only when asked
@@ -27,6 +27,11 @@ export const useSceneReady = ({
   postPipeline,
 }: SceneReadyOptions) => {
   const isTerrainSettled = ref(false);
+  // A world left while its view compiles is not ready, which would ready the next session before its ground arrives
+  let isDisposed = false;
+  onScopeDispose(() => {
+    isDisposed = true;
+  });
   // The terrain's selection and the regions' reads run in the frame, so a paused world's load moves only on the frames
   // It is asked for. While paused and not yet ready, one is asked for each animation tick, and the pump stops at ready,
   // So a paused world draws only the frames its load needs
@@ -45,6 +50,7 @@ export const useSceneReady = ({
       }).match(noop, (error) => {
         console.error("The Windrise post pipeline failed to compile", error);
       });
+      if (isDisposed) return;
       stopLoadFrames();
       onReady();
     },

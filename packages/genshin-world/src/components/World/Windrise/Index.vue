@@ -48,6 +48,7 @@ import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.
 import WorldGrass from "#src/components/World/Grass/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
 import WorldLandmarks from "#src/components/World/Landmarks/Index.vue";
+import WorldOriginGroup from "#src/components/World/OriginGroup/Index.vue";
 import WorldPlants from "#src/components/World/Plants/Index.vue";
 import WorldRivers from "#src/components/World/Rivers/Index.vue";
 import WorldSightTrails from "#src/components/World/SightTrails/Index.vue";
@@ -357,7 +358,7 @@ own(cascadedShadowNode);
 own(sun);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = own(new HemisphereLight());
-const worldOffset = useFloatingOrigin(origin);
+const worldGroup = useFloatingOrigin(origin);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
 const {
@@ -537,7 +538,7 @@ defineExpose({
   <SceneObject :object="hemisphere" />
   <SceneObject v-if="witness" :object="witness.parts" />
   <!-- Everything placed in the world is in this group, which the floating origin offsets -->
-  <SceneGroup :position="worldOffset">
+  <WorldOriginGroup :group="worldGroup">
     <SceneObject v-for="[component, { parts }] of sceneExportMap" :key="component" :object="parts" />
     <!-- Hidden rather than unmounted where the witness draws the ground, since the world is ready once its ground
       is -->
@@ -760,5 +761,5 @@ defineExpose({
         @error="(characterId) => (unreadableCharacterIds = new Set([...unreadableCharacterIds, characterId]))"
       />
     </SceneRoot>
-  </SceneGroup>
+  </WorldOriginGroup>
 </template>
