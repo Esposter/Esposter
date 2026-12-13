@@ -9,8 +9,6 @@ import { LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
 import { Bone, Skeleton, SkinnedMesh } from "three";
 import { assert, describe, expect, test } from "vitest";
 
-const TARGETING_AREA = { angle: 1, height: 1, radius: 1 };
-
 const clip = (end: number) => ({
   bones: {
     a: {
@@ -37,6 +35,8 @@ const createFixture = (record: CharacterMotionRecord) => {
 };
 
 describe(createCharacterClipPlayer, () => {
+  const TARGETING_AREA = { angle: 1, height: 1, radius: 1 };
+
   test("cycles use simulation time, a one-shot holds its end and a missing clip releases the skeleton", () => {
     expect.hasAssertions();
 

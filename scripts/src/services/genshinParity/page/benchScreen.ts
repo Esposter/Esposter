@@ -9,7 +9,6 @@ import { withFinalizerAsync } from "@esposter/shared";
 declare global {
   interface Window {
     benchScene: (frameCount: number) => Promise<SceneBench>;
-    checkSceneRendered: () => boolean;
   }
 }
 // A scene's cost on the parity page, warmed until its pipelines have compiled: its frame time's median, its slow
@@ -26,7 +25,9 @@ export const benchScreen = async ({
     async () => {
       // Ready is reached at the screen's mount, before its scene has mounted its renderer, so the warm waits for the
       // Scene
-      await page.waitForFunction(() => window.checkSceneRendered(), undefined, { timeout: PARITY_READY_TIMEOUT_MS });
+      await page.waitForFunction(() => window.checkSceneRendered?.() === true, undefined, {
+        timeout: PARITY_READY_TIMEOUT_MS,
+      });
       await page.waitForTimeout(warmMs);
       const session = await page.context().newCDPSession(page);
       await session.send("Performance.enable");

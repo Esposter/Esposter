@@ -10,27 +10,29 @@ vi.mock(import("#src/services/genshinParity/shared/openParityPage"));
 vi.mock(import("#src/services/genshinParity/shared/waitForRequestedFrame"));
 vi.mock(import("node:fs/promises"));
 
+// A page whose scene has drawn `drawn` frames when the capture starts, and draws `perStep` more on each clock step. Its
+// Frame count is read by a call that names no step, and a held step names the milliseconds it moves the clock on by
+const mockScenePage = ({ drawn, perStep }: { drawn: number; perStep: number }) => {
+  let drawnFrames = drawn;
+  const evaluate = vi
+    .fn<(expression: unknown, ms?: number) => Promise<number | undefined>>()
+    .mockImplementation((_expression, ms) => Promise.resolve(ms === undefined ? drawnFrames : undefined));
+  const runFor = vi.fn<(ms: number) => Promise<void>>().mockImplementation(() => {
+    drawnFrames += perStep;
+    return Promise.resolve();
+  });
+  const screenshot = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
+  vi.mocked(openParityPage).mockResolvedValue({
+    close: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
+    page: { clock: { runFor }, evaluate, screenshot } as never,
+  });
+  vi.mocked(waitForRequestedFrame).mockResolvedValue(true);
+  return { evaluate, runFor, screenshot };
+};
+
 describe("captureScene", () => {
   const SCREEN = "a";
   const PATH = "a.png";
-  // A page whose scene has drawn `drawn` frames when the capture starts, and draws `perStep` more on each clock step. Its
-  // Frame count is read by a call that names no step, and a held step names the milliseconds it moves the clock on by
-  const mockScenePage = ({ drawn, perStep }: { drawn: number; perStep: number }) => {
-    let drawnFrames = drawn;
-    const evaluate = vi
-      .fn<(expression: unknown, ms?: number) => Promise<number | undefined>>()
-      .mockImplementation(async (_expression, ms) => (ms === undefined ? drawnFrames : undefined));
-    const runFor = vi.fn<(ms: number) => Promise<void>>().mockImplementation(async () => {
-      drawnFrames += perStep;
-    });
-    const screenshot = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
-    vi.mocked(openParityPage).mockResolvedValue({
-      close: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
-      page: { clock: { runFor }, evaluate, screenshot } as never,
-    });
-    vi.mocked(waitForRequestedFrame).mockResolvedValue(true);
-    return { evaluate, runFor, screenshot };
-  };
 
   test("a capture whose scene has drawn its frames, and whose every frame wait is answered, is shot", async () => {
     expect.hasAssertions();
@@ -53,7 +55,9 @@ describe("captureScene", () => {
 
     expect(takeOne(vi.mocked(openParityPage).mock.calls, 0)[0].isFrameClockHeld).toBe(true);
     expect(evaluate.mock.calls.filter(([, ms]) => ms === PARITY_FRAME_MS)).toHaveLength(SETTLE_FRAMES);
+
     const heldStep = evaluate.mock.calls.findIndex(([, ms]) => ms === PARITY_FRAME_MS);
+
     expect(takeOne(evaluate.mock.invocationCallOrder, heldStep)).toBeLessThan(
       takeOne(runFor.mock.invocationCallOrder, 0),
     );

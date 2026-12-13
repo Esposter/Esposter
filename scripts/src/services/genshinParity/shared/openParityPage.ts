@@ -31,12 +31,13 @@ import sharp from "sharp";
 
 declare global {
   interface Window {
-    // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
-    parityFrameRequested?: boolean;
-    // The frames a held-clock page has drawn, counted from the GPU submissions each requested frame makes (`countDrawnFrames`)
-    parityFramesDrawn?: number;
     // Set by a scene's page once the scene has mounted, which `openParityPage` waits for before the first held step
     checkSceneRendered?: () => boolean;
+    // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
+    parityFrameRequested?: boolean;
+    // The frames a held-clock page has drawn, counted from the GPU submissions each requested frame makes
+    // (`countDrawnFrames`)
+    parityFramesDrawn?: number;
     // Moves a held frame clock on by the milliseconds given, where `isFrameClockHeld` holds it
     parityStepFrameClock: (ms: number) => void;
   }

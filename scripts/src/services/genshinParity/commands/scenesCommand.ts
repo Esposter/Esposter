@@ -3,9 +3,9 @@ import type { SubCommandsDef } from "citty";
 import { benchScreen } from "#src/services/genshinParity/page/benchScreen";
 import { compareSceneCaptures } from "#src/services/genshinParity/scenes/compareSceneCaptures";
 import {
-  SCENE_BENCH_SCREENS,
   SCENE_HEIGHT,
   SCENE_MAX_MEAN_DIFFERENCE_PERCENT,
+  SCENE_SCREENS,
   SCENE_WIDTH,
 } from "#src/services/genshinParity/scenes/constants";
 import { writeSceneBaseline } from "#src/services/genshinParity/scenes/writeSceneBaseline";
@@ -49,7 +49,7 @@ const benchSceneCommand = defineCommand({
   },
   meta: { description: "Each scene's frame time, its main thread's share and its draw calls", name: "bench" },
   run: async ({ args }) => {
-    for (const screen of SCENE_BENCH_SCREENS) {
+    for (const screen of SCENE_SCREENS) {
       console.log(`== ${screen} ==`);
       /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: one page is open at a time, and each
          screen's frames are timed on the one GPU */
