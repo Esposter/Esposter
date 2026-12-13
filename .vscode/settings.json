@@ -12,6 +12,7 @@
   "files.associations": { ".env": "env", ".env.example": "env", ".tsx": "xml" },
   // Keeps the file watcher (and therefore the language server's project reloads) out of generated trees.
   "files.watcherExclude": {
+    "**/.agents/worktrees/**": true,
     "**/.git/objects/**": true,
     "**/.nuxt/**": true,
     "**/.output/**": true,
