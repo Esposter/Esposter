@@ -26,6 +26,13 @@ import { ItemCategory } from "genshin-interface";
 import { BannerKind } from "genshin-interface/save";
 import { describe, expect, test } from "vitest";
 
+// What a visit writes back for a save: the prologue's first Archon quest is started for a player who has not finished
+// It, as the quests are read
+const withPrologueQuest = (save: GenshinSave): GenshinSave => ({
+  ...save,
+  quests: { ...save.quests, [QuestId.WanderersTrail]: { objectiveCounts: [], stepIndex: 0 } },
+});
+
 describe(readGenshinSave, () => {
   const ACHIEVEMENT_ID = "5";
   // A Living Being defeated and its entry opened in the Archive, the defeat counted once
@@ -253,13 +260,6 @@ describe(readGenshinSave, () => {
     },
   };
 
-  // What a visit writes back for a save: the prologue's first Archon quest is started for a player who has not
-  // Finished it, as the quests are read
-  const withPrologueQuest = (save: GenshinSave): GenshinSave => ({
-    ...save,
-    quests: { ...save.quests, [QuestId.WanderersTrail]: { objectiveCounts: [], stepIndex: 0 } },
-  });
-
   // A save as the player comes back to the realm: written, then read again
   const visit = async (save: GenshinSave) =>
     readGenshinSave(
@@ -272,9 +272,9 @@ describe(readGenshinSave, () => {
 
   test("reads a save back to the same save once written", async () => {
     expect.hasAssertions();
-    expect(
-      await roundTripGenshinSave(readGenshinSave(EMPTY_GENSHIN_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(EMPTY_GENSHIN_SAVE));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(EMPTY_GENSHIN_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(EMPTY_GENSHIN_SAVE));
   });
 
   test("a claimed rank reward stays claimed after a reload", async () => {
@@ -282,9 +282,9 @@ describe(readGenshinSave, () => {
 
     const save = { ...EMPTY_GENSHIN_SAVE, adventureRankRewardsClaimed: [2, 3] };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   // The Traveler's birthday and the mails held come back as they were saved
@@ -297,9 +297,9 @@ describe(readGenshinSave, () => {
       travelerBirthday: { day: 13, month: 10 },
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   test("the tips shown and the tips waiting return after a visit", async () => {
@@ -359,9 +359,9 @@ describe(readGenshinSave, () => {
 
   test("reads every system a save holds back to the same save once written", async () => {
     expect.hasAssertions();
-    expect(
-      await roundTripGenshinSave(readGenshinSave(POPULATED_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(POPULATED_SAVE));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(POPULATED_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(POPULATED_SAVE));
   });
 
   test("a boss's defeat, its Trounce Blossom and the last teleports survive a reload", async () => {
@@ -381,9 +381,9 @@ describe(readGenshinSave, () => {
       },
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(bossSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(bossSave));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(bossSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(bossSave));
   });
 
   test("the fish caught from a stock that are not yet back survive a reload", async () => {
@@ -398,9 +398,9 @@ describe(readGenshinSave, () => {
       },
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(fishingSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(fishingSave));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(fishingSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(fishingSave));
   });
 
   test("a learned forge recipe survives a reload", async () => {
@@ -429,9 +429,9 @@ describe(readGenshinSave, () => {
       },
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   test("opened entries and counts survive a reload", async () => {
@@ -445,9 +445,9 @@ describe(readGenshinSave, () => {
       },
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   test("a held character survives a reload", async () => {
@@ -463,9 +463,9 @@ describe(readGenshinSave, () => {
 
     expect(characters).toStrictEqual([HELD_CHARACTER]);
     expect(characterCopyCountMap).toStrictEqual(new Map([[CHARACTER_ID, CHARACTER_COPY_COUNT]]));
-    expect(
-      await roundTripGenshinSave(readGenshinSave(HELD_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(HELD_SAVE));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(HELD_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(HELD_SAVE));
   });
 
   test("companionship EXP is restored on the character it was earned by", () => {
@@ -487,9 +487,9 @@ describe(readGenshinSave, () => {
 
     const save = { ...EMPTY_GENSHIN_SAVE, companionshipExp: { [CHARACTER_ID]: COMPANIONSHIP_EXP } };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   test("reads a bag's forged and wished weapons back as weapons, each named and rarity from its own data", () => {
@@ -549,9 +549,9 @@ describe(readGenshinSave, () => {
       shopPurchases: [{ count: 2, goodsId: 7, lastPurchasedAt: Temporal.Instant.fromEpochMilliseconds(0).toString() }],
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 
   test("a bounty taken and the week's bounty and request claims survive a reload", async () => {
@@ -570,8 +570,8 @@ describe(readGenshinSave, () => {
       reputationRequestClaimedAts: [Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 6 }).toString()],
     };
 
-    expect(
-      await roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
-    ).toStrictEqual(withPrologueQuest(save));
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
   });
 });

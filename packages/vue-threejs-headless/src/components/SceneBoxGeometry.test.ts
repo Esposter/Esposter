@@ -35,6 +35,7 @@ describe("sceneBoxGeometry", () => {
     await nextTick();
 
     assert.notInstanceOf(mesh.geometry, BoxGeometry);
+
     expect(disposed.mock.contexts).toContain(mesh.geometry);
   });
 

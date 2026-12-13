@@ -121,6 +121,7 @@ describe("sceneObject", () => {
     await flushPromises();
 
     expect(first.parent).toBeNull();
+
     assert.exists(second.parent);
   });
 

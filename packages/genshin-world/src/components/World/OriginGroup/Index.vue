@@ -8,8 +8,8 @@ interface Props {
   group: Group;
 }
 
-const { group } = defineProps<Props>();
 defineSlots<{ default: () => unknown }>();
+const { group } = defineProps<Props>();
 // Everything placed in the world's own coordinates is inside this group. It is attached here rather than given its
 // Position as a prop, which would be applied after the frame's draw and leave one frame with the camera shifted alone
 useSceneGroup(group);

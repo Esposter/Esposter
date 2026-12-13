@@ -122,12 +122,12 @@ const ground = createGroundQuery(getGroundHeight, waterLevel);
 const checkIsImpetuousWinds = (): boolean =>
   kitContext.characterIdCombatantMap.get(getActiveCharacterId(party))?.elementalResonances.includes(Element.Anemo) ??
   false;
-// The locomotion the body steps by, at the character on the field's Movement SPD, under Impetuous Winds when it has that
-// Resonance. It is worked out again only when the character, its share of HP, which its passives are handed, the team's
-// Effects or the body's locomotion is a different one: a write that adds or drops an effect assigns a new list, and the
-// Combatant map is rebuilt when the party's combat changes
+// The locomotion the body steps by, at the Movement SPD of the character on the field, under Impetuous Winds when that
+// Character has the Resonance. It is worked out again only when the character, its share of HP, which its passives are
+// Handed, the team's effects or the body's locomotion is a different one: a write that adds or drops an effect
+// Assigns a new list, and the combatant map is rebuilt when the party's combat changes
 interface StepLocomotionCache {
-  activeCombatant: Combatant | undefined;
+  activeCombatant?: Combatant | undefined;
   effects: KitEffect[];
   healthShare: number;
   locomotion: Locomotion;

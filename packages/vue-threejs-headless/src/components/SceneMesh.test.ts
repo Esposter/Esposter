@@ -37,6 +37,7 @@ describe("sceneMesh", () => {
 
     assert.instanceOf(mesh.geometry, BoxGeometry);
     assert.instanceOf(mesh.material, MeshStandardMaterial);
+
     expect(mesh.userData).toStrictEqual({ surface: "next" });
   });
 

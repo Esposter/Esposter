@@ -110,7 +110,8 @@ describe(useWorldStatuesStore, () => {
     vi.mocked(readStatueLevels).mockResolvedValueOnce([]);
     const worldStatuesStore = await start();
     const worldMapStore = useWorldMapStore();
-    const { dispatchInteraction } = useWorldInteractionStore();
+    const worldInteractionStore = useWorldInteractionStore();
+    const { dispatchInteraction } = worldInteractionStore;
     const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
     assert.exists(statueLandmarkId);
 

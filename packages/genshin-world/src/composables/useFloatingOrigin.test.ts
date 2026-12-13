@@ -1,15 +1,15 @@
-import type { PerspectiveCamera } from "three";
+import type { Camera, PerspectiveCamera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
 
 import { useFloatingOrigin } from "#src/composables/useFloatingOrigin";
 import { ORIGIN_SHIFT_THRESHOLD } from "#src/services/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
-import { PerspectiveCamera as Camera, Vector3 } from "three";
+import { PerspectiveCamera as SceneCamera, Vector3 } from "three";
 import { describe, expect, test, vi } from "vitest";
 
 const { camera, onBeforeRender } = vi.hoisted(() => {
-  const view: { value?: PerspectiveCamera | undefined } = { value: undefined };
+  const view: { value?: Camera | undefined } = { value: undefined };
   return { camera: view, onBeforeRender: vi.fn<(callback: () => void) => void>() };
 });
 
@@ -24,7 +24,7 @@ describe(useFloatingOrigin, () => {
   test("the world's group is moved in the same frame the camera is pulled back", () => {
     expect.hasAssertions();
 
-    camera.value = new Camera();
+    camera.value = new SceneCamera();
     camera.value.position.x = ORIGIN_SHIFT_THRESHOLD * 2;
     const origin = new Vector3();
     const worldGroup = useFloatingOrigin(origin);

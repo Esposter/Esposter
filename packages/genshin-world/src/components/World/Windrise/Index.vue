@@ -259,7 +259,6 @@ const {
   gameDataBaseUrl,
   getAntiColdRatio,
   getCurrentGroundHeight,
-  getGroundHeight,
   getMaxHealth,
   getPhase,
   heldMinutes,
