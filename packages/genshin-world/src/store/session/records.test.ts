@@ -74,17 +74,18 @@ vi.mock(import("#src/services/wish/readWishSchedule"), () => ({
   readWishSchedule: vi.fn<typeof readWishScheduleFn>(() => Promise.resolve([])),
 }));
 
+// The records, started as a session starts them, and read through the store that holds them
+const startRecords = () => {
+  const worldRecordsStore = useWorldRecordsStore();
+  const { start } = worldRecordsStore;
+  const { records } = storeToRefs(worldRecordsStore);
+  start();
+
+  return records;
+};
+
 describe(useWorldRecordsStore, () => {
   const gameDataBaseUrl = "a";
-  // The records, started as a session starts them, and read through the store that holds them
-  const startRecords = () => {
-    const worldRecordsStore = useWorldRecordsStore();
-    const { start } = worldRecordsStore;
-    const { records } = storeToRefs(worldRecordsStore);
-    start(gameDataBaseUrl);
-
-    return records;
-  };
   // The recipes the crafting screen and the bag both read, held as the one array the reader resolved
   const recipes: CraftingRecipe[] = [];
   // A rotation with nothing in it, which the test only needs the read of
@@ -105,7 +106,7 @@ describe(useWorldRecordsStore, () => {
   test("reads every record a screen lists as the screen opens, not as the world starts", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     await flushReads();
@@ -124,7 +125,7 @@ describe(useWorldRecordsStore, () => {
   test("holds a read record, so a screen that shares it does not read it again", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     vi.mocked(readCraftingRecipes).mockResolvedValueOnce(recipes);
     const records = startRecords();
     const worldScreenStore = useWorldScreenStore();
@@ -145,12 +146,12 @@ describe(useWorldRecordsStore, () => {
   test("drops a read that settles after its session stops, so the next session reads its own", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
     vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
     const worldRecordsStore = useWorldRecordsStore();
     const { records } = storeToRefs(worldRecordsStore);
-    worldRecordsStore.start(gameDataBaseUrl);
+    worldRecordsStore.start();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
@@ -160,7 +161,7 @@ describe(useWorldRecordsStore, () => {
 
     expect(records.value.craftingRecipes).toBeUndefined();
 
-    worldRecordsStore.start(gameDataBaseUrl);
+    worldRecordsStore.start();
     worldScreenStore.screenKind = ScreenKind.World;
     await nextTick();
     worldScreenStore.screenKind = ScreenKind.Crafting;
@@ -174,7 +175,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the dishes as the bag opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Inventory;
@@ -187,7 +188,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the blacksmith's recipes as the forge opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Forge;
@@ -200,7 +201,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the cooks' talents as the cooking screen opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Cooking;
@@ -213,7 +214,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the processings as the processing screen opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Processing;
@@ -226,7 +227,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the wish schedule and the character trials as the wish screen opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Wish;
@@ -240,7 +241,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the shop goods as a shop opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Shop;
@@ -253,7 +254,7 @@ describe(useWorldRecordsStore, () => {
   test("reads Paimon's Bargains' rotation as its screen opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     vi.mocked(readPaimonsBargainsRotation).mockResolvedValueOnce(rotation);
     startRecords();
     const worldScreenStore = useWorldScreenStore();
@@ -267,7 +268,7 @@ describe(useWorldRecordsStore, () => {
   test("reads the domains' challenge levels as the domain screen opens", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Domain;
@@ -280,7 +281,7 @@ describe(useWorldRecordsStore, () => {
   test("closes a screen sharing a record whose read fails, not only the screen that started the read", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     vi.spyOn(console, "error").mockImplementation(() => {});
     const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
     vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
@@ -301,7 +302,7 @@ describe(useWorldRecordsStore, () => {
   test("closes a screen whose record fails to read, and reads it again on the next open", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl });
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(readCraftingRecipes).mockRejectedValueOnce(new Error("unreadable recipes"));
     const records = startRecords();

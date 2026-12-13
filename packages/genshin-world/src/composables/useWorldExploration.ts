@@ -1,5 +1,4 @@
 import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
-import type { Catalogue } from "#src/models/world/Catalogue";
 import type { Ref } from "vue";
 
 import { useExplorationAreas } from "#src/composables/useExplorationAreas";
@@ -16,12 +15,10 @@ import { computed, watch } from "vue";
 // Records count toward their areas whatever the statues have unlocked, and each exploration threshold the nation's
 // Percentage passes pays its Reputation EXP and wallet items once
 export const useWorldExploration = ({
-  catalogue,
   placedDoings,
   recordedDoingIds,
   savedUnlockedLandmarkIds,
 }: {
-  catalogue: Catalogue;
   // The placed doings the world holds, each a chest, an Oculus, a puzzle or a camp, by the point it stands at
   placedDoings: Readonly<Ref<PlacedDoing[]>>;
   // The doings the save records as done, by id
@@ -36,7 +33,7 @@ export const useWorldExploration = ({
   const worldTablesStore = useWorldTablesStore();
   const explorationAreas = useExplorationAreas(worldTablesStore.gameDataBaseUrl);
   const placedExplorationAreas = computed(() =>
-    placeExplorationDoings(explorationAreas.value, catalogue, placedDoings.value),
+    placeExplorationDoings(explorationAreas.value, worldTablesStore.catalogue, placedDoings.value),
   );
   // The unlocked landmarks and the recorded doings whose exploration thresholds are paid: the saved ones, which paid
   // When they were made, and the ones the settle below has counted. An unlock or a doing made before every read has

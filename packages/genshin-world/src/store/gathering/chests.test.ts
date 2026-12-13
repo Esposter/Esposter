@@ -21,6 +21,7 @@ import { SEELIE_CHEST_ID_PREFIX } from "#src/services/puzzle/constants";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { getHostedAssetUrl } from "hosted-assets";
@@ -46,7 +47,13 @@ type PuzzleOptions = Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]
   Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces">;
 
 const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, ...puzzleOptions }: PuzzleOptions) => {
-  startTestWorldSession({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces });
+  startTestWorldSession({
+    monumentPlaces,
+    seelies,
+    shrinePlaces,
+    timeTrialPlaces,
+    windriseData: { ...worldTables.windriseData, water: { level: -1 } },
+  });
   startTestWorldGround();
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start(puzzleOptions);
@@ -55,12 +62,7 @@ const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, 
   // The scene's region chest map, which the session hands in as a getter and each record enters as it arrives
   const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
   const worldChestsStore = useWorldChestsStore();
-  worldChestsStore.start({
-    getRegionChestMap: () => regionChestMap,
-    openedChestIds: new Set(),
-    random: () => 0,
-    waterLevel: -1,
-  });
+  worldChestsStore.start({ getRegionChestMap: () => regionChestMap, openedChestIds: new Set(), random: () => 0 });
   const { chestInteractables, openedChestIds } = storeToRefs(worldChestsStore);
   const { openChestById } = worldChestsStore;
   return { chestInteractables, openChestById, openedChestIds, regionChestMap };

@@ -82,7 +82,7 @@ describe(useWorldOutcrops, () => {
   // The outcrops fight spawn into the enemy map the way the world spawns them, at WORLD_LEVEL
   const startOutcrops = (resin: number, placesMap: Ref<Map<string, OutcropPlacement[]>>) => {
     const worldSessionStore = startTestWorldSession(
-      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL },
+      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, regionCityIds },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET, [Currency.OriginalResin]: resin } },
     );
     const { events } = worldSessionStore;
@@ -98,13 +98,7 @@ describe(useWorldOutcrops, () => {
     );
     startTestWorldGround();
     const enemyMap = new Map<string, Enemy>();
-    const outcrops = useWorldOutcrops({
-      characterBody: new Object3D(),
-      enemyMap,
-      kitRandom: () => 0,
-      placesMap,
-      regionCityIds,
-    });
+    const outcrops = useWorldOutcrops({ characterBody: new Object3D(), enemyMap, kitRandom: () => 0, placesMap });
     useEnemySpawns({
       bossDefeatMap: new Map(),
       enemyMap,

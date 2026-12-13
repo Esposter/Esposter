@@ -52,7 +52,6 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   // The scene's region chest map, read where the chests are derived, since the scene mounts after the session starts
   const getRegionChestMap = shallowRef<() => ReadonlyMap<string, ChestPlace[]> | undefined>();
   const openedChestIds = shallowRef<ReadonlySet<string>>(new Set());
-  let waterLevel = 0;
   // The camps' chest locks as the Enemies component writes them, and each time trial's lock until it is solved
   const campLockSources = shallowRef<ChestLockSource[]>([]);
   const lockSources = computed<ChestLockSource[]>(() => [
@@ -97,7 +96,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       worldSessionStore.wallet,
       random,
       Currency.AnemoSigil,
-      checkIsDropFallingAway(getGroundHeight(x, z), waterLevel),
+      checkIsDropFallingAway(getGroundHeight(x, z), worldTablesStore.windriseData.water.level),
       {
         artifactMainAffixPools: worldTablesStore.artifactMainAffixPools,
         artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,
@@ -114,7 +113,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       const definition = getDroppedItemDefinition(
         itemId,
         worldTablesStore.nameText,
-        worldTablesStore.weaponDataMap,
+        worldTablesStore.statTables.weaponDataMap,
         worldTablesStore.materialDataMap,
         worldTablesStore.reliquaryPieceEntryMap,
       );
@@ -136,11 +135,9 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     getRegionChestMap: () => ReadonlyMap<string, ChestPlace[]> | undefined;
     openedChestIds: ReadonlySet<string>;
     random: () => number;
-    waterLevel: number;
   }) => {
     getRegionChestMap.value = starting.getRegionChestMap;
     openedChestIds.value = starting.openedChestIds;
-    ({ waterLevel } = starting);
     // A chest is opened from the prompt on it, and the ground over one is dug from the prompt that stands there
     registerInteraction({
       kind: InteractionKind.Open,

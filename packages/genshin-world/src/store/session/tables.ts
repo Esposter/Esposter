@@ -41,7 +41,6 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   const startingCharacterIdKitMap = computed(() => getTables().startingCharacterIdKitMap);
   const statTables = computed(() => getTables().statTables);
   const timeTrialPlaces = computed(() => getTables().timeTrialPlaces);
-  const weaponDataMap = computed(() => getTables().statTables.weaponDataMap);
   const wildlifePlaces = computed(() => getTables().wildlifePlaces);
   const windriseData = computed(() => getTables().windriseData);
   const setTables = (nextTables: WorldStaticTables) => {
@@ -83,7 +82,6 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     statTables,
     stop,
     timeTrialPlaces,
-    weaponDataMap,
     wildlifePlaces,
     windriseData,
   };

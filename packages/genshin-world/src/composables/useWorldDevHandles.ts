@@ -30,7 +30,6 @@ import { storeToRefs } from "pinia";
 // Commands read and change is the stores' own, so the caller gives only what the scene and the host hold
 export const useWorldDevHandles = ({
   body,
-  catalogue,
   devRegistry,
   getCharacterName,
   getGameClock,
@@ -38,7 +37,7 @@ export const useWorldDevHandles = ({
   inputTarget,
 }: Pick<
   WorldDevHandleOptions,
-  "body" | "catalogue" | "devRegistry" | "getCharacterName" | "getGameClock" | "getWeather" | "inputTarget"
+  "body" | "devRegistry" | "getCharacterName" | "getGameClock" | "getWeather" | "inputTarget"
 >) => {
   const frameListeners = new Set<(deltaSeconds: number) => void>();
   const worldFrameStore = useWorldFrameStore();
@@ -60,7 +59,7 @@ export const useWorldDevHandles = ({
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const options: Except<WorldDevHandleOptions, "devRegistry" | "inputTarget"> = {
     body,
-    catalogue,
+    catalogue: worldTablesStore.catalogue,
     getCharacterName,
     getGameClock,
     getInventory: () => inventory.value,

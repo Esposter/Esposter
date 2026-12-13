@@ -2,12 +2,14 @@ import type { WorldExpeditionRosterOptions } from "#src/models/expedition/WorldE
 
 import { checkIsCharacterDown } from "#src/services/party/checkIsCharacterDown";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 // The roster the expedition picker lists, and which of its characters are down. The expeditions out are the expedition
 // Store's
-export const useWorldExpeditionRoster = ({ characterTalentKits, getCharacterName }: WorldExpeditionRosterOptions) => {
+export const useWorldExpeditionRoster = ({ getCharacterName }: WorldExpeditionRosterOptions) => {
+  const worldTablesStore = useWorldTablesStore();
   const worldPartyStore = useWorldPartyStore();
   const { characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
@@ -24,7 +26,7 @@ export const useWorldExpeditionRoster = ({ characterTalentKits, getCharacterName
             [
               id,
               new Set(
-                (characterTalentKits.find((kit) => kit.characterId === id)?.passives ?? [])
+                (worldTablesStore.characterTalentKits.find((kit) => kit.characterId === id)?.passives ?? [])
                   .filter(({ phase }) => phase <= ascension)
                   .map(({ proudSkillGroupId }) => proudSkillGroupId),
               ),

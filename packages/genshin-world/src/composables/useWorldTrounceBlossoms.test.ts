@@ -96,7 +96,7 @@ describe(useWorldTrounceBlossoms, () => {
     wallet: Wallet = { ...EMPTY_WALLET },
   ) => {
     const worldSessionStore = startTestWorldSession(
-      { getWorldNow: () => epoch, worldNow: shallowRef(epoch), ...overrides },
+      { catalogue, getWorldNow: () => epoch, worldNow: shallowRef(epoch), ...overrides },
       { inventory: { ...EMPTY_INVENTORY }, wallet },
     );
     // The Adventure EXP a claim gains is the rank store's to take, and a claim over a store that has not started has
@@ -116,7 +116,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship();
     useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: enemyTables.enemyKindMap,
       savedState: createTrounceSave(),
@@ -141,7 +140,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship();
     const { lastTeleportAts } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),
@@ -161,7 +159,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship();
     const { lastTeleportAts, trounceBlossoms } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),
@@ -189,11 +186,10 @@ describe(useWorldTrounceBlossoms, () => {
     expect.hasAssertions();
 
     const clock = createWorldClock(epoch.add({ hours: 1 }));
-    startTestWorldSession({ getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
+    startTestWorldSession({ catalogue, getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
     startTestWorldGround();
     startTestWorldFriendship();
     const { trounceBlossomInteractables, trounceBlossoms } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),
@@ -231,7 +227,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship([{ exp: 0, level: 1 }]);
     const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),
@@ -264,7 +259,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship([{ exp: 0, level: 1 }]);
     const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),
@@ -313,7 +307,6 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldGround();
     startTestWorldFriendship([{ exp: 0, level: 1 }]);
     const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      catalogue,
       emitGrant: () => {},
       enemyKindMap: new Map(),
       savedState: createTrounceSave(),

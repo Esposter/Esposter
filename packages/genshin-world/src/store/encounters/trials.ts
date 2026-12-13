@@ -93,7 +93,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     const character = createTrialCharacter(trial, tables, {
       artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,
       characterDataMap: worldTablesStore.statTables.characterDataMap,
-      weaponDataMap: worldTablesStore.weaponDataMap,
+      weaponDataMap: worldTablesStore.statTables.weaponDataMap,
     });
     if (!stage || !character) return false;
     const kits = await getResultAsync(() =>

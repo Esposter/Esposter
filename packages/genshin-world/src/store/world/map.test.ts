@@ -212,7 +212,7 @@ describe(useWorldMapStore, () => {
     const placedDoings = shallowRef<PlacedDoing[]>([]);
     const recordedDoingIds = shallowRef<ReadonlySet<string>>(new Set<string>());
     const worldSessionStore = startTestWorldSession(
-      { gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
+      { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const { events } = worldSessionStore;
@@ -228,8 +228,8 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, CHARACTER_BODY);
-    useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
+    worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, CHARACTER_BODY);
+    useWorldExploration({ placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, jumpPose, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } =
       storeToRefs(worldMapStore);
     const { reputation } = storeToRefs(worldReputationStore);
@@ -660,13 +660,13 @@ describe(useWorldMapStore, () => {
     const staleRegionRead = Promise.withResolvers<RegionLandmarks>();
     vi.mocked(readRegionLandmarks).mockReturnValueOnce(staleRegionRead.promise);
     startTestWorldSession(
-      { gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
+      { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const worldMapStore = useWorldMapStore();
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     worldMapStore.stop();
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;

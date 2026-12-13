@@ -312,7 +312,6 @@ startChests({
   getRegionChestMap: () => windrise.value?.regionChestMap,
   openedChestIds: savedState.openedChestIds,
   random: () => kitContext.random(),
-  waterLevel: windriseData.water.level,
 });
 onUnmounted(stopChests);
 // What the character on the field is drawn on, which the controller moves and the scene places among everything in the
@@ -332,7 +331,6 @@ startStatues({
   characterBody,
   foundOculusIds: savedState.foundOculusIds,
   getMapCamera: () => mapCamera.value,
-  regionCityIds,
   regionStatueProgressMap: savedState.regionStatueProgressMap,
 });
 onUnmounted(stopStatues);
@@ -502,7 +500,6 @@ const worldGroundStore = useWorldGroundStore();
 const { getGroundHeight, start: startGround, stop: stopGround } = worldGroundStore;
 const { groundHeight: getCurrentGroundHeight } = storeToRefs(worldGroundStore);
 startGround({
-  baseGrounds: windriseData.baseGrounds,
   getIsInHomeRealm: () => homeRealmVisit.value !== undefined,
   getLaidGrounds: () => [...(windrise.value?.regionGroundMap.values() ?? [])],
 });
@@ -589,7 +586,7 @@ const {
 // The constellations each character holds and the name of its own Stella Fortuna, which the character screen and the
 // Wish read
 const worldConstellationsStore = useWorldConstellationsStore();
-const { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap } = storeToRefs(worldConstellationsStore);
+const { characterIdConstellationsMap } = storeToRefs(worldConstellationsStore);
 const { start: startConstellations } = worldConstellationsStore;
 startConstellations();
 // The roster the player fields, which the combat and every feature that reads the team are started over
@@ -623,12 +620,12 @@ onUnmounted(stopPartyDown);
 const worldRecordsStore = useWorldRecordsStore();
 const { records } = storeToRefs(worldRecordsStore);
 const { start: startRecords, stop: stopRecords } = worldRecordsStore;
-startRecords(gameDataBaseUrl);
+startRecords();
 onUnmounted(stopRecords);
 // The character trials: a trial takes the player's roster for its fight, and the claims its first clears make are saved
 const worldTrialsStore = useWorldTrialsStore();
-const { playerRoster, trials, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
-const { openTrial, start: startTrials, stop: stopTrials } = worldTrialsStore;
+const { playerRoster, trialSecondsRemaining } = storeToRefs(worldTrialsStore);
+const { start: startTrials, stop: stopTrials } = worldTrialsStore;
 startTrials({ characterBody, claimedStageIds: savedState.characterTrialClaimedStageIds });
 onUnmounted(stopTrials);
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
@@ -683,7 +680,6 @@ const { cardGameExp, cardGameRewardedGameIds, payCardGameReward } = useWorldCard
 const { beginTalk, endTalk, gcgGameId, residentInteractables, talk, talkDuelGameId, talkOffers, talkTextMap } =
   useWorldTalks({
     claimKatheryneBonus,
-    frostbearingTreeLevels,
     getCardGameExp: () => cardGameExp.value,
     getGameClockMinutes: () => windrise.value?.gameClock.minutes,
     getResidents,
@@ -711,11 +707,10 @@ const { placedDoings, recordedDoingIds } = useWorldDoings();
 const worldMapStore = useWorldMapStore();
 const { jumpPose, mapZoom, subareaLabels, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
-startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds, characterBody);
+startMap(regionDataBaseUrl, savedState.unlockedLandmarkIds, characterBody);
 onUnmounted(stopMap);
 // The areas the map counts the exploration of, with the doings the save records counted toward them
 const { explorationAreas } = useWorldExploration({
-  catalogue,
   placedDoings,
   recordedDoingIds,
   savedUnlockedLandmarkIds: savedState.unlockedLandmarkIds,
@@ -727,7 +722,6 @@ const getCharacterName = (characterId: number) =>
 // Mounted; the scene's clock and weather are read through the Windrise scene
 useWorldDevHandles({
   body: characterBody,
-  catalogue,
   devRegistry,
   getCharacterName,
   getGameClock: () => windrise.value?.gameClock,
@@ -740,7 +734,6 @@ const { expeditions } = storeToRefs(worldExpeditionStore);
 const { stop: stopExpeditions } = worldExpeditionStore;
 onUnmounted(stopExpeditions);
 const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters } = useWorldExpeditionRoster({
-  characterTalentKits,
   getCharacterName,
 });
 // The regions the world has loaded, which each region's outcrops are read for as it is entered
@@ -769,7 +762,6 @@ const { chooseOutcropClaim, claimPrompt, closeOutcropClaim, outcropCamps, outcro
     enemyMap: kitContext.enemyMap,
     kitRandom: () => kitContext.random(),
     placesMap: outcropPlacesMap,
-    regionCityIds,
   });
 // The Trounce Blossoms a defeated normal boss leaves, claimed at its place by F for the Original Resin its claim costs
 const {
@@ -780,12 +772,7 @@ const {
   lastTeleportAts,
   trounceBlossomInteractables,
   trounceBlossoms,
-} = useWorldTrounceBlossoms({
-  catalogue,
-  emitGrant: () => emit("grant"),
-  enemyKindMap: enemyTables.enemyKindMap,
-  savedState,
-});
+} = useWorldTrounceBlossoms({ emitGrant: () => emit("grant"), enemyKindMap: enemyTables.enemyKindMap, savedState });
 const worldDomainsStore = useWorldDomainsStore();
 const {
   challengeWeeklyBoss,
@@ -823,7 +810,6 @@ const fightingCamps = computed(() => [
 const { interactables, interactionPrompts, pressInteractable } = useWorldInteractables({
   blacksmithPlace,
   characterBody,
-  craftingBenchPlace,
   domainArena,
   fishingPointPlaces,
   frostbearingTreePlaces,
@@ -1146,7 +1132,7 @@ useWorldSaveSync({
         <WorldSessionAchievement />
       </template>
       <template v-if="archiveData" #[ScreenKind.Archive]>
-        <WorldSessionArchive :stat-tables />
+        <WorldSessionArchive />
       </template>
       <template v-if="mailData" #[ScreenKind.Mail]>
         <WorldMail @close="closeScreen()" />
@@ -1254,15 +1240,10 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.Wish]>
-        <WorldSessionWish
-          :character-id-stella-fortuna-name-text-id-map
-          :stat-tables
-          :trials
-          @start-trial="(trial) => openTrial(trial)"
-        />
+        <WorldSessionWish />
       </template>
       <template #[ScreenKind.PaimonsBargains]>
-        <WorldSessionShopBargains :stat-tables />
+        <WorldSessionShopBargains />
       </template>
       <!-- The Time screen dials the hour and confirming sets the world's clock to it, from which the world runs on -->
       <template v-if="windrise" #[ScreenKind.Time]>
@@ -1287,7 +1268,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.PartySetup]>
-        <WorldSessionParty :character-id-pack-reader-map :stat-tables :traveler-name="savedState.travelerName" />
+        <WorldSessionParty :traveler-name="savedState.travelerName" />
       </template>
     </MenuScreen>
     <GameOverScreen

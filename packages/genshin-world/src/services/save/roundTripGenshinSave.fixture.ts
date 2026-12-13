@@ -90,12 +90,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startArchive({ archiveKillsMap: savedState.archiveKillsMap, archiveProgressMap: savedState.archiveProgressMap });
   const worldChestsStore = useWorldChestsStore();
   const { start: startChests } = worldChestsStore;
-  startChests({
-    getRegionChestMap: () => undefined,
-    openedChestIds: savedState.openedChestIds,
-    random: () => 0,
-    waterLevel: 0,
-  });
+  startChests({ getRegionChestMap: () => undefined, openedChestIds: savedState.openedChestIds, random: () => 0 });
   const worldCookingStore = useWorldCookingStore();
   const { start: startCooking } = worldCookingStore;
   startCooking({ cookingProgress: savedState.cookingProgress, processingJobs: savedState.processingJobs });
@@ -134,7 +129,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startMail(savedState.mails, savedState.travelerBirthday);
   const worldMapStore = useWorldMapStore();
   const { start: startMap } = worldMapStore;
-  startMap({ regions: [] }, GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds, { position: { x: 0, z: 0 } });
+  startMap(GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds, { position: { x: 0, z: 0 } });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const { start: startPuzzles } = worldPuzzlesStore;
   startPuzzles({
@@ -148,7 +143,6 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
     characterBody: { position: { x: 0, z: 0 } },
     foundOculusIds: savedState.foundOculusIds,
     getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
-    regionCityIds: {},
     regionStatueProgressMap: savedState.regionStatueProgressMap,
   });
   const worldTrialsStore = useWorldTrialsStore();

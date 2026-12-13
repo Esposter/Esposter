@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { StatTables } from "#src/models/character/StatTables";
-
 import BookReaderScreen from "#src/components/Archive/BookReader/Index.vue";
 import ArchiveScreen from "#src/components/Archive/Screen/Index.vue";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
@@ -8,12 +6,6 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-interface Props {
-  // The game's tables the Archive's weapon entries are read from
-  statTables: StatTables;
-}
-
-defineProps<Props>();
 // The Archive's entries and volumes, the defeats it counts and the book the reader shows, which the store holds
 const worldArchiveStore = useWorldArchiveStore();
 const { archiveData, archiveKillsMap, archiveProgressMap, bookReading } = storeToRefs(worldArchiveStore);
@@ -21,7 +13,7 @@ const { readBook } = worldArchiveStore;
 const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
 const worldTablesStore = useWorldTablesStore();
-const { gameText } = storeToRefs(worldTablesStore);
+const { gameText, statTables } = storeToRefs(worldTablesStore);
 </script>
 
 <template>

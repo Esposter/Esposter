@@ -91,7 +91,6 @@ describe(useWorldCombatStore, () => {
       characterBody: { position: { x: 0, z: 0 } },
       foundOculusIds: new Set(),
       getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
-      regionCityIds: {},
       regionStatueProgressMap: new Map([[RegionId.Mondstadt, { claimedLevel: 0, heldCount: 0, level: 10 }]]),
     });
     await flushReads();

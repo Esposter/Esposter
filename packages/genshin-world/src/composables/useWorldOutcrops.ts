@@ -6,7 +6,6 @@ import type { Outcrop } from "#src/models/leyLine/Outcrop";
 import type { OutcropKind } from "#src/models/leyLine/OutcropKind";
 import type { OutcropKindRule } from "#src/models/leyLine/OutcropKindRule";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
-import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
 import type { BlossomClaimPrompt } from "#src/models/originalResin/BlossomClaimPrompt";
 import type { Object3D } from "three";
@@ -62,13 +61,11 @@ export const useWorldOutcrops = ({
   enemyMap,
   kitRandom,
   placesMap,
-  regionCityIds,
 }: {
   characterBody: Object3D;
   enemyMap: ReadonlyMap<string, Enemy>;
   kitRandom: () => number;
   placesMap: Readonly<Ref<ReadonlyMap<string, OutcropPlacement[]>>>;
-  regionCityIds: RegionCityIds;
 }) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
@@ -108,7 +105,7 @@ export const useWorldOutcrops = ({
   const requestedRegionIds = new Set<string>();
   watchImmediate(placesMap, (places) => {
     for (const regionId of places.keys()) {
-      const cityId = regionCityIds[regionId];
+      const cityId = worldTablesStore.regionCityIds[regionId];
       if (cityId === undefined || requestedRegionIds.has(regionId)) continue;
       requestedRegionIds.add(regionId);
       const regionKey: `leyLine/regions/${string}` = `leyLine/regions/${cityId}`;
@@ -165,7 +162,7 @@ export const useWorldOutcrops = ({
   const drawDayOutcrops = (now: Temporal.Instant, random: () => number) => {
     // The cities whose statues are resonated, a region holding only found Oculi not yet among them
     const unlockedCityIds = [...regionStatueProgressMap.value].flatMap(([unlockedRegionId, { level }]) => {
-      const cityId = regionCityIds[unlockedRegionId];
+      const cityId = worldTablesStore.regionCityIds[unlockedRegionId];
       return level > 0 && cityId !== undefined ? [cityId] : [];
     });
     for (const [regionId, places] of placesMap.value) {

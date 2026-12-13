@@ -84,7 +84,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
           : getDroppedItemDefinition(
               itemId,
               worldTablesStore.nameText,
-              worldTablesStore.weaponDataMap,
+              worldTablesStore.statTables.weaponDataMap,
               worldTablesStore.materialDataMap,
               worldTablesStore.reliquaryPieceEntryMap,
             ).name,
@@ -144,7 +144,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       worldTablesStore.materialDataMap,
       worldTablesStore.itemRooms,
       worldTablesStore.reliquaryPieceEntryMap,
-      worldTablesStore.weaponDataMap,
+      worldTablesStore.statTables.weaponDataMap,
     );
     setInventory(pickUp.inventory);
     setWallet(pickUp.wallet);

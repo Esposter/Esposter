@@ -4,7 +4,6 @@ import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
-import type { Catalogue } from "#src/models/world/Catalogue";
 
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
@@ -49,20 +48,18 @@ import { computed, shallowRef, watch } from "vue";
 // Five seconds on. Choosing a claim the holdings or the bag cannot pay whole is refused, and the blossom stays as it
 // Was
 export const useWorldTrounceBlossoms = ({
-  catalogue,
   emitGrant,
   enemyKindMap,
   savedState,
 }: {
-  catalogue: Catalogue;
   emitGrant: () => void;
   enemyKindMap: ReadonlyMap<number, EnemyKind>;
   savedState: Pick<GenshinSaveState, "lastTeleportAts" | "trounceBlossoms">;
 }) => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
+  const worldTablesStore = useWorldTablesStore();
   const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
-  const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   const worldInteractionStore = useWorldInteractionStore();
@@ -99,7 +96,7 @@ export const useWorldTrounceBlossoms = ({
   });
   // A teleport is kept as the last one into the area it lands in, the landing outside every area under the empty id
   events.on("teleport", ({ point }) => {
-    const landedAreaId = findAreaAt(catalogue, point.x, point.z)?.id ?? "";
+    const landedAreaId = findAreaAt(worldTablesStore.catalogue, point.x, point.z)?.id ?? "";
     lastTeleportAts.value = new Map(lastTeleportAts.value).set(landedAreaId, getWorldNow());
   });
   // The blossoms and the last teleports are the save's, so a change to either is a grant the host saves

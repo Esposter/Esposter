@@ -450,7 +450,7 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
         getDroppedItemDefinition(
           dropped.itemId,
           worldTablesStore.nameText,
-          worldTablesStore.weaponDataMap,
+          worldTablesStore.statTables.weaponDataMap,
           worldTablesStore.materialDataMap,
           worldTablesStore.reliquaryPieceEntryMap,
         ),

@@ -1,4 +1,3 @@
-import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
 import type { MapCamera } from "#src/models/map/MapCamera";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
@@ -61,8 +60,6 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   // The body that touches an Oculus and the camera the minimap marks those near it from, which the scene owns
   let characterBody: { position: GroundPoint } | undefined;
   let getMapCamera: (() => MapCamera) | undefined;
-  // The city each region's statues are read against, the joined city table the world starts with
-  let regionCityIds: RegionCityIds = {};
   const unfoundOculusPlaces = computed(() => oculusPlaces.value.filter(({ id }) => !foundOculusIds.value.has(id)));
   const nearOculusPlaces = computed(() =>
     getMapCamera
@@ -84,7 +81,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
       regionId,
       getRegionProgress(regionId).level,
       progress.level,
-      regionCityIds,
+      worldTablesStore.regionCityIds,
     );
     if (achievementEvents.length > 0) events.emit("achievementEvents", achievementEvents);
     regionStatueProgressMap.value = new Map([...regionStatueProgressMap.value, [regionId, progress]]);
@@ -217,7 +214,6 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     characterBody: { position: GroundPoint };
     foundOculusIds: ReadonlySet<string>;
     getMapCamera: () => MapCamera;
-    regionCityIds: RegionCityIds;
     regionStatueProgressMap: ReadonlyMap<string, StatueRegionProgressSave>;
   }) => {
     // A resonated statue is worshipped from its prompt, and any other landmark is activated from its own, which
@@ -239,7 +235,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
         resonateStatue(id);
       },
     });
-    ({ characterBody, getMapCamera, regionCityIds } = saved);
+    ({ characterBody, getMapCamera } = saved);
     foundOculusIds.value = saved.foundOculusIds;
     regionStatueProgressMap.value = saved.regionStatueProgressMap;
     getSynchronizedFunction(() =>
@@ -260,7 +256,6 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   const stop = () => {
     characterBody = undefined;
     getMapCamera = undefined;
-    regionCityIds = {};
     collectingOculusIds.clear();
     foundOculusIds.value = new Set();
     oculusPlaces.value = [];

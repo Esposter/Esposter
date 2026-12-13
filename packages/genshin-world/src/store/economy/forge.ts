@@ -48,7 +48,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   );
   const forgeRecipeMap = computed(() => createUnlockItemMap(forgeRecipes.value));
   const forgeWeapons = computed(() =>
-    computeForgeWeapons(forgeRecipes.value, worldTablesStore.weaponDataMap, worldTablesStore.nameText),
+    computeForgeWeapons(forgeRecipes.value, worldTablesStore.statTables.weaponDataMap, worldTablesStore.nameText),
   );
   const setForgeNow = (nextNow: Temporal.Instant) => {
     forgeNow.value = nextNow;

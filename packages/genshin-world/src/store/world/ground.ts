@@ -1,14 +1,13 @@
 import type { LaidGround } from "#src/models/world/LaidGround";
-import type { RegionGround } from "#src/models/world/RegionGround";
 
 import { HOME_REALM_GROUND_HEIGHT } from "#src/services/home/constants";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 interface GroundSource {
-  baseGrounds: readonly [RegionGround, ...RegionGround[]];
   getIsInHomeRealm: () => boolean;
   getLaidGrounds: () => readonly LaidGround[];
 }
@@ -17,6 +16,7 @@ interface GroundSource {
 // Pot's realm. The session starts it with where the region grounds and the realm visit are read from, so the ground is
 // Built again only as a region's ground arrives, and stops it as it unmounts
 export const useWorldGroundStore = defineStore("world/ground", () => {
+  const worldTablesStore = useWorldTablesStore();
   const source = shallowRef<GroundSource>();
   const getSource = () => {
     if (!source.value) throw new NotInitializedError("WorldGroundStore");
@@ -26,8 +26,10 @@ export const useWorldGroundStore = defineStore("world/ground", () => {
   // Ground laid over the base arrives, or the realm's floor is taken up or left. What is drawn once and held reads it
   // By identity, one check a frame, and is written again only when it is a new one
   const groundHeight = computed<(x: number, z: number) => number>(() => {
-    const { baseGrounds, getIsInHomeRealm, getLaidGrounds } = getSource();
-    return getIsInHomeRealm() ? () => HOME_REALM_GROUND_HEIGHT : createWorldHeight(baseGrounds, getLaidGrounds());
+    const { getIsInHomeRealm, getLaidGrounds } = getSource();
+    return getIsInHomeRealm()
+      ? () => HOME_REALM_GROUND_HEIGHT
+      : createWorldHeight(worldTablesStore.windriseData.baseGrounds, getLaidGrounds());
   });
   const getGroundHeight = (x: number, z: number): number => groundHeight.value(x, z);
   const start = (nextSource: GroundSource) => {

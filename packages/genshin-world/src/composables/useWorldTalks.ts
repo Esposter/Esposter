@@ -1,7 +1,6 @@
 import type { Talk } from "#src/models/dialogue/Talk";
 import type { GcgLevels } from "#src/models/gcg/GcgLevels";
 import type { Interactable } from "#src/models/interaction/Interactable";
-import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { QuestRewardItem } from "#src/models/quest/QuestRewardItem";
 import type { Resident } from "#src/models/world/Resident";
@@ -44,7 +43,6 @@ import { computed, shallowRef } from "vue";
 // Starts. A quest's talk wins a shared id
 export const useWorldTalks = ({
   claimKatheryneBonus,
-  frostbearingTreeLevels,
   getCardGameExp,
   getGameClockMinutes,
   getResidents,
@@ -54,8 +52,6 @@ export const useWorldTalks = ({
 }: {
   // The Katheryne bonus claimed once her expedition talk is had, which the commissions own
   claimKatheryneBonus: () => void;
-  // The frostbearing tree's levels, which decide whether its shop is open
-  frostbearingTreeLevels: readonly OfferingLevel[];
   // The card game's EXP the player holds, which with the main quests they have finished sets their Player Level
   getCardGameExp: () => number;
   // The world's clock in minutes, read once the world has one, before which no shop opens
@@ -238,7 +234,7 @@ export const useWorldTalks = ({
       (!checkIsVendorShopOpen(
         vendorShopId,
         getOfferingProgress(offeringProgressMap.value, OfferingKind.FrostbearingTree).level,
-        frostbearingTreeLevels,
+        worldTablesStore.frostbearingTreeLevels,
       ) ||
         gameClockMinutes === undefined ||
         !checkIsVendorHourOpen(vendorShopId, gameClockMinutes))

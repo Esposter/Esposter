@@ -1,20 +1,13 @@
 <script setup lang="ts">
-import type { WorldTables } from "#src/models/world/WorldTables";
-
 import PaimonsBargainsScreen from "#src/components/PaimonsBargains/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-interface Props {
-  // The game's stat tables, which the screen reads the characters' and the weapons' data from
-  statTables: WorldTables["statTables"];
-}
-
-defineProps<Props>();
 // Paimon's Bargains, the one shop the menu opens. Its purchases are the shop's, its characters the party's, and the
 // Bag and the wallet are the session's
 const worldShopStore = useWorldShopStore();
@@ -23,6 +16,8 @@ const worldAdventureRankStore = useWorldAdventureRankStore();
 const { rank } = storeToRefs(worldAdventureRankStore);
 const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
+const worldTablesStore = useWorldTablesStore();
+const { statTables } = storeToRefs(worldTablesStore);
 const {
   closeScreen,
   gameText,

@@ -1,4 +1,3 @@
-import type { CraftingBenchPlace } from "#src/models/crafting/CraftingBenchPlace";
 import type { FishingPointPlace } from "#src/models/fishing/FishingPointPlace";
 import type { HomeRealmVisit } from "#src/models/home/HomeRealmVisit";
 import type { Interactable } from "#src/models/interaction/Interactable";
@@ -14,7 +13,6 @@ import type { Ref } from "vue";
 export interface WorldInteractablesOptions {
   blacksmithPlace: Readonly<Ref<SceneGroupPlace | undefined>>;
   characterBody: Object3D;
-  craftingBenchPlace: CraftingBenchPlace;
   domainArena: Readonly<Ref<{ center: { x: number; z: number } } | undefined>>;
   fishingPointPlaces: Readonly<Ref<FishingPointPlace[]>>;
   frostbearingTreePlaces: readonly FrostbearingTreePlace[];

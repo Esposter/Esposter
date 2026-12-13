@@ -1,7 +1,6 @@
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
-import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
 import type { GroundPoint } from "genshin-engine";
@@ -88,7 +87,6 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // Has stopped or restarted, rather than into the session that replaced it
   let generation = 0;
   const start = (
-    catalogue: Catalogue,
     regionDataBaseUrl: string,
     savedUnlockedLandmarkIds: ReadonlySet<string>,
     characterBody: { position: GroundPoint },
@@ -100,7 +98,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
       const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
       if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
     });
-    unsettledRegionCount.value = catalogue.regions.length;
+    unsettledRegionCount.value = worldTablesStore.catalogue.regions.length;
     const readRegion = (id: string) => {
       getSynchronizedFunction(() =>
         getResultAsync(() => readRegionLandmarks(regionDataBaseUrl, id)).match(
@@ -117,7 +115,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
         ),
       )();
     };
-    for (const { id } of catalogue.regions) readRegion(id);
+    for (const { id } of worldTablesStore.catalogue.regions) readRegion(id);
     getSynchronizedFunction(() =>
       getResultAsync(() => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl)).match(
         (labels) => {

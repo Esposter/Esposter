@@ -47,7 +47,6 @@ import { computed } from "vue";
 export const useWorldInteractables = ({
   blacksmithPlace,
   characterBody,
-  craftingBenchPlace,
   domainArena,
   fishingPointPlaces,
   frostbearingTreePlaces,
@@ -161,7 +160,7 @@ export const useWorldInteractables = ({
       ...domainArenaInteractables.value,
       ...computePlaceInteractables(
         CRAFTING_BENCH_INTERACTABLE_ID,
-        craftingBenchPlace,
+        worldTablesStore.craftingBenchPlace,
         worldTablesStore.gameText[GameTextKey.CraftingTitle],
         getGroundHeight,
       ),

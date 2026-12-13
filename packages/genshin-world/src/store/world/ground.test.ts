@@ -1,8 +1,8 @@
 import type { LaidGround } from "#src/models/world/LaidGround";
-import type { RegionGround } from "#src/models/world/RegionGround";
 
 import { HOME_REALM_GROUND_HEIGHT } from "#src/services/home/constants";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { TerrainFeatureKind } from "genshin-engine";
 import { describe, expect, test } from "vitest";
@@ -11,18 +11,15 @@ import { shallowRef } from "vue";
 describe(useWorldGroundStore, () => {
   const BASE_HEIGHT = 3;
   const PLATEAU_HEIGHT = 4;
-  const baseGrounds: [RegionGround] = [{ base: BASE_HEIGHT, features: [], hills: [] }];
 
   const setUpGround = () => {
-    startTestWorldSession();
+    startTestWorldSession({
+      windriseData: { ...worldTables.windriseData, baseGrounds: [{ base: BASE_HEIGHT, features: [], hills: [] }] },
+    });
     const isInHomeRealm = shallowRef(false);
     const regionGrounds = shallowRef<LaidGround[]>([]);
     const worldGroundStore = useWorldGroundStore();
-    worldGroundStore.start({
-      baseGrounds,
-      getIsInHomeRealm: () => isInHomeRealm.value,
-      getLaidGrounds: () => regionGrounds.value,
-    });
+    worldGroundStore.start({ getIsInHomeRealm: () => isInHomeRealm.value, getLaidGrounds: () => regionGrounds.value });
     return { isInHomeRealm, regionGrounds, worldGroundStore };
   };
 

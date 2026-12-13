@@ -32,7 +32,6 @@ const talkOptions = (
   overrides: Partial<Parameters<typeof useWorldTalks>[0]> = {},
 ): Parameters<typeof useWorldTalks>[0] => ({
   claimKatheryneBonus: () => undefined,
-  frostbearingTreeLevels: [],
   getCardGameExp: () => 0,
   getGameClockMinutes: () => undefined,
   getResidents: () => [],
