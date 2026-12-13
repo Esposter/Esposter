@@ -8,7 +8,6 @@ import { watch } from "vue";
 interface Props extends SceneTransform {
   far?: number | undefined;
   fov?: number | undefined;
-  isVisible?: boolean | undefined;
   // Aimed once, when the piece mounts; a rotation given with it is not applied, and a camera a controller moves is not
   // Aimed again
   lookAt?: readonly [x: number, y: number, z: number] | undefined;

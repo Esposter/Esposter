@@ -8,7 +8,6 @@ import { watch } from "vue";
 
 interface Props extends SceneTransform {
   intensity?: number | undefined;
-  isVisible?: boolean | undefined;
 }
 
 const { intensity, isVisible = true, position, renderOrder, rotation, scale } = defineProps<Props>();
