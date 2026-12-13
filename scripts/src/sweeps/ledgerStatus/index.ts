@@ -36,6 +36,8 @@ await runCommand(
       const status = readLedgerStatus(events, unitsByLedger).filter(
         ({ ledger }) => !name || ledger === name || ledger.startsWith(`${name}/`),
       );
+      // An open count reads as a reading backlog, and it is not one. Printed first, so a truncated output still has it
+      console.info("Open cells are read as a sample, never by hand: pnpm ai:sweep:sample (sweeps skill)");
       if (name) {
         for (const { ledger, units } of status)
           for (const unitCoverage of units)
