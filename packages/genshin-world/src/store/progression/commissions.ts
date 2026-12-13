@@ -147,7 +147,6 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
     encounterPoints: EncounterPoints;
     longTermEncounterPoints: LongTermEncounterPoints;
   }) => {
-    commissionSlices.value = [];
     commissionDay.value = saved.commissionDay;
     encounterPoints.value = saved.encounterPoints;
     longTermEncounterPoints.value = saved.longTermEncounterPoints;

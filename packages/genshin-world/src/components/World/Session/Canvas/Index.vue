@@ -19,10 +19,10 @@ import WorldRealm from "#src/components/World/Realm/Index.vue";
 import WorldSessionLoop from "#src/components/World/Session/Canvas/Loop/Index.vue";
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { computeCameraRotation } from "#src/services/scene/computeCameraRotation";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
-import { Euler, MathUtils, Quaternion } from "three";
 import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
 
@@ -125,14 +125,7 @@ const {
   gameDataBaseUrl,
   windriseData,
 } = storeToRefs(worldTablesStore);
-// The camera's pose is a YXZ rotation in degrees, and a scene piece takes an XYZ one, so the rotation is converted
-// Through a quaternion
-const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
-  if (!cameraPose) return undefined;
-  const cameraEuler = new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ");
-  const rotation = new Euler().setFromQuaternion(new Quaternion().setFromEuler(cameraEuler), "XYZ");
-  return [rotation.x, rotation.y, rotation.z];
-});
+const cameraRotation = computed(() => cameraPose && computeCameraRotation(cameraPose));
 </script>
 
 <template>
@@ -145,11 +138,11 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
   >
     <WorldSessionLoop @before-loop="(clock) => emit('beforeLoop', clock)" @loop="(clock) => emit('loop', clock)" />
     <ScenePerspectiveCamera
-      v-if="cameraPose && cameraRotationXYZ"
+      v-if="cameraPose && cameraRotation"
       :far="2000"
       :fov="cameraPose.fov"
       :position="cameraPose.position"
-      :rotation="cameraRotationXYZ"
+      :rotation="cameraRotation"
     />
     <template v-else>
       <ScenePerspectiveCamera :far="2000" :fov="45" :look-at="[0, 14, 0]" :position="[62, 26, 58]" />

@@ -351,16 +351,19 @@ describe(useWorldDomainsStore, () => {
     const worldSessionStore = useWorldSessionStore();
     const { inventory, wallet } = storeToRefs(worldSessionStore);
     const claim = { claimCount: 1, condensedResinCount: 0, resin: TREE_CLAIM_RESIN };
+    // Arms a claim: the tree is raised, and the wallet holds the resin one claim takes
+    const armTreeClaim = () => {
+      domains.isDomainTreeRaised = true;
+      worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
+    };
     // The success control: with the artifact tab's room free, the same claim bags its artifact and lowers the tree
-    domains.isDomainTreeRaised = true;
-    worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
+    armTreeClaim();
     domains.chooseDomainTreeClaim(claim, clock.worldNow.value);
 
     expect(inventory.value.items).toHaveLength(1);
     expect(domains.isDomainTreeRaised).toBe(false);
 
-    domains.isDomainTreeRaised = true;
-    worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
+    armTreeClaim();
     // The one room of the artifact tab, taken by a piece the bag holds
     const heldPiece = takeOne(pieces, 0);
     worldSessionStore.setInventory({

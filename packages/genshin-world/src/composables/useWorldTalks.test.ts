@@ -124,6 +124,7 @@ describe(useWorldTalks, () => {
   // Marjorie and Ellin, seated on Mondstadt's residents by their talks, and the duel each seat is at. Their games are
   // At the first Player Level, so the rank is the only gate left to them once the tutorial is finished
   const MARJORIE_TALK_ID = "40172";
+  const MARJORIE_RESIDENT_ID = "1435";
   const MARJORIE_DUEL_GAME_ID = 1021;
   const ELLIN_TALK_ID = "6970401";
   const ELLIN_DUEL_GAME_ID = 1031;
@@ -209,11 +210,12 @@ describe(useWorldTalks, () => {
   test("marjorie's Souvenir Shop is a dialogue until the Frostbearing Tree is at its last level, and a shop once it is", async () => {
     expect.hasAssertions();
 
-    const MARJORIE_RESIDENT_ID = "1435";
-    const LAST_LEVEL = 2;
+    const MIDDLE_LEVEL = 2;
+    const LAST_LEVEL = 3;
     const offeringProgressMap = shallowRef(new Map<string, OfferingProgressSave>());
     const frostbearingTreeLevels: OfferingLevel[] = [
       { items: [], level: 1, rewards: [] },
+      { items: [], level: MIDDLE_LEVEL, rewards: [] },
       { items: [], level: LAST_LEVEL, rewards: [] },
     ];
     const talks = useSeatedTalks(1, {
@@ -233,6 +235,11 @@ describe(useWorldTalks, () => {
     await flushReads();
     const marjorie = takeOne(talks.residentInteractables.value, 0);
 
+    dispatchInteraction(marjorie);
+
+    expect(screenKind.value).toBe(ScreenKind.Dialogue);
+
+    offeringProgressMap.value = new Map([[OfferingKind.FrostbearingTree, { heldCounts: {}, level: MIDDLE_LEVEL }]]);
     dispatchInteraction(marjorie);
 
     expect(screenKind.value).toBe(ScreenKind.Dialogue);

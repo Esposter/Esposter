@@ -795,8 +795,8 @@ startShortcutWheel(inputState);
 onUnmounted(stopShortcutWheel);
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
-// The camera the world is drawn through, which its canvas hands up as it mounts, and which the session starts at the
-// Origin it is drawn from and the pause it lifts
+// The camera the world is drawn through, which its canvas's loop hands the store as it mounts, and which the session
+// Starts at the origin it is drawn from and the pause it lifts
 const worldCameraStore = useWorldCameraStore();
 const { getCamera, readCameraPosition, start: startCamera, stop: stopCamera } = worldCameraStore;
 startCamera(origin, checkIsPaused);

@@ -32,8 +32,7 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
   let tips: readonly Tip[] = [];
   // Read at each load, since a session may start with another language or base URL than the one before it
   const getTipTables = () => {
-    const loadTipTables = worldTablesStore.loadTipTables;
-    tipTablesRequest ??= loadTipTables();
+    tipTablesRequest ??= worldTablesStore.loadTipTables();
     return tipTablesRequest;
   };
   const showTip = (tip: Tip) => {

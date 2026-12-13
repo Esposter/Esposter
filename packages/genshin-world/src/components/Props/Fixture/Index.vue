@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { WorldCameraPose } from "#src/models/world/WorldCameraPose";
 
+import { computeCameraRotation } from "#src/services/scene/computeCameraRotation";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
-import { ACESFilmicToneMapping, Euler, MathUtils, Quaternion } from "three";
+import { ACESFilmicToneMapping } from "three";
 import { computed } from "vue";
 import {
   SceneAmbientLight,
@@ -21,14 +22,7 @@ interface Props {
 
 const { cameraPose } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
-// A transform takes an XYZ rotation, so the pose's YXZ rotation is converted through a quaternion
-const cameraRotation = computed((): [number, number, number] => {
-  const quaternion = new Quaternion().setFromEuler(
-    new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ"),
-  );
-  const rotation = new Euler().setFromQuaternion(quaternion, "XYZ");
-  return [rotation.x, rotation.y, rotation.z];
-});
+const cameraRotation = computed(() => computeCameraRotation(cameraPose));
 </script>
 
 <template>

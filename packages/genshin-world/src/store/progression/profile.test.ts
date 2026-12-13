@@ -16,17 +16,17 @@ describe(useWorldProfileStore, () => {
     const CHARACTER_ID = 1;
     const LISTED_ITEM_ID = 1;
     const UNLISTED_ITEM_ID = 2;
-    const NAME_TEXT_ID = "1";
     const NAME = "Listed";
+    const materialData = createMaterialData(LISTED_ITEM_ID);
     const namecard = (itemId: number): FriendshipNamecard => ({
       characterId: CHARACTER_ID,
       itemId,
       level: 1,
-      nameTextId: 1,
+      nameTextId: Number(materialData.nameTextId),
     });
     startTestWorldSession({
-      materialDataMap: new Map([[LISTED_ITEM_ID, createMaterialData(LISTED_ITEM_ID)]]),
-      nameText: { [NAME_TEXT_ID]: NAME },
+      materialDataMap: new Map([[LISTED_ITEM_ID, materialData]]),
+      nameText: { [materialData.nameTextId]: NAME },
     });
     startTestWorldParty({ characters: [createTestCharacter(CHARACTER_ID)] });
     const worldFriendshipStore = startTestWorldFriendship([{ exp: 0, level: 1 }]);

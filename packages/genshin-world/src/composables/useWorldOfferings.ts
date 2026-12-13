@@ -87,9 +87,6 @@ export const useWorldOfferings = ({
             },
           ]);
       },
-      (error) => {
-        console.error(error);
-      },
     );
   // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
   registerInteraction({

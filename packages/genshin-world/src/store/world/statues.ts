@@ -124,9 +124,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     );
   // The levels a region's statues take, handed to the caller once they have arrived, so the Worship Statue opens with
   // Its Screen showing each level and its rewards, and a resonance reads them before it acts
-  const readRegionLevels = getSynchronizedFunction((regionId: string, onRead: (levels: StatueLevel[]) => void) =>
-    readRegionLevelsInSession(regionId, onRead),
-  );
+  const readRegionLevels = getSynchronizedFunction(readRegionLevelsInSession);
   // The party's maximum stamina, raised by the levels each region has reached, from the levels read so far
   const staminaMaximum = computed(() =>
     computeMaximumStamina(
