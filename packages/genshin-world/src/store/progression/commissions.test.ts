@@ -1,9 +1,10 @@
+import type { CommissionDay } from "#src/models/commission/CommissionDay";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 import type { EncounterPoints } from "#src/models/commission/EncounterPoints";
+import type { LongTermEncounterPoints } from "#src/models/commission/LongTermEncounterPoints";
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 
-import { useWorldCommissions } from "#src/composables/useWorldCommissions";
 import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { QuestKind } from "#src/models/quest/QuestKind";
@@ -14,13 +15,34 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { useWorldCommissionsStore } from "#src/store/progression/commissions";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
-import { computed } from "vue";
 
 vi.mock(import("#src/services/commission/readCommissionSlices"));
 
-describe(useWorldCommissions, () => {
+// The commissions store as a load of the save starts it, with the day and the points the save holds
+const startCommissions = ({
+  savedCommissionDay,
+  savedEncounterPoints,
+  savedLongTermEncounterPoints,
+}: {
+  savedCommissionDay: CommissionDay;
+  savedEncounterPoints: EncounterPoints;
+  savedLongTermEncounterPoints: LongTermEncounterPoints;
+}) => {
+  const worldCommissionsStore = useWorldCommissionsStore();
+  const { start } = worldCommissionsStore;
+  start({
+    commissionDay: savedCommissionDay,
+    encounterPoints: savedEncounterPoints,
+    longTermEncounterPoints: savedLongTermEncounterPoints,
+  });
+  return storeToRefs(worldCommissionsStore);
+};
+
+describe(useWorldCommissionsStore, () => {
   const COMMISSION_IDS = [2, 3, 4, 5];
 
   const createSlice = (): CommissionSlice => ({
@@ -52,12 +74,9 @@ describe(useWorldCommissions, () => {
   const todayReset = Temporal.Instant.fromEpochMilliseconds(0).subtract({ hours: GAME_DAY_START_HOUR });
   const afterReset = todayReset.add({ hours: 1 });
   const nextReset = todayReset.add({ hours: 24 });
-  const baseCommissions = {
-    questTargetIds: computed<string[]>(() => []),
-    savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: LONG_TERM_MAJOR_VERSION },
-  };
+  const baseCommissions = { savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: LONG_TERM_MAJOR_VERSION } };
 
-  // The commissions composable as a load of the save reads it an hour past the daily reset, holding the given Encounter
+  // The commissions store as a load of the save reads it an hour past the daily reset, holding the given Encounter
   // Points
   const useAfterReset = (
     savedEncounterPoints: EncounterPoints = { earnedOn: todayReset, halfPoints: 0 },
@@ -65,7 +84,7 @@ describe(useWorldCommissions, () => {
   ) => {
     const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: "", getWorldNow, worldNow });
     startTestAdventureRank(RANK);
-    const commissions = useWorldCommissions({
+    const commissions = startCommissions({
       ...baseCommissions,
       savedCommissionDay: {
         claimedCommissionIds: [],
@@ -90,7 +109,7 @@ describe(useWorldCommissions, () => {
   // The four unfinished commissions of a kept day, with the given half points held, read at the given rank
   const useUnfinishedDay = (rank: number, halfPoints = 2) => {
     const worldSessionStore = startDaySession(rank);
-    const commissions = useWorldCommissions({
+    const commissions = startCommissions({
       ...baseCommissions,
       savedCommissionDay: {
         claimedCommissionIds: [],
@@ -108,7 +127,7 @@ describe(useWorldCommissions, () => {
     expect.hasAssertions();
 
     const worldSessionStore = startDaySession(RANK);
-    const { commissionDay } = useWorldCommissions({
+    const { commissionDay } = startCommissions({
       ...baseCommissions,
       savedCommissionDay: {
         claimedCommissionIds: [1],

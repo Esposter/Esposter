@@ -56,7 +56,7 @@ packages/genshin-world/src/
 
 ## Open questions
 
-- **A failed load keeps yesterday's day.** When the save's day cannot be read, `packages/genshin-world/src/composables/useWorldCommissions.ts` keeps the saved day as `commissionDay`, so yesterday's dealt commissions are offered as today's. Its header comment promises the opposite, that a failed load deals no day. Whether a failed load clears the saved day is the open decision; until it is taken, the comment and the code disagree.
+- **A failed load keeps yesterday's day.** When the save's day cannot be read, `packages/genshin-world/src/store/progression/commissions.ts` keeps the saved day as `commissionDay`, so yesterday's dealt commissions are offered as today's. Its header comment promises the opposite, that a failed load deals no day. Whether a failed load clears the saved day is the open decision; until it is taken, the comment and the code disagree.
 
 ## Key files
 
@@ -71,7 +71,7 @@ packages/genshin-world/src/
 | `packages/genshin-world/src/services/commission/getCollectedEncounterHalfPoints.ts`    | Gives the half point a collected item the wiki lists earns                                                                                                           |
 | `packages/genshin-world/src/services/commission/convertLongTermEncounterPoint.ts`      | Turns a long-term point into a daily point for the Original Resin it costs, while the daily points fall short                                                        |
 | `packages/genshin-world/src/services/commission/checkIsAdventureEncountersUnlocked.ts` | Whether the Adventure Encounters panel is open at a rank: from Adventure Rank 24 on                                                                                  |
-| `packages/genshin-world/src/composables/useWorldCommissions.ts`                        | Earns a finished quest's points on `finishQuest`, a gathering pickup's half point on `gatheringPickedUp` and an Oculus's on `oculusFound`                            |
+| `packages/genshin-world/src/store/progression/commissions.ts`                          | Earns a finished quest's points on `finishQuest`, a gathering pickup's half point on `gatheringPickedUp` and an Oculus's on `oculusFound`                            |
 | `packages/genshin-world/src/components/Handbook/Screen/Index.vue`                      | Draws the day's commissions and the preferred region                                                                                                                 |
 | `packages/genshin-world/src/services/commission/routeCommissionClaim.ts`               | The commission's claim: the rest of its items through the primitive, the Adventure EXP they hold returned and the Companionship EXP to the deployed team             |
 | `packages/genshin-world/src/services/originalResin/claimResinReward.ts`                | The one resin claim: the cost spent, the reward list granted and the Adventure EXP it gives returned for the rank to gain                                            |

@@ -9,7 +9,6 @@ import type { SceneContext } from "vue-threejs-headless";
 
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
-import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
 import HudScreen from "#src/components/Hud/Screen/Index.vue";
 import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
@@ -31,6 +30,7 @@ import WorldSessionDomain from "#src/components/World/Session/Domain/Index.vue";
 import WorldSessionExpedition from "#src/components/World/Session/Expedition/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionGameOver from "#src/components/World/Session/GameOver/Index.vue";
+import WorldSessionHandbook from "#src/components/World/Session/Handbook/Index.vue";
 import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
 import WorldSessionSettings from "#src/components/World/Session/Settings/Index.vue";
@@ -48,7 +48,6 @@ import { useWorldCamera } from "#src/composables/useWorldCamera";
 import { useWorldCardGame } from "#src/composables/useWorldCardGame";
 import { useWorldClock } from "#src/composables/useWorldClock";
 import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
-import { useWorldCommissions } from "#src/composables/useWorldCommissions";
 import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
 import { useWorldDishes } from "#src/composables/useWorldDishes";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
@@ -102,6 +101,7 @@ import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldCommissionsStore } from "#src/store/progression/commissions";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
 import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
@@ -464,20 +464,13 @@ startReputation({
 onUnmounted(stopReputation);
 // The day's commissions, dealt again as the world opens when the day saved was dealt before the daily reset, and
 // Finished by the quests in progress that finish
-const {
-  commissionDay,
-  commissionSlice,
-  encounterPointLimit,
-  encounterPoints,
-  handbookDayCommissions,
-  isAdventureEncountersUnlocked,
-  longTermEncounterPoints,
-  wholeEncounterPoints,
-  wholeLongTermEncounterPoints,
-} = useWorldCommissions({
-  savedCommissionDay: savedState.commissionDay,
-  savedEncounterPoints: savedState.encounterPoints,
-  savedLongTermEncounterPoints: savedState.longTermEncounterPoints,
+const worldCommissionsStore = useWorldCommissionsStore();
+const { commissionDay, commissionSlice, encounterPoints, longTermEncounterPoints } = storeToRefs(worldCommissionsStore);
+const { start: startCommissions } = worldCommissionsStore;
+startCommissions({
+  commissionDay: savedState.commissionDay,
+  encounterPoints: savedState.encounterPoints,
+  longTermEncounterPoints: savedState.longTermEncounterPoints,
 });
 // The Archive's entries, which its screen is shown once they are read
 const { archiveData } = storeToRefs(worldArchiveStore);
@@ -617,8 +610,12 @@ const { start: startFriendship, stop: stopFriendship } = worldFriendshipStore;
 startFriendship();
 onUnmounted(stopFriendship);
 // The claims a commission makes with the points held, from the handbook's Commissions tab
-const { claimCommission, claimKatheryneBonus, convertLongTermPoint, isLongTermPointConvertible } =
-  useWorldCommissionClaims({ commissionDay, commissionSlice, encounterPoints, longTermEncounterPoints });
+const { claimKatheryneBonus } = useWorldCommissionClaims({
+  commissionDay,
+  commissionSlice,
+  encounterPoints,
+  longTermEncounterPoints,
+});
 // The recipes and blueprints a diagram or an instruction opens, by the item's Id, and the progress each is learned in
 const blueprintMap = computed(() => createUnlockItemMap(records.value.homeBlueprints ?? []));
 const craftingRecipeMap = computed(() => createUnlockItemMap(records.value.craftingRecipes ?? []));
@@ -746,15 +743,8 @@ const {
   trounceBlossoms,
 } = useWorldTrounceBlossoms({ emitGrant: () => emit("grant"), enemyKindMap: enemyTables.enemyKindMap, savedState });
 const worldDomainsStore = useWorldDomainsStore();
-const {
-  challengeWeeklyBoss,
-  chooseDomainTreeClaim,
-  claimWeeklyBossFirstClearReward,
-  closeDomainTreeClaim,
-  start: startDomains,
-  stop: stopDomains,
-} = worldDomainsStore;
-const { domainArena, domainCamps, domainClaimOffers, handbookDomains, isDomainTreeRaised, unlockedDomainEntrances } =
+const { chooseDomainTreeClaim, closeDomainTreeClaim, start: startDomains, stop: stopDomains } = worldDomainsStore;
+const { domainArena, domainCamps, domainClaimOffers, isDomainTreeRaised, unlockedDomainEntrances } =
   storeToRefs(worldDomainsStore);
 startDomains(savedState);
 onUnmounted(stopDomains);
@@ -1110,28 +1100,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.AdventurerHandbook]>
-        <!-- The world keeps no investigations yet, so the Experience page opens on an empty panel -->
-        <HandbookScreen
-          :commissions="[]"
-          :completed-count="0"
-          :is-long-term-encounter-point-usable="isAdventureEncountersUnlocked && isLongTermPointConvertible"
-          :day-commissions="handbookDayCommissions"
-          :domains="handbookDomains"
-          :encounter-point-limit
-          :encounter-points="wholeEncounterPoints"
-          :game-text
-          :investigation-rewards="[]"
-          :is-adventure-encounters-unlocked
-          :is-reward-claimed="false"
-          :long-term-encounter-points="wholeLongTermEncounterPoints"
-          :name-text
-          :total-count="0"
-          @challenge="(landmark) => challengeWeeklyBoss(landmark)"
-          @claim-commission="(commissionId) => claimCommission(commissionId)"
-          @claim-first-clear="(entryId) => claimWeeklyBossFirstClearReward(entryId)"
-          @close="closeScreen()"
-          @use-long-term-encounter-points="convertLongTermPoint()"
-        />
+        <WorldSessionHandbook />
       </template>
       <template #[ScreenKind.Character]>
         <WorldSessionCharacter :companionship-exp-map="savedState.companionshipExpMap" :is-touch />

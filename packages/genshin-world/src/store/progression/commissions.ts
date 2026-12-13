@@ -27,34 +27,34 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
-import { storeToRefs } from "pinia";
+import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The day's commissions the session holds: every region's daily tasks read as the world opens, and the day dealt again
-// From Them once the save is loaded when it was dealt before the latest daily reset. A quest in progress that finishes
-// Finishes Its quest task, and a load that fails is logged and left with no day dealt, so no commission is offered
-// Rather than a wrong one
-export const useWorldCommissions = ({
-  savedCommissionDay,
-  savedEncounterPoints,
-  savedLongTermEncounterPoints,
-}: {
-  savedCommissionDay: CommissionDay;
-  savedEncounterPoints: EncounterPoints;
-  savedLongTermEncounterPoints: LongTermEncounterPoints;
-}) => {
+// From them once the save is loaded when it was dealt before the latest daily reset. A quest in progress that finishes
+// Finishes its quest task, and a load that fails is logged and left with no day dealt, so no commission is offered
+// Rather than a wrong one. The session starts it with the save's points and day, and a second session starts over
+export const useWorldCommissionsStore = defineStore("world/commissions", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { rank } = storeToRefs(worldAdventureRankStore);
   const worldQuestsStore = useWorldQuestsStore();
-  const { finishedMainQuestIds, questTargetIds } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { worldNow } = storeToRefs(worldSessionStore);
-  const { events, getWorldNow } = worldSessionStore;
+  const { events, getWorldNow, onWorldReady } = worldSessionStore;
   const commissionSlices = shallowRef<CommissionSlice[]>([]);
-  const commissionDay = shallowRef<CommissionDay>(savedCommissionDay);
-  const encounterPoints = shallowRef<EncounterPoints>(savedEncounterPoints);
-  const longTermEncounterPoints = shallowRef<LongTermEncounterPoints>(savedLongTermEncounterPoints);
+  const commissionDay = shallowRef<CommissionDay>({
+    claimedCommissionIds: [],
+    dealtAt: Temporal.Instant.fromEpochMilliseconds(0),
+    dealtCommissions: [],
+    isBonusClaimed: false,
+  });
+  const encounterPoints = shallowRef<EncounterPoints>({
+    earnedOn: Temporal.Instant.fromEpochMilliseconds(0),
+    halfPoints: 0,
+  });
+  const longTermEncounterPoints = shallowRef<LongTermEncounterPoints>({
+    halfPoints: 0,
+    majorVersion: LONG_TERM_MAJOR_VERSION,
+  });
   // Every region's tasks as one slice, which a dealt commission is found among whichever region it is preferred in
   const commissionSlice = computed<CommissionSlice | undefined>(() => {
     const [firstSlice] = commissionSlices.value;
@@ -65,31 +65,8 @@ export const useWorldCommissions = ({
       tasks: commissionSlices.value.flatMap(({ tasks }) => tasks),
     };
   });
-  // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
-  worldSessionStore.onWorldReady(() => {
-    getSynchronizedFunction(() =>
-      getResultAsync(() => readCommissionSlices(worldTablesStore.gameDataBaseUrl)).match(
-        (slices) => {
-          commissionSlices.value = slices;
-          const now = getWorldNow();
-          const heldPlaces = new Set(questTargetIds.value);
-          commissionDay.value = computeCommissionDay(
-            savedCommissionDay,
-            now,
-            joinCommissionPool(slices, finishedMainQuestIds.value),
-            heldPlaces,
-            rank.value,
-            Math.random,
-          );
-        },
-        (error) => {
-          console.error(error);
-        },
-      ),
-    )();
-  });
   // Earns half points, held up to the storage the day's finished commissions leave, which is read here so a commission
-  // Finished by The same event counts, and the points past the storage are kept as Long-Term Encounter Points in the
+  // Finished by the same event counts, and the points past the storage are kept as Long-Term Encounter Points in the
   // Major version the game is in now
   const earnEncounterHalfPoints = (halfPoints: number) => {
     const points = readEncounterPoints(encounterPoints.value, getWorldNow());
@@ -103,26 +80,12 @@ export const useWorldCommissions = ({
         LONG_TERM_MAJOR_VERSION,
       );
   };
-  // A quest's completion advances its commission task and earns the Encounter Points its kind gives
-  events.on("finishQuest", (quest) => {
-    if (commissionSlice.value)
-      commissionDay.value = advanceCommissionForQuest(commissionDay.value, commissionSlice.value, quest.id);
-    const halfPoints = getQuestEncounterHalfPoints(quest.kind);
-    if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
-  });
-  // A gathering point picked up earns the half point the wiki gives its item, and none where the wiki gives none
-  // A chest's item or a dropped one raises only the quest event, so it earns none here
-  events.on("gatheringPickedUp", (itemId) => {
-    const halfPoints = getCollectedEncounterHalfPoints(itemId);
-    if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
-  });
-  // An Oculus found for the first time earns its half point
-  events.on("oculusFound", () => {
-    earnEncounterHalfPoints(OCULUS_ENCOUNTER_HALF_POINTS);
-  });
   // The whole points held at the world's clock, which a claim spends one of and the daily reset takes
   const wholeEncounterPoints = computed(() =>
-    Math.floor(readEncounterPoints(encounterPoints.value, worldNow.value).halfPoints / HALF_POINTS_PER_ENCOUNTER_POINT),
+    Math.floor(
+      readEncounterPoints(encounterPoints.value, worldSessionStore.worldNow).halfPoints /
+        HALF_POINTS_PER_ENCOUNTER_POINT,
+    ),
   );
   const wholeLongTermEncounterPoints = computed(() =>
     Math.floor(
@@ -132,7 +95,9 @@ export const useWorldCommissions = ({
   );
   // The Adventure Encounters panel opens at its unlock rank, below which no Encounter Point is spent from the
   // Commissions tab
-  const isAdventureEncountersUnlocked = computed(() => checkIsAdventureEncountersUnlocked(rank.value));
+  const isAdventureEncountersUnlocked = computed(() =>
+    checkIsAdventureEncountersUnlocked(worldAdventureRankStore.rank),
+  );
   // The daily points the storage holds at most, in whole points, which the panel shows beside the points held
   const encounterPointLimit = computed(() =>
     Math.floor(
@@ -149,6 +114,61 @@ export const useWorldCommissions = ({
         )
       : [],
   );
+  // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
+  const deal = (savedCommissionDay: CommissionDay) => {
+    getSynchronizedFunction(() =>
+      getResultAsync(() => readCommissionSlices(worldTablesStore.gameDataBaseUrl)).match(
+        (slices) => {
+          commissionSlices.value = slices;
+          const now = getWorldNow();
+          const heldPlaces = new Set(worldQuestsStore.questTargetIds);
+          commissionDay.value = computeCommissionDay(
+            savedCommissionDay,
+            now,
+            joinCommissionPool(slices, worldQuestsStore.finishedMainQuestIds),
+            heldPlaces,
+            worldAdventureRankStore.rank,
+            Math.random,
+          );
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
+    )();
+  };
+  // Starts the store from the save: its day and points as they were saved, and the slices read once the world is ready.
+  // The events it counts are registered here, since the session clears its emitter as it stops
+  const start = (saved: {
+    commissionDay: CommissionDay;
+    encounterPoints: EncounterPoints;
+    longTermEncounterPoints: LongTermEncounterPoints;
+  }) => {
+    commissionSlices.value = [];
+    commissionDay.value = saved.commissionDay;
+    encounterPoints.value = saved.encounterPoints;
+    longTermEncounterPoints.value = saved.longTermEncounterPoints;
+    onWorldReady(() => {
+      deal(saved.commissionDay);
+    });
+    // A quest's completion advances its commission task and earns the Encounter Points its kind gives
+    events.on("finishQuest", (quest) => {
+      if (commissionSlice.value)
+        commissionDay.value = advanceCommissionForQuest(commissionDay.value, commissionSlice.value, quest.id);
+      const halfPoints = getQuestEncounterHalfPoints(quest.kind);
+      if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
+    });
+    // A gathering point picked up earns the half point the wiki gives its item, and none where the wiki gives none
+    // A chest's item or a dropped one raises only the quest event, so it earns none here
+    events.on("gatheringPickedUp", (itemId) => {
+      const halfPoints = getCollectedEncounterHalfPoints(itemId);
+      if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
+    });
+    // An Oculus found for the first time earns its half point
+    events.on("oculusFound", () => {
+      earnEncounterHalfPoints(OCULUS_ENCOUNTER_HALF_POINTS);
+    });
+  };
   return {
     commissionDay,
     commissionSlice,
@@ -157,7 +177,8 @@ export const useWorldCommissions = ({
     handbookDayCommissions,
     isAdventureEncountersUnlocked,
     longTermEncounterPoints,
+    start,
     wholeEncounterPoints,
     wholeLongTermEncounterPoints,
   };
-};
+});
