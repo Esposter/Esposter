@@ -72,9 +72,9 @@ export const createMusicPlayer = (
     start: () => {
       // Building the opening waves and noise buffers can take longer than a note's attack on a running context.
       // Prepare only instruments due in the first window before choosing the playlist's origin.
-      for (const { segment, start } of collectMusicSegments(music, 0, MUSIC_LOOKAHEAD_SECONDS))
-        for (const { instrument, notes } of segment.voices)
-          if (notes.some((note) => start + note.start < MUSIC_LOOKAHEAD_SECONDS)) getSound(instrument);
+      for (const scheduledSegment of collectMusicSegments(music, 0, MUSIC_LOOKAHEAD_SECONDS))
+        for (const { voice } of collectMusicNotes(scheduledSegment, 0, MUSIC_LOOKAHEAD_SECONDS))
+          getSound(voice.instrument);
       output.connect(destination);
       origin = context.currentTime;
       startSegmentOutputMap = new Map();
