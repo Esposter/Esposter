@@ -28,9 +28,11 @@ The default entries are the wiki's, in the wiki's order, less the Battle Pass, w
 
 The session file already exists and changes; the wheel's new files sit in a tree:
 
-| File                                                            | Role                                                                                                 |
-| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/components/World/Session/Index.vue` | Holds the wheel's step each frame, draws the wheel while its key is held, opens the entry on release |
+| File                                                                          | Role                                                                                                             |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/store/session/shortcutWheel.ts`                   | Holds the wheel's state and its step, which the frame runs while the key is held, and opens the entry on release |
+| `packages/genshin-world/src/components/World/Session/ShortcutWheel/Index.vue` | Draws the wheel from the store while it is open                                                                  |
+| `packages/genshin-world/src/components/World/Session/Index.vue`               | Starts the wheel's store with the input as the session sets up, and mounts the wheel's child                     |
 
 ```text
 packages/genshin-world/src/services/shortcutWheel/   ← the entries, the direction and the hold and release step, pure and tested

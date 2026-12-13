@@ -7,6 +7,7 @@ x-touches:
     "packages/genshin-world/src/services/shortcutWheel/**",
     "packages/genshin-world/src/models/shortcutWheel/**",
     "packages/genshin-world/src/components/Hud/ShortcutWheel/**",
-    "packages/genshin-world/src/composables/useWorldShortcutWheel.ts",
+    "packages/genshin-world/src/store/session/shortcutWheel.ts",
+    "packages/genshin-world/src/components/World/Session/ShortcutWheel/**",
   ]
 x-waiting: "task 3.1 waits on a still of the game's own wheel: the wiki's eight-direction screenshot sits on a CDN that refused the download from this machine"

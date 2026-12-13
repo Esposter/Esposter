@@ -169,7 +169,7 @@ Expeditions SHALL be held for the session only, so that a reload of the page emp
 
 - **GIVEN** an expedition away
 - **WHEN** the page is reloaded
-- **THEN** the expedition is no longer on the list (`packages/genshin-world/src/composables/useWorldExpeditionRoster.ts`'s `expeditions` holds the list in a `shallowRef`, and no save service holds an expedition)
+- **THEN** the expedition is no longer on the list (`packages/genshin-world/src/store/progression/expedition.ts`'s `expeditions` holds the list in a `shallowRef`, and no save service holds an expedition)
 
 ### Requirement: Katheryne's talk opens the expedition screen
 
