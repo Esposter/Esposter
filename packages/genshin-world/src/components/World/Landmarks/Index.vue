@@ -83,10 +83,14 @@ const {
 const regionLandmarks = computed(() => [...regionDataMap.values()].flatMap(({ landmarks }) => landmarks));
 // A landmark is stood on the ground as it mounts, so the ground's height under it is part of its key: one whose ground
 // Has moved since, as a region's laid ground arrives after its landmarks, is mounted again. A rock stands where its
-// Record sets it, whatever the ground
+// Record sets it, whatever the ground. A teleport waypoint and a domain entrance stand on the ground under their
+// Arrival, which is where their pillar is placed
 const getLandmarkKey = (landmark: Landmark): string => {
   if (landmark.kind === LandmarkKind.Rock) return landmark.id;
-  const { x, z } = landmark.kind === LandmarkKind.TeleportWaypoint ? landmark.arrival.position : landmark.position;
+  const { x, z } =
+    landmark.kind === LandmarkKind.TeleportWaypoint || landmark.kind === LandmarkKind.DomainEntrance
+      ? landmark.arrival.position
+      : landmark.position;
   return `${landmark.id}:${getGroundHeight(x, z)}`;
 };
 // Each landmark with the user data its group is given, made once per landmark rather than on every render of the list
