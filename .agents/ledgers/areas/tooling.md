@@ -70,7 +70,9 @@
 - `scripts/src/models/oxlint`
 - `scripts/src/models/producerStamp`, `scripts/src/models/proposals`, `scripts/src/models/provenance`, `scripts/src/models/queue`, `scripts/src/models/realtimeKit`
 - `scripts/src/models/recreation`, `scripts/src/models/resume`
-- `scripts/src/models/review`, `scripts/src/models/semver`, `scripts/src/models/serverBundle`
+- `scripts/src/models/review`
+- `scripts/src/models/semver`
+- `scripts/src/models/serverBundle`
 - `scripts/src/models/setup`, `scripts/src/models/shared`, `scripts/src/models/skills`
 - `scripts/src/models/sweeps` — `NamedExport.ts`, `NamedExportKind.ts`, `SkillsLock.ts`, `constantScope`, `controlCharacters`, `duplicateCode`, `duplicateLiteral`, `duplicateProse`, `fileOrganization`, `hoverGuard`
 - `scripts/src/models/sweeps` — `ledgerCoverage`, `sharedExportConsumers`, `skillDocs`, `staleNames`, `todos`, `unterminatedResults`
