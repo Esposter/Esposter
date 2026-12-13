@@ -68,4 +68,20 @@ describe(getHoldingRule, () => {
 
     expect(getHoldingRule(dependency, [{ ...capped, allowedVersions: "<3" }, disabled])).toStrictEqual(disabled);
   });
+
+  test("holds an override by the key it is declared under", () => {
+    expect.hasAssertions();
+
+    const keyed: RenovateRule = { enabled: false, matchDepNames: ["x>a"] };
+
+    expect(getHoldingRule({ ...dependency, dependencyName: "x>a" }, [keyed])).toStrictEqual(keyed);
+  });
+
+  test("ignores an override key naming another parent of the same package", () => {
+    expect.hasAssertions();
+
+    const keyed: RenovateRule = { enabled: false, matchDepNames: ["x>a"] };
+
+    expect(getHoldingRule({ ...dependency, dependencyName: "y>a" }, [keyed])).toBeUndefined();
+  });
 });

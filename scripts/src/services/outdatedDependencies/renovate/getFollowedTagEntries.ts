@@ -11,7 +11,7 @@ export const getFollowedTagEntries = (entries: DependencyEntry[], rules: Renovat
   const followedEntries: DependencyEntry[] = [];
 
   for (const entry of entries) {
-    const followTag = entry.followTag ?? getLastSettingRule(rules, entry.packageName, "followTag")?.followTag;
+    const followTag = entry.followTag ?? getLastSettingRule(rules, entry, "followTag")?.followTag;
     if (followTag !== undefined) followedEntries.push({ ...entry, followTag });
   }
 

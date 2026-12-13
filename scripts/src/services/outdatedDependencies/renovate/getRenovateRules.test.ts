@@ -12,6 +12,14 @@ describe(getRenovateRules, () => {
     expect(rules).toStrictEqual([{ enabled: false, matchPackageNames: ["a"] }]);
   });
 
+  test("keeps a rule naming a dependency by the key it is declared under", () => {
+    expect.hasAssertions();
+
+    const rules = getRenovateRules(JSON.stringify({ packageRules: [{ enabled: false, matchDepNames: ["a>b"] }] }));
+
+    expect(rules).toStrictEqual([{ enabled: false, matchDepNames: ["a>b"] }]);
+  });
+
   test("rejects a glob or regex the report cannot match", () => {
     expect.hasAssertions();
 

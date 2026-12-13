@@ -109,7 +109,7 @@ await runCommand(
       // A reference `renovate.json` switches off is one the bot never pins either — the review's own workflow at a
       // Branch
       const unpinnedReferences = referenceScan.unpinned.filter(
-        ({ packageName }) => !getDisablingRule(packageName, renovateRules),
+        ({ packageName }) => !getDisablingRule({ packageName }, renovateRules),
       );
 
       printUncatalogedManifestDependencies(uncatalogedManifestDependencies, color);

@@ -1,6 +1,9 @@
 import type { DependencyGroup } from "#src/models/outdatedDependencies/shared/DependencyGroup";
 
 export interface DependencyEntry {
+  // The name Renovate reads the entry by where it is not the package's own: an override's key, which scopes the
+  // Override under its parent. Absent, the package name is the one
+  dependencyName?: string;
   // The manifest that declares the entry, for a group a manifest declares rather than a workspace section; absent,
   // The group's own label is the dependent the report attributes it to
   dependent?: string;

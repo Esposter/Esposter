@@ -15,7 +15,9 @@ describe(getOverrideEntries, () => {
         ],
         [{ group: DependencyGroup.Catalog, packageName: "c", specifier: "^0.0.0" }],
       ),
-    ).toStrictEqual([{ group: DependencyGroup.Overrides, packageName: "b", specifier: "^0.0.0" }]);
+    ).toStrictEqual([
+      { dependencyName: "a>b", group: DependencyGroup.Overrides, packageName: "b", specifier: "^0.0.0" },
+    ]);
   });
 
   test("names a scoped child whose package name starts with a digit under its parent", () => {
@@ -26,7 +28,14 @@ describe(getOverrideEntries, () => {
         [{ group: DependencyGroup.Overrides, packageName: "vite-plus>7zip-bin", specifier: "^1.0.0" }],
         [],
       ),
-    ).toStrictEqual([{ group: DependencyGroup.Overrides, packageName: "7zip-bin", specifier: "^1.0.0" }]);
+    ).toStrictEqual([
+      {
+        dependencyName: "vite-plus>7zip-bin",
+        group: DependencyGroup.Overrides,
+        packageName: "7zip-bin",
+        specifier: "^1.0.0",
+      },
+    ]);
   });
 
   test("names an override whose key selects versions by its package alone", () => {
@@ -43,10 +52,15 @@ describe(getOverrideEntries, () => {
         [],
       ),
     ).toStrictEqual([
-      { group: DependencyGroup.Overrides, packageName: "a", specifier: "^1.0.0" },
-      { group: DependencyGroup.Overrides, packageName: "@b/c", specifier: "^2.0.0" },
-      { group: DependencyGroup.Overrides, packageName: "e", specifier: "^1.0.0" },
-      { group: DependencyGroup.Overrides, packageName: "f", specifier: "^1.0.0" },
+      { dependencyName: "a@<1.0.0", group: DependencyGroup.Overrides, packageName: "a", specifier: "^1.0.0" },
+      {
+        dependencyName: "@b/c@>=1.0.0 <2.0.0",
+        group: DependencyGroup.Overrides,
+        packageName: "@b/c",
+        specifier: "^2.0.0",
+      },
+      { dependencyName: "d@1>e@<1.0.0", group: DependencyGroup.Overrides, packageName: "e", specifier: "^1.0.0" },
+      { dependencyName: "f@^1.0.0||>=2.0.0", group: DependencyGroup.Overrides, packageName: "f", specifier: "^1.0.0" },
     ]);
   });
 });

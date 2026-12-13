@@ -28,12 +28,15 @@ export const readRegistryOutdatedDependencies = async (
   await forEachConcurrently(entries, concurrency, async (entry) => {
     const { dependent: entryDependent, digest, followTag, group, packageName, resolved, specifier } = entry;
     const { dependencyType, dependent, readRelease } = GroupMetadataMap[group];
+    // An override is listed under the key it is declared by, the name Renovate holds it to
+    const declaredName = entry.dependencyName === undefined ? {} : { dependencyName: entry.dependencyName };
     await getResultAsync(() => readRelease(entry)).match(
       ({ digest: latestDigest, version: latest }) => {
         const current = resolved ?? getSpecifierBase(specifier);
         const dependents = [entryDependent ?? dependent];
         if (checkIsVersionOutdated(current, latest))
           outdatedDependencyMap.set(entry, {
+            ...declaredName,
             current,
             // A followed tag is what the Latest column then holds, so the tag is the label
             dependencyType: followTag ?? dependencyType,
@@ -44,6 +47,7 @@ export const readRegistryOutdatedDependencies = async (
         // The version is current and the source has moved what it points at — a re-pointed tag
         else if (digest && latestDigest && digest !== latestDigest)
           outdatedDependencyMap.set(entry, {
+            ...declaredName,
             current: `${current}@${getShortDigest(digest)}`,
             dependencyType: DIGEST_DEPENDENCY_TYPE,
             dependents,
