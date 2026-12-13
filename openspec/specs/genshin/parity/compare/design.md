@@ -21,6 +21,26 @@ flowchart TD
   SNAP --> DIFF["Diff"]
 ```
 
+## Scene captures
+
+`genshin:parity scenes compare` shoots each converted scene and scores it against its own earlier capture, held to a bound per scene (`SCENE_MAX_MEAN_DIFFERENCE_PERCENT`). A capture repeats across runs of unchanged code because the harness pins what would vary it, never the scene. Each scene's baseline is on the machine that wrote it, in the parity folder, not in the repository.
+
+### Pinned draw count
+
+A still follows the temporal anti-aliasing's jitter, whose index is the count of frames drawn mod 32 (`TRAANode` advances it once per draw), so the count of draws is pinned:
+
+- `openParityPage` waits for the scene to mount and then `PARITY_MOUNT_SETTLE_MS` of real time before its first held step, so the canvas's first resize notification, which redraws outside the clock, lands before any frame is stepped.
+- `captureScene` pads with `PARITY_CLOCK_STEP_MS` steps, the held clock unmoved, until `SCENE_DRAWN_FRAMES` frames have drawn, counted by `trackRequestedFrames` as the requested frames that submit GPU work.
+- Each settle step then moves the faked clock by one 16 ms frame, so it draws exactly once.
+
+The frame clock is held through the load, and `Temporal.Now` with it (`holdFrameClock`), so the sky, the wind and the world's timers move only with the frames. Five runs on the pinned tree read WorldScreen at most 0.000073 percent against its baseline with no pair above 0.000067, so its bound is 0.001, and LoginScreen and PropsFixture hold at zero.
+
+The mount wait is a fixed real-time allowance measured on one desktop: on a slower machine the first resize notification may still land late. A few WorldScreen pixels differ from run to run, inside the bound.
+
+### Paused clock margin
+
+The faked clock flows with real time from `clock.install` until `clock.pauseAt` reaches the page, so a pause at the install time is refused ("Cannot fast-forward to the past") once that gap passes the clock's own timer. `openParityPage` pauses `PARITY_CLOCK_PAUSE_MS` ahead, which moves the page's `Date` alone. Rejected: a second attempt after a failed pause, which leaves the race and hides it.
+
 ## Key files
 
 | File                                                                   | Role                                                                                                                                                                     |
@@ -34,6 +54,11 @@ flowchart TD
 | `scripts/src/services/genshinParity/shared/splitGlyph.ts`              | A glyph's strokes split from its ground by the nearer of its colour and the ground's colour                                                                              |
 | `scripts/src/services/genshinParity/shared/computeGroundColour.ts`     | The ground's colour: the median of a region's pixels outside every silhouette                                                                                            |
 | `scripts/src/services/genshinParity/shared/shootScreen.ts`             | The parity page's screen in Edge, over a reference's clean plate when it is a backdrop                                                                                   |
+| `scripts/src/services/genshinParity/scenes/captureScene.ts`            | A scene's load, drawn-frame pad and settle steps, then its shot                                                                                                          |
+| `scripts/src/services/genshinParity/scenes/constants.ts`               | Each scene's bound and the frames a capture pads to                                                                                                                      |
+| `scripts/src/services/genshinParity/shared/openParityPage.ts`          | The faked and paused clock, the mount wait and the seeded random source                                                                                                  |
+| `scripts/src/services/genshinParity/shared/holdFrameClock.ts`          | The held frame clock and world clock a capture steps                                                                                                                     |
+| `scripts/src/services/genshinParity/shared/trackRequestedFrames.ts`    | The mark of each frame request, and the count of frames that submit GPU work                                                                                             |
 
 ## Open
 

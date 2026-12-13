@@ -22,7 +22,7 @@ export const SCENE_PAD_MAX_STEPS = 256;
 // The login and the props are drawn to the same bytes each run, so they hold to none. The world's capture is pinned
 // (`captureScene` pads its drawn frames, and `openParityPage` waits for the scene's mount), and five runs of that
 // Tree read 0.000018 to 0.000073 percent against their baseline, with no pair above 0.000067
-// (`openspec/changes/genshin-parity-capture-noise/design.md`, "Pinned draw count"). 0.001 is the smallest round
+// (`openspec/specs/genshin/parity/compare/design.md`, "Pinned draw count"). 0.001 is the smallest round
 // Bound above the largest run that also holds every pair under a tenth of it, so it is neither raised for a run that
 // Passes it nor lowered below what the runs read
 export const SCENE_MAX_MEAN_DIFFERENCE_PERCENT: Readonly<Record<string, number>> = {
