@@ -15,17 +15,17 @@ describe("sceneMesh", () => {
     const { renderer, wrapper } = await mountSceneHost(SceneMeshHost, {
       hasParts: true,
       show: true,
-      userData: { surface: "surface" },
+      userData: { surface: "" },
     });
     const mesh = getDrawnMesh(renderer);
 
-    await wrapper.setProps({ userData: { surface: "next" } });
+    await wrapper.setProps({ userData: { surface: " " } });
     await nextTick();
 
     assert.instanceOf(mesh.geometry, BoxGeometry);
     assert.instanceOf(mesh.material, MeshStandardMaterial);
 
-    expect(mesh.userData).toStrictEqual({ surface: "next" });
+    expect(mesh.userData).toStrictEqual({ surface: " " });
   });
 
   test("a mesh piece disposes the default geometry and material it makes for itself when it unmounts", async () => {
@@ -96,7 +96,7 @@ describe("sceneMesh", () => {
   test("a mesh piece draws with the user data it is handed", async () => {
     expect.hasAssertions();
 
-    const userData = { surface: "surface" };
+    const userData = { surface: "" };
     const { renderer } = await mountSceneHost(SceneMeshHost, { show: true, userData });
     const mesh = getDrawnMesh(renderer);
 

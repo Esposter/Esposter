@@ -26,7 +26,7 @@ describe("sceneGroup", () => {
   test("a group marks itself with the user data it is given", async () => {
     expect.hasAssertions();
 
-    const userData = { family: "ground" };
+    const userData = { family: "" };
     const { renderer } = await mountSceneHost(SceneGroupHost, { userData, width: 1 });
     const mesh = getDrawnMesh(renderer);
 
@@ -36,20 +36,20 @@ describe("sceneGroup", () => {
   test("a group follows a change of the user data it is given", async () => {
     expect.hasAssertions();
 
-    const { renderer, wrapper } = await mountSceneHost(SceneGroupHost, { userData: { family: "ground" }, width: 1 });
+    const { renderer, wrapper } = await mountSceneHost(SceneGroupHost, { userData: { family: "" }, width: 1 });
 
-    await wrapper.setProps({ userData: { family: "sky" } });
+    await wrapper.setProps({ userData: { family: " " } });
     await nextTick();
 
     const mesh = getDrawnMesh(renderer);
 
-    expect(mesh.parent?.userData).toStrictEqual({ family: "sky" });
+    expect(mesh.parent?.userData).toStrictEqual({ family: " " });
   });
 
   test("a group falls back to the user data it is made with when the user data it is given is withdrawn", async () => {
     expect.hasAssertions();
 
-    const { renderer, wrapper } = await mountSceneHost(SceneGroupHost, { userData: { family: "ground" }, width: 1 });
+    const { renderer, wrapper } = await mountSceneHost(SceneGroupHost, { userData: { family: "" }, width: 1 });
 
     await wrapper.setProps({ userData: undefined });
     await nextTick();
