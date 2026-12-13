@@ -146,7 +146,7 @@ describe(useWorldRecordsStore, () => {
   test("drops a read that settles after its session stops, so the next session reads its own", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession({ gameDataBaseUrl });
+    const worldSessionStore = startTestWorldSession({ gameDataBaseUrl });
     const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
     vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
     const worldRecordsStore = useWorldRecordsStore();
@@ -155,6 +155,7 @@ describe(useWorldRecordsStore, () => {
     const worldScreenStore = useWorldScreenStore();
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
+    worldSessionStore.stop();
     worldRecordsStore.stop();
     pendingRead.resolve(recipes);
     await flushReads();

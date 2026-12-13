@@ -17,7 +17,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed } from "vue";
@@ -46,19 +46,18 @@ export const useWorldOfferings = ({
   const { gainWorldAdventureExp } = worldAdventureRankStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
-  const { events, getGeneration, setInventory, setWallet } = worldSessionStore;
+  const { events, runInSession, setInventory, setWallet } = worldSessionStore;
   // Each offering in reach is a prompt on the ground beneath its point, named by its kind
   const offeringInteractables = computed(() =>
     computeOfferingInteractables(offeringLandmarks.value, worldTablesStore.gameText, getGroundHeight),
   );
   // Levels that fail to arrive are logged and the bag is left as it was
-  const offerOffering = (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) => {
-    const startedGeneration = getGeneration();
-    return getResultAsync(() => readOfferingLevels(worldTablesStore.gameDataBaseUrl, offeringKind)).match(
+  // An offer whose levels arrive after its session has stopped offers nothing, since the stores it writes outlive the
+  // Session and the next one reads them
+  const offerOffering = (offeringKind: OfferingKind, source: Pick<WorldDrop, "id" | "position">) =>
+    runInSession(
+      () => readOfferingLevels(worldTablesStore.gameDataBaseUrl, offeringKind),
       (levels) => {
-        // An offer whose levels arrive after its session has stopped offers nothing, since the stores it writes outlive
-        // The session and the next one reads them
-        if (startedGeneration !== getGeneration()) return;
         const progress = getOfferingProgress(offeringProgressMap.value, offeringKind);
         const offer = offerBagItems(
           inventory.value,
@@ -92,7 +91,6 @@ export const useWorldOfferings = ({
         console.error(error);
       },
     );
-  };
   // The frostbearing tree's place and each offering landmark are offered to from their prompts, the tree's first
   registerInteraction({
     kind: InteractionKind.Activate,

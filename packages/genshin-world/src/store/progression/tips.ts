@@ -9,7 +9,7 @@ import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -22,16 +22,17 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
-  const { events, getGeneration } = worldSessionStore;
+  const { events, runInSession } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
-  const { loadTipTables } = worldTablesStore;
   const shownTipIds = shallowRef<ReadonlySet<number>>(new Set());
   const queuedTipIds = shallowRef<readonly number[]>([]);
   const showingTip = shallowRef<Tip>();
   const tipText = shallowRef<Readonly<Record<string, string>>>({});
   let tipTablesRequest: Promise<TipTables> | undefined;
   let tips: readonly Tip[] = [];
+  // Read at each load, since a session may start with another language or base URL than the one before it
   const getTipTables = () => {
+    const loadTipTables = worldTablesStore.loadTipTables;
     tipTablesRequest ??= loadTipTables();
     return tipTablesRequest;
   };
@@ -64,11 +65,10 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
   // Each event's tips are queued once the tables have arrived, in the order the events fired. A read that fails is
   // Logged, the event triggers nothing, and the next event reads the tables again. Tips queued by an event whose tables
   // Arrive after its session has stopped are dropped, as the tips store outlives the session and the next reads it
-  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) => {
-    const startedGeneration = getGeneration();
-    return getResultAsync(getTipTables).match(
+  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) =>
+    runInSession(
+      getTipTables,
       ({ tips: nextTips, tipText: nextTipText }) => {
-        if (startedGeneration !== getGeneration()) return;
         tips = nextTips;
         tipText.value = nextTipText;
         queueTips(getTriggeredTips(nextTips));
@@ -77,8 +77,8 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
         tipTablesRequest = undefined;
         console.error(error);
       },
-    );
-  });
+    ),
+  );
   // The events are registered as the session starts, since the session clears its emitter as it stops
   // A finished quest triggers the quest-or tips naming it, and the quest-all tips naming only it: a quest-all tip
   // Naming several quests never fires, since the world reads one finished quest at a time

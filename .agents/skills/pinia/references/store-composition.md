@@ -34,6 +34,14 @@ Read when a store owns a slice of persisted state, when a store must notify a co
 - **Replaces.** Start arguments that carry static data, and the wrapper that passes a store's table through a composable.
 - **Example.** `useWorldTablesStore`, in `packages/genshin-world/src/store/session/tables.ts`, holds the game's tables as computeds. Its getter throws before the session root's `setTables` runs, so no store reads an empty table, and the root fills it before any other store starts. Its consumers still take most of those tables as arguments, so reading them by dot is pending [pending: architecture-scene-components task 1.5].
 
+## A read a session issues settles into that session only
+
+- **Problem.** A store outlives a world session, but a read it issued in one session settles after that session has stopped. Applied on arrival, its result writes into the bag, the wallet, the events or a ref of the session that replaced it.
+- **Form.** The session store holds one `AbortController` for the session running. `stop` aborts it and takes a fresh one. `runInSession(read, onResult, onError?)` captures the signal of the session running when it is called, runs `read`, and calls `onResult` only while that signal has not aborted. An error of a stopped session is silent, as a read nothing is waiting on. A store holds no generation counter of its own: the signal is the guard, and the primitive that awaits makes the check.
+- **When.** A store writes state after an `await` and that state belongs to one session, whether the read is a table load, a save-state read, or a deal.
+- **Replaces.** The session's `getGeneration` and the `startedGeneration !== generation` checks each store copied, and a store's own `generation` counter.
+- **Example.** `packages/genshin-world/src/store/progression/commissions.ts` deals its day through `runInSession`, and `packages/genshin-world/src/store/encounters/trials.ts` enters a trial through it. The tests that prove the guard stop and start the session between the call and the settle.
+
 ## The composition root holds no wiring
 
 A store that reads the stores it depends on at its own setup root, as `references/consuming-a-store.md` requires, needs no call from elsewhere to pass them those stores. A composition root that only starts and stops stores, and holds the template and the glue that a canvas or a HUD needs, has no wiring lines left. A root line that passes one store's output into another is a dependency that the receiving store should declare itself.

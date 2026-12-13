@@ -14,7 +14,7 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef, watch } from "vue";
 
@@ -28,7 +28,7 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getGeneration, getWorldNow, setWallet } = worldSessionStore;
+  const { events, getWorldNow, runInSession, setWallet } = worldSessionStore;
   const achievementProgressMap = shallowRef<ReadonlyMap<number, AchievementProgress>>(new Map());
   const achievementData = shallowRef<{
     achievements: Achievement[];
@@ -44,18 +44,16 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
       )
         return;
       getSynchronizedFunction(() =>
-        getResultAsync(async () => {
-          const [{ achievements, categories }, textMap] = await Promise.all([
-            readAchievements(worldTablesStore.gameDataBaseUrl),
-            AchievementTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
-          ]);
-          return { achievements, categories, textMap };
-        }).match(
+        runInSession(
+          async () => {
+            const [{ achievements, categories }, textMap] = await Promise.all([
+              readAchievements(worldTablesStore.gameDataBaseUrl),
+              AchievementTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
+            ]);
+            return { achievements, categories, textMap };
+          },
           (newAchievementData) => {
             achievementData.value = newAchievementData;
-          },
-          (error) => {
-            console.error(error);
           },
         ),
       )();
@@ -63,13 +61,10 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   );
   const advanceAchievementsWith = (achievementEvents: AchievementEvent[]) => {
     if (achievementEvents.length === 0) return;
-    const startedGeneration = getGeneration();
     getSynchronizedFunction(() =>
-      getResultAsync(() => readAchievements(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readAchievements(worldTablesStore.gameDataBaseUrl),
         ({ achievements }) => {
-          // Events whose read arrives after their session has stopped advance nothing, as the store outlives
-          // The session
-          if (startedGeneration !== getGeneration()) return;
           const now = getWorldNow();
           let primogems = 0;
           let nextProgressMap = achievementProgressMap.value;
@@ -83,9 +78,6 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
             ...worldSessionStore.wallet,
             [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + primogems,
           });
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();

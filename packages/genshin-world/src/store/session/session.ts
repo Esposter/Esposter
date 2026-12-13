@@ -11,7 +11,7 @@ import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
 import { createWorldEvents } from "#src/services/world/createWorldEvents";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { NotInitializedError } from "@esposter/shared";
+import { getResultAsync, NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
 
@@ -35,10 +35,27 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
   const isWorldReady = ref(false);
   let readyCallbacks: (() => void)[] = [];
-  // Counts the sessions stopped, so a read a session began settles into nothing once that session has stopped, rather
-  // Than into the bag, the wallet or the events of the one that replaced it
-  let generation = 0;
-  const getGeneration = () => generation;
+  // The signal of the session running now. Stop aborts it and a new session takes a fresh one, so a read holds the
+  // Signal of the session that asked, and a read that settles after that session has stopped applies nothing
+  let sessionController = new AbortController();
+  // Runs a read for the session running now and applies its result only while that session still runs, so a read that
+  // Settles after its session has stopped writes into nothing rather than into the bag, the wallet or the events of the
+  // Session that replaced it. An error of a stopped session is silent, as a read nothing is waiting on
+  const runInSession = <TResult>(
+    read: () => Promise<TResult>,
+    onResult: (result: TResult) => void,
+    onError: (error: unknown) => void = console.error,
+  ): Promise<void> => {
+    const { signal } = sessionController;
+    return getResultAsync(read).match(
+      (result) => {
+        if (!signal.aborted) onResult(result);
+      },
+      (error) => {
+        if (!signal.aborted) onError(error);
+      },
+    );
+  };
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();
     else readyCallbacks = [...readyCallbacks, callback];
@@ -56,7 +73,8 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     wallet.value = savedBag.wallet;
   };
   const stop = () => {
-    generation++;
+    sessionController.abort();
+    sessionController = new AbortController();
     events.clear();
     context.value = undefined;
     inventory.value = structuredClone(EMPTY_INVENTORY);
@@ -89,12 +107,12 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   return {
     applyDestruction,
     events,
-    getGeneration,
     getWorldNow,
     inventory,
     markWorldReady,
     onWorldReady,
     qualityTier,
+    runInSession,
     setInventory,
     setWallet,
     start,

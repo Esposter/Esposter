@@ -5,8 +5,9 @@ import { holdRecord } from "#src/services/screen/holdRecord";
 import { ScreenKindRecordKeysMap } from "#src/services/screen/ScreenKindRecordKeysMap";
 import { ScreenRecordLoaderMap } from "#src/services/screen/ScreenRecordLoaderMap";
 import { useWorldScreenStore } from "#src/store/session/screen";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowReactive, watch } from "vue";
 
@@ -17,27 +18,23 @@ import { shallowReactive, watch } from "vue";
 export const useWorldRecordsStore = defineStore("world/records", () => {
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
+  const worldSessionStore = useWorldSessionStore();
+  const { runInSession } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const records = shallowReactive<Partial<ScreenRecords>>({});
   const readingKeys = new Set<ScreenRecordKey>();
-  // Counts the sessions, so a read still in flight when its session stops settles into nothing rather than into the
-  // Next session's records
-  let generation = 0;
   let stopWatch: (() => void) | undefined;
   const readRecord = (key: ScreenRecordKey) => {
     if (records[key] !== undefined || readingKeys.has(key)) return;
     readingKeys.add(key);
-    const readGeneration = generation;
     getSynchronizedFunction(() =>
-      getResultAsync((): Promise<ScreenRecords[ScreenRecordKey]> =>
-        ScreenRecordLoaderMap[key](worldTablesStore.gameDataBaseUrl),
-      ).match(
+      runInSession(
+        (): Promise<ScreenRecords[ScreenRecordKey]> => ScreenRecordLoaderMap[key](worldTablesStore.gameDataBaseUrl),
         (record) => {
-          if (readGeneration === generation) holdRecord(records, key, record);
+          holdRecord(records, key, record);
         },
         (error) => {
           console.error(error);
-          if (readGeneration !== generation) return;
           readingKeys.delete(key);
           if (ScreenKindRecordKeysMap[worldScreenStore.screenKind]?.includes(key)) closeScreen();
         },
@@ -55,7 +52,6 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
   const stop = () => {
     stopWatch?.();
     stopWatch = undefined;
-    generation++;
     readingKeys.clear();
     for (const key of Object.values(ScreenRecordKey)) delete records[key];
   };
