@@ -14,7 +14,7 @@ import { computeSoundEffectSamples, SOUND_EFFECT_BAND_EDGES } from "genshin-engi
 // The seed of the second take each effect's grain is read against, past the three the shipped render seeds its noises
 // With, so all six are apart
 const GRAIN_SEED = 3;
-// The audio pass: each sound effect a component plays, rendered by the engine, against the game's own sounds it was
+// The audio pass: each mapped sound effect, rendered by the engine, against the game's own sounds it was
 // Fitted from at their mix volumes, both channels band by band every 5 milliseconds (`scoreSoundEffect`), gated at how
 // Far a second take of the same levels, its noise seeded apart, sits from the first: the noise's own grain, which only
 // The game's samples would close. Its onset after what sets it off is not read here: a stage's delay is one reading off
@@ -42,5 +42,9 @@ export const measureAudio = async (component: DerivedAssetComponent): Promise<Pa
       readings: [{ gate: grain, name: `${name} bands`, unit: "dB", value: distance }],
     });
   }
-  return mergeParityPassMeasures(measures);
+  const measure = mergeParityPassMeasures(measures);
+  measure.notes.unshift(
+    "Only the listed effects are scored in isolation. Music, separately generated layers and playback timing are outside this pass.",
+  );
+  return measure;
 };
