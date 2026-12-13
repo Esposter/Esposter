@@ -4,14 +4,17 @@ import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { GroundPoint } from "genshin-engine";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { Currency } from "#src/models/inventory/Currency";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { checkIsWeeklyBossEntrance } from "#src/services/map/checkIsWeeklyBossEntrance";
+import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJumpLandmarks";
 import { MAP_REFERENCE_ZOOM_METRES } from "#src/services/map/constants";
+import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { readMapSubareaLabels } from "#src/services/map/readMapSubareaLabels";
 import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { computeHiddenTransPointIds } from "#src/services/transPoint/computeHiddenTransPointIds";
@@ -84,9 +87,19 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // Each start and stop begins a new generation, so a read the last session began settles into nothing once the world
   // Has stopped or restarted, rather than into the session that replaced it
   let generation = 0;
-  const start = (catalogue: Catalogue, regionDataBaseUrl: string, savedUnlockedLandmarkIds: ReadonlySet<string>) => {
+  const start = (
+    catalogue: Catalogue,
+    regionDataBaseUrl: string,
+    savedUnlockedLandmarkIds: ReadonlySet<string>,
+    characterBody: { position: GroundPoint },
+  ) => {
     const startedGeneration = ++generation;
     unlockedLandmarkIds.value = savedUnlockedLandmarkIds;
+    // A team that falls and is revived is jumped to the unlocked waypoint nearest where its character stands
+    events.on("partyRevived", () => {
+      const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
+      if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
+    });
     unsettledRegionCount.value = catalogue.regions.length;
     const readRegion = (id: string) => {
       getSynchronizedFunction(() =>

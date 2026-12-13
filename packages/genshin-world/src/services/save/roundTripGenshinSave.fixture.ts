@@ -134,7 +134,7 @@ export const roundTripGenshinSave = (savedState: GenshinSaveState): GenshinSave 
   startMail(savedState.mails, savedState.travelerBirthday);
   const worldMapStore = useWorldMapStore();
   const { start: startMap } = worldMapStore;
-  startMap({ regions: [] }, GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds);
+  startMap({ regions: [] }, GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds, { position: { x: 0, z: 0 } });
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const { start: startPuzzles } = worldPuzzlesStore;
   startPuzzles({

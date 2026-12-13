@@ -82,10 +82,8 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
-import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { TELEPORT_FADE_IN_DURATION, TELEPORT_FADE_OUT_DURATION } from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
-import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
@@ -713,7 +711,7 @@ const { placedDoings, recordedDoingIds } = useWorldDoings();
 const worldMapStore = useWorldMapStore();
 const { jumpPose, mapZoom, subareaLabels, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
-startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds);
+startMap(catalogue, regionDataBaseUrl, savedState.unlockedLandmarkIds, characterBody);
 onUnmounted(stopMap);
 // The areas the map counts the exploration of, with the doings the save records counted toward them
 const { explorationAreas } = useWorldExploration({
@@ -849,11 +847,6 @@ const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 const sceneRefs = { character, windrise };
 // Entering combat returns the camera to its default distance, keeping the look it has
 events.on("enterCombat", () => character.value?.returnToDefaultDistance());
-// The team the game over screen revives is jumped to the nearest waypoint, where the revive places it
-events.on("partyRevived", () => {
-  const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
-  if (nearestWaypoint) jumpTo(computeJumpPose(nearestWaypoint));
-});
 // Whether the world is paused, read as the HUD's visibility and the frame step
 const checkIsPaused = () => isPaused;
 // Whether the HUD is hidden, and drawn over the world

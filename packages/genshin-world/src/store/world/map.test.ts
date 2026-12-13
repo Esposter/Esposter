@@ -21,6 +21,7 @@ import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePoin
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { readMondstadtExplorationAreas } from "#src/services/exploration/readMondstadtExplorationAreas";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
+import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { findNearestLandmark } from "#src/services/map/findNearestLandmark";
 import { findPointedLandmark } from "#src/services/map/findPointedLandmark";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
@@ -201,6 +202,8 @@ describe(useWorldMapStore, () => {
     ],
   };
   const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "a" }] };
+  // The character stands at the origin, where a revived team is jumped to the nearest unlocked waypoint from
+  const CHARACTER_BODY = { position: { x: 0, z: 0 } };
   // The composable under test, given the landmarks already unlocked, with the Reputation and the wallet it pays into
   const createWorldMap = (
     savedUnlockedLandmarkIds: ReadonlySet<string> = new Set<string>(),
@@ -225,15 +228,17 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, savedUnlockedLandmarkIds);
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, CHARACTER_BODY);
     useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
-    const { jumpLandmarks, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
+    const { jumpLandmarks, jumpPose, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } =
+      storeToRefs(worldMapStore);
     const { reputation } = storeToRefs(worldReputationStore);
     return {
       activateLandmark: worldMapStore.activateLandmark,
       events,
       gainWorldAdventureExp,
       jumpLandmarks,
+      jumpPose,
       lockedJumpLandmarks,
       reputation,
       unlockedLandmarkIds,
@@ -488,6 +493,26 @@ describe(useWorldMapStore, () => {
     expect(unlockedLandmarks.value).toStrictEqual([waypoint]);
   });
 
+  test("a team revived with a waypoint unlocked is jumped to the nearest one", async () => {
+    expect.hasAssertions();
+
+    const { events, jumpPose } = createWorldMap(new Set([waypoint.id]));
+    await flushReads();
+    events.emit("partyRevived");
+
+    expect(jumpPose.value).toStrictEqual(computeJumpPose(waypoint));
+  });
+
+  test("a team revived with no waypoint unlocked is not jumped", async () => {
+    expect.hasAssertions();
+
+    const { events, jumpPose } = createWorldMap();
+    await flushReads();
+    events.emit("partyRevived");
+
+    expect(jumpPose.value).toBeUndefined();
+  });
+
   test("a discovered Statue of the New Moon is a waypoint", async () => {
     expect.hasAssertions();
 
@@ -639,9 +664,9 @@ describe(useWorldMapStore, () => {
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const worldMapStore = useWorldMapStore();
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set());
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     worldMapStore.stop();
-    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set());
+    worldMapStore.start(catalogue, REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;
