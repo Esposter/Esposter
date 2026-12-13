@@ -5,6 +5,9 @@ import { computeCameraRotation } from "#src/services/scene/computeCameraRotation
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { SceneContextKey } from "#src/services/scene/SceneContextKey";
 import { ACESFilmicToneMapping } from "three";
+
+/* oxlint-disable-next-line no-restricted-imports -- exception: the parity page reads the box's renderer and scene
+   with no prop for a host to see */
 import { computed, inject, useTemplateRef } from "vue";
 import {
   SceneAmbientLight,
