@@ -146,6 +146,6 @@
     "zod": "catalog:"
   },
   "inlinedDependencies": {
-    "vize": "0.890.0"
+    "vize": "0.894.0"
   }
 }
