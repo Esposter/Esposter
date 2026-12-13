@@ -337,7 +337,7 @@ describe(useWorldDomainsStore, () => {
     expect(domains.domainArena).toBeDefined();
   });
 
-  test("a tree claim the bag has no room for an artifact of is refused, keeping the resin and the tree", async () => {
+  test("a tree claim is paid into a bag with room for its artifact, and refused with none, keeping the resin and the tree", async () => {
     expect.hasAssertions();
 
     vi.mocked(readGameDataEntry).mockResolvedValue(treeSchedule);
@@ -346,11 +346,20 @@ describe(useWorldDomainsStore, () => {
     domains.openDomain(forgeryEntrance);
     await flushReads();
     domains.enterDomain(1);
-    domains.isDomainTreeRaised = true;
     const worldFriendshipStore = useWorldFriendshipStore();
     worldFriendshipStore.friendshipLevels = [{ exp: 0, level: 1 }];
     const worldSessionStore = useWorldSessionStore();
     const { inventory, wallet } = storeToRefs(worldSessionStore);
+    const claim = { claimCount: 1, condensedResinCount: 0, resin: TREE_CLAIM_RESIN };
+    // The success control: with the artifact tab's room free, the same claim bags its artifact and lowers the tree
+    domains.isDomainTreeRaised = true;
+    worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
+    domains.chooseDomainTreeClaim(claim, clock.worldNow.value);
+
+    expect(inventory.value.items).toHaveLength(1);
+    expect(domains.isDomainTreeRaised).toBe(false);
+
+    domains.isDomainTreeRaised = true;
     worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
     // The one room of the artifact tab, taken by a piece the bag holds
     const heldPiece = takeOne(pieces, 0);
@@ -379,10 +388,7 @@ describe(useWorldDomainsStore, () => {
     const heldInventory = inventory.value;
     const heldWallet = wallet.value;
 
-    domains.chooseDomainTreeClaim(
-      { claimCount: 1, condensedResinCount: 0, resin: TREE_CLAIM_RESIN },
-      clock.worldNow.value,
-    );
+    domains.chooseDomainTreeClaim(claim, clock.worldNow.value);
 
     expect(wallet.value).toStrictEqual(heldWallet);
     expect(inventory.value).toStrictEqual(heldInventory);
