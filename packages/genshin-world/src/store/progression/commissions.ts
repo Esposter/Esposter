@@ -26,10 +26,24 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
+const createEmptyCommissionDay = (): CommissionDay => ({
+  claimedCommissionIds: [],
+  dealtAt: Temporal.Instant.fromEpochMilliseconds(0),
+  dealtCommissions: [],
+  isBonusClaimed: false,
+});
+const createEmptyEncounterPoints = (): EncounterPoints => ({
+  earnedOn: Temporal.Instant.fromEpochMilliseconds(0),
+  halfPoints: 0,
+});
+const createEmptyLongTermEncounterPoints = (): LongTermEncounterPoints => ({
+  halfPoints: 0,
+  majorVersion: LONG_TERM_MAJOR_VERSION,
+});
 // The day's commissions the session holds: every region's daily tasks read as the world opens, and the day dealt again
 // From them once the save is loaded when it was dealt before the latest daily reset. A quest in progress that finishes
 // Finishes its quest task, and a load that fails is logged and left with no day dealt, so no commission is offered
@@ -39,22 +53,11 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, onWorldReady } = worldSessionStore;
+  const { events, getWorldNow, onWorldReady, runInSession } = worldSessionStore;
   const commissionSlices = shallowRef<CommissionSlice[]>([]);
-  const commissionDay = shallowRef<CommissionDay>({
-    claimedCommissionIds: [],
-    dealtAt: Temporal.Instant.fromEpochMilliseconds(0),
-    dealtCommissions: [],
-    isBonusClaimed: false,
-  });
-  const encounterPoints = shallowRef<EncounterPoints>({
-    earnedOn: Temporal.Instant.fromEpochMilliseconds(0),
-    halfPoints: 0,
-  });
-  const longTermEncounterPoints = shallowRef<LongTermEncounterPoints>({
-    halfPoints: 0,
-    majorVersion: LONG_TERM_MAJOR_VERSION,
-  });
+  const commissionDay = shallowRef<CommissionDay>(createEmptyCommissionDay());
+  const encounterPoints = shallowRef<EncounterPoints>(createEmptyEncounterPoints());
+  const longTermEncounterPoints = shallowRef<LongTermEncounterPoints>(createEmptyLongTermEncounterPoints());
   // Every region's tasks as one slice, which a dealt commission is found among whichever region it is preferred in
   const commissionSlice = computed<CommissionSlice | undefined>(() => {
     const [firstSlice] = commissionSlices.value;
@@ -115,9 +118,12 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
       : [],
   );
   // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
+  // A day dealt by a read that settles after its session has stopped is dealt into nothing, so the next session keeps
+  // Its own day
   const deal = (savedCommissionDay: CommissionDay) => {
     getSynchronizedFunction(() =>
-      getResultAsync(() => readCommissionSlices(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readCommissionSlices(worldTablesStore.gameDataBaseUrl),
         (slices) => {
           commissionSlices.value = slices;
           const now = getWorldNow();
@@ -130,9 +136,6 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
             worldAdventureRankStore.rank,
             Math.random,
           );
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();
@@ -169,6 +172,13 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
       earnEncounterHalfPoints(OCULUS_ENCOUNTER_HALF_POINTS);
     });
   };
+  // The store holds no day, slice or point once its session has stopped, so the next session starts from none of them
+  const stop = () => {
+    commissionSlices.value = [];
+    commissionDay.value = createEmptyCommissionDay();
+    encounterPoints.value = createEmptyEncounterPoints();
+    longTermEncounterPoints.value = createEmptyLongTermEncounterPoints();
+  };
   return {
     commissionDay,
     commissionSlice,
@@ -178,6 +188,7 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
     isAdventureEncountersUnlocked,
     longTermEncounterPoints,
     start,
+    stop,
     wholeEncounterPoints,
     wholeLongTermEncounterPoints,
   };

@@ -659,12 +659,13 @@ describe(useWorldMapStore, () => {
     // The second start has read every region
     const staleRegionRead = Promise.withResolvers<RegionLandmarks>();
     vi.mocked(readRegionLandmarks).mockReturnValueOnce(staleRegionRead.promise);
-    startTestWorldSession(
+    const worldSessionStore = startTestWorldSession(
       { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
     const worldMapStore = useWorldMapStore();
     worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
+    worldSessionStore.stop();
     worldMapStore.stop();
     worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     await flushReads();

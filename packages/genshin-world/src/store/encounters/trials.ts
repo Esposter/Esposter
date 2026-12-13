@@ -31,7 +31,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
-import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -57,7 +57,7 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
   const worldScreenStore = useWorldScreenStore();
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
-  const { setInventory, setWallet } = worldSessionStore;
+  const { runInSession, setInventory, setWallet } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   // The body the trial's pose is read from
   let characterBody: Object3D | undefined;
@@ -96,30 +96,30 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
       weaponDataMap: worldTablesStore.statTables.weaponDataMap,
     });
     if (!stage || !character) return false;
-    const kits = await getResultAsync(() =>
-      readCharacterKits(
-        worldTablesStore.gameDataBaseUrl,
-        new Map([[character.id, getPlayedTalentLevels(character, [])]]),
-      ),
-    ).match(
-      (newCharacterIdKitMap) => newCharacterIdKitMap,
-      (error) => {
-        console.error(error);
-        return undefined;
+    // The trial enters only if its session still runs when the kit arrives. A trial entered while its kit was read
+    // Is not entered again, so the roster is held once
+    let isEntered = false;
+    await runInSession(
+      () =>
+        readCharacterKits(
+          worldTablesStore.gameDataBaseUrl,
+          new Map([[character.id, getPlayedTalentLevels(character, [])]]),
+        ),
+      (kits) => {
+        if (trialArena.value) return;
+        playerRoster.value = {
+          characterIdKitMap: worldPartyStore.characterIdKitMap,
+          characters: worldPartyStore.characters,
+          party: { ...party },
+        };
+        worldPartyStore.characters = [character];
+        replaceWorldParty(party, createParty([character.id]));
+        worldPartyStore.characterIdKitMap = kits;
+        trialArena.value = { character, elapsedMilliseconds: 0, returnPose, stageId: stage.id };
+        isEntered = true;
       },
     );
-    // A trial entered while its kit was read is not entered again, so the roster is held once
-    if (!kits || trialArena.value) return false;
-    playerRoster.value = {
-      characterIdKitMap: worldPartyStore.characterIdKitMap,
-      characters: worldPartyStore.characters,
-      party: { ...party },
-    };
-    worldPartyStore.characters = [character];
-    replaceWorldParty(party, createParty([character.id]));
-    worldPartyStore.characterIdKitMap = kits;
-    trialArena.value = { character, elapsedMilliseconds: 0, returnPose, stageId: stage.id };
-    return true;
+    return isEntered;
   };
   // The player's roster held for the trial is given back in place, so the party the world holds is the one it held
   // Before
@@ -216,6 +216,8 @@ export const useWorldTrialsStore = defineStore("world/trials", () => {
     claimedStageIds: ReadonlySet<number>;
   }) => {
     characterBody = nextCharacterBody;
+    trialArena.value = undefined;
+    playerRoster.value = undefined;
     trialClaimedStageIds.value = claimedStageIds;
     register(WorldFrameSlot.Trial, ({ delta }) => {
       const returnPose = stepTrial({

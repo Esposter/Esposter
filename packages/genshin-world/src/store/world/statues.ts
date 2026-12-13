@@ -30,7 +30,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
@@ -53,7 +53,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events } = worldSessionStore;
+  const { events, runInSession } = worldSessionStore;
   const foundOculusIds = shallowRef<ReadonlySet<string>>(new Set());
   const regionStatueProgressMap = shallowRef<ReadonlyMap<string, StatueRegionProgressSave>>(new Map());
   const oculusPlaces = shallowRef<OculusPlace[]>([]);
@@ -106,16 +106,26 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   // Wrote has no levels to pay
   const readRegionStatueLevels = async (regionId: string): Promise<StatueLevel[]> => {
     const key: `statueLevels/${string}` = `statueLevels/${regionId}`;
-    const levels = checkIsGameDataKey(key) ? await readStatueLevels(worldTablesStore.gameDataBaseUrl, key) : [];
-    regionLevelsMap.value = new Map([...regionLevelsMap.value, [regionId, levels]]);
-    return levels;
+    return checkIsGameDataKey(key) ? readStatueLevels(worldTablesStore.gameDataBaseUrl, key) : [];
   };
+  // A region's levels are kept as they arrive and handed to `onRead`, both only while the session that read them runs
+  const readRegionLevelsInSession = (
+    regionId: string,
+    onRead: (levels: StatueLevel[]) => void,
+    onError?: (error: unknown) => void,
+  ) =>
+    runInSession(
+      () => readRegionStatueLevels(regionId),
+      (levels) => {
+        regionLevelsMap.value = new Map([...regionLevelsMap.value, [regionId, levels]]);
+        onRead(levels);
+      },
+      onError,
+    );
   // The levels a region's statues take, handed to the caller once they have arrived, so the Worship Statue opens with
   // Its Screen showing each level and its rewards, and a resonance reads them before it acts
   const readRegionLevels = getSynchronizedFunction((regionId: string, onRead: (levels: StatueLevel[]) => void) =>
-    getResultAsync(() => readRegionStatueLevels(regionId)).match(onRead, (error) => {
-      console.error(error);
-    }),
+    readRegionLevelsInSession(regionId, onRead),
   );
   // The party's maximum stamina, raised by the levels each region has reached, from the levels read so far
   const staminaMaximum = computed(() =>
@@ -132,7 +142,8 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     async (regionId: string, source: Pick<WorldDrop, "id" | "position">) => {
       if (collectingOculusIds.has(source.id)) return;
       collectingOculusIds.add(source.id);
-      await getResultAsync(() => readRegionStatueLevels(regionId)).match(
+      await readRegionLevelsInSession(
+        regionId,
         (levels) => {
           collectingOculusIds.delete(source.id);
           const progress = getRegionProgress(regionId);
@@ -239,12 +250,10 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     foundOculusIds.value = saved.foundOculusIds;
     regionStatueProgressMap.value = saved.regionStatueProgressMap;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readOculusPlaces(worldTablesStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`)).match(
+      runInSession(
+        () => readOculusPlaces(worldTablesStore.gameDataBaseUrl, `oculi/${OCULUS_REGION_ID}`),
         (places) => {
           oculusPlaces.value = places;
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();

@@ -464,12 +464,13 @@ onUnmounted(stopReputation);
 // Finished by the quests in progress that finish
 const worldCommissionsStore = useWorldCommissionsStore();
 const { commissionDay, commissionSlice, encounterPoints, longTermEncounterPoints } = storeToRefs(worldCommissionsStore);
-const { start: startCommissions } = worldCommissionsStore;
+const { start: startCommissions, stop: stopCommissions } = worldCommissionsStore;
 startCommissions({
   commissionDay: savedState.commissionDay,
   encounterPoints: savedState.encounterPoints,
   longTermEncounterPoints: savedState.longTermEncounterPoints,
 });
+onUnmounted(stopCommissions);
 // The Archive's entries, which its screen is shown once they are read
 const { archiveData } = storeToRefs(worldArchiveStore);
 // The screen open over the world sets what the pointer and the keys do, and the cursor Left Alt shows over it

@@ -26,7 +26,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -40,7 +40,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const worldTablesStore = useWorldTablesStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { events, setWallet } = worldSessionStore;
+  const { events, runInSession, setWallet } = worldSessionStore;
   // Every landmark a jump lands at across the whole catalogue rather than the regions in reach, since the map shows the
   // Whole continent: each region's landmarks file is read once, and a region that fails is logged and left off. The
   // List is complete once every region has settled, read or failed, so isJumpLandmarksLoaded is the point a landmark
@@ -83,15 +83,11 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // A jump's pose while the screen is faded for it: set, the screen fades to black, and once that fade ends the
   // Character is placed and the pose let go, so the screen fades back in
   const jumpPose = shallowRef<WorldJumpPose>();
-  // Each start and stop begins a new generation, so a read the last session began settles into nothing once the world
-  // Has stopped or restarted, rather than into the session that replaced it
-  let generation = 0;
   const start = (
     regionDataBaseUrl: string,
     savedUnlockedLandmarkIds: ReadonlySet<string>,
     characterBody: { position: GroundPoint },
   ) => {
-    const startedGeneration = ++generation;
     unlockedLandmarkIds.value = savedUnlockedLandmarkIds;
     // A team that falls and is revived is jumped to the unlocked waypoint nearest where its character stands
     events.on("partyRevived", () => {
@@ -101,15 +97,14 @@ export const useWorldMapStore = defineStore("world/map", () => {
     unsettledRegionCount.value = worldTablesStore.catalogue.regions.length;
     const readRegion = (id: string) => {
       getSynchronizedFunction(() =>
-        getResultAsync(() => readRegionLandmarks(regionDataBaseUrl, id)).match(
+        runInSession(
+          () => readRegionLandmarks(regionDataBaseUrl, id),
           ({ landmarks }) => {
-            if (startedGeneration !== generation) return;
             jumpLandmarks.value = [...jumpLandmarks.value, ...landmarks];
             unsettledRegionCount.value = (unsettledRegionCount.value ?? 0) - 1;
           },
           (error) => {
             console.error(error);
-            if (startedGeneration !== generation) return;
             unsettledRegionCount.value = (unsettledRegionCount.value ?? 0) - 1;
           },
         ),
@@ -117,28 +112,23 @@ export const useWorldMapStore = defineStore("world/map", () => {
     };
     for (const { id } of worldTablesStore.catalogue.regions) readRegion(id);
     getSynchronizedFunction(() =>
-      getResultAsync(() => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl),
         (labels) => {
-          if (startedGeneration === generation) subareaLabels.value = labels;
-        },
-        (error) => {
-          console.error(error);
+          subareaLabels.value = labels;
         },
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => readOpenWorldTransPointUnlocks(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readOpenWorldTransPointUnlocks(worldTablesStore.gameDataBaseUrl),
         (unlocks) => {
-          if (startedGeneration === generation) transPointUnlocks.value = unlocks;
-        },
-        (error) => {
-          console.error(error);
+          transPointUnlocks.value = unlocks;
         },
       ),
     )();
   };
   const stop = () => {
-    generation++;
     jumpLandmarks.value = [];
     unsettledRegionCount.value = undefined;
     subareaLabels.value = [];
@@ -152,7 +142,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const payFirstUnlockReward = getSynchronizedFunction(async (landmarkId: string) => {
     const pointId = computeLandmarkPointId(landmarkId);
     if (pointId === undefined) return;
-    await getResultAsync(() => readOpenWorldTransPointRewards(worldTablesStore.gameDataBaseUrl)).match(
+    await runInSession(
+      () => readOpenWorldTransPointRewards(worldTablesStore.gameDataBaseUrl),
       (rewards) => {
         const reward = rewards.find((transPointReward) => transPointReward.pointId === pointId);
         if (!reward) return;
@@ -161,9 +152,6 @@ export const useWorldMapStore = defineStore("world/map", () => {
           [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + reward.primogems,
         });
         worldAdventureRankStore.gainWorldAdventureExp(reward.adventureExp);
-      },
-      (error) => {
-        console.error(error);
       },
     );
   });
