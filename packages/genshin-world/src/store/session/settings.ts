@@ -1,25 +1,47 @@
+import type { GenshinSettings } from "#src/models/menu/GenshinSettings";
+import type { EffectScope, Ref } from "vue";
+
 import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSettings";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, effectScope, shallowRef } from "vue";
 
-// The settings the device keeps, read over the defaults the host gives for the language and the quality tier, and the
-// Tier the world renders at. Its renderer and grass take the tier at setup, so the world keeps the tier the device
-// Holds as each session starts, and a tier chosen in Settings applies from the next start
+// The settings the device keeps, read as each session starts over the defaults the host gives for the language and the
+// Quality tier, so a device with nothing saved starts at the host it is in, and a saved choice wins over the host. The
+// Storage watchers of that read live in the session's scope, which stops as the session unmounts
 export const useWorldSettingsStore = defineStore("world/settings", () => {
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const settings = useStoredGenshinSettings({
-    ...GENSHIN_SETTINGS_DEFAULTS,
-    language: worldTablesStore.language,
-    qualityTier: worldSessionStore.qualityTier,
-  });
-  const worldQualityTier = ref(settings.value.qualityTier);
-  // Read again as each session starts, so a session renders at the tier the device holds when it starts
-  const start = (): void => {
-    worldQualityTier.value = settings.value.qualityTier;
+  let sessionScope: EffectScope | undefined;
+  const sessionSettings = shallowRef<Ref<GenshinSettings>>();
+  const getSessionSettings = () => {
+    if (!sessionSettings.value) throw new NotInitializedError("WorldSettingsStore");
+    return sessionSettings.value;
   };
-  return { settings, start, worldQualityTier };
+  const settings = computed({
+    get: () => getSessionSettings().value,
+    set: (nextSettings) => {
+      getSessionSettings().value = nextSettings;
+    },
+  });
+  const stop = (): void => {
+    sessionScope?.stop();
+    sessionScope = undefined;
+    sessionSettings.value = undefined;
+  };
+  const start = (): void => {
+    stop();
+    sessionScope = effectScope();
+    sessionSettings.value = sessionScope.run(() =>
+      useStoredGenshinSettings({
+        ...GENSHIN_SETTINGS_DEFAULTS,
+        language: worldTablesStore.language,
+        qualityTier: worldSessionStore.qualityTier,
+      }),
+    );
+  };
+  return { settings, start, stop };
 });

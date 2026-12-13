@@ -292,10 +292,12 @@ onUnmounted(stop);
 // The settings the device keeps, read as the session starts, so the world renders at the tier they hold then. Its
 // Renderer and grass take the tier at setup, and a tier chosen in Settings is kept for the next start
 const worldSettingsStore = useWorldSettingsStore();
-const { worldQualityTier } = storeToRefs(worldSettingsStore);
-const { start: startSettings } = worldSettingsStore;
+const { settings } = storeToRefs(worldSettingsStore);
+const { start: startSettings, stop: stopSettings } = worldSettingsStore;
 startSettings();
-const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier.value];
+onUnmounted(stopSettings);
+const worldQualityTier = settings.value.qualityTier;
+const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier];
 // The canvas's pixel ratio, held as one value so the canvas keeps its prop identity across the root's renders
 const canvasDpr: [number, number] = [1, maxPixelRatio];
 // Every region's chests, each unopened one a row to open beneath its point, and opened on the key with the
