@@ -167,7 +167,7 @@ A box piece SHALL draw the size it is given, so a changed size rebuilds its geom
 
 ### Requirement: TresJS Leaves The Repository
 
-The repository SHALL import no TresJS package once its last scene converts, and the published tresjs-nuxt package SHALL be deprecated on npm.
+The repository SHALL import no TresJS package once its last scene converts, and the tresjs-nuxt package it published SHALL resolve to no version on npm.
 
 #### Scenario: the build and typecheck fail on an import of an uninstalled package
 
@@ -175,11 +175,11 @@ The repository SHALL import no TresJS package once its last scene converts, and 
 - **WHEN** a file imports a TresJS package and the repository is built and typechecked
 - **THEN** the build and the typecheck fail on that import
 
-#### Scenario: the published tresjs-nuxt package is deprecated
+#### Scenario: the published tresjs-nuxt package is unpublished
 
 - **GIVEN** the tresjs-nuxt package removed from the repository
 - **WHEN** its npm listing is read
-- **THEN** every version of the package carries a deprecation notice
+- **THEN** the registry answers that the package was unpublished
 
 ### Requirement: The Scene Layer Is A Redesign Measured Against TresJS
 
