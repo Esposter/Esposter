@@ -42,7 +42,6 @@ const knipConfiguration: KnipConfig = {
       // Tiled reads these external tileset definitions through the TMX and JSON map files, which Knip does not follow
       ignore: ["app/assets/dungeons/tilesets/**/*.tsx", "public/**", "shared/generated/**"],
       ignoreDependencies: [
-        "@iconify-json/.+",
         // The PWA engine's register code is a virtual module that imports it, which Vite resolves from the app's root,
         // So the app declares it and nothing in the app imports it (vite-pwa/unplugin-pwa#48)
         "@vite-pwa/workbox-window",
@@ -103,7 +102,12 @@ const knipConfiguration: KnipConfig = {
     // The benchmark reporter imports vitest's types alone, so a consumer that never benches needs no vitest: the peer
     // Is optional on purpose
     "packages/shared-node": { ignoreDependencies: ["vitest"] },
-    "packages/trpc-nuxt-module": { entry: ["test/fixture/nuxt.config.ts"] },
+    "packages/trpc-nuxt-module": {
+      entry: ["test/fixture/nuxt.config.ts"],
+      // @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — knip reads the Vitest config's `nuxt` environment as
+      // The `nuxt-nightly` alias, until the catalog's `nuxt` is a range again
+      ignoreDependencies: ["nuxt-nightly"],
+    },
     "packages/unplugin-pwa-nuxt": {
       // The build test runs `nuxt build` over the fixture app, so its config, its server route and its worker are named
       // By path

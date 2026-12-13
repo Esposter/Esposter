@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.894.0
-  "@vizejs/nuxt": ^0.894.0
-  "@vizejs/unplugin": ^0.894.0
-  "@vizejs/vite-plugin": ^0.894.0
+  "@vizejs/native": ^0.902.0
+  "@vizejs/nuxt": ^0.902.0
+  "@vizejs/unplugin": ^0.902.0
+  "@vizejs/vite-plugin": ^0.902.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -140,7 +140,7 @@ catalog:
   imagetracerjs: ^1.2.6
   jscpd: ^5.4.3
   jsonc-parser: ^3.3.1
-  knip: ^6.55.0
+  knip: ^6.56.0
   link-preview-js: ^6.0.1
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
@@ -172,7 +172,7 @@ catalog:
   playwright: ^1.66.0
   publint: ^0.3.25
   re2js: ^2.11.0
-  read-excel-file: ^9.3.26
+  read-excel-file: ^9.3.27
   rolldown: ^1.5.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -192,7 +192,7 @@ catalog:
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.894.0
+  vize: ^0.902.0
   vue: ^3.6.0-rc.19
   vue-router: ^5.7.1
   web-push: ^4.0.0
@@ -290,11 +290,6 @@ overrides:
 packageExtensions:
   # Each package below has types that import a package it does not declare. The hoisted layout hid that; in the global
   # Virtual store a package sees only what it declares, so those types fell to `any` until each names its peer
-  # @TODO: https://github.com/cloudflare/workers-sdk/issues/16982 — miniflare's types import @cloudflare/workers-types,
-  # Which it declares only as a devDependency
-  miniflare:
-    peerDependencies:
-      "@cloudflare/workers-types": "*"
   # @nuxt/schema's types import the packages its options configure and declare none of them, by design: an app installs
   # The builder it uses. Each is optional, so it is linked only where the checkout installs it
   "@nuxt/schema-nightly":
