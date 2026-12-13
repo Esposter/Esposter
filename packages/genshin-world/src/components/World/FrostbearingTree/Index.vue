@@ -34,7 +34,7 @@ const treeMesh = createInstancedMesh(
   places.length,
 );
 treeMesh.frustumCulled = false;
-// The places are read once as the world opens, so the instances are written once for them
+// The instances are written for the places, and again whenever the places or the ground under them change
 useStandInInstances(
   treeMesh,
   () => places,
