@@ -104,7 +104,7 @@ The app's components convert in batches, each batch a gate on the pilot's number
 2. Big tables and lists in the resource and sheet editors, one component per batch.
 3. The rest of the app's components, by package, each with its own pilot-style gate.
 
-Of the nine Suspense sites in the app, the four lazy-only ones use `defineVaporAsyncComponent` with a loading component and convert. The five whose children await in setup keep a virtual-DOM boundary until their await moves to the caller, or a Vapor Suspense ships, since Vapor's own Suspense is a stub in rc.19. The genshin scene pieces become Vapor-compatible by construction when the scene change ([architecture-scene-components](../architecture-scene-components/design.md)) builds its headless package, since that package was designed without render functions or VNode types.
+Of the nine Suspense sites in the app, the four lazy-only ones use `defineVaporAsyncComponent` with a loading component and convert. The five whose children await in setup keep a virtual-DOM boundary until their await moves to the caller, or a Vapor Suspense ships, since Vapor's own Suspense is a stub in rc.19. The genshin scene pieces become Vapor-compatible by construction when the scene change ([the scene components change](../archive/2026-12-13-architecture-scene-components/design.md)) builds its headless package, since that package was designed without render functions or VNode types.
 
 The app's gate, `pnpm test app/components --run` with the option on, sorts its failures into the classes below. Each class is read from a failure's first error line, with one example file per group. Class (a) is the harness and the test shape around it: `@vue/test-utils` cannot read a Vapor root, and it cannot see a Vapor child, which has no VNode. Class (b) is a component's own virtual-DOM API, and no failure in the gate raises from one, so the inventory of such parts is the only list it has. Class (c) is a library that does not support Vapor yet, and class (d) is a Vapor defect no failure has been minimized to.
 
@@ -203,32 +203,32 @@ The end state is the whole app on Vapor, with the virtual DOM gone from the clie
 
 ## Key files
 
-| File                                                                         | Role                                                                           |
-| :--------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| `pnpm-workspace.yaml`                                                        | the catalog entries for `vue` and `@vue/compiler-core`                         |
-| `renovate.json`                                                              | the rule holding the Vue line from automerge                                   |
-| `apps/web/configuration/vue.ts`                                              | the app's interop option and the declared render mode                          |
-| `apps/web/nuxt.config.ts`                                                    | the object the `vue` option joins                                              |
-| `apps/web/configuration/vite.ts`                                             | the Vite plugin list the renderer check joins                                  |
-| `apps/web/configuration/vueRendererCheck.ts`                                 | the build check that a vapor-only client bundle keeps no renderer              |
-| `apps/web/configuration/vueRendererCheck.test.ts`                            | the check's three scenarios over fixture bundles                               |
-| `apps/web/shared/test/setup.ts`                                              | the interop plugin on every `@vue/test-utils` mount                            |
-| `apps/web/app/test/vaporInterop.test.ts`                                     | the proof that Vapor and virtual DOM render inside each other                  |
-| `scripts/src/services/vue/checkVaporScriptAttribute.ts`                      | the marker detector                                                            |
-| `scripts/src/services/vue/findVaporMarkedFiles.ts`                           | the scan over given paths, which the repository test and its fixture both call |
-| `scripts/src/workspace/templates/vaporScriptAttribute.test.ts`               | the repository scan that enforces the ban                                      |
-| `packages/vue-threejs-headless/tsdown.config.ts`                             | the pilot's build, where the package option goes                               |
-| `packages/vue-threejs-headless/vitest.config.ts`                             | the pilot's test run, where the same option goes                               |
-| `packages/genshin-world/tsdown.config.ts`                                    | the package's build, where the option goes (task 9.1)                          |
-| `packages/genshin-world/vitest.config.ts`                                    | the package's unit run, where the same option goes (task 9.1)                  |
-| `packages/genshin-world/vitest.browser.config.ts`                            | the package's browser suite, where the same option goes (task 9.1)             |
-| `packages/vue-threejs-headless/tsdown.config.ts`                             | the client build and the server build behind the `node` arm                    |
-| `packages/vue-threejs-headless/server.test.ts`                               | plain Node renders the server build's canvas host                              |
-| `packages/vue-threejs-headless/vitest.browser.config.ts`                     | the browser suite for the hydration check                                      |
-| `packages/vue-threejs-headless/SceneCanvas.browser.test.ts`                  | the Vapor client build hydrates the server build's canvas host                 |
-| `packages/genshin-interface/tsdown.config.ts`                                | the client build and the server build behind the `node` arm                    |
-| `apps/web/app/components/Ui/Button.bench.ts`                                 | the app's render benchmark, measured with the option off and on                |
-| `packages/genshin-interface/src/components/GameButton/Index.server.test.ts`  | plain Node renders the server build's button                                   |
-| `packages/genshin-interface/src/components/GameButton/Index.browser.test.ts` | the Vapor client build hydrates the server build's button                      |
-| `openspec/deferred/architecture/vapor-mode-program/design.md`                | the program this change takes over                                             |
-| `openspec/changes/architecture-scene-components/design.md`                   | the scene probe whose bundle numbers the check starts from                     |
+| File                                                                                         | Role                                                                           |
+| :------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| `pnpm-workspace.yaml`                                                                        | the catalog entries for `vue` and `@vue/compiler-core`                         |
+| `renovate.json`                                                                              | the rule holding the Vue line from automerge                                   |
+| `apps/web/configuration/vue.ts`                                                              | the app's interop option and the declared render mode                          |
+| `apps/web/nuxt.config.ts`                                                                    | the object the `vue` option joins                                              |
+| `apps/web/configuration/vite.ts`                                                             | the Vite plugin list the renderer check joins                                  |
+| `apps/web/configuration/vueRendererCheck.ts`                                                 | the build check that a vapor-only client bundle keeps no renderer              |
+| `apps/web/configuration/vueRendererCheck.test.ts`                                            | the check's three scenarios over fixture bundles                               |
+| `apps/web/shared/test/setup.ts`                                                              | the interop plugin on every `@vue/test-utils` mount                            |
+| `apps/web/app/test/vaporInterop.test.ts`                                                     | the proof that Vapor and virtual DOM render inside each other                  |
+| `scripts/src/services/vue/checkVaporScriptAttribute.ts`                                      | the marker detector                                                            |
+| `scripts/src/services/vue/findVaporMarkedFiles.ts`                                           | the scan over given paths, which the repository test and its fixture both call |
+| `scripts/src/workspace/templates/vaporScriptAttribute.test.ts`                               | the repository scan that enforces the ban                                      |
+| `packages/vue-threejs-headless/tsdown.config.ts`                                             | the pilot's build, where the package option goes                               |
+| `packages/vue-threejs-headless/vitest.config.ts`                                             | the pilot's test run, where the same option goes                               |
+| `packages/genshin-world/tsdown.config.ts`                                                    | the package's build, where the option goes (task 9.1)                          |
+| `packages/genshin-world/vitest.config.ts`                                                    | the package's unit run, where the same option goes (task 9.1)                  |
+| `packages/genshin-world/vitest.browser.config.ts`                                            | the package's browser suite, where the same option goes (task 9.1)             |
+| `packages/vue-threejs-headless/tsdown.config.ts`                                             | the client build and the server build behind the `node` arm                    |
+| `packages/vue-threejs-headless/server.test.ts`                                               | plain Node renders the server build's canvas host                              |
+| `packages/vue-threejs-headless/vitest.browser.config.ts`                                     | the browser suite for the hydration check                                      |
+| `packages/vue-threejs-headless/SceneCanvas.browser.test.ts`                                  | the Vapor client build hydrates the server build's canvas host                 |
+| `packages/genshin-interface/tsdown.config.ts`                                                | the client build and the server build behind the `node` arm                    |
+| `apps/web/app/components/Ui/Button.bench.ts`                                                 | the app's render benchmark, measured with the option off and on                |
+| `packages/genshin-interface/src/components/GameButton/Index.server.test.ts`                  | plain Node renders the server build's button                                   |
+| `packages/genshin-interface/src/components/GameButton/Index.browser.test.ts`                 | the Vapor client build hydrates the server build's button                      |
+| `openspec/deferred/architecture/vapor-mode-program/design.md`                                | the program this change takes over                                             |
+| [the scene components design](../archive/2026-12-13-architecture-scene-components/design.md) | the scene probe whose bundle numbers the check starts from                     |

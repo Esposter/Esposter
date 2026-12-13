@@ -2,7 +2,7 @@
 
 Unpublishing every version of the `tresjs-nuxt` package from npm, so the name no longer resolves to any version. The package is already gone from the repository and every version is deprecated on npm, so this would only remove the name from the registry.
 
-The deprecation was task 6.6 of [the scene components change](../../../changes/architecture-scene-components/tasks.md), which deferred the unpublish here.
+The deprecation was task 6.6 of [the scene components change](../../../changes/archive/2026-12-13-architecture-scene-components/tasks.md), which deferred the unpublish here.
 
 ## Why deferred
 

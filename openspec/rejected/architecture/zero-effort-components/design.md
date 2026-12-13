@@ -55,4 +55,4 @@ Two files tween a changing value, the dungeons bar component and the monster-dea
 - **`vue-phaserjs` beyond the tween.** Its scene objects take a `configuration`, the declarative form.
 - **`vue-threejs-headless`.** It has no consumer; the scene work owns it.
 - **`vue-block-editor-headless` and `genshin-interface`.** Neither was broken down, so this record makes no claim about them.
-- **Scene components.** `openspec/changes/architecture-scene-components` is its own change and does not depend on this record.
+- **Scene components.** [The scene components change](../../../changes/archive/2026-12-13-architecture-scene-components/design.md) is its own change and does not depend on this record.

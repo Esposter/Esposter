@@ -1,7 +1,7 @@
 # Props fixture frame time: TresJS against vue-threejs-headless
 
 This record is a parity-page measurement, not a vitest bench, so no suite regenerates it. It is the pilot's frame-time
-gate (`openspec/changes/architecture-scene-components/design.md`, Pilot record). Rerun it by hand with the command below.
+gate (`openspec/changes/archive/2026-12-13-architecture-scene-components/design.md`, Pilot record). Rerun it by hand with the command below.
 
 ## Environment
 

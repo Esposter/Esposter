@@ -1,6 +1,6 @@
 # Upstream: TresJS and cientos
 
-The record of task 2.1 of the `architecture-scene-components` change, moved here by its task 2.3, which makes this the package's own spec area (`openspec/specs/vue-threejs-headless/`). It covers the issues of `Tresjs/tres` and `Tresjs/cientos`, read as of the audit, and the verdicts the package's API traces to. The package's [scene pieces](../scene-pieces/design.md) page carries the design that answers them.
+The record of task 2.1 of the [scene components change](../../../changes/archive/2026-12-13-architecture-scene-components/tasks.md), moved here by its task 2.3, which makes this the package's own spec area (`openspec/specs/vue-threejs-headless/`). It covers the issues of `Tresjs/tres` and `Tresjs/cientos`, read as of the audit, and the verdicts the package's API traces to. The package's [scene pieces](../scene-pieces/design.md) page carries the design that answers them.
 
 ## Method
 

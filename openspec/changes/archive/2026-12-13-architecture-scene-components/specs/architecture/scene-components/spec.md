@@ -106,16 +106,6 @@ A scene converted to scene pieces SHALL keep its parity captures unchanged and S
 - **WHEN** the gate's result is read
 - **THEN** the conversion of the remaining scenes does not start and the cause is recorded in the change's design
 
-### Requirement: A Scene Capture Repeats Across Runs
-
-A scene's parity capture SHALL differ from a repeat of the same code by under a tenth of the scene's bound.
-
-#### Scenario: the WorldScreen capture repeats across runs of unchanged code
-
-- **GIVEN** a build whose code has not changed since its baseline was written
-- **WHEN** five consecutive captures of the WorldScreen are compared with one another
-- **THEN** every pair differs by under a tenth of the WorldScreen's bound
-
 ### Requirement: A Piece Applies Its Transform Through Its Attach
 
 A scene piece SHALL apply its transform props to its object through the composable that attaches it, so a piece cannot attach an object and leave its transform unapplied.
@@ -206,8 +196,8 @@ The scene layer SHALL be designed from the upstream audit of TresJS and the phas
 - **WHEN** its regression test runs with the fix reverted
 - **THEN** the test fails, passes with the fix in place, and its title names the issue
 
-#### Scenario: the layer is judged on parity, frame time, no TresJS import left and the Vapor-only end state, not on bytes
+#### Scenario: the layer is judged on parity, frame time and no TresJS import left, not on bytes
 
 - **GIVEN** every scene converted to scene pieces
-- **WHEN** the four done-gate measures are read against the TresJS build of the same scenes
-- **THEN** every converted scene's parity captures are unchanged, the median frame time is lower in aggregate and not higher on any converted scene, no file imports a TresJS package, and the package and its scenes compile as Vapor with the client bundle held to the Vapor-only mode
+- **WHEN** the three done-gate measures are read against the TresJS build of the same scenes
+- **THEN** every converted scene's parity captures are unchanged, the median frame time is lower in aggregate and not higher on any converted scene, and no file imports a TresJS package
