@@ -15,14 +15,14 @@ describe(withOffscreenRender, () => {
     const sky = color(0);
     scene.overrideMaterial = material;
     scene.backgroundNode = sky;
-    const setRenderTarget = vi.fn();
-    const setClearColor = vi.fn();
+    const setRenderTarget = vi.fn<Renderer["setRenderTarget"]>();
+    const setClearColor = vi.fn<Renderer["setClearColor"]>();
     const renderer = {
-      clear: vi.fn(),
+      clear: vi.fn<Renderer["clear"]>(),
       getActiveCubeFace: () => 1,
       getActiveMipmapLevel: () => 2,
       getClearAlpha: () => 1,
-      getClearColor: vi.fn(),
+      getClearColor: vi.fn<Renderer["getClearColor"]>(),
       getRenderTarget: () => null,
       render: () => {
         throw new Error("a");
@@ -31,13 +31,18 @@ describe(withOffscreenRender, () => {
       setRenderTarget,
     } as unknown as Renderer;
     const capture = createGroundCapture(1, 1);
-    const draw = () => renderGroundCapture(renderer, scene, capture, { maxHeight: 1 }, new Vector3(), new Vector3());
+    const draw = () => {
+      renderGroundCapture(renderer, scene, capture, { maxHeight: 1 }, new Vector3(), new Vector3());
+    };
 
-    expect(() => withOffscreenRender(renderer, draw, scene)).toThrow("a");
+    expect(() => {
+      withOffscreenRender(renderer, draw, scene);
+    }).toThrowErrorMatchingInlineSnapshot(`[Error: a]`);
     expect(scene.overrideMaterial).toBe(material);
     expect(scene.backgroundNode).toBe(sky);
     expect(setRenderTarget).toHaveBeenLastCalledWith(null, 1, 2);
     expect(setClearColor).toHaveBeenLastCalledWith(expect.anything(), 1);
+
     capture.renderTarget.dispose();
     capture.material.dispose();
     material.dispose();

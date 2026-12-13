@@ -7,7 +7,7 @@ describe(createCharacterPackPathResolver, () => {
 
     const resolve = createCharacterPackPathResolver(["a/b", "é"], "c.pmx");
 
-    expect(resolve("A\\B")).toBe("a/b");
+    expect(resolve(String.raw`A\B`)).toBe("a/b");
     expect(resolve("é")).toBe("é");
   });
 

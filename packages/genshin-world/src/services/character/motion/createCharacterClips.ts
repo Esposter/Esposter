@@ -6,14 +6,13 @@ import { AnimationClip, Bone, Quaternion, QuaternionKeyframeTrack, VectorKeyfram
 // Prefer an exact skeleton path. A bare name is safe only when it identifies a single bone.
 const getBonePath = (bone: Bone): string => {
   let path = bone.name;
-  for (let parent = bone.parent; parent instanceof Bone; parent = parent.parent) path = parent.name + "/" + path;
+  for (let parent = bone.parent; parent instanceof Bone; parent = parent.parent) path = `${parent.name}/${path}`;
   return path;
 };
 const getTimes = (count: number, duration: number): number[] =>
   Array.from({ length: count }, (_value, index) => (count === 1 ? 0 : (index * duration) / (count - 1)));
-
 // The pack's transforms are absolute in each bone's local frame. Bind by UUID so punctuation in a name cannot
-// select a different property, and leave the mesh transform to the controller.
+// Select a different property, and leave the mesh transform to the controller.
 export const createCharacterClips = (skeleton: Skeleton, record: CharacterMotionRecord): AnimationClip[] => {
   const bones = new Map<string, Bone | undefined>();
   for (const bone of skeleton.bones)
@@ -28,18 +27,18 @@ export const createCharacterClips = (skeleton: Skeleton, record: CharacterMotion
 
       if (position.length > 0)
         tracks.push(
-          new VectorKeyframeTrack(bone.uuid + ".position", getTimes(position.length, duration), position.flat()),
+          new VectorKeyframeTrack(`${bone.uuid}.position`, getTimes(position.length, duration), position.flat()),
         );
       if (rotation.length > 0)
         tracks.push(
           new QuaternionKeyframeTrack(
-            bone.uuid + ".quaternion",
+            `${bone.uuid}.quaternion`,
             getTimes(rotation.length, duration),
             rotation.flatMap((sample) => new Quaternion().fromArray(sample).normalize().toArray()),
           ),
         );
       if (scale.length > 0)
-        tracks.push(new VectorKeyframeTrack(bone.uuid + ".scale", getTimes(scale.length, duration), scale.flat()));
+        tracks.push(new VectorKeyframeTrack(`${bone.uuid}.scale`, getTimes(scale.length, duration), scale.flat()));
     }
     if (tracks.length > 0) clips.push(new AnimationClip(name, duration, tracks));
   }

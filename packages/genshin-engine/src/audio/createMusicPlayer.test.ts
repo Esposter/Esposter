@@ -4,6 +4,19 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/audio/scheduleMusicNote"), () => ({ scheduleMusicNote: vi.fn<typeof scheduleMusicNote>() }));
 
+// A gain node stand-in whose connect and disconnect report each node to the test that made it
+const createGainNodeStub = (onConnect: (node: object) => unknown, onDisconnect: (node: object) => unknown) =>
+  class {
+    gain = { setValueAtTime: vi.fn<AudioParam["setValueAtTime"]>() };
+    connect() {
+      onConnect(this);
+      return this;
+    }
+    disconnect() {
+      onDisconnect(this);
+    }
+  };
+
 describe(createMusicPlayer, () => {
   afterEach(() => {
     vi.clearAllMocks();
@@ -19,21 +32,19 @@ describe(createMusicPlayer, () => {
     const disconnected: object[] = [];
     vi.stubGlobal(
       "GainNode",
-      class {
-        connect() {
-          connected.push(this);
-        }
-        disconnect() {
-          disconnected.push(this);
-        }
-      },
+      createGainNodeStub(
+        (node) => connected.push(node),
+        (node) => disconnected.push(node),
+      ),
     );
     const context = { currentTime: 0 } as AudioContext;
     const player = createMusicPlayer(context, { isLooping: false, order: [], segments: [] }, new Map());
 
     player.start();
     player.start();
+
     expect(vi.getTimerCount()).toBe(1);
+
     player.stop();
     player.start();
     player.stop();
@@ -49,13 +60,10 @@ describe(createMusicPlayer, () => {
     vi.useFakeTimers();
     vi.stubGlobal(
       "GainNode",
-      class {
-        gain = { setValueAtTime: vi.fn<AudioParam["setValueAtTime"]>() };
-        connect() {
-          return this;
-        }
-        disconnect() {}
-      },
+      createGainNodeStub(
+        () => undefined,
+        () => undefined,
+      ),
     );
     let clock = 0;
     const context = {

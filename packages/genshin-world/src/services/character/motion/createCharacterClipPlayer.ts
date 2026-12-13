@@ -9,18 +9,17 @@ import { LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
 import { AnimationMixer } from "three";
 
 const CYCLING_STATES = new Set<LocomotionState>([
+  LocomotionState.Climb,
+  LocomotionState.Fall,
+  LocomotionState.Glide,
   LocomotionState.Idle,
-  LocomotionState.Walk,
   LocomotionState.Run,
   LocomotionState.Sprint,
   LocomotionState.Swim,
-  LocomotionState.Climb,
-  LocomotionState.Glide,
-  LocomotionState.Fall,
+  LocomotionState.Walk,
 ]);
-
 // One mixer per model with supplied clips. Only the simulation advances clip time. The mixer advances the blend,
-// keeping at most the current action and its predecessor active even through rapid changes.
+// Keeping at most the current action and its predecessor active even through rapid changes.
 export const createCharacterClipPlayer = (mesh: SkinnedMesh) => {
   if (mesh.animations.length === 0) return undefined;
 

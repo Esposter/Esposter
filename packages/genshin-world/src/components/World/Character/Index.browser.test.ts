@@ -98,13 +98,19 @@ describe("worldCharacterScene", () => {
     mesh.add(bone);
     mesh.bind(new Skeleton([bone]));
     mesh.animations = [
-      new AnimationClip(LocomotionState.Idle, 1, [new VectorKeyframeTrack(bone.uuid + ".position", [0], [1, 0, 0])]),
+      new AnimationClip(LocomotionState.Idle, 1, [new VectorKeyframeTrack(`${bone.uuid}.position`, [0], [1, 0, 0])]),
     ];
     body.add(mesh);
 
-    await expect.poll(() => bone.position.x).toBe(1);
+    await sleep(SETTLE_MS);
+
+    expect(bone.position.x).toBe(1);
+
     body.remove(mesh);
-    await expect.poll(() => bone.position.x).toBe(0);
+    await sleep(SETTLE_MS);
+
+    expect(bone.position.x).toBe(0);
+
     await screen.unmount();
   });
 

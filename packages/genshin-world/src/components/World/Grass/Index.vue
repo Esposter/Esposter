@@ -141,7 +141,6 @@ useSceneFrame(({ camera }) => {
     capturedDraws.count = terrainDraws.count;
     hasCapture = true;
   }
-
   // Visibility and shading must sample the same ground, including on the first frame after a jump.
   clipFromWorld.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   for (const { clipFromModel, culling, grassMesh } of grassRings) {

@@ -71,8 +71,8 @@ describe(createCharacterPackReader, () => {
   test("optional motion is read beside the selected model and an absent file makes no request", async () => {
     expect.hasAssertions();
 
-    const path = "folder/" + CHARACTER_MOTION_PATH;
-    const url = gameDataBaseUrl + "/characterPacks/1/" + path + "?sha256=" + sha256;
+    const path = `folder/${CHARACTER_MOTION_PATH}`;
+    const url = `${gameDataBaseUrl}/characterPacks/1/${path}?sha256=${sha256}`;
     stubHostedFiles({ [url]: "{}" });
     const reader = createCharacterPackReader(gameDataBaseUrl, {
       ...avatar,
@@ -82,10 +82,11 @@ describe(createCharacterPackReader, () => {
     await expect(
       createCharacterPackReader(gameDataBaseUrl, avatar).readFile(CHARACTER_MOTION_PATH),
     ).resolves.toBeUndefined();
+
     const motion = await reader.readFile(CHARACTER_MOTION_PATH);
 
     await expect(motion?.text()).resolves.toBe("{}");
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   test("the model is chosen by the first read, not when the reader is made", async () => {

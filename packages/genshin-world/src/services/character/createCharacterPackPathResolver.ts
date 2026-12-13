@@ -2,7 +2,6 @@ import { getCharacterPackFilePath } from "#src/services/character/getCharacterPa
 
 // MMD reads names case-insensitively. Keep the release's exact spelling for the hosted file and its cache key.
 const getMatchKey = (path: string): string => path.normalize("NFC").toLowerCase();
-
 // One index for every path the selected model reads beside it. A path leaving that folder cannot match a sibling.
 export const createCharacterPackPathResolver = (
   filePaths: readonly string[],

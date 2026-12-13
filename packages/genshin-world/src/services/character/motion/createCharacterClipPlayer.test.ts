@@ -43,12 +43,15 @@ describe(createCharacterClipPlayer, () => {
     const idle = { state: LocomotionState.Idle, stateSeconds: 1.5 };
     player.update(idle, state, undefined, 1);
     player.update(idle, state, undefined, 0);
+
     expect(bone.position.x).toBeCloseTo(1);
 
     player.update({ state: LocomotionState.Plunge, stateSeconds: 2 }, state, undefined, 1);
+
     expect(bone.position.x).toBeCloseTo(3);
     expect(player.update({ state: LocomotionState.Walk, stateSeconds: 0 }, state, undefined, 1)).toBe(false);
     expect(bone.position.x).toBe(0);
+
     player.dispose();
   });
 
@@ -62,14 +65,19 @@ describe(createCharacterClipPlayer, () => {
     const phase = { state: LocomotionState.Idle, stateSeconds: 0 };
     const state = { ...createKitState(), action: second, actionLengthSeconds: 2, actionSeconds: 0.5 };
     player.update(phase, state, kit, 1);
+
     expect(bone.position.x).toBeCloseTo(1);
 
     state.action = first;
     state.actionSeconds = 1.5;
     player.update(phase, state, kit, 1);
+
     expect(bone.position.x).toBeCloseTo(1.5);
+
     player.update(phase, createKitState(), kit, 1);
+
     expect(bone.position.x).toBe(0);
+
     player.dispose();
   });
 
@@ -83,9 +91,13 @@ describe(createCharacterClipPlayer, () => {
     player.update(phase, createKitState(), kit, 1);
     const state = { ...createKitState(), action: highPlunge, actionLengthSeconds: 1, actionSeconds: 0.75 };
     player.update(phase, state, kit, POSE_CROSSFADE_SECONDS / 2);
+
     expect(bone.position.x).toBeCloseTo(2);
+
     player.update(phase, state, kit, POSE_CROSSFADE_SECONDS / 2);
+
     expect(bone.position.x).toBeCloseTo(3);
+
     player.dispose();
   });
 
@@ -117,11 +129,15 @@ describe(createCharacterClipPlayer, () => {
     const player = createCharacterClipPlayer(mesh);
     assert.isDefined(player);
     const state = createKitState();
+
     expect(player.update({ state: LocomotionState.Idle, stateSeconds: 0 }, state, undefined, 1)).toBe(false);
+
     player.update({ state: LocomotionState.Run, stateSeconds: 0.5 }, state, undefined, 1);
+
     expect(child.quaternion.z).toBeCloseTo(Math.SQRT1_2);
     expect(child.scale.x).toBe(2);
     expect(other.scale.x).toBe(1);
+
     player.dispose();
   });
 });

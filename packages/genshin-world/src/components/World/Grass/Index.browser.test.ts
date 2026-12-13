@@ -1,6 +1,7 @@
 import GrassScene from "#src/components/World/Grass/Index.vue";
 import { GRASS_CAPTURE_RESOLUTION, GRASS_CAPTURE_SIZE, TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
+import { nextFrame } from "#src/services/scene/nextFrame.fixture";
 import {
   GRASS_BLADE_HEIGHT,
   GRASS_BLADE_WIDTH,
@@ -21,8 +22,11 @@ import { describe, expect, test, vi } from "vitest";
 import { h } from "vue";
 import { ScenePerspectiveCamera } from "vue-threejs-headless";
 
-const { capture, cull } = vi.hoisted(() => ({ capture: vi.fn(), cull: vi.fn() }));
-vi.mock("genshin-engine", async (importOriginal) => {
+const { capture, cull } = vi.hoisted(() => ({
+  capture: vi.fn<typeof import("genshin-engine").renderGroundCapture>(),
+  cull: vi.fn<ReturnType<typeof import("genshin-engine").createGrassCulling>["cull"]>(),
+}));
+vi.mock(import("genshin-engine"), async (importOriginal) => {
   const engine = await importOriginal<typeof import("genshin-engine")>();
   return {
     ...engine,
@@ -67,15 +71,23 @@ describe("worldGrassScene", () => {
     const meshes = scene.children.filter((child): child is Mesh => child instanceof Mesh);
 
     expect(meshes).toHaveLength(2);
-    await expect.poll(() => cull.mock.calls.length).toBeGreaterThan(2);
-    expect(capture).toHaveBeenCalledOnce();
+
+    await nextFrame();
+    await nextFrame();
+
+    expect(cull.mock.calls.length).toBeGreaterThan(2);
+    expect(capture).toHaveBeenCalledTimes(1);
     expect(capture).toHaveBeenCalledBefore(cull);
 
     cull.mockClear();
     capture.mockClear();
     origin.x = GRASS_CAPTURE_SIZE;
-    await expect.poll(() => cull.mock.calls.length).toBeGreaterThan(2);
-    expect(capture).toHaveBeenCalledOnce();
+
+    await nextFrame();
+    await nextFrame();
+
+    expect(cull.mock.calls.length).toBeGreaterThan(2);
+    expect(capture).toHaveBeenCalledTimes(1);
     expect(capture).toHaveBeenCalledBefore(cull);
 
     await screen.unmount();

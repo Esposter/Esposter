@@ -8,14 +8,14 @@ import { getKitSkillActions } from "#src/services/kit/getKitSkillActions";
 import { LocomotionState } from "genshin-engine";
 
 // Match the action the simulation actually started, including queued presses and variants. Packs can supply one
-// default for a family and override individual strikes without repeating the rest of the chain.
+// Default for a family and override individual strikes without repeating the rest of the chain.
 export const getActionClip = (
   clips: ReadonlyMap<string, AnimationClip>,
   kit: Kit,
   action: KitAction,
 ): AnimationClip | undefined => {
   const index = kit.normalAttacks.indexOf(action);
-  if (index >= 0) return clips.get(AttackTag.NormalAttack + (index + 1)) ?? clips.get(AttackTag.NormalAttack);
+  if (index !== -1) return clips.get(AttackTag.NormalAttack + (index + 1)) ?? clips.get(AttackTag.NormalAttack);
   if (action === kit.chargedAttack || action === kit.chargedAttackVariant?.action)
     return clips.get(AttackTag.ChargedAttack);
   if (action === kit.elementalBurst || action === kit.elementalBurstVariant?.action)
