@@ -1,12 +1,16 @@
 import type { Talk } from "#src/models/dialogue/Talk";
 import type { GcgPlayerLevel } from "#src/models/gcg/GcgPlayerLevel";
+import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
+import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { Resident } from "#src/models/world/Resident";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
+import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { TALK } from "#src/services/dialogue/constants.test";
 import { GCG_OPEN_ADVENTURE_RANK } from "#src/services/gcg/constants";
 import { readGcgLevels } from "#src/services/gcg/readGcgLevels";
@@ -15,10 +19,13 @@ import { readStandingTalks } from "#src/services/resident/readStandingTalks";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
 import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
+import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
+import { takeOne } from "@esposter/shared";
+import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 
@@ -77,10 +84,23 @@ describe(useWorldTalks, () => {
     talkId: TALK_ID,
   };
 
-  // A resident seated at the duel, with the card game's EXP the player holds, read as the world opens
+  // A resident seated at the duel, with the card game's EXP the player holds, read as the world opens. A test names the
+  // Residents, the world's tables and the talk options it is about
   const useSeatedTalks = (
     cardGameExp: number,
-    { closeScreen = vi.fn<() => void>(), standingTalks = [] as Talk[] } = {},
+    {
+      closeScreen = vi.fn<() => void>(),
+      residents = [RESIDENT],
+      sessionOverrides,
+      standingTalks = [] as Talk[],
+      talkOverrides,
+    }: {
+      closeScreen?: () => void;
+      residents?: Resident[];
+      sessionOverrides?: Parameters<typeof startTestWorldSession>[0];
+      standingTalks?: Talk[];
+      talkOverrides?: Partial<Parameters<typeof useWorldTalks>[0]>;
+    } = {},
   ) => {
     vi.mocked(readGcgLevels).mockResolvedValue({
       challengerGames: { 0: [{ gameId: DUEL_GAME_ID, level: OPENING_LEVEL }] },
@@ -88,13 +108,15 @@ describe(useWorldTalks, () => {
       playerLevels: PLAYER_LEVELS,
     });
     vi.mocked(readStandingTalks).mockResolvedValue(standingTalks);
-    const worldSessionStore = startTestWorldSession();
+    const worldSessionStore = startTestWorldSession(sessionOverrides);
     startTestAdventureRank(GCG_OPEN_ADVENTURE_RANK);
     finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
     const worldScreenStore = useWorldScreenStore();
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
     startTestWorldGround();
-    const talks = useWorldTalks(talkOptions({ getCardGameExp: () => cardGameExp, getResidents: () => [RESIDENT] }));
+    const talks = useWorldTalks(
+      talkOptions({ getCardGameExp: () => cardGameExp, getResidents: () => residents, ...talkOverrides }),
+    );
     worldSessionStore.markWorldReady();
     return talks;
   };
@@ -182,5 +204,42 @@ describe(useWorldTalks, () => {
       MARJORIE_DUEL_GAME_ID,
       ELLIN_DUEL_GAME_ID,
     ]);
+  });
+
+  test("marjorie's Souvenir Shop is a dialogue until the Frostbearing Tree is at its last level, and a shop once it is", async () => {
+    expect.hasAssertions();
+
+    const MARJORIE_RESIDENT_ID = "1435";
+    const LAST_LEVEL = 2;
+    const offeringProgressMap = shallowRef(new Map<string, OfferingProgressSave>());
+    const frostbearingTreeLevels: OfferingLevel[] = [
+      { items: [], level: 1, rewards: [] },
+      { items: [], level: LAST_LEVEL, rewards: [] },
+    ];
+    const talks = useSeatedTalks(1, {
+      residents: [{ ...RESIDENT, id: MARJORIE_RESIDENT_ID, talkId: MARJORIE_TALK_ID }],
+      sessionOverrides: { frostbearingTreeLevels },
+      standingTalks: [{ ...TALK, id: MARJORIE_TALK_ID, npcIds: [] }],
+      talkOverrides: {
+        getGameClockMinutes: () => 0,
+        getResidentSpot: () => ({ position: { x: 0, z: 0 }, rotation: 0 }),
+        offeringProgressMap,
+      },
+    });
+    const worldInteractionStore = useWorldInteractionStore();
+    const { dispatchInteraction } = worldInteractionStore;
+    const worldScreenStore = useWorldScreenStore();
+    const { screenKind } = storeToRefs(worldScreenStore);
+    await flushReads();
+    const marjorie = takeOne(talks.residentInteractables.value, 0);
+
+    dispatchInteraction(marjorie);
+
+    expect(screenKind.value).toBe(ScreenKind.Dialogue);
+
+    offeringProgressMap.value = new Map([[OfferingKind.FrostbearingTree, { heldCounts: {}, level: LAST_LEVEL }]]);
+    dispatchInteraction(marjorie);
+
+    expect(screenKind.value).toBe(ScreenKind.Shop);
   });
 });
