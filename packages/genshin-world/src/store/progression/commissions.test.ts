@@ -16,6 +16,8 @@ import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
 import { useWorldCommissionsStore } from "#src/store/progression/commissions";
+import { useWorldQuestsStore } from "#src/store/progression/quests";
+import { createMainQuest } from "#src/store/progression/quests.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -144,6 +146,47 @@ describe(useWorldCommissionsStore, () => {
     expect(commissionDay.value.dealtCommissions).toHaveLength(4);
     expect(commissionDay.value.claimedCommissionIds).toStrictEqual([]);
     expect(commissionDay.value.dealtAt.toString()).toBe(afterReset.toString());
+  });
+
+  test("a commission whose place a quest in progress holds is not dealt", async () => {
+    expect.hasAssertions();
+
+    const HELD_COMMISSION_ID = 3;
+    const HELD_QUEST_ID = 904;
+    const worldSessionStore = startDaySession(RANK);
+    const worldQuestsStore = useWorldQuestsStore();
+    const heldQuest = createMainQuest(HELD_QUEST_ID);
+    worldQuestsStore.quests = [
+      {
+        ...heldQuest,
+        steps: [
+          {
+            id: "0",
+            objectives: [{ count: 1, kind: QuestObjectiveKind.GoTo, targetIds: [`Event_${HELD_COMMISSION_ID}`] }],
+            textId: "1",
+          },
+        ],
+      },
+    ];
+    worldQuestsStore.questProgressMap = new Map([[heldQuest.id, { objectiveCounts: [0], stepIndex: 0 }]]);
+    const { commissionDay } = startCommissions({
+      ...baseCommissions,
+      savedCommissionDay: {
+        claimedCommissionIds: [],
+        dealtAt: todayReset,
+        dealtCommissions: [],
+        isBonusClaimed: false,
+      },
+      savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
+    });
+    worldSessionStore.markWorldReady();
+    await flushReads();
+
+    expect(
+      commissionDay.value.dealtCommissions
+        .map(({ commissionId }) => commissionId)
+        .toSorted((firstCommissionId, secondCommissionId) => firstCommissionId - secondCommissionId),
+    ).toStrictEqual(COMMISSION_IDS.filter((commissionId) => commissionId !== HELD_COMMISSION_ID));
   });
 
   test("a finished Archon quest earns four Encounter Points", () => {
