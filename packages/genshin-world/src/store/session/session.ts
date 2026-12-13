@@ -30,6 +30,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     return context.value;
   };
   const worldNow = computed(() => getContext().worldNow.value);
+  const qualityTier = computed(() => getContext().qualityTier);
   const getWorldNow = () => getContext().getWorldNow();
   // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
   const isWorldReady = ref(false);
@@ -93,6 +94,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     inventory,
     markWorldReady,
     onWorldReady,
+    qualityTier,
     setInventory,
     setWallet,
     start,

@@ -20,6 +20,7 @@ import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { QualityTier } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
@@ -136,7 +137,7 @@ describe(useWorldOfferings, () => {
     };
     worldSessionStore.stop();
     worldSessionStore.start(
-      { getWorldNow: () => worldNow.value, worldNow },
+      { getWorldNow: () => worldNow.value, qualityTier: QualityTier.High, worldNow },
       { inventory: nextOfferedBag, wallet: EMPTY_WALLET },
     );
     await offer;

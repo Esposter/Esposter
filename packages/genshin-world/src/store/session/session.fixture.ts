@@ -11,6 +11,7 @@ import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { worldTables } from "#src/store/session/worldTables.fixture";
+import { QualityTier } from "genshin-engine";
 import { createPinia, setActivePinia } from "pinia";
 import { shallowRef } from "vue";
 
@@ -31,6 +32,9 @@ export const startTestWorldSession = (
   const { setTables } = worldTablesStore;
   setTables({ ...worldTables, itemRooms, resinParam, ...overrides });
   const worldSessionStore = useWorldSessionStore();
-  worldSessionStore.start({ getWorldNow, worldNow: shallowRef(getWorldNow()), ...overrides }, savedBag);
+  worldSessionStore.start(
+    { getWorldNow, qualityTier: QualityTier.High, worldNow: shallowRef(getWorldNow()), ...overrides },
+    savedBag,
+  );
   return worldSessionStore;
 };

@@ -6,6 +6,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { QualityTier } from "genshin-engine";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
 
@@ -61,7 +62,7 @@ describe(useWorldAchievementsStore, () => {
     ]);
     worldSessionStore.stop();
     worldSessionStore.start(
-      { getWorldNow: () => EPOCH, worldNow: shallowRef(EPOCH) },
+      { getWorldNow: () => EPOCH, qualityTier: QualityTier.High, worldNow: shallowRef(EPOCH) },
       { inventory: structuredClone(EMPTY_INVENTORY), wallet: { ...EMPTY_WALLET } },
     );
     worldAchievementsStore.start(new Map());

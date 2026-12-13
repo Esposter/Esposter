@@ -16,7 +16,6 @@ import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
-import MenuSettings from "#src/components/Menu/Settings/Index.vue";
 import MenuTime from "#src/components/Menu/Time/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
@@ -34,6 +33,7 @@ import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionGameOver from "#src/components/World/Session/GameOver/Index.vue";
 import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
 import WorldSessionReputation from "#src/components/World/Session/Reputation/Index.vue";
+import WorldSessionSettings from "#src/components/World/Session/Settings/Index.vue";
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionShortcutWheel from "#src/components/World/Session/ShortcutWheel/Index.vue";
@@ -43,7 +43,6 @@ import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
-import { useStoredGenshinSettings } from "#src/composables/useStoredGenshinSettings";
 import { useWorldBagUse } from "#src/composables/useWorldBagUse";
 import { useWorldCamera } from "#src/composables/useWorldCamera";
 import { useWorldCardGame } from "#src/composables/useWorldCardGame";
@@ -79,7 +78,6 @@ import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails
 import { TELEPORT_FADE_IN_DURATION, TELEPORT_FADE_OUT_DURATION } from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
-import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
@@ -120,6 +118,7 @@ import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { useWorldSettingsStore } from "#src/store/session/settings";
 import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
@@ -225,20 +224,12 @@ setTables({
 onUnmounted(stopTables);
 // The card game's session loads when a duel opens, so the world's first screen does not load the game's modules
 const GcgSession = defineAsyncComponent(() => import("#src/components/Gcg/Session/Index.vue"));
-// The settings the device keeps, read over the host's defaults. The world renders at the quality tier it started with,
-// Since its renderer and grass take the tier at setup, so a tier chosen in Settings is kept for the next start
-const settingsDefaults = { ...GENSHIN_SETTINGS_DEFAULTS, language, qualityTier };
-const settings = useStoredGenshinSettings(settingsDefaults);
 // Whether the Time screen's weather control restores the Inazuma storms, which the world starts with lifted. Held by
 // The weather store, which the session stops as it unmounts
 const worldWeatherStore = useWorldWeatherStore();
 const { isStormRestored } = storeToRefs(worldWeatherStore);
 const { stop: stopWeather } = worldWeatherStore;
 onUnmounted(stopWeather);
-const worldQualityTier = settings.value.qualityTier;
-const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier];
-// The canvas's pixel ratio, held as one value so the canvas keeps its prop identity across the root's renders
-const canvasDpr: [number, number] = [1, maxPixelRatio];
 // The world on its own canvas: the camera circling Windrise's oak, and the scene it looks at. It is ready once the
 // Scene has the ground and the landmarks of its first view, which keep loading while the world is paused. A world that
 // Cannot start, where neither WebGPU nor WebGL 2 is available, is ready all the same, so a host waiting on it moves on
@@ -296,8 +287,17 @@ const onReady = () => {
 const onCanvasError = (error: unknown) => {
   if (!(error instanceof SceneNoAreaError)) onReady();
 };
-start({ getWorldNow, worldNow }, { inventory: savedState.inventory, wallet: savedState.wallet });
+start({ getWorldNow, qualityTier, worldNow }, { inventory: savedState.inventory, wallet: savedState.wallet });
 onUnmounted(stop);
+// The settings the device keeps, read as the session starts, so the world renders at the tier they hold then. Its
+// Renderer and grass take the tier at setup, and a tier chosen in Settings is kept for the next start
+const worldSettingsStore = useWorldSettingsStore();
+const { worldQualityTier } = storeToRefs(worldSettingsStore);
+const { start: startSettings } = worldSettingsStore;
+startSettings();
+const { maxPixelRatio } = QualityTierSettingsMap[worldQualityTier.value];
+// The canvas's pixel ratio, held as one value so the canvas keeps its prop identity across the root's renders
+const canvasDpr: [number, number] = [1, maxPixelRatio];
 // Every region's chests, each unopened one a row to open beneath its point, and opened on the key with the
 // World's random. The store reads them from the scene's region chest map as each record arrives.
 // They start before the save watches them, so the load is not a change the save grants
@@ -1185,13 +1185,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.Settings]>
-        <MenuSettings
-          v-model:settings="settings"
-          :default-quality-tier="qualityTier"
-          :game-text
-          :language
-          @close="closeScreen()"
-        />
+        <WorldSessionSettings />
       </template>
       <template #[ScreenKind.PartySetup]>
         <WorldSessionParty :traveler-name="savedState.travelerName" />
