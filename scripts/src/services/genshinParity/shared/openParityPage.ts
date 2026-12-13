@@ -6,6 +6,7 @@ import {
   DEVICE_SCALE_MARGIN,
   INTERFACE_HEIGHT,
   PARITY_BACKDROP_FILE,
+  PARITY_CLOCK_PAUSE_MS,
   PARITY_FRAME_MS,
   PARITY_MOUNT_SETTLE_MS,
   PARITY_RANDOM_SEED,
@@ -15,10 +16,10 @@ import {
   WITNESS_LAYOUT_PATH,
   WITNESS_PATH_PREFIX,
 } from "#src/services/genshinParity/shared/constants";
-import { countDrawnFrames } from "#src/services/genshinParity/shared/countDrawnFrames";
 import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { reportConsoleError } from "#src/services/genshinParity/shared/reportConsoleError";
 import { resolveParityPageRoot } from "#src/services/genshinParity/shared/resolveParityPageRoot";
+import { trackRequestedFrames } from "#src/services/genshinParity/shared/trackRequestedFrames";
 import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
@@ -36,7 +37,7 @@ declare global {
     // Set by the page each time it asks the browser for a frame, and taken by the step that fires it
     parityFrameRequested?: boolean;
     // The frames a held-clock page has drawn, counted from the GPU submissions each requested frame makes
-    // (`countDrawnFrames`)
+    // (`trackRequestedFrames`)
     parityFramesDrawn?: number;
     // Moves a held frame clock on by the milliseconds given, where `isFrameClockHeld` holds it
     parityStepFrameClock: (ms: number) => void;
@@ -158,18 +159,15 @@ export const openParityPage = async ({
     // It is paused Where it starts, and the page's loading steps it with `runFor` as it does
     if (isClockFaked) {
       await page.clock.install({ time: 0 });
-      await page.clock.pauseAt(0);
+      await page.clock.pauseAt(PARITY_CLOCK_PAUSE_MS);
       // A scene's loop asks for its next frame only once the last has drawn, which takes real time. A step taken before
       // That request fires no frame, so the frame after it covers two steps and the scene's time differs by how the
-      // Steps Fell, so each request is marked here and a step waits for the mark (`waitForRequestedFrame`) The page's
-      // Random numbers are seeded with it, since a scene draws lightning and wildlife from them every frame, Which a
-      // Run's frames would otherwise differ by
+      // Steps fell, so each request is marked and a step waits for the mark (`waitForRequestedFrame`). A held clock's
+      // Page also counts the frames it draws, which a capture pads to
+      await page.addInitScript(trackRequestedFrames, Boolean(isFrameClockHeld));
+      // The page's random numbers are seeded, since a scene draws lightning and wildlife from them every frame, which
+      // A run's frames would otherwise differ by
       await page.addInitScript((seed: number) => {
-        const requestFrame = window.requestAnimationFrame;
-        window.requestAnimationFrame = (callback: FrameRequestCallback) => {
-          window.parityFrameRequested = true;
-          return requestFrame(callback);
-        };
         let state = seed;
         window.Math.random = () => {
           state = (state + 0x6d_2b_79_f5) >>> 0;
@@ -183,7 +181,6 @@ export const openParityPage = async ({
       // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`), and the
       // World's clock moves with it (`holdFrameClock`), since `Temporal.Now` is not faked by the clock's `Date`
       if (isFrameClockHeld) await page.addInitScript(holdFrameClock, PARITY_WORLD_START_MS);
-      if (isFrameClockHeld) await page.addInitScript(countDrawnFrames);
     }
     const pageUrl = pageRoot ?? (await resolveParityPageRoot());
     // Opened at its load event rather than once idle, so a fetch the page issues after ready is not in the readings the

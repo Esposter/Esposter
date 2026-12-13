@@ -18,6 +18,10 @@ export const SHOTS_DIRECTORY: string = join(PARITY_DIRECTORY, "shots", getWorktr
 export const STALLS_DIRECTORY: string = join(PARITY_DIRECTORY, "stalls");
 // A frame at 60 a second, the step the held frame clock is moved by
 export const PARITY_FRAME_MS: number = 1000 / 60;
+// The faked time a page's clock is paused at, installed at zero. The clock flows with real time until the pause reaches
+// The page, so a pause at the install time is in the past once that gap passes the clock's own timer, and fails. A
+// Minute covers the gap, and it moves the page's `Date` alone: `performance.now` starts at the gap either way
+export const PARITY_CLOCK_PAUSE_MS = 60_000;
 // The step a scene's faked clock is run by between settled frames: an animation frame is drawn at each 16 ms boundary,
 // So a step of 16 draws exactly one frame, where a step of a frame's 1000 / 60 draws one or two at a phase that the
 // Steps before it set

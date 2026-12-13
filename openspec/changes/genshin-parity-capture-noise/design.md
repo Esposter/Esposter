@@ -41,7 +41,7 @@ Ruled out by measurement:
 
 Not ruled out: the differences are edge-only, on the character, the statue and the foliage. That fits the toon outline pass. `SharedToonOutlinePassNode` builds its outline materials the first time a view meets them, and its `compileAsync` waits for the GPU to go idle, so a silhouette can draw before or after its pipeline exists. This is not measured.
 
-One batch run failed in `openParityPage` at `clock.pauseAt` with "Cannot fast-forward to the past". It was not reproduced, and its capture was excluded from the figures above.
+One batch run failed in `openParityPage` at `clock.pauseAt` with "Cannot fast-forward to the past", and its capture was excluded from the figures above. Its cause and fix are in "Paused clock margin".
 
 The first series ran its held clock from a scratch copy outside the repository. The committed `holdFrameClock` (under Pinned world clock) follows the same approach: the page's `performance.now` held in an init script, and a step before each settle frame.
 
@@ -89,7 +89,7 @@ Tasks 1.1a to 1.1e on the queue's tip (`1999b6393d`). The probes were a scratch 
 - **Pinning the drawn count, by the TRAA frames (1.1b, not kept).** The pad counts the frames WorldScreen's temporal anti-aliasing resolves (one `clearViewOffset` a frame, its jitter repeating every 32 frames) and draws with the clock held until the count reaches 40, then the settle starts. A first version spun forever on PropsFixture, which has no post pipeline and so never moves the count; the pad now runs only for a scene whose frames pass the anti-aliasing. Five `scenes compare` runs on that tree, against the original baselines: LoginScreen reads 0.0503 percent (14.25 percent of pixels) in all five, and the five are identical to one another, so the pin moves LoginScreen off its baseline (1.1d). WorldScreen reads 0.0750 in run 1 and 0.1100, 0.1103, 0.1102 and 0.1103 in runs 2 to 5, above the 0.1 bound in four. Pairwise, run 1 differs from runs 2 to 5 by 0.0961 to 0.0963 percent, while runs 2 to 5 differ among themselves by 0.0003 to 0.0017. The runs still form two clusters, so 1.1's criterion (every pair under 0.01) is not met, and the pin is discarded. The shared baselines were not written, so their hashes are the committed ones (LoginScreen `82fe30c2`, PropsFixture `36e28207`, WorldScreen `67ede6e9`).
 - **The bound (1.1c).** `SCENE_MAX_MEAN_DIFFERENCE_PERCENT.WorldScreen` stays at 0.1. The unpinned tree's five runs read 0.0477 to 0.0955 against the baseline, so 0.1 is still the smallest round bound above them. The TRAA-count tree reads up to 0.1103, which is not a basis for a new bound, since that tree is discarded.
 - **LoginScreen (1.1d).** LoginScreen is byte-identical to its baseline (sha256 `82fe30c2`) in every run of the committed tree, including the five reseed runs, so the two-state reading does not recur there. The TRAA-count pin is the one change that moves it, by 0.0503 percent in all five runs, and that is a finding against the pin, not a new LoginScreen baseline.
-- **The clock.pauseAt failure (1.1e).** Not reproduced in about sixteen browser runs of this sitting, and no run is excluded for it, so its cause is not traced. The hang of the TRAA-count tree's first run was the pad loop on PropsFixture, not this failure.
+- **The clock.pauseAt failure (1.1e).** Traced apart from this series (see "Paused clock margin").
 - **The jitter-cycle pin with a discarded warm-up (1.1b, not kept).** WorldScreen's page was padded, after its load, to the next multiple of 32 frame requests, the length of three's anti-aliasing jitter cycle (`TRAANode`), and it was loaded once and discarded before the measured load. The other two screens were not padded. A count fixed at 320 was tried first and refused: the load requested 949 frames before ready in a probe, so a fixed count below the load cannot be reached. Five `scenes compare` runs against a baseline written by this tree read WorldScreen at 0.0171, 0.0712, 0.0598, 0.0634 and 0.0833 percent of full scale, and pairwise at 0.0447 to 0.0982 percent, so no pair is under 0.01 and the 0.0017 agreement the TRAA-count tree recorded did not recur. LoginScreen and PropsFixture read 0.0000 in all five runs. The pin is discarded, and the three baselines are the committed ones (LoginScreen `82fe30c2`, PropsFixture `36e28207`, WorldScreen `67ede6e9`).
 
 The pinned tree meets task 1.1's criterion: its runs and the mechanism are in "Pinned draw count", which supersedes the open sources named above.
@@ -109,7 +109,7 @@ Runs with equal totals agree (0.0075 percent for 61 against 61 on the untouched 
 The pin is in the harness only (`scripts/src/services/genshinParity/`):
 
 1. `openParityPage` waits for the scene to mount (`checkSceneRendered`) and then `PARITY_MOUNT_SETTLE_MS` (1000 ms) of real time before its first held step, so the canvas's first resize notification lands before any frame is stepped.
-2. `captureScene` pads with one-frame clock steps (`PARITY_CLOCK_STEP_MS`, 16 ms, the held clock unmoved) until `SCENE_DRAWN_FRAMES` (64) frames have drawn. `countDrawnFrames` counts a requested frame that submits GPU work. The pad is bounded by `SCENE_PAD_MAX_STEPS` (256), and a scene that draws too few frames is refused.
+2. `captureScene` pads with one-frame clock steps (`PARITY_CLOCK_STEP_MS`, 16 ms, the held clock unmoved) until `SCENE_DRAWN_FRAMES` (64) frames have drawn. `trackRequestedFrames`, the page's one wrap of `requestAnimationFrame`, counts a requested frame that submits GPU work. The pad is bounded by `SCENE_PAD_MAX_STEPS` (256), and a scene that draws too few frames is refused.
 3. The settle moves the held clock by `PARITY_FRAME_MS` and the faked clock by 16 ms, so each settle step draws exactly one frame.
 
 Measured on the pinned tree (base `60e0404692` with this change), with five official `scenes compare` runs in a private parity folder:
@@ -130,7 +130,14 @@ Known limits:
 
 - The mount wait is a fixed real-time allowance, measured on this machine only. On a slower machine the first resize notification may still land after the camera, and a real-time draw would then go uncounted by the pad, since the pad counts only frames that submit GPU work.
 - The WorldScreen captures are not byte-identical from run to run: a few pixels differ, inside the bound. That residual is not isolated.
-- Task 1.1e is not traced: no run of this pass failed in `clock.pauseAt`.
+
+## Paused clock margin
+
+`clock.install` leaves the faked clock flowing with real time until `pauseAt` reaches the page. Paused at the install time, the pause asks the clock to go back once that gap has passed the clock's own timer (at most 100 ms), and Playwright refuses with "Cannot fast-forward to the past", as on a loaded machine. A scratch run that waits 300 ms between the two calls fails that way every time.
+
+`openParityPage` pauses at `PARITY_CLOCK_PAUSE_MS`, a minute ahead, so the gap has to pass a minute to fail. The loaded page's `performance.now` still starts at the gap, as before, since Playwright replays a pause into a new document as a wall time alone. The margin moves the page's `Date`, which starts a minute in.
+
+Rejected: a second attempt after a failed pause, which leaves the race and hides it.
 
 ## Key files
 
@@ -139,7 +146,7 @@ Known limits:
 | `scripts/src/services/genshinParity/shared/holdFrameClock.ts`        | the held frame clock and world clock the capture steps                                    |
 | `scripts/src/services/genshinParity/shared/waitForRequestedFrame.ts` | the wait for each frame request during a load or a settle step                            |
 | `scripts/src/services/genshinParity/shared/openParityPage.ts`        | the faked clock, the frame wait and the seeded random source, shared with the motion pass |
-| `scripts/src/services/genshinParity/shared/countDrawnFrames.ts`      | the page's count of frames that submit GPU work, which a capture pads to its drawn count  |
+| `scripts/src/services/genshinParity/shared/trackRequestedFrames.ts`  | the page's frame-request mark, and its count of frames that submit GPU work               |
 | `scripts/src/services/genshinParity/shared/constants.ts`             | the settle steps, the frame request wait and its poll                                     |
 | `scripts/src/services/genshinParity/scenes/captureScene.ts`          | a scene's load and settle steps, then its shot                                            |
 | `scripts/src/services/genshinParity/scenes/compareSceneCaptures.ts`  | the mean difference of a capture against its baseline                                     |
