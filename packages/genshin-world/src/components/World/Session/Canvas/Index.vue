@@ -13,7 +13,6 @@ import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 import type { ShallowRef } from "vue";
-import type { SceneContext } from "vue-threejs-headless";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
 import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
@@ -22,7 +21,7 @@ import WorldSessionLoop from "#src/components/World/Session/Canvas/Loop/Index.vu
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
-import { Euler, Quaternion } from "three";
+import { Euler, MathUtils, Quaternion } from "three";
 import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
 
@@ -57,7 +56,6 @@ interface Props
   activeCharacterId: WindriseProps["activeCharacterId"];
   bossDefeatMap: WindriseProps["bossDefeatMap"];
   bountyTrailEnds: WindriseProps["bountyTrailEnds"];
-  cameraRotation?: Euler | undefined;
   canvasDpr: [number, number];
   characterBody: CharacterProps["body"];
   elementalSight: WindriseProps["elementalSight"];
@@ -102,7 +100,7 @@ interface Props
 }
 
 type WindriseProps = InstanceType<typeof WorldWindrise>["$props"];
-const { cameraRotation } = defineProps<Props>();
+const { cameraPose } = defineProps<Props>();
 const emit = defineEmits<{
   beforeLoop: [context: { delta: number; elapsed: number }];
   campLocks: [locks: ChestLockSource[]];
@@ -110,7 +108,6 @@ const emit = defineEmits<{
   clearCamp: [camp: ClearedCamp];
   clearKitEffects: [];
   coldDamage: [damage: number];
-  context: [context: null | SceneContext];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];
@@ -129,11 +126,12 @@ const emit = defineEmits<{
   triggerHealthChange: [change: PartyHealthChange];
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
-// The camera's pose is a YXZ rotation, and a scene piece takes an XYZ one, so the rotation is converted
+// The camera's pose is a YXZ rotation in degrees, and a scene piece takes an XYZ one, so the rotation is converted
 // Through a quaternion
 const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
-  if (!cameraRotation) return undefined;
-  const rotation = new Euler().setFromQuaternion(new Quaternion().setFromEuler(cameraRotation), "XYZ");
+  if (!cameraPose) return undefined;
+  const cameraEuler = new Euler(MathUtils.degToRad(cameraPose.pitch), MathUtils.degToRad(cameraPose.heading), 0, "YXZ");
+  const rotation = new Euler().setFromQuaternion(new Quaternion().setFromEuler(cameraEuler), "XYZ");
   return [rotation.x, rotation.y, rotation.z];
 });
 </script>
@@ -146,11 +144,7 @@ const cameraRotationXYZ = computed((): [number, number, number] | undefined => {
     :render-mode="isPaused ? 'manual' : 'always'"
     @error="(error) => emit('error', error)"
   >
-    <WorldSessionLoop
-      @before-loop="(clock) => emit('beforeLoop', clock)"
-      @context="(sceneContext) => emit('context', sceneContext)"
-      @loop="(clock) => emit('loop', clock)"
-    />
+    <WorldSessionLoop @before-loop="(clock) => emit('beforeLoop', clock)" @loop="(clock) => emit('loop', clock)" />
     <ScenePerspectiveCamera
       v-if="cameraPose && cameraRotationXYZ"
       :far="2000"

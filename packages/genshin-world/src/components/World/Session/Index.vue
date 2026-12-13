@@ -5,7 +5,6 @@ import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
-import type { SceneContext } from "vue-threejs-headless";
 
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
@@ -46,7 +45,6 @@ import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
 import { useWorldBagUse } from "#src/composables/useWorldBagUse";
-import { useWorldCamera } from "#src/composables/useWorldCamera";
 import { useWorldCardGame } from "#src/composables/useWorldCardGame";
 import { useWorldClock } from "#src/composables/useWorldClock";
 import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
@@ -113,6 +111,7 @@ import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
+import { useWorldCameraStore } from "#src/store/session/camera";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldPartyDownStore } from "#src/store/session/partyDown";
@@ -233,7 +232,6 @@ onUnmounted(stopWeather);
 // The world on its own canvas: the camera circling Windrise's oak, and the scene it looks at. It is ready once the
 // Scene has the ground and the landmarks of its first view, which keep loading while the world is paused. A world that
 // Cannot start, where neither WebGPU nor WebGL 2 is available, is ready all the same, so a host waiting on it moves on
-const context = shallowRef<null | SceneContext>(null);
 const windrise = shallowRef<InstanceType<typeof WorldWindrise> | null>(null);
 // The bends the character leaves as it walks through the grass, written by the character and read by the grass
 const grassTrail = createGrassTrail();
@@ -802,13 +800,12 @@ startShortcutWheel(inputState);
 onUnmounted(stopShortcutWheel);
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
-// The camera the world is drawn through, where it stands and the rotation a reference holds it at
-const { cameraRotation, getCamera, readCameraPosition } = useWorldCamera({
-  checkIsPaused: () => isPaused,
-  context,
-  getCameraPose: () => cameraPose,
-  origin,
-});
+// The camera the world is drawn through, which its canvas hands up as it mounts, and which the session starts at the
+// Origin it is drawn from and the pause it lifts
+const worldCameraStore = useWorldCameraStore();
+const { getCamera, readCameraPosition, start: startCamera, stop: stopCamera } = worldCameraStore;
+startCamera(origin, checkIsPaused);
+onUnmounted(stopCamera);
 const { hudFrame, mapCamera } = useWorldHudFrame({
   characterBody,
   getCamera,
@@ -868,7 +865,6 @@ useWorldSaveSync({
       :boss-defeat-map
       :bounty-trail-ends
       :camera-pose
-      :camera-rotation
       :canvas-dpr
       :catalogue
       :character-body
@@ -925,7 +921,6 @@ useWorldSaveSync({
       @clear-camp="(camp) => events.emit('clearCamp', camp)"
       @clear-kit-effects="clearKitEffects()"
       @cold-damage="(damage) => coldDamageParty(damage)"
-      @context="(sceneContext) => (context = sceneContext)"
       @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
       @drown="respawnParty()"
       @enter-combat="events.emit('enterCombat')"

@@ -1,0 +1,43 @@
+import type { WatchHandle } from "vue";
+import type { SceneContext } from "vue-threejs-headless";
+
+import { defineStore } from "pinia";
+import { Vector3 } from "three";
+import { shallowRef, watch } from "vue";
+
+// The camera the world is drawn through. Its canvas's loop hands up the scene context as it mounts, and the features
+// That project through the camera, or read where it stands in world metres, read it from here. It is the session's:
+// The context is cleared as the session stops, and the origin and the pause are read as each session starts, so a
+// Second session takes the values its own host gives it
+export const useWorldCameraStore = defineStore("world/camera", () => {
+  const context = shallowRef<null | Pick<SceneContext, "advance" | "camera">>(null);
+  // The floating origin the camera's position is offset by, which is zero until the session starts
+  let origin = new Vector3();
+  let stopPauseWatch: undefined | WatchHandle;
+  const getCamera = () => context.value?.camera.value;
+  const readCameraPosition = () => {
+    const activeCamera = getCamera();
+    return activeCamera ? activeCamera.position.clone().add(origin) : origin.clone();
+  };
+  const setContext = (sceneContext: null | Pick<SceneContext, "advance" | "camera">) => {
+    context.value = sceneContext;
+  };
+  // A manual canvas draws only when advanced, so the frame the uncovered world is owed is drawn as the pause lifts,
+  // While the canvas is still manual: its render mode prop follows, and the canvas then draws on every tick
+  const start = (nextOrigin: Vector3, checkIsPaused: () => boolean): void => {
+    origin = nextOrigin;
+    stopPauseWatch = watch(
+      checkIsPaused,
+      (newIsPaused) => {
+        if (!newIsPaused) context.value?.advance();
+      },
+      { flush: "sync" },
+    );
+  };
+  const stop = (): void => {
+    stopPauseWatch?.();
+    stopPauseWatch = undefined;
+    context.value = null;
+  };
+  return { getCamera, readCameraPosition, setContext, start, stop };
+});
