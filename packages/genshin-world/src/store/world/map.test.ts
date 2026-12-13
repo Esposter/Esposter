@@ -4,6 +4,7 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { ReputationCity } from "#src/models/reputation/ReputationCity";
+import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNewMoonLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
@@ -38,6 +39,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { createInteractQuest } from "#src/store/progression/quests.fixture";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { GameTextKey } from "genshin-text";
@@ -695,5 +697,25 @@ describe(useWorldMapStore, () => {
 
     expect(isJumpLandmarksLoaded.value).toBe(true);
     expect(jumpLandmarks.value).toHaveLength(loadedLandmarkCount);
+  });
+
+  test("a first unlock whose reward arrives after its session has stopped pays nothing into the next session", async () => {
+    expect.hasAssertions();
+
+    const rewardsRead = Promise.withResolvers<TransPointReward[]>();
+    vi.mocked(readOpenWorldTransPointRewards).mockReturnValueOnce(rewardsRead.promise);
+    const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
+    await flushReads();
+    const worldSessionStore = useWorldSessionStore();
+
+    activateLandmark(waypoint.id);
+    worldSessionStore.stop();
+    rewardsRead.resolve([
+      { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
+    ]);
+    await flushReads();
+
+    expect(wallet.value).toStrictEqual(EMPTY_WALLET);
+    expect(gainWorldAdventureExp).not.toHaveBeenCalled();
   });
 });

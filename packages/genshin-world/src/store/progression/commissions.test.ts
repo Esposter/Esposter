@@ -312,4 +312,32 @@ describe(useWorldCommissionsStore, () => {
     expect(encounterPointLimit.value).toBe(4);
     expect(wholeLongTermEncounterPoints.value).toBe(0);
   });
+
+  test("a day dealt by a read that settles after its session has stopped is not dealt into the next session", async () => {
+    expect.hasAssertions();
+
+    const slicesRead = Promise.withResolvers<CommissionSlice[]>();
+    const worldSessionStore = startDaySession(RANK);
+    vi.mocked(readCommissionSlices).mockReturnValueOnce(slicesRead.promise);
+    const { commissionSlice } = startCommissions({
+      ...baseCommissions,
+      savedCommissionDay: {
+        claimedCommissionIds: [],
+        dealtAt: todayReset,
+        dealtCommissions: [],
+        isBonusClaimed: false,
+      },
+      savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
+    });
+    worldSessionStore.markWorldReady();
+    const worldCommissionsStore = useWorldCommissionsStore();
+    const { stop } = worldCommissionsStore;
+
+    worldSessionStore.stop();
+    stop();
+    slicesRead.resolve([createSlice()]);
+    await flushReads();
+
+    expect(commissionSlice.value).toBeUndefined();
+  });
 });

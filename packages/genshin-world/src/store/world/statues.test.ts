@@ -1,10 +1,16 @@
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
+import type { StatueLevel } from "#src/models/statue/StatueLevel";
 
 import { OculusKind } from "#src/models/oculus/OculusKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { OCULUS_TOUCH_RADIUS } from "#src/services/statue/constants";
+import { OCULUS_REGION_ID, OCULUS_TOUCH_RADIUS } from "#src/services/statue/constants";
+import { readStatueLevels } from "#src/services/statue/readStatueLevels";
+import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldStatuesStore } from "#src/store/world/statues";
+import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
 const FOUND_OCULUS_ID = "a";
@@ -15,6 +21,7 @@ const PLACES: OculusPlace[] = [
 ];
 
 vi.mock(import("#src/services/statue/readOculusPlaces"), () => ({ readOculusPlaces: () => Promise.resolve(PLACES) }));
+vi.mock(import("#src/services/statue/readStatueLevels"));
 
 describe(useWorldStatuesStore, () => {
   const FAR_X = -100;
@@ -65,5 +72,43 @@ describe(useWorldStatuesStore, () => {
     expect(worldStatuesStore.foundOculusIds.size).toBe(0);
     expect(worldStatuesStore.oculusPlaces).toStrictEqual([]);
     expect(worldStatuesStore.findTouchedOculus()).toBeUndefined();
+  });
+
+  test("a resonance whose levels arrive after its session has stopped starts no region in the next session", async () => {
+    expect.hasAssertions();
+
+    const levelsRead = Promise.withResolvers<StatueLevel[]>();
+    vi.mocked(readStatueLevels).mockReturnValueOnce(levelsRead.promise);
+    const worldStatuesStore = await start();
+    const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
+    const worldSessionStore = useWorldSessionStore();
+    const { stop } = worldStatuesStore;
+    worldStatuesStore.resonateStatue(RegionIdStatueLandmarkIdMap[RegionId.Mondstadt] ?? "");
+
+    worldSessionStore.stop();
+    stop();
+    levelsRead.resolve([]);
+    await flushReads();
+
+    expect(regionStatueProgressMap.value.size).toBe(0);
+  });
+
+  test("an Oculus whose region's levels arrive after its session has stopped is not found in the next session", async () => {
+    expect.hasAssertions();
+
+    const levelsRead = Promise.withResolvers<StatueLevel[]>();
+    vi.mocked(readStatueLevels).mockReturnValueOnce(levelsRead.promise);
+    const worldStatuesStore = await start();
+    const { foundOculusIds } = storeToRefs(worldStatuesStore);
+    const worldSessionStore = useWorldSessionStore();
+    const { stop } = worldStatuesStore;
+    worldStatuesStore.collectOculus(OCULUS_REGION_ID, { id: UNFOUND_OCULUS_ID, position: { x: 1, z: 0 } });
+
+    worldSessionStore.stop();
+    stop();
+    levelsRead.resolve([]);
+    await flushReads();
+
+    expect(foundOculusIds.value.has(UNFOUND_OCULUS_ID)).toBe(false);
   });
 });

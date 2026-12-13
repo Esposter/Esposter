@@ -252,4 +252,33 @@ describe(useWorldTrialsStore, () => {
 
     expect(trialSecondsRemaining.value).toBeUndefined();
   });
+
+  test("a trial whose kit arrives after its session has stopped enters nothing", async () => {
+    expect.hasAssertions();
+
+    const kitRead = Promise.withResolvers<Map<number, Kit>>();
+    vi.mocked(readCharacterKits).mockReturnValueOnce(kitRead.promise);
+    const { enterTrial, playerRoster, trialArena, trials, worldSessionStore } = setUpTrials();
+    const entered = enterTrial(takeOne(trials.value), RETURN_POSE);
+
+    worldSessionStore.stop();
+    kitRead.resolve(new Map([[CHARACTER_ID, TRIAL_KIT]]));
+
+    await expect(entered).resolves.toBe(false);
+    expect(trialArena.value).toBeUndefined();
+    expect(playerRoster.value).toBeUndefined();
+  });
+
+  test("a session that starts clears the trial an earlier session entered", async () => {
+    expect.hasAssertions();
+
+    const { enterTrial, trialArena, trials } = setUpTrials();
+    await enterTrial(takeOne(trials.value), RETURN_POSE);
+    const worldTrialsStore = useWorldTrialsStore();
+    const { start } = worldTrialsStore;
+
+    start({ characterBody: new Object3D(), claimedStageIds: new Set<number>() });
+
+    expect(trialArena.value).toBeUndefined();
+  });
 });

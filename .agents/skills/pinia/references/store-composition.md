@@ -40,7 +40,7 @@ Read when a store owns a slice of persisted state, when a store must notify a co
 - **Form.** The session store holds one `AbortController` for the session running. `stop` aborts it and takes a fresh one. `runInSession(read, onResult, onError?)` captures the signal of the session running when it is called, runs `read`, and calls `onResult` only while that signal has not aborted. An error of a stopped session is silent, as a read nothing is waiting on. A store holds no generation counter of its own: the signal is the guard, and the primitive that awaits makes the check.
 - **When.** A store writes state after an `await` and that state belongs to one session, whether the read is a table load, a save-state read, or a deal.
 - **Replaces.** The session's `getGeneration` and the `startedGeneration !== generation` checks each store copied, and a store's own `generation` counter.
-- **Example.** `packages/genshin-world/src/store/progression/commissions.ts` deals its day through `runInSession`, and `packages/genshin-world/src/store/encounters/trials.ts` enters a trial through it. The tests that prove the guard stop and start the session between the call and the settle.
+- **Example.** `packages/genshin-world/src/store/progression/commissions.ts` deals its day through `runInSession`, and `packages/genshin-world/src/store/encounters/trials.ts` enters a trial through it. `session.test.ts` proves a result is dropped once its session stops, and that a read issued after a restart applies; the commissions, trials, statues and map suites stop the session between a read and its settle.
 
 ## The composition root holds no wiring
 
