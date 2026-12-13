@@ -128,12 +128,18 @@ A reference recorded in another language SHALL give its screen that language's w
 
 ### Requirement: A Scene Capture Repeats Across Runs
 
-A scene's parity capture SHALL differ from a repeat of the same code by under a tenth of the scene's bound.
+A scene whose bound is above zero SHALL differ from a repeat of the same code by under a tenth of that bound. A scene whose bound is zero SHALL repeat byte-identical, since no difference below zero can pass.
 
 #### Scenario: the WorldScreen capture repeats across runs of unchanged code
 
 - **GIVEN** a build whose code has not changed since its baseline was written
 - **WHEN** five consecutive captures of the WorldScreen are compared with one another
 - **THEN** every pair differs by under a tenth of the WorldScreen's bound
+
+#### Scenario: a zero-bound scene repeats byte-identical
+
+- **GIVEN** a build whose code has not changed since its baseline was written
+- **WHEN** five consecutive captures of the LoginScreen or the PropsFixture are compared with one another
+- **THEN** every pair is byte-identical
 
 ## Open
