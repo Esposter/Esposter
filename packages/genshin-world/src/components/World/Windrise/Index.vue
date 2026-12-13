@@ -621,7 +621,15 @@ defineExpose({
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
     <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
-      <WorldPlants :get-ground-height :light-uniforms :origin :plants :ramp-texture :surfaces :tree-geometry-cache />
+      <WorldPlants
+        :get-ground-height="getCurrentGroundHeight"
+        :light-uniforms
+        :origin
+        :plants
+        :ramp-texture
+        :surfaces
+        :tree-geometry-cache
+      />
     </SceneGroup>
     <!-- Enemies wander where the references show none, so a witness render, judged against them, draws none -->
     <WorldEnemies

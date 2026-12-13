@@ -4,7 +4,7 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { TreeGeometryCache } from "#src/models/world/TreeGeometryCache";
 import type { Impostor, InstanceCulling, LightUniforms, PlantCullingOptions, ToonNodeMaterial } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
-import type { Node, Renderer, UniformNode } from "three/webgpu";
+import type { Node, Renderer, StorageBufferAttribute, UniformNode } from "three/webgpu";
 
 import { TreeSpecies } from "#src/models/world/TreeSpecies";
 import { checkIsTreePrefab } from "#src/services/windrise/checkIsTreePrefab";
@@ -20,20 +20,27 @@ import {
   createInstanceMatrixNode,
   createPlantCulling,
   createToonMaterial,
+  writeInstanceMatrices,
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
+import { watch } from "vue";
 import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
-// Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view
+// Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view. Its
+// Places are composed from its prefabs and factor, and written again where the ground is given anew
 interface PlantBatch {
+  attribute: StorageBufferAttribute;
   clipFromModel: UniformNode<"mat4", Matrix4>;
   culling: InstanceCulling;
+  factor: Vector3;
   mesh: Mesh;
+  prefabs: WindrisePlant[];
 }
 
 interface Props {
-  // The world's ground at a point in its own coordinates, which each plant stands on
+  // The ground at a point in its own coordinates as the world reads it now, a new function each time a height it gives
+  // Changes, which each plant stands on
   getGroundHeight: (x: number, z: number) => number;
   lightUniforms: LightUniforms;
   // The world coordinate the scene's origin stands on, which the floating origin moves
@@ -60,18 +67,27 @@ const domeGeometry = own(new SphereGeometry(1, 6, 3, 0, Math.PI * 2, 0, Math.PI 
 // The unit dome's box: its base on the ground, its top at its height, and its radius to each side
 const domeBounds = { bottom: 0, halfWidth: 1, height: 1 };
 let oakImpostor: Impostor | undefined;
-// Each place of a kind, composed where the game places it, the kind's prefabs' places flattened into one list
-const placeMatrices = (prefabs: WindrisePlant[], factor: Vector3): Matrix4[] =>
+// Each place of a kind, composed where the game places it on the ground given, the kind's prefabs' places flattened
+// Into one list
+const placeMatrices = (
+  prefabs: WindrisePlant[],
+  factor: Vector3,
+  groundHeight: (x: number, z: number) => number,
+): Matrix4[] =>
   prefabs.flatMap(({ places }) =>
-    places.map((place) => composePlantPlaceMatrix(new Matrix4(), place, getGroundHeight, factor)),
+    places.map((place) => composePlantPlaceMatrix(new Matrix4(), place, groundHeight, factor)),
   );
-// A kind's places in one culling pass and one draw, which covers exactly the places its pass keeps
+// A kind's places in one culling pass and one draw, which covers exactly the places its pass keeps, or none for a kind
+// With no places
 const addPlantBatch = (
   geometry: BufferGeometry,
-  matrices: Matrix4[],
+  prefabs: WindrisePlant[],
+  factor: Vector3,
   bounds: PlantCullingOptions["bounds"],
   createMaterial: (instanceMatrix: Node<"mat4">) => ToonNodeMaterial,
 ): void => {
+  const matrices = placeMatrices(prefabs, factor, getGroundHeight);
+  if (matrices.length === 0) return;
   const attribute = own(createInstanceMatrixBuffer(matrices));
   const clipFromModel = uniform(new Matrix4());
   const culling = own(
@@ -91,16 +107,16 @@ const addPlantBatch = (
   const mesh = new Mesh(instancedGeometry, material);
   mesh.frustumCulled = false;
   plantsGroup.add(mesh);
-  batches.push({ clipFromModel, culling, mesh });
+  batches.push({ attribute, clipFromModel, culling, factor, mesh, prefabs });
 };
 
 const scatteredPlants = getScatteredPlants(plants);
-const domeMatrices = placeMatrices(
+addPlantBatch(
+  domeGeometry,
   scatteredPlants.filter((prefab) => !checkIsTreePrefab(prefab)),
   domeFactor,
-);
-if (domeMatrices.length > 0)
-  addPlantBatch(domeGeometry, domeMatrices, domeBounds, (instanceMatrix) =>
+  domeBounds,
+  (instanceMatrix) =>
     createToonMaterial({
       color: surfaces.Ground.color,
       detail: surfaces.Ground.detail,
@@ -108,7 +124,7 @@ if (domeMatrices.length > 0)
       lightUniforms,
       rampTexture,
     }),
-  );
+);
 // The oak's impostor is baked once from its mesh on the first frame the renderer can draw, then each tree is one card
 const bakeOakImpostor = (webGPURenderer: Renderer): void => {
   const { branchGeometry, leafGeometry } = treeGeometryCache.get(TreeSpecies.GreatOak);
@@ -124,15 +140,24 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
   own(impostor.normalTarget);
   const { bottom, height, width } = impostor;
   const cardGeometry = own(new PlaneGeometry(width, height).translate(0, bottom + height / 2, 0));
-  const treeMatrices = placeMatrices(
+  addPlantBatch(
+    cardGeometry,
     scatteredPlants.filter((prefab) => checkIsTreePrefab(prefab)),
     new Vector3(1, 1, 1),
-  );
-  if (treeMatrices.length > 0)
-    addPlantBatch(cardGeometry, treeMatrices, { bottom, halfWidth: width / 2, height }, (instanceMatrix) =>
+    { bottom, halfWidth: width / 2, height },
+    (instanceMatrix) =>
       createImpostorMaterial({ fade: uniform(1), impostor, instanceMatrix, lightUniforms, rampTexture }),
-    );
+  );
 };
+// Each kind's places are written again when the ground is given anew, as a region's laid ground arrives or leaves, and
+// Not each frame, since the places stand still until the ground under them changes
+watch(
+  () => getGroundHeight,
+  (groundHeight) => {
+    for (const { attribute, factor, prefabs } of batches)
+      writeInstanceMatrices(attribute, placeMatrices(prefabs, factor, groundHeight));
+  },
+);
 // Every batch's pass runs each frame, its clip matrix taken from the camera the frame draws with, as the grass's is
 useSceneFrame(({ camera: activeCamera }) => {
   if (!oakImpostor) bakeOakImpostor(renderer);
