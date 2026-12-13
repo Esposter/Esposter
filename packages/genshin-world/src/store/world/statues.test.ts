@@ -17,7 +17,7 @@ import { useWorldStatuesStore } from "#src/store/world/statues";
 import { takeOne } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
-import { assert, describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 
 const FOUND_OCULUS_ID = "a";
 const UNFOUND_OCULUS_ID = "b";
@@ -131,6 +131,39 @@ describe(useWorldStatuesStore, () => {
 
     expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(true);
     expect(worldStatuesStore.regionStatueProgressMap.size).toBe(1);
+  });
+
+  test("a session that stops before a locked statue's rewards land neither unlocks it nor resonates its region", async () => {
+    expect.hasAssertions();
+
+    const rewardsRead = Promise.withResolvers<TransPointReward[]>();
+    vi.mocked(readOpenWorldTransPointRewards).mockReturnValueOnce(rewardsRead.promise);
+    vi.mocked(readStatueLevels).mockResolvedValueOnce([]);
+    // A stopped session never reads the levels, so the queued value is cleared rather than left for the next case
+    onTestFinished(() => {
+      vi.mocked(readStatueLevels).mockReset();
+    });
+    const worldStatuesStore = await start();
+    const worldMapStore = useWorldMapStore();
+    const worldSessionStore = useWorldSessionStore();
+    const worldInteractionStore = useWorldInteractionStore();
+    const { dispatchInteraction } = worldInteractionStore;
+    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
+    assert.exists(statueLandmarkId);
+
+    dispatchInteraction({
+      id: statueLandmarkId,
+      kind: InteractionKind.Activate,
+      name: "",
+      position: { x: 0, y: 0, z: 0 },
+    });
+    await flushReads();
+    worldSessionStore.stop();
+    rewardsRead.resolve([]);
+    await flushReads();
+
+    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(false);
+    expect(worldStatuesStore.regionStatueProgressMap.size).toBe(0);
   });
 
   test("an Oculus whose region's levels arrive after its session has stopped is not found", async () => {
