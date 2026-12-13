@@ -13,6 +13,7 @@ import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import { findAreaAt } from "#src/services/map/findAreaAt";
 import { applyAbyssBlessingReaction } from "#src/services/spiralAbyss/applyAbyssBlessingReaction";
 import { applyAbyssCarry } from "#src/services/spiralAbyss/applyAbyssCarry";
 import { checkIsAbyssChallengeCleared } from "#src/services/spiralAbyss/checkIsAbyssChallengeCleared";
@@ -56,8 +57,8 @@ interface AbyssPendingChoice {
 // Entered in the arena beside the entrance, and the bonus lines the chamber's Benediction gives the party. The arena's
 // Camp is fought on the domain's mechanism. A clear is settled into the progress of its cycle, its rewards paid and its
 // Health and energy carried into the next chamber, and a reaction in a Moon Spire chamber is answered by the period's
-// Blessing. The session starts it over the area its entrance stands in and the progress the save holds, and stops it as
-// It unmounts
+// Blessing. The session starts it over the progress the save holds, and it enters its arena in the area the entrance
+// Stands in. The session stops it as it unmounts
 export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
@@ -252,14 +253,8 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   };
   // The steps, entrance and listeners of a session register as it starts, and the frame, the interactions and the
   // Events are cleared as it stops, so a second session registers them afresh
-  const start = ({
-    areaId: nextAreaId,
-    savedProgressMap,
-  }: {
-    areaId: string;
-    savedProgressMap: ReadonlyMap<string, AbyssProgress>;
-  }) => {
-    areaId = nextAreaId;
+  const start = (savedProgressMap: ReadonlyMap<string, AbyssProgress>) => {
+    areaId = findAreaAt(worldTablesStore.catalogue, ABYSS_ENTRANCE_POSITION.x, ABYSS_ENTRANCE_POSITION.z)?.id ?? "";
     abyssProgressMap.value = new Map(savedProgressMap);
     // A defeat of the camp in play counts toward its half, and the chamber settles when its last enemy falls
     events.on("defeatEnemy", (enemy) => {

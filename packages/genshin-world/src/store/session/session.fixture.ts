@@ -27,14 +27,17 @@ export const restartTestWorldSession = (
     wallet: { ...EMPTY_WALLET },
   },
 ) => {
+  const {
+    getWorldNow: getSessionNow = getWorldNow,
+    qualityTier = QualityTier.High,
+    worldNow = shallowRef(getWorldNow()),
+    ...tableOverrides
+  } = overrides;
   const worldTablesStore = useWorldTablesStore();
   const { setTables } = worldTablesStore;
-  setTables({ ...worldTables, itemRooms, resinParam, ...overrides });
+  setTables({ ...worldTables, itemRooms, resinParam, ...tableOverrides });
   const worldSessionStore = useWorldSessionStore();
-  worldSessionStore.start(
-    { getWorldNow, qualityTier: QualityTier.High, worldNow: shallowRef(getWorldNow()), ...overrides },
-    savedBag,
-  );
+  worldSessionStore.start({ getWorldNow: getSessionNow, qualityTier, worldNow }, savedBag);
   return worldSessionStore;
 };
 // A session store started over a fresh Pinia, the way the session starts it as it mounts, for a suite that tests a

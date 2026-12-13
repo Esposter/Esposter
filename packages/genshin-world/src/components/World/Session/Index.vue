@@ -74,14 +74,12 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { createWindowInputTarget } from "#src/services/input/createWindowInputTarget";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { TELEPORT_FADE_IN_DURATION, TELEPORT_FADE_OUT_DURATION } from "#src/services/map/constants";
-import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findRegionIdAt } from "#src/services/map/findRegionIdAt";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { getTeamAntiColdRatio } from "#src/services/sheerCold/getTeamAntiColdRatio";
-import { ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
@@ -666,12 +664,8 @@ const worldShopStore = useWorldShopStore();
 const { start: startShop, stop: stopShop } = worldShopStore;
 startShop(savedState.shopPurchases);
 onUnmounted(stopShop);
-// The Spiral Abyss starts over the area its entrance stands in and the progress the save holds, and stops as the
-// Session unmounts
-startSpiralAbyss({
-  areaId: findAreaAt(catalogue, ABYSS_ENTRANCE_POSITION.x, ABYSS_ENTRANCE_POSITION.z)?.id ?? "",
-  savedProgressMap: savedState.spiralAbyssProgressMap,
-});
+// The Spiral Abyss starts over the progress the save holds, and stops as the session unmounts
+startSpiralAbyss(savedState.spiralAbyssProgressMap);
 onUnmounted(stopSpiralAbyss);
 // The doings the world places and the ids the save records of them as done, which each area's exploration counts
 const { placedDoings, recordedDoingIds } = useWorldDoings();
@@ -862,24 +856,18 @@ useWorldSaveSync({
   <div ref="worldScreen" class="world-screen">
     <WorldSessionCanvas
       :active-character-id
-      :adventure-rank-tables
       :boss-defeat-map
       :bounty-trail-ends
       :camera-pose
       :canvas-dpr
-      :catalogue
       :character-body
-      :character-id-pack-reader-map
       :create-terrain-worker
       :dev-registry
       :elemental-sight
       :enemy-respawn-map
-      :enemy-tables
       :fighting-camps
       :fishing-props
       :fishing-scene
-      :frostbearing-tree-places
-      :game-data-base-url
       :get-anti-cold-ratio
       :get-current-ground-height
       :get-ground-height
@@ -913,7 +901,6 @@ useWorldSaveSync({
       :standing-mining-outcrops
       :trounce-blossoms
       :unfound-oculus-places
-      :windrise-data
       :world-level
       :world-quality-tier
       @before-loop="(frame) => stepFrame(frame)"

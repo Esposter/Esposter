@@ -11,7 +11,6 @@ import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { PartyHealthChange } from "#src/models/party/PartyHealthChange";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
-import type { WorldTables } from "#src/models/world/WorldTables";
 import type { ShallowRef } from "vue";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
@@ -21,6 +20,8 @@ import WorldSessionLoop from "#src/components/World/Session/Canvas/Loop/Index.vu
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { useWorldTablesStore } from "#src/store/session/tables";
+import { storeToRefs } from "pinia";
 import { Euler, MathUtils, Quaternion } from "three";
 import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
@@ -30,29 +31,17 @@ type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
 // Windrise is the scene the ground, landmarks and enemies are drawn in.
 // Those children use the renderer's context, so they mount only inside it.
 // Its refs are the session's, which reads the scene's parts through them
-interface Props
-  extends
-    Pick<
-      WorldScreenProps,
-      | "cameraPose"
-      | "createTerrainWorker"
-      | "devRegistry"
-      | "gameDataBaseUrl"
-      | "heldMinutes"
-      | "isPaused"
-      | "isTuning"
-      | "regionDataBaseUrl"
-      | "sceneExportBaseUrl"
-    >,
-    Pick<
-      WorldTables,
-      | "adventureRankTables"
-      | "catalogue"
-      | "characterIdPackReaderMap"
-      | "enemyTables"
-      | "frostbearingTreePlaces"
-      | "windriseData"
-    > {
+interface Props extends Pick<
+  WorldScreenProps,
+  | "cameraPose"
+  | "createTerrainWorker"
+  | "devRegistry"
+  | "heldMinutes"
+  | "isPaused"
+  | "isTuning"
+  | "regionDataBaseUrl"
+  | "sceneExportBaseUrl"
+> {
   activeCharacterId: WindriseProps["activeCharacterId"];
   bossDefeatMap: WindriseProps["bossDefeatMap"];
   bountyTrailEnds: WindriseProps["bountyTrailEnds"];
@@ -126,6 +115,16 @@ const emit = defineEmits<{
   triggerHealthChange: [change: PartyHealthChange];
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
+const worldTablesStore = useWorldTablesStore();
+const {
+  adventureRankTables,
+  catalogue,
+  characterIdPackReaderMap,
+  enemyTables,
+  frostbearingTreePlaces,
+  gameDataBaseUrl,
+  windriseData,
+} = storeToRefs(worldTablesStore);
 // The camera's pose is a YXZ rotation in degrees, and a scene piece takes an XYZ one, so the rotation is converted
 // Through a quaternion
 const cameraRotationXYZ = computed((): [number, number, number] | undefined => {

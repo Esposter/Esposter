@@ -100,8 +100,6 @@ const reward: AbyssFloorReward = {
 const otherGroupReward: AbyssFloorReward = { ...reward, chamberRewardIds: [OTHER_REWARD_ID], rewardGroup: 1 };
 
 describe(useWorldSpiralAbyssStore, () => {
-  const AREA_ID = "areaId";
-
   test("reads the tables as the entrance first opens, once even when it opens again before they land, and holds them after", async () => {
     expect.hasAssertions();
 
@@ -113,7 +111,7 @@ describe(useWorldSpiralAbyssStore, () => {
     startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
     const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
     const { openAbyssEntrance, start } = worldSpiralAbyssStore;
-    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    start(new Map());
     await flushReads();
 
     expect(readAbyssPeriods).not.toHaveBeenCalled();
@@ -170,7 +168,7 @@ describe(useWorldSpiralAbyssStore, () => {
     const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
     const { abyssCamps, abyssProgressMap } = storeToRefs(worldSpiralAbyssStore);
     const { enterAbyssChamber, openAbyssEntrance, start } = worldSpiralAbyssStore;
-    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    start(new Map());
     await flushReads();
 
     openAbyssEntrance();
