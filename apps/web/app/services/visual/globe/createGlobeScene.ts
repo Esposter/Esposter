@@ -3,18 +3,20 @@ import type { LandMask } from "#src/models/visual/LandMask";
 import countries from "#src/assets/about/countries.json";
 import arcs from "#src/assets/about/data.json";
 import landMaskJson from "#src/assets/about/generated/globeLandMask/landMask.json";
-import { ARC_STROKES, COLORS } from "#src/services/visual/constants";
+import { ARC_STROKES } from "#src/services/visual/constants";
 import { createArcCurve } from "#src/services/visual/globe/createArcCurve";
+import { createHalo } from "#src/services/visual/globe/createHalo";
 import { createLandDots } from "#src/services/visual/globe/createLandDots";
 import { getArcState } from "#src/services/visual/globe/getArcState";
+import { getRandomColor } from "#src/services/visual/globe/getRandomColor";
 import { getStartRotationY } from "#src/services/visual/globe/getStartRotationY";
-import { latLngToVector3 } from "#src/services/visual/globe/latLngToVector3";
+import { placeInstances } from "#src/services/visual/globe/placeInstances";
+import { placeOnSurface } from "#src/services/visual/globe/placeOnSurface";
 import { GlobeConfiguration } from "#src/services/visual/GlobeConfiguration";
 import { createRandomInteger } from "#src/util/math/random/createRandomInteger";
 import { takeOne } from "@esposter/shared";
 import {
   AmbientLight,
-  BackSide,
   CircleGeometry,
   Color,
   DirectionalLight,
@@ -25,12 +27,10 @@ import {
   Mesh,
   MeshBasicMaterial,
   MeshPhongMaterial,
-  Object3D,
   PerspectiveCamera,
   PointLight,
   RingGeometry,
   Scene,
-  ShaderMaterial,
   SphereGeometry,
   TubeGeometry,
   WebGLRenderer,
@@ -39,8 +39,6 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 const landMask: LandMask = landMaskJson;
 const {
-  atmosphereColor,
-  atmosphereScale,
   color,
   dotColor,
   dotOpacity,
@@ -58,51 +56,6 @@ const {
   tubeSegments,
 } = GlobeConfiguration;
 const STILL_ARC_STATE = { end: 1, pulseOpacity: 0, pulseScale: 0, start: 0 } as const;
-// Just above the sphere, so a dot or a ring never sinks into it
-const SURFACE_RADIUS = radius * 1.002;
-const getRandomColor = () => takeOne(COLORS, createRandomInteger(COLORS.length - 1));
-// A rim of colour on the side of the sphere facing away from the camera: the cheapest edge there is, which is what lets
-// The renderer leave antialiasing off. It fades by alpha rather than adding light, so it reads the same over a light
-// Page and a dark one
-const createHalo = () =>
-  new Mesh(
-    new SphereGeometry(radius * atmosphereScale, 48, 48),
-    new ShaderMaterial({
-      fragmentShader: `
-        uniform vec3 color;
-        varying vec3 vNormal;
-        void main() {
-          float intensity = pow(max(0.0, 0.65 - dot(vNormal, vec3(0.0, 0.0, 1.0))), 3.0);
-          gl_FragColor = vec4(color, clamp(intensity, 0.0, 1.0));
-        }
-      `,
-      side: BackSide,
-      transparent: true,
-      uniforms: { color: { value: new Color(atmosphereColor) } },
-      vertexShader: `
-        varying vec3 vNormal;
-        void main() {
-          vNormal = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-    }),
-  );
-
-const placeOnSurface = (object: Object3D, lat: number, lng: number) => {
-  object.position.copy(latLngToVector3(lat, lng, SURFACE_RADIUS));
-  object.lookAt(object.position.clone().multiplyScalar(2));
-  object.updateMatrix();
-};
-// Sets each instance's matrix to its point on the surface, in the order of the points
-const placeInstances = (mesh: InstancedMesh, points: readonly { lat: number; lng: number }[]) => {
-  const dummy = new Object3D();
-  for (const [index, { lat, lng }] of points.entries()) {
-    placeOnSurface(dummy, lat, lng);
-    mesh.setMatrixAt(index, dummy.matrix);
-  }
-  mesh.instanceMatrix.needsUpdate = true;
-};
 // Everything the globe draws, built on three alone. It owns no loop and no size of its own: the caller says when to
 // Draw, and how wide
 export const createGlobeScene = (canvas: HTMLCanvasElement, initialWidth: number) => {
