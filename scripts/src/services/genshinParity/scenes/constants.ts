@@ -18,8 +18,9 @@ export const SCENE_CURRENT_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "c
 // The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass. The
 // Login and the props are drawn to the same bytes each run, so they hold to none. The world's frame clock is held
 // Through the load (`isFrameClockHeld`) and each load step waits for its frame, and five runs of that tree read 0.0477
-// To 0.0955 percent against their baseline (design, "Five pinned runs at the queue's tip"). 0.1 is the smallest round
-// Bound above the largest run, so it is not raised for a run that passes it, nor lowered below what the runs read
+// To 0.0955 percent against their baseline (`genshin-parity-capture-noise` design, "Five pinned runs"). 0.1 is the
+// Smallest round bound above the largest run, so it is not raised for a run that passes it, nor lowered below what the
+// Runs read
 export const SCENE_MAX_MEAN_DIFFERENCE_PERCENT: Readonly<Record<string, number>> = {
   LoginScreen: 0,
   PropsFixture: 0,
