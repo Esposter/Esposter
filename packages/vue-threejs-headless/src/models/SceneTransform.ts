@@ -1,7 +1,7 @@
-// The transform props every scene component takes. Each is optional: absent, the object keeps what it was made with.
-// A Boolean prop with no default is cast to false by Vue, so a piece that makes its own object defaults isVisible to
-// True and types it `false | undefined`. A host's object takes an absent isVisible as undefined, so it keeps its own
-// Visibility
+// The transform props every scene component takes. Each is optional. A prop that is absent at mount, or withdrawn
+// Later, writes nothing, so the object keeps the last value it was given, or what it was made with if it had none.
+// The exception is isVisible on a piece that makes its own object: it defaults to True, since a Boolean prop with no
+// Default is cast to false by Vue, so withdrawing it writes True, and it is typed `boolean | undefined`.
 export interface SceneTransform {
   isVisible?: boolean | undefined;
   position?: readonly [x: number, y: number, z: number] | undefined;
