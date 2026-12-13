@@ -1,5 +1,6 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { parseGameDataObjectPath } from "#scripts/gameData/mirror/parseGameDataObjectPath";
+import { trackMirroredRead } from "#scripts/gameData/mirror/trackMirroredRead";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { HOSTED_ASSETS_LOCAL_BASE_URL } from "hosted-assets";
 import { vi } from "vitest";
@@ -16,10 +17,13 @@ vi.stubGlobal("fetch", async (input: Parameters<typeof fetch>[0], init?: Request
   if (typeof input !== "string" || localBaseUrl === undefined) return baseFetch(input, init);
   const gameDataObject = parseGameDataObjectPath(input.slice(localBaseUrl.length));
   if (gameDataObject === undefined) return baseFetch(input, init);
-  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: imported at a suite's first read, so a suite
-     that mocks part of the mirror gets its own mock rather than the module this setup would have loaded first */
-  const { readMirroredGameDataFile } = await import("#scripts/gameData/mirror/readMirroredGameDataFile");
-  const bytes = await readMirroredGameDataFile(gameDataObject.sourcePath, gameDataObject.hash);
+  // A mirrored read is in flight from here until its bytes settle, so flushReads waits for it as well
+  const bytes = await trackMirroredRead(async () => {
+    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: imported at a suite's first read, so
+       a suite that mocks part of the mirror gets its own mock rather than the module this setup would have loaded */
+    const { readMirroredGameDataFile } = await import("#scripts/gameData/mirror/readMirroredGameDataFile");
+    return readMirroredGameDataFile(gameDataObject.sourcePath, gameDataObject.hash);
+  });
   // A Uint8Array over the bytes, which is the body type a Response takes, where a Buffer's type is not
   return new Response(new Uint8Array(bytes), { headers: { "Content-Type": gameDataObject.contentType } });
 });
