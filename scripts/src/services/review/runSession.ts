@@ -1,14 +1,8 @@
 import type { ReviewSessionInput } from "#src/models/review/ReviewSessionInput";
 
 import { ReviewSessionLimitedError } from "#src/models/review/ReviewSessionLimitedError";
-import { ReviewSessionRole } from "#src/models/review/ReviewSessionRole";
-import {
-  CLAUDE_CODE_PACKAGE,
-  REVIEWER_TOOLS,
-  ReviewSessionRoleModelMap,
-  USAGE_LIMIT_REGEX,
-} from "#src/services/review/constants";
-import { getSessionEnvironment } from "#src/services/review/getSessionEnvironment";
+import { USAGE_LIMIT_REGEX } from "#src/services/review/constants";
+import { getSessionCommand } from "#src/services/review/getSessionCommand";
 import { getSessionFailure } from "#src/services/review/getSessionFailure";
 import { killTree } from "#src/services/review/killTree";
 import { PNPM_ARGS, PNPM_FILE } from "#src/services/shared/constants";
@@ -16,17 +10,11 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { spawn } from "@esposter/shared-node/child-process";
 import { once } from "node:events";
 
-// The arguments a role's session gets. A reviewer is print mode with only its read-only tools allowed, which denies
-// Every other tool, and the fixer and the settler skip their prompts since they edit and commit in their own checkout.
-const ReviewSessionRoleArgumentsMap: Record<ReviewSessionRole, string[]> = {
-  [ReviewSessionRole.Fixer]: ["--dangerously-skip-permissions"],
-  [ReviewSessionRole.Reviewer]: ["--allowedTools", ...REVIEWER_TOOLS],
-  [ReviewSessionRole.Settler]: ["--dangerously-skip-permissions"],
-};
-// One headless Claude Code session: the prompt on stdin, its output returned whole for `parseReviewAnswer`. A usage
+// One headless session: the prompt on stdin, its output returned whole for `parseReviewAnswer`. A usage
 // Limit throws `ReviewSessionLimitedError`, read only off a non-zero exit, since a clean exit's text may only quote the
 // Sentence. Any other failure throws a plain error.
 export const runSession = async ({ cwd, prompt, role, timeoutMs }: ReviewSessionInput): Promise<string> => {
+  const { args, env } = getSessionCommand(role);
   const child = spawn(
     PNPM_FILE,
     [
@@ -35,16 +23,10 @@ export const runSession = async ({ cwd, prompt, role, timeoutMs }: ReviewSession
       // So the flag below lets `dlx` run whatever the checkout's state
       "--ignore-workspace",
       "dlx",
-      CLAUDE_CODE_PACKAGE,
-      "-p",
-      "--model",
-      ReviewSessionRoleModelMap[role],
-      "--output-format",
-      "json",
-      ...ReviewSessionRoleArgumentsMap[role],
+      ...args,
     ],
     // Its own process group on POSIX, so the deadline can end the whole tree
-    { cwd, detached: process.platform !== "win32", env: getSessionEnvironment(), stdio: ["pipe", "pipe", "pipe"] },
+    { cwd, detached: process.platform !== "win32", env, stdio: ["pipe", "pipe", "pipe"] },
   );
   let stdout = "";
   let stderr = "";

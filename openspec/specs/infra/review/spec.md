@@ -1,6 +1,6 @@
 ## Purpose
 
-How what lands on ai/queue is reviewed — every window owed read in one pool of small batches by read-only haiku reviewers, each passed window's findings opened as review issues, one fixer per issue, and a settle job that settles whatever the fixers left open — with every limit set by amount, never by time.
+How what lands on ai/queue is reviewed — every window owed read in one pool of small batches by read-only reviewers, each passed window's findings opened as review issues, one fixer per issue, and a settle job that settles whatever the fixers left open — with every limit set by amount, never by time.
 
 ## Requirements
 

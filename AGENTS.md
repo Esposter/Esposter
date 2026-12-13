@@ -106,7 +106,7 @@ Every feature is described under `openspec/`, and where its folder lives says wh
 | Monorepo orchestration, publishing, installs, CI runners                           | `openspec/specs/architecture/monorepo-tooling/design.md`     |
 | Agent tree — `.agents/`, the `.claude` alias, tool excludes                        | `openspec/specs/architecture/agent-configuration/design.md`  |
 | Engineering loops — where work enters, what feeds what, what runs next             | `openspec/specs/architecture/engineering-loops/design.md`    |
-| Review: what lands on `ai/queue`, reviewed and fixed by haiku                      | `openspec/specs/infra/review/design.md`                      |
+| Review: what lands on `ai/queue`, reviewed, fixed and settled                      | `openspec/specs/infra/review/design.md`                      |
 | Game text — the game's own words in its languages, by text id                      | `genshin-text` skill                                         |
 | Building a proposal — choosing, verifying, shipping, handing back                  | `building-proposals` skill                                   |
 | Specifications and decision records — OpenSpec changes under `openspec/`           | `openspec` skill                                             |

@@ -2,11 +2,11 @@
 
 Read when automation launches a headless session: its one launcher, its roles and the gate that must be able to decline each spawn.
 
-`scripts/src/services/review/runSession.ts` is the one launcher. It takes a role and a prompt, and the role's model comes from `ReviewSessionRoleModelMap` (`scripts/src/services/review/constants.ts`). Every role is haiku, the unversioned alias. Its wall clock is `REVIEWER_TIMEOUT_MS`, `FIXER_TIMEOUT_MS` or `SETTLER_TIMEOUT_MS` from the same file, by role.
+`scripts/src/services/review/runSession.ts` is the one launcher. It takes a role and a prompt. `getSessionCommand` selects the provider and model as described in `openspec/specs/infra/review/design.md` under Sessions and their models. Its wall clock is `REVIEWER_TIMEOUT_MS`, `FIXER_TIMEOUT_MS` or `SETTLER_TIMEOUT_MS` from the same file, by role.
 
 The roles are `ReviewSessionRole` (`scripts/src/models/review/ReviewSessionRole.ts`):
 
-- **Reviewer**, per batch. `REVIEWER_TOOLS` is the whole tool list in print mode, which denies every edit.
+- **Reviewer**, per batch. Claude uses `REVIEWER_TOOLS` in print mode and Codex uses its read-only sandbox.
 - **Fixer**, per issue, in its own fix job. Its answer may leave a finding open, and the script carries the commits across.
 - **Settler**, per open issue, run one at a time in the settle job. Its answer must dispose of every finding, and the script closes the issue after the commits land.
 

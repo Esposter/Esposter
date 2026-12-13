@@ -1,6 +1,6 @@
 # Review
 
-Working sessions push one permanent branch, `ai/queue`, which is the default branch, and nothing reaches `main` except through a review or a session's sync to main that the owner asked for (`.agents/skills/review-queue/SKILL.md`). The review is a GitHub workflow, `.github/workflows/Review.yaml`, that runs on every push to `ai/queue`. It reads the commits `main` does not yet have, cuts them into windows of a bounded size, reads every batch of every window at once with headless haiku sessions, and fast-forwards `main` through the windows that were read in full. Every finding it raises then ends in one of three terminal states, and the workflow carries each one there. Nothing waits on a person, and no step is timed: a run's spend is bounded by how many files it reads.
+Working sessions push one permanent branch, `ai/queue`, which is the default branch, and nothing reaches `main` except through a review or a session's sync to main that the owner asked for (`.agents/skills/review-queue/SKILL.md`). The review is a GitHub workflow, `.github/workflows/Review.yaml`, that runs on every push to `ai/queue`. It reads the commits `main` does not yet have, cuts them into windows of a bounded size, reads every batch of every window at once with headless reviewer sessions, and fast-forwards `main` through the windows that were read in full. Every finding it raises then ends in one of three terminal states, and the workflow carries each one there. Nothing waits on a person, and no step is timed: a run's spend is bounded by how many files it reads.
 
 ## The terminal-state rule
 
@@ -101,7 +101,7 @@ A dispatch may name a `from` and a `to` commit. Steps 3 to 8 then run over the c
 
 ### The usage limit
 
-Every session draws on the same Claude account as a person's working session, so the account's limit can run out in the middle of a run. The next push resumes steady state.
+By default every session draws on the same Claude account as a person's working session, so the account's limit can run out in the middle of a run. The next push resumes steady state.
 
 ### The dry run
 
@@ -109,13 +109,13 @@ Every session draws on the same Claude account as a person's working session, so
 
 ## Sessions and their models
 
-Every session is haiku, and the launcher takes its model from `ReviewSessionRoleModelMap`, so a role's model is one entry in one map. The three roles differ in their mandate, not their model:
+The default is Claude Haiku. The review step reads repository variables `REVIEW_PROVIDER` (`claude` or `codex`), `REVIEW_MODEL` (the selected CLI's model identifier) and `REVIEW_EFFORT` (for example `low`). An empty model selects Haiku for Claude and the CLI default for Codex. An empty effort leaves the CLI default. Codex uses the `CODEX_API_KEY` Actions secret and its own billing. The fixer and settler keep Claude Haiku and require `CLAUDE_CODE_OAUTH_TOKEN`. The command and child environment are chosen together by `scripts/src/services/review/getSessionCommand.ts`.
 
-- **Reviewer**, one per batch, read-only. Print mode allows only the read-only tools, so every edit is denied.
+- **Reviewer**, one per batch, read-only. Claude uses its read-only tool list. Codex runs in an ephemeral read-only sandbox.
 - **Fixer**, one per issue, in its own fix job. It may edit and commit, may defer a finding it cannot settle, and never touches GitHub; the script lands its commits.
 - **Settler**, one per open issue, in the settle job. It may edit and commit, and it may not defer: each finding is fixed, refuted or recorded.
 
-The cost is the settler's and the fixer's sessions on the same subscription as the reviewers, and the settler runs only on what the fixer left open. A run's spend is still bounded by the files it reads, and a settler's by its issue's findings.
+The settler runs only on what the fixer left open. A run's spend is still bounded by the files it reads, and a settler's by its issue's findings.
 
 ## Decisions
 
@@ -130,7 +130,7 @@ The cost is the settler's and the fixer's sessions on the same subscription as t
 - **Reviewers are read-only, in a worktree at the window's end.** A reviewer reads the code exactly as it will be on `main`, cannot change it, and cannot reach GitHub.
 - **A gate that can hold forever is dropped rather than made to wait.** A later step repairs what it would have held, so an intermediate red, even on `main`, is transient.
 - **Code under review is fenced as data in every prompt that carries it.** The diff, the findings and the issue body go in a fence longer than any backtick run inside them (`getDataBlock`), so a line quoting the answer format is read as text, not as the answer. The fence is measured over the text after its cut, so a prompt grows by two fences at most, each one backtick longer than the longest run in the text and never shorter than three.
-- **The script does every push, issue and summary under its own token.** The session gets nothing but its own Claude credential, so a finding's text, which came from code under review, cannot direct a push or an issue.
+- **The script does every push, issue and summary under its own token.** The session gets nothing but its provider credential, so a finding's text, which came from code under review, cannot direct a push or an issue.
 
 - **The review is the record's only writer, and a record lands only on the tip it was built from.** A session that regenerated the record went stale while it landed, so a landing could not be red-free. Rejected: sessions regenerating it, which is the race itself; a CI job that pushes it, a second writer with its own push right where the review already owns every push to `ai/queue`; CI's build job writing it after a landing, which is stale by the time it lands; a rebuild before each landing, a build per session on a Mac whose bytes are not the record's. The push is a compare-and-swap on the tip, so a record is never pushed stale, and a stale one waits for the next run.
 - **`main` moves only to a current record, which overturns the intermediate-red reasoning for this gate.** The rule above accepts an intermediate red on `main` because a later step repairs it. The record is the gate `main` is held to, and `main` is what the release reads, so a window whose end holds a stale record waits for one that holds a current one. Rejected: moving `main` past the stale end and letting the next run repair it, which holds `main` red for the length of a run.
@@ -141,7 +141,7 @@ The limits, timeouts and excluded paths are named constants in `scripts/src/serv
 
 ## The session launcher
 
-Every session goes through one function. It starts the Claude Code command line headless with the role's model and tool flags, sends the prompt on standard input, and kills the whole process tree at its wall clock. It removes every environment variable whose name looks like a credential, except the Claude token the session itself needs. Git and `gh` are authenticated in the parent only, through the credential helper, so a session can read the repository but cannot push or call the API on its own.
+Every session goes through one function. It starts the selected command line headless with the role's model and tool flags, sends the prompt on standard input, and kills the whole process tree at its wall clock. It removes every environment variable whose name looks like a credential, except the provider credential the session itself needs. Git and `gh` are authenticated in the parent only, through the credential helper, so a session can read the repository but cannot push or call the API on its own.
 
 A session's output comes back whole when it ends, so the job log holds nothing of a session that never ends cleanly, such as one on a runner GitHub shuts down mid-session. The fix and settle jobs therefore log which issue they are on, and once a minute what the runner has left: free memory, free disk and the three processes holding the most memory (`REVIEW_HEARTBEAT_INTERVAL_MS`). A job that dies with "The runner has received a shutdown signal" then shows in its last lines whether memory or disk ran out and what held it.
 

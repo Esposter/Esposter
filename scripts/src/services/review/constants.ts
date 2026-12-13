@@ -1,5 +1,3 @@
-import { ReviewSessionRole } from "#src/models/review/ReviewSessionRole";
-
 // The label of the issues the review opens for the findings it owes. It is the review's own, outside the triage roles,
 // So no session or triage pass takes one: the settle job closes it.
 export const REVIEW_ISSUE_LABEL = "review";
@@ -18,9 +16,9 @@ export const LAND_ATTEMPTS = 4;
 // The amount one window holds, so `main` advances in steps a single review can read: an amount, never a count per hour,
 // Which work outruns. A run plans every window owed at its start, each cut at this cap.
 export const REVIEW_WINDOW_FILE_CAP = 300;
-// Kept small so haiku reads every file it is handed
+// Kept small so the reviewer reads every file it is handed
 export const REVIEW_BATCH_FILE_CAP = 20;
-// Kept small so haiku reads every line it is handed
+// Kept small so the reviewer reads every line it is handed
 export const REVIEW_BATCH_LINE_CAP = 1200;
 // The characters one batch's diffs hold. Lines do not bound a prompt: a generated file can be a megabyte on one line.
 export const REVIEW_BATCH_CHARACTER_CAP = 120000;
@@ -31,17 +29,10 @@ export const REVIEW_LINE_CHARACTER_LIMIT = 2000;
 export const REVIEW_DIFF_LINE_LIMIT = 3000;
 // The most characters of a batch's diff the prompt holds, the character bound on the same cut as the line one
 export const REVIEW_DIFF_CHARACTER_LIMIT = 40000;
-// The `claude` sessions one runner holds at once, across every batch of every window in a run. It is how many sessions
+// The review sessions one runner holds at once, across every batch of every window in a run. It is how many sessions
 // A runner's memory holds, not a spend limit: `ubuntu-latest` for this public repository has 16 GB and four cores, and
 // A session's node process is a few hundred megabytes. A starting value, to be measured against a real run.
 export const REVIEW_RUNNER_SESSION_CAP = 24;
-// The model each role's session runs. Every role is haiku: the settler differs from the fixer in its mandate, which is
-// To settle every finding rather than defer it, not in its model.
-export const ReviewSessionRoleModelMap: Record<ReviewSessionRole, string> = {
-  [ReviewSessionRole.Fixer]: "haiku",
-  [ReviewSessionRole.Reviewer]: "haiku",
-  [ReviewSessionRole.Settler]: "haiku",
-};
 // The checks a fixer or a settler runs before it commits, since its commit lands on `ai/queue` with nothing else to
 // Stop a red: a fix that keeps a test green can still break a type or a spec rule. The suites that read the whole tree
 // Run once before the first edit as well, since other work may already have left the tip red, and a session told only
@@ -76,8 +67,6 @@ export const REVIEW_SETTLE_DEADLINE: Temporal.Duration = Temporal.Duration.from(
 export const REVIEW_JOB_NAME = "Review";
 // The Claude Code CLI, run through `pnpm dlx` so the session needs no install in the checkout
 export const CLAUDE_CODE_PACKAGE = "@anthropic-ai/claude-code";
-// The one secret-shaped variable a session is given, since it authenticates the `claude` invocation itself
-export const CLAUDE_EXEMPT_VARIABLE = "CLAUDE_CODE_OAUTH_TOKEN";
 // Every other variable whose name reads as a secret is dropped from a session's environment, since a session's prompt
 // Can carry text a reviewer read from the repository
 export const SECRET_VARIABLE_REGEX: RegExp = /credential|key|password|secret|token/iu;
