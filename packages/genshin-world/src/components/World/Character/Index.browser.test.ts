@@ -134,7 +134,7 @@ describe("worldCharacterScene", () => {
 
     const body = new Object3D();
     const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
-    const framePoses = { after: [] as Vector3[], before: [] as Vector3[] };
+    const framePoses: { after: Vector3[]; before: Vector3[] } = { after: [], before: [] };
     const screen = await renderCharacter(body, inputState, false, framePoses);
     await sleep(WALK_MS);
 
