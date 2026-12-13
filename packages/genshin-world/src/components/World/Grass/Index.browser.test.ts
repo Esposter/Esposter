@@ -17,21 +17,37 @@ import {
   QualityTier,
 } from "genshin-engine";
 import { DataTexture, Mesh, Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { h } from "vue";
+import { ScenePerspectiveCamera } from "vue-threejs-headless";
+
+const { capture, cull } = vi.hoisted(() => ({ capture: vi.fn(), cull: vi.fn() }));
+vi.mock("genshin-engine", async (importOriginal) => {
+  const engine = await importOriginal<typeof import("genshin-engine")>();
+  return {
+    ...engine,
+    createGrassCulling: (options: Parameters<typeof engine.createGrassCulling>[0]) => ({
+      ...engine.createGrassCulling(options),
+      cull,
+    }),
+    renderGroundCapture: capture,
+  };
+});
 
 describe("worldGrassScene", () => {
-  test("each grass ring attaches its mesh to the canvas's scene and detaches it when it unmounts", async () => {
+  test("the rings share a fresh capture before culling, reuse it while still and detach on unmount", async () => {
     expect.hasAssertions();
 
+    const origin = new Vector3();
     const { scene, screen } = await mountScene(
+      h(ScenePerspectiveCamera, { far: 100, fov: 45, position: [0, 2, 0] }),
       h(GrassScene, {
         bladeHeight: GRASS_BLADE_HEIGHT,
         bladeWidth: GRASS_BLADE_WIDTH,
         grassTrail: createGrassTrail(),
         groundCapture: createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESOLUTION),
         lightUniforms: createLightUniforms(),
-        origin: new Vector3(),
+        origin,
         qualityTier: QualityTier.High,
         rampTexture: new DataTexture(),
         rings: [NEAR_GRASS_RING, MIDDLE_GRASS_RING],
@@ -51,9 +67,19 @@ describe("worldGrassScene", () => {
     const meshes = scene.children.filter((child): child is Mesh => child instanceof Mesh);
 
     expect(meshes).toHaveLength(2);
+    await expect.poll(() => cull.mock.calls.length).toBeGreaterThan(2);
+    expect(capture).toHaveBeenCalledOnce();
+    expect(capture).toHaveBeenCalledBefore(cull);
+
+    cull.mockClear();
+    capture.mockClear();
+    origin.x = GRASS_CAPTURE_SIZE;
+    await expect.poll(() => cull.mock.calls.length).toBeGreaterThan(2);
+    expect(capture).toHaveBeenCalledOnce();
+    expect(capture).toHaveBeenCalledBefore(cull);
 
     await screen.unmount();
 
-    expect(scene.children).toHaveLength(0);
+    expect(scene.children.filter((child) => child instanceof Mesh)).toHaveLength(0);
   });
 });

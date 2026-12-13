@@ -18,6 +18,7 @@ import {
   GRASS_RECAPTURE_DISTANCE,
   TILE_SELECTION_CAPACITY,
 } from "#src/services/constants";
+import { withOffscreenRender } from "#src/services/world/withOffscreenRender";
 import {
   checkTerrainDrawsChanged,
   computeGroundDistance,
@@ -115,6 +116,8 @@ const grassRings = rings.map((ring) => {
 });
 const eye = new Vector3();
 const captureCenter = new Vector3();
+const clipFromWorld = new Matrix4();
+let hasCapture = false;
 const capturedDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
 // The capture is redrawn only when the camera has crossed part of it or a tile drawn under it has come or gone. The
 // Terrain draws its tiles all round the eye, so turning the camera never changes them and never redraws the capture
@@ -122,22 +125,29 @@ useSceneFrame(({ camera }) => {
   if (!camera) return;
   eye.copy(camera.position).add(origin);
   cameraGround.value.set(eye.x, eye.z);
+  if (
+    !hasCapture ||
+    computeGroundDistance(eye, captureCenter) > GRASS_RECAPTURE_DISTANCE ||
+    checkTerrainDrawsChanged(terrainOptions, capturedDraws, terrainDraws, captureCenter, GRASS_CAPTURE_SIZE / 2)
+  ) {
+    hasCapture = false;
+    captureCenter.set(Math.round(eye.x), 0, Math.round(eye.z));
+    withOffscreenRender(
+      renderer,
+      () => renderGroundCapture(renderer, scene, groundCapture, terrainOptions, captureCenter, origin),
+      scene,
+    );
+    capturedDraws.keys.set(terrainDraws.keys.subarray(0, terrainDraws.count));
+    capturedDraws.count = terrainDraws.count;
+    hasCapture = true;
+  }
+
+  // Visibility and shading must sample the same ground, including on the first frame after a jump.
+  clipFromWorld.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   for (const { clipFromModel, culling, grassMesh } of grassRings) {
-    clipFromModel.value
-      .multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-      .multiply(grassMesh.matrixWorld);
+    clipFromModel.value.multiplyMatrices(clipFromWorld, grassMesh.matrixWorld);
     culling.cull(renderer);
   }
-  const isFar = computeGroundDistance(eye, captureCenter) > GRASS_RECAPTURE_DISTANCE;
-  if (
-    !isFar &&
-    !checkTerrainDrawsChanged(terrainOptions, capturedDraws, terrainDraws, captureCenter, GRASS_CAPTURE_SIZE / 2)
-  )
-    return;
-  captureCenter.set(Math.round(eye.x), 0, Math.round(eye.z));
-  capturedDraws.keys.set(terrainDraws.keys.subarray(0, terrainDraws.count));
-  capturedDraws.count = terrainDraws.count;
-  renderGroundCapture(renderer, scene, groundCapture, terrainOptions, captureCenter, origin);
 });
 </script>
 
