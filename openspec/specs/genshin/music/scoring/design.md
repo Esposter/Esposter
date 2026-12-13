@@ -4,6 +4,8 @@ Every render of the login's music is scored against the game's decoded segment. 
 
 ## The measures
 
+The reference defines the scoring interval. Each audible frame after the render ends contributes silence to both pitch and level comparisons. Extra audio beyond the reference is outside this score.
+
 - **Pitch agreement** is the mean dot product of the two's pitch classes over the game's audible frames. It is 1 when every frame names the same notes in the same balance `scripts/src/services/genshinParity/music/scoreMusicSegment.ts`.
 - **The distance** is each octave band's mean level gap in decibels, from 63 Hz to 8 kHz. It charges timbre and loudness alike `scripts/src/services/genshinParity/music/scoreMusicSegment.ts`.
 - **The bias** is each band's gap signed, under 0 where ours is the quieter. It tells a band ours leaves short from one it overfills `scripts/src/services/genshinParity/music/scoreMusicSegment.ts`.

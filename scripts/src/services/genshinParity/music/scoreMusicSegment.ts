@@ -14,22 +14,12 @@ import { computeMean } from "#src/services/recreation/statistics/computeMean";
 // Charges a timbre's balance and a loudness alike, a level far under the game's loudest in its band read as that floor
 // So a band quiet on both sides costs nothing, and the mean of the bands. Each band's bias is the same gap signed,
 // Which tells a band ours leaves short from one it overfills
-// Both are read over the frames of the stretch the shorter of the two lasts, so each keeps only its first frames
+// A missing render frame contributes silence. Ending early must not drop audible frames from the reference.
 export const scoreMusicSegment = (ours: Spectrogram, game: Spectrogram): MusicScore => {
-  const frameCount = Math.min(ours.frameCount, game.frameCount);
-  const truncate = (spectrogram: Spectrogram): Spectrogram => ({
-    ...spectrogram,
-    frameCount,
-    magnitudes: spectrogram.magnitudes.subarray(0, frameCount * spectrogram.binCount),
-  });
-  const ourSpectrogram = truncate(ours);
-  const gameSpectrogram = truncate(game);
-  const ourChroma = computeChroma(ourSpectrogram);
-  const gameChroma = computeChroma(gameSpectrogram);
+  const ourChroma = computeChroma(ours);
+  const gameChroma = computeChroma(game);
   const loudFrames = computeAudibleFrames(gameChroma.loudness);
-  const bandGaps = computeBandLevels(ourSpectrogram, gameSpectrogram, loudFrames).map((levels) =>
-    computeBandGaps(levels, 0),
-  );
+  const bandGaps = computeBandLevels(ours, game, loudFrames).map((levels) => computeBandGaps(levels, 0));
   const bandDistances = bandGaps.map((gaps) => computeMean(gaps.map((gap) => Math.abs(gap))));
   return {
     bandBiases: bandGaps.map((gaps) => computeMean(gaps)),

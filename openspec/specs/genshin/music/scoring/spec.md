@@ -6,7 +6,7 @@ How a render of the login's music is judged against the game's own decoded sound
 
 ### Requirement: Pitch agreement
 
-Pitch agreement SHALL be the mean agreement of the two renders' pitch classes over the game's audible frames, and SHALL equal 1 when every frame names the same notes in the same balance.
+A render that ends early SHALL count as silence for the remaining audible reference frames in both pitch and band scores. Pitch agreement SHALL be the mean agreement of the two renders' pitch classes over the game's audible frames, and SHALL equal 1 when every frame names the same notes in the same balance.
 
 #### Scenario: Same notes in every frame
 

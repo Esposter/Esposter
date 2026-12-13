@@ -24,6 +24,17 @@ describe(scoreMusicSegment, () => {
     expect(distance).toBeCloseTo(0);
   });
 
+  test("counts audible frames missing from the end of a render as silence", () => {
+    expect.hasAssertions();
+
+    const game = computeChromaSpectrogram(chord, LISTEN_SAMPLE_RATE);
+    const ours = computeChromaSpectrogram(chord.subarray(0, LISTEN_SAMPLE_RATE), LISTEN_SAMPLE_RATE);
+    const { distance, pitchAgreement } = scoreMusicSegment(ours, game);
+
+    expect(pitchAgreement).toBeCloseTo(ours.frameCount / game.frameCount);
+    expect(distance).toBeGreaterThan(0);
+  });
+
   test("charges a render half as loud six decibels in every band, signed under 0", () => {
     expect.hasAssertions();
 
