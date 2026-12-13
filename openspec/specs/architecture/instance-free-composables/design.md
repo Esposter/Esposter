@@ -49,4 +49,4 @@ A selector ban refuses the instance getter in every Vue package, with the messag
 ## Notes
 
 - VueUse's own mounted flag registers its hook only when an instance exists, so in a component without one it stays false for good. That is why the app keeps `useIsMounted` and does not reach for it.
-- The change shipped on the current Vue line and needs nothing from the Vapor release: it is the first phase of the [Vapor program](../../../deferred/architecture/vapor-mode-program/design.md), valid on its own merits.
+- The rule needs nothing from the Vapor release and holds on its own merits, and the [Vapor migration](../../../changes/architecture-vapor-migration/design.md) builds on it.

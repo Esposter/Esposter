@@ -4,7 +4,7 @@ Move the repository onto Vue's Vapor compilation mode one package at a time, wit
 
 ## Why now
 
-The [deferred Vapor program](../../deferred/architecture/vapor-mode-program/design.md) waited for a stable Vue 3.6, and its own revisit trigger was that the catalog reaches the 3.6 line. The line is still a release candidate, and the owner has chosen to take it: the repository already pins a Nuxt 5 nightly and tsrs and Drizzle release candidates, so a pre-release pin is the accepted practice here. The program's reasoning for waiting, that a converted tree would wait on tools still moving, is answered by keeping the virtual DOM on: no component converts until a measured gate passes.
+The Vue 3.6 line is still a release candidate, and the owner has chosen to take it: the repository already pins a Nuxt 5 nightly and tsrs and Drizzle release candidates, so a pre-release pin is the accepted practice here. The risk of a converted tree waiting on tools still moving is answered by keeping the virtual DOM on: no component converts until a measured gate passes.
 
 ## What changes
 
