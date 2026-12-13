@@ -3,8 +3,9 @@ import type { CharacterConstellationKit } from "#src/models/character/CharacterC
 import { getCharacterIdConstellationsMap } from "#src/services/character/getCharacterIdConstellationsMap";
 import { getCharacterIdDepotMap } from "#src/services/character/getCharacterIdDepotMap";
 import { readConstellationTables } from "#src/services/character/readConstellationTables";
+import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -12,6 +13,8 @@ import { computed, shallowRef } from "vue";
 // A Traveler's form has a set for each element, which a statue picks, so it has none here until one does. The table is
 // The game's own data, so a start reads it again and nothing is cleared as the session stops
 export const useWorldConstellationsStore = defineStore("world/constellations", () => {
+  const worldSessionStore = useWorldSessionStore();
+  const { runInSession } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const constellationKits = shallowRef<CharacterConstellationKit[]>([]);
   const characterIdConstellationsMap = computed(() => getCharacterIdConstellationsMap(constellationKits.value));
@@ -27,7 +30,8 @@ export const useWorldConstellationsStore = defineStore("world/constellations", (
   );
   const start = () => {
     getSynchronizedFunction(() =>
-      getResultAsync(() => readConstellationTables(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readConstellationTables(worldTablesStore.gameDataBaseUrl),
         (kits) => {
           constellationKits.value = kits;
         },

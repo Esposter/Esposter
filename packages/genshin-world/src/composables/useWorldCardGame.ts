@@ -2,7 +2,7 @@ import type { WorldCardGameOptions } from "#src/models/gcg/WorldCardGameOptions"
 
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { ref } from "vue";
 
@@ -11,7 +11,7 @@ export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewarded
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
-  const { setInventory, setWallet } = worldSessionStore;
+  const { runInSession, setInventory, setWallet } = worldSessionStore;
   const cardGameExp = ref(savedCardGameExp);
   const cardGameRewardedGameIds = ref(savedRewardedGameIds);
   // A won week game pays its reward once, its Player EXP into the card game's EXP and its Lucky Coins into the bag and
@@ -21,31 +21,36 @@ export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewarded
     const weekGame = getResidents().find((resident) => resident.weekGame?.gameId === gameId)?.weekGame;
     if (!won || !weekGame) return;
     getSynchronizedFunction(() =>
-      getResultAsync(async () => {
-        const [{ grantGcgGameReward }, { toGcgWeekGameRewards }] = await Promise.all([
-          import("#src/services/gcg/grantGcgGameReward"),
-          import("#src/services/gcg/toGcgWeekGameRewards"),
-        ]);
-        const granted = grantGcgGameReward(
-          {
-            cardGameExp: cardGameExp.value,
-            inventory: inventory.value,
-            rewardedGameIds: cardGameRewardedGameIds.value,
-            wallet: wallet.value,
-          },
-          weekGame.gameId,
-          toGcgWeekGameRewards(weekGame),
-          worldTablesStore.nameText,
-          worldTablesStore.materialDataMap,
-          worldTablesStore.itemRooms,
-        );
-        cardGameExp.value = granted.cardGameExp;
-        cardGameRewardedGameIds.value = granted.rewardedGameIds;
-        setInventory(granted.inventory);
-        setWallet(granted.wallet);
-      }).match(noop, (error) => {
-        console.error(error);
-      }),
+      runInSession(
+        async () => {
+          const [{ grantGcgGameReward }, { toGcgWeekGameRewards }] = await Promise.all([
+            import("#src/services/gcg/grantGcgGameReward"),
+            import("#src/services/gcg/toGcgWeekGameRewards"),
+          ]);
+          return grantGcgGameReward(
+            {
+              cardGameExp: cardGameExp.value,
+              inventory: inventory.value,
+              rewardedGameIds: cardGameRewardedGameIds.value,
+              wallet: wallet.value,
+            },
+            weekGame.gameId,
+            toGcgWeekGameRewards(weekGame),
+            worldTablesStore.nameText,
+            worldTablesStore.materialDataMap,
+            worldTablesStore.itemRooms,
+          );
+        },
+        (granted) => {
+          cardGameExp.value = granted.cardGameExp;
+          cardGameRewardedGameIds.value = granted.rewardedGameIds;
+          setInventory(granted.inventory);
+          setWallet(granted.wallet);
+        },
+        (error) => {
+          console.error(error);
+        },
+      ),
     )();
   };
   return { cardGameExp, cardGameRewardedGameIds, payCardGameReward };

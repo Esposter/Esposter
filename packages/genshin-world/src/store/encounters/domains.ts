@@ -62,7 +62,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
-import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -98,7 +98,7 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
   const { checkIsWorldInPlay, closeScreen } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
+  const { events, getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
   const clearedDomainIds = shallowRef<ReadonlySet<string>>(new Set());
   const random = () => kitContext.random();
   const domainChallengeLevels = computed(() => worldRecordsStore.records.domainChallengeLevels ?? {});
@@ -135,7 +135,8 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
     domainEntrance.value = landmark;
     domainSchedule.value = undefined;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readDomainSchedule(landmark)).match(
+      runInSession(
+        () => readDomainSchedule(landmark),
         (schedule) => {
           if (domainEntrance.value?.id === landmark.id) domainSchedule.value = schedule;
         },
@@ -347,21 +348,28 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
   };
   // A weekly boss's quick challenge reads its schedule, enters the tier the rank reaches and starts the fight there. It
   // Resolves whether a level was entered
-  const quickChallengeDomain = (landmark: DomainEntranceLandmark, adventureRank: number, isDomainLocked: boolean) =>
-    getResultAsync(() => readDomainSchedule(landmark)).match(
+  const quickChallengeDomain = async (
+    landmark: DomainEntranceLandmark,
+    adventureRank: number,
+    isDomainLocked: boolean,
+  ) => {
+    let isEntered = false;
+    await runInSession(
+      () => readDomainSchedule(landmark),
       (schedule) => {
         domainEntrance.value = landmark;
         domainSchedule.value = schedule;
         const dungeonId = computeWeeklyBossQuickChallengeDungeonId(schedule.levels, adventureRank, isDomainLocked);
-        if (dungeonId === undefined) return false;
+        if (dungeonId === undefined) return;
         enterDomain(dungeonId);
-        return domainArena.value !== undefined;
+        isEntered = domainArena.value !== undefined;
       },
       (error) => {
         console.error(error);
-        return false;
       },
     );
+    return isEntered;
+  };
   // A level entered from a domain's screen leaves the screen for the world, where its challenge begins at the stand-in
   // Arena
   const enterDomainLevel = (dungeonId: number) => {

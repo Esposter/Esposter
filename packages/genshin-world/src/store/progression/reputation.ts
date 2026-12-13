@@ -27,13 +27,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import {
-  getResultAsync,
-  getSynchronizedFunction,
-  InvalidOperationError,
-  Operation,
-  takeRandom,
-} from "@esposter/shared";
+import { getSynchronizedFunction, InvalidOperationError, Operation, takeRandom } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
@@ -47,7 +41,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, setWallet } = worldSessionStore;
+  const { events, getWorldNow, runInSession, setWallet } = worldSessionStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldQuestsStore = useWorldQuestsStore();
   const { acceptQuest } = worldQuestsStore;
@@ -201,12 +195,12 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
       else unpaidQuestFinishes.push(payQuestFinish);
     });
     getSynchronizedFunction(() =>
-      getResultAsync(() =>
-        Promise.all([
-          readMondstadtReputation(worldTablesStore.gameDataBaseUrl),
-          readReputationFunctionTextIds(worldTablesStore.gameDataBaseUrl),
-        ]),
-      ).match(
+      runInSession(
+        () =>
+          Promise.all([
+            readMondstadtReputation(worldTablesStore.gameDataBaseUrl),
+            readReputationFunctionTextIds(worldTablesStore.gameDataBaseUrl),
+          ]),
         ([city, functionTextIds]) => {
           reputationCity.value = city;
           reputationFunctionTextIds.value = functionTextIds;

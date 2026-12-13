@@ -46,7 +46,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -67,7 +67,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { getWorldNow, onWorldReady, setInventory } = worldSessionStore;
+  const { getWorldNow, onWorldReady, runInSession, setInventory } = worldSessionStore;
   // The regions in reach and the random draw, which the session sets as it starts
   let getRegionIds: () => string[] = getNoRegionIds;
   let random: () => number = getNoRandom;
@@ -230,7 +230,8 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
     fishingCatchAts.value = savedFishingCatchAts;
     // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
     getSynchronizedFunction(() =>
-      getResultAsync(() => readFishingProps(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readFishingProps(worldTablesStore.gameDataBaseUrl),
         (props) => {
           fishingProps.value = props;
         },
@@ -241,18 +242,18 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
     )();
     onWorldReady(() => {
       getSynchronizedFunction(() =>
-        getResultAsync(() =>
-          Promise.all([
-            readFishingPoints(worldTablesStore.gameDataBaseUrl),
-            readFishingPools(worldTablesStore.gameDataBaseUrl),
-            readFish(worldTablesStore.gameDataBaseUrl),
-            readFishBaits(worldTablesStore.gameDataBaseUrl),
-            readFishRods(worldTablesStore.gameDataBaseUrl),
-            readFishProficiencies(worldTablesStore.gameDataBaseUrl),
-            readFishRewards(worldTablesStore.gameDataBaseUrl),
-            readFishingUnlock(worldTablesStore.gameDataBaseUrl),
-          ]),
-        ).match(
+        runInSession(
+          () =>
+            Promise.all([
+              readFishingPoints(worldTablesStore.gameDataBaseUrl),
+              readFishingPools(worldTablesStore.gameDataBaseUrl),
+              readFish(worldTablesStore.gameDataBaseUrl),
+              readFishBaits(worldTablesStore.gameDataBaseUrl),
+              readFishRods(worldTablesStore.gameDataBaseUrl),
+              readFishProficiencies(worldTablesStore.gameDataBaseUrl),
+              readFishRewards(worldTablesStore.gameDataBaseUrl),
+              readFishingUnlock(worldTablesStore.gameDataBaseUrl),
+            ]),
           ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
             fishingPoints.value = points;
             fishingUnlock.value = unlock;

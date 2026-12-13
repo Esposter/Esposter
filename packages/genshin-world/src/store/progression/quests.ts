@@ -18,7 +18,7 @@ import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -31,7 +31,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events } = worldSessionStore;
+  const { events, runInSession } = worldSessionStore;
   const quests = shallowRef<Quest[]>([]);
   const questChapters = shallowRef<QuestChapter[]>([]);
   const questProgressMap = shallowRef<ReadonlyMap<string, QuestProgress>>(new Map());
@@ -102,12 +102,12 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questProgressMap.value = savedQuestProgressMap;
     events.on("questEvent", doQuestEvent);
     getSynchronizedFunction(() =>
-      getResultAsync(() =>
-        Promise.all([
-          readQuests(worldTablesStore.gameDataBaseUrl),
-          readQuestChaptersOrEmpty(worldTablesStore.gameDataBaseUrl),
-        ]),
-      ).match(
+      runInSession(
+        () =>
+          Promise.all([
+            readQuests(worldTablesStore.gameDataBaseUrl),
+            readQuestChaptersOrEmpty(worldTablesStore.gameDataBaseUrl),
+          ]),
         ([newQuests, newQuestChapters]) => {
           quests.value = newQuests;
           questChapters.value = newQuestChapters;
@@ -119,7 +119,8 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
         (newQuestTextMap) => {
           questTextMap.value = newQuestTextMap;
         },

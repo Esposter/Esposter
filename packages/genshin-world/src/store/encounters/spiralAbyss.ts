@@ -41,7 +41,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { getSynchronizedFunction, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -69,7 +69,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   const { party } = worldPartyStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
+  const { events, getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
   // The tables the entrance reads as it first opens, and holds after
   const abyssTables = shallowRef<AbyssTables>();
   const abyssPeriods = computed(() => abyssTables.value?.periods ?? []);
@@ -120,7 +120,8 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
     if (isReadingAbyssTables) return;
     isReadingAbyssTables = true;
     getSynchronizedFunction(() =>
-      getResultAsync(() => readAbyssTables(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readAbyssTables(worldTablesStore.gameDataBaseUrl),
         (tables) => {
           abyssTables.value = tables;
           abyssEntrancePeriod.value = findAbyssPeriodAt(tables.periods, openedAt);
@@ -301,6 +302,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
   // Next session's start replaces it, so it is kept until then for the save sync to read
   const stop = () => {
     areaId = "";
+    isReadingAbyssTables = false;
     abyssEntrancePeriod.value = undefined;
     abyssPendingChoice.value = undefined;
     abyssArena.value = undefined;

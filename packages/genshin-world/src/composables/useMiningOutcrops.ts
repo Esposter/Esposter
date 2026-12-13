@@ -20,7 +20,6 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -47,7 +46,7 @@ export const useMiningOutcrops = ({
   const { checkIsWorldInPlay } = worldScreenStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { getWorldNow } = worldSessionStore;
+  const { getWorldNow, runInSession } = worldSessionStore;
   // Each region's places, read as the world loads it. A region no publish wrote holds none, so it draws none
   const placesMap = shallowRef(new Map<string, GatheringPlace[]>());
   const requestedRegionIds = new Set<string>();
@@ -62,7 +61,8 @@ export const useMiningOutcrops = ({
       if (requestedRegionIds.has(regionId)) continue;
       requestedRegionIds.add(regionId);
       requests.push(
-        getResultAsync(() => readMiningOutcropPlaces(worldTablesStore.gameDataBaseUrl, regionId)).match(
+        runInSession(
+          () => readMiningOutcropPlaces(worldTablesStore.gameDataBaseUrl, regionId),
           (places) => {
             placesMap.value = new Map([...placesMap.value, [regionId, places]]);
           },

@@ -22,7 +22,7 @@ import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
@@ -39,7 +39,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldFriendshipStore = useWorldFriendshipStore();
   const worldPartyStore = useWorldPartyStore();
-  const { getWorldNow, setInventory, setWallet } = worldSessionStore;
+  const { getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
   const mailData = shallowRef<{
     birthdayMailIds: ReadonlySet<number>;
@@ -48,40 +48,36 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     textMap: TextChunk;
   }>();
   const isBagFull = ref(false);
-  // The load in flight, which a stop retires, so a load the session outlived returns without reading the session it
-  // Stopped
-  let loading: symbol | undefined;
 
   const start = (savedMails: MailSave[], savedTravelerBirthday?: TravelerBirthdaySave) => {
     mails.value = savedMails;
     // The load waits for the world to be ready, and a stop before then retires it with the session's callbacks
     worldSessionStore.onWorldReady(() => {
       const { gameDataBaseUrl, language } = worldTablesStore;
-      const load = Symbol("mail load");
-      loading = load;
       getSynchronizedFunction(() =>
-        getResultAsync(async () => {
-          const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
-          const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
-          const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
-          const [mailRows, maxMailCount, textMap] = await Promise.all([
-            readMailRows(gameDataBaseUrl, [...mailIds]),
-            readMailMaxCount(gameDataBaseUrl),
-            readMailText(gameDataBaseUrl, language),
-          ]);
-          if (loading !== load) return;
-          const now = getWorldNow();
-          const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
-          mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
-          mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
-        }).match(noop, (error) => {
-          if (loading === load) console.error(error);
-        }),
+        runInSession(
+          async () => {
+            const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
+            const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
+            const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
+            const [mailRows, maxMailCount, textMap] = await Promise.all([
+              readMailRows(gameDataBaseUrl, [...mailIds]),
+              readMailMaxCount(gameDataBaseUrl),
+              readMailText(gameDataBaseUrl, language),
+            ]);
+            return { birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap };
+          },
+          ({ birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap }) => {
+            const now = getWorldNow();
+            const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
+            mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
+            mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
+          },
+        ),
       )();
     });
   };
   const stop = () => {
-    loading = undefined;
     mails.value = [];
     mailData.value = undefined;
     isBagFull.value = false;

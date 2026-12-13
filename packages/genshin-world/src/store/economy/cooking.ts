@@ -17,20 +17,12 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 const createCookingProgress = (): CookingProgress => ({ learnedRecipeIds: [], proficiencies: {} });
-// A read that fails is logged and left unset
-const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
-  getSynchronizedFunction(() =>
-    getResultAsync(readTable).match(setTable, (error) => {
-      console.error(error);
-    }),
-  )();
-};
 // The cooking recipes and the stove's place in Mondstadt, each
 // Read from the hosted game data once the world is ready, with the progress the save holds: the recipes learned and
 // The proficiency in each, and the processing jobs running. The bag's use of an instruction item and the stove's prompt
@@ -42,6 +34,11 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
+  const { runInSession } = worldSessionStore;
+  // A read that fails is logged and left unset
+  const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
+    getSynchronizedFunction(() => runInSession(readTable, setTable))();
+  };
   const worldTablesStore = useWorldTablesStore();
   const cookingProgress = shallowRef<CookingProgress>(createCookingProgress());
   const processingJobs = shallowRef<Record<number, ProcessingJob>>({});

@@ -30,7 +30,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 import { defineStore } from "pinia";
@@ -46,7 +46,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
+  const { events, getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
   // The drops lying in the world, which each defeated enemy's are placed among, and how many drops the page has placed,
   // Which numbers the next ones
   const worldDrops = shallowRef<WorldDrop[]>([]);
@@ -258,12 +258,12 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     });
     worldSessionStore.onWorldReady(() => {
       getSynchronizedFunction(() =>
-        getResultAsync(() =>
-          Promise.all([
-            readMondstadtGatheringPlaces(worldTablesStore.gameDataBaseUrl),
-            readGatheringItems(worldTablesStore.gameDataBaseUrl),
-          ]),
-        ).match(
+        runInSession(
+          () =>
+            Promise.all([
+              readMondstadtGatheringPlaces(worldTablesStore.gameDataBaseUrl),
+              readGatheringItems(worldTablesStore.gameDataBaseUrl),
+            ]),
           ([places, items]) => {
             gatheringItems.value = items;
             gatheringPlaces.value = places;

@@ -23,7 +23,7 @@ import { readAbyssPeriods } from "#src/services/spiralAbyss/readAbyssPeriods";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { useWorldSpiralAbyssStore } from "#src/store/encounters/spiralAbyss";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
@@ -126,6 +126,36 @@ describe(useWorldSpiralAbyssStore, () => {
 
     expect(readAbyssPeriods).toHaveBeenCalledExactlyOnceWith(worldTablesStore.gameDataBaseUrl);
     expect(readAbyssFloorRewards).toHaveBeenCalledExactlyOnceWith(worldTablesStore.gameDataBaseUrl);
+  });
+
+  test("a tables read the stopped session dropped does not hold back the read of the session that restarts the store", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession(
+      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
+      { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
+    );
+    startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
+    const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
+    const { openAbyssEntrance, start, stop } = worldSpiralAbyssStore;
+    const periodsRead = Promise.withResolvers<AbyssPeriod[]>();
+    vi.mocked(readAbyssPeriods).mockReturnValueOnce(periodsRead.promise);
+    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    openAbyssEntrance();
+    worldSessionStore.stop();
+    stop();
+    periodsRead.resolve([period]);
+    await flushReads();
+
+    restartTestWorldSession(
+      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
+      { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
+    );
+    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    openAbyssEntrance();
+    await flushReads();
+
+    expect(readAbyssPeriods).toHaveBeenCalledTimes(2);
   });
 
   test("a Moon Spire chamber's clear is recorded in its period's cycle, and its period's group pays", async () => {

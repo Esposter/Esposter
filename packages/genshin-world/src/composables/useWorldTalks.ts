@@ -33,7 +33,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -82,7 +82,7 @@ export const useWorldTalks = ({
   const { questProgressMap, questsInProgress, questsOffered, questTextMap } = storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events } = worldSessionStore;
+  const { events, runInSession } = worldSessionStore;
   const talk = shallowRef<Talk>();
   // The game of the card game the resident's talk offers a duel of, if it offers one, and the game being played now
   const talkDuelGameId = shallowRef<number>();
@@ -99,14 +99,16 @@ export const useWorldTalks = ({
   // A talk need them only once the player is in the world, so the first frame does not wait on them
   worldSessionStore.onWorldReady(() => {
     getSynchronizedFunction(() =>
-      getResultAsync(async () => {
-        const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
-          import("#src/services/gcg/findGcgTalkDuelGameId"),
-          import("#src/services/gcg/readGcgLevels"),
-        ]);
-        gcgDuelRule.value = findDuelGameId;
-        return readGcgLevels(worldTablesStore.gameDataBaseUrl);
-      }).match(
+      runInSession(
+        async () => {
+          const [{ findGcgTalkDuelGameId: findDuelGameId }, { readGcgLevels }] = await Promise.all([
+            import("#src/services/gcg/findGcgTalkDuelGameId"),
+            import("#src/services/gcg/readGcgLevels"),
+          ]);
+          // The duel rule is the module's own function, the same in every session, so this write needs no session check
+          gcgDuelRule.value = findDuelGameId;
+          return readGcgLevels(worldTablesStore.gameDataBaseUrl);
+        },
         (newGcgLevels) => {
           gcgLevels.value = newGcgLevels;
         },
@@ -116,7 +118,8 @@ export const useWorldTalks = ({
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() => readStandingTalks(worldTablesStore.gameDataBaseUrl)).match(
+      runInSession(
+        () => readStandingTalks(worldTablesStore.gameDataBaseUrl),
         (newStandingTalks) => {
           standingTalks.value = newStandingTalks;
         },
@@ -126,9 +129,8 @@ export const useWorldTalks = ({
       ),
     )();
     getSynchronizedFunction(() =>
-      getResultAsync(() =>
-        StandingTalkTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
-      ).match(
+      runInSession(
+        () => StandingTalkTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
         (newStandingTalkTextMap) => {
           standingTalkTextMap.value = newStandingTalkTextMap;
         },
@@ -139,7 +141,8 @@ export const useWorldTalks = ({
     )();
   });
   getSynchronizedFunction(() =>
-    getResultAsync(() => readResidentBodies(worldTablesStore.gameDataBaseUrl)).match(
+    runInSession(
+      () => readResidentBodies(worldTablesStore.gameDataBaseUrl),
       (newResidentBodies) => {
         residentBodies.value = newResidentBodies;
       },

@@ -44,7 +44,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldStatuesStore } from "#src/store/world/statues";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -88,7 +88,7 @@ export const useWorldOutcrops = ({
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
-  const { events, setInventory, setWallet } = worldSessionStore;
+  const { events, runInSession, setInventory, setWallet } = worldSessionStore;
   const { getWorldNow } = worldSessionStore;
   const outcrops = shallowRef<Outcrop[]>([]);
   // Every loaded region's places in one list, and the region each place stands in, as the places' ids are the map's own
@@ -111,7 +111,8 @@ export const useWorldOutcrops = ({
       const regionKey: `leyLine/regions/${string}` = `leyLine/regions/${cityId}`;
       if (checkIsGameDataKey(regionKey))
         getSynchronizedFunction(() =>
-          getResultAsync(() => readOutcropRegion(worldTablesStore.gameDataBaseUrl, regionKey)).match(
+          runInSession(
+            () => readOutcropRegion(worldTablesStore.gameDataBaseUrl, regionKey),
             ({ kinds }) => {
               kindRulesMap.value = new Map([...kindRulesMap.value, [regionId, kinds]]);
             },
