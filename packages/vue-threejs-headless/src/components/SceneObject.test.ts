@@ -1,11 +1,9 @@
 // @vitest-environment happy-dom
 // @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the `experimentalVapor` flag once a released
 // Vapor-capable test-utils mounts a native Vapor root (architecture-vapor-migration task 7.4)
-import type { WebGPURenderer } from "three/webgpu";
-
 import SceneObjectHost from "#src/components/SceneObjectHost.test.vue";
-import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { flushPromises, mount } from "@vue/test-utils";
+import { mountSceneHost } from "#src/services/mountSceneHost.test";
+import { flushPromises } from "@vue/test-utils";
 import { BoxGeometry, Group, InstancedMesh, Mesh, MeshBasicMaterial } from "three/webgpu";
 import { assert, describe, expect, test } from "vitest";
 import { nextTick } from "vue";
@@ -16,12 +14,7 @@ describe("sceneObject", () => {
 
     const meshes = [new Mesh(), new Mesh(), new Mesh()];
     const entries = meshes.map((object, index) => ({ key: `${index}`, object }));
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, entries },
-    });
-    await flushPromises();
+    const { wrapper } = await mountSceneHost(SceneObjectHost, { entries });
 
     await wrapper.setProps({ entries: entries.toReversed() });
     await nextTick();
@@ -44,18 +37,12 @@ describe("sceneObject", () => {
     // Upstream: tres #72, #446.
     const group = new Group();
     const instances = new InstancedMesh(new BoxGeometry(), new MeshBasicMaterial(), 0);
-    const renderer = createFakeRenderer();
-    mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: {
-        createRenderer: () => renderer as unknown as WebGPURenderer,
-        entries: [
-          { key: "", object: group },
-          { key: " ", object: instances },
-        ],
-      },
+    await mountSceneHost(SceneObjectHost, {
+      entries: [
+        { key: "", object: group },
+        { key: " ", object: instances },
+      ],
     });
-    await flushPromises();
 
     expect(group.parent).not.toBeNull();
     expect(instances.parent).not.toBeNull();
@@ -65,12 +52,7 @@ describe("sceneObject", () => {
     expect.hasAssertions();
 
     const mesh = new Mesh();
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, mesh, visible: true },
-    });
-    await flushPromises();
+    const { wrapper } = await mountSceneHost(SceneObjectHost, { mesh, visible: true });
     assert.exists(mesh.parent);
 
     await wrapper.setProps({ visible: false });
@@ -86,18 +68,12 @@ describe("sceneObject", () => {
     const hidden = new Mesh();
     hidden.visible = false;
     const shown = new Mesh();
-    const renderer = createFakeRenderer();
-    mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: {
-        createRenderer: () => renderer as unknown as WebGPURenderer,
-        entries: [
-          { key: "", object: hidden },
-          { key: " ", object: shown },
-        ],
-      },
+    await mountSceneHost(SceneObjectHost, {
+      entries: [
+        { key: "", object: hidden },
+        { key: " ", object: shown },
+      ],
     });
-    await flushPromises();
 
     expect(hidden.visible).toBe(false);
     expect(shown.visible).toBe(true);
@@ -108,12 +84,7 @@ describe("sceneObject", () => {
 
     const first = new Mesh();
     const second = new Mesh();
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, mesh: first, visible: true },
-    });
-    await flushPromises();
+    const { wrapper } = await mountSceneHost(SceneObjectHost, { mesh: first, visible: true });
     assert.exists(first.parent);
 
     await wrapper.setProps({ mesh: second });
@@ -130,17 +101,7 @@ describe("sceneObject", () => {
 
     // Upstream: tres #791.
     const mesh = new Mesh();
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneObjectHost, {
-      experimentalVapor: true,
-      props: {
-        createRenderer: () => renderer as unknown as WebGPURenderer,
-        mesh,
-        position: [0, 0, 0.1],
-        visible: true,
-      },
-    });
-    await flushPromises();
+    const { wrapper } = await mountSceneHost(SceneObjectHost, { mesh, position: [0, 0, 0.1], visible: true });
 
     expect(mesh.position.toArray()).toStrictEqual([0, 0, 0.1]);
 

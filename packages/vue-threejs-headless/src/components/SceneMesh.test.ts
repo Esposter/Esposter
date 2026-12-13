@@ -1,12 +1,10 @@
 // @vitest-environment happy-dom
 // @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the `experimentalVapor` flag once a released
 // Vapor-capable test-utils mounts a native Vapor root (architecture-vapor-migration task 7.4)
-import type { WebGPURenderer } from "three/webgpu";
-
 import SceneMeshHost from "#src/components/SceneMeshHost.test.vue";
-import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
-import { flushPromises, mount } from "@vue/test-utils";
-import { BoxGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three/webgpu";
+import { getDrawnMesh } from "#src/services/getDrawnMesh.test";
+import { mountSceneHost } from "#src/services/mountSceneHost.test";
+import { BoxGeometry, MeshBasicMaterial, MeshStandardMaterial } from "three/webgpu";
 import { assert, describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
@@ -14,23 +12,12 @@ describe("sceneMesh", () => {
   test("a change of user data alone keeps the geometry and material its child pieces set", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: {
-        createRenderer: () => renderer as unknown as WebGPURenderer,
-        hasParts: true,
-        show: true,
-        userData: { surface: "surface" },
-      },
+    const { renderer, wrapper } = await mountSceneHost(SceneMeshHost, {
+      hasParts: true,
+      show: true,
+      userData: { surface: "surface" },
     });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const mesh = getDrawnMesh(renderer);
 
     await wrapper.setProps({ userData: { surface: "next" } });
     await nextTick();
@@ -44,18 +31,8 @@ describe("sceneMesh", () => {
   test("a mesh piece disposes the default geometry and material it makes for itself when it unmounts", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const { renderer, wrapper } = await mountSceneHost(SceneMeshHost, { show: true });
+    const mesh = getDrawnMesh(renderer);
     assert.instanceOf(mesh.material, MeshBasicMaterial);
     const disposedGeometry = vi.spyOn(mesh.geometry, "dispose");
     const disposedMaterial = vi.spyOn(mesh.material, "dispose");
@@ -74,18 +51,8 @@ describe("sceneMesh", () => {
     const material = new MeshBasicMaterial();
     const geometryDisposed = vi.spyOn(geometry, "dispose");
     const materialDisposed = vi.spyOn(material, "dispose");
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, geometry, material, show: true },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const { renderer, wrapper } = await mountSceneHost(SceneMeshHost, { geometry, material, show: true });
+    const mesh = getDrawnMesh(renderer);
 
     expect(mesh.geometry).toBe(geometry);
     expect(mesh.material).toBe(material);
@@ -104,18 +71,8 @@ describe("sceneMesh", () => {
     const material = new MeshBasicMaterial();
     const geometryDisposed = vi.spyOn(geometry, "dispose");
     const materialDisposed = vi.spyOn(material, "dispose");
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, geometry, material, show: true },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const { renderer, wrapper } = await mountSceneHost(SceneMeshHost, { geometry, material, show: true });
+    const mesh = getDrawnMesh(renderer);
 
     await wrapper.setProps({ geometry: undefined, material: undefined });
     await nextTick();
@@ -129,18 +86,8 @@ describe("sceneMesh", () => {
   test("a mesh piece casts and receives the shadows it is told to, and neither by default", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
-    mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, isCastingShadow: true, show: true },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const { renderer } = await mountSceneHost(SceneMeshHost, { isCastingShadow: true, show: true });
+    const mesh = getDrawnMesh(renderer);
 
     expect(mesh.castShadow).toBe(true);
     expect(mesh.receiveShadow).toBe(false);
@@ -150,18 +97,8 @@ describe("sceneMesh", () => {
     expect.hasAssertions();
 
     const userData = { surface: "surface" };
-    const renderer = createFakeRenderer();
-    mount(SceneMeshHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, userData },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
+    const { renderer } = await mountSceneHost(SceneMeshHost, { show: true, userData });
+    const mesh = getDrawnMesh(renderer);
 
     expect(mesh.userData).toBe(userData);
   });
