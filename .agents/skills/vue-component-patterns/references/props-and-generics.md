@@ -52,6 +52,8 @@ interface Props {
 const { isInteractive = true } = defineProps<Props>(); // boolean at runtime
 ```
 
+A Boolean prop with no default reads `false` when the parent gives none, so a prop that must tell absent from false declares `undefined` as its default: `const { isVisible = undefined } = defineProps<Props>();`. The default is an own property of the prop's options, so the absent value stays `undefined` (`packages/vue-threejs-headless/src/components/SceneObject.vue` reads its visibility this way).
+
 A **derived/computed** value still fits the literal type as long as it can only be the default or its opposite — map the default branch to `undefined` instead of widening to `boolean`:
 
 ```vue
