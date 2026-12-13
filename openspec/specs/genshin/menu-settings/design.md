@@ -30,7 +30,7 @@ flowchart TD
 
 - One key, `genshin-settings`, holds one JSON object of the settings' fields: the language, the quality tier, the three volume levels, the two sensitivities, the default distance and the slope pitch.
 - A read parses the text and checks the object against one schema, whose ranges are the constants' ranges. Text that does not parse is logged. An object the schema refuses is read as no stored settings, so the whole object falls back to the defaults. A missing field takes its own default.
-- The defaults are the constants': the quality tier High, the three volumes at 10, English, and the follow camera's provisional camera values. The world starts from the host's language and tier instead.
+- The defaults are the constants': the quality tier High, the three volumes at 10, English, and the follow camera's provisional camera values. The world starts from the host's language and tier instead, when its settings store is first made; a later mount keeps those first values until the [roadmap](../../../changes/genshin-roadmap/tasks.md) item on the host's defaults is decided.
 - Systems that start outside the screen take a one-off read of the key with no listening for changes: the follow camera, the login's music and door sound, and the Oculus chime. They use the constants' defaults, not the host's.
 
 ## Decisions
