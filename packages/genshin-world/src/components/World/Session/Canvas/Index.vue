@@ -11,7 +11,9 @@ import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { PartyHealthChange } from "#src/models/party/PartyHealthChange";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
+import type { WorldTables } from "#src/models/world/WorldTables";
 import type { ShallowRef } from "vue";
+import type { SceneContext } from "vue-threejs-headless";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
 import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
@@ -21,8 +23,6 @@ import WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeCameraRotation } from "#src/services/scene/computeCameraRotation";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
-import { useWorldTablesStore } from "#src/store/session/tables";
-import { storeToRefs } from "pinia";
 import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
 
@@ -31,17 +31,29 @@ type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
 // Windrise is the scene the ground, landmarks and enemies are drawn in.
 // Those children use the renderer's context, so they mount only inside it.
 // Its refs are the session's, which reads the scene's parts through them
-interface Props extends Pick<
-  WorldScreenProps,
-  | "cameraPose"
-  | "createTerrainWorker"
-  | "devRegistry"
-  | "heldMinutes"
-  | "isPaused"
-  | "isTuning"
-  | "regionDataBaseUrl"
-  | "sceneExportBaseUrl"
-> {
+interface Props
+  extends
+    Pick<
+      WorldScreenProps,
+      | "cameraPose"
+      | "createTerrainWorker"
+      | "devRegistry"
+      | "gameDataBaseUrl"
+      | "heldMinutes"
+      | "isPaused"
+      | "isTuning"
+      | "regionDataBaseUrl"
+      | "sceneExportBaseUrl"
+    >,
+    Pick<
+      WorldTables,
+      | "adventureRankTables"
+      | "catalogue"
+      | "characterIdPackReaderMap"
+      | "enemyTables"
+      | "frostbearingTreePlaces"
+      | "windriseData"
+    > {
   activeCharacterId: WindriseProps["activeCharacterId"];
   bossDefeatMap: WindriseProps["bossDefeatMap"];
   bountyTrailEnds: WindriseProps["bountyTrailEnds"];
@@ -97,6 +109,7 @@ const emit = defineEmits<{
   clearCamp: [camp: ClearedCamp];
   clearKitEffects: [];
   coldDamage: [damage: number];
+  context: [context: null | SceneContext];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];
@@ -115,16 +128,6 @@ const emit = defineEmits<{
   triggerHealthChange: [change: PartyHealthChange];
   triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
-const worldTablesStore = useWorldTablesStore();
-const {
-  adventureRankTables,
-  catalogue,
-  characterIdPackReaderMap,
-  enemyTables,
-  frostbearingTreePlaces,
-  gameDataBaseUrl,
-  windriseData,
-} = storeToRefs(worldTablesStore);
 const cameraRotation = computed(() => cameraPose && computeCameraRotation(cameraPose));
 </script>
 
@@ -136,7 +139,11 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
     :render-mode="isPaused ? 'manual' : 'always'"
     @error="(error) => emit('error', error)"
   >
-    <WorldSessionLoop @before-loop="(clock) => emit('beforeLoop', clock)" @loop="(clock) => emit('loop', clock)" />
+    <WorldSessionLoop
+      @before-loop="(clock) => emit('beforeLoop', clock)"
+      @context="(sceneContext) => emit('context', sceneContext)"
+      @loop="(clock) => emit('loop', clock)"
+    />
     <ScenePerspectiveCamera
       v-if="cameraPose && cameraRotation"
       :far="2000"

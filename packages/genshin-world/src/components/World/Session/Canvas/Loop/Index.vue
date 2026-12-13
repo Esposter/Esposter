@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import type { SceneClock } from "vue-threejs-headless";
+import type { SceneClock, SceneContext } from "vue-threejs-headless";
 
 import { BEFORE_LOOP_FRAME_PRIORITY } from "#src/services/constants";
-import { useWorldCameraStore } from "#src/store/session/camera";
 import { onUnmounted } from "vue";
 import { useSceneContext, useSceneFrame, useSceneFrameDrawn } from "vue-threejs-headless";
 
-const emit = defineEmits<{ beforeLoop: [clock: SceneClock]; loop: [clock: SceneClock] }>();
-// The canvas's context is handed to the camera as this child mounts, the first child a canvas mounts once its renderer
-// Is ready, and cleared as it unmounts
-const worldCameraStore = useWorldCameraStore();
-const { setContext } = worldCameraStore;
-setContext(useSceneContext());
+const emit = defineEmits<{
+  beforeLoop: [clock: SceneClock];
+  context: [context: null | SceneContext];
+  loop: [clock: SceneClock];
+}>();
+// The canvas's context is handed up as this child mounts, the first child a canvas mounts once its renderer is ready,
+// And taken back as it unmounts, since this component reads no store
+emit("context", useSceneContext());
 onUnmounted(() => {
-  setContext(null);
+  emit("context", null);
 });
 // The canvas's frame events: `beforeLoop` ahead of every frame's steps, and `loop` once each frame is drawn
 useSceneFrame((clock) => {

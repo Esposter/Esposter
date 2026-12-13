@@ -795,10 +795,16 @@ startShortcutWheel(inputState);
 onUnmounted(stopShortcutWheel);
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
-// The camera the world is drawn through, which its canvas's loop hands the store as it mounts, and which the session
+// The camera the world is drawn through, whose scene context its canvas hands up as it mounts, and which the session
 // Starts at the origin it is drawn from and the pause it lifts
 const worldCameraStore = useWorldCameraStore();
-const { getCamera, readCameraPosition, start: startCamera, stop: stopCamera } = worldCameraStore;
+const {
+  getCamera,
+  readCameraPosition,
+  setContext: setCameraContext,
+  start: startCamera,
+  stop: stopCamera,
+} = worldCameraStore;
 startCamera(origin, checkIsPaused);
 onUnmounted(stopCamera);
 const { hudFrame, mapCamera } = useWorldHudFrame({
@@ -856,18 +862,24 @@ useWorldSaveSync({
   <div ref="worldScreen" class="world-screen">
     <WorldSessionCanvas
       :active-character-id
+      :adventure-rank-tables
       :boss-defeat-map
       :bounty-trail-ends
       :camera-pose
       :canvas-dpr
+      :catalogue
       :character-body
+      :character-id-pack-reader-map
       :create-terrain-worker
       :dev-registry
       :elemental-sight
       :enemy-respawn-map
+      :enemy-tables
       :fighting-camps
       :fishing-props
       :fishing-scene
+      :frostbearing-tree-places
+      :game-data-base-url
       :get-anti-cold-ratio
       :get-current-ground-height
       :get-ground-height
@@ -901,6 +913,7 @@ useWorldSaveSync({
       :standing-mining-outcrops
       :trounce-blossoms
       :unfound-oculus-places
+      :windrise-data
       :world-level
       :world-quality-tier
       @before-loop="(frame) => stepFrame(frame)"
@@ -909,6 +922,7 @@ useWorldSaveSync({
       @clear-camp="(camp) => events.emit('clearCamp', camp)"
       @clear-kit-effects="clearKitEffects()"
       @cold-damage="(damage) => coldDamageParty(damage)"
+      @context="(sceneContext) => setCameraContext(sceneContext)"
       @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
       @drown="respawnParty()"
       @enter-combat="events.emit('enterCombat')"

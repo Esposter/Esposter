@@ -5,8 +5,9 @@ import { defineStore } from "pinia";
 import { Vector3 } from "three";
 import { shallowRef, watch } from "vue";
 
-// The camera the world is drawn through. Its canvas's loop hands it the scene context as it mounts, and the features
-// That project through the camera, or read where it stands in world metres, read it from here. It is the session's:
+// The camera the world is drawn through. The session root hands it the scene context its canvas emits as it mounts, and
+// The features that project through the camera, or read where it stands in world metres, read it from here. It is the
+// Session's:
 // The context is cleared as the session stops, and the origin and the pause are read as each session starts, so a
 // Second session takes the values its own host gives it
 export const useWorldCameraStore = defineStore("world/camera", () => {
