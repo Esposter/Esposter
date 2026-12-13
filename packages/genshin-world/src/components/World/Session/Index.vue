@@ -15,7 +15,6 @@ import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
-import MenuTime from "#src/components/Menu/Time/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
@@ -41,6 +40,7 @@ import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionShortcutWheel from "#src/components/World/Session/ShortcutWheel/Index.vue";
 import WorldSessionSpiralAbyss from "#src/components/World/Session/SpiralAbyss/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
+import WorldSessionTime from "#src/components/World/Session/Time/Index.vue";
 import WorldSessionTip from "#src/components/World/Session/Tip/Index.vue";
 import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
@@ -1125,16 +1125,11 @@ useWorldSaveSync({
       <template #[ScreenKind.PaimonsBargains]>
         <WorldSessionShopBargains />
       </template>
-      <!-- The Time screen dials the hour and confirming sets the world's clock to it, from which the world runs on -->
       <template v-if="windrise" #[ScreenKind.Time]>
-        <MenuTime
-          v-model:is-storm-restored="isStormRestored"
-          :clock-minutes="windrise.gameClock.minutes"
-          :game-text
-          @close="closeScreen()"
+        <WorldSessionTime
+          :windrise
           @confirm="(minutes) => {
             if (windrise) windrise.gameClock.minutes = minutes;
-            closeScreen();
           }"
         />
       </template>
