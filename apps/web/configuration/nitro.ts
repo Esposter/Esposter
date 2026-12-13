@@ -6,6 +6,7 @@ import { TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
 import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
 import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
 import { getEnvironmentWrangler } from "#configuration/wrangler";
+import { Environment } from "#shared/models/environment/Environment";
 import { GENSHIN_REGION_DATA_BASE_URL } from "#shared/services/genshin/constants";
 import { PDF_CMAP_BASE_URL, PDF_STANDARD_FONT_DATA_BASE_URL, PDF_WASM_BASE_URL } from "#src/services/pdf/constants";
 import { readdir, stat } from "node:fs/promises";
@@ -25,7 +26,14 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
   // Environment alone: wrangler refuses `env` blocks in a configuration a tool generated. The app's stateful half is
   // The realtime Worker's Durable Objects, which the bindings in `wrangler.ts` reach by that Worker's script name
   cloudflare: {
-    wrangler: { compatibility_date: compatibilityDate, ...getEnvironmentWrangler(getCloudflareEnvironment()) },
+    wrangler: {
+      compatibility_date: compatibilityDate,
+      // @TODO: https://github.com/unjs/env-runner/pull/114 — drop the flag once an env-runner release loads the dev
+      // Worker's entry on the new registry. Nitro's dev runner asks for `compatibilityDate: "latest"`, the installed
+      // Workerd's own date, past 2026-11-17, where workerd defaults to the new registry and the loader fails on it
+      ...(process.env.NODE_ENV === Environment.Development ? { compatibility_flags: ["legacy_module_registry"] } : {}),
+      ...getEnvironmentWrangler(getCloudflareEnvironment()),
+    },
   },
   // A package resolves the build the Workers runtime runs, as wrangler's own bundler resolves it: a Worker is a web
   // Runtime, so a package's browser build is taken over its Node one. The preset names `workerd` and `worker` alone, so
