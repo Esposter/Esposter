@@ -14,14 +14,14 @@ Left out, no call site: on-demand render mode, orthographic cameras, pointer eve
 
 ## Components
 
-Every prop is optional, and an absent one is the package's default. The defaults are the ones the five real canvas hosts share, so a host states only what differs. The composable's defaults live in one place: `createDefaultRenderer`, the render mode and the error sink in `useSceneCanvas`.
+Every option of `SceneCanvas` is optional, and an absent one is the package's default. Of the pieces, only `SceneObject` and `SceneRoot` require their `object`; every other prop is optional, and an absent one keeps the piece's default, or for a host's object the visibility it was made with. The defaults are the ones the five real canvas hosts share, so a host states only what differs. The composable's defaults live in one place: `createDefaultRenderer`, the render mode and the error sink in `useSceneCanvas`.
 
 | Component                | Props (default when absent)                                                                                                                                                                                 | What it does                                                                                                                                                                                                               |
 | :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `SceneCanvas`            | `renderMode` (`always`), `pixelRatio` (the device's), `clearAlpha` (1, opaque), `hasShadows` (off), `toneMapping` (the default renderer's ACES Filmic), `createRenderer` (the WebGPU default, multisampled) | Owns the `<canvas>`, calls `useSceneCanvas`, renders its slot once ready, emits `ready`, exposes `context`.                                                                                                                |
-| `SceneGroup`             | the transform props                                                                                                                                                                                         | A group, provided to the pieces beneath it.                                                                                                                                                                                |
-| `SceneObject`            | `object` (required; a ref or getter may yield it once it arrives), the transform props                                                                                                                      | Attaches a host's own object, the replacement for `<primitive>`.                                                                                                                                                           |
-| `SceneMesh`              | `geometry` and `material` (absent, a child piece supplies them), the transform props                                                                                                                        | A mesh, provided to the geometry and material beneath it.                                                                                                                                                                  |
+| `SceneGroup`             | `userData` (absent, the group's own), `isVisible` (true), the transform props                                                                                                                               | A group, provided to the pieces beneath it.                                                                                                                                                                                |
+| `SceneObject`            | `object` (required), the transform props                                                                                                                                                                    | Attaches a host's own object, the replacement for `<primitive>`. A changed `object` is attached in its place, and the one it replaces is detached.                                                                         |
+| `SceneMesh`              | `geometry` and `material` (absent, a child piece supplies them), `isCastingShadow` and `isReceivingShadow` (off), `userData` (absent, the mesh's own), the transform props                                  | A mesh, provided to the geometry and material beneath it.                                                                                                                                                                  |
 | `SceneBoxGeometry`       | `width`, `height`, `depth` (1)                                                                                                                                                                              | The box its mesh draws. A changed size rebuilds it, and the box it replaces is released at once.                                                                                                                           |
 | `SceneStandardMaterial`  | `color`                                                                                                                                                                                                     | The material its mesh draws with. The colour follows the prop on the same material.                                                                                                                                        |
 | `ScenePerspectiveCamera` | `fov` (50), `near` (0.1), `far` (2000), `lookAt`, the transform props                                                                                                                                       | A camera, active while mounted. `fov`, `near` and `far` are live: a change rebuilds the projection. Aimed once at `lookAt`, in setup, and a rotation given with a `lookAt` is not applied.                                 |
@@ -29,13 +29,13 @@ Every prop is optional, and an absent one is the package's default. The defaults
 | `SceneDirectionalLight`  | `intensity` (1), the transform props                                                                                                                                                                        | A directional light.                                                                                                                                                                                                       |
 | `SceneRoot`              | `object` (required)                                                                                                                                                                                         | Makes an object other than the canvas's scene the parent its pieces attach to; attaches nothing itself. A piece under it is drawn by whatever draws that object, such as the sight mask the World draws beside the canvas. |
 
-The transform props are `position`, `rotation`, `scale`, `isVisible` and `renderOrder`. The attach applies them to the piece's own object, now and on each change, so a changed prop moves the same object and never makes another. A piece is visible unless its `isVisible` is `false`. Plain props follow the same rule: a colour or an intensity changes the object it set. A camera's `lookAt` is read once, at mount, and a change to it is a new key: it is aimed once so a controller that moves the camera is not overridden by a prop re-apply.
+The transform props are `position`, `rotation`, `scale`, `isVisible` and `renderOrder`. The attach applies them to the piece's own object, now and on each change, so a changed prop moves the same object and never makes another. A piece that makes its own object is visible unless its `isVisible` is `false`. A `SceneObject` keeps its object's own visibility when `isVisible` is absent. Plain props follow the same rule: a colour or an intensity changes the object it set. A camera's `lookAt` is read once, at mount, and a change to it is a new key: it is aimed once so a controller that moves the camera is not overridden by a prop re-apply.
 
 Per-frame motion is never a template binding. A piece that moves each frame calls `useSceneFrame` and writes its object's fields, so a frame re-renders no component.
 
 `SceneCanvas` is the one component that calls `useSceneCanvas`, so it is the one that holds the context. It exposes it with `defineExpose({ context })`, which is how a parent that needs the camera or `advance` reads them. The canvas's clear alpha, `hasShadows` and tone mapping are read at mount, and its `createRenderer` too. `renderMode` and `pixelRatio` are read on each frame, so a host can switch between `always` and `manual`, and a changed pixel ratio range reaches the next frame.
 
-Errors are logged to the console by default. A failure has no `error` event, since no host needs one, and a host that needs one adds it when it does.
+`SceneCanvas` logs each failure to the console and emits it as an `error` event. The composable `useSceneCanvas` logs by default and takes an `onError` option.
 
 ## Composables
 
@@ -47,7 +47,7 @@ export interface SceneCanvasOptions {
   clearAlpha?: number | undefined; // set after the factory made the renderer; absent: 1, opaque
   onError?: ((error: unknown) => void) | undefined; // absent: logged to the console
   onReady?: (() => void) | undefined; // once, after the first drawn frame
-  pixelRatio?: readonly [min: number, max: number] | undefined; // clamped; absent: the device's own
+  pixelRatio?: MaybeRefOrGetter<readonly [min: number, max: number] | undefined> | undefined; // clamped; absent: the device's own
   renderMode?: MaybeRefOrGetter<SceneRenderMode | undefined> | undefined; // absent: always
   hasShadows?: true | undefined; // turns the shadow map on; absent leaves the factory's
   toneMapping?: ToneMapping | undefined; // set after the factory made the renderer; absent: the factory's own, ACES Filmic for the default
@@ -77,7 +77,7 @@ export const useSceneGroup: (group: Group, transform?: () => SceneTransform) => 
 export const useSceneCamera: (camera: PerspectiveCamera, transform?: () => SceneTransform) => void;
 ```
 
-The errors are named classes: `SceneParentMissingError` (a piece with no canvas or group above it, the silent inject miss of issue 107), `SceneCameraMissingError` (a frame with no camera, reported once through `onError`, issue 190), and `SceneNotReadyError` (a renderer read before its canvas is ready, or after teardown).
+The errors are named classes: `SceneParentMissingError` (a piece with no canvas or group above it, the silent inject miss of issue 107), `SceneCameraMissingError` (a frame with no camera, reported once through `onError`, issue 190), `SceneNotReadyError` (a renderer read before its canvas is ready, or after teardown), and `SceneNoAreaError` (a canvas's box has no area after layout, reported once through `onError`).
 
 ## The mount order
 
@@ -88,7 +88,7 @@ The errors are named classes: `SceneParentMissingError` (a piece with no canvas 
 3. A host torn down while `init()` is pending has its renderer disposed when `init()` settles, and no piece mounts. A host torn down otherwise disposes the renderer at once.
 4. Otherwise `isReady` becomes true, and after `nextTick` every piece has set up with a renderer. The size is the canvas's parent's content box, the observer is attached, and the first frame runs: drawn once in manual mode, or the loop starts in always mode.
 
-A manual canvas draws its owed frame on ready and on the first frame after a switch to always, and otherwise only on `advance()`. There is no timer.
+A manual canvas draws its owed frame on ready and on the first frame after a switch to always. A resize also draws at once, in either mode, and otherwise a manual canvas draws only on `advance()`. There is no timer.
 
 ## The pieces are slot children
 
@@ -211,4 +211,4 @@ The conversion rule, the owner's: no tag-for-tag translation. Each batch redesig
 4. **Keep `useSceneFrameDrawn`.** Decided: keep it, since moving the door and the spin before the draw costs one frame of lag.
 5. **A loader in the package.** Decided: no. `Gem` is its only consumer, and its loads are phase 3.
 6. **Shadows and tone mapping in the factory.** Decided: canvas props, applied after the factory, so the pilot stays shadow-free and a host's factory need not repeat them.
-7. **An error event on `SceneCanvas`.** Decided: no. No host listens to one; errors are logged by default and a host adds an event when it needs one.
+7. **An error event on `SceneCanvas`.** Decided: yes. `SceneCanvas` logs each failure and emits it as `error`, and the World canvas listens to it and passes it up to the session.

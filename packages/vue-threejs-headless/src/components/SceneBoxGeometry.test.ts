@@ -6,11 +6,38 @@ import type { WebGPURenderer } from "three/webgpu";
 import SceneBoxGeometryHost from "#src/components/SceneBoxGeometryHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
-import { BoxGeometry, Mesh } from "three/webgpu";
-import { assert, describe, expect, test, vi } from "vitest";
+import { BoxGeometry, BufferGeometry, Mesh } from "three/webgpu";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
 import { nextTick } from "vue";
 
 describe("sceneBoxGeometry", () => {
+  test("a box that unmounts leaves its mesh an empty geometry, which is disposed with the piece", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneBoxGeometryHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+    const disposed = vi.spyOn(BufferGeometry.prototype, "dispose");
+    onTestFinished(() => {
+      disposed.mockRestore();
+    });
+
+    await wrapper.setProps({ show: false });
+    await nextTick();
+
+    assert.notInstanceOf(mesh.geometry, BoxGeometry);
+    expect(disposed.mock.contexts).toContain(mesh.geometry);
+  });
+
   test("a box that unmounts disposes its geometry and empties its mesh, which no longer draws it", async () => {
     expect.hasAssertions();
 

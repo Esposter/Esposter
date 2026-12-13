@@ -1,18 +1,22 @@
 <script setup lang="ts">
 import { useSceneObject } from "#src/composables/useSceneObject";
 import { AmbientLight } from "three/webgpu";
-import { watchEffect } from "vue";
+import { watch } from "vue";
 
 interface Props {
-  intensity?: number;
+  intensity?: number | undefined;
 }
 
 const { intensity } = defineProps<Props>();
 const light = new AmbientLight(undefined, intensity);
 useSceneObject(light);
-watchEffect(() => {
-  if (intensity !== undefined) light.intensity = intensity;
-});
+watch(
+  () => intensity,
+  (nextIntensity) => {
+    if (nextIntensity !== undefined) light.intensity = nextIntensity;
+  },
+  { immediate: true },
+);
 </script>
 
 <template></template>

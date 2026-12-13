@@ -35,7 +35,7 @@ export const useSceneCanvas = (
     camera: shallowRef<PerspectiveCamera>(),
     cameras: new Set(),
     draws: [],
-    frames: new Set(),
+    frames: [],
     framesDrawn: new Set(),
   };
   const scene = new Scene();
@@ -78,7 +78,7 @@ export const useSceneCanvas = (
   onScopeDispose(() => {
     isDisposed = true;
     resizeObserver?.disconnect();
-    registry.frames.clear();
+    registry.frames = [];
     registry.framesDrawn.clear();
     registry.cameras.clear();
     registry.camera.value = undefined;

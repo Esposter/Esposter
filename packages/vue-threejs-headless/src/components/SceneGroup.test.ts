@@ -8,6 +8,7 @@ import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, Mesh, MeshStandardMaterial } from "three/webgpu";
 import { assert, describe, expect, test } from "vitest";
+import { nextTick } from "vue";
 
 describe("sceneGroup", () => {
   test("a mesh nested in a group attaches to it, and the pieces under the mesh set its geometry and material", async () => {
@@ -52,6 +53,28 @@ describe("sceneGroup", () => {
     assert.instanceOf(mesh, Mesh);
 
     expect(mesh.parent?.userData).toStrictEqual(userData);
+  });
+
+  test("a group follows a change of the user data it is given", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneGroupHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, userData: { family: "ground" }, width: 1 },
+    });
+    await flushPromises();
+
+    await wrapper.setProps({ userData: { family: "sky" } });
+    await nextTick();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.parent?.userData).toStrictEqual({ family: "sky" });
   });
 
   test("a group and the mesh under it are drawn when no isVisible prop is given", async () => {

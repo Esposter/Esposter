@@ -14,7 +14,7 @@ const createRegistry = (camera: PerspectiveCamera): SceneRegistry => ({
   camera: shallowRef(camera),
   cameras: new Set(),
   draws: [],
-  frames: new Set(),
+  frames: [],
   framesDrawn: new Set(),
 });
 
@@ -27,13 +27,15 @@ describe(createSceneLoop, () => {
     const registry = createRegistry(new PerspectiveCamera());
     const later = vi.fn<() => void>();
     const laterEntry = { callback: later, priority: 1 };
-    registry.frames.add({
-      callback: () => {
-        registry.frames.delete(laterEntry);
+    registry.frames = [
+      {
+        callback: () => {
+          registry.frames = registry.frames.filter((entry) => entry !== laterEntry);
+        },
+        priority: 0,
       },
-      priority: 0,
-    });
-    registry.frames.add(laterEntry);
+      laterEntry,
+    ];
     const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
     const loop = createSceneLoop(
       renderer as unknown as WebGPURenderer,
@@ -87,7 +89,7 @@ describe(createSceneLoop, () => {
     const renderer = createFakeRenderer();
     const registry = createRegistry(new PerspectiveCamera());
     const deltas: number[] = [];
-    registry.frames.add({
+    registry.frames.push({
       callback: ({ delta }) => {
         deltas.push(delta);
       },

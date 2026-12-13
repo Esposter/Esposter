@@ -6,14 +6,16 @@ import { onScopeDispose, watch } from "vue";
 
 // The box the mesh above it draws. A changed size rebuilds it, and the box it replaces is released at once
 interface Props {
-  depth?: number;
-  height?: number;
-  width?: number;
+  depth?: number | undefined;
+  height?: number | undefined;
+  width?: number | undefined;
 }
 
 const { depth, height, width } = defineProps<Props>();
 const { own } = useSceneOwned();
 const mesh = injectSceneMesh();
+// The empty geometry the mesh is left with when the box unmounts. It draws nothing, and the piece owns it
+const emptyGeometry = own(new BufferGeometry());
 let geometry = new BoxGeometry(width, height, depth);
 mesh.geometry = geometry;
 // Disposes the box the piece holds when it unmounts, which is the one it last built
@@ -27,9 +29,9 @@ watch([() => width, () => height, () => depth], () => {
   geometry = new BoxGeometry(width, height, depth);
   mesh.geometry = geometry;
 });
-// The mesh is left with an empty geometry, which draws nothing, rather than the one disposed here
+// The mesh is left with the empty geometry rather than the box disposed here
 onScopeDispose(() => {
-  mesh.geometry = new BufferGeometry();
+  mesh.geometry = emptyGeometry;
 });
 </script>
 

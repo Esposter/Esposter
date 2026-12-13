@@ -35,7 +35,7 @@ Each canvas has one loop. In always mode the renderer is handed the frame functi
 - A frame reads the clock once, then runs the frame callbacks lowest priority first (0 when none is given), in registration order within a priority, then draws, then runs the after-draw callbacks. Every callback gets the same clock, which carries the canvas's active camera for the frame, undefined when none is mounted, so a callback needs no context to read the camera.
 - A replaced draw from `useSceneDraw` stands in for the default draw while its piece is mounted. A draw that returns false leaves the frame owed. Each registration is its own entry, so a draw registered by two pieces is two entries, and unmounting one piece removes only its own.
 - The ready signal fires once, after the first frame that drew. A manual canvas draws its owed frame when it becomes ready, with no timer. Switching from manual to always hands the renderer the frame, so the next tick draws the owed frame by construction.
-- A renderer that fails to be made is logged and emitted as an `error` event, so a host that waits on its canvas can move on.
+- Each failure the canvas reports is logged and emitted as an `error` event by `SceneCanvas`, so a host that waits on its canvas can move on.
 - A frame with no active camera draws nothing and reports `SceneCameraMissingError` through `onError`, once until a frame draws.
 - A frame with no area runs no callback, draws nothing and is not ready. A canvas whose box has no area is not on screen, so it runs nothing until a resize gives it area; the owed ready signal and frame then come with that first frame.
 - A frame callback that throws goes to `onError`, and the loop keeps ticking.
@@ -50,7 +50,7 @@ The wrapper `div` fills its parent by default: its width and height are 100 perc
 
 ## Ownership and teardown
 
-A piece disposes the resources it owns once, when its scope ends, through one path: `useSceneOwned`, whose `own` takes each resource the piece creates, including a geometry or material it makes for its mesh. A resource created after the piece's scope has ended is disposed at once, since nothing else would dispose it. A box piece rebuilds its geometry when its size changes, and disposes the box it replaces at that moment. A geometry piece also empties its mesh's geometry when it unmounts, so a mesh never draws a geometry that was disposed. A piece never disposes a resource it was handed, including an object a ref or getter yields, and it never clones or rewrites the object it attaches. A mesh's `geometry` and `material` props hand it resources it draws, and `SceneMesh` never disposes either; a prop withdrawn to undefined falls back to the mesh's own geometry or material, so the mesh never keeps drawing a resource it no longer holds. A mesh's `isCastingShadow` and `isReceivingShadow` flags set the mesh's shadow flags as they are given, and its `userData` record is the mesh's user data, falling back to the mesh's own when withdrawn, as a group's record is set on the group.
+A piece disposes the resources it owns once, when its scope ends, through one path: `useSceneOwned`, whose `own` takes each resource the piece creates, including a geometry or material it makes for its mesh. A resource created after the piece's scope has ended is disposed at once, since nothing else would dispose it. A box piece rebuilds its geometry when its size changes, and disposes the box it replaces at that moment. A geometry piece also leaves its mesh an empty geometry when it unmounts, which the piece owns, so a mesh never draws a geometry that was disposed. A material piece hands its mesh back the material it drew before it mounted. A piece never disposes a resource it was handed, including an object a ref or getter yields, and it never clones or rewrites the object it attaches. A mesh's `geometry` and `material` props hand it resources it draws, and `SceneMesh` never disposes either. The geometry and material the mesh makes for itself are its own, which the piece owns and disposes; a prop withdrawn to undefined falls back to the mesh's own geometry or material, so the mesh never keeps drawing a resource it no longer holds. A mesh's `isCastingShadow` and `isReceivingShadow` flags set the mesh's shadow flags as they are given, and its `userData` record is the mesh's user data, falling back to the mesh's own when withdrawn, as a group's record is set on the group.
 
 The host's teardown clears the frame lists, the cameras and the draw override, and releases the renderer: the loop is stopped and the renderer disposed, both started in one tick. A piece's teardown removes its object and disposes its owned resources. Each step is idempotent, so the two sides may run in either order. A piece's scope can end before the host's, or after it, and each resource is released once either way.
 
@@ -59,6 +59,7 @@ The host's teardown clears the frame lists, the cameras and the draw override, a
 - `SceneParentMissingError`: a piece has no canvas or group above it, or the host called a piece composable in its own setup.
 - `SceneCameraMissingError`: a frame drew with no camera mounted under the canvas.
 - `SceneNotReadyError`: a renderer was read before its canvas was ready or after the scene was torn down, or the canvas never mounted.
+- `SceneNoAreaError`: a canvas's box had no area after layout, so the canvas keeps its last size. It is reported once through `onError`.
 
 ## Decisions
 
@@ -71,3 +72,17 @@ The host's teardown clears the frame lists, the cameras and the draw override, a
 - Reproductions against TresJS itself: TresJS is removed, so each defect's regression test runs against the package only, and its failure is shown by reverting the fix.
 - Hot module reload behaviour (rule 15), which a Vite run checks, not a unit test.
 - Pointer events and raycasting, which no scene here uses, so the audit rows for them are not applicable.
+
+## Key files
+
+| File                                                                       | Role                                                                                             |
+| :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| `packages/vue-threejs-headless/src/components/SceneCanvas.vue`             | the canvas host: its wrapper and `<canvas>`, its `ready` and `error` events, and its pieces slot |
+| `packages/vue-threejs-headless/src/composables/useSceneCanvas.ts`          | the mount order, renderer init, resize observer and teardown of one canvas                       |
+| `packages/vue-threejs-headless/src/internal/services/createSceneLoop.ts`   | the frame: one clock, the frame list, the draw, the ready signal and manual advance              |
+| `packages/vue-threejs-headless/src/internal/services/attachSceneObject.ts` | the attach, detach and transform of a piece's object                                             |
+| `packages/vue-threejs-headless/src/composables/useSceneOwned.ts`           | the one path that disposes what a piece created                                                  |
+| `packages/vue-threejs-headless/src/composables/useSceneFrame.ts`           | a frame callback, kept in priority order until its piece unmounts                                |
+| `packages/vue-threejs-headless/src/components/SceneMesh.vue`               | the mesh a geometry or material piece draws into, and the pieces beneath it                      |
+| `packages/vue-threejs-headless/src/components/SceneBoxGeometry.vue`        | the box geometry a mesh draws, rebuilt on a size change                                          |
+| `packages/vue-threejs-headless/src/components/SceneStandardMaterial.vue`   | the material a mesh draws while the piece is mounted                                             |

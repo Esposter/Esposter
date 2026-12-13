@@ -104,13 +104,12 @@ export const createSceneLoop = (
         resize(size);
       });
     const clock = readClock(performance.now());
-    // A stable sort keeps the registration order within one priority, as TresJS's loop did.
-    // An entry an earlier callback removed this frame is skipped, as the live set skipped it,
-    // So no callback runs after its piece unmounted
-    for (const entry of [...registry.frames].toSorted(
-      (firstEntry, secondEntry) => firstEntry.priority - secondEntry.priority,
-    ))
-      if (registry.frames.has(entry))
+    // The frame walks the list it started with, since each change replaces the list. An entry an earlier callback
+    // Removed this frame is skipped, so no callback runs after its piece unmounted, and the list is searched only once
+    // It has been replaced
+    const { frames } = registry;
+    for (const entry of frames)
+      if (registry.frames === frames || registry.frames.includes(entry))
         runIsolated(() => {
           entry.callback(clock);
         });

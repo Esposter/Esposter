@@ -11,7 +11,7 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
-  material?: boolean | undefined;
+  material?: true | undefined;
   position?: readonly [number, number, number] | undefined;
   userData?: Record<string, unknown> | undefined;
   width: number;

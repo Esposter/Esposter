@@ -3,7 +3,7 @@ import type { Object3D } from "three/webgpu";
 import type { MaybeRefOrGetter } from "vue";
 
 import { injectSceneParent } from "#src/internal/services/injectSceneParent";
-import { onScopeDispose, toValue, watch, watchEffect } from "vue";
+import { onScopeDispose, toValue, watch } from "vue";
 
 // Attaches the object the source yields to the parent above the piece, and at the piece's scope end detaches the one
 // Attached. A source that yields a new object detaches the one it replaces, and a source yielding nothing attaches
@@ -25,14 +25,16 @@ export const attachSceneObject = (
     if (attached) parent.remove(attached);
   });
   if (transform)
-    watchEffect(() => {
-      const target = toValue(object);
-      const { isVisible, position, renderOrder, rotation, scale } = transform();
-      if (!target) return;
-      if (position) target.position.set(...position);
-      if (rotation) target.rotation.set(...rotation);
-      if (scale) target.scale.set(...scale);
-      if (isVisible !== undefined) target.visible = isVisible;
-      if (renderOrder !== undefined) target.renderOrder = renderOrder;
-    });
+    watch(
+      () => [toValue(object), transform()] as const,
+      ([target, { isVisible, position, renderOrder, rotation, scale }]) => {
+        if (!target) return;
+        if (position) target.position.set(...position);
+        if (rotation) target.rotation.set(...rotation);
+        if (scale) target.scale.set(...scale);
+        if (isVisible !== undefined) target.visible = isVisible;
+        if (renderOrder !== undefined) target.renderOrder = renderOrder;
+      },
+      { immediate: true },
+    );
 };

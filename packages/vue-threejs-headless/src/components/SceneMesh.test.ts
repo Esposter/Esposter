@@ -6,11 +6,66 @@ import type { WebGPURenderer } from "three/webgpu";
 import SceneMeshHost from "#src/components/SceneMeshHost.test.vue";
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
-import { BoxGeometry, Mesh, MeshBasicMaterial } from "three/webgpu";
+import { BoxGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three/webgpu";
 import { assert, describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
 describe("sceneMesh", () => {
+  test("a change of user data alone keeps the geometry and material its child pieces set", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        hasParts: true,
+        show: true,
+        userData: { surface: "surface" },
+      },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    await wrapper.setProps({ userData: { surface: "next" } });
+    await nextTick();
+
+    assert.instanceOf(mesh.geometry, BoxGeometry);
+    assert.instanceOf(mesh.material, MeshStandardMaterial);
+    expect(mesh.userData).toStrictEqual({ surface: "next" });
+  });
+
+  test("a mesh piece disposes the default geometry and material it makes for itself when it unmounts", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneMeshHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+    assert.instanceOf(mesh.material, MeshBasicMaterial);
+    const disposedGeometry = vi.spyOn(mesh.geometry, "dispose");
+    const disposedMaterial = vi.spyOn(mesh.material, "dispose");
+
+    await wrapper.setProps({ show: false });
+    await nextTick();
+
+    expect(disposedGeometry).toHaveBeenCalledExactlyOnceWith();
+    expect(disposedMaterial).toHaveBeenCalledExactlyOnceWith();
+  });
+
   test("a mesh piece never disposes the geometry or material it is handed", async () => {
     expect.hasAssertions();
 

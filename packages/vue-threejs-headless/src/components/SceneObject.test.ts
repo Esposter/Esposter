@@ -80,6 +80,50 @@ describe("sceneObject", () => {
     expect(mesh.parent).toBeNull();
   });
 
+  test("an object keeps the visibility it was made with when no isVisible prop is given", async () => {
+    expect.hasAssertions();
+
+    const hidden = new Mesh();
+    hidden.visible = false;
+    const shown = new Mesh();
+    const renderer = createFakeRenderer();
+    mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: {
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        entries: [
+          { key: "", object: hidden },
+          { key: " ", object: shown },
+        ],
+      },
+    });
+    await flushPromises();
+
+    expect(hidden.visible).toBe(false);
+    expect(shown.visible).toBe(true);
+  });
+
+  test("an object prop that changes attaches the object it now is, and detaches the one it was", async () => {
+    expect.hasAssertions();
+
+    const first = new Mesh();
+    const second = new Mesh();
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneObjectHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, mesh: first, visible: true },
+    });
+    await flushPromises();
+    assert.exists(first.parent);
+
+    await wrapper.setProps({ mesh: second });
+    await nextTick();
+    await flushPromises();
+
+    expect(first.parent).toBeNull();
+    assert.exists(second.parent);
+  });
+
   test("an object's transform props set its initial position, and move the same object when they change", async () => {
     expect.hasAssertions();
 

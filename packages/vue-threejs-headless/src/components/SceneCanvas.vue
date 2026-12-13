@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { SceneCanvasOptions } from "#src/models/SceneCanvasOptions";
 import type { SceneRenderMode } from "#src/models/SceneRenderMode";
 import type { ToneMapping, WebGPURenderer } from "three/webgpu";
 
@@ -7,12 +6,12 @@ import { useSceneCanvas } from "#src/composables/useSceneCanvas";
 import { useTemplateRef } from "vue";
 
 interface Props {
-  clearAlpha?: SceneCanvasOptions["clearAlpha"];
-  createRenderer?: (canvas: HTMLCanvasElement) => WebGPURenderer;
+  clearAlpha?: number | undefined;
+  createRenderer?: ((canvas: HTMLCanvasElement) => WebGPURenderer) | undefined;
   hasShadows?: true | undefined;
-  pixelRatio?: readonly [min: number, max: number];
-  renderMode?: SceneRenderMode;
-  toneMapping?: ToneMapping;
+  pixelRatio?: readonly [min: number, max: number] | undefined;
+  renderMode?: SceneRenderMode | undefined;
+  toneMapping?: ToneMapping | undefined;
 }
 
 defineSlots<{ default: () => unknown }>();
