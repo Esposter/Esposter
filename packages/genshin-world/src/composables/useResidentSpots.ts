@@ -17,7 +17,7 @@ export const useResidentSpots = (
   regionDataMap: ReadonlyMap<string, RegionData>,
   gameClock: GameClock,
   origin: Vector3,
-  getGroundHeight: (x: number, z: number) => number,
+  getGroundHeightFunction: () => (x: number, z: number) => number,
 ) => {
   const frustum = new Frustum();
   const setFrustum = createFrustumSetter();
@@ -25,11 +25,18 @@ export const useResidentSpots = (
   const shownSpots = new Map<string, ResidentSpot | undefined>();
   const visitedIds = new Set<string>();
   const residentSpots = shallowRef<ReadonlyMap<string, ResidentSpot>>(new Map());
-  // A spot's ground height is fixed by its place, so it is read once per spot rather than every frame it is tested
-  const groundHeightMap = new WeakMap<ResidentSpot, number>();
+  // A spot's ground height is fixed by its place and the ground, so it is read once per spot rather than every frame it
+  // Is tested, and again once the ground is a new one
+  let groundHeightMap = new WeakMap<ResidentSpot, number>();
+  let readGround: ((x: number, z: number) => number) | undefined;
   // The frustum is in world coordinates, as the terrain's is, so a resident's ground point is tested where it stands
   const checkIsInView = (spot: ResidentSpot): boolean => {
     const { x, z } = spot.position;
+    const getGroundHeight = getGroundHeightFunction();
+    if (getGroundHeight !== readGround) {
+      readGround = getGroundHeight;
+      groundHeightMap = new WeakMap();
+    }
     let height = groundHeightMap.get(spot);
     if (height === undefined) {
       height = getGroundHeight(x, z);

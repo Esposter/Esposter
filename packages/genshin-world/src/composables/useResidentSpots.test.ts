@@ -56,7 +56,7 @@ describe(useResidentSpots, () => {
     };
     const regionDataMap = new Map([[regionData.id, regionData]]);
     const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
-    const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => 0);
+    const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => () => 0);
     renderFrame(onBeforeRender);
 
     expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.day);

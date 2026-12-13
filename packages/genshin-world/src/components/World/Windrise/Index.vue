@@ -257,6 +257,7 @@ const {
   fishingProps,
   gameDataBaseUrl,
   getAntiColdRatio,
+  getCurrentGroundHeight,
   getGroundHeight,
   getMaxHealth,
   getPhase,
@@ -433,7 +434,7 @@ const gameClock = useWindriseSky({
   windUniforms,
 });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
-const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, getGroundHeight);
+const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, () => getCurrentGroundHeight);
 const questTargetPosition = computed(() =>
   questTargetId ? findQuestTargetPosition(regionDataMap, residentSpots.value, questTargetId) : undefined,
 );
@@ -604,7 +605,7 @@ defineExpose({
     <WorldWaterfalls :region-data-map :scene-export-map :water-uniforms />
     <WorldRivers :light-uniforms :region-data-map :scene-export-map :sky-uniforms :water-uniforms />
     <WorldLandmarks
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :hidden-kinds="hiddenLandmarkKinds"
       :kind-family-map="LandmarkKindWindrisePartFamilyMap"
       :landmark-collider
@@ -707,7 +708,7 @@ defineExpose({
     <!-- The Frostbearing Trees are stood in as well, which a witness render draws none of -->
     <WorldFrostbearingTree
       v-if="!witness"
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :light-uniforms
       :places="frostbearingTreePlaces"
       :ramp-texture
@@ -724,7 +725,7 @@ defineExpose({
     </template>
     <PlaceStandIns
       v-if="!witness"
-      :get-ground-height
+      :get-ground-height="getCurrentGroundHeight"
       :light-uniforms
       :mining-outcrop-places
       :oculus-places

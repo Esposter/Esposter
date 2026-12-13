@@ -35,7 +35,12 @@ const treeMesh = createInstancedMesh(
 );
 treeMesh.frustumCulled = false;
 // The places are read once as the world opens, so the instances are written once for them
-useStandInInstances(treeMesh, () => places, getGroundHeight, FROSTBEARING_TREE_STAND_IN_HEIGHT / 2);
+useStandInInstances(
+  treeMesh,
+  () => places,
+  () => getGroundHeight,
+  FROSTBEARING_TREE_STAND_IN_HEIGHT / 2,
+);
 useSceneObject(treeMesh);
 </script>
 

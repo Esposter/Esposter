@@ -2,6 +2,7 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { WindriseStatue } from "#src/models/windrise/WindriseStatue";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
+import type { Landmark } from "#src/models/world/Landmark";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
@@ -67,6 +68,7 @@ interface Props {
 }
 
 const {
+  getGroundHeight,
   kindFamilyMap = {},
   landmarkCollider,
   lightUniforms,
@@ -79,9 +81,18 @@ const {
 // Every landmark of every region in reach, built by its kind's kit, so a region's landmarks appear as its data
 // Arrives and go when it is released
 const regionLandmarks = computed(() => [...regionDataMap.values()].flatMap(({ landmarks }) => landmarks));
+// A landmark is stood on the ground as it mounts, so the ground's height under it is part of its key: one whose ground
+// Has moved since, as a region's laid ground arrives after its landmarks, is mounted again. A rock stands where its
+// Record sets it, whatever the ground
+const getLandmarkKey = (landmark: Landmark): string => {
+  if (landmark.kind === LandmarkKind.Rock) return landmark.id;
+  const { x, z } = landmark.kind === LandmarkKind.TeleportWaypoint ? landmark.arrival.position : landmark.position;
+  return `${landmark.id}:${getGroundHeight(x, z)}`;
+};
 // Each landmark with the user data its group is given, made once per landmark rather than on every render of the list
 const regionLandmarkEntries = computed(() =>
   regionLandmarks.value.map((landmark) => ({
+    key: getLandmarkKey(landmark),
     landmark,
     userData: { [SCENE_FAMILY_KEY]: kindFamilyMap[landmark.kind] },
   })),
@@ -150,7 +161,7 @@ onMounted(() => {
   syncLandmarkColliders();
 });
 
-watch(regionLandmarks, () => syncLandmarkColliders(), { flush: "post" });
+watch(regionLandmarkEntries, () => syncLandmarkColliders(), { flush: "post" });
 
 // The impostors are baked by the trees, which share them by species through this map, so the map frees them. They are
 // Not owned by the tree that bakes one, since the other trees of its species keep drawing it
@@ -166,8 +177,8 @@ onUnmounted(() => {
 
 <template>
   <SceneGroup
-    v-for="{ landmark, userData } of regionLandmarkEntries"
-    :key="landmark.id"
+    v-for="{ key, landmark, userData } of regionLandmarkEntries"
+    :key
     :is-visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
     :user-data
   >

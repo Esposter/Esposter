@@ -35,7 +35,12 @@ const standInMesh = createInstancedMesh(
 standInMesh.frustumCulled = false;
 // The places change as the stand-ins are found, mined or drawn again, so the instances are written for the ones
 // Standing
-useStandInInstances(standInMesh, () => places, getGroundHeight, radius);
+useStandInInstances(
+  standInMesh,
+  () => places,
+  () => getGroundHeight,
+  radius,
+);
 useSceneObject(standInMesh);
 </script>
 

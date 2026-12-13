@@ -8,9 +8,9 @@ import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
 import { createLandmarkCollider, createLightUniforms, createWindUniforms } from "genshin-engine";
-import { BoxGeometry, DataTexture, Group } from "three";
+import { BoxGeometry, DataTexture, Group, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
-import { h } from "vue";
+import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 describe("worldLandmarksScene", () => {
   test("each landmark's group attaches under the landmarks' group with its family marked and its piece inside, and the landmarks detach when they unmount", async () => {
@@ -66,5 +66,73 @@ describe("worldLandmarksScene", () => {
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
+  });
+
+  test("a landmark and its collider follow the ground that arrives after them", async () => {
+    expect.hasAssertions();
+
+    const offering: OfferingLandmark = {
+      id: "id",
+      kind: LandmarkKind.Offering,
+      offeringKind: OfferingKind.MemoryCore,
+      position: { x: 0, z: 0 },
+    };
+    const region: LoadedRegion = {
+      enemyCamps: [],
+      goToPlaces: [],
+      id: "id",
+      landmarks: [offering],
+      outcropPlaces: [],
+      regionPalettes: {},
+      residents: [],
+      rivers: [],
+      waterfalls: [],
+    };
+    // The ground is a new function each time a height it gives changes, as the world's is
+    const getGroundHeight = shallowRef<() => number>(() => 0);
+    const landmarkCollider = createLandmarkCollider();
+    const lightUniforms = createLightUniforms();
+    const rampTexture = new DataTexture();
+    const regionDataMap = new Map([[region.id, region]]);
+    const sceneExportMap = new Map();
+    const statue = { parts: [] };
+    const surfaces = createWindriseSurfaces();
+    const treeGeometryCache = {
+      dispose: () => undefined,
+      get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
+    };
+    const windUniforms = createWindUniforms();
+    const { screen } = await mountScene(
+      h(
+        defineComponent({
+          setup: () => () =>
+            h(WorldLandmarksScene, {
+              getGroundHeight: getGroundHeight.value,
+              hiddenKinds: [],
+              landmarkCollider,
+              lightUniforms,
+              rampTexture,
+              regionDataMap,
+              sceneExportMap,
+              statue,
+              surfaces,
+              treeGeometryCache,
+              windUniforms,
+            }),
+        }),
+      ),
+    );
+    // How far a sphere dropped from above the landmark falls before it reaches the landmark's collider
+    const dropHeight = 20;
+    const castDown = () =>
+      landmarkCollider.castSphere(new Vector3(0, dropHeight, 0), new Vector3(0, -1, 0), dropHeight, 0.1);
+    const fallBefore = castDown();
+    getGroundHeight.value = () => 5;
+    await nextTick();
+
+    expect(fallBefore).toBeLessThan(dropHeight);
+    expect(castDown()).toBeCloseTo(fallBefore - 5, 0);
+
+    await screen.unmount();
   });
 });
