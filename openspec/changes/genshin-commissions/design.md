@@ -56,7 +56,7 @@ packages/genshin-world/src/
 
 ## Open questions
 
-- **A failed load keeps yesterday's day.** When the save's day cannot be read, `packages/genshin-world/src/store/progression/commissions.ts` keeps the saved day as `commissionDay`, so yesterday's dealt commissions are offered as today's. Its header comment promises the opposite, that a failed load deals no day. Whether a failed load clears the saved day is the open decision; until it is taken, the comment and the code disagree.
+- **A failed slice read keeps yesterday's day.** When the slice read (`readCommissionSlices`) fails, `packages/genshin-world/src/store/progression/commissions.ts` logs the error and keeps the saved day as `commissionDay`, so yesterday's dealt commissions are offered as today's. Its header comment promises the opposite, that a load which fails deals no day. Whether a failed read clears the saved day is the open decision; until it is taken, the comment and the code disagree.
 
 ## Key files
 
