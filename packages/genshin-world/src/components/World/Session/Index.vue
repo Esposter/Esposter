@@ -7,9 +7,6 @@ import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 import type { SceneContext } from "vue-threejs-headless";
 
-import CharacterScene from "#src/components/Character/Scene/Index.vue";
-import CharacterScreen from "#src/components/Character/Screen/Index.vue";
-import CharacterTerms from "#src/components/Character/Terms/Index.vue";
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
 import DomainScreen from "#src/components/Domain/Screen/Index.vue";
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
@@ -31,6 +28,7 @@ import WorldMail from "#src/components/World/Mail/Index.vue";
 import WorldSessionAchievement from "#src/components/World/Session/Achievement/Index.vue";
 import WorldSessionArchive from "#src/components/World/Session/Archive/Index.vue";
 import WorldSessionCanvas from "#src/components/World/Session/Canvas/Index.vue";
+import WorldSessionCharacter from "#src/components/World/Session/Character/Index.vue";
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
@@ -134,7 +132,7 @@ import { useWorldStatuesStore } from "#src/store/world/statues";
 import { useWorldWeatherStore } from "#src/store/world/weather";
 import { useMediaQuery } from "@vueuse/core";
 import { createGrassTrail, createInput, createLandmarkCollider, QualityTierSettingsMap } from "genshin-engine";
-import { CharacterMenuTab, InventorySort, ItemCategory } from "genshin-interface";
+import { InventorySort, ItemCategory } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
 import { Group, Vector3 } from "three";
@@ -557,10 +555,9 @@ const offeringLandmarks = computed(() =>
   ),
 );
 const { offeringInteractables } = useWorldOfferings({ offeringLandmarks, offeringProgressMap });
-// The Traveler's resonated regions, Restorative Power and auto-recover, and the element and bonuses they give it. They
-// Start over the landmarks the save unlocked, and stop as the session unmounts
+// The Traveler's resonated regions, Restorative Power and auto-recover. They start over the landmarks the save
+// Unlocked, and stop as the session unmounts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
-const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowerStore);
 const { start: startRestorativePower, stop: stopRestorativePower } = worldRestorativePowerStore;
 startRestorativePower(savedState.unlockedLandmarkIds);
 onUnmounted(stopRestorativePower);
@@ -1157,40 +1154,7 @@ useWorldSaveSync({
         />
       </template>
       <template #[ScreenKind.Character]>
-        <CharacterScreen
-          v-if="records.talentUpgradeMap"
-          v-model:characters="characters"
-          v-model:wallet="wallet"
-          :active-character-id
-          :adventure-rank="rank"
-          :character-talent-kits
-          :character-id-constellations-map
-          :companionship-exp-map="savedState.companionshipExpMap"
-          :game-data-base-url
-          :game-text
-          :initial-tab="CharacterMenuTab.Attributes"
-          :inventory
-          :is-touch
-          :item-rooms
-          :language
-          :material-data-map
-          :max-stamina="staminaMaximum"
-          :name-text
-          :reliquary-sets
-          :stat-tables
-          :talent-upgrade-map="records.talentUpgradeMap"
-          :traveler-bonus-lines
-          :traveler-element
-          @close="closeScreen()"
-          @update:inventory="(nextInventory) => setInventory(nextInventory)"
-        >
-          <template #scene="{ characterId, element, tab }">
-            <CharacterScene :character-pack-reader="characterIdPackReaderMap.get(characterId)" :element :tab />
-          </template>
-          <template #default="{ characterId }">
-            <CharacterTerms :key="characterId" :character-id :character-id-pack-reader-map />
-          </template>
-        </CharacterScreen>
+        <WorldSessionCharacter :companionship-exp-map="savedState.companionshipExpMap" :is-touch />
       </template>
       <template #[ScreenKind.Inventory]>
         <InventoryScreen
