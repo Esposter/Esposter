@@ -61,16 +61,18 @@ describe(useWorldOutcrops, () => {
     { id: 1, position: { x: 0, z: 0 } },
     { id: 2, position: { x: 100, z: 0 } },
   ];
+  const MORA_WORLD_LEVEL_REWARDS = [[{ itemId: MORA_ITEM_ID, maxCount: 100, minCount: 100 }]];
   const KIND_RULES: OutcropKindRule[] = [
-    {
-      kind: OutcropKind.Revelation,
-      playerLevel: 1,
-      unlockCityIds: [],
-      worldLevelRewards: [[{ itemId: MORA_ITEM_ID, maxCount: 100, minCount: 100 }]],
-    },
+    { kind: OutcropKind.Revelation, playerLevel: 1, unlockCityIds: [], worldLevelRewards: MORA_WORLD_LEVEL_REWARDS },
   ];
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const clearedOutcrop = { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Cleared };
+  const waitingOutcrop = { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Waiting };
+  const movedOutcrop = { kind: OutcropKind.Revelation, placeId: 2, stage: OutcropStage.Waiting };
+  const CLAIM_OFFERS = [
+    { claimCount: 1, condensedResinCount: 0, resin: 20 },
+    { claimCount: 2, condensedResinCount: 0, resin: 40 },
+  ];
   // A region no city is named for, so no publish is read for it and its kinds are set by hand
   const FIXTURE_REGION_ID = "id";
   // The regions whose blossoms the official map places, each one's kinds read from its own publish
@@ -234,10 +236,7 @@ describe(useWorldOutcrops, () => {
     await clearOutcrop(context);
     context.outcrops.openOutcropClaim(1, epoch);
 
-    expect(context.outcrops.claimPrompt.value?.offers).toStrictEqual([
-      { claimCount: 1, condensedResinCount: 0, resin: 20 },
-      { claimCount: 2, condensedResinCount: 0, resin: 40 },
-    ]);
+    expect(context.outcrops.claimPrompt.value?.offers).toStrictEqual(CLAIM_OFFERS);
   });
 
   test("choosing an offer spends its resin and grants its rewards", async () => {
@@ -255,9 +254,7 @@ describe(useWorldOutcrops, () => {
     expect(adventureExp.value - startingAdventureExp).toBe(
       ADVENTURE_EXP_PER_RESIN * BlossomClaimResinMap[BlossomKind.LeyLine],
     );
-    expect(outcrops.outcrops.value).toStrictEqual([
-      { kind: OutcropKind.Revelation, placeId: 2, stage: OutcropStage.Waiting },
-    ]);
+    expect(outcrops.outcrops.value).toStrictEqual([movedOutcrop]);
   });
 
   test("a claim gives each deployed character the claim's Companionship EXP, and a benched one none", async () => {
@@ -325,10 +322,7 @@ describe(useWorldOutcrops, () => {
 
     expect(inventory.value.items).toStrictEqual([]);
     expect(outcrops.claimPrompt.value?.canRestore).toBe(false);
-    expect(outcrops.claimPrompt.value?.offers).toStrictEqual([
-      { claimCount: 1, condensedResinCount: 0, resin: 20 },
-      { claimCount: 2, condensedResinCount: 0, resin: 40 },
-    ]);
+    expect(outcrops.claimPrompt.value?.offers).toStrictEqual(CLAIM_OFFERS);
   });
 
   test("a cleared challenge never claimed gives nothing", async () => {
@@ -372,9 +366,7 @@ describe(useWorldOutcrops, () => {
 
     outcrops.drawDayOutcrops(epoch.add({ hours: 24 }), () => 0);
 
-    expect(outcrops.outcrops.value).toStrictEqual([
-      { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Waiting },
-    ]);
+    expect(outcrops.outcrops.value).toStrictEqual([waitingOutcrop]);
   });
 
   test("a day is not drawn while the region's kinds are not loaded", async () => {
@@ -394,12 +386,7 @@ describe(useWorldOutcrops, () => {
 
     const { outcrops } = startOutcrops(0, ref(new Map([[FIXTURE_REGION_ID, PLACEMENTS]])));
     const kindRules: OutcropKindRule[] = [
-      {
-        kind: OutcropKind.Revelation,
-        playerLevel: 1,
-        unlockCityIds: [3],
-        worldLevelRewards: [[{ itemId: MORA_ITEM_ID, maxCount: 100, minCount: 100 }]],
-      },
+      { kind: OutcropKind.Revelation, playerLevel: 1, unlockCityIds: [3], worldLevelRewards: MORA_WORLD_LEVEL_REWARDS },
     ];
     outcrops.kindRulesMap.value = new Map([[FIXTURE_REGION_ID, kindRules]]);
     const worldStatuesStore = useWorldStatuesStore();
@@ -413,9 +400,7 @@ describe(useWorldOutcrops, () => {
     regionStatueProgressMap.value = new Map([["inazuma", FIRST_RESONANCE]]);
     outcrops.drawDayOutcrops(epoch.add({ hours: 24 }), () => 0);
 
-    expect(outcrops.outcrops.value).toStrictEqual([
-      { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Waiting },
-    ]);
+    expect(outcrops.outcrops.value).toStrictEqual([waitingOutcrop]);
   });
 
   test("a claim moves the outcrop to the nearest other place of its own region", async () => {
@@ -434,8 +419,6 @@ describe(useWorldOutcrops, () => {
     assert.exists(outcrops.claimPrompt.value);
     outcrops.chooseOutcropClaim(takeOne(outcrops.claimPrompt.value.offers, 0), epoch, 0, () => 0);
 
-    expect(outcrops.outcrops.value).toStrictEqual([
-      { kind: OutcropKind.Revelation, placeId: 2, stage: OutcropStage.Waiting },
-    ]);
+    expect(outcrops.outcrops.value).toStrictEqual([movedOutcrop]);
   });
 });
