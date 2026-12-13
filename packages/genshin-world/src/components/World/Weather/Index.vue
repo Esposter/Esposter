@@ -119,8 +119,7 @@ blendWeatherState(fromWeatherState, targetSettings, 1, weatherState);
 let transitionSeconds = WEATHER_TRANSITION_SECONDS;
 // Long past any strike, so the world loads dark
 let strikeSeconds = Infinity;
-// Written ahead of every frame callback, as the watch it replaces wrote ahead of any frame, so the sky and the
-// Transition below lay over it as they did
+// Written ahead of every frame callback, so the sky and the transition below lay over the weather it sets
 useWriteOnChange(
   [() => baseCloudCoverage, () => baseFogDensity],
   () => {
