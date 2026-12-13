@@ -3,11 +3,10 @@ import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameCloc
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(holdFrameClock, () => {
-  // The machine's clock reads a different instant, which the held world must not read
-  const MACHINE_MS = 9_999_999;
+  // The machine's clock reads the epoch, an instant the held world must not read
   const machineTemporal = {
     Instant: { fromEpochMilliseconds: (epochMilliseconds: number) => ({ epochMilliseconds }) },
-    Now: { instant: () => ({ epochMilliseconds: MACHINE_MS }) },
+    Now: { instant: () => ({ epochMilliseconds: 0 }) },
   };
 
   beforeEach(() => {
