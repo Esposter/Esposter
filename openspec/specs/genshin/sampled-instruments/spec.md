@@ -21,6 +21,12 @@ Each voice of the login's music SHALL keep its synthesized note playing, with a 
 - **THEN** the synthesized note plays
 - **AND** the recording plays beside it at its level
 
+#### Scenario: One recording fails to load or decode
+
+- **WHEN** a recording fails during login
+- **THEN** the player SHALL keep the synthesized notes and all successfully decoded recordings
+- **AND** an offline comparison requesting that recording SHALL fail
+
 ### Requirement: Only openly licensed sample libraries are used
 
 Only recordings from sample libraries dedicated to the public domain SHALL be used, and a library under any other licence SHALL be left out.

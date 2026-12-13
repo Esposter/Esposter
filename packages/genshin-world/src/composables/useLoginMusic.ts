@@ -16,7 +16,7 @@ import {
 import { getSourceEnded } from "#src/services/login/music/getSourceEnded";
 import { loadMusicRecordings } from "#src/services/login/music/loadMusicRecordings";
 import { getStoredChannelGain } from "#src/services/menu/getStoredChannelGain";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { useEventListener } from "@vueuse/core";
 import { createMusicPlayer, createNoiseBuffer, createSoundEffectBuffer } from "genshin-engine";
 import { onMounted, onUnmounted, toValue, watch } from "vue";
@@ -40,7 +40,7 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
   // Effects bus's Compressor and the master's limiter as the game's mix passes them, all through one context. The
   // Browser's autoplay Policy may start the context suspended, and then the music waits for the first pointer or key
   // Press anywhere on the Window, and starts there from its beginning. The music starts once its recordings are
-  // Decoded, or without them where They cannot be fetched, unless the screen has gone by then. Each channel passes
+  // Decoded, skipping only those that fail, unless the screen has gone by then. Each channel passes
   // The gain its stored volume sets, As the Settings Screen keeps it
   let close: (() => Promise<void>) | undefined;
   let playDoorForming: ((leftMs: number) => void) | undefined;
@@ -53,11 +53,6 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
     let player: MusicPlayer | undefined;
     const musicBus = new GainNode(context, { gain: getStoredChannelGain(VolumeSetting.Music) });
     musicBus.connect(context.destination);
-    const start = (recordingBufferMap: ReadonlyMap<string, AudioBuffer>): void => {
-      if (isClosed) return;
-      player = createMusicPlayer(context, music, recordingBufferMap, musicBus);
-      player.start();
-    };
     const doorSound = createSoundEffectBuffer(context, sounds.door);
     // The forming's layer is the one octave band of our own noise at its level, the 63 hertz band
     const formingNoise = createNoiseBuffer(context, [10 ** (LOGIN_DOOR_FORMING_LEVEL_DECIBELS / 20)]);
@@ -109,10 +104,12 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
       await Promise.all([formingEnded, doorEnded]);
       await context.close();
     };
-    await getResultAsync(() => loadMusicRecordings(context, music, gameDataBaseUrl)).match(start, (error) => {
+    const recordingBufferMap = await loadMusicRecordings(context, music, gameDataBaseUrl, (error) => {
       console.error(error);
-      start(new Map());
     });
+    if (isClosed) return;
+    player = createMusicPlayer(context, music, recordingBufferMap, musicBus);
+    player.start();
   });
   watch(
     () => toValue(doorFormingLeftMs),
