@@ -56,7 +56,7 @@ describe(useWorldPickupsStore, () => {
     worldSessionStore.events.on("pickUpMora", onPickUpMora);
     worldPickupsStore.placeWorldDrops(SOURCE, [{ count: MORA_COUNT, itemId: MORA_ITEM_ID }]);
     const [worldDrop] = worldPickupsStore.worldDrops;
-    if (!worldDrop) throw new Error("no drop was placed");
+    if (!worldDrop) throw new Error(" ");
     worldPickupsStore.pickUpWorldDrop(worldDrop);
 
     expect({

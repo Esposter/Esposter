@@ -2,6 +2,7 @@
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from "pdfjs-dist";
 
 import { usePdfThumbnails } from "#src/composables/usePdfThumbnails";
+import { PDF_ROTATION_STEP } from "#src/services/constants";
 import { noop } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -11,7 +12,6 @@ describe(usePdfThumbnails, () => {
   const PAGE_COUNT = 3;
   const SECOND_PAGE = 2;
   const ROW_WIDTH = 120;
-  const QUARTER_TURN = 90;
 
   // The sidebar's rows are reported in and out of view by the observer the composable made, the latest of which is kept
   // With the root it was made against and the rows it watches
@@ -103,10 +103,10 @@ describe(usePdfThumbnails, () => {
     assert(secondCanvas);
     reportVisibility(secondCanvas, true);
     await flushPromises();
-    pagesRotation.value = QUARTER_TURN;
+    pagesRotation.value = PDF_ROTATION_STEP;
     await flushPromises();
 
-    expect(getViewport.mock.lastCall?.[0].rotation).toBe(QUARTER_TURN);
+    expect(getViewport.mock.lastCall?.[0].rotation).toBe(PDF_ROTATION_STEP);
 
     scope.stop();
   });

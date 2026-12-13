@@ -2,7 +2,7 @@
 import type { PdfFreeTextEntry } from "#src/models/PdfFreeTextEntry";
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
 
-import { PDF_EDITOR_KEY_PREFIX, PDF_WATERMARK_FONT_SIZE } from "#src/services/constants";
+import { PDF_EDITOR_KEY_PREFIX, PDF_ROTATION_STEP, PDF_WATERMARK_FONT_SIZE } from "#src/services/constants";
 import { createFormPdf } from "#src/services/createFormPdf.fixture";
 import { getDownloadBytes } from "#src/services/getDownloadBytes";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
@@ -24,7 +24,7 @@ describe(getDownloadBytes, () => {
     const page = {
       cleanup: vi.fn<PDFPageProxy["cleanup"]>(() => true),
       getViewport: () => ({ height: PAGE_WIDTH, width: PAGE_HEIGHT }),
-      rotate: 90,
+      rotate: PDF_ROTATION_STEP,
       view: [0, 0, PAGE_WIDTH, PAGE_HEIGHT],
     } as unknown as PDFPageProxy;
     const annotationStorage = {

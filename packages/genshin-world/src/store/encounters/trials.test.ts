@@ -35,9 +35,10 @@ describe(useWorldTrialsStore, () => {
   const REWARD_ID = 480_001;
   const PRIMOGEM_COUNT = 20;
   const PRIMOGEM_ITEM_ID = CurrencyItemIdMap[Currency.Primogem];
+  const WEAPON_ID = 2001;
   const TABLES: CharacterTrialTables = {
     avatars: { [TRIAL_AVATAR_ID]: { characterId: CHARACTER_ID, level: 85, trialAvatarId: TRIAL_AVATAR_ID } },
-    builds: { [CHARACTER_ID]: { characterId: CHARACTER_ID, constellation: 0, refinement: 1, weaponId: 2001 } },
+    builds: { [CHARACTER_ID]: { characterId: CHARACTER_ID, constellation: 0, refinement: 1, weaponId: WEAPON_ID } },
     reliquaries: {},
     rewards: { [REWARD_ID]: [{ count: PRIMOGEM_COUNT, itemId: PRIMOGEM_ITEM_ID }] },
     stages: {
@@ -74,7 +75,7 @@ describe(useWorldTrialsStore, () => {
         characterDataMap: CHARACTER_DATA_MAP,
         weaponDataMap: new Map([
           [
-            2001,
+            WEAPON_ID,
             {
               ascensionPhases: [
                 { attributeLines: [], coinCost: 0, costItems: [], maxLevel: 90, requiredPlayerLevel: 0 },

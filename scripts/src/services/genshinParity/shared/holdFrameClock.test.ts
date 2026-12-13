@@ -1,4 +1,8 @@
-import { PARITY_FRAME_MS, PARITY_WORLD_START_MS } from "#src/services/genshinParity/shared/constants";
+import {
+  PARITY_CLOCK_STEP_MS,
+  PARITY_FRAME_MS,
+  PARITY_WORLD_START_MS,
+} from "#src/services/genshinParity/shared/constants";
 import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -35,8 +39,8 @@ describe(holdFrameClock, () => {
     vi.stubGlobal("Temporal", machineTemporal);
 
     holdFrameClock(PARITY_WORLD_START_MS);
-    window.parityStepFrameClock(16);
-    window.parityStepFrameClock(16);
+    window.parityStepFrameClock(PARITY_CLOCK_STEP_MS);
+    window.parityStepFrameClock(PARITY_CLOCK_STEP_MS);
 
     expect(performance.now()).toBe(32);
     expect(Temporal.Now.instant().epochMilliseconds).toBe(PARITY_WORLD_START_MS + 32);
